@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,10 +84,56 @@
     "enumeration": "7"
    },
    "solution": "CALUMET",
-   "annotationWithheld": {
-    "why": "Mule chewed by puss and swallowed (7): CAT around an anagram of MULE gives CALUMET, but no clue word defines the answer (the 1951 style of wordplay-only clue), and the schema needs a definition",
-    "clue": "Mule chewed by puss and swallowed",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by names the one that carries out the action"
+      },
+      {
+       "text": "and swallowed",
+       "at": 20,
+       "note": "what is swallowed ends up inside the swallower, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puss",
+       "at": 15,
+       "gives": "CAT",
+       "note": "puss is a pet name for a cat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chewed",
+         "at": 5,
+         "note": "chewed means mangled by teeth, so the letters are broken up and re-formed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mule",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet eats a beast of burden, taking care over its food.",
+     "walkthrough": "No word of the clue defines the answer, the peace pipe of Native Americans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chewed"
+    }
    }
   },
   {
@@ -102,10 +149,52 @@
     "enumeration": "5"
    },
    "solution": "MIMES",
-   "annotationWithheld": {
-    "why": "To a thousand half turn (5): M plus SEMI reversed gives MIMES, but no clue word defines the answer, which the schema requires",
-    "clue": "To a thousand half turn",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To",
+       "at": 0,
+       "note": "to marks the thing that another piece is added on to"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thousand",
+       "at": 3,
+       "gives": "M",
+       "note": "M is a thousand in Roman numerals"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 19,
+         "note": "turn means go the other way, so the piece is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half",
+         "at": 14,
+         "gives": "SEMI",
+         "note": "semi is a prefix meaning half"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five hundred out of a crowd of a thousand face the other way.",
+     "walkthrough": "'Half turn' sounds like a drill movement, but the two words do separate jobs. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -121,10 +210,59 @@
     "enumeration": "9"
    },
    "solution": "EMANATION",
-   "annotationWithheld": {
-    "why": "It upsets me having a lot of people below (9): ME reversed, A, NATION gives EMANATION, but no clue word defines the answer, which the schema requires",
-    "clue": "It upsets me having a lot of people below",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 13,
+       "note": "having means possessing, so something further is attached"
+      },
+      {
+       "text": "below",
+       "at": 36,
+       "note": "below means lower down, which in a down light is later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "It upsets",
+         "at": 0,
+         "note": "to upset is to turn upside down, and in a down light that means reading upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "lot of people",
+       "at": 22,
+       "gives": "NATION",
+       "note": "a nation is a large body of people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flat-dweller is distressed by the crowd living downstairs.",
+     "walkthrough": "'Upsets' looks like distress, but it and 'below' describe positions in a light that runs down the grid. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
    }
   },
   {
@@ -273,10 +411,32 @@
     "enumeration": "7"
    },
    "solution": "MANAGES",
-   "annotationWithheld": {
-    "why": "A fellow gets older (7): MAN plus AGES gives MANAGES, but no clue word defines the answer, which the schema requires",
-    "clue": "A fellow gets older",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is an informal word for a man"
+      },
+      {
+       "words": "gets older",
+       "at": 9,
+       "gives": "AGES",
+       "note": "to get older is to age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap is advancing in years.",
+     "walkthrough": "Cut in two, the answer is a sentence saying what the clue says. No word of the clue defines the whole."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -549,10 +709,50 @@
     "enumeration": "8"
    },
    "solution": "EARPHONE",
-   "annotationWithheld": {
-    "why": "Pare mixture with a sharpener (8): anagram of PARE plus HONE gives EARPHONE, but no clue word defines the answer, which the schema requires",
-    "clue": "Pare mixture with a sharpener",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with joins a second piece on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 5,
+         "note": "a mixture is things stirred together, so the letters are blended into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pare",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a sharpener",
+       "at": 18,
+       "gives": "HONE",
+       "note": "a hone is a stone for sharpening blades"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to trim some concoction using a tool for blades.",
+     "walkthrough": "'Pare' looks like an order to peel, but it is only there for its letters. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pare"
+    }
    }
   },
   {
@@ -682,10 +882,40 @@
     "enumeration": "8"
    },
    "solution": "CORONETS",
-   "annotationWithheld": {
-    "why": "A cipher in musical instruments (8): O inside CORNETS gives CORONETS, but no clue word defines the answer, which the schema requires",
-    "clue": "A cipher in musical instruments",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one piece inside the other, which opens to receive it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical instruments",
+       "at": 12,
+       "gives": "CORNETS",
+       "note": "cornets are brass instruments like small trumpets"
+      },
+      {
+       "words": "A cipher",
+       "at": 0,
+       "gives": "O",
+       "note": "a cipher is an old word for the figure nought, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret code has been concealed inside a band's brass section.",
+     "walkthrough": "'Cipher' suggests a secret code; it is the older sense, zero. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cipher"
+    }
    }
   },
   {
@@ -797,9 +1027,38 @@
     "enumeration": "8"
    },
    "solution": "UPHOLDER",
-   "annotationWithheld": {
-    "why": "The winner of the trophy lost his head (8): CUPHOLDER less C gives UPHOLDER, but no clue word defines the answer, which the schema requires",
-    "clue": "The winner of the trophy lost his head"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost his head",
+       "at": 25,
+       "note": "the head of a word is its first letter, and here that letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The winner of the trophy",
+       "at": 0,
+       "gives": "CUPHOLDER",
+       "note": "the person or team that has won a cup is the cupholder"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion panicked, or was beheaded, after taking the prize.",
+     "walkthrough": "Losing your head is panicking, or an execution; here it is only a matter of spelling. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -815,10 +1074,32 @@
     "enumeration": "5"
    },
    "solution": "LAYER",
-   "annotationWithheld": {
-    "why": "Early revision (5): an anagram of EARLY with no definition; the schema requires a definition",
-    "clue": "Early revision",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revision",
+       "at": 6,
+       "note": "a revision is an altered version, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Early",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student starts studying for an examination in good time.",
+     "walkthrough": "In Britain 'revision' is studying again before an examination; here it is taken as alteration. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revision"
+    }
    }
   },
   {
@@ -880,10 +1161,32 @@
     "enumeration": "5"
    },
    "solution": "SITHE",
-   "annotationWithheld": {
-    "why": "It's he who takes a chance (5): an anagram of ITS HE with no definition; the schema requires a definition",
-    "clue": "It's he who takes a chance",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who takes a chance",
+       "at": 8,
+       "note": "to take a chance is to trust to luck, so the letters fall in a random order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's he",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out the gambler in the company.",
+     "walkthrough": "No word of the clue defines the answer, an old spelling of the tool for mowing grass, and also an old word for a sigh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chance"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -992,10 +993,39 @@
     "enumeration": "5"
    },
    "solution": "TACIT",
-   "annotationWithheld": {
-    "why": "Clue 'I am intact' reads as I in TACT only if 'intact' is split into 'in' and 'tact', which a leaf cannot do, and no word defines TACIT.",
-    "clue": "I am intact",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am",
+       "at": 2,
+       "note": "am says where the speaker is to be found, and so where this piece is placed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intact",
+       "at": 5,
+       "gives": "TACT",
+       "note": "cut it in two: 'in tact', so the word tact is a container"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reports that they have come through unharmed.",
+     "walkthrough": "'Intact' looks like a single word for undamaged; a space after its second letter turns the sentence into a statement of where the speaker is. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "intact"
+    }
    }
   },
   {

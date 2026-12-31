@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -393,9 +394,45 @@
     "enumeration": "6"
    },
    "solution": "PLEASE",
-   "annotationWithheld": {
-    "why": "Quiet the easel's broken: P + anagram of EASEL gives the letters, but no word defines the answer",
-    "clue": "Quiet the easel's broken"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is short for piano, the musical direction to play quietly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 18,
+         "note": "something broken is in pieces, so the letters need putting together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the easel's",
+         "at": 6,
+         "gives": "EASEL",
+         "note": "the painter's stand, taken letter for letter; the 's is short for is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls for silence because an artist's stand has collapsed.",
+     "walkthrough": "'Quiet' sounds like a call for hush, but it is the musical marking. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quiet"
+    }
    }
   },
   {
@@ -411,10 +448,54 @@
     "enumeration": "6"
    },
    "solution": "PIGEON",
-   "annotationWithheld": {
-    "why": "Pig with one twisted tail: PIG + anagram of ONE gives the letters, but no word defines the answer, so the clue cannot carry a definition",
-    "clue": "Pig with one twisted tail",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 4,
+       "note": "with joins a second piece on to the first one"
+      },
+      {
+       "text": "tail",
+       "at": 21,
+       "note": "a tail comes at the rear end, so this piece goes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pig",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 13,
+         "note": "twisted means bent out of shape, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal has a single curly tail.",
+     "walkthrough": "A pig's curly tail is the picture, and here the tail is a number word out of order. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -555,10 +636,59 @@
     "enumeration": "9"
    },
    "solution": "CHARYBDIS",
-   "annotationWithheld": {
-    "why": "Sid, by going back, meets the household help: CHAR + reversal of SID BY gives the letters, but no word defines the whirlpool",
-    "clue": "Sid, by going back, meets the household help",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 20,
+       "note": "meets means comes up against, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the household help",
+       "at": 26,
+       "gives": "CHAR",
+       "note": "a char, short for charwoman, is a woman paid to clean a house in Britain"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 8,
+         "note": "going back means travelling the other way, so the run is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Sid",
+           "at": 0
+          },
+          {
+           "words": "by",
+           "at": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Sid runs into the cleaner as he retraces his steps.",
+     "walkthrough": "'By' looks like part of 'by going back', but it belongs with Sid's name. No word of the clue defines the answer, the whirlpool opposite Scylla in Greek myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -1241,10 +1371,40 @@
     "enumeration": "8"
    },
    "solution": "DISSECTS",
-   "annotationWithheld": {
-    "why": "Religious body in a Norfolk town: SECT inside DISS gives the letters, but no word defines the answer as cuts up",
-    "clue": "Religious body in a Norfolk town",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one piece inside the other, which opens to receive it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Norfolk town",
+       "at": 18,
+       "gives": "DISS",
+       "note": "Diss is a market town in Norfolk, a county in the east of England"
+      },
+      {
+       "words": "Religious body",
+       "at": 0,
+       "gives": "SECT",
+       "note": "a sect is a group with its own religious beliefs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church group has settled in an East Anglian town.",
+     "walkthrough": "The Norfolk town is a small one that crosswords are fond of. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
    }
   },
   {
