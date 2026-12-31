@@ -1558,6 +1558,13 @@ def _block_note_example(warnings):
 NAMED_FINDINGS = 4
 
 
+def _led_by_tags(found):
+    """"1A,5D: " naming every clue of `found`, so a backlog error costs those clues and not the puzzle
+    (reopen_answers.named_clues, tools/drop_failed_clues.py). "" when a finding names no clue."""
+    tags = [re.match(r"(\d+[AD])(?:/\d+)?: ", w) for w in found]
+    return ",".join(dict.fromkeys(m[1] for m in tags)) + ": " if tags and all(tags) else ""
+
+
 def backlog_errors(stem, warnings, allowed=None, style=None):
     """The ratchet's ERRORs for one puzzle: it may be short exactly as many
     notes as the backlog file records for it, and a puzzle absent from the file
@@ -1574,7 +1581,7 @@ def backlog_errors(stem, warnings, allowed=None, style=None):
             found = [w for w in warnings if any(m in w for m in ms)]
             more = len(found) - NAMED_FINDINGS
             errors.append(
-                f"{n} clue(s) missing {field}, and this puzzle is allowed {cap} — "
+                f"{_led_by_tags(found)}{n} clue(s) missing {field}, and this puzzle is allowed {cap} — "
                 f"{field} is required on everything annotated since it was added. "
                 f"Missing: {' | '.join(w.rstrip('.') for w in found[:NAMED_FINDINGS])}"
                 + (f" | and {more} more" if more > 0 else "") + "."

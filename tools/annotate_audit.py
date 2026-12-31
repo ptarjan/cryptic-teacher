@@ -255,7 +255,7 @@ def retire(old, current):
 # per KEY, whatever the count ("missing wordplay.reversePhrase"). Named by its first words it was one class
 # per count AND key (1,494 sessions of one fault ranked as dozens, 12-08); lumped as one class it hid ~15
 # unrelated rules behind one label (a mute or a no-lever note on it covered them all).
-_MISSING_LINE = re.compile(r"\d+ clue\(s\) missing (\S+?), and this puzzle")
+_MISSING_LINE = re.compile(r"(?:[\w,]+: )?\d+ clue\(s\) missing (\S+?), and this puzzle")
 # A quoted word, not the apostrophe of "the OCR's 'War secrets'": read as a quote, that one let the clue's
 # own words into the name and made a class of every clue.
 QUOTED = re.compile(r"(?<!\w)'[^']*'(?!\w)|\"[^\"]*\"")

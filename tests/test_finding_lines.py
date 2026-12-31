@@ -4,6 +4,7 @@
 #
 #     python3 tests/test_finding_lines.py
 import _path  # puts tools/ on sys.path
+import reopen_answers
 import validate_annotations as V
 import wordplay
 from _check import indented as check, fails
@@ -42,5 +43,13 @@ said = [f"{n}A: no explanation.surface. Say how it reads" for n in range(1, 7)]
 errors = V.backlog_errors("x-1", said, {"explanation.surface": {}})
 check("any field's error quotes its findings and counts the rest", len(errors) == 1 and "1A: no explanation.surface. Say how it reads | 2A" in errors[0]
       and "and 2 more" in errors[0] and "warnings above" not in errors[0])
+
+# The error leads with every clue it found, past the four it quotes: the dropper reads only that lead
+# (times-2142 was discarded whole over 1A's link word, its error naming 1A only in the middle).
+grid = {"entries": [{"number": n, "direction": "across"} for n in range(1, 7)]}
+check("an error over the allowance leads with every clue it found, so only those are dropped",
+      reopen_answers.named_clues(errors, grid) == {f"{n}-across" for n in range(1, 7)})
+whole = V.backlog_errors("x-1", ["puzzle: no explanation.surface. Say how it reads"], {"explanation.surface": {}})
+check("and a finding that names no clue leaves it naming none", len(whole) == 1 and reopen_answers.named_clues(whole, grid) is None)
 
 raise SystemExit(1 if fails else 0)
