@@ -227,6 +227,10 @@ def disagrees(clue, totals=()):
     before, marks = (clue.get("text") or "")[:m.start()], m.group(2).strip()
     if marks == "\u201d" and "\u201c" in before or marks == '"' and before.count('"') % 2:
         return None
+    # a clue number after a quoted clue, '"It has gone to one\'s bed" (15).', where the clue's own count, after it, fills
+    # the light
+    if marks == "." and before.rstrip().endswith(('"', "\u201d")) and sum(counts(clue.get("enumeration") or "")) in totals:
+        return None
     total = sum(counts(m.group(1)))
     if total > JUNK_LIMIT or total in _own(clue, totals):
         return None
