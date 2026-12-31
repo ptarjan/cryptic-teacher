@@ -2,6 +2,7 @@
 """A grid whose answers run a way the solver finds (`openGrid`), and a chain whose words' squares the page leaves open: the
 made-up 4x4 page files, and one change breaks each check."""
 import copy
+import json
 import random
 
 import _path  # puts tools/ on sys.path
@@ -14,6 +15,7 @@ import open_grid
 import place_lines
 import puzzle_integrity
 import puzzle_io
+import puzzle_paths
 import puzzle_tags
 import solve_packet
 import typed_boards
@@ -276,6 +278,33 @@ def test_a_line_that_is_never_entered_needs_no_way_through_the_grid():
     assert open_grid.faults(p) == []
     said = "Block-letter answers, split in twos, / Provide locations for their clues;"    # Listener 2361
     assert puzzle_integrity.NOT_ENTERED.search(said)
+
+
+def test_answers_split_in_twos_say_where_the_lines_after_them_start():
+    """Listener 2361: WHELKS starts the three lines after it at column H row W, column E row L and column K row S."""
+    p = json.loads(puzzle_paths.find("listener-2361").read_text(encoding="utf-8"))
+    grid = {(e["position"]["x"] + i, e["position"]["y"]): ch for e in p["entries"] for i, ch in enumerate(e["solution"])}
+
+    def said(**with_):
+        return open_grid.crossed_faults({**p, **with_}, grid)
+    assert said() == []
+    # without the preamble's words any square may start a line, and the same fill is not proved
+    assert "too few to prove" in said(preamble="The block-letter answers are not to be entered.")[0]
+    # a head misread, or put with another's lines, does not name their squares
+    for first, fifth in (("WHELKR", "MAJLIS"), ("MAJLIS", "WHELKS")):
+        lines = copy.deepcopy(p["offGrid"])
+        lines[0]["solution"], lines[4]["solution"] = first, fifth
+        assert "does not say where the 3 lines after it start" in said(offGrid=lines)[0]
+    # which clues are heads is as printed, in block letters, and never the fill's choice
+    lines = copy.deepcopy(p["offGrid"])
+    lines[0]["clue"]["text"] = lines[0]["clue"]["text"].lower()
+    assert "in block letters" in said(offGrid=lines)[0]
+    assert "does not name each apart" in said(edgeLabels={})[0]
+    # a line moved off the square its head names
+    lines = copy.deepcopy(p["offGrid"])
+    next(item for item in lines if item["solution"] == "LEER")["path"] = "10,5 10,6 10,7 10,8"
+    assert open_grid.split_starts({**p, "offGrid": lines})[2] == [
+        "openGrid: WHELKS, split in twos, does not say where the 3 lines after it start"]
 
 
 def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():

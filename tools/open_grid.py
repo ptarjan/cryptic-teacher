@@ -2163,6 +2163,51 @@ def start_bits(puzzle, start, many):
     return log2(comb(many + free - 1, free)) if in_turn(puzzle, start) else free * log2(many)
 
 
+#: "Block-letter answers, split in twos, Provide locations for their clues" (Listener 2361).
+SPLIT_STARTS = re.compile(r"\bletter\s+answers\W+split\s+in(?:to)?\s+(?:twos|pairs)\W+(?:to\s+)?(?:provide|give|supply)\s+(?:the\s+)?"
+                          r"(?:locations|positions|starting\s+squares)\s+(?:for|of)\s+(?:their|the)\s+clues\b", re.I)
+#: The bits charged for each answer SPLIT_STARTS reads: no square of it is crossed, so it is weighed as if its clue had left 256
+#: words to choose from.
+SPLIT_WORD = 8
+
+
+def split_starts(puzzle):
+    """({line's place in offGrid: ({the squares it may start in}, the bits that takes)}, the bits of all, faults) on a page whose
+    preamble says SPLIT_STARTS, else None. Each answer that is not entered names, two letters at a time, a column and a row by
+    their `edgeLabels`, and those are where the lines printed after it start, up to the next such answer. Which of them starts
+    in which is not said, so that is charged, and so is each such answer (SPLIT_WORD)."""
+    if not SPLIT_STARTS.search(preamble_grants.stated(puzzle)):
+        return None
+    edges = puzzle.get("edgeLabels") or {}
+    top, left = (((edges.get(side) or {}).get("labels") or []) for side in ("top", "left"))
+    if len({*top, *left}) != puzzle["dimensions"]["cols"] + puzzle["dimensions"]["rows"]:
+        return {}, 0.0, ["openGrid: the preamble has answers name columns and rows by two letters, and `edgeLabels` does not name each apart"]
+    lots, out, places, total = [], [], {}, 0.0
+    for k, (_, item) in enumerate(off_grid(puzzle)):
+        if bool(item.get("notEntered")) != str((item.get("clue") or {}).get("text") or "").isupper():
+            return {}, 0.0, [f"openGrid: the answers that say where lines start are those of the clues in block letters, and line {k + 1} is not so"]
+        if item.get("notEntered"):
+            lots.append((item, []))
+        elif not lots:
+            return {}, 0.0, ["openGrid: a line stands before the first answer that says where lines start"]
+        elif not unlaid(item):
+            lots[-1][1].append((k, item))
+    for head, after in lots:
+        word, said = head.get("solution") or "", set()
+        for a, b in zip(word[::2], word[1::2]):
+            if (a in top) == (b in top) or (a in left) == (b in left):
+                out.append(f"openGrid: {a}{b} of {word} is not a column and a row")
+                break
+            said.add((top.index(a if a in top else b), left.index(a if a in left else b)))
+        else:
+            mine = {tuple(map(int, item["path"].split()[0].split(","))) for _, item in after if item.get("path")}
+            if len(word) != 2 * len(after) or len(said) != len(after) or mine != said:
+                out.append(f"openGrid: {word}, split in twos, does not say where the {len(after)} lines after it start")
+        places.update((k, (said, log2(len(after)) + SPLIT_WORD / len(after))) for k, _ in after)
+        total += log2(factorial(len(after))) + SPLIT_WORD
+    return places, total, out
+
+
 def numbered_starts(lines):
     """{square: its number} of the squares where the `lines` start by their `path`, numbered along the rows in turn."""
     firsts = {tuple(map(int, item["path"].split()[0].split(","))) for item in lines if item.get("path")}
@@ -2362,7 +2407,13 @@ def crossed_faults(puzzle, letters):
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
     free = [log2(len(letters)) * (not squares) for squares in start]  # a start no number gives: any square
     where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in
-    total, own = total + start_bits(puzzle, start, len(letters)) + where, [bits + more for bits, more in zip(own, free)]
+    begun = start_bits(puzzle, start, len(letters))
+    if said := split_starts(puzzle):
+        places, begun, wrong = said
+        if wrong or puzzle.get("uncluedPaths") or len(places) != len(lines):
+            return [*out, *(wrong or ["openGrid: the preamble has answers say where every line starts, and one has no such start"])]
+        free = [bits for _, bits in places.values()]
+    total, own = total + begun + where, [bits + more for bits, more in zip(own, free)]
     total, own = total + sum(guessed), [bits + more for bits, more in zip(own, guessed)]
     if clash:       # which squares conflict is the fill's choice, and only lines that put one letter there agree
         total += log2(comb(len(letters), len(clash)))

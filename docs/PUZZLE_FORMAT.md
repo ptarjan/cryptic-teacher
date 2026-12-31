@@ -560,7 +560,9 @@ jigsaw's (`cluesUnplaced`).
 
 Where the preamble says some answers are not for entry (Listener 1146's word ladder, whose verbal clues are bridges between
 the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light
-names it. The key is refused where the printed preamble does not say so. So too where the preamble gives the clues to
+names it. The key is refused where the printed preamble does not say so. Where the preamble says those answers, split in twos, give the
+places of the others (Listener 2361), each pair of letters is a column and a row by `edgeLabels`, the lines printed after the
+answer must start in the squares it names, and those starts are not counted as the solver's choice (`open_grid.split_starts`). So too where the preamble gives the clues to
 the shorter of two words and enters the longer unclued (Listener 3454), or enters a synonym and an antonym of each word clued
 (Listener 1583): every line is `notEntered`, and the unclued lights
 stay entries with `"clue": {"lines": []}`. A preamble may say it only by its lights: it
