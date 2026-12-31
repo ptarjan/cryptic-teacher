@@ -65,4 +65,12 @@ item = gale_inbox.OTHERS["STHA"].item
 sthas = {item.format(1999) + "/1999-03-07": {"sources": [{"cited": "Crossword Enthusiasts"}]},
          item.format(1999) + "/1999-03-14": {"sources": [{"cited": "The Sunday Times Crossword"}]}}
 assert gale_inbox.misfiled("STHA", sthas) == [datetime.date(1999, 3, 7)], gale_inbox.misfiled("STHA", sthas)
+# The Saturday magazine's barred "Weekend Crossword No 421" is no daily: never picked, a cached pick of it asked
+# again; a bare "Weekend Crossword" comes after a plain "Crossword".
+for t in ("Weekend Crossword No 421", "Weekend Crossword #434"):
+    assert pick([t]) is None and not gale_docs.inda_puzzle(t), t
+    assert gale_docs.stale("INDA", {"doc": "FQ1", "title": t, "matcher": gale_docs.MATCHER["INDA"]}), t
+assert pick(["Weekend Crossword", "Crossword"]) == "Crossword"
+assert pick(["Weekend Crossword"]) == "Weekend Crossword" and not gale_docs.inda_puzzle("Weekend Crossword")
+assert gale_docs.inda_puzzle("Weekend Crossword No 5,221")
 print("ok")

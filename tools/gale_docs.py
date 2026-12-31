@@ -306,7 +306,9 @@ def crosswords(prod, titles, number=None, sunday=False, day=None):
         # The daily puzzle's own title ("The Independent Crossword", "The Saturday Crossword") before the
         # features, offers and magazine puzzles the contents may list first ("Crossword Puzzlers out for
         # a Duck: Don Manley Explains Himself" on the Saturday games page, "Crossword 152" in the magazine).
-        cands.sort(key=lambda i: not INDA_DAILY.search(titles[i]))
+        cands = [i for i in cands if not INDA_MAGAZINE.search(titles[i])]
+        cands.sort(key=lambda i: 2 if INDA_WEEKEND.search(titles[i]) else 0 if INDA_DAILY.search(titles[i])
+                   else 1 if INDA_PLAIN.search(titles[i]) else 3)
     if prod == "INDA":  # the Sunday's puzzle is "Beelzebub Crossword No 954", beside "The Prize Crossword"
         cands.sort(key=lambda i: not re.search(r"beelzebub", titles[i], re.IGNORECASE))
     if prod == "TGRH":
@@ -383,10 +385,20 @@ INDA_DAILY = re.compile(r"^\W*(?:the\W+)?(?:independent|(?:mon|tu\w*|we\w*|th[\w
                         r"|(?:prize\W+)?cr[a-z]*tic)\W+cross-? ?w[oa]rd\b", re.IGNORECASE)
 
 
+#: The Saturday magazine's barred puzzle of 2003-05, "Weekend Crossword No 421" or "#434": numbered under 1000, so
+#: never the daily cryptic (in the thousands) nor the Beelzebub. A bare "Weekend Crossword" may be either: a
+#: candidate below a plain "Crossword", taken only when nothing else is found (own_title).
+INDA_MAGAZINE = re.compile(r"^\W*(?:the\W+)?weekend\W+cross-? ?w[oa]rd\W*(?:no\b\.?\W*|#\W*)?\d{1,3}(?![,.]?\d)",
+                           re.IGNORECASE)
+INDA_WEEKEND = re.compile(r"^\W*(?:the\W+)?weekend\W+cross-? ?w[oa]rd\b(?!\W*(?:no\b\.?\W*|#\W*)?\d[,.]?\d{3})",
+                          re.IGNORECASE)
+INDA_PLAIN = re.compile(r"^\W*(?:the\W+)?cross-? ?w[oa]rd\W*$", re.IGNORECASE)
+
+
 def inda_puzzle(title):
     """Whether `title` is an Independent puzzle's own: the daily's (INDA_DAILY) or the Sunday's
     (sunday_numbered)."""
-    return bool(INDA_DAILY.search(title) or sunday_numbered("INDA", title))
+    return not INDA_WEEKEND.search(title) and bool(INDA_DAILY.search(title) or sunday_numbered("INDA", title))
 
 
 #: Gale's OCR spells the dashes as hyphens, en or em dashes, spaced or not,
@@ -1468,6 +1480,10 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
     last = docs.get(f"{prod}/{day}") or {}
     guessed = last if last.get("gridless") and kind not in KINDS else {}
     skip = {x["page"] for x in (alone, guessed, *(guessed.get("others") or ())) if x}
+    if prod == "INDA" and kind in (None, BEELZEBUB_KIND):  # its barred grid passes the previews' checks
+        skip |= {int(a["startingPage"]) for dvi in dvis
+                 for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
+                 if INDA_MAGAZINE.search(a["docTitle"])}
     look = previewed(prod, day, kind) or bool(skip) and prod in PREVIEW_PRODUCTS
     if kind not in KINDS:
         e = text_entry(prod, day, dvis, gale, docs) or (
