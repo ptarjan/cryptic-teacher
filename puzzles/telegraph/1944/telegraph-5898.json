@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "30 entries, 57 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "10-across",
+    "was": "EMIRS",
+    "now": "SMART",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "4-down": {
     "answer": "STAFFS",
@@ -102,6 +110,21 @@
    },
    "27-across": {
     "answer": "POLITICIAN",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SMART",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "LEGALTENDER",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "PLANCHETTE",
     "sure": 98,
     "flag": false
    }
@@ -241,10 +264,9 @@
    },
    "solution": "MUSCLE",
    "annotationWithheld": {
-    "why": "\"Contribute fibrous band \": the clue as held is garbled; 'fibrous band' suits the answer but 'Contribute' has no job, and no scan shows what the paper printed",
+    "why": "The scan prints exactly '\"Contribute fibrous band\" (6)'. MUSCLE fits the crossings M?S?L? and 'fibrous band', but 'Contribute' has no job: it does not define the answer, give any of its letters or signal an operation.",
     "clue": "\"Contribute fibrous band \"",
-    "answer": "MUSCLE",
-    "recheck": "the page scan is now shown"
+    "answer": "MUSCLE"
    }
   },
   {
@@ -488,15 +510,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Any number of sovereigns but",
+    "text": "It's clever to cause pain",
     "enumeration": "5"
    },
-   "solution": "EMIRS",
-   "annotationWithheld": {
-    "why": "Any number of sovereigns but: the clue as held breaks off after 'but', and no scan shows the rest; the answer is only a fit to the crossings and 'sovereigns'",
-    "clue": "Any number of sovereigns but",
-    "answer": "EMIRS",
-    "recheck": "the page scan is now shown"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clever",
+      "at": 5,
+      "meaning": "quick-witted or bright"
+     },
+     {
+      "text": "to cause pain",
+      "at": 12,
+      "meaning": "to sting, as a cut does when antiseptic touches it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone recommends hurting people as a shrewd policy.",
+     "walkthrough": "It reads as one shocking opinion; cut it after 'clever' and each half means the same word.",
+     "definitionFit": "Both are everyday senses: having a quick mind, and hurting with a sharp sting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
    }
   },
   {
@@ -825,15 +864,37 @@
    },
    "length": 11,
    "clue": {
-    "text": "It's clever tel",
+    "text": "Any number of sovereigns but not of crowns",
     "enumeration": "11"
    },
    "solution": "LEGALTENDER",
-   "annotationWithheld": {
-    "why": "It's clever tel: the clue as held breaks off in the middle of a word ('tel'), and no scan shows the rest",
-    "clue": "It's clever tel",
-    "answer": "LEGALTENDER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any number of sovereigns but not of crowns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Any number of sovereigns but not of crowns",
+       "at": 0,
+       "note": "these are coins, not monarchs, so ask what a creditor was obliged to accept in gold without limit but in silver only up to a fixed sum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are countless kings and queens, but fewer headpieces to go round.",
+     "walkthrough": "A sovereign is a gold pound coin and a crown a silver five-shilling piece; silver had to be accepted only for debts up to forty shillings.",
+     "definitionFit": "It is money that must by law be accepted, which gold coins were in any quantity but silver ones were not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sovereigns"
+    }
    }
   },
   {
@@ -1169,15 +1230,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "7 8",
+    "text": "Some think this a handy, if a spirited, writer",
     "enumeration": "10"
    },
    "solution": "PLANCHETTE",
-   "annotationWithheld": {
-    "why": "7 8: the clue as held is only two numbers, its words are missing, and no scan shows what the paper printed",
-    "clue": "7 8",
-    "answer": "PLANCHETTE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some think this a handy, if a spirited, writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some think this a handy, if a spirited, writer",
+       "at": 0,
+       "note": "the writer is a device that a hand rests upon, and the spirits are those of the dead at a séance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opinions differ about a useful and lively author.",
+     "walkthrough": "'Handy' and 'spirited' both turn literal: sitters lay their hands on the little board, and spirits are supposed to move its pencil.",
+     "definitionFit": "It is the small board on castors, holding a pencil, that believers say writes messages from spirits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirited"
+    }
    }
   }
  ]
