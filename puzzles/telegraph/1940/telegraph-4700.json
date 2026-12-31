@@ -1269,11 +1269,57 @@
     "enumeration": "3"
    },
    "solution": "LAD",
-   "annotationWithheld": {
-    "why": "If upset after 16 down becomes barbarian: the wordplay (LAD turned after VAN gives VANDAL) uses the whole clue, and no word defines LAD",
-    "clue": "If upset after 16 down becomes barbarian",
-    "answer": "LAD",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "If upset",
+       "at": 0,
+       "note": "in a down answer upset means turned upside down, so the letters are read from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 9,
+         "note": "after means the wanted letters follow the other piece, so that piece is taken off the front"
+        },
+        {
+         "text": "becomes",
+         "at": 23,
+         "note": "becomes says what the finished longer word is, and that word is where you start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barbarian",
+         "at": 31,
+         "gives": "VANDAL",
+         "note": "a vandal is a barbarian, from the people who sacked Rome in 455"
+        },
+        {
+         "words": "16 down",
+         "at": 15,
+         "gives": "VAN",
+         "note": "the answer at 16 down is VAN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone annoyed by another clue turns savage.",
+     "walkthrough": "The clue says what the wanted word becomes when it is turned and joined to another answer, so it is worked backwards. Nothing in it gives the meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -1330,11 +1376,33 @@
     "enumeration": "3"
    },
    "solution": "ATE",
-   "annotationWithheld": {
-    "why": "Part of 12 down: the clue only says the letters are a part of COPPERPLATE, and no word defines ATE",
-    "clue": "Part of 12 down",
-    "answer": "ATE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of a word is a piece of it, so only some neighbouring letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12 down",
+       "at": 8,
+       "gives": "COPPERPLATE",
+       "note": "the answer at 12 down is COPPERPLATE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One light in the puzzle is a piece of another.",
+     "walkthrough": "The clue only sends you to another answer in the grid, and three neighbouring letters there are wanted. Nothing in it gives the meaning."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
