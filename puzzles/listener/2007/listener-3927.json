@@ -46,7 +46,7 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "check": "40 entries, 96 crossings, 0 conflicts",
   "reopened": {
    "11-down": "CHILLEDMEAT"
@@ -60,7 +60,18 @@
    "11-down": {
     "answer": "CHILLEDMEAL",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "CHILLEDMEAT"
+   },
+   "12-across": {
+    "answer": "GABLE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "LEIGH",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -277,10 +288,14 @@
     "enumeration": "5"
    },
    "solution": "GABLE",
-   "annotationWithheld": {
-    "why": "the clue as held is only the word Unclued: the paper prints no definition and no wordplay for this light, so there is nothing to parse",
-    "clue": "Unclued",
-    "answer": "GABLE"
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "Clark Gable was the American actor who took the male lead in the feature film that is the puzzle's subject."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -296,10 +311,14 @@
     "enumeration": "5"
    },
    "solution": "LEIGH",
-   "annotationWithheld": {
-    "why": "the clue as held is only the word Unclued: the paper prints no definition and no wordplay for this light, so there is nothing to parse",
-    "clue": "Unclued",
-    "answer": "LEIGH"
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "Vivien Leigh was the British actress who took the female lead in the feature film that is the puzzle's subject."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1715,6 +1734,34 @@
    "length": 11,
    "clue": {
     "text": "The fast food cold buffet perhaps provides (11, two words)"
+   },
+   "solution": "CHILLEDMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fast food cold buffet perhaps provides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fast food cold buffet perhaps provides",
+       "at": 0,
+       "note": "'fast food' here is not a burger from a takeaway but something served at once, because a cold spread is cooked beforehand and needs no heating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buffet is dishing up burgers and fries.",
+     "walkthrough": "'Fast food' suggests something hot from a takeaway. The clue means it literally: slices already cooked and kept cool are ready the moment you reach the table.",
+     "definitionFit": "Ham, beef or turkey, cooked in advance and refrigerated, is typical of a cold buffet and can be served without delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
