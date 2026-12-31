@@ -165,6 +165,7 @@ under(6, big)
 with sqlite3.connect(row_cache.STORE) as db:  # a store made before auto_vacuum: _shrink converts it
     db.execute("PRAGMA auto_vacuum=NONE")
     db.execute("VACUUM")
+db.close()  # `with` only ends the transaction: left open, the file keeps its size while rows wait in the WAL
 row_cache.MAX_BYTES = 500_000  # one code of `big` rows (~330 kB), not two
 left = under(7, big)[1]
 check("over the cap the least recently used codes go first", left, {of(7, "big")})
