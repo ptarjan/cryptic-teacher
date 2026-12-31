@@ -1468,6 +1468,11 @@ tree.
   steps of each way (`[["deletion", "anagram"], ["insertion", "reversal"]]`) and `count` the answers so altered, exactly. A fill gives
   the word between as `via`. It is refused unless one word of each clue gives its letter of the messages (`hidden_messages.quoted_word_problems`),
   just `count` answers go by a chain, and the letters lost by some are those gained by others (`preamble_grants.two_step_faults`).
+  `otherAnswer` (`"PQ"`), on an item granting `deletion`, `substitution` or both, is for clues that each lead to two answers, one of
+  which has one of these letters where the other, the one entered, has another letter or none (canberra-840213: PARTISAN beside BARTISAN,
+  REPLIES beside RELIES, round a light answered MIND YOUR PS AND QS). A person files it, its `clues` named by id. It is refused unless
+  every covered clue prints two counts (`pairedCount`) and each hint has a `wordplay` or `alsoWordplay` that makes the answer from the other one
+  by that single letter, with no indicator (`preamble_grants.other_answer_faults`); such a route's other answer need be in no word list.
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where `preambleGrants` signs
   the op for that clue, or, under a `letterStep`, on a deletion taking only bare letters or a container holding
   them (`validate_shape_ops.letter_step_ops`, `letter_step_allowed`), in `wordplay` and each `alsoWordplay` route. `check_device_ops` refuses it anywhere else.

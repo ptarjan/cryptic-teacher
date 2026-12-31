@@ -856,6 +856,9 @@ STANDS = {
     # solutions.visits is a key only a published answer of hand_answers has: no kept read or join holds one, so none comes out otherwise
     "e772e4bc4e2ebfaf": "002974fd0a3c6c02",  # the readKey: laptop_ocr.read_key, warm_first
     "278333a1b006c7ec": "7737bae4d4e98a9e",  # file_gale_listener's join_key
+    # The `otherAnswer` grant (canberra-840213) is asked only of a puzzle holding that grant, filed by a person after its page is read and joined: no kept read or join comes out otherwise
+    "67ecee8fe9027471": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
+    "4ab9247e8764d125": "da86a9495e3d01e8",  # file_gale_listener's join_key
 }
 
 

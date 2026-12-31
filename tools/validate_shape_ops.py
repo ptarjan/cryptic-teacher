@@ -1528,7 +1528,8 @@ def also_route_errors(ann, clue, built, grants=()):
 
     `grants` are the preamble's for this clue. A `letterStep` (Listener 2284: each clue leads to the answer's longer
     and shorter words, one letter more and one fewer) lets a further route hold the one bare letter, and the word
-    beside it be in no table (_one_letter_steps). With `noDefinition` too (the third clue is an anagram, no
+    beside it be in no table (_one_letter_steps), and an `otherAnswer` the other answer and its one letter dropped or
+    changed (canberra-840213). With `noDefinition` too (the third clue is an anagram, no
     definition), the routes stand without a definition, and there may be four: the anagram, and one of the two
     words clued on both sides of it."""
     extra = ann.get(annotation.ALSO)
@@ -1553,7 +1554,10 @@ def also_route_errors(ann, clue, built, grants=()):
             continue
         if not wordplay.gives(copy.deepcopy(t), built):
             out.append(f"{name} does not give {built}")
-        stepped = _one_letter_steps(t, grants) if k else ()
+        if k and any(preamble_grants.one_letter_off(t, built, g.get(preamble_grants.OTHER_ANSWER) or "") for g in grants):
+            stepped = {id(p) for p in t["parts"]}   # the clue's other answer and the letter it loses or changes
+        else:
+            stepped = _one_letter_steps(t, grants) if k else ()
         for n in _walk(t) if k else ():     # the first route's leaves are the clue's own, judged by every other rule
             for i, p in enumerate(n.get("parts") or []):
                 if "op" in p or id(p) in stepped:

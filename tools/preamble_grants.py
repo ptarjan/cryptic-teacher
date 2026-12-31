@@ -147,6 +147,12 @@ DEFINITION_SWAPPED = "definitionSwapped"
 #: `count` of the answers so altered, which a solved puzzle has to hold exactly (two_step_faults).
 TWO_STEPS = "twoSteps"
 
+#: Every Down clue leads to two answers, PARTISAN and BARTISAN, one with a P or a Q the other lacks (canberra-840213, whose 16 across is
+#: MIND YOUR PS AND QS): these letters, on a grant of LOST_OR_CHANGED that names its clues by id. A person files it, and each hinted
+#: clue it covers has to print two counts and make its answer from the other one by that single letter (other_answer_faults).
+OTHER_ANSWER = "otherAnswer"
+LOST_OR_CHANGED = frozenset({"deletion", "substitution"})
+
 GROUPS = ("across", "down")
 
 
@@ -154,6 +160,40 @@ def chain_of(puzzle, eid, fits):
     """The chain of ops that a `twoSteps` grant gives the light `eid`, whose steps may be any of `fits`, a list of ops for each; or None."""
     return next((chain for g in of_entry(puzzle, eid) if TWO_STEPS in g["grants"] for chain in g.get("chains") or []
                  if len(chain) == len(fits) and all(op in fit for op, fit in zip(chain, fits))), None)
+
+
+def other_answer_faults(puzzle):
+    """What is wrong with the clues a grant with OTHER_ANSWER covers: it is no such grant, a clue does not print two counts, or its hint
+    does not make the answer entered from another word by dropping or changing one of the letters."""
+    out = []
+    for g in puzzle.get("preambleGrants") or []:
+        if OTHER_ANSWER not in g:
+            continue
+        if not set(g["grants"]) <= LOST_OR_CHANGED or not g.get("clues") or set(g["clues"]) & set(GROUPS):
+            out.append(f"preambleGrants: `{OTHER_ANSWER}` goes with {' and '.join(sorted(LOST_OR_CHANGED))} alone, on clues named by id")
+            continue
+        for e in puzzle.get("entries") or []:
+            eid, ann = entry_id(e), e.get("annotation")
+            if eid not in g["clues"]:
+                continue
+            if not (e.get("clue") or {}).get("pairedCount"):
+                out.append(f"preambleGrants: {eid} prints one count, so nothing says it leads to two answers")
+            elif ann and not any(one_letter_off(way, e.get("solution"), g[OTHER_ANSWER])
+                                 for way in [ann.get("wordplay") or {}, *(ann.get("alsoWordplay") or [])]):
+                out.append(f"{eid}: no wordplay makes the answer from its other answer by one {' or '.join(g[OTHER_ANSWER])} dropped or changed")
+    return out
+
+
+def one_letter_off(way, solution, letters):
+    """Whether the wordplay `way` is one deletion or substitution, with no indicator, from a clue's word that is `solution` but for one
+    of `letters`, dropped or changed."""
+    if way.get("op") not in LOST_OR_CHANGED or way.get("indicators") or not way.get("parts"):
+        return False
+    word, solution = (re.sub(r"[^A-Z]", "", str(s or "").upper()) for s in (way["parts"][0].get("gives"), solution))
+    # KIPPS parts from KIPS after its first P: the letter there is a P either way
+    at = next((i for i, (a, b) in enumerate(zip(word, solution)) if a != b), len(solution))
+    rest = solution[at + (len(word) == len(solution)):]
+    return word[at:at + 1] in tuple(letters) and word[at + 1:] == rest
 
 
 def two_step_faults(puzzle):
@@ -830,4 +870,4 @@ def problems(puzzle):
             out.append(f"preambleGrants: `chains` says how answers are altered twice, and this grants no `{TWO_STEPS}`")
         if "letters" in g and LETTER_STEP not in g["grants"]:
             out.append("preambleGrants: `letters` says which letters a letterStep moves, and this grants none")
-    return out + (two_step_faults(puzzle) if not out else [])
+    return out + (two_step_faults(puzzle) + other_answer_faults(puzzle) if not out else [])
