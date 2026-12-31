@@ -10,7 +10,14 @@ letters backwards. solve() tries every word of the lexicon for `@` and every who
 
 `sums.in` "total" (Listener 1207): the same, added up: the page prints each row's and column's totals at its end.
 
-A hint of any is `sum([the clue's words], "the equation")`, and faults() proves it."""
+`sums.in` "order" (Listener 660): a clue gives each letter of its answer its place among them all in the order of the alphabet,
+equal letters from left to right: NAPOLEON is 4-1-8-6-3-2-7-5.
+
+`sums.in` "code" (Listener 2878): a clue is a sum in base 16 whose digits are letters, as its answer's are. `sums.key` is the code,
+the sixteen letters that stand for 0 to F, in that order.
+
+A hint of any is `sum([the clue's words], "the equation")`, and faults() proves it. The answers of the last two are proved with no
+hint as well: page_faults() works out each clue."""
 import re
 from fractions import Fraction
 from math import isqrt, prod
@@ -25,9 +32,13 @@ SAID = {"letters": re.compile(r"(?i)\bA\s*=\s*1\b.*\bZ\s*=\s*0\b.*\bscale of (?:
         "squares": re.compile(r"(?i)\bclues give the product of the entries\b"),
         "product": re.compile(r"(?i)\bclue is the product of the (?:numerical )?values? of (?:its|the) letters\b.*\bA\s*=\s*1\b.*\bZ\s*=\s*26\b",
                               re.DOTALL),
-        "total": re.compile(r"(?i)\bare the numerical totals of the letters in each word\b.*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL)}
+        "total": re.compile(r"(?i)\bare the numerical totals of the letters in each word\b.*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL),
+        "order": re.compile(r"(?i)\beach letter in a word is given a number representing its relative position in the alphabet\b"),
+        "code": re.compile(r"(?i)\bnumbers, all in base 16, have been encoded, each letter always representing the same hexadecimal digit\b")}
 #: The kinds whose clue is made of the values of its answer's letters, A=1 ... Z=26: the sign between them, how it is said, the sum.
 OF_LETTERS = {"product": ("*", "multiplied", "multiply to", prod), "total": ("+", "added", "add to", sum)}
+#: The kinds whose hint is no more than the clue, "=" and the answer, which the clue alone proves: _wrong().
+OF_CLUE = ("order", "code")
 FIGURES = {**{str(n): n for n in range(10)}, "A": 10, "B": 11}
 #: The most values of `n`, and of an equation with `?` in it twice, that are tried.
 MOST_N, MOST_TRIED = 400, 26 ** 4
@@ -303,6 +314,49 @@ def said_numbers(clue):
     return out
 
 
+def places(word):
+    """The place of each letter of `word` among them all in the order of the alphabet, equal ones from left to right."""
+    order = sorted(range(len(word)), key=lambda i: (word[i], i))
+    return [order.index(i) + 1 for i in range(len(word))]
+
+
+def decoded(word, key):
+    """The number a word of a "code" puzzle is, or a SumError where the key has not all its letters."""
+    if strange := [ch for ch in word if ch not in key]:
+        raise SumError(f"{word}: {strange[0]} stands for no digit")
+    return int("".join(f"{key.index(ch):X}" for ch in word), 16)
+
+
+def coded_sum(clue):
+    """The clue of a "code" puzzle in the signs parse() knows."""
+    return re.sub(r"\s+", " ", re.sub("[\u2010-\u2015\u2212]", "-", clue).replace("\u00d7", "*")).strip()
+
+
+def _wrong(said, clue, answer):
+    """Why an answer of an OF_CLUE puzzle is not what its clue says, or None."""
+    if said["in"] == "order":
+        made = "-".join(map(str, places(answer)))
+        return None if made == clue.strip() else f"the letters of {answer} go {made}, never {clue}"
+
+    def numbers(tree):
+        if tree[0] == "word":
+            return ("int", decoded(tree[1], said["key"]))
+        return tree if tree[0] == "int" else (tree[0], *map(numbers, tree[1:]))
+    try:
+        tree = parse(coded_sum(clue))
+        if any(leaf[0] != "word" for leaf in leaves(tree)):
+            raise SumError(f"{clue!r} is a sum of coded numbers alone")
+        made, held = work(numbers(tree), {}), decoded(answer, said["key"])
+    except SumError as err:
+        return str(err)
+    return None if made == held else f"{clue} comes to {f'{made:X}' if made == int(made) and made >= 0 else made} in base 16, {answer} is {held:X}"
+
+
+def clue_reading(puzzle, clue, answer):
+    """The equation of a hint of an OF_CLUE puzzle: the clue and the answer."""
+    return f"{coded_sum(clue) if puzzle[KEY]['in'] == 'code' else clue.strip()} = {az_letters.letters(answer)}"
+
+
 def answers(puzzle):
     return {groups.entry_id(e): az_letters.letters(e["solution"]) for e in puzzle["entries"] if e.get("solution")}
 
@@ -317,19 +371,31 @@ def page_faults(puzzle):
     if not plain(said.get("words")) or plain(said["words"]) not in plain(puzzle.get("preamble")):
         return [f"{KEY}: its `words` are not the preamble's"]
     out = [] if SAID[said["in"]].search(plain(said["words"])) else [f"{KEY}: its `words` do not say that the clues are sums in {said['in']}"]
-    return out + ([f"{KEY} beside numeric: such a puzzle takes no hints"] if puzzle.get("numeric") else [])
+    if puzzle.get("numeric"):
+        out.append(f"{KEY} beside numeric: such a puzzle takes no hints")
+    if said["in"] not in OF_CLUE:
+        return out + ([f"{KEY}: `key` is the code of a puzzle in code"] if "key" in said else [])
+    held = answers(puzzle)
+    if said["in"] == "code" and (held or "key" in said) and not re.fullmatch(r"(?:([A-Z])(?!.*\1)){16}", str(said.get("key"))):
+        return out + [f"{KEY}: its `key` is sixteen letters, all different, for 0 to F, never {said.get('key')!r}"]
+    return out + [f"{eid}: {why}" for e in puzzle["entries"] if (eid := groups.entry_id(e)) in held
+                  and (why := _wrong(said, (e.get("clue") or {}).get("text") or "", held[eid]))]
 
 
 def faults(puzzle, entry, tree):
     """What is wrong with a hint's `sum`, []: the equation is true of the filed answers, of this answer and no other near it, and
     every number, word and light in it is in the clue, or, a word the clue describes, in the note on it."""
-    if isinstance(tree, dict) and tree.get("op") == "cryptic" and (puzzle.get(KEY) or {}).get("in") in ("squares", *OF_LETTERS):
+    if isinstance(tree, dict) and tree.get("op") == "cryptic" and (puzzle.get(KEY) or {}).get("in") in ("squares", *OF_LETTERS, *OF_CLUE):
         return ["such a clue is worked out, and is no cryptic definition: sum([the clue], \"5 * 5 * 9 = 225\"), with `def` null"]
     if not isinstance(tree, dict) or tree.get("op") != "sum":
         return []
     if KEY not in puzzle:
         return ["sum() is only for a puzzle whose file has `sums`, words of its preamble that make its clues sums"]
     clue, answer, leaf = (entry.get("clue") or {}).get("text") or "", str(entry.get("solution") or ""), tree["parts"][0]
+    if puzzle[KEY]["in"] in OF_CLUE:
+        if (tree.get("reading") or "").strip() != (want := clue_reading(puzzle, clue, answer)):
+            return [f"sum: it is the clue and the answer: {want}"]
+        return [f"sum: not true: {why}" for why in [_wrong(puzzle[KEY], clue, az_letters.letters(answer))] if why]
     try:
         sum_ = parse(tree.get("reading") or "")
         if sum_[0] != "=":
@@ -409,6 +475,17 @@ def told(puzzle):
         return ('each clue is the total of the values of its answer\'s letters, A=1 to Z=26, printed at the end of its row or column. Its `wp` is '
                 'sum([24], "3 + 1 + 20 = 24"), the letters in order, and `def` is null: never cd(). The note says how the clue is read; the '
                 "walkthrough, how the total and the crossings settle the word")
+    if puzzle[KEY]["in"] == "order":
+        return ('each clue gives every letter of its answer its place among them all in the order of the alphabet, equal letters from left '
+                'to right: 4-1-8-6-3-2-7-5 is NAPOLEON. Its `wp` is sum([4-1-8-6-3-2-7-5], "4-1-8-6-3-2-7-5 = NAPOLEON"), the clue and the '
+                "answer, and `def` is null: never cd(). The note says how the clue is read; the walkthrough, how the order and the crossings "
+                "settle the word")
+    if puzzle[KEY]["in"] == "code":
+        key = puzzle[KEY].get("key")
+        return ("each clue is a sum in base 16 whose digits are letters, one letter a digit all through"
+                + (f": 0 to F are {key}" if key else "") + '. Its `wp` is sum([the whole clue], "ON + US = AB"), the clue and the answer, '
+                "with - and * for its signs, and `def` is null: never cd(). The note works the sum in figures; the walkthrough, how it and "
+                "the crossings settle the light")
     return ("a word is a number in the scale of 26, A=1 ... Y=25 and Z=0, and many clues are sums on such words. The `wp` of one is "
             'sum([the clue\'s words, all of them], "5 * (? + 14) = AQDSP"): ? is this answer, 5D another light\'s, a WORD one the clue prints or '
             "that some of its words mean, which the note then names in capitals; + - * / ^ !, root(n, x) and rev(x). `def` is null, or the words "

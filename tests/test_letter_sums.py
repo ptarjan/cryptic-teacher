@@ -30,6 +30,15 @@ TOTALLED = "The numbers at the end of the horizontal and vertical rows are the n
 TOTALS = {"id": "listener-1207", "dimensions": {"cols": 4, "rows": 2}, "preamble": TOTALLED + ".", "sums": {"in": "total", "words": TOTALLED},
           "solutions": {"origin": "model"}, "entries": [light(1, "across", 0, 0, "CAT", "24"), light(2, "across", 0, 1, "ZOO", "56")]}
 
+PLACED = "Each letter in a word is given a number representing its relative position in the alphabet"
+ORDER = {"id": "listener-660", "dimensions": {"cols": 8, "rows": 2}, "preamble": f"Note : {PLACED}, e.g. NAPOLEON.", "sums": {"in": "order", "words": PLACED},
+         "solutions": {"origin": "published"}, "entries": [light(1, "across", 0, 0, "NAPOLEON", "4-1-8-6-3-2-7-5"), light(2, "across", 0, 1, "ELEVEN", "1-4-2-6-3-5")]}
+ENCODED = "numbers, all in base 16, have been encoded, each letter always representing the same hexadecimal digit"
+CODE = {"id": "listener-2878", "dimensions": {"cols": 5, "rows": 3}, "preamble": f"The clues are sums where the {ENCODED}.",
+        "sums": {"in": "code", "words": ENCODED, "key": "SOLVERMATCHDBUNK"}, "solutions": {"origin": "published"}, "entries": [
+            light(1, "across", 0, 0, "HANKH", "KEA + CODED + MUSE + NAME"), light(2, "across", 0, 1, "AV", "(ABACK + VERNAL + ROSES)/COLD"),
+            light(3, "across", 0, 2, "ENA", "O + ROSE \u2014 EBON")]}
+
 # The arithmetic.
 check("words are numbers", (1, 26, 0, 27), tuple(map(sums.value, ("A", "AZ", "Z", "AA"))))
 check("and back, as long as the light", ("ZAZ", "AZ", None, None), (sums.spelt(26, 3), sums.spelt(26, 2), sums.spelt(26, 1), sums.spelt(-1, 3)))
@@ -89,6 +98,27 @@ check("nor is a product a cryptic definition", 1, len(sums.faults(PRODUCTS, PROD
 check("the clue with its commas is what the wordplay is written over", 'sum([345,600], "8 * 5 * 16 * 1 * 20 * 9 * 3 = 345600")',
       wordplay.render(wordplay.parse('sum([345,600], "8 * 5 * 16 * 1 * 20 * 9 * 3 = 345600")', "345,600")))
 
+# The two kinds whose answers are proved with no hint.
+check("places of letters, equal ones from left to right", [1, 4, 2, 6, 3, 5], sums.places("ELEVEN"))
+
+
+def with_answer(puzzle, k, answer, **more):
+    return {**puzzle, **more, "entries": [{**e, "solution": answer} if i == k else e for i, e in enumerate(puzzle["entries"])]}
+
+
+for name, puzzle, wrong, needle in (("order", ORDER, "NAPOLENO", "go 4-1-8-6-3-2-5-7"), ("code", CODE, "HANKS", "comes to A7EFA in base 16")):
+    check(f"{name}: a wrong answer is a fault of the page", True, any(needle in why for why in sums.page_faults(with_answer(puzzle, 0, wrong))))
+    check(f"{name}: a hint is the clue and the answer", "", said(puzzle, 0, sums.clue_reading(puzzle, puzzle["entries"][0]["clue"]["text"], puzzle["entries"][0]["solution"])))
+    check(f"{name}: and nothing else", True, "the clue and the answer" in said(puzzle, 0, "1 = 1"))
+    check(f"{name}: no cryptic definition", 1, len(sums.faults(puzzle, puzzle["entries"][0], {"op": "cryptic", "parts": [{"words": "x"}]})))
+check("a long dash is a minus", "O + ROSE - EBON = ENA", sums.clue_reading(CODE, CODE["entries"][2]["clue"]["text"], "ENA"))
+for what, more in (("a code with no key", {}), ("a key with a letter twice", {"key": "SOLVERMATCHDBUNS"})):
+    check(f"refused: {what}", 1, len(sums.page_faults({**CODE, "sums": {"in": "code", "words": ENCODED, **more}})))
+check("an unsolved one needs no key yet", [], sums.page_faults({**CODE, "sums": {"in": "code", "words": ENCODED}, "entries": [
+    {k: v for k, v in e.items() if k != "solution"} for e in CODE["entries"]]}))
+check("a letter with no digit", True, "stands for no digit" in " ".join(sums.page_faults(with_answer(CODE, 0, "ZANKH"))))
+check("a key on another kind", 1, len(sums.page_faults({**LETTERS, "sums": {**LETTERS["sums"], "key": "SOLVERMATCHDBUNK"}})))
+
 # The form: written, stored, tried and read back.
 tree = wordplay.parse('sum([Twice a weapon.], "? = 2 * PIKE")', "Twice a weapon.")
 check("written as it was read", 'sum([Twice a weapon.], "? = 2 * PIKE")', wordplay.render(tree))
@@ -107,7 +137,7 @@ hinted["entries"][0]["annotation"] = {"wordplay": {"op": "sum", "reading": "? = 
 check("the validator works it out", True, any("not true" in why for why in validate_annotations.tree_view(hinted)[1]))
 
 # The puzzle's own flag.
-check("sound flags", [[]] * 4, [sums.page_faults(p) for p in (LETTERS, SQUARES, PRODUCTS, TOTALS)])
+check("sound flags", [[]] * 6, [sums.page_faults(p) for p in (LETTERS, SQUARES, PRODUCTS, TOTALS, ORDER, CODE)])
 for what, more in (("words the preamble lacks", {"sums": {"in": "letters", "words": "A=1, Z=0, scale of 26"}}), ("another kind", {"sums": {"in": "roman", "words": WORDS}}),
                    ("words that say no sum", {"sums": {"in": "squares", "words": WORDS}}), ("a numerical", {"numeric": True})):
     check(f"refused: {what}", 1, len(sums.page_faults({**LETTERS, **more})))

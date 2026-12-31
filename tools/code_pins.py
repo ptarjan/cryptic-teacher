@@ -793,6 +793,10 @@ STANDS = {
     # before has such a label
     "f43461af41b8e2ef": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "47accb050dd7e2ee": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # letter_sums knows two more kinds, "order" and "code", which source_rows.number_clues passes by: asked only of a puzzle
+    # with `sums`, which a typed page or a person files. So no read or join changes. The keys named are those of master.
+    "f45cceb3f5c2c56e": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "ed084b3a093fe7b7": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

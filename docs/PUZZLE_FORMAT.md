@@ -306,6 +306,11 @@ has to be true of this answer and of none within 60 of it; each number and light
 `squares` the left side is the light's squares in order and the right the clue, in `product` the values of the answer's letters in order and the clue without its commas, and in both a `cryptic` hint is refused. Type `sum`; no definition where
 the sum is the whole clue. `search_sums.py ID 8-down "? = 2 * @" --pattern "..R.."` searches the lexicon for such a clue's answers, `@` a word
 and `n` a whole number, and the solver's packet names it. A `numeric` puzzle has no `sums`, as it takes no hints.
+Two more kinds have clues that settle their answers with nothing else, so `letter_sums.page_faults` proves every filed answer, hint or none.
+`{"in": "order"}`: a clue numbers the letters of its answer in the order of the alphabet, equal ones from left to right (Listener 660,
+"4-1-8-6-3-2-7-5" for NAPOLEON). `{"in": "code", "key": "SOLVERMATCHDBUNK"}`: a clue is a sum in base 16 whose digits are letters, as its
+answer's are, and `key`, filed with the answers, is the sixteen letters that stand for 0 to F (Listener 2878, "ON + US" for AB). A hint of either is the clue, "=" and
+the answer: `sum([ON + US], "ON + US = AB")`. Such a puzzle is not `numeric`: its squares hold letters.
 
 A preamble may have every answer encoded by a code "deduced from the puzzle's heading" (Listener 2401: CROSSWORD 2401 SQUARE BY SABRE is 26
 characters, one for each letter from A). `tools/heading_code.py` works it out from the number, the title and the setter, a fill then sets `digits` by itself,

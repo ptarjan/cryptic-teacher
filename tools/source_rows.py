@@ -290,7 +290,7 @@ def number_clues(puzzle):
         entries = [*entries, *(puzzle.get("offGrid") or [])]   # its sums may be tied to no light
     if any(re.search(r"[A-Za-z]", e.get("solution") or "") for e in entries):
         return False
-    if ((puzzle or {}).get("sums") or {}).get("in") == "total":   # each figure is a word's letters added up (Listener 1207)
+    if ((puzzle or {}).get("sums") or {}).get("in") in ("total", "order", "code"):   # figures or sums of letters, whose answers are letters (letter_sums)
         return False
     if figure_list(puzzle):
         return True
