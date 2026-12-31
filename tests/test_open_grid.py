@@ -775,10 +775,11 @@ def test_running_text_names_the_squares_whose_cards_add_up_to_its_missing_words(
     suit = ["A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
     rows = [suit, [suit[-1], *suit[:-1]], ["K", "3", *(c for c in suit if c not in "K3")], suit]
     text = "He 2S-D the ace, H1-2 a 3-0 break, and 2S-D again."
-    p = {"dimensions": {"cols": 13, "rows": 4}, "lightPaths": "line", "openGrid": {"way": "sum"}, "looseClues": True, "runningClues": True,
-         "digits": True, "fullSquares": [], "squareLabels": [[""] * 13 for _ in range(4)], "entries": open_grid.row_entries(["." * 13] * 4),
-         "offGrid": [{"heading": "Play", "noAnswer": True, "clue": {"text": text}}],
-         "edgeLabels": {"left": {"labels": ["S", "H", "D", "C"]}}}
+    # in the schema's order of keys, so the filled copy below validates as a file would
+    p = {"looseClues": True, "lightPaths": "line", "openGrid": {"way": "sum"}, "squareLabels": [[""] * 13 for _ in range(4)],
+         "dimensions": {"cols": 13, "rows": 4}, "fullSquares": [], "runningClues": True,
+         "edgeLabels": {"left": {"labels": ["S", "H", "D", "C"]}}, "digits": True, "entries": open_grid.row_entries(["." * 13] * 4),
+         "offGrid": [{"heading": "Play", "noAnswer": True, "clue": {"text": text}}]}
     assert open_grid.text_cites(p) == ["2S-D", "H1-2"] and open_grid.faults(p) == []
 
     def told(words, said=text):
