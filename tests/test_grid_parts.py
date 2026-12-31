@@ -485,14 +485,14 @@ TWO_LISTS = "# _CLUES I_\n# Across\n- [b] Neat crate (2)\n# Down\n- [d] Sieve (3
 
 def test_a_letter_may_mark_the_square_a_clue_runs_from():
     """Listener 3179: "b)" under Across is so many squares from the b, which starts no light."""
-    p, why = page(APART, "d 0 0\nb 0 1\n", LETTERED_SQUARES, loose=TWO_LISTS)
+    p, why = page(APART, "d 0 0\nb 1 1\n", LETTERED_SQUARES, loose=TWO_LISTS)
     assert not why and faults(p) == [], (why, p and faults(p))
     assert [q["prints"] for q in p["numberedParts"]] == ["squares", "nothing"]
-    assert [[(c["x"], c["y"]) for c in i.get("cells", ())] for i in p["offGrid"]] == [[(1, 0), (2, 0)], [(0, 0), (0, 1), (0, 2)], [], []]
+    assert [[(c["x"], c["y"]) for c in i.get("cells", ())] for i in p["offGrid"]] == [[(1, 1), (2, 1)], [(0, 0), (0, 1), (0, 2)], [], []]
     assert len(p["entries"]) == 12 and all(e["clue"] == {"lines": []} for e in p["entries"])
-    assert "runs out of" in page(APART, "d 0 0\nb 0 1\n", LETTERED_SQUARES, loose=TWO_LISTS.replace("(2)", "(3)"))[1]
-    assert "no one square" in page(APART, "d 0 0\nc 0 1\n", LETTERED_SQUARES, loose=TWO_LISTS)[1]
-    assert "does not say how the clues" in page(APART, "d 0 0\nb 0 1\n", LETTERED_SQUARES, loose=TWO_LISTS.replace("II_", "_"))[1]
+    assert "runs out of" in page(APART, "d 0 0\nb 1 1\n", LETTERED_SQUARES, loose=TWO_LISTS.replace("(2)", "(3)"))[1]
+    assert "no one square" in page(APART, "d 0 0\nc 1 1\n", LETTERED_SQUARES, loose=TWO_LISTS)[1]
+    assert "does not say how the clues" in page(APART, "d 0 0\nb 1 1\n", LETTERED_SQUARES, loose=TWO_LISTS.replace("II_", "_"))[1]
     p["squareLabels"][0][1] = "d"
     assert any("each once" in why for why in faults(p))
 

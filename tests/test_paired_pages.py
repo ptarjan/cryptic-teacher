@@ -40,7 +40,7 @@ def test_each_double_clue_is_a_line_for_two_lights_in_either_order():
     assert p["unclued"] == [{"cells": [{"x": x, "y": 3} for x in range(3)]}]
     assert p["offGrid"][7]["cells"] == [{"x": 1, "y": y} for y in (2, 3, 4)] and p["offGrid"][7]["jumbled"] is True
     assert puzzle_integrity.loose_faults(p) == []
-    assert not [why for why in puzzle_schema.validate(p) if "offGrid" in str(why)]
+    assert not [why for why in puzzle_schema.validate(puzzle_schema.order(p)) if "offGrid" in str(why)]
 
 
 def test_what_the_page_does_not_say_holds_it():

@@ -3972,12 +3972,13 @@ def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
             loose_order.append(line)
             continue
         sizes = sizes if len(sizes) == len(parts) and all(sizes) and not altered and not pairs else [None] * len(parts)
-        if sizes[0] and EITHER_ORDER.search(preamble or ""):    # which goes in which is the solver's to find: "among", as above
+        plain = not pairs and all(len(part) == 1 and not part[0][2] for part in parts)    # a line may print no count
+        if (sizes[0] or plain) and EITHER_ORDER.search(preamble or ""):    # which goes in which is the solver's to find: "among", as above
             alike = sizes[0] if len(set(sizes)) == 1 else None
             found = [light_at(number, letter, alike, headed) for part in parts for number, letter, on in part if not on]
             if len(found) != len(parts) or any(len(k) != 1 for k in found):
                 return None, {}, f"held: {line['label']!r} names no {len(parts)} lights, in an order the preamble leaves to the solver: {found}"
-            if sorted(sizes) != sorted(len(own[to_usual[k]]) for k, in found):
+            if sizes[0] and sorted(sizes) != sorted(len(own[to_usual[k]]) for k, in found):
                 return None, {}, f"held: {line['label']!r} counts {sizes} letters, not the squares of {' and '.join(k for k, in found)}"
             named.append(found)
             loose_order.append(line)
