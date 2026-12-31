@@ -69,6 +69,11 @@
     "answer": "ANCIENTMONUMENT",
     "sure": 98,
     "flag": false
+   },
+   "23-across": {
+    "answer": "TIRED",
+    "sure": 99,
+    "flag": false
    }
   }
  },
@@ -918,15 +923,65 @@
    },
    "length": 4,
    "clue": {
-    "text": "Tailless bird going round a key Roman province, and.",
+    "text": "Tailless bird going round a key Roman province, and …",
     "enumeration": "4"
    },
    "solution": "GAUL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Tailless bird going key Roman province, and.'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Tailless bird going round a key Roman province, and …' (OCR misread: the feed ends 'and.' where the paper's dots run on to 16 across, which itself opens with dots), which is more than a misread and has no scan behind it.",
-    "clue": "Tailless bird going round a key Roman province, and.",
-    "answer": "GAUL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman province",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 14,
+       "note": "one piece that goes round another has it in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Tailless",
+         "at": 0,
+         "note": "an animal with no tail lacks its last part, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bird",
+         "at": 9,
+         "gives": "GULL",
+         "note": "a gull is a common seabird"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "a key",
+       "at": 26,
+       "gives": "A",
+       "note": "A is one of the keys in music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird without a tail circles an important province of the Roman empire.",
+     "walkthrough": "'key' looks like an adjective, 'important', describing the province, but it is a musical key. The closing 'and . . .' only runs on to the next clue.",
+     "definitionFit": "The Romans ruled this region, roughly modern France, after Julius Caesar conquered it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -1349,15 +1404,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "The dinner waits, \" (and Cowper: John Gilpin)",
+    "text": "\"The dinner waits, and we are ———\" (Cowper: John Gilpin)",
     "enumeration": "5"
    },
    "solution": "TIRED",
-   "annotationWithheld": {
-    "why": "The dinner waits, \" (and Cowper: John Gilpin): the clue is a quotation with a gap, but the words 'and we are' and the blank are lost or displaced in the text as held, and restoring them changes more than three letters with no scan to read",
-    "clue": "The dinner waits, \" (and Cowper: John Gilpin)",
-    "answer": "TIRED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The dinner waits, and we are ———\" (Cowper: John Gilpin)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The dinner waits, and we are ———\" (Cowper: John Gilpin)",
+       "at": 0,
+       "note": "a line of verse with one word left out; the family have waited too long for the rider to stop and eat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with no wordplay. In Cowper's comic ballad of 1782 Gilpin's horse bolts past the inn where his wife waits; he shouts back 'So am I!'",
+     "definitionFit": "Gilpin's wife calls this from the inn balcony: the party is weary of waiting for him."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
