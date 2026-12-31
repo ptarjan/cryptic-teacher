@@ -221,10 +221,15 @@ GLUED_SIDE = re.compile(r"^([AD] \d{1,2})R\.?(?= )")
 STAR_AFTER = re.compile(r"^([AD] \d{1,2}\.? )(?![\s(,&*]|and\s+\d)(.*\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)_?)\s*\*(_?)$")
 
 
+#: A link's label whose first number has a side letter, as a page prints it with no bracket: "52R, 36A. Circular set" (Listener
+#: 1594) typed "A 52R, 36A. Circular set". The other readers type such a label in brackets after the line's number.
+SIDED_LINK = re.compile(r"^([AD]) (\d{1,2})([RUB](?:,\s*\d{1,2}[ADRUB]?)+)\.\s+(?=\S)")
+
+
 def apart(line):
-    """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE) and a star printed after
-    the count set before the words (STAR_AFTER)."""
-    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", line.strip()))
+    """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
+    one set in brackets (SIDED_LINK) and a star printed after the count set before the words (STAR_AFTER)."""
+    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line.strip())))
 
 
 #: A printed number typed alone, its line holding no words.
