@@ -28,6 +28,8 @@ worktree of the checkout and by nothing else (a fresh clone, CI, starts
 empty). Outside a git checkout, or when the store cannot be opened, the map
 runs in full and says why on stderr. Rows unused for PRUNE_DAYS are dropped; under CI
 (KEEP_NEWEST) a map that makes rows under a new code key also deletes the key it made before.
+A shared checkout's store holds many codes, all in use the same day, so elsewhere it is bounded by
+last use instead: KEEP_CODES code keys a map and MAX_BYTES in all (_bound).
 Under CI, a map's rows a code change left cold are made a part to a job (tools/row_share.py).
 """
 import contextlib
@@ -36,9 +38,12 @@ import hashlib
 import json
 import os
 import pickle
+import re
+import shutil
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 import zlib
 from pathlib import Path
@@ -51,6 +56,19 @@ import puzzle_paths
 import unit_more
 
 PRUNE_DAYS = 3
+#: The code keys a map keeps in a shared checkout's store, by last use: this code, and two
+#: worktrees' or the code before an edit. (A `stale_ok` map's older keys still hold rows it answers
+#: with, so only MAX_BYTES drops them.)
+KEEP_CODES = 3
+#: The most the pages holding rows come to; over it the least recently used code key goes. One code of
+#: puzzle_integrity's _file_row is ~600 MB of pages (a 1.3 kB row takes a page of its own here) and the
+#: other maps' together ~200 MB, so this holds the current code's maps and two older codes of the big
+#: one, and leaves _shrink's VACUUM (twice this) room on a disk with 6 GB free.
+MAX_BYTES = 5 * 1024 ** 3 // 2
+#: Free pages left in the file to be used again, not handed back to the disk at once.
+SLACK_BYTES = 256 * 1024 ** 2
+#: Pages handed back per write transaction (16 MB at sqlite's 4096), so others write in between.
+VACUUM_PAGES = 4096
 #: The most missing rows made between deadline checks, under a deadline
 #: (tools/budget.py): enough for every worker. Each batch is also cut to the
 #: rows the time left holds at the pace measured so far (batch_size), so a stop
@@ -121,6 +139,9 @@ ROWS_TABLE = ("CREATE TABLE IF NOT EXISTS rows(key TEXT PRIMARY KEY, val BLOB, d
 
 def _open():
     conn = sqlite3.connect(_store(), timeout=600)
+    # A new store can hand free pages back a few at a time; only takes hold before the first table
+    # (an older store is converted by _shrink's VACUUM).
+    conn.execute("PRAGMA auto_vacuum=INCREMENTAL")
     conn.execute("PRAGMA journal_mode=WAL")
     # Under CI the machine is gone when the job is, and a sync there waited for the gigabytes the checkout and the
     # caches had left unwritten (2.6 s for 259 rows). A process that dies loses nothing by it, only a machine that does.
@@ -197,6 +218,89 @@ def _drop_prefix(conn, prefix):
         conn.execute("PRAGMA wal_checkpoint(PASSIVE)")
         if n == 0:
             return
+
+
+#: The code prefixes this process has asked for: _bound never drops them.
+_asked = set()
+
+
+def _used(conn, mapped, prefixes):
+    """Record that the code keys `prefixes` of the map `mapped` were used now (table `codes`), to the
+    second: every row of every code in a busy checkout is used the same day."""
+    _asked.update(prefixes)
+    now = time.time()
+    with conn:
+        conn.execute("CREATE TABLE IF NOT EXISTS codes(prefix TEXT PRIMARY KEY, map TEXT, used REAL)")
+        conn.executemany("INSERT OR REPLACE INTO codes VALUES(?,?,?)", ((p, mapped, now) for p in prefixes))
+
+
+def _stored_prefixes(conn):
+    """Every code prefix with rows: a seek per prefix, not a scan."""
+    lo = ""
+    while (key := conn.execute("SELECT min(key) FROM rows WHERE key >= ?", (lo,)).fetchone()[0]) is not None:
+        if re.match("[0-9a-f]{16}:", key):
+            yield key[:16]
+            lo = key[:16] + ";"
+        elif key[1:2] == ":":   # the pointers (L:) and markers (C:), passed over whole
+            lo = key[0] + ";"
+        else:                   # a legacy bare sha1
+            lo = key + "\0"
+
+
+def _bytes(conn):
+    """(bytes of the pages holding rows, bytes of free pages) in the store."""
+    size, pages, free = (conn.execute(f"PRAGMA {name}").fetchone()[0]
+                         for name in ("page_size", "page_count", "freelist_count"))
+    return size * (pages - free), size * free
+
+
+def _drop_code(conn, prefix):
+    _drop_prefix(conn, prefix)
+    with conn:
+        conn.execute("DELETE FROM codes WHERE prefix=?", (prefix,))
+
+
+def _bound(conn, mapped, stale_ok=False):
+    """Bound a shared checkout's store: the map `mapped` keeps its KEEP_CODES last used codes, then
+    whole codes go, least recently used first, until the rows fit MAX_BYTES, and the file shrinks.
+    A code this process asked for stays. A process still reading a dropped code makes those rows
+    again (_reached), and one still writing it just stores rows the next bound drops."""
+    if not stale_ok:
+        for prefix, in conn.execute("SELECT prefix FROM codes WHERE map=? ORDER BY used DESC LIMIT -1 OFFSET ?",
+                                    (mapped, KEEP_CODES)).fetchall():
+            if prefix not in _asked:
+                _drop_code(conn, prefix)
+    if _bytes(conn)[0] > MAX_BYTES:
+        known = [p for p, in conn.execute("SELECT prefix FROM codes ORDER BY used")]
+        # A code no `codes` row names was last used by code from before the table: oldest of all.
+        for prefix in [p for p in _stored_prefixes(conn) if p not in set(known)] + known:
+            if prefix in _asked:
+                continue
+            _drop_code(conn, prefix)
+            if _bytes(conn)[0] <= MAX_BYTES:
+                break
+    _shrink(conn)
+
+
+def _shrink(conn):
+    """Hand the store's free pages back to the disk, once they pass SLACK_BYTES."""
+    live, free = _bytes(conn)
+    if free <= SLACK_BYTES:
+        return
+    if conn.execute("PRAGMA auto_vacuum").fetchone()[0] != 2:
+        # Once per older store. VACUUM writes the live rows twice over (a temp file, then the WAL) and
+        # holds the write lock meanwhile, so only after the drop, and only with the room for it. Without
+        # the room the free pages are still used again: the file stops growing.
+        need = 2 * live + SLACK_BYTES
+        if min(shutil.disk_usage(d).free for d in (_store().parent, tempfile.gettempdir())) < need:
+            return
+        conn.execute("PRAGMA auto_vacuum=INCREMENTAL")
+        conn.execute("VACUUM")
+    else:
+        for _ in range(free // (conn.execute("PRAGMA page_size").fetchone()[0] * VACUUM_PAGES) + 1):
+            conn.executescript(f"PRAGMA incremental_vacuum({VACUUM_PAGES})")
+            conn.execute("PRAGMA wal_checkpoint(PASSIVE)")
+    conn.execute("PRAGMA wal_checkpoint(PASSIVE)")   # the file is cut as the WAL is copied into it
 
 
 def _blobs(paths, listed=None):
@@ -603,6 +707,9 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         conn = _open()
         code = code_for(name, fn.__name__, roots, salt)
         _note_code(code)
+        mapped = f"{name}.{fn.__name__}:{','.join(sorted(roots))}"
+        if not KEEP_NEWEST:   # before anything is made: another process's _bound must see it in use
+            _used(conn, mapped, [_prefix(code)])
         marks.append(("code key", time.monotonic()))
         if listed is None and is_viewed(name, {fn.__name__, *roots}):
             import puzzle_integrity  # read once, for the rows and for the view digests
@@ -670,6 +777,8 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         try:
             ptrs = _pointers(conn, ns)
             old = _carry_over(conn, ptrs, {p: (rels[p], blobs[p]) for p in miss}) if miss else {}
+            if old and not KEEP_NEWEST:   # the older codes it answers with are in use too
+                _used(conn, mapped, {ptrs[rels[p]][1].split(":", 1)[0] for p in old})
         except sqlite3.Error as err:
             print(f"row cache for {ns}: could not read older rows: {err!r}", file=sys.stderr)
             old = {}
@@ -793,7 +902,12 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             _prune(conn, today - PRUNE_DAYS)
             with conn:
                 conn.execute(f"PRAGMA user_version={today}")
-    except sqlite3.Error as err:
+                if not KEEP_NEWEST:
+                    conn.execute("DELETE FROM codes WHERE used < ?", ((today - PRUNE_DAYS) * 86400,))
+        if not KEEP_NEWEST:
+            _used(conn, mapped, [_prefix(code)])
+            _bound(conn, mapped, stale_ok)
+    except (OSError, sqlite3.Error) as err:
         # Rows made in batches are stored already (or said so above): `unstored` are the rest.
         print(f"row cache for {name}.{fn.__name__}: could not finish the store ({len(unstored)} rows to write,"
               f" then the old rows' clean-up): {err!r}", file=sys.stderr)

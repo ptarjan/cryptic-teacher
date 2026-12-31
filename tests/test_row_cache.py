@@ -129,6 +129,56 @@ with sqlite3.connect(row_cache.STORE) as db:
 row_cache.KEEP_NEWEST = False
 code_reach.text_key = key
 
+# A shared checkout's store (not KEEP_NEWEST) keeps each map's KEEP_CODES last used codes, holds its
+# rows under MAX_BYTES by dropping the least recently used code first, and the file shrinks. Each
+# code below is a process of its own (_asked holds what one process asked for, which stays).
+bounds = row_cache.STORE, row_cache.KEEP_CODES, row_cache.MAX_BYTES, row_cache.SLACK_BYTES
+row_cache.STORE, row_cache.KEEP_CODES, row_cache.SLACK_BYTES = tmp / "bound.sqlite", 3, 0
+
+
+def big(path):
+    parsed.append(path.stem)
+    return {**json.loads(path.read_text()), "pad": "x" * 100_000}
+
+
+def under(n, fn=parse):
+    """The files parsed by a run of the code `n`, and the store's codes after it."""
+    code_reach.text_key = lambda *a, **k: f"bound {n}"
+    row_cache._asked.clear()
+    parsed.clear()
+    row_cache.cached_map("row_cache", fn, files)
+    with sqlite3.connect(row_cache.STORE) as db:
+        return sorted(parsed), set(row_cache._stored_prefixes(db))
+
+
+def of(n, fn="parse"):
+    code_reach.text_key = lambda *a, **k: f"bound {n}"
+    return row_cache._prefix(row_cache.code_for("row_cache", fn))
+
+
+for n in (1, 2, 3, 1):
+    under(n)
+check("a map keeps its last used codes", under(4)[1], {of(3), of(1), of(4)})
+check("and the current one's rows", under(4)[0], [])
+under(5, big)
+under(6, big)
+with sqlite3.connect(row_cache.STORE) as db:  # a store made before auto_vacuum: _shrink converts it
+    db.execute("PRAGMA auto_vacuum=NONE")
+    db.execute("VACUUM")
+row_cache.MAX_BYTES = 500_000  # one code of `big` rows (~330 kB), not two
+left = under(7, big)[1]
+check("over the cap the least recently used codes go first", left, {of(7, "big")})
+check("the file shrinks", row_cache.STORE.stat().st_size < row_cache.MAX_BYTES, True)
+check("the current code's rows survive the bound", under(7, big)[0], [])
+row_cache.MAX_BYTES = 10**9
+under(8, big)
+size = row_cache.STORE.stat().st_size
+row_cache.MAX_BYTES = 500_000
+under(9, big)
+check("and shrinks a few pages at a time once converted", row_cache.STORE.stat().st_size < size, True)
+row_cache.STORE, row_cache.KEEP_CODES, row_cache.MAX_BYTES, row_cache.SLACK_BYTES = bounds
+code_reach.text_key = key
+
 # Under a unit's deadline (tools/budget.py), a cold map makes a batch, stores
 # it and stops cleanly (budget.Stopped, the unit marked "backlog left"); the
 # next run reuses that batch and makes the rest. Nothing is killed.
