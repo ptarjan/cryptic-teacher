@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,10 +75,52 @@
     "enumeration": "8"
    },
    "solution": "MARABOUT",
-   "annotationWithheld": {
-    "why": "Eugene turns up on the round (8): wordplay ARAM reversed + BOUT gives MARABOUT, but no clue word defines the answer and there is no preamble to supply it",
-    "clue": "Eugene turns up on the round",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down clue, what is on something sits above it, so one piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 7,
+         "note": "in a down clue, turning up sends the letters from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eugene",
+         "at": 0,
+         "gives": "ARAM",
+         "note": "Eugene Aram was an 18th-century English schoolmaster hanged for murder, the subject of a poem by Thomas Hood"
+        }
+       ]
+      },
+      {
+       "words": "the round",
+       "at": 19,
+       "gives": "BOUT",
+       "note": "a bout is a round of boxing or other fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Eugene arrives while the milkman is doing his deliveries.",
+     "walkthrough": "'Turns up' seems to mean arrives. The clue has no definition, as old Times clues sometimes did not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -209,10 +252,46 @@
     "enumeration": "8"
    },
    "solution": "ARMATURE",
-   "annotationWithheld": {
-    "why": "Aspiring artist now grown up (8): wordplay ARA + MATURE gives ARMATURE, but no clue word defines the answer and there is no preamble to supply it",
-    "clue": "Aspiring artist now grown up",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Aspiring",
+         "at": 0,
+         "note": "aspiring literally means rising, so in a down clue the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 9,
+         "gives": "RA",
+         "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "now grown up",
+       "at": 16,
+       "gives": "MATURE",
+       "note": "mature means fully grown, adult"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster who hoped to paint has reached adulthood.",
+     "walkthrough": "'Aspiring artist' suggests ARA, an Associate of the Royal Academy, but that gives a letter too many. The clue has no definition, as old Times clues sometimes did not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Aspiring"
+    }
    }
   },
   {

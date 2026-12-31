@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -969,9 +970,40 @@
     "enumeration": "7"
    },
    "solution": "DIVIDED",
-   "annotationWithheld": {
-    "why": "'Expired about sixpence' (7): DI(VI D)ED builds DIVIDED, but no clue word is left to define it; the scan prints exactly this",
-    "clue": "Expired about sixpence"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one set of letters goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Expired",
+       "at": 0,
+       "gives": "DIED",
+       "note": "expired means died"
+      },
+      {
+       "words": "sixpence",
+       "at": 14,
+       "gives": "VID",
+       "note": "sixpence was written VId: VI is the Roman six, and d the old sign for a penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something ran out for the sake of a small silver coin.",
+     "walkthrough": "Sixpence was a British coin before decimal money came in 1971. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1194,10 +1226,79 @@
     "enumeration": "5"
    },
    "solution": "AVAIL",
-   "annotationWithheld": {
-    "why": "'The start of 10 turns up after the middle of 17' (5): AVA from CARAVANS plus LI reversed gives AVAIL, but no clue word defines it",
-    "clue": "The start of 10 turns up after the middle of 17",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after says that one part of the wordplay follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "the middle of",
+         "at": 31,
+         "note": "the middle of a word is a run of letters from its interior"
+        }
+       ],
+       "parts": [
+        {
+         "words": "17",
+         "at": 45,
+         "gives": "CARAVANS",
+         "note": "17 stands for the answer to 17 down"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 16,
+         "note": "in a down answer, turning up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "The start of",
+           "at": 0,
+           "note": "the start of a word is its opening letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "10",
+           "at": 13,
+           "gives": "LINUM",
+           "note": "10 stands for the answer to 10 across"
+          },
+          {
+           "gives": "NUM"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It reads like a note about which numbered item appears when.",
+     "walkthrough": "The numbers are other answers in the grid. 'Middle' is loose, as the run is not quite central. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {

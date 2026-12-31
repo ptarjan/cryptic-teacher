@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1172,10 +1173,37 @@
     "enumeration": "6"
    },
    "solution": "EGRESS",
-   "annotationWithheld": {
-    "why": "The black girl loses her head: pure wordplay (NEGRESS less N) with no word defining EGRESS",
-    "clue": "The black girl loses her head",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses her head",
+       "at": 15,
+       "note": "the head of a word is its opening letter, so losing it removes that letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The black girl",
+       "at": 0,
+       "gives": "NEGRESS",
+       "note": "the clue relies on an old word for a black woman, now considered offensive"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman panics.",
+     "walkthrough": "The word needed was ordinary in newspapers of the 1950s but is offensive today. The clue has no definition, as old Times clues sometimes did not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {

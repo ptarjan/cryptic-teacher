@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -177,10 +178,57 @@
     "enumeration": "8"
    },
    "solution": "ACADEMIC",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A bad man the mice follow in confusion (8)'. A + CAD + anagram of MICE gives the letters, but no word of the clue defines ACADEMIC; every word is spent on wordplay.",
-    "clue": "A bad man the mice follow in confusion",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 19,
+       "note": "to follow is to come behind, so one part is placed later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bad man",
+       "at": 2,
+       "gives": "CAD",
+       "note": "a cad is a man who behaves dishonourably"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in confusion",
+         "at": 26,
+         "note": "things in confusion are in disorder, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the mice",
+         "at": 10,
+         "gives": "MICE",
+         "note": "the word is taken as it is printed, letters and all"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked Pied Piper is trailed by bewildered rodents.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. The scene recalls the Pied Piper, but only the letters of 'mice' are confused."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -1033,10 +1081,59 @@
     ]
    },
    "solution": "TOMCAT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Nothing short of a hundred dividing a tomato (3,3)'. TOMATO less an O with C inside gives TOMCAT, but no word of the clue defines the answer.",
-    "clue": "Nothing short of a hundred dividing a tomato",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dividing",
+       "at": 27,
+       "note": "what divides a thing stands in the middle of it, splitting it in two"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short of",
+         "at": 8,
+         "note": "short of means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tomato",
+         "at": 36,
+         "gives": "TOMATO",
+         "note": "the word is taken as it is printed, letters and all"
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is nought, written like the letter O"
+        }
+       ]
+      },
+      {
+       "words": "a hundred",
+       "at": 17,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At least a hundred people are needed to share out one tomato.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. 'Nothing short of' reads as one phrase; split it, and it is the tomato that is short of nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {

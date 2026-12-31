@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -177,10 +178,56 @@
     "enumeration": "7"
    },
    "solution": "OLIVINE",
-   "annotationWithheld": {
-    "why": "'Fifty-one and six divide one' (7) as printed: O(L,I,VI)NE gives OLIVINE, but no clue word defines the mineral",
-    "clue": "Fifty-one and six divide one",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divide",
+       "at": 18,
+       "note": "to divide something is to come between its parts, so letters go into the middle of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 25
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 10,
+         "note": "and joins one number to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fifty-one",
+         "at": 0,
+         "gives": "LI",
+         "note": "LI is the Roman numeral for fifty-one"
+        },
+        {
+         "words": "six",
+         "at": 14,
+         "gives": "VI",
+         "note": "VI is the Roman numeral for six"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It reads as an odd sum in a school arithmetic book.",
+     "walkthrough": "Two of the numbers are Roman numerals, while the last is spelt out as it stands. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divide"
+    }
    }
   },
   {
@@ -243,10 +290,46 @@
     "enumeration": "9"
    },
    "solution": "DOCTORATE",
-   "annotationWithheld": {
-    "why": "'It's sound to give medical attention to eight' (9) as printed: DOCTOR + ATE (sounds like eight) gives DOCTORATE, but no clue word defines the degree",
-    "clue": "It's sound to give medical attention to eight",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to give medical attention to",
+       "at": 11,
+       "gives": "DOCTOR",
+       "note": "to doctor someone is to treat them medically"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ATE",
+       "indicators": [
+        {
+         "text": "It's sound",
+         "at": 0,
+         "note": "sound says a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eight",
+         "at": 40,
+         "gives": "EIGHT",
+         "note": "the number itself is the word spoken"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a sensible idea to treat a group of patients.",
+     "walkthrough": "'Sound' looks like 'sensible', but it is about what the ear hears. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {

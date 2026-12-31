@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -402,10 +403,48 @@
     "enumeration": "9"
    },
    "solution": "MADREPORE",
-   "annotationWithheld": {
-    "why": "More about the upset padre (9): MORE around ADREP (PADRE anagrammed) gives MADREPORE, but no clue word defines the coral",
-    "clue": "More about the upset padre",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one set of letters goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "More",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the upset",
+         "at": 11,
+         "note": "upset means disturbed, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "padre",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is further news of the distressed army chaplain.",
+     "walkthrough": "'Upset' in a down clue often means turned upwards, but here it disturbs the order. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1050,9 +1089,40 @@
     "enumeration": "4"
    },
    "solution": "ATTE",
-   "annotationWithheld": {
-    "why": "What's the matter? Mister's missing (4): MATTER less MR gives ATTE, but no clue word defines ATTE (archaic 'at the'); 'What's the' cannot stand for it",
-    "clue": "What's the matter? Mister's missing"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 28,
+       "note": "missing says that some letters are absent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What's the matter",
+       "at": 0,
+       "gives": "MATTER",
+       "note": "the word matter itself supplies the letters to work on"
+      },
+      {
+       "words": "Mister's",
+       "at": 19,
+       "gives": "MR",
+       "note": "Mr is the abbreviation for Mister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what is wrong and hears that a man has disappeared.",
+     "walkthrough": "The two letters that go are not neighbours: one is at each end of the word. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -804,9 +805,76 @@
     "enumeration": "9"
    },
    "solution": "NARROWING",
-   "annotationWithheld": {
-    "why": "Alternatively ran up first on the end of 25. (9): the wordplay is rev(OR + RAN) = NARRO before WING, the end of 25 (RIGHT WING), but no clue word is left to define NARROWING, as printed on the scan.",
-    "clue": "Alternatively ran up first on the end of 25."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first on",
+       "at": 21,
+       "note": "first on says that one part of the wordplay stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 18,
+         "note": "in a down answer, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Alternatively",
+           "at": 0,
+           "gives": "OR",
+           "note": "or is the word that introduces an alternative"
+          },
+          {
+           "words": "ran",
+           "at": 14
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 30,
+         "note": "the end of an answer is its closing stretch, here its second word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "25",
+         "at": 41,
+         "gives": "RIGHTWING",
+         "note": "25 stands for the answer to 25 across"
+        },
+        {
+         "gives": "RIGHT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another account has somebody sprinting ahead at the close of the 25th.",
+     "walkthrough": "The number is another answer in the grid, and the whole of its second word is used. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1073,10 +1141,32 @@
     "enumeration": "10"
    },
    "solution": "AGITATIONS",
-   "annotationWithheld": {
-    "why": "Satin. -toga I make of them. (10): the anagram of SATIN TOGA I gives AGITATIONS, but no clue word defines the answer; it is a bare anagram clue.",
-    "clue": "Satin. -toga I make of them.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make of them",
+       "at": 15,
+       "note": "making something of the letters means building a new word out of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Satin. -toga I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dressmaker describes sewing Roman robes from shiny cloth.",
+     "walkthrough": "'I' is part of the material as well as the satin and the toga. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {

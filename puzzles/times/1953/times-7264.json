@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -324,10 +325,39 @@
     "enumeration": "8"
    },
    "solution": "AROMATIC",
-   "annotationWithheld": {
-    "why": "Held as 'A romantic loss of a letter': the wordplay is A ROMANTIC less N, but no word in the clue defines the answer (fragrant), so there is no definition to annotate.",
-    "clue": "A romantic loss of a letter",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loss of",
+       "at": 11,
+       "note": "loss of something means it is no longer there, so it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A romantic",
+       "at": 0
+      },
+      {
+       "words": "a letter",
+       "at": 19,
+       "gives": "N",
+       "note": "the clue does not say which letter of the alphabet it wants; here it is N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treasured love note has gone missing.",
+     "walkthrough": "'Letter' suggests a love letter, but it is one of the alphabet. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -976,9 +1006,44 @@
     "enumeration": "6"
    },
    "solution": "RAISIN",
-   "annotationWithheld": {
-    "why": "Held as 'I do wrong to an artist': the wordplay is RA + I + SIN, but no word in the clue defines the dried grape, so there is no definition to annotate.",
-    "clue": "I do wrong to an artist"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 11,
+       "note": "to shows something being added on to what comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an artist",
+       "at": 14,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "do wrong",
+       "at": 2,
+       "gives": "SIN",
+       "note": "to sin is to do wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody confesses to having treated a painter badly.",
+     "walkthrough": "The confession is all wordplay: no word in it defines the answer, a dried fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {

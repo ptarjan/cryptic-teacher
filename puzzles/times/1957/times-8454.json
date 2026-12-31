@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -836,10 +837,62 @@
     "enumeration": "9"
    },
    "solution": "EVALUATES",
-   "annotationWithheld": {
-    "why": "Return a greeting with a slovenly salute (9): rev of AVE + anagram of SALUTE gives the letters, but no clue word is left to define the answer",
-    "clue": "Return a greeting with a slovenly salute",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 18,
+       "note": "with sets one part of the wordplay beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a greeting",
+         "at": 7,
+         "gives": "AVE",
+         "note": "ave is the Latin for hail, a Roman greeting"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a slovenly",
+         "at": 23,
+         "note": "slovenly means untidy, so the letters it describes are in disarray"
+        }
+       ],
+       "parts": [
+        {
+         "words": "salute",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier answers a hello with a sloppy movement of the hand.",
+     "walkthrough": "The greeting is a Latin one, as in 'Ave Maria'. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
    }
   },
   {
@@ -855,10 +908,58 @@
     "enumeration": "7"
    },
    "solution": "TRAPEZE",
-   "annotationWithheld": {
-    "why": "The prophet leaves the canal under a cart (7): TRAP + EZEKIEL less KIEL gives the letters, but no clue word is left to define the answer",
-    "clue": "The prophet leaves the canal under a cart",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 29,
+       "note": "in a down answer, a piece under another is written later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cart",
+       "at": 35,
+       "gives": "TRAP",
+       "note": "a trap is a light two-wheeled horse-drawn cart"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 12,
+         "note": "leaving means going away, so one set of letters departs from another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The prophet",
+         "at": 0,
+         "gives": "EZEKIEL",
+         "note": "Ezekiel is a prophet of the Old Testament"
+        },
+        {
+         "words": "the canal",
+         "at": 19,
+         "gives": "KIEL",
+         "note": "the Kiel Canal in Germany joins the North Sea to the Baltic"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man walks off from the waterway, abandoning it beneath a wagon.",
+     "walkthrough": "It is the canal that goes and the prophet who is left shortened. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {

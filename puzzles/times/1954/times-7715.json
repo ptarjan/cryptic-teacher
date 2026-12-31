@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,10 +213,47 @@
     "enumeration": "8"
    },
    "solution": "FRUMENTY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fruity if I were not displaced by the men': FRUITY with I replaced by MEN gives FRUMENTY, but no clue word defines the porridge dish; the clue is wordplay only.",
-    "clue": "Fruity if I were not displaced by the men",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 7,
+       "note": "if sets up a supposed change to a word printed in the clue"
+      },
+      {
+       "text": "were not displaced by",
+       "at": 12,
+       "note": "being displaced by something means giving up your place to it, so one part is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fruity",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 10
+      },
+      {
+       "words": "the men",
+       "at": 34,
+       "gives": "MEN",
+       "note": "the word is taken as it is printed, letters and all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would be in a ripe mood had the other fellows not pushed in.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. Read it with a pause after 'not': if I were absent, my place taken by the men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -469,10 +507,71 @@
     "enumeration": "8"
    },
    "solution": "HERNSHAW",
-   "annotationWithheld": {
-    "why": "Clue held as 'He's got round the Fleet with half a radio lord': HE'S round RN plus HAW (half of Lord Haw-Haw) gives HERNSHAW, but no clue word defines the heron; the clue is wordplay only.",
-    "clue": "He's got round the Fleet with half a radio lord",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with puts the next part alongside what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "got round",
+         "at": 5,
+         "note": "to get round a thing is to surround it, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He's",
+         "at": 0,
+         "gives": "HES",
+         "note": "the letters are taken as printed, without the apostrophe"
+        },
+        {
+         "words": "the Fleet",
+         "at": 15,
+         "gives": "RN",
+         "note": "RN is the abbreviation for the Royal Navy, Britain's fleet"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 30,
+         "note": "half tells you to keep only one of two equal parts"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radio lord",
+         "at": 37,
+         "gives": "HAWHAW",
+         "note": "Lord Haw-Haw was the nickname of William Joyce, who broadcast Nazi propaganda to Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With the help of a broadcasting peer, a man has charmed the Navy.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. The 'radio lord' was no peer: it was a mocking wartime nickname, and its two halves are the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lord"
+    }
    }
   },
   {
@@ -786,10 +885,34 @@
     "enumeration": "8"
    },
    "solution": "CURRANTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wretched dog talks wildly': CUR plus RANTS gives CURRANTS, but no clue word defines the answer; the clue is wordplay only.",
-    "clue": "Wretched dog talks wildly",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wretched dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or a worthless dog"
+      },
+      {
+       "words": "talks wildly",
+       "at": 13,
+       "gives": "RANTS",
+       "note": "someone who rants speaks in a loud, uncontrolled way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable hound has begun to rave.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. 'Wildly' suggests a jumble of letters, but it only describes the manner of talking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wildly"
+    }
    }
   },
   {
@@ -937,10 +1060,59 @@
     "enumeration": "7"
    },
    "solution": "BLADDER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Ecclesiastic with vestment on upside down is hesitant': ALB reversed plus DD plus ER gives BLADDER, but no clue word defines the answer; the clue is wordplay only.",
-    "clue": "Ecclesiastic with vestment on upside down is hesitant",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with puts the next part alongside what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on upside down",
+         "at": 27,
+         "note": "in a down clue, turning a thing upside down makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vestment",
+         "at": 18,
+         "gives": "ALB",
+         "note": "an alb is a long white robe worn by priests"
+        }
+       ]
+      },
+      {
+       "words": "Ecclesiastic",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity, a churchman's degree"
+      },
+      {
+       "words": "is hesitant",
+       "at": 42,
+       "gives": "ER",
+       "note": "to er is to make the sound of someone unsure what to say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman who has put on his robes the wrong way up is unsure of himself.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. The clergyman comes first in the clue, but the clothes he has 'with' him come first in the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hesitant"
+    }
    }
   },
   {
@@ -998,10 +1170,53 @@
     "enumeration": "6"
    },
    "solution": "REMARK",
-   "annotationWithheld": {
-    "why": "Clue held as 'French sea turns to the first house-boat': MER reversed plus ARK gives REMARK, but no clue word defines the answer; the clue is wordplay only.",
-    "clue": "French sea turns to the first house-boat",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to brings one part up against the next, joining them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 11,
+         "note": "to turn is to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French sea",
+         "at": 0,
+         "gives": "MER",
+         "note": "mer is the French word for sea"
+        }
+       ]
+      },
+      {
+       "words": "the first house-boat",
+       "at": 20,
+       "gives": "ARK",
+       "note": "Noah's ark was a floating home for his family and the animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Channel tide swings towards the earliest floating home.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. 'First' does not ask for an opening letter; the boat is the one in the Book of Genesis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -1058,9 +1273,56 @@
     "enumeration": "8"
    },
    "solution": "DOROTHEA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Door broken with two articles': an anagram of DOOR plus THE and A gives DOROTHEA, but no clue word defines the name; the clue is wordplay only.",
-    "clue": "Door broken with two articles"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with puts the next part alongside what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 5,
+         "note": "a broken thing is in pieces, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Door",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "two articles",
+       "at": 17,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      },
+      {
+       "words": "two articles",
+       "at": 17,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has smashed a door using a couple of objects.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. The 'articles' are not objects but the grammatical kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
    }
   },
   {
@@ -1157,9 +1419,51 @@
     "enumeration": "6"
    },
    "solution": "STATED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wrong date at the end of the street': ST plus an anagram of DATE gives STATED, but no clue word defines the answer; the clue is wordplay only.",
-    "clue": "Wrong date at the end of the street"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 11,
+       "note": "at the end of tells you that one part is added behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the street",
+       "at": 25,
+       "gives": "ST",
+       "note": "St is the abbreviation for street"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wrong",
+         "at": 0,
+         "note": "wrong means not as it should be, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person waiting on the corner is not the one you arranged to meet.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. 'Date' could be a day or a romantic meeting, but only its letters matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "date"
+    }
    }
   },
   {

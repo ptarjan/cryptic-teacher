@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -126,9 +127,32 @@
     "enumeration": "9"
    },
    "solution": "PATRONAGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It makes a pet groan' is an anagram (A PET GROAN) of PATRONAGE, but no word defines the answer beyond 'It'; the scan prints the same words",
-    "clue": "It makes a pet groan"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "to make one thing out of another is to build it afresh, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pet groan",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is upsetting the family dog or cat enough to draw a moan.",
+     "walkthrough": "Nothing in the clue defines the answer: 'It makes' only says that the remaining letters can be turned into something else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -144,9 +168,38 @@
     "enumeration": "7"
    },
    "solution": "REHEARS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Educates; he's in the middle.' puts HE inside REARS for REHEARS, but no word defines the answer; the scan prints the same words",
-    "clue": "Educates; he's in the middle."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "'s in the middle",
+       "at": 12,
+       "note": "being in the middle means having something on both sides, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Educates",
+       "at": 0,
+       "gives": "REARS",
+       "note": "to educate children is to bring them up, or rear them"
+      },
+      {
+       "words": "he",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher at work stands at the centre of the class.",
+     "walkthrough": "The clue has no definition. 'Educates' suggests teaching, but the sense wanted is the older one of bringing up a child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Educates"
+    }
    }
   },
   {
@@ -380,10 +433,40 @@
     "enumeration": "7"
    },
    "solution": "MAGENTA",
-   "annotationWithheld": {
-    "why": "Clue as printed: 'Mother embraces the middleman' puts AGENT inside MA for MAGENTA, but no word defines the colour",
-    "clue": "Mother embraces the middleman",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 7,
+       "note": "to embrace is to put one's arms round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "the middleman",
+       "at": 16,
+       "gives": "AGENT",
+       "note": "an agent is a go-between who acts for others in business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother hugs the dealer who stands between buyer and seller.",
+     "walkthrough": "The clue has no definition: nothing in it says that the answer is a colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraces"
+    }
    }
   },
   {
@@ -435,9 +518,40 @@
     "enumeration": "7"
    },
    "solution": "AURELIA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Priest in an emanation' gives ELI in AURA for AURELIA, but no word defines the answer; the scan prints the same words",
-    "clue": "Priest in an emanation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an emanation",
+       "at": 10,
+       "gives": "AURA",
+       "note": "an aura is a subtle glow or atmosphere given off by a person or thing"
+      },
+      {
+       "words": "Priest",
+       "at": 0,
+       "gives": "ELI",
+       "note": "Eli is the priest in the Bible who brought up Samuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is surrounded by a mysterious glow.",
+     "walkthrough": "The clue has no definition: nothing in it says that the answer is a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Priest"
+    }
    }
   },
   {
@@ -499,9 +613,37 @@
     "enumeration": "5"
    },
    "solution": "TOMSK",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Found in an atom skilfully disguised' hides TOMSK in 'atom skilfully', but no word defines the Siberian city; the scan prints the same words",
-    "clue": "Found in an atom skilfully disguised"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in says that what you want is already there within the words that are printed"
+      },
+      {
+       "text": "disguised",
+       "at": 27,
+       "note": "something disguised is concealed from view, so the letters are there but not easy to spot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an atom skilfully",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cunningly concealed particle turns up inside an atom.",
+     "walkthrough": "'Disguised' looks like an anagram signal, but no letters move. The clue has no definition: nothing says that the answer is a city in Siberia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disguised"
+    }
    }
   },
   {
@@ -799,9 +941,38 @@
     "enumeration": "6"
    },
    "solution": "CAFTAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Aft in a can' puts AFT inside CAN for CAFTAN, but no word defines the garment; the scan prints the same words",
-    "clue": "Aft in a can"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a can",
+       "at": 7,
+       "gives": "CAN",
+       "note": "the container is used under its own name, without its article"
+      },
+      {
+       "words": "Aft",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is towards the stern of a ship, inside a tin.",
+     "walkthrough": "The clue has no definition: nothing in it says that the answer is a garment, a long loose robe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aft"
+    }
    }
   },
   {
@@ -945,9 +1116,40 @@
     "enumeration": "5"
    },
    "solution": "RADOM",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Resident magistrate full of trouble' puts ADO inside RM for RADOM, but no word defines the Polish city; the scan prints the same words",
-    "clue": "Resident magistrate full of trouble"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 20,
+       "note": "a thing full of something has it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Resident magistrate",
+       "at": 0,
+       "gives": "RM",
+       "note": "RM is the abbreviation for resident magistrate, a judicial post once found in Ireland and the British colonies"
+      },
+      {
+       "words": "trouble",
+       "at": 28,
+       "gives": "ADO",
+       "note": "ado means fuss or trouble, as in 'without more ado'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local judge is bursting with mischief.",
+     "walkthrough": "The clue has no definition: nothing in it says that the answer is a city in Poland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "full"
+    }
    }
   },
   {
@@ -1041,9 +1243,50 @@
     "enumeration": "7"
    },
    "solution": "INDIANS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Help returns in inns' puts AID reversed inside INNS for INDIANS, but no word defines the answer; the scan prints the same words",
-    "clue": "Help returns in inns"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inns",
+       "at": 16
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 5,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0,
+         "gives": "AID",
+         "note": "aid is another word for help"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pubs are once again offering assistance.",
+     "walkthrough": "The clue has no definition: nothing in it says that the answer is a people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -1059,9 +1302,52 @@
     "enumeration": "7"
    },
    "solution": "SKEWERS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'End of 13 before jugs' gives SK + EWERS for SKEWERS, but no word defines the answer; the scan prints the same words",
-    "clue": "End of 13 before jugs"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 10,
+       "note": "before shows that one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "End of",
+         "at": 0,
+         "note": "the end of a word is its closing part, here more than a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "13",
+         "at": 7,
+         "gives": "TOMSK",
+         "note": "the number sends you to the answer at 13 across"
+        }
+       ]
+      },
+      {
+       "words": "jugs",
+       "at": 17,
+       "gives": "EWERS",
+       "note": "ewers are large jugs with wide mouths, once used for washing water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thirteen of something finish ahead of a row of pitchers.",
+     "walkthrough": "'13' is a clue number, not a quantity, and its 'end' is two letters long. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "13"
+    }
    }
   },
   {
@@ -1077,9 +1363,38 @@
     "enumeration": "6"
    },
    "solution": "HUMANE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Man in what goes with a cry' puts MAN inside HUE (hue and cry) for HUMANE, but no word defines the answer; the scan prints the same words",
-    "clue": "Man in what goes with a cry"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what goes with a cry",
+       "at": 7,
+       "gives": "HUE",
+       "note": "the set phrase 'hue and cry', a public outcry, pairs this word with cry"
+      },
+      {
+       "words": "Man",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow is caught up in whatever comes along with a shout.",
+     "walkthrough": "The clue has no definition. 'Hue and cry' was once the legal term for the shouting raised when chasing a criminal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cry"
+    }
    }
   },
   {
@@ -1095,9 +1410,49 @@
     "enumeration": "8"
    },
    "solution": "COLOSSUS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Something missing between the company and us' gives CO + LOSS + US for COLOSSUS, but no word defines the answer; the scan prints the same words",
-    "clue": "Something missing between the company and us"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 18,
+       "note": "between shows that one piece stands with a neighbour on either side"
+      },
+      {
+       "text": "and",
+       "at": 38,
+       "note": "and adds the last piece on to the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the company",
+       "at": 26,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      },
+      {
+       "words": "Something missing",
+       "at": 0,
+       "gives": "LOSS",
+       "note": "a loss is something that has gone missing"
+      },
+      {
+       "words": "us",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relations between the firm and ourselves lack a certain something.",
+     "walkthrough": "The clue has no definition: nothing in it says that the answer is a giant statue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missing"
+    }
    }
   }
  ]

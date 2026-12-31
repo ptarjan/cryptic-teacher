@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1100,10 +1101,41 @@
     "enumeration": "4"
    },
    "solution": "AXES",
-   "annotationWithheld": {
-    "why": "'A change of sex': A plus an anagram of SEX gives the letters, but the clue has no definition of the answer",
-    "clue": "A change of sex",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change of",
+         "at": 2,
+         "note": "a change of something is an altered version of it, so its letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sex",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moves from being a man to being a woman, or the reverse.",
+     "walkthrough": "The clue is all wordplay, as some Times clues of the 1950s were: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -1201,10 +1233,50 @@
     "enumeration": "10"
    },
    "solution": "PRESIDENTS",
-   "annotationWithheld": {
-    "why": "'I make an impression among the newspapers': I + DENT inside PRESS gives the letters, but the clue has no definition of the answer",
-    "clue": "I make an impression among the newspapers",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 21,
+       "note": "among means in the midst of, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the newspapers",
+       "at": 27,
+       "gives": "PRESS",
+       "note": "the press is a collective name for newspapers"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "make an impression",
+         "at": 2,
+         "gives": "DENT",
+         "note": "to dent a surface is to leave a hollow in it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer boasts of being noticed by Fleet Street.",
+     "walkthrough": "The impression is a physical one, a hollow knocked in a surface. No word in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "impression"
+    }
    }
   }
  ]

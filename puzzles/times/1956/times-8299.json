@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -87,10 +88,43 @@
     ]
    },
    "solution": "HOLDSON",
-   "annotationWithheld": {
-    "why": "Put 25 in front, old son (5,2): wordplay is H (25 across, the sound easily dropped) before OLD SON, but no clue word defines the answer",
-    "clue": "Put 25 in front, old son",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put is an instruction to place one piece beside another"
+      },
+      {
+       "text": "in front",
+       "at": 7,
+       "note": "in front says which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "25",
+       "at": 4,
+       "gives": "H",
+       "note": "the number sends you to the light numbered 25, whose answer indicates this single letter"
+      },
+      {
+       "words": "old son",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father tells his boy to move something forward.",
+     "walkthrough": "25 looks like a quantity, but it is a cross-reference. The clue has no definition, as old Times clues sometimes did not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "25"
+    }
    }
   },
   {
@@ -236,9 +270,39 @@
     "enumeration": "7"
    },
    "solution": "SALERNO",
-   "annotationWithheld": {
-    "why": "Goods disposed of to the Fleet no more (7): SALE + RN + O can be seen, but no clue word defines the Italian port and 'no more' giving O is unsupported",
-    "clue": "Goods disposed of to the Fleet no more"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Goods disposed of",
+       "at": 0,
+       "gives": "SALE",
+       "note": "a sale is a disposal of goods for money"
+      },
+      {
+       "words": "to the Fleet",
+       "at": 18,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      },
+      {
+       "words": "no more",
+       "at": 31,
+       "gives": "O",
+       "note": "when there is no more, nothing is left, and nothing is written as the figure nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dealer has stopped supplying the navy.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes did not: it only spells out the Italian port, site of Allied landings in 1943."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fleet"
+    }
    }
   },
   {
@@ -418,9 +482,10 @@
    },
    "solution": "NAMBYPAMBY",
    "annotationWithheld": {
-    "why": "The man by Pamela is upset by analysis (10): MAN BY rearranged gives NAMBY and PAM + BY gives PAMBY by analogy, but no clue word defines the answer",
+    "why": "The man by Pamela' is upset by analysis (10): MAN upset, BY, PAM (Pamela) and the second 'by' give NAM + BY + PAM + BY, but 'analysis' then has no job, and no clue word defines the answer; the last word may be a misprint (perhaps 'analogy')",
     "clue": "The man by Pamela' is upset by analysis",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "NAMBYPAMBY",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -754,10 +819,46 @@
     "enumeration": "9"
    },
    "solution": "MASTERATE",
-   "annotationWithheld": {
-    "why": "Take control of eight, that sounds like it (9): MASTER + ATE (heard as 'eight') is the wordplay, but no clue word defines the degree",
-    "clue": "Take control of 'eight, that sounds, like it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take control of",
+       "at": 0,
+       "gives": "MASTER",
+       "note": "to master something is to bring it under control"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ATE",
+       "indicators": [
+        {
+         "text": "that sounds, like it",
+         "at": 24,
+         "note": "what sounds like a word matches it to the ear, so the spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eight",
+         "at": 17,
+         "gives": "EIGHT",
+         "note": "the number itself is the word to be spoken"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cox takes charge of a rowing crew, by the sound of it.",
+     "walkthrough": "An eight is a rowing crew, which is what the surface suggests. The clue has no definition, as old Times clues sometimes did not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eight"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -123,10 +124,33 @@
     "enumeration": "9"
    },
    "solution": "REBELLION",
-   "annotationWithheld": {
-    "why": "'Revolutionary Leo' gives REBEL + LION, but no clue word is left to define REBELLION",
-    "clue": "Revolutionary Leo",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "REBEL",
+       "note": "a revolutionary is a rebel, one who rises against the rulers"
+      },
+      {
+       "words": "Leo",
+       "at": 14,
+       "gives": "LION",
+       "note": "Leo is the lion of the zodiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Leo wants to overthrow the government.",
+     "walkthrough": "'Revolutionary' looks like a signal to rearrange or turn letters, but here it is a plain synonym. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -527,9 +551,50 @@
     "enumeration": "8"
    },
    "solution": "TALENTED",
-   "annotationWithheld": {
-    "why": "'Fast in the wrong date' gives LENT inside an anagram of DATE, but no clue word is left to define TALENTED",
-    "clue": "Fast in the wrong date"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the wrong",
+         "at": 8,
+         "note": "wrong says the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Fast",
+       "at": 0,
+       "gives": "LENT",
+       "note": "Lent is the Christian fast of forty days before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes without food on a day that is not the appointed one.",
+     "walkthrough": "'Fast' is a noun here, a season of going without. No word defines the answer, which Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fast"
+    }
    }
   },
   {
