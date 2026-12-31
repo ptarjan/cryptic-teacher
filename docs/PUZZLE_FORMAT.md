@@ -620,7 +620,11 @@ on the lines as `label` and say nothing of where they start; a number or letter 
 more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
 the runs' lengths, each list for its own way. A count the paper printed wrong is held to them as its row of `source_rows.PRINTED_COUNT_WRONG`
 reads it ("listener-773/3-offgrid"). Where the preamble has the solver ignore some clues for filling the grid, and does not say which, `"ignored": 1` is its count
-(Listener 4137, and 3969's "two answers will be left over"): a solved list has just so many answers that do not read in the grid. `"overlaps": true` beside `heading` is a page
+(Listener 4137, and 3969's "two answers will be left over"): a solved list has just so many answers that do not read in the grid. `"starred":
+{"heading": "Thematic clues: Set 1", "mark": "*", "words": "Asterisks indicate the starting points for the Set 1 answers"}` beside `heading`
+(Listener 4059) has each line of that list, which have no number, start at a square of its own that prints that mark (`marked`), so its proof pays for which mark and
+not for any square; and where the preamble has its "sets with different methods of entry", the paths of each list are priced apart
+(`open_grid.starred_faults`, `laid_faults`). `"overlaps": true` beside `heading` is a page
 whose own numbers and counts lay two lines of one list over one square (Listener 3955), refused where they do not.
 `{"way": "strides"}` is a line that goes on along its row or its column by as many squares at a time as its number, each row and
 column a loop (Listener 3800); a page that leaves the way to the solver says `true`, and a complete fill proves it.

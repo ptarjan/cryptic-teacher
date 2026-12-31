@@ -951,6 +951,44 @@ def test_a_line_of_a_heading_page_with_no_number_states_its_squares_and_proves_t
     assert "states no rule" in open_grid.faults(p)[0]
 
 
+def test_lines_that_start_at_printed_marks_pay_for_which_mark_alone():
+    """Listener 4059: "Asterisks indicate the starting points for the Set 1 answers, but those for Set 2 answers must be deduced"."""
+    words = "Asterisks indicate the starting points for the Set A answers"
+
+    def page(**change):
+        p = starred(*COLUMNS)
+        return {**p, "preamble": f"{words}.", "marked": [{"x": x, "y": 0, "text": "*"} for x in range(5)],
+                "openGrid": {"way": "heading", "starred": {"heading": "Set A", "mark": "*", "words": words}}, **change}
+    asked, kept = [], open_grid.unproved
+    try:
+        open_grid.unproved = lambda names, laid, total, own, *rest: asked.append((total, own)) or kept(names, laid, total, own, *rest)
+        assert open_grid.faults(page()) == [] == open_grid.faults(page(openGrid={"way": "heading"}))
+    finally:
+        open_grid.unproved = kept
+    (marked, own), (free, each) = asked
+    assert round(free - marked, 6) == round(5 * open_grid.log2(25) - open_grid.log2(120), 6) and round(each[0] - own[0], 6) == round(open_grid.log2(25), 6)
+    assert "one line at each" in solve_packet.open_way(page())
+    assert "5 lines under 'Set A', and 1 squares print '*'" in open_grid.faults(page(marked=[{"x": 0, "y": 0, "text": "*"}]))[0]
+    assert "starts at 0,0, which prints no '*'" in open_grid.faults(page(marked=[{"x": x, "y": 1, "text": "*"} for x in range(5)]))[0]
+    assert "by words of its preamble" in open_grid.faults(page(preamble="Another."))[0]
+    p = page()
+    p["offGrid"][6]["path"] = p["offGrid"][5]["path"]
+    assert any("which prints no '*' of its own" in why for why in open_grid.faults(p))
+
+
+def test_lists_entered_by_methods_of_their_own_are_priced_apart():
+    p = starred(*COLUMNS)
+    p["offGrid"][8]["heading"] = "Set B"
+    asked, kept = [], open_grid.path_choices
+    try:
+        open_grid.path_choices = lambda lines, size: asked.append(len(lines)) or kept(lines, size)
+        assert open_grid.faults({**p, "preamble": "Bars go in."}) == [] and asked == [5]
+        open_grid.faults({**p, "preamble": "Two sets with different methods of entry."})
+        assert asked == [5, 3, 2]
+    finally:
+        open_grid.path_choices = kept
+
+
 def test_a_fill_gives_the_paths_of_the_lines_with_no_number():
     p = starred(*COLUMNS)
     fill = {f"{k}-offgrid": {"answer": item.pop("solution"), "definition": "A clue", **({"path": item.pop("path")} if "path" in item else {})}

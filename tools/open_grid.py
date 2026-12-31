@@ -405,6 +405,42 @@ def free_lines(puzzle):
     return [item for item, at in headings(puzzle) if not item.get("noAnswer") and free(puzzle, item, at)]
 
 
+#: The words of a page whose lists each go in by a method of their own (Listener 4059).
+SETS_APART = re.compile(r"\bsets\s+with\s+different\s+methods\s+of\s+entry\b", re.I)
+
+
+def loose_lists(puzzle):
+    """[(title, [its lines])] of the lists the `free` lines are printed in."""
+    out, title = {}, None
+    for item, at in headings(puzzle):
+        title = item.get("heading") or title
+        if not item.get("noAnswer") and free(puzzle, item, at):
+            out.setdefault(title, []).append(item)
+    return list(out.items())
+
+
+def starred(puzzle):
+    """(the lines of the list whose answers start at printed marks, {those squares}) by the `starred` of a `heading` page, or ([], set())."""
+    said = puzzle["openGrid"].get("starred") if isinstance(puzzle["openGrid"], dict) else None
+    return (dict(loose_lists(puzzle)).get(said["heading"], []), {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("text") == said["mark"]}
+            ) if said else ([], set())
+
+
+def starred_faults(puzzle):
+    """What is wrong with the `starred` of a page: its preamble says those words, and prints a mark for each line of that list; and
+    a line of it that states its `path` starts at a mark, each at its own."""
+    if not isinstance(puzzle["openGrid"], dict) or not (said := puzzle["openGrid"].get("starred")):
+        return []
+    lines, marks = starred(puzzle)
+    if way_of(puzzle) != "heading" or said["words"] not in (puzzle.get("preamble") or ""):
+        return ["openGrid: `starred` is of a `heading` page, by words of its preamble"]
+    if not lines or len(lines) != len(marks):
+        return [f"openGrid: {len(lines)} lines under {said['heading']!r}, and {len(marks)} squares print {said['mark']!r}: one is where each starts"]
+    first = [tuple(map(int, item["path"].split()[0].split(","))) for item in lines if item.get("path")]
+    return [f"openGrid: a line under {said['heading']!r} starts at {x},{y}, which prints no {said['mark']!r} of its own"
+            for (x, y), many in Counter(first).items() if many > 1 or (x, y) not in marks]
+
+
 def value_letter(answer):
     """The letter a `value` line is entered as, or None. Listener 3473: its answer is one of eight letters and then one of
     four; with A=1, B=2 ... the sums of the longer one's two halves are multiplied, divided by the shorter one's sum, and
@@ -2180,9 +2216,16 @@ def laid_faults(puzzle, letters):
             out.append(f"openGrid: {names[-1]}: {why}")
     if out:
         return out
-    total, own = path_choices(told, size)
-    any_square = log2(len(letters))     # where it starts
-    return unproved(names, [run for run, _, _ in told], total + any_square * len(told), [bits + any_square for bits in own], laid)
+    # lists the page enters by methods of their own (SETS_APART) are priced one by one
+    lists = [[id(item) for item in items] for _, items in loose_lists(puzzle)] if SETS_APART.search(preamble_grants.stated(puzzle)) else [
+        [id(item) for item in loose]]
+    priced = [path_choices([line for item, line in zip(loose, told) if id(item) in ids], size) for ids in lists]
+    total, own = sum(bits for bits, _ in priced), [bits for _, each in priced for bits in each]
+    # which mark each starts at: a choice of them all together, but of one line alone, told where every other starts, none is left
+    marks = {id(item) for item in starred(puzzle)[0]}
+    where = [0 if id(item) in marks else log2(len(letters)) for item in loose]      # any other line, at any square
+    total += log2(factorial(len(marks))) + log2(len(letters)) * (len(loose) - len(marks))
+    return unproved(names, [run for run, _, _ in told], total, [bits + more for bits, more in zip(own, where)], laid)
 
 
 def stride(puzzle, item, to):
@@ -2261,6 +2304,7 @@ def faults(puzzle):
         out.append("openGrid: only a line that states its `path` has letters `out` of the grid")
     if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in loose)):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
+    out += starred_faults(puzzle)
     if way == "heading":
         out += heading_faults(puzzle)
         if option(puzzle, "overlaps") and not forced_overlap(puzzle):

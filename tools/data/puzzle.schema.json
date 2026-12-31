@@ -536,6 +536,17 @@
        "description": "`heading` only: the page's own numbers and counts lay two lines of one list over one square, so a line need not stop where the next begins (Listener 3955: 1 across has four letters and 3 across starts on its third).",
        "const": true
       },
+      "starred": {
+       "description": "`heading` only: each line of the list titled `heading`, which has no number, starts at one of the squares that print `mark` (`marked`), one line each. `words`: the preamble's for it (Listener 4059: \"Asterisks indicate the starting points for the Set 1 answers\").",
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["heading", "mark", "words"],
+       "properties": {
+        "heading": {"type": "string", "minLength": 1},
+        "mark": {"type": "string", "minLength": 1},
+        "words": {"type": "string", "minLength": 1}
+       }
+      },
       "ignored": {
        "description": "`plain` and `either` only: how many clues the preamble has the solver ignore for filling the grid, which ones being for the solver to find (Listener 4137). So many of a solved list's answers, and no other number, do not read in the grid.",
        "type": "integer",

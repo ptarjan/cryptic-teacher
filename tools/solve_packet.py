@@ -400,6 +400,8 @@ def open_way(puzzle):
         said = said.replace(", on at the opposite edge", ", not past an edge")
     if open_grid.option(puzzle, "overlaps"):
         said += " Two answers of one list may share squares: a line need not stop where the next one's number stands."
+    if at := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("starred"):
+        said += f" Each line under {at['heading']} starts at a square that prints {at['mark']}, one line at each."
     if many := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("ignored"):
         said += f" The answers of {many} of the clues are not in the grid; which, is for you to find. Give those answers too."
     if open_grid.option(puzzle, "wraps") and open_grid.way_of(puzzle) != "edge":

@@ -684,6 +684,9 @@ STANDS = {
     # puzzle with `openGrid`, which only typed pages file. So no read or join changes. The keys named are those of master before the edits.
     "72830ff0364f4c84": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "eb2a355ff3bcdd0e": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # listener-4059, 2026-12-31: lines that start at printed marks, and lists priced apart, on a heading page; no other page has either
+    "e1de8f607ac20ff7": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "a2cc850d3e665527": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 
