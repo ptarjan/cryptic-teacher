@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -575,10 +576,40 @@
     "enumeration": "9"
    },
    "solution": "SEVENTEEN",
-   "annotationWithheld": {
-    "why": "Clue as printed 'Observed about what happens (9)' is all wordplay, SEEN around EVENT, and no clue word is left to define the number.",
-    "clue": "Observed about what happens",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Observed",
+       "at": 0,
+       "gives": "SEEN",
+       "note": "observed means seen"
+      },
+      {
+       "words": "what happens",
+       "at": 15,
+       "gives": "EVENT",
+       "note": "an event is something that happens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a remark concerning current events.",
+     "walkthrough": "The clue has no definition: 'Observed about' sounds like 'commented on', and nothing says that a number is wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

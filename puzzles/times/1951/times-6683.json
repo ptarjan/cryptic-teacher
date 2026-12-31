@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -277,10 +278,32 @@
     "enumeration": "9"
    },
    "solution": "HACIENDAS",
-   "annotationWithheld": {
-    "why": "'And is each an anagram? (9)': HACIENDAS is an anagram of AND IS EACH, but the clue has no word defining the answer, so no definition can be given.",
-    "clue": "And is each an anagram?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an anagram",
+       "at": 12,
+       "note": "says plainly that the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And is each",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver asks whether every one of a set is a jumble.",
+     "walkthrough": "The clue has no definition: the question is only material and label, and the result is a word for Spanish estates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "each"
+    }
    }
   },
   {
@@ -690,10 +713,46 @@
     "enumeration": "8"
    },
    "solution": "PERUGINO",
-   "annotationWithheld": {
-    "why": "'South American spirit, nothing to it (8)': PERU + GIN + O builds PERUGINO, but no clue word defines the painter, so no definition can be given.",
-    "clue": "South American spirit, nothing to it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to it",
+       "at": 31,
+       "note": "to it means added to it, so one piece is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South American",
+       "at": 0,
+       "gives": "PERU",
+       "note": "Peru is a South American country"
+      },
+      {
+       "words": "spirit",
+       "at": 15,
+       "gives": "GIN",
+       "note": "gin is a strong alcoholic spirit"
+      },
+      {
+       "words": "nothing",
+       "at": 23,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Showing the courage of Latin America is easy.",
+     "walkthrough": "The clue has no definition: 'nothing to it' sounds like 'easy' but adds a letter, and the result is an Italian Renaissance painter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -1014,10 +1073,39 @@
     "enumeration": "5"
    },
    "solution": "ORRIS",
-   "annotationWithheld": {
-    "why": "'No Scot Morrison (5)': ORRIS sits inside MORRISON once M and ON go, but no clue word defines the iris root, so no definition can be given.",
-    "clue": "No Scot Morrison",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means there is none of something, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Morrison",
+       "at": 8,
+       "note": "the name is used as written"
+      },
+      {
+       "words": "Scot",
+       "at": 3,
+       "gives": "MON",
+       "note": "mon is the Scots form of man, used in crosswords for a Scot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Morrison turns out not to come from Scotland.",
+     "walkthrough": "The clue has no definition. The Scot's letters are split, coming off both ends of the name, and the result is a fragrant root."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {

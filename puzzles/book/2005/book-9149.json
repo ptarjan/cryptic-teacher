@@ -29,8 +29,48 @@
   "model": "claude-opus-5-6",
   "date": "2026-12-31",
   "check": "30 entries, 56 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "5-down": {
+    "answer": "VOYAGER",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PORT",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "FILEDAWAY",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "RAPHAEL",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "YIELD",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "QUIN",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SODA",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -44,7 +84,43 @@
     "text": "Z, six pounds five returns with proof of life",
     "enumeration": "4"
    },
-   "solution": "ZOIC"
+   "solution": "ZOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with proof of life",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 19,
+       "note": "something that returns comes back the way it went, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six pounds five",
+       "at": 3,
+       "gives": "CIOZ",
+       "note": "six pounds five ounces is 101 ounces: CI in Roman numerals, then OZ"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets a little over six pounds back on showing they are still alive.",
+     "walkthrough": "'Pounds' looks like money, but it is weight: there are sixteen ounces in a pound, so six pounds is 96 ounces, and five more make the total.",
+     "definitionFit": "In geology the adjective describes rocks that contain fossils, the evidence that animals once lived there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pounds"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +134,48 @@
     "text": "O, ungulate that took a pill (no charge)",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ungulate",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 30,
+       "note": "no says that something is absent, so its letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "took a pill",
+       "at": 17,
+       "note": "these three words are used exactly as written"
+      },
+      {
+       "words": "charge",
+       "at": 33,
+       "gives": "TOLL",
+       "note": "a toll is a charge, as for using a road or bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hoofed animal swallowed some free medicine.",
+     "walkthrough": "The letters to be removed are split between the start and the end of the phrase, so what is left is a single run in the middle.",
+     "definitionFit": "This hoofed mammal of the Congo forests is a relative of the giraffe, with striped legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +189,47 @@
     "text": "C, saint in joy in A's cat's region's city",
     "enumeration": "7"
    },
-   "solution": "CHESTER"
+   "solution": "CHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A's cat's region's city",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "joy",
+       "at": 12,
+       "gives": "CHEER",
+       "note": "cheer is joy or gladness"
+      },
+      {
+       "words": "saint",
+       "at": 3,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person is happy in the city where somebody's cat lives.",
+     "walkthrough": "'A' stands for the answer to the clue labelled A. Her cat is the grinning Cheshire Cat, and Cheshire is a county in north-west England.",
+     "definitionFit": "The cathedral city in north-west England is the county town of Cheshire, which gave the grinning cat its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "region's"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +266,12 @@
    "group": [
     "4-down",
     "4-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Clue as held: \"A's A were wondrous: inset's verse first springs\". The definition side is clear, but 'inset's verse first springs' gives no letters of the answer by any parse found (the clue has no C or L for an anagram); it looks misread or cut, and no scan or web copy gives the printed words.",
+    "clue": "A's A were wondrous: inset's verse first springs",
+    "answer": "ALICE"
+   }
   },
   {
    "number": 5,
@@ -123,7 +285,29 @@
     "text": "V, traveller, maybe in outer space",
     "enumeration": "7"
    },
-   "solution": "VOYAGER"
+   "solution": "VOYAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traveller",
+      "at": 3,
+      "meaning": "someone who makes a long journey, especially by sea"
+     },
+     {
+      "text": "maybe in outer space",
+      "at": 14,
+      "meaning": "a pair of American probes launched in 1977 to the outer planets bear this name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone on a journey may have gone beyond the Earth.",
+     "walkthrough": "The second half can point to a particular craft: NASA's twin probes, launched in 1977, which have left the planets behind.",
+     "definitionFit": "It is a general word for a person on a long journey, and the name of two NASA probes now beyond the planets."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +321,40 @@
     "text": "N, in religious style, poor Lynn I shun",
     "enumeration": "9"
    },
-   "solution": "NUNNISHLY"
+   "solution": "NUNNISHLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in religious style",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "poor",
+       "at": 23,
+       "note": "poor means badly made or in a bad state, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lynn I shun",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Piously, the speaker avoids unfortunate Lynn.",
+     "walkthrough": "'Poor' seems to be sympathy for Lynn, and the comma hides where the definition stops.",
+     "definitionFit": "This rare adverb describes behaving like a sister in a convent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +368,47 @@
     "text": "U, raised addendum, style of Swedish place",
     "enumeration": "7"
    },
-   "solution": "UPPSALA"
+   "solution": "UPPSALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swedish place",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "raised",
+       "at": 3,
+       "gives": "UP",
+       "note": "something raised is up"
+      },
+      {
+       "words": "addendum",
+       "at": 10,
+       "gives": "PS",
+       "note": "a PS, or postscript, is an addition at the end of a letter"
+      },
+      {
+       "words": "style of",
+       "at": 20,
+       "gives": "ALA",
+       "note": "a la, from French, means in the style of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elevated extension is typical of how they build in a town in Sweden.",
+     "walkthrough": "'Raised' could suggest turning letters upwards in a down clue, but here it simply supplies a short word.",
+     "definitionFit": "It is a university and cathedral city north of Stockholm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +428,40 @@
      }
     ]
    },
-   "solution": "ERRISHEAD"
+   "solution": "ERRISHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eire's North-West point",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shows",
+       "at": 27,
+       "note": "shows asks for the letters to be put on display in a new arrangement, a loose signal"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eire's hard",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headland in the far corner of Ireland demonstrates how tough the country is.",
+     "walkthrough": "'Shows' is a weak signal for rearranging, but 'hard' cannot be it, because its letters are needed.",
+     "definitionFit": "It is a headland on the coast of County Mayo, in the north-west of Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shows"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +485,40 @@
      }
     ]
    },
-   "solution": "HAVEPITYON"
+   "solution": "HAVEPITYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spare",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "construction",
+       "at": 18,
+       "note": "construction is building, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "top-heavy in",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spare part has too much weight at the top because of the way it is built.",
+     "walkthrough": "'In construction' reads as one phrase, but 'in' belongs with the letters to be rearranged. 'Spare' is a verb here, not an adjective.",
+     "definitionFit": "To spare someone is to show them mercy, as in 'spare the prisoners'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spare"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +532,35 @@
     "text": "P, wine from coastal town that's left in barge",
     "enumeration": "4"
    },
-   "solution": "PORT"
+   "solution": "PORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 3,
+      "meaning": "a fortified drink from Portugal, often served after dinner"
+     },
+     {
+      "text": "coastal town",
+      "at": 13,
+      "meaning": "a town with a harbour where ships call"
+     },
+     {
+      "text": "left in barge",
+      "at": 33,
+      "meaning": "on any vessel, the left-hand side as you face forward has its own name"
+     }
+    ],
+    "explanation": {
+     "surface": "Drink from a seaside town has been abandoned on a boat.",
+     "walkthrough": "'Left' looks like a verb meaning abandoned; it is the direction, as sailors name it. There are three definitions.",
+     "definitionFit": "The same word names a fortified drink, a town with a harbour, and the left-hand side on board a vessel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +574,40 @@
     "text": "K, out of kilter, dress of earlier age",
     "enumeration": "6"
    },
-   "solution": "KIRTLE"
+   "solution": "KIRTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dress of earlier age",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 3,
+       "note": "out of suggests that a new word is made from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kilter",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned dress looks crooked.",
+     "walkthrough": "'Out of kilter' is a set phrase meaning not in order, but only its last word supplies letters.",
+     "definitionFit": "It is a gown or skirt worn by women in the Middle Ages and after."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kilter"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +621,44 @@
     "text": "G, instruments whose guts are mixed with air",
     "enumeration": "7"
    },
-   "solution": "GUITARS"
+   "solution": "GUITARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instruments",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are mixed with",
+       "at": 26,
+       "note": "mixing things together disturbs their order, so the letters are blended"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guts",
+       "at": 21
+      },
+      {
+       "words": "air",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musical instruments have strings that vibrate in the air around them.",
+     "walkthrough": "Strings were once made of animal gut, so the wordplay also suits the thing defined.",
+     "definitionFit": "These are plucked musical instruments, usually with six strings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guts"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +672,43 @@
     "text": "B, sound of drink used prior to buryings",
     "enumeration": "4"
    },
-   "solution": "BIER"
+   "solution": "BIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used prior to buryings",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BIER",
+     "indicators": [
+      {
+       "text": "sound of",
+       "at": 3,
+       "note": "sound of means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 12,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People hear drinking going on before funerals.",
+     "walkthrough": "'Sound of drink' suggests glugging or clinking, but it asks for the name of a drink.",
+     "definitionFit": "It is the stand on which a coffin rests or is carried to the grave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +722,45 @@
     "text": "I, home for air, bad luck will come to you",
     "enumeration": "9"
    },
-   "solution": "INFORTUNE"
+   "solution": "INFORTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad luck will come to you",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 3,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "for",
+       "at": 8
+      },
+      {
+       "words": "air",
+       "at": 12,
+       "gives": "TUNE",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going home to get some fresh air will bring you misfortune.",
+     "walkthrough": "'Air' is music, not something to breathe. The answer is a rare word, best known from astrology.",
+     "definitionFit": "In astrology this is a planet of ill omen, such as Saturn or Mars, foretelling misfortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 15,
@@ -312,7 +807,47 @@
    "group": [
     "15-down",
     "15-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in A",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "threat's clue",
+       "at": 15,
+       "gives": "MADHATTER",
+       "note": "a clue leading to 'threat' could be a word meaning crazy, as an anagram signal, and then the letters of 'threat' in another order"
+      },
+      {
+       "words": "month",
+       "at": 34,
+       "gives": "MARCH",
+       "note": "March is the third month of the year"
+      },
+      {
+       "words": "to run",
+       "at": 40,
+       "gives": "HARE",
+       "note": "to hare is to run very fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Evidence of a threat has turned up, and there are only four weeks or so left.",
+     "walkthrough": "The first part works backwards: it is itself a cryptic clue whose solution is 'threat'. 'A' stands for the answer to the clue labelled A.",
+     "definitionFit": "They are two guests at the tea party in Lewis Carroll's book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clue"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +867,30 @@
      }
     ]
    },
-   "solution": "FILEDAWAY"
+   "solution": "FILEDAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbed to nothing",
+      "at": 3,
+      "meaning": "worn down completely with a rough metal tool"
+     },
+     {
+      "text": "safe on index card",
+      "at": 22,
+      "meaning": "stored in the proper place in a set of records"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has been worn out, but its record survives.",
+     "walkthrough": "The two halves use different senses of one verb: one is about a workshop tool, the other about an office cabinet.",
+     "definitionFit": "Metal can be worn down completely with a rasp, and records are stored in order in a cabinet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rubbed"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +904,47 @@
     "text": "L, battle that Don John won, shed round page",
     "enumeration": "7"
    },
-   "solution": "LEPANTO"
+   "solution": "LEPANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle that Don John won",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 34,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shed",
+       "at": 29,
+       "gives": "LEANTO",
+       "note": "a lean-to is a shed built against a wall"
+      },
+      {
+       "words": "page",
+       "at": 40,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Don John's victory is reported on a page wrapped about a garden hut.",
+     "walkthrough": "'Shed' could be a verb meaning cast off, which would suggest losing letters; it is the building.",
+     "definitionFit": "Don John of Austria commanded the Christian fleet that defeated the Ottomans there in 1571."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shed"
+    }
+   }
   },
   {
    "number": 18,
@@ -366,7 +964,45 @@
      }
     ]
    },
-   "solution": "WALLMAP"
+   "solution": "WALLMAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chart in room",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaks",
+       "at": 18,
+       "note": "breaking something leaves it in pieces, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "law",
+       "at": 25
+      },
+      {
+       "words": "lamp",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chart commits an offence in a room by means of a light.",
+     "walkthrough": "'Breaks law' reads as committing a crime, but only the first word is an instruction.",
+     "definitionFit": "It is a large chart of a country or the world, hung up in a classroom or office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "breaks"
+    }
+   }
   },
   {
    "number": 19,
@@ -406,7 +1042,54 @@
    "group": [
     "19-down",
     "19-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in A",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a lady",
+       "at": 15,
+       "gives": "DUCHESS",
+       "note": "a duchess is a lady of high rank"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "two",
+         "at": 26,
+         "note": "two says that the short piece is to be written a second time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ditti",
+         "at": 30,
+         "gives": "DO",
+         "note": "do. is the abbreviation for ditto; 'ditti' is a playful plural"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has discovered a noblewoman and a pair of little songs.",
+     "walkthrough": "'Ditti' is an invented plural of 'ditto', as if it were an Italian word. 'A' stands for the answer to the clue labelled A.",
+     "definitionFit": "Both are characters in Lewis Carroll's book: a noblewoman with a pepper-loving cook, and a bird who organises a race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ditti"
+    }
+   }
   },
   {
    "number": 20,
@@ -420,7 +1103,29 @@
     "text": "R, angel, by whose art was ours begun?",
     "enumeration": "7"
    },
-   "solution": "RAPHAEL"
+   "solution": "RAPHAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angel",
+      "at": 3,
+      "meaning": "one of the archangels, who guides Tobias in the Book of Tobit"
+     },
+     {
+      "text": "by whose art was ours begun?",
+      "at": 10,
+      "meaning": "an Italian painter of the High Renaissance, often taken as a starting point for later European art"
+     }
+    ],
+    "explanation": {
+     "surface": "Was it a heavenly being who first taught us to paint?",
+     "walkthrough": "The question seems to be about the angel, but it points to a painter of the same name. The Pre-Raphaelites named themselves after the art that came earlier.",
+     "definitionFit": "The name belongs to an archangel and to the Renaissance painter whose work became a model for later artists."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -444,7 +1149,54 @@
    "group": [
     "21-across",
     "21-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "funny",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 30,
+       "note": "with puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angel Smith",
+       "at": 3,
+       "gives": "JACLYN",
+       "note": "Jaclyn Smith played Kelly Garrett, one of the detectives in the American television series Charlie's Angels"
+      },
+      {
+       "words": "girl",
+       "at": 25,
+       "gives": "JO",
+       "note": "Jo is a girl's name"
+      },
+      {
+       "words": "clue",
+       "at": 35,
+       "gives": "KEY",
+       "note": "a key is a clue, something that helps to solve a puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Smith is either a saint or an amusing girl who has a hint.",
+     "walkthrough": "The two words are separate answers sharing one clue, joined by 'or'. 'Funny girl' suggests the musical, but the phrase must be split.",
+     "definitionFit": "This defines only the second word, a spelling of the adjective for something full of jests; the first word is an actress's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "angel"
+    }
+   }
   },
   {
    "number": 21,
@@ -471,7 +1223,30 @@
     "text": "Y, harvest is one way to finish strife",
     "enumeration": "5"
    },
-   "solution": "YIELD"
+   "solution": "YIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harvest",
+      "at": 3,
+      "meaning": "the amount of a crop that is gathered in"
+     },
+     {
+      "text": "one way to finish strife",
+      "at": 14,
+      "meaning": "a fight ends when one side gives in"
+     }
+    ],
+    "explanation": {
+     "surface": "Gathering in the crops can bring a conflict to an end.",
+     "walkthrough": "The first definition is a noun and the second a verb, so the two senses are quite different.",
+     "definitionFit": "The amount a crop produces, and to surrender, which brings a fight to an end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harvest"
+    }
+   }
   },
   {
    "number": 23,
@@ -485,7 +1260,31 @@
     "text": "Q, one of five: was he the mighty one?",
     "enumeration": "4"
    },
-   "solution": "QUIN"
+   "solution": "QUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of five",
+      "at": 3,
+      "meaning": "a short word for one of five babies born together"
+     },
+     {
+      "text": "was he the mighty one?",
+      "at": 16,
+      "meaning": "The Mighty ... was a 1968 hit for Manfred Mann, written by Bob Dylan"
+     }
+    ],
+    "explanation": {
+     "surface": "Was he the strongest member of a group of five?",
+     "walkthrough": "The second half refers to the song about an Eskimo by Bob Dylan. The name in the song has a double N, hence the question.",
+     "definitionFit": "It is short for a child from a multiple birth of five, and sounds the same as the hero of Bob Dylan's song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mighty"
+    }
+   }
   },
   {
    "number": 24,
@@ -499,7 +1298,42 @@
     "text": "T, father at the wicket? (One with) watch",
     "enumeration": "10"
    },
-   "solution": "TIMEKEEPER"
+   "solution": "TIMEKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "(One with) watch",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 3,
+       "gives": "TIME",
+       "note": "Father Time is the old man with a scythe who stands for the passing years"
+      },
+      {
+       "words": "at the wicket",
+       "at": 10,
+       "gives": "KEEPER",
+       "note": "in cricket, the wicket-keeper stands behind the stumps to catch the ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is Dad playing cricket, or is he someone with a watch?",
+     "walkthrough": "A weathervane at Lord's, the London cricket ground, shows Father Time at the wicket. The brackets allow either the watch or the person using it.",
+     "definitionFit": "A watch does this job, and so does a person who uses one to record how long an event lasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 25,
@@ -513,7 +1347,41 @@
     "text": "X, photo process — writing that's not damp?",
     "enumeration": "10"
    },
-   "solution": "XEROGRAPHY"
+   "solution": "XEROGRAPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "photo process",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not damp",
+       "at": 34,
+       "gives": "XERO",
+       "note": "xero- is a prefix from Greek meaning dry"
+      },
+      {
+       "words": "writing",
+       "at": 19,
+       "gives": "GRAPHY",
+       "note": "-graphy is an ending from Greek meaning writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a way of making photographs a sort of script that has dried?",
+     "walkthrough": "The two Greek parts are clued in the opposite order to the answer. The question mark warns that they are word elements, not whole words.",
+     "definitionFit": "It is the dry copying method used in photocopiers, which gave the Xerox company its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "damp"
+    }
+   }
   },
   {
    "number": 26,
@@ -527,7 +1395,35 @@
     "text": "S goes with washing, baking, bread, or Scotch",
     "enumeration": "4"
    },
-   "solution": "SODA"
+   "solution": "SODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes with washing, baking, bread, or Scotch",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "goes with washing, baking, bread, or Scotch",
+       "at": 2,
+       "note": "one word can follow 'washing' and 'baking', stand before 'bread', and be mixed with whisky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something suits laundry, cooking, a loaf or a glass of whisky.",
+     "walkthrough": "'Goes with' means two things: it forms a phrase with the first three words, and it is a mixer for the last.",
+     "definitionFit": "Washing and baking each name a kind of this chemical, there is an Irish loaf raised with it, and whisky is often served with its fizzy water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
+   }
   }
  ]
 }

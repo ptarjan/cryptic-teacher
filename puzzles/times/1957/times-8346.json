@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1149,10 +1150,51 @@
     "enumeration": "5"
    },
    "solution": "EMDEN",
-   "annotationWithheld": {
-    "why": "A rise for Edward and me (5): rev(NED + ME) gives the letters of EMDEN, but no clue word defines the German port",
-    "clue": "A rise for Edward and me",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "A rise for",
+       "at": 0,
+       "note": "in a down answer a rise is a climb up the column, so the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 18,
+         "note": "and joins one piece to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edward",
+         "at": 11,
+         "gives": "NED",
+         "note": "Ned is a short form of the name Edward"
+        },
+        {
+         "words": "me",
+         "at": 22,
+         "note": "the word is used as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two colleagues are getting a pay increase.",
+     "walkthrough": "The clue has no definition: 'rise' suggests wages but is a direction in the grid, and the result is a German port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
