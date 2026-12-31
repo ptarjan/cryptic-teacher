@@ -2006,4 +2006,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import reader_env
+    reader_env.enter()  # a layout is read on the desktop only from the readers' Python
     sys.exit(main())
