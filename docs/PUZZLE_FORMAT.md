@@ -422,6 +422,11 @@ the page and the print view say "[a word unreadable in print]" there, and nothin
 note must have the same words with it between the same two, two words lost at most, or the preamble is held as unread
 (`damaged_print.preambles_agreed`, `preamble_faults`).
 
+Where a hidden phrase of 13 letters stands over the other 13, each entered as the letter above it (Listener 3224), an answer so
+changed has a `substitution` step, and a light that is then simplified by i² = j² = k² = ijk = -1 a `symbol` step more; its square
+is a `fullSquares` one that `holds` "-1". `tools/paired_letters.py` holds a solved page to one table of 13 pairs, one simplified
+light in each set of `clueGroups`, and the clue of each other light to the number its set was turned to (`clueElsewhere`).
+
 Lights may be numbers to the base another light names ("UNCLUED lights are all square. They, and the answers to the starred
 clues, are to be entered in _1ac_ fashion", 1 across being HEXADECIMAL, Listener 3213). `tools/based_lights.py` reads the words:
 each such light is a number to that base, an unclued one a square where the page says so, and nothing else holds a figure but the

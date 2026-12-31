@@ -95,6 +95,7 @@ import based_lights
 import column_words
 import file_blog_puzzles
 import full_squares
+import paired_letters
 import groups
 import preamble_grants
 import proved_squares
@@ -894,6 +895,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if told:    # each clue line holds the answer its light gives it
             for cid, item in groups.off_grid(puzzle):
                 item["solution"] = fill_[cid]["answer"]
+        for lid, src in (paired_letters.sources(puzzle) if paired_letters.stated(puzzle) else {}).items():   # clues moved round
+            light = next(e for e in puzzle["entries"] if entry_id(e) == lid)
+            for key in ("wordplaySource", "definitionSource"):
+                light.update({key: src}) if src else light.pop(key, None)
         why = alter(puzzle, was, mine)
         if why:
             out["refused"].append((pid, why))

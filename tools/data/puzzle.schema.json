@@ -792,9 +792,9 @@
      "x": {"type": "integer", "minimum": 0},
      "y": {"type": "integer", "minimum": 0},
      "holds": {
-      "description": "Every letter the square takes, in the order the preamble gives, if it does.",
+      "description": "Every letter the square takes, in the order the preamble gives, if it does; or a number below nought (Listener 3224's -1).",
       "type": "string",
-      "pattern": "^[A-Z0-9]{2,}$"
+      "pattern": "^([A-Z0-9]{2,}|-[1-9])$"
      },
      "empty": {
       "description": "Instead of `holds`: the setter leaves the square empty, and every answer through it jumps it (an empty part of its `split`).",
