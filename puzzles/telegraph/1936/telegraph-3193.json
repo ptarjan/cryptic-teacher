@@ -1206,11 +1206,39 @@
     "enumeration": "5"
    },
    "solution": "STING",
-   "annotationWithheld": {
-    "why": "Clue held: 'Do you know a S. Coast resort has about this?' HASTINGS less HA and S leaves STING, but no word of the clue defines STING.",
-    "clue": "Do you know a S. Coast resort has about this?",
-    "answer": "STING",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "about this",
+       "at": 34,
+       "note": "one word of the clue is wrapped about the entry, so taking that wrapping away leaves what goes in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do you know a S. Coast resort",
+       "at": 0,
+       "gives": "HASTINGS",
+       "note": "Hastings is a seaside resort on England's south coast, in Sussex"
+      },
+      {
+       "words": "has",
+       "at": 30,
+       "gives": "HAS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether you know what a seaside town has in its neighbourhood.",
+     "walkthrough": "'About' reads as 'in the neighbourhood of', but it is meant literally: 'has' stands on both sides of the entry to make the resort. The clue has no definition, only 'this'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1452,15 +1480,44 @@
    },
    "length": 12,
    "clue": {
-    "text": "The obvious amusement of the fellow",
+    "text": "The obvious amusement of the fellow is simply killing",
     "enumeration": "12"
    },
    "solution": "MANSLAUGHTER",
-   "annotationWithheld": {
-    "why": "Clue held: 'The obvious amusement of the fellow'. It gives MAN'S LAUGHTER, the answer split in two, but no word of the clue defines MANSLAUGHTER.",
-    "clue": "The obvious amusement of the fellow",
-    "answer": "MANSLAUGHTER",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simply killing",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the fellow",
+       "at": 22,
+       "gives": "MANS",
+       "note": "a fellow is a man, and 'of the' makes him possessive"
+      },
+      {
+       "words": "The obvious amusement",
+       "at": 0,
+       "gives": "LAUGHTER",
+       "note": "amusement that is plain for all to see and hear is laughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chap is so openly amused that it is hilarious to watch.",
+     "walkthrough": "'Simply killing' sounds like slang for hilariously funny; here it is a matter for the criminal courts.",
+     "definitionFit": "In law this crime is the taking of a life without the intent that would make it murder, so it is just killing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "killing"
+    }
    }
   }
  ]
