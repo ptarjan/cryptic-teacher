@@ -212,6 +212,23 @@ check("an alteration that is no deletion does not fire", not cut("GRAY", "STREET
 check("notCut lets the answer stand", not cut("GRAY", rejects={"15-across": "GREY"}))
 check("a solve's checks ask it", "do not stand together" in "".join(apply_solution.fill_problems(
     hunt, {"15-across": "GRAY"}, {"15-across": "Pursuit"}, froms={"15-across": "GREASY"})[2]))
+# listener-114 LAIRS (LIARS jumbled), answered LAERS (EARLS jumbled): the label mixes the letters, and the third is unchecked.
+lair = {**hw, "entries": [{**hunt["entries"][0], "length": 5, "label": "30 (anag.)",
+                           "clue": {"text": "These never without listeners are."}}]}
+lair_cells = {(i, 0): {"a": 1} if i == 2 else {"a": 1, "b": 1} for i in range(5)}
+jumbled = lambda ans, whole, puzzle=lair, cells=lair_cells, **kw: apply_solution.check_jumbled(
+    puzzle, {"15-across": ans}, {"15-across": whole}, cells, **kw)
+said = "".join(jumbled("LAERS", "EARLS"))
+check("a jumble that is no word is refused where another letter makes one, its source named", "LAIRS" in said and "LIARS" in said)
+check("a jumble that is a word passes", not jumbled("LAIRS", "LIARS"))
+check("a rival jumble the crossings rule out does not fire", not jumbled(
+    "LAERS", "EARLS", cells={(i, 0): {"a": 1, "b": 1} for i in range(5)}))
+check("a light with no such label is not asked", not jumbled(
+    "LAERS", "EARLS", {**lair, "entries": [{**lair["entries"][0], "label": "30"}]}))
+check("notListed as that refusal gives it lets the jumble stand", not jumbled(
+    "LAERS", "EARLS", rejects={"15-across": said.split('"notListed": "')[1].split('"')[0]}))
+check("a solve's checks ask it", "the jumble LAERS" in "".join(apply_solution.fill_problems(
+    lair, {"15-across": "LAERS"}, {"15-across": "These never without listeners are"}, froms={"15-across": "EARLS"})[2]))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):

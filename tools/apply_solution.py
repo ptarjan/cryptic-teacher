@@ -1805,6 +1805,39 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
+#: A light's printed label that has its answer's letters jumbled: "30 (anag.)", "16 (mixed)".
+JUMBLED_LABEL = re.compile(r"(?i)\banag|\bjumbl|\bmixed\b")
+
+
+def check_jumbled(puzzle, fill, froms, cells, rejects=None):
+    """Jumbled lights whose answer may be the wrong word, as problems: the page's label mixes the letters (JUMBLED_LABEL),
+    they go in as no word, and changing one unchecked letter makes a listed word that is another listed word's anagram (LAERS,
+    from EARLS, for "These never without listeners are", which is LAIRS, from LIARS). Of the 32 lights labelled so in the 460
+    Listeners of 1930-50, 17 go in as words, and it fires on 2.
+    `froms`, entry id -> the answer as clued. `rejects`, entry id -> the other jumbles (the fill's "notListed"), lets such an
+    answer stand."""
+    problems, lexicon = [], wordplay._lexicon_words()     # cached
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer, whole = held_letters(puzzle, fill.get(eid) or "", normalise), held_letters(puzzle, dict(froms).get(eid) or "", normalise)
+        if (not JUMBLED_LABEL.search(str(entry.get("label") or "")) or len(answer) < 4 or len(answer) != entry["length"]
+                or not answer.isalpha() or sorted(answer) != sorted(whole) or answer in lexicon or answer in _known_words()):
+            continue
+        spots = groups.cells(entry)
+        near = {w for i, held in enumerate(answer) if len(cells.get(spots[i], ())) < 2
+                for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c != held and (w := answer[:i] + c + answer[i + 1:]) in lexicon}
+        near -= {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        sources = {w: sorted(o for o in lexicon if len(o) == len(w) and o != w and sorted(o) == sorted(w)) for w in sorted(near)}
+        rivals = {w: words for w, words in sources.items() if words}
+        if rivals:
+            named = "; ".join(f"{w} (a jumble of {', '.join(words)})" for w, words in rivals.items())
+            problems.append(
+                f"{eid}: the jumble {answer} is no word, and one unchecked letter away is {named}. Reparse the clue for each "
+                f"word in brackets: which does it define, by its meaning and not its spelling? If that is {whole}, keep it and "
+                f'add "notListed": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 def check_method(froms, rejects=None):
     """Answers that may be no word, on a page that enters two letters alike (entry_method), as problems: the word lists have not
     the answer `froms` gives, and have one that goes in just as it does, so no crossing tells them apart. `rejects`: check_listed's."""
@@ -1850,6 +1883,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_method(froms, (kept or {}).get("notListed"))
     if froms:
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
+        rest += check_jumbled(puzzle, fill, froms, cells, (kept or {}).get("notListed"))
     # A wrongly numbered clue's answer is not tested against the words printed at its own number, nor is one whose clue
     # belongs as a whole to another entry.
     known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle),
