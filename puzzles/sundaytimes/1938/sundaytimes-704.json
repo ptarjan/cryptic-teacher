@@ -202,10 +202,52 @@
     "enumeration": "4"
    },
    "solution": "ARTS",
-   "annotationWithheld": {
-    "why": "'The suit has lost half a head': HEARTS (suit) less HE (half of 'head') gives ARTS, but every word is wordplay and no word defines ARTS",
-    "clue": "The suit has lost half a head.",
-    "answer": "ARTS"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 9,
+       "note": "has lost means that some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The suit",
+       "at": 0,
+       "gives": "HEARTS",
+       "note": "hearts is one of the four suits in a pack of cards"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 18,
+         "note": "half means that only two of the four letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a head",
+         "at": 23,
+         "gives": "HEAD",
+         "note": "the word head is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of clothes has come back with part of its top missing.",
+     "walkthrough": "The suit comes from a pack of cards, not a tailor. Every word is wordplay, so nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -221,11 +263,38 @@
     "enumeration": "6"
    },
    "solution": "EXCELS",
-   "annotationWithheld": {
-    "why": "'About 90 eels': XC (90) inside EELS gives EXCELS, but every word is wordplay and no word defines EXCELS",
-    "clue": "About 90 eels.",
-    "answer": "EXCELS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eels",
+       "at": 9
+      },
+      {
+       "words": "90",
+       "at": 6,
+       "gives": "XC",
+       "note": "XC is ninety in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fisherman makes a rough count of a slippery catch.",
+     "walkthrough": "'About' reads as 'roughly' beside a number, but here it is a position. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
    }
   },
   {
@@ -587,11 +656,33 @@
     "enumeration": "10"
    },
    "solution": "ARCHDEACON",
-   "annotationWithheld": {
-    "why": "'A coy young churchman': ARCH (coy) + DEACON (young churchman) uses 'churchman' in the wordplay, leaving no separate word to define ARCHDEACON, and the whole clue does not describe one, who is senior",
-    "clue": "A coy young churchman.",
-    "answer": "ARCHDEACON",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A coy",
+       "at": 0,
+       "gives": "ARCH",
+       "note": "arch can mean coy, in a knowing or playful way"
+      },
+      {
+       "words": "young churchman",
+       "at": 6,
+       "gives": "DEACON",
+       "note": "a deacon is in the lowest order of clergy, often a man newly ordained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bashful curate has just joined the parish.",
+     "walkthrough": "'Churchman' looks like the definition, but it is needed with 'young' for the second piece, and the answer is a senior cleric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coy"
+    }
    }
   },
   {
@@ -695,11 +786,39 @@
     "enumeration": "9"
    },
    "solution": "STONECROP",
-   "annotationWithheld": {
-    "why": "'Harvest of 14 lb.': STONE (14 lb.) + CROP (harvest) uses every word in the wordplay, and no word defines STONECROP, a plant",
-    "clue": "Harvest of 14 lb.",
-    "answer": "STONECROP",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 8,
+       "note": "of ties the two pieces together, the weight describing what is gathered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14 lb",
+       "at": 11,
+       "gives": "STONE",
+       "note": "a stone is a British unit of weight equal to fourteen pounds"
+      },
+      {
+       "words": "Harvest",
+       "at": 0,
+       "gives": "CROP",
+       "note": "a crop is what a farmer gathers in at harvest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has gathered a modest weight of produce.",
+     "walkthrough": "Stones are still used in Britain for a person's weight. Nothing in the clue defines the answer, a plant that grows on rocks and walls."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -824,10 +943,46 @@
     "text": "Concerning the chicken's home by the sound of it."
    },
    "solution": "RECOUP",
-   "annotationWithheld": {
-    "why": "'Concerning the chicken's home by the sound of it.': RE (concerning) + COUP, sounding like COOP (chicken's home), uses every word in the wordplay, and no word defines RECOUP; the clue is also held without its letter count, so its end may be missing",
-    "clue": "Concerning the chicken's home by the sound of it.",
-    "answer": "RECOUP"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerning",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "op": "homophone",
+       "spelt": "COUP",
+       "indicators": [
+        {
+         "text": "by the sound of it",
+         "at": 30,
+         "note": "by the sound of it says a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the chicken's home",
+         "at": 11,
+         "gives": "COOP",
+         "note": "a coop is a cage or pen where poultry are kept"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To judge from the noise, there is trouble in the henhouse.",
+     "walkthrough": "The phrase about sound applies only to the chicken's home, not to the whole answer. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
    }
   },
   {
