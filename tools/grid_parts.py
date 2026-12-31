@@ -91,6 +91,15 @@ def unnumbered(puzzle):
     return at[True] - at[False]
 
 
+def boxed(puzzle):
+    """The squares (y, x) with a bar on all four sides, so in no light. On a page of nests the ring round the centre square
+    marks the letters that spell a bird (Listener 1717, 1967, 2061, 2359, 2622): the third words of a nest go through it."""
+    bars = puzzle.get("bars") or []
+    shut = lambda y, x, how: y < 0 or x < 0 or bars[y][x] in how
+    return [(y, x) for y in range(len(bars) - 1) for x in range(len(bars[0]) - 1)
+            if bars[y][x] == "+" and shut(y - 1, x, "b+") and shut(y, x - 1, "r+")]
+
+
 def part_faults(puzzle, part, lights):
     """What is wrong with what one part prints in its squares."""
     names, starts = puzzle["squareLabels"], {cells[0] for cells in lights.values()}
@@ -113,6 +122,8 @@ def part_faults(puzzle, part, lights):
             out.append(f"the part {name!r} does not name each of its lights once: {odd[:3]}")
         if any(names[y][x] for y, x in cells if (y, x) not in starts):
             out.append(f"the part {name!r} has a name in a square where no light starts")
+        if ring := [at for at in boxed(puzzle) if at in cells]:
+            out.append(f"the part {name!r} has bars round the one square {ring[0]}: a ring that marks a square ends no light")
     elif (seen := [names[y][x] for y, x in cells if (y, x) in starts and ((y, x) not in unnumbered(puzzle) or names[y][x])]) != [
             str(n) for n in range(1, len(seen) + 1)] or any(names[y][x] for y, x in cells if (y, x) not in starts):
         out.append(f"the numbers of the part {name!r} do not run 1, 2, 3 ... on the squares where its lights start")

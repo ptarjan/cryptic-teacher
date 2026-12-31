@@ -149,6 +149,19 @@ def test_diagrams_with_paper_between_print_numbers_of_an_order_of_their_own():
     assert any("name each of its lights once" in why for why in faults(twice))
 
 
+def test_a_ring_round_a_nests_centre_is_no_bar():
+    p = nests()
+    rows = [list(row) for row in p["bars"]] if p.get("bars") else [["."] * p["dimensions"]["cols"] for _ in range(p["dimensions"]["rows"])]
+    assert grid_parts.boxed({**p, "bars": rows}) == []
+    rows[0][1], rows[1][0], rows[1][1] = "b", "r", "+"
+    ringed = {**p, "bars": ["".join(row) for row in rows]}
+    assert grid_parts.boxed(ringed) == [(1, 1)]
+    lights = {(e["number"], e["direction"]): [(e["position"]["y"], e["position"]["x"])] for e in p["entries"]}
+    why = "a ring that marks a square ends no light"
+    assert any(why in f for f in grid_parts.part_faults(ringed, p["numberedParts"][0], lights))
+    assert not any(why in f for f in grid_parts.part_faults(ringed, p["numberedParts"][1], lights))
+
+
 def test_the_print_beside_a_diagram_stands_on_white_paper():
     grid = "#######\n" + APART
     numbers = "Fore 0 0\nAft 0 4\n" + "".join(f"{n} {int(y) + 1} {x}\n" for n, y, x in map(str.split, NESTS.splitlines()))
