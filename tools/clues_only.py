@@ -911,6 +911,7 @@ WHOLE_BARRED = {
 
 
 # On a barred list and its fill: the page draws one light with neither a number nor a clue, whose answer the solve gives.
+# A list with the page's own `bars` names each such light in `unnumberedRuns`, and its fill gives a list of their answers.
 UNNUMBERED = "unnumbered"
 
 
@@ -971,29 +972,44 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
 def _proved_bars_build(record, answers):
     """_barred_book_build where the record holds the `bars` proved for it (its list may print no numbers), and in `grid` the
     squares in no light: `answers`, each list in the order of its lights, all known, have to be as long as those lights and
-    agree at every crossing."""
-    from grid_lights import light_cells
+    agree at every crossing. A light the page neither numbers nor clues is in the record's `unnumberedRuns`, and its answer
+    in `answers["unnumbered"]`, in their order."""
     import source_rows
+    from reconstruct_grid import run_cells
     bars, size = record["bars"], record["dimensions"]
     if (len(bars[0]), len(bars)) != (size["cols"], size["rows"]):
         return None, ["the record's own bars are not of its size"]
-    drawn = ["".join("#" if shut == "#" else bar for shut, bar in zip(*rows)) for rows in zip(record.get("grid") or bars, bars)]
+    runs, bare = record.get("unnumberedRuns") or [], answers.get(UNNUMBERED) or []
+    if len(runs) != len(bare) or not all(bare):
+        return None, [f"the page draws {len(runs)} lights with neither number nor clue and the fill answers {len([w for w in bare if w])}"]
+    if odd := set(_bare_runs(record)) - {slot[1:] for slot in numbered_slots(_drawn(record))}:
+        return None, [f"unnumberedRuns: {way} from ({x}, {y}) is no light of the record's bars" for x, y, _, way in sorted(odd)]
     spec = _printed_lights(record)
     if source_rows.counts_altered(record["id"], record.get("preamble")):
         spec = [[(light[0], None, *light[2:]) for light in lights] for lights in spec]
-    entries, problems = entries_from_slots(numbered_slots(drawn), *spec)
+    entries, problems = entries_from_slots(_own_slots(record), *spec)
     if problems:
         return None, problems
     held, seen = {}, {d: iter(answers[d]) for d in DIRECTIONS}
-    for (n, d), at in sorted(light_cells(drawn).items()):
-        word = next(seen[d]) or ""
+    lights = [(f"{n}-{d}", [(y + i, x) if d == "down" else (y, x + i) for i in range(run)], next(seen[d]) or "")
+              for n, x, y, run, d in _own_slots(record)]
+    lights += [(f"the unnumbered {run['direction']} light from ({run['x']}, {run['y']})", run_cells(run), word)
+               for run, word in zip(runs, bare)]
+    for name, at, word in lights:
         if len(word) != len(at) or any(held.setdefault(square, ch) != ch for square, ch in zip(at, word)):
-            return None, [f"{n}-{d}: the record's own bars do not hold {word or 'an answer not given'}"]
+            return None, [f"{name}: the record's own bars do not hold {word or 'an answer not given'}"]
     altered, why = _altered_counts(record, entries)
     if why:
         return None, [why]
     puzzle, problems = _book_puzzle(record, entries, size["cols"], size["rows"], altered)
-    return (None, problems) if problems else ({**puzzle, "bars": list(bars)}, [])
+    if problems:
+        return None, problems
+    puzzle["bars"] = list(bars)
+    if runs:
+        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in run_cells(run)], "solution": word}
+                             for run, word in zip(runs, bare)]
+        puzzle["unnumberedRuns"] = [dict(run) for run in runs]
+    return puzzle, []
 
 
 def _altered_counts(record, entries):
@@ -1196,12 +1212,29 @@ def perimeter(record, answers):
     return "".join(words), None
 
 
-def numbered_slots(rows):
+def numbered_slots(rows, bare=()):
     """[(number, x, y, length, direction)] of the lights of a grid's rows or a barred one's `bars`, numbered in
-    reading order, as slots_of's."""
+    reading order, as slots_of's. `bare`: the (x, y, length, direction) of lights the page does not number, left out."""
     import jigsaw_fit
     numbers = {}
-    return [(numbers.setdefault((x, y), len(numbers) + 1), x, y, run, d) for x, y, run, d in jigsaw_fit.slots(rows)]
+    return [(numbers.setdefault((x, y), len(numbers) + 1), x, y, run, d) for x, y, run, d in jigsaw_fit.slots(rows)
+            if (x, y, run, d) not in bare]
+
+
+def _drawn(record):
+    """`record`'s own `bars`, with a "#" at each square its `grid` shuts."""
+    bars = record["bars"]
+    return ["".join("#" if shut == "#" else bar for shut, bar in zip(*rows)) for rows in zip(record.get("grid") or bars, bars)]
+
+
+def _bare_runs(record):
+    """The `unnumberedRuns` of `record` in numbered_slots' shape."""
+    return [(run["x"], run["y"], run.get("length", 2), run["direction"]) for run in record.get("unnumberedRuns") or ()]
+
+
+def _own_slots(record):
+    """numbered_slots of the bars `record` holds, numbered as its page is."""
+    return numbered_slots(_drawn(record), _bare_runs(record))
 
 
 def fit_jigsaw(record, answers):
@@ -1534,6 +1567,10 @@ def implausible(record):
     clues = record["clues"]
     if "across" not in clues or "down" not in clues:
         return None   # a jigsaw (cluesUnplaced): no grid to argue from
+    if grid_kind(record) == "barred":
+        # A Listener grid need not be symmetric, its list leaves out the lights the setter does not clue, and a count
+        # may be the answer's and not the light's: only the page's own bars can be held against the list.
+        return _unlike_its_bars(record) if record.get("bars") and numbered(record) else None
     why = implausible_lengths([light.get("length") for light in clues["across"]],
                               [light.get("length") for light in clues["down"]])
     if not why:
@@ -1543,6 +1580,17 @@ def implausible(record):
     if ways is None or any(implausible_lengths(w["across"], w["down"]) is None for w in ways):
         return None
     return why
+
+
+def _unlike_its_bars(record):
+    """Why the printed `bars` of a numbered `record` are not its list's: the lights one of the two has and the other has
+    not, or None. A numbered light the setter left unclued is on the list, as "See preamble"."""
+    drawn = {f"{n}-{d}" for n, _, _, _, d in _own_slots(record)}
+    listed = {f"{light['number']}-{d}" for d in DIRECTIONS for light in record["clues"][d]}
+    if drawn == listed:
+        return None
+    return "; ".join(f"{what} {', '.join(sorted(lights, key=lambda eid: (int(eid.split('-')[0]), eid)))}" for what, lights in (
+        ("its bars draw no", listed - drawn), ("its clue list leaves out", drawn - listed)) if lights)
 
 
 def implausible_lengths(across, down):

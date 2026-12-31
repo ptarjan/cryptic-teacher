@@ -72,6 +72,39 @@ if puzzle:
     check("it is held as an unclued run", ([light["solution"] for light in puzzle["unclued"]], puzzle["unnumberedRuns"][0]["length"],
                                            len(puzzle["entries"])), ([bare], len(bare), len(light_cells(DNB)) - 1))
 
+# With the page's own bars on the record, its `unnumberedRuns` places any number of such lights (book-31003 has twelve).
+many, given = held("book-31044", DNB)
+starts, runs, bare = {}, [], []
+for (number, way), cells in light_cells(DNB).items():
+    starts.setdefault(number, []).append((way, cells))
+gone = [n for n, lights in sorted(starts.items()) if len(lights) == 1 and len(lights[0][1]) > 4][:3]
+for n in gone:
+    way, cells = starts[n][0]
+    at = next(i for i, light in enumerate(many["clues"][way]) if light["number"] == n)
+    many["clues"][way].pop(at)
+    bare.append(given[way].pop(at))
+    runs.append({"x": cells[0][1], "y": cells[0][0], "direction": way, "length": len(cells)})
+for light in many["clues"]["across"] + many["clues"]["down"]:
+    light["number"] -= sum(n < light["number"] for n in gone)
+many["bars"] = DNB
+check("the bars draw lights the list leaves out", "its clue list leaves out" in (clues_only.implausible(many) or ""), True)
+many["unnumberedRuns"] = runs
+check("each run named, the list is whole", clues_only.implausible(many), None)
+puzzle, problems = clues_only.promote(many, {**given, "unnumbered": bare})
+check("three lights with neither number nor clue are held", (problems, puzzle and (
+    puzzle["unnumberedRuns"], [light["solution"] for light in puzzle["unclued"]], puzzle["bars"],
+    sorted({e["number"] for e in puzzle["entries"]})[-1])), ([], (runs, bare, DNB, len(starts) - 3)))
+check("an answer short is refused", clues_only.promote(many, {**given, "unnumbered": bare[:2]})[0], None)
+check("a letter that does not cross is refused",
+      clues_only.promote(many, {**given, "unnumbered": ["?" * len(bare[0]), *bare[1:]]})[0], None)
+check("a run that is no light is refused", clues_only.promote(
+    {**many, "unnumberedRuns": [{**runs[0], "length": runs[0]["length"] - 1}, *runs[1:]]}, {**given, "unnumbered": bare})[0], None)
+
+# A barred list is not held to a blocked grid's symmetry: book-31025 leaves out ten lights its setter did not clue.
+part = {**record, "clues": {"across": record["clues"]["across"][1:], "down": record["clues"]["down"]}}
+check("the list is out of mirror", clues_only.implausible({**part, "id": "book-8001", "number": 8001}) is None, False)
+check("a barred one is no worse for it", clues_only.implausible(part), None)
+
 # book-31046's counts are its answers'; the four its preamble says are entered in code take two squares a letter.
 coded, squares = held("book-31046", DNB)
 even = [light for d in clues_only.DIRECTIONS for light in coded["clues"][d] if light["length"] % 2 == 0]
