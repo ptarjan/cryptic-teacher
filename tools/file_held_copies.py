@@ -246,8 +246,9 @@ RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s
 
 #: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", ",4,16,10 ",
 #: "and 11 Across ", "and 9 " before the clue's capital (FT 9334's "1 and 9 Sound of clean hair"), "& 21 across. "
-#: (sundaytel-255): a direction in small letters is the label's only with its stop.
-LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}(?:\s+(?:across|down)\.\s+|[ADUBR]?(?:\s+|(?=[,&])))|and\s+[0-9]{1,2}\s+(?:(?:Across|Down)\s+|(?=[A-Z])))+")
+#: (sundaytel-255), "& 13 down " before the clue's capital (Listener 88's "1 & 13 down Her image."): a direction in small
+#: letters is the label's only with its stop or before that capital ("2 & 3 down to earth" keeps its words).
+LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}(?:\s+(?:across|down)(?:\.\s+|\s+(?=[\"'(\u2018\u201c]*[A-Z]))|[ADUBR]?(?:\s+|(?=[,&])))|and\s+[0-9]{1,2}\s+(?:(?:Across|Down)\s+|(?=[A-Z])))+")
 
 
 #: A pointer whose number the page sets in brackets, "See (29)", which is no count.

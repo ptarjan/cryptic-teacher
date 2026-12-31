@@ -140,6 +140,16 @@ def test_a_linked_label_that_says_its_direction_in_a_word_leaves_none_of_it_in_t
             ("(2, 3) down to earth", "4,3")]
 
 
+def test_a_small_letter_direction_before_the_clues_capital_is_the_labels():
+    """Listener 88: "1 & 13 down Her image." left "down" at the head of the clue."""
+    with tempfile.TemporaryDirectory() as folder:
+        typed = Path(folder) / "typed.txt"
+        typed.write_text("A 1 & 13 down Her image.\nA 4 & 5 down \u201cHer\u201d image (4, 3)\nD 2 & 3 down to earth (4, 3)\n",
+                         encoding="utf-8")
+        assert [text for text, _ in held.typed_clues([typed])[0].values()] == [
+            "(1, 13D) Her image.", "(4, 5D) \u201cHer\u201d image", "(2, 3) down to earth"]
+
+
 def test_a_words_note_keeps_its_words_and_its_figures_are_the_count():
     with tempfile.TemporaryDirectory() as folder:
         typed = Path(folder) / "typed.txt"
