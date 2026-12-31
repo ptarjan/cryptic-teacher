@@ -2098,7 +2098,8 @@ Other fields:
   letters, the number over it being too blurred to read: `solved` of the puzzle's `lights` had answers made from the
   clues alone, and `agreed` of them read letter for letter the same (`tools/hand_answers.py`, `named_by_letters`).
 - `solutions.proved` ({squares, lights}) lists the squares a torn or blurred print of the solution leaves unread
-  (`x`, `y`, `letter`) and the sums that prove them, by entry id: `is` the sum, `why` how the clue says it. Only for a puzzle
+  (`x`, `y`, `letter`) and the sums that prove them, by entry id: `is` the sum, `also` a second one its clue gives, `phrase`
+  the stock phrase that says its words, `why` how the clue says it. Only for a puzzle
   whose answers are numbers written in letters; no reader read these letters (`tools/proved_squares.py`).
 - `solutions.corrected` ([{entry, was, now, date}]) lists a model's own answers replaced later by ones
   worked out from the clue: by an annotate run's `answer` (`apply_annotations.model_corrections`), or by

@@ -532,6 +532,7 @@ wide = {"sums": {"in": "letters", "words": "A=1, B=2 ... Y=25, Z=0"}, "entries":
 seen = {**{(x, 0): ch for x, ch in enumerate("WHOLES")}, **{(2, y): ch for y, ch in enumerate("OAKEN")}}
 over = proved_squares.spell(value("OAKEN") - value("BAD"))
 good = {"2-down": {"is": f"BAD + {over}", "why": "BAD more"}}
+wide["entries"][1]["clue"] = {"text": f"{over} more than bad."}
 
 
 def prove(proofs, torn_=((2, 1),), said=("?", "?", "?"), of=wide):
@@ -553,7 +554,34 @@ check("a sum that names a light not read whole is refused", "read whole" in prov
 check("a sum can name a light that is read", "is WHOLES" in prove(one("1-across"))[1] or "squares" in prove(one("1-across"))[1])
 check("a figure the clue does not print is a choice, and a big one could be anything",
       "luck" in prove(one(str(value("OAKEN"))))[1])
-check("too few letters read prove nothing", "luck" in prove(good, torn_=((2, 1), (2, 2), (2, 3)))[1])
+check("too few letters read prove nothing", "luck" in prove(good, torn_=((2, 1), (2, 2), (2, 3), (2, 4)))[1])
+silent = {**wide, "entries": [wide["entries"][0], {**wide["entries"][1], "clue": {"text": "How many?"}}]}
+check("a word the clue does not print is a choice: two of them on four letters could be any two", "luck" in prove(good, of=silent)[1])
+# Listener 287, 34 across, 34 down and 35 down: TAX, JET and BAD, and THESE less RUE, agreed on three wrong letters
+torn = {"sums": wide["sums"], "entries": [
+    {**entry(34, "across", 0, 0, "WOLX", ""), "clue": {"text": "Progression to infinity divided by 26."}},
+    {**entry(34, "down", 0, 0, "WBA", ""), "clue": {"text": "Must 3 less by 82 to become very small."}},
+    {**entry(35, "down", 2, 0, "LFX", ""), "clue": {"text": "Five-sixths is black enough, but the rest is absolutely bad."}}]}
+seen287 = {(3, 0): "X", (0, 1): "B", (0, 2): "A", (2, 1): "F", (2, 2): "X"}
+right = {"34-across": {"is": "(WORLD - END) / 26", "phrase": "WORLD WITHOUT END", "why": "x"},
+         "34-down": {"is": "WAX + 3", "also": "WEE - 82", "why": "x"}, "35-down": {"is": "6 * BAD", "also": "JET * 6 / 5", "why": "x"}}
+
+
+def prove287(**other):
+    return proved_squares.proved(torn, seen287, {(x, 0): ["?"] * 3 for x in range(3)}, {**right, **{k.replace("_", "-"): {**v, "why": "x"} for k, v in other.items()}})
+
+
+check("sums that say their numbers twice, and a stock phrase, prove what three letters check",
+      prove287() == ({(0, 0): "W", (1, 0): "O", (2, 0): "L"}, None))
+wrong = {"_".join(k.split("-")): v for k, v in {"34-across": {"is": "(THESE - RUE) / 26"}, "34-down": {"is": "TAX + 3"}, "35-down": {"is": "JET + BAD"}}.items()}
+check("wrong sums that agree with one another are refused as luck", "luck" in prove287(**wrong)[1])
+check("a sum of one unprinted word on three letters is not enough", "luck" in prove287(**{"34_down": {"is": "WAX + 3"}})[1])
+check("a second sum must come to the same number", "second sum" in prove287(**{"34_down": {"is": "WAX + 3", "also": "WEE - 81"}})[1])
+check("a second sum shares no word with the first", "second sum" in prove287(**{"34_down": {"is": "WAX + 3", "also": "WAX + 4 - 1"}})[1])
+check("a second sum of figures alone is none", "second sum" in prove287(**{"34_down": {"is": "WAX + 3", "also": str(value("WBA"))}})[1])
+check("a phrase says its part of the sum", "no part" in prove287(**{"34_across": {"is": "(WORLD - END) / 26", "phrase": "WORLD AND END"}})[1])
+check("a product made to divide shows nothing by dividing", [proved_squares.shares(proved_squares.ast.parse(t, mode="eval").body)
+                                                           for t in ("(BAD - A) / 7", "BAD / 7", "7 * BAD / 7", "BAD + 7")] == [7, 7, 1, 1])
 check("a square no proof reaches is refused", "in no light" in prove(good, torn_=((2, 1), (4, 0)))[1])
 check("a proof of a light with nothing torn is refused", "no light with a square" in prove(
     {**good, "1-across": {"is": "WHOLES", "why": "x"}})[1])

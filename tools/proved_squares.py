@@ -14,15 +14,32 @@ in a proved light and proved() finds none of these:
 - a letter that is not the one read there, or not the one another proof gives;
 - a letter two readers typed otherwise;
 - a sum that could fit by luck. A light's checks are its letters that were read or that another proof gives, less one for
-  each reader who typed another letter there. 26 ** checks must be at least 1,000 for each way the sum could have been
-  chosen: one more than each figure in it that the light's clue does not print, times the number of lights for each
-  light it names. Proofs that share open squares lean on each other,
-  so together, with no open square counted twice, they need 100 a light, times those ways, as well.
+  each reader who typed another letter there. 26 ** checks, times what the sums show of themselves (below), must be 100 for
+  each way the light's sums could have been chosen:
+    a word the clue does not print                                100 (what a clue may stand for)
+    a figure the clue does not print or say                        one more than it
+    a light it names                                              the number of lights
+    each join                                                     2 (read the other way about)
+    a `phrase`: a stock phrase that says words and their joins    1,000, for all of them
+  Proofs that share open squares lean on each other, so together, no square counted twice, they need the product of what
+  each needs.
+
+A proof may show more than its letters. A sum or difference divided by a figure is whole one time in that figure. And a clue
+that says its number twice gives a second sum, in `also`, which must share no word or light with the first and come to the same
+number: that counts as one letter less than the light has, as words picked for one light may well start alike:
+
+    {"34-down": {"is": "WAX + 3", "also": "WEE - 82", "why": "It must wax, 3 less, by 82 to become wee"},
+     "34-across": {"is": "(WORLD - END) / 26", "phrase": "WORLD WITHOUT END", "why": "..."}}
+
+These prices were set after the first version counted words as free: on Listener 287 TAX + 3 for "Must 3 less", JET + BAD, and
+any of 68 pairs like (THESE - RUE) / 26 passed it together, and gave wrong letters. Of the 13,202,999 sums of that last shape
+in tools/data/lexicon.tsv's words 1 in 695,000 fits its light; of 8,631,840 like BASE + HENRY / 3 one does, itself.
 
 What it cannot judge is whether the clue says the sum: `why` says how it does, for the reviewer and the file.
 """
 import ast
 import collections
+import math
 import operator
 import re
 from fractions import Fraction
@@ -30,6 +47,13 @@ from fractions import Fraction
 from groups import cells, entry_id
 
 DIGITS = "ZABCDEFGHIJKLMNOPQRSTUVWXY"
+#: What each choice in a sum costs, and how many times over the letters must pay for them all.
+WORD, PHRASE, JOIN, MARGIN = 100, 1000, 2, 100
+#: The words of a phrase that say a join.
+SAYS = {"+": {"AND", "PLUS", "WITH"}, "-": {"WITHOUT", "LESS", "MINUS"}, "*": {"TIMES"}, "/": {"OVER"}}
+#: The figures a clue prints in words ("Five-sixths", "one-twelfth", "twice as much").
+IN_WORDS = [r"one\b|once", r"two\b|twice|hal(?:f|ves)|second|doubl", "three|thrice|third|trebl|tripl", "four|quarter", "five|fifth", "six", "seven",
+            "eight", "nine|ninth", r"ten\b|tenth", "eleven", "twel(?:ve|fth)"]
 LIGHT = re.compile(r"\b(\d+)-(across|down)\b")
 JOINS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
 
@@ -80,6 +104,34 @@ def worked(sum_, read):
         raise ValueError(f"no sum: {err}") from None
 
 
+def shares(tree):
+    """The figure that divides a sum or difference and need not have (1: nothing does): a product may be made to divide."""
+    if not (isinstance(tree, ast.BinOp) and isinstance(tree.op, ast.Div) and isinstance(tree.right, ast.Constant)):
+        return 1
+    made = any(isinstance(n, ast.BinOp) and not isinstance(n.op, (ast.Add, ast.Sub)) for n in ast.walk(tree.left))
+    return 1 if made else tree.right.value
+
+
+def choices(sum_, figures, clue, lights, phrase=None):
+    """The ways `sum_`, with `figures` in it, could have been chosen for a light clued `clue`, of a grid of `lights`; ValueError
+    where `phrase` does not say a part of it."""
+    ways, bare = 1, re.sub(r"\s+", "", sum_).upper()
+    if phrase:
+        said = "".join(next((join for join, words in SAYS.items() if w in words), w) for w in re.findall("[A-Z]+", phrase.upper()))
+        if said not in bare or not re.search(r"[A-Z][-+*/][A-Z]", said):
+            raise ValueError(f"no part of {sum_} is what {phrase!r} says")
+        ways, bare = PHRASE, bare.replace(said, "0", 1)
+    ways *= lights ** len(LIGHT.findall(bare.lower()))
+    bare = LIGHT.sub("0", bare.lower()).upper()
+    printed = set(map(int, re.findall(r"\d+", clue)))
+    printed |= {n for n, word in enumerate(IN_WORDS, 1) if re.search(rf"\b(?:{word})", clue, re.I)}
+    for figure in figures:
+        ways *= 1 if figure in printed else figure + 1
+    for word in re.findall("[A-Z]+", bare):
+        ways *= 1 if len(word) > 2 and re.search(rf"\b{word}", clue.upper()) else WORD
+    return ways * JOIN ** len(re.findall(r"(?<=[A-Z0-9)])(?:\*\*|[-+*/])", bare))
+
+
 def proved(puzzle, letters, unread, proofs):
     """({(x, y): letter}, None) of the squares of `unread` ({(x, y): what each reader typed}) that `proofs` prove, or
     (None, why); `letters` is {(x, y): the letter settled there by reading}."""
@@ -88,23 +140,29 @@ def proved(puzzle, letters, unread, proofs):
         return None, "its answers are not numbers written in letters, A=1 to Z=0"
     lights = {entry_id(e): list(cells(e)) for e in puzzle["entries"]}
     read = {lid: "".join(letters[c] for c in at) for lid, at in lights.items() if all(c in letters for c in at)}
-    printed = {entry_id(e): re.findall(r"\d+", (e.get("clue") or {}).get("text") or "") for e in puzzle["entries"]}
-    given, ways = collections.defaultdict(dict), {}
+    clues = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in puzzle["entries"]}
+    given, ways, shown = collections.defaultdict(dict), {}, {}
     for lid, proof in proofs.items():
-        if set(proof) != {"is", "why"} or not all(isinstance(v, str) and v.strip() for v in proof.values()):
+        if not {"is", "why"} <= set(proof) <= {"is", "why", "also", "phrase"} or not all(isinstance(v, str) and v.strip() for v in proof.values()):
             return None, f"the proof of {lid} needs `is` and `why`"
         if not set(lights.get(lid, ())) & set(unread):
             return None, f"{lid} is no light with a square to prove"
         try:
             value, figures = worked(proof["is"], read)
+            ways[lid] = choices(proof["is"], figures, clues.get(lid, ""), len(lights), proof.get("phrase"))
+            shown[lid] = shares(ast.parse(LIGHT.sub("0", proof["is"]), mode="eval").body)
+            if "also" in proof:
+                again, figures = worked(proof["also"], read)
+                ways[lid] *= choices(proof["also"], figures, clues.get(lid, ""), len(lights))
+                shown[lid] *= 26 ** (len(lights[lid]) - 1)
+                parts = [set(re.findall(r"\d+-(?:across|down)|[A-Z]+", proof[key])) for key in ("is", "also")]
+                if again != value or parts[0] & parts[1] or not parts[1]:
+                    return None, f"the second sum of {lid} is not another sum of the same number"
         except ValueError as err:
             return None, f"the proof of {lid}: {err}"
         word = spell(int(value)) if value.denominator == 1 and value > 0 else None
         if word is None or len(word) != len(lights[lid]):
             return None, f"{lid} is {word or value} by its proof, and the light has {len(lights[lid])} squares"
-        ways[lid] = len(lights) ** len(LIGHT.findall(proof["is"]))
-        for figure in figures:
-            ways[lid] *= 1 if str(figure) in printed[lid] else figure + 1
         for at, ch in zip(lights[lid], word):
             if at in letters and letters[at] != ch:
                 return None, f"{lid} is {word} by its proof, and row {at[1] + 1} column {at[0] + 1} is read {letters[at]}"
@@ -130,13 +188,11 @@ def proved(puzzle, letters, unread, proofs):
         left -= group
         for lid in sorted(group):
             checks = sum((at in letters or len(given[at]) > 1) - against.get(at, 0) for at in lights[lid])
-            if 26 ** max(checks, 0) < 1000 * ways[lid]:
+            if 26 ** max(checks, 0) * shown[lid] < MARGIN * ways[lid]:
                 return None, f"the proof of {lid} could fit by luck: {checks} letters check it"
         squares = {at for lid in group for at in lights[lid]} & set(unread)
         checks = sum(len(lights[lid]) for lid in group) - len(squares) - sum(against[at] for at in squares)
-        need = 1
-        for lid in group:
-            need *= 100 * ways[lid]
-        if 26 ** max(checks, 0) < need:
+        need = math.prod(MARGIN * ways[lid] for lid in group)
+        if 26 ** max(checks, 0) * math.prod(shown[lid] for lid in group) < need:
             return None, f"the proofs of {', '.join(sorted(group))} could fit by luck: {checks} letters check them together"
     return out, None
