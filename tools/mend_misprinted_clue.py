@@ -74,18 +74,33 @@ def _letters(text):
     return re.sub(r"[\W_]", "", text.casefold())
 
 
+def _bare_tokens(text):
+    """[(word, start, end)] of `text`'s words, straight-quoted and without the apostrophes at their
+    edges: the quotation mark in "'He" is no part of the word, and neither a lone mark nor a blank is
+    one (listener-541 15-down: "'He looked again ..." read as debris became "'He He looked again ...")."""
+    out = []
+    for m in WORD.finditer(text):
+        t = straight(m.group())
+        w = t.strip("'")
+        if _letters(w):
+            s = m.start() + len(t) - len(t.lstrip("'"))
+            out.append((w, s, s + len(w)))
+    return out
+
+
 def _debris_window(quoted, clue):
     """(the clue with each long quote's debris window replaced by the quote's own words, [(window, quote)])
     for a quote the clue does not hold as written. The window is the one run of clue tokens whose letters
     (spacing and apostrophes ignored) lie within DEBRIS_EDITS of the quote's, and every token of it the
     quote does not use must be no word (not the lexicon's nor the corpus's: a real word the quote
-    skipped, 'pie' in 'American pie pioneer', is the model's slip), not a bare number. None, [] when
+    skipped, 'pie' in 'American pie pioneer', is the model's slip), not a bare number. Letters that
+    are all the quote's (a spacing slip, 'eighthtrick') are the closest window there is. None, [] when
     no quote has exactly one such window."""
     pairs = []
     for q in quoted:
-        qt = [(m.group(), m.start(), m.end()) for m in WORD.finditer(q)]
+        qt = _bare_tokens(q)
         qkey = _letters(q)
-        toks = [(m.group(), m.start(), m.end()) for m in WORD.finditer(clue)]
+        toks = _bare_tokens(clue)
         low = [t[0].casefold() for t in toks]
         want = [t[0].casefold() for t in qt]
         if len(qkey) < DEBRIS_MIN_LETTERS or len(qt) < 2 or any(
@@ -104,7 +119,7 @@ def _debris_window(quoted, clue):
                 if not gap or any(g.isdigit() or ocr_clues.known(g) for g in gap):
                     continue
                 d = V.edit_distance(key, qkey)
-                if 0 < d <= DEBRIS_EDITS:
+                if d <= DEBRIS_EDITS:
                     best.append((d, i, j))
         if not best:
             continue

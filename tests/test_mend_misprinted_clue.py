@@ -128,6 +128,17 @@ check("a bare number in the window is not debris",
       M.repaired(["Chou somehow revealed a painful expression"], "Chou somehow revealed 8 painful expression")[0] is None)
 check("a quote the clue holds as written needs no window",
       M.repaired(["Master with nItalian's enthusiasm"], "Master with nItalian's enthusiasm?")[0] is None)
+# an opening quotation mark is no part of the word it stands on (12-31: 27 clues had their first word
+# doubled and their last blank taken: "'He He looked again and found it was a.")
+check("a quote that starts at the clue's quotation mark is held as written",
+      M.repaired(["He looked again and found it was a"], "'He looked again and found it was a ——'.") == (None, []))
+check("a mend inside a quotation keeps its marks and blank",
+      M.repaired(["He looked forming a league with a"], "'He looked forming inga league with a ——'.")[0]
+      == "'He looked forming a league with a ——'.")
+check("two words run together are the closest window",
+      M.repaired(["In the eighth trick"], "In the eighthtrick?")[0] == "In the eighth trick?")
+check("a stray mark between two words is the closest window",
+      M.repaired(["A source of oil"], "A source'of oil")[0] == "A source of oil")
 
 # one short word (or a possessive 's) the scan dropped: the model quotes it restored, gives the clue as
 # scanned as printedClue and names the word in its evidence (telegraph-7742, 7719, 8473)
