@@ -45,8 +45,8 @@ def rekey(pairs):
     sub = rekeyer(pairs)
     for name in REKEYED:
         path = root / name
-        path.write_text(sub(path.read_text(encoding="utf-8")), encoding="utf-8")
-    from json_merge import dump_lines
+        write_atomic(path, sub(path.read_text(encoding="utf-8")))
+    from json_merge import dump_lines, write_atomic
     sharded_table.update("source_clue_wrong", sharded_table.changes(clue_before, clue_after))
     import puzzle_rows
     import puzzle_paths
@@ -62,11 +62,11 @@ def rekey(pairs):
     ninas = root / "tools" / "data" / "ninas.json"
     held = ninas.read_text(encoding="utf-8")
     if (text := sub(held)) != held:
-        ninas.write_text(dump_lines(json.loads(text)), encoding="utf-8")
+        write_atomic(ninas, dump_lines(json.loads(text)))
     backlog_path = root / va.BACKLOG_PATH.relative_to(TOOLS.parent)
     held = backlog_path.read_text(encoding="utf-8")
     if (text := sub(held)) != held:   # else left as it is laid out
-        backlog_path.write_text(json.dumps(
+        write_atomic(backlog_path, json.dumps(
             {k: v if k == "_why" else dict(sorted(v.items(), key=va._sort_key))
              for k, v in json.loads(text).items()}, indent=1) + "\n")
     import blog_store
