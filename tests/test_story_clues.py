@@ -77,6 +77,22 @@ def test_uncited_lights_the_page_counts_as_unclued_are_no_slip():
     assert "no cite of" in read("The 3 unclued lights are islands. " + text)[1]
 
 
+def test_the_page_may_spell_its_count_of_unclued_lights():
+    """The Listener No 2085: "The twenty-five unclued lights are names of Scottish hills"."""
+    text = STORY.replace("5 (5)", "it").replace("4B (5)", "she")
+    assert read("The two unclued lights are hills. " + text)[1] is None
+    assert "no cite of" in read("The twenty-two unclued lights are hills. " + text)[1]
+
+
+def test_one_count_may_stand_after_two_lights():
+    """The Listener No 2085: "a holiday home at 34U, 44U(4)", two lights of two squares, and "5D, 39D (4)"."""
+    text = STORY.replace("5 (5)", "5A")
+    found, why = read(text.replace("1A (5) met a 1D (5)", "1A, 1D (10)"))
+    assert why is None, why
+    assert "cites do not fit" in read(text.replace("1A (5) met a 1D (5)", "1A, 1D (9)"))[1]
+    assert "cites do not fit" in read(text.replace("1A (5) met a 1D (5)", "1A and 1D (10)"))[1]
+
+
 def test_a_page_that_cites_few_lights_is_no_story():
     assert read("See 1A and nothing else.") is None
 

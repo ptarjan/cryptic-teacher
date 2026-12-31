@@ -1927,7 +1927,7 @@ tree.
   light's own; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
   verse ends and ` //` where an empty line follows; `_words_` in italics. A clue under a heading of diagonals also has its number
   and compass direction, `A 5 (5SE) the clue (6)`. A running text whose clues are not told apart is one `= ` line
-  of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE`, `# piece 4` or `# lines KEY WORDS` (a line `A .` for each of its), then its rows, squares
+  of `<id>.loose` under `## running text`, with an empty `<id>.txt`; its cites stay as printed, one count after two lights too ("34U, 44U(4)"). In `<id>.figures`: `# code CODE SQUARE`, `# piece 4` or `# lines KEY WORDS` (a line `A .` for each of its), then its rows, squares
   apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`; or `# box`, its line `. W .` and `at: 2.1`; or `# stave treble`, then its notes;
   or `# diagram NAME` (`# diagram [to fill] NAME`), rows as a code's with `4:R` for a number and `(R)` for a circle, then `bars: .r.` a row and
   `shaded: 0,1`; or `# sketch NAME`, then `size: 4 3`, `line: 0,0 4,3 dashed arrow`, `circle: 2,1.5 0.5` and `word: 2,1.5 A`; and `after: as shown here:`

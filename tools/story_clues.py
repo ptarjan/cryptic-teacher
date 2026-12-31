@@ -5,6 +5,7 @@ import collections
 import re
 
 import reconstruct_grid as rg
+from column_words import number_said
 from light_cites import cites
 
 #: Answers that are all entered with as many letters left out: their counts are that many more than their squares.
@@ -12,8 +13,8 @@ LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecu
 FEW = {"two": 2, "three": 3, "four": 4}
 #: The page's own key to its way letters, "B = Back : D = Down : U = Up." The story starts after it.
 KEY = re.compile(r"(?<![\w.])[ABDRU]\s*=\s*(?:Across|Back|Down|Up|Revers\w*)\b[.;:,]?\s*")
-#: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands."
-UNCLUED = re.compile(r"\b[Tt]he (\d+) unclued lights\b")
+#: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands", "The twenty-five ...".
+UNCLUED = re.compile(r"\b[Tt]he (\d+|[a-z]+(?:-[a-z]+)?) unclued lights\b")
 SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
 #: The paper's own wrong cite, as its row of paper_error_notes.json quotes it: "“25 Dn.” should read “26 Dn.”".
 MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
@@ -60,6 +61,24 @@ def mended(story, note, starts):
     return story
 
 
+def joined(found, story, starts):
+    """`found` (cites of `story`) with the lights one count is printed after read as one cite, "34U, 44U(4)", "in the 37A,
+    36A(5) of": cites with a way letter, commas alone between them, where the count is not its own light's and is the sum
+    of theirs. `starts`: {number: {way: length}}."""
+    size = lambda cite: sum(starts.get(n, {}).get(way, 99) for n, way, _ in cite[0])
+    out = []
+    for cite in found:
+        chain, count, aslant, where = cite
+        if out and count and not aslant and size(cite) != count:
+            before, uncounted, sloping, start = out[-1]
+            if (uncounted is None and not sloping and all(way for _, way, _ in before + chain)
+                    and re.fullmatch(r"\d+\s?[A-Za-z]+, ?", story[start:where]) and size(out[-1]) + size(cite) == count):
+                out[-1] = before + chain, count, False, start
+                continue
+        out.append(cite)
+    return out
+
+
 def read(texts, grids, numbers, over=(), head=None, note=None):
     """What a page is whose typed preambles are `texts`, its typed grids `grids` and their printed `numbers` ({(y, x): n}), a
     list each by reader: None where it is no story, else ({"preamble", "story", "turned": the lights entered backwards,
@@ -79,7 +98,7 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
             starts[at[cells[0]]][way] = len(cells)
     lights = {(n, way) for n, ways in starts.items() for way in ways}
     printed, story = story, mended(story, note, starts)
-    found = cites(story)
+    found = joined(cites(story), story, starts)
     named = {n for chain, *_ in found for n, *_ in chain}
     if not lights or len(named & set(starts)) < SHARE * len(starts):
         return None
@@ -129,7 +148,7 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
     left = sorted(light for light in lights - set(ways) if starts[light[0]][light[1]] > 2)
     # a page that counts its unclued lights has no slip where the lights without a number and those not cited make that count
     bare = sum(cells[0] not in at and len(cells) > 2 for cells in rg.light_cells(rows).values())
-    if left and (m := UNCLUED.search(preamble)) and int(m[1]) == bare + len(left):
+    if left and (m := UNCLUED.search(preamble)) and number_said(m[1]) == bare + len(left):
         left = []
     if len(left) > 1:
         return None, f"held: clues in running text: no cite of {', '.join(f'{n}-{way}' for n, way in left[:8])}"

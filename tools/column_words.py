@@ -30,7 +30,7 @@ LABEL = re.compile(r"(\d+)(?: and (\d+))?\.?( rev\.?)?")
 SEE = re.compile(r"See (\d+)\.?")
 
 
-def _number(word):
+def number_said(word):
     """The number a `word` of the preamble says ("twenty-seven"), or None."""
     if word.isdigit():
         return int(word)
@@ -48,9 +48,9 @@ def said(preamble):
     form, left, pairs = SAYS.search(text), LEFT.search(text), PAIRS.search(text)
     if not (form and left and pairs):
         return None, "the preamble does not say how the words down the columns are laid out"
-    columns = [_number(w) for w in re.split(r",?\s+and\s+|,\s*", form[2])]
-    told = {"columns": dict.fromkeys(columns, _number(form[1])), "left": "".join(left[1].split()), "pairs": _number(pairs[1]),
-            "sizes": (_number(pairs[2]), _number(pairs[3]))}
+    columns = [number_said(w) for w in re.split(r",?\s+and\s+|,\s*", form[2])]
+    told = {"columns": dict.fromkeys(columns, number_said(form[1])), "left": "".join(left[1].split()), "pairs": number_said(pairs[1]),
+            "sizes": (number_said(pairs[2]), number_said(pairs[3]))}
     if None in (*columns, *told["columns"].values(), told["pairs"], *told["sizes"]):
         return None, "a number in the preamble cannot be read"
     return told, None

@@ -785,6 +785,10 @@ STANDS = {
     # or join changes.
     "07b8634157ede297": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "f2421b4dd4986d5d": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # A story's spelt count of its unclued lights and one count after two of its lights (listener-2085): asked only of a
+    # typed page whose clues are running text, after a page is read and joined. So no read or join changes.
+    "87e12fee03fa75bf": "2dc776f28fd62076",  # the readKey: laptop_ocr.read_key, warm_first
+    "ba15b102c0f1690a": "5fb36882975454bf",  # file_gale_listener's join_key
 }
 
 

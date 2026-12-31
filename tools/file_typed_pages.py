@@ -10034,8 +10034,11 @@ def main(argv=None):
         apart = [story for d in dirs if (story := story_typed(d, stem))]
         head = None
         if apart and "setting" in (forms_of.get(pid) or {}):
-            # lettered cites are the other forms' to hold, but for a page with a light of one square, whose number they have no light at
-            if len(apart) != len(dirs) or any(map(typed_forms.cited, apart)) and not (grids and any(lone_numbers(grids[0], v) for v in numbers)):
+            # lettered cites are the other forms' to hold, but for a page with a light of one square, whose number they have no
+            # light at, and a page that counts the lights it gives no clue to, which they hold for want of one
+            if len(apart) != len(dirs) or any(map(typed_forms.cited, apart)) and not (
+                    grids and any(lone_numbers(grids[0], v) for v in numbers)
+                    or any(story_clues.UNCLUED.search(note_of(d / f"{stem}.note.txt").get("preamble") or "") for d in dirs)):
                 return None
             said = {n: t for n, d in pages[pid].items() if (t := note_of(d / f"{stem}.note.txt").get("preamble"))}
             head, texts = preamble_of(None, said)[0] or "", apart

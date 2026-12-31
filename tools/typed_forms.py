@@ -968,7 +968,8 @@ def cited(text):
 
 def stray_refs(puzzle):
     """The lights cited in running text that no entry answers, or answers at another length: those joined by hyphens are
-    one answer, whose count is of them all. A number with no letter is the light of one square there, or its only one."""
+    one answer, whose count is of them all. A number with no letter is the light of one square there, or its only one. A
+    count that is not its light's may be of two, "34U, 44U(4)" (as story_clues.joined reads it)."""
     lengths, alone, over = {}, {}, {}
     for light, letters in preamble_grants.by_counts(puzzle).items():
         over.setdefault(int(light.split("-")[0]), set()).add(letters)
@@ -977,13 +978,17 @@ def stray_refs(puzzle):
         alone.setdefault(e["number"], []).append(e["length"])
     text = " ".join([str((o.get("clue") or {}).get("text") or "") for o in puzzle.get("offGrid") or ()]
                     + [str(e.get("clue", {}).get("text") or "") for e in puzzle["entries"]])
-    bad = []
-    for lights, count in cited(text):
+    bad, before = [], None  # `before`: (where it ends, squares) of the last cite, where no count follows it
+    for found in CITED.finditer(text):
+        [(lights, count)] = cited(found[0])
         have = [lengths.get((n, "d" if way in "DU" else "a")) if way
                 else alone[n][0] if len(alone.get(n, ())) == 1 else None for n, way in lights]
         # squares that take several letters, by the page's own counts (preamble_grants.by_counts)
         full = len(lights) == 1 and have[0] and count and count > have[0] and count in over.get(lights[0][0], ())
-        if None in have or count and count != sum(have) and not full:
+        both = (before and count and None not in have and all(way for _, way in lights)
+                and text[before[0]:found.start()] in (",", ", ") and before[1] + sum(have) == count)
+        before = None if count or None in have or not all(way for _, way in lights) else (found.end(), sum(have))
+        if None in have or count and count != sum(have) and not full and not both:
             bad.append("-".join(f"{n}{way}" for n, way in lights) + (f" ({count})" if count else ""))
     return bad
 
