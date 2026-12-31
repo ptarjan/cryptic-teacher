@@ -103,6 +103,26 @@
     "answer": "CLERKS",
     "sure": 97,
     "flag": false
+   },
+   "8-down": {
+    "answer": "SHUTUP",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "VENTILATOR",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "HOTNESS",
+    "sure": 88,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "GUNNER",
+    "sure": 82,
+    "flag": false
    }
   }
  },
@@ -417,16 +437,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Closed, or an order to close at all newsagents.",
+    "text": "Closed, or an order to close",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "SHUTUP",
-   "annotationWithheld": {
-    "why": "Closed, or an order to close at all newsagents. (6): 'at all newsagents' appears to be stray text from a neighbouring advertisement run into the clue, and no page image exists to confirm the clue's real wording",
-    "clue": "Closed, or an order to close at all newsagents.",
-    "answer": "SHUTUP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closed",
+      "at": 0,
+      "meaning": "said of a house or shop that is locked and left empty"
+     },
+     {
+      "text": "an order to close",
+      "at": 11,
+      "meaning": "a rude command to stop talking, that is, to close one's mouth"
+     }
+    ],
+    "explanation": {
+     "surface": "A shop is either not open or has been told not to be.",
+     "walkthrough": "What the order wants closed is a mouth, not a door.",
+     "definitionFit": "A house left locked and empty is described this way, and the same words rudely tell someone to be quiet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -438,16 +476,57 @@
    },
    "length": 3,
    "clue": {
-    "text": "This is reversed 20 in down 18 9 country's start",
+    "text": "This is reversed in 20 down",
     "enumeration": "3",
     "countFrom": "grid"
    },
    "solution": "ARE",
-   "annotationWithheld": {
-    "why": "This is reversed 20 in down 18 9 country's start (3): the clue is scrambled with stray words ('18 9 country's start'); it was probably 'This is reversed in 20 down' (ARE backwards in SERAPH), and no page image exists to confirm it",
-    "clue": "This is reversed 20 in down 18 9 country's start",
-    "answer": "ARE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is reversed in 20 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is reversed",
+       "at": 5,
+       "note": "reversed means turned round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in says that the letters wanted lie inside a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "20 down",
+         "at": 20,
+         "gives": "SERAPH",
+         "note": "the entry at 20 down is one of the highest order of angels"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is turned round at another place in the puzzle.",
+     "walkthrough": "There is no ordinary definition: 'This' is the answer itself, and you need 20 down solved before you can find it.",
+     "definitionFit": "The clue's 'this' is a plural form of the verb 'to be', and its letters run backwards inside the angel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -667,16 +746,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "A useful contrivance if you wish to give yourself airs, in moderation anagram for this with 27 across",
+    "text": "A useful contrivance if you wish to give yourself airs, in moderation",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "VENTILATOR",
-   "annotationWithheld": {
-    "why": "A useful contrivance if you wish to give yourself airs, in moderation anagram for this with 27 across (10): the stray words 'anagram for this with 27 across' have run in from the 17 down clue, and no page image exists to confirm the real wording",
-    "clue": "A useful contrivance if you wish to give yourself airs, in moderation anagram for this with 27 across",
-    "answer": "VENTILATOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A useful contrivance if you wish to give yourself airs, in moderation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A useful contrivance if you wish to give yourself airs, in moderation",
+       "at": 0,
+       "note": "airs here are not haughty manners but what you breathe, let into a room a little at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy device helps you to act superior, but not too much.",
+     "walkthrough": "To 'give yourself airs' is to behave as if you were grand; take 'airs' literally and it is a stuffy room that needs help.",
+     "definitionFit": "It is a device that lets a controlled amount of fresh air into a room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "airs"
+    }
    }
   },
   {
@@ -749,16 +850,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "There's mixed across stone in this warm subject",
+    "text": "There's mixed stone in this warm subject",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "HOTNESS",
-   "annotationWithheld": {
-    "why": "There's mixed across stone in this warm subject (7): 'across' is a stray word run in from another clue; the rest suggests an anagram of 'stone' inside HOTNESS, and no page image exists to confirm the real wording",
-    "clue": "There's mixed across stone in this warm subject",
-    "answer": "HOTNESS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's mixed stone in this warm subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's mixed stone in this warm subject",
+       "at": 0,
+       "note": "name a quality of warm things; the letters of 'stone' stand jumbled in the middle of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heated topic turns out to have assorted rock in it.",
+     "walkthrough": "'Mixed stone' is OTNES, seen inside the answer; the first and last letters are not clued.",
+     "definitionFit": "It is the state of having a high temperature, which is warmth and more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
    }
   },
   {
@@ -1459,16 +1581,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "The man behind across down",
+    "text": "The man behind 31 across",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "GUNNER",
-   "annotationWithheld": {
-    "why": "The man behind across down (6): a clue number is missing before 'across' and 'down' is a stray word; it was probably 'The man behind 31 across', and no page image exists to confirm the real wording",
-    "clue": "The man behind across down",
-    "answer": "GUNNER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man behind 31 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man behind 31 across",
+       "at": 0,
+       "note": "31 across is a weapon, so think of the soldier who stands behind it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "You need 31 across first: it is a weapon, and 'behind' is meant literally, as the place where its operator stands.",
+     "definitionFit": "He is the soldier who fires an artillery piece, standing at its rear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
    }
   }
  ]
