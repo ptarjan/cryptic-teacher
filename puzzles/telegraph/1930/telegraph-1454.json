@@ -282,10 +282,53 @@
     "countFrom": "grid"
    },
    "solution": "AVAIL",
-   "annotationWithheld": {
-    "why": "Were I absent, a molten stream would flow the wrong way: the wordplay (LAVA backwards once I is taken out of the answer) uses the whole clue, and no word in it defines AVAIL",
-    "clue": "Were I absent, a molten stream would flow the wrong way",
-    "answer": "AVAIL"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Were",
+       "at": 0,
+       "note": "this opens a condition: the rest describes what is left once a letter is lost, so that letter must be put back in"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "would flow the wrong way",
+         "at": 31,
+         "note": "flowing the wrong way means running backwards, so the letters are read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a molten stream",
+         "at": 15,
+         "gives": "LAVA",
+         "note": "lava is molten rock streaming from a volcano"
+        }
+       ]
+      },
+      {
+       "words": "I absent",
+       "at": 5,
+       "gives": "I",
+       "note": "the letter I is the one the clue says is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker claims that only their presence keeps a volcano's flow on course.",
+     "walkthrough": "'I' looks like the speaker, but it is the letter. The clue describes the answer once that letter has gone and never says what the answer means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -2075,10 +2118,10 @@
    },
    "solution": "WEARISOME",
    "annotationWithheld": {
-    "why": "\"O wise maro\" (anag.): a bare anagram and its label; no word in the clue defines WEARISOME",
+    "why": "Clue as held: \"O wise maro\" (anag.). Its letters have two Os and one E where the answer needs one O and two Es, so 'maro' is probably a misreading of 'mare'; the page is needed to confirm it.",
     "clue": "\"O wise maro\" (anag.)",
     "answer": "WEARISOME",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   }
  ]
