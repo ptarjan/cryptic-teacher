@@ -61,6 +61,9 @@ check("nor for a line a light answers", "answered by the light" in off(1, "CAT",
 check("a refusal writes nothing", loose["solutions"] == {"origin": "unsolved"} and "solution" not in loose["offGrid"][0])
 check("one its clue counts goes in, the print's", off(1, "DOG") is None and loose["offGrid"][0]["solution"] == "DOG"
       and loose["solutions"] == {"origin": "published", "hand": {"1-offgrid": "2026-11-06"}})
+check("a line whose word may have a light is not marked as having none", "notEntered" not in loose["offGrid"][0])
+sense = copy.deepcopy({**loose, "preamble": "At the first a synonym, at the second an antonym, of the word must be entered."})
+check("one whose light holds its synonym is", off(1, "DOG", sense) is None and sense["offGrid"][0]["notEntered"] is True)
 check("a held one is not replaced", "already holds DOG" in off(1, "CAT"))
 check("provenance takes the mark", not any("solutions.hand" in f for f in provenance.check(loose)))
 check("but not on a line without an answer", any("solutions.hand" in f for f in provenance.check(

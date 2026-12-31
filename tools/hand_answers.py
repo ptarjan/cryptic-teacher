@@ -167,6 +167,8 @@ def fill_off_grid(puzzle, number, word, replace=False, today=None):
     was = (item.get("solution") or "").strip()
     if was and was != word and not replace:
         return f"{lid} already holds {was} (--replace to take {word})"
+    if puzzle_integrity.CLUED_UNENTERED.search(puzzle.get("preamble") or ""):
+        item["notEntered"] = True    # as file_typed_pages.ladder_lines marks each at filing: no light holds the word clued
     if was != word:
         item["solution"] = word
         item.pop("annotation", None)

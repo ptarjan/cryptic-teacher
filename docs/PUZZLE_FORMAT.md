@@ -550,7 +550,8 @@ jigsaw's (`cluesUnplaced`).
 Where the preamble says some answers are not for entry (Listener 1146's word ladder, whose verbal clues are bridges between
 the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light
 names it. The key is refused where the printed preamble does not say so. So too where the preamble gives the clues to
-the shorter of two words and enters the longer unclued (Listener 3454): every line is `notEntered`, and the unclued lights
+the shorter of two words and enters the longer unclued (Listener 3454), or enters a synonym and an antonym of each word clued
+(Listener 1583): every line is `notEntered`, and the unclued lights
 stay entries with `"clue": {"lines": []}`. A preamble may say it only by its lights: it
 speaks of unclued entries and counts none, every line has the key, and the lines' own counts are not all lengths of
 those lights (Listener 4050's ingredients). A line of that page that prints only where its

@@ -597,6 +597,10 @@ def test_a_word_ladders_lines_are_marked_by_the_places_they_print():
     split = "The longer word appears as an unclued light while a clue is given to the shorter word."
     assert [bool(x.get("notEntered")) for x in typed.ladder_lines(lines[:2], split)] == [True, True]
     assert puzzle_integrity.NOT_ENTERED.search(split)
+    # Listener 1583: the lights hold a synonym and an antonym of the word clued, which goes in neither.
+    sense = "At the first of the two numbers a synonym, at the second an antonym, of the word must be entered in the diagram."
+    assert [bool(x.get("notEntered")) for x in typed.ladder_lines(lines[:2], sense)] == [True, True]
+    assert typed.ladder_lines(lines[:2], "Each clue is a synonym of the word, which must be entered.") == lines[:2]
 
 
 def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():
