@@ -173,7 +173,8 @@ import {
     if (!ann) return null;
     const at = step || 0;
     if (at && rung !== "blocks") return null;
-    if (rung === "type") return typePrinted(e) ? null : familyAsk(ann);
+    // A clue with no letter in it ("36000", Listener 4023) is told, not asked: no kind on offer describes a bare number.
+    if (rung === "type") return typePrinted(e) || !/\p{L}/u.test(clueText(e)) ? null : familyAsk(ann);
     const tokens = tokensOfClue(e);
     // The indicators are asked together: the question is every indicator not yet shown, and the words pointed at
     // prove whichever of them they name (gradeGuess), each as its own unit.

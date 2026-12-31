@@ -4,6 +4,8 @@
 const T = require("./harness");
 const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, path, pickerRowFor, registry,
   shape } = T;
+// A clue with no letter in it is told its type, not asked (guessAsk), so no test of the question picks one.
+const worded = (e) => /\p{L}/u.test(clueText(e));
 // --- the type rung asks too, and its answer is a family ---
 // Every other part of a clue is something you can be asked to point at. This one
 // is a choice among the seven the site teaches — and a ladder that asks about
@@ -13,7 +15,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
   let found = null;
   for (const id of Object.keys(puzzles).sort()) {
     for (const e of puzzles[id].entries || []) {
-      if (e.annotation && (e.annotation.type || []).length) { found = { id, e }; break; }
+      if (e.annotation && (e.annotation.type || []).length && worded(e)) { found = { id, e }; break; }
     }
     if (found) break;
   }
@@ -159,7 +161,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
       for (const id of Object.keys(puzzles).sort()) {
         for (const e of puzzles[id].entries || []) {
           const t = (e.annotation && e.annotation.type) || [];
-          if (!(e.annotation && !e.annotation.redo && t.length && TYPE_FAMILY[t[0]] === f.name && t.every((k) => TYPE_FAMILY[k] === f.name))) continue;
+          if (!(e.annotation && worded(e) && !e.annotation.redo && t.length && TYPE_FAMILY[t[0]] === f.name && t.every((k) => TYPE_FAMILY[k] === f.name))) continue;
           found = { id, e };
           if (++tried > 25) break;
           if (open(true) !== null) { hit = found; break; }
@@ -190,7 +192,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
     found = null;
     for (const id of Object.keys(puzzles).sort()) {
       for (const e of puzzles[id].entries || []) {
-        if (e.annotation && hits(e.annotation.type || []) >= 2) { found = { id, e }; break; }
+        if (e.annotation && worded(e) && hits(e.annotation.type || []) >= 2) { found = { id, e }; break; }
       }
       if (found) break;
     }
@@ -220,7 +222,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
     found = null;
     for (const id of Object.keys(puzzles).sort()) {
       for (const e of puzzles[id].entries || []) {
-        if (e.annotation && part(e.annotation)) { found = { id, e }; break; }
+        if (e.annotation && worded(e) && part(e.annotation)) { found = { id, e }; break; }
       }
       if (found) break;
     }
@@ -250,7 +252,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
   for (const id of Object.keys(puzzles).sort()) {
     for (const e of puzzles[id].entries || []) {
       const t = (e.annotation || {}).type || [];
-      if (t.includes("charade") && (t.includes("letter_selection") || t.includes("hidden_word"))) {
+      if (worded(e) && t.includes("charade") && (t.includes("letter_selection") || t.includes("hidden_word"))) {
         found = { id, e };
         break;
       }

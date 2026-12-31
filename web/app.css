@@ -1265,7 +1265,13 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
     display: grid; gap: 8px 28px; align-items: stretch;
     grid-template-columns: var(--wide-col) minmax(0, 1fr);
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
-    height: calc(100dvh - var(--lay-top, 150px) - 8px); min-height: 480px;
+    /* The rest of the window. */
+    --wide-h: max(100dvh - var(--lay-top, 150px) - 8px, 480px);
+    height: var(--wide-h);
+  }
+  /* Under a long preamble the rest of the window is too little for the hint panel, so the page scrolls instead. */
+  #app:has(#puzzle-preamble:not(.hidden)) .layout {
+    --wide-h: max(100dvh - var(--lay-top, 150px) - 8px, min(640px, 100dvh - 200px), 480px);
   }
   #app .left-col { display: contents; }
   #grid-wrap { grid-column: 1; grid-row: 1 / -1; align-self: start; }
@@ -1294,8 +1300,11 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .clue-list h3 { position: sticky; top: 0; background: var(--bg); z-index: 1; margin-top: 0; }
   #hint-panel {
     grid-column: 2; grid-row: 5; margin: 0; padding: 14px 18px;
-    max-height: calc((100dvh - var(--lay-top, 150px)) * .52); overflow-y: auto;
+    /* As tall as its content needs, while the clue lists above keep 220px (toolbar included). */
+    max-height: max(var(--wide-h) * .52, var(--wide-h) - 220px); overflow-y: auto;
   }
+  /* A wide panel fits three kinds to a row; a narrow one keeps two. */
+  .guess-choices { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .clue-list ol { font-size: 1.1rem; }
   .hint-step p, .hint-step ul { font-size: 1.05rem; max-width: none; }
 }
