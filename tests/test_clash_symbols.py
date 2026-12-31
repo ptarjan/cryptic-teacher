@@ -15,7 +15,10 @@ import _path  # puts tools/ on sys.path
 import clash_symbols as C
 import hand_answers as H
 import puzzle_paths
+import trove_solution_ocr
 from _check import indented as check, fails
+
+trove_solution_ocr.corpus_words = lambda: frozenset()   # the fast tier's checkout has no corpus to read them from
 
 page = json.loads(puzzle_paths.find("listener-3300").read_text(encoding="utf-8"))
 for held in page["entries"] + page["unclued"]:
