@@ -70,4 +70,21 @@ turning = [{**e, "annotation": {"hiddenLetter": {"kind": "clue", "letter": w, "a
 check("hints read the fourth letters", ["CTI", True], [("".join(g) if isinstance(g, list) else g) for g in
       hidden_messages.message_letters({**carried, "entries": turning}, FOURTH[1])])
 
+# The rule printed only with the solution (Listener 3769): odd letters, then the last one
+ODD = {"grants": ["twoSteps"], "count": 1, "words": "entered using only their odd letters and their final letter", "chains": [["deletion", "insertion"]]}
+COR = light(1, "CRR", **turned("COR", "CR", ["deletion", "insertion"]))
+HAAR = light(2, "HAR", alteration={"from": "HAAR", "steps": [{"op": "deletion"}]})
+
+
+def noted(*entries, note="Hence answers were to be " + ODD["words"] + ".", **grant):
+    return {**page(*entries), "messages": [], "solutionNote": {"page": "x-4", "text": note}, "preambleGrants": [{**ODD, **grant}]}
+
+
+check("odd letters, then the last", [], preamble_grants.problems(noted(COR, HAAR)))
+check("the count holds there too", 1, len(preamble_grants.problems(noted(COR, HAAR, count=2))))
+check("an answer entered another way", 1, len(preamble_grants.problems(noted(COR, light(2, "HAA", alteration=HAAR["alteration"])))))
+check("an answer entered whole", 1, len(preamble_grants.problems(noted(COR, light(2, "HAAR")))))
+check("words the note does not print", 1, len(preamble_grants.problems(noted(COR, HAAR, note="Answers were to be entered backwards."))))
+check("words of the note that give no rule read here", 1, len(preamble_grants.problems(noted(COR, HAAR, words="Hence answers were to be"))))
+
 raise SystemExit(1 if fails else 0)

@@ -167,7 +167,8 @@ def preamble_lines(puzzle):
                 "the wordplay nor the definition of the clue they stand in.", ""]
     for g in puzzle.get("preambleGrants") or []:
         if preamble_grants.TWO_STEPS in g["grants"]:
-            out += [f"A message the clues spell says how {g['count']} answers are altered twice before entry, {g['words']!r}: "
+            says = "The paper's own note" if preamble_grants.quoted_note(puzzle, g) else "A message the clues spell"
+            out += [f"{says} says how {g['count']} answers are altered twice before entry, {g['words']!r}: "
                     + ", or ".join(" then ".join(chain) for chain in g["chains"])
                     + '. Give each as entered, the whole answer as "from" and the word between the two steps as "via": ["..."].', ""]
     if over := preamble_grants.by_counts(puzzle):

@@ -863,6 +863,10 @@ STANDS = {
     # (diagram_bar_wrong.json), so no kept read or join came of it. The keys named are those of master before the edit.
     "4127ddd06232d667": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
     "b52efd7704d914ed": "da86a9495e3d01e8",  # file_gale_listener's join_key
+    # A `twoSteps` grant may quote a solutionNote's rule of entry (Listener 3769): asked only of a puzzle holding such a grant, which a
+    # person files after its page is read and joined, so no kept read or join comes out otherwise
+    "6db7df71eb79e9d0": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
+    "f77c068998c524d3": "da86a9495e3d01e8",  # file_gale_listener's join_key
 }
 
 

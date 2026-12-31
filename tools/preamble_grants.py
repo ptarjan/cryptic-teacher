@@ -146,6 +146,9 @@ DEFINITION_SWAPPED = "definitionSwapped"
 #: each covered answer is altered twice before entry, by one of the grant's `chains` of ops and no other. A person files it, with the
 #: `count` of the answers so altered, which a solved puzzle has to hold exactly (two_step_faults).
 TWO_STEPS = "twoSteps"
+#: A `solutionNote` by which each answer is entered as its odd letters and then its last one, so one of odd length has that letter
+#: twice (Listener 3769, "Miscellaneous Pieces": ONYCHIA goes in as OYHAA).
+ODD_THEN_LAST = re.compile(r"\bentered using only their odd letters and their final letter\b", re.I)
 
 #: Every Down clue leads to two answers, PARTISAN and BARTISAN, one with a P or a Q the other lacks (canberra-840213, whose 16 across is
 #: MIND YOUR PS AND QS): these letters, on a grant of LOST_OR_CHANGED that names its clues by id. A person files it, and each hinted
@@ -196,10 +199,26 @@ def one_letter_off(way, solution, letters):
     return word[at:at + 1] in tuple(letters) and word[at + 1:] == rest
 
 
+def quoted_note(puzzle, grant):
+    """Whether a `twoSteps` grant quotes the rule of entry that the paper printed only with the solution (`solutionNote`)."""
+    return grant["grants"] == [TWO_STEPS] and grant["words"] in ((puzzle.get("solutionNote") or {}).get("text") or "")
+
+
+def odd_then_last_faults(puzzle):
+    """The altered answers of a puzzle that are not the odd letters of the whole answer and then its last one (ODD_THEN_LAST)."""
+    out = []
+    for e in puzzle.get("entries") or []:
+        whole = re.sub(r"[^A-Z]", "", ((e.get("alteration") or {}).get("from") or "").upper())
+        if not whole or e.get("solution") != whole[::2] + whole[-1]:
+            out.append(f"{entry_id(e)}: {e.get('solution')} is not the odd letters and the last one of {whole or 'any answer'}, as solutionNote says")
+    return out
+
+
 def two_step_faults(puzzle):
     """What is wrong with the answers of a solved puzzle that a `twoSteps` grant covers: as many are altered by its chains as it counts,
     and where some lose letters and some gain them, those that one loses are those that another gains ("What you lose on the swings
-    you gain on the roundabouts": MASSEUR less USE, CAROLS with USE)."""
+    you gain on the roundabouts": MASSEUR less USE, CAROLS with USE). By a rule of the paper's own `solutionNote` (quoted_note) every
+    answer of the puzzle has to follow that rule instead."""
     grants = [g for g in (puzzle or {}).get("preambleGrants") or [] if TWO_STEPS in g["grants"]]
     entries = puzzle.get("entries") or [] if grants else []
     if not entries or not all(e.get("solution") for e in entries):
@@ -221,7 +240,9 @@ def two_step_faults(puzzle):
                 before = after
         if len(made) != g["count"]:
             out.append(f"{len(made)} answers are altered by the two steps of {g['words']!r}, not {g['count']}: {', '.join(made)}")
-        if lost and gained and sorted(lost) != sorted(gained):
+        if quoted_note(puzzle, g):
+            out += odd_then_last_faults(puzzle)
+        elif lost and gained and sorted(lost) != sorted(gained):
             out.append(f"the letters lost ({', '.join(sorted(lost))}) are not those gained ({', '.join(sorted(gained))}), by {g['words']!r}")
     return out
 
@@ -851,7 +872,8 @@ def problems(puzzle):
     out = []
     for g in grants:
         words = " ".join(str(g.get("words") or "").split())
-        if len(words) < 8 or words not in preamble and not quoted_message(puzzle, g):
+        if len(words) < 8 or words not in preamble and not quoted_message(puzzle, g) and not (
+                quoted_note(puzzle, g) and ODD_THEN_LAST.search(words)):
             out.append(f"preambleGrants: {g.get('words')!r} is not words of the preamble; quote it verbatim")
         out += [f"preambleGrants: {c} is no clue of this puzzle"
                 for c in g.get("clues") or [] if c not in ids and c not in GROUPS]

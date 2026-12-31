@@ -1468,6 +1468,9 @@ tree.
   steps of each way (`[["deletion", "anagram"], ["insertion", "reversal"]]`) and `count` the answers so altered, exactly. A fill gives
   the word between as `via`. It is refused unless one word of each clue gives its letter of the messages (`hidden_messages.quoted_word_problems`),
   just `count` answers go by a chain, and the letters lost by some are those gained by others (`preamble_grants.two_step_faults`).
+  `words` may instead quote the rule of entry from the puzzle's `solutionNote`, where the paper printed it only with the solution (Listener
+  3769: "entered using only their odd letters and their final letter", so ONYCHIA loses letters to OYHA and gains its A again). Then every
+  answer of the puzzle, altered once or twice, has to be the odd letters and the last one of its `from` (`preamble_grants.odd_then_last_faults`).
   `otherAnswer` (`"PQ"`), on an item granting `deletion`, `substitution` or both, is for clues that each lead to two answers, one of
   which has one of these letters where the other, the one entered, has another letter or none (canberra-840213: PARTISAN beside BARTISAN,
   REPLIES beside RELIES, round a light answered MIND YOUR PS AND QS). A person files it, its `clues` named by id. It is refused unless
