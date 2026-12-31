@@ -763,15 +763,14 @@
    },
    "length": 9,
    "clue": {
-    "text": "consumed!",
+    "text": "-consumed!",
     "enumeration": "9"
    },
    "solution": "HYPHENATE",
    "annotationWithheld": {
-    "why": "The clue as held is only 'consumed! (9)'. 'consumed' gives ATE, but whatever gave HYPHEN (probably a printed dash before the word) is lost, no word left defines the answer, and there is no scan to read.",
-    "clue": "consumed!",
-    "answer": "HYPHENATE",
-    "recheck": "the page scan is now shown"
+    "why": "The page scan prints '-consumed! (9)': the printed dash gives HYPHEN and 'consumed' gives ATE, which uses the whole clue, so no words are left to define the answer.",
+    "clue": "-consumed!",
+    "answer": "HYPHENATE"
    }
   },
   {
@@ -1062,15 +1061,50 @@
    },
    "length": 3,
    "clue": {
-    "text": "Get a Greek letter without a wager withe",
+    "text": "Get a Greek letter without a wager",
     "enumeration": "3"
    },
    "solution": "BET",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Get a Greek letter without a wager withe (3)'. BETA without A gives a word for wager, but the stray word 'withe' has run into the clue or been cut short, and there is no scan to show what was printed.",
-    "clue": "Get a Greek letter without a wager withe",
-    "answer": "BET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wager",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without means lacking, so something is taken away from what comes before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek letter",
+       "at": 6,
+       "gives": "BETA",
+       "note": "beta is the second letter of the Greek alphabet"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A",
+       "note": "the article itself is the letter to be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to obtain a character from the Greek alphabet and not to gamble for it.",
+     "walkthrough": "'Without a wager' reads as one phrase, meaning no gambling; stop after 'a' and the last word stands alone.",
+     "definitionFit": "A wager is a stake placed on an uncertain result, such as a race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
