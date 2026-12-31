@@ -773,11 +773,65 @@
     "enumeration": "3"
    },
    "solution": "NAG",
-   "annotationWithheld": {
-    "why": "This back 16 down back is a bird (3): NAG reversed plus 16 down RED reversed makes GANDER, the bird, but no word of the clue defines NAG itself, so it has no definition to give",
-    "clue": "This back 16 down back is a bird",
-    "answer": "NAG",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "This back",
+       "at": 0,
+       "note": "the wanted word is written backwards in the finished one, so what is found must be turned round"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is",
+         "at": 23,
+         "note": "the two parts together equal the finished word, so taking one part away leaves the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a bird",
+         "at": 26,
+         "gives": "GANDER",
+         "note": "a male goose"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 18,
+           "pick": 2,
+           "note": "back tells you to write this part from its last letter to its first"
+          }
+         ],
+         "parts": [
+          {
+           "words": "16 down",
+           "at": 10,
+           "gives": "RED",
+           "note": "the answer at 16 down, a colour"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird seems to be made of two backs.",
+     "walkthrough": "The clue says what the answer does: turned round and joined to another turned word, it completes the bird. Nothing defines the answer itself, an old horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
