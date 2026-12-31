@@ -843,6 +843,10 @@ STANDS = {
     # keys named are those of master before the edit.
     "badbdb8da2e2d34d": "c254501a3c6b748f",  # the readKey: laptop_ocr.read_key, warm_first
     "0e8d183d0dbde2ff": "6e6ac20ba121f2b1",  # file_gale_listener's join_key
+    # An either-or count may offer the same numbers parted two ways, "(5, 3 or 5-3)". The write gate refused it, so no
+    # kept read or join holds one. The keys named are those of master before the edit.
+    "8193cd6627bd26ce": "f16abbf8542fa032",  # the readKey: laptop_ocr.read_key, warm_first
+    "aea8f974abc38250": "c006d0a86999e1be",  # file_gale_listener's join_key
 }
 
 
