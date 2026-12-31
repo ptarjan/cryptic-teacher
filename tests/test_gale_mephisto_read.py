@@ -22,7 +22,9 @@ import datetime
 from pathlib import Path
 import numpy as np
 import gale_mephisto_read as gm
+import puzzle_paths
 from _check import want_got_expected as check, fails
+puzzle_paths.puzzle_files = lambda *series: []  # a plan lists the filed puzzles (gale_read.filed_whole); none are here
 
 D = datetime.date
 

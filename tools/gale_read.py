@@ -280,7 +280,7 @@ def filed_whole(series, ledger):
     The last row with a number is asked, since a crash's row has none."""
     import puzzle_paths
     from fetch_puzzle import puzzle_path
-    seen, linked = {}, {doc for path in puzzle_paths.puzzle_files(series) if held_whole(path) for doc in _HELD[path][2]}
+    seen = {}
     try:
         lines = Path(ledger).read_text().splitlines()
     except OSError:
@@ -292,6 +292,8 @@ def filed_whole(series, ledger):
             continue
         if row.get("file") and row.get("number") and row.get("date"):
             seen[row["file"]] = (row["number"], row["date"])
+    # Listed only once a ledger is there to plan from: the listing walks the whole corpus.
+    linked = {doc for path in puzzle_paths.puzzle_files(series) if held_whole(path) for doc in _HELD[path][2]}
     return {name for name, (n, day) in seen.items() if held_whole(puzzle_path(series, n)) == day} \
         | {f"GALE_{doc}.pdf" for doc in linked}
 

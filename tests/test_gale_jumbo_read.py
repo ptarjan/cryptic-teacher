@@ -26,7 +26,9 @@ import json
 from pathlib import Path
 import file_archive_org_puzzles as fa
 import gale_jumbo_read as gj
+import puzzle_paths
 from _check import want_got_expected as check, fails
+puzzle_paths.puzzle_files = lambda *series: []  # a plan lists the filed puzzles (gale_read.filed_whole); none are here
 
 D = datetime.date
 root = Path(tmp)
