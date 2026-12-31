@@ -112,6 +112,15 @@ with tempfile.TemporaryDirectory() as t:
     check("df's bounds the host's", footprint.free_bytes(t) < 10 ** 15, True)
     cfg.write_text(json.dumps({"small_footprint": False, "small_footprint_free_gb": 10 ** 9}))
     check("off: the floor is not read", footprint.disk_short(t), False)
+    # A whole tree where puzzles cannot be linked wants ample room above the floor.
+    cfg.write_text(json.dumps({"small_footprint": True, "small_footprint_free_gb": 5}))
+    really, floor = footprint.free_bytes, 5 * 1024 ** 3
+    rooms = []
+    for free in (floor + 1, floor + footprint.WHOLE_ROOM - 1, floor + footprint.WHOLE_ROOM):
+        footprint.free_bytes = lambda path, free=free: free
+        rooms.append((footprint.disk_short(t), footprint.main(["whole", str(t / "not-made-yet")])))
+    footprint.free_bytes = really
+    check("above the floor is not room for a whole tree; several trees' worth is", rooms, [(False, 1), (False, 1), (False, 0)])
 
     class Ledger:
         last_end = {"ft": {"at": 1000, "more": True}, "always": {"at": 1000, "more": True}}

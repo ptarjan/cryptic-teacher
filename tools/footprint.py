@@ -6,6 +6,7 @@ memory runs the same jobs in less of both.
     python3 tools/footprint.py burn          # the burn's cap on runs now; "0 closed N" outside the hours; nothing when off
     python3 tools/footprint.py hours         # the hours in force, and whether they are open; exit 1 when the setting does not read
     python3 tools/footprint.py short [PATH]  # exit 0 when on and the disk is under the floor
+    python3 tools/footprint.py whole [PATH]  # exit 0 when the disk has room for whole job trees
     python3 tools/footprint.py turn SECS PID # exit 0 when a side job may run as process PID: always when off
 
 Per machine, in the untracked file tools/local_config.py reads
@@ -34,8 +35,9 @@ What it changes:
     backfill with work left resting between runs; with more than one tree,
     model runs and backfills together leave one free.
   * job trees share their puzzle files with the main checkout
-    (tools/link_tree.py), so a tree is 0.15 GB, not 4.3; where they cannot, the
-    job stops and says so.
+    (tools/link_tree.py), so a tree is 0.15 GB, not 4.3. Where they cannot, a
+    whole tree is made if the disk has WHOLE_ROOM above the floor (`whole`),
+    and else the job stops and says so.
   * the side jobs, coverage and the Gale inbox (tools/coverage.sh,
     tools/gale_inbox.sh), run one at a time, and start only with SIDE_FREE of
     memory available (`turn`); what does not get its turn is skipped quietly.
@@ -139,15 +141,34 @@ def free_bytes(path):
         return 0
 
 
-def disk_short(path=None):
-    """True when on and the disk holding `path` (the job trees) has less free
-    than the floor."""
-    if not on():
-        return False
+def _free_at(path):
+    """free_bytes where `path` (default: the job trees) is, or will be made."""
     path = Path(path) if path else tree_root()
     while not path.exists() and path != path.parent:
         path = path.parent
-    return free_bytes(path) < local_config.get("small_footprint_free_gb") * 1024 ** 3
+    return free_bytes(path)
+
+
+def _floor():
+    return local_config.get("small_footprint_free_gb") * 1024 ** 3
+
+
+def disk_short(path=None):
+    """True when on and the disk holding `path` (the job trees) has less free
+    than the floor."""
+    return on() and _free_at(path) < _floor()
+
+
+#: A whole checkout on disk, nearly all of it puzzles/.
+TREE_BYTES = int(4.3 * 10 ** 9)
+#: What must be free above the floor before a tree that cannot share puzzles is
+#: made whole: ten of them, since every job with a full tree of its own on that
+#: machine (the burn, the daily units, coverage, the Gale inbox) gets one.
+WHOLE_ROOM = 10 * TREE_BYTES
+
+
+def room_for_whole(path=None):
+    return _free_at(path) >= _floor() + WHOLE_ROOM
 
 
 #: What a side job wants available before it starts: its own memory and what the
@@ -210,9 +231,11 @@ def main(argv):
         return 0
     if argv[:1] == ["short"] and len(argv) <= 2:
         return 0 if disk_short(*argv[1:]) else 1
+    if argv[:1] == ["whole"] and len(argv) <= 2:
+        return 0 if room_for_whole(*argv[1:]) else 1
     if argv[:1] == ["turn"] and len(argv) == 3:
         return 0 if turn(float(argv[1]), int(argv[2])) else 1
-    print("usage: footprint.py on|burn|hours|short [PATH]|turn SECS PID", file=sys.stderr)
+    print("usage: footprint.py on|burn|hours|short [PATH]|whole [PATH]|turn SECS PID", file=sys.stderr)
     return 2
 
 

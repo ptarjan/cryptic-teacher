@@ -460,6 +460,13 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       python3 "$_ct_main/tools/footprint.py" on &&
       python3 "$_ct_main/tools/link_tree.py" "$1" "$_ct_main" "$_ct_tree" 9>&-
   }
+  # A tree whose puzzles were not linked, checked out whole. On a small footprint only where the disk has
+  # ample room (tools/footprint.py, `whole`); otherwise whole trees would fill it.
+  _ct_whole_tree() {
+    if ! _ct_small; then git -C "$_ct_tree" reset -q --hard; return; fi
+    python3 "$_ct_main/tools/footprint.py" whole "$_ct_tree" && git -C "$_ct_tree" reset -q --hard || return 1
+    echo "WORKTREE: made $_ct_tree a whole tree: it cannot share the main checkout's puzzles, and the disk has ample room" >&2
+  }
   _ct_make_tree() {
     # Quiet: the first run checks out 45k files and the progress meter writes a
     # line per percent into a log somebody has to read a failure out of.
@@ -469,12 +476,12 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # dies on a record another add has half written ("failed to read .../commondir").
     # The lock covers the record alone; a full tree's files are written after it.
     # A small footprint links the puzzles to the main checkout's (tools/link_tree.py). Where that
-    # cannot be done the job stops: whole trees would fill that disk. The empty tree is tried again next run.
+    # cannot be done and the disk is not roomy (_ct_whole_tree) the job stops. The empty tree is tried again next run.
     { (
       flock -w 60 5 || exit 1
       git -C "$_ct_main" worktree add -q --detach --no-checkout "$_ct_tree" origin/master 5>&-
     ) 5>"$(git -C "$_ct_main" rev-parse --path-format=absolute --git-common-dir)/ct-worktree-add.lock" &&
-      { [ -n "${CT_SPARSE:-}" ] || _ct_link fill || { ! _ct_small && git -C "$_ct_tree" reset -q --hard; }; }; } || {
+      { [ -n "${CT_SPARSE:-}" ] || _ct_link fill || _ct_whole_tree; }; } || {
       echo "WORKTREE: cannot create $_ct_tree" >&2
       _ct_tree=""
     }
@@ -484,7 +491,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   # A tree added and never checked out (its start was killed) is still to be filled.
   if [ -n "$_ct_tree" ] && [ -z "${CT_SPARSE:-}" ] &&
     [ ! -e "$(git -C "$_ct_tree" rev-parse --path-format=absolute --git-path index)" ]; then
-    _ct_link fill || ! _ct_small || {
+    _ct_link fill || ! _ct_small || _ct_whole_tree || {
       echo "WORKTREE: $_ct_tree cannot share the main checkout's puzzles, and this machine has no room for a whole tree" >&2
       _ct_tree=""
     }

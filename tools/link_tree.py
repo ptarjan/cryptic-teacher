@@ -33,11 +33,16 @@ core.trustctime=false (the repository's config, which every worktree reads).
 Size, mtime and inode still tell git of a change.
 
 `fill` exits 1 with nothing linked when any of this cannot be had, and
-tools/nightly_worktree.sh then runs no job: a machine with the switch on has no
-room for whole trees, and a quiet 4.3 GB each would fill its disk.
-`refresh` never fails a run: what it cannot share stays the tree's own.
+tools/nightly_worktree.sh then makes a whole tree only where the disk has ample
+room (footprint.room_for_whole), else runs no job: a quiet 4.3 GB a tree would
+fill a small disk. One disk mounted twice is such a case: link(2) is refused
+from one mount to the other, though both are one device, so `fill` tries one
+link of an empty file before anything else.
+`refresh` never fails a run: what it cannot share stays the tree's own, and a
+tree no link reaches is left unstamped and unscanned.
 """
 import contextlib
+import errno
 import os
 import shutil
 import stat
@@ -113,6 +118,22 @@ def protected(tree):
             raise CannotLink("a write into a read-only file is not refused here")
     finally:
         probe.unlink(missing_ok=True)
+
+
+def link_refused(main, tree):
+    """The error a hard link from the main checkout's puzzles into `tree` gives, or None. Tried with an empty
+    file of its own (ignored by git), so no puzzle is touched."""
+    name = f".ct-reach-probe.{os.getpid()}.part"
+    src, dst = Path(main) / SHARED / name, Path(tree) / name
+    try:
+        src.write_bytes(b"")
+        os.link(src, dst)
+    except OSError as e:
+        return e
+    finally:
+        src.unlink(missing_ok=True)
+        dst.unlink(missing_ok=True)
+    return None
 
 
 @contextlib.contextmanager
@@ -218,6 +239,8 @@ def fill(main, tree):
     if not (main / SHARED).is_dir() or os.stat(main / SHARED).st_dev != os.stat(tree).st_dev:
         raise CannotLink(f"{main}/{SHARED} is not on the tree's disk")
     protected(tree)
+    if e := link_refused(main, tree):
+        raise CannotLink(f"no hard link from {main} into {tree}: {e.strerror}")
     whole(main)
     ignore_ctime(main)
     count = 0
@@ -279,6 +302,9 @@ def refresh(main, tree, now=None):
             os.stat(main / SHARED).st_dev != os.stat(tree / SHARED).st_dev:
         return 0
     if git(tree, "config", "--type=bool", "--get", "core.sparseCheckout", check=False).strip() == b"true":
+        return 0
+    if (e := link_refused(main, tree)) and e.errno == errno.EXDEV:
+        stamp.unlink(missing_ok=True)   # a stamp says "linked", and tree_sweep spares such a tree
         return 0
     protected(tree)
     whole(main)

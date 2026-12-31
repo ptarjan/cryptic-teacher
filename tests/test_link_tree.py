@@ -5,6 +5,7 @@
 #
 #     python3 tests/test_link_tree.py
 import contextlib
+import errno
 import io
 import os
 import shutil
@@ -165,6 +166,25 @@ with tempfile.TemporaryDirectory() as t:
     check("found only at the first file", refused(lambda: link_tree.fill(main, plain)), "a write into a shared file is not refused")
     link_tree.write_refused = really
     check("nothing of the attempt is left", (sorted(f.name for f in plain.iterdir()), held(main)), ([".git"], four))
+    # One disk mounted twice: the same device, and no link from one mount to the other.
+    def across(src, dst, **_):
+        raise OSError(errno.EXDEV, "Invalid cross-device link")
+
+    real_link, real_copy, copied = os.link, link_tree.copy_index, []
+    os.link, link_tree.copy_index = across, lambda *a: copied.append(a)
+    check("another mount: refused before anything is copied",
+          ("Invalid cross-device link" in str(refused(lambda: link_tree.fill(main, plain))), copied,
+           sorted(f.name for f in plain.iterdir()), list((main / "puzzles").glob(".*"))), (True, [], [".git"], []))
+    stamp = link_tree.git_path(plain, "--absolute-git-dir") / link_tree.STAMP
+    stamp.touch()
+    scanned, real_tracked = [], link_tree.tracked
+    link_tree.tracked = lambda tr: scanned.append(tr) or {}
+    (plain / "puzzles").mkdir()
+    check("a refresh there neither fails nor scans, and takes the stamp off",
+          (link_tree.refresh(main, plain, now=index_later()), scanned, stamp.exists(), link_tree.linked(plain)),
+          (0, [], False, False))
+    (plain / "puzzles").rmdir()
+    os.link, link_tree.copy_index, link_tree.tracked = real_link, real_copy, real_tracked
     uid, os.geteuid = os.geteuid, lambda: 0
     with contextlib.redirect_stderr(io.StringIO()):
         check("root: exit 1", link_tree.main(["fill", str(main), str(plain)]), 1)

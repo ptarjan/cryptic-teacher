@@ -316,8 +316,10 @@ on picking, sending and landing by the quota alone (`burn_pace.widths`).
 `python3 tools/footprint.py hours` says what is in force.
 
 With it on, a job tree's `puzzles/` is the main checkout's own files under a
-second name, read-only (`tools/link_tree.py` says why that is safe, and falls
-back to an ordinary checkout by itself). To switch it on, set the key; each job's
+second name, read-only (`tools/link_tree.py` says why that is safe). Where they
+cannot be linked (one disk mounted twice), a job's tree is written out whole if
+the disk has ample room (`tools/footprint.py whole`), else the job stops and
+says so. To switch it on, set the key; each job's
 next start links its tree, one made whole before too (about a minute, once). To
 switch it off, set it to false: linked trees stay as they are and stay safe, new
 ones are written out whole. To be rid of the links, run

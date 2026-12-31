@@ -483,5 +483,25 @@ check "a snapshot job runs what was pushed, outside any tree, and its code comes
   "3 RAN IN $tmp/trees/snaptask.snapshot at $(git -C "$tmp/origin.git" rev-parse master) git=no says=pushed"
 check "and its folder goes" "$([ -e "$tmp/trees/snaptask.snapshot" ] && echo yes || echo no)" no
 
+# 11. A small footprint whose tree cannot share puzzles (one disk mounted twice) makes a whole tree only where
+# the disk has ample room, at the first making and for a tree added and never checked out. Both helpers are
+# stand-ins: a runner has no such disk and no such room.
+printf '%s\n' 'import os, sys' \
+  'sys.exit({"on": 0, "short": 1, "whole": 0 if os.environ.get("ROOMY") else 1}[sys.argv[1]])' > "$tmp/main/tools/footprint.py"
+echo 'raise SystemExit(1)' > "$tmp/main/tools/link_tree.py"
+small() { ALERT_ENV_FILE=/nonexistent CT_WORKTREE_ROOT="$tmp/small" ROOMY="$1" bash "$tmp/main/tools/faketask.sh" 2>&1; }
+said() { echo "$(echo "$1" | grep -c '^RAN IN ') $(echo "$1" | grep -c 'a whole tree: it cannot share')"; }
+out="$(small "")"
+check "without the room a tree that cannot be linked is not made, and says so" \
+  "$(said "$out") $(echo "$out" | grep -c 'cannot create')" "0 0 1"
+out="$(small "")"
+check "nor is the empty one it left filled" "$(said "$out") $(echo "$out" | grep -c 'no room for a whole tree')" "0 0 1"
+check "with the room the empty one is filled whole, and said" "$(said "$(small 1)")" "1 1"
+check "and is whole" "$(git -C "$tmp/small/faketask" status --porcelain --untracked-files=no | wc -l | tr -d ' ')" 0
+check "which is said once" "$(said "$(small 1)")" "1 0"
+git -C "$tmp/main" worktree remove --force "$tmp/small/faketask"
+check "with the room a new tree is made whole" "$(said "$(small 1)")" "1 1"
+rm "$tmp/main/tools/footprint.py" "$tmp/main/tools/link_tree.py"
+
 [ "$fails" = 0 ] && echo "NIGHTLY WORKTREE PASSED" || echo "$fails check(s) failed"
 exit $((fails > 0))
