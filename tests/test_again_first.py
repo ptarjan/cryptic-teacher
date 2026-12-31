@@ -58,5 +58,12 @@ Q.FIRST_READS_TALLY = Rows({"GaleTelegraph 1960s": (40, 0, 4.0)})
 got = Q.again_forward([fix, new, poor, rich])
 check("both over the never-read rate: ahead, best first", got == [fix, rich, poor, new], got)
 
+g = Q.gale_mephisto_read.gale_read
+g.filed_whole = lambda series, ledger: {"a.pdf"} if series == Q.gale_jumbo_read.SERIES else set()
+kept = [{"rel": "jumbo:a.pdf", "reason": "annotation asked"}, {"rel": "jumbo:b.pdf", "reason": g.NEVER_READ},
+        {"rel": "tls:a.pdf", "reason": g.NEVER_READ}, {"rel": "Paper1950/1950-01-07", "reason": "never read"}]
+gone = [{"rel": "jumbo:a.pdf", "reason": r} for r in (g.NEVER_READ, g.STAMP_REREAD)]
+check("a saved plan loses the pages of puzzles filed whole since", Q.without_filed_pdfs(gone + kept) == kept)
+
 print("again first:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)

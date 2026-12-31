@@ -2158,6 +2158,24 @@ def without_filed(reads, held_now):
     return [u for u in reads if u.get("reason") not in fa.ISSUE_FIRST_READS or not held_now(u)]
 
 
+def without_filed_pdfs(reads):
+    """`reads` of a saved plan without the one-page Gale PDFs whose puzzle has since been filed with a clue on every light
+    (gale_read.filed_whole), unless asked for by name. Those readers' own plan leaves them out, but a saved plan can be
+    older than the typed pages (12-31: 3,065 of its 3,450 such pages were of puzzles that need nothing more)."""
+    readers = {m.PREFIX: m for m in (gale_mephisto_read, gale_jumbo_read, gale_tls_read)}
+    filed, left = {}, []
+    for u in reads:
+        prefix = "".join(u["rel"].partition(":")[:2])
+        if prefix in readers and u.get("reason") in gale_mephisto_read.gale_read.FILED_ENDS:
+            if prefix not in filed:
+                m = readers[prefix]
+                filed[prefix] = m.gale_read.filed_whole(m.SERIES, Path(m.STORE) / m.LEDGER)
+            if u["rel"][len(prefix):] in filed[prefix]:
+                continue
+        left.append(u)
+    return left
+
+
 def ledger_plural(paper, cache):
     """Whether any row of `paper` in its ledger has a scan that found two puzzles on one edition (fa.scans_plural)."""
     with open(fa.ledger_of(cache, paper), "rb") as f:
@@ -6025,7 +6043,8 @@ class _Poller:
             if notes is not None:  # a series whose folder is not in the copy starts nothing, silently: say so
                 import source_folders
                 notes.extend(source_folders.notes({k: fa.FILERS[k] for k in self.papers if k in fa.FILERS}))
-            return local_mirror.saved_plan(self.plan_file)
+            scans, reads, fetches = local_mirror.saved_plan(self.plan_file)
+            return scans, without_filed_pdfs(reads), fetches
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
         return sc, rd, self.plan_fetch_units(notes)
