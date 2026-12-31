@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1394,10 +1395,41 @@
     "enumeration": "6"
    },
    "solution": "ADORED",
-   "annotationWithheld": {
-    "why": "Put two and two together about the rough metal: wordplay gives ADD around ORE but no word defines ADORED as held",
-    "clue": "Put two and two together about the rough metal",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put two and two together",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to put two and two together is, taken literally, to do a sum"
+      },
+      {
+       "words": "the rough metal",
+       "at": 31,
+       "gives": "ORE",
+       "note": "ore is metal in its raw state, as it is dug from the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone draws the obvious conclusion about a piece of unrefined metal.",
+     "walkthrough": "The clue is wordplay throughout, with no definition, as old Times clues sometimes were. The idiom for drawing a conclusion has to be taken as plain arithmetic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
    }
   }
  ]

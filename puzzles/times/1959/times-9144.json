@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -844,10 +845,51 @@
     "enumeration": "5"
    },
    "solution": "ENTER",
-   "annotationWithheld": {
-    "why": "'Enterprise without sound reward': ENTERPRISE less PRISE (sounding like 'prize') gives ENTER, but no word defines the answer",
-    "clue": "Enterprise without sound reward",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enterprise",
+       "at": 0
+      },
+      {
+       "op": "homophone",
+       "spelt": "PRISE",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 19,
+         "note": "sound signals that a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reward",
+         "at": 25,
+         "gives": "PRIZE",
+         "note": "a prize is a reward for winning"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business venture brings no solid return.",
+     "walkthrough": "The clue is wordplay throughout, with no definition, as old Times clues sometimes were. 'Sound' looks like an adjective meaning solid, but it concerns the ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -1072,10 +1114,41 @@
     "enumeration": "6"
    },
    "solution": "CANTAB",
-   "annotationWithheld": {
-    "why": "'Unable to get down to opening letters': CANT + AB builds CANTAB, but no word defines the answer and 'get down' has no clear job",
-    "clue": "Unable to 'get down to opening letters",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get down to",
+       "at": 11,
+       "note": "in a down answer, getting down to something means it comes lower in the column"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unable",
+       "at": 0,
+       "gives": "CANT",
+       "note": "someone unable to do a thing can't do it; the apostrophe is dropped"
+      },
+      {
+       "words": "opening letters",
+       "at": 23,
+       "gives": "AB",
+       "note": "these are the letters that open the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cannot settle to the task of dealing with the morning's post.",
+     "walkthrough": "The clue is wordplay throughout, with no definition, as old Times clues sometimes were. The letters are not envelopes but the start of the alphabet; the answer is a Cambridge graduate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {

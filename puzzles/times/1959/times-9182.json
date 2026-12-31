@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1372,10 +1373,52 @@
     "enumeration": "6"
    },
    "solution": "NODULE",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Take a turn with a simple game in the north-east': LUDO turned inside NE gives the letters, but no clue word defines a small rounded lump.",
-    "clue": "Take a turn with a simple game in the north-east",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the north-east",
+       "at": 34,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Take a turn with",
+         "at": 0,
+         "note": "to take a turn is to go round to face the other way, so what follows is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a simple game",
+         "at": 17,
+         "gives": "LUDO",
+         "note": "ludo is a simple children's board game played with dice and counters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone joins in an easy game somewhere around Newcastle.",
+     "walkthrough": "The clue is wordplay throughout, with no definition, as old Times clues sometimes were. Taking a turn sounds like having your go at the game; the answer is a small lump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
