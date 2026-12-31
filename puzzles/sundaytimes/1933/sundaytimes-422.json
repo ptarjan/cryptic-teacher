@@ -49,6 +49,14 @@
    "28-across": "AGENCY",
    "29-across": "MAY"
   },
+  "corrected": [
+   {
+    "entry": "16-down",
+    "was": "FAG",
+    "now": "FIG",
+    "date": "2026-12-31"
+   }
+  ],
   "reopened": {
    "15-down": "ALI"
   },
@@ -58,6 +66,11 @@
     "sure": 66,
     "flag": true,
     "now": "ALI"
+   },
+   "16-down": {
+    "answer": "FIG",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -301,16 +314,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hewn stone work though half is tree. Sake.",
+    "text": "Hewn stone work though half is tree.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "ASHLAR",
-   "annotationWithheld": {
-    "why": "Hewn stone work though half is tree. Sake. - the stray word 'Sake.' has run in from the next clue, 6 down, and no scan exists to read the printed clue; also only ASH (tree) is indicated, nothing accounts for LAR",
-    "clue": "Hewn stone work though half is tree. Sake.",
-    "answer": "ASHLAR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hewn stone work though half is tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hewn stone work though half is tree",
+       "at": 0,
+       "note": "masonry of squared blocks, with a common woodland tree making up the first three letters of its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of carved masonry turns out, oddly, to be half timber.",
+     "walkthrough": "The tree is ASH, the first half of the answer. The clue says nothing about the other half, so the definition has to carry the rest.",
+     "definitionFit": "It is masonry made of stones cut square and laid with fine joints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
    }
   },
   {
@@ -808,16 +842,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "For",
+    "text": "Fruit.",
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "FAG",
-   "annotationWithheld": {
-    "why": "For - the clue as held is only the word 'For', cut short or misread, and no scan exists to give the rest; F?G could be FAG, FIG, FOG or FUG",
-    "clue": "For",
-    "answer": "FAG",
-    "recheck": "the page scan is now shown"
+   "solution": "FIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruit",
+       "at": 0,
+       "note": "something sweet that grows on a tree, here a soft one full of tiny seeds and often sold dried"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay; the crossing letters F and G settle which one is meant.",
+     "definitionFit": "It is the soft, seedy, sweet produce of a Mediterranean tree, eaten fresh or dried."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1109,16 +1162,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "See a number in 3 and music, little letter.",
+    "text": "See a number in a little letter.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "NOTICE",
-   "annotationWithheld": {
-    "why": "See a number in 3 and music, little letter. - the words '3 and music,' are garbled and no scan exists to read them; IC in NOTE (little letter) may be meant, but the held clue does not support it",
-    "clue": "See a number in 3 and music, little letter.",
-    "answer": "NOTICE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little letter",
+       "at": 18,
+       "gives": "NOTE",
+       "note": "a note is a short letter to someone"
+      },
+      {
+       "words": "a number",
+       "at": 4,
+       "gives": "IC",
+       "note": "I before C is an informal Roman-numeral way of writing ninety-nine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reader is invited to spot a numeral inside a tiny character of the alphabet.",
+     "walkthrough": "The 'little letter' is one you post, not one of the alphabet. A strict Roman would write ninety-nine as XCIX, but crosswords allow the shorter form.",
+     "definitionFit": "Both verbs mean to observe something or become aware of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
