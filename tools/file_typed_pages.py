@@ -2763,7 +2763,8 @@ def add_slants(puzzle, aslant):
 def slope_clues(puzzle, lights):
     """Mark the whole clue of each of `lights` (["5-across"], a shape row's `italicClues`) as printed in italics, or the
     words it gives of one ({"39-across": "was"}), which stand there once. A list of words is each run in italics in the
-    clue's order, which stands once after the end of the one before. Return why the page is held, or None."""
+    clue's order, which stands once after the end of the one before; the same words typed for more runs than one stand as
+    often as they are typed, no more (Listener 475's "z ... z"). Return why the page is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
     if stray := sorted(light for light in lights if not (entries.get(light, {}).get("clue") or {}).get("text")):
         return f"held: a clue in italics is typed for {stray[0]}, which has no clue"
@@ -2771,9 +2772,12 @@ def slope_clues(puzzle, lights):
         clue = entries[light]["clue"]
         runs = lights[light] if isinstance(lights, dict) else clue["text"]
         spans, end = [], 0
-        for words in runs if isinstance(runs, list) else [runs]:
-            at = [m.start() for m in re.finditer(rf"(?<!\w){re.escape(words)}(?!\w)", clue["text"]) if m.start() >= end]
-            if len(at) != 1:
+        runs = runs if isinstance(runs, list) else [runs]
+        for i, words in enumerate(runs):
+            # A letter against a figure ("Dyer in 44z") starts there as a word does.
+            starts = r"(?:(?<!\w)|(?<=\d)(?=[^\W\d_]))"
+            at = [m.start() for m in re.finditer(rf"{starts}{re.escape(words)}(?!\w)", clue["text"]) if m.start() >= end]
+            if len(at) != runs[i:].count(words):
                 return f"held: {words!r}, typed as in italics, stands {len(at)} times in the clue of {light}"
             spans.append({"at": at[0], "length": len(words)})
             end = at[0] + len(words)

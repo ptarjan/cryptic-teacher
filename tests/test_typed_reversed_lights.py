@@ -80,5 +80,18 @@ def test_two_runs_of_italics_in_one_clue():
     assert typed.slope_clues(laid, {"4-across": ["raro", "è"]}).startswith("held: ")
 
 
+def test_one_italic_word_twice_in_a_clue():
+    laid = puzzle((4, 5))
+    laid["entries"][0]["clue"]["text"] = "The reviewer seen by z walking - z."
+    assert typed.slope_clues(laid, {"4-across": ["z", "z"]}) is None
+    assert laid["entries"][0]["clue"]["italics"] == [{"at": 21, "length": 1}, {"at": 33, "length": 1}]
+    laid["entries"][1]["clue"]["text"] = "The poisoner and dyer in 44z"
+    assert typed.slope_clues(laid, {"5-across": ["The", "z"]}) is None
+    assert laid["entries"][1]["clue"]["italics"] == [{"at": 0, "length": 3}, {"at": 27, "length": 1}]
+    assert typed.slope_clues(laid, {"5-across": "4z"}).startswith("held: ")
+    for runs in ("z", ["z"], ["z", "z", "z"], ["walking", "z", "z"]):
+        assert typed.slope_clues(laid, {"4-across": runs}).startswith("held: ")
+
+
 if __name__ == "__main__":
     _calls.run(globals())
