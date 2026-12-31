@@ -1159,6 +1159,21 @@ lone, why = lone_of(EXACT, "listener-7", None)
 check("a light of one square with the count (1) is filed with no note", lone and not why and lone["oneSquareLights"] is True
       and "solutionNote" not in lone and paths(lone) == [] and numbering(lone) == [], str((why, lone and (paths(lone), numbering(lone)))))
 check("and a count off its light holds it", lone_of(LOST, "listener-7", None)[1])
+
+
+def linked_of(count, others=(), **group):
+    """EXACT with 1 across (one square) the tail of 2 across, whose count is `count`."""
+    laid = {**clued({**EXACT, "1-across": ("See 2.", ""), "2-across": ("c", count)}), "id": "listener-7"}
+    laid["clues"]["2-across"]["group"] = group.get("group") or ["2-across", "1-across"]
+    return file_typed_pages.one_square_puzzle(Fgl, laid, SHUT, AT, "listener-7", others=others)
+
+
+lone, why = linked_of(3)
+check("a linked clue counts all its lights, one of them one square long", lone and not why and paths(lone) == []
+      and [e.get("group") for e in lone["entries"]][:2] == [None, ["2-across", "1-across"]], str((why, lone and paths(lone))))
+check("and is held by a count of its own light alone, unless the clue counts other words",
+      linked_of(2)[1] and not linked_of("7,6", {"2-across"})[1])
+check("a link to a light with no line of its own holds the page", "no line" in str(linked_of(3, group=["2-across", "9-across"])[1]))
 MARKED_AT = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (1, 1): 5}
 MARKED_CLUES = {"1-across": ("a", 3), "1-down": ("b", 2), "2-down": ("d", 2), "3-down": ("e", 2), "4-across": ("f", 3)}
 

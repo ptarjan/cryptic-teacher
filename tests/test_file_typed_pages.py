@@ -5061,6 +5061,8 @@ def test_a_clue_in_italics_may_count_other_words_than_its_light():
     lists = [{"1-across": ("Hero palms cigar", "8,6"), "15-across": ("Line taken to sound a count", "5"), "2-down": ("A Crochet robot", "7,6")}]
     forms = {("italics", "1-across"): [(14, 0)], ("italics", "2-down"): [(13, 6)]}
     assert typed.counting_others(said, forms, lists) == {"1-across"}, "a word in italics is no clue in italics"
+    labelled = [{"24-across": ("(24, 41A) A crochet robot", "7,6")}]
+    assert typed.counting_others(said, {("italics", "24-across"): [(13, 0)]}, labelled) == {"24-across"}, "its label is not"
     assert typed.counting_others(said, None, lists) == set()
     assert typed.counting_others("Clues in italics are anagrams.", forms, lists) == set()
     rows = typed.source_rows

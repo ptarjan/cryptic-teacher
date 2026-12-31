@@ -1378,12 +1378,14 @@ def totals_not_counts(readings, preambles):
 
 def counting_others(preamble, forms, lists):
     """The lights whose clues count other words than their own (source_rows.ITALICS_COUNT_OTHERS), of a page whose typed `forms`
-    (typed_forms.taken) put the whole clue in italics; `lists`: each reader's {light: (text, count)}."""
+    (typed_forms.taken) put the whole clue in italics, its label ("(24, 41A)", unlabelled) aside; `lists`: each reader's
+    {light: (text, count)}."""
     if not source_rows.ITALICS_COUNT_OTHERS.search(preamble or ""):
         return set()
     texts = {light: text for clues in lists for light, (text, _) in (clues or {}).items()}
     return {light for light, text in texts.items()
-            if source_rows.counts_others(preamble, text, typed_forms.placed_italics(text, (forms or {}).get(("italics", light)) or []))}
+            if source_rows.counts_others(preamble, words := unlabelled(light, text)[0],
+                                         typed_forms.placed_italics(words, (forms or {}).get(("italics", light)) or []))}
 
 
 def cited_not_counts(readings, line):
@@ -3453,12 +3455,13 @@ def numbered_apart(rows, numbers, clues):
     return bool(lone_clues(rows, numbers, clues) or set(numbers) - {cells[0] for cells in rg.light_cells(rows).values()})
 
 
-def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
+def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None, others=()):
     """(the unsolved `oneSquareLights` puzzle, None): each clue is on the run from its number, or on that square alone
     where no run its way holds it (lone_clues); every run has a clue and every number a light, or a name in the
     preamble (marker_numbers). A numbered run has no printed clue only where two whole-page looks saw none
     (UNCLUED_SEEN, looked_twice) and the row's numbers before and after are the clued ones. A page of markers alone is
-    not `oneSquareLights`. Each count is its light's,
+    not `oneSquareLights`. A linked clue keeps its `group`, each of whose lights has its own line, and counts them all;
+    a clue of `others` (counting_others) counts other words. Each other count, or the one its printed_count_wrong row gives, is its light's,
     or page `pid`'s counts_altered row says how they differ, by the words of its preamble or, where it has none, of what
     the paper says with the solution (`note`, "[listener-1271] The apparent mistakes ..."). Else (None, why)."""
     import reconstruct_grid as rg
@@ -3467,8 +3470,11 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
         return None, "a number is printed twice"
     if note and not (m := NOTE_PAGE.match(note)):
         return None, "the solution note does not open with its page"
-    if grouped := sorted(k for k, c in clues.items() if c.get("group")):
-        return None, f"linked clues {grouped}"
+    linked = {k: c["group"] for k, c in clues.items() if c.get("group")}
+    tails = [t for group in linked.values() for t in group[1:]]
+    if loose := sorted(k for k, group in linked.items() if group[0] != k or not set(group) <= set(clues)
+                       or set(group[1:]) & set(linked) or any(tails.count(t) > 1 for t in group[1:])):
+        return None, f"linked clues whose lights have no line, or are in two: {loose}"
     runs = {(way, cells[0]): cells for (_, way), cells in rg.light_cells(rows).items()}
     inside = {(way, cell) for (way, _), cells in runs.items() for cell in cells}
     entries, sizes = [], {}
@@ -3480,7 +3486,7 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
         sizes[lid] = len(runs.pop((way, cell), (cell,)))
         clue = {k: v for k, v in clues[lid].items() if k in ("text", "enumeration", "asPrinted") and v}
         entries.append({"number": number, "direction": way, "position": {"x": cell[1], "y": cell[0]}, "length": sizes[lid],
-                        "clue": clue, "solution": None})
+                        **({"group": linked[lid]} if lid in linked else {}), "clue": clue, "solution": None})
     blank = seen_rows().get(pid, {}) if pid in looked_twice() else {}
     for (way, cell), cells in sorted(runs.items()):
         number = numbers.get(cell)
@@ -3499,7 +3505,9 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
     laid_out = {"entries": entries, "squareLabels": print_labels(rows, numbers),
                 **({"oneSquareLights": True} if note or 1 in sizes.values() else {}),
                 **({"solutionNote": {"page": m.group(1), "text": m.group(2)}} if note else {})}
-    counts = {k: (enumeration.counts(clues[k].get("enumeration") or ""), size) for k, size in sizes.items()}
+    meant = {k: source_rows.printed_count_wrong(pid, k, said := clues[k].get("enumeration")) or said or "" for k in sizes}
+    counts = {k: (enumeration.counts(meant[k]), sum(sizes[g] for g in linked.get(k, [k])))
+              for k in sizes if k not in others}
     row = source_rows.counts_altered(pid, source_rows.counts_said({"preamble": laid.get("preamble"), **laid_out}))
     if not row and note:
         return None, "no row of listener_counts_altered.tsv quotes the solution note"
@@ -3527,7 +3535,7 @@ def later_note(notes, pid, preamble):
     return note, None
 
 
-def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=(), by_letter=False, bare=(), letters=None, marks=()):
+def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=(), by_letter=False, bare=(), letters=None, marks=(), others=()):
     """(puzzle, {its light: the printed light whose clue it has}, why) of a page in one of the forms above, or None for any
     other page. `typed` and `carried`: each reader's grid and numbers, `notes`: each one's typed note, `loose`: its
     clue lines, `ours`: our reader's grids off the scan. A form takes two readers who type the grid and the numbers alike
@@ -3535,7 +3543,7 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     the lights it leaves unnumbered are not just those its preamble counts unclued (loose_numbering). `by_letter`: the page
     names its lights by the letters printed in their squares (lettered_pages.lettered_puzzle), and the settled line those that have none (`bare`).
     `letters`: the (`printed`, `marked`) squares seen on a page whose alphabet stands in its grid (inserts); `marks` the marked
-    ones of any page."""
+    ones of any page; `others` the lights whose clues count other words (counting_others)."""
     import reconstruct_grid as rg
     if by_letter:
         return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid))
@@ -3571,7 +3579,7 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
         puzzle, why = one_square_puzzle(fgl, laid, rows, carried[0], pid, note[0])
         own = {k: k for k in laid["clues"]}
     elif lone:
-        puzzle, why = one_square_puzzle(fgl, {**laid, "preamble": preamble}, rows, carried[0], pid)
+        puzzle, why = one_square_puzzle(fgl, {**laid, "preamble": preamble}, rows, carried[0], pid, others=others)
         own = {k: k for k in laid["clues"]}
     elif len(whole) < 2 or not all(p.search(t) for t in whole
                                    for p in ((inserts.SAYS,) if alphabet else (TWO_CLUES, HALVES) if parted else (OPPOSITE,) if opposite else (paired_pages.SAYS, paired_pages.EITHER) if paired else ())):
@@ -10349,13 +10357,21 @@ def main(argv=None):
             return
         else:
             # counts off a grid two readers drew alike (settled_grid.by_counts): the paper's slips, filed as printed
+            # (a linked clue's too on a page of one-square lights, whose form counts all a link's lights: one_square_puzzle)
             for light, meant in (off := grid_told.get(pid, {}).get("off") or {}).items():
-                if (said_ := laid["clues"].get(light, {}).get("enumeration")) and light in cells and not laid["clues"][light].get("group"):
+                link = laid["clues"].get(light, {}).get("group") or ()
+                if link and carried and set(link) <= set(cells) and sum(cells[k] for k in link) == meant \
+                        and typed and lone_clues([*typed.values()][0], carried[0], laid["clues"]):
+                    said_ = laid["clues"][light]["enumeration"]
+                    misprints.setdefault(pid, {})[light] = source_rows.PRINTED_COUNT_WRONG[pid, light] = (said_, str(meant), (
+                        f"two readers drew the grid alike and give the lights of {light} {meant} squares, two typed the count "
+                        f"{said_}, and all but {len(off)} of the page's counts fill their lights"))
+                elif (said_ := laid["clues"].get(light, {}).get("enumeration")) and light in cells and not laid["clues"][light].get("group"):
                     misprints.setdefault(pid, {})[light] = source_rows.PRINTED_COUNT_WRONG[pid, light] = (said_, str(meant), (
                         f"two readers drew the grid alike and give {light} {cells[light]} squares, two typed the count {said_}, "
                         f"and all but {len(off)} of the page's counts fill their lights"))
                     proven[light] = cells[light]
-            by_row = sorted(set(meant_counts(pid, laid["clues"])[1]) - set(proven))
+            by_row = sorted(set(meant_counts(pid, laid["clues"])[1]) - set(proven) - set(misprints.get(pid, ())))
         looked = {n: v for n, d in (looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]) or {}).items()
                   if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         preamble, remark = preamble_of(reading.get("preamble"), said, looked)
@@ -10467,7 +10483,7 @@ def main(argv=None):
         if letters:
             letters = letters, marks
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
-                                  by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks):
+                                  by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others):
             puzzle, under, why = formed
             why = why or by_letter and lettered_pages.signs_held(puzzle, typings, laid["clues"])
             if not why and second:
@@ -10483,7 +10499,11 @@ def main(argv=None):
                 # the clues under their printed numbers, which in a grid of parts are two lights' each
                 listed = {"entries": [{"number": int(k.split("-")[0]), "clue": c, "direction": k.split("-")[1]}
                                       for k, c in laid["clues"].items()]}
-                waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]} if "solutionNote" in puzzle else None
+                # the squares that stand for the counts that are not their lights': all under a solution's note, else those
+                # of the clues that count other words, a linked one's of all its lights
+                long = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
+                waived = long if "solutionNote" in puzzle else {
+                    k: sum(long[g] for g in laid["clues"][k].get("group") or [k]) for k in others if k in long} or None
                 why = mark_page(pid, puzzle) or lost_print(listed, typings, preamble) or unwhole(fgl.fa, asked, bare, waived)
             if why:
                 row["result"] = why
