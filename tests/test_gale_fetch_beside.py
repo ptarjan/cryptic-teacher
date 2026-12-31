@@ -333,7 +333,7 @@ gale_docs.keep("A4", {"at": gf.iso(5000)}, log)
 assert set(gf.noted_since(log, 500)) == {"A1", "A2", "A3", "A4"}
 
 
-# 7. A page asked for: the contents' own crossword first, when it is not the one held; then the page; never the held one.
+# 7. A page asked for: that page first, then the contents' own crossword; never the held one.
 class Gale:
     arts = [("OLD", "Weather", 3), ("OWN", "Crossword No. 1,234", 9), ("NEAR", "City News", 13)]
 
@@ -350,7 +350,7 @@ gale_docs.articles = lambda toc: [{"docId": d, "docTitle": t, "startingPage": p,
 day = D(1931, 5, 8)
 held = {"TGRH/1931-05-08": {"doc": "OLD", "records": ["R3"]}}
 e = gale_docs.lookup("TGRH", day, Gale(), kind="page-14", docs=held)
-assert e["doc"] == "OWN" and [o["doc"] for o in e["others"]] == ["NEAR"] and e["others"][0]["records"] == ["R14"], e
+assert e["doc"] == "NEAR" and e["records"] == ["R14"] and [o["doc"] for o in e["others"]] == ["OWN"], e
 held["TGRH/1931-05-08"] = {"doc": "OWN", "records": ["R9"]}
 e = gale_docs.lookup("TGRH", day, Gale(), kind="page-14", docs=held)
 assert (e["doc"], e["records"], e["held"]) == ("NEAR", ["R14"], [["R9"]]) and "others" not in e, e
