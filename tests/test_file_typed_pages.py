@@ -3531,6 +3531,28 @@ def test_a_setter_a_look_notes_counts_as_a_readers_does():
         assert "setter look claude typed is not filed" in typed.typed_heading({"setter": "Other"}, readers, "x", looks)
 
 
+def test_rows_printed_in_a_preamble_are_never_filed_run_on():
+    with tempfile.TemporaryDirectory() as tmp:
+        dirs = {n: Path(tmp, n) for n in ("a", "b", "look")}
+        for d in dirs.values():
+            d.mkdir()
+
+        def heading(a, b, look, filed="Thus: K E Y W A B C D Letters correspond."):
+            for n, text in (("a", a), ("b", b), ("look", look)):
+                (dirs[n] / "x.note.txt").write_text(f"preamble: {text}\n", encoding="utf-8")
+            return typed.typed_heading({"preamble": filed}, {n: dirs[n] for n in "ab"}, "x", {"c": dirs["look"]})
+
+        plain, slashed = "Thus: K E Y W A B C D Letters correspond.", "Thus: K E Y W / A B C D Letters correspond."
+        assert heading(plain, plain, plain) is None
+        assert "a typed line ends in the preamble" in heading(slashed, plain, plain)
+        assert "look c typed line ends in the preamble" in heading(plain, plain, "Thus: K E Y W\nA B C D\nLetters correspond.")
+        # the table on its own, its cells out of the notes; lines of prose, a slash of the page's own and verse kept whole
+        assert heading("Thus: Letters correspond.", "Thus: Letters correspond.", "Thus:\nLetters\ncorrespond.", "Thus: Letters correspond.") is None
+        verse = "Happy the man / With juice; and/or a / is a stop."
+        assert heading(verse, verse, verse, verse) is None
+        assert heading(verse, verse, verse, verse.replace(" man /", " man")) is not None
+
+
 def test_a_typed_setter_is_filed_and_no_typed_heading_line_is_skipped():
     with tempfile.TemporaryDirectory() as tmp:
         dirs = {n: Path(tmp, n) for n in "ab"}

@@ -5792,6 +5792,25 @@ PRIZE_LINE = re.compile(r"\W*(?:\d+\s+)?book\s+tokens?\s+(?:to|for)\s+(?:the\s+s
                         r"solutions?\s+opened\W*", re.IGNORECASE)
 
 
+#: A line end typed inside a preamble, " / ", and a line that is a row of single letters or signs, "Thus: K E Y W O R D".
+ROW_END, LETTER_ROW = re.compile(r"(?<=\s)//?(?=\s)"), re.compile(r"(?:.*:\s+)?\S(?: \S){3,}")
+
+
+def rows_run_on(puzzle, paths):
+    """Why a table or lines the page prints inside the preamble would be filed run on, or None: one of the notes `paths`
+    ({reader: path}) types more line ends in it than `puzzle` keeps, or sets rows of letters on lines of their own (Listener 2843's keyword over
+    the rest of the alphabet). Two readings alike in every letter are one preamble to the vote, so the other's words hide
+    the break. The cells of a `preambleTable` are no part of these notes (typed_forms.untabled)."""
+    kept = len(ROW_END.findall(puzzle.get("preamble") or ""))
+    for name, path in sorted(paths.items()):
+        lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+        if len(ROW_END.findall(note_of(path).get("preamble") or "")) > kept \
+                or any(LETTER_ROW.fullmatch(a) and LETTER_ROW.fullmatch(b) for a, b in itertools.pairwise(lines)):
+            return f"held: print is lost: {name} typed line ends in the preamble that are not filed: a table is a preambleTable " \
+                   f"(listener_shape_eye.tsv), and verse has its ' / ' in both typings"
+    return None
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
@@ -5820,7 +5839,8 @@ def typed_heading(puzzle, dirs, stem, looks=None):
                                                 and not PRIZE_LINE.fullmatch(v["preamble"])
                                                 and not in_story(puzzle, [v["preamble"]])]):
         return f"held: the preamble typed by {lost} is not filed: {notes[lost[0]]['preamble'][:80]!r}"
-    return None
+    return rows_run_on(puzzle, {**{n: d / f"{stem}.note.txt" for n, d in dirs.items()},
+                                **{f"look {n}": d / f"{stem}.note.txt" for n, d in (looks or {}).items()}}) if puzzle.get("preamble") else None
 
 
 #: A line of The Listener's that sends the reader to another of its pages or issues, and says nothing of the puzzle it
