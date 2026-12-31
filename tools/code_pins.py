@@ -723,6 +723,11 @@ STANDS = {
     # lays such a label. No kept read or join holds one, so none changes. The keys named are those the results stand under.
     "7b356bda77c18951": "54c6e003c873e6c8",  # the readKey: laptop_ocr.read_key, warm_first
     "bf8b4a92b2c35b2b": "16f36ffb48486129",  # file_gale_listener's join_key
+    # NOT_ENTERED (puzzle_integrity) takes a preamble that clues the shorter of two words and leaves the longer unclued
+    # (Listener 3454), asked only of a `notEntered` line, which only typed pages file. So no read or join changes. The keys
+    # named are those the results stand under.
+    "55c37f08b311ea11": "54c6e003c873e6c8",  # the readKey: laptop_ocr.read_key, warm_first
+    "e3e1be387c19d32f": "16f36ffb48486129",  # file_gale_listener's join_key
 }
 
 

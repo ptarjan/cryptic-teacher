@@ -3593,12 +3593,15 @@ PLACED_LINE = re.compile(r"^\d+\s*[AD]?\s*[.:]?(?=\s|$)")
 def ladder_lines(lines, preamble):
     """`lines` with each marked by what it says of its place, on a page whose preamble keeps some answers out of the grid
     (Tracer's word ladders, Listener 1146): "3." only names a light, so it has no answer of its own; "1D: Square." is
-    clued and placed; and a line with no place is a bridge, answered but not entered. Where the sentence that keeps answers
+    clued and placed; and a line with no place is a bridge, answered but not entered. Where the preamble clues only the
+    words no light holds (puzzle_integrity.CLUED_UNENTERED), every line with an answer is one. Where the sentence that keeps answers
     out names one of the page's own titles ("The H.C.F. clues are ... not required in the diagram", Listener 492), they are
     the answers of the lines under it. Any other page's are returned as they are."""
     import puzzle_integrity
     if not puzzle_integrity.NOT_ENTERED.search(preamble or ""):
         return lines
+    if puzzle_integrity.CLUED_UNENTERED.search(preamble):
+        return [line if line.get("noAnswer") else {**line, "notEntered": True} for line in lines]
     said = " ".join(sentence.casefold() for sentence in re.split(r"(?<=[.;])\s+(?=[A-Z])", " ".join(preamble.split()))
                     if puzzle_integrity.NOT_ENTERED.search(sentence))
     titles = list(itertools.accumulate((line.get("heading") for line in lines), lambda over, own: own or over))

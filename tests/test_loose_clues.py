@@ -484,6 +484,10 @@ def test_a_word_ladders_lines_are_marked_by_the_places_they_print():
     assert [(x.get("noAnswer"), x.get("notEntered")) for x in told] == [(None, None), (None, True), (True, None), (True, None)]
     assert typed.ladder_lines(lines, "Each answer is entered.") == lines
     assert typed.ladder_lines(lines[:2], "Bridges are not for entry.") == lines[:2]     # no line prints a bare place
+    # Listener 3454: the clues are all for the shorter words, which no light holds.
+    split = "The longer word appears as an unclued light while a clue is given to the shorter word."
+    assert [bool(x.get("notEntered")) for x in typed.ladder_lines(lines[:2], split)] == [True, True]
+    assert puzzle_integrity.NOT_ENTERED.search(split)
 
 
 def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():

@@ -2033,10 +2033,15 @@ LINE_KEYS = ("after", "alteration", "among", "label", "heading", "noAnswer", "no
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram").
+#: A preamble whose every clue is for a word no light holds: each splits a word into two, the one an unclued light and the
+#: other clued (Listener 3454: "the longer word appears as an unclued light while a clue is given to the shorter word").
+CLUED_UNENTERED = re.compile(r"\bunclued\s+lights?\s+while\s+(?:a\s+)?clues?\s+(?:is|are)\s+given\s+to\s+the\s+shorter\s+words?\b",
+                             re.I)
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|(?:required|appear)\s+in\s+the\s+(?:diagram|grid))\b"
                          r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
                          r"|\blights\b[^.]*\bmerely\s+indicate\b[^.]*\bnot\s+their\s+exact\s+location\b"
-                         r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b", re.I)
+                         r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b"
+                         r"|" + CLUED_UNENTERED.pattern, re.I)
 
 
 def chain_faults(puzzle, named):
