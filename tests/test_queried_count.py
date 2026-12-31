@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import file_trove_puzzles as ftp
 import file_typed_pages as typed_pages
+import _calls
 
 
 def test_question_marks_among_a_counts_figures_are_no_part_of_it():
@@ -21,3 +22,7 @@ def test_a_count_with_no_question_mark_is_left_to_the_parser():
 def test_the_heads_number_set_twice_is_read_once():
     assert typed_pages.linked_form("1-across", "1, 5 Call to youth?") == ", 5 Call to youth?"
     assert typed_pages.linked_form("9-across", "1, 5 Call to youth?") == "1, 5 Call to youth?"
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
