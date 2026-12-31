@@ -821,7 +821,20 @@ def ledger(name, cache=None):
     """The path of archive ledger (or file kept with them) `name` for a run whose scans are under `cache` (None:
     ARCHIVE_ORG): in LEDGER_DIR for the real archive, else in `cache`."""
     cache = ARCHIVE_ORG if cache is None else Path(cache)
-    return (LEDGER_DIR if LEDGER_DIR and cache == ARCHIVE_ORG else cache) / name
+    return (LEDGER_DIR if LEDGER_DIR and cache == ARCHIVE_ORG else _linked_ledgers(cache / name) or cache) / name
+
+
+def _linked_ledgers(path):
+    """This machine's ledger folder when `path` (or its folder) is a link to the media disk's archive, as an overlay under
+    CT_DOWNLOADS makes it: 200 MB a pass over the share otherwise, of a copy a day behind. None for any other path. Only
+    the links are read, never what they name."""
+    if not local_config.get("ledger_root") or not local_config.path("media_root").strip():
+        return None
+    real = Path(local_config.path("media_root")) / "cryptic-setter-data" / ARCHIVE_ORG.name
+    if (path.is_symlink() and path.readlink() == real / path.name
+            or path.parent.is_symlink() and path.parent.readlink() == real):
+        return Path(local_config.path("ledger_root")) / ARCHIVE_ORG.name
+    return None
 
 
 #: The ledger of the Gale Times pages tools/gale_fetch.py lays out there

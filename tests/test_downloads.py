@@ -84,3 +84,27 @@ try:
     print("ok: migrate")
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
+
+# An overlay under CT_DOWNLOADS links the archive's ledgers to the media disk: 200 MB a pass over the share when followed.
+tmp = Path(tempfile.mkdtemp())
+kept = {k: os.environ.get(k) for k in ("CT_MEDIA_ROOT", "CT_LEDGER_ROOT")}
+try:
+    disk, name = tmp / "disk", downloads.ARCHIVE_ORG.name
+    os.environ.update(CT_MEDIA_ROOT=str(disk), CT_LEDGER_ROOT=str(tmp / "ledgers"))
+    linked, whole, own = (tmp / d / name for d in ("linked", "whole", "own"))
+    for folder in (linked, own, whole.parent):
+        folder.mkdir(parents=True)
+    (linked / "filed.jsonl").symlink_to(disk / "cryptic-setter-data" / name / "filed.jsonl")
+    whole.symlink_to(disk / "cryptic-setter-data" / name)
+    (own / "filed.jsonl").write_text("{}")
+    here = tmp / "ledgers" / name / "filed.jsonl"
+    assert downloads.ledger("filed.jsonl", linked) == here, "a ledger linked to the media disk is read here"
+    assert downloads.ledger("filed.jsonl", whole) == here, "and so is one in a folder linked there"
+    assert downloads.ledger("filed.jsonl", own) == own / "filed.jsonl", "a test's own ledger stays its own"
+    os.environ["CT_LEDGER_ROOT"] = ""
+    assert downloads.ledger("filed.jsonl", linked) == linked / "filed.jsonl", "no ledger folder here: as given"
+    print("ok: ledger of a linked overlay")
+finally:
+    for key, was in kept.items():
+        os.environ.pop(key, None) if was is None else os.environ.__setitem__(key, was)
+    shutil.rmtree(tmp, ignore_errors=True)
