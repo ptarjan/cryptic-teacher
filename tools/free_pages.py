@@ -49,6 +49,13 @@ def dead(jobs, now):
     return quiet is not None and quiet >= IDLE_S
 
 
+def started_runs(repo):
+    """The runs whose build may be running. A run says `queued` while its build runs, when another of its jobs waits for a
+    runner. Asked for by status: a busy hour's replaced runs fill the newest page of the list, and an old one is off it."""
+    return [run for status in ("in_progress", "queued") for run in last_deploy.gh(
+        f"repos/{repo}/actions/workflows/{dispatch_pages.WORKFLOW}/runs?status={status}&per_page=30")["workflow_runs"]]
+
+
 def ended(repo, run_id, wait=time.sleep):
     """Whether the run ends within END_S."""
     for _ in range(END_S // 5):
@@ -61,9 +68,7 @@ def ended(repo, run_id, wait=time.sleep):
 def main(argv):
     repo, look = argv[0], argv[1:] == ["--look"]
     code = 0
-    for run in dispatch_pages.unfinished_runs(repo):
-        if run["status"] != "in_progress":
-            continue
+    for run in started_runs(repo):
         jobs = run_jobs(repo, run["id"], run["run_attempt"])
         if not dead(jobs, datetime.datetime.now(datetime.UTC)):
             print(f"run {run['id']}: its build is alive, or not started, or over")

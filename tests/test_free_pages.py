@@ -52,19 +52,18 @@ def test_a_build_that_waits_has_just_started_or_is_over_is_left():
         assert not free_pages.dead(jobs, after(5400)), jobs
 
 
-def world(monkeypatch, jobs, refused=0):
-    """GitHub with a run 1 whose jobs are `jobs`, and a run 2 waiting; what was posted and asked of dispatch_pages."""
+def world(monkeypatch, jobs, refused=0, status="in_progress"):
+    """GitHub with a run 1 whose jobs are `jobs`; what was posted and asked of dispatch_pages."""
     did = []
 
     def gh(args, **_):
         did.append(args[-1])
         return types.SimpleNamespace(returncode=refused, stderr="no")
     monkeypatch.setattr(free_pages.gitio, "gh", gh)
-    monkeypatch.setattr(free_pages.dispatch_pages, "unfinished_runs", lambda repo: [
-        {"id": 2, "status": "pending", "run_attempt": 1}, {"id": 1, "status": "in_progress", "run_attempt": 1}])
     monkeypatch.setattr(free_pages.dispatch_pages, "main", lambda argv: did.append("dispatch"))
-    monkeypatch.setattr(free_pages.last_deploy, "gh", lambda path: {"status": "completed"})
-    monkeypatch.setattr(free_pages, "run_jobs", lambda repo, run, attempt: jobs if run == 1 else 1 / 0)
+    monkeypatch.setattr(free_pages.last_deploy, "gh", lambda path: {"status": "completed"} if "/runs/" in path else {
+        "workflow_runs": [{"id": 1, "run_attempt": 1}] if f"status={status}&" in path else []})
+    monkeypatch.setattr(free_pages, "run_jobs", lambda repo, run, attempt: jobs)
     return did
 
 
@@ -72,6 +71,12 @@ def test_the_dead_run_is_ended_and_the_next_asked_for(monkeypatch):
     did = world(monkeypatch, DEAD)
     assert free_pages.main(["o/r"]) == 0
     assert did == ["repos/o/r/actions/runs/1/force-cancel", "dispatch"]
+
+
+def test_a_run_that_says_queued_because_another_job_waits_is_looked_at_too(monkeypatch):
+    # Run 52989609565, 2026-12-31 15:40: its build in progress, its requeue job waiting for a runner.
+    did = world(monkeypatch, DEAD, status="queued")
+    assert free_pages.main(["o/r"]) == 0 and len(did) == 2
 
 
 def test_a_live_run_is_not_touched_and_look_touches_nothing(monkeypatch):
