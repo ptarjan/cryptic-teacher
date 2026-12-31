@@ -1136,13 +1136,30 @@ def as_stored(entry, light, share):
     return share[::-1] if entry_id(light) in (entry.get("backwards") or ()) else share
 
 
+def alteration_stands(puzzle, light, entered):
+    """Whether the `alteration` a hint gave `light` is the one the preamble makes of its `from` to enter `entered`:
+    worked out again (altered), never taken on the hint's word."""
+    alt = light["alteration"]
+    steps = alt.get("steps") if isinstance(alt, dict) else None
+    if not steps or not all(isinstance(s, dict) for s in steps):
+        return False
+    frm = as_held(puzzle, alt.get("from") or "")
+    via = [as_held(puzzle, s.get("gives") or "") for s in steps[:-1]]
+    if not frm or frm == entered or not all(via):
+        return False
+    made, _ = altered(puzzle, entry_id(light), frm, entered, via or None)
+    return (bool(made) and [s["op"] for s in made["steps"]] == [s.get("op") for s in steps]
+            and made.get("builds") == alt.get("builds"))
+
+
 def hint_proves(puzzle, eid, answer, definition=None):
     """Whether the hint on file for `eid` proves `answer`, the whole of its clue's (every light of a linked
     one, a clue's two answers together): its wordplay (an op, none of UNPROVING_OPS) passes the hints' own
     check with that answer in the grid, its spelling is that answer at the lights' length (lights already
     holding it may have dropped the spelling, puzzle_schema.drop_carried_spellings), and every filled
     crossing agrees. A double or cryptic definition has no such wordplay. With `definition`, the hint must
-    also file that very definition. Altered lights are never proved."""
+    also file that very definition. An altered light is proved only when it is the clue's one light, `answer` being the
+    letters entered: the wordplay builds its `alteration.from`, and the alteration is the preamble's (alteration_stands)."""
     import validate_annotations
     entry = next((e for e in puzzle["entries"] if entry_id(e) == eid), None)
     if entry is None:
@@ -1155,7 +1172,9 @@ def hint_proves(puzzle, eid, answer, definition=None):
     tree = ann.get("wordplay")
     in_place = any(said_in_place(puzzle, eid, d.get("text"), answer) for d in ann.get("definitions") or [])
     if (not isinstance(tree, dict) or not tree.get("op") or not (_letters_checked(tree) or in_place)
-            or not lights or any(x.get("alteration") for x in lights)):
+            or not lights or len(lights) > 1 and any(x.get("alteration") for x in lights)):
+        return False
+    if lights[0].get("alteration") and not alteration_stands(puzzle, lights[0], answer):
         return False
     shares = groups.answer_shares(lights, answer, lambda s: as_held(puzzle, s))
     held = "".join(x.get("solution") or "" for x in lights) if all(x.get("solution") for x in lights) else ""
@@ -2159,6 +2178,19 @@ PROVE_IT = ('Annotate it with the others, giving "answer" and that definition: t
             "wordplay spells it out of the clue's other words. Withhold it only if no wordplay does.")
 
 
+def prove_altered(puzzle, raw, fill, froms, mid):
+    """What PROVE_IT adds for the lights of `mid` that the preamble alters: the hint's `answer` is the letters entered, and
+    it carries the alteration, which the file does not hold for a blank light (Listener 2000: ROSE-RED, entered OSEED)."""
+    changed = [eid for eid in mid if froms.get(eid)]
+    if not changed:
+        return ""
+    made, _ = fill_alterations(puzzle, raw, fill, froms, set(fill) - set(changed))
+    return "".join(f' {eid} is altered before entry: its hint gives "answer": "{as_held(puzzle, fill[eid])}" and '
+                   f'"alteration": {json.dumps(made[eid], ensure_ascii=False)}, and its wordplay builds '
+                   f'{as_held(puzzle, fill[eid]) if made[eid].get("builds") else made[eid]["from"]}.'
+                   for eid in changed if made.get(eid))
+
+
 def partial_plan(puzzle, rest, refused, middle):
     """The entry ids of the lights to leave blank: `middle` when every other check passed (`rest`
     is empty) and every refusal of check_definitions is a mid-clue definition, of 1 to MAX_PARTIAL
@@ -2817,7 +2849,7 @@ def main():
         problems = []
         print(f"{args.number}: the definition of {', '.join(mid)} sits mid-clue and is refused; "
               f"every other check passed, so the rest is filed and that light left blank (solutions.partial). "
-              f"{PROVE_IT}")
+              f"{PROVE_IT}{prove_altered(puzzle, raw, fill, froms, mid)}")
     if not problems:
         problems = check_sources(puzzle, fill, typos=typos)
     print(f"{args.number}: {len(puzzle['entries'])} entries, {len(fill)} answers given, "

@@ -108,6 +108,25 @@ check("another blank light stays listed",
       two["solutions"]["partial"] == ["9-across"]
       and two["solutions"]["check"] == "c, 9-across left blank (its definition is mid-clue)")
 
+# A light the preamble alters before entry is proved by the word its clue builds (Listener 2000 20a, ROSE-RED entered
+# OSEED, was solved and left blank): the crossings hold the letters entered, and the alteration is worked out again.
+def shortened(frm="ERIC", op="deletion", down="ROE"):
+    p = variant(hint={**copy.deepcopy(HINT), "spelling": "RIC"}, down=down)
+    p["preamble"] = "One letter is to be omitted from each across answer before entry."
+    p["entries"][0].update(length=3, alteration={"from": frm, "steps": [{"op": op}]})
+    return p
+
+
+check("an altered light's hint proves the letters entered", S.hint_proves(shortened(), "1-across", "RIC", "him"))
+p = shortened()
+check("and they are filed", S.file_proven(p) == {"1-across": "RIC"} and p["entries"][0]["solution"] == "RIC")
+check("a wrong crossing refuses them", not S.hint_proves(shortened(down="OWL"), "1-across", "RIC"))
+check("so does a word its wordplay does not build", not S.hint_proves(shortened(frm="URIC"), "1-across", "RIC"))
+check("and an alteration that does not make them", not S.hint_proves(shortened(op="reversal"), "1-across", "RIC"))
+check("the run is told how to file an altered light", '"answer": "RIC" and "alteration": {"from": "ERIC"' in S.prove_altered(
+    shortened(), {}, {"1-across": "RIC", "1-down": "ROE"}, {"1-across": "ERIC"}, ["1-across"]))
+check("and nothing more of an unaltered one", S.prove_altered(PUZZLE, {}, {"1-across": "ERIC"}, {}, ["1-across"]) == "")
+
 # The annotation write itself files it: a whole grid off the corpus, its 22a blank again as the solve left it.
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp                             # the view and the _ann file, away from the real tools/
