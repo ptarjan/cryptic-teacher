@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "36 entries, 64 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "27-down",
+    "was": "INCITE",
+    "now": "INSIDE",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "OUTSTANDING",
@@ -128,6 +136,11 @@
    "34-across": {
     "answer": "STANDATEASE",
     "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "DELEGATE",
+    "sure": 98,
     "flag": false
    }
   }
@@ -331,16 +344,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "AND over the",
+    "text": "Hand over the representative",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "DELEGATE",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'AND over the', evidently cut short at both ends (perhaps 'Hand over the ...' with the last word lost); the remaining words are missing and no scan exists to read them from.",
-    "clue": "AND over the",
-    "answer": "DELEGATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand over",
+      "at": 0,
+      "meaning": "to pass a task or a power to somebody else"
+     },
+     {
+      "text": "the representative",
+      "at": 10,
+      "meaning": "a person sent to a conference to speak for others"
+     }
+    ],
+    "explanation": {
+     "surface": "Kidnappers or police demand that an envoy be surrendered.",
+     "walkthrough": "The two halves are pronounced differently: the verb rhymes with 'gate', the noun usually does not.",
+     "definitionFit": "As a verb it is to entrust work to another; as a noun it is somebody sent to act for a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hand"
+    }
    }
   },
   {
@@ -1327,16 +1357,39 @@
    },
    "length": 6,
    "clue": {
-    "text": "Named",
+    "text": "Named as a member of the team: for being \"Not Out\"?",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "INCITE",
-   "annotationWithheld": {
-    "why": "The clue as held is the single word 'Named', which does not define any word fitting the crossing letters I..I.E and gives no wordplay; the rest of the clue is missing and no scan exists to read it from.",
-    "clue": "Named",
-    "answer": "INCITE",
-    "recheck": "the page scan is now shown"
+   "solution": "INSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being \"Not Out\"",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN SIDE",
+     "parts": [
+      {
+       "words": "Named as a member of the team",
+       "at": 0,
+       "note": "a player who has been picked has a place among the eleven, said here in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer earns selection because he finished his innings undefeated.",
+     "walkthrough": "'Not out' is cricket's term for a batsman whose innings has not been ended; here it is taken literally, as the opposite of outdoors.",
+     "definitionFit": "Whoever is indoors is certainly not out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Out"
+    }
    }
   },
   {
