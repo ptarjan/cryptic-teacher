@@ -948,11 +948,43 @@
     "enumeration": "3"
    },
    "solution": "ORE",
-   "annotationWithheld": {
-    "why": "'Only a thousand could make it more' (3): ORE is MORE without M (a thousand), but every word is wordplay and no word defines the answer; read straight the clue does not describe ore.",
-    "clue": "Only a thousand could make it more",
-    "answer": "ORE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Only",
+       "at": 0,
+       "note": "only says a single piece is missing from the answer, the piece to be taken away"
+      },
+      {
+       "text": "could make it",
+       "at": 16,
+       "note": "could make it says the answer turns into a longer word when that piece is added, so you work back from there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more",
+       "at": 30
+      },
+      {
+       "words": "a thousand",
+       "at": 5,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing short of a thousand would be enough to increase it.",
+     "walkthrough": "'More' looks like a larger amount, but it is simply the word you start from. The clue prints no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -1363,10 +1395,46 @@
     "enumeration": "3"
    },
    "solution": "ONE",
-   "annotationWithheld": {
-    "why": "Confused in 23 down (3): the scan prints exactly these words. The letters of ONE stand jumbled inside the answer at 23 down, but no word defines the answer and the clue read as a whole does not describe it.",
-    "clue": "Confused in 23 down",
-    "answer": "ONE"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Confused",
+       "at": 0,
+       "note": "confused means muddled, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in says the letters wanted sit together inside a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "23 down",
+         "at": 12,
+         "gives": "DENOTED",
+         "note": "the answer at 23 down is DENOTED"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is baffled by another entry in the grid.",
+     "walkthrough": "You need the other answer first; three neighbouring letters there take a new order. The clue prints no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Confused"
+    }
    }
   },
   {
