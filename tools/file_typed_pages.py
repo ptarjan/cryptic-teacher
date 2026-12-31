@@ -5409,6 +5409,27 @@ def number_slips(pid, clues, table=None):
 DASH_WORDS = re.compile(r"\s*\(\s*(\d{1,2})\s*[\u2013\u2014-]\s*(\d words)\s*\)$")
 
 
+#: The end of a clue whose count lost its opening bracket in the paper, "(no Latin translation) 3-4)" (canberra-951029).
+LOST_BRACKET = re.compile(r"\d\s*\)$")
+UNOPENED_COUNT = re.compile(r"\s+(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)$")
+
+
+def unopened_counts(clues, cells):
+    """(`clues` ({light: (text, count)}), None) with each UNOPENED_COUNT whose figures add up to its light's squares
+    (`cells`, {light: length}) taken as its count; (None, why) where a clue ends in a figure and a closing bracket nothing
+    opens and they do not."""
+    out = dict(clues)
+    for light, (text, count) in clues.items():
+        text = (text or "").rstrip()
+        if count or not LOST_BRACKET.search(text) or text.count(")") <= text.count("("):
+            continue
+        m = UNOPENED_COUNT.search(text)
+        if not m or sum(map(int, re.findall(r"\d+", m[1]))) != cells.get(light):
+            return None, f"held: {light} ends in a count with no opening bracket that does not fill its light: {text[-30:]!r}"
+        out[light] = text[:m.start()], re.sub(r"\s", "", m[1])
+    return out, None
+
+
 def dash_counts(clues):
     """`clues` ({light: (text, count)}) with a DASH_WORDS count taken as the light's count, its note left on the words."""
     return {light: (f"{text[:m.start()]} ({m.group(2)})", m.group(1))
@@ -10078,6 +10099,10 @@ def main(argv=None):
                 return
             label = LABEL.match(clues[head][0]).group()
             clues[head] = re.sub(rf"\b{printed_as}(?=\D)", meant_light.split("-")[0], label) + clues[head][0][len(label):], clues[head][1]
+        clues, why = unopened_counts(clues, lengths)
+        if why:
+            row["result"] = why
+            return
         clues = relabelled_links(slashed_counts(clues, lengths), lengths)
         link_shared_heads(copy_, clues, further)
         clues, groups = link_groups(copy_, clues, {*(unprinted_table().get(pid) or ())} - set(clues))
@@ -11309,6 +11334,10 @@ def main(argv=None):
             row["result"] = f"held: the article's text is not cached, and two readers did not type {alone_typed} alike"
             return
         own = own_left(pid, clues, own)
+        clues, why = unopened_counts(clues, lengths_of(drawn) if drawn else {})
+        if why:
+            row["result"] = why
+            return
         seconds = []
         if further and not drawn:
             row["result"] = "held: two clues at one light, and no typed grid to count their lights on"
