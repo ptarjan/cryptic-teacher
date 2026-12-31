@@ -602,11 +602,31 @@
     "countFrom": "grid"
    },
    "solution": "EMMET",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Met me in disorder': an anagram of 'Met me' signalled by 'in disorder', and no word is left that defines the answer (an ant)",
-    "clue": "Met me in disorder",
-    "answer": "EMMET",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disorder",
+       "at": 7,
+       "note": "in disorder means untidy, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Met me",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody came across the speaker in a dishevelled state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {
@@ -753,10 +773,52 @@
     "countFrom": "grid"
    },
    "solution": "ENAMEL",
-   "annotationWithheld": {
-    "why": "The clue as held is 'An eel has swallowed a man the wrong way round': 'eel' containing 'man' turned round uses every part of the clue, and no word defines the answer",
-    "clue": "An eel has swallowed a man the wrong way round",
-    "answer": "ENAMEL"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has swallowed",
+       "at": 7,
+       "note": "what is swallowed ends up inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An eel",
+       "at": 0,
+       "gives": "EEL",
+       "note": "the fish is used as its own three letters, without the article"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way round",
+         "at": 27,
+         "note": "the wrong way round means facing backwards, so the letters run from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a man",
+         "at": 21,
+         "gives": "MAN",
+         "note": "the person is used as his own three letters, without the article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish has gulped down a person feet first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
