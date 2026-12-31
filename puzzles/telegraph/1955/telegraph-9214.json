@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "36 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "29-down",
+    "was": "SALAD",
+    "now": "SOLID",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "UNRIP",
@@ -68,6 +76,31 @@
    "25-down": {
     "answer": "SKATE",
     "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "DOER",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "WATER",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BREAK",
+    "sure": 97,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "SOLID",
+    "sure": 97,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "SODA",
+    "sure": 93,
     "flag": false
    }
   }
@@ -199,15 +232,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "He is responsible for the See",
+    "text": "He is responsible for the deed",
     "enumeration": "4"
    },
    "solution": "DOER",
-   "annotationWithheld": {
-    "why": "Held as 'He is responsible for the See': the crossings give D first and E third, which no bishop's title fits, so 'See' looks like a misread word (perhaps 'deed', for DOER). No scan shows what was printed.",
-    "clue": "He is responsible for the See",
-    "answer": "DOER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is responsible for the deed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is responsible for the deed",
+       "at": 0,
+       "note": "deed here is simply an act, so the clue wants the person who carried it out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is to blame for what happened, or is in charge of a legal document.",
+     "walkthrough": "'Deed' may suggest a property document or a crime, but any act at all will serve.",
+     "definitionFit": "Whoever performs an act is the agent who answers for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deed"
+    }
    }
   },
   {
@@ -222,10 +276,8 @@
     "text": "See 6"
    },
    "solution": "WATER",
-   "annotationWithheld": {
-    "why": "Held as 'See 6', and the clue at 6 down is missing, so there is no wordplay or definition to annotate (the pair appears to be BREAKWATER).",
-    "clue": "See 6",
-    "answer": "WATER"
+   "annotation": {
+    "seeClue": "6-down"
    }
   },
   {
@@ -237,9 +289,37 @@
    },
    "length": 5,
    "clue": {
-    "missing": true
+    "text": "With 5 down. A mole, perhaps"
    },
-   "solution": "BREAK"
+   "solution": "BREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With 5 down. A mole, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With 5 down. A mole, perhaps",
+       "at": 0,
+       "note": "mole is also the word for a massive stone wall built out into the sea; the full reply runs on into 5 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small burrowing animal, or a spot on the skin, seems to be wanted.",
+     "walkthrough": "The burrowing animal is the natural first thought, but this mole is a stone pier. The two lights together make one hyphenated word, of which this is the first half.",
+     "definitionFit": "Joined to 5 down, it names a barrier that shelters a harbour from the sea, which is what a stone mole does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mole"
+    }
+   }
   },
   {
    "number": 7,
@@ -805,15 +885,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Be acquainted with a provides learning",
+    "text": "Be acquainted with a shelf that provides learning",
     "enumeration": "9"
    },
    "solution": "KNOWLEDGE",
-   "annotationWithheld": {
-    "why": "Held as 'Be acquainted with a provides learning': a word is missing after 'a' (one meaning LEDGE, such as 'shelf' or 'ridge'), and no scan shows which. KNOW + LEDGE gives KNOWLEDGE, 'learning'.",
-    "clue": "Be acquainted with a provides learning",
-    "answer": "KNOWLEDGE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "learning",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be acquainted with",
+       "at": 0,
+       "gives": "KNOW",
+       "note": "to be acquainted with someone is to know them"
+      },
+      {
+       "words": "a shelf",
+       "at": 19,
+       "gives": "LEDGE",
+       "note": "a ledge is a narrow shelf, as on a wall or a cliff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting familiar with a certain bookshelf will educate you.",
+     "walkthrough": "The shelf suggests a row of improving books, but any narrow projection will do.",
+     "definitionFit": "Learning, as a noun, is the body of facts and understanding a person has gained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shelf"
+    }
    }
   },
   {
@@ -1307,10 +1415,36 @@
    },
    "length": 5,
    "clue": {
-    "enumeration": "5",
-    "missing": true
+    "text": "What 5 down becomes at low temperatures",
+    "enumeration": "5"
    },
-   "solution": "SALAD"
+   "solution": "SOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What 5 down becomes at low temperatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What 5 down becomes at low temperatures",
+       "at": 0,
+       "note": "take the substance entered at 5 down and think what state it is in once it has frozen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something elsewhere in the puzzle changes when the weather turns cold.",
+     "walkthrough": "The clue asks for the state of matter, not the name 'ice', which would be too short. It depends on having 5 down first.",
+     "definitionFit": "A liquid that freezes is no longer fluid: it has turned to ice, hard and firm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -1375,15 +1509,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Many have had the lightened by it",
+    "text": "Many have had their spirits lightened by it",
     "enumeration": "4"
    },
    "solution": "SODA",
-   "annotationWithheld": {
-    "why": "Held as 'Many have had the lightened by it': a word is missing after 'the', and no scan shows it. The crossings -O-A suit SODA, but the clue as held cannot be explained.",
-    "clue": "Many have had the lightened by it",
-    "answer": "SODA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many have had their spirits lightened by it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many have had their spirits lightened by it",
+       "at": 0,
+       "note": "spirits can be strong drinks such as whisky, and lightened can mean made weaker by adding a mixer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has cheered up a great many gloomy people.",
+     "walkthrough": "'Spirits' reads as mood, but they are in a glass: whisky or brandy is made a longer, weaker drink with a fizzy mixer.",
+     "definitionFit": "This fizzy mixer is splashed into whisky or brandy to dilute it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
    }
   },
   {
