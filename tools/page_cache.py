@@ -52,6 +52,17 @@ time for the few hundred whose text moved:
     its candidates unmatched with the lexicon's hash, so a moved lexicon
     re-matches them (page_lexicon.indicator_found) without a render.
 
+The deploy bounds what one run renders (build_seo_pages --live --render-limit,
+page_reuse.carry_live). When the code moved, a page none of whose own inputs
+did may stay up as the older code made it, under its old key, for a later
+deploy to render. So each entry ends with a second key, of the page's own
+inputs without the code (page_reuse.own_key), and the time it was rendered; a
+page whose second key moved is rendered whatever the bound.
+
+To put a change on every page in one deploy, bump VERSION in the commit that
+makes it, which holds whichever run ships it. pages.yml's `render_all` input
+does the same for one run, unless a newer push takes that run's place in the queue.
+
 A stale or missing store is never wrong, only slow. Each run rewrites the
 store with exactly this run's pages, so it does not grow.
 """
@@ -70,8 +81,10 @@ import puzzle_paths
 ROOT = puzzle_paths.ROOT
 #: The store; gitignored, carried between deploys by the workflow's cache.
 STORE = ROOT / ".page-cache.pickle"
-#: Bump to drop every stored page (a change to how keys are made).
+#: Bump to drop every stored page (a change to how keys are made, or one that must reach every page in one deploy).
 VERSION = "7"
+#: The VERSION whose first stores had no own key in their entries: page_reuse.carry_verdict() takes those of no other.
+LAST_WITHOUT_OWN_KEYS = "7"
 
 PUZZLE_FILE = re.compile(r"puzzles/[^/]+/[0-9]{4}/[^/]+\.json")
 #: A puzzle's blog-facts sidecar, beside its file: a per-page input like it.
@@ -238,6 +251,12 @@ def by_other_code(fp, env=os.environ):
     which names the fingerprint; unset (a local build), the pages are asked."""
     matched = env.get("PAGE_STORE_MATCHED", "")
     return bool(matched and fp and fp not in matched)
+
+
+def matched_fingerprint(env=os.environ):
+    """The page fingerprint the restored store was saved under, as its cache key (PAGE_STORE_MATCHED) names it, or ""."""
+    named = re.search(r"\b[0-9a-f]{64}\b", env.get("PAGE_STORE_MATCHED", ""))
+    return named.group() if named else ""
 
 
 def may_skip_save(rendered, fp, env=os.environ):

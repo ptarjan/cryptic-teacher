@@ -152,9 +152,9 @@ from page_sitemap import RECENT_DAYS, SITEMAP_MAX, sitemap_urls, sitemaps, urlse
 from page_home import CURRENT_DAYS, MONTHLY_DAYS, NAV_END, NAV_START, homepage_front, homepage_latest, homepage_nav, patch_homepage, start_puzzle
 from page_redirects import BARE_NUMBER_URLS, bare_head, legacy_ids, legacy_redirects, moved_page, renamed_ids_pages
 from page_reuse import (
-    CARRIED_FILE, _MATCHED, _TIMES, budget_split, carry_stale, _clue_matches, _lap, match_ahead, _matched_key,
-    none_current, page_digest, page_key, puzzle_page_job, rematched, render_page, render_timed, restamp, reuse_first,
-    reuse_page, reuse_verdict, reused_from_store, _save_times, series_neighbours, setter_rows, stored_copy)
+    CARRIED_FILE, _MATCHED, _TIMES, budget_split, carry_live, carry_page, carry_stale, carry_verdict, _clue_matches,
+    _lap, match_ahead, _matched_key, none_current, own_key, page_digest, page_key, puzzle_page_job, rematched, render_page, render_timed, restamp, reuse_first,
+    reuse_page, reuse_verdict, reused_from_store, _save_times, series_neighbours, setter_rows, stamp_now, stored_copy)
 from page_build import (
     HOME_READY, INDEX_WAIT, LINKED, LOAD_WAIT, PAGE_ARCHIVE, STORE_WAIT, Build, _TO_THE_END, best_found,
     fingerprint_aside, glossary_blocks, glossary_puzzles, linked_before, once, orphans, outputs, pages_of_index, took,
@@ -189,8 +189,11 @@ def main():
     limit, first_ids = option(sys.argv, "--render-limit"), option(sys.argv, "--first-ids")
     if limit is not None and not (limit.isdigit() and "--reuse-first" in sys.argv):
         raise SystemExit("--render-limit takes a page count, and goes with --reuse-first")
+    live = "--live" in sys.argv
+    if live and (check or limit is None or first_ids):
+        raise SystemExit("--live goes with --reuse-first --render-limit, and with neither --check nor --first-ids")
     for p, changed in outputs(check, first="--reuse-first" in sys.argv,
-                              limit=None if limit is None else int(limit), first_ids=first_ids):
+                              limit=None if limit is None else int(limit), first_ids=first_ids, live=live):
         files.add(p)
         if changed:
             stale.append(p)

@@ -1038,8 +1038,18 @@ times as long. So:
   path reaches, plus the tracked files whose names are string constants
   in that code (web/*.css, indicators.json). So an edit to a fetcher, a
   test, the hub page's code or a doc keeps every page; an edit to the
-  page's code or a table it reads re-renders them all. A cold cache is
+  page's code or a table it reads moves them all. A cold cache is
   correct, just slow.
+- **A code change reaches the old pages over several deploys.** Rendering
+  every page took 13 minutes of a deploy, so a deploy renders 4,000 of the
+  pages the code moved (half the newest, half those rendered longest ago)
+  and leaves the rest up (`--live --render-limit`, `page_reuse.carry_live`).
+  A page is left only when nothing of its own moved (a second key, without
+  the code: `page_reuse.own_key`), and its asset stamps are rewritten to
+  today's. The daily run renders all that are left. A change that must reach
+  every page at once bumps `page_cache.VERSION` in the same commit;
+  `gh workflow run pages.yml -f render_all=true` does it without a commit,
+  but a newer push can take that run's place in the queue.
 - **The site upload is not compression-bound.** The artifact is about a
   gigabyte, mostly PNG cards; pages.yml tars `_site` itself and uploads
   at deflate level 1 rather than upload-pages-artifact's 6. deploy-pages

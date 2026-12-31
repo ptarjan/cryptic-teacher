@@ -13,6 +13,9 @@ import time
 from pathlib import Path
 
 import showcase  # which puzzles /showcase/ picks, and why
+import puzzle_tags
+import series as series_meta
+import solver_pick
 from puzzle_io import read_puzzle_view  # one glob, one reader for every tool
 from shims import with_blog_facts  # one glob, one reader for every tool
 import puzzle_paths  # one puzzles/ for every tool
@@ -74,8 +77,8 @@ def setter_rows(pid):
     return _SETTER_ROWS[1].get(pid)
 
 
-def page_key(i):
-    """Puzzle page i's per-page inputs, under the build's fingerprint: what
+def page_key(i, under=None):
+    """Puzzle page i's per-page inputs, under the build's fingerprint (or `under` in its place: own_key()): what
     tools/page_cache.py reuses a stored page by. Its puzzle file, its blog
     facts, the part of its index row it prints (page_row), its pager
     neighbours, its setter-error rows and whether its card is drawn; everything else it reads is
@@ -84,6 +87,8 @@ def page_key(i):
     path, stub = solved[i]
     pid = stub["id"]
     h = hashlib.sha256()
+    if under is not None:
+        fp = under
     # The solver's code is not in fp: the puzzle's view, hashed in its index row,
     # stands for it. A row without the hash makes a key no stored page has.
     view = (meta.get(pid) or {}).get("pageView") or os.urandom(8).hex()
@@ -99,6 +104,27 @@ def page_key(i):
                  (ROOT / f"og/{pid}.png").exists()):
         h.update(f"{part}\0".encode("utf-8", "surrogateescape"))
     return h.hexdigest()
+
+
+def own_key(i):
+    """Puzzle page i's own inputs alone: page_key() without the code. A live build (carry_live) leaves an older code's
+    page up only while this is what it was, so a page whose puzzle was edited is never one of them.
+
+    Beside page_key()'s parts it holds the puzzle's rows of the tables that page_key() leaves to the fingerprint, and
+    page_cache.VERSION: a bump of that renders every page in the next deploy. So does any edit to what is hashed here."""
+    stub = _PAGES[0][i][1]
+    pid, paper = stub["id"], series_meta.of(stub) or "cryptic"
+    book = series_meta.book_row(paper, stub.get("number")) if series_meta.is_book(paper) else None
+    rows = [pid in puzzle_tags.blogged_ninas(), sorted(solver_pick.picks(pid)), book]
+    return page_key(i, f"own {page_cache.VERSION} {json.dumps(rows, sort_keys=True, default=str)}")
+
+
+def stamp_now(rel):
+    """The asset's URL as it is today, None when the asset is gone (stamp_assets.digest() ends the build on one)."""
+    try:
+        return _asset(rel)
+    except SystemExit:
+        return None
 
 
 def restamp(path, moved, check):
@@ -149,11 +175,11 @@ def reuse_page(i, apply=True):
     # (difficulty index, tags) move without the page, so they are added fresh.
     row = meta.get(solved[i][1]["id"])
     if hit:
-        asked, digest, blocks, cands, lex, found, file_facts, abbrs = hit
-        moved = [(rel, url) for rel, url in asked if _asset(rel) != url]
+        asked, digest, blocks, cands, lex, found, file_facts, abbrs, *made = hit
+        moved = [(rel, url) for rel, url in asked if stamp_now(rel) != url]
         if not all((pair in annotation.abbreviation_pairs()) == known for pair, known in abbrs):
             why = f"abbr:{series}"
-        elif moved and not apply:
+        elif moved and (not apply or any(stamp_now(rel) is None for rel, _ in moved)):
             # The parent's first pass leaves a moved stamp to a worker, so it
             # need not read the page: an app.js edit moves every page's, and
             # their files were hashed here and then again by who took them on.
@@ -177,7 +203,7 @@ def reuse_page(i, apply=True):
             if lex != indicator_lexicon_hash():  # the lexicon moved, not the page
                 found = indicator_found(cands)
                 lex = indicator_lexicon_hash()
-            hit = (asked, digest, blocks, cands, lex, found, file_facts, abbrs)
+            hit = (asked, digest, blocks, cands, lex, found, file_facts, abbrs, *made)
             return ((path, stale, blocks, found, showcase.with_meta(file_facts, row),
                      (key, hit, reused, why)), key, why or "")
         else:
@@ -251,10 +277,10 @@ def reused_from_store(i, key, again):
     100,000 of them took 24 s of a 96 s build (run 50918759428)."""
     solved, _, meta, _, _, stored = _PAGES
     pid = solved[i][1]["id"]
-    asked, digest, blocks, cands, lex, found, file_facts, abbrs = hit = stored[key]
+    asked, digest, blocks, cands, lex, found, file_facts, abbrs, *made = hit = stored[key]
     if again is not None:  # the lexicon moved, not the page
         found = again
-        hit = (asked, digest, blocks, cands, indicator_lexicon_hash(), found, file_facts, abbrs)
+        hit = (asked, digest, blocks, cands, indicator_lexicon_hash(), found, file_facts, abbrs, *made)
     return (puzzle_paths.PUZZLE_DIR / pid / "index.html", False, blocks, found,
             showcase.with_meta(file_facts, meta.get(pid)), (key, hit, True, None))
 
@@ -271,7 +297,7 @@ def none_current(stored):
     def is_old(rel, url):
         nonlocal head
         if not rel.startswith("og/"):
-            return _asset(rel) != url
+            return stamp_now(rel) != url
         if not head and not (ROOT / rel).exists():
             return True     # the store is newer than the restored cards: page_key() misses for this page too
         if head is None:
@@ -325,7 +351,7 @@ def page_digest(pid):
     return page_cache.file_hash(puzzle_paths.PUZZLE_DIR / pid / "index.html")
 
 
-def budget_split(missed, ids, adoptable, first, limit):
+def budget_split(missed, ids, adoptable, first, limit, rendered_at=None):
     """(render, carry): which of the pages `missed` (indexes of the solved list,
     newest first) a bounded build renders, and which it carries as they are.
 
@@ -334,9 +360,16 @@ def budget_split(missed, ids, adoptable, first, limit):
     page whose id is in `first` (the puzzles the smoke test owes a first check)
     is rendered too, so an edited puzzle is never carried. Of the rest the
     newest are rendered until `limit` pages are, and the others carried: the
-    nightly renders them all (nightly-smoke.yml)."""
+    nightly renders them all (nightly-smoke.yml).
+
+    `rendered_at` ({index: when its stored page was rendered}, a live build's): half of what the limit leaves goes to
+    the pages rendered longest ago. With the newest alone, code pushed before the last change had reached every page
+    would begin at the newest again each time, and the oldest puzzles' pages would never be rendered."""
     render = [i for i in missed if i not in adoptable or ids[i] in first]
     chosen = set(render)
+    if rendered_at is not None and len(chosen) < limit:
+        longest = sorted((i for i in missed if i not in chosen), key=lambda i: rendered_at[i])
+        chosen.update(longest[:(limit - len(chosen)) // 2])
     for i in missed:
         if len(chosen) >= limit:
             break
@@ -372,6 +405,81 @@ def carry_stale(missed, limit, first, on_disk):
                         parallel.pmap(rematched, [adoptable[i] for i in late], chunksize=256)))
     again = [_MATCHED.get(adoptable[i]) for i in carry]
     return {i: reused_from_store(i, adoptable[i], found) for i, found in zip(carry, again)}, render
+
+
+#: ({page digest: store key}, the fingerprint the store was saved under), for carry_live()'s workers: there before the fork.
+_LIVE = None
+
+
+def carry_verdict(i):
+    """(stored key, own key) when a live build may leave page i as an older code rendered it, else None: its file is
+    the one the store describes, nothing of its own moved (own_key), the abbreviations it glosses are answered as they
+    were, and every asset it links is still there."""
+    stored = _PAGES[5]
+    by_digest, old_fp = _LIVE
+    key = by_digest.get(page_digest(_PAGES[0][i][1]["id"]))
+    if key is None:
+        return None
+    entry = stored[key]
+    own = own_key(i)
+    if len(entry) > 8:
+        same = entry[8] == own
+    else:
+        # Stored before pages had an own key. Its key was made of its own inputs under the fingerprint in the store's
+        # name: made again of today's, it is the same only when none of them moved.
+        same = page_cache.VERSION == page_cache.LAST_WITHOUT_OWN_KEYS and old_fp and page_key(i, old_fp) == key
+    if not same or any((pair in annotation.abbreviation_pairs()) != known for pair, known in entry[7]) \
+            or any(stamp_now(rel) is None for rel, _ in entry[0]):
+        return None
+    return key, own
+
+
+def carry_page(job):
+    """(asked, digest, rematched()) of a page a live build carries, its stamps rewritten to the assets' of today where
+    they moved: the old page then loads the current site.css and site.js. None when one cannot be (it is rendered)."""
+    i, key = job
+    asked, digest = _PAGES[5][key][:2]
+    moved = [(rel, url) for rel, url in asked if stamp_now(rel) != url]
+    if moved:
+        text = restamp(puzzle_paths.PUZZLE_DIR / _PAGES[0][i][1]["id"] / "index.html", moved, _PAGES[3])
+        if text is None:
+            return None
+        asked, digest = tuple((rel, stamp_now(rel)) for rel, _ in asked), page_cache.text_hash(text)
+    return asked, digest, rematched(key)
+
+
+def carry_live(missed, limit):
+    """(results, still_missed) of the deploy's bounded build: of the pages `missed`, those carry_verdict() passes may
+    stay as an older code rendered them, and budget_split() says which do. A carried page's entry keeps its key, so the
+    next deploy misses it again, and renders the next `limit` of them."""
+    global _LIVE
+    solved, _, meta, _, _, stored = _PAGES
+    if len(missed) <= limit or not stored:
+        return {}, missed
+    _LIVE = {entry[1]: key for key, entry in stored.items()}, page_cache.matched_fingerprint()
+    carry_verdict(missed[0])  # the lazy tables, once, before the fork
+    indicator_found([])
+    may = {i: v for i, v in zip(missed, parallel.pmap(carry_verdict, missed, chunksize=256)) if v}
+    when = {i: stored[key][9] if len(stored[key]) > 9 else 0 for i, (key, _) in may.items()}
+    render, carry = budget_split(missed, [stub["id"] for _, stub in solved], may, (), limit, when)
+    results = {}
+    for i, now in zip(carry, parallel.pmap(carry_page, [(i, may[i][0]) for i in carry], chunksize=256)):
+        if now is None:
+            render.append(i)
+            continue
+        key, own = may[i]
+        asked, digest, again = now
+        was, _, blocks, cands, lex, found, file_facts, abbrs, *_ = stored[key]
+        if again is not None:  # the lexicon moved, not the page
+            lex, found = indicator_lexicon_hash(), again
+        entry = (asked, digest, blocks, cands, lex, found, file_facts, abbrs, own, when[i])
+        stub, moved = solved[i][1], asked != was
+        results[i] = (puzzle_paths.PUZZLE_DIR / stub["id"] / "index.html", moved, blocks, found,
+                      showcase.with_meta(file_facts, meta.get(stub["id"])),
+                      (key, entry, not moved, f"asset:{stub.get('series')}" if moved else None))
+    print(f"page cache: {len(missed)} page(s) are an older code's: {len(render)} rendered now, {len(missed) - len(may)} "
+          f"of them because they must be, and {len(results)} carried to the next deploys (limit {limit})", file=sys.stderr)
+    return results, sorted(render)
 
 
 #: Where each render worker leaves its running totals (set by render_timed() before the fork; None
@@ -463,7 +571,7 @@ def puzzle_page_job(i):
     row = meta.get(solved[i][1]["id"])
     result = (path, write_output(path, text, check), blocks, found,
               showcase.with_meta(file_facts, row),
-              (key, entry, False, why) if key else None)
+              (key, (*entry, own_key(i), int(time.time())), False, why) if key else None)
     _lap("write", mark)
     _save_times()
     return result

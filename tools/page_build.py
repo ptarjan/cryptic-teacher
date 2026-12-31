@@ -32,7 +32,7 @@ from page_sitemap import sitemaps
 from page_home import patch_homepage
 from page_redirects import legacy_ids, legacy_redirects, renamed_ids_pages
 from page_reuse import (
-    CARRIED_FILE, carry_stale, match_ahead, none_current, page_digest, puzzle_page_job, render_timed, reuse_first,
+    CARRIED_FILE, carry_live, carry_stale, match_ahead, none_current, page_digest, puzzle_page_job, render_timed, reuse_first,
     series_neighbours)
 
 #: Commands to wait on, for a build started before what it needs is there (tests.yml starts it beside the index
@@ -265,10 +265,10 @@ class Build:
     idx, meta                   the index, and its rows by id
     results                     puzzle_page_job()'s result for each puzzle"""
 
-    def __init__(self, check, first, limit, first_ids):
-        self.check, self.first, self.limit, self.first_ids = check, first, limit, first_ids
+    def __init__(self, check, first, limit, first_ids, live=False):
+        self.check, self.first, self.limit, self.first_ids, self.live = check, first, limit, first_ids, live
         self.started = time.monotonic()
-        self.bounded = first and limit is not None and not check
+        self.bounded = first and limit is not None and not check and not live
         self.index_beside = bool(os.environ.get(INDEX_WAIT))
         self.archive = self.ahead = self.on_disk = self.fp = self.none_can = None
         self.linked = []
@@ -380,6 +380,10 @@ class Build:
             carried, missed = carry_stale(missed, self.limit, self.first_ids, self.on_disk)
             got.update(carried)
             self.took(f"carrying {len(carried)} page(s)")
+        if self.live and self.fp:
+            carried, missed = carry_live(missed, self.limit)
+            got.update(carried)
+            self.took(f"carrying {len(carried)} page(s)")
         # Of an archive's pages, one not held is of the `first_ids` or new, and is rendered: finding those ~60 took a
         # second pass through the whole archive, 13 s beside a push's other work.
         got.update(zip(missed, render_timed(missed)))
@@ -473,8 +477,9 @@ class Build:
                     # In Save the puzzle pages' cache key, where the next build's
                     # tools/cache_warmth.py reads it back.
                     out.write(f"fingerprint={self.fp}\n")
-            # A bounded build's entries are not all this fingerprint's: not saved.
-            if not self.check and self.limit is None and not page_cache.may_skip_save(rendered, self.fp):
+            # A bounded build's entries are not all this fingerprint's: not saved, but for a live one's, whose next
+            # deploy goes on from them (carry_live).
+            if not self.check and (self.limit is None or self.live) and not page_cache.may_skip_save(rendered, self.fp):
                 page_cache.save(self.keep)
                 self.took("the page store's save")
         self.took("the puzzle pages")
@@ -493,7 +498,7 @@ class Build:
         self.took("the other pages")
 
 
-def outputs(check=False, first=False, limit=None, first_ids=None):
+def outputs(check=False, first=False, limit=None, first_ids=None, live=False):
     """Every generated file as (path, stale): the puzzle pages first, written
     across the cores by puzzle_page_job(), then the rest, one at a time.
 
@@ -504,12 +509,15 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     pages whose key moved, those whose id is in the file `first_ids` and those with no
     stored page on disk are rendered, then the newest up to N pages, and the
     rest stay as the last build wrote them (carry_stale), their facts read from
-    the stored entry. That build's store is then not saved.
+    the stored entry. That build's store is then not saved. `live` (`--live`, with
+    `limit`) is the deploy's bounded build, whose pages go to readers: a page is
+    carried only when nothing of its own moved, with today's asset stamps, and
+    the store is saved, so each deploy renders the next N (page_reuse.carry_live).
 
     Pages are written as they are made and only their paths kept, because the
     site does not fit in memory: tens of thousands of puzzle pages.
     """
-    build = Build(check, first, limit, first_ids)
+    build = Build(check, first, limit, first_ids, live)
     build.list_puzzles()
     build.load_store()
     if build.index_beside:

@@ -50,6 +50,11 @@ on:
         description: "Check every annotation and take the full build path"
         type: boolean
         default: false
+      # Every puzzle page the current code has not rendered, in this one run (~13 minutes).
+      render_all:
+        description: "Render every puzzle page an older code made, not the next 4000"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -342,7 +347,11 @@ jobs:
           OG_ROWS_S: ${{ (github.event_name == 'schedule' || inputs.full) && ' ' || '60' }}
       # The stored pages that still fit are reused; the rest (a new puzzle and its
       # pager neighbours, or every page after a template change) are rendered
-      # across the cores.
+      # across the cores. After a code change a deploy renders 4000 of the pages it
+      # moved and leaves the rest up as they were, for the next deploys to go on
+      # with; a page whose own puzzle moved is always rendered (page_reuse.carry_live).
+      # The daily run renders all that are left, and so does render_all, or a bump
+      # of page_cache.VERSION in the commit that must reach every page at once.
       - name: Generate the crawlable pages
         id: pages
         # Not writing the store when Save the puzzle pages will not save it: the
@@ -350,7 +359,7 @@ jobs:
         env:
           PAGE_STORE_MATCHED: ${{ steps.restored.outputs.pagekey }}
           PAGE_STORE_SKIP_UP_TO: "800"
-        run: python3 tools/build_seo_pages.py --reuse-first
+        run: python3 tools/build_seo_pages.py --reuse-first ${{ (github.event_name == 'schedule' || inputs.full || inputs.render_all) && ' ' || '--render-limit 4000 --live' }}
       # Every page that is not a puzzle gets a card of its own title and
       # description, so these are drawn from the pages and come after them.
       # Their URLs are stamped with a hash of what they are drawn from, not of
