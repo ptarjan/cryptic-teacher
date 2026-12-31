@@ -45,6 +45,8 @@ def filed(folder, patch, readers=None, row=("1989-02-01", "English cryptic 747C"
         (folder / "typed" / name).mkdir(parents=True)
         for end, text in {**one, **files}.items():
             (folder / "typed" / name / f"{PID}.{end}").write_text(text, encoding="utf-8")
+        # each reader's own answer, which shows two people typed files that are alike to the byte
+        (folder / "typed" / name / f"{PID}.answer.json").write_text(json.dumps({"model": name, "text": "{}", "cost": 1}))
     (folder / "editions.tsv").write_text("id\tpage\tdate\ttitle\n" + "\t".join((PID, "1001", *row)) + "\n", encoding="utf-8")
     (folder / "repo" / "puzzles" / "canberra").mkdir(parents=True)
     patch.setattr(ftp, "CACHE", folder / "trove")

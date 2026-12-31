@@ -5161,9 +5161,6 @@ def test_a_reader_whose_clues_do_not_parse_holds_a_settled_page_with_a_reason():
         assert lists is None and why.startswith("held: sonnet: not a clue line"), why
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
 
 def test_a_paragraph_mark_one_typist_wrote_is_no_difference():
     first = "Across answers are thematic and their clues come in random order."
@@ -5224,3 +5221,7 @@ def test_one_typist_s_paragraph_mark_is_no_lost_line(tmp_path):
     paths["opus"].write_text("preamble: a line of verse / and another.\n")
     paths["sonnet"].write_text(f"preamble: {plain}\n")
     assert typed.rows_run_on({"preamble": plain}, paths).startswith("held: print is lost")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
