@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -72,7 +73,6 @@
      "definitionFit": "A road movie is a film genre built around a journey, like Easy Rider or Thelma & Louise."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "more"
     }
@@ -119,7 +119,6 @@
      "definitionFit": "Fleet as an adjective means fast-moving, as in 'fleet of foot', which is what rapid means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "fleet"
@@ -172,7 +171,6 @@
      "definitionFit": "NATO is formed from the initials of North Atlantic Treaty Organization and spoken as a word, so it is an acronym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "China"
@@ -203,46 +201,49 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "second of",
-       "note": "takes the second letter of the next word"
+       "text": "after",
+       "at": 27,
+       "note": "after tells you that one piece follows another in the answer"
       }
      ],
      "parts": [
       {
        "words": "chaps'",
+       "at": 10,
        "gives": "MENS",
-       "note": "chaps = men, so chaps' = men's"
+       "note": "chaps are men, and the possessive keeps its S"
       },
       {
        "op": "nth",
        "n": 2,
        "indicators": [
         {
-         "text": "after",
-         "note": "after means following, so the letter from surveys comes behind the chaps' piece and before the allotment"
+         "text": "second of",
+         "at": 33,
+         "note": "second of a word asks for the letter in position two"
         }
        ],
        "parts": [
         {
          "words": "surveys",
-         "note": "the second letter of sUrveys"
+         "at": 43
         }
        ]
       },
       {
        "words": "allotment",
+       "at": 17,
        "gives": "RATION",
-       "note": "a ration is an allotted share"
+       "note": "a ration is a fixed share allotted to someone"
       }
      ]
     },
     "explanation": {
-     "surface": "Surveyors measure out a plot of land for some men after a survey.",
-     "walkthrough": "'Allotment' suggests a British garden plot, which fits the surveying picture; here it is simply an allotted share, a ration.",
-     "definitionFit": "Mensuration is the act or science of measuring, especially lengths, areas and volumes."
+     "surface": "Someone is sizing up some men's vegetable plot once a further survey has been done.",
+     "walkthrough": "In Britain an allotment is a rented vegetable plot, which is what the surface wants you to see.",
+     "definitionFit": "It is the formal noun for the act of finding lengths, areas and volumes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "allotment"
     }
@@ -289,7 +290,6 @@
      "definitionFit": "Waffle is lengthy talk with little content, which is exactly verbiage."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "nuts"
@@ -348,7 +348,6 @@
      "definitionFit": "Earthy humour is coarse and unrefined, so crude."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "foxhole"
@@ -397,7 +396,6 @@
      "definitionFit": "Pesto is an Italian sauce of basil, garlic, pine nuts and cheese."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "tomato"
     }
@@ -462,7 +460,6 @@
      "definitionFit": "A pea is an edible seed of a legume, and pulses are such seeds."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Pulse"
     }
@@ -535,7 +532,6 @@
      "definitionFit": "A snifter is a small measure of spirits, so a tot of whisky or brandy is one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Tot"
     }
@@ -602,7 +598,6 @@
      "definitionFit": "Okey-dokey is a jokey way of saying 'agreed' or 'all right'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Island"
@@ -661,7 +656,6 @@
      "definitionFit": "Your other half is your spouse or partner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "carpet"
@@ -709,7 +703,6 @@
      "definitionFit": "Coming to see a truth is grasping it at last, the sense of 'see' as understand rather than look."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bad"
     }
@@ -757,7 +750,6 @@
      "definitionFit": "A den is a private room or hideaway, a retreat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cycling"
@@ -814,7 +806,6 @@
      "definitionFit": "A desert is a place with no residents, which is what uninhabited means; here desert is used as an adjective."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Frank"
     }
@@ -867,7 +858,6 @@
      "definitionFit": "In British usage a banana skin is a pitfall likely to cause public embarrassment, as a banana peel makes you slip."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -929,7 +919,6 @@
      "definitionFit": "A plain synonym as verbs: lobbying politicians means pressing them to back a cause, organised effort for change."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "group"
     }
@@ -976,7 +965,6 @@
      "definitionFit": "A cashpoint is a British cash machine, colloquially a hole in the wall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "into"
@@ -1030,7 +1018,6 @@
      "definitionFit": "In Britain an anorak is an obsessive hobbyist, the trainspotter being the stock example, after the coats they wear."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Batty"
@@ -1094,7 +1081,6 @@
      "definitionFit": "Mausolea, the Latin plural of mausoleum, are grand tombs, burial vaults."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "vaults"
@@ -1146,7 +1132,6 @@
      "definitionFit": "'still' as an adjective describes something motionless, the sense in 'still water'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "couple"
     }
@@ -1199,7 +1184,6 @@
      "definitionFit": "Settling a date or a deal means fixing its details, putting things in order."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Settle"
     }
@@ -1271,7 +1255,6 @@
      "definitionFit": "Carnally means sensually, in a fleshly or lustful way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "inhaling"
@@ -1325,7 +1308,6 @@
      "definitionFit": "Lasagne is an Italian baked pasta dish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Way"
     }
@@ -1382,7 +1364,6 @@
      "definitionFit": "A cherub is an angelic-looking child."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "adopted"
     }
@@ -1433,7 +1414,6 @@
      "definitionFit": "A parenthesis is one of a pair of round brackets."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bracket"
     }
@@ -1482,7 +1462,6 @@
      "definitionFit": "A plain synonym, most often of money: 'a large sum' is a large quantity of cash."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "certain"
     }
@@ -1545,7 +1524,6 @@
      "definitionFit": "Minsk, capital of Belarus, was a Soviet city until 1991."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "coats"
     }
@@ -1602,7 +1580,6 @@
      "definitionFit": "An ioniser charges air particles to remove dust and pollutants, clearing the air."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "air"
@@ -1650,7 +1627,6 @@
      "definitionFit": "Blue means sad, feeling low."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Blue"
@@ -1728,7 +1704,6 @@
      "definitionFit": "Lying-in is an old term for the period a woman stays in bed around childbirth, also called confinement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Confinement"
     }
@@ -1795,7 +1770,6 @@
      "definitionFit": "Vogue means the prevailing fashion, a trend."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Vogue"
@@ -1849,7 +1823,6 @@
      "definitionFit": "Brass neck is British slang for nerve or effrontery, which is cheek."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "cheek"
