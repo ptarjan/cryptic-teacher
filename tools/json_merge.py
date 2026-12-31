@@ -216,6 +216,13 @@ class Conflict(Exception):
     pass
 
 
+def opened_list(key, o, a, b):
+    """Whether `a` holds only the `fullSquares: []` that a reading of the preamble opens for a solver to fill
+    (full_squares.carry) while `b` filed the squares themselves: the filled list answers the empty one and stands
+    (listener-4265). A base that held squares is one origin emptied on purpose, and its list stands."""
+    return key == "fullSquares" and a == [] and bool(b) and b is not MISSING and (o is MISSING or not o)
+
+
 def entry_key(e):
     return (e.get("number"), e.get("direction")) if isinstance(e, dict) else e
 
@@ -283,7 +290,7 @@ def merge_puzzle(o, a, b, path=""):
         return a
     key = path.rsplit("/", 1)[-1]
     if key in ONE_VALUE:
-        return a
+        return b if opened_list(key, o, a, b) else a
     if isinstance(a, dict) and isinstance(b, dict):
         base = o if isinstance(o, dict) else {}
         out = {}
@@ -334,6 +341,8 @@ def reapply_puzzle(o, a, b, notes, path="", wrote=None, fixes=None):
         return a if a is not MISSING else b
     if key == "annotationWithheld":
         return a
+    if opened_list(key, o, a, b):
+        return b
     if key == "annotation":
         # a != o here: origin annotated (or redid) this light since the base,
         # so its annotation stands over the replayed one. A light origin left

@@ -534,6 +534,23 @@ print(J.merge_puzzle(o, a, b)["preambleGrants"][0]["clues"], J.merge_puzzle(a, a
 ' "$ROOT"; }
 check "two readings of one preamble keep origin's, and a later reading replaces it" "$(gcheck)" "['across'] ['1-across']"
 
+# A reading of the preamble opens `fullSquares: []`; a puzzle filed at the same time brings the squares themselves. The
+# filled list stands whichever side lands first, by the merge and by the replay, but not over one origin emptied.
+fcheck() { python3 -c '
+import sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def p(answer=None, **more):
+    return {"id": "x-12", **more, "entries": [{"number": 1, "direction": "across", "clue": {"text": "Drink"},
+            **({"solution": answer} if answer else {})}]}
+full = [{"x": 0, "y": 0, "holds": "TEA"}]
+o, read, filed = p(), p(fullSquares=[]), p("TEA", fullSquares=full)
+print(J.merge_puzzle(o, read, filed)["fullSquares"] == full, J.merge_puzzle(o, filed, read)["fullSquares"] == full,
+      J.reapply_puzzle(o, read, filed, [])["fullSquares"] == full, J.reapply_puzzle(o, filed, read, [])["fullSquares"] == full,
+      J.merge_puzzle(p(fullSquares=full[:]), read, p(fullSquares=[{"x": 0, "y": 0, "holds": "TE"}]))["fullSquares"])
+' "$ROOT"; }
+check "a filed list of full squares stands over the empty one a reading opens" "$(fcheck)" "True True True True []"
+
 # A clue of no light (offGrid) merges line by line as an entry does: a note on one line's reading and master's split of
 # another line's answer both stand, and one line changed both ways is the only conflict.
 ocheck() { python3 -c '
