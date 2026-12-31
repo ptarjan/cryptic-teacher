@@ -123,7 +123,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -224,10 +225,33 @@
     "enumeration": "6"
    },
    "solution": "SUPERB",
-   "annotationWithheld": {
-    "why": "You can arrive at the answer per bus: the clue is only an anagram of 'per bus' giving SUPERB, and no word in it defines the answer.",
-    "clue": "You can arrive at the answer per bus.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "You can arrive at the answer",
+       "at": 0,
+       "note": "the setter tells the solver that the solution is reached from the words that follow, by rearranging them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "per bus",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Public transport will take you to the solution.",
+     "walkthrough": "'Arrive' suggests a journey, but it is the solver who arrives, by moving the letters of the last two words. No part of the clue describes the answer, which means excellent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arrive"
+    }
    }
   },
   {
