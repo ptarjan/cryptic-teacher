@@ -2541,6 +2541,11 @@ def solution_rung(parsed, d, day):
     return ([*got["grid"]], "") if got else (None, why)
 
 
+#: What a page prints at a light it gives no clue of its own: a pointer to the preamble, with the words of its answer,
+#: "See preamble (three words)", which is no count.
+UNCLUED = re.compile(r"(?i)^see (?:the )?preamble\s*(?:\(\s*(?:one|two|three|four|five|six) words?\s*\))?\s*\.?$")
+
+
 def typed_lists(typed):
     """(parsed, None) of the clues readers typed off the article's pictures ({light id: (text, count or None)}), each put
     through clues() as a list of its own, else (None, why)."""
@@ -2556,6 +2561,10 @@ def typed_lists(typed):
         def one(got, why):
             return not why and len(got) == 1 and got[0]["tokens"] and int(number) in got[0]["tokens"][0]
         got, why = clues(f"{number} {text}{count_}")
+        if not count_ and UNCLUED.match(text):  # parsed round a stand-in, its words the light's own as printed
+            got, why = clues(f"{number} Unclued")
+            if one(got, why):
+                got[0]["text"] = text
         if not one(got, why):  # a bracket the setter prints inside the clue ("Union basher (18) ...") is not its count
             again, error = clues(f"{number} {enumeration.hide_brackets(text)}{count_}")
             if one(again, error):
