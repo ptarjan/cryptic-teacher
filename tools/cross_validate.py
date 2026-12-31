@@ -1878,6 +1878,10 @@ def apply_majority(ours, verdicts):
         if v["class"] == "ANSWER" and v["winner"] == (e.get("alteration") or {}).get("from"):
             v.update(fixed=False, winner=v["ours"], kind="split",
                      why="the copy gives the answer as it was before its alteration, not what is entered")
+        elif v["class"] == "ANSWER" and len(v["ours"]) == e.get("length") != len(v["winner"]):
+            # A copy that lost letters (Listener 2312: SPEC for SPECTRE) would have the whole file refused.
+            v.update(fixed=False, winner=v["ours"], kind="split",
+                     why="the copy's answer is not the length of the light")
         elif v["class"] == "ANSWER":
             e["solution"] = v["winner"]
         elif v["class"] == "ENUMERATION":

@@ -384,6 +384,15 @@ vs, _ = verdict(bee(), (Fake("a"), bee(text="Buzzer (3)")), (Fake("b"), bee(text
 same("majority: a count left at a copy's clue tail is no other word", vs, [])
 
 
+short = bee(text="Hummer")
+cut = bee("BE")
+cut["entries"][3]["length"] = 2
+vs, new = verdict(short, (Fake("a"), cut), (Fake("b"), cut))
+same("majority: an answer too short for its light stays ours, and the clue beside it is still fixed",
+     (vs, new["entries"][3]["solution"], new["entries"][3]["clue"]["text"]),
+     ([("ANSWER", "3-across", False), ("CLUE", "3-across", True)], "BEE", "Buzzer"))
+
+
 def kinds(ours, *held):
     vs, _ = cv.majority(ours, list(held))
     new = cv.apply_majority(ours, vs)
