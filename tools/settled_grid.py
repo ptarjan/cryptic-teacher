@@ -24,6 +24,10 @@ number the diagram does not print, one past its last (past_last).
     readings   `files`: two .grid files. Where they differ, `look`: the enlargement (an image) that settled them, and
                every side is as one of the two has it. Two that are both the rows need no look.
 
+A page that numbers none of its clues has nothing to try a grid by, light by light. Its grid is settled only by such `files`,
+both the rows, where two of the page's readers, different models (their answer.json), each typed those rows, and the page itself
+counts its lights and the grid has them (unclued_counts.untallied). One reader's grid is refused, whoever else says it is so.
+
 Two such readings that are both the rows (`files`, beside any method) hold the bars by themselves. A page may then print no
 counts, or a few that do not fill their lights (OFF_MOST): "off" in what `checked` gives, for the filer to file as printed.
 
@@ -39,6 +43,7 @@ from itertools import combinations
 from pathlib import Path
 
 import lettered
+import unclued_counts
 from grid_lights import alone
 
 WAYS = ("across", "down")
@@ -338,12 +343,31 @@ def bent_lights(line, rows, lights, clued):
     return paths, None
 
 
-def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False):
+def unnumbered_clues(line, readers, preamble, loose):
+    """Why the grid `line` of a page whose every clue is one of the `loose` lines is not settled, or None: two readers of
+    different models each typed its rows, and what the page says of its lights is so of them. The rest of the line's
+    evidence, its two `files`, is `checked`'s to try."""
+    import reconstruct_grid as rg
+    if line["method"] != "readings":
+        return "held: the settled grid has no typed clues to be tried by"
+    models = {json.loads(said.read_text(encoding="utf-8")).get("model") for p in readers
+              if rows_in(p) == line["rows"] and (said := p.with_suffix(".answer.json")).is_file()}
+    if len(models - {None}) < 2:
+        return "held: the settled grid has no typed clues to be tried by, and no two readers of different models typed it"
+    if line.get("numbers") or line.get("unnumbered"):
+        return "held: the settled grid has no typed clues to be tried by, and numbers of its own"
+    if why := unclued_counts.untallied(preamble, loose, [(n, way, len(cells)) for (n, way), cells in rg.light_cells(line["rows"]).items()]):
+        return f"held: the settled grid has no typed clues to be tried by: {why}"
+    return None
+
+
+def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None):
     """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
-    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights."""
+    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights; `loose`: the page's
+    clue lines with no number (`offGrid` items), which may be all it has (unnumbered_clues)."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
@@ -357,7 +381,10 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         numbers[y, x] = " ".join(sorted((numbers[y, x], n))) if isinstance(numbers.get((y, x)), str) else n
     letters = lettered.by_letter(lettered.print_labels(rows, numbers))
     lists = [clues for clues in lists if clues]
-    if not lists and (not (letters or story) or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
+    if not lists and loose and not (letters or story):
+        if why := unnumbered_clues(line, readers, preamble, loose):
+            return None, why
+    elif not lists and (not (letters or story) or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
         return None, "held: the settled grid has no typed clues to be tried by"
     unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or ()}
     lights = (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})

@@ -162,6 +162,44 @@ def by_routes(text, lines, sizes):
     return len(set(routes)) == len(lines) == number(said[1]) and 0 < len(sizes) <= len(legs)
 
 
+#: "EACH of the sixteen clues below is really two clues ... leading to an across light and a down light respectively" (Listener 3259)
+ACROSS_AND_DOWN = re.compile(rf"\beach\s+of\s+the\s+{COUNT}\s+clues\s+(?:below\s+)?is\s+(?:really\s+)?two\s+clues\b[^.]*?\bto\s+an\s+across\s+"
+                             rf"{LIGHTS}\s+and\s+a\s+down\s+{LIGHTS}\b", re.IGNORECASE)
+#: "The following statements about the numbers 1 to 50 are also true about their associated lights" (Listener 3277)
+TRUE_OF_LIGHTS = re.compile(rf"\bstatements\s+about\s+the\s+numbers\s+1\s+to\s+(\d+)\s+are\s+also\s+true\s+(?:about|of)\s+their\s+(?:associated\s+)?{LIGHTS}\b",
+                            re.IGNORECASE)
+
+
+def as_said(preamble, lines):
+    """`lines` with `answers: 2` on each, where the preamble says each of as many clues is an across light's and a down
+    light's (ACROSS_AND_DOWN), or `noAnswer`, where they are statements true of the lights (TRUE_OF_LIGHTS); else as they are."""
+    text = " ".join(str(preamble or "").split())
+    if TRUE_OF_LIGHTS.search(text):
+        return [{**{k: v for k, v in line.items() if k != "clue"}, "noAnswer": True, "clue": line["clue"]} for line in lines]
+    said = ACROSS_AND_DOWN.search(text)
+    if not said or number(said[1]) != len(lines) or any({"noAnswer", "answers"} & set(line) for line in lines):
+        return lines
+    return [{**{k: v for k, v in line.items() if k != "clue"}, "answers": 2, "clue": line["clue"]} for line in lines]
+
+
+def untallied(preamble, lines, lights):
+    """Why the page itself does not bear out the `lights` ([(number, way, length)]) of a grid that no clue is numbered for,
+    or None. It does where it says how many lights it has and the grid has them, each way or under each number; or where
+    every one of the clue `lines` prints a count, and the counts are the lengths of the lights."""
+    text = " ".join(str(preamble or "").split())
+    if said := ACROSS_AND_DOWN.search(text):
+        ways = [sum(way == each for _, way, _ in lights) for each in ("across", "down")]
+        return None if ways == [number(said[1])] * 2 and len(lines) == ways[0] else \
+            f"{ways[0]} across lights and {ways[1]} down, where the preamble has {said[1]} of each and the page {len(lines)} clues"
+    if said := TRUE_OF_LIGHTS.search(text):
+        return None if sorted(n for n, _, _ in lights) == list(range(1, int(said[1]) + 1)) else \
+            f"its numbers are not 1 to {said[1]}, each of one light, as the preamble has them"
+    counts = [enumeration.counts((line.get("clue") or {}).get("enumeration") or "") for line in lines]
+    if counts and all(counts):
+        return loose_misfit(preamble, lines, [size for _, _, size in lights])
+    return "no clue has a light's number, and nothing the page says counts its lights"
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and

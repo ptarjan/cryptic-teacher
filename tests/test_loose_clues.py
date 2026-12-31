@@ -22,7 +22,7 @@ import puzzle_write
 import solve_packet
 import source_rows
 from groups import entry_id
-from unclued_counts import loose_misfit, unentered
+from unclued_counts import as_said, loose_misfit, unentered
 
 HELD = json.loads((Path(__file__).parent / "fixtures" / "loose-clues.json").read_text(encoding="utf-8"))
 OPERA, TITLE, ALERT = 1, 2, 4   # places in `entries`
@@ -646,6 +646,25 @@ def test_the_filer_builds_the_page_on_the_typed_grid_or_the_solutions():
     puzzle = typed.loose_puzzle(fgl, reading, rows, page["offGrid"])
     assert puzzle["looseClues"] and puzzle["offGrid"] == page["offGrid"]
     assert [(entry_id(e), e["clue"]) for e in puzzle["entries"]] == [(entry_id(e), e["clue"]) for e in page["entries"]]
+
+
+def test_a_settled_grid_outranks_our_readers_of_another_size():
+    # Listener 3259: our reader found 11x12 where two readers typed 12x12
+    rows, other = [".....", ".#.#.", ".....", ".#.#.", "....."], ["....", ".#..", "....", "..#.", "...."]
+    ours = [{"grid": {"rows": other}, "fit": {"rows": other, "printed": []}}]
+    typed_alike = {"a": rows, "b": rows}
+    assert typed.loose_grid(fgl, ours, typed_alike, {}, {})[0] is None
+    assert typed.loose_grid(fgl, ours, typed_alike, {}, {}, sourced=True) == (rows, None)
+
+
+def test_what_the_preamble_says_of_every_line_is_on_each():
+    lines = [{"label": "A", "clue": {"text": "one"}}, {"label": "B", "clue": {"text": "two"}}]
+    pairs = "Each of the two clues below is two clues run together, one to an across light and a down light."
+    assert as_said(pairs, lines) == [{**line, "answers": 2} for line in lines]  # Listener 3259
+    assert as_said(pairs, lines[:1]) == lines[:1]  # another count of clues than the page has
+    told = "The following statements about the numbers 1 to 50 are also true about their associated lights."
+    assert as_said(told, lines) == [{**line, "noAnswer": True} for line in lines]  # Listener 3277
+    assert as_said("Solve the clues.", lines) == lines
 
 
 def test_a_lettered_down_list_is_loose_beside_numbered_acrosses():

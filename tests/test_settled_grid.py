@@ -10,6 +10,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import code_pins
+import reconstruct_grid
 import settled_grid as sg
 from _check import got_want_expected_brackets as check, fails
 
@@ -150,6 +151,38 @@ for what, bent, clued, why in (
         ("a leg is straight", [[[0, 0], [2, 2], [2, 0]]], (), "no straight leg"),
         ("a straight light is not bent", [[[0, 0], [0, 2]]], (), "turns no corner")):
     check(what, why in (sg.bent_lights({"bent": bent}, PLAIN, RUNS, clued)[1] or ""), True)
+
+# Listener 3259: no clue names a light, so two models' own typings and the page's word on its lights are all there is to try
+with tempfile.TemporaryDirectory() as tmp:
+    at = Path(tmp)
+    LOOSE = [{"clue": {"text": "a clue", "enumeration": str(len(cells))}} for cells in reconstruct_grid.light_cells(ROWS).values()]
+
+    def reader(name, model, rows=ROWS):
+        """The .grid of one of the page's readers, with the answer.json that says which model it was."""
+        (at / name).mkdir(exist_ok=True)
+        (at / name / "listener-1.grid").write_text("\n".join(rows) + "\n")
+        (at / name / "listener-1.answer.json").write_text(json.dumps({"model": model}))
+        return at / name / "listener-1.grid"
+
+    two = [reader("a", "claude-opus-5-6"), reader("b", "claude-sonnet-5-6")]
+    line = {"id": "listener-1", "rows": ROWS, "by": "opus", "evidence": ["seen"], "folder": at, "method": "readings",
+            "files": ["a/listener-1.grid", "b/listener-1.grid"]}
+
+    def bare(own=line, readers=two, preamble="", loose=LOOSE):
+        return sg.checked(own, [{}, {}], readers, preamble, loose=loose)[1] or "taken"
+    check("two models' alike grids whose lights the loose counts fill settle a page of loose clues", bare(), "taken")
+    longer = [{"clue": {"text": "a clue", "enumeration": "99"}}, *LOOSE[1:]]
+    check("not where a count is no light's", "no typed clues to be tried by:" in bare(loose=longer), True)
+    check("nor where nothing counts the lights", "nothing the page says counts its lights" in bare(loose=[{"clue": {"text": "a clue"}}]), True)
+    each = "Each of the 18 clues below is two clues run together, one to an across light and a down light."
+    check("nor where the page has other lights than its preamble counts", "18 across lights and 20 down" in bare(preamble=each), True)
+    NO_TWO = "no two readers of different models typed it"
+    check("nor on one reader", NO_TWO in bare(readers=two[:1]), True)
+    check("nor by another method", bare({**line, "method": "counts"}), "held: the settled grid has no typed clues to be tried by")
+    reader("b", "claude-opus-5-6")
+    check("nor on two of one model", NO_TWO in bare(), True)
+    reader("b", "claude-sonnet-5-6", flipped(0, 6))
+    check("nor where one typed another grid", NO_TWO in bare(), True)
 
 TOOL = Path(sg.__file__).with_name("code_pins.py")
 before = TOOL.read_bytes()

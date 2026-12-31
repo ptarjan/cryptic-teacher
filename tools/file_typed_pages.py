@@ -3666,12 +3666,14 @@ def loose_lines(folders, looks, stem, one_reader=False):
     return (None, f"held: the readers differ on the loose clues {differ}") if differ else (out, None)
 
 
-def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbers=(), groups=None):
+def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbers=(), groups=None, sourced=False):
     """(the barred rows of a page with loose clues, None) or (None, why): the typed grid by typed_listener_grids' own test
     (`ours`, our reader's grids), or where none is typed the one two readers typed alike off the printed solution
     (`solution`), which fits the `clues` that print a light's number. Where page `pid`'s `preamble` has its counts altered
     (counts_altered), two readers type the grid alike and its row judges the counts (fit_by_numbers) in place of that fit;
-    `numbers` typed alike by two (one {cell: number} a reader) then number it (loose_numbering), our reader's or not."""
+    `numbers` typed alike by two (one {cell: number} a reader) then number it (loose_numbering), our reader's or not.
+    `sourced`: the typed grid is a --grids line's (typed_listener_grids); a grid our reader found of another size is its own
+    misreading of the page, and no witness against it."""
     if source_rows.counts_altered(pid, preamble):
         same = list((typed or solution).values())
         if len(same) < 2 or any(g != same[0] for g in same):
@@ -3696,7 +3698,10 @@ def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbe
             why = numbered_fit(fgl, same[0], clues, numbering[0], preamble, groups)
             return (None, f"gate: the typed grid: {why}") if why else (same[0], None)
     if typed:
-        grids, why = typed_listener_grids(fgl, ours, typed, clues)
+        if sourced:
+            size = [(len(g), len(g[0])) for g in typed.values()][0]
+            ours = [g for g in ours if (len(g["fit"].get("rows") or [""]), len((g["fit"].get("rows") or [""])[0])) == size]
+        grids, why = typed_listener_grids(fgl, ours, typed, clues, sourced=sourced)
         rows = {tuple(g["fit"]["rows"]) for g in grids or ()}
         return (None, why or "held: the typed grids differ") if len(rows) != 1 else (list(rows.pop()), None)
     grids = list(solution.values())
@@ -9380,7 +9385,8 @@ def main(argv=None):
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
-                                            story=all(story_typed(d, stem) for d in pages[pid].values()))
+                                            story=all(story_typed(d, stem) for d in pages[pid].values()),
+                                            loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0])
             if got:
                 grid_told[pid], rows[pid]["grid"] = {**got, "parts": parted.get("at") or set()}, " ".join(got["row"][1:])
         if why:
@@ -10275,14 +10281,14 @@ def main(argv=None):
             drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             rows_, why = loose_grid(fgl, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid, preamble,
-                                    carried, groups)
+                                    carried, groups, sourced=pid in grid_told)
             if not why:
                 numbering, why = loose_numbering(rows_, carried, {*clues, *(k for g in groups.values() for k in g)}, preamble)
             if not why:
                 puzzle = loose_puzzle(fgl, laid, rows_, loose, numbering)
                 if preamble:
                     puzzle["preamble"] = preamble
-                    puzzle["offGrid"] = ladder_lines(loose, preamble)
+                    puzzle["offGrid"] = unclued_counts.as_said(preamble, ladder_lines(loose, preamble))
                 bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
                 spare_counts = loose_uncounted(puzzle)
                 # the test every filer files on knows a light with no clue of its own as one the page prints none for
