@@ -3291,6 +3291,41 @@
      },
      "description": "The printed solution was known for this puzzle's by its letters, the number over it being too blurred to read (hand_answers.named_by_letters): of the puzzle's lights, how many a solve made from the clues had answered, and how many of those read letter for letter the same."
     },
+    "proved": {
+     "type": "object",
+     "required": ["squares", "lights"],
+     "additionalProperties": false,
+     "properties": {
+      "squares": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "required": ["x", "y", "letter"],
+        "additionalProperties": false,
+        "properties": {
+         "x": {"type": "integer", "minimum": 0},
+         "y": {"type": "integer", "minimum": 0},
+         "letter": {"type": "string", "pattern": "^[A-Z]$"}
+        }
+       }
+      },
+      "lights": {
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": {
+        "type": "object",
+        "required": ["is", "why"],
+        "additionalProperties": false,
+        "properties": {
+         "is": {"type": "string", "minLength": 1},
+         "why": {"type": "string", "minLength": 1}
+        }
+       }
+      }
+     },
+     "description": "The squares the printed solution leaves torn or blurred, whose letters nobody read there: each was proved from the sums of its lights, `is` the sum and `why` how the clue says it (tools/proved_squares.py)."
+    },
     "restored": {
      "type": "object",
      "minProperties": 1,

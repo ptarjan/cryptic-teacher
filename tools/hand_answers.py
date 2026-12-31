@@ -71,6 +71,10 @@ puzzle's page that both have it (bars_left_out); a bar the print has and the puz
 (`offGrid`) are not on the print: those filed stay, and a puzzle with one unanswered is refused. In --lines, where every clue line has its
 light, lights left over are the ones the page does not clue.
 
+A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
+lights (tools/proved_squares.py, which works them out and refuses any that leaves a choice or could fit by luck). It is never counted as
+read: the file lists it in `solutions.proved`.
+
 A caption that misprints the number names a barred puzzle all the same where it gives the puzzle's title and its setter, and a number
 one figure or one swap of neighbours off (misnumbered: Listener 3492's solution is headed "4392: Crewel by Kea"). A grid is typed in the
 puzzle's own `alphabet` (Greek). A square the puzzle lists as empty (`fullSquares`) is typed '#', and the answers jump it. The squares of the `unclued` lights are filled too, each held to three readings as any other.
@@ -90,6 +94,7 @@ import file_blog_puzzles
 import full_squares
 import groups
 import preamble_grants
+import proved_squares
 import provenance
 import puzzle_integrity
 import puzzle_paths
@@ -595,11 +600,11 @@ def vouched(puzzle, spelled, altered):
     return out
 
 
-def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None):
+def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None, proofs=None, proved=None):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
     typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words.
     An answer that jumps a square left empty is given cut, a part a square ("T/A/B//A/R/D").
-    An `unclued` light's answer is there by its id (groups.unclued)."""
+    An `unclued` light's answer is there by its id (groups.unclued). Squares `proofs` prove (proved_squares) go into `proved`, {(x, y): letter}."""
     import file_archive_org_puzzles as archive
     if str(day) <= str(puzzle.get("date") or "9999"):
         return None, [], f"the page of {day} is no later than the puzzle ({puzzle.get('date')})"
@@ -639,7 +644,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
         return "".join(at(x, y) for x, y in squares(entry))
     first = next(iter(typed.values()))
     told = vouched(puzzle, {entry_id(e): spelled(e, lambda x, y: first[y][x]) for e in puzzle["entries"]}, altered)
-    letters, open_, bare, crossed = {}, [], left_empty(puzzle), []
+    letters, open_, bare, crossed, unread = {}, [], left_empty(puzzle), [], {}
     for y, row in enumerate(next(iter(typed.values()))):
         for x, ch in enumerate(row):
             if (x, y) in bare:      # every reader typed it empty, or the one cross the solver places
@@ -657,10 +662,21 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
                                         + [told[rc] for rc in [(x, y)] if rc in told]).most_common(2)
             if not votes or votes[0][1] < 3 or len(votes) > 1 and votes[1][1] >= votes[0][1]:
                 open_.append(f"row {y + 1} column {x + 1} {'/'.join(rows[y][x] for rows in typed.values())}")
+                if not said or len({rows[y][x] for rows in typed.values()}) > 1:
+                    unread[x, y] = [rows[y][x] for rows in typed.values()]
             else:
                 letters[x, y] = votes[0][0]
     if len(crossed) > 1:
         return None, sorted(typed), f"{len(crossed)} of the empty squares hold a cross, and the solver places one"
+    if proofs:
+        by_sum, why = proved_squares.proved(puzzle, letters, unread, proofs)
+        if why:
+            return None, sorted(typed), why
+        letters.update(by_sum)
+        if len(open_) == len(by_sum):
+            open_ = []
+        if proved is not None:
+            proved.update(by_sum)
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
@@ -716,11 +732,12 @@ def alter(puzzle, was, altered):
     return "; ".join(why for _, _, why in flags) or None
 
 
-def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None):
+def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
-    its own must name; of a `columnWords` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}})."""
+    its own must name; of a `columnWords` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}).
+    `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}})."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -741,7 +758,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         lines = Path(bars) / f"{puzzle['number']}.json" if bars else None
         thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
         mine = (altered or {}).get(str(puzzle["number"])) or {}
-        answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine)
+        proofs, proved = (proofs_of or {}).get(str(puzzle["number"])), {}
+        answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved)
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
         spelled = None if why else named_by_letters(puzzle, readings)[1]
         named = None if why or all(typed_grid(puzzle, readings[r])[0] for r in readers) else spelled
@@ -799,6 +817,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         puzzle["solutions"].pop("partial", None)
         if named:
             puzzle["solutions"]["namedByLetters"] = named
+        if proved:
+            puzzle["solutions"]["proved"] = {"squares": [{"x": x, "y": y, "letter": ch} for (x, y), ch in sorted(proved.items())],
+                                             "lights": proofs}
         gained = set(provenance.check(puzzle)) - before
         if gained:
             out["refused"].append((pid, "provenance: " + "; ".join(sorted(gained))))
@@ -814,6 +835,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         out["done"].append((pid, f"{len(puzzle['entries'])} entries, {crossings} crossings; the grid printed on {day}, {url}, "
                                  f"typed alike by {', '.join(readers)}{', on the bars of the puzzle' if thick and not bars_fault(puzzle, thick) else ''}"
                                  + ("; its number is blurred, and it is named by its letters" if named else "")
+                                 + (f"; {len(proved)} squares unread there and proved from their sums" if proved else "")
                                  + (f"; {spelled['agreed']} of the {spelled['solved']} lights solved from the clues read the same" if spelled else "")))
     return out
 
@@ -836,6 +858,8 @@ def main(argv=None):
     ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
                                     "{number: {entry id: line}}, where the clues themselves, or the note under the "
                                     "solution, prove it; of a `columnWords` puzzle {number: {line id: ANSWER}}")
+    ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
+                                     '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)
     if args.grids or args.pages or not (args.file or args.squares):
         if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:
@@ -844,7 +868,8 @@ def main(argv=None):
         got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line],
                           args.apply, args.replace, args.bars,
                           json.loads(Path(args.altered).read_text()) if args.altered else None,
-                          json.loads(Path(args.lines).read_text()) if args.lines else None)
+                          json.loads(Path(args.lines).read_text()) if args.lines else None,
+                          json.loads(Path(args.proofs).read_text()) if args.proofs else None)
         for pid, said in got["done"]:
             print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}: {said}")
         for pid, why in got["refused"]:

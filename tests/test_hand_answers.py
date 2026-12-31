@@ -14,6 +14,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as archive
 import hand_answers as H
+import proved_squares
 import provenance
 import source_rows
 from _check import indented as check, fails
@@ -524,6 +525,47 @@ check("a letter typed there is refused", "listed as empty" in gapped("OWN", "GOX
 check("so is the cross where the page has none", "listed as empty" in gapped("O#N", "GOX", "TEA", of={**gaps, "preamble": CROSS.split(". ")[0]})[2])
 check("a second cross is refused", "places one" in gapped("OXN", "GOX", "TEA")[2])
 check("a block in a square not listed is refused", "a block typed in a light" in gapped("O#N", "GOX", "T#A")[2])
+
+# Squares nobody can read, proved from the sums of their lights: WHOLES across, OAKEN down from its O
+value = proved_squares.number
+wide = {"sums": {"in": "letters", "words": "A=1, B=2 ... Y=25, Z=0"}, "entries": [entry(1, "across", 0, 0, "WHOLES", ""), entry(2, "down", 2, 0, "OAKEN", "")]}
+seen = {**{(x, 0): ch for x, ch in enumerate("WHOLES")}, **{(2, y): ch for y, ch in enumerate("OAKEN")}}
+over = proved_squares.spell(value("OAKEN") - value("BAD"))
+good = {"2-down": {"is": f"BAD + {over}", "why": "BAD more"}}
+
+
+def prove(proofs, torn_=((2, 1),), said=("?", "?", "?"), of=wide):
+    return proved_squares.proved(of, {c: ch for c, ch in seen.items() if c not in torn_}, {c: list(said) for c in torn_}, proofs)
+
+
+def one(sum_):
+    return {"2-down": {"is": sum_, "why": "as the clue says"}}
+
+
+check("Z is nothing, and a number is spelled back", value("BZ") == 52 and proved_squares.spell(52) == "BZ")
+check("a torn square is proved from its light's sum", prove(good) == ({(2, 1): "A"}, None))
+check("one reader who typed another letter there counts against it, and four checks still do", prove(good, said=("?", "?", "Q"))[1] is None)
+check("two readers who typed another letter refuse it", "two readers" in prove(good, said=("Q", "?", "Q"))[1])
+check("a sum that denies a letter read is refused", "is read K" in prove(one(f"BAD + {over} + 26 ** 2"))[1])
+check("a sum of another length is refused", "squares" in prove(one("BAD"))[1])
+check("a sum that is no whole number is refused", "squares" in prove(one("OAKEN / 7919"))[1])
+check("a sum that names a light not read whole is refused", "read whole" in prove(one("2-down"))[1])
+check("a sum can name a light that is read", "is WHOLES" in prove(one("1-across"))[1] or "squares" in prove(one("1-across"))[1])
+check("a figure the clue does not print is a choice, and a big one could be anything",
+      "luck" in prove(one(str(value("OAKEN"))))[1])
+check("too few letters read prove nothing", "luck" in prove(good, torn_=((2, 1), (2, 2), (2, 3)))[1])
+check("a square no proof reaches is refused", "in no light" in prove(good, torn_=((2, 1), (4, 0)))[1])
+check("a proof of a light with nothing torn is refused", "no light with a square" in prove(
+    {**good, "1-across": {"is": "WHOLES", "why": "x"}})[1])
+check("two proofs that differ on a square are refused", "by the proofs" in prove(
+    {**good, "1-across": {"is": "WHQLES", "why": "x"}}, torn_=((2, 0), (2, 1)))[1])
+check("a sum runs no code", "a sum holds" in prove(one("abs(OAKEN)"))[1])
+check("a proof says how its clue gives it", "needs `is` and `why`" in prove({"2-down": {"is": "OAKEN"}})[1])
+check("a puzzle in words has no sums to prove a letter", "not numbers" in prove(good, of={**wide, "sums": {}})[1])
+marks = {**filed, "solutions": {"origin": "published", "proved": {"squares": [{"x": 0, "y": 0, "letter": "Q"}], "lights": good}}}
+told = {**marks, "solutions": {"origin": "published", "proved": {"squares": [{"x": 0, "y": 0, "letter": filed["entries"][0]["solution"][0]}], "lights": good}}}
+check("and one that does is no fault", not any("solutions.proved" in f for f in provenance.check(told)))
+check("a square marked proved holds the answers' letter", any("solutions.proved" in f for f in provenance.check(marks)))
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

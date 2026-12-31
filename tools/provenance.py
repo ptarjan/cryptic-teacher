@@ -78,7 +78,7 @@ import sys
 from urllib.parse import urlparse
 
 import puzzle_schema
-from groups import entry_id
+from groups import cells, entry_id
 import series as series_table
 
 # One series for the whole shelf, with the book in the number (series.py:
@@ -1133,6 +1133,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # How the printed solution was known for this puzzle's, its number blurred (hand_answers.named_by_letters)
     if origin == "published" and (puzzle.get("solutions") or {}).get("namedByLetters"):
         solutions["namedByLetters"] = puzzle["solutions"]["namedByLetters"]
+    # The squares the print leaves unread, proved from their lights' sums (proved_squares.py)
+    if origin == "published" and (puzzle.get("solutions") or {}).get("proved"):
+        solutions["proved"] = puzzle["solutions"]["proved"]
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -1244,6 +1247,12 @@ def check(puzzle):
                 and 0 < named["agreed"] <= named["solved"] <= named["lights"] == len(puzzle.get("entries") or [])):
             findings.append(f"solutions.namedByLetters is {named!r}: it holds the counts agreed, solved and lights, "
                             f"on a published answer key")
+    if "proved" in solutions:
+        held = {(x, y): ch for e in puzzle.get("entries") or [] if len(e.get("solution") or "") == e.get("length")
+                for (x, y), ch in zip(cells(e), e["solution"])}
+        squares = (solutions["proved"] or {}).get("squares") or []
+        if origin != "published" or not squares or any(held.get((s.get("x"), s.get("y"))) != s.get("letter") for s in squares):
+            findings.append("solutions.proved lists squares of a published answer key, each with the letter the answers have there")
     if "restored" in solutions:
         held = {entry_id(e): (e.get("solution") or "").strip() for e in puzzle.get("entries") or []}
         for lid, word in (restored_lights(puzzle) or {"restored": None}).items():
