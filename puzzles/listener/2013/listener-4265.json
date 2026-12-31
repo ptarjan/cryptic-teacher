@@ -19,6 +19,14 @@
    "words": "an ability that will be needed in order to enter some answers, whereupon the exact nature of the ability will be evident, reading from left to right and top to bottom"
   }
  ],
+ "messages": [
+  {
+   "text": "JOURNALISM",
+   "kind": "extra",
+   "order": "unordered",
+   "placement": "belowGrid"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -121,8 +129,18 @@
   "origin": "model",
   "model": "claude-opus-5-6",
   "date": "2026-12-31",
-  "check": "40 entries, 88 crossings, 0 conflicts"
+  "check": "40 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "19-across": {
+    "answer": "INASIDE",
+    "sure": 3,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 4,
@@ -136,7 +154,70 @@
     "text": "One must hear intro from Metallica distorted — this could destroy rock (9, two words)"
    },
    "solution": "STONEHAMMER",
-   "split": "S/TO/N/E/H/A/M/ME/R"
+   "split": "S/TO/N/E/H/A/M/ME/R",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this could destroy rock",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distorted",
+       "at": 35,
+       "note": "distorted means twisted out of shape, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "One must hear",
+         "at": 0
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "intro from",
+         "at": 14,
+         "note": "an intro is the opening of something, so only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Metallica",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy metal band's opening bars are so loud and fuzzy that they threaten rock music itself.",
+     "walkthrough": "'Rock' looks like the music that goes with Metallica, but it is stone. The wordplay has a spare U.",
+     "definitionFit": "A heavy tool for breaking up boulders or masonry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rock"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
+   }
   },
   {
    "number": 11,
@@ -151,7 +232,48 @@
     "enumeration": "5"
    },
    "solution": "METIER",
-   "split": "M/ET/I/E/R"
+   "split": "M/ET/I/E/R",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "located in",
+       "at": 17,
+       "note": "something located in a place sits inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unfinished unit",
+       "at": 28,
+       "gives": "METR",
+       "note": "the unit is a metre, and unfinished tells you to leave off its last letter"
+      },
+      {
+       "words": "that is",
+       "at": 9,
+       "gives": "IE",
+       "note": "i.e., short for the Latin id est, means that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm has its premises in a building that is still under construction.",
+     "walkthrough": "'That is' reads as an ordinary relative clause, but it is a phrase to be abbreviated.",
+     "definitionFit": "A person's calling, trade or line of work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
+   }
   },
   {
    "number": 12,
@@ -166,7 +288,47 @@
     "enumeration": "5"
    },
    "solution": "ATHEISM",
-   "split": "A/THE/I/S/M"
+   "split": "A/THE/I/S/M",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father's rejection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible",
+       "at": 22,
+       "note": "terrible means in a dreadful state, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mate is",
+       "at": 31
+      },
+      {
+       "words": "hard",
+       "at": 39,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad finds it tough to turn away his child's awful partner.",
+     "walkthrough": "The capital F at the start of the clue hides that this Father is God, not a parent.",
+     "definitionFit": "Refusing to believe in God the Father."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Father's"
+    }
+   }
   },
   {
    "number": 14,
@@ -180,7 +342,59 @@
     "text": "Books for visitors from USA are worthless in Lesotho",
     "enumeration": "6"
    },
-   "solution": "ALBUMS"
+   "solution": "ALBUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books for visitors from USA",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "are",
+       "at": 28,
+       "gives": "A",
+       "note": "an are is a metric unit of area, abbreviated to a"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 42,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lesotho",
+         "at": 45,
+         "gives": "LS",
+         "note": "LS is the international vehicle registration for Lesotho"
+        },
+        {
+         "words": "worthless",
+         "at": 32,
+         "gives": "BUM",
+         "note": "bum is an informal adjective meaning worthless or poor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American tourists find that their guidebooks are no use in a small African country.",
+     "walkthrough": "'From USA' marks the sense as American: the books are the ones that visitors sign. The verb 'are' is really a unit of area.",
+     "definitionFit": "In American use, these are the volumes that guests sign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
+   }
   },
   {
    "number": 15,
@@ -194,7 +408,49 @@
     "text": "It's performed without an interval",
     "enumeration": "6"
    },
-   "solution": "DITONE"
+   "solution": "DITONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an interval",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 15,
+       "note": "without has its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "performed",
+       "at": 5,
+       "gives": "DONE",
+       "note": "performed means carried out or completed"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "the word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A play is put on straight through, with no break for the audience.",
+     "walkthrough": "The interval is a musical one, not a break at the theatre.",
+     "definitionFit": "In ancient Greek music, the distance in pitch covered by two whole steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interval"
+    }
+   }
   },
   {
    "number": 16,
@@ -209,7 +465,57 @@
     "enumeration": "7"
    },
    "solution": "CHEESEBALL",
-   "split": "CH/E/E/S/E/B/ALL"
+   "split": "CH/E/E/S/E/B/ALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tasteless American",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lancashire perhaps",
+       "at": 22,
+       "gives": "CHEESE",
+       "note": "Lancashire is a crumbly English cheese, and perhaps marks it as an example"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 41,
+         "note": "the beginning of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bug",
+         "at": 54
+        }
+       ]
+      },
+      {
+       "words": "everybody",
+       "at": 58,
+       "gives": "ALL",
+       "note": "everybody means the whole group, without exception"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vulgar visitor from the States is starting to annoy everyone in the north of England.",
+     "walkthrough": "'American' labels the word as US slang; it is not a person. Lancashire is an English county, but also the name of a cheese made there.",
+     "definitionFit": "US slang for tacky, corny or lacking in style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lancashire"
+    }
+   }
   },
   {
    "number": 18,
@@ -223,7 +529,54 @@
     "text": "High priest visiting bazaar? Nonsense!",
     "enumeration": "5"
    },
-   "solution": "AARON"
+   "solution": "AARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High priest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "visiting",
+         "at": 12,
+         "note": "someone visiting a place is to be found in it, so look inside the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bazaar? Nonsense",
+         "at": 21,
+         "gives": "AARNON"
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The idea of a senior cleric shopping in an eastern market is dismissed as rubbish.",
+     "walkthrough": "The run of letters crosses the question mark, and it has a spare N.",
+     "definitionFit": "The brother of Moses, first to hold that office among the Israelites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "visiting"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
+   }
   },
   {
    "number": 19,
@@ -237,7 +590,30 @@
     "text": "Mel is, as it were (7, three words)"
    },
    "solution": "INASENSE",
-   "split": "I/N/A/S/EN/S/E"
+   "split": "I/N/A/S/EN/S/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mel is",
+      "at": 0,
+      "meaning": "the three letters of Mel can be found within smell, one of the five faculties"
+     },
+     {
+      "text": "as it were",
+      "at": 8,
+      "meaning": "a phrase used to say that something is true in a manner of speaking"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Mel looks like a person, but think of the name as three letters and ask which longer word contains them.",
+     "definitionFit": "Mel sits inside 'smell', one of sight, touch and so on; the other half means 'in a manner of speaking'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mel"
+    }
+   }
   },
   {
    "number": 21,
@@ -251,7 +627,60 @@
     "text": "\"Snuff\", to Iain, considered to be written back to front in shorthand",
     "enumeration": "6"
    },
-   "solution": "SNEESH"
+   "solution": "SNEESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Snuff\", to Iain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 57,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shorthand",
+       "at": 60,
+       "gives": "SH",
+       "note": "sh is an abbreviation for shorthand"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to be written back to front",
+         "at": 29,
+         "note": "writing something back to front means setting it down from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "considered",
+         "at": 18,
+         "gives": "SEEN",
+         "note": "seen can mean regarded or considered, as in 'seen as a success'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Iain has a peculiar idea of how a secretary should jot down a word.",
+     "walkthrough": "Iain is a Scottish form of the name, so he signals a Scots word.",
+     "definitionFit": "A Scots word for powdered tobacco, or a pinch of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shorthand"
+    }
+   }
   },
   {
    "number": 24,
@@ -266,7 +695,54 @@
     "enumeration": "6"
    },
    "solution": "GEECHEE",
-   "split": "GE/E/C/H/E/E"
+   "split": "GE/E/C/H/E/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gullah in Atlanta",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Move faster",
+       "at": 0,
+       "gives": "GEE",
+       "note": "gee is a call telling a horse to go on or speed up"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "comfort",
+         "at": 15,
+         "gives": "CHEER",
+         "note": "to cheer someone is to comfort or console them"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to hurry and console a person in Georgia.",
+     "walkthrough": "Gullah is the name of a people of the south-eastern US coast and their creole, and Atlanta points to the name used in Georgia. The wordplay has a spare R.",
+     "definitionFit": "A Georgia name for the African-American people, or their creole, of the coast and sea islands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Move"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
+   }
   },
   {
    "number": 28,
@@ -281,7 +757,68 @@
     "enumeration": "7"
    },
    "solution": "PROFFERER",
-   "split": "P/R/OFF/E/R/E/R"
+   "split": "P/R/OFF/E/R/E/R",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He presents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "teacher",
+       "at": 12,
+       "gives": "PROF",
+       "note": "prof is short for professor, a university teacher"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is forgotten",
+         "at": 54,
+         "note": "what is forgotten gets left out, so letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tennis player",
+         "at": 23,
+         "gives": "FEDERER",
+         "note": "Roger Federer is the Swiss tennis champion"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "date",
+           "at": 39,
+           "gives": "D"
+          },
+          {
+           "words": "earl",
+           "at": 49,
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach is introduced to a sports star, who has failed to remember an appointment with a nobleman.",
+     "walkthrough": "'Presents' looks like introducing one person to another, but here it means holds something out.",
+     "definitionFit": "Someone who holds something out for another to accept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "presents"
+    }
+   }
   },
   {
    "number": 29,
@@ -296,7 +833,89 @@
     "enumeration": "5"
    },
    "solution": "AXILLAR",
-   "split": "A/X/ILL/A/R"
+   "split": "A/X/ILL/A/R",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of an angle",
+      "at": 70
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 8,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "cross",
+       "at": 2,
+       "gives": "X",
+       "note": "an X is a cross in shape"
+      },
+      {
+       "op": "nth",
+       "n": 2,
+       "indicators": [
+        {
+         "text": "second of",
+         "at": 11,
+         "note": "the second of a word is the letter in position two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diagonal",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "lines",
+       "at": 30,
+       "gives": "LL",
+       "note": "ll is the abbreviation for lines, as l is for line"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leads to",
+         "at": 36,
+         "note": "leads are the opening letters of words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "algebraic",
+         "at": 45
+        },
+        {
+         "words": "representation",
+         "at": 55
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry lesson explains how marking a diagonal gives a formula for an angle.",
+     "walkthrough": "The definition is only the last three words, not the whole geometrical phrase. The angle is a botanical one, between a leaf and its stem.",
+     "definitionFit": "Relating to an axil, the upper corner where a leaf joins its stem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leads"
+    }
+   }
   },
   {
    "number": 31,
@@ -311,7 +930,67 @@
     "enumeration": "7"
    },
    "solution": "INGATHERS",
-   "split": "ING/A/T/H/E/R/S"
+   "split": "ING/A/T/H/E/R/S",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harvests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ploughed up",
+       "at": 41,
+       "note": "ploughed up means turned over and broken, as soil is, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less",
+         "at": 28,
+         "note": "less means minus, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "grain",
+           "at": 9
+          },
+          {
+           "words": "haste",
+           "at": 20
+          }
+         ]
+        },
+        {
+         "words": "acreage",
+         "at": 33,
+         "gives": "A",
+         "note": "A is an abbreviation used for acre, the unit in which acreage is measured"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer rushes to bring in the corn, having tilled a smaller area this year.",
+     "walkthrough": "The farming vocabulary runs right through the clue, so the word for the shuffle passes as more farm work.",
+     "definitionFit": "Brings in the crops from the fields."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ploughed"
+    }
+   }
   },
   {
    "number": 32,
@@ -326,7 +1005,60 @@
     "enumeration": "6"
    },
    "solution": "ETHERIAL",
-   "split": "E/THE/R/I/A/L"
+   "split": "E/THE/R/I/A/L",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Barrymore",
+       "at": 27,
+       "gives": "ETHEL",
+       "note": "Ethel Barrymore was an American actress, sister of the actors John and Lionel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reflected",
+         "at": 14,
+         "note": "a reflection in a mirror shows things the other way round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "look",
+         "at": 9,
+         "gives": "AIR",
+         "note": "a person's air is their look or manner"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the acting family has a divine expression on their face.",
+     "walkthrough": "The Barrymores are a famous American acting family; the one needed was born in 1879, long before Drew.",
+     "definitionFit": "A variant spelling of the word for airy, celestial or not of this earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 33,
@@ -341,7 +1073,43 @@
     "enumeration": "6"
    },
    "solution": "SPITTER",
-   "split": "SP/I/T/T/E/R"
+   "split": "SP/I/T/T/E/R",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young deer",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "He leaves",
+       "at": 0,
+       "gives": "SPLITTER",
+       "note": "to split is slang for to leave, so a person who goes is a splitter"
+      },
+      {
+       "gives": "L"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The male in the pair walks out on a fawn.",
+     "walkthrough": "'Leaves' could suggest foliage for a browsing deer, but it means departs. The wordplay has a spare L.",
+     "definitionFit": "A male in its second or third year, whose antlers are starting to show as spikes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
+   }
   },
   {
    "number": 35,
@@ -355,7 +1123,42 @@
     "text": "Announced requirement for massage",
     "enumeration": "5"
    },
-   "solution": "KNEAD"
+   "solution": "KNEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "massage",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNEAD",
+     "indicators": [
+      {
+       "text": "Announced",
+       "at": 0,
+       "note": "something announced is spoken out, so go by the ear rather than the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "requirement",
+       "at": 10,
+       "gives": "NEED",
+       "note": "a requirement is something you must have"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has declared that a rub-down is necessary.",
+     "definitionFit": "To press and work muscles with the hands, as a baker does dough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Announced"
+    }
+   }
   },
   {
    "number": 36,
@@ -370,7 +1173,41 @@
     "enumeration": "5"
    },
    "solution": "RETRACE",
-   "split": "R/E/T/R/ACE"
+   "split": "R/E/T/R/ACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in poor condition",
+       "at": 17,
+       "note": "something in poor condition is damaged or out of order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caterer",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person who supplies the food has been knocked down by a car and is badly hurt.",
+     "walkthrough": "'Run over' suggests a road accident, but it means go over again.",
+     "definitionFit": "To go back over the same ground, as with one's steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 37,
@@ -384,7 +1221,49 @@
     "text": "Needy director was high for a 24-hour period",
     "enumeration": "9"
    },
-   "solution": "WEDNESDAY"
+   "solution": "WEDNESDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a 24-hour period",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "high",
+       "at": 19,
+       "note": "high can mean drunk or drugged, so the letters behave in a disorderly way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Needy",
+       "at": 0
+      },
+      {
+       "words": "director",
+       "at": 6,
+       "gives": "D"
+      },
+      {
+       "words": "was",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insecure film-maker spent an entire day and night on drugs.",
+     "definitionFit": "One of the seven that make up a week, midnight to midnight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 1,
@@ -398,7 +1277,43 @@
     "text": "Jock's little body",
     "enumeration": "3"
    },
-   "solution": "SMA"
+   "solution": "SMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jock's little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "body",
+       "at": 14,
+       "gives": "SOMA",
+       "note": "soma is a biological term for the body, from Greek"
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Scotsman has a small frame.",
+     "walkthrough": "'Jock' signals a Scots word, and the definition stops before 'body'. The wordplay has a spare O.",
+     "definitionFit": "A Scots form of the word small."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
+   }
   },
   {
    "number": 2,
@@ -412,7 +1327,56 @@
     "text": "New let was extremely equitable rental agreement (7, two words)"
    },
    "solution": "WETLEASE",
-   "split": "W/ET/L/E/A/S/E"
+   "split": "W/ET/L/E/A/S/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rental agreement",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new can mean fresh or changed, so the letters take a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "let was",
+       "at": 4
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 12,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "equitable",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant thinks the latest contract is very fair.",
+     "walkthrough": "'New let' reads as a fresh tenancy, but 'let' is there only for its letters.",
+     "definitionFit": "A deal for hiring an aircraft that comes complete with its crew."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
+   }
   },
   {
    "number": 3,
@@ -426,7 +1390,76 @@
     "text": "Sweeper, not a complete fool, sitting in posh car",
     "enumeration": "6"
    },
-   "solution": "LIBERO"
+   "solution": "LIBERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "sitting in",
+         "at": 30,
+         "note": "sitting in something means being inside it, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "posh car",
+         "at": 41,
+         "gives": "LIMO",
+         "note": "limo is short for limousine, a luxurious car"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not a complete",
+           "at": 9,
+           "note": "not complete means part is missing, so the piece is cut short"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fool",
+           "at": 24,
+           "gives": "BERK",
+           "note": "berk is British slang for a fool"
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "M"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A cleaner with some sense is lounging in a limousine.",
+     "walkthrough": "The sweeper has no broom: it is a football position. The wordplay has a spare M.",
+     "definitionFit": "In football, the free defender who plays behind the other backs, from the Italian for free."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweeper"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
+   }
   },
   {
    "number": 5,
@@ -441,7 +1474,75 @@
     "enumeration": "9"
    },
    "solution": "TORMENTERS",
-   "split": "TO/R/M/E/N/T/E/R/S"
+   "split": "TO/R/M/E/N/T/E/R/S",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "constrained by",
+         "at": 23,
+         "note": "something constrained is held in on both sides, so one piece is enclosed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wrong",
+         "at": 38,
+         "gives": "TORT",
+         "note": "a tort is a civil wrong in law"
+        },
+        {
+         "words": "soldiers",
+         "at": 14,
+         "gives": "MEN",
+         "note": "men are the ordinary soldiers in an army"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "discharging",
+         "at": 52,
+         "note": "to discharge is to let go or get rid of, so letters are released"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orders",
+         "at": 44
+        },
+        {
+         "words": "ordnance",
+         "at": 64,
+         "gives": "ORD",
+         "note": "ord is an abbreviation for ordnance, military supplies and weapons"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are upset at being bound by mistaken commands while firing their guns.",
+     "walkthrough": "'Wrong orders' reads as one phrase, but the two words do separate jobs, and 'discharging' has nothing to do with gunfire.",
+     "definitionFit": "People who inflict pain or misery on others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discharging"
+    }
+   }
   },
   {
    "number": 6,
@@ -455,7 +1556,59 @@
     "text": "Author and dramatist returned on time",
     "enumeration": "6"
    },
-   "solution": "NESBIT"
+   "solution": "NESBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 21,
+         "note": "returned means sent back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dramatist",
+         "at": 11,
+         "gives": "IBSEN",
+         "note": "Henrik Ibsen was the Norwegian dramatist who wrote A Doll's House"
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 33,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer and a playwright were back punctually.",
+     "walkthrough": "'On time' reads as punctually, but the two words work separately.",
+     "definitionFit": "Edith, who wrote The Railway Children and Five Children and It."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 7,
@@ -470,7 +1623,58 @@
     "enumeration": "4"
    },
    "solution": "ENDALL",
-   "split": "E/N/D/ALL"
+   "split": "E/N/D/ALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It terminates the whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 37,
+       "note": "including means containing, so one piece holds others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US railroad",
+       "at": 24,
+       "gives": "EL",
+       "note": "an el is an elevated railroad in an American city such as Chicago"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "North Dakota",
+         "at": 47,
+         "gives": "ND",
+         "note": "ND is the postal abbreviation for North Dakota"
+        },
+        {
+         "words": "Alabama",
+         "at": 63,
+         "gives": "AL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shuts down America's rail network, even the line from the far north to the deep south.",
+     "walkthrough": "'The whole' seems to describe the railroad, but it finishes the definition.",
+     "definitionFit": "The thing that finishes everything, as in Macbeth's 'the be-all and ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whole"
+    }
+   }
   },
   {
    "number": 8,
@@ -485,7 +1689,71 @@
     "enumeration": "7"
    },
    "solution": "ATHETISED",
-   "split": "A/THE/T/I/S/E/D"
+   "split": "A/THE/T/I/S/E/D",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rejected",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put before",
+       "at": 30,
+       "note": "put before means placed ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 2,
+         "note": "short means not at full length, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter from abroad",
+         "at": 8,
+         "gives": "THETA",
+         "note": "theta is a letter of the Greek alphabet"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 27
+      },
+      {
+       "words": "editor",
+       "at": 41,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief note from overseas lands on a newspaperman's desk and is turned down.",
+     "walkthrough": "The letter from abroad is not post: it belongs to a foreign alphabet.",
+     "definitionFit": "Set aside as spurious, as a scholar does with a doubtful passage in a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 9,
@@ -500,7 +1768,78 @@
     "enumeration": "6"
    },
    "solution": "MIOCENE",
-   "split": "M/I/O/C/EN/E"
+   "split": "M/I/O/C/EN/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at least 5 million years ago",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "melted",
+         "at": 41,
+         "note": "something melted loses its shape and runs, so the letters flow into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Most of",
+           "at": 0,
+           "note": "most of a word is all but a little of it, here everything except the final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "comet",
+           "at": 8,
+           "gives": "COMET"
+          }
+         ]
+        },
+        {
+         "words": "in",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "extremity of",
+         "at": 17,
+         "note": "an extremity is an end, so an end letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "atmosphere",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comet burned up on the edge of the sky in prehistoric times.",
+     "walkthrough": "The 'in' looks like an instruction to insert, but it supplies its own letters.",
+     "definitionFit": "The geological epoch that ran from about 23 to 5 million years before the present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 10,
@@ -515,7 +1854,53 @@
     "enumeration": "4"
    },
    "solution": "MESNE",
-   "split": "ME/S/N/E"
+   "split": "ME/S/N/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intermediate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "stood up",
+       "at": 33,
+       "note": "in a down entry, stood up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "section of",
+         "at": 13,
+         "note": "a section is a part cut from a whole, so take a run of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ensemble",
+         "at": 24,
+         "gives": "ENSEM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The middle players of an orchestra got to their feet.",
+     "walkthrough": "'Intermediate section' reads as one phrase; the definition is only its first word.",
+     "definitionFit": "In feudal law, describing a lord who stood between the king and the lesser tenants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "section"
+    }
+   }
   },
   {
    "number": 13,
@@ -529,7 +1914,54 @@
     "text": "Limit my leap",
     "enumeration": "4"
    },
-   "solution": "METE"
+   "solution": "METE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Limit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "my",
+       "at": 6,
+       "gives": "M",
+       "note": "my is shortened to m', as in m'lud and m'lord"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "leap",
+         "at": 9,
+         "gives": "JETE",
+         "note": "a jeté is a leap in ballet, from one foot to the other"
+        },
+        {
+         "gives": "J"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete asks for a jump to be restricted.",
+     "walkthrough": "The leap is a ballet dancer's, and the wordplay has a spare J.",
+     "definitionFit": "An old word for a boundary, surviving in the legal phrase with 'bounds'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leap"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "J"
+    }
+   }
   },
   {
    "number": 16,
@@ -544,7 +1976,61 @@
     "enumeration": "4"
    },
    "solution": "CHANGE",
-   "split": "CH/A/N/GE"
+   "split": "CH/A/N/GE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satisfaction",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "welcomes",
+         "at": 7,
+         "note": "to welcome is to take in, so one piece receives another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Prison",
+         "at": 0,
+         "gives": "CAGE",
+         "note": "a cage is a place of confinement, and an informal word for a prison"
+        },
+        {
+         "words": "Chinese",
+         "at": 16,
+         "gives": "HAN",
+         "note": "the Han are the main ethnic group of China"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A jail is pleased to see that its inmates from Beijing are content.",
+     "walkthrough": "The definition is the sense heard in the phrase 'get no ... out of someone'. The wordplay has a spare A.",
+     "definitionFit": "What you fail to get out of someone who gives you no help or joy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "satisfaction"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
+   }
   },
   {
    "number": 17,
@@ -558,7 +2044,50 @@
     "text": "Maori chief proclaimed tiara fake",
     "enumeration": "9"
    },
-   "solution": "RANGATIRA"
+   "solution": "RANGATIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maori chief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "proclaimed",
+       "at": 12,
+       "gives": "RANG",
+       "note": "to ring can mean to proclaim or sound out, as bells do, and this is its past tense"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fake",
+         "at": 29,
+         "note": "something fake has been tampered with, so the letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tiara",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A New Zealand leader announced that a jewelled headdress was not genuine.",
+     "definitionFit": "In New Zealand, a noble or leader of a tribe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proclaimed"
+    }
+   }
   },
   {
    "number": 20,
@@ -572,7 +2101,86 @@
     "text": "Marsupial's in that location, tailless, originally indigenous to Australia and half of NZ",
     "enumeration": "7"
    },
-   "solution": "THERIAN"
+   "solution": "THERIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marsupial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 30,
+         "note": "having no tail means the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that location",
+         "at": 15,
+         "gives": "THERE",
+         "note": "there means in or at that place"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 40,
+         "note": "originally means at the origin, so take the letter each word starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "indigenous",
+         "at": 51
+        },
+        {
+         "words": "Australia",
+         "at": 65
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 79,
+         "note": "half of a two-letter abbreviation is just one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "NZ",
+         "at": 87
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pouched animal without a tail came from Australia and part of its neighbour.",
+     "walkthrough": "'Tailless' seems to describe the animal, but it trims a word.",
+     "definitionFit": "Kangaroos and koalas belong to this larger group of mammals, which also takes in placentals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tailless"
+    }
+   }
   },
   {
    "number": 22,
@@ -586,7 +2194,48 @@
     "text": "They worry about being in precipitous places",
     "enumeration": "7"
    },
-   "solution": "SCARERS"
+   "solution": "SCARERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They worry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being in",
+       "at": 17,
+       "note": "being in something means it surrounds you, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "precipitous places",
+       "at": 26,
+       "gives": "SCARS",
+       "note": "a scar is a steep bare rock face or cliff"
+      },
+      {
+       "words": "about",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nervous walkers do not like standing on cliff edges.",
+     "walkthrough": "'Worry' looks like being anxious, but here it is what they do to other people.",
+     "definitionFit": "Those who frighten others or make them anxious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worry"
+    }
+   }
   },
   {
    "number": 23,
@@ -600,7 +2249,43 @@
     "text": "A woman's children",
     "enumeration": "4"
    },
-   "solution": "HERS"
+   "solution": "HERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woman's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "children",
+       "at": 10,
+       "gives": "HEIRS",
+       "note": "children are often the heirs who inherit from their parents"
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A mother's offspring are mentioned.",
+     "walkthrough": "The definition stops at the possessive. The wordplay has a spare I.",
+     "definitionFit": "The possessive pronoun for something belonging to a female."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "children"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
+   }
   },
   {
    "number": 25,
@@ -615,7 +2300,71 @@
     "enumeration": "6"
    },
    "solution": "COFFERED",
-   "split": "C/OFF/E/R/E/D"
+   "split": "C/OFF/E/R/E/D",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 40,
+       "gives": "COED",
+       "note": "a co-ed is a school that teaches boys and girls together"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 14,
+         "note": "on places one piece next to another, above it in a down entry"
+        }
+       ],
+       "parts": [
+        {
+         "words": "folios",
+         "at": 7,
+         "gives": "FF",
+         "note": "ff is the abbreviation for folios"
+        },
+        {
+         "words": "English",
+         "at": 17,
+         "gives": "E"
+        },
+        {
+         "words": "rule of law",
+         "at": 25,
+         "gives": "R",
+         "note": "R is an abbreviation for rule, used in legal contexts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A classroom cupboard holds old papers about the British legal system.",
+     "walkthrough": "'Rule of law' suggests a grand principle, but it needs only an abbreviation.",
+     "definitionFit": "Put away in a strongbox or treasure chest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 26,
@@ -630,7 +2379,63 @@
     "enumeration": "6"
    },
    "solution": "GRASPED",
-   "split": "G/R/A/SP/E/D"
+   "split": "G/R/A/SP/E/D",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to eat",
+       "at": 28,
+       "note": "to eat is to swallow, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 11,
+         "note": "having no heart means the middle letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "desire",
+         "at": 21,
+         "gives": "GREED",
+         "note": "greed is an excessive desire"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "snake",
+       "at": 35,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake, said to have killed Cleopatra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sees why a cruel person longs to dine on a reptile.",
+     "definitionFit": "Took in the meaning of something, or got hold of it mentally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "heartless"
+    }
+   }
   },
   {
    "number": 27,
@@ -645,7 +2450,70 @@
     "enumeration": "6"
    },
    "solution": "VILLETTE",
-   "split": "V/ILL/E/T/T/E"
+   "split": "V/ILL/E/T/T/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are enthralled by",
+       "at": 22,
+       "note": "enthralled has an old sense of held captive, so the pieces are held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very bad",
+       "at": 40,
+       "gives": "VILE",
+       "note": "vile means extremely bad"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Grant",
+         "at": 0,
+         "gives": "LET",
+         "note": "to let is to allow or grant"
+        },
+        {
+         "op": "nth",
+         "n": 3,
+         "indicators": [
+          {
+           "text": "third of",
+           "at": 6,
+           "note": "the third of a word is the letter in position three"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tutees",
+           "at": 15
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher called Grant finds that a good few students love a dreadful book.",
+     "walkthrough": "'Third of tutees' suggests two whole letters out of six, but it is the letter in third place.",
+     "definitionFit": "Charlotte Brontë's 1853 book about Lucy Snowe, a teacher in Belgium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "third"
+    }
+   }
   },
   {
    "number": 28,
@@ -659,7 +2527,43 @@
     "text": "Stuck up guard's surreptitious look",
     "enumeration": "4"
    },
-   "solution": "PEEK"
+   "solution": "PEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "surreptitious look",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Stuck up",
+       "at": 0,
+       "note": "in a down entry, stuck up means the letters are set running upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guard",
+       "at": 9,
+       "gives": "KEEP",
+       "note": "to keep can mean to guard or protect, as a goalkeeper does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snooty sentry steals a sly glance.",
+     "walkthrough": "'Stuck up' reads as snobbish, but it is a direction.",
+     "definitionFit": "A quick, sly glance, as through a keyhole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stuck"
+    }
+   }
   },
   {
    "number": 30,
@@ -674,7 +2578,48 @@
     "enumeration": "4"
    },
    "solution": "ATHENE",
-   "split": "A/THE/N/E"
+   "split": "A/THE/N/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goddess",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 6,
+       "note": "to embrace is to put one's arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deity",
+       "at": 0,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief and rash folly"
+      },
+      {
+       "words": "female",
+       "at": 15,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A god puts his arms round a divine lady.",
+     "walkthrough": "'Female goddess' reads as one phrase, but the words do separate jobs.",
+     "definitionFit": "The Greek deity of wisdom, patron of a famous city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
+   }
   },
   {
    "number": 31,
@@ -689,7 +2634,43 @@
     "enumeration": "4"
    },
    "solution": "INGLES",
-   "split": "ING/L/E/S"
+   "split": "ING/L/E/S",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walter's friends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "unique individuals",
+       "at": 18,
+       "gives": "SINGLES",
+       "note": "singles are ones that stand alone, each the only one"
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The people Walter spends time with are all real characters.",
+     "walkthrough": "Walter is Sir Walter Scott, the novelist, whose vocabulary Chambers records. The wordplay has a spare S.",
+     "definitionFit": "Sir Walter Scott used this old word to mean chums or companions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walter's"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
+   }
   },
   {
    "number": 34,
@@ -704,7 +2685,47 @@
     "enumeration": "3"
    },
    "solution": "RACER",
-   "split": "R/ACE/R"
+   "split": "R/ACE/R",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venomous snake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 21,
+       "note": "in a down entry, a piece on top of another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      },
+      {
+       "words": "tree",
+       "at": 31,
+       "gives": "ACER",
+       "note": "an acer is a maple tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous serpent has climbed to the very highest branch.",
+     "walkthrough": "'Right on top' reads as at the very summit, but 'right' is a piece by itself.",
+     "definitionFit": "A fast-moving American serpent, such as the black or blue variety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   }
  ]
 }
