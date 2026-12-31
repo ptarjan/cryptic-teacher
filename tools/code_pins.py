@@ -853,6 +853,9 @@ STANDS = {
     # "shaded": "unsure" is a value the filer and the checks know: no kept read or join holds one, so none comes out otherwise
     "0054647563c68854": "2c548e3eb0b512e1",  # the readKey: laptop_ocr.read_key, warm_first
     "c3bf5ae67518b8a6": "8c4f2e055b32cb60",  # file_gale_listener's join_key
+    # solutions.visits is a key only a published answer of hand_answers has: no kept read or join holds one, so none comes out otherwise
+    "e772e4bc4e2ebfaf": "002974fd0a3c6c02",  # the readKey: laptop_ocr.read_key, warm_first
+    "278333a1b006c7ec": "7737bae4d4e98a9e",  # file_gale_listener's join_key
 }
 
 
