@@ -94,6 +94,13 @@ main(async () => {
     "letters in code stand before the number, with a box for the plain ones: " + rows()[0].innerHTML);
   check(/clue-num">1</.test(rows()[1].innerHTML) && /this clue is for 3 across/.test(said("3-across")) && !/misprint/.test(said("1-across")),
     "a misprinted number is shown as printed, and says whose clue it is");
+  open({ ...PUZZLE, runningClues: undefined, clueGroups: undefined, entries: [a1, { ...a3, label: "*3", printedNumber: 4 }, d1] });
+  refreshClues();
+  check(/clue-num">\*4</.test(rows()[1].innerHTML), "a starred clue under a misprinted number is shown with both as printed");
+  open({ ...PUZZLE, runningClues: undefined, clueGroups: [{ ...heads[0], foot: "Coded <word> QR" }, { ...heads[1], foot: "Coded word ST" }],
+    entries: [{ ...a1, clue: { ...a1.clue, coded: "MN" } }, { ...a3, printedNumber: 1 }, d1],
+    figures: [{ kind: "lines", name: "KEY WORDS", rows: [["A", ""], ["", ""]] }] });
+  refreshClues();
   check(figureKeys().join() === "figure1.1.0-offgrid,figure1.1.1-offgrid,coded1-across-offgrid", "what is written in them is kept: " + figureKeys());
   check(/<b>A<\/b><input/.test(element("figures").innerHTML), "a box has its lines, with what is printed at their starts");
   open(PUZZLE);

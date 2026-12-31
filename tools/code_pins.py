@@ -693,6 +693,10 @@ STANDS = {
     # listener-3451, 2026-12-31: a line may take part of a full square on a page that counts squares (`partSquares`); no other page has it
     "2d87876a13d62892": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "63b71d956a31bae2": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # listener-1615, 2026-12-31: typed `[printed *N]`, and a `shared` rule of listener_counts_altered.tsv stamping `overlap`
+    # as a typed page is filed; no earlier typed form or row has either, so no kept read or join changes
+    "8b48f482aafaf5d9": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "3d2e45736173868a": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

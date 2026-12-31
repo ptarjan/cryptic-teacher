@@ -117,7 +117,7 @@ import { squaresHold } from "./values.js";
         li.id = "clue-" + entryId(e);
         const name = nameless(e) || e.shares ? "" : e.offGrid ? (e.vid ? "" : e.label)
           : wayOf(e) === "through" ? parseInt(e.label, 10)   // its list is headed Through
-          : (e.label && mixed ? shownName(e) : e.label) || (e.vid ? 0 : e.printedNumber) || e.number + (twoWay(e) ? e.direction[0] : "");
+          : (e.label && mixed ? shownName(e) : e.label && e.printedNumber ? e.label.replace(e.number, e.printedNumber) : e.label) || (e.vid ? 0 : e.printedNumber) || e.number + (twoWay(e) ? e.direction[0] : "");
         // A light's further printed clue, or a line's further answer, stands under the first with no number of its own.
         if (e.shares || (e.offGrid && e.vid)) li.classList.add("beneath");
         li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +

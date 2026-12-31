@@ -1130,7 +1130,8 @@ def misnumbered_faults(puzzle):
     for e in wrong:
         if e["printedNumber"] == e["number"]:
             out.append(f"{entry_id(e)}: printedNumber {e['number']} is its own number: drop it")
-        if "label" in e or not (e.get("clue") or {}).get("text"):
+        marked = re.fullmatch(rf"[*†‡§¶]+{e['number']}", e.get("label", ""))  # a reference mark beside the misprint
+        if ("label" in e and not marked) or not (e.get("clue") or {}).get("text"):
             out.append(f"{entry_id(e)}: printedNumber stands on a clue with words and no label")
     twice = Counter((e["direction"], e["printedNumber"]) for e in wrong)
     return out + [f"{n} {way} clues are printed as {number}" for (way, number), n in twice.items() if n > 1]

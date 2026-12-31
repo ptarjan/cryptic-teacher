@@ -503,13 +503,14 @@ COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_alt
 def _altered_rule(text):
     """The set of rules a COUNTS_ALTERED cell gives: "-1", "+2", "0" (squares more or less than the count), "*2/3" (that
     share of it, which must come out whole), "middle" (the middle one of three counts printed), "lesser" (the smaller of
-    two: "(7;5)" is an answer of seven letters in a light of five), "fewer" (letters are left out, how many not given: one
+    two: "(7;5)" is an answer of seven letters in a light of five), "shared" (the two counts are of two answers that
+    share squares of one light, shorter than their sum and longer than either: the entry's `overlap`), "fewer" (letters are left out, how many not given: one
     square up to the count), "any" (no size given)."""
     out = set()
     for rule in text.split(","):
         if re.fullmatch(r"[+-]?\d+", rule):
             out.add(int(rule))
-        elif rule in ("any", "fewer", "lesser", "middle") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
+        elif rule in ("any", "fewer", "lesser", "middle", "shared") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
             out.add(rule)
         else:
             raise ValueError(f"no rule for an altered count: {rule!r}")
@@ -551,10 +552,23 @@ def altered_lengths(rules, counts):
             out |= {min(counts)} if len(counts) == 2 else set()
         elif rule == "fewer":
             out |= set(range(1, said + 1))
+        elif rule == "shared":
+            out |= set(range(max(counts) + 1, said)) if len(counts) == 2 else set()
         else:
             share, of = map(int, rule[1:].split("/"))
             out |= {said * share // of} if said * share % of == 0 else set()
     return out
+
+
+def stamp_shared(puzzle):
+    """Give each light of `puzzle` whose two counts are two answers sharing squares (its COUNTS_ALTERED row's "shared") its
+    `overlap`, the squares they share. No break stands at a count's end inside such a light."""
+    row = counts_altered(puzzle.get("id"), counts_said(puzzle))
+    for e in puzzle["entries"] if row else ():
+        pair = enumeration.counts((e.get("clue") or {}).get("enumeration"))
+        if "shared" in row.get(e.get("direction"), ()) and len(pair) == 2 and max(pair) < e["length"] < sum(pair):
+            e["overlap"] = sum(pair) - e["length"]
+            e["clue"].pop("separators", None)
 
 
 def misaltered(row, lights):

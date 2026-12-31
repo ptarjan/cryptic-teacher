@@ -9594,6 +9594,7 @@ def main(argv=None):
         if why := lay_counted(puzzle, (shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares")) \
                 or typed_forms.lay(puzzle, forms_of.get(pid)):
             return why
+        source_rows.stamp_shared(puzzle)
         if (turned := marked_back(puzzle)) and (why := turn_lights(puzzle, turned)):
             return why
         if "dotted" not in cache:

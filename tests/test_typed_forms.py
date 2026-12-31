@@ -151,6 +151,9 @@ check("letters in code go on the clue, a misprinted number on its light, and nei
       and clue(p, "1-across")["clue"]["coded"] == "MN" and clue(p, "2-down")["printedNumber"] == 1 and not any("label" in e for e in p["entries"]))
 check("a misprinted number files its row of the source tables", file_typed_pages.misnumbered_rows({**p, "id": "listener-0"})[
     "listener-0/2-down"][:2] == ["1 River runs (3)", "2 River runs (3)"])
+p, why = laid(PLAIN.replace("D 2 ", "D 2 [printed *1] "))
+check("a starred clue under a misprinted number keeps its star as a label beside the printed number", not why
+      and (clue(p, "2-down")["label"], clue(p, "2-down")["printedNumber"]) == ("*2", 1))
 
 # --- a light named by the letter in its first square, or by the two numbers it runs between ---
 def named(heading, name, at):

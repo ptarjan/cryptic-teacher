@@ -20,6 +20,7 @@ alike. In <id>.txt:
     #> Coded word QRST         a line printed under the last clue of a heading's group, typed after that clue's line
     A 1 [. . = MN] the clue (5)      letters printed in code before the clue's number, after blanks and an equals sign
     A 14 [printed 13] the clue (5)   a number the page misprints: the light the clue fills, then the number printed
+    D 42 [printed *43] the clue (5)  the same, printed with a reference mark: the mark and the light's number are its label
     ## running text            the clues are one text on the page, typed a clue a line in the page's order
     ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
     A 1/5 one line // another (3,8)     a block of the list beside two numbers or more: a line for each light, in the order of the numbers, and
@@ -101,7 +102,7 @@ ACROSS_BOTH = re.compile(r"^(.*\S)\s*\[both columns\]$", re.IGNORECASE)
 FOOT = re.compile(r"^#>\s*(\S.*?)\s*$")
 #: What a reader types for a name where a page prints letters in code before a clue's number, or misprints the number.
 CODED = re.compile(r"^(?:\.\s*)+=\s*([A-Z]{1,6})$")
-PRINTED = re.compile(r"^printed (\d{1,2})$", re.IGNORECASE)
+PRINTED = re.compile(r"^printed ([*†‡§¶]*)(\d{1,2})$", re.IGNORECASE)
 #: What the square brackets round a label hold: the label, which may print square brackets of its own, one deep, "(14[R])".
 BRACKETED = r"(?:[^\[\]]|\[[^\[\]]+\])+"
 #: A clue line with the name the page gives its light, after our number for it or in its place.
@@ -317,11 +318,14 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
             if number and re.fullmatch(r"\(\d{1,2}\)", name):
                 name = f"{name} {number}"  # the pair number printed before the clue's own
-            apart = number and next(((what, m[1]) for what, form in (("coded", CODED), ("printed", PRINTED))
+            apart = number and next(((what, m) for what, form in (("coded", CODED), ("printed", PRINTED))
                                      if (m := form.match(name))), None)
             if apart:
-                line = f"{way} {number} {said}"
-                found[apart[0], f"{int(number)}-{WAYS[way]}"] = apart[1]
+                line, light = f"{way} {number} {said}", f"{int(number)}-{WAYS[way]}"
+                what, m_ = apart
+                found[what, light] = m_[m_.lastindex]
+                if what == "printed" and m_[1]:  # a starred clue under a misprinted number: its label is the mark and its own number
+                    found["name", light] = f"{m_[1]}{int(number)}"
             elif number and (in_lists and IN_LIST.fullmatch(name) or puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name) and (letters is None or name in letters)
                              or BETWEEN.fullmatch(name) and ASLANT.search(groups[-1][0] or "")):
                 line = f"{way} {number} {said}"
