@@ -703,10 +703,33 @@
     "enumeration": "4"
    },
    "solution": "TEEM",
-   "annotationWithheld": {
-    "why": "Scan reads 'Get together backwards (4)'. MEET (get together) reversed gives TEEM, but every word is used by the wordplay and no word defines the answer.",
-    "clue": "Get together backwards",
-    "answer": "TEEM"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backwards",
+       "at": 13,
+       "note": "backwards tells you to read a word from its last letter to its first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get together",
+       "at": 0,
+       "gives": "MEET",
+       "note": "to get together is to come into one another's company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are assembling while facing the wrong way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backwards"
+    }
    }
   },
   {
@@ -1716,11 +1739,32 @@
     "enumeration": "4"
    },
    "solution": "GLEN",
-   "annotationWithheld": {
-    "why": "'Seen in the inglenook': the answer is hidden in 'inglenook', but every word is used by the wordplay and no word defines the answer",
-    "clue": "Seen in the inglenook",
-    "answer": "GLEN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Seen in",
+       "at": 0,
+       "note": "what is seen in something is visible inside it, so look for a run of letters in the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the inglenook",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be spotted in the cosy corner by the fire.",
+     "walkthrough": "An inglenook is a recess beside a large open fireplace; fireside objects are the wrong track, as only its spelling matters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inglenook"
+    }
    }
   },
   {

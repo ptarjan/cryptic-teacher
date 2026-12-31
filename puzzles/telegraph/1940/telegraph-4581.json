@@ -171,10 +171,32 @@
     "enumeration": "7"
    },
    "solution": "REPROOF",
-   "annotationWithheld": {
-    "why": "This is broken up for rope (7): the letters of 'for rope' are shuffled by 'broken up', but 'This' only stands for the answer, so no word of the clue defines it.",
-    "clue": "This is broken up for rope",
-    "answer": "REPROOF"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This is broken up",
+       "at": 0,
+       "note": "something broken up is in pieces, so the letters can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for rope",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object is taken to pieces so that its fibres can make cord.",
+     "walkthrough": "It recalls picking old cordage apart, but 'for' is not a joining word here: its letters are needed too. 'This' stands for the answer, which is not defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -1504,11 +1526,40 @@
     "enumeration": "4"
    },
    "solution": "PLUM",
-   "annotationWithheld": {
-    "why": "With this age birds may fly (4): the answer added to 'age' gives the word for a bird's feathers, but 'this' only stands for the answer, and no word of the clue defines it.",
-    "clue": "With this age birds may fly",
-    "answer": "PLUM",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With this",
+       "at": 0,
+       "note": "the answer together with another piece makes a longer word, so that piece must be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "birds may fly",
+       "at": 14,
+       "gives": "PLUMAGE",
+       "note": "what birds may fly with: their covering of feathers"
+      },
+      {
+       "words": "age",
+       "at": 10,
+       "gives": "AGE",
+       "note": "the word itself, the end of the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the present era, birds are able to take to the air.",
+     "walkthrough": "'This age' looks like the present era. Split it: 'this' is the answer, and 'age' is added to it to make what birds need for flight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {

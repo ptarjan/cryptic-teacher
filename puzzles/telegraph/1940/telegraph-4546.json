@@ -620,11 +620,33 @@
     "enumeration": "4"
    },
    "solution": "LIEN",
-   "annotationWithheld": {
-    "why": "Part of 4 down (4): the whole clue is wordplay, LIEN hidden in SALIENT (4 down), and no word defines the answer",
-    "clue": "Part of 4 down",
-    "answer": "LIEN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of something is a piece of it, so a run of neighbouring letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "4 down",
+       "at": 8,
+       "gives": "SALIENT",
+       "note": "this points to the answer at 4 down, whose letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The line sends the solver to another light in the same grid for a portion of it.",
+     "walkthrough": "Solve 4 down first: the clue is wordplay alone and has no word that defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1257,11 +1279,44 @@
     "enumeration": "4"
    },
    "solution": "PLAN",
-   "annotationWithheld": {
-    "why": "This king is making a flooring (4): the whole clue is wordplay, PLAN with 'king' added makes PLANKING, a flooring, and no word defines PLAN itself",
-    "clue": "This king is making a flooring",
-    "answer": "PLAN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the missing word, which is what remains when the piece printed next to it is taken away"
+      },
+      {
+       "text": "is making",
+       "at": 10,
+       "note": "the two parts together make up a longer word, so one of them can be subtracted from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a flooring",
+       "at": 20,
+       "gives": "PLANKING",
+       "note": "planking is boards laid as a floor"
+      },
+      {
+       "words": "king",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is on his knees laying boards in the palace.",
+     "walkthrough": "'This' stands for the answer, which is described only by what it becomes with 'king' added; no word defines it directly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "king"
+    }
    }
   },
   {
