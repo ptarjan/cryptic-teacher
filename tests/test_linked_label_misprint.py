@@ -18,6 +18,11 @@ def test_number_slips_mends_the_label():
         "18-down": (", 8 Some words", "7, 7")}
 
 
+def test_number_slips_drops_a_label_the_light_does_not_have():
+    table = {("canberra-1", "16-across"): ("16, 11 Some words (7)", "16 Some words (7)", "a made-up row")}
+    assert ft.number_slips("canberra-1", {"16-across": ("(16, 11) Some words", "7")}, table) == {"16-across": ("Some words", "7")}
+
+
 def test_own_left_reads_the_number_before_the_comma(monkeypatch):
     monkeypatch.setattr(source_rows, "CLUE_NUMBER_WRONG", {("canberra-1", "18-down"): ROW})
     own = {"6-down": ("Other words", 7)}

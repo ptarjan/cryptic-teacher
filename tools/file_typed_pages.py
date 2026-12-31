@@ -5202,6 +5202,10 @@ def number_slips(pid, clues, table=None):
         elif printed and meant and meant.startswith(f"{number},") and held_copies.exact(f"{number}{text}") == held_copies.exact(
                 held_copies.COUNT.sub("", printed)):
             out[light] = held_copies.COUNT.sub("", meant)[len(number):], count
+        # or a further number the light does not run into at all, "16, 11 German ..." for "16 German ..."
+        elif printed and meant and meant.startswith(f"{number} ") and (tail := linked_form(light, text)).startswith(",") \
+                and held_copies.exact(f"{number}{tail}") == held_copies.exact(held_copies.COUNT.sub("", printed)):
+            out[light] = held_copies.COUNT.sub("", meant)[len(number) + 1:], count
     return out
 
 
