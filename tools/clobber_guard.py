@@ -27,13 +27,20 @@ kind, make the run red.
 A roll-back that is meant: `git revert`, or a subject starting "Revert",
 "Reapply" or "Restore" (that commit is not looked at).
 
-Run by CI (check.yml for the burn's pushes, tests.yml for the rest), never
-before a push: Paul's rule is that nothing is checked there. It changes
-nothing; it prints the commands that restore the files. --fetch reads from a
-blobless shallow clone of its own, deepened once if need be.
+Run by CI (check.yml for the burn's pushes, tests.yml for the rest), after the
+push. It changes nothing; it prints the commands that restore the files. --fetch
+reads from a blobless shallow clone of its own, deepened once if need be.
+
+Before a push made by hand, tools/push_checks.py asks taken_back(), the same
+question of the unpushed commits, and refuses (e8eafdf8dab, 2026-12-31: one
+puzzle filed, four commits of others taken back). It also reads the tables of
+tools/data/, by their rows, and passes a roll-back only where the message names
+each commit undone.
 """
 import collections
+import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -49,6 +56,11 @@ PUZZLES_RED = 2
 MEANT = ("Revert", "Reapply", "Restore")
 PUZZLE_DIRS = ("puzzles/", "clues_only/")
 ZERO = "0" * 40            # git's blob id for "no file"
+PUSH_WINDOW = 200          # taken_back(): commits behind the push looked back over
+QUEUES = ("tools/data/shape_reannotate",)      # every re-annotation takes its own rows out: not judged by taken_back()
+#: The subjects of what tools/push_checks.py --hold itself takes out of a push: putting that back is the work, done.
+HOLDS = re.compile(r"Hold \d+ correction row|Revert \d+ puzzle\(s\)")
+HASH = re.compile(r"\b[0-9a-f]{7,40}\b")
 
 
 class Blind(Exception):
@@ -193,6 +205,107 @@ def put_back(repo, commits, pushed):
     if all(p.startswith(PUZZLE_DIRS) for p in paths) and len(paths) < PUZZLES_RED:
         return []
     return found
+
+
+def table_keys(path, data):
+    """What the rows of a table are known by: a .json's top-level keys or its rows' ids, a .tsv's first column."""
+    text = (data or b"").decode("utf-8", "replace")
+    if path.endswith(".tsv"):
+        return {line.split("\t")[0] for line in text.splitlines() if line.strip()}
+    try:
+        held = json.loads(text or "{}")
+    except ValueError:
+        return set()
+    if isinstance(held, list):
+        return {str(row["id"]) for row in held if isinstance(row, dict) and "id" in row}
+    return set(held) if isinstance(held, dict) else set()
+
+
+def rows_undone(repo, path, was, now, behind, named):
+    """The commits of `behind`, [(commit, old blob, new blob)] of `path`, of whose rows still there in blob `was` none is
+    left in blob `now`. One row of several gone is a row taken out on purpose; so is one whose puzzle `named` says."""
+    ids = sorted({was, now, *(blob for _, *pair in behind for blob in pair)} - {ZERO})
+    keys = {ZERO: set(), **{i: table_keys(path, data) for i, data in zip(ids, gitio.blobs(ids, repo=repo))}}
+    gone = {key for key in keys[was] - keys[now] if not named(key)}
+    if not gone:
+        return []
+    return [commit for commit, old, new in behind if (added := (keys[new] - keys[old]) & keys[was]) and added <= gone]
+
+
+def taken_back(repo, unpushed, tip="HEAD"):
+    """[(commit, {path: [the commits undone there]}, [every commit undone, newest first])] for the commits `unpushed` (full
+    ids) on `tip`'s line that take back what others pushed, oldest first. A commit is as log() gives it.
+
+    A file is taken back that a commit sets to the bytes it held, or deletes though it was added, before one of the
+    PUSH_WINDOW pushed commits behind (a hold of tools/push_checks.py aside); so is a table of tools/data/ that loses
+    every row one of them added. It passes where the commit's message names each commit undone, or the puzzle, where a later unpushed commit mends it, and
+    where all a commit takes back is the text of one puzzle (a redo)."""
+    commits = [c for c in log(repo, tip, len(unpushed) + PUSH_WINDOW) if c[1]]    # none: a shallow clone's edge
+    mine, found, latest = set(unpushed), [], {}
+    pushed = collections.defaultdict(list)       # {path: [(commit, old blob, new blob)]}, newest first
+    for commit in commits:
+        for path, old, new in commit[3] if commit[0] not in mine and not HOLDS.match(commit[2]) else ():
+            pushed[path].append((commit, old, new))
+    for commit in commits:
+        sha, parents, _, changes = commit
+        if sha not in mine or len(parents) > 1:
+            continue
+        added = {os.path.basename(path) for path, old, _ in changes if old == ZERO}
+        message = None
+        hits = {}
+        for path, old, new in changes:
+            end = latest.setdefault(path, new)         # what the push leaves there
+            if path not in pushed or end == old or path.startswith(QUEUES):
+                continue
+            table = path.startswith("tools/data/")
+            behind = pushed[path]
+            at = next((n for n, (_, before, _) in enumerate(behind) if before == new), None)
+            if message is None:
+                message = git(repo, "log", "-1", "--format=%B", sha)
+
+            def named(key, message=message):
+                return re.search(rf"(?<![\w-]){re.escape(re.split('[/#]', key)[0])}(?![\w-])", message)
+
+            if at is not None and (table or counted(path, new, added)):
+                undone = [c for c, *_ in behind[:at + 1]]
+            elif table and path.endswith((".json", ".tsv")):
+                undone = rows_undone(repo, path, old, new, behind, named)
+            else:
+                continue
+            if table and at is not None and path.endswith((".json", ".tsv")):
+                # Back to its old bytes by a row taken out on purpose, or by the rows of others lost?
+                was, now = (table_keys(path, b) for b in gitio.blobs([old, new], repo=repo))
+                if was - now and all(map(named, was - now)):
+                    continue
+            if path.startswith(PUZZLE_DIRS) and named(os.path.splitext(os.path.basename(path))[0]):
+                continue
+            said = HASH.findall(message)
+            if undone and not all(any(c[0].startswith(h) for h in said) for c in undone):
+                hits[path] = undone
+        if any(new == ZERO and path in hits for path, _, new in changes):
+            for path in renamed(repo, parents[0], sha):
+                hits.pop(path, None)
+        gone = {path for path, _, new in changes if new == ZERO}
+        if hits and not (len(hits) == 1 and all(p.startswith(PUZZLE_DIRS) and p not in gone for p in hits)):
+            shas = {c[0] for behind in hits.values() for c in behind}
+            found.append((commit, hits, [c for c in commits if c[0] in shas]))
+    return found[::-1]
+
+
+def refusal(commit, hits, undone):
+    """What to tell the pusher of `commit`, which takes back `hits`, and how to push only their own work."""
+    sha, _, subject, _ = commit
+    names = " ".join(c[0][:11] for c in undone)
+    return "\n".join([
+        f"{sha[:11]} \"{subject}\" takes back what {len(undone)} pushed commit(s) did, as a commit from a stale index does "
+        "(`git reset --soft` onto a newer master):",
+        *(f"    undone: {c[0][:11]} {c[2][:80]}" for c in undone),
+        *(f"    {path}  ({' '.join(c[0][:11] for c in behind)})" for path, behind in sorted(hits.items())),
+        "  To push only your own work, commit it on the master your files are from; the push merges it onto today's:",
+        f"    git reset -q --soft {undone[-1][1][0][:11]} && git diff --cached --stat     # your own files, no others",
+        "    tools/push_checked.sh -m \"<message>\"",
+        "  Other files listed there? `git reset -q`, and `git add` your own alone.",
+        f"  If it is meant, name what it undoes in the commit message: {names}"])
 
 
 def report(commits, i, hits):
