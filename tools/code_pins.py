@@ -748,6 +748,11 @@ STANDS = {
     # So no read or join changes. The keys named are those the results stand under.
     "d8e92d24bee01daa": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
     "991812dff701f9fb": "4975ef4242e46e46",  # file_gale_listener's join_key
+    # loose_grid and loose_numbering fit a loose page under its printed numbers and loose_faults lets letter-keyed lines by;
+    # all act as a typed page is filed, after its page is read and joined, so no read or join changes. The keys named are
+    # those the results stand under.
+    "7ac1f96cdb76d85d": "a6548a3fab6bc688",  # the readKey: laptop_ocr.read_key, warm_first
+    "ee89134aad0c22ca": "864478899b99e355",  # file_gale_listener's join_key
 }
 
 

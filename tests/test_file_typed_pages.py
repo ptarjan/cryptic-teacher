@@ -3916,6 +3916,12 @@ def test_loose_page_leaving_unclued_lights_unnumbered_files_under_its_numbers():
     assert typed.loose_numbering(rows, [numbers, numbers], clued, "The two unclued lights.")[1]
     assert typed.loose_numbering(rows, [numbers], clued, preamble)[1]
     assert typed.loose_numbering(rows, [], clued, preamble) == (None, None)
+    # a numbered run of two with no clue, crossed out by longer lights, is shut with the rest (Listener 509)
+    rows = ("..", "..", "..")
+    numbers = {(0, 0): 1, (0, 1): 2, (1, 0): 3}
+    numbering, why = typed.loose_numbering(rows, [numbers, numbers], {"1-across", "1-down", "2-down"}, "Nothing is said.")
+    assert not why, why
+    assert "3-across" not in numbering[0].values() and "3-across" in numbering[1]
 
 
 def test_a_line_for_two_opposite_lights_is_both_lights_line():

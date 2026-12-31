@@ -2152,7 +2152,10 @@ def loose_faults(puzzle):
                    for k, item in enumerate(items, 1) for key in LINE_KEYS if key in item])
     if not items:
         return ["looseClues, but no clue line (offGrid)"]
-    if not lit and not items[0].get("heading"):
+    # Listener 509's names: each line is for the letters of the squares that print its own letter, "(a)", not for a light.
+    marks = {m.get("text") for m in puzzle.get("marked") or []}
+    keyed = all((item.get("label") or "").strip("()") in marks for item in items)
+    if not lit and not items[0].get("heading") and not keyed:
         return ["looseClues, but every light has a clue of its own: drop the flag"]
     # Listener 2636's code-words: a list the page prints under a title of its own beside a clue for every light. It is
     # no second copy of those clues.

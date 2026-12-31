@@ -207,6 +207,19 @@ def test_a_light_marked_reversed_turns_and_one_named_by_two_numbers_bends():
     assert flags == []
 
 
+def test_lines_keyed_to_marked_letters_stand_beside_a_clued_grid():
+    def keyed(marks):
+        def change(p):
+            own_clues(p)
+            for item, mark in zip(p["offGrid"], "abcdefghij"):
+                item.pop("heading", None)
+                item["label"] = f"({mark})"
+            p["marked"] = [{"x": k, "y": 0, "text": mark} for k, mark in enumerate(marks)]
+        return "\n".join(puzzle_integrity.loose_faults(made(change)))
+    assert "drop the flag" not in keyed("abcdefghij")
+    assert "drop the flag" in keyed("")
+
+
 def blank(p):
     """The fixture as its page gives it: no answers, and no light's line known."""
     p["solutions"] = {"origin": "unsolved"}

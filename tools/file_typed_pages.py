@@ -3548,6 +3548,15 @@ def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbe
         if len(numbers) > 1 and all(n == numbers[0] for n in numbers):
             return same[0], None
         clues = {k: (text, None) for k, (text, _) in clues.items()}
+    # A page that leaves its unclued lights unnumbered clues them by its own numbers, which the grid's numbering is not:
+    # two readers' grid, numbered as two readers type it, is asked for those clues under those numbers.
+    same = list((typed or solution).values())
+    if len(same) > 1 and all(g == same[0] for g in same):
+        tails = {t for g in (groups or {}).values() for t in g}
+        numbering, _ = loose_numbering(same[0], numbers, {*clues, *tails}, preamble)
+        if numbering:
+            why = numbered_fit(fgl, same[0], clues, numbering[0], preamble, groups)
+            return (None, f"gate: the typed grid: {why}") if why else (same[0], None)
     if typed:
         grids, why = typed_listener_grids(fgl, ours, typed, clues)
         rows = {tuple(g["fit"]["rows"]) for g in grids or ()}
@@ -3590,6 +3599,13 @@ def loose_numbering(rows, numbers, clued, preamble):
     if any(size[k] > 2 for k in unnumbered) and (not counted or miscounted_lights(text, unnumbered, "have no number")):
         return None, (f"held: printed numbers: {len(unnumbered)} lights have no number, and the preamble does not count "
                       f"as many unclued")
+    # nor is a run of two that starts at another light's number, has no clue and is crossed out by longer lights, on a
+    # page that leaves such runs unnumbered (idle_twos, Listener 509)
+    if all(size[k] == 2 for k in unnumbered):
+        name = {tuple(c): f"{n}-{d}" for (n, d), c in lights.items()}
+        idle = {name[c] for _, c in idle_twos(rows, at, set(clued), [preamble])}
+        to_usual = {k: usual for k, usual in to_usual.items() if usual not in idle}
+        unnumbered = [k for k in name.values() if k in idle or k in unnumbered]
     return (to_usual, unnumbered), None
 
 
