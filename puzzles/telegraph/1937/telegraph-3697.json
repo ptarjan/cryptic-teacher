@@ -154,6 +154,11 @@
     "answer": "BADEGG",
     "sure": 99,
     "flag": false
+   },
+   "21-down": {
+    "answer": "TERMITE",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -990,14 +995,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Given food about"
+    "text": "Given food about at a certain time, and so prepared for market"
    },
    "solution": "FATTENED",
-   "annotationWithheld": {
-    "why": "Held as 'Given food about' with no letter count, so the clue is cut short: FED gives the outside letters, but the words that give the middle letters ATTEN are missing, and there is no scan to supply them.",
-    "clue": "Given food about",
-    "answer": "FATTENED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so prepared for market",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Given food",
+       "at": 0,
+       "gives": "FED",
+       "note": "someone given food has been fed"
+      },
+      {
+       "words": "at a certain time",
+       "at": 17,
+       "gives": "ATTEN",
+       "note": "the certain time is ten o'clock, with the 'at' kept in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is served a meal at a fixed hour before being sent off to market.",
+     "walkthrough": "The whole clue also describes the farmyard: livestock fed regularly until heavy enough to sell.",
+     "definitionFit": "Farm animals are fed up to a good weight before being sold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1048,15 +1088,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A destructive",
+    "text": "A destructive little creature, with apparently a very small tail",
     "enumeration": "7"
    },
    "solution": "TERMITE",
-   "annotationWithheld": {
-    "why": "Held as 'A destructive', which stops at an adjective: the noun it describes (an insect word, perhaps) is missing, and there is no scan to supply it.",
-    "clue": "A destructive",
-    "answer": "TERMITE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A destructive little creature, with apparently a very small tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A destructive little creature, with apparently a very small tail",
+       "at": 0,
+       "note": "the 'tail' is the end of the creature's name: its last four letters make a word for something tiny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small pest that ruins things has hardly any tail.",
+     "walkthrough": "'Tail' looks like anatomy, but it means the end of the word: a mite is a very small thing.",
+     "definitionFit": "This wood-eating insect, often called the white ant, can ruin buildings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
