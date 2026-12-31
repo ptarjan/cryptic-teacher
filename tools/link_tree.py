@@ -126,7 +126,7 @@ def link_refused(main, tree):
     name = f".ct-reach-probe.{os.getpid()}.part"
     src, dst = Path(main) / SHARED / name, Path(tree) / name
     try:
-        src.write_bytes(b"")
+        src.touch()
         os.link(src, dst)
     except OSError as e:
         return e
