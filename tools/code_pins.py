@@ -753,10 +753,12 @@ STANDS = {
     # those the results stand under.
     "7ac1f96cdb76d85d": "a6548a3fab6bc688",  # the readKey: laptop_ocr.read_key, warm_first
     "ee89134aad0c22ca": "864478899b99e355",  # file_gale_listener's join_key
-    # openGrid's way `joined` (barred_lights.joined_faults): asked only of a puzzle with that way, which no reader or join
-    # writes. So no read or join changes. The keys named are those the results stand under.
-    "fc6589f25178ae65": "7bea225415531380",  # the readKey: laptop_ocr.read_key, warm_first
-    "1ee854b1009a2e64": "621f49cb918dd90c",  # file_gale_listener's join_key
+    # openGrid's way `joined` (barred_lights.joined_faults, listener-832), the total of a word's letters (`sums`, listener-1207), a
+    # cipher in pairs (listener-3240), `setterNote` and the lights that may share a `label`: each is asked only of a puzzle with
+    # that key, which no reader or join writes. A joined label or a star after a count is read as a typed page is filed. So no
+    # read or join changes. The keys named are those the results stand under.
+    "92683c65aa846339": "a6548a3fab6bc688",  # the readKey: laptop_ocr.read_key, warm_first
+    "52cb3d2e53fab539": "864478899b99e355",  # file_gale_listener's join_key
 }
 
 
