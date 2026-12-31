@@ -3965,6 +3965,44 @@ def test_a_round_grid_with_a_clueless_number_and_a_one_letter_word_leaves_both_l
     assert [len(light["cells"]) for light in board["unclued"]] == [2, 6], board["unclued"]
 
 
+def test_a_mephisto_that_alters_its_answers_counts_them_as_its_row_says_and_no_other_way():
+    rows = BARRED
+    on = {k: (f"Clue for {k}", str(n)) for k, n in lights(rows).items()}
+    first, second, third = [k for k, (_, n) in on.items() if int(n) > 3][:3]
+
+    def row(**said):
+        return {"across": {0, -2}, "down": {0, -2}, "changed": 2, "most": None, "words": "w", "looked": "x", **said}
+
+    def clued(**by):
+        """The clues with the counts of `first` and `second` two over their squares, or by as much as told."""
+        off = {first: 2, second: 2, **{{"first": first, "second": second, "third": third}[k]: n for k, n in by.items()}}
+        return {k: (text, str(int(n) + off.get(k, 0))) for k, (text, n) in on.items()}
+
+    def built(clues, altered, typings=(rows, rows)):
+        made = []
+
+        def build(name, n, day, grid, laid, printed):
+            made.append(grid)
+            return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t, "enumeration": c}}
+                                for k, (t, c, _) in laid.items()]}
+        gm = SimpleNamespace(built=build, wanted_of=lambda laid: "typed counts")
+        return typed.mephisto_puzzle(gm, {"file": "GALE_X.pdf", "number": 7, "date": "1960-02-07"}, clues, set(),
+                                     lambda wanted: (None, None, "no lattice"), typed=dict(zip("ab", typings)), shortened=altered)
+    puzzle, why = built(clued(), row())
+    assert not why, why
+    assert {f"{e['number']}-{e['direction']}": e["clue"]["enumeration"] for e in puzzle["entries"]} \
+        == {k: n for k, (_, n) in clued().items()}  # filed as printed
+    for wrong, altered in ((clued(second=0), row()), (clued(third=2), row()), (clued(first=0, second=0), row()),
+                           (clued(second=1), row()), (clued(second=-2), row()), (clued(second=1), row(changed=None))):
+        puzzle, why = built(wrong, altered)
+        assert puzzle is None and why.startswith("held"), (wrong, altered, why)
+    # a count over by the rule, on a grid no two typed alike or a page with no row, is refused as ever
+    assert built(clued(), row(), [rows])[0] is None and built(clued(), False)[0] is None
+    light = lights(rows)
+    assert typed.full_counts(light, clued(), row(across={0}, down={0})) == (clued(), {})
+    assert typed.full_counts(light, clued(first=1), row(across={"fewer"}, down={"fewer"}))[1].keys() == {first, second}
+
+
 def test_a_mephisto_shortened_answer_counts_by_its_squares_and_a_printed_slip_by_its_row():
     lengths = {"1-across": 4, "5-across": 6}
     clues = {"1-across": ("x", "5"), "5-across": ("y", "6")}

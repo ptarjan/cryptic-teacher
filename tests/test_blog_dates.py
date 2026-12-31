@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+import _calls
+import _path  # puts tools/ on sys.path
+
+
 """One number no day fits costs no other number its date, and no puzzle is dated on a weekday its paper never prints.
 
     python3 tests/test_blog_dates.py
@@ -12,7 +16,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-import _path  # puts tools/ on sys.path
 import file_blog_puzzles as blog
 import ft_puzzles
 import integrity_dates
@@ -122,6 +125,42 @@ check("a Mephisto dated its solution's day is refused", "solution" in weekly("20
 check("...and one a week skipped", "skipping" in weekly("2026-12-27", "2027-01-03"))
 check("...and its own Sunday is written", weekly("2026-12-20", "2026-12-27") == "")
 
+# Mephisto began as a fortnightly: 14 days a number, where two puzzles on either side say so from their own pages.
+RUN = {4: "1957-03-10", 5: "1957-03-24", 7: "1957-04-21", 8: "1957-05-05"}
+
+
+def fortnightly(day, filed=RUN, channel="newspaper", number=6):
+    """What refuses Mephisto `number` dated `day` beside the `filed` ones ({number: day}), read off `channel`."""
+    root, puzzle_paths.PUZZLE_DIR = puzzle_paths.PUZZLE_DIR, Path(tempfile.mkdtemp())
+    for n, d in filed.items():
+        path = puzzle_paths.PUZZLE_DIR / "mephisto" / d[:4] / f"mephisto-{n}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"id": f"mephisto-{n}", "number": n, "date": d, "source": {"retrievedFrom": channel}}))
+    flags = []
+    integrity_dates.check_new_date(None, {"id": f"mephisto-{number}", "number": number, "date": day}, flags)
+    puzzle_paths.PUZZLE_DIR = root
+    return " ".join(what for _, _, what in flags)
+
+
+check("a Mephisto inside a fortnightly run is written on its own Sunday", fortnightly("1957-04-07") == "")
+check("...and refused a week either way, though that is a week from a neighbour",
+      all("fortnight" in fortnightly(day) for day in ("1957-03-31", "1957-04-14")))
+check("...and with a day no page shows, or a neighbour missing, the weekly rule stands",
+      "skipping" in fortnightly("1957-04-07", channel="blog")
+      and all("skipping" in fortnightly("1957-04-07", {n: d for n, d in RUN.items() if n != gone}) for gone in (4, 8)))
+check("...or with one neighbour a week out", all(
+      "skipping" in fortnightly("1957-04-07", {**RUN, n: d}) for n, d in ((4, "1957-03-03"), (8, "1957-04-28"))))
+WEEKS = {n: str(D(1961, 3, 5) + 7 * DAY * (n - 107)) for n in (108, 109, 111, 112)}
+check("in a weekly run a Mephisto keeps its week", fortnightly("1961-03-26", WEEKS, number=110) == "")
+check("...and a fortnight a number is refused there",
+      "skipping" in fortnightly("1961-04-02", {n: d for n, d in WEEKS.items() if n != 111}, number=110))
+# No 106 (26 February 1961) is the last a fortnight after the one before; No 107 came the week after
+EDGE = {104: "1961-01-29", 105: "1961-02-12", 107: "1961-03-05", 108: "1961-03-12"}
+check("where a run ends the weekly rule stands", fortnightly("1961-02-26", EDGE, number=106) == ""
+      and "skipping" in fortnightly("1961-02-22", EDGE, number=106))
+D4 = [(4, D(1957, 3, 10), True), (5, D(1957, 3, 24), True), (7, D(1957, 4, 21), True), (8, D(1957, 5, 5), True)]
+check("four on one side make no run", integrity_dates.fortnight_run(6, D4) and not integrity_dates.fortnight_run(9, D4))
+
 # An FT jumbo is an extra in the paper of the prize puzzle numbered next (17,505 and 17,506, both 26 August 2023).
 folder = puzzle_paths.PUZZLE_DIR / "ftcryptic" / "2023"
 folder.mkdir(parents=True)
@@ -162,3 +201,7 @@ check("nor a jumbo and one two numbers on", ft_day((17505, SAT, 23), [(17507, SA
 check("and a jumbo is never dated after it", ft_day((17505, "2023-08-28", 23), [(17506, SAT, 15)]) == (True, True))
 
 sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

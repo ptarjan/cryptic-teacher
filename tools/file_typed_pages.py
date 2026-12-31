@@ -64,6 +64,7 @@ copy not answering: saved_scans) holds the page and says so. Only a scan that wa
     barred_grid.from_counts settles off the typed numbers and counts with the picture for its evidence (counted_bars).
     No grid fitted to the counts replaces the one two readers typed alike, nor the bars as read where their one misfit is
     one clue's number: that clue is filed under its own light ("clue_number_wrong" row) where two typed the grid so.
+    Counts a preamble says differ from the lights go by data/listener_counts_altered.tsv, as a Listener's do.
   - Listener: file_gale_listener.join() of our stored reading with the typed clues in place of its own, on the page's
     grids; no typed clue may be lost or changed, no light left unread but one the page prints no clue for (a typed grid
     carrying its printed numbers, <id>.numbers, has its own test, printed_lights: a number no clue starts at is taken only
@@ -5211,12 +5212,26 @@ def jumbo_puzzle(gjr, path, number, day, grid, clues, alike, page_ws, lh):
     return (None, f"held: the build would change the typed words of {lost}") if lost else (puzzle, None)
 
 
+def altered_off(lengths, clues, row):
+    """Why the typed counts of `clues` do not differ from the grid's lights ({light: length}) as the page's COUNTS_ALTERED
+    `row` says, or None (source_rows.misaltered)."""
+    return source_rows.misaltered(row, {k: (enumeration.counts(n), lengths[k]) for k, (_, n) in clues.items()
+                                        if n and k in lengths})
+
+
 def full_counts(lengths, clues, shortened):
     """(`clues` to check and build a grid with, {light: the printed count} of those changed). Where the preamble says part
     of an answer is taken out before entry (`shortened`: source_rows.counts_waived), a count over its light's squares is
-    the whole answer's: it goes by the squares here, and printed_back files the print. A count under them still fails."""
+    the whole answer's: it goes by the squares here, and printed_back files the print. A count under them still fails. Where
+    `shortened` is the page's COUNTS_ALTERED row, a count goes by the squares where the row's rule for the light allows
+    them, and by nothing else."""
+    def whole(light, said):
+        if isinstance(shortened, dict):
+            fits = source_rows.altered_lengths(shortened[light.split("-")[1]], said)
+            return sum(said) != lengths[light] and (fits is None or lengths[light] in fits)
+        return sum(said) > lengths[light]
     printed = {k: n for k, (_, n) in clues.items()
-               if shortened and n and k in lengths and sum(enumeration.counts(n)) > lengths[k]}
+               if shortened and n and k in lengths and whole(k, enumeration.counts(n))}
     return {k: (text, str(lengths[k]) if k in printed else n) for k, (text, n) in clues.items()}, printed
 
 
@@ -5496,7 +5511,8 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
 
     `sourced`: the page's grid as settled (--grids, settled_grid.checked): it stands where two typed alike would. Every grid
     read, typed or settled takes the puzzle's DIAGRAM_BAR_WRONG rows first (source_rows.mended_bars). `shortened`
-    (full_counts): only a grid two typed alike or a source gives takes such counts, as they fix no grid. So too with linked
+    (full_counts): only a grid two typed alike or a source gives takes such counts, as they fix no grid; where it is the
+    page's COUNTS_ALTERED row, that grid's lights must differ from the counts as the row says (altered_off). So too with linked
     clues (mephisto_linked) and with printed `numbers` ({cell: number} a reader) that are not the grid's own: such a page
     leaves its unclued lights unnumbered (mephisto_unnumbered, with the page's `preamble` and the numbered lights it is seen
     to print no clue for, `silent`)."""
@@ -5518,6 +5534,10 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
         return None, "held: a diagram_bar_wrong row is not what the grid prints"
     agreed = agreed and source_rows.mended_bars(pid, agreed)
     typed = {reader: source_rows.mended_bars(pid, g) or g for reader, g in (typed or {}).items()}
+    if isinstance(shortened, dict):
+        if why := altered_off(lengths_of(agreed), meant, shortened) if agreed else \
+                "two readers must type the grid of a page that alters its counts":
+            return None, f"held: {why}"
     if numbers and agreed:
         own = {cells[0]: n for (n, _), cells in rg.light_cells(agreed).items()}
         if any(got != own for got in numbers):
@@ -9205,7 +9225,9 @@ def main(argv=None):
         slips = []
         grid = grid_told[pid]["rows"] if pid in grid_told else None
         preambles = [REFERENCE_LINE.sub("", note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") or "") for d in pages[pid].values()]
-        shortened = bool(preambles) and all(source_rows.counts_waived({"preamble": p}) for p in preambles)
+        altered = [source_rows.counts_altered(pid, p) for p in preambles]
+        shortened = altered[0] if altered and all(altered) else \
+            bool(preambles) and all(source_rows.counts_waived({"preamble": p}) for p in preambles)
         puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips, shortened=shortened,
                                       path=where[found_[0]["file"]], uncounted=uncounted_of(pid, clues), sourced=grid,
                                       numbers=[n for n in numbers_in(pid) if n], silent=(silent := set(unprinted_table().get(pid) or ()) - set(clues)),

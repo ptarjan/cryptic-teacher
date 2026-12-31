@@ -221,12 +221,38 @@ def order_flags(day, pid, below, above, jumbo=filed_jumbo):
 STRICT_WEEKLY = ("sundaytimes", "mephisto")
 #: How near in number a filed puzzle is to say which week another is.
 CADENCE_REACH = 3
+#: Of those, the one that began as a fortnightly.
+ONCE_FORTNIGHTLY = ("mephisto",)
 
 
-def prize_flags(puzzle, day, below, above):
+def filed_beside(puzzle):
+    """[(number, day, whether its own page dates it)] of the two filed puzzles next below `puzzle`'s number and the two
+    next above: only a scan of the newspaper page (provenance's "newspaper") shows the day it was printed."""
+    found = _filed_numbers(puzzle)
+    if not found:
+        return []
+    _, number, paths = found
+    out = []
+    for n in sorted(n for n in paths if n < number)[-2:] + sorted(n for n in paths if n > number)[:2]:
+        filed = json.loads(paths[n].read_text(encoding="utf-8"))
+        out.append((n, date_of(filed), (filed.get("source") or {}).get("retrievedFrom") == "newspaper"))
+    return out
+
+
+def fortnight_run(number, beside):
+    """Whether puzzle `number` stands inside a fortnightly run: `beside` (filed_beside's) has two puzzles on either side,
+    each dated by its own page, and every one is 14 days a number from the next. One side alone does not say where a run
+    ends, and a puzzle a week out, or dated by a list, leaves the weekly rule standing."""
+    return ([n < number for n, _, _ in beside] == [True, True, False, False]
+            and all(day and paged for _, day, paged in beside)
+            and all((later - day).days == 14 * (m - n) for (n, day, _), (m, later, _) in zip(beside, beside[1:])))
+
+
+def prize_flags(puzzle, day, below, above, beside=()):
     """[("DATE", pid, finding)] for a weekly prize puzzle dated as no print day is: on or after the day its
     solution was written up (the post's day taken for the paper's), or a number of weeks from the filed puzzles
-    beside it that is not their difference in number. `below` and `above` are filed_neighbours'."""
+    beside it that is not their difference in number; a number of fortnights in a fortnight_run (`beside`: filed_beside's).
+    `below` and `above` are filed_neighbours'."""
     try:
         series, number = series_meta.parse_id(puzzle.get("id"))
     except (AssertionError, ValueError):
@@ -243,8 +269,10 @@ def prize_flags(puzzle, day, below, above):
         near = [(series_meta.parse_id(other)[1], other_day, other)
                 for _, other_day, other in filter(None, (below, above))
                 if abs(series_meta.parse_id(other)[1] - number) <= CADENCE_REACH]
-        if near and all((day - d).days != 7 * (number - n) for n, d, _ in near):
-            findings.append(f"dated {day}, skipping or doubling a week from "
+        fortnightly = series in ONCE_FORTNIGHTLY and fortnight_run(number, beside)
+        if near and all((day - d).days != (14 if fortnightly else 7) * (number - n) for n, d, _ in near):
+            findings.append(f"dated {day}, " + ("not a fortnight a number from " if fortnightly else
+                                                "skipping or doubling a week from ")
                             + " and ".join(f"{other}'s {d}" for _, d, other in near))
     import puzzle_integrity  # lazy: it imports this module
     return [("DATE", puzzle["id"], f) for f in findings
@@ -282,7 +310,8 @@ def check_new_date(old, new, flags):
         return is_jumbo(new) if who == pid else filed_jumbo(who, when)
 
     below, above = filed_neighbours(new)
-    flags.extend(prize_flags(new, day, below, above))
+    beside = filed_beside(new) if series_meta.of(new) in ONCE_FORTNIGHTLY else ()
+    flags.extend(prize_flags(new, day, below, above, beside))
     found = order_flags(day, pid, below, above, jumbo)
     if found:
         # a lone stray that Held.steady discards (a misnumbered file far off both flanks' offsets) blocks no neighbour;
