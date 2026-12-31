@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -840,10 +841,46 @@
     "enumeration": "7"
    },
    "solution": "ELEVATE",
-   "annotationWithheld": {
-    "why": "'Getting on for eleven had some nourishment' (7): ELEV(en) + ATE gives ELEVATE, but no clue word defines the answer",
-    "clue": "Getting on for eleven had some nourishment",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Getting on for",
+         "at": 0,
+         "note": "getting on for means approaching but not reaching, so the word stops short of its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eleven",
+         "at": 15
+        },
+        {
+         "gives": "EN"
+        }
+       ]
+      },
+      {
+       "words": "had some nourishment",
+       "at": 22,
+       "gives": "ATE",
+       "note": "to have had nourishment is to have eaten something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Just before eleven o'clock someone had a snack.",
+     "walkthrough": "'Eleven' looks like the time of day, but it is the word itself, left unfinished. The clue has no definition: the answer means to raise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eleven"
+    }
    }
   },
   {
@@ -1185,9 +1222,9 @@
    },
    "solution": "ACANTHOUS",
    "annotationWithheld": {
-    "why": "'A can't finish the house' (9): A + CANT + HOUS(e) builds ACANTHOUS, but no clue word defines the answer (spiny)",
+    "why": "Clue 'A can't finish the house' gives A + CANT + HOUS(e), but \"can't\" would have to supply CANT and also signal, with 'finish', the loss of the last letter; one word does two jobs, and nothing defines the answer.",
     "clue": "A can't finish the house",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "ACANTHOUS"
    }
   },
   {

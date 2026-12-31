@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -541,13 +542,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Put seed to get them",
+    "text": "I put seed to get them",
     "enumeration": "8"
    },
    "solution": "DEPUTIES",
-   "annotationWithheld": {
-    "why": "Scan prints 'I put seed to get them (8)' (the feed drops the 'I'): an anagram of I PUT SEED, but no clue word defines DEPUTIES ('them' refers to nothing)",
-    "clue": "Put seed to get them"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get them",
+       "at": 11,
+       "note": "to get them tells you to obtain something out of these letters, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I put seed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener sows in the hope of raising some plants.",
+     "walkthrough": "'Them' looks like plants, but it stands for the answer. The clue has no definition: the answer means people who stand in for others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seed"
+    }
    }
   },
   {
@@ -563,11 +587,31 @@
     "enumeration": "6"
    },
    "solution": "FAINTS",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\"The enemy —— not nor faileth \" (Clough)",
-    "answer": "FAINTS",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The enemy —— not nor faileth \" (Clough)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The enemy —— not nor faileth \" (Clough)",
+       "at": 1,
+       "note": "a line of verse with one word left out: it comes from Arthur Hugh Clough's poem 'Say not the struggle nought availeth'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet warns that the foe keeps up the fight.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. Clough was a Victorian poet, and the missing verb pairs with 'faileth'.",
+     "definitionFit": "Clough's missing verb means grows weak or loses heart, which the enemy in his poem does not do."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

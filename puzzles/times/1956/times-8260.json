@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -276,10 +277,50 @@
     "enumeration": "8"
    },
    "solution": "TASMANIA",
-   "annotationWithheld": {
-    "why": "Sat up with a passion (8): the wordplay gives rev(SAT) + MANIA but no word defines TASMANIA",
-    "clue": "Sat up with a passion",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with means accompanied by, so one piece is set beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sat",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a passion",
+       "at": 12,
+       "gives": "MANIA",
+       "note": "a mania is an obsessive passion for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rose from lying down, full of strong feeling.",
+     "walkthrough": "'Sat up' reads as one action; take 'up' on its own as an instruction for a down light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -580,10 +621,69 @@
     "enumeration": "6"
    },
    "solution": "NIMBUS",
-   "annotationWithheld": {
-    "why": "After half a minute turn to the vehicle (6): the wordplay gives NIM + BUS but no word defines NIMBUS",
-    "clue": "After half a minute turn to the vehicle",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that one piece comes later than another"
+      },
+      {
+       "text": "to",
+       "at": 25,
+       "note": "to means going on as far as the next piece, which is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 20,
+         "note": "turn means go round to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half",
+           "at": 6,
+           "note": "half means only three of the six letters are kept"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a minute",
+           "at": 11,
+           "gives": "MINUTE",
+           "note": "the word minute itself supplies the letters"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "the vehicle",
+       "at": 28,
+       "gives": "BUS",
+       "note": "a bus is a public road vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wait thirty seconds, then face the car.",
+     "walkthrough": "'Half a minute' suggests thirty seconds, but it is half of the word that counts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minute"
+    }
    }
   },
   {
@@ -599,10 +699,48 @@
     "enumeration": "8"
    },
    "solution": "MOISTURE",
-   "annotationWithheld": {
-    "why": "More about a creased suit (8): the wordplay gives MORE around an anagram of SUIT but no word defines MOISTURE",
-    "clue": "More about a creased suit",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "More",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a creased",
+         "at": 11,
+         "note": "something creased is crumpled out of shape, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suit",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is further news of a jacket and trousers that need ironing.",
+     "walkthrough": "'About' looks like 'concerning', but it means 'on either side of'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1042,18 +1180,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" I will tell you who Time ainbles ——\" (As You Like It)",
-    "enumeration": "6",
-    "asPrinted": [
-     "ainbles"
-    ]
+    "text": "\" I will tell you who Time ambles ——\" (As You Like It)",
+    "enumeration": "6"
    },
    "solution": "WITHAL",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\" I will tell you who Time ainbles ——\" (As You Like It)",
-    "answer": "WITHAL",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I will tell you who Time ambles ——\" (As You Like It)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I will tell you who Time ambles ——\" (As You Like It)",
+       "at": 2,
+       "note": "a quotation with its last word left blank: Rosalind is telling Orlando how time passes at different speeds for different people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rosalind offers to name the people for whom time goes at a gentle pace.",
+     "walkthrough": "It is a gap to fill from Act 3, Scene 2, where the same old word also follows 'trots', 'gallops' and 'stands still'.",
+     "definitionFit": "The missing word is an archaic form of 'with', placed at the end of its phrase: the person in whose company Time strolls."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1065,13 +1220,68 @@
    },
    "length": 5,
    "clue": {
-    "text": "Half a laugh, turn it up",
+    "text": "Half a laugh, I turn it up",
     "enumeration": "5"
    },
    "solution": "HAITI",
-   "annotationWithheld": {
-    "why": "Half a laugh, turn it up (5): the scan prints 'Half a laugh, I turn it up'; the wordplay gives HA + I + rev(IT) but no word defines HAITI",
-    "clue": "Half a laugh, turn it up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half means only two of the four letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a laugh",
+         "at": 5,
+         "gives": "HAHA",
+         "note": "'ha-ha' is the written form of a laugh"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 14
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 16,
+         "note": "turn tells the solver to make letters face the other way"
+        },
+        {
+         "text": "up",
+         "at": 24,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a stifled chuckle, someone makes the radio louder.",
+     "walkthrough": "'Turn it up' sounds like a request for more volume; here it is an instruction for the word 'it' in a down light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {

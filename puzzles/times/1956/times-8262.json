@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -917,10 +918,44 @@
     "enumeration": "7"
    },
    "solution": "SOURCES",
-   "annotationWithheld": {
-    "why": "Not the sweet part of the cestus (7): wordplay gives SOUR + CES (start of cestus) but no clue word defines SOURCES",
-    "clue": "Not the sweet part of the cestus",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not the sweet",
+       "at": 0,
+       "gives": "SOUR",
+       "note": "sour is the opposite of sweet"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 14,
+         "note": "part of means only a portion of what comes next is wanted, a run of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the cestus",
+         "at": 22,
+         "gives": "CES"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pointing out a less pleasant section of an ancient boxer's glove.",
+     "walkthrough": "A cestus is a Roman boxer's hand covering, or a bride's girdle; only its letters matter. The phrase breaks after 'sweet', not after 'part'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -1135,10 +1170,45 @@
     "enumeration": "5"
    },
    "solution": "EVOKE",
-   "annotationWithheld": {
-    "why": "A woman is all right at heart (5): EVE round OK gives the letters but no clue word defines EVOKE",
-    "clue": "A woman is all right at heart",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 8,
+       "note": "is tells us what one piece turns out to have as its contents"
+      },
+      {
+       "text": "at heart",
+       "at": 21,
+       "note": "at heart means in the centre, so one piece sits in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A woman",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      },
+      {
+       "words": "all right",
+       "at": 11,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady is fundamentally a decent sort.",
+     "walkthrough": "'At heart' looks like a comment on character, but it is a plain statement of position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {

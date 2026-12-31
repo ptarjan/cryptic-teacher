@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -120,10 +121,40 @@
     "enumeration": "5"
    },
    "solution": "SAMBO",
-   "annotationWithheld": {
-    "why": "'Weller with a word for a goose' gives only wordplay (SAM Weller + BO, said to a goose) and has no definition word",
-    "clue": "Weller with a word for a goose",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with means accompanied by, so one piece is set beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weller",
+       "at": 0,
+       "gives": "SAM",
+       "note": "Sam Weller is Mr Pickwick's servant in Dickens's The Pickwick Papers"
+      },
+      {
+       "words": "a word for a goose",
+       "at": 12,
+       "gives": "BO",
+       "note": "a timid person cannot say 'bo' to a goose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Weller has a remark to make to a farmyard bird.",
+     "walkthrough": "A timid person is said to be unable to 'say bo to a goose', which is where the bird's word comes from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goose"
+    }
    }
   },
   {

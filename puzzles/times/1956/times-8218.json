@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,45 @@
     "enumeration": "10"
    },
    "solution": "LUMBERJACK",
-   "annotationWithheld": {
-    "why": "'Old junk with a sailor astern' (10): LUMBER followed by JACK gives the letters, but no clue word defines the answer (a woodcutter)",
-    "clue": "Old junk with a sailor astern",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with means accompanied by, so another piece is added alongside"
+      },
+      {
+       "text": "astern",
+       "at": 23,
+       "note": "astern means at the back of a ship, so the piece concerned goes behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old junk",
+       "at": 0,
+       "gives": "LUMBER",
+       "note": "lumber is a British word for disused household articles stored away"
+      },
+      {
+       "words": "a sailor",
+       "at": 14,
+       "gives": "JACK",
+       "note": "Jack is a traditional name for a sailor, as in Jack Tar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient Chinese boat sails along with a seaman at the stern.",
+     "walkthrough": "'Junk' looks like a Chinese sailing vessel beside 'sailor' and 'astern', but it is household clutter. The clue has no definition: the answer is a man who fells trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "junk"
+    }
    }
   },
   {
@@ -75,7 +111,6 @@
      "definitionFit": "George Meredith's poem 'Love in the Valley' names the emotion as its subject."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -115,7 +150,6 @@
      "definitionFit": "Nigella, whose common name is love-in-a-mist, is also known as fennel flower, so the haze completes its name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -133,10 +167,52 @@
     "enumeration": "5"
    },
    "solution": "EVICT",
-   "annotationWithheld": {
-    "why": "'Six among other things it could be' (5): VI and ETC rearranged give the letters, but no clue word defines the answer and 'among' does not place VI inside ETC to give it",
-    "clue": "Six among other things it could be",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 4,
+       "note": "among means in the middle of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it could be",
+         "at": 23,
+         "note": "it could be suggests another possible form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "other things",
+         "at": 10,
+         "gives": "ETC",
+         "note": "etc, short for et cetera, means and other things"
+        }
+       ]
+      },
+      {
+       "words": "Six",
+       "at": 0,
+       "gives": "VI",
+       "note": "six is VI in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody guesses that the number might be six, or something else.",
+     "walkthrough": "'Among other things' looks like one stock phrase; split it after 'among'. The clue has no definition: the answer means to turn a tenant out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "among"
+    }
    }
   },
   {
@@ -189,7 +265,6 @@
      "definitionFit": "A tilt between mounted knights is a contest, a combat or encounter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -250,7 +325,6 @@
      "definitionFit": "To spruce something is to tidy or smarten it, which is to have cleaned it thoroughly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "vessel"
     }
@@ -292,7 +366,6 @@
      "definitionFit": "A conductor's punch snips a small piece from a travel ticket to show it has been used."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -341,7 +414,6 @@
      "definitionFit": "Longchamp racecourse is one of the great venues of horse racing, a place in that sporting sphere."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -382,7 +454,6 @@
      "definitionFit": "A poetaster is a writer of feeble verse, here punningly recast as someone tasting Poe."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -397,14 +468,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "1' could get the blues with a waistcoat",
+    "text": "I could get the blues with a waistcoat",
     "enumeration": "10"
    },
    "solution": "VESTIBULES",
-   "annotationWithheld": {
-    "why": "'I could get the blues with a waistcoat' (10): VEST, I and an anagram of BLUES give the letters, but no clue word defines the answer",
-    "clue": "1' could get the blues with a waistcoat",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 22,
+       "note": "with means accompanied by, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a waistcoat",
+       "at": 27,
+       "gives": "VEST",
+       "note": "vest is the American and tailors' word for a waistcoat"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I",
+       "note": "the pronoun I is used just as it is written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could get the",
+         "at": 2,
+         "note": "could get suggests a possible result, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blues",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing a certain waistcoat might make the speaker feel depressed.",
+     "walkthrough": "'The blues' looks like low spirits, but only its letters matter. The clue has no definition: the answer means entrance halls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blues"
+    }
    }
   },
   {
@@ -449,7 +566,6 @@
      "definitionFit": "A single occurrence happens one time only, the frequency asked about by 'how often'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "get"
     }
@@ -497,7 +613,6 @@
      "definitionFit": "Althea is a woman's name, famous from Lovelace's poem 'To Althea, from Prison', so it answers 'who'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "turn"
     }
@@ -516,10 +631,52 @@
     "enumeration": "6"
    },
    "solution": "STATEN",
-   "annotationWithheld": {
-    "why": "'The women soldiers retire before ten' (6): ATS reversed before TEN gives the letters, but no clue word defines the answer",
-    "clue": "The women soldiers retire before ten",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "before means ahead of, so one piece comes in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retire",
+         "at": 19,
+         "note": "to retire is to withdraw or go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The women soldiers",
+         "at": 0,
+         "gives": "ATS",
+         "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+        }
+       ]
+      },
+      {
+       "words": "ten",
+       "at": 33,
+       "gives": "TEN",
+       "note": "the word ten is used just as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Female troops go to bed early, by ten o'clock.",
+     "walkthrough": "'Retire' looks like going to bed, and 'ten' like the hour. The clue has no definition: the answer is the name of a New York island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retire"
+    }
    }
   },
   {
@@ -551,7 +708,6 @@
      "definitionFit": "Donizetti's 'Lucia di Lammermoor' names its heroine, and St Lucy of Syracuse, a Sicilian martyr, bears the same name."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -598,7 +754,6 @@
      "definitionFit": "A shower of gold is the opposite of what a rained-off street performer would call bad weather."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -639,7 +794,6 @@
      "definitionFit": "Natives of Stagira are named after the town, and Aristotle, born there, is the best-known of them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -683,7 +837,6 @@
      "definitionFit": "Cards are played straight from the hand held, and the same phrase means beyond control, unruly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -724,7 +877,6 @@
      "definitionFit": "In Tennyson's 'Edwin Morris' the curate was plumper than his parish living, so a comparative of 'stout' fills the gap."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -764,7 +916,6 @@
      "definitionFit": "Antiphony is responsive singing by two groups, which the clue splits into 'anti' (against) and 'phone'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -805,7 +956,6 @@
      "definitionFit": "Wordsworth's 'Composed upon Westminster Bridge' ends with the city's core organ lying still at dawn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -840,7 +990,6 @@
      "definitionFit": "On a vegetable plot one turns the soil over, 'dig it'; a finger or toe is also called by the same word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -881,7 +1030,6 @@
      "definitionFit": "Top-hamper is a ship's upper masts and rigging, and the top of a picnic hamper is what one lifts first."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -929,7 +1077,6 @@
      "definitionFit": "Resolution as firmness of purpose is courage or steadiness under pressure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "change"
     }
@@ -985,7 +1132,6 @@
      "definitionFit": "Pipits are small brown songbirds, so they are creatures clad in plumage."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "blues"
     }
@@ -1027,7 +1173,6 @@
      "definitionFit": "Poker is a card game, and a poker is the iron rod for stirring a fire."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1069,7 +1214,6 @@
      "definitionFit": "Adjusting a string's pitch up or down brings it into correct pitch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sharp"
     }
@@ -1117,7 +1261,6 @@
      "definitionFit": "SEAC is an abbreviation written as initials, for South East Asia Command."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Initially"
     }
@@ -1159,7 +1302,6 @@
      "definitionFit": "The Isle of Man's House of Keys shares its name with door keys, which hang in a bunch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1200,7 +1342,6 @@
      "definitionFit": "Arnold's sonnet credits France with fame in all the great creative skills, painting, letters, music."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1250,7 +1391,6 @@
      "definitionFit": "The garment clasp is named from a curved catch and a loop, and anglers need both a fish-hook and a sharp sight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1291,7 +1431,6 @@
      "definitionFit": "Beau Nash, born Richard, was the leader of fashion in Georgian Bath."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1337,7 +1476,6 @@
      "definitionFit": "Secondary goods made incidentally in a process are a firm's extras, and makers live through their goods."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

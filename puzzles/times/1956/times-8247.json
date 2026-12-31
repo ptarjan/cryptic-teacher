@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -209,10 +210,24 @@
     "enumeration": "10"
    },
    "solution": "OBLIGATION",
-   "annotationWithheld": {
-    "why": "Boil O giant ! (anag.): a bare anagram of BOIL O GIANT with no defining word, and wordplayOnly is refused for this series",
-    "clue": "Boil O giant !",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Boil O giant",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters to be rearranged; the phrase has no meaning to look for."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -530,10 +545,30 @@
     "12-across",
     "13-across"
    ],
-   "annotationWithheld": {
-    "why": "Roman, smog (anag.): a bare anagram of ROMAN SMOG with no defining word, and wordplayOnly is refused for this series",
-    "clue": "Roman, smog (anag.)",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, the plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman, smog",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The nine letters are split between the lights at 12 and 13."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -598,10 +633,50 @@
     "enumeration": "10"
    },
    "solution": "STIPULATED",
-   "annotationWithheld": {
-    "why": "More than satisfied about the deformed tulip: SATED round TIPUL with no word defining STIPULATED, and wordplayOnly is refused for this series",
-    "clue": "More than satisfied about the deformed tulip",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "More than satisfied",
+       "at": 0,
+       "gives": "SATED",
+       "note": "sated means filled to the point of excess"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the deformed",
+         "at": 26,
+         "note": "deformed means put out of shape, so letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tulip",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is delighted with a misshapen spring flower.",
+     "walkthrough": "'About' looks like the cause of the satisfaction, but it means 'on either side of'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -698,10 +773,34 @@
     "enumeration": "7"
    },
    "solution": "DETOURS",
-   "annotationWithheld": {
-    "why": "Day trips ? They sound much the same: DAY TOURS sounding like DETOURS, with no separate word defining DETOURS, and wordplayOnly is refused for this series",
-    "clue": "Day trips ? They sound much the same",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DETOURS",
+     "indicators": [
+      {
+       "text": "They sound much the same",
+       "at": 12,
+       "note": "to sound much the same is to be nearly alike to the ear, though spelt differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Day trips",
+       "at": 0,
+       "gives": "DAYTOURS",
+       "note": "a day tour is an outing completed in a day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One excursion makes the same noise as another.",
+     "walkthrough": "'Much the same' admits that the two are only nearly alike in speech."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1132,10 +1231,25 @@
     "enumeration": "11"
    },
    "solution": "INITIATIONS",
-   "annotationWithheld": {
-    "why": "O is it in a tin ? (anag.): a bare anagram of O IS IT IN A TIN with no defining word, and wordplayOnly is refused for this series",
-    "clue": "O is it in a tin ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "O is it in a tin",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a round object is kept inside a metal container.",
+     "walkthrough": "The clue is only the letters to be rearranged; the question has no meaning to look for."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
