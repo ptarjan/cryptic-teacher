@@ -293,4 +293,53 @@ ROTARY_READ["one"]["clues"]["unnumbered-2"]["enum"] = ROTARY_READ["two"]["clues"
 check("and are held where they are not as long as the words between the bars",
       "letters long" in (made((ROTARY, ROTARY), ROTARY_READ)[1] or ""))
 
+# ---- What a round page may print beside plain radii (the seen row's ringClues, names, groups, shaded and sectors).
+def round_page(row, **clues):
+    """`row` filed from two readers' `clues` {key: (words, count)}, `label` theirs by key: (body, why)."""
+    labels = clues.pop("labels", {})
+    return made((row, row), {who: {"clues": {k: {"clue": c, "enum": n} for k, (c, n) in clues.items()}, "labels": labels, "preamble": ""}
+                             for who in ("one", "two")})
+
+
+SIX = {str(n): (f"Clue {n}", None) for n in range(1, 7)}
+body, why = round_page({"rings": [6] * 3, "ringClues": {"1": {"heading": "RING", "clues": {"a": "a", "b": "b"}}}, "unclued": [2]}, **SIX, a=("Left", None), b=("Right", None))
+check("a ring clued with no word of where each answer begins is an open chain, its clues loose lines",
+      why is None and every({"id": "round-7", **body}) == [] and [(o["label"], o.get("heading")) for o in body["offGrid"]] == [("a", "RING"), ("b", None)]
+      and [(e["length"], e["direction"]) for e in body["entries"] if e.get("chain") == "open"] == [(6, "across")], why)
+check("and it is held where a ring's clue is not typed", "`ringClues`" in (round_page(
+    {"rings": [6] * 3, "ringClues": {"1": {"clues": {"a": "a", "c": "c"}}}}, **SIX, a=("Left", None))[1] or ""))
+starred = {**SIX, "3": ("Clue 3", None)}
+body, why = round_page({"rings": [6] * 3, "unclued": [0, 1, 2]}, **starred, labels={"3": "3R*", "4": "4*"})
+check("a radius keeps the R and the star printed at its clue, its number alone in the grid", why is None and every({"id": "round-8", **body}) == []
+      and {e["number"]: e.get("label") for e in body["entries"]} == {1: None, 2: None, 3: "3R*", 4: "4*", 5: None, 6: None}, why)
+wrong = copy.deepcopy(body)
+wrong["entries"][2]["label"] = "5R*"
+check("a label of another radius is refused", every({"id": "round-8", **wrong}) != [])
+SPLIT = {"rings": [6] * 3, "unclued": [0, 1, 2], "groups": [["1-3", [1, 2, 3], ["g1", "g2", "g3"]], ["4-6", [4, 5, 6], ["h1", "h2", "h3"]]]}
+said_ = {f"{g}{n}": (f"Clue {g}{n}", None) for g in "gh" for n in (1, 2, 3)}
+body, why = round_page(SPLIT, **said_)
+check("clues printed for a few radii together go in one of those", why is None and every({"id": "round-9", **body}) == []
+      and [o["among"] for o in body["offGrid"]][::3] == [["7-down", "8-down", "9-down"], ["10-down", "11-down", "12-down"]], why)
+few = {**SPLIT, "groups": [["1-3", [1, 2, 3], ["g1", "g2"]], ["4-6", [4, 5, 6], ["h1", "h2"]]]}
+said_ = {k: c for k, c in said_.items() if k[1] != "3"}
+body, why = round_page(few, **said_)
+short = "4 clue lines" if body is None else " ".join(every({"id": "round-10", **body}))
+check("a radius short of a clue is a fault, unless the preamble counts it unclued", "clue lines" in (why or short)
+      and every({"id": "round-10", **body, "preamble": "The two unclued radial answers are linked."}) == [], why or short)
+body, why = round_page({"rings": [6] * 3, "shaded": {"0": [2, 4]}, "sectors": list("ABCDEF"), "unclued": [0, 1, 2]}, **SIX)
+check("a shaded square is marked, and the rim's names are the board's", why is None and every({"id": "round-11", **body}) == []
+      and [(m["x"], m["y"]) for m in body["marked"] if m.get("shaded")] == [(1, 0), (3, 0)] and body["board"]["sectors"] == list("ABCDEF"), why)
+
+# A word read anticlockwise, and a ring cut finer than the one outside it.
+back = {**copy.deepcopy(ROUND), "entries": [*ROUND["entries"], light(5, "across", 1, 1, 3, [(1, 1), (0, 1), (3, 1)])]}
+back["squareLabels"][1][1] = "5"
+check("a light may go round its ring anticlockwise", pi.board_faults(back) == [])
+back["entries"][-1]["cells"] = [{"x": x, "y": 1} for x in (1, 0, 1)]
+check("and not turn about on the way", any("not the next square" in why for why in pi.board_faults(back)))
+FINER = {"id": "round-12", "dimensions": {"cols": 4, "rows": 3}, "lightPaths": "line", "board": {"shape": "round", "rings": [4, 2, 4]},
+         "squareLabels": [["1", "", "2", ""], [""] * 4, [""] * 4], "entries": [light(1, "down", 0, 0, 3), light(2, "down", 2, 0, 3)]}
+check("a ring may be cut finer than the one outside it", not any("is not a count" in why for why in pi.board_faults(FINER)))
+FINER["dimensions"]["cols"], FINER["board"]["rings"] = 6, [6, 2, 3]
+check("but only where one is a whole share of the other", any("is not a count" in why for why in pi.board_faults(FINER)))
+
 sys.exit(1 if fails else 0)

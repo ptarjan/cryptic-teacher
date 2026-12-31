@@ -926,8 +926,8 @@ def one_letter_apart(a, b):
                for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes())
 
 
-#: A number of words one reader keeps in the clue and one gives as its count, "(two words)" or "(5, two words)".
-WORDS_AS_COUNT = re.compile(r"(?:\d{1,2}\s*,\s*)?(?:two|three|four|five|six|seven|eight|[2-8]) words", re.IGNORECASE)
+#: A number of words one reader keeps in the clue and one gives as its count, "(two words)", "(5, two words)" or "(2 words, 5)".
+WORDS_AS_COUNT = re.compile(r"(?:\d{1,2}\s*,\s*)?(?:two|three|four|five|six|seven|eight|[2-8]) words(?:\s*,\s*\d{1,2})?", re.IGNORECASE)
 
 
 def in_the_words(said):

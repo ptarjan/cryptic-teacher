@@ -1869,6 +1869,12 @@ tree.
     the rim over the first segment, which then stands in the middle at the top (Listener 1556). A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
     Where the lines of the rings do not meet, `"turned": [0, 1, 0, 2]` is how many columns past the top each ring's first line
     stands: with `rings` [16, 8] and `turned` [0, 1] the inner squares are held at 1, 3 ... 15, that at 15 running over the top.
+    A ring may be cut finer than the one outside it (Listener 3656's [26, 26, 13, 13, 26, 26]): of two neighbours one count is a
+    whole share of the other. A light round a ring runs clockwise, or anticlockwise from end to end where the page says so
+    (Listener 3672), its `cells` in the order it reads. A radius may have the `label` its clue prints, `"3R"`, `"3*"` or `"3R*"`,
+    the grid having the number alone (Listener 1037), and rings named by letters or roman numerals have those as `label` beside
+    plain numbered radii (Listener 2670). Where the radii of a segment are clued together, they are `unnumbered` and the clues
+    loose lines labelled with the segment; a radius more than the lines answer is one the preamble counts as unclued (Listener 3731).
     `"numberRing": true` is one more ring printed outside row 0, whose squares take the number of the clue answered under each
     (Listener 4218). It is no row of the grid: every light is an `unnumbered` radius for the solver to find the line of, the
     lines are labelled 1, 2, 3 ..., and the app has a box at each square of the ring, filled once its light is right

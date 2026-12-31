@@ -1388,7 +1388,9 @@ def no_number_faults(puzzle):
         pass    # lettered.faults has asked that no letter names them
     elif "board" in puzzle:
         # Clue lines for a ring's words answer no light.
-        if len(flagged) > (answers := sum(line.get("answers", 1) for line in lines)):
+        # On a round grid the preamble may count the radii its segments leave unclued (Listener 3731's ten).
+        if len(flagged) > (answers := sum(line.get("answers", 1) for line in lines)) + (
+                (unclued_counts.unclued_said(puzzle.get("preamble") or "")[0] or 0) if puzzle["board"].get("shape") == "round" else 0):
             out.append(f"{len(flagged)} lights with no clue, but {len(lines)} clue lines" + (f" of {answers} answers" if answers > len(lines) else ""))
     elif any(e.get("chain") == "open" for e in flagged):
         if len(flagged) > len(lines):
@@ -1541,8 +1543,9 @@ def board_faults(puzzle):
         return ([] if printed == {at: str(n) for n, at in enumerate(order, 1)}
                 else ["the printed numbers are not 1, 2, 3 ... line by line on the squares where lights start"])
     rings, sectors = board.get("rings", [cols] * rows), board.get("sectors") or [""]
-    if len(rings) != rows or any(cols % n for n in rings) or any(a % b for a, b in zip(rings, rings[1:])):
-        return [f"rings {rings} is not a count for each of {rows} rows, each a whole share of the one outside it"]
+    # a ring may be cut finer than the one outside it (Listener 3656's 26 inside 13), the one a whole share of the other
+    if len(rings) != rows or any(cols % n for n in rings) or any(max(pair) % min(pair) for pair in zip(rings, rings[1:])):
+        return [f"rings {rings} is not a count for each of {rows} rows, each a whole share of the one beside it"]
     turned = board.get("turned", [0] * rows)
     if len(turned) != rows or any(not 0 <= t < cols // n for t, n in zip(turned, rings)) or "turned" in board and not any(turned):
         return [f"turned {turned} is not, for each of {rows} rows, how many columns past the top its first line stands"]
@@ -1569,11 +1572,14 @@ def board_faults(puzzle):
     out += [f"{who}: ({x}, {y}) is inside the square held at ({held(x, y)}, {y})" for who, (x, y) in used
             if 0 <= x < cols and 0 <= y < rows and held(x, y) != x]
     for e, cells in lights:
+        # a word read round the ring the other way takes the square before at every step (Listener 3672)
+        way = -1 if e["direction"] == "across" and len(cells) > 1 and all(
+            y == v and 0 <= y < rows and (u + cols // rings[y]) % cols == held(x, y) for (x, y), (u, v) in zip(cells, cells[1:])) else 1
         for pair in zip(cells, cells[1:]):
             (x, y), (u, v) = pair if e["direction"] == "across" else sorted(pair, key=lambda at: at[1])
             if not (0 <= y < rows and 0 <= v < rows):
                 continue
-            if e["direction"] == "across" and (u, v) != ((held(x, y) + cols // rings[y]) % cols, y):
+            if e["direction"] == "across" and (u, v) != ((held(x, y) + way * (cols // rings[y])) % cols, y):
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) is not the next square of its ring")
             if e["direction"] == "down" and v - y != 1:
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) does not go straight in")
@@ -1645,6 +1651,7 @@ def check_paths(puzzle, flags):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
+    board_round = (puzzle.get("board") or {}).get("shape") == "round"
     outside = drawn_art.words(puzzle) if "board" in puzzle else set()   # what the page prints beside its cells
     if puzzle.get("looseClues") and (sides := puzzle.get("edgeLabels")) and any(
             light_squares(sides, line.get("label") or "", line.get("clue", {}).get("text") or "")
@@ -1681,7 +1688,8 @@ def check_paths(puzzle, flags):
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
     # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
     # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
-    apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle) or third_way.called(puzzle)   # its radii are named, the squares under it numbered; a cube's through lights are, and a third way's
+    apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle) or third_way.called(puzzle) or (
+        (puzzle.get("board") or {}).get("shape") == "round" and all(re.fullmatch(r"[ivx]+|[A-Za-z]", lab) for lab in labels if lab))   # its radii are named, the squares under it numbered; a round grid's rings are lettered or in roman, its radii numbered (Listener 2670); a cube's through lights are, and a third way's
     if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
     # a linked light with no clue but "See 22" is known by its head, so a head of its own number may stand beside it (Listener 2789)
@@ -1742,6 +1750,9 @@ def check_paths(puzzle, flags):
                 name = str(e["number"])
             if e.get("label") and (headed_link(e) or re.fullmatch(f"{e['number']}{linked}", label)
                                    and set(re.findall(r"\d+", label)) <= {str(e["number"]), *(lid.split("-")[0] for lid in e.get("group") or [])}):
+                name = str(e["number"])
+            # A round grid's radius with a star or "R" for a word entered inwards has it at the clue alone (Listener 1037's 3R*).
+            if board_round and re.fullmatch(rf"{e['number']}R?\**", label):
                 name = str(e["number"])
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):

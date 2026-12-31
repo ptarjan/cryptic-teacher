@@ -132,6 +132,13 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: {ring from 0: [segments]}, the squares with a thick line on their inner side, beside its `bars`. Its lights, of three
 #: squares or more, are read off those, an inner ring's wider square being in the light of each it lies under: clue 6 is the light that goes round from the square of 6, and the clue typed "6-2"
 #: the one that goes in from it. `headings` are its two, for the lights round and the lights in: ["ARCS", "RADIALS"].
+#: What else a round grid's reading may hold. `ringClues` {ring from 0: {"clues": {typed clue: its printed label or ""},
+#: "heading": ...}}: clues for the words round a ring, with nothing said of where each begins (Listener 1015). `names`
+#: {typed clue: light}: a clue typed by another name than its light's. `groups` [[label, [radii], [typed clues]]]: clues
+#: printed for a few radii together, which clue is whose left to the solver (Listener 3731). `sectors`: the names round
+#: the rim (Listener 2670's dartboard). `shaded` {ring from 0: [segments]}. A light in `lights` with a length below 0 goes
+#: anticlockwise (Listener 3672), and `unclued` may hold the name of a light no clue is printed for. "3R" or "3*" typed
+#: as clue 3's label is the light's `label`.
 #: `looseRings` are rings whose words, bar to bar, the page clues with no number ("unnumbered-1"), under a heading of their
 #: own, the second of `headings` (["RADIAL", "ROTARY"], Listener 3954): which clue is for which is left to the solver.
 #:
@@ -151,7 +158,8 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: but where the board or its row says the lights itself, tools/tiled_pages.py files the page from --boards.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
-              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings"}
+              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings",
+              "ringClues", "names", "groups", "shaded", "sectors"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -188,11 +196,50 @@ def ring_lights(ring, y, wide, cols, black=(), turned=0):
 BETWEEN = re.compile(r"\d+-\d+(?: and \d+-\d+)*")
 
 
+#: What a round grid's clue number may have printed about it: "R" for a word entered backwards, stars.
+MARKED_NUMBER = re.compile(r"\**(\d+)[R*]*")
+
+
+def round_keys(typed, grid):
+    """({reader: {typed clue key: (its light's name, what the page prints about its number or None)}}, None) of a round
+    grid, or (None, why it is held). Clues typed <n>-circular (or -clockwise) and <n>-radial are named as the two lights
+    of a number are, the one round the ring first; a key the reading's `names` has is the light it says there, and a
+    name of letters is read in either case."""
+    out, said = {}, {}
+    letters = {k.lower(): k for k in [*(grid.get("lights") or {}), *(k for ring in (grid.get("ringClues") or {}).values() for k in ring["clues"])]
+               if not k[:1].isdigit()}
+    for name, t in sorted(typed.items()):
+        labels, out[name] = t.get("labels") or {}, {}
+        for k in t["clues"]:
+            label = re.sub(r"[\s.]", "", re.sub(r"\s*[-\u2010-\u2015]\s*", "-", labels.get(k) or ""))
+            way = re.fullmatch(r"(\d+)-(circular|clockwise|radial|back)", k)
+            mark = MARKED_NUMBER.fullmatch(label)
+            light = (grid.get("names") or {}).get(k) or letters.get(k.lower()) or k
+            if light == k and way:
+                light = way[1] + ("-2" if way[2] == "radial" and {f"{way[1]}-circular", f"{way[1]}-clockwise"} & set(t["clues"]) else "")
+            if label == next((at[0] for at in grid.get("groups") or () if k in at[2]), None):
+                label = ""   # the group's own label
+            if label and light == k and label != k and not (mark and mark[1] == k.split("-")[0]):
+                return None, f"held: {name} typed a label beside clue {k}: {labels[k]!r}"
+            if light in {at for at, _ in out[name].values()}:
+                return None, f"held: {name} typed two clues for light {light}"
+            out[name][k] = light, label if mark and label != mark[1] else None
+            said.setdefault(light, set()).add(out[name][k][1])
+    if odd := sorted(light for light, marks in said.items() if len(marks) > 1):
+        return None, f"held: the readers differ on what is printed about the number of clue {odd[0]}: {sorted(map(str, said[odd[0]]))}"
+    return out, None
+
+
 def board_words(typed, grid):
     """({clue: (words, count)}, each clue under its number, or under its name where that is BETWEEN two numbers, the preamble or None, None) of a page whose grid was seen as `grid`, or (None, None, why
     it is held)."""
     import file_typed_pages   # both import this module
-    eye, read, numbers = grid.get("clues") or {}, {}, {}
+    eye, read, numbers, keyed = grid.get("clues") or {}, {}, {}, {}
+    if "shape" not in grid:
+        keyed, why = round_keys(typed, grid)
+        if why:
+            return None, None, why
+        typed = {name: {**t, "labels": {}, "clues": {keyed[name][k][0]: c for k, c in t["clues"].items()}} for name, t in typed.items()}
     # a number every reader of a round grid typed with no words, and no reading saw any for, is a light left unclued
     blank = set() if "shape" in grid else {
         k for k in set().union(*(t["clues"] for t in typed.values()))
@@ -411,15 +458,26 @@ def board_puzzle(typed, readings, told=None):
         body, why = strip_puzzle(clues, preamble, grid, told)
     else:
         body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
-    return (None, why) if why else ({**body, **({"preamble": preamble} if preamble else {})}, None)
+    if why:
+        return None, why
+    if "shape" not in grid:
+        keyed = next(iter(round_keys(typed, grid)[0].values()))
+        marks = {light: mark for light, mark in keyed.values() if mark}
+        both = collections.Counter(e["number"] for e in body["entries"])
+        for e in body["entries"]:
+            # the second light of a number that has two is <n>-2, as barred_round() names it
+            light = f"{e['number']}-2" if both[e["number"]] > 1 and e["direction"] == "down" else str(e["number"])
+            if light in marks and not e.get("unnumbered"):
+                e["label"] = marks[light]
+    return {**body, **({"preamble": preamble} if preamble else {})}, None
 
 
-def barred_round(grid, bars, shape):
+def barred_round(grid, bars, shape, black):
     """({clue: its light, [x, y, direction, length]}, {(x, y): printed number}, None) of a barred round grid whose numbers are
     printed where the reading says, or (None, None, why it is held). A square of an inner ring may lie under several of the
     ring outside it (`shape`, the puzzle's `board`), and the lights in from each of those all go through it."""
     rings, cols = grid["rings"], grid["rings"][0]
-    if {"lights", "black", "pairs", "numberRing"} & set(grid):
+    if {"lights", "pairs", "numberRing"} & set(grid):
         return None, None, "held: a barred round grid has its lights read off its bars"
     wide, turned = [cols // n for n in rings], shape.get("turned") or [0] * len(rings)
     starts = [[number_rings.held(shape, cols, x, y) for x in range(cols)] for y in range(len(rings))]
@@ -431,13 +489,18 @@ def barred_round(grid, bars, shape):
     for y, row in enumerate(bars):
         if set(row) & set("r+"):  # a ring no bar cuts has no first square, so no light
             runs |= {(light["cells"][0]["x"], y, "across"): len(light["cells"])
-                     for light in ring_lights(row, y, wide[y], cols, (), turned[y])}
+                     for light in ring_lights(row, y, wide[y], cols, black.get(y, ()), turned[y])}
     for x in range(cols):
         top = 0
         for y, row in enumerate(bars):
-            if row[starts[y][x]] in "b+" or y == len(bars) - 1:
+            if starts[y][x] + 1 in black.get(y, ()):   # a square with no letter: the light above it ends, the next starts inside it
+                if y > top:
+                    runs[starts[top][x], top, "down"] = y - top
+                top = y + 1
+            elif row[starts[y][x]] in "b+" or y == len(bars) - 1:
                 runs[starts[top][x], top, "down"], top = y + 1 - top, y + 1
-    runs = {key: n for key, n in runs.items() if n > 2}
+    # a ring no clue leads to may print no number where its words begin: round_puzzle cuts it at its bars
+    runs = {(x, y, way): n for (x, y, way), n in runs.items() if n > 2 and (way == "down" or (x, y) in printed or y not in (grid.get("unclued") or ()))}
     if odd := sorted({(x, y) for x, y, _ in runs} ^ set(printed)):
         x, y = odd[0]
         return None, None, (f"held: ring {y}, segment {x + 1}: " + (f"no light starts at the number {printed[x, y]}" if (x, y) in printed
@@ -506,6 +569,12 @@ def round_puzzle(clues, grid):
             said = [(sector, sum(enumeration.counts(count or ""))) for (at, sector), (_, count) in ringed.items() if at == y]
             if sum(n for _, n in said) != rings[y] or not all(n and 1 <= sector <= cols for sector, n in said):
                 return None, f"held: the words clued in ring {y + 1} do not fill its {rings[y]} squares"
+    ring_clues, said_round = {int(y): ring for y, ring in (grid.get("ringClues") or {}).items()}, {}
+    for y, ring in ring_clues.items():
+        if opened or looser or {"pairs", "numberRing", "numbers"} & set(grid) or not 0 <= y < rows or y in (grid.get("unclued") or ()) \
+                or not ring["clues"] or any(clues.get(k) is None for k in ring["clues"]):
+            return None, f"held: `ringClues` are the clues typed for the words round a ring, and ring {y} has none such"
+        said_round[y] = [(label, clues.pop(k)) for k, label in ring["clues"].items()]
     if looser and (not unplaced or {"pairs", "numberRing", "numbers"} & set(grid) or len(grid.get("headings") or ()) != 2):
         return None, "held: `looseRings` are for clues with no number, under the second of two `headings`, beside numbered radii"
     if any(cols % n for n in rings):
@@ -514,7 +583,7 @@ def round_puzzle(clues, grid):
     if len(turned) != rows or any(not 0 <= t < w for t, w in zip(turned, wide)):
         return None, f"held: turned {turned} does not say for each ring how many outer segments past the top its first line stands"
     shape = {"shape": "round", **({"rings": rings} if set(wide) != {1} else {}), **({"turned": turned} if any(turned) else {}),
-             **({"numberRing": True} if numbered_ring else {}), **{key: grid[key] for key in ("sides", "centre") if key in grid}}
+             **({"numberRing": True} if numbered_ring else {}), **{key: grid[key] for key in ("sides", "centre", "sectors") if key in grid}}
 
     def begins(x, y):
         return 0 <= x < cols and 0 <= y < rows and number_rings.held(shape, cols, x, y) == x
@@ -523,12 +592,23 @@ def round_puzzle(clues, grid):
         return None, f"held: no square of ring {bad[0][0]} begins at segment {bad[0][1]}"
     placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols) if x + 1 not in black.get(0, ())}
     placed |= grid.get("lights") or {}
-    printed = {(x, y): k for k, (x, y, _, _) in placed.items()}
+    printed = {(x, y): k.split("-")[0] for k, (x, y, _, _) in placed.items()}
+    # radii the page clues a few together, saying of none which clue is its own: the label, their first segments, their clues
+    grouped = [(label, {str(n): placed.pop(str(n), None) for n in at}, [clues.pop(k, None) for k in keys]) for label, at, keys in grid.get("groups") or ()]
+    if bad := [label for label, at, said in grouped if None in at.values() or None in said or not 0 < len(said) <= len(at)]:
+        return None, f"held: group {bad[0]} is not clues for some of its own radii"
+    for label, at, said in grouped if "sectors" in grid else ():
+        printed = {sq: k for sq, k in printed.items() if k not in at}
     loose, barred = numbered_ring or grid.get("pairs"), "numbers" in grid
-    if loose and "lights" in grid:
+    if loose and {"lights", "groups"} & set(grid):
         return None, "held: the lights of a page whose clues are for one of several are its whole radii"
-    if not loose and not barred and (odd := set(clues) ^ set(placed)):
+    blank = {k for k in grid.get("unclued") or () if isinstance(k, str)}   # lights the page prints no clue for
+    if blank & {k for k, c in clues.items() if c}:
+        return None, f"held: a clue is typed for a light the reading has unclued: {sorted(blank & set(clues))}"
+    clues = {k: c for k, c in clues.items() if k not in blank}
+    if not loose and not barred and (odd := (set(clues) | blank) ^ set(placed)):
         return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
+    clues |= dict.fromkeys(blank)
     bars, inner = [["."] * cols for _ in rings], grid.get("inner") or {}
     for y, at in (grid.get("bars") or {}).items():
         for number in at:
@@ -542,24 +622,27 @@ def round_puzzle(clues, grid):
             bars[int(y)][number - 1] = "+" if bars[int(y)][number - 1] == "r" else "b"
     bars = ["".join(row) for row in bars]
     if barred:
-        placed, printed, why = barred_round(grid, bars, shape)
+        placed, printed, why = barred_round(grid, bars, shape, black)
         if why:
             return None, why
-        if odd := set(clues) ^ set(placed):
+        if odd := (set(clues) | blank) ^ set(placed):
             return None, f"held: the clues and the lights the bars make are not the same: {sorted(odd)}"
     entries, wordless, labels = [], [], [[""] * cols for _ in range(rows)]
     for (x, y), k in printed.items():
         labels[y][x] = "" if numbered_ring else k
-    for k in sorted(placed, key=lambda k: [int(n) for n in k.split("-")]):
+    # a light the page names by a letter is numbered after the last that has a number, and its name is its label
+    lettered = {k: i for i, k in enumerate((k for k in placed if not k[:1].isdigit()), 1 + max((int(k.split("-")[0]) for k in placed if k[:1].isdigit()), default=0))}
+    for k in sorted(placed, key=lambda k: [lettered[k]] if k in lettered else [int(n) for n in k.split("-")]):
         x, y, way, length = placed[k]
         cells = ([{"x": number_rings.held(shape, cols, x, y + i), "y": y + i} for i in range(length)] if way == "down"
-                 else [{"x": (x + i * wide[y]) % cols, "y": y} for i in range(length)])
+                 else [{"x": (x + i * wide[y]) % cols, "y": y} for i in range(length)] if length > 0
+                 else [{"x": (x - i * wide[y]) % cols, "y": y} for i in range(-length)])   # read anticlockwise
         plain = all(c == ({"x": x, "y": y + i} if way == "down" else {"x": x + i, "y": y}) for i, c in enumerate(cells))
         if not loose and clues[k] is None:
             wordless.append({"cells": cells})
             continue
         text, count = ("", None) if loose else clues[k]
-        entries.append({"number": int(k.split("-")[0]), "direction": way, "position": {"x": x, "y": y}, "length": length,
+        entries.append({"number": lettered.get(k) or int(k.split("-")[0]), **({"label": k} if k in lettered else {}), "direction": way, "position": {"x": x, "y": y}, "length": abs(length),
                         **({} if plain else {"cells": cells}),
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
     lines = []
@@ -567,6 +650,18 @@ def round_puzzle(clues, grid):
         entries, lines, why = loose_radii(clues, entries, grid.get("pairs"))
         if why:
             return None, why
+    if grouped:
+        last = max([e["number"] for e in entries] + [int(k) for k in printed.values() if k.isdigit()], default=0)
+        for label, at, said in grouped:
+            ids = [f"{last + i}-down" for i in range(1, len(at) + 1)]
+            for i, (x, y, _, length) in enumerate(at.values(), last + 1):
+                squares = [{"x": number_rings.held(shape, cols, x, y + j), "y": y + j} for j in range(length)]
+                entries.append({"number": i, "direction": "down", "unnumbered": True, "position": {"x": x, "y": y}, "length": length,
+                                **({} if all(c["x"] == x for c in squares) else {"cells": squares}), "clue": {"lines": []}, "solution": None})
+            last += len(at)
+            lines += [{"label": label, **({"among": ids} if len(said) == len(at) else {}),
+                       "clue": {"text": text, **({"enumeration": count} if count else {})}} for text, count in said]
+        loose = True
     marked = []
     for y, at in (grid.get("marked") or {}).items():
         for number, text in at.items():
@@ -581,8 +676,16 @@ def round_puzzle(clues, grid):
             if not mark:
                 marked.append(mark := {"x": number - 1, "y": int(y)})
             mark["circle"] = True
+    for y, at in (grid.get("shaded") or {}).items():
+        for number in at:
+            if not begins(number - 1, int(y)):
+                return None, f"held: no square of ring {y} begins at segment {number}"
+            mark = next((m for m in marked if (m["x"], m["y"]) == (number - 1, int(y))), None)
+            if not mark:
+                marked.append(mark := {"x": number - 1, "y": int(y)})
+            mark["shaded"] = True
     # a one-letter word between two bars is no light of its own (a lone square is one the page boxes in)
-    unclued = wordless + [light for y in grid.get("unclued") or ()
+    unclued = wordless + [light for y in grid.get("unclued") or () if isinstance(y, int)
                           for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()), turned[y]) if len(light["cells"]) > 1]
     if looser:
         free = [light["cells"] for y in looser for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()), turned[y])]
@@ -607,6 +710,17 @@ def round_puzzle(clues, grid):
                       for j, (sector, (text, count)) in enumerate(own)]
             entries.append({"number": last + i, "direction": "across", "unnumbered": True, "chain": "open",
                             "position": {"x": turned[y], "y": y}, "length": rings[y], "clue": {"lines": []}, "solution": None})
+        loose = True
+    if ring_clues:  # the words round a ring, clued with no word of where each begins: one open chain, its clues lines of their own
+        last = max((e["number"] for e in entries), default=0)
+        for i, y in enumerate(sorted(ring_clues), 1):
+            lines += [{**({"heading": ring_clues[y]["heading"]} if not j and ring_clues[y].get("heading") else {}), **({"label": label} if label else {}),
+                       "clue": {"text": text, **({"enumeration": count} if count else {})}}
+                      for j, (label, (text, count)) in enumerate(said_round[y])]
+            entries.append({"number": last + i, "direction": "across", "unnumbered": True, "chain": "open",
+                            "position": {"x": turned[y], "y": y}, "length": rings[y],
+                            **({"cells": [{"x": x, "y": y} for x in range(turned[y], cols, wide[y])]} if wide[y] > 1 else {}),
+                            "clue": {"lines": []}, "solution": None})
         loose = True
     headed = {} if looser else dict(zip(("across", "down"), grid.get("headings") or ()))
     groups_ = [{"heading": head, "lights": [f"{e['number']}-{way}" for e in entries if e["direction"] == way]} for way, head in headed.items()]
