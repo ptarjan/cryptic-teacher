@@ -2016,11 +2016,6 @@ def test_the_preamble_counts_the_answers_left_out_of_the_grid():
     assert "1 of the answers left out of the grid, and 0 do not read" in open_grid.faults(p)[0]
 
 
-if __name__ == "__main__":
-    import _calls
-    _calls.run(globals())
-
-
 def test_a_list_may_name_its_clues_otherwise_than_the_diagram():
     rows, numbers, said = ["...", "..."], {(0, 0): 1, (1, 2): 2}, "Moves are clued under their pieces."
     told = ("clued under their pieces", "own-names")
@@ -2055,3 +2050,8 @@ def test_a_square_of_an_open_grid_may_print_two_numbers(tmp_path):
     assert "not one printed number" in typed.open_puzzle(["...", "..."], numbers, {}, said, ("wind about", ""), [lines[:2]] * 2)[1]
     path.write_text("1,3 0 0\n4 0 0\n", encoding="utf-8")
     assert typed.numbers_of(path, pairs=True) is None
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
