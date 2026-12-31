@@ -38076,7 +38076,7 @@ def printed_named(old):
     return dict(listed) if isinstance(listed, dict) else {}
 
 
-def vouched_held(pid, entries, printed=None):
+def vouched_held(pid, entries, printed=None, linked=True):
     """{light: held answer} of the `entries`' answers that something besides a grid's reading stands behind,
     which no reading of a grid may drop for not giving it back (a misread filter, a far-lag clear):
     - an annotation: written against the clue's words and this answer, its wordplay and definition built the
@@ -38086,18 +38086,20 @@ def vouched_held(pid, entries, printed=None):
     An answer that row lists as served (the wrong word) is vouched by neither. Hand-read lights are the
     merge's (provenance.hand_lights); a word whose length is not its light's is no answer.
     A linked answer's annotation is filed on its leader and builds the whole answer, so it vouches for every light
-    of the leader's group: cryptic-21089's 26-across ("See 25", ESTATE of REAL ESTATE) was dropped for having none."""
+    of the leader's group: cryptic-21089's 26-across ("See 25", ESTATE of REAL ESTATE) was dropped for having none.
+    `linked` False leaves those followers out: against another word the reading gives one, the hint is weighed letter
+    by letter instead (answer_typo.hint_proves_held), as a crossing or the hint itself may back that word."""
     from fetch_puzzle import SOURCE_ANSWER_WRONG
     out = {}
-    linked = {lid for e in entries or () if isinstance(e.get("annotation"), dict) and any(e["annotation"].values())
-              for lid in e.get("group") or ()}
+    group = {lid for e in entries or () if linked and isinstance(e.get("annotation"), dict)
+             and any(e["annotation"].values()) for lid in e.get("group") or ()}
     for e in entries or ():
         lid, a = entry_id(e), e.get("solution")
         if not a or len(a) != e.get("length"):
             continue
         served, corrected = (SOURCE_ANSWER_WRONG.get((pid, lid)) or (None, None, None))[:2]
         if a != served and (a == corrected or (printed or {}).get(lid) == a
-                            or lid in linked
+                            or lid in group
                             or isinstance(e.get("annotation"), dict) and any(e["annotation"].values())):
             out[lid] = a
     return out
@@ -38115,11 +38117,14 @@ def vouched_standing(old, read, hand=(), conflicts=None):
     dropping its annotation). A light of `hand` is the merge's own. A vouched answer the reading replaces with a
     really different word is not standing: it stays open to change, and `conflicts` (when given) gets
     {light: {"held", "read", "took": "read"}} for it, as _backed_by_held's get "held"; a one-letter reading
-    that stands is noted with "took": "held"."""
+    that stands is noted with "took": "held". A linked answer's follower stands only where the reading has no word
+    for it (vouched_held's `linked`)."""
     out = {}
-    for lid, held in vouched_held(old.get("id"), old["entries"], printed_named(old)).items():
+    printed = printed_named(old)
+    own = vouched_held(old.get("id"), old["entries"], printed, linked=False)
+    for lid, held in vouched_held(old.get("id"), old["entries"], printed).items():
         word = read.get(lid)
-        if lid in hand or word == held:
+        if lid in hand or word == held or word is not None and lid not in own:
             continue
         if word is None or one_letter_off(held, word):
             out[lid] = held
@@ -38137,7 +38142,7 @@ def keep_vouched_answers(puzzle, old):
     take their held word back (blank, where the file held none). The annotation follows through
     keep_held_annotations."""
     held = old.get("entries") or ()
-    vouched = vouched_held(old.get("id"), held)
+    vouched = vouched_held(old.get("id"), held, linked=False)
     if not vouched:
         return []
     hand = provenance.hand_lights(old)
