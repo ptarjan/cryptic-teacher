@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -79,10 +80,52 @@
     ]
    },
    "solution": "BADEGG",
-   "annotationWithheld": {
-    "why": "'Catch about half a degree': BAG about DEG uses every word, and no word of the clue defines BAD EGG",
-    "clue": "Catch about half a degree (two words).",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Catch",
+       "at": 0,
+       "gives": "BAG",
+       "note": "to bag something is to catch it, as a hunter does"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 12,
+         "note": "half says that only three of a word's six letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a degree",
+         "at": 17,
+         "gives": "DEGREE",
+         "note": "a degree is a unit of temperature or angle; the word itself is used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks up a very slight change in temperature.",
+     "walkthrough": "'About half' reads as 'roughly half', but the two words do separate jobs. The setter gives no definition here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -486,9 +529,9 @@
    },
    "solution": "CHIMERAS",
    "annotationWithheld": {
-    "why": "'To artists the sound of the bell is terrible': CHIME + RAS builds CHIMERAS, but the only words left, 'is terrible', do not define a plural noun",
+    "why": "Clue as held: 'To artists the sound of the bell is terrible.' CHIME (sound of the bell) and RAS (artists) build the answer, but 'is terrible' has no job in the wordplay and does not define the plural noun CHIMERAS.",
     "clue": "To artists the sound of the bell is terrible.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "CHIMERAS"
    }
   },
   {
@@ -823,10 +866,48 @@
     "enumeration": "9"
    },
    "solution": "ADHERENTS",
-   "annotationWithheld": {
-    "why": "'Dante's upset about her': an anagram of DANTES about HER builds ADHERENTS and uses every word; no word of the clue defines it",
-    "clue": "Dante's upset about her.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 8,
+         "note": "upset means disturbed or thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dante's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "her",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Italian poet is distressed over Beatrice.",
+     "walkthrough": "'Upset about her' reads as a poet's heartache, but 'about' means round the outside. The setter gives no definition here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

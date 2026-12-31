@@ -122,7 +122,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -178,10 +179,31 @@
     "enumeration": "7"
    },
    "solution": "STOWING",
-   "annotationWithheld": {
-    "why": "To swing round: an anagram ('round') of TO SWING with no word defining STOWING",
-    "clue": "To swing round.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 9,
+       "note": "round suggests turning things about, so the letters are moved into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To swing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter gives no definition here, a habit of this paper's early puzzles. 'Swing round' reads as one phrase, but 'round' works alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -672,10 +694,40 @@
     "enumeration": "10"
    },
    "solution": "REENLISTED",
-   "annotationWithheld": {
-    "why": "Join up in a pipe: ENLIST (join up) inside REED (a pipe) uses every word, and nothing defines REENLISTED",
-    "clue": "Join up in a pipe.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pipe",
+       "at": 11,
+       "gives": "REED",
+       "note": "a reed can be a simple musical pipe, as played by shepherds"
+      },
+      {
+       "words": "Join up",
+       "at": 0,
+       "gives": "ENLIST",
+       "note": "to join up is to enter the armed forces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lengths of plumbing are to be connected inside a tube.",
+     "walkthrough": "The setter gives no definition here, a habit of this paper's early puzzles. 'Join up' is military and the pipe is musical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pipe"
+    }
    }
   },
   {
