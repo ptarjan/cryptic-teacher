@@ -392,7 +392,7 @@ def with_split(puzzle, entry, raw):
     """`entry` holding the answer `raw`, and the cut it was given with when it puts several letters in a square."""
     laid = full_squares.laid(puzzle, entry, raw, lambda a: as_held(puzzle, a))
     out = {**{k: v for k, v in entry.items() if k != "split"}, "solution": "".join(laid)}
-    return {**out, "split": "/".join(laid)} if any(len(p) != 1 for p in laid) else out
+    return {**out, "split": "/".join(laid)} if square_values.KEY in puzzle or any(len(p) != 1 for p in laid) else out
 
 
 def crossed_characters(puzzle, fill, froms=None):

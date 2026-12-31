@@ -111,6 +111,18 @@ check("a page of 00 to 99 has a 0 before a single digit", faults(NOUGHT) == [] a
 check("and its solver is told so", "\"07/52\"" in "\n".join(solve_packet.figure_board_lines(NOUGHT)) and "07/52" not in "\n".join(solve_packet.figure_board_lines(SUMS)))
 check("a light of several is cut two digits a square", square_values.cut(NOUGHT, "070099") == ["07", "00", "99"])
 refuses("a single digit there without its 0", NOUGHT, "7 is no number of two digits", held(0, solution="7", split="7"))
+TWENTYTWO = solved({**SUMS, "squaresHold": "1 to 22"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "22"})
+check("a page of 1 to 22 enters a number as it is", faults(TWENTYTWO) == [] and [e["solution"] for e in TWENTYTWO["entries"]] == ["7", "14", "1", "22"], faults(TWENTYTWO))
+check("its solver is told so", "FROM 1 TO 22" in "\n".join(solve_packet.figure_board_lines(TWENTYTWO)))
+check("its light of several is cut at the strokes", square_values.cut(TWENTYTWO, "1/12/22") == ["1", "12", "22"])
+check("and with none a digit a square, never by a guess", square_values.cut(TWENTYTWO, "11222") == ["1", "1", "2", "2", "2"])
+ROW = {**TWENTYTWO, "entries": [{**light(1, "across", (0, 0), (1, 0)), "solution": "112", "split": "11/2"}]}
+check("a filed answer is laid as its split cuts it", full_squares.laid(ROW, ROW["entries"][0], "112", str) == ["11", "2"])
+check("and another answer as its own strokes do", full_squares.laid(ROW, ROW["entries"][0], "1/12", str) == ["1", "12"])
+check("numbers all of one digit are cut in the file too", apply_solution.with_split(ROW, light(1, "across", (0, 0), (1, 0)), "8/9").get("split") == "8/9")
+refuses("a number past 22", TWENTYTWO, "23 is no number from 1 to 22", held(0, solution="23", split="23"))
+refuses("nought where numbers begin at 1", TWENTYTWO, "0 is no number from 1 to 22", held(0, solution="0", split="0"))
+refuses("a 0 before a number entered as it is", TWENTYTWO, "07 is no number from 1 to 22", held(0, solution="07", split="07"))
 refuses("an unclued card of no kind", KNOWN, "unclued light 1: D is no card", lambda p: p["unclued"][0].update(solution="D", split="D"))
 refuses("a name the page prints nowhere", CARDS, "is not printed at its first square", held(0, label="X"))
 refuses("cards that lie apart on a page of letters", CARDS, "share no side", lambda p: (p.pop("squaresHold"), p["entries"].append(

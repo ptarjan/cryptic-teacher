@@ -35,6 +35,8 @@ const PUZZLES = {
     repeat: [{ times: 2, at: [1, 0], by: [2, 0] }, { times: 2, at: [0, 1], by: [0, 1] }] }] },
   [["A", 0, 0], ["B", 0, 1], ["C", 1, 0], ["D", 1, 1]].map(([label, x, y], n) => light(n + 1, "across", [at(x, y)], String(12 + n), { label, clue: { lines: [] } })),
   { squaresHold: "two digits", looseClues: true, squareLabels: [["A", "C"], ["B", "D"]], offGrid: [{ noAnswer: true, clue: { text: "2A = B" } }] }),
+  // Numbers of one digit or two, each as it is, in squares that ordinary lights run through.
+  mixed: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 22", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "7/12/21")] },
 };
 
 // The values of all the squares, where the cursor is, and what the check says.
@@ -93,6 +95,14 @@ const LOOKS = {
     assert(said[0].startsWith("3 wrong") && said[1].startsWith("4 wrong") && said[2].startsWith("All 6"), says("a check asks for the rank and the suit: " + said.join("|")));
     const wide = await ev(`[at(0, 0), at(1, 0)].map((el) => { const [a, b] = [...el.querySelectorAll(".letter b")].map(box); return a[1] === b[1] ? "beside" : a[3] <= b[1] + 1 ? "over" : "none"; })`);
     assert(wide.join() === "beside,over", says("a level card has its suit beside the rank, an upright one under it: " + wide));
+  },
+  async mixed(ev, says) {
+    await ev(READY);
+    const typed = await ev(`(S.cur = { x: 0, y: 0, dir: "across" }, ["0", "7", "1", "2", "2", "7", "2", "0"].map((k, n) => { if (n > 3) S.cur = { x: 2, y: 0, dir: "across" }; type(k); return S.cells[0].map((c) => c.letter || "").join("/"); }))`);
+    assert(typed.join(" ") === "// 7// 7/1/ 7/12/ 7/12/2 7/12/7 7/12/2 7/12/20",
+      says("a number that can have no second digit is done at one, 1 and 2 wait for theirs, and 27 begins again: " + typed.join(" ")));
+    const said = await ev(`[["7", "12", "21"], ["7", "1", "21"], ["7", "12", ""]].map((row) => { row.forEach((v, x) => { S.cells[0][x].letter = v; S.cells[0][x].wrong = false; }); return checked(); })`);
+    assert(said[0].startsWith("All 3") && said[1].startsWith("1 wrong") && !said[2].startsWith("All"), says("a check takes 1 for a number, not for half of 12: " + said.join("|")));
   },
   async sums(ev, says) {
     await ev(READY);

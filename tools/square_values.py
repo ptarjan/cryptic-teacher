@@ -1,5 +1,6 @@
 """Squares that hold a value of several characters (`squaresHold`, docs/PUZZLE_FORMAT.md): a playing card, its rank and its suit
-("10H"), or a number of two digits ("37"); `00 to 99` is a page whose numbers of one digit are entered with a 0 before them ("07").
+("10H"), or a number of two digits ("37"); `00 to 99` is a page whose numbers of one digit are entered with a 0 before them ("07"),
+and `1 to 22` one whose numbers are entered as they are, some of one digit and some of two.
 
 A light's `solution` is its values run together and its `split` cuts it a square at a time, "AS/10H/KC", as in a grid whose squares take
 several letters (tools/full_squares.py); here every square does, so none is listed and two lights that cross have to give the
@@ -10,7 +11,11 @@ import groups
 
 KEY = "squaresHold"
 #: What a square holds, by the name of its kind.
-VALUES = {"card": r"(?:A|[2-9]|10|J|Q|K)[CDHS]", "two digits": r"[1-9][0-9]", "00 to 99": r"[0-9][0-9]"}
+VALUES = {"card": r"(?:A|[2-9]|10|J|Q|K)[CDHS]", "two digits": r"[1-9][0-9]", "00 to 99": r"[0-9][0-9]", "1 to 22": r"[1-9]|1[0-9]|2[0-2]"}
+#: Kinds a run of whose values can be cut in more than one way ("112" is 1, 12 or 11, 2): only strokes say how.
+NEEDS_STROKES = ("1 to 22",)
+#: What a value is called, where it is no number of two digits.
+NAMES = {"card": "card", "1 to 22": "number from 1 to 22"}
 #: Attributes that say something else of what a square takes.
 NOT_WITH = ("fullSquares", "digits", "symbols", "alphabet", "lettersAsNumbers", "respelt", "printed", "openGrid")
 _SUITS = str.maketrans("\u2663\u2667\u2666\u2662\u2665\u2661\u2660\u2664", "CCDDHHSS")
@@ -22,9 +27,12 @@ def held(puzzle, answer):
 
 
 def cut(puzzle, answer):
-    """The value `answer` puts in each square: cut at its strokes, or where the values themselves end."""
+    """The value `answer` puts in each square: cut at its strokes, or where the values themselves end. With no stroke where the values
+    do not say (`NEEDS_STROKES`), a character a square, the one cut an answer as long as its light can have."""
     if "/" in str(answer):
         return [held(puzzle, part) for part in str(answer).split("/")]
+    if puzzle[KEY] in NEEDS_STROKES:
+        return list(held(puzzle, answer))
     whole, value = held(puzzle, answer), VALUES[puzzle[KEY]]
     return re.findall(value, whole) if re.fullmatch(f"(?:{value})+", whole) else list(whole)
 
@@ -48,5 +56,5 @@ def faults(puzzle):
         if "".join(parts) != answer or len(parts) != squares:
             out.append(f"{name}: split {light.get('split')!r} is not {answer} cut into its {squares} squares")
         elif bad := [part for part in parts if not value.fullmatch(part)]:
-            out.append(f"{name}: {bad[0] or 'nothing'} is no {puzzle[KEY] if puzzle[KEY] == 'card' else 'number of two digits'}")
+            out.append(f"{name}: {bad[0] or 'nothing'} is no {NAMES.get(puzzle[KEY], 'number of two digits')}")
     return out

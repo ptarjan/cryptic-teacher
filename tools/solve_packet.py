@@ -559,7 +559,8 @@ def figure_board_lines(puzzle):
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")
     if puzzle.get("squaresHold"):
         out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
-                                           if puzzle["squaresHold"] == "card" else "A NUMBER OF TWO DIGITS: give a light's numbers with a stroke between two, \"37/52\"."
+                                           if puzzle["squaresHold"] == "card" else "A NUMBER FROM 1 TO 22: give a light's numbers with a stroke between two, \"7/18/2\"."
+                                           if puzzle["squaresHold"] == "1 to 22" else "A NUMBER OF TWO DIGITS: give a light's numbers with a stroke between two, \"37/52\"."
                                            + (" One of a single digit has a 0 before it: \"07/52\"." if puzzle["squaresHold"] == "00 to 99" else "")))
     if puzzle.get("noClueList"):
         out.append("THE PAGE PRINTS NO CLUE: the preamble says what every light holds. A light that goes round (\"k-unclued\") is given clockwise "

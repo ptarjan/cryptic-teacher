@@ -98,7 +98,8 @@ def laid(puzzle, entry, raw, held):
     """What the answer `raw` puts in each square of `entry`: cut at its own strokes ("DO/U/B/LE") or as the file cuts
     that same answer, else a letter a square. `held` spells an answer as the puzzle holds it."""
     if square_values.KEY in puzzle:
-        return square_values.cut(puzzle, raw)
+        filed = "/" not in str(raw) and entry.get("split") and square_values.held(puzzle, raw) == entry.get("solution")
+        return entry["split"].split("/") if filed else square_values.cut(puzzle, raw)
     if KEY in puzzle and left_bare(entry, raw):
         return [""] * entry["length"]
     if KEY in puzzle and "/" in str(raw):
