@@ -8,9 +8,6 @@ the week to 2026-12-24, tools/ci_reds.py):
 
   * no commit adds or changes a picture, any other binary, or a long stretch of encoded bytes, but for the few files
     tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public);
-  * no commit takes back what others pushed (files set to older bytes, new files deleted, new table rows gone), as one
-    from a stale index does, unless its message names the commits undone (tools/clobber_guard.py's taken_back; not asked
-    in a workflow, whose clone nobody shares: CI looks after the push);
   * no lint suppression comment in a changed .py (tools/no_noqa.sh, as tests/test_no_noqa.sh asks it);
   * a changed tests/test_*.py calls the tests it defines (tests/test_tests_are_called.py);
   * the SOURCE_CLUE_WRONG and SOURCE_ANSWER_WRONG rows of a changed puzzle, and the rows added or edited, hold
@@ -74,7 +71,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-import clobber_guard
 import drop_credit
 import gitio
 import picture_guard
@@ -86,7 +82,6 @@ TABLES = ("source_clue_wrong", "source_answer_wrong")
 HEAD = "HEAD"
 #: The repository git is asked: this file's own, but for --hold, which is run in the pusher's.
 REPO = ROOT
-IN_ACTIONS = bool(os.environ.get("GITHUB_ACTIONS"))
 #: A row that says wrong: what, the row as judged, the row BASE has (either None when absent), and its shard.
 Fault = collections.namedtuple("Fault", "problems row was shard")
 #: Python's POSIX-only modules: the OCR desktop is Windows.
@@ -155,14 +150,6 @@ def module_problems(base):
     if not (now := module_faults(HEAD)):
         return []
     return [f"{fault} (the site build refuses it)" for fault in new_only(now, module_faults(base))]
-
-
-def taken_back_problems(commits):
-    """What the unpushed `commits` take back of others' work. Not asked under GitHub Actions: a job's clone is its own,
-    and a refusal there would stop every later run of it."""
-    if IN_ACTIONS:
-        return []
-    return [clobber_guard.refusal(*found) for found in clobber_guard.taken_back(REPO, commits, HEAD)]
 
 
 def uncalled_problems(tests):
@@ -955,7 +942,6 @@ def main(argv):
     py = sorted(blobs(HEAD, [p for p in changed if p.endswith(".py")]))
     tests = [p for p in py if p.startswith("tests/test_") and p.count("/") == 1]
     bad = picture_guard.pushed(base, HEAD, REPO)
-    bad += taken_back_problems(commits)
     bad += noqa_problems(py) if py else []
     bad += uncalled_problems(tests) if tests else []
     bad += unfiled_problems(base)

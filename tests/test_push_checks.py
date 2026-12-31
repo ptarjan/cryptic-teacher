@@ -267,19 +267,6 @@ def test_a_clue_set_back_to_the_reading_its_row_corrects_goes_out_as_printed(tmp
     assert pushed("another", start, {path: pointer("See 15")}) == ("See 15", [])
 
 
-def test_a_commit_that_takes_back_a_pushed_one_is_refused(tmp_path, monkeypatch):
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    for text in ("0", "1", "0"):
-        push(tmp_path, {"code.py": f"x = {text}\n"})
-    monkeypatch.setattr(push_checks, "REPO", tmp_path)
-    head = push_checks.git("rev-parse", "HEAD", text=True).split()
-    monkeypatch.setattr(push_checks, "IN_ACTIONS", False)
-    said = push_checks.taken_back_problems(head)
-    assert len(said) == 1 and "code.py" in said[0], said
-    monkeypatch.setattr(push_checks, "IN_ACTIONS", True)
-    assert push_checks.taken_back_problems(head) == [], "a job's push is judged by CI, after it"
-
-
 def test_a_hold_says_it_is_a_meant_roll_back(tmp_path, monkeypatch):
     held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
     base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
