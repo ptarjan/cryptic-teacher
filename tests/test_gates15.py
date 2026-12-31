@@ -96,5 +96,36 @@ def test_a_number_printed_where_no_light_starts():
     assert "calls lone is not in it, or has a clue" in why({**line, "lone": [2]}, {**clues, "2-down": ("Cloud", "3")})
 
 
+def test_a_number_printed_one_square_off_its_light():
+    # Listener 3323: 27 stands in the second square of its light, and our note and two rows say so
+    import paper_notes
+    import puzzle_integrity
+    import source_rows
+    rows, printed = ["...", "...", "..."], {(0, 0): 1, (0, 2): 2, (1, 0): 3, (1, 1): 4, (2, 0): 5}
+    moves = {("p", "r1c2"): (None, 4, "why"), ("p", "r2c2"): (4, None, "why")}
+    keys = ["1-across", "3-across", "5-across", "1-down", "2-down", "4-down"]
+    says = "Solve the clues."
+    held, noted = source_rows.DIAGRAM_NUMBER_WRONG, paper_notes.ROWS
+    try:
+        assert settled_grid.put_right("p", printed) == (printed, {}, None)
+        source_rows.DIAGRAM_NUMBER_WRONG = moves
+        assert "no note of ours" in settled_grid.put_right("p", printed)[2]
+        paper_notes.ROWS = {"p": "The paper printed the number 4 one square too low."}
+        right, moved, why = settled_grid.put_right("p", printed)
+        assert why is None and moved == {(0, 1): (1, 1)} and right == {**{c: n for c, n in printed.items() if n != 4}, (0, 1): 4}
+        assert "does not print a number where" in settled_grid.put_right("p", right)[2]
+        assert "reading order" in typed.printed_lights(rows, right, keys, says, [says, says])[2]
+        lights, blank, why = typed.printed_lights(rows, right, keys, says, [says, says], {"moved": moved})
+        assert why is None and blank == [] and lights["4-down"] == "2-down", why
+        page = {"id": "p", "dimensions": {"rows": 3, "cols": 3}, "entries": [
+            {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": 3, "position": {"y": y, "x": x}}
+            for k, (y, x) in zip(keys, [(0, 0), (1, 0), (2, 0), (0, 0), (0, 2), (0, 1)])],
+            "squareLabels": [[str(right.get((y, x), "")) for x in range(3)] for y in range(3)]}
+        assert puzzle_integrity.page_numbers_fault(page) is None
+        assert "reading order" in puzzle_integrity.page_numbers_fault({**page, "id": "another"})
+    finally:
+        source_rows.DIAGRAM_NUMBER_WRONG, paper_notes.ROWS = held, noted
+
+
 if __name__ == "__main__":
     _calls.run(globals())

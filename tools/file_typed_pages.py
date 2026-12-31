@@ -2436,11 +2436,13 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     way has the light that ends there, which the page numbers where its answer starts. `page`'s "last" ({light: number},
     both_ends) says which clue names its light by the numbers at both its ends: the second starts no light. Nor does a
     number of `page`'s "lone" (settled_grid.checked). A run of `page`'s "bent" is a leg of a light that turns a corner
-    (settled_grid.bent_lights), which that line speaks for."""
+    (settled_grid.bent_lights), which that line speaks for. A number of `page`'s "moved" (settled_grid.put_right) runs in
+    order in the square the page prints it in."""
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
-    if not rg.in_order(numbers, (page or {}).get("bare") or ()):
+    moved = (page or {}).get("moved") or {}
+    if not rg.in_order({moved.get(c, c): n for c, n in numbers.items()}, (page or {}).get("bare") or ()):
         return None, None, f"the printed numbers do not run 1 to {len(numbers)} in reading order"
     cell = {n: c for c, n in numbers.items()}
     to_usual, off = {}, []
@@ -3531,13 +3533,14 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
     "unclued" as its cells, but a run of two, which is no light: with one, they are all "unnumberedRuns" too. Where
     `numbers` ({cell: printed number}) puts one in a square that starts no light (marker_numbers), the grid is filed
     with every number in its square, "squareLabels", and with "numbersInside" where a light's own is past its start. So is one
-    that leaves a number out, and one with a clue under a number of `beyond` ({cell: number}), which the diagram does not print
+    that leaves a number out, one whose diagram prints a number off its light (settled_grid.put_right), and one with a clue under a number of `beyond` ({cell: number}), which the diagram does not print
     (settled_grid.past_last): that light is "unnumbered"."""
     import reconstruct_grid as rg
     printed = {usual: int(key.split("-")[0]) for key, usual in to_usual.items()}
     cells = {f"{n}-{d}": c for (n, d), c in rg.light_cells(rows).items()}
     inside = bool(numbers) and any(numbers.get(cells[usual][0]) != n for usual, n in printed.items())
-    if inside or beyond or set(numbers or ()) - {c[0] for c in cells.values()} or numbers and max(numbers.values()) > len(numbers):
+    if inside or beyond or set(numbers or ()) - {c[0] for c in cells.values()} or numbers and (
+            max(numbers.values()) > len(numbers) or not rg.in_order(numbers)):
         puzzle["squareLabels"] = [["" if (y, x) in beyond else str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
     if inside:
         puzzle["numbersInside"] = True
@@ -10432,7 +10435,7 @@ def main(argv=None):
                      if len(c) == 2 and (*c[0], d) in grid_told.get(pid, {}).get("unnumbered", ()) and c[0] not in carried[0]}
             seen["bare"], seen["parts"] = {c[0] for _, c in named}, grid_told.get(pid, {}).get("parts")
             idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none, seen["seen"])}
-            seen["lone"] = grid_told.get(pid, {}).get("lone")
+            seen["lone"], seen["moved"] = (grid_told.get(pid, {}).get(k) for k in ("lone", "moved"))
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}
