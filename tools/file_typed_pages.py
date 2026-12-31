@@ -5208,11 +5208,19 @@ def number_slips(pid, clues, table=None):
         printed, meant, _ = table.get((pid, light)) or (None, None, None)
         if printed and meant and meant.startswith(f"{number} ") and held_copies.exact(f"{number} {text}") == held_copies.exact(printed):
             out[light] = meant[len(number) + 1:], count
-        # the misprint in a linked head's further numbers, "18, 6 God of ..." for "18, 8 God of ...": the row has the line
-        # whole, a reader's text runs on from the head's number and has no count
-        elif printed and meant and meant.startswith(f"{number},") and held_copies.exact(f"{number}{text}") == held_copies.exact(
-                held_copies.COUNT.sub("", printed)):
-            out[light] = held_copies.COUNT.sub("", meant)[len(number):], count
+        # a misprint in a linked head's label: a wrong further number ("18, 6 God of ..." for "18, 8 God of ..."), or its comma
+        # out of place ("12 9, 22 that is ..." for "12, 9 22 that is ...", whose words open on 22). typed_clues sets a label it reads in
+        # brackets, "(18, 6) God of ...", and leaves one it does not on the words; the mended one is set in brackets
+        elif printed and meant and (tail := held_copies.LINKED_TAIL.match(meant[len(number):])) and meant.startswith(number):
+            whole = f"{number}{linked_form(light, text)}" if labelled(light, text) else f"{number} {text}"
+            printed = held_copies.COUNT.sub("", printed)
+            meant = held_copies.COUNT.sub("", meant)
+            if held_copies.words(whole) == held_copies.words(printed):
+                # only what the row changes is changed: past it the reader's own stops stand, for settled() to compare
+                same = os.path.commonprefix([printed[::-1], meant[::-1]])[::-1]
+                kept = re.search(rf"(?:[^\W_][\W_]*){{{len(held_copies.words(same))}}}$", whole)[0]
+                words = f"{meant[:len(meant) - len(same.lstrip(string.punctuation + string.whitespace))]}{kept}"[len(number) + tail.end():]
+                out[light] = f"({number}{tail.group(0).rstrip()}) {words}", count
         # or a further number the light does not run into at all, "16, 11 German ..." for "16 German ..."
         elif printed and meant and meant.startswith(f"{number} ") and (tail := linked_form(light, text)).startswith(",") \
                 and held_copies.exact(f"{number}{tail}") == held_copies.exact(held_copies.COUNT.sub("", printed)):
@@ -6751,7 +6759,7 @@ def unfiled_lines(puzzle, folders, stem, table=None):
         filed += sum(bool(e["clue"].get("text")) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")
-                 if not (held_copies.TYPED.match(line) or FIGURES_ONLY.match(line) or LIST_HEAD.match(line)
+                 if not (held_copies.TYPED.match(held_copies.apart(line)) or FIGURES_ONLY.match(line) or LIST_HEAD.match(line)
                          or line.startswith("CUT") or number_alone(line))]
         head = itertools.takewhile(lambda line: not NOTE.match(line), typed_lines(folder / f"{stem}.note.txt"))
         lines += [line for line in head if not NO_NOTE.match(line)]
@@ -9615,7 +9623,7 @@ def main(argv=None):
         if not readings:
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
-        readings = {name: number_slips(pid, said) for name, said in readings.items()}
+        readings, looks = ({name: number_slips(pid, said) for name, said in read.items()} for read in (readings, looks))
         if row["series"] == "listener":
             readings = {name: closed_marks(said) for name, said in readings.items()}
         def witness(light, text):

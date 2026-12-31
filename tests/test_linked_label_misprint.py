@@ -14,8 +14,20 @@ ROW = ("18, 6 Some words (7, 7)", "18, 8 Some words (7, 7)", "a made-up row")
 
 def test_number_slips_mends_the_label():
     table = {("canberra-1", "18-down"): ROW}
-    assert ft.number_slips("canberra-1", {"18-down": (", 6 Some words", "7, 7")}, table) == {
-        "18-down": (", 8 Some words", "7, 7")}
+    assert ft.number_slips("canberra-1", {"18-down": ("(18, 6) Some words", "7,7")}, table) == {
+        "18-down": ("(18, 8) Some words", "7,7")}
+
+
+def test_number_slips_reads_a_label_with_its_comma_out_of_place():
+    table = {("canberra-1", "12-across"): ("12 9, 22 that is so (4, 4)", "12, 9 22 that is so (4, 4)", "a made-up row")}
+    assert ft.number_slips("canberra-1", {"12-across": ("9, 22 that is so", "4,4")}, table) == {
+        "12-across": ("(12, 9) 22 that is so", "4,4")}
+
+
+def test_number_slips_keeps_the_readers_own_stops():
+    table = {("canberra-1", "12-across"): ("12 9, 22 that is; so (4, 4)", "12, 9 22 that is; so (4, 4)", "a made-up row")}
+    assert ft.number_slips("canberra-1", {"12-across": ("9, 22 that is: so", "4,4")}, table) == {
+        "12-across": ("(12, 9) 22 that is: so", "4,4")}
 
 
 def test_number_slips_drops_a_label_the_light_does_not_have():
