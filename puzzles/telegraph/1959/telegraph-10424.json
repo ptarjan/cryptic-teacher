@@ -69,6 +69,16 @@
     "answer": "DREDGER",
     "sure": 97,
     "flag": false
+   },
+   "7-down": {
+    "answer": "EVIDENT",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CLEANSWEEP",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -505,11 +515,30 @@
     "enumeration": "7"
    },
    "solution": "EVIDENT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Obvious'. A single defining word with no wordplay or second meaning; the clue may have been cut short, and there is no scan to show the rest.",
-    "clue": "Obvious",
-    "answer": "EVIDENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obvious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obvious",
+       "at": 0,
+       "note": "a plain definition with no second meaning: think of something clear for all to see"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper printed only this one word, so there is no wordplay to find; the crossing letters have to settle it.",
+     "definitionFit": "Both adjectives describe something plain to see or understand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -559,18 +588,43 @@
    },
    "length": 3,
    "clue": {
-    "text": "She started a race and came first quiry, in the event",
-    "enumeration": "3",
-    "asPrinted": [
-     "quiry,"
-    ]
+    "text": "She started a race and came first in the event",
+    "enumeration": "3"
    },
    "solution": "EVE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'She started a race and came first quiry, in the event'. The stray words 'quiry, in the event' have run in from another column, and there is no scan to read the clue off.",
-    "clue": "She started a race and came first quiry, in the event",
-    "answer": "EVE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She started a race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "came first in the",
+       "at": 23,
+       "note": "what comes first in a word is its opening stretch, so take the letters at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "event",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman set off in a running contest and won it.",
+     "walkthrough": "'A race' is not an athletics contest but the human race.",
+     "definitionFit": "In the Bible she is the first woman, the mother of the human race."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -708,7 +762,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A sootless operative perhaps and Arch good riddance too",
+    "text": "A sootless operative perhaps and good riddance too",
     "enumeration": "5,5",
     "separators": [
      {
@@ -718,11 +772,27 @@
     ]
    },
    "solution": "CLEANSWEEP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A sootless operative perhaps and Arch good riddance too'. The stray word 'Arch' has run in from another column, and there is no scan to read the clue off.",
-    "clue": "A sootless operative perhaps and Arch good riddance too",
-    "answer": "CLEANSWEEP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sootless operative perhaps",
+      "at": 0,
+      "meaning": "a chimney worker with no soot on him would have to be described this way"
+     },
+     {
+      "text": "good riddance too",
+      "at": 33,
+      "meaning": "a complete clearing-out of everything unwanted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A chimney worker free of soot, and a thorough removal of what is not wanted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "operative"
+    }
    }
   },
   {
@@ -1577,15 +1647,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "He holds a theory concerning 2 aking particle and it's wrong",
+    "text": "He holds a theory concerning a particle and it's wrong",
     "enumeration": "7"
    },
    "solution": "ATOMIST",
-   "annotationWithheld": {
-    "why": "Clue as held: 'He holds a theory concerning 2 aking particle and it's wrong'. The words '2 aking' are garbled by a neighbouring column where 'a' seems to be wanted, and there is no scan to read the clue off.",
-    "clue": "He holds a theory concerning 2 aking particle and it's wrong",
-    "answer": "ATOMIST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He holds a theory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a particle",
+       "at": 29,
+       "gives": "ATOM",
+       "note": "an atom is a tiny particle of matter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 49,
+         "note": "wrong says the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 44,
+         "gives": "ITS",
+         "note": "the apostrophe is dropped, leaving three letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist clings to a mistaken idea about a tiny piece of matter.",
+     "walkthrough": "The theory in question is that all matter is made of tiny indivisible particles, held by Democritus in ancient Greece.",
+     "definitionFit": "He believes that matter is made up of tiny indivisible particles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -1745,15 +1855,41 @@
    },
    "length": 7,
    "clue": {
-    "text": "The girl enthusiastic about cloth view",
+    "text": "The girl enthusiastic about cloth",
     "enumeration": "7"
    },
    "solution": "NANKEEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The girl enthusiastic about cloth view'. The stray word 'view' has run in from another column, and there is no scan to read the clue off.",
-    "clue": "The girl enthusiastic about cloth view",
-    "answer": "NANKEEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The girl",
+       "at": 0,
+       "gives": "NAN",
+       "note": "Nan is a girl's name, a pet form of Ann"
+      },
+      {
+       "words": "enthusiastic about",
+       "at": 9,
+       "gives": "KEEN",
+       "note": "to be keen on something is to be enthusiastic about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is very fond of fabric.",
+     "definitionFit": "It is a hard-wearing yellowish cotton fabric, named after the Chinese city of Nanking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

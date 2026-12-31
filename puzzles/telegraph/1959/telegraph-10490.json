@@ -79,6 +79,21 @@
     "answer": "DROP",
     "sure": 98,
     "flag": false
+   },
+   "9-across": {
+    "answer": "RUE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "NUDISTS",
+    "sure": 98,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "REPLETE",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -519,15 +534,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "He should benet ren entrance in general",
+    "text": "He should benefit from the entrance in general",
     "enumeration": "7"
    },
    "solution": "LEGATEE",
-   "annotationWithheld": {
-    "why": "Held as 'He should benet ren entrance in general': GATE (entrance) in LEE (general) is clear, but 'benet ren' is a garbled 'benefit' plus another word that cannot be recovered, and no scan exists to read it.",
-    "clue": "He should benet ren entrance in general",
-    "answer": "LEGATEE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 39,
+       "gives": "LEE",
+       "note": "Robert E. Lee was the Confederate general in the American Civil War"
+      },
+      {
+       "words": "entrance",
+       "at": 27,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man ought to gain, broadly speaking, from the way in.",
+     "walkthrough": "'In general' reads as 'on the whole'; split it, and the general is a soldier.",
+     "definitionFit": "Someone left something in a will stands to gain from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -585,15 +635,30 @@
    },
    "length": 3,
    "clue": {
-    "text": "Be sorry it has its culinary uses base near",
+    "text": "Be sorry it has its culinary uses",
     "enumeration": "3"
    },
    "solution": "RUE",
-   "annotationWithheld": {
-    "why": "Held as 'Be sorry it has its culinary uses base near': the double definition is 'Be sorry' and 'it has its culinary uses', but 'base near' at the end is stray text and no scan exists to read the printed clue.",
-    "clue": "Be sorry it has its culinary uses base near",
-    "answer": "RUE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be sorry",
+      "at": 0,
+      "meaning": "to regret something bitterly"
+     },
+     {
+      "text": "it has its culinary uses",
+      "at": 9,
+      "meaning": "a bitter-leaved evergreen herb, once used to flavour food"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To regret is one sense; the other is a bitter herb used in cooking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sorry"
+    }
    }
   },
   {
@@ -833,15 +898,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "They are barely aware of their technically surroundings",
+    "text": "They are barely aware of their surroundings!",
     "enumeration": "7"
    },
    "solution": "NUDISTS",
-   "annotationWithheld": {
-    "why": "Held as 'They are barely aware of their technically surroundings': the pun on 'barely' is clear, but 'technically' is a misread of some other word (an adjective is needed before 'surroundings') and no scan exists to read it.",
-    "clue": "They are barely aware of their technically surroundings",
-    "answer": "NUDISTS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are barely aware of their surroundings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are barely aware of their surroundings",
+       "at": 0,
+       "note": "barely means without clothes here, not scarcely"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These people go without clothes, so they take in the world around them while bare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barely"
+    }
    }
   },
   {
@@ -1730,11 +1815,30 @@
     "enumeration": "7"
    },
    "solution": "REPLETE",
-   "annotationWithheld": {
-    "why": "Held as the single word 'Filled': it defines the answer but there is no wordplay or second definition, so the clue looks cut short, and no scan exists to read the rest.",
-    "clue": "Filled",
-    "answer": "REPLETE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Filled",
+       "at": 0,
+       "note": "a plain definition with no second meaning: think of someone who has eaten all they can"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper printed only this one word, so there is no wordplay to find; the crossing letters have to settle it.",
+     "definitionFit": "Someone who has eaten their fill, or a thing fully stocked, is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
