@@ -203,6 +203,18 @@ def unread(text, beside=()):
 
 # ------------------------------------------------------------ what the readers typed
 
+def typed_lists(folders, stem, moved=None):
+    """([each reader's {light: (text, enumeration)}], None) of `folders` ({reader: folder}), or (None, why) naming a reader
+    whose clue file holds a line that is no clue (held_copies.typed_clues)."""
+    lists = []
+    for name, folder in folders.items():
+        clues, why = held_copies.typed_clues([folder / f"{stem}.txt"], moved)
+        if clues is None:
+            return None, f"held: {name}: {why}"[:300]
+        lists.append(clues)
+    return lists, None
+
+
 def typed_grids(folder, stem):
     """{reader: rows} of page `stem`'s .grid files in a --readings folder. A folder holding the .grid alone is a reading
     of the grid and of no clue (the blocks of the printed solution, say)."""
@@ -9773,7 +9785,8 @@ def main(argv=None):
         # an --away run files nothing, and the readers' own answers stay home
         why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
         if line and not why:
-            lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
+            lists, why = typed_lists(pages[pid], stem, moved_of(pid))
+        if line and not why:
             others = counting_others(told := next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), ""),
                                      forms_of.get(pid), lists)
             lists = [{k: (text, None if k in others else n) for k, (text, n) in clues.items()} for clues in lists]

@@ -5120,5 +5120,18 @@ def test_a_days_second_canberra_article_files_under_the_second_number():
     assert ftp.day_number(day, "122249796", {"canberra-900577": "122249797"}) == 900527
 
 
+def test_a_reader_whose_clues_do_not_parse_holds_a_settled_page_with_a_reason():
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {name: Path(tmp) / name for name in ("opus", "sonnet")}
+        for folder in folders.values():
+            folder.mkdir()
+            (folder / "listener-9001.txt").write_text("# ACROSS\nA 1 Old oak (3)\n", encoding="utf-8")
+        lists, why = typed.typed_lists(folders, "listener-9001")
+        assert why is None and lists == [{"1-across": ("Old oak", "3")}] * 2
+        (folders["sonnet"] / "listener-9001.txt").write_text("# ACROSS\nOld oak with no number\n", encoding="utf-8")
+        lists, why = typed.typed_lists(folders, "listener-9001")
+        assert lists is None and why.startswith("held: sonnet: not a clue line"), why
+
+
 if __name__ == "__main__":
     _calls.run(globals())
