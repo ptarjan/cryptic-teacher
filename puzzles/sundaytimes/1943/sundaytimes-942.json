@@ -703,10 +703,40 @@
     "enumeration": "5"
    },
    "solution": "ENTRY",
-   "annotationWithheld": {
-    "why": "The printed page reads 'Woodwork, without cavil. (5)', with nothing lost after it. CARPENTRY less CARP gives ENTRY, but every word is wordplay and no word defines the answer.",
-    "clue": "Woodwork, without cavil.",
-    "answer": "ENTRY"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 10,
+       "note": "without means lacking, so some of the letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Woodwork",
+       "at": 0,
+       "gives": "CARPENTRY",
+       "note": "carpentry is the craft of working in wood"
+      },
+      {
+       "words": "cavil",
+       "at": 18,
+       "gives": "CARP",
+       "note": "to carp or cavil is to find fault over small things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some joinery is accepted with no complaint.",
+     "walkthrough": "'Without cavil' sounds like praise for the joiner, but it says what to take away. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -960,11 +990,32 @@
     "enumeration": "7"
    },
    "solution": "EPISODE",
-   "annotationWithheld": {
-    "why": "'Does pie make it?' is an anagram of DOES PIE giving EPISODE, but no word of the clue defines the answer: 'it' only stands for whatever the letters make",
-    "clue": "Does pie make it?",
-    "answer": "EPISODE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it?",
+       "at": 9,
+       "note": "make it asks what can be made out of the letters, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does pie",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether pastry is the secret of success.",
+     "walkthrough": "'Pie' looks like something to eat, but it is only letters. The 'it' stands for whatever they make, so the clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pie"
+    }
    }
   },
   {
