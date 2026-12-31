@@ -275,6 +275,13 @@ check("the Jumbo among a Saturday's titles", [1, 0, 1, 0, 1, 0, None, None, None
           ["Jumbo Crossword Solution"],
           ["Jumbo Crossword", "Jumbo Crossword 294"])])
 check("the Jumbo naming the number first", 0, gd.jumbo_article(["Jumbo Crossword 295", "Jumbo Crossword 294"], 295))
+check("a holiday's prize Jumbo is titled as a competition", [0, 0, None],
+      [gd.jumbo_article([t]) for t in ("Boxing Day Jumbo Crossword Competition",
+                                       "May Day Monday Jumbo Crossword Competition",
+                                       "The Times Jumbo Crossword competition")])
+check("an older Jumbo miss is asked again only where a listed title is now taken", [True, False],
+      [gd.stale("TTDA", {"kind": "jumbo", "matcher": 1, "why": "x", "crosswordish": [t]})
+       for t in ("New Year Jumbo Crossword Competition", "Jumbo Crossword Answers")])
 check("the daily pick never takes a Jumbo", 1, gd.crossword("TTDA", ["Jumbo Crossword 129", "The Times Crossword 22,333"]))
 check("the Jumbo kind is stale only when a miss of an older matcher", [False, True],
       [gd.stale("TTDA", {"kind": "jumbo", "matcher": 1, "why": "x"}), gd.stale("TTDA", {"kind": "jumbo", "matcher": 0, "why": "x"})])

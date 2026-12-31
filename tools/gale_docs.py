@@ -559,17 +559,25 @@ def listener_article(titles, number=None):
 #: solution or winners, a competition or prize article ("Win GBP 100 in the
 #: May Day jumbo crossword"), the Concise or sports Jumbo, or Times Two's.
 JUMBO_KIND = "jumbo"
-MATCHER[JUMBO_KIND] = 1
+#: 2: a holiday's prize puzzle is titled as a competition (JUMBO_HOLIDAY).
+MATCHER[JUMBO_KIND] = 2
 JUMBO_ARTICLE = re.compile(r"\bjumbo\b\W*(?:\w+\W+){0,2}?[cg]ro?s", re.IGNORECASE)
 JUMBO_NOT = re.compile(r"solution|winners|answers|report on|competition|\bwin\b|concise|sports|knowledge|quick|mini\b"
                        r"|times ?(two|2)\b|\bt2\b|today's weather", re.IGNORECASE)
+
+
+#: "Boxing Day Jumbo Crossword Competition" (1997-98) is the holiday's puzzle
+#: itself, the only Jumbo in that issue.
+JUMBO_HOLIDAY = re.compile(r"^((?:boxing day|new year|easter monday|may day(?: monday)?) jumbo crossword) competition$",
+                           re.IGNORECASE)
 
 
 def jumbo_article(titles, number=None):
     """The index into `titles` of the Times Jumbo cryptic, or None: the one
     naming `number` first, then a numbered title ("Jumbo Crossword 129")
     before an unnumbered one."""
-    cands = [i for i, t in enumerate(titles) if JUMBO_ARTICLE.search(t) and not JUMBO_NOT.search(t)]
+    cands = [i for i, t in enumerate(titles)
+             if JUMBO_ARTICLE.search(t) and not JUMBO_NOT.search(JUMBO_HOLIDAY.sub(r"\1", t))]
     cands.sort(key=lambda i: not re.search(r"\d", titles[i]))
     if number is not None:
         cands.sort(key=lambda i: not named(number).search(titles[i]))
@@ -778,6 +786,11 @@ def stale(prod, e):
         return True
     if "doc" in e and e.get("kind") not in KINDS and not e.get("alone") and not own_entry(prod, e):
         return True
+    if e.get("kind") == JUMBO_KIND:
+        # A miss of matcher 1 only where the picker now takes a title it listed: a lookup costs page fetches.
+        old = e.get("matcher", 0)
+        return "doc" not in e and (old < 1 or old < MATCHER[JUMBO_KIND]
+                                   and jumbo_article(e.get("crosswordish", [])) is not None)
     if e.get("kind") in KINDS:
         return e.get("matcher", 0) < MATCHER[e["kind"]] and "doc" not in e
     if e.get("matcher", 0) >= (FOUND_MATCHER.get(prod, MATCHER[prod]) if "doc" in e else MATCHER[prod]):
