@@ -669,5 +669,27 @@ told = {**marks, "solutions": {"origin": "published", "proved": {"squares": [{"x
 check("and one that does is no fault", not any("solutions.proved" in f for f in provenance.check(told)))
 check("a square marked proved holds the answers' letter", any("solutions.proved" in f for f in provenance.check(marks)))
 
+# --solutions: a "Yesterday's solution" grid with no number over it is the puzzle's of the day before, and no other's.
+def printed(day="000102", heading="Yesterday's solution", agree="yes"):
+    d = Path(tempfile.mkdtemp())
+    (d / "times-1.json").write_text(json.dumps(solved_tea))
+    head = "picture\tpage_date\theading\tpuzzle\trows\tboth_readers_agree\n"
+    (d / "s.tsv").write_text(head + f"S1\t{day}\t{heading}\ttimes-1\tCAT/O#E/W#A\t{agree}\n")
+    find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
+    try:
+        pages, grids, refused = H.printed_list(d / "s.tsv")
+        got = H.apply_grids(None, pages, typed=grids)
+    finally:
+        H.puzzle_paths.find = find
+    return (refused + got["refused"])[0][1] if refused or got["refused"] else "filed"
+
+
+solved_tea = copy.deepcopy(solved)
+solved_tea["entries"][2]["solution"] = "TEA"
+check("a typed solution of the day after files the puzzle of the day before", printed() == "filed")
+check("a later day's is not its solution", "solution of the day before" in printed(day="000103"))
+check("nor one under another heading", "heading" in printed(heading="Yesterday's cryptic"))
+check("nor one the two readers typed apart", "do not agree" in printed(agree="no"))
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

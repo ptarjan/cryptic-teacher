@@ -53,6 +53,14 @@ another, or none) does not hold a puzzle whose letters name it (named_by_letters
 clues, never the blocks and the date alone. A puzzle with no such solve is refused as waiting for one, and a run made once it
 is solved takes it. The page and its readers are printed for the commit's message.
 
+    python3 tools/hand_answers.py --solutions solutions.tsv [--apply]
+
+files by --grids' conditions the grids a paper printed as "Yesterday's solution", with no number over them (the Canberra
+Times). The TSV has a header line and the columns page_date (yymmdd, the day the solution was printed), heading, puzzle
+(its id), rows ("/"-separated, '#' a block) and both_readers_agree. A grid is a puzzle's only where the heading is
+"Yesterday's solution" and the page is of the day after the puzzle's; "yes" in the last column is two readers who typed
+those rows alike, anything else is one reading and is not filed. Rows with no puzzle id or no rows are skipped.
+
     python3 tools/hand_answers.py --grids typed --bars bars --pages pages.tsv [--apply]
 
 does the same for barred grids, which have no blocks to match: bars/<number>.json holds {"bars": [...]}, the thick lines
@@ -97,6 +105,7 @@ puzzle's own `alphabet` (Greek). A square the puzzle lists as empty (`fullSquare
 """
 import argparse
 import collections
+import csv
 import datetime
 import hashlib
 import json
@@ -889,7 +898,38 @@ def lines_entered(puzzle, answers, told, thick):
     return (None, f"the printed solution's bars leave runs that no line of --lines answers: {', '.join(left[:5])}") if left else (entered, None)
 
 
-def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None):
+#: The heading over a solution grid that names its puzzle by date alone: the one set the day before.
+DAY_BEFORE = re.compile(r"yesterday\W?s solution", re.IGNORECASE)
+
+
+def printed_list(path):
+    """(pages, {puzzle id: {reader: grids}}, [(puzzle id, why)] refused) of --solutions' TSV, as apply_grids takes them."""
+    pages, typed, refused = [], {}, []
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
+            pid, rows = (row.get("puzzle") or "").strip(), (row.get("rows") or "").strip()
+            if not re.fullmatch(r"[a-z0-9-]+-\d+", pid) or not rows:    # no id yet, or not typed
+                continue
+            file = puzzle_paths.find(pid)
+            if file is None:
+                refused.append((pid, "not filed"))
+                continue
+            puzzle = read_puzzle_file(file)
+            day = datetime.datetime.strptime(row["page_date"].strip(), "%y%m%d").date()
+            if row.get("both_readers_agree", "").strip() != "yes":
+                refused.append((pid, "its two readers do not agree"))
+            elif not DAY_BEFORE.fullmatch(row.get("heading", "").strip()):
+                refused.append((pid, f"its heading, {row.get('heading')!r}, does not say which day's puzzle it solves"))
+            elif str(puzzle.get("date")) != str(day - datetime.timedelta(days=1)):
+                refused.append((pid, f"the page of {day} prints the solution of the day before, and the puzzle is of {puzzle.get('date')}"))
+            else:
+                grid = {"number": puzzle["number"], "caption": str(puzzle["number"]), "grid": rows.split("/")}
+                typed[pid] = {"reader-1": [grid], "reader-2": [grid]}
+                pages.append((pid, str(day), f"picture {row.get('picture', '').strip()}"))
+    return pages, typed, refused
+
+
+def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None, typed=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
@@ -911,8 +951,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if not guessed and all((e.get("solution") or "").strip() for e in puzzle["entries"]):
             out["refused"].append((pid, "every light is answered"))
             continue
-        readings = {f.parent.name: json.loads(f.read_text())["grids"]
-                    for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
+        readings = typed[pid] if typed is not None else {
+            f.parent.name: json.loads(f.read_text())["grids"] for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
         lines = Path(bars) / f"{puzzle['number']}.json" if bars else None
         thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
         mine = (altered or {}).get(str(puzzle["number"])) or {}
@@ -1049,6 +1089,15 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     return out
 
 
+def report(got, applied):
+    """Prints apply_grids' answer; the exit code."""
+    for pid, said in got["done"]:
+        print(f"hand_answers: {'filed' if applied else 'would file'} {pid}: {said}")
+    for pid, why in got["refused"]:
+        print(f"hand_answers: REFUSED {pid}: {why}", file=sys.stderr)
+    return 1 if got["refused"] else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("file", nargs="?", help="lines of '<puzzle id> <light> <ANSWER>', or - for stdin")
@@ -1061,6 +1110,7 @@ def main(argv=None):
     ap.add_argument("--post-date", help="that post's date, YYYY-MM-DD")
     ap.add_argument("--squares", help="a JSON file of the squares that take several letters, {puzzle id: [square, ...]}")
     ap.add_argument("--grids", help="a folder of typed solution grids, <reader>/<number>.json, filed whole (with --pages)")
+    ap.add_argument("--solutions", help="a TSV of typed \"Yesterday's solution\" grids, each filed whole in the puzzle of the day before")
     ap.add_argument("--bars", help="--grids: a folder of the barred grids' printed bars, <number>.json")
     ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
     ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
@@ -1071,6 +1121,14 @@ def main(argv=None):
     ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
                                      '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)
+    if args.solutions:
+        if args.grids or args.pages or args.file or args.squares or args.model or args.blog_post or args.replace:
+            print("hand_answers: --solutions goes with --apply alone", file=sys.stderr)
+            return 2
+        pages, typed, refused = printed_list(args.solutions)
+        got = apply_grids(None, pages, args.apply, typed=typed)
+        got["refused"] = refused + got["refused"]
+        return report(got, args.apply)
     if args.grids or args.pages or not (args.file or args.squares):
         if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:
             print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
@@ -1080,11 +1138,7 @@ def main(argv=None):
                           json.loads(Path(args.altered).read_text()) if args.altered else None,
                           json.loads(Path(args.lines).read_text()) if args.lines else None,
                           json.loads(Path(args.proofs).read_text()) if args.proofs else None)
-        for pid, said in got["done"]:
-            print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}: {said}")
-        for pid, why in got["refused"]:
-            print(f"hand_answers: REFUSED {pid}: {why}", file=sys.stderr)
-        return 1 if got["refused"] else 0
+        return report(got, args.apply)
     text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text() if args.file else ""
     try:
         rows = parse(text)
