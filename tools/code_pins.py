@@ -11,6 +11,12 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # numbers_of takes a number line written twice where a .squares file beside it says the square prints it twice (refused
+    # before), open_puzzle holds .loose lines to a `clues` list only where there is one (held before), and ADDS_BARS reads one more
+    # wording. Each files a page that was held, or is asked only of `barsToAdd`. So no kept read or join changes. The keys named are
+    # those of master before the edit.
+    "fd7561ff57d2ee92": "e736cb204888ce12",  # the readKey: laptop_ocr.read_key, warm_first
+    "02f919f8af6e61d7": "8f3905a700febbd7",  # file_gale_listener's join_key
     # The same filing code, further on: file_typed_pages and lettered_pages lay lettered squares, lost letters and left-out clues,
     # file_held_copies reads a linked label's small direction and a misprinted pointer, and a number its paper says it printed
     # out of order (integrity_dates) is given its one date. All act as a puzzle is filed or checked, after its page is read and
