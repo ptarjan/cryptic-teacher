@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-29",
   "check": "26 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "16-across",
+    "was": "TERMITE",
+    "now": "HERMITS",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "ECLIPSEOFTHESUN",
@@ -481,11 +489,40 @@
     "enumeration": "6"
    },
    "solution": "NESTED",
-   "annotationWithheld": {
-    "why": "'A saint in want.' gives only wordplay, ST for 'saint' inside NEED for 'want' with an ending of past tense, and no word of the clue defines the answer.",
-    "clue": "A saint in want.",
-    "answer": "NESTED",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "want",
+       "at": 11,
+       "gives": "NEED",
+       "note": "want can mean need, as in being in want of something"
+      },
+      {
+       "words": "A saint",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the usual abbreviation for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person has fallen into poverty.",
+     "walkthrough": "'In want' looks like one phrase for being poor; split it, and 'in' says where the saint goes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "want"
+    }
    }
   },
   {
@@ -543,10 +580,52 @@
     "enumeration": "7"
    },
    "solution": "RETURNS",
-   "annotationWithheld": {
-    "why": "'The rest is broken, but the vase inside is intact.' is all wordplay, an anagram of 'rest' round URN for 'the vase', and no word of the clue defines the answer.",
-    "clue": "The rest is broken, but the vase inside is intact.",
-    "answer": "RETURNS"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside is intact",
+       "at": 33,
+       "note": "inside places one piece within another, and intact says that piece keeps its order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is broken, but",
+         "at": 9,
+         "note": "broken means smashed up, so the letters it marks are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The rest",
+         "at": 0,
+         "gives": "REST",
+         "note": "the word rest itself gives the letters to be used"
+        }
+       ]
+      },
+      {
+       "words": "the vase",
+       "at": 24,
+       "gives": "URN",
+       "note": "an urn is a kind of vase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything in the parcel is smashed except the vase in the middle.",
+     "walkthrough": "'The rest' looks like everything else in the box, but it is the word itself that supplies the letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -605,11 +684,38 @@
     "enumeration": "6"
    },
    "solution": "ODOURS",
-   "annotationWithheld": {
-    "why": "'Ours holds the same as above.' is all wordplay, 'Ours' round DO (ditto) for 'the same as above', and no word of the clue defines the answer.",
-    "clue": "Ours holds the same as above.",
-    "answer": "ODOURS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 5,
+       "note": "to hold something is to have it within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ours",
+       "at": 0
+      },
+      {
+       "words": "the same as above",
+       "at": 11,
+       "gives": "DO",
+       "note": "do. is the abbreviation for ditto, written in lists to mean the same as above"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our own one contains just what the last one did.",
+     "walkthrough": "The short form of 'ditto' was a common sight in bills and lists, where it saved writing out the line above."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -753,11 +859,41 @@
     "text": "It's on a small Channel Island.",
     "enumeration": "7"
    },
-   "solution": "TERMITE",
-   "annotationWithheld": {
-    "why": "The scan reads 'It's on a small Channel Island.', which is all wordplay: ITS after HERM, giving HERMITS (it fits every crossing; the held answer TERMITE is a guess made from the cut clue). No word of the clue defines the answer.",
-    "clue": "It's on a small Channel Island.",
-    "answer": "TERMITE"
+   "solution": "HERMITS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on means attached to, so one piece is added at the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small Channel Island",
+       "at": 8,
+       "gives": "HERM",
+       "note": "Herm is one of the smallest of the Channel Islands, close to Guernsey"
+      },
+      {
+       "words": "It's",
+       "at": 0,
+       "gives": "ITS",
+       "note": "the letters of this word are used without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be found on a little island near Guernsey.",
+     "walkthrough": "In an across light, a piece that is 'on' another usually follows it, so the island comes first here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -1119,11 +1255,55 @@
     "enumeration": "7"
    },
    "solution": "INGRAIN",
-   "annotationWithheld": {
-    "why": "'A downpour at the end of 21.' is all wordplay, RAIN for 'A downpour' after the last three letters of 21 down, and no word of the clue defines the answer.",
-    "clue": "A downpour at the end of 21.",
-    "answer": "INGRAIN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 11,
+       "note": "at means next to, so one piece is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 14,
+         "note": "the end of a word is its closing stretch, here its last three letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "21",
+         "at": 25,
+         "gives": "ENDING",
+         "note": "the number points to the word entered at 21 down, part of which is used here"
+        },
+        {
+         "gives": "END"
+        }
+       ]
+      },
+      {
+       "words": "A downpour",
+       "at": 0,
+       "gives": "RAIN",
+       "note": "a downpour is a heavy fall of rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is heavy rain as somebody's twenty-first year draws to a close.",
+     "walkthrough": "The number is a cross-reference, not an age or a date, so 21 down has to be solved first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "21"
+    }
    }
   },
   {
