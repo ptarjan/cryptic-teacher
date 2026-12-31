@@ -4563,6 +4563,22 @@ def test_a_printed_label_takes_the_place_of_its_copy_in_the_words():
     assert any("a label and some none" in why for _, _, why in flags), flags
 
 
+def test_a_link_label_may_say_rev():
+    """Listener 233 prints "36 and 37 rev." at 36 down and "See 36" at 37."""
+    assert typed.without_copy("(36 and 37 rev.) Goes on", "36 and 37 rev.") == "Goes on"
+    assert typed.without_copy("(36 and 37 rev.) Goes on", "36 and 37") is None  # the label does not say so
+    assert typed.without_copy("(36 and 37 review) Goes on", "36 and 37 rev.") is None
+
+    def light(n, x, text, count=None):
+        return {"number": n, "direction": "down", "position": {"x": x, "y": 0}, "length": 3,
+                "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None}
+    puzzle = {"id": "listener-1", "dimensions": {"cols": 3, "rows": 3}, "bars": ["..."] * 3,
+              "entries": [light(36, 0, "(36 and 37 rev.) Goes on", "6"), light(37, 1, "See 36")]}
+    assert typed.lay_shapes(puzzle, {"clueLabels": {"36-down": "36 and 37 rev."}}) is None
+    head = puzzle["entries"][0]
+    assert (head["clue"]["text"], head["group"], head["label"]) == ("Goes on", ["36-down", "37-down"], "36 and 37 rev.")
+
+
 def test_a_second_clue_on_one_number_reads_its_own_light_backwards():
     import groups
     lead = {"number": 16, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "clue": {"text": "A pair of lights"},

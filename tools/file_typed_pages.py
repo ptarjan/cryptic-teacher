@@ -2620,7 +2620,9 @@ def read_back(puzzle):
 
 
 #: The numbers of a link's name as they open a typed clue: "(14, 44U) ", "12-5... ", or less the clue's own ", 44U. ".
-_LINK_NUMBER = r"\d{1,2}\s?(?:[ADBUR]{1,2}(?![A-Za-z])|\([BUR]\)|(?:ac|dn|across|down)\b\.?)?"
+#: "rev." may follow a number ("36 and 37 rev.", Listener 233).
+_LINK_REV = r"\brev\b\.?"
+_LINK_NUMBER = rf"\d{{1,2}}\s?(?:[ADBUR]{{1,2}}(?![A-Za-z])|\([BUR]\)|(?:ac|dn|across|down)\b\.?)?(?:\s*{_LINK_REV})?"
 _LINK_JOIN = r"\s*(?:[,&/\u2013\u2014-]|and\b)\s*"
 _LINK_RUN = rf"(?:{_LINK_NUMBER}|(?={_LINK_JOIN}))(?:{_LINK_JOIN}{_LINK_NUMBER})+\s*[.:\u2026]*"
 LINK_COPY = re.compile(rf"(?:\(\s*{_LINK_RUN}\s*\)|{_LINK_RUN})\s*(?=\S)")
@@ -2634,6 +2636,8 @@ def without_copy(text, label):
     m = LINK_COPY.match(text)
     if not m or len(said) < 2 or [int(n) for n in re.findall(r"\d+", m.group())] not in (said, said[1:]):
         return None
+    if re.search(_LINK_REV, m.group()) and not re.search(_LINK_REV, label):
+        return None
     whole = label[at:] if (at := label.find(m.group().strip())) > 0 else ""   # words too: "36 rev. and 2 letters transposed."
     return text[len(whole):].lstrip() if whole and text.startswith(whole) else text[m.end():]
 
@@ -2642,7 +2646,8 @@ def link_label(entries, light, label):
     """Give the `light` of `entries` ({id: entry}) whose `label` runs on through further lights ("23-30-22", Listener
     1398) its `group`, where each of them is one light of its number, prints no clue but a pointer back ("See 1 and 23")
     and the lights are as long together as the clue's count."""
-    e, numbers = entries[light], [n.strip() for n in re.split(_LINK_JOIN, re.sub(r"(?<=\d)[RBU]\b", "", label).strip(" ().\u2026"))]
+    bare = re.sub(rf"(?<=\d)[RBU]\b|\s*{_LINK_REV}", "", label)
+    e, numbers = entries[light], [n.strip() for n in re.split(_LINK_JOIN, bare.strip(" ().\u2026"))]
     if e.get("group") or len(numbers) < 2 or not all(map(str.isdigit, numbers)) or int(numbers[0]) != e["number"]:
         return
     tails = [[k for k in entries if k.split("-")[0] == n and re.match(r"See\b", entries[k]["clue"].get("text") or "")
