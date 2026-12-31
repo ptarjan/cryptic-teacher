@@ -1511,12 +1511,14 @@
    }
   },
   "cipher": {
-   "description": "The answers to some clues are entered in cipher, two letters for each of theirs, its row and column in a square of 25 made of a key-word and the rest of the alphabet (Listener 3258): `key` is the key-word, which the solve finds, `words` the preamble's own for the square (tools/cipher_square.py). Each such entry has an `alteration` with the step `encipher`.",
+   "description": "The answers to some clues are entered in cipher, two letters for each of theirs, its row and column in a square of 25 made of a key-word and the rest of the alphabet (Listener 3258): `key` is the key-word, which the solve finds, `words` the preamble's own for the square (tools/cipher_square.py). A code the page does not describe has `pairs` in place of `key`, the two letters each letter goes in as (Listener 3240). Each such entry has an `alteration` with the step `encipher`.",
    "type": "object",
-   "required": ["key", "words"],
+   "required": ["words"],
+   "oneOf": [{"required": ["key"]}, {"required": ["pairs"]}],
    "additionalProperties": false,
    "properties": {
     "key": {"type": "string", "pattern": "^[A-IK-Z]{5,15}$"},
+    "pairs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^[A-Z]{2}$"}},
     "words": {"type": "string", "minLength": 8}
    }
   },

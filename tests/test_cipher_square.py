@@ -6,6 +6,7 @@ import _path  # puts tools/ on sys.path
 import cipher_square
 import genius_puzzles
 import puzzle_integrity
+import puzzle_schema
 from _check import got_want_below as same, fails
 
 SAYS = ("A 5x5 cipher-square consists of an eleven-letter key-word followed by the rest of the alphabet in alphabetical order. "
@@ -66,5 +67,16 @@ same("a pair no answer shows is refused", cipher_square.faults(coded(pairs={"A":
      ["cipher: no answer in code has the letters ['Q'], so nothing in the grid shows their pairs"])
 same("a preamble with no code has none", cipher_square.faults(coded(says="The clues with a star must be entered in code."))[0],
      "cipher: the preamble has no answers to starred clues entered in code")
+
+def shape(**cipher):
+    """What the schema says of a `cipher` of this shape."""
+    return [e for e in puzzle_schema.validate({**coded(), "cipher": {**cipher, "words": "must be entered in code"}}) if "cipher" in e]
+
+
+same("the schema takes a square's key-word", shape(key="SWITCHBLADE"), [])
+same("the schema takes a code's pairs", shape(pairs={"A": "TH", "S": "PT"}), [])
+same("the schema refuses both at once", len(shape(key="SWITCHBLADE", pairs={"A": "TH"})), 1)
+same("the schema refuses neither", len(shape()), 1)
+same("the schema refuses a pair of three letters", len(shape(pairs={"A": "THE"})), 1)
 
 sys.exit(1 if fails else 0)
