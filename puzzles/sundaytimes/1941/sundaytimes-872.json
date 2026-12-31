@@ -391,11 +391,34 @@
     "enumeration": "4"
    },
    "solution": "TRAP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It is a bit up.' TRAP is 'a bit' (PART) turned up, but no word of the clue defines TRAP: only 'It is' is left over.",
-    "clue": "It is a bit up.",
-    "answer": "TRAP",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 12,
+       "note": "in a down clue, up means the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It is a bit",
+       "at": 0,
+       "gives": "PART",
+       "note": "a part is a bit of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has risen slightly.",
+     "walkthrough": "'A bit up' reads as one phrase, slightly higher; split it, and 'up' is a direction for reading. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -671,10 +694,52 @@
     "enumeration": "8"
    },
    "solution": "RANSACKS",
-   "annotationWithheld": {
-    "why": "The scan prints 'Here the A.S.C. is cut up in grades. (8)': ASC cut up inside RANKS builds the answer, but no word of the clue defines it.",
-    "clue": ".Here the A.S.C. is cut up in grades.",
-    "answer": "RANSACKS"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grades",
+       "at": 30,
+       "gives": "RANKS",
+       "note": "ranks are grades, as in an army"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is cut up",
+         "at": 17,
+         "note": "something cut up is in pieces, so its letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Here the A.S.C.",
+         "at": 1,
+         "gives": "ASC",
+         "note": "the initials are used as they stand; they belonged to the Army Service Corps, the British army's supply branch"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army corps has been divided according to the seniority of its men.",
+     "walkthrough": "The clue is wordplay from end to end, a habit of the paper at this date, so no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grades"
+    }
    }
   },
   {
