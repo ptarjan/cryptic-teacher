@@ -1015,7 +1015,8 @@ def stray_refs(puzzle):
 
 
 #: A preamble that sets some clues in italics, and how many where it says.
-ITALIC_SAID = re.compile(r"(?:\b(\d{1,2})\s+)?(?:\bclues?\b(?:\s+(?:are|is|printed|set))*\s+in\s+italics?\b|"
+ITALIC_SAID = re.compile(r"(?:\b(\d{1,2})\s+)?(?:\bclues?\b(?:\s+(?:are|is|printed|set))*,?\s+in\s+italics?\b|"
+                         r"\bclued\b(?:\s+in\s+each\s+case)?,?\s+\(?in\s+italics\b|"
                          r"\bitalici[sz]ed\s+clues?\b|\bitalic\s+clues?\b)", re.IGNORECASE)
 #: A preamble that sets some clues in bold type, and how many where it says, in figures or a word.
 BOLD_SAID = re.compile(r"(?:\b(\w+)\s+)?(?:\bclues?\b(?:\s+(?:are|is|printed|set))*\s+in\s+(?:bold|heavy)(?:\s+type)?\b|"
