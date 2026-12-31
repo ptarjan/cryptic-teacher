@@ -17,8 +17,11 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-24",
-  "check": "28 entries, 48 crossings, 0 conflicts",
+  "date": "2026-12-31",
+  "check": "28 entries, 48 crossings, 0 conflicts, 9-across left blank (its definition is mid-clue)",
+  "partial": [
+   "9-across"
+  ],
   "reopened": {
    "8-across": "THEM",
    "10-across": "ITERUM"
@@ -107,6 +110,11 @@
    "26-across": {
     "answer": "STELLA",
     "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ALAS",
+    "sure": 88,
     "flag": false
    }
   }
@@ -390,11 +398,33 @@
     "text": "This unfortunately is nearly 23 across",
     "enumeration": "4"
    },
-   "solution": "CUTS",
-   "annotationWithheld": {
-    "why": "The scan prints 'This unfortunately is nearly 23 across' (23 across is OBSOLETE), which gives ALAS, not the held CUTS (that came from the Quick Crossword's 'Decreases'). ALAS crosses 10 across, 'Made by disorderly ladies' = IDEALS (anagram of 'ladies'), at L. The two must be corrected together, and 10 across is still blank.",
-    "clue": "This unfortunately is nearly 23 across",
-    "answer": "CUTS"
+   "solution": "ALAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This unfortunately is nearly 23 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This unfortunately is nearly 23 across",
+       "at": 0,
+       "note": "a sigh that says 'unfortunately' in one word; people seldom say it now, so it has almost gone out of use, which is what 23 across means"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unfortunately' looks like the clue-writer's regret about the word, but it is what the word itself means. The rest is a remark on how old-fashioned it sounds.",
+     "definitionFit": "It is an old-fashioned cry of regret or sorrow, close to dying out of everyday speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unfortunately"
+    }
    }
   },
   {
@@ -409,10 +439,44 @@
     "text": "The men in the moon who appear twice",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "a bag of clues did not answer this light, so it is solved by itself",
-    "clue": "The men in the moon who appear twice",
-    "recheck": "its solve is still to come"
+   "solution": "THEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "who appear twice",
+       "at": 20,
+       "note": "appearing twice says the same run of letters can be seen in two separate places in the clue"
+      },
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says the letters lie inside the words that come next, running across a word break"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the moon",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man in the moon has company, and each of them shows his face twice.",
+     "walkthrough": "The old nursery figure of the man in the moon suggests folklore, but only the letters matter. The second appearance is at the start of the clue, in 'The men' itself.",
+     "definitionFit": "The pronoun stands for a group already mentioned, here the fellows the clue talks about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moon"
+    }
    }
   },
   {
@@ -428,46 +492,10 @@
     "enumeration": "3"
    },
    "solution": "ODE",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "this poetry",
-      "at": 9
-     }
-    ],
-    "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "is",
-       "at": 21,
-       "note": "is works as an equals sign: the light named, with this one added, makes the longer phrase, so that light is taken away"
-      }
-     ],
-     "parts": [
-      {
-       "words": "fashion",
-       "at": 24,
-       "gives": "THEMODE",
-       "note": "fashion is 'the mode', what people are currently wearing or doing"
-      },
-      {
-       "words": "8 across",
-       "at": 0,
-       "gives": "THEM",
-       "note": "the solution at 8 across is a pronoun for other people"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A certain kind of verse has become all the rage.",
-     "walkthrough": "The clue is a sum: put the solution at 8 across in front of this one, and respace the result to get a phrase for fashion.",
-     "definitionFit": "This is a lyric poem, often addressed to a person or thing, as Keats wrote to a nightingale."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "fashion"
-    }
+   "annotationWithheld": {
+    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
+    "clue": "8 across this poetry is fashion",
+    "answer": "ODE"
    }
   },
   {
@@ -483,10 +511,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "annotationWithheld": {
-    "why": "a bag of clues did not answer this light, so it is solved by itself",
-    "clue": "Made by disorderly ladies",
-    "recheck": "its solve is still to come"
+   "solution": "IDEALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Made by disorderly",
+       "at": 0,
+       "note": "disorderly means out of proper order, and 'made by' says the new word is built from that disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ladies",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unruly women have been manufacturing something.",
+     "walkthrough": "The clue has no definition: it only says how the word is made, which setters of 1945 allowed themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorderly"
+    }
    }
   },
   {
