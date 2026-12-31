@@ -151,7 +151,7 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: but where the board or its row says the lights itself, tools/tiled_pages.py files the page from --boards.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
-              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings"}
+              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -496,6 +496,16 @@ def round_puzzle(clues, grid):
     looser = grid.get("looseRings") or []
     unplaced = {k: c for k, c in clues.items() if k.startswith("unnumbered-")} if looser else {}
     clues = {k: c for k, c in clues.items() if k not in unplaced}
+    opened = {int(y): head for y, head in (grid.get("openRings") or {}).items()}
+    ringed = {(int(m[1]) - 1, int(m[2])): clues.pop(k) for k in list(clues) if opened and (m := re.fullmatch(r"ring(\d+)-(\d+)", k))}
+    if opened:
+        if looser or {"pairs", "numberRing", "numbers"} & set(grid) or {y for y, _ in ringed} != set(opened) or None in ringed.values() \
+                or any(not 0 <= y < rows or str(y) in (grid.get("bars") or {}) or y in (grid.get("unclued") or ()) for y in opened):
+            return None, "held: `openRings` are unbarred rings with a heading each, and clues typed ring<n>-<sector>"
+        for y in opened:
+            said = [(sector, sum(enumeration.counts(count or ""))) for (at, sector), (_, count) in ringed.items() if at == y]
+            if sum(n for _, n in said) != rings[y] or not all(n and 1 <= sector <= cols for sector, n in said):
+                return None, f"held: the words clued in ring {y + 1} do not fill its {rings[y]} squares"
     if looser and (not unplaced or {"pairs", "numberRing", "numbers"} & set(grid) or len(grid.get("headings") or ()) != 2):
         return None, "held: `looseRings` are for clues with no number, under the second of two `headings`, beside numbered radii"
     if any(cols % n for n in rings):
@@ -588,6 +598,15 @@ def round_puzzle(clues, grid):
         lines = [{"clue": {"text": text, "enumeration": count}}
                  for _, (text, count) in sorted(unplaced.items(), key=lambda kv: int(kv[0].split("-")[1]))]
         lines[0] = {"heading": grid["headings"][1], **lines[0]}
+        loose = True
+    if opened:  # a ring of clued words, each said to begin in a sector: one open chain, its clues lines of their own
+        last = max(e["number"] for e in entries)
+        for i, y in enumerate(sorted(opened), 1):
+            own = sorted((sector, clue) for (at, sector), clue in ringed.items() if at == y)
+            lines += [{**({} if j else {"heading": opened[y]}), "label": str(sector), "clue": {"text": text, "enumeration": count}}
+                      for j, (sector, (text, count)) in enumerate(own)]
+            entries.append({"number": last + i, "direction": "across", "unnumbered": True, "chain": "open",
+                            "position": {"x": turned[y], "y": y}, "length": rings[y], "clue": {"lines": []}, "solution": None})
         loose = True
     headed = {} if looser else dict(zip(("across", "down"), grid.get("headings") or ()))
     groups_ = [{"heading": head, "lights": [f"{e['number']}-{way}" for e in entries if e["direction"] == way]} for way, head in headed.items()]

@@ -1857,6 +1857,10 @@ tree.
     (`puzzle_integrity.number_ring_faults`). `drawn` points are [columns clockwise from the top, rings in from row 0's outer
     edge], so a dot on the hub at the top of six rings is `[0, 6]`; the `numberRing` is from -1 to 0. A page of radii alone needs
     no share of checked squares: its circles check it.
+    Where an unbarred ring holds words each clued by the sector it begins in (Listener 2692, "answers beginning in the
+    indicated sectors"), the seen row's `openRings` names the ring's heading (`{"1": "RING 2"}`, rings in from 0) and each
+    reader types its clues as `ring<n>-<sector>`, `n` as the page numbers the rings: the ring is an open `chain`, and the
+    clues loose lines (`looseClues`) labelled by their sectors, so two rings may clue a word from one sector.
     Where a ring's words, bar to bar, are clued with no number under a heading of their own (Listener 3954, "ROTARY"), the
     seen row names the ring in `looseRings`: the words are `unnumbered` lights and the clues loose lines (`looseClues`).
     An answer the solver may have to enter outwards or anticlockwise (Listeners 4126, 4188, 4218, 4221) needs no `openGrid`: its
