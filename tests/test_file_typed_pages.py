@@ -3654,12 +3654,14 @@ def test_a_loose_clue_keeps_its_words_in_italics():
 
     with tempfile.TemporaryDirectory() as tmp:
         fly = read("- Real airworthy craft _fly_\u2014the reason is seen")
-        assert fly == [{"clue": {"text": "Real airworthy craft fly\u2014the reason is seen", "italics": [{"at": 21, "length": 3}]}}]
+        # a clue's dash is spaced as the house writes it, and the italics are counted in the words as filed
+        assert fly == [{"clue": {"text": "Real airworthy craft fly \u2014 the reason is seen", "italics": [{"at": 21, "length": 3}]}}]
+        assert read("- The reason\u2014_fly_ now")[0]["clue"] == {"text": "The reason \u2014 fly now", "italics": [{"at": 13, "length": 3}]}
         counted = read("- [b] They\u2019ve _two words_, _here_ (3,4)")
         assert counted == [{"label": "b", "clue": {"text": "They've two words, here", "enumeration": "3,4", "italics": [
             {"at": 8, "length": 9}, {"at": 19, "length": 4}]}}]
         plain = read("- Real airworthy craft fly\u2014the reason is seen")
-        assert plain == [{"clue": {"text": "Real airworthy craft fly\u2014the reason is seen"}}]
+        assert plain == [{"clue": {"text": "Real airworthy craft fly \u2014 the reason is seen"}}]
         assert typed.clue_lines([fly, fly], None, {}) == (fly, None)
         assert "differ" in typed.clue_lines([fly, plain], None, {})[1]  # one reader saw no italics
         # An underscore that closes nothing is no pair: it stays in the words, for the check on unread characters to hold
