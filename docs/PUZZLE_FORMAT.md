@@ -320,6 +320,8 @@ sound, only the count of letters and the crossings. A stress mark stands in no o
 beside `numeric`, `digits`, `symbols`, `lettersAsNumbers` or `alphabet` (`puzzle_integrity.check_respelt`). The hints build the word
 itself, not its pronunciation.
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
+Listener 4184 says nothing of figures and has `digits` by hand: with NINEPINS as 9PINS and three more so, 1992 stands down a column
+and, with ELECTION, MAJOR and KINNOCK, each in a straight line, makes the 24 cells its preamble asks solvers to highlight.
 
 A puzzle whose answers are written in another alphabet files `alphabet`: `"greek"` for Listener 508. Its solutions hold
 that alphabet's capitals only, without accents (`az_letters.ALPHABETS`), and every comparison of an answer drops the
