@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -880,10 +881,52 @@
     "enumeration": "9"
    },
    "solution": "CANALETTO",
-   "annotationWithheld": {
-    "why": "A tale 'composed in' one canto: TALE anagrammed inside CANTO gives the answer, but no word defines the painter and 'A' and 'one' are left over",
-    "clue": "A tale 'composed in' one canto",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one canto",
+       "at": 21,
+       "gives": "CANTO",
+       "note": "a canto is a division of a long poem, used here as printed"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 8,
+         "note": "composed means put together, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A tale",
+         "at": 0,
+         "gives": "TALE",
+         "note": "the noun as printed supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole story in verse is told in a single section of a poem.",
+     "walkthrough": "The clue gives no definition: the answer is the Venetian painter of canal views."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {

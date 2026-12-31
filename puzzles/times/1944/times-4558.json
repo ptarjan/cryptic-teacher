@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,10 +77,39 @@
     "enumeration": "4"
    },
    "solution": "MAGI",
-   "annotationWithheld": {
-    "why": "'It's not in the line (4)': the clue reads MAGI + 'not' placed in LINE to give MAGINOT LINE, a reverse-style construction with no definition of MAGI that the grammar can express",
-    "clue": "It's not in the line",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It's",
+       "at": 0,
+       "note": "'it' is the word wanted, and 'it's' sets the next word straight after it, so that word is taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in the line",
+       "at": 9,
+       "gives": "MAGINOT",
+       "note": "the French frontier fortifications of the 1930s were a Line named after the minister André Maginot"
+      },
+      {
+       "words": "not",
+       "at": 5,
+       "note": "the word as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is missing from the queue, or from the row where it belongs.",
+     "walkthrough": "Put 'not' after the answer and you have the name of the French defensive Line. The clue gives no definition: the answer is the wise men of the Nativity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {

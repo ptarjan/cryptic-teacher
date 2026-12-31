@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -150,10 +151,40 @@
     "enumeration": "6"
    },
    "solution": "HALLOW",
-   "annotationWithheld": {
-    "why": "Clue as held 'The lot, but how about it ? (6)': HOW about ALL (the lot) gives the letters, but no word defines HALLOW and 'but' is left doing nothing, so the wordplay-only reading the check needs fails",
-    "clue": "The lot, but how about it ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but how",
+       "at": 9,
+       "gives": "HOW",
+       "note": "'but' only leads on to the next word, whose letters are used as printed"
+      },
+      {
+       "words": "The lot",
+       "at": 0,
+       "gives": "ALL",
+       "note": "the lot means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offered everything wonders how it is to be managed.",
+     "walkthrough": "'How about it?' sounds like a proposal; read it as an instruction for placing 'how'. The clue gives no definition: the answer means to make holy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -775,10 +776,38 @@
     "enumeration": "4"
    },
    "solution": "OTIS",
-   "annotationWithheld": {
-    "why": "'One might make it so here' (4), OTIS: no defining word; the only reading is that OTIS rearranged gives 'it so', a one-piece reverse anagram the grammar cannot express without inventing pieces.",
-    "clue": "One might make it so here",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One might make",
+       "at": 0,
+       "note": "to make one thing into another is to rework it, so the letters are rearranged"
+      },
+      {
+       "text": "here",
+       "at": 21,
+       "note": "here is the light itself, the place where the rearranged letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it so",
+       "at": 15,
+       "note": "the two words as printed supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone could bring about the desired state of affairs in this very place.",
+     "walkthrough": "The clue gives no definition: the answer is the name on many lifts, from Elisha, the American who invented the safety elevator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {

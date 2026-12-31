@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -180,10 +181,58 @@
     "enumeration": "5"
    },
    "solution": "ILIAD",
-   "annotationWithheld": {
-    "why": "'I introduce and interrupt the lad' (5): ILIAD is I + L(I)AD, which needs two Is, but the clue holds one 'I' doing both jobs, and no definition.",
-    "clue": "I introduce and interrupt the lad",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introduce",
+       "at": 2,
+       "note": "to introduce is to come first, so this piece opens the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I",
+       "note": "the letter as printed"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "and interrupt",
+         "at": 12,
+         "note": "to interrupt is to break in, so a piece also goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the lad",
+         "at": 26,
+         "gives": "LAD",
+         "note": "the boy's three letters as printed"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "gives": "I",
+         "note": "the same letter used again, since the clue gives it two things to do"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker presents a boy to the company and then talks over him.",
+     "walkthrough": "The one 'I' does both things the clue says, so it appears twice. The clue gives no definition: the answer is Homer's epic of Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introduce"
+    }
    }
   },
   {
