@@ -37,7 +37,8 @@ given cut, a part a square: "listener-2242 1A DO/U/B/LE".
     python3 tools/hand_answers.py --grids typed --pages pages.tsv [--apply]
 
 files whole solution grids that readers typed off later pages: typed/<reader>/<number>.json holds {"grids": [{"caption",
-"number", "grid"}]}, every solved grid on the cut as typed, a row a string, '#' a block and '?' a letter not read. A row
+"number", "grid"}]}, every solved grid on the cut as typed, a row a string, '#' a block and '?' a letter not read. A
+square of several letters, a number or -1 is `*` there, and "multi": [[row, column, "10"], ...] says what each holds. A row
 of pages.tsv is "<puzzle id> <the page's date> <the page's URL>". A reader is never told which puzzle is wanted. A puzzle takes
 a grid's answers, all or none, only when (typed_answers): at least two readers typed one grid each under its number, that number
 stands in the printed caption, and fewer readers read another over the same grid; the blocks are the puzzle's own square for
@@ -90,6 +91,7 @@ import sys
 from pathlib import Path
 
 import answer_typo
+import based_lights
 import column_words
 import file_blog_puzzles
 import full_squares
@@ -522,6 +524,29 @@ def left_empty(puzzle):
 CROSS_PLACED = re.compile(r"\bplace (?:the|a) cross in the (?:\w+ )?square\b", re.I)
 
 
+#: What one square may hold beside a lone character: letters, or a whole number, signed or not (Listener 3224's -1).
+SEVERAL = re.compile(r"[A-Z]{2,4}|-?\d{1,3}")
+
+
+def typed_squares(puzzle, grid):
+    """(the rows of a reader's `grid`, each square's print, None), or (None, why). A square of several characters is typed `*` and
+    said in `multi` ([[row, column, "10"], ...], from 1); only a puzzle whose preamble grants `fullSquares` may have one."""
+    rows, multi = [str(r).upper() for r in grid.get("grid") or ()], grid.get("multi") or []
+    if not multi:
+        return rows, None
+    if not full_squares.granted(puzzle):
+        return None, "a square typed with several characters, and the preamble is not read to say so (preambleGrants, `fullSquares`)"
+    rows = [list(r) for r in rows]
+    stars = {(y, x) for y, row in enumerate(rows, 1) for x, ch in enumerate(row, 1) if ch == "*"}
+    if len(multi) != len(stars) or {(y, x) for y, x, _ in multi} != stars:
+        return None, "the squares typed `*` are not those `multi` lists"
+    for y, x, said in multi:
+        if not SEVERAL.fullmatch(str(said).upper()):
+            return None, f"row {y} column {x} is typed {said!r}, neither letters nor a number"
+        rows[y - 1][x - 1] = str(said).upper()
+    return rows, None
+
+
 def typed_grid(puzzle, grids):
     """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
     own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it."""
@@ -534,10 +559,13 @@ def typed_grid(puzzle, grids):
         mine = grids
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
-    rows = [str(r).upper() for r in mine[0].get("grid") or ()]
-    figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle)
+    rows, why = typed_squares(puzzle, mine[0])
+    if why:
+        return None, why
+    figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle) or based_lights.stated(puzzle)
     own = "" if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
-    if any(re.search(f"[^{own}{'0-9' if figures else ''}#?]", r) for r in rows):
+    minus = "-" if source_rows.symbols_waived(puzzle) else ""
+    if any(re.search(f"[^{own}{'0-9' if figures else ''}#?{minus}]", ch) for r in rows for ch in r):
         return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
     if "bars" in puzzle:
         size = puzzle["dimensions"]
@@ -729,7 +757,11 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
+    if based_lights.stated(puzzle):
+        letters = based_lights.entered(puzzle, letters)
     fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
+    if off := based_lights.faults(puzzle, fill_):
+        return None, sorted(typed), "; ".join(off[:3])
     for e in puzzle["entries"]:
         held = (e.get("solution") or "").strip().upper()
         if held and held != fill_[entry_id(e)] and not replace:
@@ -741,11 +773,13 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     why = archive.wrong_grid(puzzle["entries"], fill_, puzzle["id"].rsplit("-", 1)[0], int(puzzle["number"]), printed=str(day))
     if why:
         return None, sorted(typed), why
-    cut = {entry_id(e): "/".join(letters[c] for c in squares(e)) for e in puzzle["entries"] if bare & set(squares(e))}
+    cut = {entry_id(e): "/".join(letters[c] for c in squares(e)) for e in puzzle["entries"]
+           if bare & set(squares(e)) or any(len(letters[c]) > 1 for c in squares(e))}
     if puzzle.get("numeric"):       # no word to be a letter off
         return {**fill_, **cut, **loose}, sorted(typed), None
     own = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
-    words = {**fill_, **{k: a["from"] for k, a in (altered or {}).items()}}
+    words = {**fill_, **{k: a["from"] for k, a in {**based_lights.words(puzzle, fill_), **(altered or {})}.items()}}
+    words = {k: word for k, word in words.items() if k not in based_lights.lights(puzzle)[0]}    # a number is no word
     doubtful = [] if replace else [k for k in archive.flagged_lights(
         words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
     if doubtful:
@@ -815,6 +849,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if why:
             out["refused"].append((pid, why))
             continue
+        if based_lights.stated(puzzle):
+            puzzle["digits"], mine = True, {**based_lights.words(puzzle, answers), **mine}
+        if many := {c: part for e in puzzle["entries"] if "/" in answers[entry_id(e)]
+                    for c, part in zip(squares(e), answers[entry_id(e)].split("/")) if len(part) > 1}:
+            puzzle[full_squares.KEY] = [s for s in puzzle.get(full_squares.KEY) or () if (s["x"], s["y"]) not in many] + [
+                {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_ = dict(answers)

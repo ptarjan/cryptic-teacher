@@ -462,6 +462,22 @@ check("a numerical's figures are read", H.typed_grid(number, sheet(("123", "4#5"
 check("and its letters are not", "figure" in H.typed_grid(number, sheet())[1])
 themed = {**blank, "digits": True, "preamble": "Figures are entered."}
 check("a themed grid that waives figures holds both", H.typed_grid(themed, sheet(("1AT", "O#E", "W#A")))[1] is None)
+# A square of several characters: `*` in the rows, and what it holds in `multi`
+packed = {**blank, "preamble": "Two letters go in one square.", "preambleGrants": [{"grants": ["fullSquares"], "words": "Two letters go in one square"}]}
+
+
+def packs(multi, rows=("C*T", "O#E", "W#A"), of=packed):
+    return H.typed_grid(of, [{**sheet(rows)[0], "multi": multi}])
+
+
+check("a square of two letters is read whole", packs([[1, 2, "ar"]])[0][0] == ["C", "AR", "T"])
+check("only where the preamble grants it", "the preamble is not read to say so" in packs([[1, 2, "AR"]], of=blank)[1])
+check("a star that is not listed is refused", "not those `multi` lists" in packs([[1, 1, "AR"]])[1])
+check("so is a square listed twice", "not those `multi` lists" in packs([[1, 2, "AR"], [1, 2, "AS"]])[1])
+check("and a star with no list", packs([])[1] is not None)
+check("figures in it want the waiver", "neither a letter" in packs([[1, 2, "10"]])[1])
+check("with it they stand", packs([[1, 2, "10"]], of={**packed, "digits": True, "preamble": packed["preamble"] + " Figures are entered."})[1] is None)
+check("a minus sign wants its own", "neither a letter" in packs([[1, 2, "-1"]], of={**packed, "digits": True})[1])
 flags = []
 one = entry(1, "across", 0, 0, "123", "123")
 H.puzzle_integrity.check_length({"id": "listener-1", "numeric": True, "entries": [one]}, [one], flags)

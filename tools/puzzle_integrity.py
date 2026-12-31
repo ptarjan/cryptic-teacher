@@ -204,6 +204,7 @@ import annotation
 import boilerplate
 import cipher_square  # answers entered in a key-word's cipher
 import base_entry  # answers entered as numbers in the base of their row or column
+import based_lights  # lights entered as numbers to the base another light names
 import turned_entry  # answers entered upside-down in an alphabet of signs
 import morse_entry  # answers entered in dots and dashes
 import note_entry  # answers entered as the notes they name
@@ -3448,7 +3449,10 @@ def check_digits(puzzle, flags):
     """`digits: true` is the digits waiver: squares may hold a digit. It is
     a bool, is not a numerical's (those are all digits already), and is stale
     when the puzzle has solutions and none holds a digit (one still unsolved
-    may be flagged ahead of its fill, Listener 3069)."""
+    may be flagged ahead of its fill, Listener 3069). Lights the preamble enters to a number base are numbers to it (based_lights)."""
+    answers = {entry_id(e): e.get("solution") for e in puzzle.get("entries") or []}
+    if answers and all(answers.values()):
+        flags += [("SHAPE", puzzle.get("id"), why) for why in based_lights.faults(puzzle, answers)]
     if "digits" not in puzzle:
         return
     pid = puzzle.get("id")

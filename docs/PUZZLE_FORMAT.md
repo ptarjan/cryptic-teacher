@@ -421,6 +421,11 @@ the page and the print view say "[a word unreadable in print]" there, and nothin
 note must have the same words with it between the same two, two words lost at most, or the preamble is held as unread
 (`damaged_print.preambles_agreed`, `preamble_faults`).
 
+Lights may be numbers to the base another light names ("UNCLUED lights are all square. They, and the answers to the starred
+clues, are to be entered in _1ac_ fashion", 1 across being HEXADECIMAL, Listener 3213). `tools/based_lights.py` reads the words:
+each such light is a number to that base, an unclued one a square where the page says so, and nothing else holds a figure but the
+1 or 0 a word crosses, which it writes for its I or O by a `symbol` step. The fill files `digits`.
+
 A square that takes more than one letter is listed in `fullSquares`, whoever made it so: `{"x": 4, "y": 2, "holds": "AJ"}`,
 `holds` every letter it takes, in the order the preamble gives. In any other square crossing answers agree, as always; in a
 listed one each light's letters are among `holds`, every letter of `holds` is some light's, and two answers clash or one is
