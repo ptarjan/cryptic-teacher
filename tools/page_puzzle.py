@@ -32,6 +32,7 @@ from page_html import (
     site_url, solve_url)
 from page_rows import datestr, kind, number_day, position, publisher
 from page_badges import diff_badge, harder_than, joy_badge, setter_fans_badge, setter_fans_said
+from puzzle_style import UNRATED
 from page_lists import listing_key, listing_path, series_name, series_path, type_key
 from page_ratings import setter_link
 
@@ -264,6 +265,8 @@ def page_row(meta):
     band = diff.get("band")
     row = {"listing": listing_key(meta), "annotated": bool(meta.get("annotated")),
            "band": band, "percentile": diff.get("percentile") if band else None}
+    if meta.get("unrated") and not band:
+        row["unrated"] = meta["unrated"]
     if meta.get("joy"):
         row["joy"] = meta["joy"]
     if meta.get("setterFans"):
@@ -388,6 +391,9 @@ def page_facts(puz, row):
         # fact about the crossword.
         facts.append(f'<a href="{BASE}/difficulty/">Difficulty</a>: '
                      f'{diff_badge(row["band"])}{esc(extra)}')
+    elif row and row.get("unrated"):
+        facts.append(f'<a href="{BASE}/difficulty/#unrated">Difficulty</a>: not rated. '
+                     f'{esc(UNRATED[row["unrated"]][1])}')
     if row and row.get("joy"):
         facts.append(f'<a href="{BASE}/enjoyment/">Enjoyment</a>: {joy_badge(row["joy"])}')
     elif row and row.get("setterFans"):

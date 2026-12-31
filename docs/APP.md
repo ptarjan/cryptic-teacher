@@ -29,7 +29,8 @@ Terms used below:
   a 1970 Guardian run) drops the indicator, type and blocks rungs, leaving the
   definition and the walkthrough, and `#puzzle-style` says above the clues why.
   Difficulty, the family counts and the hinting queues leave these puzzles
-  out or take them last.
+  out or take them last. The picker, the archive and the puzzle page say
+  "not rated" and why (`puzzle_style.UNRATED`), never a blank.
 - **The order has one source: the key order of `steps` in
   `tools/data/site_words.json`.** The index carries it to the app as `words`, and
   `tools/build_readme.py` numbers the README's rung list from the same file. The

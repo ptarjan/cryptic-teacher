@@ -5,6 +5,7 @@ Part of tools/build_seo_pages.py, which imports every name here.
 
 import series as series_meta  # what each series IS; see tools/series.py
 from page_html import BASE, esc
+from puzzle_style import UNRATED
 
 
 # ------------------------------------------------------------------ hub page
@@ -40,6 +41,15 @@ def diff_badge(band, link=True):
 def joy_badge(word, link=True):
     """How much solvers enjoyed a puzzle (tools/enjoyment.py) as a rating_badge()."""
     return rating_badge("joy", word, link)
+
+
+def unrated_badge(why):
+    """What a hinted puzzle with no band says in the band's place: "not rated: ...", neutral as "answers only"
+    is, from puzzle_style.UNRATED. The app's difficultyBadge() draws the same off the index's copy of the table."""
+    if not why:
+        return ""
+    label, said = UNRATED[why]
+    return f'<span class="badge auto unrated" title="{esc(said)}">not rated: {esc(label)}</span>'
 
 
 def setter_fans_said(fans):
@@ -83,7 +93,8 @@ BADGE_KEY = ("<strong>full hints</strong>: every clue explained. "
              "paper (a recent prize puzzle's are confirmed when the paper prints its key); "
              "<strong>a few unverified answers</strong>: all but one or two confirmed. Difficulty runs <strong>gentle</strong>, <strong>moderate</strong>, "
              f'<strong>tough</strong>, <strong>brutal</strong> (<a href="{BASE}/difficulty/">'
-             'how difficulty is rated</a>). What solvers said makes some puzzles '
+             'how difficulty is rated</a>); a puzzle that scale does not fit says '
+             '<strong>not rated</strong> and why. What solvers said makes some puzzles '
              "<strong>loved</strong>, <strong>liked</strong>, <strong>average</strong> or <strong>mixed</strong> "
              f'(<a href="{BASE}/enjoyment/">how enjoyment is rated</a>).')
 

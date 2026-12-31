@@ -1197,6 +1197,10 @@ years either side and 60% or more were loved or liked (`enjoyment.setter_fans`, 
 `index_build.mark_setter_fans`). It is a forecast from the setter, never a rating: the picker and the
 puzzle page draw a dashed "setter usually liked" pill, and a row with a `joy` never has it.
 
+The row of a hinted puzzle that gets no difficulty band carries `unrated`, a key of
+`puzzle_style.UNRATED` (the index's own `unrated`): `plain` definitions, `numbers`, or one `running`
+text. The lists and the puzzle page say it where the band would be.
+
 **What the annotate run writes** (`tools/annotate_prompt.md`'s Schema) is a
 shape of its own, the model's, which is never stored: per clue `def` (the
 definition's clue words, or a list of two for a double definition), `wp` (the

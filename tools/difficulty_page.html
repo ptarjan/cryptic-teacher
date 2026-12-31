@@ -6,7 +6,7 @@
      its heading after the bar, and the build fails unless the blocks and
      WEIGHTS name the same components. -->
 <p>Every puzzle with full hints carries a difficulty badge: gentle, moderate,
-tough or brutal. This page explains where the badge comes from and how we
+tough or brutal, or says <a href="#unrated">why it has none</a>. This page explains where the badge comes from and how we
 check it. How much solvers enjoyed a puzzle has
 <a href="{{base}}/enjoyment/">its own page</a>.</p>
 
@@ -83,6 +83,13 @@ puzzle. It has <a href="{{base}}/enjoyment/">its own page</a>.</p>
   <li>Only puzzles with our hints get a badge, because the wordplay measures
       need them. The no-hints check above uses only {{portable_measures}},
       and those track solve times less well.</li>
+  <li id="unrated">Some hinted puzzles say "not rated" instead. Most are
+      definition puzzles, such as the first Listeners and many early Times and
+      Telegraph crosswords. Their clues have no wordplay, which is what the
+      rating measures. We could make up a cost for a plain definition, but we
+      have nothing to check it against, and the band would depend on the cost
+      we picked. Number puzzles are left out too, and so are a few
+      Listeners whose clues are printed as one running text.</li>
   <li>Only the Times has a SNITCH. For every other paper there are no solve
       times at all. The same formula rates those puzzles, and the gentle-puzzle
       check is the only test it gets there.</li>
@@ -97,7 +104,9 @@ puzzle. It has <a href="{{base}}/enjoyment/">its own page</a>.</p>
 <!-- component: checking | Unchecked letters -->
 <p>The share of each answer's letters that no crossing answer gives you. An
 unchecked letter has to come from the clue alone, so a grid with many of them
-gives less help.</p>
+gives less help. Some puzzles, such as jigsaws, print their clues without
+saying where the answers go. We leave this measure out for those, since
+crossing letters help only once you know where a word goes.</p>
 <!-- component: rarity | Rare answers -->
 <p>How rare the puzzle's three rarest answers are, from a word list ordered by
 how often words appear. A word you seldom meet is slower to think of, even

@@ -107,7 +107,9 @@ The nine components, higher = harder:
              more by convention (~23% unchecked against ~46%), so it is
              z-scored against the barred grids' own spread
              (`checking_barred` in the baseline): more crossing letters still
-             rate it easier, against its own kind.
+             rate it easier, against its own kind. A puzzle whose clues mostly
+             name no light (a jigsaw, `offGrid`) has none: until the solver has
+             placed an answer, no letter of it is crossed.
 
   rarity     How far down a frequency-ordered British cryptic word list the
              puzzle's three rarest answers sit, each looked up whole (a phrase
@@ -195,6 +197,11 @@ One scale for every paper: score() and rate() never look at the series, the
 baseline, weights and bands are collection-wide, and the only per-series
 parts are data one paper has (the SNITCH, the comment blend, which keeps its
 series' own mean and spread). tests/test_difficulty_one_scale.py enforces it.
+
+A clue printed with no light named (`offGrid`) is measured as any other clue, and
+its answer once: the lights it lands in then hold no clue or answer of their own
+(answered, clued). Definition puzzles, number puzzles and those printed as one
+running text get no rating; tools/puzzle_style.py unrated() says why.
 
 Weights are fixed (above): checking leads at 0.45, rarity 0.30, and every
 other component 0.25. The components are printed alongside the index so a
@@ -367,6 +374,35 @@ STACKED_DEVICES = 3
 STACKED_OPERATIONS = 1
 
 
+def line_answers(puz):
+    """[(id, the answer seen as an entry)] of each clue line printed beside the grid (`offGrid`), one a hint."""
+    return [(cid, groups.line_entry(puz, cid)) for cid, _ in groups.line_clues(puz)]
+
+
+def clued(puz):
+    """Every clue of the puzzle seen as an entry, wherever it is kept: the lights' own, then the lines a Listener prints
+    with no light named (`offGrid`), which are its only clues when solvers find where each answer goes."""
+    return groups.clue_entries(puz["entries"]) + [e for _, e in line_answers(puz)]
+
+
+def answered(puz):
+    """[(id, entry)] holding each answer of the puzzle once: its entries, and in a puzzle with `offGrid` lines the lines'
+    answers in place of the entries that take them. Such an entry names its lines or is named by one; where its clue
+    names none (`lines: []`) it is a whole row of a grid whose lights are for the solver to find, and spells no word. A
+    line of several `answers` whose hint is not split between them (`alsoAnswers`) counts by the lights they go in: its
+    own letters are those answers run together."""
+    if not puz.get("offGrid"):
+        return [(entry_id(e) if "number" in e else None, e) for e in puz["entries"]]
+    lights = groups.line_lights(puz)
+    several = {k for k, item in enumerate(puz["offGrid"], 1)
+               if item.get("answers") and not item.get("alsoAnswers") and lights.get(k)}
+    taking = {entry_id(e) for k, held in lights.items() if k not in several for e in held}
+    whole = {entry_id(e) for k in several for e in lights[k]}
+    kept = [(eid, e) for e in puz["entries"] if (eid := entry_id(e)) in whole
+            or eid not in taking and "lines" not in e["clue"]]
+    return kept + [(cid, e) for cid, e in line_answers(puz) if int(cid.split("-")[0]) not in several]
+
+
 def clue_machinery(e):
     """One clue's operation count, or None when it carries no type."""
     ann = e.get("annotation") or {}
@@ -380,7 +416,7 @@ def clue_machinery(e):
 def machinery(puz):
     """Mean operations per clue. None when the puzzle is not fully annotated,
     by the same rule as device()."""
-    ops = [m for m in (clue_machinery(e) for e in groups.clue_entries(puz["entries"])) if m is not None]
+    ops = [m for m in (clue_machinery(e) for e in clued(puz)) if m is not None]
     if not ops or not puzzle_is_annotated(puz):
         return None
     return sum(ops) / len(ops)
@@ -474,8 +510,19 @@ def ranks():
     return out
 
 
+def placed_by_solver(puz):
+    """Whether most of the clues name no light (`offGrid` lines): the solver answers them first and finds where each
+    answer goes after."""
+    own = sum(1 for e in puz["entries"] if (e.get("clue") or {}).get("text"))
+    return len(groups.line_clues(puz)) > own
+
+
 def checking(puz):
-    """Mean share of unchecked letters per entry."""
+    """Mean share of unchecked letters per entry. None where the solver places the answers (placed_by_solver()): a
+    crossing letter helps with a clue only once its light is known, and the entries on file, which may be whole rows of
+    an open grid or the pieces of a jigsaw, are not lights anyone was given."""
+    if placed_by_solver(puz):
+        return None
     used = {}
     for e in puz["entries"]:
         x, y = e["position"]["x"], e["position"]["y"]
@@ -546,7 +593,7 @@ def rarity(puz, rank):
     found = []  # (rank of the answer's rarest listed word, whether any word is unlisted)
     later = continuation_ids(puz)  # a linked answer is one answer, scored once at its lead
     items = [x for e in puz["entries"] for x in groups.clue_entries([e])[1:]]  # a shared head's further clues
-    for e in [e for e in puz["entries"] if not later or entry_id(e) not in later] + items:  # a bare fixture has no numbers
+    for e in [e for eid, e in answered(puz) if eid not in later] + items:
         sol, words = answer_words(e, puz)
         if not sol:
             continue
@@ -674,8 +721,8 @@ def definition_unrelated(puz):
     whose answer WordNet lacks is not judged. None below UNRELATED_FLOOR."""
     bd = puzzle_blog_definitions(puz["id"])
     judged = []
-    for e in puz["entries"]:
-        d = bd.get(entry_id(e)) or definition_key(definitions.texts(e.get("annotation")))
+    for eid, e in answered(puz):
+        d = bd.get(eid) or definition_key(definitions.texts(e.get("annotation")))
         if not d or not e.get("solution"):
             continue
         clue = e["clue"].get("text", "").strip()
@@ -730,12 +777,12 @@ def history_part(puz):
         return None
     bd = puzzle_blog_definitions(puz["id"])
     sols, pairs = set(), set()
-    for e in puz["entries"]:
+    for eid, e in answered(puz):
         sol = letters(e.get("solution"))
         if not sol or e["clue"].get("separators"):
             continue
         sols.add(sol)
-        d = bd.get(entry_id(e)) or definition_key(definitions.texts(e.get("annotation")))
+        d = bd.get(eid) or definition_key(definitions.texts(e.get("annotation")))
         if d:
             pairs.add((sol, definition_head(d)))
     return day, puz["id"], sols, pairs
@@ -844,7 +891,7 @@ def device(puz):
     piece, OPAQUE_PIECE_COST per piece too short to be a synonym. Assembly
     carries the larger share, deliberately; see the note above SEAM_COST.
     """
-    costs = [c for c in (clue_cost(e) for e in groups.clue_entries(puz["entries"])) if c is not None]
+    costs = [c for c in (clue_cost(e) for e in clued(puz)) if c is not None]
     # A part-annotated puzzle would report whichever clues happened to be done
     # first, which is not a fact about the puzzle. Require all of it, using the
     # same test the index uses for its `annotated` flag: two definitions of
@@ -870,7 +917,7 @@ def question_marks(puz):
     None for a puzzle with no clue text. A cross-reference ("See 5") is not a
     clue and is left out."""
     ends = []
-    for e in groups.clue_entries(puz["entries"]):
+    for e in clued(puz):
         clue = e["clue"].get("text", "").strip().rstrip("\"'”’)")
         if clue and not re.match(r"(?i)see\b", clue):
             ends.append(clue.endswith("?") and not acrostic(letters(e.get("solution")), clue))
@@ -880,7 +927,7 @@ def question_marks(puz):
 def clue_count(puz):
     """The number of clues with an answer, cross-references ("See 5") left
     out. None when the puzzle carries no answers."""
-    n = sum(1 for e in groups.clue_entries(puz["entries"]) if e.get("solution")
+    n = sum(1 for e in clued(puz) if e.get("solution")
             and (c := e["clue"].get("text", "").strip())
             and not re.match(r"(?i)see\b", c))
     return n or None
@@ -928,8 +975,8 @@ def score(puz, ctx):
     Missing components are dropped and their weight redistributed, rather than
     filled with an average. The droppable ones — rarity when the lexicon isn't
     fetched, device and machinery when the puzzle isn't annotated yet, the
-    novelty counts before HISTORY_FLOOR earlier puzzles exist — are all absent
-    for procedural reasons, not because the puzzle is unremarkable, and a
+    novelty counts before HISTORY_FLOOR earlier puzzles exist, checking when the
+    clues name no light — are all absent for reasons of their own, not because the puzzle is unremarkable, and a
     substituted mean would quietly claim otherwise. Dropping is also cheap here
     because a z-score is already centred: a puzzle is scored on the components
     it has, on the same scale as everything else.
@@ -957,7 +1004,8 @@ def rate(measured, bars, base):
     # the cryptics, and an open grid can rate one Brutal. A rating that can't
     # separate the beginner puzzle from the daily is not measuring difficulty,
     # it is measuring the grid — so an unannotated puzzle gets no band at all,
-    # which the index and the picker handle by showing no badge.
+    # which the index and the picker handle by showing no badge. (A hinted one
+    # with none says why instead: puzzle_style.UNRATED.)
     if len(zs) < 2 or "device" not in zs:
         return None
     total = sum(WEIGHTS[k] for k in zs)
@@ -1019,7 +1067,7 @@ def check_row(path):
     and raw() rate the file."""
     puz = read_puzzle_view(path)
     clues = []
-    for e in groups.clue_entries(puz["entries"]):
+    for e in clued(puz):
         a = e.get("annotation") or {}
         parts = a.get("type") or []
         if parts:

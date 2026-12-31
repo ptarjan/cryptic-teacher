@@ -11,7 +11,7 @@ import series as series_meta  # what each series IS; see tools/series.py
 import site_words
 from page_html import BASE, ROOT, esc, site_url, solve_url, static_page
 from page_rows import datestr, display_number, kind, named, number_day, papers, position, row_date
-from page_badges import BADGE_KEY, diff_badge, difficulty_strip, joy_badge, series_badge
+from page_badges import BADGE_KEY, diff_badge, difficulty_strip, joy_badge, series_badge, unrated_badge
 from page_redirects import bare_head
 
 
@@ -28,7 +28,7 @@ def hub_row(p, note=None):
     # Times", series.date_numbered()), as pickerRow in app.js does.
     title = (series_meta.date_numbered()[p.get("series")] if number_day(p)
              else display_number(p))
-    badge = (diff_badge(d["band"], False) if d.get("band") else "") + joy_badge(p.get("joy"), False)
+    badge = (diff_badge(d["band"], False) if d.get("band") else unrated_badge(p.get("unrated"))) + joy_badge(p.get("joy"), False)
     # The app's hintsBadge() in the same words: ours, a blog's (the index's
     # `blog`, see has_blog_hints), or none.
     hints = ('<span class="badge full">full hints</span>' if p.get("annotated")

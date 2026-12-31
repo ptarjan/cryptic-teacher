@@ -123,7 +123,7 @@ from page_rows import (
     publisher, puzzles, row_date, solved_stub, solved_stub_row)
 from page_badges import (
     BADGE_KEY, LABEL_KINDS, STRIP_BINS, STRIP_MIN, diff_badge, difficulty_strip, harder_than, joy_badge, label_url,
-    rating_badge, series_badge, setter_fans_badge, setter_fans_said)
+    rating_badge, series_badge, setter_fans_badge, setter_fans_said, unrated_badge)
 from page_lists import (
     RECENT, UNDATED, hub_link, hub_page, hub_row, listing_key, listing_page, listing_pages, listing_path, listings,
     london_today, reprint_rows, series_blurb, series_name, series_page, series_pages, series_path,

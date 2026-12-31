@@ -209,7 +209,7 @@ onPages("archive", () => {
   const axisOf = (cls, text) =>
     /\bp-prog\b/.test(cls) ? "progress"
       : /\bseries\b/.test(cls) ? "series"
-      : /\bdiff\b/.test(cls) ? "difficulty"
+      : /\bdiff\b|\bunrated\b/.test(cls) ? "difficulty"
       : /\bjoy\b/.test(cls) ? "enjoyment"
       : /\bfeature\b/.test(cls) ? "feature"
       : /unverified/i.test(text) ? "source" : "coverage";
@@ -282,7 +282,7 @@ onPages("archive", () => {
   {
     const listed = allPuzzles.filter((p) => p.hasSolutions);
     const want = new Set(["series", "coverage"]);   // every archive row has both
-    if (listed.some((p) => p.difficulty)) want.add("difficulty");
+    if (listed.some((p) => p.difficulty || p.unrated)) want.add("difficulty");
     if (rated) want.add("enjoyment");
     if (listed.some((p) => p.solutionsUnofficial)) want.add("source");
     assert([...archiveAxes].sort().join(",") === [...want].sort().join(","),

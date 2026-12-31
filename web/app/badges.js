@@ -7,7 +7,12 @@ import { INDEX } from "./ids.js";
   // has to say so. The badge opens the band's page under /difficulty/ (pickerRow).
   export function difficultyBadge(p) {
     const d = p.difficulty;
-    if (!d) return "";
+    // A hinted puzzle with no band says why there (tools/puzzle_style.py UNRATED), as unrated_badge() in
+    // tools/page_badges.py does.
+    if (!d) {
+      const [label, said] = (INDEX.unrated || {})[p.unrated] || [];
+      return label ? `<span class="badge auto unrated" title="${esc(said)}">not rated: ${esc(label)}</span>` : "";
+    }
     const pct = d.percentile === null || d.percentile === undefined ? "" :
       ` — harder than ${d.percentile}% of rated puzzles here`;
     const basis = (d.basis || []).join(", ");

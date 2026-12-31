@@ -22,9 +22,18 @@ Two tests, the annotation's first:
 Measured over the corpus on 2026-10-12: no annotated puzzle the first test
 passes is a cryptic by eye, and the second agrees with the first on every
 annotated puzzle before TEXT_BEFORE.
+
+A clue printed with no light named (`offGrid`: a jigsaw's list, a paper of couplets) counts as any other.
+
+unrated() is the reason a hinted puzzle has no difficulty band, for the list and the puzzle's page to say in its
+place. Definition puzzles are left without one on purpose. Their clues have no wordplay, so a cost for a plain
+definition would have to be invented, and nothing outside (no solve times, no paper's grading) could check it: moved
+between two costs that are both arguable, it carries such a puzzle across two bands. What is left without it, the
+grid and how rare the answers are, is what difficulty.rate() refuses to call a rating on its own.
 """
 import re
 
+import groups
 import series
 
 STRAIGHT = "straight"
@@ -34,6 +43,9 @@ ANNOTATED_SHARE = 0.8
 PLAIN_SHARE = 0.85
 SHORT_WORDS = 3
 SHORT_SHARE = 0.15
+# A line that clues this many answers is verse with its definitions strung through it (Listener 2622: six to a
+# couplet), each a word or a few: the words it is padded with to scan do not make it long.
+VERSE_ANSWERS = 3
 TEXT_BEFORE = "1960"
 TEXT_SHORT_SHARE = 0.4
 
@@ -43,9 +55,16 @@ SEE = re.compile(r"\s*see\b[^A-Za-z]*\d+\s*(?:across|down|ac|dn)?\.?\s*", re.IGN
 
 
 def clue_texts(puzzle):
-    """The clues that say something: no blanks, no "See 9" pointers."""
-    texts = ((e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or ())
-    return [t for t in texts if t.strip() and not SEE.fullmatch(t)]
+    """The clues that say something, the lines printed with no light named (`offGrid`) among them: no blanks, no
+    "See 9" pointers."""
+    return [text for text, _ in clues_said(puzzle)]
+
+
+def clues_said(puzzle):
+    """[(text, how many answers it clues)] of clue_texts."""
+    said = [((e.get("clue") or {}).get("text") or "", e.get("answers") or 1)
+            for e in [*(puzzle.get("entries") or ()), *(item for _, item in groups.off_grid(puzzle))]]
+    return [(text, many) for text, many in said if text.strip() and not SEE.fullmatch(text)]
 
 
 def is_plain(ann):
@@ -64,15 +83,15 @@ def style(puzzle):
     # whatever its clues look like.
     if not series.is_cryptic(puzzle.get("series")):
         return STRAIGHT
-    texts = clue_texts(puzzle)
+    texts = clues_said(puzzle)
     if len(texts) < MIN_CLUES:
         return None
-    short = sum(len(WORD.findall(t)) <= SHORT_WORDS for t in texts) / len(texts)
+    short = sum(many >= VERSE_ANSWERS or len(WORD.findall(t)) <= SHORT_WORDS for t, many in texts) / len(texts)
     # type and indicators are derived: the file's come from view()
     # (an already viewed puzzle comes back as it is).
     import annotation
     puzzle = annotation.view_puzzle(puzzle)
-    anns = [e["annotation"] for e in puzzle["entries"]
+    anns = [e["annotation"] for e in [*puzzle["entries"], *(item for _, item in groups.line_clues(puzzle))]
             if isinstance(e.get("annotation"), dict) and isinstance(e["annotation"].get("type"), list)]
     if len(anns) >= ANNOTATED_SHARE * len(texts):
         plain = sum(map(is_plain, anns)) / len(anns)
@@ -80,6 +99,30 @@ def style(puzzle):
     date = puzzle.get("date") or ""
     if date and date < TEXT_BEFORE and short >= TEXT_SHORT_SHARE:
         return STRAIGHT
+    return None
+
+
+# Why a hinted puzzle has no difficulty band: {reason: (the pill's words after "not rated: ", the sentence)}. The index
+# carries it whole (`unrated`) for the app's picker, so the words are written here alone.
+UNRATED = {
+    "plain": ("plain definitions", "This puzzle's clues are plain definitions. Our rating measures how hard the "
+                                   "wordplay is, so it has nothing to measure here."),
+    "numbers": ("number puzzle", "This puzzle's answers are numbers. Our rating measures wordplay and how rare the "
+                                 "answer words are, so it has nothing to measure here."),
+    "running": ("one running text", "This puzzle's clues are printed as one running text. Our rating compares "
+                                    "puzzles clue by clue, and here no clue stands apart."),
+}
+
+
+def unrated(puzzle):
+    """The UNRATED reason of a hinted puzzle difficulty.py gives no band, else None. "running" is a puzzle none of
+    whose clues holds a hint of its own, so that nothing is left to explain in it and yet no clue is explained."""
+    if puzzle.get("numeric") is True:
+        return "numbers"
+    if is_straight(puzzle):
+        return "plain"
+    if not any(isinstance(item.get("annotation"), dict) for _, item in groups.clue_holders(puzzle)):
+        return "running"
     return None
 
 

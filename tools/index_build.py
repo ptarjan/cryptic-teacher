@@ -153,6 +153,9 @@ def index_row(path):
         # Written only for a puzzle whose clues have no wordplay
         # (tools/puzzle_style.py): the app notes it and drops the cryptic rungs.
         **({"style": style} if (style := puzzle_style.style(p)) else {}),
+        # Written only on a hinted puzzle difficulty.py leaves without a band: which reason of
+        # puzzle_style.UNRATED (the index's `unrated`), said where the band would be.
+        **({"unrated": why} if annotated and (why := puzzle_style.unrated(p)) else {}),
         # The papers that printed this puzzle again under their own numbers;
         # reindex() turns each into a `reprints` row and drops this.
         "reprintedIn": p.get("source", {}).get("reprintedIn", []),
@@ -532,7 +535,8 @@ def _reindex():
     for row in puzzles + unlisted:
         rating = ratings.get(row["id"])
         # Absent for puzzles with too little to go on — an unrated puzzle
-        # shows no badge rather than a made-up one.
+        # shows no badge rather than a made-up one, and a hinted one says why
+        # (`unrated`; tests/test_unrated_says_why.py).
         row["difficulty"] = rating and _badge(rating)
     _phase("difficulty, or the wait for it")
     # A reprint series is listed by its `reprints` rows alone, and is a paper
@@ -572,6 +576,7 @@ def _reindex():
              # name under the puzzle's title from it.
              "setterPages": setters.table(puzzles),
              "tags": puzzle_tags.TAGS,
+             "unrated": puzzle_style.UNRATED,
              "snitchRanges": snitch, "puzzles": puzzles, "reprints": reprints,
              "unlisted": unlisted}
     if not only:

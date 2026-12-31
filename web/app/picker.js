@@ -320,8 +320,9 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     // The row is one button, so a rating badge cannot be an <a> inside it: a tap on the badge goes to the page
     // explaining it.
     btn.onclick = (ev) => {
-      const rating = ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff, .badge.joy");
+      const rating = ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff, .badge.joy, .badge.unrated");
       if (rating) {
+        if (/\bunrated\b/.test(rating.className)) { location.href = at("difficulty/") + "#unrated"; return; }
         location.href = at((/\bjoy\b/.test(rating.className) ? "enjoyment/" : "difficulty/") + encodeURIComponent(String(rating.textContent).trim().toLowerCase()) + "/");
         return;
       }
