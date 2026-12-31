@@ -775,6 +775,16 @@ STANDS = {
     "3069535bcf338445": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
     "6d63ff24019df554": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "0e6f1f7ef4edfaff": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # Words lying somewhere down the columns (`columnWords`, listener-1192): asked only of a typed page whose preamble says so and of
+    # a puzzle with the key, which only typed pages file, after a page is read and joined. So no read or join changes. The keys
+    # named are those of master before the edits.
+    "bd349ddec6713549": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "ea6d9ff563bbb458": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # The `columnWords` form (listener-1192) and the diagram-number rule (listener-3323), put back after a commit took them
+    # out by mistake: asked only of typed pages and of puzzles with those keys, after a page is read and joined. So no read
+    # or join changes.
+    "07b8634157ede297": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "f2421b4dd4986d5d": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

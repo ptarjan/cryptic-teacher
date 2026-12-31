@@ -676,6 +676,12 @@
    "description": "An Alphabetical Inserts page: each across light holds one `printed` letter of the alphabet and the lists clue only the letters to its left and right (tools/inserts.py).",
    "const": true
   },
+  "columnWords": {
+   "description": "A page whose across lights are clued by one narrative and whose numbered clues are for words lying somewhere down the columns, in the columns' order (tools/column_words.py, Listener 1192): the columns the preamble gives a number of words, counted from 1, and that number. Every other column holds at least one word and fewer than that.",
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {"type": "integer", "minimum": 2}
+  },
   "numberedLists": {
    "description": "The page numbers each list of its clues from 1: every list by its printed name, the way its lights run and its first and last line, 1-based, in the order it is counted (tools/numbered_lists.py). `numbers`: the printed numbers of its lights in that order, where they are not 1, 2, 3. `from`: the first of its numbers, where they go on from the list before. On a clues-only record: the page numbers its lists so, and the grid built is numbered by the answers (clues_only._lists_build).",
    "type": "array",

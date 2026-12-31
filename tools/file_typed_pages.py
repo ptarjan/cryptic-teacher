@@ -145,6 +145,7 @@ from pathlib import Path
 import annex
 import barred_lights
 import byline
+import column_words
 import cube
 import damaged_print
 import downloads
@@ -2435,11 +2436,13 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     way has the light that ends there, which the page numbers where its answer starts. `page`'s "last" ({light: number},
     both_ends) says which clue names its light by the numbers at both its ends: the second starts no light. Nor does a
     number of `page`'s "lone" (settled_grid.checked). A run of `page`'s "bent" is a leg of a light that turns a corner
-    (settled_grid.bent_lights), which that line speaks for."""
+    (settled_grid.bent_lights), which that line speaks for. A number of `page`'s "moved" (settled_grid.put_right) runs in
+    order in the square the page prints it in."""
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
-    if not rg.in_order(numbers, (page or {}).get("bare") or ()):
+    moved = (page or {}).get("moved") or {}
+    if not rg.in_order({moved.get(c, c): n for c, n in numbers.items()}, (page or {}).get("bare") or ()):
         return None, None, f"the printed numbers do not run 1 to {len(numbers)} in reading order"
     cell = {n: c for c, n in numbers.items()}
     to_usual, off = {}, []
@@ -3467,6 +3470,15 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     alphabet = letters and inserts.SAYS.search(preamble or "")
     lone = not (parted or counted or note or opposite or loose) and len(typed) > 1 and len(carried) > 1 \
         and lone_clues([*typed.values()][0], carried[0], laid["clues"])
+    columned = column_words.SAYS.search(preamble or "")
+    if columned:  # a grid that prints no number, so no reader types one
+        if len(typed) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or len(whole) < 2 or not all(map(column_words.SAYS.search, whole)):
+            return None, {}, "held: words down the columns want two readers who type the grid and the preamble's words for them alike"
+        if laid["clues"] or not loose:
+            return None, {}, "held: words down the columns: every clue is a line of the .loose, the narrative first"
+        rows = [*typed.values()][0]
+        puzzle, why = column_words.puzzle_of(fgl.build({**laid, "clues": {}}, rows), rows, loose, next(iter(filter(None, carried)), {}), preamble)
+        return puzzle, {}, f"held: words down the columns: {why}" if why else None
     if not (parted or counted or note or opposite or lone or alphabet):
         return None
     if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
@@ -3535,13 +3547,14 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
     "unclued" as its cells, but a run of two, which is no light: with one, they are all "unnumberedRuns" too. Where
     `numbers` ({cell: printed number}) puts one in a square that starts no light (marker_numbers), the grid is filed
     with every number in its square, "squareLabels", and with "numbersInside" where a light's own is past its start. So is one
-    that leaves a number out, and one with a clue under a number of `beyond` ({cell: number}), which the diagram does not print
+    that leaves a number out, one whose diagram prints a number off its light (settled_grid.put_right), and one with a clue under a number of `beyond` ({cell: number}), which the diagram does not print
     (settled_grid.past_last): that light is "unnumbered"."""
     import reconstruct_grid as rg
     printed = {usual: int(key.split("-")[0]) for key, usual in to_usual.items()}
     cells = {f"{n}-{d}": c for (n, d), c in rg.light_cells(rows).items()}
     inside = bool(numbers) and any(numbers.get(cells[usual][0]) != n for usual, n in printed.items())
-    if inside or beyond or set(numbers or ()) - {c[0] for c in cells.values()} or numbers and max(numbers.values()) > len(numbers):
+    if inside or beyond or set(numbers or ()) - {c[0] for c in cells.values()} or numbers and (
+            max(numbers.values()) > len(numbers) or not rg.in_order(numbers)):
         puzzle["squareLabels"] = [["" if (y, x) in beyond else str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
     if inside:
         puzzle["numbersInside"] = True
@@ -9436,7 +9449,8 @@ def main(argv=None):
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
-                                            story=all(story_typed(d, stem) for d in pages[pid].values()),
+                                            story=all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
+                                                      for d in pages[pid].values()),
                                             loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0])
             if got:
                 grid_told[pid], rows[pid]["grid"] = {**got, "parts": parted.get("at") or set()}, " ".join(got["row"][1:])
@@ -10175,7 +10189,7 @@ def main(argv=None):
         # clues that count other words than their own: their lights' squares, and those of all a link takes, stand for the counts
         others = {k for k in counting_others(preamble_of(reading.get("preamble"), said)[0], forms_of.get(pid), [clues]) if k in cells}
         fuller.update({k: cells[k] for k in others})
-        joined = {k: sum(cells.get(g, 0) for g in dict.fromkeys([k, *(laid["clues"].get(k, {}).get("group") or ())])) for k in others}
+        spanned = {k: sum(cells.get(g, 0) for g in dict.fromkeys([k, *(laid["clues"].get(k, {}).get("group") or ())])) for k in others}
         proven, by_row = {}, []
         if told.get("misprint"):
             proven, why = misprint_proven(told, laid["clues"])
@@ -10435,7 +10449,7 @@ def main(argv=None):
                      if len(c) == 2 and (*c[0], d) in grid_told.get(pid, {}).get("unnumbered", ()) and c[0] not in carried[0]}
             seen["bare"], seen["parts"] = {c[0] for _, c in named}, grid_told.get(pid, {}).get("parts")
             idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none, seen["seen"])}
-            seen["lone"] = grid_told.get(pid, {}).get("lone")
+            seen["lone"], seen["moved"] = (grid_told.get(pid, {}).get(k) for k in ("lone", "moved"))
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}
@@ -10532,7 +10546,7 @@ def main(argv=None):
                 waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
                 if waived and numbered:  # the clues are still under their printed numbers
                     waived = {k: waived[lid] for k, lid in numbered[1].items() if lid in waived}
-            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **joined, **by_rule})
+            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **spanned, **by_rule})
             mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
