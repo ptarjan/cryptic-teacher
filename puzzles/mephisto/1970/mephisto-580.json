@@ -29,8 +29,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "40 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "ELEVATE",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "HEAVY",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CLAP",
+    "sure": 95,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "MAYBE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +71,51 @@
    "clue": {
     "text": "Count — true name hidden — from the East …",
     "enumeration": "9"
+   },
+   "solution": "ENUMERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Count",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hidden",
+         "at": 18,
+         "note": "hidden suggests something disguised, so the letters are given in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true name",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 36,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat from the Orient is travelling under an assumed identity.",
+     "walkthrough": "'Count' poses as a nobleman, but it is the verb.",
+     "definitionFit": "To count things is to list or number them one by one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Count"
+    }
    }
   },
   {
@@ -56,6 +129,30 @@
    "clue": {
     "text": "Lift — that makes one somewhat high!",
     "enumeration": "7"
+   },
+   "solution": "ELEVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lift",
+      "at": 0,
+      "meaning": "to raise something up"
+     },
+     {
+      "text": "makes one somewhat high",
+      "at": 12,
+      "meaning": "an informal sense: gets a person slightly drunk or exhilarated"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'High' suggests altitude after 'Lift', but it means tipsy.",
+     "definitionFit": "The verb means to raise physically, and informally to make a person slightly drunk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
    }
   },
   {
@@ -69,6 +166,74 @@
    "clue": {
     "text": "Having lost the lead unfortunately, skill is then required — or craftsmanship!",
     "enumeration": "12"
+   },
+   "solution": "NAVIGABILITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craftsmanship",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is then required",
+       "at": 42,
+       "note": "then says that the next piece comes afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 21,
+         "note": "unfortunately suggests that things have turned out badly, so the letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "lost the lead",
+           "at": 7,
+           "note": "the lead is the front letter, and it is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Having",
+           "at": 0
+          },
+          {
+           "gives": "H"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "skill",
+       "at": 36,
+       "gives": "ABILITY",
+       "note": "ability is skill or competence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A front runner who has been overtaken needs real talent to recover.",
+     "walkthrough": "'Craftsmanship' suggests a skilled worker's art; read it as something to do with a craft, meaning a boat.",
+     "definitionFit": "The craft here is a vessel, and this is its fitness to be steered or sailed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craftsmanship"
+    }
    }
   },
   {
@@ -82,6 +247,48 @@
    "clue": {
     "text": "A kind of ship in which the Italian goes to an Italian city",
     "enumeration": "5"
+   },
+   "solution": "MILAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Italian city",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 15,
+       "note": "in which says that one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A kind of ship",
+       "at": 0,
+       "gives": "MAN",
+       "note": "man is used for a ship in man-of-war and merchantman"
+      },
+      {
+       "words": "the Italian",
+       "at": 24,
+       "gives": "IL",
+       "note": "il is the Italian word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller from Rome sails home on an unusual vessel.",
+     "walkthrough": "'The Italian' looks like a person, but it is the word 'the' as an Italian would say it.",
+     "definitionFit": "It is the large city in Lombardy, in the north of Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -95,6 +302,40 @@
    "clue": {
     "text": "Hera had something in common with this goddess — other than that of blood relationship",
     "enumeration": "4"
+   },
+   "solution": "RHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this goddess — other than that of blood relationship",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "had something in common with",
+       "at": 5,
+       "note": "the two names have the same letters in common, though in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hera",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two Greek deities share something besides their family ties.",
+     "walkthrough": "The two are mother and daughter in Greek myth, which is the 'blood relationship'; what else they share is their letters.",
+     "definitionFit": "She was a Titaness of Greek myth, and the mother of Hera and Zeus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -108,6 +349,40 @@
    "clue": {
     "text": "The sort of flat in which to meet a member of Parliament",
     "enumeration": "4"
+   },
+   "solution": "TAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of flat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which to",
+       "at": 17,
+       "note": "in which points to the place where the letters are to be found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meet a member",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Westminster politician receives a visitor at a small apartment.",
+     "walkthrough": "'Flat' looks like an apartment, but it is the adjective meaning dull.",
+     "definitionFit": "A flat performance or story is dull and lacking in spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -121,6 +396,13 @@
    "clue": {
     "text": "Benefit — almost bleak — is still within reach",
     "enumeration": "9"
+   },
+   "solution": "AVAILABLE",
+   "annotationWithheld": {
+    "why": "Benefit — almost bleak — is still within reach: AVAIL (benefit) + ABLE, but ABLE needs 'bleak' both cut short and rearranged, and 'almost' is the only signal, so it would do two jobs",
+    "clue": "Benefit — almost bleak — is still within reach",
+    "answer": "AVAILABLE",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -134,6 +416,40 @@
    "clue": {
     "text": "Cruel scandal in which a petty poet was involved",
     "enumeration": "12"
+   },
+   "solution": "DELLACRUSCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a petty poet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 40,
+       "note": "involved can mean complicated or tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cruel scandal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor versifier was caught up in a vicious piece of gossip.",
+     "walkthrough": "The name belongs to a group of sentimental English versifiers in Florence in the 1780s, mocked by the satirist William Gifford; it comes from Florence's Accademia della Crusca.",
+     "definitionFit": "The word names a member of an affected school of minor English verse writers of the 1780s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -147,6 +463,43 @@
    "clue": {
     "text": "Pills once withdrawn appear still",
     "enumeration": "5"
+   },
+   "solution": "SLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appear still",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "withdrawn",
+       "at": 11,
+       "note": "withdrawn means drawn back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pills once",
+       "at": 0,
+       "gives": "PEELS",
+       "note": "to pill is an old verb meaning to strip off skin or bark, so pills once meant peels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tablets taken off the market can apparently be bought.",
+     "walkthrough": "'Pills' looks like tablets, but it is an old verb; 'still' means motionless, not 'even now'.",
+     "definitionFit": "Someone at rest in bed at night lies motionless, and so appears still."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pills"
+    }
    }
   },
   {
@@ -160,6 +513,41 @@
    "clue": {
     "text": "… eagerly longing for the return of a popular female singer",
     "enumeration": "4"
+   },
+   "solution": "AVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eagerly longing",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "for the return of",
+       "at": 18,
+       "note": "a return is a journey back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a popular female singer",
+       "at": 36,
+       "gives": "DIVA",
+       "note": "a diva is a celebrated woman vocalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans are desperate for a star vocalist to make a comeback.",
+     "definitionFit": "Someone eagerly longing for a thing is keen or greedy for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -173,6 +561,51 @@
    "clue": {
     "text": "It's wonderful — how many unravel ravel!",
     "enumeration": "6"
+   },
+   "solution": "MARVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's wonderful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "how many",
+       "at": 17,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, used in crosswords for a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unravel",
+         "at": 26,
+         "note": "to unravel is to pull threads apart, so the letters are disentangled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ravel",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted at the number of people who can undo tangles.",
+     "walkthrough": "'Unravel ravel' looks like a play on two words that can mean the same thing; one is an instruction and the other its raw material.",
+     "definitionFit": "A thing that is wonderful is a wonder, something to be amazed at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unravel"
+    }
    }
   },
   {
@@ -186,6 +619,60 @@
    "clue": {
     "text": "Such runners must be cunning to go round without hesitation",
     "enumeration": "6"
+   },
+   "solution": "MILERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such runners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 41,
+       "note": "without has its old sense of outside, so one piece lies outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to go round",
+         "at": 29,
+         "note": "to go round is to turn about, so the letters face the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cunning",
+         "at": 21,
+         "gives": "SLIM",
+         "note": "slim can mean crafty, a sense that came from Afrikaans"
+        }
+       ]
+      },
+      {
+       "words": "hesitation",
+       "at": 49,
+       "gives": "ER",
+       "note": "er is the sound made by a speaker who pauses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Athletes need guile to complete a lap with no pause.",
+     "walkthrough": "'Without' looks like 'lacking', but it means 'outside', the opposite of 'within'.",
+     "definitionFit": "They are athletes who race over a distance of 1,760 yards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -199,6 +686,48 @@
    "clue": {
     "text": "Result of a volunteer going in the night before a festival",
     "enumeration": "6"
+   },
+   "solution": "EVOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going in",
+       "at": 22,
+       "note": "going in means entering, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the night before a festival",
+       "at": 31,
+       "gives": "EVE",
+       "note": "an eve is the evening or day before a feast, as with Christmas"
+      },
+      {
+       "words": "a volunteer",
+       "at": 10,
+       "gives": "VOL",
+       "note": "vol. is an abbreviation for volunteer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helper turned up early, the evening before the festivities, and this is what came of it.",
+     "walkthrough": "'Result' looks like a noun, but it is a verb here.",
+     "definitionFit": "To result is to come about or develop out of what went before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Result"
+    }
    }
   },
   {
@@ -212,6 +741,48 @@
    "clue": {
     "text": "I'm not fresh — as one might say when shut in",
     "enumeration": "6"
+   },
+   "solution": "IMPALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shut in",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "as one might say",
+       "at": 16,
+       "note": "the phrase presents the pieces as a spoken remark, so they are simply said one after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "not fresh",
+       "at": 4,
+       "gives": "PALE",
+       "note": "someone who does not look fresh and healthy is pale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person kept indoors admits to feeling stale.",
+     "walkthrough": "The definition is an old sense of the verb, to do with a pale: a fence of stakes, as in 'beyond the pale'.",
+     "definitionFit": "An old meaning of the verb is to enclose with a fence of stakes, so to shut in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
    }
   },
   {
@@ -225,6 +796,41 @@
    "clue": {
     "text": "This may be calamitous to some but profitable to others",
     "enumeration": "5"
+   },
+   "solution": "FATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be calamitous to some",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "profitable",
+       "at": 35,
+       "gives": "FAT",
+       "note": "fat can mean lucrative, as in a fat contract"
+      },
+      {
+       "words": "to others",
+       "at": 46,
+       "gives": "AL",
+       "note": "al. is short for the Latin alii, others, as in et al."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person's disaster is another person's gain.",
+     "walkthrough": "'Others' needs the Latin abbreviation familiar from 'et al.'",
+     "definitionFit": "Something calamitous brings ruin or death to those it strikes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
    }
   },
   {
@@ -238,6 +844,50 @@
    "clue": {
     "text": "Anticipation on account of a broken-up estate",
     "enumeration": "9"
+   },
+   "solution": "FORETASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anticipation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on account of",
+       "at": 13,
+       "gives": "FOR",
+       "note": "for can mean because of, or on account of"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken-up",
+         "at": 29,
+         "note": "something broken up is in pieces, so the letters are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "estate",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The heirs look forward to the division of some family land.",
+     "definitionFit": "It is a sample of something to come, enjoyed or suffered in anticipation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -251,6 +901,43 @@
    "clue": {
     "text": "Rows which are audible and visible expressions of grief",
     "enumeration": "5"
+   },
+   "solution": "TIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TIERS",
+     "indicators": [
+      {
+       "text": "audible",
+       "at": 15,
+       "note": "audible means able to be heard, so a word is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "visible expressions of grief",
+       "at": 27,
+       "gives": "TEARS",
+       "note": "tears are drops from the eyes that show sorrow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy domestic quarrels end in weeping.",
+     "walkthrough": "'Rows' suggests quarrels, but it rhymes with 'toes' here.",
+     "definitionFit": "Rows of seats rising one above another, as in a theatre, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rows"
+    }
    }
   },
   {
@@ -264,6 +951,42 @@
    "clue": {
     "text": "Was Napoleon one after his escape from Elba?",
     "enumeration": "5"
+   },
+   "solution": "EXILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Napoleon one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after his escape from",
+       "at": 17,
+       "gives": "EX",
+       "note": "ex is Latin for out of, the state of someone who has got away from a place"
+      },
+      {
+       "words": "Elba",
+       "at": 39,
+       "gives": "ILE",
+       "note": "Elba is an island, and the French for island is ile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history question about the emperor's status once he had fled his island.",
+     "walkthrough": "Napoleon was banished to the Mediterranean island of Elba in 1814 and got away in 1815; a Frenchman would call the place an 'île'.",
+     "definitionFit": "Napoleon was a person banished from his country, which is what the noun means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -277,6 +1000,53 @@
    "clue": {
     "text": "Struggle for lives in past surroundings",
     "enumeration": "7"
+   },
+   "solution": "AGONISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struggle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one piece sits within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 27,
+       "note": "surroundings are what lies all about something, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "past",
+       "at": 22,
+       "gives": "AGONE",
+       "note": "agone is an archaic form of ago, meaning past"
+      },
+      {
+       "words": "lives",
+       "at": 13,
+       "gives": "IS",
+       "note": "to live is to exist or be, so lives means is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People fight to survive in the conditions of a bygone age.",
+     "walkthrough": "'Lives' looks like the plural of 'life', but it is the verb.",
+     "definitionFit": "To struggle mentally over something is to suffer great anguish about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lives"
+    }
    }
   },
   {
@@ -290,6 +1060,29 @@
    "clue": {
     "text": "Strong, as liquor of high specific gravity",
     "enumeration": "5"
+   },
+   "solution": "HEAVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong, as liquor",
+      "at": 0,
+      "meaning": "said of a drink such as port or stout that is strong in alcohol"
+     },
+     {
+      "text": "of high specific gravity",
+      "at": 18,
+      "meaning": "dense, so weighing a lot for its size"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one description of a drink, since brewers measure specific gravity; cut it after 'liquor' and each part defines the same word.",
+     "definitionFit": "A strong drink such as port is described this way, and so is any dense substance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gravity"
+    }
    }
   },
   {
@@ -303,6 +1096,30 @@
    "clue": {
     "text": "Pat — in Scotland — gets suddenly put into prison",
     "enumeration": "4"
+   },
+   "solution": "CLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat — in Scotland",
+      "at": 0,
+      "meaning": "a Scots use of the word: to stroke or tap with affection, as one does a dog"
+     },
+     {
+      "text": "gets suddenly put into prison",
+      "at": 20,
+      "meaning": "the verb used with 'in jail' or 'in irons' for locking someone up at once"
+     }
+    ],
+    "explanation": {
+     "surface": "An Irishman visiting Scotland is abruptly locked up.",
+     "walkthrough": "'Pat' looks like a man's name, but it is a friendly touch, for which Scots has its own word.",
+     "definitionFit": "In Scots it is an affectionate pat; it is also the verb for throwing someone promptly into jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pat"
+    }
    }
   },
   {
@@ -316,6 +1133,40 @@
    "clue": {
     "text": "To use this shield is a great mistake",
     "enumeration": "5"
+   },
+   "solution": "TARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To use this shield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mistake",
+       "at": 30,
+       "note": "a mistake is something gone wrong, so the letters are wrongly ordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior is warned against picking the wrong piece of armour.",
+     "walkthrough": "'Great mistake' reads as one phrase, but the two words have separate jobs.",
+     "definitionFit": "It is an old word for a small round shield, of the kind carried by Highlanders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
    }
   },
   {
@@ -329,6 +1180,47 @@
    "clue": {
     "text": "Deal with — but without a concession to customers",
     "enumeration": "4"
+   },
+   "solution": "TRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concession to customers",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 16,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deal with",
+       "at": 0,
+       "gives": "TREAT",
+       "note": "to treat a subject or a patient is to deal with it"
+      },
+      {
+       "words": "a",
+       "at": 24,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper is told to do business but offer no discount.",
+     "walkthrough": "The definition is an old trade term, often met in the phrase 'tare and tret'.",
+     "definitionFit": "It was an allowance, usually 4 lb in every 104, made to buyers of goods for waste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -342,6 +1234,60 @@
    "clue": {
     "text": "Unusual metre at the end of a yard — so called",
     "enumeration": "6"
+   },
+   "solution": "TERMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so called",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the ordinary, so the letters are not in their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "metre",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at the end of",
+         "at": 14,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yard",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange continental measure is tacked on to an imperial one.",
+     "definitionFit": "Something so called has been given that name or description."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yard"
+    }
    }
   },
   {
@@ -355,6 +1301,58 @@
    "clue": {
     "text": "Only a glance — yet she is wrong about what may be called love",
     "enumeration": "7"
+   },
+   "solution": "EYESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only a glance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is wrong",
+         "at": 24,
+         "note": "wrong means not as it should be, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yet she",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "what may be called love",
+       "at": 39,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so it is written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman mistakes a passing look for romance.",
+     "walkthrough": "'Love' suggests romance, but it is the tennis score.",
+     "definitionFit": "Strictly it is the range of sight, how far one can see; dictionaries add the sense of a glance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -368,6 +1366,40 @@
    "clue": {
     "text": "Operations once held in favour — especially by quacks!",
     "enumeration": "4"
+   },
+   "solution": "URES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operations once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "held in",
+       "at": 16,
+       "note": "held in means contained, so the letters are found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favour — especially by quacks",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bogus doctors used to be keen on a certain kind of surgery.",
+     "walkthrough": "'Operations' suggests surgery; 'once' warns that the word is obsolete.",
+     "definitionFit": "It is an obsolete word for practices or workings, hence operations of a former time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Operations"
+    }
    }
   },
   {
@@ -381,6 +1413,58 @@
    "clue": {
     "text": "This may possibly include British Railways — because it's safe",
     "enumeration": "5"
+   },
+   "solution": "AMBRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safe",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "include",
+       "at": 18,
+       "note": "to include is to contain, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 9,
+         "note": "possibly suggests other arrangements could be made of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "may",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "British Railways",
+       "at": 26,
+       "gives": "BR",
+       "note": "BR was the abbreviation for Britain's nationalised railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trains may be on a list of secure ways to travel.",
+     "walkthrough": "'Safe' looks like an adjective, but it is a noun: a meat safe is a ventilated cupboard for food.",
+     "definitionFit": "A safe, in the sense of a cupboard for storing food, is a pantry or larder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "safe"
+    }
    }
   },
   {
@@ -394,6 +1478,42 @@
    "clue": {
     "text": "Small child with ability — so we hear",
     "enumeration": "4"
+   },
+   "solution": "MITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MITE",
+     "indicators": [
+      {
+       "text": "so we hear",
+       "at": 27,
+       "note": "the phrase points to what reaches the ear, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ability",
+       "at": 17,
+       "gives": "MIGHT",
+       "note": "might is power, the ability to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a youngster is gifted.",
+     "definitionFit": "A small child, especially one to be pitied, is called this, as in 'poor little' one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -407,6 +1527,44 @@
    "clue": {
     "text": "Gong which is struck to interfere unnecessarily by the sound of it",
     "enumeration": "5"
+   },
+   "solution": "MEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gong which is struck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MEDAL",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 48,
+       "note": "the phrase tells you to go by the ear, so a word is taken as it is said and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to interfere unnecessarily",
+       "at": 21,
+       "gives": "MEDDLE",
+       "note": "to meddle is to interfere in what is not one's business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bangs a noisy instrument just to disturb people.",
+     "walkthrough": "'Gong' is British services' slang for a decoration, and such things are 'struck' in metal, as coins are.",
+     "definitionFit": "British slang calls a military decoration a gong, and it is struck, or stamped, from metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "struck"
+    }
    }
   },
   {
@@ -420,6 +1578,39 @@
    "clue": {
     "text": "Give a new price — to lure Eva out!",
     "enumeration": "7"
+   },
+   "solution": "REVALUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give a new price",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 31,
+       "note": "out can mean astray or not in order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lure Eva",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone changes the asking price to tempt a woman from her home.",
+     "definitionFit": "To assess what something is worth afresh is to put a new price on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -433,6 +1624,40 @@
    "clue": {
     "text": "One side of a vessel which goes alongside",
     "enumeration": "5"
+   },
+   "solution": "ABEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alongside",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "side of a vessel",
+       "at": 4,
+       "gives": "BEAM",
+       "note": "the beam is the side of a ship, as in 'on the starboard beam'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat is coming up beside another.",
+     "definitionFit": "A nautical word for a position level with a ship's side, so alongside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -446,6 +1671,66 @@
    "clue": {
     "text": "Here he spent an hour and then departed — puffed up with success!",
     "enumeration": "5"
+   },
+   "solution": "ELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "puffed up with success",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and then",
+       "at": 22,
+       "note": "and then says that the next piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "spent",
+         "at": 8,
+         "note": "something spent is used up and gone, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he",
+         "at": 5,
+         "gives": "HE",
+         "note": "the pronoun he is used just as it is printed"
+        },
+        {
+         "words": "an hour",
+         "at": 14,
+         "gives": "H",
+         "note": "h is the abbreviation for hour"
+        }
+       ]
+      },
+      {
+       "words": "departed",
+       "at": 31,
+       "gives": "LATE",
+       "note": "the late Mr Smith is the departed Mr Smith: late means dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smug visitor stayed for sixty minutes and left.",
+     "walkthrough": "'Departed' looks like 'went away', but it is the adjective for someone who has died.",
+     "definitionFit": "It is an old adjective for being lifted up in spirits or made proud by success."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "departed"
+    }
    }
   },
   {
@@ -459,6 +1744,52 @@
    "clue": {
     "text": "Yeomen secretly hid this serf in a retreat",
     "enumeration": "4"
+   },
+   "solution": "ESNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this serf",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in a retreat",
+       "at": 30,
+       "note": "a retreat is a movement back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "hid",
+         "at": 16,
+         "note": "hid means concealed, so the letters lie inside the neighbouring words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yeomen secretly",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kindly farmers conceal a runaway from his lord.",
+     "walkthrough": "'Retreat' looks like a refuge, but it means a withdrawal.",
+     "definitionFit": "It was the name for a slave or labourer of the lowest class in Anglo-Saxon England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
    }
   },
   {
@@ -472,6 +1803,28 @@
    "clue": {
     "text": "This is a possibility — perhaps!",
     "enumeration": "5"
+   },
+   "solution": "MAYBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is a possibility",
+      "at": 0,
+      "meaning": "said as two words, a statement that a thing could exist or be so"
+     },
+     {
+      "text": "perhaps",
+      "at": 24,
+      "meaning": "the ordinary adverb of uncertainty"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Split in two, the first half of the clue states that a thing could exist; run together, it is an ordinary adverb.",
+     "definitionFit": "Both express uncertainty: something could be the case, and the everyday adverb for that doubt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -485,6 +1838,41 @@
    "clue": {
     "text": "A stake which got Spenser's back up",
     "enumeration": "4"
+   },
+   "solution": "ABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenser's back up",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "stake",
+       "at": 2,
+       "gives": "BET",
+       "note": "a bet is a sum of money staked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp post annoyed an Elizabethan poet.",
+     "walkthrough": "'Got Spenser's back up' looks like 'annoyed him'; Edmund Spenser is named because old spellings and uses in his poetry are a crossword staple.",
+     "definitionFit": "To back someone up is to support or encourage them; Spenser also used the word as a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -498,6 +1886,39 @@
    "clue": {
     "text": "Discontinuance of practice is used in trouble …",
     "enumeration": "6"
+   },
+   "solution": "DISUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discontinuance of practice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in trouble",
+       "at": 35,
+       "note": "being in trouble suggests disorder, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is used",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stopping work is a tactic people turn to when things go wrong.",
+     "definitionFit": "When a practice is discontinued it is no longer followed or employed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "practice"
+    }
    }
   },
   {
@@ -511,6 +1932,51 @@
    "clue": {
     "text": "… and discontinuance is bound — though only at first — to extend",
     "enumeration": "6"
+   },
+   "solution": "BREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discontinuance",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "though only at first",
+         "at": 32,
+         "note": "only at first limits the choice to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bound",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "to extend",
+       "at": 55,
+       "gives": "REACH",
+       "note": "to reach is to stretch out or extend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stoppage is certain to drag on, at least to begin with.",
+     "walkthrough": "'Bound to extend' reads as 'certain to go on', but the two parts are used separately.",
+     "definitionFit": "A gap or break in something is an interruption, a discontinuance of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -524,6 +1990,56 @@
    "clue": {
     "text": "Wait for a patient's end, doctor!",
     "enumeration": "6"
+   },
+   "solution": "ATTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 21,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "patient's",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 26,
+       "gives": "TEND",
+       "note": "to doctor someone is to tend them, giving medical care"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician is told to hang on until someone in his care dies.",
+     "walkthrough": "'Doctor' looks like the person being addressed, but it is a verb.",
+     "definitionFit": "An old sense of the verb is to await or be in store for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -537,6 +2053,58 @@
    "clue": {
     "text": "In Hindu mythology the first mortal may turn against one",
     "enumeration": "4"
+   },
+   "solution": "YAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Hindu mythology the first mortal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 45,
+       "note": "against means right up next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 40,
+         "note": "to turn is to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "may",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 53,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first human being in Indian legend might become somebody's enemy.",
+     "walkthrough": "The figure is better known as the Hindu god of the dead: being the first man to die, he became ruler of those who followed.",
+     "definitionFit": "In Hindu tradition he was the first man to die, and so became the god of the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -550,6 +2118,59 @@
    "clue": {
     "text": "What will make steam evaporate under canvas? This will",
     "enumeration": "9"
+   },
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This will",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 31,
+       "note": "being under a covering is being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "canvas",
+       "at": 37,
+       "gives": "TENT",
+       "note": "campers under canvas are sleeping in a tent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "evaporate",
+         "at": 21,
+         "note": "to evaporate is to disperse, so the letters scatter into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steam",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers want to know how to clear condensation.",
+     "walkthrough": "'This will' looks like the start of a reply, but 'will' is a noun: the document that disposes of a dead person's property.",
+     "definitionFit": "A will is the legal document setting out who inherits, as in 'last will and' this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
    }
   }
  ]

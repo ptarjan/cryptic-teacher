@@ -29,8 +29,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "36 entries, 84 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "TINT",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FINE",
+    "sure": 88,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "CLOSE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "COME",
+    "sure": 77,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "LED",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "TRAINS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +81,75 @@
    "clue": {
     "text": "Inducement to get a hostile G.I. to Vietnam — it's not easy at first",
     "enumeration": "10"
+   },
+   "solution": "MOTIVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inducement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hostile",
+       "at": 20,
+       "note": "hostile suggests forces in conflict, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "G.I. to",
+       "at": 28,
+       "gives": "OITO",
+       "note": "the clue prints a G where the letters needed include a second O"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 51,
+         "note": "not tells the solver that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vietnam",
+         "at": 36,
+         "gives": "VIETNAM"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "at first",
+           "at": 60,
+           "note": "at first points to the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "easy",
+           "at": 55
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Persuading a belligerent American soldier to go to war is hard to begin with.",
+     "walkthrough": "The setter seems to have slipped: the fodder as printed has a G, but the grid word needs a second O instead.",
+     "definitionFit": "What drives a person to act is an incentive for doing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "easy"
+    }
    }
   },
   {
@@ -56,6 +163,41 @@
    "clue": {
     "text": "Just imagine — this is both round and long",
     "enumeration": "5"
+   },
+   "solution": "OPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just imagine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 28,
+       "gives": "O",
+       "note": "O is a round letter"
+      },
+      {
+       "words": "long",
+       "at": 38,
+       "gives": "PINE",
+       "note": "to pine is to long for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are invited to picture something circular and lengthy.",
+     "walkthrough": "'Long' looks like a measurement beside 'round', but it is a verb of yearning.",
+     "definitionFit": "To suppose or be of the view that something is so is to imagine it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -69,6 +211,29 @@
    "clue": {
     "text": "Shade in which one may get lost in Scotland",
     "enumeration": "4"
+   },
+   "solution": "TINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shade",
+      "at": 0,
+      "meaning": "a variety of a colour, or a slight colouring"
+     },
+     {
+      "text": "lost in Scotland",
+      "at": 27,
+      "meaning": "a Scots past participle of 'tine', meaning to lose"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Scotland' signals a dialect word: Scots has the verb 'tine', to lose, and this is its past form.",
+     "definitionFit": "One sense is a hue; the other is the Scots word for mislaid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shade"
+    }
    }
   },
   {
@@ -82,6 +247,40 @@
    "clue": {
     "text": "This is made in torrid Vita glass",
     "enumeration": "12"
+   },
+   "solution": "VITRODITRINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glass",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 8,
+       "note": "made means constructed, so the letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in torrid Vita",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain sort of glazing is manufactured in hot conditions.",
+     "walkthrough": "Vita glass was a real brand of window glass that let ultraviolet light through, so the last two words look inseparable; they must be split.",
+     "definitionFit": "This is Venetian lacework glassware, decorated with fine threads of white or colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vita"
+    }
    }
   },
   {
@@ -95,6 +294,54 @@
    "clue": {
     "text": "It may be nice — telling the English the news",
     "enumeration": "12"
+   },
+   "solution": "INTELLIGENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the news",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 3,
+         "note": "may be suggests another possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 10
+        },
+        {
+         "words": "telling",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "the English",
+       "at": 25,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It could be pleasant to inform people in England of what has happened.",
+     "definitionFit": "In an older sense this means information or tidings received."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
    }
   },
   {
@@ -108,6 +355,13 @@
    "clue": {
     "text": "Attempts to turn — more than once",
     "enumeration": "4"
+   },
+   "solution": "NOES",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Attempts to turn — more than once'. The crossings fix all four letters as NOES, but no reading of these words builds or defines it, so a word is probably missing or misread; the page is needed.",
+    "clue": "Attempts to turn — more than once",
+    "answer": "NOES",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -121,6 +375,48 @@
    "clue": {
     "text": "Cut in Rome but is seen about at any time",
     "enumeration": "7"
+   },
+   "solution": "SEVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is seen about",
+       "at": 16,
+       "note": "something seen about another thing is found on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Rome but",
+       "at": 4,
+       "gives": "SED",
+       "note": "sed is the Latin word for but"
+      },
+      {
+       "words": "at any time",
+       "at": 30,
+       "gives": "EVER",
+       "note": "ever means at any time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person snubbed in the Italian capital still turns up there all the time.",
+     "walkthrough": "'In Rome' signals a Latin word, not a place to visit.",
+     "definitionFit": "Something cut right through has been separated or detached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -134,6 +430,47 @@
    "clue": {
     "text": "Feel hurt in a set before long",
     "enumeration": "9"
+   },
+   "solution": "PRESENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before long",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a set",
+       "at": 13,
+       "gives": "PLY",
+       "note": "a ply can be a set of layers or strands"
+      },
+      {
+       "words": "Feel hurt",
+       "at": 0,
+       "gives": "RESENT",
+       "note": "to resent something is to feel hurt or bitter about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will soon be offended among their circle of friends.",
+     "definitionFit": "Something that will happen soon will happen in a little while."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -147,6 +484,48 @@
    "clue": {
     "text": "When one is in a jet, pluck is needed",
     "enumeration": "6"
+   },
+   "solution": "SPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pluck",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a jet",
+       "at": 15,
+       "gives": "SPIRT",
+       "note": "a spirt, also spelt spurt, is a sudden jet of liquid"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flying in a fast aircraft calls for courage.",
+     "walkthrough": "The jet is a gush of liquid, not an aircraft, and it takes the less common spelling with an I.",
+     "definitionFit": "Both mean courage and determination."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jet"
+    }
    }
   },
   {
@@ -160,6 +539,42 @@
    "clue": {
     "text": "Slippery type, when overdrawn, is staggered!",
     "enumeration": "6"
+   },
+   "solution": "REELED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "staggered",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "overdrawn",
+       "at": 20,
+       "gives": "RED",
+       "note": "overdrawn means in the red, so the other piece goes in RED"
+      },
+      {
+       "words": "Slippery type",
+       "at": 0,
+       "gives": "EEL",
+       "note": "an eel is proverbially slippery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty character is shocked to find the bank account empty.",
+     "walkthrough": "'Overdrawn' does two things in one phrase: a person in debt is in the red, and that is where the slippery creature is found.",
+     "definitionFit": "A person who lurched or swayed about was unsteady on their feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overdrawn"
+    }
    }
   },
   {
@@ -173,6 +588,47 @@
    "clue": {
     "text": "A seducer makes love in an underhand way",
     "enumeration": "6"
+   },
+   "solution": "UNDOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A seducer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an underhand way",
+       "at": 24,
+       "gives": "UNDER",
+       "note": "under can describe something done secretly or beneath the surface"
+      },
+      {
+       "words": "love",
+       "at": 16,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philanderer carries on affairs deceitfully.",
+     "definitionFit": "In old use, one who ruins another person's virtue brings about their downfall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -186,6 +642,30 @@
    "clue": {
     "text": "When this is drawn there's no rent — it's a final settlement",
     "enumeration": "4"
+   },
+   "solution": "FINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this is drawn there's no rent",
+      "at": 0,
+      "meaning": "to 'draw' a tear in this way is to mend it so neatly that it cannot be seen"
+     },
+     {
+      "text": "a final settlement",
+      "at": 42,
+      "meaning": "in old law, an agreement that brought a suit over land to an end"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The rent is a tear in cloth, not money owed to a landlord; the word joins 'draw' to name an invisible kind of mending.",
+     "definitionFit": "One sense comes from invisible mending of cloth, the other from the legal ending of a dispute."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rent"
+    }
    }
   },
   {
@@ -199,6 +679,41 @@
    "clue": {
     "text": "Sentence for which, however, allowance must be made",
     "enumeration": "6"
+   },
+   "solution": "ASSIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sentence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "however",
+       "at": 20,
+       "gives": "AS",
+       "note": "as can mean however or though, in phrases such as 'rich as they are'"
+      },
+      {
+       "words": "allowance",
+       "at": 29,
+       "gives": "SIZE",
+       "note": "a size was once a fixed portion of food and drink, as at Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge's punishment should take the circumstances into account.",
+     "walkthrough": "'Size' for an allowance is an old sense, still found in the Cambridge word 'sizar', a student given rations.",
+     "definitionFit": "In old use this could mean a judgment given by a court or jury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sentence"
+    }
    }
   },
   {
@@ -212,6 +727,60 @@
    "clue": {
     "text": "Scottish firm — when it's taken over at the eleventh hour",
     "enumeration": "6"
+   },
+   "solution": "STIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish firm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 37,
+       "note": "at places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "taken over",
+         "at": 26,
+         "note": "taken over suggests being turned over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 21,
+         "gives": "ITS",
+         "note": "the letters of it's, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "the eleventh hour",
+       "at": 40,
+       "gives": "EVE",
+       "note": "the eve is the time just before an event, as the eleventh hour is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business north of the border is bought up at the last minute.",
+     "walkthrough": "'Scottish' marks a dialect word, and 'firm' is an adjective rather than a business.",
+     "definitionFit": "This is a Scots adjective for something stiff, steady or resolute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -225,6 +794,41 @@
    "clue": {
     "text": "Sets haphazardly connected with present rises — haphazardly!",
     "enumeration": "12"
+   },
+   "solution": "INTERSPERSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sets haphazardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "haphazardly",
+       "at": 48,
+       "pick": 2,
+       "note": "haphazardly means at random, so the letters fall in no fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "present rises",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Random groups are linked to random increases happening now.",
+     "walkthrough": "The clue prints 'haphazardly' twice, and each has its own job: the first belongs to the definition.",
+     "definitionFit": "To place things here and there among others is to scatter them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sets"
+    }
    }
   },
   {
@@ -238,6 +842,40 @@
    "clue": {
     "text": "For an exceptional grantee it is made up of parts",
     "enumeration": "9"
+   },
+   "solution": "INTEGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made up of parts",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exceptional",
+       "at": 7,
+       "note": "exceptional means out of the ordinary, so the usual letter order is broken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grantee it",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A special recipient of an award gets something assembled from pieces.",
+     "walkthrough": "The answer is the adjective here, not the more familiar verb.",
+     "definitionFit": "As an adjective this describes a whole that is composed of separate components."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exceptional"
+    }
    }
   },
   {
@@ -251,6 +889,29 @@
    "clue": {
     "text": "Narrow passage in a street which is crowded",
     "enumeration": "5"
+   },
+   "solution": "CLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow passage in a street",
+      "at": 0,
+      "meaning": "an alley or entry leading off a street, a term used especially in Scotland"
+     },
+     {
+      "text": "crowded",
+      "at": 36,
+      "meaning": "packed tightly together, with little space between"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one description of a packed alley; cut it before 'which' and there are two senses.",
+     "definitionFit": "The noun is an alley off a street; the adjective describes things packed tightly together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowded"
+    }
    }
   },
   {
@@ -264,6 +925,49 @@
    "clue": {
     "text": "Fawn's not soft now, though it was soft once",
     "enumeration": "4"
+   },
+   "solution": "CREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it was soft once",
+      "at": 28,
+      "note": "'soft' was once a verb meaning to soften"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 7,
+       "note": "not tells the solver that something is to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fawn",
+       "at": 0,
+       "gives": "CREEP",
+       "note": "to creep is to behave in a servile, fawning way"
+      },
+      {
+       "words": "soft",
+       "at": 11,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young deer has lost the tenderness it had when it was younger.",
+     "walkthrough": "'Once' points to an obsolete verb: Spenser used 'soft' for 'soften'. The answer is a dialect verb used of grain.",
+     "definitionFit": "This is to soften grain by boiling or soaking it, and 'soft' was formerly a verb with that sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fawn"
+    }
    }
   },
   {
@@ -277,6 +981,66 @@
    "clue": {
     "text": "Perfume upsets me — when almost defective",
     "enumeration": "6"
+   },
+   "solution": "EMBALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfume",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsets",
+         "at": 8,
+         "note": "upsets means overturns, so in a down light the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 25,
+         "note": "almost means not quite all of a word, so its last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "defective",
+         "at": 32,
+         "gives": "BALMY",
+         "note": "balmy, like barmy, can mean weak in the mind"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scent makes someone ill when it has nearly gone off.",
+     "walkthrough": "'Perfume' looks like a noun, but it is a verb here.",
+     "definitionFit": "As a verb, this can mean to fill with a sweet scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Perfume"
+    }
    }
   },
   {
@@ -290,6 +1054,47 @@
    "clue": {
     "text": "Sordid gain is a snare in which one gets caught",
     "enumeration": "5"
+   },
+   "solution": "LUCRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sordid gain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which one gets",
+       "at": 23,
+       "note": "in which one gets shows that something goes within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a snare",
+       "at": 15,
+       "gives": "LURE",
+       "note": "a lure is a bait or trap"
+      },
+      {
+       "words": "caught",
+       "at": 41,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dishonest profit is a trap that ends in arrest.",
+     "definitionFit": "This is money or profit, often called 'filthy' when it is made shamefully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {
@@ -303,6 +1108,29 @@
    "clue": {
     "text": "When this is off it's a conclusion one has to reach in the solution",
     "enumeration": "4"
+   },
+   "solution": "COME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this is off it's a conclusion",
+      "at": 0,
+      "meaning": "joined to 'off', this makes an old noun for a conclusion or an evasion"
+     },
+     {
+      "text": "reach in the solution",
+      "at": 46,
+      "meaning": "to arrive at, as one arrives at an answer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Off' looks like a cancellation, but it is a word to be attached to the answer.",
+     "definitionFit": "Adding 'off' gives an old noun for a conclusion, and the plain verb means to arrive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -316,6 +1144,68 @@
    "clue": {
     "text": "Lively sort of narrative which is shortened before being returned",
     "enumeration": "7"
+   },
+   "solution": "ALLEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shortened",
+         "at": 34,
+         "note": "shortened means cut down, so the end of a word is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "narrative",
+         "at": 15,
+         "gives": "ALLEGORY",
+         "note": "an allegory is a story with a second, symbolic meaning"
+        },
+        {
+         "gives": "ORY"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "being returned",
+         "at": 51,
+         "note": "being returned means going back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "before",
+         "at": 44,
+         "gives": "OR",
+         "note": "or is an old word for before, as in 'or ever'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirited kind of story is cut down and then sent back to its author.",
+     "walkthrough": "'Before' looks like part of the instructions, but it supplies letters through an archaic sense found in the Bible.",
+     "definitionFit": "In music this Italian term tells players to be brisk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -329,6 +1219,46 @@
    "clue": {
     "text": "Though he composed poetry he wasn't quite a bard",
     "enumeration": "3"
+   },
+   "solution": "POE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though he composed poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "wasn't quite",
+       "at": 29,
+       "note": "wasn't quite means falling a little short, so the last letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bard",
+       "at": 42,
+       "gives": "POET",
+       "note": "a bard is a poet"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse fell short of being a great one.",
+     "walkthrough": "The slight is only about spelling: the author of 'The Raven' has one letter too few for the profession.",
+     "definitionFit": "Edgar Allan of that surname wrote verse such as 'The Raven' and 'Annabel Lee'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quite"
+    }
    }
   },
   {
@@ -342,6 +1272,40 @@
    "clue": {
     "text": "It's a very very long way — to get out of a scrape",
     "enumeration": "6"
+   },
+   "solution": "PARSEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a very very long way",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get out of a",
+       "at": 28,
+       "note": "to get out of a tangle is to work free of it, so the letters are released from their present order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scrape",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in trouble has an enormous distance to travel before they are safe.",
+     "walkthrough": "The definition is an understatement on a cosmic scale: the unit is over nineteen million million miles.",
+     "definitionFit": "This is an astronomical unit of distance, about 3.26 light years."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "scrape"
+    }
    }
   },
   {
@@ -355,6 +1319,29 @@
    "clue": {
     "text": "Played the first card — under control",
     "enumeration": "3"
+   },
+   "solution": "LED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Played the first card",
+      "at": 0,
+      "meaning": "at bridge or whist, began a trick"
+     },
+     {
+      "text": "under control",
+      "at": 24,
+      "meaning": "guided or directed by someone else, as an animal on a rein is"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one confident opening move at the card table; cut it at the dash and each part has the same answer.",
+     "definitionFit": "One sense is opening a trick at cards; the other is being guided by someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Played"
+    }
    }
   },
   {
@@ -368,6 +1355,48 @@
    "clue": {
     "text": "Discharge made by the French in output",
     "enumeration": "5"
+   },
+   "solution": "GLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "output",
+       "at": 32,
+       "gives": "GET",
+       "note": "get is a term for the output of a mine"
+      },
+      {
+       "words": "the French",
+       "at": 18,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers across the Channel have released something as part of their production.",
+     "walkthrough": "'Get' as a noun is a mining term for the amount of coal produced.",
+     "definitionFit": "This is a thin, watery flow of matter from the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discharge"
+    }
    }
   },
   {
@@ -381,6 +1410,41 @@
    "clue": {
     "text": "What a bore it is — when a positive agreement has to include this",
     "enumeration": "5"
+   },
+   "solution": "EAGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a bore it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has to include this",
+       "at": 46,
+       "note": "has to include this says that the letters are contained in the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "positive agreement",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is tedious when a firm deal insists on some extra condition.",
+     "walkthrough": "The bore is a wave that rushes up a river, not a tedious person or task.",
+     "definitionFit": "This is a sudden tidal wave moving up an estuary, also called a bore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -394,6 +1458,54 @@
    "clue": {
     "text": "Silly people lose their head and run away",
     "enumeration": "5"
+   },
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "run away",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Silly",
+       "at": 0,
+       "note": "silly suggests confusion, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lose their head",
+         "at": 13,
+         "note": "losing the head means dropping the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "people",
+         "at": 6
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foolish folk panic and flee.",
+     "definitionFit": "Lovers who do this slip off secretly to marry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -407,6 +1519,40 @@
    "clue": {
     "text": "Dress largely misfitting — because it's made without care",
     "enumeration": "12"
+   },
+   "solution": "REGARDLESSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without care",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misfitting",
+       "at": 14,
+       "note": "misfitting means not sitting properly, so the letters are out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress largely",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly made garment is mostly the wrong size.",
+     "walkthrough": "'Dress' and 'largely' seem to describe clothes that are too big, but they are only a supply of letters.",
+     "definitionFit": "Acting in this way means paying no heed to the consequences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
    }
   },
   {
@@ -420,6 +1566,46 @@
    "clue": {
     "text": "Bet a penny — and that'll provide a stimulus",
     "enumeration": "4"
+   },
+   "solution": "GOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provide a stimulus",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bet",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go can mean to stake, as in 'go a dollar'"
+      },
+      {
+       "words": "a",
+       "at": 4,
+       "gives": "A"
+      },
+      {
+       "words": "penny",
+       "at": 6,
+       "gives": "D",
+       "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the smallest wager will add some excitement.",
+     "walkthrough": "Before 1971 Britain wrote its pence with a D.",
+     "definitionFit": "To prod or spur someone into action is to stimulate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bet"
+    }
    }
   },
   {
@@ -433,6 +1619,58 @@
    "clue": {
     "text": "Cancel a correction by putting 'intentional' over the end of it",
     "enumeration": "4"
+   },
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancel a correction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 45,
+       "note": "in a down light, over puts one piece above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intentional",
+       "at": 32,
+       "gives": "SET",
+       "note": "set can mean deliberate or intentional, as in 'of set purpose'"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 50,
+         "note": "the end of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 61
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor writes a word above a line to show that an alteration was not needed.",
+     "walkthrough": "This is a proofreader's instruction, from the Latin for 'let it stand'.",
+     "definitionFit": "A proofreader writes this to restore text that had been marked for change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intentional"
+    }
    }
   },
   {
@@ -446,6 +1684,40 @@
    "clue": {
     "text": "Can I go wrong — not having a figure?",
     "enumeration": "6"
+   },
+   "solution": "AGONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not having a figure",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 9,
+       "note": "wrong means not in the right order, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can I go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether being shapeless could lead them astray.",
+     "walkthrough": "The figure is geometrical, not a person's shape: the word comes from the Greek for 'without an angle'.",
+     "definitionFit": "In geometry this describes something that has no angle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {
@@ -459,6 +1731,42 @@
    "clue": {
     "text": "Mark has to go back to school",
     "enumeration": "4"
+   },
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "has to go back",
+       "at": 5,
+       "note": "going back means running the other way, so the letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "NOTE",
+       "note": "to note something is to mark or observe it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy called Mark must return to class after the holidays.",
+     "walkthrough": "'Mark' looks like a pupil's name, but it is an ordinary verb.",
+     "definitionFit": "This is a famous English boarding establishment for boys, near Windsor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -472,6 +1780,29 @@
    "clue": {
     "text": "Coaches — and series of coaches",
     "enumeration": "6"
+   },
+   "solution": "TRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coaches",
+      "at": 0,
+      "meaning": "teaches or prepares people, as for a sport"
+     },
+     {
+      "text": "series of coaches",
+      "at": 14,
+      "meaning": "lines of railway carriages coupled together"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue uses 'coaches' in two senses: first the verb for instructing, then the noun for railway carriages.",
+     "definitionFit": "The verb is to instruct athletes or pupils; the noun is railway carriages joined together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coaches"
+    }
    }
   },
   {
@@ -485,6 +1816,59 @@
    "clue": {
     "text": "Promise to pay an account — but not late",
     "enumeration": "6"
+   },
+   "solution": "ACCEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promise to pay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an account",
+       "at": 15,
+       "gives": "AC",
+       "note": "AC is an abbreviation for account"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 32,
+         "note": "not tells the solver that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 28,
+         "gives": "EXCEPT",
+         "note": "but can mean except, as in 'all but one'"
+        },
+        {
+         "words": "late",
+         "at": 36,
+         "gives": "EX",
+         "note": "ex can mean late or former"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer undertakes to settle a bill, though not after the due date.",
+     "walkthrough": "'But not late' reads as a promise of punctual payment; every word of it is wordplay.",
+     "definitionFit": "In commerce, to do this to a bill of exchange is to agree formally to be liable for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
    }
   },
   {
@@ -498,6 +1882,40 @@
    "clue": {
     "text": "Is it because obsolete has a literal meaning that it is not legally enforced?",
     "enumeration": "10"
+   },
+   "solution": "DEADLETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is not legally enforced",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "obsolete",
+       "at": 14,
+       "gives": "DEAD",
+       "note": "something dead is no longer in use"
+      },
+      {
+       "words": "literal meaning",
+       "at": 29,
+       "gives": "LETTER",
+       "note": "the letter of the law is its literal meaning, as opposed to its spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer wonders whether an outdated word explains why a rule is ignored.",
+     "definitionFit": "A law of this kind has never been repealed but is no longer applied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "literal"
+    }
    }
   }
  ]

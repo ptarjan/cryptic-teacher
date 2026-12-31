@@ -29,8 +29,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "36 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SCROOGE",
+    "sure": 88,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "STRIKER",
+    "sure": 95,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "FLUE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +66,55 @@
    "clue": {
     "text": "A horse disease certain to reduce the artillery.",
     "enumeration": "5"
+   },
+   "solution": "SURRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A horse disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to reduce",
+         "at": 24,
+         "note": "reducing something makes it smaller, so a word is cut short by its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certain",
+         "at": 16,
+         "gives": "SURE",
+         "note": "sure is a synonym of certain"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "the artillery",
+       "at": 34,
+       "gives": "RA",
+       "note": "RA is the abbreviation for the Royal Artillery, a British army regiment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An equine epidemic is bound to leave the gunners short of horses.",
+     "definitionFit": "Surra is a parasitic blood infection of horses and camels, found in Asia and Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduce"
+    }
    }
   },
   {
@@ -56,6 +128,31 @@
    "clue": {
     "text": "You'll find he's near crowd.",
     "enumeration": "7"
+   },
+   "solution": "SCROOGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'll find he's near",
+      "at": 0,
+      "meaning": "near is an old word for stingy, and Dickens's Christmas miser is the model of it"
+     },
+     {
+      "text": "crowd",
+      "at": 22,
+      "meaning": "an old dialect verb meaning to squeeze or press together"
+     }
+    ],
+    "explanation": {
+     "surface": "A man can be found standing close to a throng of people.",
+     "walkthrough": "'Near' is not about distance here: it is the old sense, mean with money. The second half is a dialect verb found in Chambers.",
+     "definitionFit": "The miser of 'A Christmas Carol' is famously tight-fisted, and the same spelling is a variant of 'scrouge', to squeeze."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "near"
+    }
    }
   },
   {
@@ -69,6 +166,58 @@
    "clue": {
     "text": "In actual fact it must be settled in a disturbed year.",
     "enumeration": "7"
+   },
+   "solution": "REALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actual fact",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "being in something means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 39,
+         "note": "disturbed means thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 49
+        }
+       ]
+      },
+      {
+       "words": "settled",
+       "at": 26,
+       "gives": "LIT",
+       "note": "lit is a past tense of light, to come down and settle, as a bird does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some dispute has to be resolved during a troubled twelve months.",
+     "walkthrough": "'Settled' suggests a dispute resolved, but the sense is a bird's: it lit on a branch.",
+     "definitionFit": "What truly exists, as opposed to what is imagined, is an actual fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settled"
+    }
    }
   },
   {
@@ -82,6 +231,49 @@
    "clue": {
     "text": "Ordinarily upright king at head of sultanate.",
     "enumeration": "5"
+   },
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordinarily upright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at head of",
+       "at": 24,
+       "note": "at the head of means standing in front, so one piece comes before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "king",
+       "at": 19,
+       "gives": "R",
+       "note": "R is the abbreviation for rex, Latin for king"
+      },
+      {
+       "words": "sultanate",
+       "at": 35,
+       "gives": "OMAN",
+       "note": "Oman is a sultanate on the Arabian peninsula"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch of generally honest character rules an Eastern state.",
+     "walkthrough": "The definition comes from printing: ordinary type stands upright, where italic slopes.",
+     "definitionFit": "In printing, this is the normal vertical style of type, as opposed to sloping italic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upright"
+    }
    }
   },
   {
@@ -95,6 +287,40 @@
    "clue": {
     "text": "Gossip's subject, something to be abhorred.",
     "enumeration": "8"
+   },
+   "solution": "ANATHEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to be abhorred",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gossip's",
+       "at": 0,
+       "gives": "ANA",
+       "note": "ana is a collection of table talk, anecdotes and gossip about someone"
+      },
+      {
+       "words": "subject",
+       "at": 9,
+       "gives": "THEMA",
+       "note": "a thema is a dictionary word for a theme or topic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person people whisper about is held to be thoroughly loathsome.",
+     "definitionFit": "A thing that is detested or cursed is something people should abhor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
    }
   },
   {
@@ -108,6 +334,73 @@
    "clue": {
     "text": "Most Greek liquor has gone bad with sulphur — it's an evil spirit.",
     "enumeration": "7"
+   },
+   "solution": "RAKSHAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an evil spirit",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most",
+         "at": 0,
+         "note": "most of a thing is not quite all of it, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greek liquor",
+         "at": 5,
+         "gives": "RAKI",
+         "note": "raki is an aniseed spirit drunk in Greece and Turkey"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gone bad",
+         "at": 22,
+         "note": "something gone bad has spoiled, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "sulphur",
+       "at": 36,
+       "gives": "S",
+       "note": "S is the chemical symbol for sulphur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bottles of ouzo have been spoiled by a chemical and taste vile.",
+     "walkthrough": "After 'liquor', 'spirit' looks like more drink; this one is a demon.",
+     "definitionFit": "In Hindu mythology this is a malignant demon, so an evil spirit in the supernatural sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -121,6 +414,67 @@
    "clue": {
     "text": "Old copper on round in course of beat will give you surprise.",
     "enumeration": "7"
+   },
+   "solution": "ASTOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "surprise",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on is used here to say that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old copper",
+       "at": 0,
+       "gives": "AS",
+       "note": "an as was a copper coin of ancient Rome"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in course of",
+         "at": 20,
+         "note": "in the course of means during, so one piece falls within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beat",
+         "at": 33,
+         "gives": "TUND",
+         "note": "to tund is to beat or thrash, a word from Winchester College"
+        },
+        {
+         "words": "round",
+         "at": 14,
+         "gives": "O",
+         "note": "O is a round letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran policeman patrolling his usual streets may startle you.",
+     "walkthrough": "The 'old copper' looks like a policeman on his beat; he is a Roman coin, and the beating is done with a school cane.",
+     "definitionFit": "To surprise someone greatly is to amaze them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -134,6 +488,40 @@
    "clue": {
     "text": "He's happy to be second to an athlete.",
     "enumeration": "6"
+   },
+   "solution": "SMILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 17,
+       "gives": "S"
+      },
+      {
+       "words": "an athlete",
+       "at": 27,
+       "gives": "MILER",
+       "note": "a miler is a runner who races over a mile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contented runner-up does not mind losing the race.",
+     "walkthrough": "'Second' looks like a finishing place, but it is the unit of time, shortened.",
+     "definitionFit": "A person who beams with pleasure shows that he is happy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -147,6 +535,54 @@
    "clue": {
     "text": "Has any Kiwi animated, when introductions are given.",
     "enumeration": "4"
+   },
+   "solution": "HAKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has any Kiwi animated, when introductions are given",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "when introductions are given",
+       "at": 23,
+       "note": "an introduction is an opening, so only the opening letter of each word is given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has",
+       "at": 0
+      },
+      {
+       "words": "any",
+       "at": 4
+      },
+      {
+       "words": "Kiwi",
+       "at": 8
+      },
+      {
+       "words": "animated",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A New Zealander becomes lively on being presented to strangers.",
+     "walkthrough": "The whole clue also describes the answer, the Maori dance New Zealand's rugby team performs before a match.",
+     "definitionFit": "New Zealand rugby players perform this Maori dance as the teams are presented, before kick-off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "introductions"
+    }
    }
   },
   {
@@ -160,6 +596,62 @@
    "clue": {
     "text": "They supply syrup of outstanding piquancy, a source of energy.",
     "enumeration": "9"
+   },
+   "solution": "ACERACEAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They supply syrup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outstanding",
+       "at": 21,
+       "gives": "ACE",
+       "note": "ace is an informal word for excellent or outstanding"
+      },
+      {
+       "words": "piquancy",
+       "at": 33,
+       "gives": "RACE",
+       "note": "race is an old word for the distinctive flavour or tang of a wine, as in racy"
+      },
+      {
+       "words": "a",
+       "at": 43,
+       "gives": "A"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "source of",
+         "at": 45,
+         "note": "the source of something is where it begins, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 55
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some merchants sell a tangy sweet liquid that gives people vigour.",
+     "walkthrough": "The suppliers are not grocers but trees, given by their botanical family name.",
+     "definitionFit": "This is the botanical family of the maples, whose sap is boiled down to make maple syrup."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "They"
+    }
    }
   },
   {
@@ -173,6 +665,41 @@
    "clue": {
     "text": "A shrew can be irritable and cross.",
     "enumeration": "5"
+   },
+   "solution": "SOREX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shrew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "irritable",
+       "at": 15,
+       "gives": "SORE",
+       "note": "sore can mean annoyed or touchy, especially in American use"
+      },
+      {
+       "words": "cross",
+       "at": 29,
+       "gives": "X",
+       "note": "X is a cross-shaped letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nagging woman is apt to be bad-tempered.",
+     "walkthrough": "'Shrew' followed by 'irritable and cross' suggests a scold; it is the small animal, by its Latin name.",
+     "definitionFit": "This is the Latin name of the genus to which the common shrew belongs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shrew"
+    }
    }
   },
   {
@@ -186,6 +713,53 @@
    "clue": {
     "text": "China man goes dressed in it? Hardly!",
     "enumeration": "9"
+   },
+   "solution": "CHEONGSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "China man goes dressed in it? Hardly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "China",
+       "at": 0,
+       "gives": "CH",
+       "note": "Ch is an abbreviation for China"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dressed",
+         "at": 15,
+         "note": "dressed means arranged or prepared, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man goes",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "It is doubtful that a Chinese gentleman would go out wearing this.",
+     "walkthrough": "The whole clue points to the garment, which a man would hardly wear because it is a woman's dress.",
+     "definitionFit": "It is a close-fitting Chinese dress with a high collar and slit skirt, worn by women and so hardly by a man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressed"
+    }
    }
   },
   {
@@ -199,6 +773,57 @@
    "clue": {
     "text": "Origin of ambition in a gypsy to be nomadic.",
     "enumeration": "4"
+   },
+   "solution": "ROAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be nomadic",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "being in something means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gypsy",
+       "at": 22,
+       "gives": "ROM",
+       "note": "a Rom is a Romany man"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Origin of",
+         "at": 0,
+         "note": "the origin of something is its beginning, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ambition",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's urge to wander has its beginnings somewhere.",
+     "definitionFit": "A nomadic person wanders from place to place with no fixed home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Origin"
+    }
    }
   },
   {
@@ -212,6 +837,29 @@
    "clue": {
     "text": "He'll hit one who surrenders.",
     "enumeration": "7"
+   },
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll hit",
+      "at": 0,
+      "meaning": "a person who deals a blow"
+     },
+     {
+      "text": "one who surrenders",
+      "at": 10,
+      "meaning": "a ship's captain gives in by hauling down the flag, which sailors call striking the colours"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half relies on naval language: to strike one's flag is to lower it as a sign of giving in.",
+     "definitionFit": "Somebody landing a blow and somebody lowering the flag in defeat are both doing the same verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -225,6 +873,40 @@
    "clue": {
     "text": "Dedicated person, died not long ago.",
     "enumeration": "6"
+   },
+   "solution": "OBLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dedicated person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "died",
+       "at": 18,
+       "gives": "OB",
+       "note": "ob. is short for the Latin obiit, he or she died"
+      },
+      {
+       "words": "not long ago",
+       "at": 23,
+       "gives": "LATE",
+       "note": "late can mean recent, as in of late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A committed worker has recently passed away.",
+     "definitionFit": "This is someone given over to monastic life or religious service, so dedicated to God."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dedicated"
+    }
    }
   },
   {
@@ -238,6 +920,53 @@
    "clue": {
     "text": "Barrier one meets with a village jurisdiction.",
     "enumeration": "9"
+   },
+   "solution": "BAILIWICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jurisdiction",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets with",
+       "at": 12,
+       "note": "things that meet come together, so the pieces are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barrier",
+       "at": 0,
+       "gives": "BAIL",
+       "note": "a bail is a bar separating horses in a stable, or an outer wall of a castle"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a village",
+       "at": 23,
+       "gives": "WICK",
+       "note": "wick is an old word for a village, surviving in place names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller finds a roadblock set up under a hamlet's authority.",
+     "definitionFit": "It is the district over which a bailiff has authority, and so any area of jurisdiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meets"
+    }
    }
   },
   {
@@ -251,6 +980,54 @@
    "clue": {
     "text": "Several fireworks partly reflect it.",
     "enumeration": "5"
+   },
+   "solution": "FLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Several fireworks partly reflect it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reflect",
+       "at": 25,
+       "note": "to reflect is to throw back, as a mirror does, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "partly",
+         "at": 18,
+         "note": "partly means only some of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Several fireworks",
+         "at": 0,
+         "gives": "ERALF"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A number of rockets catch some of the light.",
+     "walkthrough": "The whole clue doubles as the definition: fireworks give off just such a blaze.",
+     "definitionFit": "A sudden burst of bright light is what several fireworks show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflect"
+    }
    }
   },
   {
@@ -264,6 +1041,60 @@
    "clue": {
     "text": "You must make domestic duty a habit in skilful and ruthless reduction of expenditure.",
     "enumeration": "8"
+   },
+   "solution": "HOUSETAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "domestic duty",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 36,
+         "note": "being in something means one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skilful",
+         "at": 39,
+         "gives": "HOT",
+         "note": "hot can mean very good at something, as in hot at maths"
+        },
+        {
+         "words": "a habit",
+         "at": 28,
+         "gives": "USE",
+         "note": "use can mean custom or habitual practice"
+        }
+       ]
+      },
+      {
+       "words": "ruthless reduction of expenditure",
+       "at": 51,
+       "gives": "AX",
+       "note": "an ax, or axe, is a drastic cut in spending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chores should become routine in a clever and severe household economy drive.",
+     "walkthrough": "'Duty' looks like a chore, but it is money owed to the authorities.",
+     "definitionFit": "Duty here is a levy, and this one was charged on dwellings, so it is domestic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duty"
+    }
    }
   },
   {
@@ -277,6 +1108,71 @@
    "clue": {
     "text": "Dejected expression, so it's said, that goes with a twitch and a kind of neuritis.",
     "enumeration": "8"
+   },
+   "solution": "SCIATICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of neuritis",
+      "at": 65
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that goes with",
+       "at": 35,
+       "note": "one thing that goes with another accompanies it, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SCI",
+       "indicators": [
+        {
+         "text": "so it's said",
+         "at": 21,
+         "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dejected expression",
+         "at": 0,
+         "gives": "SIGH",
+         "note": "a sigh is a sound that expresses sadness"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 50,
+       "gives": "A"
+      },
+      {
+       "words": "twitch",
+       "at": 52,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch"
+      },
+      {
+       "words": "a",
+       "at": 63,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy face is reported to accompany a spasm and nerve trouble.",
+     "walkthrough": "The 'expression' is not a look on the face but a sad breath let out.",
+     "definitionFit": "Pain and inflammation along the nerve running down the back of the thigh is a form of neuritis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -290,6 +1186,52 @@
    "clue": {
     "text": "A kind of guitar — particular string on it has a set of three.",
     "enumeration": "7"
+   },
+   "solution": "GITTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind of guitar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "on is used here to say that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "particular string",
+       "at": 19,
+       "gives": "G",
+       "note": "the G string is one of the strings of a guitar or violin"
+      },
+      {
+       "words": "it",
+       "at": 40,
+       "gives": "IT"
+      },
+      {
+       "words": "a set of three",
+       "at": 47,
+       "gives": "TERN",
+       "note": "a tern is a group of three, especially three winning lottery numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One string of an unusual instrument is made up of three strands.",
+     "definitionFit": "It is an old wire-strung instrument, plucked like a guitar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "string"
+    }
    }
   },
   {
@@ -303,6 +1245,49 @@
    "clue": {
     "text": "I'll be retired and reject about fifty.",
     "enumeration": "7"
+   },
+   "solution": "RECLUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll be retired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reject",
+       "at": 20,
+       "gives": "RECUSE",
+       "note": "to recuse is to object to or reject someone, such as a judge"
+      },
+      {
+       "words": "fifty",
+       "at": 33,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expects to stop work and be turned down at around the age of fifty.",
+     "walkthrough": "'About fifty' reads as an approximate age, and 'retired' as pensioned off; here it means withdrawn from the world.",
+     "definitionFit": "A hermit lives a retired life, in the sense of one withdrawn from society."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -316,6 +1301,53 @@
    "clue": {
     "text": "I'm weak, being a dissolute tippler.",
     "enumeration": "7"
+   },
+   "solution": "WINEBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tippler",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "weak",
+       "at": 4,
+       "gives": "W"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dissolute",
+         "at": 18,
+         "note": "dissolute means loose in conduct, so the letters are let loose and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "being",
+         "at": 10
+        },
+        {
+         "words": "a",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debauched drinker confesses to having no willpower.",
+     "definitionFit": "It is an informal word for a person who drinks too much, just as a tippler does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dissolute"
+    }
    }
   },
   {
@@ -327,8 +1359,73 @@
    },
    "length": 7,
    "clue": {
-    "text": "A young fellow, set up in a strange role, has no feudal superior in the Orkneys.",
+    "text": "A young fellow, set up in a strange rule, has no feudal superior in the Orkneys.",
     "enumeration": "7"
+   },
+   "solution": "UDALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has no feudal superior in the Orkneys",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "being in something means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 28,
+         "note": "strange means odd or unfamiliar, so the letters take an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule",
+         "at": 36,
+         "note": "these are the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 16,
+         "note": "in a down answer, set up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A young fellow",
+         "at": 0,
+         "gives": "LAD",
+         "note": "a lad is a boy or young man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youth given power under an odd regime answers to nobody on his island.",
+     "walkthrough": "The definition describes a kind of landholder found in Orkney and Shetland, off the north of Scotland.",
+     "definitionFit": "In Orkney and Shetland this is a person who holds land outright, with no feudal lord above him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -342,6 +1439,69 @@
    "clue": {
     "text": "Square inscribed on almost the whole of an oblong shield.",
     "enumeration": "6"
+   },
+   "solution": "SCUTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of an oblong shield",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "pick": 1,
+       "note": "on is used here to say that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Square",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "inscribed",
+       "at": 7,
+       "gives": "CUT",
+       "note": "cut can mean carved or engraved, as an inscription is"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 20,
+         "note": "almost means not quite complete, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the whole",
+         "at": 27,
+         "gives": "ALL",
+         "note": "all means the whole of something"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A four-sided figure is engraved over most of a warrior's long shield.",
+     "walkthrough": "The definition begins at 'of': the answer is an adjective, from the scutum, the oblong shield of the Roman legionary.",
+     "definitionFit": "This adjective relates to the scutum, the long shield of Roman infantry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
    }
   },
   {
@@ -355,6 +1515,69 @@
    "clue": {
     "text": "Spiritually strengthened condition that is seen in English theologian.",
     "enumeration": "7"
+   },
+   "solution": "EDIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiritually strengthened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 51,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "seen in",
+         "at": 43,
+         "note": "seen in something means one part appears within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "theologian",
+         "at": 59,
+         "gives": "DD",
+         "note": "DD stands for Doctor of Divinity"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "condition",
+           "at": 25,
+           "gives": "IF",
+           "note": "an if is a condition or proviso"
+          },
+          {
+           "words": "that is",
+           "at": 35,
+           "gives": "IE",
+           "note": "i.e. is short for the Latin id est, that is"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British churchman displays a state of heightened faith.",
+     "walkthrough": "'That is' looks like plain grammar in the sentence, yet it stands for the familiar Latin abbreviation.",
+     "definitionFit": "To have been built up in faith and morals is to be spiritually strengthened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
    }
   },
   {
@@ -368,6 +1591,67 @@
    "clue": {
     "text": "It's specifically a hiding place mostly associated with a S. American rodent.",
     "enumeration": "8"
+   },
+   "solution": "VIZCACHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "S. American rodent",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 40,
+       "note": "things associated with each other go together, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "specifically",
+       "at": 5,
+       "gives": "VIZ",
+       "note": "viz. is short for the Latin videlicet, namely"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 33,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a hiding place",
+         "at": 18,
+         "gives": "CACHE",
+         "note": "a cache is a hidden store or the place for it"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 56,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burrow is known above all as the refuge of one furry creature.",
+     "definitionFit": "It is a burrowing South American animal related to the chinchilla."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "specifically"
+    }
    }
   },
   {
@@ -381,6 +1665,65 @@
    "clue": {
     "text": "Largely indistinct sensation initially in a cranial nerve.",
     "enumeration": "5"
+   },
+   "solution": "VAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cranial nerve",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Largely",
+         "at": 0,
+         "note": "largely means for the most part, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "indistinct",
+         "at": 8,
+         "gives": "VAGUE",
+         "note": "vague means unclear or indistinct"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 29,
+         "note": "initially means at the beginning, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sensation",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first there is only a faint feeling somewhere in the head.",
+     "definitionFit": "It is the tenth of the nerves that come from the brain, running down to the heart and stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -394,6 +1737,59 @@
    "clue": {
     "text": "An attempt to contain river inside breakwater in California.",
     "enumeration": "5"
+   },
+   "solution": "GROIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breakwater in California",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to contain",
+         "at": 11,
+         "note": "to contain something is to hold it, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An attempt",
+         "at": 0,
+         "gives": "GO",
+         "note": "a go is a try or an attempt"
+        },
+        {
+         "words": "river",
+         "at": 22,
+         "gives": "R",
+         "note": "R is the map abbreviation for river"
+        }
+       ]
+      },
+      {
+       "words": "inside",
+       "at": 28,
+       "gives": "IN",
+       "note": "in means inside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers in the American West try to hold back a river with a barrier.",
+     "walkthrough": "California is there to signal American spelling: in Britain the sea barrier ends in -YNE.",
+     "definitionFit": "This is the American spelling of the word for a low wall built out into the sea to check drifting sand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -407,6 +1803,44 @@
    "clue": {
     "text": "It's very bad, but permitted without an introduction.",
     "enumeration": "5"
+   },
+   "solution": "AWFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very bad",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without an introduction",
+       "at": 29,
+       "note": "an introduction is an opening, so the word goes without its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "permitted",
+       "at": 19,
+       "gives": "LAWFUL",
+       "note": "lawful means allowed by law"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is shocking manners, but one may speak to a stranger unannounced.",
+     "definitionFit": "Both are everyday ways to call something dreadful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introduction"
+    }
    }
   },
   {
@@ -420,6 +1854,29 @@
    "clue": {
     "text": "It's soft down a small chimney.",
     "enumeration": "4"
+   },
+   "solution": "FLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soft down",
+      "at": 5,
+      "meaning": "fine fluffy matter, like the fluff that gathers under a bed"
+     },
+     {
+      "text": "a small chimney",
+      "at": 15,
+      "meaning": "a pipe or duct that carries smoke away"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Down' looks like a direction, but it is the noun, a covering of fine soft hair or feathers.",
+     "definitionFit": "One sense is a dictionary word for light fluff, the other the passage by which smoke leaves a fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -433,6 +1890,47 @@
    "clue": {
     "text": "In Dublin wander and stagger beyond end of street.",
     "enumeration": "6"
+   },
+   "solution": "STREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Dublin wander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beyond end of",
+       "at": 29,
+       "note": "beyond the end of something means after it, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 43,
+       "gives": "ST"
+      },
+      {
+       "words": "stagger",
+       "at": 21,
+       "gives": "REEL",
+       "note": "to reel is to stagger or sway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunk roams the Irish capital and lurches past the last house in the road.",
+     "walkthrough": "'In Dublin' marks the word as Irish English.",
+     "definitionFit": "This is an Irish word meaning to trail or roam about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dublin"
+    }
    }
   },
   {
@@ -446,6 +1944,48 @@
    "clue": {
     "text": "In places a young sow may get afflictions from a meadow flower.",
     "enumeration": "7"
+   },
+   "solution": "GILTCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a meadow flower",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "may get",
+       "at": 22,
+       "note": "to get something is to acquire it, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In places a young sow",
+       "at": 0,
+       "gives": "GILT",
+       "note": "a gilt is a young female pig; 'in places' marks it as a dialect word"
+      },
+      {
+       "words": "afflictions",
+       "at": 30,
+       "gives": "CUP",
+       "note": "a cup can be the suffering one must undergo, as in 'let this cup pass from me'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piglet can fall ill here and there after eating a wild plant.",
+     "walkthrough": "The least obvious step is biblical: a bitter 'cup' is one's allotted share of suffering.",
+     "definitionFit": "It is a dialect name for the buttercup, a yellow flower of the fields."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
    }
   },
   {
@@ -459,6 +1999,53 @@
    "clue": {
     "text": "Small ancient coin with round lump on reverse.",
     "enumeration": "4"
+   },
+   "solution": "OBOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small ancient coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 24,
+       "gives": "O",
+       "note": "O is a round letter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on reverse",
+         "at": 35,
+         "note": "the reverse is the back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lump",
+         "at": 30,
+         "gives": "LOB",
+         "note": "a lob is a dictionary word for a lump"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector's old piece of money has a bump on its tails side.",
+     "walkthrough": "'Reverse' looks like the tails side of the coin.",
+     "definitionFit": "It was a little silver coin of ancient Greece, worth a sixth of a drachma."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -472,6 +2059,59 @@
    "clue": {
     "text": "It's connected in a ring in case it's liable to come apart.",
     "enumeration": "9"
+   },
+   "solution": "ASSOCIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "connected",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "liable to come apart",
+         "at": 38,
+         "note": "something liable to come apart breaks into bits, so the letters separate and regroup"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ring",
+         "at": 20,
+         "gives": "O",
+         "note": "O is a ring-shaped letter"
+        },
+        {
+         "words": "case",
+         "at": 28
+        },
+        {
+         "words": "it's",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Links have been joined in a circle for fear that they fall to pieces.",
+     "walkthrough": "'In case' reads as a precaution, but 'case' is simply four letters of the mixture.",
+     "definitionFit": "As an adjective it means joined or allied with something, and so connected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -485,6 +2125,47 @@
    "clue": {
     "text": "Swindle of former times revealed in course of Glasgow search.",
     "enumeration": "7"
+   },
+   "solution": "SKELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swindle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "revealed in course of",
+       "at": 24,
+       "note": "something revealed in the course of another thing appears within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Glasgow search",
+       "at": 46,
+       "gives": "SKER",
+       "note": "sker is a form of skirr, to scour or search; Glasgow marks it as Scots"
+      },
+      {
+       "words": "former times",
+       "at": 11,
+       "gives": "ELD",
+       "note": "eld is an old word for the olden days"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scottish police hunting for evidence uncover an old fraud.",
+     "definitionFit": "It is an old slang verb meaning to cheat or live by begging, and so to swindle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -498,6 +2179,44 @@
    "clue": {
     "text": "Provoke someone — and risk being beheaded!",
     "enumeration": "5"
+   },
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provoke someone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "being beheaded",
+       "at": 27,
+       "note": "beheading takes off the head, so the word loses its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "risk",
+       "at": 22,
+       "gives": "DANGER",
+       "note": "danger is a synonym of risk"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Upset the wrong person and you may lose your head on the block.",
+     "definitionFit": "To provoke someone is to make them cross."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   }
  ]

@@ -29,8 +29,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "34 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "GASH",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "IMPAIR",
+    "sure": 95,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "FLIT",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +66,30 @@
    "clue": {
     "text": "You'll have to cut talkative Scots",
     "enumeration": "4"
+   },
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'll have to cut",
+      "at": 0,
+      "meaning": "to slash something deeply with a blade"
+     },
+     {
+      "text": "talkative Scots",
+      "at": 19,
+      "meaning": "'Scots' labels a dialect word, one meaning chatty or knowing"
+     }
+    ],
+    "explanation": {
+     "surface": "A stern editor insists that some chatty people from Glasgow must be removed.",
+     "walkthrough": "'Scots' looks like the people who are talking, but it tells you to look for a word from the Scots dialect.",
+     "definitionFit": "To slash is to make a deep wound, and the same four letters are a Scots adjective for someone chatty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    }
    }
   },
   {
@@ -56,6 +103,30 @@
    "clue": {
     "text": "Decay is perhaps unsuitable for Shakespeare",
     "enumeration": "6"
+   },
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decay",
+      "at": 0,
+      "meaning": "to grow worse or weaken, an old use of the verb"
+     },
+     {
+      "text": "perhaps unsuitable for Shakespeare",
+      "at": 9,
+      "meaning": "an old adjective meaning unfit, found in Shakespeare"
+     }
+    ],
+    "explanation": {
+     "surface": "Rotting scenery might not be the right thing for staging a play by the Bard.",
+     "walkthrough": "'For Shakespeare' is not about staging the plays: Mephisto uses a writer's name to flag a word or sense found in that writer's work.",
+     "definitionFit": "As a verb it once meant to deteriorate, and Shakespeare has it as an adjective for something unfit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shakespeare"
+    }
    }
   },
   {
@@ -69,6 +140,84 @@
    "clue": {
     "text": "Unrehearsed performance including comedian's finale that's amateur and no use, very crude",
     "enumeration": "11"
+   },
+   "solution": "SPONTANEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unrehearsed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "including",
+         "at": 24,
+         "note": "including means having something within, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "performance",
+         "at": 12,
+         "gives": "SPOT",
+         "note": "a spot is a short turn in a variety show"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finale",
+           "at": 45,
+           "note": "the finale is the closing part, so only the end letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "comedian's",
+           "at": 34
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "amateur",
+       "at": 59,
+       "gives": "A"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "very crude",
+         "at": 79,
+         "note": "something very crude is rough and unformed, so the letters are left in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no use",
+         "at": 71
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An improvised show ends with a comic whose closing routine is inept and vulgar.",
+     "walkthrough": "The surface runs 'Unrehearsed performance' together as one act; the definition is the first word alone.",
+     "definitionFit": "Something done without rehearsal is improvised on the spur of the moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crude"
+    }
    }
   },
   {
@@ -82,6 +231,40 @@
    "clue": {
     "text": "It's adapted for digging and is also for spreading",
     "enumeration": "9"
+   },
+   "solution": "FOSSORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adapted for digging",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spreading",
+       "at": 41,
+       "note": "spreading means scattering about, so the letters are strewn into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is also for",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden tool turns out to be useful for scattering soil as well as turning it.",
+     "walkthrough": "It sounds like a spade or fork, but the word is a zoologist's term for burrowing creatures such as moles.",
+     "definitionFit": "Zoologists use the word for burrowing animals, such as moles, and for limbs shaped to burrow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spreading"
+    }
    }
   },
   {
@@ -95,6 +278,36 @@
    "clue": {
     "text": "Boring instructions for an engineer",
     "enumeration": "7"
+   },
+   "solution": "OILWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OIL WELL",
+     "parts": [
+      {
+       "words": "instructions for an engineer",
+       "at": 7,
+       "note": "what someone in charge of machinery might be told: lubricate it thoroughly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technician has been handed a very tedious manual.",
+     "walkthrough": "'Boring' looks like an adjective for the dull instructions, but it is a noun: a hole that has been bored.",
+     "definitionFit": "It is a hole bored deep into the ground to reach petroleum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Boring"
+    }
    }
   },
   {
@@ -108,6 +321,48 @@
    "clue": {
     "text": "It's set upright before being covered in turf",
     "enumeration": "5"
+   },
+   "solution": "STOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set upright",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being covered in",
+       "at": 24,
+       "note": "to be covered in something is to have it all around, so one piece is wrapped by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turf",
+       "at": 41,
+       "gives": "SOD",
+       "note": "a sod is a piece of turf"
+      },
+      {
+       "words": "before",
+       "at": 17,
+       "gives": "TO",
+       "note": "as in telling the time: ten to six is ten before six"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A post is put up vertically and then grass is laid over it.",
+     "walkthrough": "'Before' looks like part of the order of events, but it is a word to be replaced: think of how the time is told.",
+     "definitionFit": "To have placed something on its feet or its end is to have put it vertical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -121,6 +376,40 @@
    "clue": {
     "text": "Questionable rite has to be taken from body of Islamic religious law",
     "enumeration": "7"
+   },
+   "solution": "SHERIAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body of Islamic religious law",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Questionable",
+       "at": 0,
+       "note": "something questionable is doubtful or shaky, so the letters cannot be trusted to be in the right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rite has",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dubious ceremony must be struck out of the Muslim legal code.",
+     "walkthrough": "The word is more often seen today with an A as its third letter; this is a variant spelling.",
+     "definitionFit": "It is a variant spelling of the name for the code derived from the Koran and the Prophet's teachings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Questionable"
+    }
    }
   },
   {
@@ -134,6 +423,45 @@
    "clue": {
     "text": "Just a small piece of rigging can be almost disconcerting",
     "enumeration": "7"
+   },
+   "solution": "RATTLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a small piece of rigging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 37,
+       "note": "almost means not quite all of it, so the end is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disconcerting",
+       "at": 44,
+       "gives": "RATTLING",
+       "note": "to rattle someone is to disconcert or unnerve them"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor finds that even one little rope can be rather unsettling.",
+     "walkthrough": "This is one of several spellings of the nautical word, which is more often seen as 'ratline'.",
+     "definitionFit": "It is one of the thin ropes tied across a ship's shrouds to make the rungs of a ladder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disconcerting"
+    }
    }
   },
   {
@@ -147,6 +475,46 @@
    "clue": {
     "text": "Londoner's transport with no roof",
     "enumeration": "4"
+   },
+   "solution": "ARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Londoner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no roof",
+       "at": 21,
+       "note": "in a down answer the roof is the top letter, so that letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "transport",
+       "at": 11,
+       "gives": "CARRY",
+       "note": "transport is a verb here, to convey something"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the capital travels in an open-topped vehicle.",
+     "walkthrough": "The Londoner is a Cockney, whose accent drops the H from the start of his name. The apostrophe that marks the lost H is not shown in the grid.",
+     "definitionFit": "This is how a Cockney, a Londoner who drops aitches, says the name Harry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "transport"
+    }
    }
   },
   {
@@ -160,6 +528,48 @@
    "clue": {
     "text": "Shelter beside sluggish stream quite solitary in the Highlands",
     "enumeration": "7"
+   },
+   "solution": "LEELANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite solitary in the Highlands",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 8,
+       "note": "beside means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shelter",
+       "at": 0,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      },
+      {
+       "words": "sluggish stream",
+       "at": 15,
+       "gives": "LANE",
+       "note": "a lane can be a slow-moving stream, a Scots and dialect sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely hut stands next to a slow burn in the Scottish hills.",
+     "walkthrough": "'In the Highlands' sets the scene in the surface, but its job is to say that the answer is a Scots word.",
+     "definitionFit": "It is a Scots word for all alone, and the Highlands are in Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Highlands"
+    }
    }
   },
   {
@@ -173,6 +583,85 @@
    "clue": {
     "text": "Current success at this place may include a prime element of tragedy",
     "enumeration": "12"
+   },
+   "solution": "AMPHITHEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current success at this place may include a prime element of tragedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Current",
+       "at": 0,
+       "gives": "AMP",
+       "note": "amp is short for ampere, the unit of electric current"
+      },
+      {
+       "words": "success",
+       "at": 8,
+       "gives": "HIT",
+       "note": "a hit is a popular success"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "may include",
+         "at": 30,
+         "note": "to include something is to have it within, so one piece goes round others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at this place",
+         "at": 16,
+         "gives": "HERE",
+         "note": "'at this place' means in this spot"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 42
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "prime element of",
+             "at": 44,
+             "note": "prime means first, so only the opening letter is wanted"
+            }
+           ],
+           "parts": [
+            {
+             "words": "tragedy",
+             "at": 61
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A venue's latest triumph might have something tragic at its heart.",
+     "walkthrough": "The whole clue is wordplay, and read straight it also describes the answer: a venue where a successful show might well be a tragedy.",
+     "definitionFit": "It is a large venue for shows, and a production that does well there could be a tragedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -186,6 +675,45 @@
    "clue": {
     "text": "Man with hat set or placed awry — this one?",
     "enumeration": "11"
+   },
+   "solution": "TAMOSHANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this one",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "placed awry",
+       "at": 20,
+       "note": "awry means crooked or out of position, so the letters are put in the wrong places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0
+      },
+      {
+       "words": "hat set or",
+       "at": 9
+      }
+     ]
+    },
+    "spelling": "TAM-O'-SHANTER",
+    "explanation": {
+     "surface": "A fellow wears his headgear at a crooked angle, perhaps this very one.",
+     "walkthrough": "'This one' points back to the hat in the clue. The cap is named after the hero of a Robert Burns poem.",
+     "definitionFit": "'This one' means this hat: a round Scottish woollen cap, often worn at an angle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "awry"
+    }
    }
   },
   {
@@ -199,6 +727,47 @@
    "clue": {
     "text": "Dirt covering piano causes damage",
     "enumeration": "5"
+   },
+   "solution": "SPOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damage",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 5,
+       "note": "covering means wrapped round, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dirt",
+       "at": 0,
+       "gives": "SOIL",
+       "note": "soil is dirt or earth"
+      },
+      {
+       "words": "piano",
+       "at": 14,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grime all over a musical instrument is doing it harm.",
+     "definitionFit": "To damage something is to ruin it or make it worse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piano"
+    }
    }
   },
   {
@@ -212,6 +781,40 @@
    "clue": {
     "text": "It's fixed, although rates can be varied",
     "enumeration": "5"
+   },
+   "solution": "STARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's fixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be varied",
+       "at": 27,
+       "note": "to vary something is to change it, so the letters can change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rates",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bank promises a fixed deal, yet its interest charges can still go up and down.",
+     "walkthrough": "'Fixed' suggests interest rates, but it describes a way of looking.",
+     "definitionFit": "It is a fixed look, one held steadily on somebody or something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fixed"
+    }
    }
   },
   {
@@ -225,6 +828,12 @@
    "clue": {
     "text": "Embroidery, for instance, in which line displacement is held back by loop",
     "enumeration": "8"
+   },
+   "solution": "HANDWORK",
+   "annotationWithheld": {
+    "why": "Embroidery, for instance, in which line displacement is held back by loop (8): HANDWORK reads as HANK (loop) holding ROW (line) + D (displacement) reversed, but D for displacement (the physics symbol) is in no abbreviation table held here and no clue word picks a first letter, so that one letter is unattested.",
+    "clue": "Embroidery, for instance, in which line displacement is held back by loop",
+    "answer": "HANDWORK"
    }
   },
   {
@@ -238,6 +847,41 @@
    "clue": {
     "text": "A little port suited a cardinal, initially",
     "enumeration": "5"
+   },
+   "solution": "HITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suited",
+       "at": 14,
+       "gives": "HIT",
+       "note": "to hit can mean to suit or agree with, as in 'hit one's fancy'"
+      },
+      {
+       "words": "a cardinal, initially",
+       "at": 21,
+       "gives": "HE",
+       "note": "a cardinal is styled His Eminence, and 'initially' asks for the initials of that title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman was at first quite happy with a small glass of fortified wine.",
+     "walkthrough": "The port is for boats, not for drinking. The word is old, and survives in place names such as Hythe in Kent, in south-east England.",
+     "definitionFit": "It is an old word for a small haven or landing place on a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -251,6 +895,45 @@
    "clue": {
     "text": "It proves the qualifications of one who negotiates endlessly",
     "enumeration": "7"
+   },
+   "solution": "DIPLOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It proves the qualifications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 51,
+       "note": "endlessly means without an end, so the closing letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who negotiates",
+       "at": 32,
+       "gives": "DIPLOMAT",
+       "note": "a diplomat negotiates on behalf of a country"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document shows that someone who never stops bargaining is fit for the job.",
+     "walkthrough": "'Endlessly' seems to describe talks that never finish, but it acts on the word for the negotiator.",
+     "definitionFit": "It is a certificate showing that someone has passed a course of study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {
@@ -264,6 +947,59 @@
    "clue": {
     "text": "Specifically one shut inside a barrel — to go over this, perhaps",
     "enumeration": "7"
+   },
+   "solution": "CASCADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go over this, perhaps",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shut inside",
+       "at": 17,
+       "note": "to be shut inside something is to be enclosed by it, so some pieces sit within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barrel",
+       "at": 31,
+       "gives": "CADE",
+       "note": "a cade is a barrel or cask"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Specifically",
+         "at": 0,
+         "gives": "SC",
+         "note": "SC is short for scilicet, Latin for namely or specifically"
+        },
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "A",
+         "note": "A means one, as in 'a dozen'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been sealed in a cask, ready for a daredevil plunge.",
+     "walkthrough": "The surface recalls the daredevils who went over Niagara Falls in barrels, and 'this' is the thing they went over.",
+     "definitionFit": "'This' is a waterfall, the thing a daredevil in a barrel goes over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -277,6 +1013,48 @@
    "clue": {
     "text": "Cardinal seated beneath copper of dome",
     "enumeration": "7"
+   },
+   "solution": "CUPOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of dome",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seated beneath",
+       "at": 9,
+       "note": "in a down answer, a piece that is beneath another comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "copper",
+       "at": 24,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "Cardinal",
+       "at": 0,
+       "gives": "POLAR",
+       "note": "cardinal can mean pivotal, and so can this adjective, from the pole on which something turns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prince of the Church sits under the metal roof of a great basilica.",
+     "walkthrough": "The cardinal is not a churchman here: the word is an adjective. 'Of' makes the definition adjectival too.",
+     "definitionFit": "It is the adjective from cupola, a small rounded roof or its ceiling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cardinal"
+    }
    }
   },
   {
@@ -290,6 +1068,52 @@
    "clue": {
     "text": "Curse of a mother left with one child",
     "enumeration": "7"
+   },
+   "solution": "MALISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a mother",
+       "at": 9,
+       "gives": "MA",
+       "note": "ma is an informal word for a mother"
+      },
+      {
+       "words": "left",
+       "at": 18,
+       "gives": "L"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "child",
+       "at": 32,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman with a single remaining child pronounces a hex.",
+     "walkthrough": "The word is an old one, the opposite of 'benison', a blessing.",
+     "definitionFit": "It is an archaic word for a malediction, evil wished on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -303,6 +1127,68 @@
    "clue": {
     "text": "Fury, for example, takes a long time to be overcome by onset of moderation",
     "enumeration": "7"
+   },
+   "solution": "MEGAERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to be overcome by",
+       "at": 37,
+       "note": "in a down answer, a piece that is overcome has another coming over it, on top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "onset of",
+         "at": 55,
+         "note": "the onset is the beginning, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moderation",
+         "at": 64
+        }
+       ]
+      },
+      {
+       "words": "for example",
+       "at": 6,
+       "gives": "EG"
+      },
+      {
+       "words": "a",
+       "at": 25,
+       "gives": "A"
+      },
+      {
+       "words": "long time",
+       "at": 27,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anger is slow to give way when someone begins to calm down.",
+     "walkthrough": "The capital hides nothing at the start of a clue, but 'Fury' is a name: one of the three avenging goddesses of Greek myth.",
+     "definitionFit": "She was one of the three Furies of Greek myth, with Alecto and Tisiphone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fury"
+    }
    }
   },
   {
@@ -316,6 +1202,74 @@
    "clue": {
     "text": "Bearing of an animal having at some time tucked into mauled kill, but not the head",
     "enumeration": "7"
+   },
+   "solution": "LIONCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing of an animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucked into",
+       "at": 41,
+       "note": "to be tucked into something is to be placed within it, so one piece goes in another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mauled",
+         "at": 53,
+         "note": "something mauled has been roughly handled and pulled about, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not the head",
+           "at": 70,
+           "note": "the head is the opening letter, and it is left out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "kill",
+           "at": 60
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "at some time",
+       "at": 28,
+       "gives": "ONCE",
+       "note": "once means at some time in the past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast has the look of one that has eaten most of a savaged carcass.",
+     "walkthrough": "'Bearing' is not how the creature carries itself: in heraldry it is a device shown on a coat of arms.",
+     "definitionFit": "It is a small lion used as a bearing, which is a device on a heraldic shield."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bearing"
+    }
    }
   },
   {
@@ -329,6 +1283,57 @@
    "clue": {
     "text": "Small ring for a girl with rubber centre in setting",
     "enumeration": "7"
+   },
+   "solution": "ANNULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 15,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "rubber",
+       "at": 27,
+       "gives": "ULE",
+       "note": "ule is a Central American rubber tree, and its crude rubber"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre in",
+         "at": 34,
+         "note": "the centre is the middle, so only the middle letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "setting",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lady's modest piece of jewellery has a rubber stone in its mount.",
+     "walkthrough": "'Rubber centre in setting' is not one phrase about jewellery: 'rubber' is a piece alone, and an unusual one.",
+     "definitionFit": "It is a ring of little size, a word used in heraldry and architecture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setting"
+    }
    }
   },
   {
@@ -342,6 +1347,60 @@
    "clue": {
     "text": "Ruse employed in the past to get a drink, even when thrown outside",
     "enumeration": "6"
+   },
+   "solution": "ENGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruse employed in the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 59,
+       "note": "outside means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "thrown",
+         "at": 52,
+         "note": "something thrown is tossed about, so the letters land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "even",
+         "at": 42,
+         "gives": "EEN",
+         "note": "e'en is a poetic short form of even"
+        }
+       ]
+      },
+      {
+       "words": "a drink",
+       "at": 33,
+       "gives": "GIN",
+       "note": "gin is a spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old trick could win you a tipple although you had been ejected from the pub.",
+     "walkthrough": "'Employed in the past' marks an obsolete sense. The word is related to 'ingenious', and once meant a trick as well as a machine.",
+     "definitionFit": "In an obsolete sense the word meant a cunning device or trick, not only a machine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -355,6 +1414,41 @@
    "clue": {
     "text": "You have to understand one side of a leaf reveals percolation",
     "enumeration": "7"
+   },
+   "solution": "SEEPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "percolation",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You have to understand",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to see is to understand, as in 'I get it'"
+      },
+      {
+       "words": "one side of a leaf",
+       "at": 23,
+       "gives": "PAGE",
+       "note": "a leaf of a book has two sides, and each of them is numbered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Botany students must learn how water passes through the surface of a plant.",
+     "walkthrough": "The leaf belongs to a book, not a plant.",
+     "definitionFit": "Percolation is the slow passing of liquid through a porous material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaf"
+    }
    }
   },
   {
@@ -368,6 +1462,46 @@
    "clue": {
     "text": "According to former generations, vinegar is to be injected into fish",
     "enumeration": "5"
+   },
+   "solution": "EISEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "According to former generations, vinegar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be injected into",
+       "at": 44,
+       "note": "to inject something is to put it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 64,
+       "gives": "EEL",
+       "note": "an eel is a long, thin fish"
+      },
+      {
+       "words": "is",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our grandparents used to say that you should add something sharp to your cod.",
+     "walkthrough": "The little word 'is' looks like a joining word, but its letters are needed. 'According to former generations' says that the answer is an old word.",
+     "definitionFit": "It is an obsolete word for vinegar, used in Shakespeare's day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -381,6 +1515,45 @@
    "clue": {
     "text": "Sumatran animal of a brightish colour except for the tail",
     "enumeration": "5"
+   },
+   "solution": "ORANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sumatran animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "except for the tail",
+       "at": 38,
+       "note": "the tail is the last letter, and it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of a brightish colour",
+       "at": 16,
+       "gives": "ORANGE",
+       "note": "orange is a fairly bright colour"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature from an Indonesian island is vivid all over apart from its tail.",
+     "walkthrough": "The surface describes the animal's coat, but the tail belongs to the word for the colour.",
+     "definitionFit": "It is a short name for the red-haired ape found in Sumatra and Borneo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -394,6 +1567,30 @@
    "clue": {
     "text": "Light antique that has to be moved",
     "enumeration": "4"
+   },
+   "solution": "FLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light antique",
+      "at": 0,
+      "meaning": "'antique' marks an obsolete adjective meaning light or swift"
+     },
+     {
+      "text": "that has to be moved",
+      "at": 14,
+      "meaning": "to shift something elsewhere, as when changing house in Scotland and northern England"
+     }
+    ],
+    "explanation": {
+     "surface": "An old piece of furniture that weighs little must be carried elsewhere.",
+     "walkthrough": "'Antique' looks like a noun for old furniture, but it says that this sense of 'light' is out of use.",
+     "definitionFit": "It is an old adjective for something light and quick, and a Scots and northern verb for moving things or moving house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "antique"
+    }
    }
   },
   {
@@ -407,6 +1604,68 @@
    "clue": {
     "text": "Profits from fashionable source of income among underworld groups",
     "enumeration": "8"
+   },
+   "solution": "GAININGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 42,
+       "note": "among means in the midst of, so some pieces go inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underworld groups",
+       "at": 48,
+       "gives": "GANGS",
+       "note": "gangs are groups of criminals"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fashionable",
+         "at": 13,
+         "gives": "IN",
+         "note": "in means fashionable or trendy"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "source of",
+           "at": 25,
+           "note": "the source is where something starts, so only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "income",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mobsters are making good money from a trendy new racket.",
+     "definitionFit": "Profits are the sums that someone has earned or won."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -420,6 +1679,48 @@
    "clue": {
     "text": "Bristle may be fixed with one",
     "enumeration": "4"
+   },
+   "solution": "SETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bristle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with means accompanied by, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fixed",
+       "at": 15,
+       "gives": "SET",
+       "note": "set can mean fixed or firmly in place"
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "A",
+       "note": "A means one, as in 'a dozen'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single stiff hair might be attached to a brush.",
+     "walkthrough": "The word is a biologist's term, taken from Latin.",
+     "definitionFit": "It is the biological term for a stiff hair on an animal or plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -433,6 +1734,42 @@
    "clue": {
     "text": "Part of a wing is to run backwards and forwards",
     "enumeration": "5"
+   },
+   "solution": "ALULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a wing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "is to run backwards and forwards",
+       "at": 15,
+       "note": "if a word runs both ways, it reads the same from either end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Part of a wing",
+       "at": 0,
+       "gives": "ALULA",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird's flight feathers have to move to and fro.",
+     "walkthrough": "The clue gives no synonym for the wordplay: it only tells you that the word reads the same in both directions.",
+     "definitionFit": "It is the bastard wing, the small group of feathers on the 'thumb' of a bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -446,6 +1783,41 @@
    "clue": {
     "text": "You've got a rake-off — that is a smart girl!",
     "enumeration": "5"
+   },
+   "solution": "CUTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a smart girl",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You've got a rake-off",
+       "at": 0,
+       "gives": "CUT",
+       "note": "a rake-off is a share of the profits, often a dishonest one"
+      },
+      {
+       "words": "that is",
+       "at": 24,
+       "gives": "IE",
+       "note": "i.e. is short for id est, Latin for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever young woman is congratulated on taking her share of the profits.",
+     "walkthrough": "'That is' reads like praise for the girl, but it is a piece of the answer.",
+     "definitionFit": "It is a slang word for an attractive or shrewd person, especially a young woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -459,6 +1831,69 @@
    "clue": {
     "text": "Wrangle said to develop with people in lamentation",
     "enumeration": "12"
+   },
+   "solution": "DISAGREEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrangle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to develop",
+         "at": 13,
+         "note": "to develop is to change into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "said",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 36,
+         "note": "in means within, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lamentation",
+         "at": 39,
+         "gives": "GREET",
+         "note": "greet is a Scots word for weeping"
+        },
+        {
+         "words": "people",
+         "at": 29,
+         "gives": "MEN",
+         "note": "men can stand for people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel is reported to have broken out among the mourners.",
+     "walkthrough": "'Said' looks like a sign that something is heard, but here its own letters are used. 'Greet' for weeping is Scots.",
+     "definitionFit": "A wrangle is a dispute between people who hold different views."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -472,6 +1907,68 @@
    "clue": {
     "text": "A bird wholly confined within limits of estuary at all times",
     "enumeration": "9"
+   },
+   "solution": "ETERNALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at all times",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "confined within",
+       "at": 14,
+       "note": "to be confined within something is to be enclosed by it, so some pieces go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "limits of",
+         "at": 30,
+         "note": "the limits are the two extremes, so only the first and last letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "estuary",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A bird",
+         "at": 0,
+         "gives": "TERN",
+         "note": "a tern is a seabird"
+        },
+        {
+         "words": "wholly",
+         "at": 7,
+         "gives": "ALL",
+         "note": "all can mean wholly, as in 'all alone'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wader never leaves the mouth of its river.",
+     "definitionFit": "Something that happens at all times goes on for ever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limits"
+    }
    }
   }
  ]
