@@ -760,6 +760,33 @@ def _end_named(key):
     return ends.pop() if len(ends) == 1 else None
 
 
+#: Nouns that, set straight after a charade's last piece, say it comes at the end ("to beat a finale" = LAM + A), so the
+#: charade is their place even with the pieces in the clue's order.
+END_PLACERS = frozenset({"FINALE"})
+
+
+def _picks_from_leaf(parts, end):
+    """Whether a piece of `parts` is one letter or more picked from that `end` of its own words ("leader in style" is
+    the S of style), so that a word naming the end belongs to that selection."""
+    for p in parts:
+        words, gives = wordplay.letters(p.get("words")), wordplay.letters(p.get("gives"))
+        if "op" not in p and len(words) > 1 and gives == words[0 if end == "first" else -1] \
+                and not annotation.is_abbreviation({**p, "words": re.sub(r"['’]s$", "", p["words"])}):
+            return True
+    return False
+
+
+def _placed_last(node, ind):
+    """Whether the clue sets `ind` straight after the words of charade `node`'s last piece, and after every other
+    piece's: the piece it places at the end really is the last one."""
+    parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
+    at = ind.get("at")
+    ends = [[x["at"] + len(x["words"]) for x in _walk(p)
+             if "op" not in x and x.get("words") and isinstance(x.get("at"), int)] for p in parts]
+    return isinstance(at, int) and len(ends) > 1 and all(ends) and 0 <= at - max(ends[-1]) <= 1 \
+        and max(ends[-1]) == max(map(max, ends)) and not _picks_from_leaf(parts, "last")
+
+
 def _stands_by_end(node, ind, end):
     """Whether the clue sets `ind` by the piece or pieces that stand at that `end` of charade `node`: reading away from
     the word, before it or after it, the first pieces met are the charade's first (last) ones. "to be male lawyer for
@@ -769,13 +796,8 @@ def _stands_by_end(node, ind, end):
     conclusion" is MAR + AT + HON without it)."""
     parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     at, text = ind.get("at"), str(ind.get("text") or "")
-    if not isinstance(at, int):
+    if not isinstance(at, int) or _picks_from_leaf(parts, end):
         return False
-    for p in parts:
-        words, gives = wordplay.letters(p.get("words")), wordplay.letters(p.get("gives"))
-        if "op" not in p and len(words) > 1 and gives == words[0 if end == "first" else -1] \
-                and not annotation.is_abbreviation({**p, "words": re.sub(r"['’]s$", "", p["words"])}):
-            return False
     spans = sorted((x["at"], k) for k, p in enumerate(parts) for x in _walk(p)
                    if "op" not in x and x.get("words") and isinstance(x.get("at"), int))
     before, after = [k for a, k in reversed(spans) if a < at], [k for a, k in spans if a >= at + len(text)]
@@ -864,6 +886,8 @@ def misplaced_indicators(tree):
                                      if t not in (own, "container") for c in [d.get(key, 0)]):
                 continue
             if key.lower() in POSITION_INDICATORS and _positional_charade(node, key.lower()):
+                continue
+            if key in END_PLACERS and _placed_last(node, i):
                 continue
             if leaf_only and key.lower() in EXAMPLE_MARKERS:
                 continue  # "perhaps" marks a leaf as an example of its clue words (times-26889 15d VAN)

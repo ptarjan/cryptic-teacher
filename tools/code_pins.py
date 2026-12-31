@@ -814,6 +814,10 @@ STANDS = {
     # only of a puzzle with `openGrid`, which only typed pages file. So no read or join changes.
     "b9be32a673394fb9": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "5ae13064802707a4": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # validate_shape_folds.misplaced_indicators passes "finale" set straight after a charade's last piece (_placed_last).
+    # The rule reads a hint's wordplay tree, which no scanned page's reading has. So no read or join changes.
+    "2343392703a17bff": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
+    "d55c65eac47bfe70": "42e96874179f205f",  # file_gale_listener's join_key
 }
 
 
