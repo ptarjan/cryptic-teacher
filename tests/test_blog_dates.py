@@ -158,6 +158,12 @@ check("...and a fortnight a number is refused there",
 EDGE = {104: "1961-01-29", 105: "1961-02-12", 107: "1961-03-05", 108: "1961-03-12"}
 check("where a run ends the weekly rule stands", fortnightly("1961-02-26", EDGE, number=106) == ""
       and "skipping" in fortnightly("1961-02-22", EDGE, number=106))
+# No 771 opened the fortnights of 1974: its row makes it a fortnight, not free of the rule, and 772 needs none
+OPEN = {769: "1973-12-30", 770: "1974-01-06", 773: "1974-02-17", 774: "1974-03-03"}
+check("the page-proved first of a run is a fortnight on", fortnightly("1974-01-20", OPEN, number=771) == ""
+      and all("fortnight" in fortnightly(day, OPEN, number=771) for day in ("1974-01-13", "1974-01-27")))
+check("...and the next has two on either side", fortnightly("1974-02-03", {**OPEN, 771: "1974-01-20"}, number=772) == ""
+      and "skipping" in fortnightly("1974-02-03", OPEN, number=772))
 D4 = [(4, D(1957, 3, 10), True), (5, D(1957, 3, 24), True), (7, D(1957, 4, 21), True), (8, D(1957, 5, 5), True)]
 check("four on one side make no run", integrity_dates.fortnight_run(6, D4) and not integrity_dates.fortnight_run(9, D4))
 

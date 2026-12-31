@@ -225,6 +225,14 @@ CADENCE_REACH = 3
 ONCE_FORTNIGHTLY = ("mephisto",)
 
 
+#: The first of a later fortnightly run, which has the last weekly one below it: {id: what the pages print of the
+#: fortnight}. It is judged a fortnight a number too.
+FORTNIGHT_OPENS = {
+    "mephisto-771": "the pages of 770, 771 and 772 close on January 10, January 24 and February 7 1974, each four days after "
+                    "its Sunday; 771's prints 770's solution and says its next are on February 3, and 772's says February 17",
+}
+
+
 def filed_beside(puzzle):
     """[(number, day, whether its own page dates it)] of the two filed puzzles next below `puzzle`'s number and the two
     next above: only a scan of the newspaper page (provenance's "newspaper") shows the day it was printed."""
@@ -251,7 +259,8 @@ def fortnight_run(number, beside):
 def prize_flags(puzzle, day, below, above, beside=()):
     """[("DATE", pid, finding)] for a weekly prize puzzle dated as no print day is: on or after the day its
     solution was written up (the post's day taken for the paper's), or a number of weeks from the filed puzzles
-    beside it that is not their difference in number; a number of fortnights in a fortnight_run (`beside`: filed_beside's).
+    beside it that is not their difference in number;
+    a number of fortnights in a fortnight_run (`beside`: filed_beside's) or at one of FORTNIGHT_OPENS.
     `below` and `above` are filed_neighbours'."""
     try:
         series, number = series_meta.parse_id(puzzle.get("id"))
@@ -269,7 +278,7 @@ def prize_flags(puzzle, day, below, above, beside=()):
         near = [(series_meta.parse_id(other)[1], other_day, other)
                 for _, other_day, other in filter(None, (below, above))
                 if abs(series_meta.parse_id(other)[1] - number) <= CADENCE_REACH]
-        fortnightly = series in ONCE_FORTNIGHTLY and fortnight_run(number, beside)
+        fortnightly = series in ONCE_FORTNIGHTLY and (fortnight_run(number, beside) or puzzle["id"] in FORTNIGHT_OPENS)
         if near and all((day - d).days != (14 if fortnightly else 7) * (number - n) for n, d, _ in near):
             findings.append(f"dated {day}, " + ("not a fortnight a number from " if fortnightly else
                                                 "skipping or doubling a week from ")

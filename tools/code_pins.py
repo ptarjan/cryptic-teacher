@@ -24,6 +24,11 @@ STANDS = {
     # (settled_grid.points_on), which no count so noted is. So no kept read or join changes.
     "a69e34b83866fcab": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
     "555c7312420ee6aa": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
+    # And once more: file_typed_pages lays lights printed with a count alone or with no clue, and a typed clue's italics;
+    # integrity_dates names the puzzle that opens the fortnights of 1974. Both act as a typed page is filed or a puzzle is
+    # written, after any page is read and joined. So no kept read or join changes.
+    "a533085150196e52": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
+    "127f72d217f9c8d3": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
     # A filing that only shortens a held clue keeps the held clue (scan_queue.keep_longer_text), and an opening quote mark a
     # source_clue_wrong row prints stays (leading_quote.unclean): both act as a puzzle is written, after its page is read and
     # joined. So no read or join changes. The keys named are those of master before the edits.

@@ -4539,6 +4539,26 @@ def test_the_one_list_grid_takes_counts_the_preamble_says_are_off():
     assert why is None and puzzle["clueGroups"] == [{"lights": list(lights)}]
 
 
+def test_one_clue_over_two_lights_of_one_number_is_told_and_its_further_light_prints_no_line():
+    # Mephisto 2035 prints one list of clues: its only 25, "(12)", is 25 across and 25 down
+    lengths, clues, told = {"25-across": 6, "25-down": 6, "1-down": 4}, {"25-across": ("Doubled custom", "12"), "1-down": ("Dog", "4")}, \
+        [["25-across", "25-down"]]
+    assert typed.mephisto_linked(lengths, clues, told, {"25-down"}) == (clues, {"25-across": ["25-across", "25-down"]}, None)
+    assert typed.mephisto_linked(lengths, clues, told, set())[2].startswith("held")  # no row says it has no line
+    assert "not the squares" in typed.mephisto_linked(lengths, {**clues, "25-across": ("Doubled custom", "11")}, told, {"25-down"})[2]
+
+
+def test_lights_with_a_count_and_no_words_are_as_many_as_the_preamble_counts_unclued():
+    def entry(light, text, group=None):
+        number, way = light.split("-")
+        return {"number": int(number), "direction": way, "clue": {"text": text}, **({"group": group} if group else {})}
+    puzzle = {"entries": [entry("1-across", ""), entry("31-across", "(6, two words)"), entry("8-down", "", ["8-down", "4-down"]),
+                          entry("4-down", "See 8"), entry("5-across", "Dog-end?")]}
+    assert typed.counted_unclued(puzzle, "Four unclued answers are things of Christmas.") is None
+    assert typed.counted_unclued(puzzle, "Three unclued answers are things of Christmas.").startswith("held")
+    assert typed.counted_unclued(puzzle, None).startswith("held")
+
+
 def test_a_curly_quote_is_no_difference_between_two_noted_preambles():
     curly, straight, other = ({"preamble": f"They spell out today{q}s milestone."} for q in ("\u2019", "'", ""))
     assert typed.noted_preamble(curly) == typed.noted_preamble(straight) != typed.noted_preamble(other)
