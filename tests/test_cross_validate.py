@@ -437,7 +437,7 @@ same("authority: three votes and no majority is a lead, whoever prints them",
 # A vote that rewrites a light our model altered takes the model's `alteration` with it, and a write the guard
 # refuses is said, not raised, so the puzzles after it are still graded.
 altered = bee("EBE")
-altered["solutions"] = {"origin": "model"}
+altered["solutions"] = {"origin": "model", "model": "opus"}
 altered["entries"][3]["alteration"] = {"from": "BEE", "steps": [{"op": "anagram"}]}
 moved = copy.deepcopy(altered)
 moved["entries"][3]["solution"] = "BYE"
@@ -446,7 +446,7 @@ same("a model's alteration that no longer makes the entry goes", moved["entries"
 
 
 def refuse(path, puzzle):
-    raise puzzle_integrity.RefusedWrite("refusing to write telegraph-1: no")
+    raise puzzle_integrity.RefusedWrite("refusing to write telegraph-1: no", [("ALTERED", "telegraph-1", "no")])
 
 
 real_write, cv._write = cv._write, refuse
