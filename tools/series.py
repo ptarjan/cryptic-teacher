@@ -960,6 +960,15 @@ def volume_of(series, number):
 SECOND_OF_DAY = 50
 
 
+def place(series, number):
+    """Where `number` stands in `series`' order, as a sort key: (number, False), but a date's second puzzle
+    (SECOND_OF_DAY) stands directly after that date's first, (the first's number, True). Two numbers with one [0] are
+    one day's two puzzles (tools/integrity_dates.py)."""
+    number = int(number)
+    second = "numberIsDate" in meta(series) and SECOND_OF_DAY < number % 100 <= SECOND_OF_DAY + 31
+    return (number - SECOND_OF_DAY, True) if second else (number, False)
+
+
 def number_date(series, number):
     """The day a date-keyed number names (see numberIsDate), else None. A
     day's second puzzle (SECOND_OF_DAY) names the same day.
@@ -971,10 +980,7 @@ def number_date(series, number):
     prefix = meta(series).get("numberIsDate")
     if prefix is None:
         return None
-    n = int(number)
-    if SECOND_OF_DAY < n % 100 <= SECOND_OF_DAY + 31:
-        n -= SECOND_OF_DAY
-    return datetime.datetime.strptime(f"{prefix}{n}", "%Y%m%d").date()
+    return datetime.datetime.strptime(f"{prefix}{place(series, number)[0]}", "%Y%m%d").date()
 
 
 def day_count_number(series, day):

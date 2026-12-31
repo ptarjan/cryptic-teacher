@@ -108,13 +108,14 @@ def check_dates(held, flags):
             run = (series, bool(restart and number < restart))
             by_series[run].append((number, date, pid))
     for (series, _), rows in by_series.items():
-        rows.sort()
+        rows.sort(key=lambda row: (series_meta.place(series, row[0]), row[2]))
         dated = [(n, d, pid) for n, d, pid in rows if d is not None]
         for n, day, pid in dated:
             flags.extend(weekday_flags(series, n, day, pid))
         for before, after in pairwise(row for row in dated if not is_out_of_order(row[2], row[1])):
             (a, da, _), (_b, db, pid) = before, after
-            if db <= da and not shares_day(before, after, lambda who, _day: who in jumbos):
+            twins = db == da and series_meta.place(series, a)[0] == series_meta.place(series, _b)[0]
+            if db <= da and not twins and not shares_day(before, after, lambda who, _day: who in jumbos):
                 finding = f"dated {db}, not after {series}-{a}'s {da}"
                 if (pid, finding) not in puzzle_integrity.PUBLISHED_WRONG:
                     flags.append(("DATE", pid, finding))
@@ -197,8 +198,12 @@ def filed_neighbours(puzzle, steady=None):
     if not found:
         return None, None
     series, number, paths = found
-    below = sorted((n, p) for n, p in paths.items() if n < number and (steady is None or n in steady))
-    above = sorted((n, p) for n, p in paths.items() if n > number and (steady is None or n in steady))
+    def at(n):
+        return series_meta.place(series, n)
+
+    ordered = sorted((at(n), n, p) for n, p in paths.items() if steady is None or n in steady)
+    below = [(n, p) for place, n, p in ordered if place < at(number)]
+    above = [(n, p) for place, n, p in ordered if place > at(number)]
 
     def nearest(candidates):
         for n, path in candidates:
@@ -221,6 +226,10 @@ def order_flags(day, pid, below, above, jumbo=filed_jumbo):
     flags = []
 
     def shared(first, second):
+        other = (first or second)[2]
+        if "numberIsDate" in series_meta.meta(series_meta.parse_id(pid)[0]):  # a date's two puzzles share it
+            here, there = (series_meta.place(*series_meta.parse_id(who))[0] for who in (pid, other))
+            return here == there
         if series_meta.parse_id((first or second)[2])[0] not in ORDINARY_ROWS:
             return False
         here = (series_meta.parse_id(pid)[1], day, pid)

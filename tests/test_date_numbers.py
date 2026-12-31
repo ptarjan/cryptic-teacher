@@ -103,8 +103,22 @@ def section1():
     print("SECOND", S.puzzle_id("canberra", second) == "canberra-900577"
           and S.number_date("canberra", second) == S.number_date("canberra", 900527)
           and S.display_number("canberra", second) == "27 May 1990"
-          and 900527 < second < 900601
-          and S.number_date("canberra", 900581) == S.number_date("canberra", 900531))
+          and S.number_date("canberra", 900581) == S.number_date("canberra", 900531)
+          and sorted([900531, second, 900526, 900527], key=lambda n: S.place("canberra", n))
+          == [900526, 900527, second, 900531])
+    import datetime
+    import integrity_dates as D
+    day = datetime.date(1990, 5, 27)
+    held = [("canberra", n, d, f"canberra-{n}") for n, d in
+            ((900526, day - datetime.timedelta(1)), (900527, day), (second, day), (900531, day + datetime.timedelta(4)))]
+    good, wrong = [], []
+    D.check_dates(held, good)
+    D.check_dates(held[:2] + [("canberra", second, day + datetime.timedelta(9), "canberra-900577")] + held[3:], wrong)
+    below, above = (900527, day, "canberra-900527"), (900531, day + datetime.timedelta(4), "canberra-900531")
+    print("ORDERED", not good and [f[1] for f in wrong] == ["canberra-900531"]
+          and not D.order_flags(day, "canberra-900577", below, above)
+          and not D.order_flags(day, "canberra-900527", None, (second, day, "canberra-900577"))
+          and bool(D.order_flags(day, "canberra-900528", below, above)))
     print("PLAIN", S.number_date("cryptic", 30111) is None
           and B.named({"series": "cryptic", "number": 30111}) == "Guardian Cryptic No 30,111")
 
@@ -220,7 +234,7 @@ with contextlib.redirect_stdout(buf):
 out = buf.getvalue()
 print(out, end="" if out.endswith("\n") else "\n")
 lines = out.splitlines()
-for k in ("SOME", "PAGES", "ROWS", "NAMES", "SECOND", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
+for k in ("SOME", "PAGES", "ROWS", "NAMES", "SECOND", "ORDERED", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
     if f"{k} True" not in lines:
         print(f"FAIL: {k}")
         sys.exit(1)

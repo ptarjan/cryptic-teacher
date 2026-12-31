@@ -195,8 +195,11 @@ def date_problems(base, changed, head=None):
             names = series_files(head, series)
             listed[series] = {series_meta.parse_id(Path(n).stem)[1]: n for n in names if n.endswith(".json")}
         run = integrity_dates._numbering(series, number)
-        others = sorted(n for n in listed[series] if n != number and not series_meta.is_special(series, n)
-                        and integrity_dates._numbering(series, n) == run)
+        def at(n):
+            return series_meta.place(series, n)
+
+        others = sorted((n for n in listed[series] if n != number and not series_meta.is_special(series, n)
+                         and integrity_dates._numbering(series, n) == run), key=at)
 
         def nearest(numbers):
             for n in numbers:
@@ -209,8 +212,8 @@ def date_problems(base, changed, head=None):
             at = listed[series][series_meta.parse_id(who)[1]]
             return integrity_dates.is_jumbo(json.loads(blobs(head, [at])[at]))
 
-        flags = integrity_dates.order_flags(day, pid, nearest(n for n in reversed(others) if n < number),
-                                            nearest(n for n in others if n > number), jumbo)
+        flags = integrity_dates.order_flags(day, pid, nearest(n for n in reversed(others) if at(n) < at(number)),
+                                            nearest(n for n in others if at(n) > at(number)), jumbo)
         lines += [f"{path}: {flag} {finding}" for flag, _, finding in flags]
     return lines
 
