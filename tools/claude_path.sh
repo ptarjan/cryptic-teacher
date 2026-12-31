@@ -17,6 +17,12 @@ if ! command -v claude >/dev/null 2>&1; then
   fi
 fi
 
+# Then the page readers' own Python and tesseract, where this machine keeps them apart. tools/ocr_remote.py reads on
+# the desktop only when both ends hold the same versions (matched()); where the shared Python has others,
+# ~/.local/ocr-venv holds the desktop's: a venv that sees the shared packages behind its pinned ones, with a link in
+# bin/ to the desktop's tesseract build. `python3 tools/ocr_remote.py check`, OCR_REMOTE set, names what differs.
+[ ! -x "$HOME/.local/ocr-venv/bin/python3" ] || export PATH="$HOME/.local/ocr-venv/bin:$PATH"
+
 # A job started from a bridge session (track-job, a hand start) inherits the
 # bridge's own claude variables, and its runs would pass for bridge turns:
 # tagged entrypoint sdk-py, which the usage tally skips as the bridge's, and

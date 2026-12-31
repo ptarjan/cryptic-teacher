@@ -109,6 +109,8 @@ GRACE=1800
 # thread a worker. Whatever is read here (the desktop off or gaming) holds
 # one of ocr_remote's LOCAL_SLOTS (a third of the cores) host-wide, so the 25 workers
 # never put 20 reads on this 4-core host.
+# The readers the desktop has, as tools/claude_path.sh puts them on PATH.
+[ ! -x "$HOME/.local/ocr-venv/bin/python3" ] || export PATH="$HOME/.local/ocr-venv/bin:$PATH"
 export OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}"
 export OCR_THREADS="${OCR_THREADS:-1}"
 # The OCR takes and frees blocks of megabytes all the time (the memory arena is off: ocr_clues.frugal_memory), and
