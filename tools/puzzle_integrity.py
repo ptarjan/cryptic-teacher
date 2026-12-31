@@ -2589,7 +2589,7 @@ def finish_faults(puzzle, letters):
         for x, ch in enumerate(row):
             if ch != "." and (x, y) not in letters:
                 out.append(f"the finished colour at ({x}, {y}) is on no square with a letter")
-            elif ch == "s" and marks.get((x, y), {}).get("shaded"):
+            elif ch == "s" and marks.get((x, y), {}).get("shaded") is True:
                 out.append(f"the square ({x}, {y}) is printed shaded already")
     if "bars" in finish and board:
         out.append("finished `bars` on a `board`")

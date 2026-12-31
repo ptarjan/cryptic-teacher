@@ -110,9 +110,10 @@ check("the packet says where two linked answers share a light", solve_packet.sha
       and solve_packet.shared_link(LINKED, LINKED["entries"][1]) is None
       and solve_packet.shared_link({"entries": LINKED["entries"][:2]}, LINKED["entries"][0]) is None)
 marks = "\n".join(solve_packet.marked_lines({"marked": [
-    {"x": 0, "y": 0, "stroke": "/", "split": True}, {"x": 2, "y": 1, "text": "*", "shaded": True}, {"x": 1, "y": 1}, {"x": 3, "y": 0, "stroke": "\\"}]}))
+    {"x": 0, "y": 0, "stroke": "/", "split": True}, {"x": 2, "y": 1, "text": "*", "shaded": True}, {"x": 1, "y": 1}, {"x": 3, "y": 0, "stroke": "\\"},
+    {"x": 4, "y": 0, "shaded": "unsure"}]}))
 check("the packet tells the squares the page marks, and those it splits apart", all(want in marks for want in (
-    "2,1 '*' shaded; 1,1 outlined; 3,0 stroke \\", "SPLIT SQUARES", "middle: 0,0 (/).")) and solve_packet.marked_lines({}) == [])
+    "2,1 '*' shaded; 1,1 outlined; 3,0 stroke \\; 4,0 shaded? (our", "SPLIT SQUARES", "middle: 0,0 (/).")) and solve_packet.marked_lines({}) == [])
 check("two pieces of one name are refused", "named 4" in str(figure_faults(PIECE, PIECE)))
 
 sys.exit(1 if fails else 0)

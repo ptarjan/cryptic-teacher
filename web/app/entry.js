@@ -331,12 +331,15 @@ import { signNote } from "./turned.js";
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => placeOf(a) - placeOf(b)).map(spokenName);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
-    })).concat(cubeNote(puz)).concat(barredNote(puz)).concat(valueNote()).concat(signNote(puz)).join(" ");
+    })).concat(cubeNote(puz)).concat(barredNote(puz)).concat(shadeNote(puz)).concat(valueNote()).concat(signNote(puz)).join(" ");
   }
   // What is said of a grid that prints its bars and no number (openGrid `barred`), of what the page leaves the solver to find.
   const barredNote = ({ openGrid: open }) => (!open || !open.barred ? [] : ["The page prints no numbers in this grid.",
     open.wraps ? "A light goes on over an edge that has no thick bar, to the other end of its row or column; so does typing here." : "",
     open.spareTwos ? "A light of two squares may or may not have a clue." : ""].filter(Boolean));
+  // Squares whose shading our copy of the page does not settle (`marked`, "shaded": "unsure").
+  const shadeNote = ({ marked }) => ((marked || []).some((m) => m.shaded === "unsure")
+    ? ["A striped square may be shaded in the paper: our copy is too poor to be sure."] : []);
   // Every square a solver can fill, as save keys: the lights, clued or not.
   function lightSquares(puz) {
     const sq = {};

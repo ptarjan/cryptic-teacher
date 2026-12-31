@@ -17,6 +17,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     "|": { line: [5, 0, 5, 10], halves: "halves-beside" }, "-": { line: [0, 5, 10, 5], halves: "halves-over" } };
   const SIDES = ["top", "right", "bottom", "left"];
   // A bar between a square and the like square of the next layer of a cube (`throughBars`).
+  const shadeClass = (shaded) => (!shaded ? "" : shaded === "unsure" ? " shaded unsure" : " shaded");
   const THROUGH_BAR = `<svg class="stroke through-bar" viewBox="0 0 10 10" aria-hidden="true"><line x1="6.4" y1="9.6" x2="9.6" y2="6.4" vector-effect="non-scaling-stroke"/></svg>`;
   // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption,
   // or a caption for each of the equal parts it is divided in (`captions`).
@@ -145,7 +146,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
           // A white square in no light, shut in by bars, for what the page prints in it: there is nothing to type there.
           const given = (S.P.marked || []).find((m) => m.text && !m.black && m.x === x && m.y === y);
           if (given) {
-            div.className = "cell given" + (given.shaded ? " shaded" : "");
+            div.className = "cell given" + shadeClass(given.shaded);
             div.innerHTML = `<span class="mark">${esc(given.text)}</span>`;
             boxes[[x, y]] = div;
           }
@@ -163,7 +164,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
           // The rings no clue names are most of a round board, and the paper leaves them white.
           div.className = "cell" + (c.unclued && !c.boxed && !board ? " unclued" : "") + (c.printed ? " printed" : "") +
             (c.marked ? " marked" : "") +
-            (c.shaded ? " shaded" : "");
+            shadeClass(c.shaded);
           // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
           const name = S.P.squareLabels ? S.P.squareLabels[c.y][c.x] : S.gridNumbers && !S.P.noNumbers && c.num;
           if (name) div.innerHTML = `<span class="num">${esc(name)}</span>`;

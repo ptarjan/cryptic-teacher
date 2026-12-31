@@ -70,6 +70,9 @@ main(async () => {
     "a square in no entry is drawn unshaded and can still be typed in: " + shown);
   draw({ unclued: [light(2, 1, "F")], marked: [{ x: 2, y: 1, shaded: true }] });
   check(wears(element("grid").children[5], "shaded"), "unless the paper shades it");
+  draw({ marked: [{ x: 1, y: 0, shaded: true }, { x: 2, y: 0, shaded: "unsure" }] });
+  check(element("grid").children.slice(0, 3).map((el) => el.className.match(/shaded.*|$/)[0]).join("/") === "/shaded/shaded unsure",
+    "a square that may be shaded is drawn apart from one that is");
   const all = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]].map(([x, y]) => ({ x, y }));
   draw({ unclued: [{ cells: all, solution: "ABCDE" }] });
   check(!element("grid").children.some((el) => wears(el, "unclued")) && S.unclued[0].length === 5,

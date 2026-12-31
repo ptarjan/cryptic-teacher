@@ -112,6 +112,8 @@ check("a square tinted with dots", found(plain, over=dots), {"tint": [(4, 2)]})
 shaded = puzzle(marked=[{"x": 3, "y": 3, "shaded": True}])
 check("a shaded square that is filed", found(shaded, under=fill((198, 196, 190), (3, 3))), {})
 check("a square filed shaded that is plain", found(shaded), {"untinted": [(3, 3)]})
+unsure = puzzle(marked=[{"x": 3, "y": 3, "shaded": "unsure"}])
+check("one filed as unsure is neither", (found(unsure), found(unsure, under=fill((198, 196, 190), (3, 3)))), ({}, {}))
 
 got = found(plain, over=frame)
 check("a heavy frame round some squares", (set(got), len(got.get("thick", [])) >= 11), ({"thick"}, True))

@@ -658,7 +658,8 @@ def marked_lines(puzzle):
         at = f"{m['x']},{m['y']}"
         if m.get("split"):
             split.append(f"{at} ({m['stroke']})")
-        what = ([repr(m["text"])] if "text" in m else []) + [k for k in ("black", "shaded", "circle") if m.get(k)] \
+        what = ([repr(m["text"])] if "text" in m else []) + [k for k in ("black", "shaded", "circle") if m.get(k) is True] \
+            + (["shaded? (our copy is too poor to be sure)"] if m.get("shaded") == "unsure" else []) \
             + ([f"stroke {m['stroke']}"] if "stroke" in m and "split" not in m else []) \
             + [f"a dot in the {'top right' if way == 'across' else 'bottom left'} corner" for way in m.get("dots") or ()]
         if what or "split" not in m:

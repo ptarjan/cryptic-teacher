@@ -1741,6 +1741,9 @@ tree.
   A square with `text` may be in no light, where bars or the grid's edge shut it in on
   all four sides (`shut_in`): it is drawn white and nothing is typed in it.
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
+  `"shaded": "unsure"` is one that may be shaded, where our picture of the page is too poor to say (Listener 3499): the app
+  stripes it and says so. A reader types it `12 shaded?` in `tools/data/listener_marks_eye.tsv`, and a square one reader is
+  unsure of and the other has shaded or plain is unsure.
   `stroke` is a line printed across a square, written as the
   character it looks like: `{"x": 3, "y": 3, "stroke": "\\"}` runs top left to
   bottom right, `"/"` bottom left to top right, `"|"` upright through the middle and `"-"` level through it. `circle: true` is a circle printed in

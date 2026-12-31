@@ -612,6 +612,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #grid .cell.shaded {
   background-image: linear-gradient(color-mix(in srgb, var(--cellfg) 18%, transparent) 0 100%);
 }
+/* One our copy is too poor to be sure of: stripes of the same shade. */
+#grid .cell.shaded.unsure {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cellfg) 18%, transparent) 0 3px, transparent 3px 7px);
+}
 /* What the paper prints in a square: the corner the number and the typed letter leave free. */
 .cell .mark {
   position: absolute; top: 1px; right: 2px;

@@ -8131,11 +8131,12 @@ def italics_alone(forms):
 #: `12 "A" shaded` both, `12 "A" black` is a black square with that printed in it, `12 stroke \` (or `/`, or `|` and `-` through
 #: its middle) has a line printed across it, `12 stroke \ split` one whose halves take a letter each, `12 circle` a circle printed in it,
 #: `12 dot across` a small solid dot in its top right corner, `12 dot down` in its bottom left one, `12 dot across down` both.
+#: `12 shaded?` is one whose shading the picture is too poor to be sure of.
 MARKS_SEEN = Path(__file__).resolve().parent / "data" / "listener_marks_eye.tsv"
 SAYS_MARKED = re.compile(r"\b(?:outlined|heavily marked)\b", re.IGNORECASE)
 
 
-MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/|-])(\s+split)?)?(?:\s+(circle))?(?:\s+dot(\s+across)?(\s+down)?(?<!dot))?\s*(?:,|$)')
+MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded\??|(?<="\s)black))?(?:\s+stroke ([\\/|-])(\s+split)?)?(?:\s+(circle))?(?:\s+dot(\s+across)?(\s+down)?(?<!dot))?\s*(?:,|$)')
 
 
 def read_marks(squares):
@@ -8146,7 +8147,7 @@ def read_marks(squares):
         m = MARK.match(squares, at)
         if not m or int(m[1]) in out:
             raise ValueError(f"not a list of marked squares, each once: {squares!r}")
-        out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({m[3]: True} if m[3] else {}),
+        out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({"shaded": "unsure"} if m[3] == "shaded?" else {m[3]: True} if m[3] else {}),
                           **({"stroke": m[4]} if m[4] else {}), **({"split": True} if m[5] else {}), **({"circle": True} if m[6] else {}),
                           **({"dots": [way for way, said in (("across", m[7]), ("down", m[8])) if said]} if m[7] or m[8] else {})}
         at = m.end()
@@ -8154,7 +8155,10 @@ def read_marks(squares):
 
 
 def marked_squares(marks, cols, rows):
-    """(the `marked` list of the readings `marks` (seen_marks), None), or (None, why the page is held)."""
+    """(the `marked` list of the readings `marks` (seen_marks), None), or (None, why the page is held). A square whose
+    shading any reading is unsure of is unsure, whether the others have it shaded or plain."""
+    doubted = {n for m in marks for n, keys in m.items() if keys.get("shaded") == "unsure"}
+    marks = [{**m, **{n: {**m.get(n, {}), "shaded": "unsure"} for n in doubted if m.get(n) != {}}} for m in marks]
     if len(marks) < 2 or any(m != marks[0] for m in marks):
         return None, "held: the page marks squares, and no two readings of which agree are typed"
     if not all(1 <= n <= cols * rows for n in marks[0]):

@@ -62,7 +62,7 @@ import { refreshAll } from "./open.js";
       if (!c) return;
       // A mark with none of these keys is an outline.
       if (text) c.mark = text;
-      if (shaded) c.shaded = true;
+      if (shaded) c.shaded = shaded;
       if (stroke) c.stroke = stroke;
       if (split) c.split = true;
       if (circle) c.circle = true;

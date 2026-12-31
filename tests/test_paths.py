@@ -608,7 +608,16 @@ check("an empty text is flagged", "empty text" in str(mark_faults({**starred, "t
 check("a printed mark off the board is flagged", "not a white square" in str(mark_faults({**starred, "x": 99})[0]))
 check("a shaded square off the board is flagged", "not a white square" in str(mark_faults({**tinted, "y": 99})[0]))
 check("a text over three characters is refused", "does not match" in str(mark_faults({**starred, "text": "ABCD"})[1]))
-check("shaded false is refused", "must be true" in str(mark_faults({**tinted, "shaded": False})[1]))
+check("shaded false is refused", mark_faults({**tinted, "shaded": False})[1])
+check("a square that may be shaded passes", mark_faults({**tinted, "shaded": "unsure"}) == ([], []))
+
+one, two = map(file_typed_pages.read_marks, ('1 shaded, 2 shaded?, 3 shaded?, 4 shaded?', '1 shaded, 2 shaded, 3 shaded?'))
+merged, why = file_typed_pages.marked_squares([one, two], 2, 2)
+check("shading either reader is unsure of is unsure", why is None and [m["shaded"] for m in merged] == [True] + ["unsure"] * 3)
+check("shading one is sure of and the other has not holds it",
+      "marks squares" in file_typed_pages.marked_squares([{1: {"shaded": True}}, {}], 2, 2)[1])
+check("an outline is no shading in doubt",
+      "marks squares" in file_typed_pages.marked_squares([{1: {}}, {1: {"shaded": "unsure"}}], 2, 2)[1])
 
 row = file_typed_pages.read_marks('1 "*", 2 shaded, 3 "A" shaded, 4')
 body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[row, row])

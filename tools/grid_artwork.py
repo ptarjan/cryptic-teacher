@@ -175,7 +175,8 @@ def filed(puzzle):
     hubs = set(numbers) - white if puzzle.get("startHidden") else set()
     # An unclued light is shaded in the app, but only `marked` says that the page shades it: a tint there is news.
     return {"cols": cols, "rows": rows, "white": white | hubs, "blank": blank, "whole": whole | hubs,
-            "shaded": {(m["x"], m["y"]) for m in marked if m.get("shaded")}, "numbers": numbers}
+            "shaded": {(m["x"], m["y"]) for m in marked if m.get("shaded") is True},
+            "unsure": {(m["x"], m["y"]) for m in marked if m.get("shaded") == "unsure"}, "numbers": numbers}
 
 
 def sides_filed(puzzle, key):
@@ -308,7 +309,7 @@ def look(picture, puzzle):
                      and sum(side(ink, ys, xs, *c, w)[0] < NONE for w in "ltrb") >= 3}
     found["white"] = {c for c in open_ if c not in white and c not in has["blank"]}
     found["solid"] = (white | has["blank"]) & solid
-    found["tint"] = tinted - has["shaded"] - found["white"]
+    found["tint"] = tinted - has["shaded"] - has["unsure"] - found["white"]
     found["untinted"] = (has["shaded"] & set(open_)) - tinted
 
     # What is left when all that is filed is painted out.
