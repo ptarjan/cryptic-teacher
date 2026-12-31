@@ -287,8 +287,38 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-31",
-  "check": "66 entries, 146 crossings, 0 conflicts"
+  "check": "66 entries, 146 crossings, 0 conflicts",
+  "looked": {
+   "14-across": {
+    "answer": "WAITS",
+    "sure": 88,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "DROP",
+    "sure": 45,
+    "flag": true
+   },
+   "44-across": {
+    "answer": "DATE",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "MAD",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LILY",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -302,7 +332,47 @@
     "text": "Throwing wine in transport after vestment",
     "enumeration": "8"
    },
-   "solution": "COTTABUS"
+   "solution": "COTTABUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throwing wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after says that one piece follows the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vestment",
+       "at": 33,
+       "gives": "COTTA",
+       "note": "a cotta is a short surplice worn in church"
+      },
+      {
+       "words": "transport",
+       "at": 17,
+       "gives": "BUS",
+       "note": "a bus is a form of public transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurls wine about a vehicle once the priestly robe is on.",
+     "definitionFit": "This was an ancient Greek party game in which drinkers flicked the dregs of their cups at a target."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 5,
@@ -316,7 +386,58 @@
     "text": "Selection, as above, in mixed-up lease",
     "enumeration": "7"
    },
-   "solution": "AUSLESE"
+   "solution": "AUSLESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Selection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says one piece sits among the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed-up",
+         "at": 24,
+         "note": "something mixed-up is out of its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lease",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "as above",
+       "at": 11,
+       "gives": "US",
+       "note": "'ut supra', Latin for 'as above', is shortened to US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice of tenancy agreement has got into the same muddle as before.",
+     "walkthrough": "'As above' looks like a glance back at an earlier clue; it is the Latin reference 'ut supra', used in footnotes.",
+     "definitionFit": "The German word means a choosing, and names a wine made from selected bunches of ripe grapes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Selection"
+    }
+   }
   },
   {
    "number": 11,
@@ -330,7 +451,59 @@
     "text": "Fourfold rod is abridged in Greek letter mark",
     "enumeration": "7"
    },
-   "solution": "RHABDOM"
+   "solution": "RHABDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fourfold rod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in says that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greek letter",
+         "at": 28,
+         "gives": "RHO",
+         "note": "rho is a letter of the Greek alphabet"
+        },
+        {
+         "words": "abridged",
+         "at": 16,
+         "gives": "ABD",
+         "note": "ABD is the dictionary abbreviation for abridged"
+        }
+       ]
+      },
+      {
+       "words": "mark",
+       "at": 41,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the old German coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A four-part stick is cut down inside a sign from the Greek alphabet.",
+     "walkthrough": "'Abridged' looks like an order to cut a word short, but the word itself has its own abbreviation.",
+     "definitionFit": "In an arthropod's compound eye this is the rodlike structure made of four fused rhabdomeres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abridged"
+    }
+   }
   },
   {
    "number": 13,
@@ -344,7 +517,59 @@
     "text": "Woman holds the northern island embankment",
     "enumeration": "7"
    },
-   "solution": "STAITHE"
+   "solution": "STAITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embankment",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 6,
+       "note": "to hold something is to have it within one's grasp, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "SHE",
+       "note": "she is a female person"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the northern",
+         "at": 12,
+         "gives": "T",
+         "note": "in northern English speech 'the' is clipped to T'"
+        },
+        {
+         "words": "island",
+         "at": 25,
+         "gives": "AIT",
+         "note": "an ait is a small island in a river"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady has possession of a wall on an isle up north.",
+     "walkthrough": "'Northern' describes 'the', not 'island': it is the clipped T' of Yorkshire speech.",
+     "definitionFit": "In northern England it is a built-up riverside wharf, which dictionaries also gloss as a bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "northern"
+    }
+   }
   },
   {
    "number": 14,
@@ -358,7 +583,30 @@
     "text": "Watches for carol singers",
     "enumeration": "5"
    },
-   "solution": "WAITS"
+   "solution": "WAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watches",
+      "at": 0,
+      "meaning": "an old noun for spells of keeping guard, or for watchmen"
+     },
+     {
+      "text": "carol singers",
+      "at": 12,
+      "meaning": "street musicians who perform at Christmas"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is on the lookout for people singing at Christmas.",
+     "walkthrough": "'Watches' looks like a verb with 'for' attached; it is an old noun for guards.",
+     "definitionFit": "The town watchmen of old also played music in the streets, and the name passed to Christmas singers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Watches"
+    }
+   }
   },
   {
    "number": 15,
@@ -372,7 +620,30 @@
     "text": "Ditch the stagehand",
     "enumeration": "4"
    },
-   "solution": "GRIP"
+   "solution": "GRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ditch",
+      "at": 0,
+      "meaning": "a small trench cut in the ground, a dialect sense in the dictionary"
+     },
+     {
+      "text": "the stagehand",
+      "at": 6,
+      "meaning": "a worker who shifts scenery in a theatre or equipment on a film set"
+     }
+    ],
+    "explanation": {
+     "surface": "An order to get rid of a theatre worker.",
+     "walkthrough": "'Ditch' looks like a verb meaning to abandon; it is the noun, a trench.",
+     "definitionFit": "One word serves both for a small trench and for a person who moves scenery backstage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ditch"
+    }
+   }
   },
   {
    "number": 16,
@@ -386,7 +657,48 @@
     "text": "Decrease around Kirkpatrick gives rise in Dumfries?",
     "enumeration": "5"
    },
-   "solution": "SKLIM"
+   "solution": "SKLIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rise in Dumfries?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 9,
+       "note": "around says one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Decrease",
+       "at": 0,
+       "gives": "SLIM",
+       "note": "to slim is to get smaller"
+      },
+      {
+       "words": "Kirkpatrick",
+       "at": 16,
+       "gives": "K",
+       "note": "K is the abbreviation for Kirkpatrick, who catalogued Scarlatti's sonatas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fall near a Scottish village leads to an increase in a nearby town.",
+     "walkthrough": "Kirkpatrick reads as a Scottish place, but it is the cataloguer of Domenico Scarlatti's sonatas, whose numbers carry his initial.",
+     "definitionFit": "Dumfries is a Scottish town, so this is a Scots verb meaning to climb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kirkpatrick"
+    }
+   }
   },
   {
    "number": 17,
@@ -401,7 +713,44 @@
     "enumeration": "4"
    },
    "solution": "ORGY",
-   "split": "OR/G/Y"
+   "split": "OR/G/Y",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revelry",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 5,
+       "note": "to behead is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "PORGY",
+       "note": "a porgy is a sea bream found in American waters"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish has its head cut off during wild festivities.",
+     "definitionFit": "Both words describe a wild, drunken, riotous party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 20,
@@ -415,7 +764,41 @@
     "text": "Court iron with traces of heavy metals",
     "enumeration": "4"
    },
-   "solution": "FEHM"
+   "solution": "FEHM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "iron",
+       "at": 6,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "heavy metals",
+       "at": 26,
+       "gives": "HM",
+       "note": "HM is an abbreviation for heavy metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis surface holds iron and hints of toxic metals.",
+     "walkthrough": "'Court' suggests tennis or a king's palace; it is a tribunal, spelt here in a less usual way.",
+     "definitionFit": "It was a secret tribunal that sat in medieval Germany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Court"
+    }
+   }
   },
   {
    "number": 21,
@@ -429,7 +812,41 @@
     "text": "Scottish bird's pool game",
     "enumeration": "6"
    },
-   "solution": "LINTIE"
+   "solution": "LINTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pool",
+       "at": 16,
+       "gives": "LIN",
+       "note": "a lin, or linn, is a pool below a waterfall"
+      },
+      {
+       "words": "game",
+       "at": 21,
+       "gives": "TIE",
+       "note": "a tie is a match, as in a cup tie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird from Scotland plays a form of billiards.",
+     "walkthrough": "'Pool game' looks like one thing on a green table; split it into a pool of water and a match.",
+     "definitionFit": "It is the Scots name for the linnet, a small finch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
+   }
   },
   {
    "number": 22,
@@ -443,7 +860,58 @@
     "text": "National comes about king from the East prior to independence",
     "enumeration": "7"
    },
-   "solution": "ISRAELI"
+   "solution": "ISRAELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "comes about",
+       "at": 9,
+       "gives": "IS",
+       "note": "what comes about happens, or simply is, as in 'the party is on Friday'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "from the East",
+         "at": 26,
+         "note": "east is the right-hand side of a map, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 21,
+         "gives": "LEAR",
+         "note": "Lear is Shakespeare's ancient British king"
+        }
+       ]
+      },
+      {
+       "words": "independence",
+       "at": 49,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A citizen turns up concerning an eastern monarch in the days before self-rule.",
+     "walkthrough": "'About' belongs with 'comes', as in 'to come about'; it does not wrap anything round the king.",
+     "definitionFit": "A national is a citizen of a country, here one in the Middle East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -457,7 +925,42 @@
     "text": "Glutinous results from part-exchange of photographic developer",
     "enumeration": "4"
    },
-   "solution": "ROPY"
+   "solution": "ROPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glutinous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "part-exchange of",
+       "at": 23,
+       "note": "a part-exchange swaps one portion for another, so the two parts of a word trade places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "photographic developer",
+       "at": 40,
+       "gives": "PYRO",
+       "note": "pyro is short for pyrogallol, used in developing photographs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sticky comes of trading in darkroom chemicals.",
+     "walkthrough": "'Part-exchange' is what a British car dealer calls a trade-in; here two parts of a word are exchanged.",
+     "definitionFit": "Glutinous matter is sticky and can be drawn out in strings like cord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part-exchange"
+    }
+   }
   },
   {
    "number": 26,
@@ -471,7 +974,44 @@
     "text": "Most join to become one!",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Most",
+       "at": 0,
+       "note": "most of a word is all of it but the last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "join",
+       "at": 5,
+       "gives": "UNITE",
+       "note": "to unite is to join together"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The majority of people come together as a single body.",
+     "definitionFit": "A single thing, or the number at the right-hand end of a sum, is what both words mean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Most"
+    }
+   }
   },
   {
    "number": 28,
@@ -485,7 +1025,54 @@
     "text": "Sandy tract half-cultivated for return",
     "enumeration": "4"
    },
-   "solution": "DENE"
+   "solution": "DENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sandy tract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "for return",
+       "at": 28,
+       "note": "a return is a journey back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 12,
+         "note": "half says that only four of the eight letters are wanted, here the later four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cultivated",
+         "at": 17,
+         "gives": "GARDENED",
+         "note": "gardened means tended a plot of ground"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of sand has been partly farmed in the hope of a profit.",
+     "walkthrough": "'Return' suggests a farmer's profit, but it is a direction of reading.",
+     "definitionFit": "It is a dictionary word for a sandy stretch or dune by the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1087,53 @@
     "enumeration": "6"
    },
    "solution": "BANJOS",
-   "split": "B/A/NJ/O/S"
+   "split": "B/A/NJ/O/S",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 22,
+       "note": "for signals an exchange, one piece standing where another was"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chains",
+       "at": 38,
+       "gives": "BANDS",
+       "note": "bands are things that bind or shackle"
+      },
+      {
+       "words": "daughter",
+       "at": 26,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "words": "loved one",
+       "at": 12,
+       "gives": "JO",
+       "note": "jo is a Scots word for a sweetheart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musical implements were adored by somebody whose girl is in shackles.",
+     "definitionFit": "They are plucked stringed things played in bluegrass music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chains"
+    }
+   }
   },
   {
    "number": 31,
@@ -514,7 +1147,48 @@
     "text": "Children chase the setter for little particles",
     "enumeration": "6"
    },
-   "solution": "MESONS"
+   "solution": "MESONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little particles",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "chase",
+       "at": 9,
+       "note": "to chase is to run behind, so one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the setter",
+       "at": 15,
+       "gives": "ME",
+       "note": "the setter of the crossword calls himself or herself 'me'"
+      },
+      {
+       "words": "Children",
+       "at": 0,
+       "gives": "SONS",
+       "note": "sons are male children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters run after a dog that is after some tiny crumbs.",
+     "walkthrough": "The setter looks like a dog being chased, but it is the person who wrote the puzzle.",
+     "definitionFit": "They are subatomic bodies made of a quark and an antiquark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setter"
+    }
+   }
   },
   {
    "number": 32,
@@ -528,7 +1202,41 @@
     "text": "Cheeky angel is upset",
     "enumeration": "5"
    },
-   "solution": "GENAL"
+   "solution": "GENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheeky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is upset",
+       "at": 13,
+       "note": "to be upset is to be knocked over and disturbed, so letters are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angel",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impudent little cherub is in tears.",
+     "walkthrough": "'Cheeky' looks like impudent, but here it is literal: of the cheeks of the face.",
+     "definitionFit": "It is an anatomical adjective, meaning relating to the cheeks of the face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheeky"
+    }
+   }
   },
   {
    "number": 33,
@@ -541,7 +1249,42 @@
    "clue": {
     "text": "Back vaccine for African republic (3, abbrev.)"
    },
-   "solution": "RMM"
+   "solution": "RMM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African republic (3, abbrev.)",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "back says the letters are to be read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vaccine",
+       "at": 5,
+       "gives": "MMR",
+       "note": "MMR is the jab against measles, mumps and rubella"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A call to support immunisation in a country in Africa.",
+     "walkthrough": "The grid wants a car's registration code, the kind shown on an oval sticker, and not a name.",
+     "definitionFit": "These are the international car registration letters of Mali."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 36,
@@ -555,7 +1298,39 @@
     "text": "Expression of disgust regularly, though",
     "enumeration": "3"
    },
-   "solution": "HUH"
+   "solution": "HUH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression of disgust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "regularly",
+       "at": 22,
+       "note": "regularly says to take letters at even intervals, every second one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "though",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pulls a revolted face quite often, all the same.",
+     "definitionFit": "It is a sound people make to show contempt or disbelief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "though"
+    }
+   }
   },
   {
    "number": 37,
@@ -569,7 +1344,48 @@
     "text": "Confines duck among the birds",
     "enumeration": "5"
    },
-   "solution": "GAOLS"
+   "solution": "GAOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 14,
+       "note": "among says one piece has the others on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the birds",
+       "at": 20,
+       "gives": "GALS",
+       "note": "birds and gals are both slang for young women"
+      },
+      {
+       "words": "duck",
+       "at": 9,
+       "gives": "O",
+       "note": "a duck is a score of nought in cricket, written as a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keeper pens a mallard in with the rest of the flock.",
+     "walkthrough": "Neither the duck nor the birds have feathers: one is a cricketer's zero, the others are young women in British slang.",
+     "definitionFit": "To confine criminals is to imprison them, in an old British spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "birds"
+    }
+   }
   },
   {
    "number": 38,
@@ -583,7 +1399,40 @@
     "text": "Cowboy to marry and stop working",
     "enumeration": "6"
    },
-   "solution": "WADDIE"
+   "solution": "WADDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cowboy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to marry",
+       "at": 7,
+       "gives": "WAD",
+       "note": "wad is a Scots form of wed"
+      },
+      {
+       "words": "stop working",
+       "at": 20,
+       "gives": "DIE",
+       "note": "a machine that stops working is said to die"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ranch hand plans a wedding and then retirement.",
+     "definitionFit": "In the American West it is a word for a ranch hand who herds cattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 39,
@@ -597,7 +1446,58 @@
     "text": "Prince takes odd pieces of armlet to King",
     "enumeration": "5"
    },
-   "solution": "AMEER"
+   "solution": "AMEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prince",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 34,
+       "note": "to joins one piece on to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "takes odd pieces of",
+         "at": 7,
+         "note": "odd pieces are the first, third and fifth letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "armlet",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "King",
+       "at": 37,
+       "gives": "ER",
+       "note": "ER stood for Edwardus Rex, King Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young royal brings broken bits of jewellery to his father.",
+     "walkthrough": "ER is best known as Queen Elizabeth, but it served for the Edwards too.",
+     "definitionFit": "It is a variant spelling of the title of a Muslim ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 40,
@@ -611,7 +1511,47 @@
     "text": "Spaniel loses a bird in Cuba?",
     "enumeration": "4"
    },
-   "solution": "TODY"
+   "solution": "TODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird in Cuba?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 8,
+       "note": "to lose something is to be without it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spaniel",
+       "at": 0,
+       "gives": "TOADY",
+       "note": "a spaniel can be a fawning, grovelling person"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun dog on a Caribbean island fails to retrieve something feathered.",
+     "walkthrough": "The spaniel is no dog: the word also means a person who grovels.",
+     "definitionFit": "It is a tiny green and red bird of the West Indies, related to the kingfishers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spaniel"
+    }
+   }
   },
   {
    "number": 44,
@@ -625,7 +1565,31 @@
     "text": "Go out with fruit",
     "enumeration": "4"
    },
-   "solution": "DATE"
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go out with",
+      "at": 0,
+      "meaning": "to see someone romantically"
+     },
+     {
+      "text": "fruit",
+      "at": 12,
+      "meaning": "a sweet, sticky thing that grows on a palm tree"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody leaves the house carrying some fruit.",
+     "walkthrough": "'With' belongs to 'go out', the romantic phrase, and not to the fruit.",
+     "definitionFit": "One word covers seeing somebody romantically and the sweet produce of a palm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 47,
@@ -639,7 +1603,45 @@
     "text": "Worn-out, lacking time for historical essay",
     "enumeration": "4"
    },
-   "solution": "TRIE"
+   "solution": "TRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "historical essay",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 10,
+       "note": "to lack something is to be without it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worn-out",
+       "at": 0,
+       "gives": "TRITE",
+       "note": "a trite remark is one worn out by use"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired writer runs short of hours for a paper on the past.",
+     "walkthrough": "'Historical' flags an obsolete word, not a subject for study, and 'essay' has its old sense of an attempt.",
+     "definitionFit": "To essay is to attempt, and this is an old spelling of the everyday verb for that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "essay"
+    }
+   }
   },
   {
    "number": 49,
@@ -653,7 +1655,51 @@
     "text": "Confuse five with fifty in India — that's incorrect!",
     "enumeration": "7"
    },
-   "solution": "INVALID"
+   "solution": "INVALID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "incorrect",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Confuse",
+       "at": 0,
+       "note": "to confuse things is to jumble them up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "five",
+       "at": 8,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "fifty",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "India",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in Delhi mixes up two numbers, which is a mistake.",
+     "definitionFit": "An argument that does not hold is wrong, so it is not valid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "India"
+    }
+   }
   },
   {
    "number": 50,
@@ -668,7 +1714,66 @@
     "enumeration": "7"
    },
    "solution": "SCHNOOK",
-   "split": "S/C/H/N/O/OK"
+   "split": "S/C/H/N/O/OK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timid person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "split",
+       "at": 29,
+       "note": "split says that the two halves of an abbreviation are kept apart, not side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about can mean surrounding, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disturbed",
+         "at": 13,
+         "gives": "SHOOK",
+         "note": "shook means agitated or upset"
+        },
+        {
+         "words": "credit note",
+         "at": 35,
+         "gives": "C",
+         "note": "CN is the abbreviation for credit note, and this is its first half"
+        }
+       ]
+      },
+      {
+       "words": "credit note",
+       "at": 35,
+       "gives": "N",
+       "note": "this is the second half of the abbreviation CN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous soul frets over a torn refund slip.",
+     "walkthrough": "'Credit note' is a shop's slip, abbreviated to two letters; 'split' means they enter the outer word at different places.",
+     "definitionFit": "It is North American slang, from Yiddish, for a pathetic or timid sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 52,
@@ -682,7 +1787,45 @@
     "text": "14 executed for grass in Edinburgh?",
     "enumeration": "4"
    },
-   "solution": "AITS"
+   "solution": "AITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grass in Edinburgh?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "executed",
+       "at": 3,
+       "note": "someone executed may be beheaded, so the first letter is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14",
+       "at": 0,
+       "gives": "WAITS",
+       "note": "the number points to the solution at 14 across"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fourteen people are put to death over some lawn, or some cannabis, in Scotland.",
+     "walkthrough": "The number is not a count of victims but a reference to another light.",
+     "definitionFit": "Oats are cereal grasses, and this is the Scots spelling, as Edinburgh hints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "14"
+    }
+   }
   },
   {
    "number": 53,
@@ -695,7 +1838,51 @@
    "clue": {
     "text": "Welsh river area becomes variable (3, abbrev.)"
    },
-   "solution": "CYM"
+   "solution": "CYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 17,
+       "note": "to become is to change into something else, so one letter turns into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 6,
+       "gives": "CAM",
+       "note": "the Cam is the river that flows through Cambridge"
+      },
+      {
+       "gives": "A"
+      },
+      {
+       "words": "variable",
+       "at": 25,
+       "gives": "Y",
+       "note": "Y is a common variable in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The land beside a stream in Wales turns changeable.",
+     "walkthrough": "'Welsh river' wants to be read together, but the river is the one at Cambridge in England.",
+     "definitionFit": "It is the abbreviation for Cymric, relating to Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Welsh"
+    }
+   }
   },
   {
    "number": 54,
@@ -709,7 +1896,40 @@
     "text": "No area for fresh air",
     "enumeration": "5"
    },
-   "solution": "OZONE"
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fresh air",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "O",
+       "note": "none at all is nought, written as a round letter"
+      },
+      {
+       "words": "area",
+       "at": 3,
+       "gives": "ZONE",
+       "note": "a zone is an area or district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is nowhere to go for a breather.",
+     "definitionFit": "The gas gave its name, loosely, to bracing seaside air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "area"
+    }
+   }
   },
   {
    "number": 55,
@@ -723,7 +1943,44 @@
     "text": "Begs not to start duties",
     "enumeration": "4"
    },
-   "solution": "ASKS"
+   "solution": "ASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not to start",
+       "at": 5,
+       "note": "not to start says that the start of the word is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duties",
+       "at": 18,
+       "gives": "TASKS",
+       "note": "tasks are pieces of work one must do"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody pleads to be let off beginning work.",
+     "definitionFit": "To beg for something is to request it, only more humbly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 56,
@@ -738,7 +1995,48 @@
     "enumeration": "6"
    },
    "solution": "ESCAPE",
-   "split": "E/SC/A/P/E"
+   "split": "E/SC/A/P/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the direction",
+       "at": 20,
+       "gives": "ESE",
+       "note": "ESE is east-south-east on the compass"
+      },
+      {
+       "words": "collection",
+       "at": 6,
+       "gives": "CAP",
+       "note": "a cap is a collection of money, once taken at fox hunts by passing a hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hand out a set of things the way someone is pointing.",
+     "walkthrough": "'Issue' looks like handing out; here it is a verb of coming out.",
+     "definitionFit": "Gas or water that issues from a pipe leaks or flows out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    }
+   }
   },
   {
    "number": 58,
@@ -752,7 +2050,59 @@
     "text": "Texas weapon taken in short month about inability to act voluntarily",
     "enumeration": "7"
    },
-   "solution": "APRAXIA"
+   "solution": "APRAXIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inability to act voluntarily",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken in",
+         "at": 13,
+         "note": "to be taken in is to be let inside, so one piece is swallowed by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "short month",
+         "at": 22,
+         "gives": "APRI",
+         "note": "April short of its last letter"
+        },
+        {
+         "words": "Texas weapon",
+         "at": 0,
+         "gives": "AX",
+         "note": "Texas signals the American spelling, ax"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 34,
+       "gives": "A",
+       "note": "A is an old abbreviation for about, given in the dictionary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun is seized in February, over someone's helplessness.",
+     "walkthrough": "February is the short month by the calendar, but here a spring month is trimmed by a letter.",
+     "definitionFit": "This medical condition stops a person making deliberate movements, though the muscles are not paralysed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 59,
@@ -766,7 +2116,48 @@
     "text": "Boy rings railway bell",
     "enumeration": "7"
    },
-   "solution": "ANGELUS"
+   "solution": "ANGELUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bell",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "rings",
+       "at": 4,
+       "note": "to ring something is to encircle it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "ANGUS",
+       "note": "Angus is a Scottish boy's name"
+      },
+      {
+       "words": "railway",
+       "at": 10,
+       "gives": "EL",
+       "note": "the El is an elevated railway, as in Chicago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad sounds the signal at the station.",
+     "walkthrough": "'Rings' looks like the sound of the bell; it is a circle.",
+     "definitionFit": "It is rung in Catholic churches to call the faithful to a prayer morning, noon and evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 60,
@@ -780,7 +2171,63 @@
     "text": "Control runs about north to south",
     "enumeration": "7"
    },
-   "solution": "HARNESS"
+   "solution": "HARNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 25,
+       "note": "to joins one piece on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 13,
+         "note": "about can mean surrounding, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "runs",
+         "at": 8,
+         "gives": "HARES",
+         "note": "to hare is to run very fast"
+        },
+        {
+         "words": "north",
+         "at": 19,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "south",
+       "at": 28,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The authorities patrol from the top of the country to the bottom.",
+     "definitionFit": "To control a source of power, such as the wind, is to tame it and put it to use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 61,
@@ -795,7 +2242,73 @@
     "enumeration": "9"
    },
    "solution": "GENUFLECT",
-   "split": "G/E/N/U/FL/E/C/T"
+   "split": "G/E/N/U/FL/E/C/T",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bend the knee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repairing",
+       "at": 15,
+       "note": "to repair is to put parts back in a different, working order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "for",
+         "at": 55,
+         "note": "for signals an exchange, one letter standing where another was"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gun defect",
+         "at": 25
+        },
+        {
+         "words": "density",
+         "at": 59,
+         "gives": "D",
+         "note": "D is the physics abbreviation for density"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a bit of",
+           "at": 41,
+           "note": "a bit of a word is a small part of it, here its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lead",
+           "at": 50
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunsmith kneels to mend a weapon with a dab of heavy metal.",
+     "definitionFit": "Catholics do this briefly before the altar, dropping on one leg as a mark of respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 1,
@@ -809,7 +2322,57 @@
     "text": "Stuffs Ulster Unionist inside headpieces",
     "enumeration": "8"
    },
-   "solution": "CRANIUMS"
+   "solution": "CRANIUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "headpieces",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 23,
+       "note": "inside says one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stuffs",
+       "at": 0,
+       "gives": "CRAMS",
+       "note": "to cram is to stuff"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ulster",
+         "at": 7,
+         "gives": "NI",
+         "note": "NI is Northern Ireland, often loosely called Ulster"
+        },
+        {
+         "words": "Unionist",
+         "at": 14,
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pushes a Northern Irish politician into some helmets.",
+     "definitionFit": "They are the bony parts of the head that enclose the brain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "headpieces"
+    }
+   }
   },
   {
    "number": 2,
@@ -823,7 +2386,31 @@
     "text": "Theory of nuclear deterrence is insane?",
     "enumeration": "3"
    },
-   "solution": "MAD"
+   "solution": "MAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theory of nuclear deterrence",
+      "at": 0,
+      "meaning": "the Cold War doctrine that neither side dares attack, known by its three initials"
+     },
+     {
+      "text": "insane?",
+      "at": 32,
+      "meaning": "crazy, out of one's wits"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody doubts the wisdom of keeping atomic weapons for peace.",
+     "walkthrough": "The acronym was noticed at the time: critics of the doctrine enjoyed what it spelt.",
+     "definitionFit": "The initials of Mutual Assured Destruction also make an everyday word for crazy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "insane"
+    }
+   }
   },
   {
    "number": 3,
@@ -837,7 +2424,56 @@
     "text": "Mountainous tract of land in Europe",
     "enumeration": "6"
    },
-   "solution": "ANDINE"
+   "solution": "ANDINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountainous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "tract of",
+         "at": 12,
+         "note": "a tract is a stretch of something larger, so only a run of the letters is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "land",
+         "at": 21,
+         "gives": "AND"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 26
+      },
+      {
+       "words": "Europe",
+       "at": 29,
+       "gives": "E",
+       "note": "E is an abbreviation for Europe or European"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A high region such as the Alps or the Pyrenees.",
+     "walkthrough": "The picture is of Europe, but the mountains meant are in South America.",
+     "definitionFit": "It describes the great range that runs down the west of South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Europe"
+    }
+   }
   },
   {
    "number": 4,
@@ -851,7 +2487,40 @@
     "text": "It's not cultivated under a rock",
     "enumeration": "6"
    },
-   "solution": "UNREAD"
+   "solution": "UNREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not cultivated",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rock",
+       "at": 28,
+       "note": "to rock is to sway or shake, so letters are shaken about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "under a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something grows wild beneath a stone.",
+     "walkthrough": "'Cultivated' suggests farming, but here it is about a cultivated mind.",
+     "definitionFit": "A person who is not cultivated may know few books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cultivated"
+    }
+   }
   },
   {
    "number": 5,
@@ -865,7 +2534,58 @@
     "text": "Wanting to exchange note for sulphur drugs",
     "enumeration": "8"
    },
-   "solution": "ASPIRINS"
+   "solution": "ASPIRINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drugs",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "to exchange",
+       "at": 8,
+       "note": "to exchange is to give up one thing and take another"
+      },
+      {
+       "text": "for",
+       "at": 25,
+       "note": "for introduces what is taken in the swap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wanting",
+       "at": 0,
+       "gives": "ASPIRING",
+       "note": "to be aspiring is to have a strong desire to achieve something"
+      },
+      {
+       "words": "note",
+       "at": 20,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      },
+      {
+       "words": "sulphur",
+       "at": 29,
+       "gives": "S",
+       "note": "S is the chemical symbol for sulphur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An addict hopes to swap cash for some chemical pills.",
+     "definitionFit": "They are common tablets taken against headache and fever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 6,
@@ -879,7 +2599,44 @@
     "text": "Forest tribes moving about to make water wheel",
     "enumeration": "5"
    },
-   "solution": "SAKIA"
+   "solution": "SAKIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water wheel",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "moving about",
+       "at": 14,
+       "note": "moving about says a letter leaves its place and settles elsewhere"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Forest tribes",
+       "at": 0,
+       "gives": "SAKAI",
+       "note": "the Sakai are forest peoples of Malaysia"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nomads of the woods wander round building a mill.",
+     "definitionFit": "It is a wheel with buckets, turned by animals, used in Egypt to raise water for irrigation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moving"
+    }
+   }
   },
   {
    "number": 7,
@@ -893,7 +2650,30 @@
     "text": "White flower girl",
     "enumeration": "4"
    },
-   "solution": "LILY"
+   "solution": "LILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White flower",
+      "at": 0,
+      "meaning": "a pale, trumpet-shaped bloom seen at Easter and at funerals"
+     },
+     {
+      "text": "girl",
+      "at": 13,
+      "meaning": "a female name"
+     }
+    ],
+    "explanation": {
+     "surface": "A pale young woman sells blooms in the street.",
+     "walkthrough": "'Flower girl' looks like a bridesmaid or street seller; the cut falls between those two words.",
+     "definitionFit": "The bloom is proverbially white, and its name is also given to girls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 8,
@@ -907,7 +2687,54 @@
     "text": "Expel active adult missing in chaos",
     "enumeration": "5"
    },
-   "solution": "EVICT"
+   "solution": "EVICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in chaos",
+       "at": 27,
+       "note": "chaos is complete disorder, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 19,
+         "note": "missing says something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "active",
+         "at": 6
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Throw out a lively grown-up who has gone astray in the confusion.",
+     "definitionFit": "To expel tenants is to throw them out of their home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missing"
+    }
+   }
   },
   {
    "number": 9,
@@ -921,7 +2748,40 @@
     "text": "Catch with tin measure",
     "enumeration": "5"
    },
-   "solution": "SNARE"
+   "solution": "SNARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tin",
+       "at": 11,
+       "gives": "SN",
+       "note": "Sn is the chemical symbol for tin"
+      },
+      {
+       "words": "measure",
+       "at": 15,
+       "gives": "ARE",
+       "note": "an are is a metric unit of area, a hundred square metres"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grab something using a metal ruler.",
+     "definitionFit": "To trap an animal, or anything else, is to take it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tin"
+    }
+   }
   },
   {
    "number": 10,
@@ -935,7 +2795,58 @@
     "text": "Retracted lesson in manuscript for game",
     "enumeration": "6"
    },
-   "solution": "MERELS"
+   "solution": "MERELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manuscript",
+       "at": 20,
+       "gives": "MS"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Retracted",
+         "at": 0,
+         "note": "retracted means drawn back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lesson",
+         "at": 10,
+         "gives": "LERE",
+         "note": "lere is an old word for learning or a lesson"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher withdraws a piece of advice on sport from a draft.",
+     "definitionFit": "It is the board pastime also called nine men's morris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Retracted"
+    }
+   }
   },
   {
    "number": 12,
@@ -950,7 +2861,67 @@
     "enumeration": "6"
    },
    "solution": "AWHILE",
-   "split": "A/W/H/IL/E"
+   "split": "A/W/H/IL/E",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a short time",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Clasp",
+       "at": 0,
+       "note": "to clasp is to hold tightly round, so one piece surrounds another"
+      },
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dread",
+       "at": 24,
+       "gives": "AWE",
+       "note": "awe is fear mixed with wonder"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 6,
+         "note": "most of a word is all of it but the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "handle",
+         "at": 14,
+         "gives": "HILT",
+         "note": "a hilt is the handle of a sword"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone briefly grips a doorknob in terror.",
+     "definitionFit": "Stay a little, for a brief period, is what both ask of a guest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clasp"
+    }
+   }
   },
   {
    "number": 18,
@@ -964,7 +2935,39 @@
     "text": "Profit from ground grits",
     "enumeration": "5"
    },
-   "solution": "GRIST"
+   "solution": "GRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ground",
+       "at": 12,
+       "note": "ground is what grain becomes in a mill, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grits",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miller makes money by crushing coarse oats.",
+     "definitionFit": "An old sense: corn for the mill came to stand for one's advantage or gain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 19,
@@ -978,7 +2981,51 @@
     "text": "For the second time follows fishing fly",
     "enumeration": "7"
    },
-   "solution": "WATCHET"
+   "solution": "WATCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fishing fly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "For",
+       "at": 0,
+       "note": "for signals an exchange, one letter standing where another was"
+      }
+     ],
+     "parts": [
+      {
+       "words": "follows",
+       "at": 20,
+       "gives": "WATCHES",
+       "note": "someone who follows a match or a series watches it"
+      },
+      {
+       "words": "the second",
+       "at": 4,
+       "gives": "S",
+       "note": "S is the abbreviation for second"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler's lure is trailed once again.",
+     "walkthrough": "'Second time' looks like one phrase meaning again; it is two abbreviations, one taking the place of the other.",
+     "definitionFit": "It is a pale blue artificial fly used by anglers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 20,
@@ -992,7 +3039,39 @@
     "text": "From fluster of talk, I produce a Greek rug",
     "enumeration": "7"
    },
-   "solution": "FLOKATI"
+   "solution": "FLOKATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Greek rug",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fluster",
+       "at": 5,
+       "note": "to be in a fluster is to be agitated, so the letters are agitated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of talk, I",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After some flurried chat, the speaker brings out a Mediterranean carpet.",
+     "definitionFit": "It is a hand-woven shaggy woollen floor covering made in Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fluster"
+    }
+   }
   },
   {
    "number": 24,
@@ -1006,7 +3085,47 @@
     "text": "Expression of surprise as knight throws over",
     "enumeration": "7"
    },
-   "solution": "HEAVENS"
+   "solution": "HEAVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression of surprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 40,
+       "note": "over says one piece covers another on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throws",
+       "at": 33,
+       "gives": "HEAVES",
+       "note": "to heave a thing is to throw it with effort"
+      },
+      {
+       "words": "knight",
+       "at": 26,
+       "gives": "N",
+       "note": "N is the chess abbreviation for knight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gasp goes up when a man in armour topples somebody.",
+     "definitionFit": "It is a mild exclamation, as in 'Good ...!', when something astonishes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 25,
@@ -1020,7 +3139,64 @@
     "text": "The first mortal taking road to the North — he marshals wagons",
     "enumeration": "7"
    },
-   "solution": "YARDMAN"
+   "solution": "YARDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he marshals wagons",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 29,
+       "note": "to joins a further piece on to what comes earlier"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 17,
+         "note": "taking something in is one way of holding it, so one piece contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The first mortal",
+         "at": 0,
+         "gives": "YAMA",
+         "note": "in Hindu myth Yama was the first mortal, and became god of the dead"
+        },
+        {
+         "words": "road",
+         "at": 24,
+         "gives": "RD"
+        }
+       ]
+      },
+      {
+       "words": "North",
+       "at": 36,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pioneer who leads a wagon train up the trail.",
+     "walkthrough": "Adam wants to be the first mortal, but the one needed comes from Hindu myth.",
+     "definitionFit": "A railway worker sorts trucks in the sidings where trains are made up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wagons"
+    }
+   }
   },
   {
    "number": 27,
@@ -1034,7 +3210,70 @@
     "text": "Mediaeval court spirit has base heart for one",
     "enumeration": "4"
    },
-   "solution": "VEHM"
+   "solution": "VEHM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mediaeval court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 23,
+       "note": "has introduces what the word now contains"
+      },
+      {
+       "text": "for",
+       "at": 38,
+       "note": "for signals an exchange, one thing standing where another was"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spirit",
+       "at": 16,
+       "gives": "VIM",
+       "note": "vim is energy or spirit"
+      },
+      {
+       "words": "one",
+       "at": 42,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "base",
+         "at": 27,
+         "gives": "E",
+         "note": "e is the base of natural logarithms"
+        },
+        {
+         "words": "heart",
+         "at": 32,
+         "gives": "H",
+         "note": "H is the abbreviation for hearts in cards"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the king's palace long ago, the mood is cruel towards somebody.",
+     "walkthrough": "'Base heart' sounds like a villain; one half is from mathematics and the other from cards.",
+     "definitionFit": "It was a secret German tribunal, which flourished in Westphalia in the Middle Ages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
+   }
   },
   {
    "number": 30,
@@ -1048,7 +3287,52 @@
     "text": "Neglect nothing to obtain return of boy",
     "enumeration": "4"
    },
-   "solution": "OMIT"
+   "solution": "OMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neglect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, written as a round letter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 26,
+         "note": "a return is a journey back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 36,
+         "gives": "TIM",
+         "note": "Tim is a boy's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parents do everything they can to get their lost son back.",
+     "definitionFit": "To neglect to do something is to leave it out or fail to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Neglect"
+    }
+   }
   },
   {
    "number": 32,
@@ -1062,7 +3346,62 @@
     "text": "Scottish fools show plans including endless pool",
     "enumeration": "8"
    },
-   "solution": "GOMERALS"
+   "solution": "GOMERALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish fools",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 26,
+       "note": "to include is to contain, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plans",
+       "at": 20,
+       "gives": "GOALS",
+       "note": "goals are aims, or what one plans to achieve"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 36,
+         "note": "endless means without its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pool",
+         "at": 44,
+         "gives": "MERE",
+         "note": "a mere is a pool or lake"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some idiots in Scotland have drawn up a never-ending swimming bath.",
+     "definitionFit": "It is a Scots word for blockheads or simpletons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
+   }
   },
   {
    "number": 34,
@@ -1076,7 +3415,63 @@
     "text": "Powdery letter interleaved in blossom",
     "enumeration": "5"
    },
-   "solution": "MEALY"
+   "solution": "MEALY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Powdery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "interleaved",
+       "at": 15,
+       "note": "interleaved things alternate like leaves slipped between pages, so the inserted letters are spread out, not side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in says that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blossom",
+         "at": 30,
+         "gives": "MAY",
+         "note": "may is the blossom of the hawthorn"
+        },
+        {
+         "words": "letter",
+         "at": 8,
+         "gives": "EL",
+         "note": "el is the name of a letter of the alphabet"
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dusty note is pressed between some petals.",
+     "walkthrough": "The two letters of the inserted piece do not stay together: 'interleaved' has them take turns with the letters of the blossom.",
+     "definitionFit": "It describes something dry and floury, like ground grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 35,
@@ -1090,7 +3485,48 @@
     "text": "Most like grass to wither in refuse",
     "enumeration": "8"
    },
-   "solution": "REEDIEST"
+   "solution": "REEDIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most like grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refuse",
+       "at": 29,
+       "gives": "REEST",
+       "note": "to reest is a Scots verb used of a horse that refuses to move"
+      },
+      {
+       "words": "to wither",
+       "at": 16,
+       "gives": "DIE",
+       "note": "a plant that withers may die"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawn cuttings are what dry up best on a rubbish heap.",
+     "walkthrough": "'Refuse' looks like rubbish; it is the verb, to balk.",
+     "definitionFit": "Tall marsh grasses with stiff stems are what give the adjective, here a superlative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refuse"
+    }
+   }
   },
   {
    "number": 39,
@@ -1104,7 +3540,48 @@
     "text": "Graduate in brass for the castle",
     "enumeration": "6"
    },
-   "solution": "CASBAH"
+   "solution": "CASBAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the castle",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brass",
+       "at": 12,
+       "gives": "CASH",
+       "note": "brass is British slang for money"
+      },
+      {
+       "words": "Graduate",
+       "at": 0,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former student's memorial plate is made for a stately fortress.",
+     "walkthrough": "'Brass' is no metal here but northern English slang for money.",
+     "definitionFit": "It is the citadel of a North African town, and the old quarter round it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brass"
+    }
+   }
   },
   {
    "number": 41,
@@ -1119,7 +3596,39 @@
     "enumeration": "6"
    },
    "solution": "DEISMS",
-   "split": "D/E/I/S/MS"
+   "split": "D/E/I/S/MS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beliefs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in Babel",
+       "at": 15,
+       "note": "Babel is a scene of confusion, after the tower in Genesis, so the letters are confused"
+      }
+     ],
+     "parts": [
+      {
+       "words": "missed",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Religious ideas went unheard among all the languages at the tower.",
+     "definitionFit": "Each is a faith in a god known by reason and not by revelation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missed"
+    }
+   }
   },
   {
    "number": 42,
@@ -1133,7 +3642,47 @@
     "text": "Gasp at the French slight imperfection",
     "enumeration": "6"
    },
-   "solution": "KINKLE"
+   "solution": "KINKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slight imperfection",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 5,
+       "note": "at says that one piece stands right beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gasp",
+       "at": 0,
+       "gives": "KINK",
+       "note": "to kink is a Scots and northern verb for gasping or coughing convulsively"
+      },
+      {
+       "words": "the French",
+       "at": 8,
+       "gives": "LE",
+       "note": "le is French for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shock at a small flaw across the Channel.",
+     "definitionFit": "It is a small twist or curl in something that ought to be straight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 43,
@@ -1147,7 +3696,47 @@
     "text": "Cake consumed in German political district",
     "enumeration": "6"
    },
-   "solution": "GATEAU"
+   "solution": "GATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "German political district",
+       "at": 17,
+       "gives": "GAU",
+       "note": "a Gau was an administrative district under the Nazis"
+      },
+      {
+       "words": "consumed",
+       "at": 5,
+       "gives": "ATE",
+       "note": "ate means consumed food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody eats dessert in a Berlin constituency.",
+     "definitionFit": "It is a rich layered confection, often filled with cream, from the French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consumed"
+    }
+   }
   },
   {
    "number": 45,
@@ -1161,7 +3750,40 @@
     "text": "Mistake cop as a tuft of hairs",
     "enumeration": "5"
    },
-   "solution": "SCOPA"
+   "solution": "SCOPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tuft of hairs",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mistake",
+       "at": 0,
+       "note": "to mistake is to get something wrong, so the letters are wrongly placed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cop as",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confuse a police officer with a bit of fluff.",
+     "definitionFit": "It is the brush on a bee's leg used for gathering pollen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cop"
+    }
+   }
   },
   {
    "number": 46,
@@ -1175,7 +3797,47 @@
     "text": "Small salmon children found on arrival",
     "enumeration": "5"
    },
-   "solution": "CHARR"
+   "solution": "CHARR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small salmon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found on",
+       "at": 22,
+       "note": "in a down light, on puts one piece above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children",
+       "at": 13,
+       "gives": "CH",
+       "note": "CH is the abbreviation for child or children"
+      },
+      {
+       "words": "arrival",
+       "at": 31,
+       "gives": "ARR",
+       "note": "ARR is the timetable abbreviation for arrival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On getting there, somebody discovers some tiny fish-loving kids.",
+     "definitionFit": "It is a small fish of the salmon family found in northern lakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrival"
+    }
+   }
   },
   {
    "number": 48,
@@ -1189,7 +3851,40 @@
     "text": "Little animal once disconcerted tenor",
     "enumeration": "5"
    },
-   "solution": "RONTE"
+   "solution": "RONTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little animal once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disconcerted",
+       "at": 19,
+       "note": "disconcerted means thrown into confusion, so the letters are confused"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tenor",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny creature in the opera house put a singer off his aria.",
+     "walkthrough": "'Once' signals an old spelling, here one used by Spenser.",
+     "definitionFit": "It is Spenser's spelling of a word for a stunted beast, such as the smallest pig of a litter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disconcerted"
+    }
+   }
   },
   {
    "number": 51,
@@ -1203,7 +3898,60 @@
     "text": "Girl losing object to back complaint",
     "enumeration": "4"
    },
-   "solution": "MOAN"
+   "solution": "MOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complaint",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to back",
+       "at": 19,
+       "note": "to back is to go in reverse, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 5,
+         "note": "to lose something is to be without it, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "NAOMI",
+         "note": "Naomi is a girl's name"
+        },
+        {
+         "words": "object",
+         "at": 12,
+         "gives": "I",
+         "note": "the dictionary describes 'I' as the object of self-consciousness, the ego"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman sheds something heavy and still has an aching spine.",
+     "walkthrough": "'Back complaint' looks like lumbago; cut it in two and only the grumble is left.",
+     "definitionFit": "It is a grumble, as when someone is always on about the weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 57,
@@ -1217,7 +3965,47 @@
     "text": "Feast with fish but no wine!",
     "enumeration": "3"
    },
-   "solution": "ALE"
+   "solution": "ALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no",
+       "at": 16,
+       "note": "but no says that something is absent, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 11,
+       "gives": "ALEVIN",
+       "note": "an alevin is a newly hatched salmon"
+      },
+      {
+       "words": "wine",
+       "at": 23,
+       "gives": "VIN",
+       "note": "vin is French for wine, seen on many a label"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A banquet has a seafood course and nothing to drink with it.",
+     "definitionFit": "In old English villages it was a festival, named from the beer drunk there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   }
  ]
 }
