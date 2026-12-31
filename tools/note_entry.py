@@ -40,7 +40,7 @@ def faults(puzzle):
     if "noteNames" not in puzzle:
         return []
     said, filed, out = preamble_grants.stated(puzzle), puzzle["noteNames"], []
-    if not STATED.search(said):
+    if not STATED.search(said.replace("**", "")):   # the paper may print the word in bold
         out.append("noteNames: the preamble does not have the notes that the answers name entered")
     if " ".join(filed["words"].split()) not in " ".join(said.split()):
         out.append("noteNames: its `words` are not in the preamble")

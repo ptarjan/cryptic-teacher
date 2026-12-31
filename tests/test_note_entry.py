@@ -18,8 +18,8 @@ def entry(number, y, answer, entered, steps):
             **({"alteration": {"from": answer, "steps": steps}} if steps else {})}
 
 
-def page(tea="BABAG", flat=(1, 1), second=("DEFLATED", "DEED"), says=SAYS):
-    return {"id": "x-1", "preamble": says, "noteNames": {"words": "enter the notes in the grid", **({"flat": dict(zip("xy", flat))} if flat else {})},
+def page(tea="BABAG", flat=(1, 1), second=("DEFLATED", "DEED"), says=SAYS, words="enter the notes in the grid"):
+    return {"id": "x-1", "preamble": says, "noteNames": {"words": words, **({"flat": dict(zip("xy", flat))} if flat else {})},
             "entries": [entry(1, 0, "TEABAG", tea, STEP), entry(2, 1, *second, STEP), entry(3, 2, None, "DEB", None)]}
 
 
@@ -40,6 +40,7 @@ same("the accidental filed elsewhere is refused", altered(page(flat=(0, 1))),
      ["noteNames: the answers make the notes at [(1, 1)] flat, not the one accidental filed"])
 same("and one no answer makes", altered(page(second=("REMEDE", "DEDE"))),
      ["noteNames: the answers make the notes at [] flat, not the one accidental filed"])
+same("a preamble with the word in bold (Listener 3280)", altered(page(says=SAYS.replace("the notes", "the **notes**"), words="enter the **notes** in the grid")), [])
 same("a preamble that says nothing of notes", altered(page(says="Enter the notes in the grid; the one accidental is noted."))[0],
      "noteNames: the preamble does not have the notes that the answers name entered")
 same("a fill's step is found", genius_puzzles.steps_for("TEABAG", "BABAG", puzzle_integrity.fill_ops(page(), "1-across"),
