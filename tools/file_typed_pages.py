@@ -3761,6 +3761,54 @@ LOOSE = re.compile(r"^([-=#])\s*(?:<(\d+-(?:across|down))>\s*)?(?:\[([^\]]+)\]\s
 DIAGRAM_TITLE = re.compile(r"^(?:clues|diagram|grid)\s+(?:[IVX]+|\d+)$", re.IGNORECASE)
 
 
+#: A count printed in a lettered clue: figures with their word breaks, "(9)", "(5, 7)", "(6.3,5)".
+LETTERED_COUNT = re.compile(r"\((\d[\d ,.\-]*)\)")
+
+
+def lettered_clues(paths):
+    """(an alphabetical jigsaw's clues as [(text, count)], None) off each reader's .loose file, or (None, why);
+    (None, None) where the files do not all list their clues by letter, in the alphabet's order from A.
+
+    Each count ends a clue, so a letter printed with two, "… (9) Great … (8)" or "…, (5, 7)... prominent (5)", is two
+    clues under it. A space one reader left before an ellipsis is no difference."""
+    read = []
+    for path in paths:
+        items, _ = loose_of(path)
+        if not items or any(set(i) - {"label", "clue"} or not re.fullmatch("[A-Z]", i.get("label") or "") for i in items):
+            return None, None
+        if "".join(i["label"] for i in items) != string.ascii_uppercase[:len(items)] or len(items) < 2:
+            return None, None
+        lines = []
+        for i in items:
+            said, count = i["clue"]["text"], i["clue"].get("enumeration")
+            line = re.sub(r"\s+(?=\.{3}|…)", "", f"{said} ({count})" if count else said)
+            lines.append((i["label"], line))
+        read.append(lines)
+    if len(read) < 2:
+        return None, "held: an alphabetical jigsaw typed by one reader"
+    if differ := sorted({a[0] for other in read[1:] for a, b in itertools.zip_longest(read[0], other, fillvalue=("?", "")) if a != b}):
+        return None, f"held: the readers differ on clue {', '.join(differ)}"
+    out = []
+    for label, line in read[0]:
+        at = 0
+        for count in LETTERED_COUNT.finditer(line):
+            if not (said := line[at:count.start()].strip()):
+                return None, f"held: clue {label} prints a count over no words"
+            out.append((f"({label}) {said}", count.group(1)))
+            at = count.end()
+        if not at or line[at:].strip():
+            return None, f"held: clue {label} does not end in its count"
+    return out, None
+
+
+def lettered_fill(clues, rows):
+    """Why the counts of `clues` do not fill the lights of the grid `rows`, or None: each light's cells are one clue's,
+    a linked answer's count running over two."""
+    import clue_text
+    said, cells = sum(clue_text.count_total(count) for _, count in clues), sum(lengths_of(rows).values())
+    return None if said == cells else f"held: the clues count {said} letters and the grid's lights {cells}"
+
+
 def loose_of(path):
     """(the clue lines a reader's .loose file holds, as `offGrid` items, None), or (None, why); (None, None) with no file."""
     import dashes
@@ -10964,6 +11012,41 @@ def main(argv=None):
             return None
         return second
 
+    def jigsaw_page(pid, d, clues):
+        """canberra_page for clues listed by letter: they go to no light of the printed blank grid, so the page is held as
+        its clues (clues_only/, cluesUnplaced) for the solve to fit in."""
+        import clues_only
+        import file_trove_puzzles as ftp
+        import preamble_rows
+        import puzzle_schema
+        row, grids = rows[pid], blocks_of(pid)
+        drawn, why = typed_grid(None, grids) if grids else (None, "no typed grid")
+        if why := (why if not drawn else lettered_fill(clues, drawn)):
+            row["result"] = why if why.startswith("held") else f"held: {why}"
+            return
+        ocr = (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
+        day, _ = ftp.header(ocr)
+        if day is None or series_meta.puzzle_id(ftp.SERIES, int(day.strftime("%y%m%d"))) != pid:
+            row["result"] = f"gate: number and date disagree: the article is dated {day}"
+            return
+        if not (preamble := preamble_rows.held().get(pid, {}).get("preamble")):
+            row["result"] = "held: an alphabetical jigsaw prints its method and none would file (a row in tools/data/preambles.json)"
+            return
+        paper, setter = ftp.label(ocr)
+        name = f"Canberra Times cryptic crossword, {day.strftime('%A')} {day.day} {day.strftime('%B %Y')}"
+        meta = {"id": pid, "number": int(day.strftime("%y%m%d")), "series": ftp.SERIES, "setter": setter,
+                "name": f"{name} ({paper})" if paper else name, "date": day.isoformat(),
+                "source": {"url": ftp.ARTICLE.format(row["edition"])}}
+        record, problems = clues_only.from_jigsaw(meta, clues, preamble, ftp.TOOL, drawn)
+        if problems := problems or puzzle_schema.validate_clues_only(record):
+            row["result"] = f"gate: {problems}"[:300]
+            return
+        row["date"] = meta["date"]
+        shown[pid] = record
+        if args.file:
+            clues_only.write(record)
+        row["result"] = "filed" if args.file else "files"
+
     def canberra_page(pid):
         """A Trove article (--editions "id", "page" = the article) filed by file_trove_puzzles.consider with the typed
         clues in place of its OCR's lists."""
@@ -10976,6 +11059,12 @@ def main(argv=None):
             row["result"] = "gate: --editions names no article of this id in the cache"
             return
         row["edition"] = aid
+        lettered, why = lettered_clues([folder / f"{stem_of[pid]}.loose" for folder in pages[pid].values()])
+        if why:
+            row["result"] = why
+            return
+        if lettered:
+            return jigsaw_page(pid, d, lettered)
         own = {}
         for direction, text in (ftp.sections((d / "ocr.txt").read_text(encoding="utf-8", errors="replace")) or {}).items():
             for clue in ftp.clues(text)[0] or ():
