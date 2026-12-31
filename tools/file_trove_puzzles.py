@@ -2675,6 +2675,8 @@ def typed_vote(laid, grid, alike, unprinted=()):
     """vote()'s (laid, why) for typed clues, which are not voted again: every light has a clue, and each passes what a
     voted one must (ocr_clues.fault, ocr_clues.suspect). `alike` ({light id}): the clues two readings spell alike, whose
     words stand though the lexicon lacks them, and whose oddities are the print's (typed_printed)."""
+    import file_held_copies as held_copies
+
     lengths = {f"{n}-{dr}": len(c) for (n, dr), c in rg.light_cells(grid).items()}
     # A linked clue's further light the print gives no line of its own ("2, 3 Be ...") is filed pointing at its head.
     # The list parser leaves a count with an apostrophe, "(1'2,3)", on the words.
@@ -2682,6 +2684,10 @@ def typed_vote(laid, grid, alike, unprinted=()):
         cut, found = enumeration.split(text) if not enum and "'" in text else (None, None)
         if cut and found and "'" in found:
             laid[lid] = (cut, found, group)
+        # A count whose ")" the print lost, "(6-4", where it fills the light.
+        if not enum and (shut := held_copies.unclosed_count(text)) \
+                and sum(enumeration.counts(shut[1])) == sum(lengths.get(i, 0) for i in group or [lid]):
+            laid[lid] = (*shut, group)
     # A light that ends two such answers and has no line of its own names both heads ("See 19 and 22").
     heads = {}
     for head, (_, enum, group) in laid.items():

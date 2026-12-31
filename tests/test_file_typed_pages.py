@@ -2766,6 +2766,22 @@ def test_a_further_light_two_answers_share_points_at_both_heads():
     assert why is None and got["3-across"][0] == "See 1 and 1 down"
 
 
+def test_a_count_the_print_left_unclosed_is_taken_only_where_it_fills_the_light():
+    import file_trove_puzzles as ftp
+    said = {"one": {"14-down": ("Cure for snake-bite (6-4", None), "1-across": ("(1, 2) Red rose (3, 3", None),
+                    "3-down": ("Green leaf (7-4", None), "4-down": ("Old oak (10", "3")}}
+    typed.closed_counts(said, {"14-down": 10, "1-across": 3, "2-across": 3, "3-down": 10, "4-down": 10})
+    assert said["one"] == {"14-down": ("Cure for snake-bite", "6-4"), "1-across": ("(1, 2) Red rose", "3,3"),
+                           "3-down": ("Green leaf (7-4", None), "4-down": ("Old oak (10", "3")}
+    grid = ["...", ".#.", "..."]
+    laid = {"1-across": ("Red rose (3", None, None), "1-down": ("Green leaf", "3", None),
+            "2-down": ("Old oak", "3", None), "3-across": ("Tall elm", "3", None)}
+    got, why = ftp.typed_vote(dict(laid), grid, set(laid))
+    assert why is None and got["1-across"] == ("Red rose", "3", None)
+    got, why = ftp.typed_vote({**laid, "1-across": ("Red rose (4", None, None)}, grid, set(laid) - {"1-across"})
+    assert why is not None and got["1-across"] == ("Red rose (4", None, None)
+
+
 def test_a_typed_light_the_page_prints_no_clue_for_is_laid_blank_only_when_named():
     import file_trove_puzzles as ftp
     grid = ["...", ".#.", "..."]

@@ -6176,6 +6176,21 @@ def rebuilt_counts(readings, lengths, damaged=None):
     return out
 
 
+def closed_counts(readings, lengths):
+    """Take off each clue of `readings` ({reader: {light: (text, count)}}, changed in place) a count whose ")" the print
+    lost (held_copies.unclosed_count), where it fills the light, or the lights its label names (`lengths`: {light:
+    squares}); any other stays in the words."""
+    for said in readings.values():
+        for light, (text, count) in said.items():
+            if count or not (found := held_copies.unclosed_count(text)):
+                continue
+            named = unlabelled(light, found[0])[1]
+            way, other = (("across", "down") if light.endswith("across") else ("down", "across"))
+            cells = [lengths.get(f"{n}-{way}", lengths.get(f"{n}-{other}")) for n in named] or [lengths.get(light)]
+            if None not in cells and sum(enumeration.counts(found[1])) == sum(cells):
+                said[light] = found
+
+
 def mark_rebuilt(puzzle, row):
     """Say on each clue of `puzzle` whose count is one rebuilt_counts() gave (`row`'s "rebuiltCounts") that the grid gave it,
     with the count as the damaged print has it."""
@@ -9669,6 +9684,9 @@ def main(argv=None):
                 said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})
             typed_by[pid] = {name: dict(said) for name, said in readings.items()}
         renumbered_twice(told_of.get(pid) or {}, readings)
+        if shape := lengths or drawn_alike(blocks_of(pid)):
+            for said in (readings, looks):
+                closed_counts(said, shape)
         for said in (readings, looks):
             figures_not_counts(said, lengths or {}, alone)
         if lengths:  # a settled grid's: the one part of a count its reader could not read
