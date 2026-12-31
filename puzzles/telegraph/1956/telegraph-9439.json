@@ -80,6 +80,11 @@
     "answer": "ADDRESSES",
     "sure": 97,
     "flag": false
+   },
+   "16-down": {
+    "answer": "FOURWALLS",
+    "sure": 93,
+    "flag": false
    }
   }
  },
@@ -210,15 +215,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "Such reputation has a significance in mos",
+    "text": "Such reputation has a warning significance in most of the city",
     "enumeration": "6"
    },
    "solution": "CREDIT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Such reputation has a significance in mos'. It stops in the middle of a word ('mos' for 'most ...') and the word or words that finish it are lost; there is no scan.",
-    "clue": "Such reputation has a significance in mos",
-    "answer": "CREDIT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such reputation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 46,
+         "note": "most of a word means that it is used without its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the city",
+         "at": 54,
+         "gives": "CITY",
+         "note": "the ordinary word itself, city, is what gets used here"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "a warning significance",
+       "at": 20,
+       "gives": "RED",
+       "note": "red is the colour of danger signals and stop lights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person's good name serves as a warning to nearly everybody in town.",
+     "walkthrough": "'The city' tempts a British solver towards London's financial district, or its postal code EC, but the plain word is wanted.",
+     "definitionFit": "To have the respect or good name that comes from an achievement is to enjoy this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
    }
   },
   {
@@ -786,7 +841,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Protection from wi from rain",
+    "text": "Protection from wind, but not from rain",
     "enumeration": "4,5",
     "separators": [
      {
@@ -796,11 +851,31 @@
     ]
    },
    "solution": "FOURWALLS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Protection from wi from rain'. Words are lost after 'wi' (probably 'wind' and something joining it to 'from rain'), and no scan shows them.",
-    "clue": "Protection from wi from rain",
-    "answer": "FOURWALLS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protection from wind, but not from rain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protection from wind, but not from rain",
+       "at": 0,
+       "note": "picture a building that shuts out draughts on every side but has nothing overhead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The catch is what has been left out: a shelter that lets the rain in has no roof.",
+     "definitionFit": "They enclose a room on every side and so keep out wind, but without a roof the rain still falls in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Protection"
+    }
    }
   },
   {
@@ -859,10 +934,9 @@
    },
    "solution": "AYR",
    "annotationWithheld": {
-    "why": "Clue as held: 'Harmonious sound north'. 'Sound' would have to do two jobs, as part of 'Harmonious sound' (AIR) and as the homophone signal, with only 'north' left to define a Scottish town; words may be missing and there is no scan.",
+    "why": "Scan reads 'Harmonious sound from the north': 'sound' would have to be both part of the tune (AIR) and the homophone signal, and only 'from the north' is left, which does not define a Scottish town.",
     "clue": "Harmonious sound north",
-    "answer": "AYR",
-    "recheck": "the page scan is now shown"
+    "answer": "AYR"
    }
   },
   {
@@ -1040,7 +1114,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Drop-shots are a",
+    "text": "Drop-shots are a feature of it",
     "enumeration": "3,4",
     "separators": [
      {
@@ -1050,11 +1124,32 @@
     ]
    },
    "solution": "AIRRAID",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Drop-shots are a'. It breaks off after 'a', the rest of the clue is lost, and no scan shows it.",
-    "clue": "Drop-shots are a",
-    "answer": "AIRRAID",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop-shots are a feature of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drop-shots are a feature of it",
+       "at": 0,
+       "note": "forget tennis: here things are dropped from above while guns fire back from below"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A drop-shot is a tennis stroke that falls just over the net. Split the term in two and it becomes bombs dropped and shots fired.",
+     "definitionFit": "Bombs are dropped and shots are fired when enemy planes attack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drop-shots"
+    }
    }
   },
   {
