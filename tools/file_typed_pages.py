@@ -3916,10 +3916,18 @@ def one_label(lines):
     return [{**line, "label": next(iter(bare))} for line in lines] if len(said) > 1 and len(bare) == 1 else lines
 
 
+#: A sign of a sum with the spaces on either side of it.
+SUM_SPACES = re.compile(r" *([-+/=\u00d7\u00f7<>]) *")
+
+
 def unspaced_quotes(line):
     """A loose line with the space on either side of each quote mark and ellipsis, before a stop ("given up ; try") and
-    inside a bracket ("41D (2) )." for "41D (2)).", Listener 1616), left out: what two readings of it compare on."""
+    inside a bracket ("41D (2) )." for "41D (2)).", Listener 1616), left out: what two readings of it compare on. A line with
+    no answer of its own is a sum or the like, whose signs mean the same however they are spaced ("D / (D-a)" and "D/(D-a)",
+    Listener 3464): no space beside a sign counts there. One between two letters or figures always does ("A B", "AB")."""
     text = re.sub(r""" *(['"\u2026]) *| +(?=[;:?!)\]])|(?<=[(\[]) +""", r"\1", line["clue"]["text"])
+    if line.get("noAnswer"):
+        text = SUM_SPACES.sub(r"\1", text)
     return json.dumps({**line, "clue": {**line["clue"], "text": text}}, sort_keys=True)
 
 
@@ -4004,6 +4012,9 @@ def loose_lines(folders, looks, stem, one_reader=False):
         same = [line for line, other in zip(typed, keys) if other == key]
         fewest = min(map(loose_quotes, same))
         kept = [line for line in same if loose_quotes(line) == fewest]
+        if all(line.get("noAnswer") for line in kept):  # a sum spaced two ways: as the reader who left the fewest spaces has it
+            closest = min(line["clue"]["text"].count(" ") for line in kept)
+            kept = [line for line in kept if line["clue"]["text"].count(" ") == closest]
         best = max(kept, key=kept.count)
         # the same words spaced two ways: only the one whose quotes pair better than the other's is taken
         if len(typed) > 1 and (len(same) < 2 or any(line != best and kept.count(line) == kept.count(best) for line in kept)):

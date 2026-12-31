@@ -3826,6 +3826,20 @@ def test_loose_lines_take_quote_spacing_as_one_reading():
     assert read("A 'one' two", "A one 'two'")[0] is None
 
 
+def test_a_sum_is_one_sum_however_its_signs_are_spaced():
+    tmp_path = Path(tempfile.mkdtemp())
+    def read(a, b, mark="="):
+        for who, line in (("a", a), ("b", b)):
+            (tmp_path / who).mkdir(exist_ok=True)
+            (tmp_path / who / "x.loose").write_text(f"{mark} [2] {line}\n")
+        return typed.loose_lines({"a": tmp_path / "a", "b": tmp_path / "b"}, {}, "x")[0]
+
+    for a, b in (("D / (D-a), 2r + 1", "D/(D-a), 2r+1"), ("D/(D-a), 2r+1", "D / (D-a), 2r + 1")):
+        assert read(a, b)[0]["clue"]["text"] == "D/(D-a), 2r+1"
+    assert read("A B = 2", "AB = 2") is None and read("a - b", "a + b") is None
+    assert read("Way in / out", "Way in/out", "-") is None      # words, whose spaces say something
+
+
 def test_a_label_with_or_without_the_mark_printed_after_it_is_one_label():
     """Listener 3179 prints "b)" and "1.": one reader typed the mark and one did not."""
     def read(a, b):

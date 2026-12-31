@@ -2,7 +2,8 @@
 
 `squareLabels` holds each square's print: a number, a letter ("a", "Q", or "aa" once an alphabet runs out), or a capital and a
 small letter with a space between ("A a") where the page has letters of their own for its across lights and its down ones. On
-such a page (`cased`) a capital names an across light and a small letter a down one, wherever it stands. On any other the one
+such a page (`cased`) a capital names an across light and a small letter a down one, wherever it stands. A Greek letter there is
+one of whichever alphabet had run out: it names the light no other letter of its square does (Listener 3237). On any other the one
 letter names each light that starts in its square, as a number does, and the clue's list says which. A number with a half,
 "3½", is a name of that last kind, on a page whose other squares print whole numbers: it stands between 3 and 4 in the lists
 (place).
@@ -15,17 +16,39 @@ import re
 
 #: A printed number with a half.
 HALF = re.compile(r"\d{1,2}½")
-#: One name. A doubled letter goes on from z ("aa"); two that differ are no name.
-NAME = re.compile(r"([A-Za-z])\1?|\d{1,2}½")
+#: One name. A doubled letter goes on from z ("aa"); two that differ are no name. So does a letter with a figure under it, "A₁"
+#: (Listener 1010), one with a line under it, "a\u0332" (Listener 2181), and a Greek one (Listener 1248).
+NAME = re.compile(r"([A-Za-z])\1?|[A-Za-z][\u2080-\u2089\u0332]|[\u0391-\u03a9\u03b1-\u03c9]|\d{1,2}½")
+#: I to XXXIX.
+ROMANS = [t + u for t in ("", "X", "XX", "XXX") for u in ("", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")][1:]
+#: A Greek letter, one that names a light.
+GREEK = re.compile(r"[\u0391-\u03a9\u03b1-\u03c9]")
 
 
 def names(text):
     """The names printed in a square, [] for one that prints none or is no such print: one, or a capital and then a small
     letter."""
     said = (text or "").split(" ")
-    if not all(map(NAME.fullmatch, said)) or len(said) > 2 or len(said) == 2 and not (said[0].isupper() and said[1].islower()):
+    if not all(map(NAME.fullmatch, said)) or len(said) > 2 or len(said) == 2 and not (
+            (said[0].isupper() or GREEK.fullmatch(said[0])) and (said[1].islower() or GREEK.fullmatch(said[1]))):
         return []
     return said
+
+
+def order(name):
+    """How the two names of a square are put, across and then down: a number, a capital, a Greek letter, a small one (GREEK: it is
+    for whichever way the Latin letter beside it is not)."""
+    return (3 if name.islower() and not GREEK.fullmatch(name) else 2 if GREEK.fullmatch(name) else 1 if name[0].isalpha() else 0), name
+
+
+def counted(lines):
+    """The labels that number a list of sums I, II, III ... in Roman, and so are no letter of the grid (Listener 1173): the longest run
+    of them from I on, of three lines or more with no answer of their own; an empty set for a list numbered otherwise."""
+    said = [line.get("label") for line in lines if line.get("noAnswer")]
+    n = 0
+    while n < len(said) and n < len(ROMANS) and said[n] == ROMANS[n]:
+        n += 1
+    return set(ROMANS[:n]) if n > 2 else set()
 
 
 def print_labels(rows, numbers):
@@ -100,8 +123,10 @@ def cased(rows):
 def name_of(rows, y, x, way):
     """The name `rows` prints for the light that runs `way` from the square (y, x), or None."""
     said = names(rows[y][x])
-    if cased(rows):
-        said = [name for name in said if HALF.fullmatch(name) or name.isupper() == (way == "across")]
+    if cased(rows) and len(said) == 2:
+        said = said[:1] if way == "across" else said[1:]
+    elif cased(rows):
+        said = [name for name in said if HALF.fullmatch(name) or GREEK.fullmatch(name) or name.isupper() == (way == "across")]
     return said[0] if said else None
 
 
@@ -132,6 +157,10 @@ def faults(puzzle, lights):
         out.append(f"squareLabels prints {stray[0]!r}, and no number {stray[0][:-1]}")
     if twice := sorted({name for name in every if every.count(name) > 1}):
         out.append(f"squareLabels prints {twice[0]!r} in two squares")
+    starts = [cells[0] for _, cells in lights]
+    if both := [names(rows[y][x])[0] for y, x in starts if starts.count((y, x)) == 2 and cased(rows)
+                and len(names(rows[y][x])) == 1 and GREEK.fullmatch(names(rows[y][x])[0])]:
+        out.append(f"{both[0]!r} stands alone where a light starts each way, and does not say which it names")
     used = {name_of(rows, *cells[0], way) for way, cells in lights}
     if idle := [name for name in every if name not in used]:
         out.append(f"no light starts at the letter {idle[0]!r}")

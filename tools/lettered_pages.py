@@ -252,7 +252,8 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
         out = puzzle_integrity.NOT_ENTERED.search(preamble or "")
         loose = [{**line, "notEntered": True} if out and not line.get("noAnswer") and line.get("label")
                  and line["label"] not in every else line for line in loose]
-        if named := next((line["label"] for line in loose if line.get("label") in every), None):
+        numbered = lettered.counted(loose)
+        if named := next((line["label"] for line in loose if line.get("label") in every and line["label"] not in numbered), None):
             return None, f"a clue line under the letter {named}, which a square prints: its clue is typed \"A [{named}] ...\" or \"D [{named}] ...\""
         if clues and not all(line.get("notEntered") for line in loose):
             return None, "clue lines with no light, and the preamble does not say their letters are not in the diagram"

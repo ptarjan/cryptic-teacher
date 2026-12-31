@@ -230,7 +230,7 @@ def numbers_of(path, pairs=False):
             if isinstance(said, int) and out[at] == said:
                 times[at, said] = times.get((at, said), 1) + 1
                 continue
-            said = " ".join(sorted((str(out[at]), str(said))))    # a capital sorts before a small letter
+            said = " ".join(sorted((str(out[at]), str(said)), key=lettered.order))
             if len(lettered.names(said)) != 2 and not open_grid.CORNER.fullmatch(said):
                 return None
         out[at] = said

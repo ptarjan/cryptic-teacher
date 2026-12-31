@@ -70,7 +70,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
 - `squareLabels`: the squares' names as the paper gives them, `rows` lists of `cols` strings, `""` for none. Also used without `lightPaths` for a barred grid that prints numbers in squares where no light starts (a diagonal named by them): then every printed number is listed, 1, 2, 3 ... in reading order, and each entry takes the number of its first square.
   A plain grid, barred or blocked, may print a letter in a light's first square where others print a number, at every light or at some
   (`tools/lettered.py`; Listener 1472): `squareLabels` has each where it is printed, "a", or "aa" once the alphabet runs out, and "A a" in a square that prints
-  one of each because capitals name the across lights and small letters the down ones. Each such light's entry has the letter as its `label`, the same one
+  one of each because capitals name the across lights and small letters the down ones. Past "Z" the paper may go on with a figure under the letter
+  ("A₁", Listener 1010), a line under it ("a̲", a combining low line, 2181) or Greek; a Greek letter beside a Latin one is for the way that one is not. Each such light's entry has the letter as its `label`, the same one
   at both where one letter starts a light each way, and its `number` is ours and never shown: after the last printed one, the lettered squares in reading
   order. A run of two squares with no letter is in `unnumberedRuns`. A light whose letter only other clues use is `{"missing": true}`, or `{"lines": []}` where
   the page has `looseClues`: sums of the letters tied to no light (`noAnswer`, Listener 3957), or clues under letters that "do not appear in the diagram"

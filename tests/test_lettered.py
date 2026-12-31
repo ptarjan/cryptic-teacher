@@ -120,6 +120,27 @@ def test_a_grid_in_parts_keeps_its_own_rules():
     assert "LIGHTS NAMED BY LETTERS" not in "\n".join(solve_packet.number_lines(puzzle))
 
 
+def test_letters_past_the_alphabet():
+    assert [lettered.names(t) for t in ("A\u2081", "a\u0332", "A\u0332", "\u03b2", "\u03b2 x", "X \u03b7", "U a\u0332")] == [
+        ["A\u2081"], ["a\u0332"], ["A\u0332"], ["\u03b2"], ["\u03b2", "x"], ["X", "\u03b7"], ["U", "a\u0332"]]
+    assert not any(map(lettered.names, ("a\u2081\u2082", "x \u03b2", "\u03b2 X", "\u0332", "a A\u0332")))
+    rows = [["A a", "\u03b2 x", "X \u03b7", "\u03b1"]]
+    assert [lettered.name_of(rows, 0, x, way) for x in (1, 2) for way in ("across", "down")] == ["\u03b2", "x", "X", "\u03b7"]
+    # alone in its square it is for the light that starts there, and two that do leave it unsaid
+    puzzle = {"squareLabels": [["A a", "", "\u03b1", ""]], "entries": []}
+    lights = [("across", [(0, 0)]), ("down", [(0, 0)]), ("across", [(0, 2)])]
+    assert lettered.faults(puzzle, lights) == []
+    assert "does not say which" in lettered.faults(puzzle, [*lights, ("down", [(0, 2)])])[0]
+    assert [sorted(pair, key=lettered.order) for pair in (("x", "\u03b2"), ("\u03b7", "X"), ("a", "A"), ("a\u0332", "U"))] == [
+        ["\u03b2", "x"], ["X", "\u03b7"], ["A", "a"], ["U", "a\u0332"]]
+
+
+def test_a_list_numbered_in_roman_is_no_list_of_letters():
+    lines = [{"noAnswer": True, "label": name} for name in ("I", "II", "III", "IV", "b")]
+    assert lettered.counted(lines) == {"I", "II", "III", "IV"}
+    assert lettered.counted(lines[1:]) == lettered.counted(lines[:2]) == lettered.counted([{"label": n} for n in ("I", "II", "III")]) == set()
+
+
 def test_sums_tied_to_no_light():
     lines = [{"noAnswer": True, "clue": {"text": f"A + BB + {n}f = {4900 + n}"}} for n in range(9)]
     puzzle, why = page(CASED, {}, lines)

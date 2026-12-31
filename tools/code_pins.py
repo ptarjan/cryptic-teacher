@@ -879,6 +879,11 @@ STANDS = {
     # keeps it. No read or join changes. The keys named are those of master before the edit.
     "fc7b0b83bc1e025b": "a2d651b89aacd638",  # the readKey: laptop_ocr.read_key, warm_first
     "225fb67c662b998f": "2c6c2bba07cdcac9",  # file_gale_listener's join_key
+    # A lettered square's name may be Greek, underlined or carry a figure below, a loose list may be numbered in Roman, and
+    # two readers' spacing of a sum is no difference: asked only of a typed page's .numbers and .loose lines, as it is filed.
+    # No read or join changes. The keys named are those of master before the edit.
+    "c414f6a9df8fe71c": "29a23fa93294fd6b",  # the readKey: laptop_ocr.read_key, warm_first
+    "4f99a4983d3ed1fe": "fcca2b8e65d02872",  # file_gale_listener's join_key
 }
 
 
