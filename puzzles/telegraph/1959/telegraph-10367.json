@@ -84,6 +84,11 @@
     "answer": "DRAUGHT",
     "sure": 97,
     "flag": false
+   },
+   "19-down": {
+    "answer": "INVALID",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -1123,15 +1128,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not toto hospital",
+    "text": "Not to be admitted, except possibly to hospital",
     "enumeration": "7"
    },
    "solution": "INVALID",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Not toto hospital (7)': words are lost or garbled in the OCR ('toto'), so neither the definition nor the wordplay for INVALID can be read, and there is no scan.",
-    "clue": "Not toto hospital",
-    "answer": "INVALID",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not to be admitted, except possibly to hospital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not to be admitted, except possibly to hospital",
+       "at": 0,
+       "note": "admitted has two senses: a claim or ticket with no force is not admitted, while a sick person may be admitted to a ward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be refused entry everywhere but a hospital.",
+     "walkthrough": "The answer is one spelling with two pronunciations: stressed on the second syllable it is an adjective, on the first a noun for a patient.",
+     "definitionFit": "A void ticket or argument will not be accepted, whereas a chronically sick person may be taken into a ward."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "admitted"
+    }
    }
   },
   {
@@ -1197,15 +1224,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tear some reaction",
+    "text": "Tear about a long time, it produces some reaction",
     "enumeration": "7"
    },
    "solution": "REAGENT",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Tear some reaction (7)': 'Tear' or a neighbouring word looks lost or misread in the OCR, no wordplay gives all of REAGENT from these words, and there is no scan.",
-    "clue": "Tear some reaction",
-    "answer": "REAGENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it produces some reaction",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tear",
+       "at": 0,
+       "gives": "RENT",
+       "note": "a tear in cloth is a rent"
+      },
+      {
+       "words": "a long time",
+       "at": 11,
+       "gives": "AGE",
+       "note": "an age is a long period"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rushing around for ages finally gets some response.",
+     "walkthrough": "'Tear about' reads as racing around; the tear is a rip in cloth, and the reaction is a chemical one.",
+     "definitionFit": "In chemistry this is a substance added to bring about a chemical change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tear"
+    }
    }
   },
   {

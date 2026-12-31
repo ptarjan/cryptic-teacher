@@ -109,6 +109,11 @@
     "answer": "NIBS",
     "sure": 95,
     "flag": false
+   },
+   "33-across": {
+    "answer": "MAGISTRATE",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -1261,15 +1266,57 @@
    },
    "length": 3,
    "clue": {
-    "text": "Score across",
+    "text": "Score from the half-back of 12 across",
     "enumeration": "3"
    },
    "solution": "NIL",
-   "annotationWithheld": {
-    "why": "'Score across' (3) for NIL: 'Score' can define the answer, but 'across' has no job in any parse found, so the clue may be cut short or misread and no scan is available to settle it",
-    "clue": "Score across",
-    "answer": "NIL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 20,
+       "note": "back means the letters it goes with are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 15,
+         "note": "half says that only three of the six letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "12 across",
+         "at": 28,
+         "gives": "BERLIN",
+         "note": "this is the answer to the clue at 12 across, a German city"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer in the half-back line gets a goal.",
+     "walkthrough": "'Half-back' is an old football position, but here it is two instructions. The half wanted is the second one.",
+     "definitionFit": "In football a side with no goals has this score."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half-back"
+    }
    }
   },
   {
@@ -1612,15 +1659,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "His some time!",
+    "text": "His imposition may be fine now or some time!",
     "enumeration": "10"
    },
    "solution": "MAGISTRATE",
-   "annotationWithheld": {
-    "why": "'His some time!' (10) for MAGISTRATE: the clue as held is not a sentence, so a word such as a verb of giving a prison sentence ('time') seems lost or misread, and no scan is available to restore it",
-    "clue": "His some time!",
-    "answer": "MAGISTRATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His imposition may be fine now or some time!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His imposition may be fine now or some time!",
+       "at": 0,
+       "note": "fine is money paid as a penalty, and time is a spell in prison; he can impose either"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The trouble he causes may be all right now or later.",
+     "walkthrough": "'Fine' looks like 'all right' and 'some time' like 'one day', but both are punishments.",
+     "definitionFit": "In a lower court he can sentence an offender to pay money or go to prison."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -1682,7 +1751,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "One does days. .",
+    "text": "One does not travel by it nowadays, it's so cheap by other ways",
     "enumeration": "4-6",
     "separators": [
      {
@@ -1692,11 +1761,38 @@
     ]
    },
    "solution": "POSTCHAISE",
-   "annotationWithheld": {
-    "why": "'One does days. .' (4-6) for POSTCHAISE: the clue as held is garbled, ending in stray stops, and neither a definition of the carriage nor any wordplay can be read from it; no scan is available to restore it",
-    "clue": "One does days. .",
-    "answer": "POSTCHAISE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One does not travel by it nowadays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by other ways",
+       "at": 50,
+       "note": "other ways suggests different arrangements, so the letters are to be set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's so cheap",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody uses this form of transport now that alternatives cost so little.",
+     "walkthrough": "The second half sounds like the reason for the first, but it holds the letters to rearrange.",
+     "definitionFit": "This hired horse-drawn carriage carried travellers in the 18th and early 19th centuries, before railways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
    }
   }
  ]
