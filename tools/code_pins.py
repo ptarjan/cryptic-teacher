@@ -867,6 +867,10 @@ STANDS = {
     # person files after its page is read and joined, so no kept read or join comes out otherwise
     "6db7df71eb79e9d0": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
     "f77c068998c524d3": "da86a9495e3d01e8",  # file_gale_listener's join_key
+    # The `feet` way of an openGrid (Listener 3320): asked only of a puzzle given that way, which a person gives after its page is read
+    # and joined, so no kept read or join comes out otherwise
+    "92ba1495397b8737": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
+    "93df2cd6e3b59ba0": "da86a9495e3d01e8",  # file_gale_listener's join_key
 }
 
 

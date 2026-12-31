@@ -507,7 +507,12 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined"]
+       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet"]
+      },
+      "elided": {
+       "description": "`feet` only: the letters that the lines lose by elision, as the word the preamble names (Listener 3320: CATO; tools/hexameters.py).",
+       "type": "string",
+       "pattern": "^[A-Z]+$"
       },
       "words": {
        "description": "Only on a solved `sum` page of `runningClues`: each name of squares in the text and the word whose letters add up to their cards, {\"2S-D\": \"HELD\"} (Listener 1948; tools/open_grid.py sum_faults).",

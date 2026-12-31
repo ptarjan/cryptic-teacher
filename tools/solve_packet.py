@@ -229,6 +229,9 @@ OPEN_WAYS = {
             "A clue's label is the turns made before it, a disc each from the outer one in (2L: two squares anticlockwise; 1R: "
             "one clockwise), on from where the clue above left them; the first clue's discs stand as given. Each answer then "
             "reads inwards under the arrow, past the squares left empty.",
+    "feet": "Each numbered line is a hexameter: its answers, run together, cut in six feet. The dactyls, three letters each, fill the rows "
+            "in order; the spondees, two letters each, fill the columns in order, each column from the top. The lines lose a few "
+            "letters by elision, which spell a word the preamble names. Give each answer whole, and each row's letters.",
     "edge": "Each line is named by a row or a column, and its answers read along it.",
     "sum": "Each row is a suit of a pack of cards, S, H, D and C, a card a square (A K Q J 10 9 ... 2); give it with strokes, a "
            "square between two: \"A/10/9/...\". A line's label is squares, a column and the rows it runs between or a row and the "

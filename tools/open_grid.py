@@ -25,6 +25,7 @@ import barred_lights
 import entry_instructions
 import full_squares
 import grid_parts
+import hexameters
 import kept_letters
 import preamble_grants
 import unclued_counts
@@ -39,7 +40,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -86,7 +87,7 @@ BENT_MOST, BENT_STEPS = 400, 6000
 #: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
 TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined")
+EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", "feet")
 #: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
 CORNER = re.compile(r"\d{1,2} [A-Za-z]")
 #: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
@@ -604,6 +605,8 @@ def plain_faults(puzzle):
         return sum_faults(puzzle)
     if way == "joined":
         return barred_lights.joined_faults(puzzle, headings(puzzle))
+    if way == "feet":
+        return hexameters.faults(puzzle)
     if odd := [name for name in ("wraps", "barred") if option(puzzle, name) and way not in OPTIONS[name]]:
         return [f"openGrid {way}: takes no `{odd[0]}`"]
     if "spareTwos" in puzzle["openGrid"] and not option(puzzle, "barred"):
@@ -2676,6 +2679,8 @@ def faults(puzzle):
         out.append("openGrid: `words` are of a `sum` page")
     if isinstance(puzzle["openGrid"], dict) and "solvedBars" in puzzle["openGrid"] and way_of(puzzle) != "joined":
         out.append("openGrid: `solvedBars` are of a `joined` page")
+    if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
+        out.append("openGrid: `elided` is of a `feet` page")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):

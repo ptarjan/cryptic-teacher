@@ -841,6 +841,13 @@ as its list says and past no bar, as far as its first square in there, and goes 
 at a bar or the edge. Each solved line states its `path`, and only the knight's moves count as the fill's choice, which the crossings
 must outweigh.
 
+`{"way": "feet", "elided": "CATO"}` (Listener 3320): the clues are the parts of numbered hexameters, "1 (a)", "(b)", "2 (a)". Each line's
+answers, run together, are cut in six feet, a letter a syllable: dactyls of three letters fill the rows in order, four to a row of
+twelve, and spondees of two fill the columns, each column from the top. So every square is in one of each. The fifth foot is a dactyl, the
+sixth a spondee, and a word ends after the first letter of the third or fourth. `elided` is the word the preamble names whose letters the
+lines lose. The counts have to come to twice the squares and those letters, and a solved page has to scan so throughout, each printed number
+(`marked`) where its line's first dactyl or spondee begins (`tools/hexameters.py`).
+
 `{"way": "joined"}` (Listener 832): the page prints no bar (`barsToAdd`) and only a few of the numbers (`marked`), and a clue's `label` is, as
 printed, the lights its answer is cut into: "33-38A-24A", or "37U-33A-34A" for one that starts backwards. B is an across light reversed
 and U a down one, as the preamble has to say, and a first number with no letter is of the list it is in. The count has a part for each light. A solved page has
