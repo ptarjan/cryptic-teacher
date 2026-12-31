@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -161,10 +162,35 @@
     "enumeration": "4"
    },
    "solution": "ELBA",
-   "annotationWithheld": {
-    "why": "Clue held as 'A turnover, of some ability': the wordplay reverses a word for capable, but no clue word defines the island, so no definition can be marked.",
-    "clue": "A turnover, of some ability",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "A turnover",
+       "at": 0,
+       "note": "turning something over reverses its direction, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of some ability",
+       "at": 12,
+       "gives": "ABLE",
+       "note": "a person of some ability is capable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has baked a fairly accomplished pastry.",
+     "walkthrough": "A turnover is a folded fruit pastry, but here it is an instruction. No word defines the answer, the island of Napoleon's first exile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turnover"
+    }
    }
   },
   {
@@ -603,10 +629,54 @@
     "enumeration": "10"
    },
    "solution": "DUNDERHEAD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Under' aspirate in lifeless surroundings': UNDER and H inside DEAD builds the answer, but no clue word defines a fool, so no definition can be marked.",
-    "clue": "Under' aspirate in lifeless surroundings",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in signals that one piece sits inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 28,
+       "note": "surroundings are what lies on every side, so this piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lifeless",
+       "at": 19,
+       "gives": "DEAD",
+       "note": "something without life is dead"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Under",
+         "at": 0
+        },
+        {
+         "words": "aspirate",
+         "at": 7,
+         "gives": "H",
+         "note": "an aspirate is the breathed sound at the start of a word like 'hot'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody breathes with difficulty in a bleak, deserted place.",
+     "walkthrough": "The clue is wordplay throughout: no word defines the answer, which is a stupid person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aspirate"
+    }
    }
   },
   {
@@ -745,10 +815,43 @@
     "enumeration": "7"
    },
    "solution": "HANOVER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hand over, it's a penny short': HANDOVER less D builds the answer, but no clue word defines the city or royal house, so no definition can be marked.",
-    "clue": "Hand over, it's a penny short",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it's",
+       "at": 11,
+       "note": "it's points back to the words just given and says what is the matter with them"
+      },
+      {
+       "text": "short",
+       "at": 24,
+       "note": "to be short of something is to lack it, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hand over",
+       "at": 0
+      },
+      {
+       "words": "a penny",
+       "at": 16,
+       "gives": "D",
+       "note": "D was the sign for an old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cashier demands the missing coin from someone who has underpaid.",
+     "walkthrough": "The clue is wordplay throughout: no word defines the answer, a German city and the royal house that gave Britain George I."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -1096,10 +1199,32 @@
     "enumeration": "4"
    },
    "solution": "LIAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'To be found in \"Familiar Quotations \"': the answer runs in 'Familiar', but no clue word defines a teller of untruths, so no definition can be marked.",
-    "clue": "To be found in \"Familiar Quotations \"",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be found in",
+       "at": 0,
+       "note": "the letters are there to be found, in order, within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Familiar Quotations",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saying can be looked up in Bartlett's famous reference book.",
+     "walkthrough": "Familiar Quotations is the title of John Bartlett's collection of sayings, but only its letters matter. No word defines the answer, a person who tells untruths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Familiar"
+    }
    }
   },
   {

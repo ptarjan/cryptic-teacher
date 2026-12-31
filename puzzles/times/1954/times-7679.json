@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -527,10 +528,38 @@
     "enumeration": "4"
    },
    "solution": "TANG",
-   "annotationWithheld": {
-    "why": "Led off confused (4): CONFUSED gives TANGLED and 'Led off' removes LED to leave the answer, but no clue word defines it, so the clue as printed has no definition",
-    "clue": "Led off confused",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 4,
+       "note": "off means removed, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "confused",
+       "at": 8,
+       "gives": "TANGLED",
+       "note": "tangled means in a muddle"
+      },
+      {
+       "words": "Led",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was in a muddle when setting out at the head of the party.",
+     "walkthrough": "'Confused' looks like the signal for an anagram, but it supplies a synonym to cut down. No word defines the answer, a sharp taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -591,10 +592,38 @@
     "enumeration": "4"
    },
    "solution": "OSLO",
-   "annotationWithheld": {
-    "why": "Too slow, lacking pull: TOO SLOW less TOW (pull) gives the letters, but nothing in the clue as held defines the city",
-    "clue": "Too slow, lacking pull",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 10,
+       "note": "lacking means being without, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Too slow",
+       "at": 0
+      },
+      {
+       "words": "pull",
+       "at": 18,
+       "gives": "TOW",
+       "note": "to tow something is to pull it along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is sluggish and has no influence.",
+     "walkthrough": "'Pull' looks like influence, but it is the physical act, and its letters go from both ends. The clue has no definition; the answer is Norway's capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pull"
+    }
    }
   },
   {
@@ -667,10 +696,33 @@
     "enumeration": "4"
    },
    "solution": "SPAS",
-   "annotationWithheld": {
-    "why": "Spasmodic? Not half !: the first part of SPASMODIC gives the letters, but no clue word defines the answer",
-    "clue": "Spasmodic? Not half !",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Not half",
+       "at": 11,
+       "note": "not half, taken literally, says that only about half of the word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spasmodic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it intermittent? I should say so!",
+     "walkthrough": "'Not half!' is British slang for 'very much so', but here it is meant literally. With nine letters the halving is only approximate. No word defines the answer, health resorts with mineral springs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -1235,9 +1287,9 @@
    },
    "solution": "TITANS",
    "annotationWithheld": {
-    "why": "Not an article about little birds, on the contrary: TITS around AN gives the letters, but no clue word defines the answer apart from 'Not', which is part of the instruction",
+    "why": "Not an article about little birds, on the contrary (6): the container TITS around AN leaves the clue word 'Not' with no accepted job. It negates the container, but the check reads 'Not' as a deletion indicator and refuses it there",
     "clue": "Not an article about little birds, on the contrary",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "TITANS"
    }
   },
   {
@@ -1346,10 +1398,38 @@
     "enumeration": "6"
    },
    "solution": "LANCES",
-   "annotationWithheld": {
-    "why": "Balances to the indicated degree: BALANCES less BA (a degree) gives the letters, but no clue word defines the answer",
-    "clue": "Balances to the indicated degree",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "the answer added to one part makes the other, so that part is taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Balances",
+       "at": 0
+      },
+      {
+       "words": "the indicated degree",
+       "at": 12,
+       "gives": "BA",
+       "note": "a BA is a university degree, Bachelor of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something evens out to the extent shown.",
+     "walkthrough": "The clue runs backwards: put the answer on to a university degree and you get its first word. Nothing defines the answer, a horseman's weapons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {

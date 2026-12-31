@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -397,10 +398,37 @@
     "enumeration": "5"
    },
    "solution": "DREAD",
-   "annotationWithheld": {
-    "why": "Held as 'A penny to read' (5): D (penny) + READ gives the letters, but no clue word defines the answer",
-    "clue": "A penny to read",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "to can mean joined on to, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A penny",
+       "at": 0,
+       "gives": "D",
+       "note": "D stands for the old British penny, from the Latin denarius"
+      },
+      {
+       "words": "read",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheap paper costs one small coin.",
+     "walkthrough": "It sounds like the price of a cheap paper, but the coin is only its old British symbol. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -810,10 +838,40 @@
     ]
    },
    "solution": "HANGERSON",
-   "annotationWithheld": {
-    "why": "Held as 'Briefly honourable and split by rages' (7,2): HON split by ANGERS gives the letters, but no clue word defines the answer",
-    "clue": "Briefly honourable and split by rages",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and split by",
+       "at": 19,
+       "note": "something split by another thing is parted to let it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Briefly honourable",
+       "at": 0,
+       "gives": "HON",
+       "note": "Hon. is the short form of honourable, as in a title"
+      },
+      {
+       "words": "rages",
+       "at": 32,
+       "gives": "ANGERS",
+       "note": "rages as a verb can mean makes furious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who was decent for a short while is torn apart by fits of temper.",
+     "walkthrough": "'Briefly' points to a short form, not a short time. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Briefly"
+    }
    }
   },
   {

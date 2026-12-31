@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1201,10 +1202,48 @@
     "enumeration": "5"
    },
    "solution": "DOITS",
-   "annotationWithheld": {
-    "why": "Do it, Sam, the morning's gone: wordplay is DO IT + SAM less AM (the morning), but no clue word defines DOITS (small old coins)",
-    "clue": "Do it, 'Sam, the morning's gone",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do it",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gone",
+         "at": 27,
+         "note": "gone means departed, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sam",
+         "at": 8
+        },
+        {
+         "words": "the morning's",
+         "at": 13,
+         "gives": "AM",
+         "note": "am is the abbreviation for the hours before noon; the 's is short for 'has'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sam is urged to get on with a job, as half the day is over.",
+     "walkthrough": "'The morning's gone' reads as a complaint about the time, but it tells you what to take from the name. No word of this clue defines the answer, which means small old Dutch coins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "morning's"
+    }
    }
   },
   {
@@ -1300,10 +1339,51 @@
     "enumeration": "7"
    },
    "solution": "ENTWINE",
-   "annotationWithheld": {
-    "why": "Ten fuddled having taken drink: wordplay is ENT (TEN anagrammed) + WINE (drink), but no clue word defines ENTWINE",
-    "clue": "Ten fuddled having taken drink",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having taken",
+       "at": 12,
+       "note": "having taken something means it has been added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fuddled",
+         "at": 4,
+         "note": "fuddled means confused, as by alcohol, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 25,
+       "gives": "WINE",
+       "note": "wine is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people are the worse for wear after some alcohol.",
+     "walkthrough": "'Ten' looks like a number of drinkers, but only its letters matter. No word of this clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ten"
+    }
    }
   },
   {

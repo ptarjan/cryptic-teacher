@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1088,10 +1089,38 @@
     "enumeration": "5"
    },
    "solution": "STEED",
-   "annotationWithheld": {
-    "why": "Stepped, not very softly (5): STEPPED less PP gives STEED, but no word defines a horse; 'Stepped' would have to be both the fodder and the definition",
-    "clue": "Stepped, not very softly",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 9,
+       "note": "not says that something is absent, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stepped",
+       "at": 0
+      },
+      {
+       "words": "very softly",
+       "at": 13,
+       "gives": "PP",
+       "note": "pp, for pianissimo, is the musical instruction to play very softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walked with a fairly heavy tread.",
+     "walkthrough": "'Not very softly' seems to describe the tread, but 'not' and the musical marking do separate jobs. No word of this clue defines the answer, a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "softly"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -251,10 +252,48 @@
     "enumeration": "5"
    },
    "solution": "ODOUR",
-   "annotationWithheld": {
-    "why": "Do turn to our termination (5): the wordplay gives OD (Do turned) + OUR, but no clue word defines ODOUR, so the clue has no definition",
-    "clue": "Do turn to our termination",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "termination",
+       "at": 15,
+       "note": "a termination is an ending, so this part is written last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn to",
+         "at": 3,
+         "note": "to turn is to face the other way, so what is concerned is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "our",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker begs someone to come round to the way things will finish.",
+     "walkthrough": "'Do' looks like polite emphasis, but it supplies letters. The clue has no definition; the answer is a smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
    }
   },
   {
@@ -484,10 +523,38 @@
     "enumeration": "8"
    },
    "solution": "AVERAGES",
-   "annotationWithheld": {
-    "why": "It's a very long time about Vera (8): the wordplay gives A + VERA inside GES (A + AGES round VERA), but no clue word defines AVERAGES",
-    "clue": "It's a very long time about Vera",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a very long time",
+       "at": 0,
+       "gives": "AGES",
+       "note": "ages is an informal way of saying a very long time"
+      },
+      {
+       "words": "Vera",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There has been no news concerning Vera for years.",
+     "walkthrough": "'About' seems to mean 'concerning', but it tells you where to put Vera. No word defines the answer, a cricketer's batting figures, for instance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1009,10 +1076,40 @@
     "enumeration": "4"
    },
    "solution": "PIER",
-   "annotationWithheld": {
-    "why": "After this decay is entertaining (4): PIER + ROT gives PIERROT, an entertainer, but no clue word defines PIER itself",
-    "clue": "After this decay is entertaining",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "After this",
+       "at": 0,
+       "note": "the answer comes first and another part follows it, so that part is taken off the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is entertaining",
+       "at": 17,
+       "gives": "PIERROT",
+       "note": "a pierrot is a white-faced clown who entertained at British seaside resorts"
+      },
+      {
+       "words": "decay",
+       "at": 11,
+       "gives": "ROT",
+       "note": "to rot is to decay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once this is over, going to ruin is good fun.",
+     "walkthrough": "'This' stands for the answer: write 'decay' after it and you have an entertainer. No word defines the answer itself, a seaside structure where such shows were held."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertaining"
+    }
    }
   },
   {

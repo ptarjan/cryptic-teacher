@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1044,10 +1045,35 @@
     "enumeration": "7"
    },
    "solution": "ELECTRO",
-   "annotationWithheld": {
-    "why": "'Voter turns tail' gives ELECTOR with its last two letters turned, but no word defines the answer",
-    "clue": "Voter turns tail",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns tail",
+       "at": 6,
+       "note": "the tail is the far end of a word, and turning it writes just that stretch backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Voter",
+       "at": 0,
+       "gives": "ELECTOR",
+       "note": "an elector is a person entitled to vote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A citizen on the way to the polls loses heart and runs away.",
+     "walkthrough": "To turn tail is to run away, but here only the tail is turned. No word defines the answer, a short word for electroplated ware."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {

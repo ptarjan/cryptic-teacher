@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,10 +83,39 @@
     "enumeration": "5"
    },
    "solution": "HENCE",
-   "annotationWithheld": {
-    "why": "Clue as held 'He gets round the small, businesslike, corresponding enclosure': the wordplay is HE round ENC (the abbreviation for an enclosure in business letters), but no word of the clue is left to define HENCE",
-    "clue": "He gets round the small, businesslike, corresponding enclosure",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets round",
+       "at": 3,
+       "note": "getting round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "words": "the small, businesslike, corresponding enclosure",
+       "at": 14,
+       "gives": "ENC",
+       "note": "enc is the short form, used at the foot of business letters, for an enclosure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man finds his way past a small, efficient fenced area.",
+     "walkthrough": "'Corresponding' means writing letters here, and 'small' says the word is abbreviated. No word of this clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corresponding"
+    }
    }
   },
   {
@@ -229,10 +259,50 @@
     "enumeration": "9"
    },
    "solution": "DRAGOONED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Dread mixture about a radio show': the wordplay is an anagram of DREAD around GOON (The Goon Show), but no word of the clue is left to define DRAGOONED",
-    "clue": "Dread mixture about a radio show",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 6,
+         "note": "a mixture is things stirred together, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dread",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a radio show",
+       "at": 20,
+       "gives": "GOON",
+       "note": "The Goon Show was a BBC radio comedy of the 1950s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels a mixture of fears over a radio programme.",
+     "walkthrough": "'About' looks like 'concerning'. The Goon Show, with Spike Milligan and Peter Sellers, was on the air when this puzzle appeared. No word of this clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -827,10 +897,46 @@
     "enumeration": "9"
    },
    "solution": "HIRUNDINE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Hullo there! double and eat-is that what it means ?': the wordplay is HI + RUN + DINE, but 'eat' is both DINE and the hint at 'swallow', and no other words define HIRUNDINE",
-    "clue": "Hullo there! double and, eat-is that what it means ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is that what it means",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hullo there",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is an informal greeting"
+      },
+      {
+       "words": "double",
+       "at": 13,
+       "gives": "RUN",
+       "note": "to double is to move at the double, a soldier's running pace"
+      },
+      {
+       "words": "eat",
+       "at": 25,
+       "gives": "DINE",
+       "note": "to dine is to have a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greeting is followed by an order to hurry up and have a meal.",
+     "walkthrough": "The closing question points back at 'eat': another word for that is 'swallow', which is also a bird, and the answer is the adjective for that bird.",
+     "definitionFit": "The word means 'of the swallow', and to swallow is to eat, so the question asks whether 'that' is its meaning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "double"
+    }
    }
   },
   {

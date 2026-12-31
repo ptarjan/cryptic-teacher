@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,10 +158,32 @@
     "enumeration": "7"
    },
    "solution": "SEGMENT",
-   "annotationWithheld": {
-    "why": "'Ten gems reset' gives SEGMENT as an anagram of TEN GEMS but no clue word defines the answer",
-    "clue": "Ten gems reset",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reset",
+       "at": 9,
+       "note": "to reset things is to place them afresh, so the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten gems",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jeweller puts ten precious stones into new mounts.",
+     "walkthrough": "'Reset' is the jeweller's word for putting stones in a new mount, and here it is done to letters. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reset"
+    }
    }
   },
   {
@@ -217,9 +240,9 @@
    },
    "solution": "TUSCANY",
    "annotationWithheld": {
-    "why": "'Rough cuts any more' gives TUSCANY as an anagram of CUTS ANY but no clue word defines the answer",
+    "why": "'Rough cuts any more' (7): the letters of 'cuts any', signalled by 'Rough', rearrange to the answer, but the clue word 'more' has no job, neither letters, indicator nor definition; the printed page may read differently",
     "clue": "Rough cuts any more",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "TUSCANY"
    }
   },
   {
@@ -231,14 +254,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "A viscount disentitled:",
+    "text": "A viscount disentitled",
     "enumeration": "4"
    },
    "solution": "AVIS",
-   "annotationWithheld": {
-    "why": "'A viscount disentitled' gives A + VIS(count) with the title COUNT removed, but no clue word defines AVIS",
-    "clue": "A viscount disentitled:",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "disentitled",
+         "at": 11,
+         "note": "someone disentitled has a title taken away, so the letters of a noble rank are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "viscount",
+         "at": 2
+        },
+        {
+         "gives": "COUNT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman is stripped of his rank.",
+     "walkthrough": "'Disentitled' is meant literally: a smaller title is sitting inside the larger one, and it is that which goes. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disentitled"
+    }
    }
   },
   {
@@ -334,14 +392,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Master of Cere-. monies full of drink",
+    "text": "Master of Ceremonies full of drink",
     "enumeration": "6"
    },
    "solution": "MASTIC",
-   "annotationWithheld": {
-    "why": "'Master of Ceremonies full of drink' gives MC around ASTI but no clue word defines MASTIC",
-    "clue": "Master of Cere-. monies full of drink",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 21,
+       "note": "something full of a thing has it inside, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Master of Ceremonies",
+       "at": 0,
+       "gives": "MC",
+       "note": "MC is the abbreviation for the host of an event"
+      },
+      {
+       "words": "drink",
+       "at": 29,
+       "gives": "ASTI",
+       "note": "Asti is an Italian sparkling wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The host of the evening has had far too much alcohol.",
+     "walkthrough": "The host being drunk is taken literally: the wine really is inside him. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "full"
+    }
    }
   },
   {
@@ -829,14 +918,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mad stop in the : mirror.",
+    "text": "Mad stop in the mirror",
     "enumeration": "7"
    },
    "solution": "POTSDAM",
-   "annotationWithheld": {
-    "why": "'Mad stop in the mirror' gives POTSDAM as MAD STOP reversed, but no clue word defines the answer",
-    "clue": "Mad stop in the : mirror.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in the mirror",
+       "at": 9,
+       "note": "a mirror turns writing round, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mad stop",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone catches sight of a crazy halt in a looking-glass.",
+     "walkthrough": "'In the mirror' looks like the place where something is seen, but it tells you how to read the words before it. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mirror"
+    }
    }
   },
   {
@@ -852,10 +963,40 @@
     "enumeration": "7"
    },
    "solution": "PARENTS",
-   "annotationWithheld": {
-    "why": "'Sappers in trousers' gives RE inside PANTS but no clue word defines PARENTS",
-    "clue": "Sappers in trousers",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trousers",
+       "at": 11,
+       "gives": "PANTS",
+       "note": "pants is another word for trousers, the usual one in America"
+      },
+      {
+       "words": "Sappers",
+       "at": 0,
+       "gives": "RE",
+       "note": "sappers are the Royal Engineers of the British Army, abbreviated RE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers are wearing their legwear.",
+     "walkthrough": "Sappers is the nickname of the British Army's Royal Engineers, and they really are inside the garment. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sappers"
+    }
    }
   },
   {
@@ -972,10 +1113,31 @@
     "enumeration": "6"
    },
    "solution": "REALMS",
-   "annotationWithheld": {
-    "why": "'Actual manuscript' gives REAL + MS but no clue word defines REALMS",
-    "clue": "Actual manuscript",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Actual",
+       "at": 0,
+       "gives": "REAL",
+       "note": "actual means real, existing in fact"
+      },
+      {
+       "words": "manuscript",
+       "at": 7,
+       "gives": "MS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar has the genuine handwritten document.",
+     "walkthrough": "The two words are separate pieces, not a phrase about a genuine document. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -480,10 +481,52 @@
     "enumeration": "6"
    },
    "solution": "LOSADA",
-   "annotationWithheld": {
-    "why": "Ada's gone up to the old radio station: the crossings and wordplay (LO from the station 2LO, plus ADAS upwards) suggest LOSADA, but no definition is found and the word cannot be confirmed",
-    "clue": "Ada's gone up to the old radio station",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "to means one piece moves up against the other and is joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old radio station",
+       "at": 17,
+       "gives": "LO",
+       "note": "2LO was the BBC's first London station, in the 1920s; its letters are used without the figure"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gone up",
+         "at": 6,
+         "note": "gone up, in a down clue, means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ada's",
+         "at": 0,
+         "gives": "ADAS",
+         "note": "the name and its possessive ending both supply letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ada has travelled up to a disused broadcasting station.",
+     "walkthrough": "The 's of 'Ada's' reads as 'has' but is needed as a letter. The clue is wordplay alone, with no word defining the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

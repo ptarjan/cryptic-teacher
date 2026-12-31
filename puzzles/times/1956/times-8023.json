@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1231,10 +1232,38 @@
     "enumeration": "4"
    },
    "solution": "MEAN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Meander without the German': MEANDER less DER gives the letters, but no clue word defines the answer.",
-    "clue": "Meander without the German",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without says that something is lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meander",
+       "at": 0
+      },
+      {
+       "words": "the German",
+       "at": 16,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to wander about with no German companion in tow.",
+     "walkthrough": "'The German' looks like a person; it asks for the German word for 'the'. No word of this clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {

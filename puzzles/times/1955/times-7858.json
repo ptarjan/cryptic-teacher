@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -313,10 +314,52 @@
     "enumeration": "9"
    },
    "solution": "SERENADES",
-   "annotationWithheld": {
-    "why": "Withered before battle which is, a reverse (9): SERE + SEDAN reversed gives SERENADES, but no clue word defines the answer",
-    "clue": "Withered before battle which is, a reverse",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 9,
+       "note": "before puts one piece ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Withered",
+       "at": 0,
+       "gives": "SERE",
+       "note": "sere is a literary word for dried up or withered"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "which is, a reverse",
+         "at": 23,
+         "note": "a reverse is a turning back, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "battle",
+         "at": 16,
+         "gives": "SEDAN",
+         "note": "Sedan was the battle of 1870 in which Prussia defeated France"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops wilted ahead of a fight that ended in defeat.",
+     "walkthrough": "'A reverse' looks like a military setback, which this battle was for the French, but it gives a reading direction. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -1098,10 +1141,33 @@
     "enumeration": "5"
    },
    "solution": "ROADS",
-   "annotationWithheld": {
-    "why": "Dora's changed her make-up (5): DORA'S rearranged gives ROADS, but no clue word defines the answer",
-    "clue": "Dora's changed her make-up",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed her make-up",
+       "at": 7,
+       "note": "make-up can mean how a thing is composed, so changing it puts the letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dora's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dora is trying a new lipstick and powder.",
+     "walkthrough": "Her 'make-up' is the way her name is put together, not cosmetics. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {

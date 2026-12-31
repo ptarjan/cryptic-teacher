@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -887,10 +888,65 @@
     "enumeration": "7"
    },
    "solution": "TANAGER",
-   "annotationWithheld": {
-    "why": "'Short anagram in the end of 1 down' is all wordplay (ANAG in TER) with no defining word for the bird, and the puzzle has no preamble",
-    "clue": "Short anagram in the end of 1 down",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in signals that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 17,
+         "note": "the end of a word is its closing stretch, here more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "1 down",
+         "at": 28,
+         "gives": "DABSTER",
+         "note": "this is the answer entered at 1 down in the same grid"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "short means cut down, as in the abbreviation printed after old clues of this kind"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anagram",
+         "at": 6
+        },
+        {
+         "gives": "RAM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is sent to look for a little jumble at the bottom of another light.",
+     "walkthrough": "'Anagram' is not an instruction here: the word itself is abbreviated. No word defines the answer, a brightly coloured American songbird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anagram"
+    }
    }
   },
   {

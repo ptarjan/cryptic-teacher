@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -565,10 +566,68 @@
     "enumeration": "6"
    },
    "solution": "POTASH",
-   "annotationWithheld": {
-    "why": "Hop back, but took a seat in the process (6): the wordplay is SAT inside HOP, all reversed (POTASH), but no clue word defines potash",
-    "clue": "Hop back, but took :a seat in the process",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 10,
+       "note": "but joins the two actions, telling you a second piece interrupts the first"
+      },
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in means one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means the letters are read from the far end to the near one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hop",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the process",
+         "at": 30,
+         "note": "the process is the backward movement just described, so this piece shares in it and is also read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "took :a seat",
+         "at": 14,
+         "gives": "SAT",
+         "note": "to have taken a seat is to have sat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopping backwards sits down for a moment on the way.",
+     "walkthrough": "The clue is wordplay alone, with no word defining the answer, as The Times of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "process"
+    }
    }
   },
   {
@@ -584,10 +643,43 @@
     "enumeration": "9"
    },
    "solution": "SUBORNING",
-   "annotationWithheld": {
-    "why": "Born and going to law about it (9): BORN inside SUING gives SUBORNING, but no clue word defines suborning",
-    "clue": "Born and 'going to' law about it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and joins the two pieces that are to be fitted together"
+      },
+      {
+       "text": "about it",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'going to' law",
+       "at": 9,
+       "gives": "SUING",
+       "note": "to go to law against someone is to sue them"
+      },
+      {
+       "words": "Born",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is born and is already planning a law about it.",
+     "walkthrough": "'Going to law' is one phrase, for taking a case to court. The clue is wordplay alone, with no word defining the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -831,9 +923,38 @@
     "enumeration": "6"
    },
    "solution": "LOWEST",
-   "annotationWithheld": {
-    "why": "We are among what's missing (6): WE inside LOST gives LOWEST, but no clue word defines lowest",
-    "clue": "We are. among what's missing"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are. among",
+       "at": 3,
+       "note": "among means in the midst of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's missing",
+       "at": 14,
+       "gives": "LOST",
+       "note": "something missing is lost"
+      },
+      {
+       "words": "We",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We find ourselves counted with the things that have disappeared.",
+     "walkthrough": "The clue is wordplay alone, with no word defining the answer, as The Times of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missing"
+    }
    }
   },
   {

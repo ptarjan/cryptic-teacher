@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -138,10 +139,41 @@
     "enumeration": "7"
    },
    "solution": "EARLIER",
-   "annotationWithheld": {
-    "why": "Nobleman I-er-come after (7): EARL + I + ER gives the letters, but no clue word defines the answer; 'come after' is its opposite, so the clue has no definition",
-    "clue": "Nobleman I-er-come after",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come after",
+       "at": 14,
+       "note": "coming after means following, so this part is written later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nobleman",
+       "at": 0,
+       "gives": "EARL",
+       "note": "an earl is a British peer ranking below a marquess"
+      },
+      {
+       "words": "I-er",
+       "at": 9,
+       "gives": "IER",
+       "note": "the hesitant speaker's own letters are used just as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stammering speaker tells a lord that he is following him.",
+     "walkthrough": "The 'er' looks like mere hesitation, but its letters count. No word defines the answer, and 'after' suggests its very opposite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "er"
+    }
    }
   },
   {
@@ -660,13 +692,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "It' makes Vernon die",
+    "text": "It makes Vernon die",
     "enumeration": "9"
    },
    "solution": "ENVIRONED",
-   "annotationWithheld": {
-    "why": "It makes Vernon die (9), as the scan prints it: VERNON DIE rearranged gives the letters but no word defines the answer, 'It' only standing for the answer itself",
-    "clue": "It' makes Vernon die"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "the answer is what these letters make once they are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vernon die",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something proves fatal to a man called Vernon.",
+     "walkthrough": "Vernon's death is only a supply of letters. 'It' stands for the answer, which nothing defines; it means surrounded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "die"
+    }
    }
   },
   {

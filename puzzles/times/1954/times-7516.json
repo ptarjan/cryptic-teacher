@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -170,10 +171,39 @@
     "enumeration": "7"
    },
    "solution": "REFINED",
-   "annotationWithheld": {
-    "why": "Penalty in colour (7): FINE inside RED gives the letters, but no clue word defines the answer (refined), and every word is used in the wordplay",
-    "clue": "Penalty in colour",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 11,
+       "gives": "RED",
+       "note": "red is a colour"
+      },
+      {
+       "words": "Penalty",
+       "at": 0,
+       "gives": "FINE",
+       "note": "a fine is a money penalty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punishment is shown in bright shades.",
+     "walkthrough": "The clue has no definition; the answer means purified, or cultured in manner."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -270,10 +300,50 @@
     "enumeration": "9"
    },
    "solution": "FLOURISHY",
-   "annotationWithheld": {
-    "why": "I get bashful below the miller's product (9): FLOUR + I + SHY gives the letters, but no clue word defines the answer; every word is used in the wordplay",
-    "clue": "I get bashful below the miller's product",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "below",
+       "at": 14,
+       "note": "in a down answer, below means written further down"
+      },
+      {
+       "text": "get",
+       "at": 2,
+       "note": "get hands one part on to the next, joining them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the miller's product",
+       "at": 20,
+       "gives": "FLOUR",
+       "note": "a miller grinds grain into flour"
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "bashful",
+       "at": 6,
+       "gives": "SHY",
+       "note": "bashful means shy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns timid when standing under the sacks at the mill.",
+     "walkthrough": "'Below' is literal, since this is a down answer. The clue has no definition; the answer is a rare word for showy, or full of ornament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "below"
+    }
    }
   },
   {

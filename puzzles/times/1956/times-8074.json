@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -833,10 +834,40 @@
     "enumeration": "7"
    },
    "solution": "CORONET",
-   "annotationWithheld": {
-    "why": "'The French painter is about born (7)': the wordplay is COROT round NE, but no word in the clue defines CORONET.",
-    "clue": "The French painter is about born",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French painter",
+       "at": 0,
+       "gives": "COROT",
+       "note": "Jean-Baptiste-Camille Corot was a French landscape painter of the nineteenth century"
+      },
+      {
+       "words": "born",
+       "at": 28,
+       "gives": "NE",
+       "note": "né is the French word for born, used in English before an original name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist in France is on the point of entering the world.",
+     "walkthrough": "'The French' so often gives LE or LA that it tempts here, but it belongs with 'painter'. The clue has no definition: the result is a small crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1063,10 +1094,40 @@
     "enumeration": "4"
    },
    "solution": "SCAR",
-   "annotationWithheld": {
-    "why": "'The seaside resort's no town (4)': the wordplay is SCARBOROUGH less BOROUGH, but no word in the clue defines SCAR.",
-    "clue": "The seaside resort's no town",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 21,
+       "note": "no means there is none of something, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The seaside resort's",
+       "at": 0,
+       "gives": "SCARBOROUGH",
+       "note": "Scarborough is a seaside resort on the Yorkshire coast of England"
+      },
+      {
+       "words": "town",
+       "at": 24,
+       "gives": "BOROUGH",
+       "note": "a borough is a town with its own corporation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday place by the sea is too small to count as urban.",
+     "walkthrough": "The clue has no definition: every word is wordplay, and the result is the mark left by a wound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "no"
+    }
    }
   },
   {

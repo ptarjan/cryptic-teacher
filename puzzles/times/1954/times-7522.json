@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -280,8 +281,9 @@
    },
    "solution": "NAVE",
    "annotationWithheld": {
-    "why": "'Jack's lost his head now Evan's turned round (4)': two wordplays for NAVE (KNAVE less K; EVAN reversed) and no word that defines it.",
-    "clue": "Jack's lost his head now Evan's turned round"
+    "why": "Jack's lost his head now Evan's turned round (4): two complete wordplays, KNAVE less K and EVAN reversed. The check does not take a second wordplay under wordplayOnly, and one wordplay alone leaves the other half's words with no job",
+    "clue": "Jack's lost his head now Evan's turned round",
+    "answer": "NAVE"
    }
   },
   {
@@ -790,10 +792,52 @@
     "enumeration": "5"
    },
    "solution": "SEPAL",
-   "annotationWithheld": {
-    "why": "'It loses a pound in making 22 (5)': the clue only says that SEPAL less L (a pound) rearranges to APSE (22); no word defines SEPAL and nothing marks the rearrangement.",
-    "clue": "It loses a pound in making 22",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It loses",
+       "at": 0,
+       "note": "the answer has something extra to shed, so that extra part belongs in it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in making",
+         "at": 17,
+         "note": "making one thing out of another means putting its letters together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "22",
+         "at": 27,
+         "gives": "APSE",
+         "note": "22 points to another light in this grid, the rounded east end of a church"
+        }
+       ]
+      },
+      {
+       "words": "a pound",
+       "at": 9,
+       "gives": "L",
+       "note": "L, from the Latin libra, stands for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is a pound down on producing twenty-two of something.",
+     "walkthrough": "The clue runs backwards: the answer without its pound can be remade into 22. No word defines the answer, a leaf-like part round a flower's petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
