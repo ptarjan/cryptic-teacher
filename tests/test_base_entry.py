@@ -57,6 +57,12 @@ same("a page that does not say its squares hold figures", "numberBases: the squa
      True)
 same("a preamble that says nothing of bases", altered(page(says="Enter the answers in the appropriate number base."))[0],
      "numberBases: the preamble does not have the answers entered in a number base")
+LISTENER = ("The numerical values of the solutions are to be entered in the diagram in the appropriate number base. Palindromic solutions, and only "
+            "palindromic solutions, lead to palindromic diagram entries, and no diagram entry has zero as its first digit.")
+same("the Listener's own words for the rule", altered(page(says=LISTENER)), [])
+same("and its rule of palindromes", altered(page(says=LISTENER, second=("Go under", "SEN", "111"), rows=(9, 4, 12))),
+     ["2-across: only one of SEN and 111 reads the same backwards"])
+same("and of a zero first", [bool(p.search(LISTENER)) for p in (base_entry.PALINDROMES, base_entry.NO_ZERO_FIRST)], [True, True])
 same("a fill's step is found", genius_puzzles.steps_for("ENSNARE", "33220", puzzle_integrity.fill_ops(page(), "1-across"),
                                                          ops=puzzle_integrity.alteration_ops(page())), STEP)
 same("the preamble says squares hold figures, so a fill may set `digits`", source_rows.digits_stated(page(digits=False)), True)

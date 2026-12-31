@@ -19,6 +19,7 @@ import file_typed_pages as typed
 import gale_preamble
 import puzzle_io
 import puzzle_write
+import reconstruct_grid
 import scan_queue
 import source_rows
 
@@ -1472,6 +1473,39 @@ def test_a_told_barred_grid_leaves_its_unnumbered_runs_of_two():
     assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": runs[:1]})[2]
     four = {"x": 0, "y": 0, "direction": "across"}
     assert "no whole run" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": [*runs, four]})[2]
+
+
+def test_a_number_the_diagram_misplaces_goes_by_its_two_rows(monkeypatch):
+    import file_gale_listener as fgl
+    rows = ["....", "....", "...."]  # 1 to 4 along the top, 5 and 6 at the left: the print has 5 one square to the right
+    ours, meant = [[0, 0, 1], [1, 1, 5], [2, 0, 6]], [[0, 0, 1], [1, 0, 5], [2, 0, 6]]
+    left, moved = {("listener-1", "r2c1"): (None, 5, "seen")}, {("listener-1", "r2c2"): (5, None, "seen")}
+
+    def told(printed, table, pid="listener-1"):
+        monkeypatch.setattr(source_rows, "DIAGRAM_NUMBER_WRONG", table)
+        return typed.told_grids(fgl, [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": printed}}], {"rows": rows}, pid=pid)
+    found, lit, why = told(ours, {**left, **moved})
+    assert not why and lit == rows and found, why
+    assert not told(meant, {})[2]
+    # no row, a row of another puzzle, or the number still standing where no light starts
+    assert "does not number" in told(ours, {})[2]
+    assert "does not number" in told(ours, {**left, **moved}, "listener-2")[2]
+    assert "does not number" in told(ours, left)[2]
+    # a row that is not what our reader read there, or not what the bars number, and another number out of its place
+    assert "diagram_number_wrong" in told(meant, {**left, **moved})[2]
+    assert "diagram_number_wrong" in told(ours, {**moved, ("listener-1", "r2c1"): (None, 7, "seen")})[2]
+    assert "does not number" in told([*ours[:2], [2, 1, 6]], {**left, **moved})[2]
+
+
+def test_a_table_beside_the_preamble_reads_its_dashes_alike():
+    def table(cell):
+        return {"after": "is recommended.", "rows": [["C", cell], ["S", "Shark-fin"]]}
+    em, en = table("Ducktailburger \u2014 hmm!"), table("Ducktailburger \u2013 hmm!")
+    values, why = typed.shape_values({"preambleTable": [em, en]})
+    assert why is None and values == typed.shape_values({"preambleTable": [en, en]})[0], (values, why)
+    for other in (table("Ducktailburger-hmm!"), table("Ducktailburger hmm!"), table("Ducktailburgers \u2014 hmm!")):
+        assert typed.shape_values({"preambleTable": [em, other]})[1].startswith("held"), other
+    assert typed.shape_values({"preambleTable": [em]})[1].startswith("held")
 
 
 def test_a_told_grids_longer_unnumbered_run_is_a_light_left_unclued():

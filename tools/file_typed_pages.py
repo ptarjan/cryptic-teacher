@@ -4191,7 +4191,7 @@ def lay_told_groups(clues, groups, silent=()):
                 clues[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
 
 
-def told_grids(fgl, ours, told, sourced=False):
+def told_grids(fgl, ours, told, sourced=False, pid=None):
     """(grids to join, their rows, None) of a Listener whose grid is told (--told: {"rows": [...]}, the page's bars, beside
     any "unnumberedRuns" (told_lights), or {"add": [[row, column, "r" or "b"], ...]} for bars, from 1, added to our
     reader's own grid), or (None, None, why). Every number our reader read off a grid of its size starts that light;
@@ -4203,7 +4203,10 @@ def told_grids(fgl, ours, told, sourced=False):
     where it is over two: a two it makes no light of (no number, or a number its other light alone takes), a longer one
     a light left unclued, whose first square has no number. Each is barred shut before the numbers are tried, so "their
     rows" hold those bars, while the grid's measured sides are the print's, and page_bars files the print's bars with
-    them as unnumberedRuns. The grid returned names the longer ones, "unnumbered" [(direction, cells)]."""
+    them as unnumberedRuns. The grid returned names the longer ones, "unnumbered" [(direction, cells)].
+    A number the diagram of page `pid` prints in the wrong square goes by its diagram_number_wrong rows
+    (source_rows.mended_numbers): our reader read what each says is printed there, the told bars put there what each says
+    belongs, and every other number read is held to the grid as ever."""
     import reconstruct_grid as rg
     shape = [(g["fit"].get("rows") or g["grid"]["rows"], g["fit"].get("printed") or []) for g in ours]
     rows = page = told.get("rows")
@@ -4248,6 +4251,11 @@ def told_grids(fgl, ours, told, sourced=False):
         return None, None, "held: the told grid is not tried: our reader read no number off a grid of its size"
     printed = max(read, key=len)
     at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
+    if any(row_pid == pid for row_pid, _ in source_rows.DIAGRAM_NUMBER_WRONG):
+        mended = source_rows.mended_numbers(pid, {(y, x): n for y, x, n in printed}, at)
+        if mended is None:
+            return None, None, "gate: a diagram_number_wrong row is not what our reader read there, or not what the told grid numbers"
+        printed = [[y, x, n] for (y, x), n in sorted(mended.items())]
     if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
         return None, None, f"gate: the told grid does not number the cells our reader read: {off[:6]}"
     starts = {cells[0] for cells in rg.light_cells(rows).values()}
@@ -4321,7 +4329,7 @@ def altered_grid(fgl, pid, row, clues, ours, typed, told=None, sourced=False):
                       ["the told grid" if told.get("rows") else "our reader"], told))
     faults = []
     for names, page in asked:
-        grids, rows, why = told_grids(fgl, ours, page, sourced)
+        grids, rows, why = told_grids(fgl, ours, page, sourced, pid=pid)
         if why:
             faults.append(f"{names[0]}: {why}")
         else:
@@ -8023,6 +8031,18 @@ def finish_agreed(values):
     return agreed and {**apart[0], "lines": agreed["drawn"]}
 
 
+def table_said(value):
+    """One reading of a `preambleTable` with its words as the preamble's own are filed: quotes straight, a dash between
+    words (en or em, as a reader took it) the house one. A hyphen in a word stays one, so it never reads as a dash."""
+    import dashes
+    import quotes
+    if isinstance(value, str):
+        return dashes.normal(quotes.straight(value))
+    if isinstance(value, dict):
+        return {k: table_said(v) for k, v in value.items()}
+    return [table_said(v) for v in value] if isinstance(value, list) else value
+
+
 def shape_values(readings):
     """({attribute: value} of one page's readings (seen_shapes), None), or (None, why the page is held)."""
     out = {}
@@ -8037,6 +8057,8 @@ def shape_values(readings):
                 return None, "held: the page prints `finish`, and no two readings of which agree are typed"
             out[attribute] = picture
             continue
+        if attribute == "preambleTable":
+            values = [table_said(v) for v in values]
         if len(values) < 2 or any(v != values[0] for v in values):
             return None, f"held: the page prints `{attribute}`, and no two readings of which agree are typed"
         out[attribute] = values[0]
@@ -9695,7 +9717,8 @@ def main(argv=None):
             cache["shapes"] = seen_shapes()
         edges = cache["shapes"].get(pid, {}).get("edgeLabels") or []
         if tables := cache["shapes"].get(pid, {}).get("preambleTable"):
-            table = (shape_values({"preambleTable": tables})[0] or {}).get("preambleTable")
+            # as each reader typed it: a note has the reader's own dash, not the house one
+            table = shape_values({"preambleTable": tables})[0] and [t for value in tables for t in typed_forms.preamble_tables(value)]
             for which, dirs in ("typed", pages), ("looks", looks_of):
                 key = pid if dirs is pages else stem_of[pid]
                 if key in dirs:
@@ -10534,7 +10557,7 @@ def main(argv=None):
                 if not why and (off := sorted(k for k, n in solved.items() if by_rule.get(k) != n)):
                     why = f"held: the printed solution's entry does not fill the light of {off}"
             elif given:
-                found_grids, rows_told, why = told_grids(fgl, page, told)
+                found_grids, rows_told, why = told_grids(fgl, page, told, pid=pid)
             else:
                 squares = {**{k: proven[k] for k in misprints.get(pid, ())}, **fuller}
                 fitted = {k: (text, str(squares[k]) if k in squares else count) for k, (text, count) in clues.items()}

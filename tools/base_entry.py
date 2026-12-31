@@ -12,9 +12,10 @@ import enumeration
 import groups
 import preamble_grants
 
-STATED = re.compile(r"\bentered in the grid in the appropriate number base\b", re.I)
-PALINDROMES = re.compile(r"\bonly palindromic answers\b.*\bpalindromic grid entries\b", re.I | re.S)
-NO_ZERO_FIRST = re.compile(r"\bno grid entry has zero as its first digit\b", re.I)
+#: The book's words ("answers", "grid") and the Listener's own ("solutions", "diagram") for one rule.
+STATED = re.compile(r"\b(?:answers|solutions) are (?:to be )?entered in the (?:grid|diagram) in the appropriate number base\b", re.I)
+PALINDROMES = re.compile(r"\bonly palindromic (?:answers|solutions)\b.*\bpalindromic (?:grid|diagram) entries\b", re.I | re.S)
+NO_ZERO_FIRST = re.compile(r"\bno (?:grid|diagram) entry has zero as its first digit\b", re.I)
 FIGURES = "0123456789XY"
 
 
