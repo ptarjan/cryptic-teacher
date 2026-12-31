@@ -27,6 +27,7 @@ import urllib.request
 from pathlib import Path
 
 from card_heads import HEAD, SIZE
+from json_merge import write_atomic
 
 REPO = Path(__file__).resolve().parent.parent
 #: Fewer puzzle cards on disk than this is a lost cache. There were 13,432 on 2026-12-31, and none is dropped but
@@ -78,9 +79,7 @@ def take(tar, root):
             print(f"cards_back: {named[1]} is no card, left out")
             continue
         (root / named[1]).parent.mkdir(parents=True, exist_ok=True)
-        part = root / (named[1] + ".part")     # the step has a time limit: no half-written card
-        part.write_bytes(png)
-        part.replace(root / named[1])
+        write_atomic(root / named[1], png, sync=False)     # the step has a time limit: no half-written card
         n += 1
     return n
 
