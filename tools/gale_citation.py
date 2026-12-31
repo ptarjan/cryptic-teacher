@@ -23,6 +23,26 @@ CROSSWORD = re.compile(r"cr[o0]ss\s?w[o0]rd|puzz|a\s?cross", re.IGNORECASE)
 #: The Telegraph Saturday "Children's Crossword Puzzle" (a plain puzzle with its own "Prize Competition No. 91" numbering, 1930-12-06) is one too.
 OTHER = re.compile(r"quick|concise|mephisto|financial\W{0,3}cross|christmas|jumbo|eliminator|child", re.IGNORECASE)
 
+#: The word a crossword's own title holds (CROSSWORD also takes "across" and "puzz", which body text is full of).
+TITLE_WORD = re.compile(r"cr[o0]ss\s?w[o0]rd", re.IGNORECASE)
+#: A printed title is shorter than this; a longer line is prose that mentions one.
+TITLE_LEN = 40
+
+
+def titled_apart(line):
+    """Whether page line `line` is the title of a crossword OTHER bars, the Quick left out (it shares the cryptic's page):
+    "FINANCIAL CROSSWORD"."""
+    return (len(line) < TITLE_LEN and bool(TITLE_WORD.search(line))
+            and any(m.group().lower() != "quick" for m in OTHER.finditer(line)))
+
+
+def another_puzzles_page(lines, numbers):
+    """Whether the page of text `lines` is another puzzle's: one of them is its title (titled_apart) and none prints any of
+    `numbers`, those the date allows. For a page that would be numbered by its date alone (telegraph_titled: 1971-09-11 and
+    07-17, the Saturday "Financial Crossword" filed as No. 14,230 and 14,182)."""
+    printed = [re.compile(rf"(?<!\d){n // 1000}\W{{0,2}}{n % 1000:03d}(?!\d)") for n in numbers]
+    return any(map(titled_apart, lines)) and not any(p.search(line) for p in printed for line in lines)
+
 
 #: (date, the daily Telegraph's puzzle number that day): the corners of a
 #: straight-line fit to the 14,549 numbered titles Gale gave for 1932-2000,

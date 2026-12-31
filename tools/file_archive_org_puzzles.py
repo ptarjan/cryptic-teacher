@@ -5358,7 +5358,9 @@ def telegraph_titled(d, found):
         {m - issues_between(day, a) for a, m in [after] * bool(after)}
     # A heading with figures read (a "No. 14,153 ACROSS" pair) leads a bare one (a clue block found on a news page's
     # leaf, 1971: the dense leaf 18 before the real puzzle's leaf 21).
-    headings = [(leaf, telegraph_loose_heading(text.get(leaf, []))) for leaf in leaves]
+    # A "Financial Crossword" prints no number and must not take the day's (gale_citation, the Gale route's rule).
+    headings = [(leaf, telegraph_loose_heading(text.get(leaf, []))) for leaf in leaves
+                if not gale_citation.another_puzzles_page([" ".join(w[4] for w in ws) for ws in text.get(leaf, [])], counts)]
     headings.sort(key=lambda lh: not (lh[1] and lh[1][1]))
     for leaf, heading in headings:
         if not heading:

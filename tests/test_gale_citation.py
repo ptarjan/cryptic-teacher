@@ -198,5 +198,12 @@ check("polymath page not an edition of the list", reason.due({**prow, "edition":
 check("polymath page read since", reason.due({**prow, "readAt": "2999-01-01T00:00:00+00:00"}), False)
 check("polymath scan stamped", reason.rescan({**prow, "scan": {**prow["scan"], fa.CITED_SERIES: True}}), False)
 
+# --- a page numbered by its date alone: the Saturday "Financial Crossword" (telegraph-14230, 14182) is another puzzle ---
+for lines, want in ((["FINANCIAL CROSSWORD", "ACROSS", "DOWN"], True), (["FINANCIAL CROSSW0RD"], True),
+                    (["FINANCIAL CROSSWORD", "PRIZE COMPETITION - No. 14,230"], False), (["QUICK CROSSWORD", "ACROSS"], False),
+                    (["CHILDREN'S CROSSWORD"], True), (["Telegraph prize crossword."], False),
+                    (["He set the Christmas crossword aside and went to see the financial news"], False)):
+    check(f"another puzzle's page {lines}", g.another_puzzles_page(lines, {14230}), want)
+
 print(f"gale citation check FAILED: {len(fails)}" if fails else "gale citation check: all cases pass")
 sys.exit(1 if fails else 0)
