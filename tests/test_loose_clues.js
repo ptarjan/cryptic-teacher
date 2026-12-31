@@ -311,14 +311,14 @@ main(async () => {
   check(shown() === "1A,4,5,1D,2,3", "one group with no heading: " + shown());
 
   // A lettered clue whose answer goes in squares that make no light (Listener 3197): the app lights them.
-  open({ ...plain, squareLabels: undefined, offGrid: [{ label: "A", clue: { text: "Mixed up", enumeration: "3" }, cells: [{ x: 1, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 2 }], jumbled: true }] });
+  open({ ...plain, squareLabels: undefined, offGrid: [{ label: "A", clue: { text: "Mixed up", enumeration: "3" }, cells: [{ x: 2, y: 0 }, { x: 2, y: 1 }, { x: 2, y: 2 }], jumbled: true }] });
   const own = S.byId["1-offgrid"];
-  check(own.length === 3 && own.jumbled && namedSquares(own).map((c) => c.x + "," + c.y).join(" ") === "1,0 1,1 1,2",
+  check(own.length === 3 && own.jumbled && namedSquares(own).map((c) => c.x + "," + c.y).join(" ") === "2,0 2,1 2,2",
     "a line's own squares are the ones lit: " + JSON.stringify(own.ownSquares));
   pickLine(own, true);
   const { onKey } = await app("typing"), key = (k) => onKey({ key: k, preventDefault() {} });
   ["x", "y", "z"].forEach(key);
-  check([0, 1, 2].map((y) => S.cells[y][1].letter).join("") === "XYZ" && S.cur.dir === "down", "and typing goes down them: " + S.cur.dir);
+  check([0, 1, 2].map((y) => S.cells[y][2].letter).join("") === "XYZ" && S.cur.dir === "down", "and typing goes down them: " + S.cur.dir);
   key("ArrowUp");
   check(!S.pick && S.cur.y === 1, "an arrow hands the clue back to the cursor's light");
 
