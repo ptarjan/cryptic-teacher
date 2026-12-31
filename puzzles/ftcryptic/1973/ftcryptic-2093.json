@@ -49,6 +49,21 @@
     "answer": "SMASHHIT",
     "sure": 98,
     "flag": false
+   },
+   "6-down": {
+    "answer": "OVERHEAD",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SHREWISH",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EGOISTIC",
+    "sure": 93,
+    "flag": false
    }
   }
  },
@@ -365,15 +380,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Up goes cost of ness",
+    "text": "Up goes cost of running business",
     "enumeration": "8"
    },
    "solution": "OVERHEAD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Up goes cost of ness': words were lost at a column break (the stray 'running busi-' in 21-down suggests 'cost of running business'). No scan to confirm it, and restoring them changes more than 3 letters.",
-    "clue": "Up goes cost of ness",
-    "answer": "OVERHEAD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up",
+      "at": 0,
+      "meaning": "in the sky, or above the level of one's hat"
+     },
+     {
+      "text": "cost of running business",
+      "at": 8,
+      "meaning": "a regular expense such as rent or lighting, not tied to any one product"
+     }
+    ],
+    "explanation": {
+     "surface": "It is getting dearer to keep a company going.",
+     "walkthrough": "'Up goes' reads as a price rise, but 'up' is about position rather than movement.",
+     "definitionFit": "Something above us is up in the air; the same word as a noun is a firm's standing expense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Up"
+    }
    }
   },
   {
@@ -433,15 +465,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Apt to be mouse",
+    "text": "Apt to be scolding like a mouse",
     "enumeration": "8"
    },
    "solution": "SHREWISH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Apt to be mouse': words between 'be' and 'mouse' were lost at a column break (the stray 'scolding like a' and 'little' in 21-down seem to belong here). No scan to confirm it, and restoring them changes more than 3 letters.",
-    "clue": "Apt to be mouse",
-    "answer": "SHREWISH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apt to be scolding",
+      "at": 0,
+      "meaning": "nagging and bad-tempered, as Shakespeare's Katharina was before her taming"
+     },
+     {
+      "text": "like a mouse",
+      "at": 19,
+      "meaning": "resembling the small, long-nosed, mouse-like animal that eats insects"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tells people off, though in a tiny squeaky way.",
+     "walkthrough": "The second half takes the word literally: the animal in it looks much like a mouse, though it is not a rodent.",
+     "definitionFit": "A nagging person has this quality, and the small animal behind the word resembles a mouse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mouse"
+    }
    }
   },
   {
@@ -757,15 +807,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "First person toing always",
+    "text": "First person to be considering always",
     "enumeration": "8"
    },
    "solution": "EGOISTIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'First person toing always': words were lost at a column break ('toing' is 'to' run into the end of a split word; the stray 'be consider-' in 21-down seems to belong here). No scan to confirm the printed wording.",
-    "clue": "First person toing always",
-    "answer": "EGOISTIC",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First person to be considering always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First person to be considering always",
+       "at": 0,
+       "note": "the first person in grammar is 'I', so this describes always having oneself in mind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest arrival is forever deep in thought.",
+     "walkthrough": "'First person' looks like whoever came first; it is the grammar term for oneself.",
+     "definitionFit": "A self-centred character always considers 'I' before anyone else."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "First"
+    }
    }
   },
   {
@@ -831,15 +903,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Branch going to",
+    "text": "Branch going to be set on fire",
     "enumeration": "8"
    },
    "solution": "OFFSHOOT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Branch going to': its ending was lost at a column break (the stray 'be set on fire' in 21-down may contain it). Nothing held gives the second half of the wordplay, and there is no scan to confirm it.",
-    "clue": "Branch going to",
-    "answer": "OFFSHOOT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Branch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to be set on",
+       "at": 13,
+       "note": "in an answer written downwards, a piece set on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "going",
+       "at": 7,
+       "gives": "OFF",
+       "note": "to be off is to be going, as in 'I'm off'"
+      },
+      {
+       "words": "fire",
+       "at": 26,
+       "gives": "SHOOT",
+       "note": "to fire a gun at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bough is about to be burned.",
+     "walkthrough": "'Set on fire' has to be split: 'set on' places one piece above the other in this down answer, and the fire comes from a gun.",
+     "definitionFit": "A side stem growing from a main one is a branch, and so is a subsidiary part of a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
    }
   },
   {
@@ -953,15 +1060,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Founder tells quiet",
+    "text": "Founder tells fairy to keep quiet",
     "enumeration": "6"
    },
    "solution": "PERISH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Founder tells quiet': words between 'tells' and 'quiet' were lost at a column break (the stray 'fairy to keep' in 21-down seems to belong here). No scan to confirm it, and restoring them changes more than 3 letters.",
-    "clue": "Founder tells quiet",
-    "answer": "PERISH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Founder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PERI SH",
+     "parts": [
+      {
+       "words": "tells fairy to keep quiet",
+       "at": 8,
+       "note": "address a fairy from Persian legend by name, then add the hushing sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a firm orders a sprite to stop talking.",
+     "walkthrough": "'Founder' looks like a person who set something up; it is the verb used of a ship going down.",
+     "definitionFit": "To founder is to sink or come to grief, as doomed ships and sailors do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Founder"
+    }
    }
   },
   {
