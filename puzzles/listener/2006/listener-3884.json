@@ -16,6 +16,14 @@
    "words": "Each down clue consists of wordplay for the answer at its number, as well as a definition for one of the other down answers"
   }
  ],
+ "messages": [
+  {
+   "text": "AULD ACQUAINTANCE",
+   "kind": "alteration",
+   "direction": "across",
+   "order": "clues"
+  }
+ ],
  "solutionNote": {
   "page": "listener-3887",
   "text": "Full Across answers were: 1 stage direction, 10 greenhouse, 12 Bengali, 13 Disney, 14 soda scone, 17 clear-eyed, 18 torque, 19 truelove, 20 fakement, 22 nelies, 25 noosphere, 29 sixteenmo, 30 marten, 31 risking, 32 fer-de-lance, 33 common-or-garden. Down clues in order contained the misplaced definitions to: 8, 9, 5, 28, 27, 21, 17, 6, 24, 23, 16, 20, 2, 11, 15, 26, 4, 1, 3, 7. The omission from Across entries of letters spelling AULD ACQUAINTANCE, together with the unclued addition of NEVER to MIND at 15, answered in the affirmative the question: \"Should auld acquaintance be forgot and never brought to mind?\" from Auld Lang Syne, by Robert Burns."
@@ -47,8 +55,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "36 entries, 88 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +74,86 @@
    "length": 13,
    "clue": {
     "text": "Tragedian ignoring one is awkward in part (14, two words)"
+   },
+   "solution": "STGEDIRECTION",
+   "alteration": {
+    "from": "STAGEDIRECTION",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tragedian ignoring one is awkward in part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in puts one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 37,
+       "gives": "SECTION",
+       "note": "a part of something is a section"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is awkward",
+         "at": 23,
+         "note": "awkward means clumsy or ungainly, so the letters fall into a disordered arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "ignoring",
+           "at": 10,
+           "note": "to ignore something is to leave it out, so letters are dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Tragedian",
+           "at": 0
+          },
+          {
+           "words": "one",
+           "at": 19,
+           "gives": "AN",
+           "note": "the article 'an' is the same word as one in origin and use"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A serious actor overlooks somebody else and gives a clumsy performance.",
+     "walkthrough": "The whole clue is both the wordplay and a description: an actor who overlooks this item in the script plays the part clumsily.",
+     "definitionFit": "Scripts carry these instructions on moves and gestures; an actor who overlooks one will look clumsy in the role."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -73,6 +167,50 @@
    "clue": {
     "text": "Unheated building — a place for putting game",
     "enumeration": "10"
+   },
+   "solution": "GREENHOSE",
+   "alteration": {
+    "from": "GREENHOUSE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unheated building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a place for putting",
+       "at": 20,
+       "gives": "GREEN",
+       "note": "on a golf course, putting is done on the green"
+      },
+      {
+       "words": "game",
+       "at": 40,
+       "gives": "HOUSE",
+       "note": "house is an old name for bingo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dead pheasants and hares are to be stored in a chilly outbuilding.",
+     "walkthrough": "'Putting game' suggests hanging up dead birds in a cold store; the putting is golf, and the game is bingo.",
+     "definitionFit": "In Chambers this glass building for plants is one with little or no artificial heat, unlike a hothouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -86,6 +224,57 @@
    "clue": {
     "text": "Language found in eastern land",
     "enumeration": "7"
+   },
+   "solution": "BENGAI",
+   "alteration": {
+    "from": "BENGALI",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language found in eastern land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 9,
+       "note": "found in tells you that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eastern land",
+       "at": 18,
+       "gives": "BALI",
+       "note": "Bali is an Indonesian island, a land in the East"
+      },
+      {
+       "words": "Language",
+       "at": 0,
+       "gives": "ENG",
+       "note": "Eng is the abbreviation for English"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody comes across an unfamiliar tongue in the Orient.",
+     "walkthrough": "The clue does double duty: every word is used in the wordplay, and the whole describes the answer. English is not the language being defined.",
+     "definitionFit": "It is the tongue of Bangladesh and of the Indian state around Kolkata, both lands of the East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Language"
+    }
    }
   },
   {
@@ -99,6 +288,59 @@
    "clue": {
     "text": "Film producer and director is not unknown",
     "enumeration": "6"
+   },
+   "solution": "ISNEY",
+   "alteration": {
+    "from": "DISNEY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "director",
+       "at": 18,
+       "gives": "D"
+      },
+      {
+       "words": "is",
+       "at": 27,
+       "gives": "IS"
+      },
+      {
+       "words": "not",
+       "at": 30,
+       "gives": "NE",
+       "note": "ne is an old word for not, listed in Chambers"
+      },
+      {
+       "words": "unknown",
+       "at": 34,
+       "gives": "Y",
+       "note": "y is a common symbol for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who makes movies and also directs them is fairly famous.",
+     "walkthrough": "'Not unknown' reads as one phrase meaning famous; take the two words separately.",
+     "definitionFit": "Walt, the creator of Mickey Mouse, made cartoons and feature movies through his own studio."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unknown"
+    }
    }
   },
   {
@@ -111,6 +353,60 @@
    "length": 8,
    "clue": {
     "text": "A cake, and in due course a second demolished (9, two words)"
+   },
+   "solution": "SODSCONE",
+   "alteration": {
+    "from": "SODASCONE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in due course",
+       "at": 12,
+       "gives": "SO",
+       "note": "so can mean then or in due course, as in 'and so to bed'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "demolished",
+         "at": 35,
+         "note": "something demolished is knocked to pieces, so the letters end up in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a second",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody greedy eats one treat and before long polishes off another.",
+     "walkthrough": "'A second' looks like another helping, and 'demolished' like 'eaten up'; here they are only letters and an instruction.",
+     "definitionFit": "It is a small plain teatime bake raised with bicarbonate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "demolished"
+    }
    }
   },
   {
@@ -124,6 +420,42 @@
    "clue": {
     "text": "Being so, you would see a rook in the meadow earlier",
     "enumeration": "9"
+   },
+   "solution": "LEAREYED",
+   "alteration": {
+    "from": "CLEAREYED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being so, you would see a rook in the meadow earlier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being so, you would see a rook in the meadow earlier",
+       "at": 0,
+       "note": "'so' stands for a quality of vision: somebody who has it would spot a bird in a field sooner than other people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher is told how to spot a crow in a field ahead of everyone.",
+     "walkthrough": "A hint of the letters sits inside the picture: LEA is a meadow and R is a chess rook, so the bird in the field can be seen in the answer's first word.",
+     "definitionFit": "Somebody with sharp, unclouded vision notices a distant bird sooner than others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rook"
+    }
    }
   },
   {
@@ -137,6 +469,66 @@
    "clue": {
     "text": "Answering question in re an armband",
     "enumeration": "6"
+   },
+   "solution": "TORUE",
+   "alteration": {
+    "from": "TORQUE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "armband",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Answering",
+       "at": 0,
+       "gives": "TO",
+       "note": "to can mean answering, as in 'the reply to a letter'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "re",
+         "at": 22,
+         "gives": "RE",
+         "note": "re is used as it stands"
+        },
+        {
+         "words": "question",
+         "at": 10,
+         "gives": "QU"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone replies to a query about a strip of cloth worn on the sleeve.",
+     "walkthrough": "'In re' looks like the Latin legal phrase meaning 'in the matter of'; split it, and 'in' gives an instruction while 're' gives letters.",
+     "definitionFit": "The twisted metal ornament of ancient Celts was worn round the neck or upper arm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "re"
+    }
    }
   },
   {
@@ -150,6 +542,43 @@
    "clue": {
     "text": "Provider of birds (some French) over a period of days",
     "enumeration": "8"
+   },
+   "solution": "TRELOVE",
+   "alteration": {
+    "from": "TRUELOVE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provider of birds (some French) over a period of days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provider of birds (some French) over a period of days",
+       "at": 0,
+       "note": "think of a festive song in which gifts, among them three French hens, arrive daily for nearly a fortnight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poultry dealer supplies fowls, a few of them from France, for a week or so.",
+     "walkthrough": "The song is 'The Twelve Days of Christmas', whose presents include a partridge, turtle doves, French hens, calling birds, geese and swans.",
+     "definitionFit": "In 'The Twelve Days of Christmas' this sweetheart sends the partridge, the turtle doves and the French hens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Provider"
+    }
    }
   },
   {
@@ -163,6 +592,82 @@
    "clue": {
     "text": "Most of important employees taken in by profitable swindle",
     "enumeration": "8"
+   },
+   "solution": "FKEMENT",
+   "alteration": {
+    "from": "FAKEMENT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swindle",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 28,
+       "note": "taken in by means absorbed, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "profitable",
+       "at": 40,
+       "gives": "FAT",
+       "note": "fat can mean lucrative, as in 'a fat contract'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Most of",
+           "at": 0,
+           "note": "most of a word is all but a little of it, so it loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "important",
+           "at": 8,
+           "gives": "KEY",
+           "note": "key means of central importance"
+          },
+          {
+           "gives": "Y"
+          }
+         ]
+        },
+        {
+         "words": "employees",
+         "at": 18,
+         "gives": "MEN",
+         "note": "men can be workers or staff, as in 'the boss and his men'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The senior staff of a firm are nearly all fooled by a lucrative fraud.",
+     "walkthrough": "'Taken in' suggests being fooled, and 'profitable swindle' reads as one phrase; the two words do separate jobs.",
+     "definitionFit": "This old slang word covers any trick, forgery or piece of fraud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -176,6 +681,66 @@
    "clue": {
     "text": "Variety of fruit ripens late, developing with no spoilt part",
     "enumeration": "6"
+   },
+   "solution": "NELES",
+   "alteration": {
+    "from": "NELIES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Variety of fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developing",
+       "at": 30,
+       "note": "developing means changing form, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 41,
+         "note": "with no tells you that some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ripens late",
+         "at": 17
+        },
+        {
+         "words": "spoilt part",
+         "at": 49,
+         "gives": "RPAT",
+         "note": "spoilt means damaged, so the four letters of the word after it are not in their printed order"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crop that matures at the end of the season arrives without a blemish.",
+     "walkthrough": "This is a variant form of 'nelis', and Chambers lists both.",
+     "definitionFit": "It is a kind of winter pear, a late keeper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "developing"
+    }
    }
   },
   {
@@ -189,6 +754,76 @@
    "clue": {
     "text": "We all remember this hard earth, in version of Spooner",
     "enumeration": "9"
+   },
+   "solution": "OOSPHERE",
+   "alteration": {
+    "from": "NOOSPHERE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We all remember this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in puts one group of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "version of",
+         "at": 36,
+         "note": "a version of something is another form of it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spooner",
+         "at": 47
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "hard",
+         "at": 21,
+         "gives": "H",
+         "note": "H is the abbreviation for hard, as on pencils"
+        },
+        {
+         "words": "earth",
+         "at": 26,
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody recalls a muddled saying about tough ground from the famous clergyman.",
+     "walkthrough": "'Spooner' normally tells the solver to swap opening sounds. That fails here, since the name is only a supply of letters.",
+     "definitionFit": "The term covers the sphere of the mind, the collective memory and thought of humankind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spooner"
+    }
    }
   },
   {
@@ -202,6 +837,48 @@
    "clue": {
     "text": "Here's to Ximenes' cryptic book",
     "enumeration": "9"
+   },
+   "solution": "SIXEENMO",
+   "alteration": {
+    "from": "SIXTEENMO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cryptic",
+       "at": 19,
+       "note": "cryptic means hidden or in code, so the letters are scrambled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to Ximenes'",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toast is drunk to the great crossword setter's volume of puzzles.",
+     "walkthrough": "Ximenes was the pen-name of D. S. Macnutt, who wrote a famous guide to cryptic crosswords. 'Here's' simply presents the result.",
+     "definitionFit": "Printers use the term for a volume made from sheets folded into sixteen leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cryptic"
+    }
    }
   },
   {
@@ -215,6 +892,61 @@
    "clue": {
     "text": "The wrong way to capture an animal for fur",
     "enumeration": "6"
+   },
+   "solution": "MRTEN",
+   "alteration": {
+    "from": "MARTEN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fur",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "The wrong way",
+       "at": 0,
+       "note": "the wrong way means in the opposite direction, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to capture",
+         "at": 14,
+         "gives": "NET",
+         "note": "to net a creature is to catch it"
+        },
+        {
+         "words": "an animal",
+         "at": 25,
+         "gives": "RAM",
+         "note": "a ram is a male sheep"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses a cruel method of trapping a creature to sell its pelt.",
+     "walkthrough": "'An animal for fur' describes the answer so well that it wants to be the definition, but 'an animal' is needed for letters.",
+     "definitionFit": "The pelt of this weasel-like creature is sold under the creature's own name, like mink or sable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -228,6 +960,56 @@
    "clue": {
     "text": "Incurring the chance of the king being taken by rebellion",
     "enumeration": "7"
+   },
+   "solution": "RISKIG",
+   "alteration": {
+    "from": "RISKING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incurring the chance of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being taken by",
+       "at": 33,
+       "note": "being taken by means being seized and held, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rebellion",
+       "at": 48,
+       "gives": "RISING",
+       "note": "a rising is a revolt, such as the Easter Rising in Dublin"
+      },
+      {
+       "words": "the king",
+       "at": 24,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch may well be captured by rebels.",
+     "walkthrough": "The clue reads as one phrase, 'the chance of the king being taken', but the definition stops at 'of'.",
+     "definitionFit": "To lay oneself open to a danger or loss is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -241,6 +1023,48 @@
    "clue": {
     "text": "Venomous one makes dancer feel bad",
     "enumeration": "10"
+   },
+   "solution": "FERDELANE",
+   "alteration": {
+    "from": "FERDELANCE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venomous one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad",
+       "at": 31,
+       "note": "bad means faulty or gone off, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dancer feel",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiteful person upsets a ballerina.",
+     "walkthrough": "'Venomous one' suggests a spiteful critic; it is meant literally.",
+     "definitionFit": "This large pit viper of tropical America has a poisonous bite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Venomous"
+    }
    }
   },
   {
@@ -254,6 +1078,39 @@
    "clue": {
     "text": "Ordinary or choice (of pieces of ground)",
     "enumeration": "14"
+   },
+   "solution": "COMMONORGARDN",
+   "alteration": {
+    "from": "COMMONORGARDEN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordinary",
+      "at": 0,
+      "meaning": "everyday, nothing special: the usual sense of the phrase"
+     },
+     {
+      "text": "choice (of pieces of ground)",
+      "at": 12,
+      "meaning": "two kinds of land are offered as alternatives, one shared by the public and one beside a house"
+     }
+    ],
+    "explanation": {
+     "surface": "Plots of land are on offer, either everyday or select.",
+     "walkthrough": "'Choice' looks like an adjective meaning 'select', the opposite of 'ordinary'; it is a noun, a choice between two plots.",
+     "definitionFit": "The phrase means run-of-the-mill, and taken literally it offers either public land or a private plot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "choice"
+    }
    }
   },
   {
@@ -267,6 +1124,12 @@
    "clue": {
     "text": "Buses on time? Doesn't happen!",
     "enumeration": "6"
+   },
+   "solution": "SUBSET",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as ana {on} ([Buses]) + [time]T, but its other words, \"Doesn't happen!\", are by the preamble the definition of 8-down, and its own definition (\"some elements are not part of it\") is printed at 26-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "Buses on time? Doesn't happen!",
+    "answer": "SUBSET"
    }
   },
   {
@@ -280,6 +1143,12 @@
    "clue": {
     "text": "The old punishment is death by drowning",
     "enumeration": "9"
+   },
+   "solution": "THEOTOKOS",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as [The]THE + [old]O + [punishment]TOKO + [is]S, but its other words, \"death by drowning\", are by the preamble the definition of 9-down, and its own definition (\"Mother of God\") is printed at 17-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "The old punishment is death by drowning",
+    "answer": "THEOTOKOS"
    }
   },
   {
@@ -293,6 +1162,35 @@
    "clue": {
     "text": "Apple garden in disarray",
     "enumeration": "6"
+   },
+   "solution": "GANDER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disarray",
+       "at": 13,
+       "note": "in disarray means in a state of confusion, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "garden",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orchard has been left in a terrible mess.",
+     "walkthrough": "The same letters make 'danger' and 'ranged' too, so the definition, printed at another down clue, has to decide.",
+     "definitionFit": "The male goose has long stood for a silly person, a simpleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disarray"
+    }
    }
   },
   {
@@ -306,6 +1204,47 @@
    "clue": {
     "text": "Open Ohio map from the bottom",
     "enumeration": "5"
+   },
+   "solution": "DRACO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "from the bottom",
+       "at": 14,
+       "note": "in a down answer, from the bottom means reading upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ohio",
+         "at": 5,
+         "gives": "O"
+        },
+        {
+         "words": "map",
+         "at": 10,
+         "gives": "CARD",
+         "note": "card is an old word for a chart or map, a sense in Chambers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unfolds a chart of an American state starting at its lower edge.",
+     "walkthrough": "'Card' for a map is an old sense, surviving in the 'card' of a mariner's compass.",
+     "definitionFit": "It is the genus of the flying lizards of Asia, relatives of the bigger monitor lizards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bottom"
+    }
    }
   },
   {
@@ -319,6 +1258,37 @@
    "clue": {
     "text": "Stop a bill that's brought up",
     "enumeration": "6"
+   },
+   "solution": "RENNET",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that's brought up",
+       "at": 12,
+       "note": "in a down answer, something brought up is written from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bill",
+       "at": 5,
+       "gives": "TENNER",
+       "note": "a bill is a banknote, and a tenner is a note worth ten pounds or dollars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament halts a proposed law that has been introduced.",
+     "walkthrough": "'Bill' suggests a proposed law or an invoice; it is money.",
+     "definitionFit": "It is an old variety of the fruit, once said to have been brought from France under Henry VIII."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -332,6 +1302,35 @@
    "clue": {
     "text": "In Caen hear several repetitions of CD?",
     "enumeration": "8"
+   },
+   "solution": "ENHEARSE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you that a run of letters lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Caen hear several",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a trip to Normandy, someone listens to the same discs again and again.",
+     "walkthrough": "'In Caen' suggests a French word for 'hear', and 'entendre' even has the right length; the French town only supplies letters.",
+     "definitionFit": "Shakespeare used this verb for shutting something up in a coffin or a funeral carriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caen"
+    }
    }
   },
   {
@@ -345,6 +1344,43 @@
    "clue": {
     "text": "Well, not according to the officials on the field",
     "enumeration": "4"
+   },
+   "solution": "CHIP",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 6,
+       "note": "not says that some letters are to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Well",
+       "at": 0,
+       "gives": "CHIPPER",
+       "note": "chipper means lively and in good health"
+      },
+      {
+       "words": "according to",
+       "at": 10,
+       "gives": "PER",
+       "note": "per means according to, as in 'as per instructions'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disagrees with what the umpires have decided.",
+     "walkthrough": "'Well' opens the clue like a hesitation; it means 'in good health'.",
+     "definitionFit": "In golf this short lofted stroke lifts the ball on to the putting surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -358,6 +1394,43 @@
    "clue": {
     "text": "Playwright's to enclose directions in Italian",
     "enumeration": "4"
+   },
+   "solution": "ISNT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian",
+       "at": 38,
+       "gives": "IT"
+      },
+      {
+       "words": "directions",
+       "at": 24,
+       "gives": "SN",
+       "note": "S and N are two points of the compass, south and north"
+      }
+     ]
+    },
+    "spelling": "ISN'T",
+    "explanation": {
+     "surface": "A dramatist plans to put notes for the actors in a foreign language.",
+     "walkthrough": "The 'directions' look like notes to actors; they are compass points.",
+     "definitionFit": "If something does not exist or take place, then it simply is not so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "directions"
+    }
    }
   },
   {
@@ -371,6 +1444,12 @@
    "clue": {
     "text": "Ban the bomb? One day, possibly",
     "enumeration": "6"
+   },
+   "solution": "NOYADE",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as ana {possibly} ([One day]), but its other words, \"Ban the bomb?\", are by the preamble the definition of 24-down, and its own definition (\"death by drowning\") is printed at 2-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "Ban the bomb? One day, possibly",
+    "answer": "NOYADE"
    }
   },
   {
@@ -384,6 +1463,53 @@
    "clue": {
     "text": "Succeeded in tossing eels to large fish?",
     "enumeration": "7"
+   },
+   "solution": "OSSELET",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tossing",
+         "at": 13,
+         "note": "tossing means throwing about, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eels to",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "Succeeded",
+       "at": 0,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keeper at the aquarium managed to throw dinner to a shark.",
+     "walkthrough": "'Succeeded in' looks like one phrase; the two words do separate jobs.",
+     "definitionFit": "Chambers gives this for a bony growth on the inside of a horse's knee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Succeeded"
+    }
    }
   },
   {
@@ -397,6 +1523,53 @@
    "clue": {
     "text": "Pack animal following motorway in Germany",
     "enumeration": "4"
+   },
+   "solution": "NEVERMIND",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 12,
+       "note": "following means coming after, so the clued letters stand behind something else"
+      }
+     ],
+     "parts": [
+      {
+       "gives": "NEVER",
+       "note": "no clue word gives this: the solver adds it in front so that the finished grid fits the puzzle's title"
+      },
+      {
+       "words": "motorway",
+       "at": 22,
+       "gives": "M",
+       "note": "M is the abbreviation for motorway, as in the M1"
+      },
+      {
+       "words": "in",
+       "at": 31,
+       "gives": "IN",
+       "note": "in is used as it stands"
+      },
+      {
+       "words": "Germany",
+       "at": 34,
+       "gives": "D",
+       "note": "D is the international vehicle code for Germany, from Deutschland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey trots along behind the traffic on an autobahn.",
+     "walkthrough": "The clue is for four letters and the light has nine; the solver supplies the other five from the puzzle's title and question.",
+     "definitionFit": "'Mind!' is a shout of warning, as in 'mind the step'; only the four clued letters are defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {
@@ -410,6 +1583,43 @@
    "clue": {
     "text": "Around small port is an ancient region of scavengers",
     "enumeration": "7"
+   },
+   "solution": "SUMPTER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Around",
+       "at": 0,
+       "note": "around puts one piece on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an ancient region",
+       "at": 21,
+       "gives": "SUMER",
+       "note": "Sumer was a land of early cities in what is now southern Iraq"
+      },
+      {
+       "words": "small port",
+       "at": 7,
+       "gives": "PT",
+       "note": "pt is a shortened form of port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wild dogs and vultures have long lived near a little harbour.",
+     "walkthrough": "'Small' does not mean S here; it says the word 'port' is written short.",
+     "definitionFit": "It is an old word for a horse or mule that carries loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   },
   {
@@ -423,6 +1633,55 @@
    "clue": {
     "text": "Mother of God, is the speaker in undies?",
     "enumeration": "8"
+   },
+   "solution": "LINESMEN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "undies",
+       "at": 33,
+       "gives": "LINEN",
+       "note": "linen can mean underclothes, once made of that cloth"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "is",
+         "at": 15,
+         "gives": "S",
+         "note": "is shortens to 's"
+        },
+        {
+         "words": "the speaker",
+         "at": 18,
+         "gives": "ME",
+         "note": "whoever is speaking calls himself or herself 'me'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shocked onlooker sees that the person giving a talk is half dressed.",
+     "walkthrough": "'Mother of God' is an exclamation on the surface. The speaker is not an orator but the person saying the clue.",
+     "definitionFit": "They run along the touchline of a football pitch or judge the calls at tennis, helping the referee or umpire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "speaker"
+    }
    }
   },
   {
@@ -436,6 +1695,12 @@
    "clue": {
     "text": "Plastic laminate, not a hard substance",
     "enumeration": "6"
+   },
+   "solution": "FORMIC",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as del {not} ([Plastic laminate]FORMICA, [a]A), but its other words, \"a hard substance\", are by the preamble the definition of 11-down, and its own definition (\"of scavengers\") is printed at 16-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "Plastic laminate, not a hard substance",
+    "answer": "FORMIC"
    }
   },
   {
@@ -449,6 +1714,41 @@
    "clue": {
     "text": "The artist has lost his head — look out",
     "enumeration": "6"
+   },
+   "solution": "TRILLO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost his head",
+       "at": 11,
+       "note": "losing the head of a word means dropping its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The artist",
+       "at": 0,
+       "gives": "UTRILLO",
+       "note": "Maurice Utrillo was a French painter of Montmartre street scenes"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A panicking painter is dangerous, so beware.",
+     "walkthrough": "In the definition the C and D are neighbouring musical notes, not a compact disc.",
+     "definitionFit": "In music it is the rapid alternation of two adjacent notes, such as C and D."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -462,6 +1762,43 @@
    "clue": {
     "text": "Incompetent person not caught by anyone",
     "enumeration": "6"
+   },
+   "solution": "LUNKER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 19,
+       "note": "not says that a letter is to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Incompetent person",
+       "at": 0,
+       "gives": "CLUNKER",
+       "note": "a clunker is a clumsy or useless person or thing, chiefly in North America"
+      },
+      {
+       "words": "caught",
+       "at": 23,
+       "gives": "C",
+       "note": "c is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bungler gets away with it because nobody notices.",
+     "walkthrough": "'Not caught' suggests getting away with something; 'caught' is a way of being out at cricket, shortened on scorecards.",
+     "definitionFit": "North American anglers use this word for an especially big catch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {
@@ -475,6 +1812,12 @@
    "clue": {
     "text": "Cousin to monitor record of progress in hospital",
     "enumeration": "6"
+   },
+   "solution": "SLOGAN",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as ins {in} ([hospital]SAN, [record of progress]LOG), but its other words, \"Cousin to monitor\", are by the preamble the definition of 4-down, and its own definition (\"Ban the bomb?\") is printed at 9-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "Cousin to monitor record of progress in hospital",
+    "answer": "SLOGAN"
    }
   },
   {
@@ -488,6 +1831,36 @@
    "clue": {
     "text": "Good government: some elements are not part of it",
     "enumeration": "5"
+   },
+   "solution": "BEING",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "BEIN",
+       "note": "bein is a Scots word meaning good or comfortable, listed in Chambers"
+      },
+      {
+       "words": "government",
+       "at": 5,
+       "gives": "G",
+       "note": "G stands for government, as in G-man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sound administration has a few bad members who do not really belong.",
+     "walkthrough": "The Scots word is the hard part. The rest of the clue is the definition of another down answer.",
+     "definitionFit": "Any living person is a human one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Good"
+    }
    }
   },
   {
@@ -501,6 +1874,12 @@
    "clue": {
     "text": "Has the Earl married? The fool!",
     "enumeration": "4"
+   },
+   "solution": "STEM",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as [Has]S + [the]T + [Earl]E + [married]M, but its other words, \"The fool!\", are by the preamble the definition of 3-down, and its own definition (\"Stop\") is printed at 5-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "Has the Earl married? The fool!",
+    "answer": "STEM"
    }
   },
   {
@@ -514,6 +1893,12 @@
    "clue": {
     "text": "A shot from close to green in middle of round one",
     "enumeration": "4"
+   },
+   "solution": "UNDO",
+   "annotationWithheld": {
+    "why": "The clue is sound and parses as middle {in middle of} ([round one]), but its other words, \"A shot from close to green\", are by the preamble the definition of 7-down, and its own definition (\"Open\") is printed at 4-down. The check has no place for such words until the puzzle file allows definitionSource",
+    "clue": "A shot from close to green in middle of round one",
+    "answer": "UNDO"
    }
   }
  ]
