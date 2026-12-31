@@ -131,6 +131,18 @@ def cite_of(cite):
     return gale_read.cite_of(cite, CITED, TITLE_NUMBER)
 
 
+#: Pages Gale dates a week out, by document id, with the date their own print gives. FP1802551130 is cited 20 May
+#: 1984 and prints No 1242 with the answers to No 1240 (a fortnight before, as every page then has them), FP1802232404
+#: is cited 27 May and prints No 1241 with the answers to No 1239: the two dates are each other's.
+MISDATED = {"FP1802551130": datetime.date(1984, 5, 27), "FP1802232404": datetime.date(1984, 5, 20)}
+
+
+def printed_cite(name, cited):
+    """`cited` (cite_of's) for the saved page `name`, its date the printed one where Gale's is wrong (MISDATED)."""
+    doc = DOC_ID.search(name.upper())
+    return (cited[0], MISDATED[doc.group(0)]) if cited and doc and doc.group(0) in MISDATED else cited
+
+
 def checked(n, day):
     """`n` when it is a Mephisto number near the weekly count for `day`, else None."""
     return n if n and abs(n - estimate(day)) <= NEAR else None
@@ -4421,7 +4433,7 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
     import ocr_clues
     img, cite = gi.images(path)[0]
     verdict = {"file": path.name}
-    cited = cite_of(cite)
+    cited = printed_cite(path.name, cite_of(cite))
     if not cited:
         verdict["refused"] = "no Sunday Times citation on the page"
         return verdict, None

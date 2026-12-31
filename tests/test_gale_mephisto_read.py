@@ -757,4 +757,8 @@ check("a bar pair nearest the bar line gives way to a thicker one with the same 
       gm.thicker_bars({"rows": _printed, "sides": _sides, "thin": 1.0},
                       ib.rows_of({_one_along.get(side, side) for side in _bars})))
 
+check("a page Gale dates a week out takes the date it prints", (None, D(1984, 5, 27)),
+      gm.printed_cite("GALE_FP1802551130.pdf", (None, D(1984, 5, 20))))
+check("another page keeps Gale's date", (None, D(1984, 5, 6)), gm.printed_cite("GALE_FP1802550224.pdf", (None, D(1984, 5, 6))))
+
 sys.exit(1 if fails else 0)
