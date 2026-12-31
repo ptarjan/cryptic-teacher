@@ -42,5 +42,22 @@ def test_a_down_clue_under_an_across_number():
     assert ftp.misnumbered_across({"20-down": 7}, {"19-down": ("B", "7")}) is None
 
 
+def test_a_misprinted_number_each_way():
+    lengths = {"1-across": 8, "5-across": 6, "2-down": 6, "18-across": 5, "19-down": 7}
+    clues = {"1-across": ("A", "8"), "2-across": ("B", "6"), "18-across": ("C", "5"), "2-down": ("D", "6"), "18-down": ("E", "7")}
+    assert ftp.misnumbered_each_way(lengths, clues) == {"2-across": "5-across", "18-down": "19-down"}
+    assert ftp.misnumbered_each_way(lengths, {**clues, "2-across": ("B", "5")}) == {}
+    assert ftp.misnumbered_each_way(lengths, {**clues, "3-down": ("F", "4")}) == {}
+
+
+def test_a_misprinted_number_where_no_count_is_printed():
+    lengths = {"17-down": 7, "19-down": 5, "21-down": 6}
+    clues = {"17-down": ("A", None), "9-down": ("B", None), "21-down": ("C", None)}
+    assert ftp.misnumbered_each_way(lengths, clues) == {"9-down": "19-down"}
+    late = {"17-down": ("A", None), "21-down": ("C", None), "9-down": ("B", None)}
+    assert ftp.misnumbered_each_way(lengths, late) == {}
+    assert ftp.misnumbered_each_way(lengths, {**clues, "21-down": ("C", "6")}) == {}
+
+
 if __name__ == "__main__":
     _calls.run(globals())

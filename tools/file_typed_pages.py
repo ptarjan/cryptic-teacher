@@ -1605,6 +1605,8 @@ def outvoted(ours, typed, clues):
     if len(grids) < 2 or any(g != grids[0] for g in grids) or not clues:
         return None
     rows = grids[0]
+    slips = misnumbered_each_way(lengths_of(rows), clues)  # a clue the page misnumbers is on the light it is for
+    clues = {slips.get(k, k): v for k, v in clues.items()}
     anothers = misnumbered(ours, clues) > len(clues) // 2  # another puzzle's grid may be of another size
     near = [len(r) for r in rows] == [len(r) for r in ours] \
         and sum(a != b for x, y in zip(rows, ours) for a, b in zip(x, y)) <= 2
@@ -5199,6 +5201,30 @@ def misnumbered_across(lengths, clues):
     return None
 
 
+def misnumbered_each_way(lengths, clues):
+    """{printed: light} of the clues the page prints under a number no light of their way has, at most one a way, where
+    one light of that way has no clue: its count fills that light, or, on a page that prints no count at all, it
+    stands in its list where the light's own number would (Times 278 heads 19 down "9", between 17 and 21). {} unless
+    that leaves every light one clue (Sunday Times 2546 heads 5 across "2" and 19 down "18")."""
+    if one := misnumbered_across(lengths, clues):
+        return dict([one])
+    out, bare = {}, not any(n for _, n in clues.values())
+    for way in ("across", "down"):
+        missing = [k for k in lengths if k.endswith(way) and k not in clues]
+        extra = [k for k in clues if k.endswith(way) and k not in lengths]
+        if not missing and not extra:
+            continue
+        if len(missing) != 1 or len(extra) != 1:
+            return {}
+        (light,), (printed,) = missing, extra
+        order = [int((light if k == printed else k).split("-")[0]) for k in clues if k.endswith(way)]
+        count = clues[printed][1]
+        if not (sum(enumeration.counts(count)) == lengths[light] if count else bare and order == sorted(order)):
+            return {}
+        out[printed] = light
+    return out
+
+
 def slip_row(printed, light, clue, proof="two readers typed the grid alike"):
     """The clue_number_wrong row of a clue (text, count) a page prints as `printed` for the light `light`."""
     line = " ".join(filter(None, (clue[0], clue[1] and f"({clue[1]})")))
@@ -8614,9 +8640,8 @@ def main(argv=None):
         clues, by, alike, readers = got
         clues = moved_clues(pid, clues)
         by = renumbered_by(pid, by, clues)
-        slip = misnumbered_across(lengths, clues)
-        if slip:
-            printed, light = slip
+        slips = misnumbered_each_way(lengths, clues)
+        for printed, light in slips.items():
             clues = {light if k == printed else k: v for k, v in clues.items()}
             by = renumbered({"clueNumber": {"printed": printed, "light": light}}, by)
             alike = {light if k == printed else k for k in alike}
@@ -8672,9 +8697,10 @@ def main(argv=None):
                 if lost := row.get("damagedCounts", {}).get(held_copies.light_of(e)):
                     e["clue"]["damagedCount"] = lost
         def numbered_slip():
-            if slip and args.file and row.get("result") == "filed":
+            if slips and args.file and row.get("result") == "filed":
                 sharded_table.update("clue_number_wrong", {f"{pid}/{light}": slip_row(
-                    printed, light, clues[light], "the grid is the one typed and read off the page")})
+                    printed, light, clues[light], "the grid is the one typed and read off the page")
+                    for printed, light in slips.items()})
         if seconds and not why:
             import groups as group_forms
             import repair_fetched
