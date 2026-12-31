@@ -887,6 +887,12 @@ RUN_ON_AFTER = (r"[.:]?\s+(?!(?i:across|down|ac|dn)\b)(?![AD]\.?\s*(?:$|\(\d))"
 #: clue's text.
 NEXT_NUMBER = re.compile(rf"\s\S?(?:{RUN_ON_NUM}){RUN_ON_AFTER}")
 
+
+def closed_ellipses(text):
+    """`text` with no space before an ellipsis: a reader may type one where the page sets the dots against the word."""
+    return re.sub(r"\s+(?=\.{3}|…)", "", text)
+
+
 #: A clue number and the ellipsis its clue opens on: glued to the number
 #: ("5... the"), a speck between ("5_ ... the"), dots lost ("6 . stabbed"),
 #: no space after ("6 ...stabbed"). Line-anchored; apply per line of text.

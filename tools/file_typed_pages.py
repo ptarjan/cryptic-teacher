@@ -3771,6 +3771,7 @@ def lettered_clues(paths):
 
     Each count ends a clue, so a letter printed with two, "… (9) Great … (8)" or "…, (5, 7)... prominent (5)", is two
     clues under it. A space one reader left before an ellipsis is no difference."""
+    import clue_text
     read = []
     for path in paths:
         items, _ = loose_of(path)
@@ -3781,7 +3782,7 @@ def lettered_clues(paths):
         lines = []
         for i in items:
             said, count = i["clue"]["text"], i["clue"].get("enumeration")
-            line = re.sub(r"\s+(?=\.{3}|…)", "", f"{said} ({count})" if count else said)
+            line = clue_text.closed_ellipses(f"{said} ({count})" if count else said)
             lines.append((i["label"], line))
         read.append(lines)
     if len(read) < 2:

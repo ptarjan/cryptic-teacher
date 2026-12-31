@@ -424,4 +424,7 @@ for text, want in [("|2 Foo", "12 Foo"), ("| 7 Foo", "17 Foo"), ("2! Foo", "21 F
 assert ct.split_words_count("aloft (9,\ntwo words)\n5 Next (4)") == "aloft (9)\n5 Next (4)"
 assert ct.split_words_count("aloft (9.\nthree words)") == "aloft (9)"
 assert ct.split_words_count("aloft (9, two words)") == "aloft (9, two words)"
+# closed_ellipses: a space typed before an ellipsis goes, the one after it stays
+assert ct.closed_ellipses("part A, (2, 3) ... and \u2026 (5)") == "part A, (2, 3)... and\u2026 (5)"
+assert ct.closed_ellipses("... and fifth (5)") == "... and fifth (5)"
 print("clue_text ok")
