@@ -78,7 +78,7 @@ def overdue(filed, read, now, blocked=(), today=None):
         if hours <= OVERDUE_HOURS or pid in blocked:
             continue
         p = read(path)
-        if not p or p.get("awaitsPreamble") or p.get("numeric") is True:
+        if not p or p.get("awaitsPreamble") or puzzle_io.takes_no_hints(p):
             continue
         day = series_meta.puzzle_day(p)
         if day is None or (today - day).days > FRESH_DAYS:

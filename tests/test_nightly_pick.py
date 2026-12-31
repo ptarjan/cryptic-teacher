@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The order of the nightly's annotation queue (prereset_plan.nightly_annotate)."""
+"""The order of the nightly's annotation queue (prereset_plan.nightly_annotate), and that no picker and no
+count offers a numerical (puzzle_io.takes_no_hints)."""
 import datetime as dt
 import json
 import os
@@ -8,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import annotate_check
 import prereset_plan
 from _check import detailed_got as check, fails
 
@@ -30,7 +32,8 @@ rows = [row("cryptic-9002", "2030-06-14"),                      # fresh
         row("cryptic-8005", "2029-12-02", awaitsPreamble=True),
         row("cryptic-8006", "2029-12-03", hasSolutions=False),
         row("cryptic-8007", "2029-12-04", annotated=True),
-        row("cryptic-8008", "2029-12-05")]                      # blocked
+        row("cryptic-8008", "2029-12-05"),                      # blocked
+        row("listener-3776", "2030-06-14", numeric=True)]       # a numerical: no hints, however new
 
 with tempfile.TemporaryDirectory() as sand:
     (Path(sand) / "puzzles").mkdir()
@@ -46,5 +49,16 @@ with tempfile.TemporaryDirectory() as sand:
     _, capped, _ = prereset_plan.nightly_annotate(2, set(), set(), today=TODAY)
     check("the backlog is capped", len(capped) == 2, capped)
     os.chdir("/")
+
+numerical = {"id": "listener-3776", "series": "listener", "numeric": True,
+             "entries": [{"number": 1, "direction": "across", "length": 4, "position": {"x": 0, "y": 0},
+                          "solution": "1024", "clue": {"text": "(N, 5)"}}]}
+check("the burn parks it", prereset_plan.row_hold(numerical) == "numerical, parked", prereset_plan.row_hold(numerical))
+check("--unhinted counts none of its clues", not annotate_check.unhinted(numerical), annotate_check.unhinted(numerical))
+check("a run has nothing due on it, hinted or not", annotate_check.nothing_due(numerical))
+words = {k: v for k, v in numerical.items() if k != "numeric"}
+check("the same clue without `numeric` is owed a hint",
+      annotate_check.unhinted(words) == {"1-across"} and not annotate_check.nothing_due(words),
+      annotate_check.unhinted(words))
 
 sys.exit(1 if fails else 0)

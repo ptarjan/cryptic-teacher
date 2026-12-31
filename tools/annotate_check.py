@@ -274,11 +274,11 @@ def field_due(puzzle):
 def shape_due(puzzle):
     """The ids of the shape-list clues (shape_queue.flagged) a run can redo: none on a
     puzzle that awaits its preamble (puzzle_integrity.awaits_preamble: a run only parks it
-    again, nation-3403), none on a numerical (`numeric`: no hint of it can be checked), and not a clue published with no text (nothing to solve, nothing
+    again, nation-3403), none on a numerical (puzzle_io.takes_no_hints), and not a clue published with no text (nothing to solve, nothing
     owed: listener-93 15-across, 21-across), the same two the annotate pickers leave out."""
     import puzzle_integrity
     flagged = shape_queue.flagged(puzzle)
-    if not flagged or puzzle_integrity.awaits_preamble(puzzle) or puzzle.get("numeric") is True:
+    if not flagged or puzzle_integrity.awaits_preamble(puzzle) or puzzle_io.takes_no_hints(puzzle):
         return []
     # Nor a clue a run withheld for the text it still has: its row outlives the hint, and the burn
     # bought azed-1906 14-across three times on 12-04 for the same "withheld".
@@ -290,7 +290,10 @@ def unhinted(puzzle):
     """The ids of the clues a run could still write a first hint for: no annotation, readable
     (on an OCR'd puzzle also the blank ones, which the scan may print), and not withheld for the
     text they still have (puzzle_io.unannotated). A redo that changed nothing is a
-    failure of the puzzle only when this is not empty; with none, it kept every old hint."""
+    failure of the puzzle only when this is not empty; with none, it kept every old hint.
+    Empty on a puzzle that takes no hints (puzzle_io.takes_no_hints)."""
+    if puzzle_io.takes_no_hints(puzzle):
+        return set()
     missing = {cid for cid, _ in puzzle_io.unannotated(puzzle)}
     if from_ocr(puzzle):
         # A clue the OCR lost is the run's too: the scan may print it, and
@@ -353,7 +356,10 @@ def nothing_due(puzzle):
     gone stale (its shape rows pruned since the plan was read) bought a
     whole-puzzle rewrite of azed-2573 (b5320ba868, ~114k tokens, 36 clues
     already hinted). The burn skips such a puzzle (pool_launch). One owed a second
-    solve of a blank light (failed_inputs.retry_owed) has that to do."""
+    solve of a blank light (failed_inputs.retry_owed) has that to do.
+    Always so on a puzzle that takes no hints (puzzle_io.takes_no_hints)."""
+    if puzzle_io.takes_no_hints(puzzle):
+        return True
     import failed_inputs
     return (to_write(puzzle, None) is None
             and any(e.get("annotation") for _, e in puzzle_io.clues_by_id(puzzle))

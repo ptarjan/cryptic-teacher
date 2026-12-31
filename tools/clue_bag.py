@@ -143,13 +143,14 @@ def pickable_ids(rows=None):
     annotate ledger holds out: the shape-rule pickers' list, as the annotate picker
     (prereset_plan.backlog) leaves those out."""
     import shape_queue
+    from puzzle_io import takes_no_hints
     if rows is None:
         import prereset_plan
         rows = prereset_plan.index_rows_of(shape_queue.puzzle_ids())
     held = ledger_skipped()
     return {pid for pid in shape_queue.puzzle_ids()
             if pid not in held and not (rows.get(pid) or {}).get("awaitsPreamble")
-            and not (rows.get(pid) or {}).get("numeric")}
+            and not takes_no_hints(rows.get(pid) or {})}
 
 
 def row_is_tail(row, redo=True):
@@ -165,7 +166,8 @@ def row_is_tail(row, redo=True):
         return False
     if not 1 <= row.get("unannotated", 0) + (redo_due(row.get("id")) if redo else 0) <= MAX_DUE:
         return False
-    return not (row.get("clues") or row.get("awaitsPreamble") or row.get("numeric"))
+    from puzzle_io import takes_no_hints
+    return not (row.get("clues") or row.get("awaitsPreamble") or takes_no_hints(row))
 
 
 def row_outdated(row):
@@ -173,8 +175,9 @@ def row_outdated(row):
     A finished puzzle is not queued, so its file changed after the index was written (12-21: 8,465
     puzzles marked for a recheck under a burn that indexes only at its start ran one a session, at
     four times the cost a clue). The file decides, as due_clues reads it."""
+    from puzzle_io import takes_no_hints
     return bool(row and row.get("annotated")
-                and not row.get("awaitsPreamble") and not row.get("numeric") and not redo_due(row.get("id")))
+                and not row.get("awaitsPreamble") and not takes_no_hints(row) and not redo_due(row.get("id")))
 
 
 def file_due(pid):

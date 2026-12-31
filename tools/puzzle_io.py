@@ -437,6 +437,13 @@ def clues_by_id(puzzle):
             + [(cid, groups.line_entry(puzzle, cid)) for cid, _ in groups.line_clues(puzzle)])
 
 
+def takes_no_hints(puzzle):
+    """Whether `puzzle` (a puzzle file or its index row) is owed no hint, and no solve a hint would follow: a
+    numerical (`numeric`), whose answers are numbers and whose clues are arithmetic, with no definition or wordplay
+    for an annotation to hold. Every picker and annotate_check's --unhinted and --nothing-due ask here."""
+    return puzzle.get("numeric") is True
+
+
 def unannotated(puzzle, every=False):
     """[(clue id, entry)] for the clues of clues_by_id with no annotation, the ones a run can
     be asked to write: a clue the paper printed no words for is not owed one, and a clue

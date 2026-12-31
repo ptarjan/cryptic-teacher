@@ -206,10 +206,10 @@ LAST = ["canberra", "listener"]
 def row_hold(row):
     """Why the index row alone keeps an unhinted puzzle out of the queue, None when it does not. backlog() leaves
     out exactly these, and print_backlog names them with this reason."""
-    from puzzle_io import cold_solvable
+    from puzzle_io import cold_solvable, takes_no_hints
     if not series.is_cryptic(row["series"]):
         return "not a cryptic series"
-    if row.get("numeric"):
+    if takes_no_hints(row):
         return "numerical, parked"
     if row.get("awaitsPreamble"):
         return "awaits its preamble (puzzle_integrity.awaits_preamble)"
@@ -465,10 +465,11 @@ def reannotate_tier(rows, annotate_blocked=(), only=(), taken=()):
     come in. One that is no cryptic (`style`) is on the list for a clue it owes like any other, and is hinted like
     any other: round_robin puts it last."""
     import shape_queue
+    from puzzle_io import takes_no_hints
     ids = shape_queue.puzzle_ids()
     return round_robin([p for p in rows if p["id"] in ids and p["annotated"] and p["id"] not in taken
                         and p["id"] not in annotate_blocked
-                        and not p.get("awaitsPreamble") and not p.get("numeric")
+                        and not p.get("awaitsPreamble") and not takes_no_hints(p)
                         and series.is_cryptic(p["series"])
                         and (not only or p["series"] in only)])
 
@@ -2379,9 +2380,10 @@ def second_look_lights(limit, rows, scan, skip, index_path, lights=float("inf"))
     except OSError:
         done = set()
     import failed_inputs
+    from puzzle_io import takes_no_hints
     skip = set(skip) | done | failed_inputs.full_held()
     rows = sorted((r for r in rows if r.get("annotated") and r.get("hasSolutions")
-                   and r.get("solutionsUnofficial") and not r.get("numeric") and r["id"] not in skip),
+                   and r.get("solutionsUnofficial") and not takes_no_hints(r) and r["id"] not in skip),
                   key=lambda r: r.get("date") or "", reverse=True)
     out, empty, held = [], [], 0
     for r in rows[:scan]:
@@ -2423,7 +2425,8 @@ def plan_command():
 
 def nightly_annotate(limit, blocked, keyed_recent, today=None):
     """(fresh, older, keyed): the nightly's annotation queue (tools/daily_update.sh), over puzzles/index.json
-    under the current directory, leaving out `blocked` (failed on their current inputs). IDs, not numbers: an id is
+    under the current directory, leaving out `blocked` (failed on their current inputs) and the puzzles that take
+    no hints (puzzle_io.takes_no_hints). IDs, not numbers: an id is
     what every step names and what tools/puzzle_paths.py finds a file by, and two papers can share a number.
 
     fresh: dated in the last two days or in `keyed_recent` (tools/daily_units.py keyed --recent), newest first,
@@ -2433,10 +2436,11 @@ def nightly_annotate(limit, blocked, keyed_recent, today=None):
     tools/puzzle_style.py) goes last. This is not head_of_queue()'s order, and need not be. keyed: the
     keyed_recent puzzles in fresh only because their answers just landed."""
     import index_store
+    from puzzle_io import takes_no_hints
     listed = index_store.listed_rows("puzzles/index.json")
     cutoff = (today or dt.date.today()) - dt.timedelta(days=2)
     todo = sorted(((series.puzzle_day(p) or dt.date.min, p["id"]) for p in listed
-                   if not p["annotated"] and p.get("hasSolutions")
+                   if not p["annotated"] and p.get("hasSolutions") and not takes_no_hints(p)
                    and not p.get("awaitsPreamble") and p["id"] not in blocked), reverse=True)
     fresh = [i for d, i in todo if d >= cutoff or i in keyed_recent]
     small = small_series()
@@ -2472,9 +2476,9 @@ def nightly_solve(limit, tried, today=None):
     import clues_only
     import index_store
     from puzzle_write import clue_index
-    from puzzle_io import cold_solvable
+    from puzzle_io import cold_solvable, takes_no_hints
     listed = index_store.listed_rows("puzzles/index.json")
-    unsolved_ids = {p["id"] for p in listed if not p.get("hasSolutions")}
+    unsolved_ids = {p["id"] for p in listed if not p.get("hasSolutions") and not takes_no_hints(p)}
     readable = {}  # id -> (present, total), only for puzzles the index flags
     unsolvable = set()
     for p in listed:

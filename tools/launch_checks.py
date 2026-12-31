@@ -20,7 +20,7 @@ and one line "ID<TAB>KIND<TAB>WHY" for every check that refuses it, KIND one of:
 and, WHY empty, for what else the launch asks of it off the same rows:
   cold         no cold solve of it is started now (prereset_plan.cold_held_many)
   tail         a few clues of it are due, so it may share a session (clue_bag.tail_ids)
-  done         it is hinted and nothing is due on it (annotate_check.nothing_due_id)
+  done         no run has anything to write on it (annotate_check.nothing_due_id): hinted, or takes no hints
 WHY is what the single-id tools print (tools/clues_only.py implausible, clue_answer_fit.py check,
 grid_halfturn.py check, quick_set_held.py check), so the burn's log and the ledgers' reasons stay as they were.
 A check of the first list that fails to run refuses nothing, as the single-id call that exits non-zero with no output
