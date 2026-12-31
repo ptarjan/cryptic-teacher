@@ -1916,17 +1916,17 @@ def unsolved_lights(puzzle, raw, squares=()):
 #: What a preamble says of the answers for each op a stated step may be (altered): its own words, printed or reported.
 #: An `insertion` in a square that takes several letters goes by the `fullSquares` grant instead.
 STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
-    "anagram": r"anagram|jumbl|re-?arrang|scrambl|shuffl|permut|residue\b[\w ]{0,20}\bform(?:s|ed|ing)? (?:a )?new word",
+    "anagram": r"anagram|jumbl|(?:letters|words|answers) (?:are )?mixed\b|mixed (?:and \w+ )?(?:letters|words|answers)\b|re-?arrang|scrambl|shuffl|permut|residue\b[\w ]{0,20}\bform(?:s|ed|ing)? (?:a )?new word",
     "substitution": r"misprint|substitut|(?:letters?|one) (?:is |are |to be |must be )?(?:changed|altered|replaced)|(?:chang|alter|replac)\w* (?:of )?(?:a|one|each|any|the)\b[\w ]{0,20}\bletter",
     "reversal": r"revers|backward",
     "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",
-    "deletion": r"omit|omission|remov|delet|drop|discard|swallow|los(?:e|es|ing|t)\b|do(?:es)? not occupy (?:cells|squares)\b",
+    "deletion": r"letters? (?:is |are )?missing\b|omit|omission|remov|delet|drop|discard|swallow|los(?:e|es|ing|t)\b|do(?:es)? not occupy (?:cells|squares)\b",
     "insertion": r"insert|extra letter|\badd(?:s|ed|ing)? (?:a|an|one|the)\b[\w ]{0,20}\bletter|letters? (?:is |are |to be |must be )?added",
 }.items()}
 
 
-def step_stated(puzzle, op, before, after, split):
-    """Whether the preamble has an answer altered by `op` as a step of several: in its words (STEP_WORDS), a misprint being
+def step_stated(puzzle, op, before, after, split, eid=None):
+    """Whether the preamble, or the label the page prints on the light `eid` ("36 rev. and 2 letters transposed", Listener 49), has an answer altered by `op` as a step of several: in its words (STEP_WORDS), a misprint being
     one letter changed, or, for an `insertion`, by its grant that a square takes several letters, where the answer's
     cut `split` ends the step with the new letters beside another in one square."""
     if op == "insertion" and full_squares.granted(puzzle) and split:
@@ -1937,7 +1937,8 @@ def step_stated(puzzle, op, before, after, split):
             return True
     if op == "substitution" and sum(a != b for a, b in zip(before, after)) != 1:
         return False
-    return op in STEP_WORDS and bool(STEP_WORDS[op].search(preamble_grants.stated(puzzle)))
+    label = next((str(e.get("label") or "") for e in puzzle.get("entries") or [] if entry_id(e) == eid), "")
+    return op in STEP_WORDS and any(STEP_WORDS[op].search(said) for said in (preamble_grants.stated(puzzle), label))
 
 
 def removed_and_jumbled(puzzle, frm, entered, allowed):
@@ -2025,7 +2026,7 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
                     if after and op in allowed and ops[op](before, after)]
             if not fits:
                 return None, f"{eid}: no one alteration turns {before} into {after or 'nothing'}, a step of its \"via\""
-            op = next((op for op in fits if step_stated(puzzle, op, before, after, split)), None)
+            op = next((op for op in fits if step_stated(puzzle, op, before, after, split, eid)), None)
             if not op:
                 return None, (f"{eid}: {before} to {after} is a step of its \"via\" ({' or '.join(fits)}) that the preamble does "
                               f"not state for an answer")

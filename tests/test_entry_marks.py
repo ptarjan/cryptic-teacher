@@ -54,6 +54,28 @@ check("a definition before a note of the missing letter is at the end", True, ap
 told = " ".join(solve_packet.preamble_lines(P))
 check("the solver is told each", (True, True), ("3-across less its last 2 letters and backwards" in told, "8-down" not in told))
 
+# The stars and "rev." in the clues' printed labels, and "missing" for "omitted" (Listeners 161, 100, 80 and 49).
+L = {"id": "made-3", "preamble": "There are mixed and reversed words. *Last letter missing. **Last two letters missing.", "entries": [
+    light("1-across", "Lit.", 4, label="1.*"), light("2-across", "Wet land.", 3, label="2 rev.**"), light("3-across", "Lit.", 3, label="3* rev. & 4 rev."),
+    light("4-across", "See 3.", 3), light("5-down", "Lit.", 3, label="5 & 6* rev."), light("6-across", "See 5.", 3), light("7-down", "Horse.", 6, label="7 *rev."),
+    light("8-across", "Lit.", 3, label="8 rev. or otherwise."), light("9-across", "Animal (last letter missing).", 3, label="9. rev."),
+    light("10-down", "Lit.", 4, label="10 rev. and 2 letters transposed."), light("11-down", "Lit.", 3, label="11 & 6 Ac.")]}
+
+
+def labelled(eid, answer, word, *via):
+    out, why = apply_solution.fill_alterations(L, {eid: {"via": list(via)}} if via else {}, {eid: word}, {eid: answer})
+    return why or [(s["op"], s.get("gives")) for s in out[eid]["steps"]]
+
+
+check("the marks of the printed labels", {
+    "1-across": (1, False, False), "2-across": (2, False, True), "3-across": (1, False, True), "4-across": (0, False, True), "6-across": (1, False, True),
+    "7-down": (1, False, True), "9-across": (0, False, True)}, entry_marks.of(L))
+check("cut and turned by its label", [("deletion", "MAR"), ("reversal", None)], labelled("2-across", "MARSH", "RAM"))
+refused("cut by another number than its label's stars", labelled("2-across", "MARE", "RAM"), "goes in as AM, not RAM")
+check("turned by its label, cut as the preamble says", [("deletion", "GOA"), ("reversal", None)], labelled("9-across", "GOAT", "AOG"))
+check("a step only the label states", [("reversal", "TAOG"), ("anagram", None)], [(op if op == "reversal" else "anagram", g) for op, g in labelled("10-down", "GOAT", "ATOG", "TAOG")])
+check("words the preamble calls mixed, less a letter", [("deletion", "GOA"), ("anagram", None)], labelled("11-down", "GOAT", "OAG", "GOA"))
+
 # A light's own label says it runs from its far end, and the preamble what is taken out first (Listener 2017).
 UP = {"id": "made-2", "preamble": "Three consecutive letters are to be deleted from the answers to the Down clues.", "entries": [
     light("1-down", "Useless.", 3, label="1 UP"), light("2-down", "Plain.", 3), light("3-across", "Lit.", 3, label="3B"),
