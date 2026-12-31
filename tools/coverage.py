@@ -1019,7 +1019,9 @@ def last_printed(series):
 #: 2 May No 173, 9 May No 174; 30 April 1995 prints No 273, 7 May No 275.
 #: 297 was printed: the page of 15 October 1995 misprints it "No. 295" (294 is 24 September, 295 is 1 October,
 #: 296 is 8 October, 298 is 22 October), so the puzzle of the 15th is filed as indysunday-297.
-SKIPPED_NUMBERS = {"indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
+#: independent 2522: 17 November 1994 prints No 2521 and 18 November No 2523. 3574: 31 March 1998 prints No 3572, the
+#: paper of 1 April runs that puzzle and heading again, 2 April prints 3573 and 3 April 3575.
+SKIPPED_NUMBERS = {"independent": {2522, 3574}, "indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
