@@ -1077,8 +1077,10 @@ def sunday_wanted(prod, today=None, laid=None):
 #: Per product misfiled() checks, whether a cited title is its puzzle's own: the Telegraph's
 #: carries its number ("Crossword / 21,053", not "How to Crack the Cryptic Crossword ..."), the
 #: Independent's is its puzzle's title ("The Saturday Crossword", not "Crossword Puzzlers out
-#: for a Duck"). A paper not here is left alone: a title it cannot tell says nothing.
-PUZZLE_TITLE = {"TGRH": gale_docs.numbered, "INDA": gale_docs.inda_puzzle}
+#: for a Duck"), the Sunday Times' is its crossword's ("The Sunday Times Crossword", not the
+#: "Crossword Enthusiasts" advert). A paper not here is left alone: a title it cannot tell says nothing.
+PUZZLE_TITLE = {"TGRH": gale_docs.numbered, "INDA": gale_docs.inda_puzzle,
+                "STHA": lambda title: gale_docs.own_title("STHA", title)}
 
 
 def misfiled(prod="TGRH", laid=None):

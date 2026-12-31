@@ -61,4 +61,8 @@ laid = {"GaleIndependent1998UKEnglish/1998-05-09": {"sources": [{"cited": MAY_9[
 import datetime
 assert gale_inbox.misfiled("INDA", laid) == [datetime.date(1998, 5, 9)], gale_inbox.misfiled("INDA", laid)
 assert "INDA" in gale_inbox.PUZZLE_TITLE and "TGRH" in gale_inbox.PUZZLE_TITLE
+item = gale_inbox.OTHERS["STHA"].item
+sthas = {item.format(1999) + "/1999-03-07": {"sources": [{"cited": "Crossword Enthusiasts"}]},
+         item.format(1999) + "/1999-03-14": {"sources": [{"cited": "The Sunday Times Crossword"}]}}
+assert gale_inbox.misfiled("STHA", sthas) == [datetime.date(1999, 3, 7)], gale_inbox.misfiled("STHA", sthas)
 print("ok")
