@@ -376,6 +376,8 @@ def edge_said(puzzle):
                      *([f"The {said['plain']} clues name no line: each answer reads {said['plain']} somewhere in the grid."] if "plain" in said else []),
                      *(["Each row has one square where the across and the down answer put different letters: write both there, as \"A/BC/D\"."]
                        if "rowClash" in said else []),
+                     *(["In the squares the preamble says have clashes the across and the down answer put different letters: write both there, as \"A/BC/D\"."]
+                       if "clashes" in said else []),
                      *parts, "Where one line has several answers, give them run together as they stand in the grid."])
 
 

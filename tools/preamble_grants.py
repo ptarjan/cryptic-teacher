@@ -91,6 +91,9 @@ LEFT_EMPTY = re.compile(rf"\b(?:(?P<some>some)|{COUNT}) (?:squares|cells|spaces)
                         r"(?:blank|empty)\b(?! (?:initially|at first|for now|until))"
                         rf"|\b(?:has|have|includes|contains) {COUNT} (?:blank|empty) (?:squares|cells|spaces)\b"
                         rf"|\b(?:must|should|to) shade {COUNT} empty (?:squares|cells|spaces)\b", re.I)
+#: "will have seven blank cells and three cells containing clashes" (Listener 4252): what follows LEFT_EMPTY there, so that the count is of
+#: both kinds. An `edge` page counts the clashes apart (`clashes`, open_grid.clash_faults).
+AND_CLASHES = re.compile(rf" and {COUNT} (?:squares|cells|spaces) (?:containing|with|that contain) clashes\b", re.I)
 #: "27 'haves' and 31 'have-nots'; the solver must make the necessary adjustment to a 'have' before entering it" (Listener 1599): the
 #: answers that hold a group of letters, TH for "A Thorny Problem", put it in one square. Which group is the solver's to find; the page
 #: counts the answers that have it (full_squares._haves_unproved).
@@ -397,13 +400,24 @@ def shown_by_entry(puzzle):
 
 
 def empty_squares(puzzle):
-    """The `fullSquares` grant that the preamble of an `openGrid` page makes by LEFT_EMPTY, with the count it gives, or None."""
+    """The `fullSquares` grant that the preamble of an `openGrid` page makes by LEFT_EMPTY, with the count it gives, or None. The
+    count takes in the squares with clashes that the same words count (AND_CLASHES)."""
     said = LEFT_EMPTY.search(stated(puzzle)) if "openGrid" in puzzle and "blocksToAdd" not in puzzle else None
     if not said:
         return None
     number = next((g for g in said.groups() if g and g != said["some"]), None)
     count = number and (int(number) if number.isdigit() else NUMBER_WORDS.get(number.lower()))
+    clashes = and_clashes(stated(puzzle), said.end()) if count else None
+    if clashes:
+        return {"grants": [FULL_SQUARES], "count": count + clashes[0], "words": said[0] + clashes[1]}
     return {"grants": [FULL_SQUARES], **({"count": count} if count else {}), "words": said[0]} if count or said["some"] else None
+
+
+def and_clashes(text, at=0):
+    """(how many squares with clashes, the words) that `text` says straight on from `at` (AND_CLASHES), or None."""
+    said = AND_CLASHES.match(text, at)
+    count = said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS.get(said[1].lower()))
+    return (count, said[0]) if count else None
 
 
 def counted_undefined(puzzle):

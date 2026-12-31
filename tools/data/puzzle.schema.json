@@ -488,6 +488,15 @@
         }
        }
       },
+      "clashes": {
+       "description": "An `edge` page that counts the squares where its across and its down answers put different letters, both written there (Listener 4252: \"seven blank cells and three cells containing clashes\"). `words`: the preamble's for it.",
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["words"],
+       "properties": {
+        "words": {"type": "string", "minLength": 1}
+       }
+      },
       "rowClash": {
        "description": "An `edge` page each of whose rows has one square where its across and its down answers put different letters, both written there (Listener 4019). `words`: the preamble's for it; `reads`: what the letters in those squares read, along the rows from the top.",
        "type": "object",

@@ -492,6 +492,34 @@ def test_each_row_has_one_square_where_its_answers_clash_and_both_letters_go_in(
     assert "takes several letters" in full_squares._left_empty({**grant, "openGrid": {"way": "edge", "order": "any", "wraps": True}}, laid)[1]
 
 
+def test_an_edge_page_counts_the_squares_where_its_answers_clash():
+    """Listener 4252: "seven blank cells and three cells containing clashes", an across answer reading one letter of each clash and a down one the other."""
+    words = "have two blank cells and two cells containing clashes"
+    p = named(["...", "...", "..."], {}, dict.fromkeys("ABCZYX"), "edge any",
+              edgeLabels={"bottom": {"labels": ["A", "B", "C"]}, "right": {"labels": ["Z", "Y", "X"]}})
+    names = [i["label"] for i in p["offGrid"]]
+    p = {**p, "preamble": f"The initial grid will {words}. Then more.", "openGrid": {"way": "edge", "order": "any", "clashes": {"words": words}}}
+    assert open_grid.faults(p) == []
+
+    def told(rows=(["CG", "A", "T"], ["O", "PN", "E"], ["", "D", ""]), page=p, **new):
+        answers = {"Z": "CAT", "Y": "OPE", "X": "D", "A": "GO", "B": "AND", "C": "TE", **new}
+        return " | ".join(open_grid.faults(filled(page, rows, [answers[n] for n in names])))
+    assert told() == ""
+    assert "A down: GE does not read in CG/O/, through one letter of each clash" in told(A="GE")
+    assert "read the same letter of a clash" in told(A="CO")
+    assert told(Y="PE") == ""
+    assert "Y across: E does not read in O/PN/E, through one letter of each clash" in told(Y="E")     # nothing shows the clash
+    assert "counts 2 squares where two letters clash, and the grid has them at (0, 0) CG" in told((["CG", "A", "T"], ["O", "P", "E"], ["", "D", ""]))
+    assert "counts 2 squares" in told((["CG", "A", "TT"], ["O", "PN", "E"], ["", "D", ""]))
+    assert "quotes the preamble's words" in told(page={**p, "preamble": "The initial grid will have one blank cell."})
+    assert "end at the edges" in told(page={**p, "openGrid": {**p["openGrid"], "wraps": True}})
+    laid = {"1-across": ["CG", "A", "T"], "2-across": ["O", "PN", "E"], "3-across": ["", "D", ""]}
+    grant = {**p, "preambleGrants": [{"grants": ["fullSquares"], "count": 4, "words": words}]}
+    assert full_squares._left_empty(grant, laid) == ([{"x": 0, "y": 0, "holds": "CG"}, {"x": 1, "y": 1, "holds": "PN"}, {"x": 0, "y": 2, "empty": True},
+                                                        {"x": 2, "y": 2, "empty": True}], None)
+    assert full_squares._left_empty({**grant, "openGrid": True}, laid)[1]       # a page that says only that its grid is open
+
+
 def test_a_row_of_one_square_and_a_row_all_empty_may_be_given_as_empty():
     """Listener 3674: single squares that no answer enters are rows of their own."""
     rows = [{"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": length, "clue": {"lines": []}}

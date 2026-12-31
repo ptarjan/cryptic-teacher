@@ -16,7 +16,7 @@ fill states square by square (`path`), so agreeing with the grid proves nothing 
 that two lines share against the choices made."""
 import re
 from collections import Counter
-from itertools import permutations
+from itertools import permutations, product
 from math import comb, factorial, log2
 from operator import add, mul
 
@@ -105,6 +105,16 @@ ROW_CLASH = re.compile(r"\beach row contains exactly one (?:cell|square) where c
 
 #: What a page whose solved grid is another one broken in two (`fault`, Listener 4122) says of the break.
 NEW_PAIRS = re.compile(r"\binitial grid must be constrained to fit the solution grid, producing new pairs of letters in single cells\b", re.I)
+
+
+#: The most clashes a page that counts them may have (`clashes`): each is tried both ways round (clash_faults).
+CLASHES_MOST = 8
+
+
+def clashes_shown(puzzle):
+    """Whether the page's rows and columns show which squares hold two letters: it has one clash a row, or it counts them."""
+    said = puzzle.get("openGrid")
+    return isinstance(said, dict) and ("rowClash" in said or "clashes" in said)
 
 
 def way_of(puzzle):
@@ -982,6 +992,50 @@ def run_on(rows, under, order, ring=False):
         floor = end - len(text)
 
 
+def clash_faults(puzzle, said_only=False):
+    """What is wrong with an `edge` page that counts the squares where its across and its down answers put different letters, both
+    of them written (`clashes`, Listener 4252). `words` is the preamble's for it, which counts them after the squares left blank. In a
+    solved puzzle there are so many squares of two different letters, and one way to share each out, one letter to its row and
+    the other to its column, by which every answer reads in its line and one of them runs through each clash both ways. So
+    neither a wrong letter nor one letter too many can stand where no answer needs it."""
+    said = puzzle["openGrid"]
+    if any(name in said for name in ("wraps", "runsOn", "plain", "rowClash")) or said["order"] == "first" or puzzle.get("bars"):
+        return ["openGrid edge: `clashes` is of a page with no bar whose rows and columns end at the edges, each clue under its own"]
+    words = said["clashes"]["words"]
+    first = preamble_grants.LEFT_EMPTY.search(words)
+    told = first and preamble_grants.and_clashes(words, first.end())
+    if not told or words not in preamble_grants.stated(puzzle) or told[0] > CLASHES_MOST:
+        return [f"openGrid edge: `clashes` quotes the preamble's words that count the squares left blank and those with clashes, {CLASHES_MOST} at most"]
+    if said_only:
+        return []
+    held = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    clash = sorted((sq for sq, part in held.items() if len(part) > 1), key=lambda sq: sq[::-1])
+    if len(clash) != told[0] or any(len(held[sq]) != 2 or len(set(held[sq])) != 2 for sq in clash):
+        return [f"openGrid edge: the preamble counts {told[0]} squares where two letters clash, and the grid has them at "
+                + (", ".join(f"{sq} {held[sq]}" for sq in clash) or "none")]
+    under, squares_of = {}, {}
+    for item, way, squares, _ in edge_lines(puzzle):
+        under.setdefault((way, item["label"]), []).append(item.get("solution") or "")
+        squares_of[way, item["label"]] = squares
+    out, fits = [], [dict(zip(clash, some)) for some in product((0, 1), repeat=len(clash))]
+    for (way, label), words in under.items():
+        squares = squares_of[way, label]
+        mine, reads = [sq for sq in squares if sq in clash], {}
+
+        def runs(some):
+            """Whether the line's answers read in it, a clash giving the letter `some` has for it, and run through each one."""
+            row = {sq: some.get(sq, held.get(sq, " ")) for sq in squares}
+            return placed(read_off(puzzle, row, squares, way), words, said["order"]) and not any(
+                placed(read_off(puzzle, {**row, sq: " "}, squares, way), words, said["order"]) for sq in mine)
+        for turn in product((0, 1), repeat=len(mine)):
+            reads[turn] = runs({sq: held[sq][k if way == "across" else 1 - k] for sq, k in zip(mine, turn)})
+        if not any(reads.values()):
+            out.append(f"openGrid: {label} {way}: {' '.join(words)} {'does' if len(words) == 1 else 'do'} not read in "
+                       f"{'/'.join(held[sq] for sq in squares)}" + (", through one letter of each clash" if mine else ""))
+        fits = [turn for turn in fits if reads[tuple(turn[sq] for sq in mine)]]
+    return out or ([] if fits else ["openGrid edge: an across and a down answer read the same letter of a clash"])
+
+
 def edge_faults(puzzle):
     """What is wrong with an `edge` page (ORDERS): each line has the name of one row or column (edge_names), and no name of a list
     the page clues is left without one. In a solved puzzle the answers of the lines that share a name read in its row or
@@ -1016,6 +1070,8 @@ def edge_faults(puzzle):
     out += [f"openGrid edge: {name} {way} has no clue" for way in names if way not in (said.get("unclued") or ()) for name in bare[way]]
     if "rowClash" in said and not out:
         return row_clash_faults(puzzle, not all(e.get("solution") for e in puzzle["entries"]))
+    if "clashes" in said and not out:
+        return clash_faults(puzzle, not all(e.get("solution") for e in puzzle["entries"]))
     if out or not all(e.get("solution") for e in puzzle["entries"]):
         return out
     letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}

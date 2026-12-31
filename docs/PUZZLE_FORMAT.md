@@ -664,6 +664,9 @@ solved puzzle the answers of one name read in their line and share no square (`o
 different letters, both written there (Listener 4019), beside a `fullSquares` grant: `words` is the preamble's for it and `reads` what those
 letters say along the rows. A solved one has one such square a row, the same turned half round, and every row and column is its answers
 end to end, one letter of each clash read across and the other down (`open_grid.row_clash_faults`).
+`"clashes": {"words": ...}` is a page whose preamble counts such squares after the blank ones (Listener 4252), whose `fullSquares` grant
+counts both kinds together. A solved one has so many, and in each an across answer reads the one letter and a down answer the other
+(`open_grid.clash_faults`).
 `"fault": {"words": ..., "column": 7, "pairs": ["L", "TV", ...], "spells": ...}` is an `either` page whose clues are of another grid, a
 row deeper, which breaks along one column (from 0), the part left of it going up a row (Listener 4122). `words` is the preamble's for it,
 `pairs` the letters of that column in each row before the break and `spells` the phrase whose last word is their first letters and one
