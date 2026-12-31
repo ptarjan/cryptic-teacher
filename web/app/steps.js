@@ -293,6 +293,9 @@ import { addressUrl } from "./open.js";
     return spotting.length > 0 && spotting.every((s) => isShown(e, s.key));
   }
 
+  // A clue that is only a number ("36000", Listener 4023) has no words: nothing in it to point at, and no kind on
+  // offer describes it. Its steps are told, never asked.
+  export const bareNumber = (text) => /\d/.test(text) && !/\p{L}/u.test(text);
   // The Clue type step's answer printed by another step: Pieces and the walkthrough name the mechanism, so asking
   // it then would be a quiz on a printed answer.
   export const typePrinted = (e) => ["blocks", "walkthrough"].some((k) => isShown(e, k));

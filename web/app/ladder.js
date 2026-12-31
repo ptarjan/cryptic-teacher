@@ -13,7 +13,7 @@ import { enteredHTML, lostParts, wordplaySteps } from "./walkthrough.js";
 import { builtLetters, formulaOf } from "./formula.js";
 import { at } from "./open.js";
 import {
-  DEVICE_RULES, familyOf, familyRuleHTML, INDICATOR_OPS, indicatorKey, indicatorOps, indicatorRulesHTML, isShown,
+  DEVICE_RULES, familyOf, familyRuleHTML, INDICATOR_OPS, indicatorKey, indicatorOps, indicatorRulesHTML, bareNumber, isShown,
   learnHref, rungBase, TYPES
 } from "./steps.js";
 
@@ -127,6 +127,13 @@ import {
     return !t.length ? "" : `<p class="mechanism">Mechanism: ${t.map(typeName).join(" + ")}.</p>`;
   }
 
+  // A sum whose clue is only a number: nothing is put into it, so the family's own blurb does not fit.
+  const BARE_SUM = "The clue is a number and nothing else. This puzzle's preamble says how an answer and that number are tied: work back from the number to the answer.";
+
+  // A bare number's one piece is the clue itself: there is nothing to hand over apart from the Solution, which
+  // says what the number is.
+  const wholeNumber = (clue, blocks) => bareNumber(clue) && blocks.length === 1;
+
   // What kind of clue it is.
   function typeStep({ ann, clue, t, steps }) {
     // Only the dominant family: a headline names one mechanism. The rung's quiz (familyAsk) accepts the others.
@@ -141,6 +148,7 @@ import {
       label: STEP_LABELS.type,
       html: [family].map((f) => `<p><strong>${esc(maskAnswer(f.label, ann.answer))}</strong>. ` +
         `${esc(maskAnswer(f.name === "anagram" && partAnagram(ann) ? ANAGRAM_PART
+          : f.name === "sum" && bareNumber(clue) ? BARE_SUM
           : f.name === "charade" && movedCharade(ann) ? CHARADE_MOVED : lost ? LOSES_LETTERS : f.blurb,
           ann.answer))}</p>`).join(""),
       rule: familyRuleHTML(family, clue, ann)
@@ -191,6 +199,9 @@ import {
             esc(S.P.themeClue.replace("-across", "A").replace("-down", "D"))}: <q>${escClue(theme.clue.text)}</q></p>`
           : `<p>No words in this clue define the answer: the puzzle's preamble
           does: <q>${esc(S.P.preamble || "")}</q></p>`;
+    } else if (!defs.length && bareNumber(clue)) {
+      // A bare number has no words to be a definition, so there is no rung to say so.
+      return null;
     } else if (ann.wordplayOnly && !defs.length) {
       // An old-style clue that is wordplay from end to end: nothing to underline, so the rung tells.
       return `<p>No words in this clue define the answer: every word of it is wordplay,
@@ -305,9 +316,9 @@ import {
   }
 
   // The parts the answer is built from, handed over one at a time.
-  function piecesStep({ ann, isDD, isCD, blocks, srcNote, mechanics, steps }) {
+  function piecesStep({ ann, clue, isDD, isCD, blocks, srcNote, mechanics, steps }) {
     const shows = (b) => blockShows(ann, b);
-    if (!blocks.some(shows)) return;
+    if (!blocks.some(shows) || wholeNumber(clue, blocks)) return;
     // A linked abbreviation is a convention the glossary explains; unlinked letters were worked out from the clue.
     // Without that a solver cannot tell "think harder" from "look this up once".
     const glossaryHref = (b) => {
@@ -368,7 +379,7 @@ import {
   }
 
   // The Solution: the derivation step by step, and why the answer fits the definition.
-  function solutionStep({ ann, isLit, wclue, srcNote, mechanics, steps }) {
+  function solutionStep({ ann, clue, isLit, wclue, blocks, srcNote, mechanics, steps }) {
     // Why the definition means the answer: no rung above says it. It goes last, just before the answer.
     const prose = { ...(ann.explanation || {}) };
     // The word the clue solves to. Where the grid holds it altered, only enteredHTML's line shows that form.
@@ -389,6 +400,9 @@ import {
         read straight, it describes <span class="gives">${esc(word)}</span>.</p>`
       : prose.definitionFit && ann.definedByPreamble
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the ${S.P.preamble ? "preamble" : S.P.preambleReport ? "special instructions" : "theme"} →<span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
+      // A bare number has no definition to draw the arrow from.
+      : prose.definitionFit && bareNumber(clue) && !(ann.definitions || []).length
+      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b><span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
       : prose.definitionFit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>${(ann.definitions || []).map((d, k) =>
           `<mark class="${k ? "def2" : "def"}">${escClue(d.text)}</mark>`).join(" and ")
@@ -430,7 +444,9 @@ import {
     const pick = ann.pick
       ? `<details class="nice-clue pick-clue">${mark("Solvers' pick", TIPS.pick)} <a href="${at("enjoyment/#solvers-pick")}" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
-    const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
+    const whole = wholeNumber(clue, blocks) && blocks[0].note
+      ? `<p><b class="wt-part">What the number is</b>${esc(blocks[0].note.charAt(0).toUpperCase() + blocks[0].note.slice(1))}</p>` : "";
+    const wtBody = (wpPart, mech) => mech + whole + joke + wpPart + trick + fit + note +
       (fit ? "" : `<p>Answer: <span class="gives">${esc(word)}</span></p>`) + enteredHTML(ann) + marks;
     if (!ann.fromBlog) steps.push({
       key: "walkthrough",
