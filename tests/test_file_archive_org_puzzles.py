@@ -11032,6 +11032,15 @@ check("run_on_foot: the first run-on line under a heading", 4987, f.run_on_foot(
 check("run_on_foot: the Quickie band over it", 4930, f.run_on_foot(_roc + _rob + _roq, _rog))
 check("run_on_foot: the cryptic alone has none", None, f.run_on_foot(_roc, _rog))
 check("run_on_foot: a run-on line under no heading is the cryptic's own", None, f.run_on_foot(_roq, _rog))
+# vouched_held: a linked answer's hint, filed on its leader, stands behind each of its lights (cryptic-21089 REAL ESTATE).
+_vh = [{"number": 25, "direction": "across", "length": 4, "solution": "REAL", "group": ["25-across", "26-across"],
+        "annotation": {"explanation": {"surface": "x"}}},
+       {"number": 26, "direction": "across", "length": 6, "solution": "ESTATE"},
+       {"number": 27, "direction": "across", "length": 6, "solution": "BIGAMY"}]
+check("vouched_held: the leader's hint vouches for its linked light, not for another", {"25-across": "REAL", "26-across": "ESTATE"},
+      f.vouched_held("test-1", _vh))
+check("vouched_held: a leader with no hint vouches for none", {},
+      f.vouched_held("test-1", [{k: v for k, v in e.items() if k != "annotation"} for e in _vh]))
 # tele_numbered_found: the numbered window's heading over the cryptic's lists, the Quick's ACROSS having taken the title.
 _nt = (3176, 4472, 3313, 4513)
 _nh = [(3340, 3440, 3480, 3480, "ACROSS"), (3832, 3435, 3940, 3478, "DOWN")]

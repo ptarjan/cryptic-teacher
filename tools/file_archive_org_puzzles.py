@@ -38084,15 +38084,20 @@ def vouched_held(pid, entries, printed=None):
     - a source_answer_wrong row's corrected word for puzzle `pid` (fetch_puzzle.SOURCE_ANSWER_WRONG: evidence
       that settles it, the paper's key or a scan being the wrong one).
     An answer that row lists as served (the wrong word) is vouched by neither. Hand-read lights are the
-    merge's (provenance.hand_lights); a word whose length is not its light's is no answer."""
+    merge's (provenance.hand_lights); a word whose length is not its light's is no answer.
+    A linked answer's annotation is filed on its leader and builds the whole answer, so it vouches for every light
+    of the leader's group: cryptic-21089's 26-across ("See 25", ESTATE of REAL ESTATE) was dropped for having none."""
     from fetch_puzzle import SOURCE_ANSWER_WRONG
     out = {}
+    linked = {lid for e in entries or () if isinstance(e.get("annotation"), dict) and any(e["annotation"].values())
+              for lid in e.get("group") or ()}
     for e in entries or ():
         lid, a = entry_id(e), e.get("solution")
         if not a or len(a) != e.get("length"):
             continue
         served, corrected = (SOURCE_ANSWER_WRONG.get((pid, lid)) or (None, None, None))[:2]
         if a != served and (a == corrected or (printed or {}).get(lid) == a
+                            or lid in linked
                             or isinstance(e.get("annotation"), dict) and any(e["annotation"].values())):
             out[lid] = a
     return out
