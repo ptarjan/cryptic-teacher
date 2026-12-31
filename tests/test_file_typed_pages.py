@@ -1937,7 +1937,7 @@ def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_re
     fgl = SimpleNamespace(blocked=lambda rows: False)
     ours = lambda **fit: [{"grid": "ours", "fit": {"exact": True, "rows": FOURS, "printed": [], "disagree": [], **fit}}]
     fixed, free = rules("-1", "-1"), rules("any", "any")
-    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told, *_: ([{"grid": "told"}], told.get("rows") or FOURS, None)
+    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told, *_, **__: ([{"grid": "told"}], told.get("rows") or FOURS, None)
     try:
         go = lambda row, ours, typed_={}, told=None: typed.altered_grid(fgl, "listener-7", row, said, ours, typed_, told)
         grids, rows, cells, why = go(fixed, ours())
@@ -1977,7 +1977,7 @@ def test_a_bar_our_reader_misread_gives_way_to_the_printed_solution_alone():
     def go(told=told, typed_=two, width=1.6, rows_=misread):
         ours = [{"grid": {"sides": {edge: width}, "thin": 1.0}, "fit": {"exact": True, "rows": rows_, "printed": [], "disagree": []}}]
         return typed.altered_grid(fgl, "listener-7", row, said, ours, typed_, told)
-    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told, *_: ([{"grid": "told"}], told["rows"], None)
+    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told, *_, **__: ([{"grid": "told"}], told["rows"], None)
     try:
         assert go()[1] == rows and go()[3] is None
         held = "two grids fit them"
