@@ -10992,13 +10992,13 @@ def main(argv=None):
         typed_lines = {name: held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])[0] or {}
                        for name, folder in pages[pid].items()}
         bare = count_alone({name: said for name, said in typed_lines.items() if said}, own)
+        grids = blocks_of(pid)
+        drawn = typed_grid(None, grids)[0] if grids else None
         if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)),
-                              alone=bare)):
+                              alone=bare, lengths=lengths_of(drawn) if drawn else None)):
             return
         clues, by, alike, _ = got
         own = own_left(pid, clues, own)
-        grids = blocks_of(pid)
-        drawn = typed_grid(None, grids)[0] if grids else None
         seconds = []
         if further and not drawn:
             row["result"] = "held: two clues at one light, and no typed grid to count their lights on"
@@ -11058,6 +11058,7 @@ def main(argv=None):
         row["date"] = puzzle["date"]
         paired_brackets(puzzle, by)
         printed_repeats(puzzle, by, pages[pid])
+        mark_rebuilt(puzzle, row)
         stem = stem_of[pid]
         import puzzle_write
         if (not (puzzle.get("preamble") or puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"))
