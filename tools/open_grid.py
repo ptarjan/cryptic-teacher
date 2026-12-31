@@ -134,6 +134,24 @@ def stops(puzzle):
     return way_of(puzzle) == "heading" or option(puzzle, "stops")
 
 
+#: The words by which a page whose lines each state their `path` counts the squares its lights conflict in (Listener 3534).
+CONFLICT = re.compile(r"\bconflict\s+between\s+(?:the\s+)?(?:lights|answers|entries)\b", re.I)
+
+
+def conflicts(puzzle):
+    """How many squares take a letter from each of their lines, by a counted `fullSquares` grant of CONFLICT's words, or 0."""
+    counts = {g["count"] for g in full_squares.granted(puzzle) if "count" in g and CONFLICT.search(g["words"])}
+    return counts.pop() if "openGrid" in puzzle and way_of(puzzle) is None and len(counts) == 1 else 0
+
+
+def conflict_faults(squares, laid):
+    """Which of the `squares` {square: the letters it holds} do not hold just the different letters that the lines `laid`
+    [{square: letter}] put there, each once: a letter more is the fill's own, and one line alone, or lines that agree, conflict in none."""
+    put = {sq: sorted({one[sq] for one in laid if sq in one}) for sq in squares}
+    return [f"openGrid: {sq[0]},{sq[1]} holds {held}, and its lines put {' and '.join(put[sq]) or 'nothing'} there"
+            for sq, held in sorted(squares.items()) if len(put[sq]) < 2 or put[sq] != sorted(held)]
+
+
 def placeable(puzzle):
     """Whether tools/place_lines.py can search for each line's place from its printed number: not where the list alone
     gives most numbers, nor where a square may hold several letters or none, so that a count does not tell a line's squares."""
@@ -1999,6 +2017,7 @@ def crossed_faults(puzzle, letters):
     names += [f"unclued {k} {item['solution']}" for k, item in enumerate(bare, 1)]
     guessed = [0.0] * (len(lines) - len(bare)) + [guess_bits(item["solution"]) for item in bare]
     mines, met = {sq for sq, ch in letters.items() if not ch}, Counter()
+    clash = {sq: held for sq, held in letters.items() if len(held) > 1} if conflicts(puzzle) else {}
     dashed, lists = dashed_square(puzzle) if way == "knights" else None, {id(item): list_ for item, list_ in headings(puzzle)}
     for name, item, squares in zip(names, lines, start):
         at = next(iter(squares), None)
@@ -2028,7 +2047,7 @@ def crossed_faults(puzzle, letters):
             fits, why = layings(puzzle, item, at), None
             own.append(log2(max(len(fits), 1)))
         # What a pocket's square holds before the two letters in the pocket is on the table, for every line through it.
-        fits = [one for one in fits if all(letters.get(sq) == ch or sq in holes and letters.get(sq, "")[:1] == ch
+        fits = [one for one in fits if all(letters.get(sq) == ch or sq in holes and letters.get(sq, "")[:1] == ch or ch in clash.get(sq, "")
                                            for sq, ch in one.items())]
         if not fits:
             out.append(f"openGrid: {name}: {why or 'does not read from its number in the grid as the page lays it'}")
@@ -2036,6 +2055,7 @@ def crossed_faults(puzzle, letters):
         run_through |= {sq for one in fits for sq in one}
     if out:
         return out
+    out += conflict_faults(clash, laid)
     uses = Counter(sq for one in laid for sq in one)
     if bare := sorted(sq for sq, ch in letters.items() if ch and sq not in run_through):
         out.append(f"openGrid: no line runs through these squares, so leave them empty: {bare[:5]}")
@@ -2055,6 +2075,9 @@ def crossed_faults(puzzle, letters):
     where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in
     total, own = total + start_bits(puzzle, start, len(letters)) + where, [bits + more for bits, more in zip(own, free)]
     total, own = total + sum(guessed), [bits + more for bits, more in zip(own, guessed)]
+    if clash:       # which squares conflict is the fill's choice, and only lines that put one letter there agree
+        total += log2(comb(len(letters), len(clash)))
+        laid = [{(sq, ch) if sq in clash else sq: ch for sq, ch in one.items()} for one in laid]
     return out + unproved(names, laid, total, own)
 
 

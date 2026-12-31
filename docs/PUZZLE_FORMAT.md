@@ -686,7 +686,10 @@ line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose ca
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
 does not print (the Athwart clues of 3902, or a whole list beside a diagram with none, Listeners 3515 and 4162: each reader types it as `.loose` lines, `- [1] clue (5)`); a line's `path` then starts where the solve says, and that choice counts
-against the proof. Where that page lists its clues "in what would be the
+against the proof. Where the preamble counts squares with "a conflict between lights" (Listener 3534: 13, each the name of a Greek letter), a
+`fullSquares` grant with that `count`, each such square holds just the different letters its lines put there, two at least, and a line reads
+through it by its own one; the choice of the squares counts against the proof, and only lines with the same letter there agree
+(`open_grid.conflicts`). Where that page lists its clues "in what would be the
 numerical order of lights" (Listener 3298), each line has to start no earlier along the rows than the one above it, and the starts count
 as one choice of squares in order (`open_grid.in_turn`). One answer may be marked whole in one square ("the treasure at 55. All of the treasure should
 be marked with one X", 3298): a person files a `markedSquare` grant of those words, and the line's `path` is that square alone. It has to be the

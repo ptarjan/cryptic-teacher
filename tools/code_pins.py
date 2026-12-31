@@ -680,6 +680,10 @@ STANDS = {
     # And a star after a way letter's round brackets, "(14[R])*" (puzzle_integrity.check_paths): asked only of a `lightPaths` puzzle.
     "3f8e233d61a6fe8b": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "5f09c42c2c45fb54": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # Squares counted where the lines of a page that states their paths conflict (open_grid.conflicts, full_squares): asked only of a
+    # puzzle with `openGrid`, which only typed pages file. So no read or join changes. The keys named are those of master before the edits.
+    "72830ff0364f4c84": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "eb2a355ff3bcdd0e": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

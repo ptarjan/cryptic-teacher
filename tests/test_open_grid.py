@@ -1213,6 +1213,31 @@ def test_stated_paths_stand_when_they_follow_one_method_and_cross():
     assert "does not start" in open_grid.faults(back)[0]
 
 
+def test_a_page_counts_the_squares_where_its_stated_paths_conflict():
+    """Listener 3534: "13 squares where there is a conflict between lights", each holding a letter from every line that differs there."""
+    words = "There is 1 square where there is a conflict between lights"
+
+    def conflicting(held, told=words):
+        p = traced(None, lattice())
+        item = p["offGrid"][0]           # the top row's line puts a Z where the others have the second letter
+        item["solution"] = item["solution"][0] + "Z" + item["solution"][2:]
+        row = p["entries"][0]
+        was = row["solution"]
+        row.update(solution=was[0] + held + was[2:], split="/".join((was[0], held, *was[2:])))
+        return {**p, "preambleGrants": [{"grants": ["fullSquares"], "count": 1, "words": told}],
+                "fullSquares": [{"x": 1, "y": 0, "holds": held}]}
+    both = traced(None, lattice())["entries"][0]["solution"][1] + "Z"
+    p = conflicting(both)
+    assert open_grid.faults(p) == [] == open_grid.faults(conflicting(both[::-1]))
+    assert "1,0 holds" in open_grid.faults(conflicting(both + "Q"))[0]      # a letter no line puts there
+    assert "does not read" in open_grid.faults(conflicting(both[0]))[0]     # one that a line puts there is left out
+    assert "does not read" in open_grid.faults(conflicting(both, "Letters may share a square"))[0]     # not what the page says
+    laid = {puzzle_io.entry_id(e): full_squares.parts(e) for e in p["entries"]}
+    assert full_squares.worked_out({**p, "fullSquares": []}, laid) == (p["fullSquares"], None)
+    assert full_squares.worked_out({**p, "fullSquares": [], "openGrid": {"way": "path"}}, laid)[1]
+    assert open_grid.conflict_faults({(0, 0): "AB"}, [{(0, 0): "A"}, {(0, 0): "A"}]) == ["openGrid: 0,0 holds AB, and its lines put A there"]
+
+
 def with_unclued(word="PERPENDICULAR"):
     """A page of 13 x 3 whose clue lines are its columns, up and down, and whose top row is one unclued entry."""
     p = traced(None, [([(x, y) for y in ys], "") for x in range(13) for ys in (range(3), range(2, -1, -1))], (word, "ABCDEFGHIJKLM", "NOPQRSTUVWXYZ"))
