@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1331,16 +1332,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Worked on a farm and drew about",
+    "text": "Worked on a farm and drew about £2",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "TILLED",
-   "annotationWithheld": {
-    "why": "Held as 'Worked on a farm and drew about': TILLED fits the definition and TIED (drew) could go about LL, but no clue word gives LL; the clue looks cut short and no page image exists.",
-    "clue": "Worked on a farm and drew about",
-    "answer": "TILLED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worked on a farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drew",
+       "at": 21,
+       "gives": "TIED",
+       "note": "to draw a match is to finish level"
+      },
+      {
+       "words": "£2",
+       "at": 32,
+       "gives": "LL",
+       "note": "L is an abbreviation for a pound sterling, and here there are a couple of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm labourer took home roughly two pounds in wages.",
+     "walkthrough": "'Drew about £2' sounds like picking up a small wage; the drawing is done in a match that nobody wins.",
+     "definitionFit": "To prepare soil for crops by ploughing is agricultural labour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drew"
+    }
    }
   },
   {
