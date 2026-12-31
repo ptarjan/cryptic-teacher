@@ -154,6 +154,11 @@
     "answer": "RANKLE",
     "sure": 97,
     "flag": false
+   },
+   "25-across": {
+    "answer": "GEYSER",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -254,11 +259,32 @@
     "countFrom": "grid"
    },
    "solution": "LEAP",
-   "annotationWithheld": {
-    "why": "\"The ale appears to please all our guests, Ethel\" (hidden): LEAP is hidden in 'ale appears', but the clue is only the hiding sentence and its label, and no word defines the answer",
-    "clue": "\"The ale appears to please all our guests, Ethel\" (hidden).",
-    "answer": "LEAP",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 51,
+       "note": "the label says the entry sits as a run of letters inside the quoted sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The ale appears to please all our guests, Ethel",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host tells Ethel that the beer is going down well with the company.",
+     "walkthrough": "The sentence is only a hiding place and nothing in it defines the answer, a word for a big jump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ale"
+    }
    }
   },
   {
@@ -1434,15 +1460,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mind of spring.",
+    "text": "Kind of spring.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "GEYSER",
-   "annotationWithheld": {
-    "why": "'Mind of spring' as held does not define GEYSER; the paper most likely printed 'Kind of spring' (compare 'Kind of raft'), but the text was typed off a page image that cannot be opened here to confirm it",
-    "clue": "Mind of spring.",
-    "answer": "GEYSER"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of spring",
+       "at": 0,
+       "note": "think of water coming out of the ground, not of a season or a coil of metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It might be a type of season, or a type of metal coil.",
+     "walkthrough": "'Spring' has several senses, and the season comes to mind first; the one wanted is hot and shoots into the air.",
+     "definitionFit": "It is a natural hot source that throws up jets of water and steam, as in Iceland or Yellowstone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   }
  ]
