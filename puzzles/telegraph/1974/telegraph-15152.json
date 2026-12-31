@@ -83,6 +83,26 @@
     "answer": "ACTS",
     "sure": 88,
     "flag": false
+   },
+   "12-across": {
+    "answer": "TOP",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ORBS",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "SETTING",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "STUD",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -427,15 +447,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "There's a lot in West but none in apparently",
+    "text": "There's a lot in West Virginia, but none in California, apparently",
     "enumeration": "4"
    },
    "solution": "COAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'There's a lot in West but none in apparently': words are missing after 'West' and after 'none in' (two place names, it seems), no scan exists, and the wordplay cannot be stated without them.",
-    "clue": "There's a lot in West but none in apparently",
-    "answer": "COAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a lot in West Virginia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "pick": 2,
+       "note": "one thing being in another means it is placed between that other's letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "California",
+       "at": 44,
+       "gives": "CAL",
+       "note": "Cal is an old abbreviation for the American state"
+      },
+      {
+       "words": "none",
+       "at": 36,
+       "gives": "O",
+       "note": "none is nought, and the figure 0 looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One American state is rich in something that another seems to lack entirely.",
+     "walkthrough": "West Virginia is an Appalachian mining state. The clue seems to deny California the stuff, yet 'none' is exactly what must be put into the state's short name.",
+     "definitionFit": "West Virginia is famous for its mines, so this fuel is something found there in quantity."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -553,15 +608,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Some intruders from caused his downfall",
+    "text": "Some intruders from Spain caused his downfall",
     "enumeration": "4"
    },
    "solution": "INCA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Some intruders from caused his downfall': the place name after 'from' is missing and no scan exists to supply it, so the definition is incomplete.",
-    "clue": "Some intruders from caused his downfall",
-    "answer": "INCA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some intruders from Spain caused his downfall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so just a portion of the text that follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intruders from Spain caused his downfall",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Spanish invaders brought about a man's ruin.",
+     "walkthrough": "The whole clue is also a true description: Pizarro's Spaniards captured the Peruvian ruler Atahualpa in 1532 and had him put to death the next year.",
+     "definitionFit": "The ruler of the Peruvian empire was overthrown by Pizarro's Spanish conquistadors in the 1530s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -573,15 +656,33 @@
    },
    "length": 3,
    "clue": {
-    "text": "A spinner heading the ages?",
+    "text": "A spinner heading the averages?",
     "enumeration": "3"
    },
    "solution": "TOP",
-   "annotationWithheld": {
-    "why": "Clue held as 'A spinner heading the ages?': 'ages' looks like the tail of a longer word broken over a line (perhaps 'averages'), no scan exists to confirm it, and the second definition makes no sense without it.",
-    "clue": "A spinner heading the ages?",
-    "answer": "TOP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spinner",
+      "at": 0,
+      "meaning": "a child's toy that whirls round on its point"
+     },
+     {
+      "text": "heading the averages",
+      "at": 10,
+      "meaning": "in first place in the table of players' scoring or bowling figures"
+     }
+    ],
+    "explanation": {
+     "surface": "A slow bowler has the best figures of the cricket season.",
+     "walkthrough": "In cricket a spinner is a bowler who makes the ball turn, and the averages are the season's table of players' figures; here the spinner belongs in a toy box.",
+     "definitionFit": "One sense is the whirling toy; the other is being in first place in a league table or list."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spinner"
+    }
    }
   },
   {
@@ -789,15 +890,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "All-round attributes of",
+    "text": "All-round attributes of royalty",
     "enumeration": "4"
    },
    "solution": "ORBS",
-   "annotationWithheld": {
-    "why": "Clue held as 'All-round attributes of': the clue stops after 'of', the noun it needs (whose attributes) is missing, and no scan exists to supply it.",
-    "clue": "All-round attributes of",
-    "answer": "ORBS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All-round attributes of royalty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All-round attributes of royalty",
+       "at": 0,
+       "note": "'all-round' usually means versatile, but here it is literal: objects round in every direction, held by monarchs as emblems of power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kings and queens are praised for their versatile talents.",
+     "walkthrough": "An attribute can be an object that traditionally identifies a person, as well as a quality. The British sovereign is handed one of these at the coronation, along with the sceptre.",
+     "definitionFit": "These are the jewelled globes, topped with a cross, that monarchs carry as part of their regalia."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "All-round"
+    }
    }
   },
   {
@@ -857,15 +980,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Becoming rigid in",
+    "text": "Becoming rigid in decline?",
     "enumeration": "7"
    },
    "solution": "SETTING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Becoming rigid in': the clue stops after 'in', the word that completes the second half is missing, and no scan exists to supply it.",
-    "clue": "Becoming rigid in",
-    "answer": "SETTING",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becoming rigid",
+      "at": 0,
+      "meaning": "going hard, as jelly, concrete or glue does"
+     },
+     {
+      "text": "in decline",
+      "at": 15,
+      "meaning": "sinking, as the sun does in the evening"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's joints are stiffening as their health fails.",
+     "walkthrough": "The 'decline' is not one of health or fortune: think of the sun at the end of the day.",
+     "definitionFit": "Concrete that goes hard and a sun that sinks below the horizon are both described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decline"
+    }
    }
   },
   {
@@ -877,15 +1017,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not much of a to be put right",
+    "text": "Not much of a dog, but fit to be put right",
     "enumeration": "7"
    },
    "solution": "CURABLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Not much of a to be put right': the noun after 'Not much of a' (probably a dog) and perhaps a further word are missing, and no scan exists to supply them.",
-    "clue": "Not much of a to be put right",
-    "answer": "CURABLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be put right",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not much of a dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a worthless mongrel, a poor specimen of its kind"
+      },
+      {
+       "words": "fit",
+       "at": 23,
+       "gives": "ABLE",
+       "note": "fit can mean capable or competent, which is able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor specimen of a hound is still healthy enough to be sorted out.",
+     "walkthrough": "'Fit to be put right' reads as one phrase and could define the answer by itself, but 'fit' is needed for the wordplay.",
+     "definitionFit": "An illness that can be put right is one that treatment will remedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
    }
   },
   {
@@ -938,15 +1106,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "If Ulster's ruined, all to save it will be",
+    "text": "If Ulster's ruined, all efforts to save it will be",
     "enumeration": "9"
    },
    "solution": "FRUITLESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'If Ulster's ruined, all to save it will be': a noun is missing after 'all' (such as 'attempts' or 'efforts'), no scan exists to supply it, and the definition does not read without it.",
-    "clue": "If Ulster's ruined, all to save it will be",
-    "answer": "FRUITLESS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all efforts to save it will be",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruined",
+       "at": 12,
+       "note": "something ruined is wrecked, so its parts no longer stand in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If Ulster's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once Northern Ireland is wrecked, nobody will be able to rescue it.",
+     "walkthrough": "The clue dates from 1974, during the Troubles in Northern Ireland, so it read like a gloomy political comment. The definition describes the efforts, not the province.",
+     "definitionFit": "Efforts that cannot rescue something already ruined are in vain and produce no result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruined"
+    }
    }
   },
   {
@@ -958,15 +1153,42 @@
    },
    "length": 3,
    "clue": {
-    "text": "The god from received protection",
+    "text": "The god from whom Sulla received protection",
     "enumeration": "3"
    },
    "solution": "LAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'The god from received protection': the words after 'from' saying who received protection are missing, and no scan exists to supply them.",
-    "clue": "The god from received protection",
-    "answer": "LAR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from whom",
+       "at": 8,
+       "note": "'from' points to a source, so the wanted letters are taken out of the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sulla received protection",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman dictator was kept safe by a deity.",
+     "walkthrough": "Sulla was a Roman general and dictator. The whole clue also hints at the kind of god: one of the guardian spirits that watched over a Roman household.",
+     "definitionFit": "In ancient Rome this was a guardian deity of the house and family, usually met in the plural, Lares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -1031,18 +1253,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "Lamb I bring in for ber",
-    "enumeration": "4",
-    "asPrinted": [
-     "ber"
-    ]
+    "text": "Lamb I bring in for a member",
+    "enumeration": "4"
    },
    "solution": "LIMB",
-   "annotationWithheld": {
-    "why": "Clue held as 'Lamb I bring in for ber': 'ber' looks like the tail of a word broken over a line (probably 'a member'), no scan exists to confirm it, and both the definition and the letter to be replaced are lost.",
-    "clue": "Lamb I bring in for ber",
-    "answer": "LIMB",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "member",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "bring in for",
+       "at": 7,
+       "note": "to bring in one player for another is to make a substitution, so one letter takes another's place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lamb",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "I",
+       "at": 5,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fetches meat, or a young sheep, for a person who belongs to the club.",
+     "walkthrough": "'For a member' sounds like a favour done for somebody in a club, but 'for' means 'in place of' and the member is part of a body.",
+     "definitionFit": "An arm or a leg is a member of the body, an older sense of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -1235,15 +1491,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "A boss offering stable ment?",
+    "text": "A boss offering stable employment?",
     "enumeration": "4"
    },
    "solution": "STUD",
-   "annotationWithheld": {
-    "why": "Clue held as 'A boss offering stable ment?': 'ment' is the tail of a word broken over a line (perhaps 'employment'), no scan exists to confirm it, and the second definition makes no sense without it.",
-    "clue": "A boss offering stable ment?",
-    "answer": "STUD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boss",
+      "at": 0,
+      "meaning": "a raised knob or ornamental nail head, as on a shield or a door"
+     },
+     {
+      "text": "offering stable employment",
+      "at": 7,
+      "meaning": "giving work among horses, as a breeding establishment does"
+     }
+    ],
+    "explanation": {
+     "surface": "An employer has secure jobs to give.",
+     "walkthrough": "The boss is not a manager and the employment is not necessarily secure: one is an ornamental knob, and the other is work in a stable.",
+     "definitionFit": "One sense is a projecting knob or nail head; the other is a horse-breeding farm, where the jobs are in stables."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
    }
   },
   {
@@ -1255,15 +1529,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "Instructs X in broken",
+    "text": "Instructs X in broken English",
     "enumeration": "10"
    },
    "solution": "ENLIGHTENS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Instructs X in broken': the word after 'broken' that supplies the anagram letters (it must be 'English') is missing, and no scan exists to supply it.",
-    "clue": "Instructs X in broken",
-    "answer": "ENLIGHTENS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instructs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "being in something means sitting inside it, with letters on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 15,
+         "note": "something broken is in pieces, which can be put together in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "English",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "X",
+       "at": 10,
+       "gives": "TEN",
+       "note": "X is the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher with a poor grasp of the language gives lessons to an unnamed person.",
+     "walkthrough": "'X' looks like an unnamed pupil, and 'broken English' like a foreigner's halting speech; X is a number here.",
+     "definitionFit": "To instruct people is to give them knowledge or insight they lacked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "X"
+    }
    }
   }
  ]
