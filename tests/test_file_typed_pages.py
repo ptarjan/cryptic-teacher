@@ -4920,8 +4920,10 @@ def test_a_light_that_turns_a_corner_is_one_unclued_light():
     bent = [[(1, 0), (0, 0), (0, 1), (0, 2)]]
     rows, numbers = ["...", "b..", "..."], {(0, 1): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4}
     clued = ["1-down", "2-down", "3-across", "4-across"]
-    assert "runs of two" in typed.printed_lights(rows, numbers, clued, "Solve.", ["Solve."] * 2)[2]
-    assert not typed.printed_lights(rows, numbers, clued, "Solve.", ["Solve."] * 2, {"bent": typed.settled_grid.legs(bent)})[2]
+    counted = "The three unclued lights are a set."
+    assert "have no clue" in typed.printed_lights(rows, numbers, clued, counted, ["Solve."] * 2)[2], "the legs count as lights"
+    for said in ("Solve.", counted):
+        assert not typed.printed_lights(rows, numbers, clued, said, ["Solve."] * 2, {"bent": typed.settled_grid.legs(bent)})[2]
 
     def filed(**more):
         return {"entries": [{"number": 1, "direction": "down", "position": {"x": 1, "y": 0}, "length": 3}],
@@ -4933,10 +4935,6 @@ def test_a_light_that_turns_a_corner_is_one_unclued_light():
     assert "not filed as one" in typed.corner_lights(filed(unnumberedRuns=[]), bent)
     clue = {"number": 3, "direction": "down", "position": {"x": 0, "y": 0}, "length": 2}
     assert "3-down" in typed.corner_lights(filed(entries=[clue]), bent)
-
-
-if __name__ == "__main__":
-    _calls.run(globals())
 
 
 def test_a_clue_in_italics_may_count_other_words_than_its_light():
@@ -4954,3 +4952,7 @@ def test_a_clue_in_italics_may_count_other_words_than_its_light():
         {"number": 15, "direction": "across", "clue": clue("Line taken to sound a count", "5")}]}
     assert rows.count_waived(puzzle, "1-across", [14], 9) and not rows.count_waived(puzzle, "15-across", [5], 4)
     assert not rows.count_waived({**puzzle, "preamble": "The other clues are normal."}, "1-across", [14], 9)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
