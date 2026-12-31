@@ -23,6 +23,9 @@ main(async () => {
   const themed = ladderSteps(ann, "See 2 down")[0].html;
   check(themed.includes("no clue of its own") && themed.includes("the answer at 2D states it") && !themed.includes("(four words)"),
     "it sends the solver to that light, not to its length");
+  S.P.entries[0].solution = "CLAUDIUS";
+  check(ladderSteps(ann, "(four words)")[0].html.includes("this answer states it"), "the theme light is not sent to itself");
+  delete S.P.entries[0].solution;
   S.P.entries[0].clue.text = "The theme of the day (4)";
   check(ladderSteps(ann, "See 2 down")[0].html.includes("stated in the clue of 2D: <q>The theme of the day"), "a worded theme clue is quoted");
   S.P = { preamble: "The actions of 48 <in> 49 provided the idea.", entries: [] };

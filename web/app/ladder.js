@@ -165,10 +165,13 @@ import {
       // A light whose clue gives no words to work has no wordplay either (preamble_grants.pointed_at).
       if (theme && !ann.wordplay && !ann.fromBlog && !(ann.blocks || []).length) {
         const at = esc(S.P.themeClue.replace("-across", "A").replace("-down", "D"));
-        // A theme clue that prints only its length states the theme by its answer, which is not given away here.
+        // A theme clue that prints only its length states the theme by its answer, which is not given away here; on
+        // that light itself the answer is this one.
+        const letters = (s) => String(s || "").replace(/[^a-z]/gi, "").toUpperCase();
+        const own = letters(theme.solution) && letters(theme.solution) === letters(ann.answer);
         return `<p>This light has no clue of its own: the puzzle's theme says what goes here, ${
-          /^\s*(\([^()]*\))?\s*$/.test(theme.clue.text || "") ? `and the answer at ${at} states it.`
-            : `stated in the clue of ${at}: <q>${escClue(theme.clue.text)}</q>`}</p>`;
+          !/^\s*(\([^()]*\))?\s*$/.test(theme.clue.text || "") ? `stated in the clue of ${at}: <q>${escClue(theme.clue.text)}</q>`
+            : own ? "and this answer states it." : `and the answer at ${at} states it.`}</p>`;
       }
       if (!ann.wordplay && !ann.fromBlog && !theme) {
         return `<p>This light has no clue of its own: ${S.P.preambleReport
