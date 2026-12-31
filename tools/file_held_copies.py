@@ -39,6 +39,7 @@ import collections
 import copy
 import datetime
 import downloads
+from enumeration import COUNT
 import itertools
 import json
 import os
@@ -238,23 +239,8 @@ def apart(line):
     return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))
 
 
-def unclosed_count(text):
-    """(words, count) of a line ending in a count whose ")" the print lost, "snake-bite (6-4", else None. The count stands
-    only where it fills the clue's light, which the caller checks."""
-    opened = re.search(r"\([^()]*$", text or "")
-    m = opened and COUNT.match(text + ")", len(text[:opened.start()].rstrip()))
-    if not m or not text[:m.start()].strip():
-        return None
-    return text[:m.start()].rstrip(), re.sub(r"\s", "", m.group(1))
-
-
 #: A printed number typed alone, its line holding no words.
 BARE = re.compile(r"^[AD] \d{1,2}$")
-#: The count a typed clue ends with: an apostrophe ("5'1,4") and a colon ("3,2,6:4,2,3") are marks a paper prints, and a
-#: stop or dots of omission the print sets inside the bracket, "(7.)", "(4,3,6 ...)", are no part of it.
-COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
-
-
 #: An ellipsis the page prints after a clue's count, "in combat (7) . . .": it runs on into the next clue, so it is the
 #: words' and the count goes last, as filed clues keep it. Some readers type the count again after the dots.
 RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s?\.|\u2026)(?:\s*\1)?\s*$")

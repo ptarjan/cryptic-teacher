@@ -6178,11 +6178,11 @@ def rebuilt_counts(readings, lengths, damaged=None):
 
 def closed_counts(readings, lengths):
     """Take off each clue of `readings` ({reader: {light: (text, count)}}, changed in place) a count whose ")" the print
-    lost (held_copies.unclosed_count), where it fills the light, or the lights its label names (`lengths`: {light:
+    lost (enumeration.unclosed_count), where it fills the light, or the lights its label names (`lengths`: {light:
     squares}); any other stays in the words."""
     for said in readings.values():
         for light, (text, count) in said.items():
-            if count or not (found := held_copies.unclosed_count(text)):
+            if count or not (found := enumeration.unclosed_count(text)):
                 continue
             named = unlabelled(light, found[0])[1]
             way, other = (("across", "down") if light.endswith("across") else ("down", "across"))

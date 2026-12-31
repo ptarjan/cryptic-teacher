@@ -698,3 +698,18 @@ def hide_brackets(text):
 
 def show_brackets(text):
     return text.translate(str.maketrans(_HELD_BRACKETS, _BRACKETS))
+
+
+#: The count a typed clue ends with: an apostrophe ("5'1,4") and a colon ("3,2,6:4,2,3") are marks a paper prints, and a
+#: stop or dots of omission the print sets inside the bracket, "(7.)", "(4,3,6 ...)", are no part of it.
+COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
+
+
+def unclosed_count(text):
+    """(words, count) of a line ending in a count whose ")" the print lost, "snake-bite (6-4", else None. The count stands
+    only where it fills the clue's light, which the caller checks."""
+    opened = re.search(r"\([^()]*$", text or "")
+    m = opened and COUNT.match(text + ")", len(text[:opened.start()].rstrip()))
+    if not m or not text[:m.start()].strip():
+        return None
+    return text[:m.start()].rstrip(), re.sub(r"\s", "", m.group(1))
