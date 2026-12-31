@@ -119,6 +119,17 @@ def entered(answer, marks):
     return left, left[::-1] if back else left
 
 
+#: Another step stated in words beside a light's "rev.": "(two letters missing)" in its clue, "and 2 letters transposed" in its label
+#: (Listener 49).
+MORE = re.compile(r"\bletters?\s+(?:(?:is|are)\s+)?(?:missing|omitted|transposed|mixed)\b", re.I)
+
+
+def says_more(puzzle, eid):
+    """Whether the page states, in the words of the light `eid`'s label or clue, a step its marks do not give."""
+    e = next(e for e in puzzle["entries"] if groups.entry_id(e) == eid)
+    return any(MORE.search(str(said or "")) for said in (e.get("label"), (e.get("clue") or {}).get("text")))
+
+
 def steps(puzzle, eid, answer, held):
     """(the alteration steps that the page's marks make of `answer`, None), (None, why `held` is not what they make of it), or
     (None, None) where the light has no mark, or marks of one step alone, which any fill may give."""
@@ -126,8 +137,8 @@ def steps(puzzle, eid, answer, held):
     if not marks:
         return None, None
     left, goes_in = entered(answer, marks)
-    if marks == (0, False, True) and held not in (goes_in, answer):
-        return None, None   # "rev." alone does not say that nothing else is done: "(two letters missing)" may stand in the clue
+    if marks == (0, False, True) and held not in (goes_in, answer) and says_more(puzzle, eid):
+        return None, None
     if goes_in != held:
         return None, f"{eid}: by the marks the page prints for it, {answer} goes in as {goes_in or 'nothing'}, not {held}"
     return ([{"op": "deletion", "gives": left}, {"op": "reversal"}] if left not in (answer, held) else None), None
