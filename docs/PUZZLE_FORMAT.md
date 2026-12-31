@@ -217,7 +217,9 @@ grid is full is not filed.
 `cipher`: `{"key": "ENDOPLASMIC", "words": "..."}` where the preamble has some answers entered in cipher, two letters for each of
 theirs: its row and column in a square of a key-word and the rest of the alphabet (Listener 3258; `tools/cipher_square.py`). `words` are the
 preamble's own; a person files it with the solve, which finds `key`. Each answer in cipher has an `alteration` of one step, `encipher`,
-worked out letter by letter; it is every light of two squares to a letter of its clue's count, and no other.
+worked out letter by letter; it is every light of two squares to a letter of its clue's count, and no other. A page that has the answers to its
+starred clues entered in a code it does not describe files `{"pairs": {"A": "TH", "N": "IS", ...}, "words": "..."}` (Listener 3240): only the clues
+with a star, as many as the preamble says, are in code, and each pair is one an answer uses.
 
 `noteNames`: `{"words": "...", "flat": {"x": 1, "y": 6}}` where the answers are made of the names of notes and go in as the notes (the Listener
 book's "Symphony in C", book-31020; `tools/note_entry.py`): the letters A to G, the German H for B, and the sol-fa names with DO for C, so TEA BAG

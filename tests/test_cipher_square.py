@@ -43,4 +43,28 @@ same("one with two is", altered(page(steps=[{"op": "replacement"}]))[0],
 same("a preamble that describes no square has none", cipher_square.faults({**page(), "preamble": "The letter I does service for both I and J."}),
      ["cipher: the preamble describes no square of a key-word and the rest of the alphabet"])
 
+# The other kind: a code the page does not describe, for the clues with a star (Listener 3240).
+CODE = "All clues are normal: whilst the answers to the two asterisked clues must be entered in code."
+
+
+def coded(pairs=None, starred=("*", "*", ""), grid=("PTTH", "THPT", "PALP"), says=CODE):
+    lights = [{"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4, "solution": got,
+               "clue": {"text": star + "Drink", "enumeration": "2" if plain else "4"}, **({"alteration": {"from": plain, "steps": [{"op": "encipher"}]}} if plain else {})}
+              for n, star, got, plain in zip((1, 2, 3), starred, grid, ("SA", "AS", ""))]
+    return {"id": "x-2", "preamble": says, "cipher": {"pairs": pairs or {"A": "TH", "S": "PT"}, "words": "must be entered in code"}, "entries": lights}
+
+
+same("two starred answers in code", altered(coded()), [])
+same("a wrong pair is refused", altered(coded(grid=("PTTH", "THPA", "PALP"))), ["2-across: step 1 'encipher' does not turn AS into THPA"])
+same("a clue that lost its star is refused", cipher_square.faults(coded(starred=("*", "", ""))),
+     ["cipher: the preamble has two answers in code, and the clues with a star are ['1-across']",
+      "cipher: the answers in code are those of the clues with a star, and ['2-across'] are one and not the other"])
+same("a starred answer that went in plain is refused", cipher_square.faults(coded(starred=("*", "", "*")))[0],
+     "cipher: the answers in code are those of the clues with a star, and ['2-across', '3-across'] are one and not the other")
+same("one pair for two letters is refused", cipher_square.faults(coded(pairs={"A": "TH", "S": "TH"})), ["cipher: `pairs` does not give each letter two letters of its own"])
+same("a pair no answer shows is refused", cipher_square.faults(coded(pairs={"A": "TH", "S": "PT", "Q": "XX"})),
+     ["cipher: no answer in code has the letters ['Q'], so nothing in the grid shows their pairs"])
+same("a preamble with no code has none", cipher_square.faults(coded(says="The clues with a star must be entered in code."))[0],
+     "cipher: the preamble has no answers to starred clues entered in code")
+
 sys.exit(1 if fails else 0)
