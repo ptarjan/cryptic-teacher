@@ -257,6 +257,7 @@ import clash_dots  # a dot where two entries clash
 import paired_letters  # letters entered as those a hidden phrase puts above them
 import shared_signs  # sharedSigns
 import square_values  # squaresHold
+import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
 import open_grid
 import series as series_meta
 import az_letters
@@ -3193,7 +3194,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
-              + paired_letters.faults(puzzle)]
+              + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds

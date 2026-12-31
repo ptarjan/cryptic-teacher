@@ -3319,6 +3319,21 @@
      },
      "description": "The printed solution was known for this puzzle's by its letters, the number over it being too blurred to read (hand_answers.named_by_letters): of the puzzle's lights, how many a solve made from the clues had answered, and how many of those read letter for letter the same."
     },
+    "figures": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": ["x", "y", "read"],
+      "additionalProperties": false,
+      "properties": {
+       "x": {"type": "integer", "minimum": 0},
+       "y": {"type": "integer", "minimum": 0},
+       "read": {"const": "I"}
+      }
+     },
+     "description": "The square whose figure 1 the printed solution shows as an I. The preamble has the numbers in turn, each other one was read, and no other I comes before the 2 (tools/squares_in_turn.py)."
+    },
     "proved": {
      "type": "object",
      "required": ["squares", "lights"],

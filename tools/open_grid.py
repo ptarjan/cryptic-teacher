@@ -27,7 +27,7 @@ import grid_parts
 import kept_letters
 import preamble_grants
 import unclued_counts
-from unclued_counts import COUNT, NUMBER_WORDS
+from unclued_counts import COUNT, NUMBER_WORDS, number
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
@@ -120,6 +120,10 @@ def clashes_shown(puzzle):
     """Whether the page's rows and columns show which squares hold two letters: it has one clash a row, or it counts them."""
     said = puzzle.get("openGrid")
     return isinstance(said, dict) and ("rowClash" in said or "clashes" in said)
+
+
+#: The words of a page whose every clue gives a whole row or column, its answers end to end (Listener 3160).
+WHOLE_LINE = re.compile(rf"\beach\s+of\s+the\s+{COUNT}\s+clues\s+yields\s+a\s+line\s+of\s+entries\b", re.I)
 
 
 def way_of(puzzle):
@@ -847,6 +851,19 @@ def edge_names(puzzle, way):
         stop = next((k for k, (i, j) in enumerate(line, 1) if bars and not said.get("whole") and bars[j][i] in ("r+" if across else "b+")), len(line))
         out.append((name, line[:stop]))
     return out if edges or any(map(any, puzzle["squareLabels"])) else [(str(k), line) for k, line in enumerate(lines, 1)]
+
+
+def whole_lines(puzzle):
+    """{line id: its squares} of an `edge` page each of whose lines fills its row or column from end to end, by the preamble's words
+    (WHOLE_LINE: as many as there are clues, rows and columns), or {}: its printed solution has every answer whole."""
+    said, size = WHOLE_LINE.search(puzzle.get("preamble") or ""), puzzle["dimensions"]
+    if way_of(puzzle) != "edge" or not said or puzzle["openGrid"].get("order") == "first" or option(puzzle, "runsOn"):
+        return {}
+    lines = [tuple(squares or ()) for _, _, squares, _ in edge_lines(puzzle)]
+    if not number(said[1]) == len(set(lines)) == len(lines) == size["cols"] + size["rows"] or () in lines or any(
+            set(row) - {"."} for row in puzzle.get("bars") or ()):
+        return {}
+    return {cid: squares for (cid, _), squares in zip(off_grid(puzzle), lines)}
 
 
 def edge_lines(puzzle):

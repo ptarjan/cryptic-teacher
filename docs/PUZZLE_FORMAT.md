@@ -764,7 +764,8 @@ not fit going on at the start of the next (Listener 4175; with `wraps`, from the
 whose across list names no row, each answer reading along any of them, beside a down list that names its columns (Listener 3738),
 `"whole": true` one whose names, printed in the first squares, are of whole rows or columns, past any printed bar, and `"across": [0, 0, 9, 9]`, `"down": [10, 0, 9, 9]` the part of the grid (first column and row, columns,
 rows) each list is read in, for a page of two diagrams (Listener 3045), filed as one grid with black squares between them. In a
-solved puzzle the answers of one name read in their line and share no square (`open_grid.edge_faults`); the app lights the whole line.
+solved puzzle the answers of one name read in their line and share no square (`open_grid.edge_faults`), and where the preamble says each of its
+clues yields a line of entries (Listener 3160) a line's answer is its whole row or column (`open_grid.whole_lines`); the app lights the whole line.
 `"rowClash": {"words": ..., "reads": ...}` is a page each of whose rows has one square where its across and its down answers put
 different letters, both written there (Listener 4019), beside a `fullSquares` grant: `words` is the preamble's for it and `reads` what those
 letters say along the rows. A solved one has one such square a row, the same turned half round, and every row and column is its answers
@@ -2117,6 +2118,9 @@ Other fields:
 - `solutions.namedByLetters` ({agreed, solved, lights}) says the printed solution was known for this puzzle's by its
   letters, the number over it being too blurred to read: `solved` of the puzzle's `lights` had answers made from the
   clues alone, and `agreed` of them read letter for letter the same (`tools/hand_answers.py`, `named_by_letters`).
+- `solutions.figures` ([{x, y, read}]) lists the square whose figure 1 the printed solution shows as an `I`, of a puzzle whose preamble
+  has squares hold 1, 2, 3 ... in turn (Listener 3160). Every other number was read, and only one `I` comes before the 2. No more than
+  that one square is ever read so (`tools/squares_in_turn.py`).
 - `solutions.proved` ({squares, lights}) lists the squares a torn or blurred print of the solution leaves unread
   (`x`, `y`, `letter`) and the sums that prove them, by entry id: `is` the sum, `also` a second one its clue gives, `phrase`
   the stock phrase that says its words, `why` how the clue says it. Only for a puzzle

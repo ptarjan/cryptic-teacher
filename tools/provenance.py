@@ -1136,6 +1136,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # The squares the print leaves unread, proved from their lights' sums (proved_squares.py)
     if origin == "published" and (puzzle.get("solutions") or {}).get("proved"):
         solutions["proved"] = puzzle["solutions"]["proved"]
+    # The square of a figure 1 the print shows as I (squares_in_turn.py)
+    if origin == "published" and (puzzle.get("solutions") or {}).get("figures"):
+        solutions["figures"] = puzzle["solutions"]["figures"]
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -1253,6 +1256,8 @@ def check(puzzle):
         squares = (solutions["proved"] or {}).get("squares") or []
         if origin != "published" or not squares or any(held.get((s.get("x"), s.get("y"))) != s.get("letter") for s in squares):
             findings.append("solutions.proved lists squares of a published answer key, each with the letter the answers have there")
+    if "figures" in solutions and origin != "published":
+        findings.append("solutions.figures lists what a printed answer key shows, and these answers are not one's")
     if "restored" in solutions:
         held = {entry_id(e): (e.get("solution") or "").strip() for e in puzzle.get("entries") or []}
         for lid, word in (restored_lights(puzzle) or {"restored": None}).items():
