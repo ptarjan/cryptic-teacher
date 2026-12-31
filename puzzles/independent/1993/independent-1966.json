@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "28 entries, 52 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "2-down",
+    "was": "CAVE",
+    "now": "COVE",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "10-across": {
     "answer": "COPPER",
@@ -59,6 +67,11 @@
     "answer": "ADAMANDEVE",
     "sure": 98,
     "flag": false
+   },
+   "1-across": {
+    "answer": "BACKTOBACK",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -75,7 +88,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Closely following an al style",
+    "text": "Closely following an architectural style",
     "enumeration": "4-2-4",
     "separators": [
      {
@@ -89,11 +102,28 @@
     ]
    },
    "solution": "BACKTOBACK",
-   "annotationWithheld": {
-    "why": "'Closely following an al style': garbled as held. 'an al style' is not English; 'al' looks like a stray line end (part of 'always' in 8 across, or the tail of a lost adjective), so the second half of the clue is missing words and no scan exists to restore them.",
-    "clue": "Closely following an al style",
-    "answer": "BACKTOBACK",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closely following",
+      "at": 0,
+      "meaning": "one straight after another, as with consecutive meetings"
+     },
+     {
+      "text": "an architectural style",
+      "at": 18,
+      "meaning": "a type of British terraced housing whose rear wall is shared with the house behind"
+     }
+    ],
+    "explanation": {
+     "surface": "A designer sticks faithfully to one school of building.",
+     "walkthrough": "In British industrial cities, rows of workers' houses were built sharing their rear walls, which is the 'style' meant.",
+     "definitionFit": "Events that follow at once are consecutive; Victorian terraces sharing a rear wall are described the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {
@@ -175,15 +205,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Song about screen character",
+    "text": "Reduced screen character",
     "enumeration": "4"
    },
-   "solution": "CAVE",
-   "annotationWithheld": {
-    "why": "'Song about screen character': 'Song about' would give AVE below C for CAVE, but 'screen character' does not define that, and no other parse was found for C-V-. The clue looks garbled as held, and no scan exists to check it.",
-    "clue": "Song about screen character",
-    "answer": "CAVE",
-    "recheck": "the page scan is now shown"
+   "solution": "COVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Reduced",
+       "at": 0,
+       "note": "reduced means made smaller, so a word is cut short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "screen",
+       "at": 8,
+       "gives": "COVER",
+       "note": "as verbs, to screen something and to cover it both mean to hide it"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film role has been cut down to a smaller part.",
+     "walkthrough": "'Screen character' suggests a part in a film, but the two words belong to different halves of the clue.",
+     "definitionFit": "It is old-fashioned British slang for a fellow, a chap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -426,15 +488,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Dish Meat salesman overturned has",
+    "text": "Meat salesman overturned basket",
     "enumeration": "6"
    },
    "solution": "HAMPER",
-   "annotationWithheld": {
-    "why": "'Dish Meat salesman overturned has': the clue is garbled as held. HAM and a turned REP are clear, but the capital 'Meat' shows 'Dish' is a stray word from elsewhere, and the definition after 'has' is missing. No scan exists to restore it.",
-    "clue": "Dish Meat salesman overturned has",
-    "answer": "HAMPER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "basket",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Meat",
+       "at": 0,
+       "gives": "HAM",
+       "note": "ham is meat from a pig's leg"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 14,
+         "note": "overturned means flipped upside down, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "salesman",
+         "at": 5,
+         "gives": "REP",
+         "note": "rep is short for sales representative"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher's traveller has knocked over his shopping.",
+     "definitionFit": "It is a large wicker container with a lid, used for picnics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overturned"
+    }
    }
   },
   {
