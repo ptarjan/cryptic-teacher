@@ -59,7 +59,7 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
   // starts nothing. The bridge's tools/wake.sh owns that marker; this file must go through
   // it rather than hold a second copy of the bridge's rules.
   const alerts = fs.readFileSync(path.join(ROOT, "tools/alert.sh"), "utf8");
-  assert(/"\$wake_sh" -c "\$ALERT_CHANNEL"/.test(alerts),
+  assert(/to="\$\(alert_room "\$wake_sh" "\$ALERT_CHANNEL"\)"/.test(alerts) && /"\$wake_sh" -c "\$to" "\$text"/.test(alerts),
     "tools/alert.sh sends its alerts through the bridge's wake.sh");
   assert(!/discord\.com\/api/.test(alerts),
     "and posts to Discord nowhere itself");
