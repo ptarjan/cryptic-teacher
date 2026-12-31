@@ -2124,6 +2124,9 @@ That is why these are separate blocks. Two examples:
 article id and print date are the `--editions` row's, the words and grid two blind typings', and none of it was checked
 against the article's text (`tools/file_typed_pages.py`).
 
+`readNote` says how a character the print leaves in doubt was read, such as a small letter in a circle that the typings give
+as "[symbol]" (`tools/data/typed_marks.tsv`).
+
 A scan's grid rebuilt from its clues is `reconstructed` until somebody compares it with the printed grid, square by
 square; once they match it is the printed grid, and `gridOrigin` is set to `published`.
 

@@ -875,6 +875,10 @@ STANDS = {
     # rewrite keeps it. No read or join changes. The keys named are those of master before the edit.
     "33ba9d6269b59b8b": "79828ee3473bcb59",  # the readKey: laptop_ocr.read_key, warm_first
     "31ab074465abe67c": "1f8388077033fd94",  # file_gale_listener's join_key
+    # provenance.SOURCE_CARRIED gains "readNote", which only a puzzle with a tools/data/typed_marks.tsv row carries, so a rewrite
+    # keeps it. No read or join changes. The keys named are those of master before the edit.
+    "fc7b0b83bc1e025b": "a2d651b89aacd638",  # the readKey: laptop_ocr.read_key, warm_first
+    "225fb67c662b998f": "2c6c2bba07cdcac9",  # file_gale_listener's join_key
 }
 
 

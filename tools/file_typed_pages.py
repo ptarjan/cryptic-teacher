@@ -991,6 +991,57 @@ def slip_mended(text):
     return None if held_copies.words(now) == held_copies.words(text) else f"a mend would make it {now!r}"
 
 
+#: {puzzle id}\t{light}\t{character}\t{who read it}\t{how sure}\t{the puzzle's source.readNote}: a character the typings of a
+#: clue give as "[symbol]", read off a cut of the print.
+TYPED_MARKS = Path(__file__).resolve().parent / "data" / "typed_marks.tsv"
+SYMBOL = "[symbol]"
+
+
+def marked_typings(folders, stem, pid, into):
+    """(`folders`, {light: (clue text, the row)}, None) with each clue every reader typed with "[symbol]" given the character
+    its TYPED_MARKS row has, in copies under `into`; (`folders`, {}, why it is held) with no row, or where the clue has
+    another word the stray-letter check refuses. The typings themselves are never written to."""
+    import ocr_clues
+    typed_at = {}  # {light: {reader: (path, line number, words)}}
+    texts = {name: path for name, folder in folders.items() if (path := folder / f"{stem}.txt").exists()}
+    for name, path in texts.items():
+        way = None
+        for at, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
+            if head := re.match(r"#\s*(across|down)\b", line, re.I):
+                way = head[1].lower()
+            elif SYMBOL in line and (m := re.match(r"\s*(?:([AD])\s+)?(\d+)\.?\s+(.*?)\s*(?:\([^()]*\)\.?)?\s*$", line)):
+                named = {"A": "across", "D": "down"}.get(m[1], way)
+                typed_at.setdefault(f"{m[2]}-{named}", {})[name] = (at, m[3])
+    rows = {f[1]: f for line in TYPED_MARKS.read_text(encoding="utf-8").splitlines()
+            if line and not line.startswith("#") and (f := line.split("\t"))[0] == pid}
+    marked, changed = {}, {}
+    for light, typed in typed_at.items():
+        if len(typed) < len(texts):
+            continue  # a reader typed something else there: an ordinary difference between typings
+        if not (row := rows.get(light)):
+            return folders, {}, f"held: {light} is typed with {SYMBOL}, and no row of typed_marks.tsv gives the character"
+        for name, (at, words) in typed.items():
+            text = words.replace(SYMBOL, row[2])
+            if other := [raw for raw, _ in ocr_clues.suspect(text) if raw != row[2]]:
+                return folders, {}, f"held: {light}: {other[0]!r} is refused beside the {row[2]!r} of its typed_marks.tsv row"
+            changed.setdefault(name, []).append((at, row[2]))
+            marked[light] = (text, row)
+    if not marked:
+        return folders, {}, None
+    out = {}
+    for name, folder in folders.items():
+        out[name] = into / str(name)
+        out[name].mkdir(parents=True, exist_ok=True)
+        for path in folder.glob(f"{stem}.*"):
+            (out[name] / path.name).write_bytes(path.read_bytes())
+        if name in changed:
+            lines = texts[name].read_text(encoding="utf-8").splitlines()
+            for at, character in changed[name]:
+                lines[at] = lines[at].replace(SYMBOL, character)
+            (out[name] / texts[name].name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out, marked, None
+
+
 def relisted(readings, looks):
     """`readings` with a clue one reader typed under the wrong heading moved to the other list, where every other reader and
     a closer look read those words and that count under its number there (No 599: the foot of the down list typed across)."""
@@ -10119,6 +10170,12 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
+        pages[pid], marked_of[pid], why = marked_typings(pages[pid], stem_of[pid], pid, Path(plain_pages.name) / f"{pid}.marked")
+        if why:
+            rows[pid]["result"] = why
+            return False
+        for light, (text, row) in marked_of[pid].items():
+            source_rows.see_print(pid, light, text, f"the cut shows the mark, read as {row[2]} by {row[3]}, {row[4]}")
         looks, weighed_of[pid], why = weigh(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.weighed", misprints_said(pid))
         if why:
             rows[pid]["result"] = why
@@ -11284,6 +11341,8 @@ def main(argv=None):
             return
         if untexted:
             puzzle["source"]["articleUnread"] = True
+        if marked_of.get(pid):
+            puzzle["source"]["readNote"] = " ".join(row[5] for _, row in marked_of[pid].values())
         if why := damaged_print.lay(puzzle, damage_of(pid)):
             row["result"] = why
             return
@@ -11342,6 +11401,7 @@ def main(argv=None):
     shaped, misprints = {}, {}  # {pid: `blank` of a settled shape}, {pid: {light: its printed_count_wrong row}}
     weighed_of = {}  # {pid: {light: (text, count, why)}}, weigh(), looked_over_slips()
     witnessed = {}  # {pid: {clue text: why a guard refuses it unseen}}
+    marked_of = {}  # {pid: {light: (clue text, its typed_marks.tsv row)}}, marked_typings()
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
         rows[pid] = {"id": pid, "series": series, **({"given": stem_of[pid]} if stem_of[pid] != pid else {})}
@@ -11360,6 +11420,10 @@ def main(argv=None):
         if rows[pid].get("result") == "filed" and pid in grid_told:
             settled_grid.record(grid_told[pid])
             sharded_table.update("printed_count_wrong", {f"{pid}/{light}": list(row) for light, row in misprints.get(pid, {}).items()})
+        if rows[pid].get("result") == "filed" and marked_of.get(pid):
+            sharded_table.update("printed_letters", {
+                f"{pid}/{light}": [text, text, f"the cut shows the mark, read as {row[2]} by {row[3]}, {row[4]}"]
+                for light, (text, row) in marked_of[pid].items()})
         if rows[pid].get("result") == "filed" and pid in witnessed:  # the recorded look, for every later gate
             sharded_table.update("printed_letters", {
                 f"{pid}/{held_copies.light_of(e)}": [text, text, next(
