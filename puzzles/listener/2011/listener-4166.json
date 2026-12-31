@@ -6,6 +6,13 @@
  "date": "2011-12-03",
  "preamble": "Thirty-seven grid entries are written in reverse. For 22 clues, one letter must be removed from the answer and the residue used to form a new word for entry in the grid. The removed letters in clue order spell out what is to appear in the completed grid. To realise this solvers must change letters in nine cells to form new words or phrases (in two cases, a name), without change of direction. The Chambers Dictionary (2008) is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "NINE FILM TITLES DIRECTOR",
+   "kind": "alteration",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 17,
   "rows": 17
@@ -41,8 +48,18 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-30",
-  "check": "62 entries, 132 crossings, 0 conflicts"
+  "check": "62 entries, 132 crossings, 0 conflicts",
+  "looked": {
+   "25-across": {
+    "answer": "PUTT",
+    "sure": 62,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -165,6 +182,51 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boy racers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tempered",
+       "at": 15,
+       "note": "tempered means worked into a different state, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0,
+       "gives": "A",
+       "note": "an are is a metric unit of area, abbreviated to A"
+      },
+      {
+       "words": "droogs",
+       "at": 4
+      },
+      {
+       "words": "hot",
+       "at": 11,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the violent youths of A Clockwork Orange are quick-tempered lads in fast cars.",
+     "walkthrough": "'Are' looks like the verb that opens the question, but it is the unit of area, a hundred square metres.",
+     "definitionFit": "Young men who drive fast and selfishly behave like pigs behind the wheel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Are"
+    }
    }
   },
   {
@@ -178,7 +240,75 @@
    "clue": {
     "text": "Navy abandons backward country covered by settled fallout? (7, two words)"
    },
-   "solution": "SEADUST"
+   "solution": "SEADUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fallout",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered by",
+       "at": 31,
+       "note": "what is covered by something lies within it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "settled",
+       "at": 42,
+       "gives": "SET",
+       "note": "settled means fixed or decided, as in a price already agreed"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandons",
+         "at": 5,
+         "note": "to abandon is to leave, so something departs from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "backward",
+           "at": 14,
+           "note": "backward means facing the other way, so the letters run from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "country",
+           "at": 23,
+           "gives": "SUDAN",
+           "note": "a large state in north-east Africa, south of Egypt"
+          }
+         ]
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fleet leaves an undeveloped nation lying under radioactive debris that has come to rest.",
+     "walkthrough": "'Fallout' suggests nuclear debris, but here it is simply material that falls out of the air.",
+     "definitionFit": "The term is used of fine particles blown from a distant land that drop on the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fallout"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,6 +330,66 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an infectious disease",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recedes",
+       "at": 22,
+       "note": "to recede is to go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Quickly",
+         "at": 0,
+         "gives": "CITO",
+         "note": "cito is a Latin adverb meaning quickly, listed in Chambers"
+        },
+        {
+         "words": "my",
+         "at": 8
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 17,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "zit's",
+           "at": 11
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's spot shrinks fast and leaves them with a contagious illness.",
+     "walkthrough": "One reversal turns the whole run at once, including the Latin adverb that few solvers will know.",
+     "definitionFit": "As a noun it is a medical term for a contagious illness, once thought to work like fermentation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -222,6 +412,57 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in many cases",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 11,
+       "note": "to take something is to receive it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Aged",
+         "at": 0,
+         "gives": "OF",
+         "note": "a man aged forty is a man 'of' forty"
+        },
+        {
+         "words": "nurse",
+         "at": 5,
+         "gives": "EN",
+         "note": "EN is the abbreviation for Enrolled Nurse, a former British nursing grade"
+        }
+       ]
+      },
+      {
+       "words": "temperature",
+       "at": 18,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly nurse checks how hot her numerous patients are.",
+     "walkthrough": "'Aged' and 'nurse' look like one person and 'cases' like patients; the definition is about frequency.",
+     "definitionFit": "Something that happens in many instances happens frequently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cases"
+    }
    }
   },
   {
@@ -244,6 +485,62 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catching",
+       "at": 30,
+       "note": "to catch something is to hold it, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 23,
+         "note": "mostly means not entirely, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "America's Dutch native",
+         "at": 0,
+         "gives": "HOLSTEIN",
+         "note": "the American name for the black-and-white dairy cow bred in the Netherlands, known in Britain as a Friesian"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "ordinary",
+       "at": 39,
+       "gives": "O",
+       "note": "O is an abbreviation for ordinary, as in O level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Holland living in the States spends his time landing everyday fish.",
+     "walkthrough": "The native is a cow, not a person: Americans use a different name for the breed the British call Friesian.",
+     "definitionFit": "It is the zoological name for a group of bony swimmers that includes the bowfin and garpike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
    }
   },
   {
@@ -258,7 +555,39 @@
     "text": "Quaint note indicating a choice of alternatives",
     "enumeration": "5"
    },
-   "solution": "TWEEN"
+   "solution": "TWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indicating a choice of alternatives",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quaint",
+       "at": 0,
+       "gives": "TWEE",
+       "note": "twee means quaint in an overly sweet way"
+      },
+      {
+       "words": "note",
+       "at": 7,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charmingly old-fashioned message sets out the options available.",
+     "definitionFit": "A shortened, poetic form of a preposition, it is used when choosing one or other of two things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 18,
@@ -284,6 +613,47 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 21,
+       "note": "not says that something is absent, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fourth digit",
+       "at": 7,
+       "gives": "ANNULAR",
+       "note": "the ring finger, whose dictionary name comes from the Latin for a ring"
+      },
+      {
+       "words": "eighteenth letter",
+       "at": 25,
+       "gives": "AR",
+       "note": "ar is how the name of the letter R is spelt, and R is eighteenth in the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to strike out the fourth figure in a code but leave the eighteenth character alone.",
+     "walkthrough": "The digit is a finger, not a number, and the letter is given by its spelt-out name.",
+     "definitionFit": "To declare a marriage or contract void is to call it off officially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "digit"
+    }
    }
   },
   {
@@ -314,6 +684,57 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carnivore",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accommodating",
+         "at": 15,
+         "note": "to accommodate is to house, so one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Animal shelter",
+         "at": 0,
+         "gives": "COT",
+         "note": "a cot is a small shelter, as in a sheepcot"
+        },
+        {
+         "words": "a",
+         "at": 29,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "conscious",
+       "at": 31,
+       "gives": "I",
+       "note": "I stands for the ego, the conscious self"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A home for strays takes in a meat-eater that is wide awake.",
+     "walkthrough": "'Conscious' is used for the conscious mind, the ego, which is written as the pronoun I.",
+     "definitionFit": "The animal is a long-snouted American relative of the raccoon, which belongs to the order of meat-eaters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conscious"
+    }
    }
   },
   {
@@ -336,6 +757,46 @@
       "op": "deletion"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A soldier on leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A soldier",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the chess abbreviation for pawn, a piece whose name comes from the word for a foot soldier"
+      },
+      {
+       "words": "on",
+       "at": 10,
+       "gives": "ON"
+      },
+      {
+       "words": "leave",
+       "at": 13,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A serviceman is at home for a few days' break.",
+     "walkthrough": "The whole clue serves as the definition as well as the wordplay. The abbreviation is the one for the foot soldier of the chessboard.",
+     "definitionFit": "It is an old services slang word for a private, or for an army man as sailors or marines call him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -358,6 +819,63 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A handle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "has",
+       "at": 9,
+       "gives": "S",
+       "note": "'has' is shortened to 's, as in 'he's gone'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "when turning",
+         "at": 27,
+         "note": "turning means going round to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "what",
+           "at": 13,
+           "gives": "EH",
+           "note": "'eh?' is a way of saying 'what?'"
+          },
+          {
+           "words": "function",
+           "at": 18,
+           "gives": "TAN",
+           "note": "tan is the abbreviation for tangent, a trigonometric function"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a door knob does when you twist it.",
+     "walkthrough": "'Function' is a trigonometric one, and 'has' supplies the letter of its short form.",
+     "definitionFit": "The word names the curved shaft of a scythe, the part the mower grips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "function"
+    }
    }
   },
   {
@@ -388,6 +906,52 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "openings in Lanark",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 7,
+       "note": "to have something is to gain it, so a fresh letter comes in"
+      },
+      {
+       "text": "for",
+       "at": 16,
+       "note": "for means in place of, so one letter gives way to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "BONES",
+       "note": "a slang name for a surgeon, and the nickname of the doctor in Star Trek"
+      },
+      {
+       "gives": "N"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A GP has quit the practice to take up jobs being advertised in a Scottish town.",
+     "walkthrough": "'Openings' suggests job vacancies; Lanark only signals a Scots word.",
+     "definitionFit": "In Scots these are recesses in a wall, or small unglazed windows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "openings"
+    }
    }
   },
   {
@@ -402,7 +966,29 @@
     "text": "Throw a game",
     "enumeration": "4"
    },
-   "solution": "PUTT"
+   "solution": "PUTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw",
+      "at": 0,
+      "meaning": "a Scots spelling of the verb for hurling a heavy stone or weight"
+     },
+     {
+      "text": "a game",
+      "at": 6,
+      "meaning": "an old card game, whose name Chambers gives with one T or two"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one act, losing a match on purpose. Split it, and each half is a separate dictionary sense.",
+     "definitionFit": "One is to hurl a weight in the Scottish manner, the other an old gambling game played with cards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Throw"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,6 +1014,55 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fools",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "provided",
+       "at": 6,
+       "gives": "SO",
+       "note": "so can mean provided that, as in 'so you pay me back'"
+      },
+      {
+       "words": "newspaper",
+       "at": 15,
+       "gives": "FT",
+       "note": "the FT is the Financial Times, a British daily newspaper"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "prime bit of",
+         "at": 30,
+         "note": "prime means first, so the bit wanted is the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scandal",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idiots hand the press a juicy piece of gossip.",
+     "definitionFit": "The noun is an old one for simpletons, people weak in the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provided"
+    }
    }
   },
   {
@@ -450,6 +1085,52 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poet's face",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reflection of",
+         "at": 0,
+         "note": "a reflection shows things the other way round, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some radiation",
+         "at": 14,
+         "gives": "RAD",
+         "note": "a rad is a unit of absorbed radiation"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 29,
+       "gives": "RE",
+       "note": "re means on the subject of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Light bounces off the features of a writer of verse.",
+     "walkthrough": "'A poet's' signals a word used by a poet, here Spenser's spelling, and 'face' is a verb.",
+     "definitionFit": "It is Spenser's spelling of a verb meaning to confront boldly or defy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -464,7 +1145,57 @@
     "text": "Horned ruminants rearing, one inside square",
     "enumeration": "7"
    },
-   "solution": "CABRIES"
+   "solution": "CABRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horned ruminants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 30,
+         "note": "inside says that one piece is set within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rearing",
+         "at": 17,
+         "gives": "CABRE",
+         "note": "cabré is a heraldic word for a horse rearing on its hind legs"
+        },
+        {
+         "words": "one",
+         "at": 26,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "square",
+       "at": 37,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle or goats stand up on their hind legs, with one of them in the middle of a town square.",
+     "definitionFit": "These are the pronghorns of the North American plains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 33,
@@ -490,6 +1221,46 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drawing",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offence",
+       "at": 0,
+       "gives": "SIN",
+       "note": "a sin is an offence against God"
+      },
+      {
+       "words": "over",
+       "at": 8,
+       "gives": "O",
+       "note": "O is the cricket abbreviation for over"
+      },
+      {
+       "words": "female's religious",
+       "at": 13,
+       "gives": "PIA",
+       "note": "pia is the Latin for religious or pious in its feminine form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are upset about a woman's sketch on a sacred subject.",
+     "walkthrough": "'Female's' asks for the feminine form of a Latin adjective, not a woman's name.",
+     "definitionFit": "The word for a reddish-brown pigment is also used of the sketch made in it beneath a fresco."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -512,6 +1283,44 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 28,
+       "note": "changes says that things do not stay as they were, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "frequency",
+       "at": 7,
+       "gives": "F",
+       "note": "F is the physics abbreviation for frequency"
+      },
+      {
+       "words": "daily",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fine-tunes a radio wavelength by altering it every day.",
+     "definitionFit": "To give a woman the manners of high society is to make her more genteel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refine"
+    }
    }
   },
   {
@@ -534,6 +1343,28 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sink",
+      "at": 0,
+      "meaning": "to send a ship to the bottom deliberately, or to ruin a plan"
+     },
+     {
+      "text": "a hole",
+      "at": 5,
+      "meaning": "an opening in a ship's side that lets water run off the deck"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one golfing or drilling act; split it, and both halves turn out to be nautical.",
+     "definitionFit": "One sense is to send a vessel to the bottom, the other a drain through a ship's side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hole"
+    }
    }
   },
   {
@@ -556,6 +1387,58 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish at Oban",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consuming",
+       "at": 7,
+       "note": "to consume is to swallow, so one piece takes others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prince",
+       "at": 0,
+       "gives": "RAS",
+       "note": "a ras is an Ethiopian prince"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "whiskey",
+         "at": 17,
+         "gives": "W",
+         "note": "W is Whiskey in the NATO alphabet"
+        },
+        {
+         "words": "and",
+         "at": 25,
+         "gives": "N",
+         "note": "'and' is clipped to 'n', as in fish 'n' chips"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal enjoys a drink and a seafood supper in a Scottish harbour town.",
+     "walkthrough": "Oban is there to signal a Scots word.",
+     "definitionFit": "In Scots these are the females of a species, such as the salmon, that carry the roe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whiskey"
+    }
    }
   },
   {
@@ -582,6 +1465,41 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 4,
+       "gives": "ST",
+       "note": "st is an old interjection calling for silence, like hush"
+      },
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a small and peaceful tipple.",
+     "walkthrough": "'Wee' looks like the Scots word for small; it is the noun for what the drinker later passes.",
+     "definitionFit": "An old noun for the urine of horses and cattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wee"
+    }
    }
   },
   {
@@ -608,6 +1526,64 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "acquires",
+       "at": 6,
+       "note": "to acquire is to gain, so a fresh letter comes in"
+      },
+      {
+       "text": "for",
+       "at": 39,
+       "note": "for means in place of, so one letter gives way to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rogue",
+       "at": 0,
+       "gives": "SCAMP",
+       "note": "a scamp is a rogue or rascal"
+      },
+      {
+       "gives": "C"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the ultimate in",
+         "at": 15,
+         "note": "ultimate means last, so the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "support",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain wins complete backing for a Tory personality.",
+     "definitionFit": "Both words can mean a person's kind or distinctive nature, as in men of that sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -630,6 +1606,47 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 19,
+       "note": "to eat is to swallow, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The old cease from",
+       "at": 0,
+       "gives": "LIN",
+       "note": "lin is an obsolete verb meaning to cease from"
+      },
+      {
+       "words": "duck",
+       "at": 26,
+       "gives": "O",
+       "note": "O looks like a zero, which in cricket is a score called a duck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people give up a poultry dish.",
+     "walkthrough": "'The old' does not mean elderly people: it marks the verb after it as obsolete.",
+     "definitionFit": "The cut comes from the back of the animal, between the ribs and the hip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -652,6 +1669,49 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poor horse",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "C",
+       "note": "C is how 'see' is written in text messages, because the letter sounds like it"
+      },
+      {
+       "words": "a",
+       "at": 4,
+       "gives": "A"
+      },
+      {
+       "words": "yard",
+       "at": 6,
+       "gives": "Y"
+      },
+      {
+       "words": "exercise",
+       "at": 11,
+       "gives": "USE",
+       "note": "to exercise a right is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone watches a sorry nag being worked in the stables.",
+     "definitionFit": "In the American West it is a small native pony, and a word for an inferior mount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -678,6 +1738,39 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a member providing support",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strong",
+       "at": 0,
+       "gives": "STR"
+      },
+      {
+       "words": "as",
+       "at": 7,
+       "gives": "UT",
+       "note": "ut is the Latin for as"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colleague who offers help is a real tower of strength.",
+     "walkthrough": "'Member' suggests a person, but this one is a beam in a framework.",
+     "definitionFit": "It is a bar or rod in a structure that resists pressure along its length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -708,6 +1801,50 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to hang about in Kingston",
+       "at": 15,
+       "gives": "LIME",
+       "note": "to lime is a West Indian expression for loafing around; Kingston is the capital of Jamaica"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close to",
+         "at": 42,
+         "note": "the close of something is its end, so the last letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jetty",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval man from the UK is going to loiter near the quay in Jamaica.",
+     "walkthrough": "'Close to' sounds like nearness, but the close here is an ending.",
+     "definitionFit": "The American slang name came from the citrus juice once issued to Royal Navy crews against scurvy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -722,7 +1859,56 @@
     "text": "God to appear half hearted? Indeed!",
     "enumeration": "4"
    },
-   "solution": "LOKI"
+   "solution": "LOKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "half hearted",
+         "at": 14,
+         "note": "the heart of a word is its middle, and only half of that middle is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to appear",
+         "at": 4,
+         "gives": "LOOK",
+         "note": "to look tired is to appear tired"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "words": "Indeed",
+       "at": 28,
+       "gives": "I",
+       "note": "I is an old spelling of aye, meaning yes or indeed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Almighty is going to turn up without much enthusiasm, and someone is astonished.",
+     "walkthrough": "'Half hearted' is taken literally: half of the word's heart is lost.",
+     "definitionFit": "He is the mischief-maker of Norse myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hearted"
+    }
+   }
   },
   {
    "number": 54,
@@ -744,6 +1930,58 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempt to deceive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "chasing",
+       "at": 31,
+       "note": "to chase is to come after, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 45,
+         "note": "back says that the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 39,
+         "gives": "RT"
+        }
+       ]
+      },
+      {
+       "words": "those Scots",
+       "at": 19,
+       "gives": "YON",
+       "note": "yon is a Scots word for that or those over there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to fool the Scottish players who are running after a defender.",
+     "walkthrough": "'Right back' looks like a football position, but the two words do separate jobs.",
+     "definitionFit": "When someone tests whether they can get away with a trick, it is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -758,7 +1996,67 @@
     "text": "One hiding old southern priest in bedroom",
     "enumeration": "8"
    },
-   "solution": "OBSCURER"
+   "solution": "OBSCURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One hiding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 11,
+       "gives": "O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 31,
+         "note": "in says that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bedroom",
+         "at": 34,
+         "gives": "BR",
+         "note": "BR is an estate agent's abbreviation for bedroom"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "southern",
+           "at": 15,
+           "gives": "S"
+          },
+          {
+           "words": "priest",
+           "at": 24,
+           "gives": "CURE",
+           "note": "a curé is a parish priest in France"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone conceals an elderly clergyman from the south in their sleeping quarters.",
+     "definitionFit": "A person who conceals things, or makes them hard to make out, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 56,
@@ -788,6 +2086,40 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of armour",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Army's",
+       "at": 0,
+       "gives": "TAS",
+       "note": "the TA is the Territorial Army, Britain's former volunteer reserve, here with its possessive s"
+      },
+      {
+       "words": "regular",
+       "at": 7,
+       "gives": "SET",
+       "note": "a set time or a set menu is a regular, fixed one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional soldier has some protective kit.",
+     "walkthrough": "'Regular' suggests a full-time soldier, but it is an adjective here.",
+     "definitionFit": "It is one of the overlapping plates that hung from the breastplate to guard the thighs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regular"
+    }
    }
   },
   {
@@ -809,6 +2141,56 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gradually introduce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 34,
+       "note": "by means next to, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 20,
+         "note": "awkward means clumsily placed, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shape",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "inches",
+       "at": 37,
+       "gives": "IN",
+       "note": "in is the abbreviation for inches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone eases a clumsily formed object into a gap a little at a time.",
+     "definitionFit": "To bring in a new system stage by stage is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inches"
+    }
    }
   },
   {
@@ -831,6 +2213,47 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most revolutionary",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tidy up",
+       "at": 28,
+       "gives": "REDD",
+       "note": "to redd is a Scots verb meaning to tidy or put in order"
+      },
+      {
+       "words": "Development programme",
+       "at": 0,
+       "gives": "EST",
+       "note": "est stands for Erhard Seminars Training, a 1970s course in self-improvement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building scheme that follows a clean-up is thoroughly radical.",
+     "walkthrough": "The development is personal, not property: a course of the 1970s.",
+     "definitionFit": "Someone furthest to the left in politics has the deepest shade of the communist colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Development"
+    }
    }
   },
   {
@@ -853,6 +2276,58 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wimbledon champion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "capturing",
+       "at": 34,
+       "note": "to capture is to take and hold, so one piece is taken inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "against",
+         "at": 19,
+         "gives": "CON",
+         "note": "con means against, as in pros and cons"
+        },
+        {
+         "words": "Yankee",
+         "at": 27,
+         "gives": "Y",
+         "note": "Y is Yankee in the NATO alphabet"
+        }
+       ]
+      },
+      {
+       "words": "crown",
+       "at": 44,
+       "gives": "NOLL",
+       "note": "noll is an old word for the crown of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis star faces an American opponent and takes the title.",
+     "walkthrough": "The crown is the top of the head, not a title.",
+     "definitionFit": "Maureen, known as Little Mo, won the women's singles in 1952, 1953 and 1954."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crown"
+    }
    }
   },
   {
@@ -867,7 +2342,38 @@
     "text": "Amateur with room to give protection",
     "enumeration": "3"
    },
-   "solution": "ARM"
+   "solution": "ARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to give protection",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Amateur",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "room",
+       "at": 13,
+       "gives": "RM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A part-timer with some space to spare acts as a guard.",
+     "definitionFit": "To supply someone with weapons or defences is to make them safer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 2,
@@ -889,6 +2395,53 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 23,
+       "note": "to meet is to come up against, so one piece runs into the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spain",
+       "at": 12,
+       "gives": "E",
+       "note": "E stands for España, as on Spanish car plates"
+      },
+      {
+       "words": "fail",
+       "at": 18,
+       "gives": "MISS",
+       "note": "to miss a target is to fail to hit it"
+      },
+      {
+       "words": "stars",
+       "at": 31,
+       "gives": "ARIES",
+       "note": "a constellation and zodiac sign, the Ram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spanish representatives of actors never get to see the celebrities.",
+     "walkthrough": "The stars are a constellation, not celebrities.",
+     "definitionFit": "They are people sent out on a mission to represent someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stars"
+    }
    }
   },
   {
@@ -902,7 +2455,64 @@
    "clue": {
     "text": "Plough's part of this gear ordered on time with support (9, two words)"
    },
-   "solution": "GREATBEAR"
+   "solution": "GREATBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plough's part of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "on means attached to, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 27,
+         "note": "ordered means put into an arrangement, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gear",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 38,
+       "gives": "T"
+      },
+      {
+       "words": "support",
+       "at": 48,
+       "gives": "BEAR",
+       "note": "to bear a weight is to support it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer's spare component arrived punctually, with technical help included.",
+     "walkthrough": "The Plough is the group of seven bright stars Americans call the Big Dipper, not a farm implement.",
+     "definitionFit": "The seven bright stars of that name belong to the larger constellation Ursa Major."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plough's"
+    }
+   }
   },
   {
    "number": 4,
@@ -928,6 +2538,45 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chief magistrate",
+       "at": 8,
+       "gives": "CONSUL",
+       "note": "a consul was one of the two chief magistrates of ancient Rome"
+      },
+      {
+       "words": "in contact with",
+       "at": 25,
+       "gives": "TO",
+       "note": "to can mean in contact with, as in 'cheek to cheek'"
+      },
+      {
+       "words": "Republican",
+       "at": 41,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man watches a senior judge talking to a US politician.",
+     "walkthrough": "'Sees' is used as in seeing a doctor.",
+     "definitionFit": "A person who goes to an expert for advice makes an appointment and is seen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sees"
+    }
    }
   },
   {
@@ -958,6 +2607,58 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reverse",
+       "at": 24,
+       "gives": "VO",
+       "note": "vo is an abbreviation for verso, the reverse side of a page"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the same",
+         "at": 7,
+         "gives": "ID",
+         "note": "id, short for idem, means the same"
+        },
+        {
+         "words": "echo",
+         "at": 16,
+         "gives": "E",
+         "note": "E is Echo in the NATO alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tapes an identical sound played backwards.",
+     "walkthrough": "'In reverse' looks like an order to turn letters round, but the reverse is the back of a page.",
+     "definitionFit": "To capture a programme on tape is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -980,6 +2681,46 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protector",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penetrates",
+       "at": 3,
+       "note": "to penetrate is to get into, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wax",
+       "at": 14,
+       "gives": "PELA",
+       "note": "pela is a white wax made by scale insects in China"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "T",
+       "note": "'it' is clipped to 't, as in 'twas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gets through a coating meant to keep the wet out.",
+     "definitionFit": "It is a light shield carried by ancient Greek and Thracian soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wax"
+    }
    }
   },
   {
@@ -1002,6 +2743,44 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some edentates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mongrel",
+       "at": 30,
+       "note": "a mongrel is a mixture of breeds, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outstay",
+       "at": 15
+      },
+      {
+       "words": "active",
+       "at": 23,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few toothless animals remain longer than a lively dog of mixed breed.",
+     "walkthrough": "'Active mongrel' looks like a lively dog, but the two words do separate jobs.",
+     "definitionFit": "They are South American armadillos, members of the mammal order named for lacking teeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mongrel"
+    }
    }
   },
   {
@@ -1024,6 +2803,57 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Which kind of local",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 46,
+       "note": "before says that one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "women",
+       "at": 20,
+       "gives": "W"
+      },
+      {
+       "words": "work alone in Perth",
+       "at": 26,
+       "gives": "HAT",
+       "note": "to hat is an Australian verb for working on one's own in the bush; this Perth is in Western Australia"
+      },
+      {
+       "words": "new",
+       "at": 53,
+       "gives": "N"
+      },
+      {
+       "words": "year",
+       "at": 57,
+       "gives": "A",
+       "note": "A stands for the Latin anno, in the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question asks which pub in a Scottish city has female staff on their own ahead of Hogmanay.",
+     "walkthrough": "Perth looks Scottish, but this one is in Australia; 'local' marks the dialect word.",
+     "definitionFit": "It is a Scots dialect form of a question asking for the sort of thing meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Perth"
+    }
    }
   },
   {
@@ -1050,6 +2880,57 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once ate heartily",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeping",
+       "at": 13,
+       "note": "to keep something is to hold it, so one piece has another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unruly youth",
+       "at": 0,
+       "gives": "TED",
+       "note": "a ted, or Teddy boy, was a rowdy British youth of the 1950s"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "alive",
+         "at": 26,
+         "note": "alive can mean moving or swarming, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wits",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tearaway who stayed mentally sharp used to have a good appetite.",
+     "walkthrough": "'Once' marks an obsolete sense of the verb, one that lives on in 'twist', an old slang word for appetite.",
+     "definitionFit": "In old slang the verb meant to eat with a big appetite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alive"
+    }
    }
   },
   {
@@ -1080,6 +2961,47 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremely wicked people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 29,
+       "note": "from says that something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "society members",
+       "at": 34,
+       "gives": "FRIENDS",
+       "note": "Quakers, who belong to the Religious Society of Friends"
+      },
+      {
+       "words": "take",
+       "at": 24,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, meaning take, on prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Villains rob the guests at a high-class gathering.",
+     "walkthrough": "The society is the Quakers' one, and 'take' is the Latin instruction on a prescription.",
+     "definitionFit": "They are devils, or people as cruel as devils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "society"
+    }
    }
   },
   {
@@ -1106,6 +3028,47 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found inside",
+       "at": 27,
+       "note": "found inside says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "metal container",
+       "at": 40,
+       "gives": "TIN",
+       "note": "a tin is a metal container for food"
+      },
+      {
+       "words": "in perfect condition",
+       "at": 6,
+       "gives": "GO",
+       "note": "in the language of a space launch, 'all systems go' means that everything is in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crucifix turns up undamaged in an old metal box.",
+     "walkthrough": "The cross is a hybrid animal.",
+     "definitionFit": "It is a hybrid animal, the offspring of a male striped big cat and a lioness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cross"
+    }
    }
   },
   {
@@ -1128,6 +3091,56 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird with big eyes",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 16,
+       "note": "missing says that something is absent, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small marsupial",
+       "at": 0,
+       "gives": "POTOROO",
+       "note": "a small Australian animal also called the rat-kangaroo"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 28,
+         "note": "a word without its heart loses its middle and keeps the outside letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little pouched animal pines for a cruel but wide-eyed bird.",
+     "definitionFit": "It is a nocturnal bird of Central and South America, known for its huge yellow stare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -1150,6 +3163,68 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extend under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 24,
+       "note": "within says that one piece is set inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "singular",
+         "at": 31,
+         "gives": "S",
+         "note": "S is the grammatical abbreviation for singular"
+        },
+        {
+         "words": "region",
+         "at": 40,
+         "gives": "END",
+         "note": "an end can be a region, as in the West End"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ground",
+         "at": 13,
+         "note": "ground means crushed or milled, so the letters are broken up and mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tunnels are to run below the earth but stay inside one remarkable area.",
+     "walkthrough": "'Under ground' is split: the first word defines and the second is the past participle of 'grind'.",
+     "definitionFit": "In geometry a line does this when it stretches opposite an angle or arc."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
@@ -1172,6 +3247,47 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of daybreak",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "harbours",
+       "at": 21,
+       "note": "to harbour is to shelter, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shakespeare's mother",
+       "at": 0,
+       "gives": "EAN",
+       "note": "ean is a verb in Shakespeare meaning to give birth to, used of sheep"
+      },
+      {
+       "words": "love",
+       "at": 30,
+       "gives": "O",
+       "note": "O is love, a score of nil in tennis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mary Arden, the playwright's mum, is secretly fond of the early morning.",
+     "walkthrough": "'Mother' is a verb here, and one that Shakespeare used of ewes.",
+     "definitionFit": "The adjective comes from Eos, the Greek goddess of the dawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mother"
+    }
    }
   },
   {
@@ -1186,7 +3302,40 @@
     "text": "Spiteful person used to be soft",
     "enumeration": "4"
    },
-   "solution": "WASP"
+   "solution": "WASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiteful person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "used to be",
+       "at": 16,
+       "gives": "WAS",
+       "note": "'was' is the past tense of 'is'"
+      },
+      {
+       "words": "soft",
+       "at": 27,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, a musical instruction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty individual was once gentle.",
+     "definitionFit": "The name of the stinging insect is used of someone sharp-tongued and irritable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 27,
@@ -1208,6 +3357,67 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trees",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out means not in the proper position, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Once",
+         "at": 0
+        },
+        {
+         "words": "Rex",
+         "at": 14,
+         "gives": "R",
+         "note": "R stands for Rex, Latin for king"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 32,
+         "note": "in a down entry climbing means going up, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slowcoach",
+         "at": 19,
+         "gives": "SNAIL",
+         "note": "a snail is a byword for slowness"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Now that he's outdoors with his friend Rex, a dawdler scrambles up into the branches.",
+     "definitionFit": "They are cherries of the dogwood family, grown for their small red fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
    }
   },
   {
@@ -1238,6 +3448,58 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He installs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 17,
+       "note": "inside says that one piece is set within others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "current",
+         "at": 24,
+         "gives": "IN",
+         "note": "in means current or fashionable"
+        },
+        {
+         "words": "circuit",
+         "at": 32,
+         "gives": "OR",
+         "note": "an OR gate is a logic circuit in electronics"
+        }
+       ]
+      },
+      {
+       "words": "tube",
+       "at": 12,
+       "gives": "DUCT",
+       "note": "a duct is a tube or channel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrician fits a pipe in live wiring.",
+     "walkthrough": "Neither word is about mains electricity: 'current' means fashionable, and the circuit is a logic gate.",
+     "definitionFit": "The person formally introduces a newcomer to an office or post."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "installs"
+    }
    }
   },
   {
@@ -1264,6 +3526,69 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Socially inept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "overcome by",
+       "at": 28,
+       "note": "to be overcome is to be engulfed, so one piece swallows others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recurrent",
+         "at": 40,
+         "note": "recurrent can mean running back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "urge",
+         "at": 50,
+         "gives": "YEN",
+         "note": "a yen is an urge or longing"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "king",
+         "at": 15,
+         "gives": "R",
+         "note": "R stands for rex, Latin for king"
+        },
+        {
+         "words": "departs",
+         "at": 20,
+         "gives": "D",
+         "note": "D is the timetable abbreviation for departs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward monarch leaves, unable to resist a feeling that keeps coming back.",
+     "definitionFit": "It describes someone awkward in company and absorbed in study or computers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recurrent"
+    }
    }
   },
   {
@@ -1286,6 +3611,87 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supremos",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursued by",
+       "at": 25,
+       "note": "what is pursued has something coming after it, so more letters follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of",
+       "at": 9,
+       "gives": "O",
+       "note": "'of' is clipped to o', as in o'clock"
+      },
+      {
+       "words": "Vatican City",
+       "at": 12,
+       "gives": "V",
+       "note": "V is the international vehicle code for Vatican City"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "irregular",
+         "at": 36,
+         "note": "irregular means not in regular order, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "out of",
+           "at": 58,
+           "note": "out of says that something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "soldier",
+           "at": 46
+          },
+          {
+           "words": "Italy",
+           "at": 65,
+           "gives": "I",
+           "note": "I is the international vehicle code for Italy"
+          }
+         ]
+        },
+        {
+         "words": "run",
+         "at": 54,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for run"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guerrilla expelled from Rome is chasing the heads of the Catholic Church.",
+     "walkthrough": "'Run out of' splits: the first word adds a letter and the other two remove one.",
+     "definitionFit": "They are rulers with supreme power over others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -1308,6 +3714,39 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decorative braid",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A mistake",
+       "at": 0,
+       "gives": "RICK",
+       "note": "a rick is a slang word for a mistake"
+      },
+      {
+       "words": "to stretch",
+       "at": 10,
+       "gives": "RACK",
+       "note": "to rack is to stretch, as on the instrument of torture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is wrong to pull a piece of fancy trimming out of shape.",
+     "definitionFit": "It is a zigzag trimming sewn on clothes and soft furnishings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stretch"
+    }
    }
   },
   {
@@ -1330,6 +3769,70 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a period of intimidation",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ulster",
+       "at": 33,
+       "gives": "NI",
+       "note": "NI is Northern Ireland, often called Ulster"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Paramilitaries",
+         "at": 0,
+         "gives": "IRA",
+         "note": "the IRA was the Irish Republican Army"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "to rise",
+           "at": 22,
+           "note": "in a down entry rising means going up, so the letters run from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "intend",
+           "at": 15,
+           "gives": "AIM",
+           "note": "to aim to do something is to intend to do it"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Armed groups plan an uprising in Northern Ireland, bringing on a time of fear.",
+     "walkthrough": "The surface points to the Troubles, but the definition comes from Japanese sport.",
+     "definitionFit": "In sumo it is the time before a bout when the wrestlers glare at each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intimidation"
+    }
    }
   },
   {
@@ -1356,6 +3859,46 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away from",
+       "at": 19,
+       "note": "away from says that something has left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "football match",
+       "at": 29,
+       "gives": "CUPTIE",
+       "note": "a cup tie is a match in a knockout competition"
+      },
+      {
+       "words": "parking",
+       "at": 11,
+       "gives": "P",
+       "note": "P is the road-sign symbol for parking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever young woman avoids the crowds by leaving her car some way from the stadium.",
+     "definitionFit": "It is an informal word for an attractive or sharp young woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parking"
+    }
    }
   },
   {
@@ -1378,6 +3921,46 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "units",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to welcome",
+       "at": 6,
+       "note": "to welcome is to receive, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Times",
+       "at": 0,
+       "gives": "DAYS",
+       "note": "days are times, as in 'the good old days'"
+      },
+      {
+       "words": "Red Cross",
+       "at": 17,
+       "gives": "RC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper is going to greet teams of medical volunteers.",
+     "walkthrough": "'Units' suggests teams of medics, but these are units of measurement.",
+     "definitionFit": "They measure how easily fluid passes through porous rock, and are named after a French engineer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "units"
+    }
    }
   },
   {
@@ -1392,7 +3975,75 @@
     "text": "Prince Edward with no protection touring Thailand was at fault",
     "enumeration": "6"
    },
-   "solution": "HALTED"
+   "solution": "HALTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was at fault",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "touring",
+       "at": 33,
+       "note": "to tour is to go round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Prince",
+         "at": 0,
+         "gives": "HAL",
+         "note": "Prince Hal is Shakespeare's name for the future Henry V"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "with no",
+           "at": 14,
+           "note": "with no says that something is lacking, so letters are taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Edward",
+           "at": 7
+          },
+          {
+           "words": "protection",
+           "at": 22,
+           "gives": "WARD",
+           "note": "ward can mean guard or protection"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Thailand",
+       "at": 41,
+       "gives": "T",
+       "note": "T is the international vehicle code for Thailand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal went round Asia without his bodyguards and was to blame for what happened.",
+     "walkthrough": "'Prince Edward' looks like one man, but the prince is a different one and the two words are used separately.",
+     "definitionFit": "An old sense of the verb is to be lame or defective, as verse with a faulty metre is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edward"
+    }
+   }
   },
   {
    "number": 44,
@@ -1406,7 +4057,40 @@
     "text": "Special checks for bayonets",
     "enumeration": "5"
    },
-   "solution": "STABS"
+   "solution": "STABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bayonets",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Special",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "checks",
+       "at": 8,
+       "gives": "TABS",
+       "note": "tabs are bills in American use, as checks are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weapons are given an extra inspection.",
+     "walkthrough": "'Bayonets' looks like a plural noun, but it is a verb.",
+     "definitionFit": "To wound someone with a blade fixed to a rifle is to pierce them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bayonets"
+    }
+   }
   },
   {
    "number": 47,
@@ -1428,6 +4112,47 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hillside",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "engulfs",
+       "at": 22,
+       "note": "to engulf is to swallow up, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aviemore's heavy fall",
+       "at": 0,
+       "gives": "SOSS",
+       "note": "a soss is a Scots word for a heavy fall; Aviemore is a Scottish ski resort"
+      },
+      {
+       "words": "the northern",
+       "at": 30,
+       "gives": "T",
+       "note": "in northern English dialect 'the' is cut to t'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heavy snow at a Scottish ski resort buries the slope facing north.",
+     "walkthrough": "The fall is a tumble, not snow, and Aviemore only signals a Scots word.",
+     "definitionFit": "In geology it is the slope of a crag or hill that faces the oncoming ice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
    }
   },
   {
@@ -1458,6 +4183,48 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ladies maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "boarding",
+       "at": 26,
+       "note": "to board is to get on or into, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 35,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "long delayed",
+       "at": 13,
+       "gives": "LATE",
+       "note": "a train that is long delayed is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some women may have to wait a long time before they can get on their cruise.",
+     "walkthrough": "British roofers name their sizes after noblewomen: duchesses, countesses and ladies.",
+     "definitionFit": "Roofing tiles of one particular size, about sixteen inches by eight, have this aristocratic name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ladies"
+    }
    }
   },
   {
@@ -1484,6 +4251,39 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An expression of contempt could be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad",
+       "at": 42,
+       "note": "bad can mean faulty or spoiled, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not so",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sneer may turn out to be fairly good after all.",
+     "walkthrough": "'Not so bad' reads as faint praise, but only its first two words are the letters to work on; 'could be' marks the answer as one example of its kind.",
+     "definitionFit": "The word for a nose is also used of a derisive face or gesture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -1510,6 +4310,47 @@
       "op": "anagram"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "task",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 8,
+       "note": "to accept is to take in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CORE",
+       "note": "core is an old word for a company or gang, especially of miners"
+      },
+      {
+       "words": "hard",
+       "at": 18,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm takes on a difficult job.",
+     "walkthrough": "'Company' usually gives CO, which leaves two letters with nothing to supply them.",
+     "definitionFit": "It is a routine or tedious job, often about the house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Company"
+    }
    }
   },
   {
@@ -1532,6 +4373,44 @@
       "op": "reversal"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 14,
+       "note": "missing says that something is absent, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Farm building",
+       "at": 0,
+       "gives": "BYRE",
+       "note": "a byre is a cowshed"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barn has lost the correct component.",
+     "walkthrough": "'Right part' looks like one phrase, but the first word is only an abbreviation.",
+     "definitionFit": "In golf the holes left over once a match is decided, a portion of the round, have this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   }
  ]
