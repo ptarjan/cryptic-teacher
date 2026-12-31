@@ -81,5 +81,13 @@ def test_a_page_that_cites_few_lights_is_no_story():
     assert read("See 1A and nothing else.") is None
 
 
+def test_a_cite_the_paper_misprinted_is_read_as_its_note_says():
+    note = "The paper printed a wrong number in one clue: \u201c9 Dn.\u201d should read \u201c3 Dn.\u201d."
+    starts = {3: {"down": 5}}
+    assert story_clues.mended("ran (9 Dn.) home (29 Dn.)", note, starts) == "ran (3 Dn.) home (29 Dn.)"
+    assert story_clues.cites("(3 Dn.)")[0][0] == [(3, "down", False)]
+    assert story_clues.mended("ran (3 Dn.)", "\u201c3 Dn.\u201d should read \u201c9 Dn.\u201d", starts) == "ran (3 Dn.)"
+
+
 if __name__ == "__main__":
     _calls.run(globals())

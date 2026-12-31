@@ -15,6 +15,8 @@ KEY = re.compile(r"(?<![\w.])[ABDRU]\s*=\s*(?:Across|Back|Down|Up|Revers\w*)\b[.
 #: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands."
 UNCLUED = re.compile(r"\b[Tt]he (\d+) unclued lights\b")
 SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
+#: The paper's own wrong cite, as its row of paper_error_notes.json quotes it: "“25 Dn.” should read “26 Dn.”".
+MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
 #: The least share of a page's numbers its text cites before the page is taken for a story.
 SHARE = 0.6
 
@@ -47,13 +49,25 @@ def diagonal(rows, at, ends):
     return None if any(rows[r][c] == "#" for r, c in cells) else cells
 
 
-def read(texts, grids, numbers, over=(), head=None):
+def mended(story, note, starts):
+    """`story` as its cites are held to the grid: each cite that `note` quotes as wrong (MENDS) and that fits no light of
+    `starts` ({number: {way: length}}) reads as the note says, where that one does fit. The filed words stay as printed."""
+    fits = lambda said: (found := cites(said)) and all(
+        n in starts and (not way or way in starts[n]) for chain, *_ in found for n, way, _ in chain)
+    for wrong, right in MENDS.findall(note or ""):
+        if cites(wrong) and not fits(wrong) and fits(right):
+            story = re.sub(rf"(?<![\d,.]){re.escape(wrong.rstrip('.'))}(?![\w])", lambda _: right.rstrip("."), story)
+    return story
+
+
+def read(texts, grids, numbers, over=(), head=None, note=None):
     """What a page is whose typed preambles are `texts`, its typed grids `grids` and their printed `numbers` ({(y, x): n}), a
     list each by reader: None where it is no story, else ({"preamble", "story", "turned": the lights entered backwards,
     "cited": the numbers the page names, "aslant": {"11-59": the squares of the light between those numbers},
     "uncited": the lights of three squares or more it does not cite}, None) or (None, why it is held). `over`: the lights that two
     readers say have squares of several letters, whose counts are over them (file_typed_pages.lay_counted holds them to it).
-    `head`: the instructions of a page whose `texts` are typed apart from them and are the story alone."""
+    `head`: the instructions of a page whose `texts` are typed apart from them and are the story alone. `note`: the page's
+    row of paper_error_notes.json, for a cite the paper misprinted (mended)."""
     if len(texts) < 2 or len(grids) < 2 or len(numbers) < 2:
         return None
     preamble, story = split(texts[0]) if head is None else (head, texts[0])
@@ -64,6 +78,7 @@ def read(texts, grids, numbers, over=(), head=None):
         if cells[0] in at:
             starts[at[cells[0]]][way] = len(cells)
     lights = {(n, way) for n, ways in starts.items() for way in ways}
+    printed, story = story, mended(story, note, starts)
     found = cites(story)
     named = {n for chain, *_ in found for n, *_ in chain}
     if not lights or len(named & set(starts)) < SHARE * len(starts):
@@ -119,6 +134,7 @@ def read(texts, grids, numbers, over=(), head=None):
     if len(left) > 1:
         return None, f"held: clues in running text: no cite of {', '.join(f'{n}-{way}' for n, way in left[:8])}"
     # a light cited both ways is one the text also reads backwards: it is entered forwards
-    return {"preamble": preamble, "story": story, "cited": {n for chain, *_ in cites(texts[0]) for n, *_ in chain}, "aslant": sloping,
+    return {"preamble": preamble, "story": printed,
+            "cited": {n for chain, *_ in cites(mended(texts[0], note, starts)) for n, *_ in chain}, "aslant": sloping,
             "uncited": [f"{n} {way}" for n, way in left],
             "turned": {f"{n}-{way}" for (n, way), backs in ways.items() if backs == {True}}}, None

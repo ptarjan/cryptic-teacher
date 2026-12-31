@@ -101,5 +101,13 @@ def test_a_heading_line_is_no_clue():
         assert file_held_copies.typed_clues([path]) == ({"1-across": ("Cat", "5"), "2-down": ("Dog", "3")}, None)
 
 
+def test_a_spaced_hyphen_all_readers_type_beside_long_dashes_stands():
+    import file_typed_pages as ft
+    text = "Ran \u2014 and hid\nA scud - thud\n"
+    assert ft.told_apart([text, text], "scud", "thud")
+    assert not ft.told_apart([text], "scud", "thud")
+    assert not ft.told_apart([text, "A scud - thud\n"], "scud", "thud")
+
+
 if __name__ == "__main__":
     _calls.run(globals())

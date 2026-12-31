@@ -250,10 +250,28 @@ def lines_without(path, lights):
 
 def reader_of(name):
     """The model a reader's or a look's folder `name` is named for (MODELS), else the name."""
-    return next((m for m in MODELS if name.lower().startswith(m)), name)
+    return next((m for m in MODELS if name.lower().removeprefix("claude-").startswith(m)), name)
 
 
-def misread(light, want, seen, typings, ink):
+#: A look's own word for who read it, a line of any of its <stem>.* files: "READER\tclaude-opus-5-6".
+READER_LINE = re.compile(r"^READER[ \t]*:?[ \t]+(\S+)[ \t]*$", re.MULTILINE)
+
+
+def look_models(looks, stem):
+    """({name: model}, why the page is held or None) of `looks` ({name: folder}): the model a look's READER line says, else
+    the one its folder is named for. A folder name and a READER line, or two such lines, that name different models are
+    refused."""
+    out = {}
+    for name, folder in looks.items():
+        said = {reader_of(who) for path in sorted(folder.glob(f"{stem}.*"))
+                for who in READER_LINE.findall(path.read_text(encoding="utf-8", errors="replace"))}
+        if len(said) > 1 or said and reader_of(name) in MODELS and said != {reader_of(name)}:
+            return {}, f"held: the look {name} and its READER line name different models: {sorted({*said, reader_of(name)})}"
+        out[name] = next(iter(said), reader_of(name))
+    return out, None
+
+
+def misread(light, want, seen, typings, ink, models=None):
     """weighed() on a page that prints no counts, so that no count can bear a reading out and no typing calls the clue cut:
     every reading has the words of `want` but for one and the same word, each other spelling of it no dictionary word
     (slip_of) and `want`'s own one, and three looks or more (`seen`, {name: (text, count)}) read it so, with two readers'
@@ -281,7 +299,7 @@ def misread(light, want, seen, typings, ink):
     if len(places) > 1:
         return None, "the readings differ in more than one word"
     typed_so = [n for n, t in typings.items() if light in t and same_words(t[light][0], want[0])]
-    models = {reader_of(n) for n in (*agree, *typed_so)} & set(MODELS)
+    models = ({(models or {}).get(n) or reader_of(n) for n in agree} | {reader_of(n) for n in typed_so}) & set(MODELS)
     if len(agree) < 3 or len(models) < 2:
         return None, f"{len(agree)} looks, by the models {sorted(models)}, are not three looks of two readers"
     others = "".join(f"; {n} read {v[0]}" for n, v in every if not same_words(v[0], want[0]))
@@ -289,7 +307,7 @@ def misread(light, want, seen, typings, ink):
                    f"other reading of the one word is no word; the ink: {ink}{others}")
 
 
-def weighed(light, want, looks, typings, cut, ink, answer="", page=""):
+def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=None):
     """(the names of `looks` that read `light` as `want`, a (text, count), why it stands), or (None, why it does not).
     With the `answer` the paper's own solution on `page` prints, one look is enough, where the count is the answer's own; an
     end it left unread ("root{?}") is no other reading. With none, three looks alike and one at most that is not, of a clue
@@ -303,7 +321,7 @@ def weighed(light, want, looks, typings, cut, ink, answer="", page=""):
     said = {n: (ended(look[light][0]), look[light][1]) for n, look in looks.items() if light in look}
     said = {n: v for n, v in said.items() if v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")}
     if not answer and not want[1] and not any(n for of in (*looks.values(), *typings.values()) for _, n in of.values()):
-        return misread(light, want, said, typings, ink)
+        return misread(light, want, said, typings, ink, models)
     agree = sorted(n for n, v in said.items() if v[1] == want[1] and same_words(v[0], want[0]))
     apart = sorted(set(said) - set(agree))
     for text in [v[0] for v in said.values()] + [t[light][0] for t in typings.values() if light in t]:
@@ -338,8 +356,13 @@ def weigh(folders, looks, stem, into):
         return looks, {}, None
     into.mkdir(parents=True, exist_ok=True)
 
+    models, why = look_models(looks, stem)
+    if why:
+        return looks, {}, why
+
     def clues_of(lines):
-        (one := into / "one.txt").write_text("\n".join(line for line in lines if not line.startswith("CUT")) + "\n", encoding="utf-8")
+        (one := into / "one.txt").write_text("\n".join(
+            line for line in lines if not line.startswith("CUT") and not READER_LINE.match(line)) + "\n", encoding="utf-8")
         return held_copies.typed_clues([one])[0] or {}
     texts = {n: folder / f"{stem}.txt" for n, folder in looks.items() if (folder / f"{stem}.txt").exists()}
     seen = {n: clues_of(lines_without(path, ())) for n, path in texts.items()}
@@ -351,7 +374,7 @@ def weigh(folders, looks, stem, into):
         if len(want) != 1 or len(row) not in (2, 4) or set(want) & set(settled_so):
             return looks, {}, f"held: a .settled line is not one clue, the ink, and an answer with its page: {row[0]}"[:300]
         (light, said), = want.items()
-        agree, why = weighed(light, said, seen, typed, cut, *row[1:])
+        agree, why = weighed(light, said, seen, typed, cut, *row[1:], models=models)
         if agree is None:
             return looks, {}, f"held: the .settled line of {light} does not stand: {why}"[:300]
         settled_so[light] = (*said, why)
@@ -401,7 +424,7 @@ def slip_of(typed, looked):
     return " ".join(now) if (letters or slip) and not set(now) & odd(looked) else None
 
 
-def looked_over_slips(looks, typings):
+def looked_over_slips(looks, typings, models=None):
     """{light: (text, count, why)}, as weigh() has them: the clues that two closer looks or more, by two different readers
     (MODELS), read whole and alike to the letter, count too, no other look otherwise, where every typing (`typings`,
     [{light: (text, count)}]) says the same or has a slip of one word (slip_of), and one has. A known word for another, or
@@ -412,7 +435,7 @@ def looked_over_slips(looks, typings):
     for light in sorted({k for look in looks.values() for k in look}):
         seen = {n: v for n, look in looks.items() if whole(v := look.get(light))}
         said = [v for t in typings if whole(v := t.get(light))]
-        if len({reader_of(n) for n in seen}) < 2 or len({(quotes.straight(t), n) for t, n in seen.values()}) != 1:
+        if len({(models or {}).get(n) or reader_of(n) for n in seen}) < 2 or len({(quotes.straight(t), n) for t, n in seen.values()}) != 1:
             continue
         text, count = next(iter(seen.values()))
         off = [t for t, n in said if n == count and not same_words(t, text)]
@@ -956,7 +979,8 @@ def spaced_hyphens(files):
     typing and look of it) type spaced, lower case. A compound: a line of these files closes it up, or
     the corpus's clues print it hyphenated and the typing sets a long stroke long elsewhere, or its second half is a
     participle ("light - headed"): "Open sea - going around" is a dash between the halves of "sea-going". A typing that sets its dashes " - " (PLAIN_DASH) has a dash in each, unless one of those facts
-    speaks for the compound, which then stays undecided."""
+    speaks for the compound, which then stays undecided. Where no fact speaks for a compound and two files or more all type
+    the pair spaced with a long dash elsewhere, they have told the two apart, and it stands as they typed it."""
     import ocr_clues
     said = [path.read_text(encoding="utf-8") for path in files if path.exists()]
     shut = {(a.lower(), b.lower()) for text in said for a, b in re.findall(r"(?<![\w-])([^\W\d_]+)-([^\W\d_]+)(?![\w-])", text)}
@@ -971,9 +995,15 @@ def spaced_hyphens(files):
                 continue
             if known and not dashes_so:
                 joined.add(pair)
-            elif known or listed or not dashes_so:
+            elif known or listed or not (dashes_so or told_apart(said, a, b)):
                 open_.add(pair)
     return joined - open_, open_
+
+
+def told_apart(said, a, b):
+    """Whether two texts or more (`said`, a page's files) all type `a` - `b` spaced and each has a long dash too."""
+    pair = re.compile(rf"(?<![\w-]){re.escape(a)} - {re.escape(b)}(?![\w-])", re.IGNORECASE)
+    return len(said) > 1 and all("\u2014" in text and pair.search(text) for text in said)
 
 
 def unstretched(text, joined):
@@ -6205,12 +6235,16 @@ def replaced_preamble(own, said, looked):
     return preamble, unfiled_preamble(preamble, said, list(looked.values()))
 
 
-def paired_head(light, filed):
+def paired_head(light, filed, names=None):
     """The clue of `filed` ({light: text}) that `light`'s "See N" points at where that clue's PAIR_LABEL names them both
-    (paired_clues), whose marks are then this light's too; else ""."""
+    (paired_clues), whose marks are then this light's too; else "". The label stands in the clue's words, or, moved off
+    them to the entry (label_clues), in `names` ({light: label}) and is returned before the words."""
     if not (m := POINTER.fullmatch(filed.get(light) or "")):
         return ""
-    head = filed.get(f"{int(m.group(1))}-{light.split('-')[1]}") or ""
+    key = f"{int(m.group(1))}-{light.split('-')[1]}"
+    head = filed.get(key) or ""
+    if not PAIR_LABEL.match(head) and (name := (names or {}).get(key)):
+        head = f"({name.strip('()')}) {head}"
     label = PAIR_LABEL.match(head)
     return head if label and light.split("-")[0] in (str(int(n)) for n in label.group(1, 2)) else ""
 
@@ -6298,7 +6332,7 @@ def lost_print(puzzle, typings, preamble, silent=()):
                 if words and not any(words in t for t in everywhere):
                     lines.add(light)
             # a silent partner's typed line is its head's own, label and all ("4 rev. & 3."): the head is asked for its marks
-            elif marks_said(text) - marks_said(" ".join([names[light], filed[light], paired_head(light, filed), *(
+            elif marks_said(text) - marks_said(" ".join([names[light], filed[light], paired_head(light, filed, names), *(
                     f"{names[k]} {filed[k]}" for k in typing if light in groups.get(k, ()) and squashed(filed[k])
                     and squashed(text).endswith(squashed(filed[k])))])):
                 marks.add(light)
@@ -9197,7 +9231,11 @@ def main(argv=None):
                 witnessed.setdefault(pid, {})[text] = why
         read_by[pid], look_by[pid] = readings, looks
         if not misprinted:  # where the paper misprints on purpose, the odd word may be the print's
-            weighed_of[pid] = {**looked_over_slips(looks, [*readings.values()]), **weighed_of.get(pid, {})}
+            models, why = look_models(looks_of.get(stem_of[pid], {}), stem_of[pid])
+            if why:
+                row["result"] = why
+                return None
+            weighed_of[pid] = {**looked_over_slips(looks, [*readings.values()], models), **weighed_of.get(pid, {})}
         for light, (text, _, why) in weighed_of.get(pid, {}).items():
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
@@ -9859,7 +9897,7 @@ def main(argv=None):
             head, texts = preamble_of(None, said)[0] or "", apart
             if said and not head:
                 return None, "held: the typed preambles do not agree"
-        if not (found := story_clues.read(texts, grids, numbers, over, head)) or found[1]:
+        if not (found := story_clues.read(texts, grids, numbers, over, head, paper_notes.of(pid))) or found[1]:
             return found
         if told_of.get(pid):
             return None, "held: a fault is told of a page whose clues are running text"
