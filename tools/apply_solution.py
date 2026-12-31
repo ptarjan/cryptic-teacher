@@ -58,6 +58,7 @@ import copy
 import datetime
 import functools
 import gzip
+import itertools
 import json
 import os
 import re
@@ -1668,6 +1669,43 @@ def check_listed(puzzle, fill, cells, rejects=None, skip=()):
     return problems
 
 
+def check_propped(puzzle, fill, defs, cells, rejects=None, skip=()):
+    """Two crossing answers that may both be wrong, as problems: the preamble defines both (neither is given a definition),
+    no word list here nor _known_words has either, and another letter where they cross makes one of them a listed word that
+    fits its other crossings (BINYON across NSEEN, for last lines of verse, which are BRETON and ESEEL).
+    In 3,000 sampled Listener, Genius and Azed puzzles, 307 of which have such answers, it fires on 11 pairs of the 2,914
+    correct unaltered ones, in 9 puzzles. Asked of defined answers too it would fire in about one puzzle in 22, so it is not.
+    `rejects`, entry id -> the other answer of the pair (the fill's "notListed", on either entry), lets both stand."""
+    lexicon, odd = wordplay._lexicon_words(), {}     # cached
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer = held_letters(puzzle, fill.get(eid) or "", normalise)
+        if (eid in skip or defs.get(eid) or len(answer) < 4 or len(answer) != entry["length"] or not answer.isalpha()
+                or entry.get("group") or str(entry["clue"].get("enumeration") or "").strip() != str(len(answer))
+                or answer in lexicon or answer in _known_words()):
+            continue
+        odd[eid] = answer, groups.cells(entry)
+    kept = {eid: {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))} for eid in odd}
+    problems = []
+    for (one, (a, spots)), (two, (b, others)) in itertools.combinations(odd.items(), 2):
+        shared = set(spots) & set(others)
+        if not shared or b in kept[one] or a in kept[two]:
+            continue
+        found = []
+        for eid, answer, at in ((one, a, spots), (two, b, others)):
+            fits = re.compile("".join(f"[^{c}]" if cell in shared else c if len(cells.get(cell, ())) > 1 else "."
+                                      for c, cell in zip(answer, at)))
+            if rivals := sorted(w for w in lexicon if len(w) == len(answer) and fits.fullmatch(w)):
+                found.append(f"{eid} could be {', '.join(rivals[:20])}{' or others' if len(rivals) > 20 else ''}")
+        if found:
+            problems.append(
+                f"{one} and {two}: no word list here has {a} or {b}, and they cross, so each may be all that holds the other up. "
+                f"With another letter there, {' and '.join(found)}. Reparse both clues without that letter: what does each, read "
+                f"as the preamble says, really give, forwards or backwards? If {a} and {b} are both right, keep them and add "
+                f'"notListed": "{b}" to {one}')
+    return problems
+
+
 def check_backwards(puzzle, fill, defs, cells, rejects=None, skip=()):
     """Answers that are a word entered from its far end, given with no `from`, as problems: the word lists have not the
     answer but have it backwards, the definition is the whole clue, and no word there says it is turned (EISSEN for
@@ -1811,6 +1849,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known)
     rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
+    rest += check_propped(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 

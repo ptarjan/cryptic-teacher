@@ -179,6 +179,24 @@ check("an answer part of its clue defines is not asked", not rose("ESOP", d="And
 check("the right one given with its from is not asked", not rose("ESOR", skip={"15-across"}))
 turned = rose("ESOP")[0].split('"notListed": "')[1].split('"')[0]
 check("notListed as that refusal gives it lets the answer stand", not rose("ESOP", rejects={"15-across": turned}))
+# listener-1159 BRETON and ESEEL, answered BINYON and NSEEN: neither is a word, and each held the other's N in place.
+verse = {**perk, "entries": [
+    {"number": 5, "direction": "across", "position": {"x": 0, "y": 0}, "length": 6,
+     "clue": {"text": "' Or when my sorrow end '", "enumeration": "6"}},
+    {"number": 6, "direction": "down", "position": {"x": 2, "y": 0}, "length": 5,
+     "clue": {"text": "' Do all their dainty colours, And not a leaf is seen ' (Breton)", "enumeration": "5"}}]}
+verse_cells = {**{(i, 0): {"5-across": 1, "x": 1} if i in (0, 2, 4, 5) else {"5-across": 1} for i in range(6)},
+               **{(2, i): {"6-down": 1, "x": 1} for i in range(1, 5)}}
+propped = lambda a, b, defs=None, **kw: apply_solution.check_propped(
+    verse, {"5-across": a, "6-down": b}, defs or {}, verse_cells, **kw)
+check("two crossing undefined answers that are no words are refused, a rival named", "BRETON" in "".join(propped("BINYON", "NSEEN")))
+check("one beside a listed word passes", not propped("BRETON", "ESEEL"))
+check("a pair with a definition given is not asked", not propped("BINYON", "NSEEN", {"6-down": "leaf"}))
+check("one entered altered is not asked", not propped("BINYON", "NSEEN", skip={"6-down"}))
+propped_by = propped("BINYON", "NSEEN")[0].split('"notListed": "')[1].split('"')[0]
+check("notListed as that refusal gives it lets the pair stand", not propped("BINYON", "NSEEN", rejects={"5-across": propped_by}))
+check("a solve's checks ask it of the pair", "each may be all that holds" in "".join(apply_solution.fill_problems(
+    verse, {"5-across": "BINYON", "6-down": "NSEEN"}, {})[2]))
 rivals = solved()[0].split('"notListed": "')[1].split('"')[0]
 check("and take notListed as they gave it", not solved({"notListed": {"15-across": rivals}}))
 check("but not one that leaves a word out", solved({"notListed": {"15-across": rivals.split(",", 1)[1]}}))
