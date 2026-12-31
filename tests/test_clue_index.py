@@ -263,6 +263,11 @@ conn.close()
 store = older
 same("older layout", [])
 
+# One printing of a jigsaw puts the answer's first letter before each clue, another prints the clue alone.
+if clue_index.clue_keys({"entries": [{"clue": "(K) Well-disposed, sort of?"}]}) \
+        != clue_index.clue_keys({"entries": [{"clue": "Well-disposed, sort of?"}]}):
+    fails.append("a jigsaw clue's letter hides that it is another printing's clue")
+
 shutil.rmtree(scratch)
 for f in fails:
     print("  FAIL:", f)

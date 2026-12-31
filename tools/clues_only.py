@@ -805,6 +805,37 @@ def _part_cuts(lights):
             for n, light in enumerate(lights) if light["clue"].get("enumeration")}
 
 
+def _fit_cut(given, lights, cols, rows):
+    """jigsaw_fit.fit's (rows, placements, None) with some answers of several parts put in a light a part,
+    else (None, None, why): "sound of gain, and gain of seer (7 and 6)" is PROPHET and PROFIT, two lights of
+    one clue. The fewest answers cut that make any grid; with that many cut, one grid is all there may be."""
+    import itertools
+    import jigsaw_fit
+    ways = {n: [c for c in sorted(at) if jigsaw_fit.MIN_LIGHT <= c <= len(given[n]) - jigsaw_fit.MIN_LIGHT]
+            for n, at in _part_cuts(lights).items()}
+    ways = {n: at for n, at in ways.items() if at}
+    for size in range(1, len(ways) + 1):
+        found = {}
+        for chosen in itertools.combinations(ways, size):
+            for at in itertools.product(*(ways[n] for n in chosen)):
+                cut = dict(zip(chosen, at))
+                pieces = [(n, part, w) for n, word in enumerate(given)
+                          for part, w in enumerate((word[:cut[n]], word[cut[n]:]) if n in cut else (word,))]
+                grid, placed, why = jigsaw_fit.fit([w for *_, w in pieces], cols, rows, max_nodes=JIGSAW_BUDGET)
+                if grid is None:
+                    if why != jigsaw_fit.NONE_HOLDS:
+                        return None, None, f"with {', '.join(given[n] for n in chosen)} cut, {why}"
+                    continue
+                if any(part for _, part, *_ in placed):
+                    return None, None, "a part of a cut answer would take two lights"
+                found[tuple(sorted(cut.items()))] = grid, [(*pieces[i][:2], w, x, y, d) for i, _, w, x, y, d in placed]
+        if len(found) > 1:
+            return None, None, f"{len(found)} different ways of cutting an answer over two lights each make a grid"
+        if found:
+            return (*next(iter(found.values())), None)
+    return None, None, jigsaw_fit.NONE_HOLDS
+
+
 def misprinted_counts(record):
     """How many of a jigsaw's printed counts the printed diagram proves wrong:
     the lights whose length no count is left to fill. 0 unless every clue has a
@@ -866,6 +897,8 @@ def fit_jigsaw(record, answers):
     else:
         rows, placed, why = jigsaw_fit.fit(given, dims["cols"], dims["rows"],
                                            max_nodes=JIGSAW_BUDGET)
+        if why == jigsaw_fit.NONE_HOLDS:
+            rows, placed, why = _fit_cut(given, lights, dims["cols"], dims["rows"])
         if rows is None:
             return None, None, [f"the answers fit no single grid: {why}"]
     at = {(x, y, d): (n, part, w) for n, part, w, x, y, d in placed}

@@ -168,12 +168,14 @@ def norm(text):
 
 
 def clue_keys(puzzle):
-    """The set of normalised clue texts of a puzzle (empty clues dropped)."""
+    """The set of normalised clue texts of a puzzle (empty clues dropped). A jigsaw's
+    "(A) " before a clue names its answer's first letter: one printing of the puzzle
+    has it and another not (cryptic-20752 and the book-5060 that reprints it)."""
     keys = set()
     for e in puzzle.get("entries") or []:
         c = e.get("clue")
         text = c.get("text") if isinstance(c, dict) else c
-        if isinstance(text, str) and (k := norm(text)):
+        if isinstance(text, str) and (k := norm(re.sub(r"^\([A-Z]\)\s+", "", text))):
             keys.add(k)
     return keys
 

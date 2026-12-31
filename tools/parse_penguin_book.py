@@ -291,8 +291,9 @@ LABEL_SPACED_RE = re.compile(r"(?<=, )[1Il|] ?(?=\d(?:ac|dn)\b)")
 LABEL_ONE_RE = re.compile(r"(?<=, )(\d)[Il|](?=(?:ac|dn)\b)")
 
 
-#: The count of a clue that answers two lights apart, "(8 and 8)" or "(3,6 and 5,4)": the comma every other source sets.
-APART_COUNT_RE = re.compile(r"\((\d{1,2}(?:,\d{1,2})*)\s+and\s+(\d{1,2}(?:,\d{1,2})*)\)(?=\s*$)", re.MULTILINE)
+#: The count of a clue that answers two lights apart, "(8 and 8)", "(3,6 and 5,4)" or, two answers to one clue,
+#: "(5 or 7)" (book-1004's JAMES and JACKSON): the comma every other source sets.
+APART_COUNT_RE = re.compile(r"\((\d{1,2}(?:,\d{1,2})*)\s+(?:and|or)\s+(\d{1,2}(?:,\d{1,2})*)\)(?=[^\w()\n]{0,4}$)", re.MULTILINE)
 
 
 def mend_marks(leaf: str) -> str:

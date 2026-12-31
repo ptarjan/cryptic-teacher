@@ -107,6 +107,7 @@ check("a cross-reference to 1", book_text.mended("See 1", None), "See 1")
 
 # A count of two lights apart, and a first word that opens with l.
 check("lights apart", ppb.mend_marks("Twins (8 and 8)\nRun (3,6 and 5,4)"), "Twins (8,8)\nRun (3,6,5,4)")
+check("two answers to one clue", ppb.mend_marks("Jesse of US (5 or 7).\nBuy 5 or 7"), "Jesse of US (5,7).\nBuy 5 or 7")
 check("a count's 'and' in the words", ppb.mend_marks("Five (8 and 8) more"), "Five (8 and 8) more")
 check("little", light_spec.LEADING_LABEL_RE.sub("", "little to eat"), "little to eat")
 

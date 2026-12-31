@@ -157,6 +157,19 @@ for grid, words in ((square, ["ABCDE", "AXCYE", "KLMNO", "APAQK", "CRCSM", "ETEU
     if not clues_only.fit_jigsaw(held(grid, words, "ABCDEFG")[0], {"unplaced": words})[2]:
         fails.append(f"answers with fills that are not each other's mirror were placed: {words}")
 
+# With no printed grid (book-2060): one clue answered by PROPHET and PROFIT, "(7 and 6)", takes two lights when its
+# thirteen letters fit no grid whole, and only where its count parts.
+BOOK = """ACUTELY BUILTH CHANEL DECEMBER ETRUSCAN FIJIAN GLUTEN HEATHEN IDYLLIC JEANS KELSON LIONCUB METHANE
+         NEAREST ORPEN PROPHETPROFIT QUAINTER REFUGEE STRAIT STRAIGHT TRIUMVIRI ULIGINOUS VALIUM WOODEN
+         XERORADIOGRAPHY YESTER ZOOPHYTOLOGICAL""".split()
+bare = {"dimensions": {"cols": 15, "rows": 15}, "clues": {"unplaced": [
+    {"clue": {"text": f"Planted {n}", "enumeration": "7,6" if w == "PROPHETPROFIT" else str(len(w))}, "length": len(w)}
+    for n, w in enumerate(BOOK)]}}
+entries, parts, problems = clues_only.fit_jigsaw(bare, {"unplaced": BOOK})
+if problems or sorted(w for n, w in parts.values() if BOOK[n] == "PROPHETPROFIT") != ["PROFIT", "PROPHET"] \
+        or len(entries) != len(BOOK) + 1:
+    fails.append(f"a clue's two answers did not take two lights: {problems or parts}")
+
 if fails:
     print("FAIL test_printed_jigsaw:\n  " + "\n  ".join(fails))
     sys.exit(1)

@@ -36,6 +36,7 @@ import sys
 
 MIN_LIGHT = 3        # a split's shorter half: no blocked grid prints a 2-light
 DEFAULT_MAX_NODES = 2_000_000
+NONE_HOLDS = "no grid holds these answers"     # fit()'s word that its search ended with nothing
 
 ACROSS, DOWN = 0, 1
 DIRS = ("across", "down")
@@ -363,7 +364,7 @@ def fit(words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES):
         return None, None, (f"the search ran out of budget ({max_nodes} nodes)"
                             + (" after one grid" if found else ""))
     if not found:
-        return None, None, "no grid holds these answers"
+        return None, None, NONE_HOLDS
     rows_, placed = next(iter(found.values()))
     return rows_, [(n, part, w, x, y, DIRS[d]) for n, part, w, x, y, d in placed], None
 
