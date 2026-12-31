@@ -677,6 +677,9 @@ STANDS = {
     # plain puzzle is judged otherwise. So no read or join changes. The keys named are those of master before the edits.
     "bede09ebdebf4933": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "f998a4c67526bf2b": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # And a star after a way letter's round brackets, "(14[R])*" (puzzle_integrity.check_paths): asked only of a `lightPaths` puzzle.
+    "3f8e233d61a6fe8b": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "5f09c42c2c45fb54": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 
