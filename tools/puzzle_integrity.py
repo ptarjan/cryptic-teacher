@@ -1793,6 +1793,10 @@ def check_grid(puzzle, flags):
         if (pid, problem) in PUBLISHED_WRONG and problem not in unforgivable:
             continue
         flags.append(("GRID", pid, problem))
+    # The Beelzebub is barred: an unbarred one is the Prize Crossword off the same Independent on Sunday issue, taken
+    # by its number (beelzebub-1310 was the Prize Crossword No 1,310).
+    if pid.startswith("beelzebub-") and not puzzle.get("bars"):
+        flags.append(("GRID", pid, "a Beelzebub with no bars is another puzzle of its issue"))
 
 
 def unnumbered_fault(puzzle):
