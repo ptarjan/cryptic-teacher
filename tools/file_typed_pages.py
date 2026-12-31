@@ -7408,15 +7408,23 @@ def label_groups(clues, cells, links=None, lineless=()):
             continue
         if count and sum(cells[k] for k in group) != sum(map(int, re.findall(r"\d+", count))):
             continue
-        number = head.split("-")[0]
-        if all(k not in clues or (m := POINTER.fullmatch(clues[k][0].strip())) and m.group(1) == number for k in tails):
-            found[head] = tails
+        found[head] = tails
+    # A tail two answers both run on into ("5, 12A" and "7, 12A") may print "See 7 down", naming one of them: it is
+    # both heads' where each one's printed count fills its own lights
+    def pointed_at(head, tail):
+        if tail not in clues:
+            return True
+        if not (m := POINTER.fullmatch(clues[tail][0].strip())):
+            return False
+        return m.group(1) == head.split("-")[0] or bool(clues[head][1]) and any(
+            m.group(1) == other.split("-")[0] and clues[other][1] and tail in tails for other, tails in found.items())
+    found = {head: tails for head, tails in found.items() if all(pointed_at(head, k) for k in tails)}
     named = collections.Counter(k for tails in found.values() for k in tails)
     laid, groups = dict(clues), {}
     for head in twice:
         laid[head] = unlabelled(head, clues[head][0])[0], clues[head][1]
     for head, tails in found.items():
-        if any(named[k] > 1 and k not in lineless for k in tails):
+        if any(named[k] > 1 and k not in lineless and not (k in clues and clues[head][1]) for k in tails):
             continue
         number, way = head.split("-")
         laid[head] = unlabelled(head, clues[head][0])[0], clues[head][1]
@@ -7497,6 +7505,16 @@ def link_groups(copy_, clues, lineless=()):
                 continue
             way = "" if tail.split("-")[1] == direction else f" {direction}"
             by_id[tail]["clue"] = {"text": f"See {number}{way}"}
+    # A tail of two answers points at one of them alone, as the page prints it: each head then shows its printed link as
+    # its label, which is what says the light ends both (puzzle_io.links_printed)
+    for tail in {k for group in groups.values() for k in group[1:] if k in clues}:
+        heads = [head for head, group in groups.items() if tail in group[1:]]
+        if len(heads) < 2 or not (m := POINTER.fullmatch(clues[tail][0].strip())):
+            continue
+        by_id[tail]["clue"] = {"text": clues[tail][0].strip().rstrip(".")}
+        for head in heads:
+            if label := LABEL.match(clues[head][0]):
+                by_id[head]["label"] = label.group(1).strip()
     return laid, groups
 
 

@@ -263,6 +263,18 @@ def test_two_heads_run_on_into_one_light_the_page_prints_no_line_for():
     assert laid["15-across"][0] == "Out of work, out of the K" and "20-across" not in laid
 
 
+def test_a_tail_two_heads_run_on_into_points_at_one_of_them():
+    cells = {"5-down": 7, "7-down": 5, "12-across": 4}
+    clues = {"5-down": ("(5, 12A) For golf", "7,4"), "7-down": ("(7, 12A) Offshore", "5,4"), "12-across": ("See 7 down.", None)}
+    copy_ = {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": v, "clue": {}} for k, v in cells.items()]}
+    assert typed.link_groups(copy_, clues)[1] == {k: [k, "12-across"] for k in ("5-down", "7-down")}
+    by_id = {f"{e['number']}-{e['direction']}": e for e in copy_["entries"]}
+    assert [by_id[k].get("label") for k in cells] == ["5, 12A", "7, 12A", None]
+    assert by_id["12-across"]["clue"] == {"text": "See 7 down"}
+    # a head whose count its own lights do not fill runs on into nothing
+    assert "7-down" not in typed.label_groups({**clues, "7-down": ("(7, 12A) Offshore", "5,9")}, cells)[1]
+
+
 def test_the_days_crashed_or_gridless_verdict_is_checked_afresh():
     crashed = ("e", {"refused": "crashed: Fail", "cause": "crashed"}, "", {"number": 576})
     gridless = ("e", {"refused": "the ink under the title is 8x402, not a grid"}, "", {"number": 2801})
