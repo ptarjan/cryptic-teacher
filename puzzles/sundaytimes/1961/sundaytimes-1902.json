@@ -19,6 +19,20 @@
   "model": "opus",
   "date": "2026-12-25",
   "check": "28 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "17-down",
+    "was": "PARAGONS",
+    "now": "PARABLES",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "24-across",
+    "was": "INOFFS",
+    "now": "ILLOFF",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "3-down": {
     "answer": "BREAKNECK",
@@ -93,6 +107,11 @@
    "27-across": {
     "answer": "ODYSSEUS",
     "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ILLOFF",
+    "sure": 96,
     "flag": false
    }
   }
@@ -893,15 +912,47 @@
    },
    "length": 8,
    "clue": {
-    "text": "Yet it isn't their idea to make Rat lapse!",
+    "text": "Yet it isn't their idea to make Rab lapse!",
     "enumeration": "8"
    },
-   "solution": "PARAGONS",
-   "annotationWithheld": {
-    "why": "Yet it isn't their idea to make Rat lapse! The words 'make Rat lapse' look like a scan misreading, no page image exists to correct them, and no reading of them as held gives an answer.",
-    "clue": "Yet it isn't their idea to make Rat lapse!",
-    "answer": "PARAGONS",
-    "recheck": "the page scan is now shown"
+   "solution": "PARABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet it isn't their idea to make Rab lapse!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 24,
+       "note": "to make is to construct something new, so the letters supplied are rebuilt in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rab",
+       "at": 32
+      },
+      {
+       "words": "lapse",
+       "at": 36
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Nobody means to lead a man called Rab astray.",
+     "walkthrough": "'Rab' is a Scottish form of Robert. The whole clue describes the answer, while its last words also supply the letters.",
+     "definitionFit": "Moral stories, such as the Good Samaritan, are told to steer people towards virtue, so causing anyone to fall from it is not their purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -1184,16 +1235,44 @@
    },
    "length": 6,
    "clue": {
+    "text": "The opposite, it would seem, of well on.",
     "enumeration": "3-3",
     "separators": [
      {
       "at": 3,
       "mark": "-"
      }
-    ],
-    "missing": true
+    ]
    },
-   "solution": "INOFFS"
+   "solution": "ILLOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite, it would seem, of well on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opposite, it would seem, of well on",
+       "at": 0,
+       "note": "take 'well' and 'on' separately and swap each for its opposite: 'well' as in healthy, 'on' as in switched on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is doing the reverse of getting along nicely.",
+     "walkthrough": "'It would seem' admits that the opposite is only word for word: the usual phrase is 'well off', not 'well on'.",
+     "definitionFit": "Someone short of money or in poor circumstances is described this way, and each half is the reverse of a word in 'well on'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 25,
