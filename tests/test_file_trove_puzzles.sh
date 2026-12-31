@@ -55,6 +55,31 @@ print(p['date'], len(p['entries']), p['source']['gridOrigin'], p['source']['retr
       e[(3, 'down')]['clue']['separators'], any('solution' in x for x in p['entries']))")
 check "the filed puzzle" "1972-06-01 32 published newspaper https://trove.nla.gov.au/newspaper/article/102024288 unsolved Gallery of church architecture | 4,5 [{'at': 4, 'mark': ','}] False" "$got"
 
+# A rule over the clues that the scan garbled holds the puzzle from hints
+# (awaitsPreamble); a masthead, a setter, a prize notice, an advert or the
+# two-in-one note of 1969 does not.
+got=$(cd "$REPO/tools" && python3 - "$tmp/cache/102024288" <<'PY'
+import sys
+from pathlib import Path
+import file_trove_puzzles as F
+
+rule = ("HIDDEN ANAGRAMS: Each clue splits into two parts which do not overlap. The other has embedded within it "
+        "the letters of the solution. Punctuation can be misleadins.")
+for words in (rule, "CRYPTIC CROSSWORD No. 198C", "English cryptic 1102 By ENIGMATIST", "TiHE TWO-IN-ONE CROSSWORD",
+              "Prize winners and the solution will be named in next Saturday's paper",
+              "Subscribe to The Canberra Times and have your paper delivered to the door each morning",
+              "cryptic: clues", "The solution to this puzzle will appear in the paper on Monday.",
+              "8.00 It Is Written (G) 9.01 The answer to the riddle of the sea (Rpt) (G)",
+              "1, 2, 6 and 7 can be regarded as bound together and distantly related to 14.", "The same diagram is used for cither puzzle but beware, the clucs are not intcrchanereablc."):
+    note, left = F.head_note("\n".join(("Canberra Times, page 16", words, "ACROSS", "1 Clue (3)", "DOWN", "1 Clue (3)")))
+    print(int(F.unfiled_note(left)), end=" ")
+for left in (rule, ""):
+    F.head_note = lambda ocr, left=left: (None, left)
+    print(F.consider(Path(sys.argv[1]), {})[1].get("awaitsPreamble"), end=" ")
+PY
+)
+check "a garbled rule over the clues is waited for, furniture is not" "1 0 0 0 0 0 0 0 0 1 0 True None " "$got"
+
 got=$(python3 -c "
 import json
 for line in open('$tmp/cache/filed.jsonl'):

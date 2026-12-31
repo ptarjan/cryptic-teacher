@@ -43,7 +43,9 @@ Only the clues are mandatory:
   - A note to solvers printed under the title and byline, over ACROSS, is the
     puzzle's `preamble` (head_note()); head words that are neither that note
     nor known furniture, a garbled note among them, are the verdict's
-    `headUnplaced`, printed and counted. A held preamble stays on a reread.
+    `headUnplaced`, printed and counted; where they read as a rule
+    (unfiled_note()) the puzzle is filed `awaitsPreamble`. A held preamble
+    stays on a reread.
   - The answers are read off the paper's printed solution grid by
     tools/trove_solution_ocr.py, a light only when every letter is read
     surely and no crossing disagrees; the rest stay None for the nightly
@@ -268,6 +270,8 @@ FURNITURE = re.compile(r"features|today'?s crosswords?|saturday magazine|sunday|
 #: A sentence of a prize notice or entry form (clue_preamble.ADVERT holds the adverts').
 ENTRY = re.compile(r"\b(?:send|entries close|entry form|envelope|prizes?|winners?|G\.?P\.?O\.? Box|P\.?O\.? Box|"
                    r"closing date)\b", re.IGNORECASE)
+#: The lower-case words a rule has at least (unfiled_note): a heading or a masthead has fewer.
+RULE_WORDS = 6
 #: The words a note to solvers is told by.
 ABOUT = re.compile(r"\b(?:clues?|solutions?|answers?|lights?|unclued|theme|anagrams?|definitions?|undefined|diagram|"
                    r"solvers?)\b", re.IGNORECASE)
@@ -280,6 +284,12 @@ def furniture(line):
     s = " ".join(s.split()).rstrip(" .'\"")
     credit = bool(CREDIT.fullmatch(s))
     return credit, credit or bool(FURNITURE.fullmatch(s)) or not re.search(r"[A-Za-z]{3}", s)
+
+
+def no_notices(text):
+    """`text` without its sentences of a prize notice, an entry form or an advert."""
+    return " ".join(s for s in re.split(r"(?<=[a-z0-9)\"'][.!?])\s+", text)
+                    if not (ENTRY.search(s) or clue_preamble.ADVERT.search(s)))
 
 
 def head_note(ocr):
@@ -307,14 +317,32 @@ def head_note(ocr):
     while under and skips[-1]:
         del under[-1], skips[-1]
     text = re.sub(r"(?: [!*]|\s*[\u25a0\u2022])+$", "", rejoin(under))
-    said = " ".join(s for s in re.split(r"(?<=[a-z0-9)\"'][.!?])\s+", text)
-                    if not (ENTRY.search(s) or clue_preamble.ADVERT.search(s)))
+    said = no_notices(text)
     note = None
     if said and ABOUT.search(said) and re.search(r"[.!?][\"'\u201d\u2019)]*$", said) and not garbled(said):
         note = said
     elif said:
         left.append(said)
     return note, " ".join(left)
+
+
+#: What a rule over the clues names: its clues or answers, or a run of clue numbers ("1, 2, 6 and 7").
+RULE = re.compile(r"\b(?:clues?|solutions?|answers?|unclued|theme|anagrams?|definitions?|undefined|diagram|solvers?)\b|"
+                  r"(?:\b\d{1,2}, ?)+\d{1,2} and \d{1,2}\b", re.IGNORECASE)
+#: Head words that name those and ask nothing of the solver: the note over the two-in-one diagram of 1969 (two
+#: sets of clues, one grid), when a solution is printed, a television listing.
+NO_RULE = re.compile(r"ability or y|[ce]ither puzzle|fairly easy on|not inter[a-z]*able|\(Rpt\)|"
+                     r"\bsolutions?\b[^.]{0,40}\b(?:tomorrow|next|appear|published)\b", re.IGNORECASE)
+
+
+def unfiled_note(words):
+    """Whether head words head_note() could not place read as a rule over the
+    clues (a garbled scan's, or one with no title line over it): they name the
+    clues or lights and run to a sentence. A masthead, a setter, a prize notice
+    or an advert does not."""
+    words = no_notices(words)
+    return bool(RULE.search(words) and len(re.findall(r"\b[a-z]{2,}\b", words)) >= RULE_WORDS
+                and not NO_RULE.search(words))
 
 
 def garbled(text):
@@ -2842,6 +2870,9 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
         return verdict, None, None
     puzzle = build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None, number)
     join_shared(puzzle, shared_clues(numbered, grid))  # a shared head's further clues, as alsoLeads
+    # The page prints a rule the scan garbled: no hints until it is filed off the picture (preambles.json).
+    if "preamble" not in puzzle and unfiled_note(head_note(ocr)[1]):
+        puzzle["awaitsPreamble"] = True
     if typed is not None:
         for e in puzzle["entries"]:
             clue = e.get("clue") or {}
