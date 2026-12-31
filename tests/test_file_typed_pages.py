@@ -229,6 +229,8 @@ def test_a_walled_grid_stands_on_two_typings_and_a_clue_and_count_for_every_ligh
     assert typed.unclued_of_walled(walled, {"entries": entries}, clues) == []
     for short in ({"1-across": ("Fish", "4")}, {**clues, "3-across": ("Fowl", None)}):
         assert typed.unclued_of_walled(walled, {"entries": entries}, short) == ["3-across"], short
+    # a light the page was seen to print no clue for (unprinted_clues.json) is not short: Times 1,792's unclued slogans
+    assert typed.unclued_of_walled(walled, {"entries": entries}, {"1-across": ("Fish", "4")}, {"3-across"}) == []
     assert typed.unclued_of_walled(ROWS, {"entries": entries}, {}) == []
 
 

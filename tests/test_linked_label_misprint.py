@@ -24,6 +24,12 @@ def test_number_slips_reads_a_label_with_its_comma_out_of_place():
         "12-across": ("(12, 9) 22 that is so", "4,4")}
 
 
+def test_number_slips_reads_a_label_that_names_its_direction():
+    table = {("canberra-1", "27-across"): ("27 1 down. Some words (8, 6)", "27, 1 down. Some words (8, 6)", "a made-up row")}
+    assert ft.number_slips("canberra-1", {"27-across": ("1 down. Some words", "8,6")}, table) == {
+        "27-across": ("(27, 1D) Some words", "8,6")}
+
+
 def test_number_slips_keeps_the_readers_own_stops():
     table = {("canberra-1", "12-across"): ("12 9, 22 that is; so (4, 4)", "12, 9 22 that is; so (4, 4)", "a made-up row")}
     assert ft.number_slips("canberra-1", {"12-across": ("9, 22 that is: so", "4,4")}, table) == {

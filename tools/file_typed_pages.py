@@ -56,7 +56,7 @@ copy not answering: saved_scans) holds the page and says so. Only a scan that wa
     number and day are the ledger's, the grid our reader's picture read, which a typed grid must equal, or where it read
     none one it reads off a lattice block of the page (block_grids), else the grid two readers typed alike, a
     crossword's by our reader's own test (typed_grid), or
-    one whose blocks wall the lights into patches, where every light then has its own clue and count (unclued_of_walled).
+    one whose blocks wall the lights into patches, where every light the page clues then has its own clue and count (unclued_of_walled).
     A list with no count anywhere is whole only where the series'
     filed puzzles either side of the day print none (countless_like). In a list that counts, a clue typed with no count
     stands only where a second reading of the page shows it so too (shows_uncounted). The clues go through
@@ -1968,15 +1968,16 @@ def walled(rows):
     return broken >= set(ftp.DETACHED) and broken <= wall
 
 
-def unclued_of_walled(rows, copy_, clues):
-    """The lights of a walled grid (two typed alike) with no typed clue and count of their own, a linked clue's tail
-    aside: such a grid stands only on a list that clues every light. None for a grid in one patch."""
+def unclued_of_walled(rows, copy_, clues, unprinted=()):
+    """The lights of a walled grid (two typed alike) with no typed clue and count of their own, a linked clue's tail and a
+    light the page was seen to print no clue for (`unprinted`, unprinted_of) aside: such a grid stands only on a list that
+    clues every light. None for a grid in one patch."""
     if not walled(rows):
         return []
     lengths = {held_copies.light_of(e): e.get("length") for e in copy_["entries"]}
     clues, copy_ = held_copies.label_links(copy_, clues)  # a "(4, 9)" label clues its tail
     tails = {k for group in held_copies.linked_tails(copy_, clues, lengths).values() for k in group[1:]}
-    return sorted(k for k in lengths if k not in tails and not all(clues.get(k) or (None,)))
+    return sorted(k for k in lengths if k not in tails and k not in unprinted and not all(clues.get(k) or (None,)))
 
 
 def misnumbered(rows, clues):
@@ -5396,7 +5397,7 @@ def number_slips(pid, clues, table=None):
                 same = os.path.commonprefix([printed[::-1], meant[::-1]])[::-1]
                 kept = re.search(rf"(?:[^\W_][\W_]*){{{len(held_copies.words(same))}}}$", whole)[0]
                 words = f"{meant[:len(meant) - len(same.lstrip(string.punctuation + string.whitespace))]}{kept}"[len(number) + tail.end():]
-                out[light] = f"({number}{tail.group(0).rstrip()}) {words}", count
+                out[light] = f"{held_copies.bracketed_tail(number, tail.group(0))} {words}", count
         # or a further number the light does not run into at all, "16, 11 German ..." for "16 German ..."
         elif printed and meant and meant.startswith(f"{number} ") and (tail := linked_form(light, text)).startswith(",") \
                 and held_copies.exact(f"{number}{tail}") == held_copies.exact(held_copies.COUNT.sub("", printed)):
@@ -10108,10 +10109,10 @@ def main(argv=None):
         clues = relabelled_links(slashed_counts(clues, lengths), lengths)
         link_shared_heads(copy_, clues, further)
         clues, groups = link_groups(copy_, clues, {*(unprinted_table().get(pid) or ())} - set(clues))
-        if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues):
+        unprinted = unprinted_of(pid, copy_, clues)  # its table says what the page was seen to print
+        if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues, unprinted):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
             return
-        unprinted = unprinted_of(pid, copy_, clues)  # its table says what the page was seen to print
         clues.update({k: ("", clues[k][1]) for k in unprinted if k in clues})  # a link label alone is no words
         # a Nation label settled() took off with the words, in a list that prints no counts: its readers' lines still name it
         linked = labels_named(typed_by.get(pid) or {}, {held_copies.light_of(e): e["length"] for e in copy_["entries"]})

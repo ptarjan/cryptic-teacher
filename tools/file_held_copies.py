@@ -281,6 +281,12 @@ def two_stops(text):
     return TWO_STOPS.sub(mark, text) if re.search(r"[^\W\d_]{2}", text) else text
 
 
+def bracketed_tail(number, tail):
+    """The label of clue `number` with its LINKED_TAIL `tail`, in brackets as a label is typed: ", 1 down. " is "(27, 1D)"."""
+    said = re.findall(r"([0-9]+) *(Across|Down|across|down|[ADUBR])?", tail)
+    return f"({', '.join([number, *(n + way[:1].upper() for n, way in said)])})"
+
+
 def typed_clues(paths, moved=None):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
     (None, why) for a file holding CUT or a line that is no clue.
@@ -307,7 +313,7 @@ def typed_clues(paths, moved=None):
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
-                said = f"({', '.join([m.group(2), *(n + way[:1].upper() for n, way in re.findall(r'([0-9]+) *(Across|Down|across|down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
+                said = f"{bracketed_tail(m.group(2), tail.group(0))} {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)
             if each := EACH_BRACKETED.match(said):      # the label "(35, 29)"
                 said = f"({', '.join(re.findall(r'[0-9]+[ADUBR]?', each[0]))}){said[each.end():]}"
