@@ -1481,11 +1481,31 @@
     "countFrom": "grid"
    },
    "solution": "ARIEL",
-   "annotationWithheld": {
-    "why": "Hidden in \"Tata! Marie; let Helen in the secret\" (5): the clue only says where ARIEL is hidden (Marie; let), and no word in it defines ARIEL",
-    "clue": "Hidden in \"Tata! Marie; let Helen in the secret\"",
-    "answer": "ARIEL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "hidden in is a plain instruction to look for the letters in a row inside the quoted sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tata! Marie; let Helen in the secret",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marie is told goodbye and asked to share some private news with Helen.",
+     "walkthrough": "The clue has no definition: the sentence is there only to be searched, and the run passes straight over a semicolon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1622,10 +1642,40 @@
     "countFrom": "grid"
    },
    "solution": "CELERY",
-   "annotationWithheld": {
-    "why": "A celebrity who has lost a bit (6): 'celebrity' less the letters of 'bit' gives CELERY, which uses every word of the clue, and no word is left to define CELERY",
-    "clue": "A celebrity who has lost a bit",
-    "answer": "CELERY"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who has lost",
+       "at": 12,
+       "note": "to have lost something is to be without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A celebrity",
+       "at": 0,
+       "gives": "CELEBRITY",
+       "note": "the word 'celebrity' itself supplies the letters"
+      },
+      {
+       "words": "a bit",
+       "at": 25,
+       "gives": "BIT",
+       "note": "the word 'bit' itself names the letters, which are not side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous person has slipped a little in fame or in weight.",
+     "walkthrough": "The clue has no definition: 'a bit' looks like a vague amount, but it names the exact letters, which keep their order without being neighbours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   }
  ]
