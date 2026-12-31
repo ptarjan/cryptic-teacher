@@ -222,7 +222,8 @@ every answer that meets at a square, over the edges of the folded page too (`edg
 
 A page may put the symbol of a chemical element in each square and say each of the 92 is there (Listener 1635; `tools/element_symbols.py`): the
 fill cuts its answers with slashes ("A/NE/CD/O/TE/S"), and its `fullSquares` are filed once every square holds a symbol, all crossings agree and none
-of the 92 is missing.
+of the 92 is missing. So too where the solver makes a die of the grid and the preamble says some clues have no "conventional grid entry"
+(Listener 3734): six squares hold ONE to SIX, each once.
 
 A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same
 waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself

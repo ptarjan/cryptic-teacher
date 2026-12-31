@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""A page with the symbol of a chemical element in every square, and all 92 in the grid (tools/element_symbols.py)."""
+"""A page with the symbol of a chemical element in every square, and all 92 in the grid (tools/element_symbols.py), and one whose squares
+hold the six faces of a die (full_squares.DIE)."""
 import sys
 
 import _path  # puts tools/ on sys.path
@@ -24,4 +25,15 @@ same("a missing element is refused", full_squares.worked_out(PAGE, {"1-across": 
 same("letters that are no symbol are refused", element_symbols.unproved({(0, 0): {"1-across": "XY"}}), "XY is the symbol of no element from 1 to 92")
 same("two symbols at one square are refused", element_symbols.unproved({(0, 0): {"1-across": "H", "1-down": "HE"}}),
      "the answers put different symbols in [(0, 0)]")
+
+SAYS_DIE = ("Having located the material required to make the thematic object in three-D, solvers should construct it. "
+            "The sum of the clue numbers that have both a normal clue and a conventional grid entry confirms the number of squares.")
+FACES = ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX"]
+DIE = {**PAGE, "preamble": SAYS_DIE, "dimensions": {"cols": 7, "rows": 1},
+       "preambleGrants": [{"grants": ["fullSquares"], "words": "both a normal clue and a conventional grid entry"}],
+       "entries": [{**PAGE["entries"][0], "length": 7}]}
+found, why = full_squares.worked_out(DIE, {"1-across": [*FACES, "S"]})
+same("a die's six faces are filed", (why, [s["holds"] for s in found]), (None, FACES))
+same("a face twice is refused", full_squares.worked_out(DIE, {"1-across": [*FACES[:5], "ONE", "S"]})[1],
+     "the squares of several letters hold FIVE, FOUR, ONE, ONE, THREE, TWO, not ONE to SIX, each once")
 sys.exit(1 if fails else 0)

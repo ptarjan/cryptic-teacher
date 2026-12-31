@@ -53,6 +53,9 @@ SHORT_CLASHES = 3
 #: A page whose clue counts say which answers share a square (Listener 3830: "Some answers — across and down — are one letter
 #: too long for their grid location, so some cells must contain two letters side by side").
 TOO_LONG = re.compile(r"\bone letter too long for (?:its|their|the)\b", re.I)
+#: A page of which the solver makes a die, and which says that not every clue has "a conventional grid entry" (Listener 3734).
+DIE = re.compile(r"\bmake the thematic object in three-D\b.*\ba conventional grid entry\b", re.I | re.S)
+DIE_FACES = ("ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX")
 #: A page whose one full square reads three ways (Listener 3105: "One square must contain two letters so that a solution is
 #: obtained whether one, the other or both together are read").
 THREE_WAYS = re.compile(r"\bwhether (?:either )?one,? (?:or )?the other,? or both(?: together)? (?:are|is) (?:read|used|entered)\b", re.I)
@@ -214,6 +217,8 @@ def problems(puzzle):
             why := arrow_squares.unproved(puzzle, {entry_id(e): parts(e) for e in entries})):
         out.append(f"{KEY}: {why}")
     if squares and entries and element_symbols.stated(puzzle) and all(e.get("solution") for e in entries) and (why := element_symbols.unproved(held)):
+        out.append(f"{KEY}: {why}")
+    if squares and entries and DIE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (why := _die_unproved(held)):
         out.append(f"{KEY}: {why}")
     for cell, square in listed(puzzle).items():
         lights = held.get(cell)
@@ -516,6 +521,15 @@ def _haves_unproved(puzzle, laid_in, held):
         f"{have} answers have {run} and {len(laid_in) - have} have not, and the preamble says {said[0]} and {said[1]}")
 
 
+def _die_unproved(held):
+    """Why the squares of a page whose solver makes a die of its grid (DIE) are not its six faces, or None: the crossings agree, and the
+    squares of several letters hold ONE to SIX, each of them once."""
+    if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
+        return f"the answers put different letters in {clash}"
+    there = sorted(part for at in held.values() for part in set(at.values()) if len(part) > 1)
+    return None if there == sorted(DIE_FACES) else f"the squares of several letters hold {', '.join(there)}, not ONE to SIX, each once"
+
+
 def _three_ways_unproved(counts, laid_in, held, squares):
     """Why the one square of a page that has a solution read there three ways (THREE_WAYS) is not proved, or None: it is one
     square, each light through it is a word with its one letter, the other and both, and cut nowhere else is it so."""
@@ -665,6 +679,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
       * or the preamble enters the points of the compass as arrows, another letter across than down (arrow_squares): every crossing is
         one arrow or one letter, and the answers can be cut in no other way.
       * or it puts the symbol of an element in every square and each of the 92 somewhere (element_symbols).
+      * or it has the solver make a die of the grid (DIE): the squares hold ONE to SIX, each once (_die_unproved).
       * or the preamble has clashing letters give way to numbers (clash_numbers): every square is worked out from whole answers.
       * or it counts the answers that have a group of letters which takes one square (preamble_grants.HAVES), and just those do
         (_haves_unproved).
@@ -719,6 +734,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     numbered = clash_numbers.stated(puzzle)     # each square of two digits is worked out from the answers that cross there
     why = (arrow_squares.unproved(puzzle, laid_in) if arrow_squares.stated(puzzle)
            else element_symbols.unproved(held) if element_symbols.stated(puzzle)
+           else _die_unproved(held) if DIE.search(says)
            else "; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
            else _haves_unproved(puzzle, {entry_id(e): laid_in[entry_id(e)] for e in entries}, held) if preamble_grants.haves(puzzle)
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
