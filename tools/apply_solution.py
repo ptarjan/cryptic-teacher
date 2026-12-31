@@ -2175,7 +2175,10 @@ def unsolved_lights(puzzle, raw, squares=()):
 #: What a preamble says of the answers for each op a stated step may be (altered): its own words, printed or reported.
 #: An `insertion` in a square that takes several letters goes by the `fullSquares` grant instead.
 STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
-    "anagram": r"anagram|jumbl|(?:letters|words|answers) (?:are )?mixed\b|mixed (?:and \w+ )?(?:letters|words|answers)\b|re-?arrang|scrambl|shuffl|permut|residue\b[\w ]{0,20}\bform(?:s|ed|ing)? (?:a )?new word",
+    "anagram": r"anagram|jumbl|(?:letters|words|answers) (?:are )?mixed\b|mixed (?:and \w+ )?(?:letters|words|answers)\b|re-?arrang|scrambl|shuffl|permut|residue\b[\w ]{0,20}\bform(?:s|ed|ing)? (?:a )?new word"
+               r"|(?:(?:form|mak|spell)\w*\W+(?:the |an? |each |every |another )?(?:light|word|entry|answer)s?\b[\w ]{0,20}"
+               r"|(?:light|word|entry|answer)s? (?:is |are |being |to be |must be )?(?:formed|made|spelt)(?: up)? )"
+               r"\b(?:from|of|with|using|out of) (?:the |its |their )?(?:remaining|other|residual) letters\b(?![^.;]{0,20}\border\b)",
     "substitution": r"misprint|substitut|(?:letters?|one) (?:is |are |to be |must be )?(?:changed|altered|replaced)|(?:chang|alter|replac)\w* (?:of )?(?:a|one|each|any|the)\b[\w ]{0,20}\bletter",
     "reversal": r"revers|backward",
     "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",

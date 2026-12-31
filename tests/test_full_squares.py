@@ -261,6 +261,19 @@ check("a letter removed and the rest rearranged is worked out",
 for name, preamble, frm, to in (("only where the preamble says both", "Certain answers must have a letter removed.", "HARPIST", "ASHPIT"),
                                 ("one letter only", TAKEN, "HARPISTS", "ASHPIT"), ("no other letter put in", TAKEN, "HARPIST", "ASHPOT")):
     check(f"... {name}", apply_solution.altered({"preamble": preamble}, "5-down", frm, to)[0] is None)
+# --- "forming the light from the remaining letters" states the rearranging with no word for it (listener-1666)
+for preamble in ("They are obtained from the clued across words by removing the initial letter and forming the light from the remaining letters.",
+                 "Remove one letter: the light is formed from the remaining letters.",
+                 "One letter of each answer is dropped, making another word with the other letters."):
+    got, why = apply_solution.altered({"preamble": preamble}, "1-across", "JOBBER", "BEROB")
+    check(f"rearranging said as forming a light: {preamble}",
+          got == {"from": "JOBBER", "steps": [{"op": "deletion", "gives": "OBBER"}, {"op": "anagram"}]}, why)
+for preamble in ("They are obtained from the clued across words by removing the initial letter.",
+                 "The initial letter is removed. The remaining letters are entered.",
+                 "One letter is removed, forming the light from the remaining letters in order.",
+                 "One letter is removed from each. The remaining letters form a quotation."):
+    check(f"... and is not read where unsaid: {preamble}",
+          apply_solution.altered({"preamble": preamble}, "1-across", "JOBBER", "BEROB")[0] is None)
 # --- a light of one square has no stroke to cut its answer at (listener-3415's lowest row)
 lone = {"length": 1, "number": 9, "direction": "across", "position": {"x": 0, "y": 0}}
 check("a light of one square holds a whole word where squares may", full_squares.laid({"fullSquares": []}, lone, "GOLD", str) == ["GOLD"])
