@@ -197,10 +197,46 @@
     "countFrom": "grid"
    },
    "solution": "DUMDUM",
-   "annotationWithheld": {
-    "why": "The scan prints 'Just mud twice turned over', as held: 'mud' reversed and doubled builds every letter, but no word of the clue defines the answer",
-    "clue": "Just mud twice turned over",
-    "answer": "DUMDUM"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 9,
+       "note": "twice asks for the same thing two times running"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned over",
+         "at": 15,
+         "note": "something turned over faces the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Just mud",
+         "at": 0,
+         "gives": "MUD",
+         "note": "just means only, so this is simply the word mud and nothing else"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has dug over the same patch of wet earth two times.",
+     "walkthrough": "The clue has no definition: the digging is all instruction, and the result is a kind of expanding bullet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -1343,11 +1379,45 @@
     "countFrom": "grid"
    },
    "solution": "REED",
-   "annotationWithheld": {
-    "why": "When the press is in this it is checked: PRESS put inside the answer makes REPRESSED (checked), but no word of the clue defines the answer itself.",
-    "clue": "When the press is in this it is checked",
-    "answer": "REED",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "When",
+       "at": 0,
+       "note": "when sets up a condition: do this and the result described will follow"
+      },
+      {
+       "text": "is in this",
+       "at": 15,
+       "note": "'this' is the word wanted, and it would have something put inside it, so take that back out of the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it is checked",
+       "at": 26,
+       "gives": "REPRESSED",
+       "note": "checked here means held back or kept down"
+      },
+      {
+       "words": "the press",
+       "at": 5,
+       "gives": "PRESS",
+       "note": "the word press itself, whatever its meaning in the sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers in a certain situation find themselves being censored.",
+     "walkthrough": "The clue has no definition: it says what the wanted word turns into. 'Checked' means restrained, not inspected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
    }
   },
   {
