@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SCOTCH",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CURACY",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "DONATING",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "HOLIDAYS",
+    "sure": 93,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "CRANNY",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "NAG",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "AERONAUT",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BEE",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "MONUMENT",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ARMYCORPS",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "YUKON",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "BATON",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "LINKMAN",
+    "sure": 95,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "RENNET",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,30 @@
    "clue": {
     "text": "A drink to do damage, but not fatally",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink",
+      "at": 0,
+      "meaning": "whisky from the country north of England"
+     },
+     {
+      "text": "to do damage, but not fatally",
+      "at": 8,
+      "meaning": "an old verb for wounding without killing, as Macbeth says he and his wife have done to the snake"
+     }
+    ],
+    "explanation": {
+     "surface": "Alcohol harms the drinker, though it stops short of killing.",
+     "walkthrough": "The second sense comes from Macbeth: 'We have ... the snake, not kill'd it.'",
+     "definitionFit": "It is a whisky, and also an old verb meaning to wound without killing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -42,6 +144,64 @@
    "clue": {
     "text": "With arms raised and a broken leg, lie close",
     "enumeration": "7"
+   },
+   "solution": "SNUGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lie close",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 10,
+         "note": "raised means lifted up, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "arms",
+         "at": 5,
+         "gives": "GUNS",
+         "note": "arms are weapons, and guns are an example"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 23,
+         "note": "broken means no longer in one piece, so the letters are put together in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured person with hands up and a fractured limb is told to stay near.",
+     "walkthrough": "'Arms' beside 'leg' looks like a limb; these are the kind soldiers carry.",
+     "definitionFit": "To lie close to someone for warmth or affection is to cuddle up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -55,6 +215,58 @@
    "clue": {
     "text": "Not agreeing after a number make tidiness untidy",
     "enumeration": "9"
+   },
+   "solution": "DISSIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not agreeing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after tells you that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a number",
+       "at": 19,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidy",
+         "at": 42,
+         "note": "untidy means out of order, so the letters are to be put in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tidiness",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people quarrel, and between them they turn a neat place into a mess.",
+     "walkthrough": "'A number' suggests a group of people, but it is a Roman numeral.",
+     "definitionFit": "As an adjective it describes someone who holds a different opinion, especially from official views."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -68,6 +280,34 @@
    "clue": {
     "text": "In it one helps with the affairs of the living",
     "enumeration": "6"
+   },
+   "solution": "CURACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In it one helps with the affairs of the living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In it one helps with the affairs of the living",
+       "at": 0,
+       "note": "a living is a church post with an income, held by a vicar or rector, and the one who helps is a junior clergyman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The living' looks like everyone who is not dead. In the Church of England a living is a parish post with its income.",
+     "definitionFit": "This is the post of the junior clergyman who assists a vicar or rector in the parish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "living"
+    }
    }
   },
   {
@@ -81,6 +321,42 @@
    "clue": {
     "text": "Where they treat a girl like a real peach?",
     "enumeration": "6"
+   },
+   "solution": "CANADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "treat",
+       "at": 11,
+       "gives": "CAN",
+       "note": "to can fruit is to preserve it in tins, which is how peaches are often treated"
+      },
+      {
+       "words": "a girl like a real peach",
+       "at": 17,
+       "gives": "ADA",
+       "note": "Ada is a girl's name; a 'peach' is an old compliment for an attractive girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place is praised for the charming way its people behave towards young women.",
+     "walkthrough": "'A real peach' is an old compliment for an attractive girl. The clue also takes the fruit literally: 'like a real peach' tells you which treatment is meant, the one a fruit factory gives.",
+     "definitionFit": "'Where' asks for a place, and the country north of the United States is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "peach"
+    }
    }
   },
   {
@@ -94,6 +370,48 @@
    "clue": {
     "text": "Traffic that has to compel thousands inside",
     "enumeration": "8"
+   },
+   "solution": "COMMERCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 37,
+       "note": "inside shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to compel",
+       "at": 17,
+       "gives": "COERCE",
+       "note": "to coerce is to force someone to do something"
+      },
+      {
+       "words": "thousands",
+       "at": 27,
+       "gives": "MM",
+       "note": "M is the Roman numeral for 1,000, and the plural calls for two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Congestion on the roads is so bad that crowds are forced to stay indoors.",
+     "walkthrough": "'Traffic' suggests vehicles on the road; the older sense is wanted.",
+     "definitionFit": "Traffic can mean trade, the buying and selling of goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Traffic"
+    }
    }
   },
   {
@@ -107,6 +425,40 @@
    "clue": {
     "text": "It might be a reign going on for ever in Africa",
     "enumeration": "5"
+   },
+   "solution": "NIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going on for ever in Africa",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might be",
+       "at": 0,
+       "note": "might be says the letters could turn out as something else, so they are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reign",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An African monarch seems likely to stay on the throne without end.",
+     "walkthrough": "'Going on for ever' is what Tennyson's brook claims to do: 'men may come and men may go, but I go on for ever'. Think of flowing water, not a king.",
+     "definitionFit": "This is a great West African river, flowing on without end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "reign"
+    }
    }
   },
   {
@@ -120,6 +472,34 @@
    "clue": {
     "text": "Taking present action",
     "enumeration": "8"
+   },
+   "solution": "DONATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking present action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taking present action",
+       "at": 0,
+       "note": "present is a gift here, so the action is that of handing something over to a person or a cause"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Present' looks like 'happening now', and 'taking' like receiving; the action is really that of someone who gives.",
+     "definitionFit": "The action concerns a present in the sense of a gift: giving something, often to a good cause."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -133,6 +513,60 @@
    "clue": {
     "text": "Don't give up getting the unit back into regular shape",
     "enumeration": "8"
+   },
+   "solution": "CONTINUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't give up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 36,
+       "note": "into shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regular shape",
+       "at": 41,
+       "gives": "CONE",
+       "note": "a cone is a regular solid figure in geometry"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 31,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unit",
+         "at": 26,
+         "gives": "UNIT",
+         "note": "the word is used just as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to persevere in getting a military group back into its proper formation.",
+     "walkthrough": "'Unit' and 'shape' suggest soldiers being smartened up; the shape is a geometrical solid.",
+     "definitionFit": "Not giving up means carrying on with what you are doing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shape"
+    }
    }
   },
   {
@@ -146,6 +580,60 @@
    "clue": {
     "text": "Conjecture that is about mother and her ruin!",
     "enumeration": "7"
+   },
+   "solution": "IMAGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conjecture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 11,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning 'that is'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "mother",
+         "at": 25,
+         "gives": "MA",
+         "note": "ma is an informal word for a mother"
+        },
+        {
+         "words": "her ruin",
+         "at": 36,
+         "gives": "GIN",
+         "note": "'mother's ruin' is an old British nickname for gin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are guessing about how a mother came to be ruined.",
+     "walkthrough": "'That is about' reads as 'which concerns'; split it, and 'that is' stands alone as a phrase usually abbreviated.",
+     "definitionFit": "To conjecture is to suppose or guess something without proof, picturing it in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ruin"
+    }
    }
   },
   {
@@ -159,6 +647,52 @@
    "clue": {
     "text": "Old clothes appear to droop back",
     "enumeration": "5"
+   },
+   "solution": "TOGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old clothes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 19,
+       "gives": "TO"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 28,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "droop",
+         "at": 22,
+         "gives": "SAG",
+         "note": "to sag is to hang down limply"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some worn-out garments seem to hang badly behind the wearer.",
+     "walkthrough": "'Old clothes' suggests rags, but these are old because they belong to ancient history.",
+     "definitionFit": "These were the loose outer garments worn by citizens of ancient Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
@@ -178,6 +712,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAPEWRATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some point in Scotland",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small cloak",
+       "at": 2,
+       "gives": "CAPE",
+       "note": "a cape is a short cloak worn over the shoulders"
+      },
+      {
+       "words": "anger",
+       "at": 17,
+       "gives": "WRATH",
+       "note": "wrath is great anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing a skimpy cloak to annoy people makes some sense north of the border.",
+     "walkthrough": "'To anger' looks like a verb, but the noun is wanted. The point is a geographical one, a headland.",
+     "definitionFit": "This headland is the point at the north-western tip of the Scottish mainland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -191,6 +761,12 @@
    "clue": {
     "text": "Clasp non-existent figures",
     "enumeration": "3"
+   },
+   "solution": "ASP",
+   "annotationWithheld": {
+    "why": "'Clasp non-existent figures' (3): CLASP without the figures CL (150) gives ASP, but no word of the clue defines the snake, and the whole clue does not describe it",
+    "clue": "Clasp non-existent figures",
+    "answer": "ASP"
    }
   },
   {
@@ -204,6 +780,33 @@
    "clue": {
     "text": "The common tasks are in such times out of mind",
     "enumeration": "8"
+   },
+   "solution": "HOLIDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The common tasks are in such times out of mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The common tasks are in such times out of mind",
+       "at": 0,
+       "note": "the common tasks are everyday work, which people stop thinking about when they are away from it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Time out of mind' is a set phrase for the distant past; here it is the daily work that is out of mind, during the times being described.",
+     "definitionFit": "These are periods of leisure, when everyday work is forgotten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mind"
+    }
    }
   },
   {
@@ -217,6 +820,33 @@
    "clue": {
     "text": "An associate of every nook",
     "enumeration": "6"
+   },
+   "solution": "CRANNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An associate of every nook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An associate of every nook",
+       "at": 0,
+       "note": "the associate is not a person but the word that keeps company with 'every nook' in a familiar phrase about searching everywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Associate' suggests a colleague; it is a word's usual partner in a stock phrase.",
+     "definitionFit": "The stock phrase for 'everywhere' pairs 'every nook' with this word for a small narrow opening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "associate"
+    }
    }
   },
   {
@@ -230,6 +860,41 @@
    "clue": {
     "text": "Getting the rest from a number, etc.",
     "enumeration": "9"
+   },
+   "solution": "RECUMBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting the rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 17,
+       "note": "from can mean made out of, so these letters are the raw material for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "number, etc",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collects what is left over out of a total.",
+     "walkthrough": "'The rest' looks like the remainder; it is repose. 'From' is a light signal for an anagram, saying only that the answer is made out of these letters.",
+     "definitionFit": "Someone getting rest is lying down, which is what this adjective describes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -243,6 +908,53 @@
    "clue": {
     "text": "Set a price on dad's getting up to say nice things",
     "enumeration": "8"
+   },
+   "solution": "APPRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set a price on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 21,
+         "note": "getting up means rising, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dad's",
+         "at": 15,
+         "gives": "PA",
+         "note": "pa is an informal word for a father"
+        }
+       ]
+      },
+      {
+       "words": "to say nice things",
+       "at": 32,
+       "gives": "PRAISE",
+       "note": "to praise is to speak well of someone or something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a bounty on a father who is rising to pay compliments.",
+     "walkthrough": "'Set a price on' hints at a reward for an outlaw's capture; here it is what a valuer does.",
+     "definitionFit": "To put a value on something, as an expert does with an antique, is to set a price on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
    }
   },
   {
@@ -256,6 +968,29 @@
    "clue": {
     "text": "The beast to go on and on!",
     "enumeration": "3"
+   },
+   "solution": "NAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beast",
+      "at": 0,
+      "meaning": "a horse, especially an old or worn-out one"
+     },
+     {
+      "text": "to go on and on",
+      "at": 10,
+      "meaning": "to keep complaining at or pestering someone"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Together the halves suggest an animal plodding endlessly; the second is really about tiresome scolding.",
+     "definitionFit": "One sense is an informal word for a horse, the other is to scold or pester without stopping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -269,6 +1004,34 @@
    "clue": {
     "text": "A good man, you cannot keep him down",
     "enumeration": "8"
+   },
+   "solution": "AERONAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good man, you cannot keep him down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good man, you cannot keep him down",
+       "at": 0,
+       "note": "down is taken literally, as on the ground, so the man is one whose calling is to be up in the air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb 'you can't keep a good man down' is about resilience; here it is about altitude.",
+     "definitionFit": "A person who travels in a balloon or airship belongs up in the sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -282,6 +1045,34 @@
    "clue": {
     "text": "His line is straightforward",
     "enumeration": "3"
+   },
+   "solution": "BEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His line is straightforward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His line is straightforward",
+       "at": 0,
+       "note": "the line is the direct route a flying insect is said to take home, used in a common expression for going straight to something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Line' suggests a man's trade or his patter; it is the path a small creature is said to fly.",
+     "definitionFit": "To go directly to something is to make this insect's 'line' for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -295,6 +1086,51 @@
    "clue": {
     "text": "Goblin making random trips east",
     "enumeration": "6"
+   },
+   "solution": "SPRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goblin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "random",
+         "at": 14,
+         "note": "random means without any fixed order, so the letters fall in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trips",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "east",
+       "at": 27,
+       "gives": "E",
+       "note": "E is the abbreviation for east, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mischievous creature wanders off towards the Orient whenever the mood takes it.",
+     "walkthrough": "'Random trips' reads as aimless journeys, but 'trips' is there only for its letters.",
+     "definitionFit": "Both are small supernatural beings of folklore, often mischievous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trips"
+    }
    }
   },
   {
@@ -308,6 +1144,41 @@
    "clue": {
     "text": "A member to be reckoned with in current affairs",
     "enumeration": "3"
+   },
+   "solution": "AMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be reckoned with in current affairs",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "member",
+       "at": 2,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is a force in the news of the day.",
+     "walkthrough": "'Current affairs' looks like politics, which suits the member; the current is electrical.",
+     "definitionFit": "This is the unit in which electric current is measured, so it is used in reckoning current."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -321,6 +1192,44 @@
    "clue": {
     "text": "A tarn with ice all broken, without a doubt",
     "enumeration": "7"
+   },
+   "solution": "CERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without a doubt",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all broken",
+       "at": 16,
+       "note": "all broken means in pieces, so the letters are put together in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tarn",
+       "at": 2
+      },
+      {
+       "words": "ice",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The frozen surface of a mountain lake has definitely cracked.",
+     "walkthrough": "A tarn is a small mountain lake, so the picture is a natural one; the words matter only for their letters.",
+     "definitionFit": "Someone who has no doubt is completely sure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ice"
+    }
    }
   },
   {
@@ -334,6 +1243,34 @@
    "clue": {
     "text": "Patience might be required to sit on it!",
     "enumeration": "8"
+   },
+   "solution": "MONUMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patience might be required to sit on it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patience might be required to sit on it",
+       "at": 0,
+       "note": "Patience is a figure in Shakespeare's Twelfth Night, where Viola describes someone who sat like Patience, smiling at grief"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital at the start hides a personification: in Twelfth Night Viola speaks of one who sat 'like Patience' on a memorial, 'smiling at grief'.",
+     "definitionFit": "In Shakespeare's line this memorial structure is what the figure of Patience sits on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Patience"
+    }
    }
   },
   {
@@ -347,6 +1284,41 @@
    "clue": {
     "text": "Out-size victim for a fisher",
     "enumeration": "6"
+   },
+   "solution": "OSPREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fisher",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out-size",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize, used on clothing labels"
+      },
+      {
+       "words": "victim",
+       "at": 9,
+       "gives": "PREY",
+       "note": "prey is a creature hunted by another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler has landed an enormous catch.",
+     "walkthrough": "'Fisher' suggests a man with a rod; this one has wings.",
+     "definitionFit": "This bird of prey lives by catching fish, and is also called the fish hawk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fisher"
+    }
    }
   },
   {
@@ -360,6 +1332,53 @@
    "clue": {
     "text": "When metal turns colour it's very combustible",
     "enumeration": "6"
+   },
+   "solution": "TINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's very combustible",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "metal",
+       "at": 5,
+       "gives": "TIN",
+       "note": "tin is a metal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 11,
+         "note": "turns means goes round the other way, so the letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colour",
+         "at": 17,
+         "gives": "RED",
+         "note": "red is a colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heated metal changes its hue and is about to burst into flames.",
+     "walkthrough": "'Turns colour' reads as one act, changing hue; separate the two words, since only one of them names a colour.",
+     "definitionFit": "This is dry material that catches fire from a spark, so it burns very easily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -379,6 +1398,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ARMYCORPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very divisions that exist in it are its strength",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The very divisions that exist in it are its strength",
+       "at": 0,
+       "note": "divisions here are large bodies of troops, not disagreements, and a bigger formation is made up of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Divisions normally weaken a body; these are military ones, each with thousands of soldiers.",
+     "definitionFit": "This large military formation is made up of two or more divisions, which give it its fighting power."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "divisions"
+    }
    }
   },
   {
@@ -392,6 +1439,34 @@
    "clue": {
     "text": "Its golden memories are old ones now",
     "enumeration": "5"
+   },
+   "solution": "YUKON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its golden memories are old ones now",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its golden memories are old ones now",
+       "at": 0,
+       "note": "golden is literal here, for the precious metal that drew crowds of prospectors to a remote region in the 1890s"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Golden memories' suggests happy times long ago; these are memories of actual gold.",
+     "definitionFit": "This Canadian territory was the scene of the Klondike gold rush of the 1890s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "golden"
+    }
    }
   },
   {
@@ -405,6 +1480,34 @@
    "clue": {
     "text": "Something in hand when one has to face the music?",
     "enumeration": "5"
+   },
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something in hand when one has to face the music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something in hand when one has to face the music",
+       "at": 0,
+       "note": "facing the music is taken literally, as someone does who stands before an orchestra, and the thing is held in the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'face the music' is to accept unpleasant consequences, and something 'in hand' is something in reserve; both are meant literally here.",
+     "definitionFit": "This is the thin stick a conductor holds while facing the orchestra."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "music"
+    }
    }
   },
   {
@@ -418,6 +1521,34 @@
    "clue": {
     "text": "His connection was with some early form of light industry",
     "enumeration": "7"
+   },
+   "solution": "LINKMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His connection was with some early form of light industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His connection was with some early form of light industry",
+       "at": 0,
+       "note": "the light is the glow of a torch, and the man earned his living by carrying one to guide people through dark streets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light industry' normally means the making of small goods. Before street lamps, people hired a man with a flaming torch, called a link, to see them home.",
+     "definitionFit": "He was paid to carry a torch, or link, through unlit streets, so his trade was light itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -431,6 +1562,41 @@
    "clue": {
     "text": "Not a generous period for an interval",
     "enumeration": "8"
+   },
+   "solution": "MEANTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an interval",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a generous",
+       "at": 0,
+       "gives": "MEAN",
+       "note": "mean is the British word for stingy, unwilling to give or spend"
+      },
+      {
+       "words": "period",
+       "at": 15,
+       "gives": "TIME",
+       "note": "a period is a stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The theatre audience is given too short a break between the acts.",
+     "walkthrough": "'Not a generous period' reads as a break that is too short; divide it after 'generous' and the stinginess is a person's.",
+     "definitionFit": "It is the interval between one event and another, as in 'in the ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "generous"
+    }
    }
   },
   {
@@ -444,6 +1610,34 @@
    "clue": {
     "text": "It does a sour turn",
     "enumeration": "6"
+   },
+   "solution": "RENNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It does a sour turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It does a sour turn",
+       "at": 0,
+       "note": "to turn, said of milk, is to go sour and curdle, and the thing described brings that about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a bad-tempered variety act, or the opposite of a good turn; it is milk that is turning.",
+     "definitionFit": "This substance from a calf's stomach curdles milk, as in making cheese or junket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   }
  ]
