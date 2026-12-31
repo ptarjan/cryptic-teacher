@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""An answer split over two clue lines (offGrid): "See 10" links to line 10, which is then one clue with the whole answer."""
+import copy
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import groups
+from validate_committed import check_line_groups
+from _check import indented as check, fails
+
+
+def line(label, text, word=None, heading=None):
+    out = {"label": label, "clue": {"text": text}, **({"heading": heading} if heading else {})}
+    if word:
+        out.update(solution=word[::-1], alteration={"from": word, "steps": [{"op": "reversal"}]})
+    return out
+
+
+def refusals(puzzle):
+    errors = []
+    check_line_groups(puzzle, errors)
+    return errors
+
+
+pair = {"id": "x", "entries": [], "offGrid": [
+    line("10", "Invention for keeping one's hair on?", "UPRIGHT", "Down"),
+    line("11", "Anklets protect one's horse", "SHARKS"),
+    line("32", "See 10", "STICK")]}
+
+check("an unlinked pointer line is refused", any("3-offgrid" in e for e in refusals(pair)))
+check("the pointer is linked to its one line", groups.link_pointed_lines(pair) == ["1-offgrid"]
+      and pair["offGrid"][0]["group"] == ["1-offgrid", "3-offgrid"])
+check("the linked pair passes", refusals(pair) == [])
+check("the pointer line owes no hint of its own", [c for c, _ in groups.line_clues(pair)] == ["1-offgrid", "2-offgrid"])
+whole = groups.line_entry(pair, "1-offgrid")
+check("the leader reads as the whole answer", whole["solution"] == "THGIRPUKCITS" and whole["length"] == 12
+      and whole["alteration"]["from"] == "UPRIGHT STICK" and "group" not in whole)
+check("with a word break between the lines", whole["clue"]["separators"] == [{"at": 7, "mark": ","}])
+check("the stored lines keep their own words", pair["offGrid"][0]["solution"] == "THGIRPU"
+      and "separators" not in pair["offGrid"][0]["clue"])
+held = copy.deepcopy(pair)
+held["offGrid"][2]["annotation"] = {}
+check("a hint on the pointer line is refused", any("1-offgrid" in e for e in refusals(held)))
+
+both = {"id": "x", "entries": [], "offGrid": [
+    line("10", "A clue across", "CAT", "Across"),
+    line("10", "A clue down", "DOG", "Down"),
+    line("32", "See 10", "RAT")]}
+links, unclear = groups.pointed_lines(both)
+check("a number under both lists is left unlinked and listed", links == {} and [c for c, _ in unclear] == ["3-offgrid"])
+check("and is not refused", refusals(both) == [] and groups.link_pointed_lines(both) == [])
+both["offGrid"][2]["clue"]["text"] = "See 10 down"
+check("a direction settles it", groups.pointed_lines(both)[0] == {"2-offgrid": ["2-offgrid", "3-offgrid"]})
+
+plain = {"id": "x", "entries": [], "offGrid": [line("1", "See 2 if confused about final parts", "CAT"), line("2", "Pet", "DOG")]}
+check("an ordinary line is left as it was", groups.link_pointed_lines(plain) == [] and refusals(plain) == []
+      and [c for c, _ in groups.line_clues(plain)] == ["1-offgrid", "2-offgrid"]
+      and groups.line_entry(plain, "2-offgrid")["solution"] == "GOD")
+
+noted = copy.deepcopy(pair)
+del noted["offGrid"][0]["group"]
+noted["offGrid"][0]["annotationWithheld"] = {"why": "half an answer"}
+check("a line with a withheld note is left to whoever clears it", groups.link_pointed_lines(noted) == [] and refusals(noted) == [])
+
+sys.exit(1 if fails else 0)

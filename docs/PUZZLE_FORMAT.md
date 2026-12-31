@@ -1175,6 +1175,12 @@ tree.
   marks that light B, U or R (`puzzle_integrity.backwards_faults`). `tools/file_typed_pages.py` sets it from the typed names
   (`read_back`); a light every clue marks is turned round in the grid instead.
 
+  Clue lines (`offGrid`) link the same way (Listener 2652: "10. Invention for keeping one's hair on?...", UPRIGHT STICK,
+  and "32. See 10"): the line that prints the clue holds `"group": ["32-offgrid", "42-offgrid"]`, ids by place in `offGrid`, in word
+  order; the pointer line holds no hint. Each line keeps its own `solution` and `alteration` (each half entered reversed);
+  `groups.line_entry` reads the leader as the whole answer. Every write links a "See N" line to the one line it can mean
+  (`groups.pointed_lines`; a number printed under both lists with no direction said is left unlinked).
+
   A light may print a plain clue for itself and also start a linked answer (Listener 1418's "25. Site of
   mineral spring (3)" and "25-1-52. Shaped like a spade..."). Its `clue`, `annotation` and `solution` are those
   of any unlinked light, it has no `group`, and the linked clue is an item of its `alsoLeads`, under the rules

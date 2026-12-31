@@ -340,6 +340,9 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     grid_halfturn.carry(prior, puzzle, clues_only.read(puzzle["id"]) if corpus and prior is None else None)
     # So do the squares that take several letters, and the answers cut to fit them.
     full_squares.carry(prior, puzzle)
+    # A clue line that is only "See N" carries on line N's answer (groups.link_pointed_lines).
+    import groups
+    groups.link_pointed_lines(puzzle)
     # Every object's keys in the schema's order, so no writer's order survives.
     puzzle = puzzle_schema.order(puzzle)
     puzzle = kept_held_clues(old, puzzle, kept)

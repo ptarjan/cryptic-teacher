@@ -201,3 +201,46 @@ const { ROOT, assert, entryId, fs, path, stripTags } = T;
   assert(box2 && box2.value === "GODS" && again["clue-1-offgrid"].classList.contains("solved"),
     "and a reload puts them back in the box: " + (box2 && box2.value));
 }
+
+// --- an answer split over two clue lines (offGrid `group`) ---
+// Listener 2652: one clue, two lines, each half entered reversed. The pointer
+// line shares the leader's hint, which gives the whole answer's two halves.
+{
+  const ID = "smoke-linedgroup";
+  const puz = {
+    id: ID, number: 1, series: "quiptic", name: "Linked lines fixture", setter: "Smoke", date: "2026-01-01",
+    dimensions: { cols: 3, rows: 3 }, solutions: true,
+    entries: [{ number: 1, direction: "across", position: { x: 0, y: 0 }, length: 3, solution: "CAT",
+                clue: { text: "Pet", enumeration: "3" } }],
+    offGrid: [
+      { label: "10", clue: { text: "Divine dog, turning" }, solution: "DOG",
+        alteration: { from: "GOD", steps: [{ op: "reversal" }] }, group: ["1-offgrid", "2-offgrid"],
+        annotation: { type: ["anagram"], answer: "GOD DOG", definitions: [{ text: "Divine", at: 0 }],
+                      blocks: [{ clueFragment: "dog", gives: "GOD", note: "reversed" }] } },
+      { label: "32", clue: { text: "See 10" }, solution: "TAR", alteration: { from: "RAT", steps: [{ op: "reversal" }] } },
+    ],
+  };
+  const reg = require("../fake_dom.js").boot({
+    query: "?p=" + ID,
+    storage: { "ct:seen": JSON.stringify({ last: "2000-01-01", days: 5 }) },
+    index: (ix) => {
+      ix.puzzles.push({ id: ID, number: 1, series: "quiptic", name: puz.name, setter: puz.setter,
+                        date: puz.date, file: ID + ".js", hasSolutions: true, annotated: true });
+      global.window.CRYPTIC_PUZZLES = Object.assign(global.window.CRYPTIC_PUZZLES || {}, { [ID]: puz });
+    },
+  }).registry;
+  const lead = reg["clue-1-offgrid"], rest = reg["clue-2-offgrid"];
+  const type = (row, word) => {
+    const box = row.querySelector(".offgrid-answer");
+    box.value = word;
+    box.listeners.input[0]();
+  };
+  rest.listeners.click[0]();
+  assert(/Divine dog/.test(stripTags(reg["hint-clue"].innerHTML, "")),
+    "picking the pointer line shows the leader's clue: " + reg["hint-clue"].innerHTML);
+  type(lead, "dog");
+  assert(!/Solved <strong>[1-9]/.test(reg["scorebar"].innerHTML), "half the answer solves no clue: " + reg["scorebar"].innerHTML);
+  type(rest, "tar");
+  assert(/Solved <strong>1\/2<\/strong>/.test(reg["scorebar"].innerHTML),
+    "both halves solve it, counted once: " + reg["scorebar"].innerHTML);
+}

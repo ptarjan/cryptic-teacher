@@ -47,6 +47,9 @@ the whole of its words (`alsoAnswers`, Listener 3510). Every further clue or
 answer has a hint of its own, on its own item. Which clues a light has is said
 here and nowhere else: clues_of, further, also_clues and item_entry for a light,
 line_clues and line_entry for a clue line.
+
+A clue line may carry on another's answer the same way (Listener 2652's "See 10"): the leader line holds `group`, line
+ids in word order, and line_entry reads it as the one answer (_joined). puzzle_write sets it (link_pointed_lines).
 """
 
 import itertools
@@ -520,8 +523,10 @@ def clue_holders(puzzle):
 
 def line_clues(puzzle):
     """[(id, the item that carries the hint)] for each answer owed a hint off the grid: off_grid's items, each followed by
-    the further answers its whole clue leads to (`alsoAnswers`), "3-offgrid/2" the second of line 3."""
-    return [x for cid, item in off_grid(puzzle)
+    the further answers its whole clue leads to (`alsoAnswers`), "3-offgrid/2" the second of line 3. A line another
+    line's `group` carries on (line_leader_of) owes none of its own."""
+    carried = line_leader_of(puzzle)
+    return [x for cid, item in off_grid(puzzle) if cid not in carried
             for x in [(cid, item), *((f"{cid}/{n}", more) for n, more in enumerate(item.get("alsoAnswers") or [], 2))]]
 
 
@@ -530,6 +535,8 @@ def line_entry(puzzle, cid):
     one answer: its hint, and its share of the line's letters, which are the answers end to end, all of one length."""
     line, _, nth = cid.partition("/")
     e = as_entry(puzzle, line)
+    if e.get("group"):
+        return _joined(puzzle, e)
     if not e.get("alsoAnswers"):
         return e
     n, size = int(nth or 1) - 1, e["length"] // (1 + len(e["alsoAnswers"]))
@@ -537,6 +544,101 @@ def line_entry(puzzle, cid):
     out.update(e["alsoAnswers"][n - 1] if n else {}, length=size)
     if e.get("solution"):
         out["solution"] = e["solution"][n * size:(n + 1) * size]
+    return out
+
+
+def line_leader_of(puzzle):
+    """{line id: its leader's} of the clue lines that carry on another line's answer ("See 10"): the leader's `group`
+    names its own line and theirs, in word order, as a linked entry's names lights."""
+    return {other: cid for cid, item in off_grid(puzzle) for other in item.get("group") or () if other != cid}
+
+
+def _joined(puzzle, leader):
+    """as_entry(leader) seen as the one answer of the lines its `group` names: their letters end to end, a word break
+    between lines unless the leader's own count speaks for the whole, and for lines altered before entry the words
+    they were made from, side by side. The stored lines keep their own letters and alterations."""
+    import enumeration
+    legs = [as_entry(puzzle, cid) for cid in leader["group"]]
+    out = {k: v for k, v in leader.items() if k != "group"}
+    solutions = [leg.get("solution") for leg in legs]
+    if all(solutions):
+        out["solution"] = "".join(solutions)
+    sizes = [len(leg.get("solution") or "") or leg["length"] for leg in legs]
+    out["length"] = sum(sizes)
+    clue = leader["clue"]
+    if sum(enumeration.counts(clue.get("enumeration"))) != out["length"]:
+        marks = []
+        for k, (leg, size) in enumerate(zip(legs, sizes)):
+            at = sum(sizes[:k])
+            marks += [{**m, "at": at + m["at"]} for m in leg["clue"].get("separators") or () if m["at"] < size]
+            if k < len(legs) - 1:
+                marks.append({"at": at + size, "mark": ","})
+        out["clue"] = {**clue, "separators": marks}
+        # each line printed its own count ("(2,5)" and "(5)"): the answer's is all of them; else none speaks for it
+        said = [leg["clue"].get("enumeration") for leg in legs]
+        if all(said):
+            out["clue"]["enumeration"] = ",".join(said)
+        else:
+            out["clue"].pop("enumeration", None)
+    alts = [leg.get("alteration") for leg in legs]
+    if any(alts):
+        froms = [(alt or {}).get("from") or leg.get("solution") for alt, leg in zip(alts, legs)]
+        steps = [(alt or {}).get("steps") or [] for alt in alts]
+        if len({tuple(x["op"] for x in one) for one in steps}) == 1:      # every line altered the same way
+            merged = [{"op": x["op"], **({"gives": " ".join(one[n]["gives"] for one in steps)} if all("gives" in one[n] for one in steps) else {})}
+                      for n, x in enumerate(steps[0])]
+        else:
+            merged = [{"op": op} for op in dict.fromkeys(x["op"] for one in steps for x in one)]
+        out["alteration"] = {"from": " ".join(f for f in froms if f), "steps": merged,
+                             **({"builds": "entered"} if all((alt or {}).get("builds") == "entered" for alt in alts) else {})}
+    return out
+
+
+def pointed_lines(puzzle):
+    """(links, unclear) for the clue lines that are nothing but a pointer ("See 10"): links {leader line id: group}
+    for those that name one line and no other could be meant, unclear [(pointer line id, why)] for the rest not yet
+    linked. A line a light answers (line_lights) is that light's business and is left alone."""
+    lines, heads, head = off_grid(puzzle), {}, None
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        head = item.get("heading", head)
+        heads[f"{k}-{OFF_GRID}"] = head
+    placed = {f"{k}-{OFF_GRID}" for k in line_lights(puzzle)} if lines else set()
+    done, links, unclear = line_leader_of(puzzle), {}, []
+    for cid, item in lines:
+        text = item["clue"].get("text")
+        if cid in done or item.get("group") or not is_pointer(text, counted=True) or cid in placed:
+            continue
+        named = _NUMBER.findall(_POINTER_COUNT.sub("", _WRAPPED.sub(r"\1", text.strip(" .…"))))
+        way = {m[0].lower() for m in re.findall(r"(?i)(?<![a-z])(across|down|ac|dn|a|d)(?![a-z])", text)}
+        found = [(other, x) for other, x in lines if other != cid and named[:1] == _NUMBER.findall(x.get("label") or "")
+                 and (not way or (heads[other] or "")[:1].lower() in way)]
+        if len(named) != 1:
+            why = f"{text!r} names {len(named)} lines"
+        elif len(found) != 1:
+            why = f"{text!r} names {len(found)} lines labelled {named[0]}"
+        else:
+            other, lead = found[0]
+            if is_pointer(lead["clue"].get("text"), counted=True) or other in placed or other in done:
+                why = f"{text!r} names a line that has no clue of its own here"
+            elif any(x.get(key) for x in (item, lead) for key in ("answers", "alsoAnswers")):
+                why = f"{text!r}: a line with several answers"
+            else:
+                links.setdefault(other, [other]).append(cid)
+                continue
+        unclear.append((cid, why))
+    return links, unclear
+
+
+def link_pointed_lines(puzzle):
+    """Gives each leader of pointed_lines its `group`, in place; returns [leader ids linked]. A pair either of whose
+    lines holds a hint or a withheld note is left: what was written about one line is not about the joined answer."""
+    links, _ = pointed_lines(puzzle)
+    out = []
+    for lead, group in links.items():
+        items = [puzzle["offGrid"][int(cid.split("-")[0]) - 1] for cid in group]
+        if not any(key in item for item in items for key in HINT_KEYS):
+            items[0]["group"] = group
+            out.append(lead)
     return out
 
 

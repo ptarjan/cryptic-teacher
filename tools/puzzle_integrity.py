@@ -1997,8 +1997,12 @@ def check_puzzle_text(puzzle, flags):
     # A clue entered off the grid (offGrid) crosses nothing: its enumeration
     # is its length, and its answer must be that long. A line of a looseClues puzzle has lights to count it.
     loose = puzzle.get("looseClues") is True
+    carried = groups.line_leader_of(puzzle)
     for cid, item in groups.off_grid(bare):
         total = groups.off_grid_count(puzzle, cid)
+        # a count may speak for the whole of an answer split over lines, and a pointer line prints none
+        if (item.get("group") and total == groups.line_entry(puzzle, cid)["length"]) or (cid in carried and not total):
+            continue
         if loose and total and item.get("solution") and (why := line_miscount(
                 puzzle, total, item["solution"], (item.get("alteration") or {}).get("from"))):
             errors.append(f"{cid}: {why}")

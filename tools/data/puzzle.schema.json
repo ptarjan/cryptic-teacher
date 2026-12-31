@@ -1454,7 +1454,7 @@
    }
   },
   "offGrid": {
-   "description": "Clues whose answers take no light of the grid, in the order the paper prints them; the preamble says where they go (Genius 280: seven entered unconventionally in the grid, one below it). Item k's id is \"<k>-offgrid\" (groups.off_grid). Its length is its enumeration's; it crosses nothing and is in no group. The player gives each a box beside its clue. In a `looseClues` puzzle these are the clue lines tied to no one light: a light names those it answers in `clue.lines`, counting from 1, and a line may print no count.",
+   "description": "Clues whose answers take no light of the grid, in the order the paper prints them; the preamble says where they go (Genius 280: seven entered unconventionally in the grid, one below it). Item k's id is \"<k>-offgrid\" (groups.off_grid). Its length is its enumeration's; it crosses nothing, and is in a group only of lines (`group`). The player gives each a box beside its clue. In a `looseClues` puzzle these are the clue lines tied to no one light: a light names those it answers in `clue.lines`, counting from 1, and a line may print no count.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -1536,6 +1536,16 @@
      "solutionConfidence": {
       "description": "The letters are a model's likely fill, not the paper's.",
       "const": "LIKELY"
+     },
+     "group": {
+      "description": "An answer split over two or more clue lines, on the line that prints its clue: the lines' ids (\"<k>-offgrid\") in word order, this one among them. The others (\"See 10\") carry no hint; each line keeps its own `solution` and `alteration`, and the hint is for the whole (groups.line_entry).",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "pattern": "^[0-9]+-offgrid$"
+      }
      },
      "annotation": {
       "$ref": "#/$defs/annotation"

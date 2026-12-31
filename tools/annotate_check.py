@@ -752,7 +752,10 @@ def write_view(path):
     # clue leads to two.
     for cid, _ in groups.line_clues(puzzle):
         e = groups.line_entry(puzzle, cid)
-        view["entries"].append(cid + view_line(e, leaders)[len(entry_id(e)):])
+        line = cid + view_line(e, leaders)[len(entry_id(e)):]
+        if joined := puzzle["offGrid"][int(cid.split("-")[0]) - 1].get("group"):    # an answer split over lines
+            line = line.replace("| - |", f"| {'+'.join(joined)} |", 1)
+        view["entries"].append(line)
     # A (MODEL) answer may be corrected only to one its crossings agree with.
     if model:
         grid = grid_rows(puzzle)

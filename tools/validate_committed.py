@@ -113,6 +113,31 @@ def is_pointer_text(e):
     return groups.is_pointer(e["clue"].get("text", ""), counted=True)
 
 
+def check_line_groups(puzzle, errors):
+    """A linked answer over clue lines (`offGrid`): its `group` names its own line and others there are, and those
+    carry no hint and no group. A line that is only "See N", for one line and no other, is linked."""
+    lines, carried = dict(groups.off_grid(puzzle)), set()
+    for cid, item in lines.items():
+        group = item.get("group")
+        if not group:
+            continue
+        if cid not in group or len(set(group)) < 2 or len(set(group)) != len(group) or any(g not in lines for g in group):
+            errors.append(f"{cid}: group {group} must name this line and one or more other clue lines there are, once each")
+            continue
+        for other in group:
+            if "alsoAnswers" in lines[other] or other in carried:
+                errors.append(f"{cid}: group {group} names {other}, which holds several answers or is in another group")
+            if other == cid:
+                continue
+            carried.add(other)
+            if any(key in lines[other] for key in (*groups.HINT_KEYS, "group")):
+                errors.append(f"{other}: carries on {cid}'s answer, so the hint and the group are {cid}'s alone")
+    links, _ = groups.pointed_lines(puzzle)
+    for lead, group in links.items():
+        if not any(key in lines[cid] for cid in group for key in groups.HINT_KEYS):
+            errors.append(f"{group[1]}: only points at {lead}, whose group must name both (groups.link_pointed_lines)")
+
+
 def check_groups(puzzle, errors):
     """A linked answer is one answer over several lights. Its leader carries
     `group`, the answer's lights in word order, and the whole annotation;
@@ -146,6 +171,7 @@ def check_groups(puzzle, errors):
     of mineral spring (3)" and also starts 25-1-52. That clue has words of its
     own; where the light prints none, the linked clue is the light's own.
     """
+    check_line_groups(puzzle, errors)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     held_by = {}
     for e in puzzle["entries"]:

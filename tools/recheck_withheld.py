@@ -79,6 +79,8 @@ def mark(puzzle, lights, reason):
     import puzzle_io
     import groups
     by_id = {**{f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or ()}, **dict(groups.line_clues(puzzle))}
+    # an answer split over lines was withheld against the whole of it
+    by_id.update({cid: groups.line_entry(puzzle, cid) for cid, item in groups.line_clues(puzzle) if item.get("group")})
     out = {}
     for lid in lights:
         why = (refusal(by_id.get(lid), puzzle) if lid in by_id or light_id(lid) == lid

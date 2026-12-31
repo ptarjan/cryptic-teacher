@@ -70,6 +70,7 @@ import { valueNote } from "./values.js";
     if (o.solution) v.solution = o.solution;
     if (o.annotation) v.annotation = o.annotation;
     if (o.alteration) v.alteration = o.alteration;   // what goes in the grid is not the word its clue gives and counts
+    if (o.group) v.group = o.group;   // one answer split over lines, linked as lights are
     if (o.label) v.label = o.label;
     // The squares its label names by the names along the grid's edges, the first and the last.
     if (o.starts) v.ends = [o.starts, o.ends].filter(Boolean);
@@ -129,9 +130,25 @@ import { valueNote } from "./values.js";
   };
   // An annotation explains the clue's own word. An entry altered before it goes in the grid (`alteration`) holds
   // other letters there, so the annotation carries the alteration and those letters for the last rung.
+  const joinSteps = (all) => {
+    const ops = (steps) => steps.map((s) => s.op).join();
+    if (all.some((steps) => ops(steps) !== ops(all[0]))) {
+      return [...new Set(all.flat().map((s) => s.op))].map((op) => ({ op }));
+    }
+    return all[0].map((s, n) => (all.every((steps) => steps[n].gives)
+      ? { op: s.op, gives: all.map((steps) => steps[n].gives).join(" ") } : { op: s.op }));
+  };
   export const annOf = (e) => {
     const h = holderOf(e);
     let ann = h.annotation || blogAnn(h);
+    const legs = ann && h.offGrid && h.group && h.group.map((id) => S.byId[id]);
+    if (legs && legs.some((l) => l.alteration)) {
+      // Each line is altered by itself (groups._joined): the words they were made from and what goes in, side by side.
+      const from = legs.map((l) => (l.alteration && l.alteration.from) || l.solution).join(" ");
+      return { ...ann, alteration: { ...h.alteration, ...(legs.find((l) => l.alteration).alteration), from,
+                                     steps: joinSteps(legs.map((l) => (l.alteration && l.alteration.steps) || [])) },
+               entered: legs.map((l) => l.solution).join(" ") };
+    }
     if (ann && h.alteration && !sharesLight(h)) ann = { ...ann, alteration: h.alteration, entered: h.solution };
     if (ann && sharesLight(h)) ann = { ...ann, shares: true, entered: h.solution };
     // A clue printed in code or in two places (`reads`): every word the hints quote is of what it reads as.
