@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "1-down",
+    "was": "RAMC",
+    "now": "RASC",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "4-down": {
     "answer": "CORRUPT",
@@ -104,6 +112,16 @@
     "answer": "DAINTYDISH",
     "sure": 99,
     "flag": false
+   },
+   "2-down": {
+    "answer": "SKIN",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "NILOTIC",
+    "sure": 72,
+    "flag": false
    }
   }
  },
@@ -120,15 +138,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Do they put the forces order?",
+    "text": "Do they put the forces' cars in good order?",
     "enumeration": "4"
    },
-   "solution": "RAMC",
-   "annotationWithheld": {
-    "why": "Do they put the forces order? A word is missing between 'forces' and 'order' (probably 'in'), and as held the clue does not decide between RAMC, RAOC and RASC, which all fit the crossings; there is no page image to read",
-    "clue": "Do they put the forces order?",
-    "answer": "RAMC",
-    "recheck": "the page scan is now shown"
+   "solution": "RASC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they put the forces' cars in good order?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 8,
+       "note": "to put things somewhere is to place them, so the letters are to be placed afresh"
+      },
+      {
+       "text": "in good order",
+       "at": 29,
+       "note": "in good order asks for the letters to be arranged properly, in a sequence other than the printed one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cars",
+       "at": 24
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks who looks after military vehicles.",
+     "walkthrough": "The letters stand for the Royal Army Service Corps, which ran the British Army's road transport until 1965.",
+     "definitionFit": "The initials name the British Army corps that was responsible for transport and its vehicles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -140,15 +191,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "For the Colonel's Lady and Judy O'Grady are sisters ur 9 (Kipling)",
+    "text": "\"For the Colonel's Lady and Judy O'Grady are sisters under their ——s\" (Kipling)",
     "enumeration": "4"
    },
    "solution": "SKIN",
-   "annotationWithheld": {
-    "why": "For the Colonel's Lady and Judy O'Grady are sisters ur 9 (Kipling). The end of the quotation, where the blank for the answer stood ('under their ...'), is garbled to 'ur 9', and there is no page image to read",
-    "clue": "For the Colonel's Lady and Judy O'Grady are sisters ur 9 (Kipling)",
-    "answer": "SKIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"For the Colonel's Lady and Judy O'Grady are sisters under their ——s\" (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"For the Colonel's Lady and Judy O'Grady are sisters under their ——s\" (Kipling)",
+       "at": 0,
+       "note": "a quotation with a word left out: the two women differ in rank, but beneath the outer covering of the body they are alike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer's wife and a common woman turn out to be alike.",
+     "walkthrough": "The line ends Kipling's poem 'The Ladies'; the printed 's' after the gap makes the missing word plural there.",
+     "definitionFit": "Kipling says that women of every class are the same beneath the body's outer layer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -922,15 +993,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "It is in this Egypt that common",
+    "text": "It is in this Egypt that 27 down is common",
     "enumeration": "7"
    },
    "solution": "NILOTIC",
-   "annotationWithheld": {
-    "why": "It is in this Egypt that common. The words are out of order or some are missing, so neither the definition nor any wordplay can be read; there is no page image to read",
-    "clue": "It is in this Egypt that common",
-    "answer": "NILOTIC",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is in this Egypt that 27 down is common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is in this Egypt that 27 down is common",
+       "at": 0,
+       "note": "27 down is a dense river weed, so think of an adjective for the part of the country along its great river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller notes what is often seen in one part of Egypt.",
+     "walkthrough": "'This' stands for an adjective describing Egypt, so the answer goes in front of the country's name.",
+     "definitionFit": "The adjective describes the region along Egypt's great river, where floating weed grows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
