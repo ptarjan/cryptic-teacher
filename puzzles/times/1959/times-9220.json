@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1158,10 +1159,38 @@
     "enumeration": "5"
    },
    "solution": "INGOT",
-   "annotationWithheld": {
-    "why": "'Redingote but no wild deer': REDINGOTE less RED and E gives the letters, but no clue word defines a block of metal.",
-    "clue": "Redingote but no wild deer",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no",
+       "at": 10,
+       "note": "but no says that something is missing, so letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Redingote",
+       "at": 0
+      },
+      {
+       "words": "wild deer",
+       "at": 17,
+       "gives": "REDE",
+       "note": "wild means disorderly, so the letters of 'deer' are to be found in another order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a long coat to be had, but no untamed animals.",
+     "walkthrough": "A redingote is a long double-breasted overcoat. The letters taken out are not side by side. The clue is wordplay alone: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
    }
   },
   {
@@ -1209,10 +1238,32 @@
     "enumeration": "5"
    },
    "solution": "GONER",
-   "annotationWithheld": {
-    "why": "'Makes' a change for a negro': NEGRO rearranged gives the letters, but no clue word defines someone doomed or dead.",
-    "clue": "Makes' a change for a negro",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Makes' a change for a",
+       "at": 0,
+       "note": "to make a change is to alter something, so the letters are put in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "negro",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something new is said to come along for a person.",
+     "walkthrough": "The clue's last word is a dated term for a Black person, now offensive; it serves only as letters here. The clue is wordplay alone: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {

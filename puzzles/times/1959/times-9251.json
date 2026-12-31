@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -794,10 +795,29 @@
     "enumeration": "8"
    },
    "solution": "SIMULATE",
-   "annotationWithheld": {
-    "why": "Clue as held is 'You're tardy Mr. Tappertit': it sounds out Sim (Dickens's Simon Tappertit) plus 'you late', but no clue word defines the answer",
-    "clue": "You're tardy Mr. Tappertit",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SIMULATE",
+     "parts": [
+      {
+       "words": "You're tardy Mr. Tappertit",
+       "at": 0,
+       "gives": "SIMYOULATE",
+       "note": "Sim Tappertit is the apprentice in Dickens's 'Barnaby Rudge', here told that he is late; no word signals the sound; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An apprentice is scolded for turning up late.",
+     "walkthrough": "Simon Tappertit, called Sim, is the vain apprentice in 'Barnaby Rudge'. The clue is wordplay alone: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tardy"
+    }
    }
   },
   {
@@ -965,10 +985,36 @@
     "enumeration": "6"
    },
    "solution": "CAHOOT",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Does it make that noise in Tooting ?': it sounds out 'car hoot' in a south London accent, but no clue word defines the answer",
-    "clue": "Does it make that noise in Tooting ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CAHOOT",
+     "indicators": [
+      {
+       "text": "in Tooting",
+       "at": 24,
+       "note": "Tooting is a district of south London, so the words are said in a local accent that drops the R"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does it make that noise",
+       "at": 0,
+       "gives": "CARHOOT",
+       "note": "the noise is the toot of a motor horn, a car hoot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about a noise heard in a part of London.",
+     "walkthrough": "'Tooting' is both a London district and what a horn does. The clue is wordplay alone: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tooting"
+    }
    }
   },
   {
@@ -1176,9 +1222,50 @@
     "enumeration": "8"
    },
    "solution": "VITREOUS",
-   "annotationWithheld": {
-    "why": "Clue as held is 'You French embrace the wrong rite': VOUS around an anagram of RITE gives the letters, but no clue word defines the answer",
-    "clue": "You French embrace the wrong rite"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embrace",
+       "at": 11,
+       "note": "to embrace is to wrap the arms round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You French",
+       "at": 0,
+       "gives": "VOUS",
+       "note": "the French word for 'you' is 'vous'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the wrong",
+         "at": 19,
+         "note": "wrong means out of order, so the letters have to be put in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rite",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French are accused of taking up an improper ceremony.",
+     "walkthrough": "'You French' looks like an address to a nation; it asks for a French word. The clue is wordplay alone: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -1246,10 +1333,57 @@
     "enumeration": "8"
    },
    "solution": "SYMMETRY",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Steam yacht takes a thousand to little metropolitan line': SY + M + MET + RY gives the letters, but no clue word defines the answer",
-    "clue": "Steam yacht takes a thousand to little metropolitan line",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 12,
+       "note": "to take something is to pick it up, so the next piece is added on"
+      },
+      {
+       "text": "to",
+       "at": 29,
+       "note": "to means up against, so the next piece is joined on here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Steam yacht",
+       "at": 0,
+       "gives": "SY",
+       "note": "SY is the abbreviation for steam yacht, used before a vessel's name"
+      },
+      {
+       "words": "a thousand",
+       "at": 18,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "little metropolitan",
+       "at": 32,
+       "gives": "MET",
+       "note": "little asks for a short form: Met is short for metropolitan"
+      },
+      {
+       "words": "line",
+       "at": 52,
+       "gives": "RY",
+       "note": "a line is a railway, abbreviated to Ry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A steamer carries a crowd to a small city railway.",
+     "walkthrough": "The Metropolitan is a London Underground line, but here the two words give separate short forms. The clue is wordplay alone: no word in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   }
  ]
