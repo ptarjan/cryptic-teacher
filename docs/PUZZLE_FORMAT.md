@@ -1475,7 +1475,7 @@ tree.
   `"unnumbered"`, and the puzzle filed holds it in `unclued` and `unnumberedRuns` (book-31013's ONLDBROWN).
   Where the page's own `bars` are on the record, its `unnumberedRuns` says where each light with neither stands, any number
   of them, the numbering leaves them out, and the fill's `"unnumbered"` is a list of their answers in that order
-  (book-31003's twelve ten-letter words). A numbered light the setter left unclued is on the list as "See preamble".
+  (ten of book-31003's twelve ten-letter words; the two that start in a numbered square have that number, so they are on the list). A numbered light the setter left unclued is on the list as "See preamble".
 - `group` on a clues-only light names a linked answer's lights as its printed number does ("2, 31"), where each other
   light has a clue of its own. The grid puzzle's leader then has that `group` and `selfClued` (`clues_only._own_tails`).
 - `clues.diagonal` on a blocked book's clues-only record is the list the page heads DIAGONAL (book-9033), each light with its

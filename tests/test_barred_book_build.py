@@ -72,7 +72,7 @@ if puzzle:
     check("it is held as an unclued run", ([light["solution"] for light in puzzle["unclued"]], puzzle["unnumberedRuns"][0]["length"],
                                            len(puzzle["entries"])), ([bare], len(bare), len(light_cells(DNB)) - 1))
 
-# With the page's own bars on the record, its `unnumberedRuns` places any number of such lights (book-31003 has twelve).
+# With the page's own bars on the record, its `unnumberedRuns` places any number of such lights (book-31003 has ten).
 many, given = held("book-31044", DNB)
 starts, runs, bare = {}, [], []
 for (number, way), cells in light_cells(DNB).items():
