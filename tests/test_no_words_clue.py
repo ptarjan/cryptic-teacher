@@ -42,14 +42,16 @@ check("the clue's text alone says as much", all(pg.no_words(t) for t in ("(four 
 
 def errors(puzzle, number, ann):
     one = dict(puzzle, entries=[dict(e, annotation=ann) if e["number"] == number else e for e in puzzle["entries"]])
-    return [m for m in va.validate_puzzle(one)[1] if not m.startswith("schema:")]
+    found = [m for m in va.validate_puzzle(one)[1] if m.startswith(f"{number}A:")]   # the fake grid's own faults are not asked
+    print(f"    {number}A: {found}")
+    return found
 
 
 def missing(found):
     return [m for m in found if "missing annotation field" in m]
 
 
-hint = {"definedByPreamble": True, "explanation": {"definitionFit": "The answer is the flower the theme names."}}
+hint = {"definedByPreamble": True, "explanation": {"definitionFit": "Rose is a garden flower, one of the plants the theme light names."}}
 check('the bare hint passes on a "See N" at the theme light', errors(themed, 2, hint) == [])
 check("and on the light that prints its length alone", errors(themed, 5, hint) == [])
 check("a clue with words of its own still owes its wordplay", any("'type'" in m for m in missing(errors(themed, 3, hint))))
