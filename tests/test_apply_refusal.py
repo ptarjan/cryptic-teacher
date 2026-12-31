@@ -178,6 +178,22 @@ check("a listed word the crossings rule out does not fire", not listed(
     "PERY", {(i, 0): {"a": 1, "b": 1} for i in range(4)}))
 rivals = listed("PERY")[0].split('"notListed": "')[1].split('"')[0]
 check("notListed as the refusal gives it lets the answer stand", not listed("PERY", rejects={"15-across": rivals}))
+# listener-2364 KNAR, answered SNAR: its S is crossed only by TSKRAI, an unclued light, which is TKARAI.
+snar = {**bore, "entries": [{**bore["entries"][0], "length": 4, "clue": {"text": "Growl and row back", "enumeration": "4"}},
+                            {"number": 37, "direction": "down", "position": {"x": 0, "y": 0}, "length": 6, "clue": {"missing": True}}]}
+snar_cells = {(i, 0): {"15-across": 1, ("37-down" if i == 0 else "b"): 1} for i in range(4)}
+held_up = lambda ans, defs, sure=(), **kw: apply_solution.check_listed(
+    snar, {"15-across": ans}, snar_cells, loose=apply_solution.undefined_cells(snar, defs, snar_cells, sure), **kw)
+growl = {"15-across": "Growl"}
+said = "".join(held_up("SNAR", growl))
+check("an unlisted answer held up by a light with no definition is refused, both named", "KNAR" in said and "but 37-down" in said)
+check("the listed word there passes", not held_up("KNAR", growl))
+check("a crossing light with a definition checks the letter", not held_up("SNAR", {**growl, "37-down": "snake"}))
+check("so does one whose answer is known", not held_up("SNAR", growl, sure={"37-down"}))
+check("notListed as that refusal gives it lets the answer stand", not held_up(
+    "SNAR", growl, rejects={"15-across": said.split('"notListed": "')[1].split('"')[0]}))
+check("a solve's checks ask it", "but 37-down" in "".join(apply_solution.fill_problems(
+    snar, {"15-across": "SNAR", "37-down": "SKRAIT"}, growl, froms={"37-down": "KRAITS"})[2]))
 # A solve of this light alone has no crossing, so its refusal names more words than the grid above allows.
 solved = lambda kept=None: [p for p in apply_solution.fill_problems(
     perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2] if "no word list here has PERY" in p]

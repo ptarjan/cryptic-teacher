@@ -1705,11 +1705,23 @@ def _known_words():
     return frozenset(words | set(map(normalise, _held_readings())))
 
 
-def check_listed(puzzle, fill, cells, rejects=None, skip=()):
+def undefined_cells(puzzle, defs, cells, sure=()):
+    """{square: the light} for each square where two lights cross and one of them has no definition, as the preamble
+    supplies it: a solver fits such a light to its crossings, so it does not check the other's letter. A linked light's
+    definition is its leader's, and `sure` are the entry ids whose answers are known."""
+    bare = {entry_id(e) for e in puzzle["entries"] if not defs.get(entry_id(e)) and not e.get("group")
+            and not SEE_CLUE.match(e["clue"].get("text") or "")} - set(sure)
+    return {cell: next(iter(held)) for cell, at in cells.items() if len(at) == 2 and len(held := bare & at.keys()) == 1}
+
+
+def check_listed(puzzle, fill, cells, rejects=None, skip=(), loose=None):
     """One-word answers that may be no word at all, as problems: neither the word lists nor _known_words have it, and
     changing one unchecked letter makes a listed word (PERY for "Peer within sounds like Beveridge", which is PERK:
     PERKIN, a beverage, less IN). Over a sample of 2,216 puzzles it fires on 147 of 66,109 correct answers, nearly all
     of them rare words and names.
+    A letter only a light with no definition crosses is as good as unchecked (`loose`, undefined_cells: SNAR for "Growl and
+    row back", held up by TSKRAI, a snake cycled, which are KNAR and TKARAI). Over 377
+    Listener, Genius and Azed puzzles, 47 with such squares, that adds 14 firings, in 10 puzzles, to 144 on 12,881 correct answers.
     `rejects`, entry id -> the listed words (the fill's "notListed"), lets such an answer stand."""
     problems = []
     for entry in puzzle["entries"]:
@@ -1722,12 +1734,17 @@ def check_listed(puzzle, fill, cells, rejects=None, skip=()):
         if answer in lexicon:
             continue
         spots = groups.cells(entry)
-        rivals = sorted(w for i, held in enumerate(answer) if len(cells.get(spots[i], ())) < 2
-                        for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c != held and (w := answer[:i] + c + answer[i + 1:]) in lexicon)
+        by = {i: light for i, at in enumerate(spots) if (light := (loose or {}).get(at)) and light != eid}
+        near = {w: i for i, held in enumerate(answer) if i in by or len(cells.get(spots[i], ())) < 2
+                for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c != held and (w := answer[:i] + c + answer[i + 1:]) in lexicon}
+        rivals = sorted(near)
         kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         if set(rivals) - kept and answer not in _known_words():
+            props = sorted({by[i] for i in near.values() if i in by})
+            but = (f" but {' and '.join(props)}, which has no definition to prove it: with the new letter there, reparse that "
+                   f"too, trying other spellings of its word" if props else "")
             problems.append(
-                f"{eid}: no word list here has {answer}, and {', '.join(rivals)} fits every crossing too. Reparse the clue "
+                f"{eid}: no word list here has {answer}, and {', '.join(rivals)} fits every crossing too{but}. Reparse the clue "
                 f"for each of these: which one means the definition, with wordplay for every letter? If {answer} is a real "
                 f'word or name that does, keep it and add "notListed": "{",".join(rivals)}" to the entry')
     return problems
@@ -2009,7 +2026,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
-    rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known)
+    rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known, undefined_cells(puzzle, defs, agreed, settled))
     rest += check_spelt(puzzle, fill, defs, froms, agreed, kept.get("notListed"), settled)
     rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     rest += check_propped(puzzle, fill, defs, agreed, kept.get("notListed"), known)
