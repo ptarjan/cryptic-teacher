@@ -20,6 +20,8 @@ for line, want in [("8, 27ac Mix night-drugs, please (8,8)", ("8,27", {"27": "ac
                    ("1,16dn Justice for circus animal? (7,6)", ("1,16", {"16": "down"})),
                    ("3, 6ac, 19ac They're not crude (4,5,3)", ("3,6,19", {"6": "across", "19": "across"})),
                    ("18, 23 What prizewinners must do (4,2)", ("18,23", None)),
+                   ("24, 24dn What oldie has enjoyed (4-4)", ("24,24", {"24": "down"})),
+                   ("24ac, 24ac What oldie has enjoyed (4-4)", (None, None)),
                    ("8 27 across is a clue to this (4)", (None, None))]:
     got = ppb.parse_clue_chunk(line)
     check(line, (got["number"], got.get("linkSides")), want)
@@ -30,6 +32,18 @@ across, down, _, damage = build_spec(
 check("27 across is the linked light, once", [(n, size) for n, size, *_ in across], [(1, 6), (27, 8)])
 check("the leader keeps its own length", [(n, size) for n, size, *_ in down], [(2, 6), (8, 8)])
 check("nothing out of order", damage, [])
+
+# One number in both lists: the down light is no repeat of the across one, its "See" numbered or not.
+for name, see in [("numbered", clue("24", None, "See 24 ac")), ("its number lost", clue(None, None, "See 24"))]:
+    across, down, _, damage = build_spec(
+        {"across": [clue("22", "6"), ppb.parse_clue_chunk("24, 24dn What oldie has enjoyed (4-4)")],
+         "down": [clue("22", "6"), see]})
+    check(f"24, 24dn, {name}", ([(n, size) for n, size, *_ in across], [(n, size) for n, size, *_ in down], damage),
+          ([(22, 6), (24, 4)], [(22, 6), (24, 4)], []))
+
+# A clue that opens on another clue's number loses its own number, and keeps the other.
+across, *_ = build_spec({"across": [clue("21", "7"), ppb.parse_clue_chunk("23 29 from vales (5)")], "down": []})
+check("23 29 from vales", (across[1][0], across[1][3]["clue"]), (23, "29 from vales"))
 
 # A count that lost its commas: the light opposite says what it is.
 a = [clue("1", "3333"), clue("5", "7"), clue("9", "12")]

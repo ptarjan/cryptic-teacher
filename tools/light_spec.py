@@ -90,7 +90,8 @@ LEADING_LABEL_RE = re.compile(
     rf"^[\s{GLYPHS}]*"
     rf"(?:(?P<num>\d{{1,2}})(?=[\s{GLYPHS}])|(?P<pipe>[|!\[\]]))?"
     # An "l" run on into small letters is the clue's own first word ("little").
-    rf"[\s{GLYPHS}]*(?:(?<!l)|(?![a-z]))(?=[A-Za-z(“‘\"'])")
+    # Two figures in a row are the clue's number and the other clue its words open on ("23 29 from vales").
+    rf"[\s{GLYPHS}]*(?:(?<!l)|(?![a-z]))(?=[A-Za-z(“‘\"']|(?<=\d )\d{{1,2}} +[a-z])")
 
 
 def _strip_label(clue, number):
@@ -333,6 +334,8 @@ def build_spec(puzzle):
                       if number in heads[x] and not any(lg[0] == number for lg in parsed[y])]
             # Two heads naming each other ("18, 1 dn" across, "1,18" down) are two lights, each printed at its head.
             headed = headed or [x for x in (d, od) if (leader, number) in {(n, h) for n, _, h in pending[x]}]
+            # "24, 24dn": the tail bears its own head's number, in the other list.
+            headed = [] if number == leader else headed
             if hit is None and headed:
                 notes.append(f"{headed[0]} {number}: heads its own linked answer and is in {leader}'s; one light")
                 continue

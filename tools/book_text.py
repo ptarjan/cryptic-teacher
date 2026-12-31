@@ -37,7 +37,12 @@ def linked_label(text):
         return None
     parts = [(int(n), _SIDES.get((side or "").lower())) for n, side in _PART_RE.findall(m.group(3))]
     numbers = [int(m.group(1))] + [n for n, _ in parts]
-    if not any(side for _, side in parts) or len(set(numbers)) != len(numbers) or 0 in numbers:
+    if not any(side for _, side in parts) or 0 in numbers:
+        return None
+    # "24, 24dn": the head's own number, once more, in the other list. Any other repeat is a slip.
+    head = _SIDES.get((m.group(2) or "").lower())
+    tails = [n for n, _ in parts]
+    if len(set(tails)) != len(tails) or any(n == numbers[0] and (not side or side == head) for n, side in parts):
         return None
     return ",".join(map(str, numbers)), {n: side for n, side in parts if side}, text[m.end():]
 
