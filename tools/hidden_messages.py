@@ -359,10 +359,15 @@ def fits(got, msg):
 WORD = re.compile(r"[^\W\d_]+(?:['\u2019-][^\W\d_]+)*")
 
 
-def last_letter(entry, hidden):
-    """The last letter of the word of the clue that the letter `hidden` begins."""
+def later_letter(word, msg):
+    """The letter that `msg` reads further on in a word: its fourth for a message with `fourth`, else its last."""
+    return letters(word)[3:4] if msg.get("fourth") else letters(word)[-1:]
+
+
+def word_letter(entry, hidden, msg):
+    """The letter `msg` reads (later_letter) of the word of the clue that the letter `hidden` begins."""
     m = WORD.match(entry["clue"].get("text") or "", hidden["at"]) if "at" in hidden else None
-    return letters(m[0])[-1:] if m else None
+    return later_letter(m[0], msg) if m else None
 
 
 def message_letters(puzzle, msg):
@@ -409,7 +414,7 @@ def message_letters(puzzle, msg):
             pair = (hl.get("printed") or "") + (hl.get("letter") or "")
             got.append((pair, pair[::-1]))
         else:
-            given = hl.get("printed") if msg.get("printed") else last_letter(e, hl) if msg.get("last") else hl.get("letter")
+            given = hl.get("printed") if msg.get("printed") else word_letter(e, hl, msg) if msg.get("last") or msg.get("fourth") else hl.get("letter")
             got.append((given or "")[:1] if msg.get("initial") else given)
     if again and sum(len(x or "") for x in got) != len(letters(msg.get("text"))):
         got = [x for k, x in enumerate(got) if k not in again]
@@ -577,21 +582,22 @@ def quoted_line_problems(puzzle):
 def quoted_word_problems(puzzle):
     """What is wrong with the messages that a `twoSteps` grant rests on, which are read off one word of each clue printed for a light, in
     order: its first letter (`kind` clue) and, for a message with `last`, its last (Listener 3519: "warships", "highbrow", "Ashanti" begin
-    WHA and end SWI). So every such clue has a word that gives its letter of each message at once."""
+    WHA and end SWI) or, for one with `fourth`, its fourth (Listener 3911: "Graceful", "restitution" give GR and CT). So every such clue has a word that gives its letter of each message at once."""
     import preamble_grants
     grants = [g for g in puzzle.get("preambleGrants") or [] if g["grants"] == [preamble_grants.TWO_STEPS]]
     msgs = [m for m in puzzle.get("messages") or [] if m.get("kind") == "clue" and m.get("order") == "clues"]
     if not any(preamble_grants.quoted_message({"messages": [m]}, g) for m in puzzle.get("messages") or [] for g in grants):
         return []
     clues = [e for e in clue_order(puzzle) if (e.get("clue") or {}).get("text")]
-    firsts, lasts = ([letters(m["text"]) for m in msgs if bool(m.get("last")) == last] for last in (False, True))
+    later = [m for m in msgs if m.get("last") or m.get("fourth")]
+    firsts, lasts = ([letters(m["text"]) for m in msgs if (m in later) == late] for late in (False, True))
     if len(firsts) != 1 or len(lasts) > 1 or any(len(m) != len(clues) for m in (*firsts, *lasts)):
         return [f"the messages a grant rests on are one of the first letters of a word in each of the {len(clues)} clues printed for lights, and "
-                f"at most one of their last"]
+                f"at most one of their last or of their fourth"]
     out = []
     for k, e in enumerate(clues):
         words = [letters(m[0]) for m in WORD.finditer(e["clue"]["text"])]
-        if not any(w[:1] == firsts[0][k] and all(w[-1:] == m[k] for m in lasts) for w in words):
+        if not any(w[:1] == firsts[0][k] and all(later_letter(w, m) == letters(m["text"])[k] for m in later) for w in words):
             out.append(f"{entry_id(e)}: no word of its clue has {' and '.join(m[k] for m in (*firsts, *lasts))}, its letters of the messages a grant rests on")
     return out
 

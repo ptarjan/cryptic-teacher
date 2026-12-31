@@ -1572,7 +1572,7 @@ tree.
   (across by number, then down) or `unordered`; `from` ("25-down") is the clue the first letter comes from, where the letters
   are read round from a later clue than the first (Listener 3404); `direction` is absent when both
   directions spell it; `printed: true` reads a misprint's wrong letters;
-  `last: true` (kind `clue`) reads the last letter of the word that the `hiddenLetter` begins (Listener 3519);
+  `last: true` (kind `clue`) reads the last letter of the word that the `hiddenLetter` begins (Listener 3519), and `fourth: true` its fourth (Listener 3911);
   `placement` is absent when the preamble only asks that it be read. `kind` is a list
   when the phrase reads clues of different devices (`["added", "spare", "misprint"]`, Listener 4180: a letter left out
   of the clue, one too many, one for another); each misprint then gives both its letters, either first. A message

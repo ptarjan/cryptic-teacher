@@ -57,4 +57,17 @@ hinted = [{**e, "annotation": {"hiddenLetter": {"kind": "clue", "letter": w[0].u
 check("hints read the last letters", ["MIXORTURNI", True], [("".join(g) if isinstance(g, list) else g) for g in
       hidden_messages.message_letters({**said, "entries": hinted}, TEXTS[1])])
 
+# "Graceful", "restitution", "Indian": the first letters begin the message and the fourth ones carry it on (Listener 3911)
+TURNS = [light(k, text=f"Clue has {w} here") for k, w in enumerate(["Graceful", "restitution", "Indian"], 1)]
+FOURTH = [{"text": "GRI", "kind": "clue", "order": "clues"}, {"text": "CTI", "kind": "clue", "order": "clues", "fourth": True}]
+carried = {**page(*TURNS, words="GRI"), "messages": FOURTH}
+check("a word's first and fourth letters", [], hidden_messages.quoted_word_problems(carried))
+check("a fourth letter that is another", 1, len(hidden_messages.quoted_word_problems(
+      {**carried, "entries": [*TURNS[:2], light(3, text="Clue has Irish here")]})))
+check("a word too short to have one", 1, len(hidden_messages.quoted_word_problems(
+      {**carried, "entries": [*TURNS[:2], light(3, text="Clue has ivi here")]})))
+turning = [{**e, "annotation": {"hiddenLetter": {"kind": "clue", "letter": w, "at": 9}}} for e, w in zip(TURNS, "GRI")]
+check("hints read the fourth letters", ["CTI", True], [("".join(g) if isinstance(g, list) else g) for g in
+      hidden_messages.message_letters({**carried, "entries": turning}, FOURTH[1])])
+
 raise SystemExit(1 if fails else 0)
