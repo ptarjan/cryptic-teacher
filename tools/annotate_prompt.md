@@ -195,7 +195,7 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   No `def` still owes a `definitionFit`, unlike wordplayOnly: the page prints it as "the theme → ANSWER: ...", so
   say what the answer is and how that fits the preamble or theme ("Teal is a small dabbling duck, one of the
   birds the unclued lights name"); where the preamble names no group, say what the answer is.
-- **No words to work** ("See preamble", a length alone such as "(four words)", or "See N" at such a light: the
+- **No words to work** ("See preamble", "Unclued", a length alone such as "(four words)", or "See N" at such a light: the
   clues listed in your puzzle file's `onlyPoints`): the paper prints no clue for that light, so never withhold it
   for having no definition or wordplay, and invent neither. Set `"definedByPreamble": true` whatever
   `preambleGrants` says, `wp` and `def` null, `notes` {}. Its hint is the `definitionFit`: what the preamble, or

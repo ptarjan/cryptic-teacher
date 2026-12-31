@@ -733,6 +733,11 @@ STANDS = {
     # no kept read or join changes. The keys named are those the results stand under.
     "997270bc012fadbe": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
     "7bd9d629d6925f0b": "4975ef4242e46e46",  # file_gale_listener's join_key
+    # A clue that says only "Unclued" is one that only points at the preamble (preamble_grants.POINTER):
+    # asked as hints are checked and filed, and by source_rows.duplicated_clues, which no longer refuses a
+    # page printing it on two lights. So no kept read or join changes. The keys named are master's without the edit.
+    "db60e58dc8c728d0": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
+    "e228429cf00bf811": "4975ef4242e46e46",  # file_gale_listener's join_key
 }
 
 

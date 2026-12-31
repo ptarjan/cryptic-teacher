@@ -23,12 +23,13 @@ from _check import indented as check, fails
 
 for text in ("See preamble", "See preamble.", "see the preamble", "[See special instructions]", "(see preamble)", "*See preamble",
              "See introduction", "see rubric", "See preamble (two words)", "See preamble (4 words)", "See preamble (12, three words)",
-             "See preamble (11, hyphenated)", "See preamble (4,5)", "Unclued — see preamble"):
+             "See preamble (11, hyphenated)", "See preamble (4,5)", "Unclued — see preamble",
+             "Unclued", "[Unclued]", "Unclued (5)"):
     check(f"only points: {text}", G.only_points(text))
 for text in ('[see preamble] "In Trump I reside"', "(& 37.) [see preamble] That is covered by Private Eye lark?",
              "(See preamble, but there's nothing there!)", "Brainy investigators see instructions sent out",
              "Drunkard to see about introduction to sobriety", "Competition clue phrase (see preamble) (12, four words)",
-             "See preamble (anag.)", "See 10", "See above", "Preamble", "", None):
+             "See preamble (anag.)", "See 10", "See above", "Preamble", "Unclued lights", "Unclued bird", "", None):
     check(f"is a clue: {text}", not G.only_points(text))
 
 PREAMBLE = "The actions of 48 in 49 the 16 by 52 9 provided the idea."
@@ -121,6 +122,18 @@ check("a light with no answer stands", V.withheld_pointers(q, puzzle_io.withheld
 off = {"id": "listener-1", "preamble": PREAMBLE, "looseClues": True, "entries": [], "offGrid": [
     {"label": "9", "clue": {"text": "See preamble"}, "solution": "CLAUDIO"}]}
 check("a clue entered off the grid is one too", V.withheld_pointers(off, {"1-offgrid": NO_CLUE}) == ["1-offgrid"])
+
+# A line the page prints as "Unclued" is hinted as such a light in the grid is (Listener 3500), though the preamble's
+# counted grant names no clue; a bare one is still owed.
+line = {"label": "U", "clue": {"text": "Unclued", "enumeration": "7"}, "solution": "CLAUDIO", "annotation": copy.deepcopy(BARE)}
+off = {**off, "preambleGrants": [{"grants": ["noDefinition"], "count": 1, "words": "provided the idea"}], "offGrid": [line]}
+errors = [m for m in V.validate_puzzle(off)[1] if m.startswith("1-offgrid")]
+check(f"an unclued line off the grid takes its hint {errors}", not errors)
+check("and is asked for it", [c for c, e in puzzle_io.clues_by_id(off) if G.pointed_at(off, e)] == ["1-offgrid"])
+hinted = {"label": "1", "clue": {"text": "Limping emperor", "enumeration": "7"}, "solution": "CLAUDIO",
+          "annotation": copy.deepcopy(BARE)}
+half = {**off, "offGrid": [hinted, {k: v for k, v in line.items() if k != "annotation"}]}
+check("a run on a puzzle hinted only off the grid writes what is left", AC.to_write(half, None) == ["2-offgrid"])
 
 p["entries"][0][puzzle_io.WITHHELD][puzzle_io.RECHECK] = puzzle_io.RECHECK_POINTER
 again = AC.recheck_view(p, None)["1-across"]

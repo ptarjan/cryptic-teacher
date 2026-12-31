@@ -1433,7 +1433,7 @@ tree.
   (or the theme clue) defines and the clue does not. It is valid only where `preambleGrants` gives
   the clue `noDefinition`, and never beside `definitions`. One kind of clue needs no grant: one that gives no words to
   work (`preamble_grants.pointed_at`, the one test of it). It is a clue whose whole text only points at the preamble
-  ("See preamble", "See introduction (two words)") in a puzzle that holds one; or, in a puzzle with a preamble or a
+  ("See preamble", "See introduction (two words)"), or says only that it is unclued ("Unclued", in the grid or on a line off it), in a puzzle that holds one; or, in a puzzle with a preamble or a
   `themeClue`, one that prints its length alone ("(four words)"), or is "See N" at the light that is the `themeClue` or
   prints its length alone. The paper prints nothing else for that light, so its annotation may also leave out `wordplay`
   (no `type`, no `blocks`), and `explanation.definitionFit`, then required, says what the preamble or the theme clue's

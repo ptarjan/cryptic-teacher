@@ -213,14 +213,14 @@ def stated(puzzle):
 #: How a pointer may print the answer's length: "(7)", "(two words)", "(12, three words)", "(11, hyphenated)".
 _SHAPE = r"(?:\d+(?:[,-]\d+)*|(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+words|hyphenated)"
 #: A clue that, whole, only sends the solver to the preamble: "See preamble", "[See special instructions]",
-#: "Unclued — see preamble". A thematic puzzle prints it on each light it leaves unclued (Listener No 3144's 1, 5 and
+#: "Unclued — see preamble", or "Unclued" alone. A thematic puzzle prints it on each light it leaves unclued (Listener No 3144's 1, 5 and
 #: 10 Down), so it holds no definition and no wordplay, and the same words on two lights lose no clue.
-POINTER = re.compile(r"[\s\[(*]*(?:unclued\W+)?see\s+(?:the\s+)?(?:special\s+)?(?:preamble|introduction|instructions|rubric)\b"
+POINTER = re.compile(r"[\s\[(*]*(?:(?:unclued\W+)?see\s+(?:the\s+)?(?:special\s+)?(?:preamble|introduction|instructions|rubric)\b|unclued\b)"
                      rf"[\s.,;:]*(?:\({_SHAPE}(?:,\s*{_SHAPE})?\))?[\s.…\])]*", re.IGNORECASE)
 
 
 def only_points(text):
-    """Whether a clue's whole printed `text` points at the preamble (POINTER). The one test of it: a clue with any
+    """Whether a clue's whole printed `text` points at the preamble or says only that it is unclued (POINTER). The one test of it: a clue with any
     words of its own beside the pointer ("[see preamble] \"In Trump I reside\"") is a clue like any other."""
     return bool(POINTER.fullmatch(text or ""))
 
@@ -269,8 +269,8 @@ def pointed_at(puzzle, entry):
 
 #: What a run is told to write for such a clue: in its copy of the puzzle, in the check that refuses it withheld, and
 #: beside a clue due again.
-POINTER_HOW = ("its clue gives no words to work (it only points at the preamble or at another light, or prints only its "
-               "length), so it has no definition and no wordplay to give and is not withheld for that: write "
+POINTER_HOW = ("its clue gives no words to work (it only points at the preamble or at another light, says only that it "
+               "is unclued, or prints only its length), so it has no definition and no wordplay to give and is not withheld for that: write "
                "`\"definedByPreamble\": true` with no `def` and no `wp`, and a `definitionFit` that says what the preamble, "
                "or the theme clue's answer, says of this light and how the answer fits it, with what the grid leaves out "
                "where it holds the answer altered")

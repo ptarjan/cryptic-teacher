@@ -330,7 +330,6 @@ def to_write(puzzle, before):
     None, at the start of a run on a puzzle with no hints yet or none
     missing: the run takes the whole puzzle."""
     everything = puzzle_io.clues_by_id(puzzle)
-    clues = [e for _, e in everything if e.get("direction") != groups.OFF_GRID]
     missing = unhinted(puzzle)
     only = [cid for cid, _ in everything if cid in (before or ()) or cid in missing]
     # The shape re-annotation list's clues (tools/shape_queue.py): hinted
@@ -341,7 +340,7 @@ def to_write(puzzle, before):
     # A field backfill's clues: hinted already, short of the field (CT_BACKFILL_FIELD).
     only += [cid for cid in field_due(puzzle) if cid not in only]
     only += [cid for cid in refused_due(puzzle) if cid not in only]
-    if before is None and (not only or not any(e.get("annotation") for e in clues)):
+    if before is None and (not only or not any(e.get("annotation") for _, e in everything)):
         return None
     return only
 
@@ -356,9 +355,8 @@ def nothing_due(puzzle):
     already hinted). The burn skips such a puzzle (pool_launch). One owed a second
     solve of a blank light (failed_inputs.retry_owed) has that to do."""
     import failed_inputs
-    clues = [e for e in puzzle["entries"] if entry_id(e) not in groups.leader_of(puzzle["entries"])]
     return (to_write(puzzle, None) is None
-            and any(e.get("annotation") for e in clues)
+            and any(e.get("annotation") for _, e in puzzle_io.clues_by_id(puzzle))
             and not failed_inputs.retry_owed(puzzle))
 
 
