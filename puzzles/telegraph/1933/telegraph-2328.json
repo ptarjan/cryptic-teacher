@@ -282,10 +282,46 @@
     "countFrom": "grid"
    },
    "solution": "UNTIL",
-   "annotationWithheld": {
-    "why": "The scan prints exactly 'This is mixed in vaulting', as held. It says only that the letters are jumbled inside 'vaulting' (the run ULTIN), and no word defines the answer.",
-    "clue": "This is mixed in vaulting",
-    "answer": "UNTIL"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This is mixed",
+       "at": 0,
+       "note": "something mixed has been stirred up, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "the letters needed lie together inside a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vaulting",
+         "at": 17,
+         "gives": "ULTIN",
+         "note": "the five letters wanted stand side by side, after the first two and before the last"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is blended into the building of an arched roof.",
+     "walkthrough": "The five letters stand together in the longer word but in the wrong order, so there are two steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vaulting"
+    }
    }
   },
   {
@@ -344,11 +380,32 @@
     "countFrom": "grid"
    },
    "solution": "GRAINED",
-   "annotationWithheld": {
-    "why": "The clue as held is \"A change from reading\": an anagram of 'reading' signalled by 'change', and no word defines the answer.",
-    "clue": "A change from reading",
-    "answer": "GRAINED",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change from",
+       "at": 0,
+       "note": "a change is an alteration, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reading",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookish person takes up another pastime.",
+     "walkthrough": "The pastime is only a disguise: the word itself is what gets changed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reading"
+    }
    }
   },
   {

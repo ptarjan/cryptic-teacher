@@ -1110,11 +1110,45 @@
     "countFrom": "grid"
    },
    "solution": "AND",
-   "annotationWithheld": {
-    "why": "'Any bandit can demonstrate a bit about this': 'bandit' is BIT about AND, but the clue is all wordplay and no word in it defines AND",
-    "clue": "Any bandit can demonstrate a bit about this",
-    "answer": "AND",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "can demonstrate",
+       "at": 11,
+       "note": "the longer word shows the arrangement: it is the example to be taken apart"
+      },
+      {
+       "text": "about this",
+       "at": 33,
+       "note": "a shorter word is wrapped round the missing letters, so that wrapper comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any bandit",
+       "at": 0,
+       "gives": "BANDIT",
+       "note": "the robber's name is used just as printed"
+      },
+      {
+       "words": "a bit",
+       "at": 27,
+       "gives": "BIT",
+       "note": "the short word is used just as printed, as the wrapper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every robber knows a little on the subject.",
+     "walkthrough": "The word for the robber is itself the demonstration: look at how its own letters are arranged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
