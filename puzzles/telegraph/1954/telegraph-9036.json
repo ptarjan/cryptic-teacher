@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "38 entries, 65 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "18-across",
+    "was": "FLAT",
+    "now": "FLIT",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "ACACIA",
@@ -927,15 +935,46 @@
    },
    "length": 4,
    "clue": {
-    "text": "Afflicted but not faced so ny",
+    "text": "Afflicted but not faced so fly",
     "enumeration": "4"
    },
-   "solution": "FLAT",
-   "annotationWithheld": {
-    "why": "Afflicted but not faced so ny: the clue is garbled at 'so ny' and perhaps earlier, no scan shows the printed words, and FLAT is only a guess from the crossings ?L?T",
-    "clue": "Afflicted but not faced so ny",
-    "answer": "FLAT",
-    "recheck": "the page scan is now shown"
+   "solution": "FLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fly",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "but not",
+       "at": 10,
+       "note": "but not excludes something, so the letters of one word are taken away from the other's"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Afflicted",
+       "at": 0
+      },
+      {
+       "words": "faced",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in trouble has not been confronted, and so runs away.",
+     "walkthrough": "'Not faced' suggests removing a first letter, but it is the letters of 'faced' that go, and they are not in order in 'Afflicted'.",
+     "definitionFit": "Both mean to move lightly and swiftly through the air, as a moth does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faced"
+    }
    }
   },
   {
@@ -1104,15 +1143,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sappers in battle!-they must be battle!-they in transports",
+    "text": "Sappers in battle! — they must be in transports",
     "enumeration": "7"
    },
    "solution": "FREIGHT",
-   "annotationWithheld": {
-    "why": "Sappers in battle!-they must be battle!-they in transports: the stray words 'battle!-they' are repeated in the middle of the clue and no scan shows the printed text; RE (sappers) in FIGHT (battle) gives the answer",
-    "clue": "Sappers in battle!-they must be battle!-they in transports",
-    "answer": "FREIGHT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they must be in transports",
+      "at": 21,
+      "note": "transports here are ships and lorries that carry a load, which the clue treats as a plural"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "pick": 1,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "battle",
+       "at": 11,
+       "gives": "FIGHT",
+       "note": "a battle is a violent struggle between two sides"
+      },
+      {
+       "words": "Sappers",
+       "at": 0,
+       "gives": "RE",
+       "note": "sappers are military engineers, and RE is the Royal Engineers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers in combat have to be carried there in troop vehicles.",
+     "walkthrough": "The definition seems to carry on about the sappers, but it describes goods and not soldiers.",
+     "definitionFit": "Goods being carried from place to place have to travel in ships, lorries or trains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transports"
+    }
    }
   },
   {
