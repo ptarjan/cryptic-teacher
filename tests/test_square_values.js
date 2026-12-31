@@ -102,7 +102,7 @@ const LOOKS = {
     assert(typed.join(" ") === "// 7// 7/1/ 7/12/ 7/12/2 7/12/7 7/12/2 7/12/20",
       says("a number that can have no second digit is done at one, 1 and 2 wait for theirs, and 27 begins again: " + typed.join(" ")));
     const said = await ev(`[["7", "12", "21"], ["7", "1", "21"], ["7", "12", ""]].map((row) => { row.forEach((v, x) => { S.cells[0][x].letter = v; S.cells[0][x].wrong = false; }); return checked(); })`);
-    assert(said[0].startsWith("All 3") && said[1].startsWith("1 wrong") && !said[2].startsWith("All"), says("a check takes 1 for a number, not for half of 12: " + said.join("|")));
+    assert(said[0].startsWith("All 3") && said[1].startsWith("1 wrong") && said[2].startsWith("All 2 letters in the grid correct so far") && said[2].includes("1 square still blank"), says("a check takes 1 for a number, not for half of 12: " + said.join("|")));
   },
   async sums(ev, says) {
     await ev(READY);
