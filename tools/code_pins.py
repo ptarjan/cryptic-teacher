@@ -882,8 +882,17 @@ STANDS = {
     # A lettered square's name may be Greek, underlined or carry a figure below, a loose list may be numbered in Roman, and
     # two readers' spacing of a sum is no difference: asked only of a typed page's .numbers and .loose lines, as it is filed.
     # No read or join changes. The keys named are those of master before the edit.
-    "c414f6a9df8fe71c": "29a23fa93294fd6b",  # the readKey: laptop_ocr.read_key, warm_first
-    "4f99a4983d3ed1fe": "fcca2b8e65d02872",  # file_gale_listener's join_key
+    # Its two keys stand, as those before the edit below: the names changed between are these.
+    "c414f6a9df8fe71c": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "4f99a4983d3ed1fe": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # enumeration.ALTERNATIVE_COUNT takes a comma before the "or" and a note on the words. Its one way in, either_or_kept, asks
+    # it only of a clue marked `pairedCount`, which only typed pages, Trove and blog pages are filed with; and no clue of the
+    # Listener's kept readings prints such a count. The own names of an open grid's list and two numbers in one of its squares
+    # (open_grid, groups.off_grid_count) are asked only of a puzzle with openGrid, a typed page. No read or join changes.
+    "4e4b06fe13505e39": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "48c473f7294ee440": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    "29a23fa93294fd6b": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "fcca2b8e65d02872": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 
