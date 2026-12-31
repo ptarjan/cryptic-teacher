@@ -28,6 +28,8 @@ def blank_puzzle(puzzle):
     wrong = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
     for e in puzzle["entries"]:
         e.pop("solution", None)
+    if isinstance(puzzle.get("openGrid"), dict):
+        puzzle["openGrid"].pop("words", None)       # a running text's (open_grid.sum_faults)
     puzzle["solutions"] = {**(puzzle.get("solutions") or {}), "origin": "unsolved"}
     return wrong
 

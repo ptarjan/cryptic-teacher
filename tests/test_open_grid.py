@@ -761,6 +761,16 @@ def test_running_text_names_the_squares_whose_cards_add_up_to_its_missing_words(
     assert "of a solved page" in open_grid.faults({**p, "openGrid": {"way": "sum", "words": {"2S-D": "TU", "H1-2": "V"}}})[0]
     assert "no line has a label" in open_grid.faults({**p, "offGrid": [{**p["offGrid"][0], "label": "2S-D"}]})[0]
 
+    # a fill gives them by the name and "-word", in any order
+    fill = {"H1-2-word": {"answer": "V"}, "2S-D-word": "tu", **{f"{k}-across": "/".join(row) for k, row in enumerate(rows, 1)}}
+    solved = copy.deepcopy(p)
+    assert apply_solution.loose_fill(solved, fill)[1] == [] and set(fill) == {f"{k}-across" for k in range(1, 5)}
+    assert solved["openGrid"] == {"way": "sum", "words": {"2S-D": "TU", "H1-2": "V"}}
+    assert "for each name" in apply_solution.loose_fill(copy.deepcopy(p), {**fill, "2S-D-word": "TU"})[1][0]
+    unsaid = {k: v for k, v in p.items() if k != "runningClues"}
+    assert "2S-D-word: only the squares" in apply_solution.loose_fill(unsaid, {**fill, "2S-D-word": "TU"})[1][0]
+    assert "Give each of the 2 words by its label, \"2S-D-word\"" in solve_packet.open_way(p)
+
 
 def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column():
     body, why = typed.open_puzzle(["...", "..."], {(0, 0): 1, (1, 2): 2}, {"unnumbered-1": ("A", None), "unnumbered-2": (
