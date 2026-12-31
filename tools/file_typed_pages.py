@@ -309,6 +309,78 @@ def misread(light, want, seen, typings, ink, models=None):
                    f"other reading of the one word is no word; the ink: {ink}{others}")
 
 
+#: The letters of lower case that a worn or broken type prints for one another, each pair folded to one.
+LOOKALIKE_PRINT = (("l", "i"), ("rn", "m"), ("c", "e"))
+#: A reader's doubt about a word it could make out: "{Argyle?}".
+DOUBTED = re.compile(r"\{([^{}?]+)\?\}")
+
+
+def lookalike(light, want, looks, typings, ink, models=None):
+    """(the names of `looks` that read `light` as `want`, why it stands), or (None, why it does not): a .settled line whose clue
+    has one word the readers spell in two ways that look alike in print (LOOKALIKE_PRINT; Listener 88's 37 down, "Argyle", which
+    a broken l made "Argyie"). `want`'s spelling is a dictionary word and no other one is; a reader or a look read it so and
+    marked no doubt; every other word, and the count, is as all of them have it, whole on two models' word (MODELS), but that a look
+    may leave out words before or after the ones it read; and the line's `ink` has each spelling as it was typed, a doubt's
+    brackets too. Never on a page that misprints on purpose, whose non-word may be the print's (weigh)."""
+    import ocr_clues
+    import quotes
+    split = lambda text: [(clue_words(w), re.sub(r"^\W+|\W+$", "", w)) for w in quotes.straight(text).split() if clue_words(w)]
+
+    def shape(text):
+        for a, b in LOOKALIKE_PRINT:
+            text = text.replace(a, b)
+        return text
+    if not ink.strip() or unread(f"{want[0]}{want[1] or ''}"):
+        return None, "the line lacks what the ink shows"
+    words, places, spellings, whole, sure, exact = split(want[0]), set(), {}, set(), [], False
+    readings = [(n, of[light], True) for n, of in looks.items() if light in of]
+    readings += [(n, of[light], False) for n, of in typings.items() if light in of]
+    for name, (text, count), is_look in readings:
+        clean = DOUBTED.sub(r"\1", text)
+        if not clean.strip() or unread(f"{clean}{count or ''}"):
+            return None, f"{name} left more than a word unread: {text}"
+        said, doubted = split(clean), {clue_words(w) for m in DOUBTED.findall(text) for w in m.split()}
+        fits = [(at, off) for at in range(len(words) - len(said) + 1) for off in [
+            [k for k, (a, b) in enumerate(zip(said, words[at:]), at) if a[0] != b[0]]]
+            if all(shape(said[k - at][1]) == shape(words[k][1]) for k in off)] if is_look or len(said) == len(words) else []
+        if len(fits) != 1 or count != want[1]:
+            return None, f"another reading has other words: {text}"
+        (at, off), = fits
+        places |= {*off, *(k for k, (w, _) in enumerate(said, at) if w in doubted)}
+        spellings[name] = said, at, doubted
+        if len(said) == len(words):
+            whole.add((models or {}).get(name) or reader_of(name))
+            exact = exact or shape(quotes.straight(clean)) == shape(quotes.straight(want[0]))
+    if len(places) != 1:
+        return None, f"the readings differ in {len(places)} words, and a look-alike is one"
+    place, = places
+    mine, listed = words[place], {}
+    for name, (said, at, doubted) in spellings.items():
+        if not at <= place < at + len(said):
+            continue
+        key, raw = said[place - at]
+        listed[name] = f"{{{raw}?}}" if key in doubted else raw
+        if key == mine[0] and key not in doubted:
+            sure.append(name)
+        elif key != mine[0] and ocr_clues.is_word(key):
+            return None, f"{raw} is a word too"
+    if not ocr_clues.is_word(mine[0]):
+        return None, f"{mine[1]} is no dictionary word"
+    if all(split(DOUBTED.sub(r"\1", s))[0][0] == mine[0] for s in listed.values()):
+        return None, f"no reader has another spelling of {mine[1]}"
+    if not sure:
+        return None, f"no reader read {mine[1]} for sure"
+    if len(whole & set(MODELS)) < 2 or not exact:
+        return None, "two readers' models do not have the rest of the clue whole and alike"
+    plain = DOUBTED.sub(" ", ink)
+    if unsaid := sorted({s for s in listed.values() if not (
+            s in ink if s.startswith("{") else re.search(rf"(?<!\w){re.escape(s)}(?!\w)", plain))}):
+        return None, f"the line does not say it was read {', '.join(unsaid)}"
+    return [n for n in sure if n in looks], (
+        f"{mine[1]} is a word, read for sure by {', '.join(sure)}, and what the others have looks like it in print and is "
+        f"none: {'; '.join(f'{n} read {s}' for n, s in listed.items())}; the ink: {ink}")
+
+
 def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=None):
     """(the names of `looks` that read `light` as `want`, a (text, count), why it stands), or (None, why it does not).
     With the `answer` the paper's own solution on `page` prints, one look is enough, where the count is the answer's own; an
@@ -347,11 +419,12 @@ def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=No
     return agree, f"{why}; the ink: {ink}{others}"
 
 
-def weigh(folders, looks, stem, into):
+def weigh(folders, looks, stem, into, misprinted=False):
     """(`looks` ({name: folder}) as weighed() leaves them, {light: (text, count, why)}, why the page is held or None), by the
     lines of any look's <stem>.settled: a clue as typed_clues reads it, what the ink shows and, for a printed solution, the
     answer and its page, with tabs between. The looks that agree stand in that clue's words, beside the solution as one
-    more; any other is laid aside, named in `why`. All are copies under `into`: the looks on file stay as they are."""
+    more; any other is laid aside, named in `why`. All are copies under `into`: the looks on file stay as they are.
+    A line of two cells may settle a look-alike word instead (lookalike), but where the page misprints on purpose (`misprinted`)."""
     rows = [line.split("\t") for d in sorted({f.parent for f in looks.values()}) for path in sorted(d.glob(f"*/{stem}.settled"))
             for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     if not rows:
@@ -377,10 +450,14 @@ def weigh(folders, looks, stem, into):
             return looks, {}, f"held: a .settled line is not one clue, the ink, and an answer with its page: {row[0]}"[:300]
         (light, said), = want.items()
         agree, why = weighed(light, said, seen, typed, cut, *row[1:], models=models)
+        ruled = []
+        if agree is None and len(row) == 2 and not misprinted:
+            agree, alike = lookalike(light, said, seen, typed, row[1], models)
+            why, ruled = (f"{why}; as a look-alike word: {alike}", []) if agree is None else (alike, ["the settled line"])
         if agree is None:
             return looks, {}, f"held: the .settled line of {light} does not stand: {why}"[:300]
         settled_so[light] = (*said, why)
-        for name in agree + ["the printed solution"] * (len(row) == 4):
+        for name in agree + ruled + ["the printed solution"] * (len(row) == 4):
             lines[name].append(row[0])
     out = dict(looks)
     for name in {*texts, *lines}:
@@ -9361,14 +9438,18 @@ def main(argv=None):
     def moved_of(pid):
         return {**moved_lines(pid), **told_lines(told_of.get(pid) or {})}
 
+    def misprints(pid):
+        """Whether the preamble of the page, a row's or a reader's note's, says it holds misprints."""
+        import puzzle_write
+        return holds_misprints([puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"),
+                                *(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values())])
+
     def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
         import ocr_clues
-        import puzzle_write
         row, readings, looks = rows[pid], {}, {}
-        misprinted = holds_misprints([puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"),
-                                      *(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values())])
+        misprinted = misprints(pid)
         damage = damage_of(pid)
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
@@ -9738,7 +9819,7 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
-        looks, weighed_of[pid], why = weigh(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.weighed")
+        looks, weighed_of[pid], why = weigh(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.weighed", misprints(pid))
         if why:
             rows[pid]["result"] = why
             return False

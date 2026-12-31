@@ -51,6 +51,53 @@ def test_three_looks_to_one_settle_a_cut_line_and_no_fewer():
         assert weighed(typing, looks, line)[2], looks
 
 
+def looked_alike(typed, looks, line, misprinted=False):
+    """(why the page is held, or None; the clue settled() files; what weigh() says of it): `typed` and `looks` are {reader: clue}."""
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {}
+        for kind, of in (("typed", typed), ("looks", looks)):
+            for name, clue in of.items():
+                (folder := Path(tmp) / kind / name).mkdir(parents=True)
+                (folder / "x-1.txt").write_text(f"D 37 {clue}\n", encoding="utf-8")
+                folders.setdefault(kind, {})[name] = folder
+        (next(iter(folders["looks"].values())) / "x-1.settled").write_text(line, encoding="utf-8")
+        out, so, why = ft.weigh(folders["typed"], folders["looks"], "x-1", Path(tmp) / "weighed", misprinted)
+        read = lambda of: {n: ft.held_copies.typed_clues([f / "x-1.txt"])[0] or {} for n, f in of.items()}
+        return why, ft.settled(read(folders["typed"]), looks=read(out))[0].get("37-down"), (so.get("37-down") or [None])[-1]
+
+
+ARGYLE = "(Last four letters missing) God bless the Duke of {}."
+
+
+def test_a_look_alike_word_is_the_dictionary_word_one_reader_was_sure_of():
+    typed = {"opus": ARGYLE.format("{Argyle?}"), "sonnet": ARGYLE.format("Argyie")}
+    looks = {"opus-old": "God bless the Duke of Argyle.", "opus-c": ARGYLE.format("{Argyie?}"), "sonnet-m": ARGYLE.format("Argyie")}
+    line = f"D 37 {ARGYLE.format('Argyle')}\ta stem, a gap and a dot; read Argyle, {{Argyle?}}, {{Argyie?}} and Argyie\n"
+    right = (ARGYLE.format("Argyle"), None)
+    why, clue, said = looked_alike(typed, looks, line)
+    assert why is None and clue == right, (why, clue)
+    assert "read for sure by opus-old" in said and "sonnet-m read Argyie" in said and "opus-c read {Argyie?}" in said
+    # the sure reader may be one who typed the page
+    assert looked_alike({**typed, "opus": right[0]}, {k: v for k, v in looks.items() if k != "opus-old"}, line)[:2] == (None, right)
+
+    def held(typed=typed, looks=looks, line=line, **kw):
+        return looked_alike(typed, looks, line, **kw)[0]
+    swap = lambda of, a, b: {k: v.replace(a, b) for k, v in of.items()}
+    assert "for sure" in held(looks={**looks, "opus-old": "God bless the Duke of {Argyle?}."})
+    assert "does not say it was read Argyie" in held(line=line.replace(" and Argyie", ""))
+    assert "does not say it was read {Argyie?}" in held(line=line.replace("{Argyie?}", "Argyie"))
+    assert "Argyle is a word too" in held(line=line.replace("Duke of Argyle", "Duke of Argyie"))
+    assert held(misprinted=True)  # the non-word may be the setter's
+    # both spellings are words; letters that look nothing alike; another word differs, or is doubted, too
+    words = lambda of: swap(swap(of, "Argyle", "bum"), "Argyie", "burn")
+    assert "burn is a word too" in held(words(typed), words(looks), words({0: line})[0])
+    assert "other words" in held(swap(typed, "Argyie", "Argyxe"), swap(looks, "Argyie", "Argyxe"), line.replace("Argyie", "Argyxe"))
+    assert "other words" in held(looks={**looks, "sonnet-m": ARGYLE.format("Argyie").replace("bless", "save")})
+    assert "differ in 2 words" in held(looks={**looks, "opus-c": ARGYLE.format("{Argyie?}").replace("Duke", "{Duke?}")})
+    # one model's word is not two readers'
+    assert "two readers" in held({"opus": typed["opus"]}, {k: looks[k] for k in ("opus-old", "opus-c")}, line)
+
+
 def test_a_clue_of_figures_and_signs_alone_has_no_word_to_check():
     def odd(text):
         clue = {"text": text, "enumeration": "4"}
