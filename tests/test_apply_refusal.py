@@ -339,6 +339,16 @@ for what, text, ans, passes in (
         ("words left over", barren + " in the garden", "YELD", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "unproductive"}, answers={"15-across": ans}))
     check(f"a mid-clue definition of what a word becomes by losing letters: {what}", ("sits in the middle" in said) != passes)
+# listener-2864 GREAVE, entered BEREAVE: less its E it is GRAVE, and the definition may be given with the clue's "this" or without.
+defence = "To deprive this old defence of energy would make things serious"
+for what, text, d, ans, passes in (
+        ("without \"this\"", defence, "old defence", "GREAVE", True),
+        ("with \"this\"", defence, "this old defence", "GREAVE", True),
+        ("another answer", defence, "this old defence", "GLEAVE", False),
+        ("other letters lost", defence.replace("energy", "gold"), "this old defence", "GREAVE", False),
+        ("no \"this\"", defence.replace("this", "an"), "an old defence", "GREAVE", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans}))
+    check(f"a mid-clue definition of an answer deprived of letters: {what}", ("sits in the middle" in said) != passes)
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
 import lesson_checks
 real_indicators = lesson_checks._anagram_indicators

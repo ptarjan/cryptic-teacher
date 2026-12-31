@@ -1059,9 +1059,12 @@ def _part_beside(answer, before, after):
 def _at_an_end(text, d, spots, answer):
     """Whether the definition `d`, found in the clue `text` at `spots`, sits at an end of it, or mid-clue where the
     letters beside it prove it. A count kept in the clue's words, "(6, two words)", is no words after it, nor is a page's
-    "(middle letter missing)"."""
+    "(middle letter missing)". A "this" that opens the definition is the clue's word for the answer, so it is read
+    without it too ("this old defence" as "old defence", Listener 2864)."""
     text = entry_marks.MIDDLE.sub("", enumeration.unworded(text))
     if _kind_said(answer, text):
+        return True
+    if (this := re.match(r"(?:this|these) (?=\S)", d)) and _at_an_end(text, d[this.end():], [i + this.end() for i in spots], answer):
         return True
     return any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                or _spooner_after(text[:i], text[i + len(d):])
