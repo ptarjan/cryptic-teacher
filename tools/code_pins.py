@@ -672,6 +672,11 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "bd13882969d1b861": "3a916c459f12747f",  # the readKey: laptop_ocr.read_key, warm_first
     "f0d27ae80fa822b3": "afb2a412914e4ee3",  # file_gale_listener's join_key
+    # Labels with square brackets or a star inside them and an "anag." typed twice (typed_forms, puzzle_integrity.check_paths),
+    # and Greek capitals in an unclued light (check_extra_cells): asked as a typed page is filed or a puzzle checked, and no
+    # plain puzzle is judged otherwise. So no read or join changes. The keys named are those of master before the edits.
+    "bede09ebdebf4933": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "f998a4c67526bf2b": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 
