@@ -67,6 +67,29 @@ refused("a number with none after it", refusals({k: None for k in WORDS}, rename
 edge = renamed(0, 5, "z")
 refused("a letter at the edge", refusals({**{k: None for k in WORDS}, "z": None}, edge, None), "the block about z is not all in the grid")
 
+# Listener 3177: two blocks side by side in a 3 x 6 grid, each ringed by four lights of three squares, and each light half an answer.
+HALF = ["CATERS", "OXENOD", "WINDLE"]
+MARKS = [["1", "", "2", "3", "", "4"], ["", "a", "", "", "b", ""], ["5", "", "", "6", "", ""]]
+BARS = [".br.b.", "r+rr+.", "..r..."]
+PAIRS = {"1A/6A": "CATDLE", "3A/5A": "WINERS", "1D/4D": "SDECOW", "2D/3D": "TENEND"}
+NINE = {"a": "CATOXEWIN", "b": "ERSNODDLE"}
+
+
+def cut(pairs=PAIRS, bars=BARS, grid=HALF):
+    page = {"id": "x-1", "preamble": "Made up.", "dimensions": {"cols": 6, "rows": 3}, "lightPaths": "line", "bars": bars,
+            "openGrid": {"way": "centred"}, "looseClues": True, "squareLabels": MARKS, "entries": open_grid.row_entries(["......"] * 3),
+            "offGrid": [{"label": k, "clue": {"text": "A clue"}, "solution": grid and w} for k, w in {**pairs, **NINE}.items()]}
+    for e, row in zip(page["entries"], grid or [None] * 3):
+        e["solution"] = row
+    return open_grid.faults(page)
+
+
+check("a page of halves passes unsolved", [], cut(grid=None))
+check("halves lie in their two lights, either first", [], [why for why in cut() if "halves" in why])
+refused("a half with a letter wrong", cut({**PAIRS, "2D/3D": "TENEXD"}), "TENEXD is not the two halves in its lights")
+refused("a light that the diagram has not", cut({**{k: w for k, w in PAIRS.items() if k != "2D/3D"}, "2A/3D": "TENEND"}, grid=None), "2A/3D does not name two lights")
+refused("a light in no line", cut({k: w for k, w in PAIRS.items() if k != "2D/3D"}, grid=None), "not half of one answer each: 2 down, 3 down")
+
 page = {"id": "x-1", "openGrid": {"way": "centred"}, "looseClues": True, "squareLabels": NAMES, "entries": [], "offGrid": [{"label": "a", "clue": {"text": "A clue"}}]}
 said = " ".join(solve_packet.line_lines(page))
 check("the solver is told how the answers lie", (True, True), ("in any order" in said, "No path is asked for" in said))

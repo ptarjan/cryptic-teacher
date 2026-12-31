@@ -289,7 +289,8 @@ OPEN_WAYS = {
     "centred": "The answer of a line named by a letter is the nine letters of the 3 x 3 block of squares centred on that letter, in any "
                "order; blocks share the squares between them. The answer of a numbered line starts in the square of its number and goes "
                "from square to touching square, aslant too, none twice and never over a square a letter is printed in, and ends in a "
-               "square touching the next number, or on that number where no clue has it. No path is asked for.",
+               "square touching the next number, or on that number where no clue has it. A line whose label names two lights (1A/40D: 1 across and 40 down, between the "
+               "bars) has half of its answer in each, either half first. No path is asked for.",
     "spiral": "The Along answers, end to end in the order of their clues, are one spiral over the whole grid, from a corner in to the "
               "middle or out from there. Each Athwart number goes straight in from the edge across the coils, as far as its answer has "
               "letters and no further than where the spiral turns to run beside it; an answer with two numbers goes on at the second. The "

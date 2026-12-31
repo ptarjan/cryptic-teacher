@@ -28,6 +28,37 @@ BACKWARDS = re.compile(r"\bB\s*=\s*Across reversed\b.*\bU\s*=\s*Down reversed\b"
 ALL_CLUED = re.compile(r"\ball two-letter lights are clued\b", re.I)
 
 
+#: The label of a line of a `centred` page whose answer is cut in half between two of the diagram's lights: "1A/40D" (Listener 3177).
+HALVES = re.compile(r"(\d+)([AD])/(\d+)([AD])")
+
+
+def halves(label):
+    """[(number, "across" or "down")] of the two lights that hold the halves of a line's answer, either first; None where its label is
+    no such one."""
+    m = HALVES.fullmatch(label or "")
+    return m and [(m[1], WAY[m[2]]), (m[3], WAY[m[4]])]
+
+
+def halved(puzzle):
+    """{(printed number, "across" or "down"): its squares} of the lights between the page's bars that start at a number."""
+    names = puzzle["squareLabels"]
+    return {(name, way): run for way, found in runs(puzzle)[0].items() for run in found if (name := names[run[0][1]][run[0][0]])}
+
+
+def halves_faults(puzzle):
+    """What is wrong with the lines of a `centred` page that name two lights: one that the diagram has not, two of unlike length, a light
+    in two lines, or a light of the diagram in none."""
+    named = [(item["label"], found) for _, item in off_grid(puzzle) if (found := halves(item.get("label")))]
+    if not named:
+        return []
+    lights, uses = halved(puzzle), Counter(one for _, found in named for one in found)
+    out = [f"openGrid centred: {label} does not name two lights of one length" for label, found in named
+           if not set(found) <= set(lights) or len({len(lights[one]) for one in found}) != 1]
+    if odd := sorted(f"{n} {way}" for n, way in set(uses) | set(lights) if uses[n, way] != 1):
+        out.append(f"openGrid centred: lights that are not half of one answer each: {', '.join(odd[:5])}")
+    return out
+
+
 def framed(lines):
     """The rows of a typed grid whose first line and first column are its top and left edges, "b" or "r" where a bar stands
     there: the inner rows, once both ends of each row and column agree. ValueError where they do not."""

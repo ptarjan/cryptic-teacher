@@ -818,7 +818,9 @@ of the two a line is (Listener 1205, snakes and ladders) the row says `own`, no 
 `{"way": "centred"}` (3368, "to be inserted in some configuration in the 3 x 3 matrix centred on the letter"): the answer of a line
 named by a letter is the nine letters of the 3 x 3 block centred on the square that prints it, in any order. A numbered line goes from its number, from
 square to touching square, none twice and never over a lettered square, to a square touching the next number, or on to that number where no
-line has it. A fill needs no `path`: a block's letters are held to its squares as a set, and a numbered line to some way there
+line has it. A line labelled with two of the diagram's lights ("1A/40D", Listener 3177: "split into two halves ... Either half may come
+first") has half its answer in each; every light between the bars is then half of one answer (`barred_lights.halves_faults`).
+A fill needs no `path`: a block's letters are held to its squares as a set, and a numbered line to some way there
 (`open_grid.centred_faults`). The order of each block's letters and the ways a numbered line could have gone are the choices that the shared
 letters must outweigh, as above. An anagram of a block's answer fits as well as the answer, so only the clue tells the two apart.
 

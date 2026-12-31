@@ -789,6 +789,10 @@ STANDS = {
     # typed page whose clues are running text, after a page is read and joined. So no read or join changes.
     "87e12fee03fa75bf": "2dc776f28fd62076",  # the readKey: laptop_ocr.read_key, warm_first
     "ba15b102c0f1690a": "5fb36882975454bf",  # file_gale_listener's join_key
+    # Listener 3177 (a centred page's line may name two lights that hold half its answer each): no page read or joined
+    # before has such a label
+    "f43461af41b8e2ef": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "47accb050dd7e2ee": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

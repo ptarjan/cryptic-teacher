@@ -2095,6 +2095,7 @@ def centred_page_faults(puzzle):
     white, (centres, ends) = {sq for e in puzzle["entries"] for sq in cells(e)}, centred_ends(puzzle)
     out = [f"openGrid centred: the block about {name} is not all in the grid" for name, at in centres.items() if not white.issuperset(about(at))]
     out += [f"openGrid centred: no number after {name} is printed, so nothing says where its answer ends" for name, (_, to) in ends.items() if not to]
+    out += barred_lights.halves_faults(puzzle)
     return out if centres else [*out, "openGrid centred: no line is named by a letter the grid prints"]
 
 
@@ -2102,9 +2103,10 @@ def centred_faults(puzzle, letters):
     """What is wrong with the solved lines of a `centred` page (Listener 3368) over the grid's `letters`. A lettered line's answer is
     the nine letters of the 3 x 3 block centred on its letter, in any order, so what is laid there is a set and costs the choice
     of that order. A numbered one goes from its number, from square to touching square and none twice, never over a lettered
-    square, to its end (centred_ends), and costs the choice of a way there. unproved() weighs those against the shared letters."""
+    square, to its end (centred_ends), and costs the choice of a way there. One that names two lights ("1A/40D", Listener 3177) is a
+    half in each, and costs the choice of the first. unproved() weighs those against the shared letters."""
     (centres, ends), names, laid, own, out = centred_ends(puzzle), [], [], [], []
-    shut, white = set(centres.values()), set(letters)
+    shut, white, lights = set(centres.values()), set(letters), barred_lights.halved(puzzle)
 
     def near(at):
         return [sq for sq in about(at) if sq != at and sq in white and sq not in shut]
@@ -2125,6 +2127,12 @@ def centred_faults(puzzle, letters):
                 out.append(f"openGrid: {names[-1]} is not the nine letters of the block about {name}, "
                            f"{''.join(sorted(letters.get(sq) or '-' for sq in squares))}")
             own.append(log2(factorial(len(word))) - sum(log2(factorial(n)) for n in count.values()))
+        elif pair := barred_lights.halves(name):
+            one, two = (lights[light] for light in pair)
+            squares = next((run for run in (one + two, two + one) if "".join(letters.get(sq) or "-" for sq in run) == word), None)
+            if not squares:
+                out.append(f"openGrid: {names[-1]} is not the two halves in its lights, either first")
+            own.append(1)
         else:
             at, to = ends[name]
             squares = walk([at], word, to) if letters.get(at) == word[0] else None
@@ -2512,6 +2520,8 @@ def faults(puzzle):
     if way == "strides" and (lost := [item.get("label") for item, at in headings(puzzle) if not at or not re.match(r"\d", item.get("label") or "")]):
         out.append(f"openGrid strides: lines with no number, or in neither an Across nor a Down list: {lost[:5]}")
     start = {name: squares for name, squares in start.items() if not any(item.get("label") == name for item in loose)}
+    if way == "centred":    # a line that names two lights has no square of its own (barred_lights.halves_faults)
+        start = {name: squares for name, squares in start.items() if not barred_lights.halves(name)}
     if option(puzzle, "unprinted"):
         if not any(map(any, names)):
             out.append("openGrid: `unprinted` is of a diagram that prints some of its numbers")

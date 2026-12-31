@@ -8741,6 +8741,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         ";" in (item["clue"].get("enumeration") or "") for item in lines) else set()
     if way == "heading":    # a number that heads a diagonal alone
         unlisted |= {item.get("label") for item in loose_ones} & {*printed}
+    if way == "centred" and (pairs := {n: two for n in named if (two := barred_lights.halves(n))}):    # "1A/40D" names two lights
+        named = named - set(pairs) | {n for two in pairs.values() for n, _ in two}
     if odd := way != "chess" and sorted({*named, *printed} - listed, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named and n not in unlisted]
     if not bare and (not printed or odd):
