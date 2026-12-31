@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -444,10 +445,44 @@
     "enumeration": "7"
    },
    "solution": "EMPRESS",
-   "annotationWithheld": {
-    "why": "The newspapers get 'em first (7): EM + PRESS gives the letters, but no clue word defines the answer; 2-down leans on it instead",
-    "clue": "The newspapers get 'em first",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 15,
+       "note": "to get something is to acquire it, so one piece is joined to another"
+      },
+      {
+       "text": "first",
+       "at": 23,
+       "note": "first says which of the two pieces leads the way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'em",
+       "at": 19,
+       "gives": "EM",
+       "note": "the clipped form of 'them', taken as written without its apostrophe"
+      },
+      {
+       "words": "The newspapers",
+       "at": 0,
+       "gives": "PRESS",
+       "note": "newspapers and journalists are known collectively as the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The papers always have the story before anyone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -811,10 +846,33 @@
     ]
    },
    "solution": "TREASUREHUNT",
-   "annotationWithheld": {
-    "why": "Cherish Holman (8,4): TREASURE + HUNT (William Holman Hunt) gives the letters, but no clue word defines the answer",
-    "clue": "Cherish Holman",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cherish",
+       "at": 0,
+       "gives": "TREASURE",
+       "note": "to cherish something is to value it dearly"
+      },
+      {
+       "words": "Holman",
+       "at": 8,
+       "gives": "HUNT",
+       "note": "William Holman Hunt was a Victorian painter, one of the Pre-Raphaelites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to be fond of a man called Holman.",
+     "walkthrough": "Holman is not a whole surname here: the painter's middle name calls up his last one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Holman"
+    }
    }
   },
   {
@@ -1001,10 +1059,44 @@
     "enumeration": "5"
    },
    "solution": "USING",
-   "annotationWithheld": {
-    "why": "It would be amusing next morning (5): AM + USING makes 'amusing', but no clue word defines the answer and the clue holds the answer's letters",
-    "clue": "It would be amusing next morning",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would be",
+       "at": 0,
+       "note": "'it' is the word wanted, and 'would be' tells what it turns into once something is added"
+      },
+      {
+       "text": "next",
+       "at": 20,
+       "note": "next means alongside, so the longer word is the wanted one with a piece beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amusing",
+       "at": 12,
+       "note": "the longer word, taken as printed"
+      },
+      {
+       "words": "morning",
+       "at": 25,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something will seem funny when tomorrow comes.",
+     "walkthrough": "The clue describes what the answer would become with a piece put beside it, so work back from the longer word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "morning"
+    }
    }
   },
   {
@@ -1219,10 +1311,56 @@
     ]
    },
    "solution": "DOGSTAR",
-   "annotationWithheld": {
-    "why": "Enter Fido and the rats turn tail (3,4): DOG + STAR (rats reversed) gives the letters, but no clue word defines the answer",
-    "clue": "Enter Fido and the rats turn tail",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Enter",
+       "at": 0,
+       "note": "as in a stage direction, enter brings a piece on to open the scene"
+      },
+      {
+       "text": "and",
+       "at": 11,
+       "note": "and joins what follows on to what has already come"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fido",
+       "at": 6,
+       "gives": "DOG",
+       "note": "Fido is a traditional name for a pet hound"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn tail",
+         "at": 24,
+         "note": "to turn tail is to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the rats",
+         "at": 15,
+         "gives": "RATS",
+         "note": "the rodents are taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet arrives on the scene and the rodents run away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {

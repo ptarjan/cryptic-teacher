@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -564,10 +565,37 @@
     ]
    },
    "solution": "TENORBELL",
-   "annotationWithheld": {
-    "why": "Half a score or a Bronte pen name (5,4): TEN + OR + BELL (the Brontes wrote as Currer, Ellis and Acton Bell) gives the letters, but no word of the clue defines a tenor bell",
-    "clue": "Half a score or a Bronte pen name",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Half a score",
+       "at": 0,
+       "gives": "TEN",
+       "note": "a score is twenty, so this is half that number"
+      },
+      {
+       "words": "or",
+       "at": 13
+      },
+      {
+       "words": "a Bronte pen name",
+       "at": 16,
+       "gives": "BELL",
+       "note": "the Bronte sisters published as Currer, Ellis and Acton Bell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between some of the music and a novelist's pseudonym.",
+     "walkthrough": "'Score' suggests music, but it is the old word for twenty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -887,14 +915,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "It's not genuine on 1. 0. U.s",
+    "text": "It's not genuine on I.O.U.s",
     "enumeration": "4"
    },
    "solution": "SPUR",
-   "annotationWithheld": {
-    "why": "It's not genuine on I.O.U.s (4): SPUR placed on IOUS makes SPURIOUS, but no clue word defines the four-letter answer itself",
-    "clue": "It's not genuine on 1. 0. U.s",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on says the wanted word sits upon a further piece, so that piece comes off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's not genuine",
+       "at": 0,
+       "gives": "SPURIOUS",
+       "note": "something not genuine is false or bogus"
+      },
+      {
+       "words": "I.O.U.s",
+       "at": 20,
+       "gives": "IOUS",
+       "note": "written promises to pay a debt, taken without the stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mark of authenticity is missing from some promises to pay.",
+     "walkthrough": "The clue describes what the answer becomes when it is set on top of the debts, so work back from the longer word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -1218,10 +1276,31 @@
     "enumeration": "5"
    },
    "solution": "POONA",
-   "annotationWithheld": {
-    "why": "Always to be found in the spoon a chef uses (5): POONA runs through 'spoon a', but no clue word defines the Indian city",
-    "clue": "Always to be found in the spoon a chef uses",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Always to be found in",
+       "at": 0,
+       "note": "what is always to be found in something lies within it, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the spoon a chef uses",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something never missing from a cook's favourite utensil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -1237,10 +1316,32 @@
     "enumeration": "4"
    },
    "solution": "RUSE",
-   "annotationWithheld": {
-    "why": "In need of change, to be sure (4): RUSE is an anagram of SURE, but no clue word defines a trick",
-    "clue": "In need of change, to be sure",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In need of change, to be",
+       "at": 0,
+       "note": "something that needs changing to be right must have its letters rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sure",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is certainly short of coins.",
+     "walkthrough": "'Change' looks like small coins and 'to be sure' like 'certainly'; the phrase has to be cut before its last word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {

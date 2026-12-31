@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,10 +71,38 @@
     "enumeration": "8"
    },
    "solution": "CAVORTED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Take a card vote for a change' (8). 'card vote' rearranged ('for a change') gives the answer's letters, but no clue word defines capering or frolicking: 'Take a' cannot stand for the answer.",
-    "clue": "Take a card vote for a change",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take tells the solver to pick up the letters that are to be worked on"
+      },
+      {
+       "text": "for a change",
+       "at": 17,
+       "note": "a change is wanted, so the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a card vote",
+       "at": 5,
+       "gives": "CARDVOTE",
+       "note": "a trade union ballot in which each delegate's card counts for all the members represented; its two main words are the raw letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Union delegates are urged to try a different way of balloting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -208,10 +237,32 @@
     "enumeration": "12"
    },
    "solution": "INTERVENTION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It yields tin, or, even tin' (12). The answer's letters rearranged give 'tin or even tin', but nothing in the clue defines interference or stepping in: 'It' cannot stand for the answer.",
-    "clue": "It yields tin, or, even tin",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It yields",
+       "at": 0,
+       "note": "'it' is the word wanted, whose letters can be made to produce the ones printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tin, or, even tin",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mine produces one metal, or else the very same metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "yields"
+    }
    }
   },
   {

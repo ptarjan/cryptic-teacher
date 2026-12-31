@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -262,10 +263,33 @@
     "enumeration": "7"
    },
    "solution": "EVERTON",
-   "annotationWithheld": {
-    "why": "'Always top-weight': EVER plus TON accounts for every word, leaving nothing to define the football club",
-    "clue": "Always top-weight",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "at all times, as in 'for ...'"
+      },
+      {
+       "words": "top-weight",
+       "at": 7,
+       "gives": "TON",
+       "note": "the largest unit in the imperial table of weights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racehorse that invariably carries the heaviest load.",
+     "walkthrough": "Top-weight is a racing term for the horse carrying most in a handicap; here it is the biggest unit of weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top-weight"
+    }
    }
   },
   {
@@ -368,10 +392,52 @@
     "enumeration": "8"
    },
    "solution": "TEMERITY",
-   "annotationWithheld": {
-    "why": "'Yet it's returned with merit: in it': rev(YET) round MERIT accounts for every word, leaving no definition for cheek or nerve",
-    "clue": "Yet it's returned with merit: in it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 18,
+       "note": "with brings a second piece along to go with the first"
+      },
+      {
+       "text": "in it",
+       "at": 30,
+       "note": "in it says that one piece lies within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "it's returned",
+         "at": 4,
+         "note": "returned means sent back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yet",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "merit",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An essay comes back, but the marker has found some good in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
    }
   },
   {
@@ -1096,10 +1162,34 @@
     "enumeration": "6"
    },
    "solution": "NUTMEG",
-   "annotationWithheld": {
-    "why": "'Margaret the dandy': MEG plus NUT accounts for every word, leaving nothing to define the spice",
-    "clue": "Margaret the dandy",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the dandy",
+       "at": 9,
+       "gives": "NUT",
+       "note": "an Edwardian slang word, sometimes spelt with a K, for a showy young man about town"
+      },
+      {
+       "words": "Margaret",
+       "at": 0,
+       "gives": "MEG",
+       "note": "a pet form of the name Margaret"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Margaret dresses like a fop.",
+     "walkthrough": "The two pieces are joined in the opposite order to the clue, and nothing in it says so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dandy"
+    }
    }
   },
   {
@@ -1115,10 +1205,40 @@
     "enumeration": "8"
    },
    "solution": "CRUMPETS",
-   "annotationWithheld": {
-    "why": "'An M.P. among the condiments': MP inside CRUETS accounts for every word, leaving nothing to define the teacakes",
-    "clue": "An M.P. among the condiments",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 8,
+       "note": "among means in the midst of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the condiments",
+       "at": 14,
+       "gives": "CRUETS",
+       "note": "sets of small containers for salt, pepper, oil and vinegar at table"
+      },
+      {
+       "words": "An M.P.",
+       "at": 0,
+       "gives": "MP",
+       "note": "the abbreviation for Member of Parliament, without its stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is found sitting between the salt and the pepper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "condiments"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -90,10 +91,32 @@
     "enumeration": "6"
    },
    "solution": "GADFLY",
-   "annotationWithheld": {
-    "why": "'A tribe go by aeroplane' gives only wordplay, GAD (a tribe of Israel) plus FLY (go by aeroplane); no clue word defines the answer",
-    "clue": "A tribe go by aeroplane",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A tribe",
+       "at": 0,
+       "gives": "GAD",
+       "note": "Gad was one of the twelve tribes of Israel"
+      },
+      {
+       "words": "go by aeroplane",
+       "at": 8,
+       "gives": "FLY",
+       "note": "to travel through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole clan travels by air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tribe"
+    }
    }
   },
   {

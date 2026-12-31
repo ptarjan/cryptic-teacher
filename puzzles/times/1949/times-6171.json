@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -161,9 +162,9 @@
    },
    "solution": "TILES",
    "annotationWithheld": {
-    "why": "'See. 15' is only a cross-reference: no word of its own defines TILES, which is implied by 15-down's 'Arrange like 3'.",
+    "why": "'See. 15' is a bare pointer to another light: neither 'See' nor '15' gives any letters or signals an operation, so there is no wordplay to write, and the puzzle has no preamble",
     "clue": "See. 15",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "TILES"
    }
   },
   {
@@ -879,10 +880,49 @@
     "enumeration": "7"
    },
    "solution": "CASHIER",
-   "annotationWithheld": {
-    "why": "'Is he confused in a motor ?' gives CA(SHIE)R, an anagram of IS HE in CAR, but no word in the clue defines CASHIER.",
-    "clue": "Is he confused in a motor ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a motor",
+       "at": 18,
+       "gives": "CAR",
+       "note": "an old-fashioned word for a private road vehicle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 6,
+         "note": "confused means muddled, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is he",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does he lose his bearings when he is driving?"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -1273,10 +1313,44 @@
     "enumeration": "7"
    },
    "solution": "TRUSTEE",
-   "annotationWithheld": {
-    "why": "'A little support for a ball shows deterioration in the middle' gives T(RUST)EE but no word defines TRUSTEE.",
-    "clue": "A little support for a ball shows deterioration in the middle",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shows",
+       "at": 28,
+       "note": "shows means displays, so one piece is seen to have another in it"
+      },
+      {
+       "text": "in the middle",
+       "at": 48,
+       "note": "in the middle says that a piece goes somewhere inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A little support for a ball",
+       "at": 0,
+       "gives": "TEE",
+       "note": "the small peg from which a golfer drives"
+      },
+      {
+       "words": "deterioration",
+       "at": 34,
+       "gives": "RUST",
+       "note": "the corrosion that spoils old iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small stand that holds a ball is wearing out at its centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
    }
   },
   {
