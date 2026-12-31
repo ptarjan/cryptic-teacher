@@ -18,7 +18,7 @@ AT = {(0, 0): 1, (0, 3): 2, (1, 3): 3, (2, 0): 4}
 SAYS = ("Numbered clues are given to words which begin in the correspondingly numbered squares and run horizontally or "
         "vertically as indicated (A = across, B = back, D = down, U = up).")
 CLUES = {"1-across": ("Over the bar", "3"), "2-down": ("Down the side", "3"), "3-across": ("See 4", "2"), "4-across": ("(4, 3B) The foot", "6")}
-NAMES = {"1-across": "1A.", "2-down": "2D.", "3-across": "3B.", "4-across": "4A. + 3B."}
+NAMES = {"1-across": "1A.", "2-down": "2D.", "3-across": "3B.", "4-across": "4A. +3B"}
 WANT = {"1-across": [(0, 0), (0, 1), (0, 2)], "2-down": [(0, 3), (1, 3), (2, 3)], "3-across": [(1, 3), (1, 2)],
         "4-across": [(2, 0), (2, 1), (2, 2), (2, 3)]}
 
