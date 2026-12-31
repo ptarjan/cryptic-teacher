@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -139,9 +140,31 @@
     "enumeration": "5"
    },
    "solution": "TONGA",
-   "annotationWithheld": {
-    "why": "In the night on garden walls (5): TONGA is hidden in 'nighT ON GArden', but no clue word defines the Pacific kingdom or the Indian cart; the definition appears to be missing",
-    "clue": "In the night on garden walls"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "the answer lies inside the run of words that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the night on garden walls",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is on top of the garden walls after dark.",
+     "walkthrough": "No word of the clue defines the answer, a Pacific island kingdom."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -421,9 +444,48 @@
     "enumeration": "9"
    },
    "solution": "TONSORIAL",
-   "annotationWithheld": {
-    "why": "Soon upset in the trial (9): an anagram of SOON inside TRIAL gives TONSORIAL, but no clue word defines 'relating to barbers'; the definition appears to be missing",
-    "clue": "Soon upset in the trial"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 11,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 18
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "upset means disturbed or knocked over, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soon",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody quickly becomes distressed during a court case.",
+     "walkthrough": "'Upset' looks like an emotional state. No word of the clue defines the answer, an adjective for the work of a barber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -691,10 +753,56 @@
     "enumeration": "9"
    },
    "solution": "PETULANCE",
-   "annotationWithheld": {
-    "why": "What keeps the favourite from the spear is a matter of class (9): PET + U + LANCE gives PETULANCE, but no clue word defines peevishness; the whole clue is wordplay",
-    "clue": "What keeps the favourite from the spear is a matter of class",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "What keeps",
+       "at": 0,
+       "note": "something that keeps two things apart stands between them"
+      },
+      {
+       "text": "from",
+       "at": 25,
+       "note": "the second half of 'keeps from': the middle piece separates its neighbours"
+      },
+      {
+       "text": "is",
+       "at": 40,
+       "note": "this identifies the piece that does the separating"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the favourite",
+       "at": 11,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      },
+      {
+       "words": "a matter of class",
+       "at": 43,
+       "gives": "U",
+       "note": "U stood for upper class in the 1950s talk of U and non-U manners"
+      },
+      {
+       "words": "the spear",
+       "at": 30,
+       "gives": "LANCE",
+       "note": "a lance is a long spear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Social rank is what saves a favoured person from being stabbed.",
+     "walkthrough": "'U and non-U' was a 1950s British way of sorting upper-class speech from the rest. No word of the clue defines the answer, a noun for childish bad temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -993,9 +1101,57 @@
     "enumeration": "5"
    },
    "solution": "ARRAN",
-   "annotationWithheld": {
-    "why": "Artists back to back go north (5): RA reversed, RA and N give ARRAN, but no clue word defines the Scottish island; the definition appears to be missing",
-    "clue": "Artists back to back go north"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go",
+       "at": 21,
+       "note": "this sends the pieces on to the one that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back to back",
+         "at": 8,
+         "note": "two copies stand with their backs together, so the first of them faces the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Artists",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA stands for the Royal Academy, or a Royal Academician, a British artist"
+        }
+       ]
+      },
+      {
+       "words": "Artists",
+       "at": 0,
+       "gives": "RA",
+       "note": "the same abbreviation for Royal Academy painters, used a second time"
+      },
+      {
+       "words": "north",
+       "at": 24,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Painters travel together towards the north.",
+     "walkthrough": "One word, 'Artists', supplies two pieces, one facing each way. No word of the clue defines the answer, a Scottish island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

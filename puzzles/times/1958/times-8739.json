@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1272,10 +1273,44 @@
     "enumeration": "4"
    },
    "solution": "RELY",
-   "annotationWithheld": {
-    "why": "'It's barely one degree short' gives the letters as BARELY less BA (one degree), but no clue word defines the answer",
-    "clue": "It's barely one degree short",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It's",
+       "at": 0,
+       "note": "this says that the answer is what the rest of the clue describes, a word with something missing"
+      },
+      {
+       "text": "short",
+       "at": 23,
+       "note": "being short of something means lacking it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barely",
+       "at": 5
+      },
+      {
+       "words": "one degree",
+       "at": 12,
+       "gives": "BA",
+       "note": "a BA, Bachelor of Arts, is a university degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The temperature is only just a single degree below the mark.",
+     "walkthrough": "The degree is a university one, not one on a thermometer. No word of the clue defines the answer, a verb meaning to depend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
    }
   },
   {

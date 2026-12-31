@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -575,10 +576,51 @@
     "enumeration": "7"
    },
    "solution": "CHEMIST",
-   "annotationWithheld": {
-    "why": "'I'm back in the box' gives CHE(MI)ST, MI reversed in CHEST, but no word of the clue as held defines CHEMIST",
-    "clue": "I'm back in the box",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the box",
+       "at": 12,
+       "gives": "CHEST",
+       "note": "a chest is a large strong box"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means turned round, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has climbed into the box again.",
+     "walkthrough": "'Back' looks like 'returned'. No word of the clue defines the answer, a scientist or a seller of medicines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
