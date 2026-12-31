@@ -731,7 +731,10 @@ def _book_grid(record, answers, max_nodes, groups):
     linked, more = _own_tails(record, entries)
     if problems or more:
         return None, {}, problems or more
-    puzzle, problems = _book_puzzle(record, entries, len(drawn[0]), len(drawn), linked=linked)
+    altered, why = _altered_counts(record, entries) if record.get("grid") else ((), None)
+    if why:
+        return None, {}, [why]
+    puzzle, problems = _book_puzzle(record, entries, len(drawn[0]), len(drawn), altered, linked)
     if problems:
         return None, {}, problems
     if bars:
@@ -957,6 +960,19 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
         puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in run], "solution": bare}]
         puzzle["unnumberedRuns"] = [{"x": run[0][1], "y": run[0][0], "direction": got["bare"][1], "length": len(run)}]
     return puzzle, []
+
+
+def _altered_counts(record, entries):
+    """(the ids of `entries` whose printed count is not their light's, why not), on a page whose preamble alters some answers
+    (source_rows.counts_altered, whose row they must keep to): the count is then the answer's before the change."""
+    import enumeration
+    import source_rows
+    from groups import entry_id
+    row = source_rows.counts_altered(record["id"], record.get("preamble"))
+    if not row:
+        return (), None
+    said = {entry_id(e): (sum(enumeration.counts(e["enumeration"])), e["length"]) for e in entries if e.get("enumeration")}
+    return tuple(eid for eid, (count, squares) in said.items() if count != squares), source_rows.misaltered(row, said)
 
 
 def _as_entered(record, answers):

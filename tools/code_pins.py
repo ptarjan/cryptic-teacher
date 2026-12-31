@@ -667,6 +667,11 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "b6e2a8818e643e1f": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
     "b3b12ed13e94c77c": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
+    # Two-part answers that trade their second parts (entry_method.traded, through puzzle_integrity.check_alterations): asked
+    # only of a puzzle whose preamble says so, as it is filed or checked, after its page is read and joined. So no read or join
+    # changes. The keys named are those the results stand under.
+    "bd13882969d1b861": "3a916c459f12747f",  # the readKey: laptop_ocr.read_key, warm_first
+    "f0d27ae80fa822b3": "afb2a412914e4ee3",  # file_gale_listener's join_key
 }
 
 

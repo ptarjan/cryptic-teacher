@@ -404,6 +404,9 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   place in the alphabet squared, less the 26s (BERKELEY goes in as DYLQYNYA), and the letters of G and S, E and U are then one. A solve gives
   the plain answers; they prove it when six or more crossings clash and each such pair's places add to 26 (`tools/entry_method.py`), and the
   fill files each entry as it goes in, its answer as `alteration.from`. A file is held to that at every write.
+- Two-part answers trade their second parts (Araucaria's book-9045: GOLFCLUB and FANTAIL go in as GOLFBALL and FANCLUB): the entry is
+  the answer's first part with another's second, its `alteration` a deletion and an insertion. The starred clues are the altered ones, and
+  the parts cut off are together the parts put on (`entry_method.trade_faults`), or the file is refused.
 - An answer that puts several letters in one square has `split`, `"DO/U/B/LE"`: a part a square, together its `solution`;
   `length` counts the squares. An `unclued` light is cut the same way. The clue's count may be of the letters or of the
   squares ("numbers after clues refer to the length of the diagram entry", Listener 3531's (5) over H/E/CACTUS/O/R).

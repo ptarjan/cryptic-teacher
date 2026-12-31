@@ -2237,6 +2237,8 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
     back = marked or overrun(puzzle, eid, frm, entered, letters or {}) or cut_and_turned(puzzle, eid, frm, entered, one_step)
     if back and via in (None, [back[0]["gives"]]):
         steps = back
+    elif not via and entry_method.traded(puzzle):
+        steps = entry_method.trade_steps(puzzle, frm, entered)
     elif "halving" in allowed and ops["halving"](frm, entered):     # the page's one rule, whatever words a fill puts between
         steps = [{"op": "halving"}]
     elif via:

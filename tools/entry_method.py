@@ -9,7 +9,13 @@ prove it when they clash at several crossings and every one of those clashes is 
 square is the page's own theme (its title, and unclued lights that are all squares).
 
 A solve gives its plain answers, and this files each entry as it goes in, with the answer as its `alteration.from` (enciphered). A solved
-puzzle whose entries are anything else is refused (faults). No square holds two letters, so the page grants no `fullSquares`."""
+puzzle whose entries are anything else is refused (faults). No square holds two letters, so the page grants no `fullSquares`.
+
+Another page has some answers in two parts and trades the second ones round (book-9045: COCKBOAT, FANTAIL and FANCLUB's page enters COCKTAIL,
+"the second must be inserted elsewhere, to form the second part of another solution"). There a fill gives each such entry with the answer as
+its `from`, and the entry's two steps cut the second part off and put another's on (trade_steps). The parts cut off have to be the
+parts put on, each as often: an entry that ends on a part no other answer gave up is refused (trade_faults)."""
+from collections import Counter
 import re
 
 import preamble_grants
@@ -22,6 +28,9 @@ STATED = re.compile(r"\bconsistent (?:method|way|system) of (?:entry|entering)\b
 #: How many crossings of a plain fill have to clash, each as the method has it, before they prove it: at log2 25 bits each, more than the
 #: 20 bits a fill's own choices must be outweighed by (open_grid.SURE), and in lights of both directions that no one answer accounts for.
 PROVED = 6
+
+#: "the second must be inserted elsewhere, to form the second part of another solution".
+TRADED = re.compile(r"\bin two parts\b[^.]{0,120}\bthe second must be (?:inserted|entered|placed) elsewhere, to form the second part of another (?:solution|answer)\b", re.I)
 
 
 def stated(puzzle):
@@ -77,10 +86,46 @@ def rivals(word, listed):
 
 
 def faults(puzzle):
-    """What is wrong with the entries of a solved page of this kind: one not entered by the method, or answers that do not prove it."""
+    """What is wrong with the entries of a solved page of either kind: one not entered by the method, or answers that do not prove it."""
+    if traded(puzzle):
+        return trade_faults(puzzle)
     if not stated(puzzle) or not all(e.get("solution") for e in puzzle["entries"]):
         return []
     plain = {entry_id(e): (e.get("alteration") or {}).get("from") or e["solution"] for e in puzzle["entries"]}
     out = [f"{entry_id(e)}: {plain[entry_id(e)]} is entered {e['solution']}, and by the page's one method of entry it goes in as "
            f"{squared(plain[entry_id(e)])}" for e in puzzle["entries"] if squared(plain[entry_id(e)]) != e["solution"]]
     return out or ([why] if (why := unproved(puzzle, plain)) else [])
+
+
+def traded(puzzle):
+    """Whether the preamble has the second parts of some answers trade places."""
+    return bool(TRADED.search(preamble_grants.stated(puzzle or {})))
+
+
+def parts(answer, entered):
+    """(the first part the two words share, the second part of `answer`, that of `entered`)."""
+    n = next((i for i, (a, b) in enumerate(zip(answer, entered)) if a != b), min(len(answer), len(entered)))
+    return answer[:n], answer[n:], entered[n:]
+
+
+def trade_steps(puzzle, answer, entered):
+    """The two steps that enter `answer` with another's second part (COCKBOAT, COCK, COCKTAIL), or None."""
+    first, old, new = parts(answer, entered)
+    return [{"op": "deletion", "gives": first}, {"op": "insertion"}] if traded(puzzle) and first and old and new else None
+
+
+def trade_faults(puzzle):
+    """What is wrong with the traded second parts of a solved page: a step that is no trade, or parts put on that are not those cut off."""
+    altered = {entry_id(e): (e["alteration"].get("from") or "", e["solution"]) for e in puzzle["entries"] if e.get("alteration") and e.get("solution")}
+    if not all(e.get("solution") for e in puzzle["entries"]):
+        return []
+    out = [f"{eid}: {entered} is not the first part of {answer} and the second part of another answer"
+           for eid, (answer, entered) in altered.items() if not trade_steps(puzzle, answer, entered)]
+    starred = {entry_id(e) for e in puzzle["entries"] if ((e.get("clue") or {}).get("text") or "").startswith("*")}
+    if starred and starred != set(altered):
+        out.append(f"the clues marked * are those of the answers in two parts, and {sorted(starred ^ set(altered))} are one and not the other")
+    cut, put = (Counter(parts(*pair)[n] for pair in altered.values()) for n in (1, 2))
+    if not altered or cut != put:
+        out.append(f"the second parts cut off, {sorted((cut - put).elements())}, are not the ones put on, {sorted((put - cut).elements())}: "
+                   f"the preamble has them trade places")
+    return out
