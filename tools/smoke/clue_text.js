@@ -132,12 +132,16 @@ const listing = () => listed || (listed = T.FULL
       const withheldStands = (e) => !e.annotation && e.annotationWithheld && !e.annotationWithheld.recheck
         && e.annotationWithheld.clue === (e.clue.text || "")
         && (e.annotationWithheld.answer === undefined || e.annotationWithheld.answer === e.solution);
+      // A clue line that carries on another line's answer ("See 10") owes no hint (tools/groups.py line_leader_of).
+      const carriedLines = new Set((puz.offGrid || []).flatMap((item, i) =>
+        (item.group || []).filter((id) => id !== `${i + 1}-offgrid`)));
       // A clue entered off the grid is annotated too, and so is each further clue of a shared
       // head (alsoLeads): unannotated_clues counts both.
       assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))
         && puz.entries.flatMap((e) => e.alsoLeads || []).every((h) =>
           !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
-        && (puz.offGrid || []).every((item) => item.annotation || item.noAnswer || withheldStands(item))),
+        && (puz.offGrid || []).every((item, i) => item.annotation || item.noAnswer || withheldStands(item)
+          || carriedLines.has(`${i + 1}-offgrid`))),
         `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
     }
   });

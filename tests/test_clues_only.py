@@ -351,6 +351,16 @@ if not clues_only.junk_in_clue({"clues": {"down": [{"clue": _figure}]}}):
 if why := clues_only.junk_in_clue({"clues": {"down": [{"clue": {**_figure, "asPrinted": ["1"]}}]}}):
     fails.append(f"junk_in_clue refused a number asPrinted keeps: {why}")
 
+# keep_grid: a re-read of the page states no grid, and must not take away the one proved for the record
+_rec = lambda text, n, **more: {"dimensions": {"cols": 3, "rows": 3}, "clues": {"across": [{"clue": {"text": text}, "length": n}], "down": []}, **more}
+_held = _rec("old words", 3, grid=["...", "#.#", "..."], bars=["x"])
+_short = {**_rec("", 3), "clues": {"across": [], "down": []}}
+for _new, _want in ((_rec("new words", 2), {**_held, "clues": _rec("new words", 3)["clues"]}), (_short, _held)):
+    if (got := clues_only.keep_grid(_held, _new)) != _want:
+        fails.append(f"keep_grid gave {got}, want {_want}")
+if clues_only.keep_grid(_rec("old words", 3), _new) != _new:
+    fails.append("keep_grid changed a re-read of a record with no grid")
+
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)

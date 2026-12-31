@@ -288,6 +288,20 @@ def keep_held(held, clues):
     return out
 
 
+def keep_grid(held, record):
+    """`record` with the grid proved for the held copy of it (`grid`, `bars`), which a re-read of the page does not
+    state. The light lengths are that grid's, so they stay as held too, and where the re-read has another number of
+    clues its clues are not taken (12-31: a re-read of book-9045 dropped its grid and three lengths the grid had put
+    right). The words are the re-read's."""
+    if not held.get("grid") or record.get("grid") or held.get("dimensions") != record.get("dimensions"):
+        return record
+    was, new = held["clues"], record["clues"]
+    out = {**record, **{k: held[k] for k in ("grid", "bars") if k in held}}
+    if {d: len(v) for d, v in was.items()} != {d: len(v) for d, v in new.items()}:
+        return {**out, "clues": was}
+    return {**out, "clues": {d: [{**n, "length": w["length"]} for w, n in zip(was[d], new[d])] for d in new}}
+
+
 def write(record, root=None):
     """Write `record` ($defs/cluesOnly) and return its path. Refused, with
     puzzle_integrity.RefusedWrite, when it breaks the schema or the id is
@@ -307,6 +321,7 @@ def write(record, root=None):
         record = {**record, "source": {**record["source"], "acquiredOn": first}}
         if old.get("asymmetric") and old.get("dimensions") == record.get("dimensions"):
             record["asymmetric"] = True   # confirmed from the page; a re-read does not state it
+        record = keep_grid(old, record)
     record = puzzle_schema.order(puzzle_schema.prune(record), puzzle_schema.CLUES_ONLY)
     puzzle_integrity.refuse_bad_clues_only(record)
     path = path_for(record["id"], root)
