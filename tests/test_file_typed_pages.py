@@ -1007,6 +1007,21 @@ def test_a_light_the_page_prints_no_clue_for_is_one_named_that_no_reader_typed()
     assert not typed.unprinted_of("sundaytimes-2", copy_, {}, table)
 
 
+def test_a_light_seen_printed_with_no_clue_is_one_where_our_words_there_are_printed_elsewhere():
+    table = {"times-1": {"1-across": "the Across list starts at 9"}}
+
+    def named(ours, clues):
+        copy_ = {"entries": [{"number": 1, "direction": "across", "clue": {"text": ours}}]}
+        return typed.unprinted_of("times-1", copy_, clues, table)
+    down = {"1-down": ("Sailor\u2019s hat-hiding device", "5")}
+    assert named("Sailor's hat-hiding device", down) == {"1-across"}
+    assert named("hat-hiding device", down) == {"1-across"}
+    assert not named("Sailor's cat-hiding device", down)  # no typed line's words: a clue may be there
+    assert not named("device", down)  # too short to say whose
+    with mock.patch.dict(typed.puzzle_write.PREAMBLE_ROWS, {"times-1": {"preamble": "1 ac. wrote 11 ac., which produces 26 dn."}}):
+        assert named("11 ac, which produces 26 dn.", down) == {"1-across"}
+
+
 def test_a_chain_label_lays_the_light_it_runs_on_into():
     reading = {"clues": {"32-across": {"text": "junk of ours"}}}
     laid = typed.listener_reading(reading, {"33-across": ("(33-32 rev.) The Fascist musical direction.", None)}, set())

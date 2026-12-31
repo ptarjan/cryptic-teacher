@@ -155,6 +155,7 @@ import numbered_lists
 import paper_notes
 import parted_pages
 import punctuation
+import puzzle_write
 import renamed_ids
 import saved_scans
 import settled_grid
@@ -1117,15 +1118,24 @@ def unprinted_of(pid, copy_, clues, table=None):
     """The lights of `copy_` the page of `pid` prints no clue for: named in tools/data/unprinted_clues.json ({id: {light:
     what the page was seen to print there}}), given no words by any reader (no line, or the count alone, after any link
     label), and in our own reading {"missing": true} or laid with no count of its own (No 999's machine copy laid the
-    winners' notice on 17 down), or typed as the count alone."""
+    winners' notice on 17 down), or typed as the count alone, or given there the words the page prints elsewhere: a run of
+    another light's typed clue or of the puzzle's row in preambles.json, twelve letters or more (Times 1688's machine copy
+    laid 1 down's clue on 1 across, 1880's the chain of clues printed over the list on 14 across)."""
     table = unprinted_table() if table is None else table
     named = table.get(pid) or {}
+    elsewhere = [puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble") or "", *(text or "" for text, _ in clues.values())]
+    elsewhere = [clue_words(text) for text in elsewhere]
+
+    def strayed(clue):
+        words = clue_words(clue.get("text") or "")
+        return len(words) >= 12 and any(words in said for said in elsewhere)
 
     def wordless(k):
         text = unlabelled(k, clues[k][0])[0] if k in clues else ""
         return not text[(held_copies.label_of(k, text) or (None, 0))[1]:].strip()
     return {k for e in copy_["entries"] if (k := held_copies.light_of(e)) in named and wordless(k)
-            and (k in clues or (e.get("clue") or {}).get("missing") or (e.get("clue") or {}).get("countFrom") == "grid")}
+            and (k in clues or (e.get("clue") or {}).get("missing") or (e.get("clue") or {}).get("countFrom") == "grid"
+                 or strayed(e.get("clue") or {}))}
 
 
 def lay_unprinted(pid, reading, clues, own, table=None):
