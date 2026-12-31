@@ -1057,6 +1057,19 @@ def _past_spoken_label(clue, d):
     return rest.startswith(d) or (d in rest and _only_links(rest[rest.rfind(d) + len(d):]))
 
 
+#: The letter an alphabetical jigsaw opens a clue with, in place of a number: "D, depository of the French politician".
+INITIAL_LABEL = re.compile(r"([A-Z]),\s+")
+
+
+def _initial_labels(puzzle, answers):
+    """Whether every clue of an unnumbered list opens with its answer's own first letter and a comma: labels, though
+    printed without the brackets of clue_text.LETTER_LABEL. One clue that does not, and they are read as its words."""
+    said = [(e, m) for e in puzzle["entries"] if not SEE_CLUE.match(text := e["clue"].get("text", ""))
+            for m in [INITIAL_LABEL.match(text)]]
+    return bool(puzzle.get("cluesUnplaced") and said) and all(
+        m and (answers.get(entry_id(e)) or "")[:1].upper() == m.group(1) for e, m in said)
+
+
 def _unplaced(homes):
     """The keys of `homes`, entry id -> the clues that can be its own, left when each clue is one entry's: a matching."""
     taken = {}
@@ -1243,10 +1256,13 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # A person read in the preamble that the clues' definitions are swapped in pairs (Listener 3886): none is in its own clue.
     traded, printed_in = preamble_grants.swapped(puzzle), {}
     mid_clue = []
+    labelled = _initial_labels(puzzle, answers or {})
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         clue = LINKED_PREFIX.sub("", entry["clue"].get("text", ""))
+        if labelled:
+            clue = INITIAL_LABEL.sub("", clue, count=1)
         if (asked is not None and eid not in asked) or not clue.strip() or SEE_CLUE.match(clue):
             continue
         d = _fold(definitions.get(eid) or "")

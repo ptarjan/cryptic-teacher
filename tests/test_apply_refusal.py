@@ -258,6 +258,17 @@ for what, text, ans, passes in (
     check(f"a five-letter anagram beside a mid-clue definition: {what}", ("sits in the middle" in said) != passes)
 lesson_checks._anagram_indicators = real_indicators
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
+# An alphabetical jigsaw's clue opens with its answer's first letter for a number (book-9021): a label, only where every one does.
+abc = {"cluesUnplaced": True, "entries": [
+    {"number": n, "direction": "across", "length": len(a), "clue": {"text": t}, "position": {"x": 0, "y": n}}
+    for n, (a, t) in enumerate((("DUMP", "D, depository of the French politician"), ("JINK", "J, dodge, possibly high")), 1)]}
+abc_defs, abc_words = {"1-across": "depository", "2-across": "dodge"}, {"1-across": "DUMP", "2-across": "JINK"}
+check("a definition after an alphabetical jigsaw's label passes",
+      not apply_solution.check_definitions(abc, abc_defs, answers=abc_words))
+check("the letters are no labels when one is not its answer's own", "sits in the middle" in "".join(
+    apply_solution.check_definitions(abc, abc_defs, answers={**abc_words, "2-across": "DUCK"})))
+check("nor in a numbered puzzle", "sits in the middle" in "".join(
+    apply_solution.check_definitions({**abc, "cluesUnplaced": False}, abc_defs, answers=abc_words)))
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 
 # azed-1940's preamble misplaces each clue (a one-word definition of its own entry stands

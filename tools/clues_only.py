@@ -41,6 +41,7 @@ import math
 import re
 import sys
 from pathlib import Path
+import barred_walk
 import provenance
 import known_grids
 import puzzle_paths
@@ -55,6 +56,7 @@ DIRECTIONS = ("across", "down")
 # The derivation's search budget. The answers of 68 refused book solves, searched to 60M nodes (12-24): 35 crossed in
 # one grid, 34 of those needing over 8M (acquire_book.py's budget for a list with no answers) and none over 26M.
 NODE_BUDGET = 40_000_000
+NO_GRID = "the search found no grid"      # a search's word that it ended with nothing
 
 
 def path_for(pid, root=None):
@@ -417,7 +419,7 @@ def derive_grid(record, answers, max_nodes=NODE_BUDGET, max_black_run=None):
     # under the cap first, and without it only when no capped grid fits.
     if max_black_run:
         got = _search(spec, dims, words, max_nodes, max_black_run)
-        if got[0] is not None or got[1] != "the search found no grid":
+        if got[0] is not None or got[1] != NO_GRID:
             return got
     return _search(spec, dims, words, max_nodes)
 
@@ -655,7 +657,7 @@ def linked_sharings(record, answers):
 
 
 def _book_build(record, answers, max_nodes=NODE_BUDGET):
-    """(puzzle, problems): the blocked grid `answers` cross in, as the grid
+    """(puzzle, problems): the blocked or barred grid `answers` cross in, as the grid
     puzzle, unsolved. A list with "See N" lights is built under each sharing of
     its linked answers (linked_sharings), and exactly one must be held by a grid
     that numbers each leader N; puzzle["_parts"] then gives each linked light
@@ -683,14 +685,24 @@ def _book_grid(record, answers, max_nodes, groups):
     (direction, index)) must come out linked."""
     from groups import entry_id
     grid, why = derive_grid(record, answers, max_nodes)
+    bars = None
     if grid is None:
-        return None, {}, [f"no single grid holds these answers: {why}"]
-    entries, problems = entries_from_grid(grid, *_printed_lights(record))
+        if why == NO_GRID:
+            # A book of blocked grids prints its specials barred (Araucaria's, 12x10).
+            walked, why = barred_walk.numbered(answers["across"], answers["down"])
+            bars = walked and walked["bars"]
+            why = why and f"{NO_GRID}, and {why}"
+        if not bars:
+            return None, {}, [f"no single grid holds these answers: {why}"]
+    drawn, lights = bars or grid, _printed_lights(record)
+    entries, problems = (entries_from_slots(numbered_slots(bars), *lights) if bars else entries_from_grid(grid, *lights))
     if problems:
         return None, {}, problems
-    puzzle, problems = _book_puzzle(record, entries, len(grid[0]), len(grid))
+    puzzle, problems = _book_puzzle(record, entries, len(drawn[0]), len(drawn))
     if problems:
         return None, {}, problems
+    if bars:
+        puzzle["bars"] = list(bars)
     # The kth light of a direction, in clue order, is its kth by number.
     ids = {(d, i): entry_id(e) for d in DIRECTIONS
            for i, e in enumerate(sorted((e for e in puzzle["entries"] if e["direction"] == d),
@@ -982,6 +994,14 @@ def perimeter(record, answers):
     return "".join(words), None
 
 
+def numbered_slots(rows):
+    """[(number, x, y, length, direction)] of the lights of a grid's rows or a barred one's `bars`, numbered in
+    reading order, as slots_of's."""
+    import jigsaw_fit
+    numbers = {}
+    return [(numbers.setdefault((x, y), len(numbers) + 1), x, y, run, d) for x, y, run, d in jigsaw_fit.slots(rows)]
+
+
 def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
@@ -1036,9 +1056,7 @@ def fit_jigsaw(record, answers):
         if rows is None:
             return None, None, [f"the answers fit no single grid: {why}"]
     at = {(x, y, d): (n, part, w) for n, part, w, x, y, d in placed}
-    numbers, slots = {}, []     # numbered in reading order, as slots_of's
-    for x, y, run, d in jigsaw_fit.slots(rows):
-        slots.append((numbers.setdefault((x, y), len(numbers) + 1), x, y, run, d))
+    slots = numbered_slots(rows)
     leader = {at[(x, y, d)][0]: num for num, x, y, _, d in slots if at[(x, y, d)][1] == 0}
     entries, parts = [], {}
     for num, x, y, run, d in slots:
