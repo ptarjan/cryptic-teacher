@@ -2107,6 +2107,10 @@ That is why these are separate blocks. Two examples:
   grid is reconstructed here from those clues, and the answers are solved here
   by a model.
 
+`articleUnread: true` (Canberra Times only) says the Trove article's text was not cached when the puzzle was filed: its
+article id and print date are the `--editions` row's, the words and grid two blind typings', and none of it was checked
+against the article's text (`tools/file_typed_pages.py`).
+
 A scan's grid rebuilt from its clues is `reconstructed` until somebody compares it with the printed grid, square by
 square; once they match it is the printed grid, and `gridOrigin` is set to `published`.
 

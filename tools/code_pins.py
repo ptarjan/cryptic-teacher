@@ -871,6 +871,10 @@ STANDS = {
     # and joined, so no kept read or join comes out otherwise
     "92ba1495397b8737": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
     "93df2cd6e3b59ba0": "da86a9495e3d01e8",  # file_gale_listener's join_key
+    # provenance.SOURCE_CARRIED gains "articleUnread", which only a Canberra article filed with no cached text carries, so a
+    # rewrite keeps it. No read or join changes. The keys named are those of master before the edit.
+    "33ba9d6269b59b8b": "79828ee3473bcb59",  # the readKey: laptop_ocr.read_key, warm_first
+    "31ab074465abe67c": "1f8388077033fd94",  # file_gale_listener's join_key
 }
 
 

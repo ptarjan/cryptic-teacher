@@ -1071,7 +1071,7 @@ def channel_of(tool):
 #: are: a Metro puzzle's PuzzleMe id, the London Times puzzle a Canberra Times
 #: one reprints, and the other papers' prints of this one. Every other key in
 #: the schema's `source` is derived.
-SOURCE_CARRIED = ("feedId", "reprintOf", "reprintedIn")
+SOURCE_CARRIED = ("feedId", "reprintOf", "reprintedIn", "articleUnread")
 
 
 def derive(puzzle, claimed, acquired_on, previously=None):

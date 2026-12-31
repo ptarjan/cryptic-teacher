@@ -2757,7 +2757,7 @@ def counts_changed(puzzle, typed):
     return "; ".join(off) or None
 
 
-def consider(d, taken, typed=None, drawn=None, unprinted=()):
+def consider(d, taken, typed=None, drawn=None, unprinted=(), told_day=None):
     """(verdict, puzzle or None, voted or None) for one article directory:
     the puzzle when it files, and the puzzle as voted, every light the vote
     left unread blank, which mends this article's held file (_run).
@@ -2767,14 +2767,20 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
     `typed` (the clues, the lights typed alike) reads the clues readers typed
     off the pictures in place of the OCR's lists and the vote
     (tools/file_typed_pages.py); `drawn` is a grid they typed off the diagram,
-    tried where the picture's own reading does not fit. `unprinted`: typed lights the page prints no clue for."""
-    meta = json.loads((d / "meta.json").read_text())
-    ocr = (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
-    what = kind(ocr, meta.get("title", ""))
-    if what != "cryptic":
-        return {"skip": what}, None, None
-    ocr = chosen(ocr, meta.get("title", ""))
-    day, _ = header(ocr)
+    tried where the picture's own reading does not fit. `unprinted`: typed lights the page prints no clue for.
+
+    `told_day` (typed only) is the print date of an article whose meta.json and text are not cached: nothing of `d` but
+    its name, the article's id, is read, the grid is `drawn` alone and no answers are read."""
+    if told_day:
+        meta, ocr, day = {"id": d.name}, "", told_day
+    else:
+        meta = json.loads((d / "meta.json").read_text())
+        ocr = (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
+        what = kind(ocr, meta.get("title", ""))
+        if what != "cryptic":
+            return {"skip": what}, None, None
+        ocr = chosen(ocr, meta.get("title", ""))
+        day, _ = header(ocr)
     if day is None:
         return refuse({}, "no-print-date", "no print date in the OCR's first line"), None, None
     number = day_number(day, meta["id"], taken)
@@ -2815,7 +2821,14 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
     if moved:
         verdict["listsSplit"] = len(parsed["across"])
     grid, laid, how, image = None, None, None, None
-    if (d / "grid.jpg").exists():
+    if told_day:  # no picture, and no grid rebuilt from the clues: the typed one or none
+        laid, why = match(parsed, drawn) if drawn else (None, "no typed grid")
+        if laid is None:
+            wait(verdict, "typed-grid-disagrees", f"the typed grid disagrees: {why}")
+            return verdict, None, None
+        grid, how = drawn, "image"
+        verdict["gridTyped"] = True
+    elif (d / "grid.jpg").exists():
         g, why = trove_grid.read_grid(d / "grid.jpg")
         image = g
         if g:
@@ -2887,7 +2900,7 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
         if off := counts_changed(puzzle, typed[0]):
             wait(verdict, "count-not-as-printed", off)
             return verdict, None, None
-    answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent, None, puzzle["id"])
+    answers, info = ({}, {}) if told_day else trove_solution_ocr.answers_for(d, grid, day, d.parent, None, puzzle["id"])
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
     if typed is not None and verdict["answersRead"]:
         import clue_answer_fit

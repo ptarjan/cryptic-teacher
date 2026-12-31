@@ -104,7 +104,10 @@ filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it. A page with no reading of
 ours (Mephisto, the Jumbo) gets no such rows, only its line in data/typed_pages.tsv saying who typed it (typed_record).
 
-  - Canberra: a <id> is canberra-YYMMDD and --editions (columns "id", "page") names its Trove article;
+  - Canberra: a <id> is canberra-YYMMDD and --editions (columns "id", "page") names its Trove article. Where that
+    article's text is not cached, the row also gives its "date" (and its "title", unless every reader's note.txt has the
+    printed heading as "title:"), two blind typings must agree on the grid and every clue,
+    and the puzzle says it was not checked against the article (source.articleUnread);
     file_trove_puzzles.consider() reads it with the typed clues in place of the OCR's lists, on the picture's grid, a
     typed .grid ('.' and '#'), or a rebuilt or held one, and its own checks. Set CT_DOWNLOADS to the Trove cache.
 
@@ -9579,10 +9582,11 @@ def main(argv=None):
         print(lost, file=sys.stderr)
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
     away = json.loads(args.away.read_text(encoding="utf-8")) if args.away else None
-    told, told_edition, told_leaf = {}, {}, {}
+    told, told_edition, told_leaf, told_date, told_head = {}, {}, {}, {}, {}
     for r in tsv(args.editions) if args.editions else ():
         key = r.get("id") or (r["paper"], r["date"])
         told[key], told_edition[key] = r.get("number", ""), r["page"]
+        told_date[key], told_head[key] = r.get("date"), r.get("title")
         if r.get("leaf"):
             told_leaf[key] = int(r["leaf"])
     days = told_days(numbers, told_edition, lambda edition: fa.edition_date(fa.CACHE / edition))
@@ -11093,24 +11097,54 @@ def main(argv=None):
         import reprints
         row, aid = rows[pid], told_edition.get(pid)
         d = ftp.CACHE / str(aid)
-        if not aid or not (d / "ocr.txt").exists():
-            row["result"] = "gate: --editions names no article of this id in the cache"
+        if not aid:
+            row["result"] = "gate: --editions names no article of this id"
             return
         row["edition"] = aid
+        # An article with no cached text is taken on its --editions row's word, and two blind typings alone
+        untexted, told_day, grids = not (d / "ocr.txt").exists(), None, blocks_of(pid)
+        if untexted:
+            try:
+                told_day = datetime.date.fromisoformat(told_date.get(pid) or "")
+            except ValueError:
+                row["result"] = "gate: the article's text is not cached, and its --editions row gives no date"
+                return
+            if series_meta.number_date(ftp.SERIES, series_meta.parse_id(pid)[1]) != told_day:
+                row["result"] = f"gate: number and date disagree: the --editions row says {told_day}"
+                return
+            # The article's heading tells the paper's English cryptic from its Australian one, a series not filed here
+            heads = [note_of(folder / f"{stem_of[pid]}.note.txt").get("title") for folder in pages[pid].values()]
+            if not (told_head.get(pid) or all(heads)):
+                row["result"] = ("gate: the article's text is not cached, and neither its --editions row (\"title\") nor every "
+                                 "reader's note (\"title:\") gives the puzzle's heading")
+                return
+            for head in filter(None, [told_head.get(pid), *heads]):
+                if "cryptic" not in head.lower() or "australian" in head.lower():
+                    row["result"] = f"gate: the heading is not the English cryptic's: {head}"[:300]
+                    return
+            grids = typed_grids(args.readings, stem_of[pid])
+            drawn, why = typed_grid(None, grids)
+            if not drawn:
+                row["result"] = why
+                return
+        text_of = "" if untexted else (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
         lettered, why = lettered_clues([folder / f"{stem_of[pid]}.loose" for folder in pages[pid].values()])
         if why:
             row["result"] = why
             return
+        if lettered and untexted:
+            row["result"] = "gate: clues listed by letter need the article's text, which is not cached"
+            return
         if lettered:
             return jigsaw_page(pid, d, lettered)
         own = {}
-        for direction, text in (ftp.sections((d / "ocr.txt").read_text(encoding="utf-8", errors="replace")) or {}).items():
+        for direction, text in (ftp.sections(text_of) or {}).items():
             for clue in ftp.clues(text)[0] or ():
                 if clue["tokens"] and len(clue["tokens"][0]) == 1:
                     own[f"{min(clue['tokens'][0])}-{direction}"] = clue["text"], min(clue["enums"], default=None)
         # Only readings already cached: nothing here loads a text reader.
         seen = [held_copies.words(p.read_text(encoding="utf-8"))
-                for p in ftp.readings_cached(aid, ftp.zones_of(ftp.CACHE)).values() if p.exists()]
+                for p in ftp.readings_cached(aid, ftp.zones_of(ftp.CACHE)).values() if p.exists() and not untexted]
         further = []  # the lines past the first at one light, the last of them first
         while taken := split_page(pid):
             if (second := second_clues(pid, taken)) is None:
@@ -11119,12 +11153,14 @@ def main(argv=None):
         typed_lines = {name: held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])[0] or {}
                        for name, folder in pages[pid].items()}
         bare = count_alone({name: said for name, said in typed_lines.items() if said}, own)
-        grids = blocks_of(pid)
         drawn = typed_grid(None, grids)[0] if grids else None
         if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)),
                               alone=bare, lengths=lengths_of(drawn) if drawn else None)):
             return
         clues, by, alike, _ = got
+        if untexted and (alone_typed := sorted(k for k in clues if k not in bare and len(set(by[k]) & set(pages[pid])) < 2)):
+            row["result"] = f"held: the article's text is not cached, and two readers did not type {alone_typed} alike"
+            return
         own = own_left(pid, clues, own)
         seconds = []
         if further and not drawn:
@@ -11148,13 +11184,16 @@ def main(argv=None):
         unprinted = set(lay_unprinted(pid, {"clues": {}}, clues, own)["clues"]) - set(clues) | bare
         # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
         ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
-        verdict, puzzle, _ = ftp.consider(d, {pid: str(aid)}, typed=(laid, alike), drawn=drawn, unprinted=unprinted | ends)
+        verdict, puzzle, _ = ftp.consider(d, {pid: str(aid)}, typed=(laid, alike), drawn=drawn, unprinted=unprinted | ends,
+                                          told_day=told_day)
         if puzzle is None:
             row["result"] = "gate: " + str(verdict.get("pending") or verdict.get("refused") or verdict.get("skip"))[:300]
             return
         if puzzle["id"] != pid:
             row["result"] = f"gate: number and date disagree: the article is {puzzle['id']}"
             return
+        if untexted:
+            puzzle["source"]["articleUnread"] = True
         if why := damaged_print.lay(puzzle, damage_of(pid)):
             row["result"] = why
             return
@@ -11189,7 +11228,7 @@ def main(argv=None):
         stem = stem_of[pid]
         import puzzle_write
         if (not (puzzle.get("preamble") or puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"))
-                and addresses_solvers(ftp.head_note((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"))[1])):
+                and addresses_solvers(ftp.head_note(text_of)[1])):
             row["result"] = "held: the page prints a preamble and none would file (a row in tools/data/preambles.json)"
             return
         if why := (note_headed(puzzle, pages[pid], looks_of.get(stem, {}), stem) or unfiled_lines(puzzle, pages[pid], stem)
