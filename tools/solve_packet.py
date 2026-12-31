@@ -47,6 +47,7 @@ import annex
 import groups
 from groups import entry_id
 import source_rows
+import step_lists
 from provenance import model_partial, partial_lights, printed_answers
 from puzzle_integrity import grid_of, light_cells   # the hints layer may not import reconstruct_grid (tools/data/layers.json)
 
@@ -134,6 +135,9 @@ def preamble_lines(puzzle):
             out += [f"A {damaged_print.MARK} in it is a word the print has lost, of unknown length: nobody can read it, so quote it as it stands.", ""]
     for table in groups.preamble_tables(puzzle.get("preambleTable")):
         out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(cell or "." for cell in row) for row in table["rows"]), ""]
+    if steps := puzzle.get("steps"):
+        out += ["Each clue is a step of this list, which the page prints under its table of lights:",
+                *("  " + line for line in step_lists.lines(steps)), ""]
     for figure in puzzle.get("figures") or ():
         out += figure_lines(figure)
     if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):

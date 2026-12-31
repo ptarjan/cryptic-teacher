@@ -384,6 +384,70 @@
    "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels`, or a `line` one `noNumbers` (tools/puzzle_integrity.py check_paths).",
    "enum": ["line", "listed"]
   },
+  "steps": {
+   "description": "The numbered list a page's clues are the steps of, printed under a table that sends each light to its step (Listener 188): each clue is \"Step 25\", and the step names its light (tools/step_lists.py faults).",
+   "type": "object",
+   "required": [
+    "list"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "list": {
+     "description": "The steps in order, the first numbered 1, each as printed with any mark before it (\"**12 Back.\").",
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "marks": {
+     "description": "What the page's footnote says of the steps each mark stands before.",
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "notes": {
+     "description": "The page's own notes on some of the steps, in its order. Words in italics are `_so_`, as in the preamble.",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "steps",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "steps": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    "ditto": {
+     "description": "The lights whose row of the table prints a ditto mark for the word \"Step\"; their clues hold the word.",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^\\d+-(across|down)$"
+     }
+    }
+   }
+  },
   "startHidden": {
    "description": "Each light fills the eight squares (six on a `hex` or `triangle` board) round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`), those the number is printed in (`printed`) or the light's own, about no number, a light in one row or column of the grid starting where the page says (`light`), `centre` puts a letter in the number's own square, the answer's first, its first or last (`end`), or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
    "anyOf": [

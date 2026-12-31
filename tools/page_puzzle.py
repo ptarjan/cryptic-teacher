@@ -477,6 +477,16 @@ def special_instructions(puz):
     return []
 
 
+def steps_list(puz):
+    """`steps`, the numbered list the clues are the steps of, as the solver shows it (web/app/text.js stepsHTML)."""
+    if not (steps := puz.get("steps")):
+        return []
+    foot = [f"{mark} {said}" for mark, said in steps.get("marks", {}).items()] \
+        + [f"{', '.join(map(str, note['steps']))}. {note['text']}" for note in steps.get("notes", ())]
+    return ["<ol>" + "".join(f"<li>{as_printed(step)}</li>" for step in steps["list"]) + "</ol>",
+            *(f'<p class="s-preamble">{as_printed(line)}</p>' for line in foot)]
+
+
 def paper_error_note(puz):
     """`paperErrorNote`, labelled as the solver labels it (web/app/text.js paperErrorNoteHTML)."""
     if not (note := puz.get("paperErrorNote")):
@@ -648,6 +658,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         '<main class="static-main">',
         *page_opening(n, puz, row, entry_id(entries[0]) if entries else None),
         *special_instructions(puz),
+        *steps_list(puz),
         *paper_error_note(puz),
         *answers_note(puz, n.paper),
         *how_to_read(puz, annotated),

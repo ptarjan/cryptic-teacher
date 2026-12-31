@@ -27,6 +27,11 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
     const text = (to) => { const s = preamble.slice(from, to); return italic(from ? s.trimStart() : s).replace(/\u25af/g, '<span class="clue-damaged">[a word unreadable in print]</span>'); };
     return inside.map(({ end, html }) => { const said = text(end) + html; from = end; return said; }).join("") + text();
   }
+  // `steps` as the page shows it, under the preamble: the numbered list its clues are the steps of, the footnote to
+  // the marks in it and the page's notes on its steps (tools/step_lists.py).
+  export const stepsHTML = ({ list, marks = {}, notes = [] }) => `<ol class="steps">${list.map((step) => `<li>${italic(step)}</li>`).join("")}</ol>` +
+    Object.entries(marks).map(([mark, said]) => `<div>${esc(mark)} ${italic(said)}</div>`).join("") +
+    notes.map(({ steps, text }) => `<div>${steps.join(", ")}. ${italic(text)}</div>`).join("");
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.
   export const paperErrorNoteHTML = (note) => `<b>Our note on a mistake in the paper</b> (not the paper's words): ${esc(note)}`;
   // Words of a clue, as shown: stored straight, curled for the page (quotes.js). A redacted word is a run of "$",

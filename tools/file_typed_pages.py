@@ -8181,7 +8181,7 @@ def seen_shapes(path=SHAPES_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
         if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "boldClues", "clueLabels", "damagedClues", "dashedBars", "digits", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
-                             "preambleTable", "printed", "squaresHold", "unruled"):
+                             "preambleTable", "printed", "squaresHold", "steps", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
@@ -8230,7 +8230,7 @@ def shape_values(readings):
                 return None, "held: the page prints `finish`, and no two readings of which agree are typed"
             out[attribute] = picture
             continue
-        if attribute == "preambleTable":
+        if attribute in ("preambleTable", "steps"):
             values = [table_said(v) for v in values]
         if len(values) < 2 or any(v != values[0] for v in values):
             return None, f"held: the page prints `{attribute}`, and no two readings of which agree are typed"

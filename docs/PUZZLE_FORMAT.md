@@ -1404,6 +1404,12 @@ tree.
   Financial Times puzzle filed from its fifteensquared write-up has none until
   the FT's own PDF is read (`ft_pdf_puzzles.py preambles`: the PDF's JOTTER PAD
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
+- `steps` (puzzle level) is the numbered list a page's clues are the steps of (Listener 188, "each step is suggested by its predecessor"):
+  `{"list": ["Court.", "**12 Back.", ...], "marks": {"**": "Two letters transposed"}, "notes": [{"steps": [20, 21], "text": "Trout fishers may see a connection!"}], "ditto": ["9-across"]}`.
+  The page prints a table that sends each light to a step, and each clue is `Step 25`. `list` is the steps in order from 1, as printed; `marks` is what the footnote says of the marks
+  before some of them; `notes` is the page's own notes; `ditto` is the lights whose row has a ditto mark for "Step". `step_lists.faults` holds the step of each light to name that
+  light ("9-11 Across", "40 Back-39 Across"), so a misprinted reference shows. The app and the static page show the list under the preamble. Two agreeing rows of
+  `tools/data/listener_shape_eye.tsv` file it; `<id>.txt` has the clues, `A 9 Step 25`.
 - `preambleTable` (puzzle level) is a table the paper prints inside the `preamble`, which is typed without it and runs on:
   `{"after": "on four and on five bells:", "rows": [["1 2 3 4", "1 2 3 4 5"], ["2 1 4 3", "2 1 4 3 5"]]}`. `after` is the words it
   stands under, found once in the preamble; a row is its cells left to right, `""` for a place left empty
@@ -2004,7 +2010,7 @@ tree.
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `barsToAdd`, `blocksToAdd` and `digits` (typed `true`), `blank`, `board` (an `octagon` one), `dashedBars`, `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd`, `blocksToAdd` and `digits` (typed `true`), `blank`, `board` (an `octagon` one), `dashedBars`, `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable`, `printed` and `steps` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). `drawn` that is all plain lines through whole and half squares goes by that rule. Any other art
   is typed once: the first row holds the shapes, and the next reader lays our drawing of them beside the page
   (`python3 tools/draw_art.py listener-1850 ~/1850.svg`, or `--value FILE` for one not typed yet; the file is never in the repository) and types `"same"`, or the

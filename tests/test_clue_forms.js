@@ -14,7 +14,7 @@ const PUZZLE = { id: "test-1", dimensions: { rows: 3, cols: 3 }, runningClues: t
 
 main(async () => {
   const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
-  const { preambleHTML } = await app("text");
+  const { preambleHTML, stepsHTML } = await app("text");
   const { markUp, plainClueHTML } = await app("marks"), { figureKeys, preambleFigures, renderFigures } = await app("figures");
   const open = (puz) => {
     S.P = JSON.parse(JSON.stringify(puz));
@@ -55,6 +55,9 @@ main(async () => {
     "a table stands under its words of the preamble");
   check(/^Key:<table class="boxed"><tr><td>P</.test(preambleHTML({ preamble: "Key: go", preambleTable: { after: "Key:", boxed: true, rows: [["P"], ["Q"]] } })),
     "a table the page rules in boxes says so");
+  check(stepsHTML({ list: ["Court.", "**1 <Back>."], marks: { "**": "Two transposed" }, notes: [{ steps: [1, 2], text: "_Salt_!" }] })
+    === '<ol class="steps"><li>Court.</li><li>**1 &lt;Back&gt;.</li></ol><div>** Two transposed</div><div>1, 2. <i>Salt</i>!</div>',
+    "the steps a page's clues are, with the footnote and the notes");
   check(preambleHTML({ preamble: "A & B" }) === "A &amp; B" && preambleHTML({}) === "", "a preamble with none is as printed");
   open(PUZZLE);
 

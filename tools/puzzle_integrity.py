@@ -258,6 +258,7 @@ import paired_letters  # letters entered as those a hidden phrase puts above the
 import shared_signs  # sharedSigns
 import square_values  # squaresHold
 import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
+import step_lists  # steps
 import open_grid
 import series as series_meta
 import az_letters
@@ -1073,7 +1074,7 @@ def backwards_faults(puzzle):
 
 def check_also_printed(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *also_label_faults(puzzle), *backwards_faults(puzzle),
-                                                              *preamble_table_faults(puzzle)))
+                                                              *preamble_table_faults(puzzle), *step_lists.faults(puzzle)))
 
 
 def bold_faults(puzzle):
