@@ -10991,6 +10991,9 @@ def main(argv=None):
         if puzzle["id"] != pid:
             row["result"] = f"gate: number and date disagree: the article is {puzzle['id']}"
             return
+        if why := damaged_print.lay(puzzle, damage_of(pid)):
+            row["result"] = why
+            return
         for c, _ in seconds:
             head = "{}-{}".format(*c["lights"][0])
             if head in linked_heads and not next(e for e in puzzle["entries"] if held_copies.light_of(e) == head).get("group"):
