@@ -137,7 +137,7 @@ def formed(level, key):
     """`bare` with `key` set as a puzzle that has that form would."""
     p = copy.deepcopy(bare)
     value = {"messages": [{}], "preambleGrants": [{"grants": ["letterStep"]}],
-             "fullSquares": [{"x": 0, "y": 0, "holds": "AB"}], "offGrid": [{}]}.get(key, True)
+             "fullSquares": [{"x": 0, "y": 0, "holds": "AB"}], "offGrid": [{}], "board": {"shape": "round"}}.get(key, True)
     if level == "puzzle":
         p[key] = value
         if key == "openGrid":   # the number an answer starts at: a page that prints none is a blank grid
