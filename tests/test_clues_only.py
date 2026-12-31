@@ -344,6 +344,13 @@ for given, lengths, want in ((["TALK", "OFTHE", "TOWN"], [4, 2, 7], [["TALK", "O
     if (got := clues_only._cuts(_line, 13, lengths, given)) != want:
         fails.append(f"_cuts of {given} with lengths {lengths} gave {got}, want {want}")
 
+# A figure the clue's asPrinted keeps is the clue's own word, and no count that ran in.
+_figure = {"text": "Could, eg, 1 Centigrade be right for melting this?", "enumeration": "7"}
+if not clues_only.junk_in_clue({"clues": {"down": [{"clue": _figure}]}}):
+    fails.append("junk_in_clue took a clue holding a stray number")
+if why := clues_only.junk_in_clue({"clues": {"down": [{"clue": {**_figure, "asPrinted": ["1"]}}]}}):
+    fails.append(f"junk_in_clue refused a number asPrinted keeps: {why}")
+
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)
