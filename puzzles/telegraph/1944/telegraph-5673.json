@@ -722,11 +722,32 @@
     "enumeration": "5"
    },
    "solution": "ODIUM",
-   "annotationWithheld": {
-    "why": "'Try alternation in gold minus me' gives ODIUM as the alternate letters of 'gold minus me', but every word is wordplay and no word of the clue as held defines the answer",
-    "clue": "Try alternation in gold minus me",
-    "answer": "ODIUM",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "Try alternation in",
+       "at": 0,
+       "note": "alternation means taking turns, so use every other letter and skip the ones between"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold minus me",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor is advised to switch in and out of precious metal alone.",
+     "walkthrough": "The count starts from the second letter, not the first. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minus"
+    }
    }
   },
   {
@@ -1155,11 +1176,38 @@
     "enumeration": "5"
    },
    "solution": "INDUS",
-   "annotationWithheld": {
-    "why": "'Given a trial it would refer to trade' says that INDUS with TRIAL added makes INDUSTRIAL, but no word of the clue as held defines INDUS, the river",
-    "clue": "Given a trial it would refer to trade",
-    "answer": "INDUS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Given a",
+       "at": 0,
+       "note": "given something extra, the missing word becomes a longer one, so take the extra piece away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it would refer to trade",
+       "at": 14,
+       "gives": "INDUSTRIAL",
+       "note": "industrial means to do with trade and manufacture"
+      },
+      {
+       "words": "trial",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If it were tested, the scheme would turn out to concern commerce.",
+     "walkthrough": "'Trial' suggests a test or a court case, but it is only there for its letters. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
    }
   },
   {

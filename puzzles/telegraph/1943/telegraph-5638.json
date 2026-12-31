@@ -1306,14 +1306,47 @@
    },
    "length": 3,
    "clue": {
-    "text": "In bed it is beater",
+    "text": "In bed it is beaten",
     "enumeration": "3"
    },
    "solution": "ASH",
-   "annotationWithheld": {
-    "why": "Clue as held is 'In bed it is beater (3)', apparently misprinted for 'beaten': ASH in BED makes BASHED (beaten), but no word in the clue defines ASH",
-    "clue": "In bed it is beater",
-    "answer": "ASH"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the missing word sits inside another one, so strip away what surrounds it"
+      },
+      {
+       "text": "it is",
+       "at": 7,
+       "note": "it is says what the whole thing amounts to, so work back from that longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beaten",
+       "at": 13,
+       "gives": "BASHED",
+       "note": "bashed means beaten or struck hard"
+      },
+      {
+       "words": "bed",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is thrashed while lying under the blankets.",
+     "walkthrough": "The bed is there for its letters, not for sleeping in. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -1370,11 +1403,38 @@
     "enumeration": "3"
    },
    "solution": "SOU",
-   "annotationWithheld": {
-    "why": "Clue as held is 'This red is of acid taste (3)': SOU followed by the clue's 'red' makes SOURED (of acid taste), but no word in the clue defines SOU, a French coin",
-    "clue": "This red is of acid taste",
-    "answer": "SOU",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the missing word, which is joined to another piece to make something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is of acid taste",
+       "at": 9,
+       "gives": "SOURED",
+       "note": "something soured has turned acid, as milk does"
+      },
+      {
+       "words": "red",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain red wine is too sharp to enjoy.",
+     "walkthrough": "'This red' suggests a wine, but the colour is there for its letters. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {
