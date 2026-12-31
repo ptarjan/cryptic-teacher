@@ -31,7 +31,7 @@ def page(starts=(("a", 1), ("b", 6), ("c", 11)), rows=ROWS):
                      "solution": "".join(PATH[n - 1] for n in row)} for y, row in enumerate(ROWS, 1)],
         "offGrid": [{"label": label, "clue": {"text": "A knight"}, "solution": word}
                     for label, word in zip("abc", ("ABCDE", "FGHIJ", "KLMNOP"))],
-        "solutions": {"origin": "published", "visits": {"rows": rows}}}
+        "source": {}, "solutions": {"origin": "published", "visits": {"rows": rows}}}
 
 
 def of(puzzle, rows=ROWS):
