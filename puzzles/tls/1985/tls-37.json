@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -587,15 +588,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "111 Iliad and Paradise Lost, for le instance, hold you in different 19 ways ——stoic!",
+    "text": "Iliad and Paradise Lost, for instance, hold you in different ways — stoic!",
     "enumeration": "9"
    },
    "solution": "EPICTETUS",
-   "annotationWithheld": {
-    "why": "Clue as held: '111 Iliad and Paradise Lost, for le instance, hold you in different 19 ways ——stoic!'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Iliad and Paradise Lost, for instance, hold you in different ways — stoic!' (OCR misread: the feed's '111', 'le' and '19' are stray marks from the page edge, and the wordplay reads whole without them), which is more than a misread and has no scan behind it.",
-    "clue": "111 Iliad and Paradise Lost, for le instance, hold you in different 19 ways ——stoic!",
-    "answer": "EPICTETUS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stoic",
+      "at": 68
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 39,
+       "note": "to hold something is to have it inside, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iliad and Paradise Lost, for instance",
+       "at": 0,
+       "gives": "EPICS",
+       "note": "Homer's and Milton's long heroic poems are both examples of this kind of verse"
+      },
+      {
+       "words": "you in different ways",
+       "at": 44,
+       "gives": "TETU",
+       "note": "'te' and 'tu' are two forms of the familiar 'you' in Latin and French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stoical reader finds that Homer and Milton each grip in their own fashion.",
+     "walkthrough": "The 'different ways' are two forms of one foreign pronoun, one after the other.",
+     "definitionFit": "He was a Greek philosopher of the first and second centuries AD who taught Stoicism, so he is a stoic by school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
    }
   },
   {

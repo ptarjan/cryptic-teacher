@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1042,15 +1043,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "German translation included",
+    "text": "Material for do-it-yourself with German translation included",
     "enumeration": "6"
    },
    "solution": "DIMITY",
-   "annotationWithheld": {
-    "why": "Held as 'German translation included' (6): MIT is German for 'with', but nothing gives D...Y and no word defines the fabric, so the clue is cut short. No page image exists to supply the rest.",
-    "clue": "German translation included",
-    "answer": "DIMITY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 52,
+       "note": "something included is put inside something else, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do-it-yourself",
+       "at": 13,
+       "gives": "DIY",
+       "note": "DIY is the usual abbreviation for home repairs and decorating done without a professional"
+      },
+      {
+       "words": "with German translation",
+       "at": 28,
+       "gives": "MIT",
+       "note": "the German word for 'with' is 'mit'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A home-improvement kit comes with instructions rendered into German.",
+     "walkthrough": "'With' is itself the word to be translated, not a link to the German.",
+     "definitionFit": "It is a strong cotton fabric woven with raised stripes or checks, used for bed hangings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
