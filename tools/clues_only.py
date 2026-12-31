@@ -968,7 +968,7 @@ def _altered_counts(record, entries):
     import enumeration
     import source_rows
     from groups import entry_id
-    row = source_rows.counts_altered(record["id"], record.get("preamble"))
+    row = source_rows.counts_altered(record.get("id"), record.get("preamble"))
     if not row:
         return (), None
     said = {entry_id(e): (sum(enumeration.counts(e["enumeration"])), e["length"]) for e in entries if e.get("enumeration")}

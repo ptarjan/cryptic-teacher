@@ -49,10 +49,12 @@ import re
 import sys
 from pathlib import Path
 
+import groups
 import puzzle_io
 import puzzle_paths
 import file_penguin_puzzle as filing
 import provenance
+import see_clue
 
 from normalise_linked_enumerations import normalise_record, resolve_groups
 from groups import entry_id
@@ -308,8 +310,19 @@ for path in puzzle_paths.puzzle_files("book"):
         if counted != cells:
             fails.append(where)
             print(f"  FAIL: {where}: leader counts {counted}, the group holds {cells}")
+        # A continuation its leader names in selfClued (docs/PUZZLE_FORMAT.md) is a light with a clue of its own as
+        # well: book-9029's 31-down is TRUE at its own clue and the end of OUT OF TRUE at 2-down. Its count is its own.
+        own = groups.self_clued(entry)
+        for gid in own:
+            clue = entries[gid]["clue"]
+            led = entries[gid].get("group") or [gid]        # it may head another linked answer
+            squares = sum(entries[g]["length"] for g in (led if led[0] == gid else [gid]))
+            if gid not in group[1:] or see_clue.pointer(entries[gid]) or \
+                    sum(int(n) for n in re.findall(r"\d+", clue.get("enumeration") or "")) != squares:
+                fails.append(where)
+                print(f"  FAIL: {where}: {gid} is called self-clued and has no clue and count of its own")
         for gid in group[1:]:
-            if entries[gid]["clue"].get("enumeration"):
+            if gid not in own and entries[gid]["clue"].get("enumeration"):
                 fails.append(where)
                 print(f"  FAIL: {where}: {gid} is a continuation and prints its own count")
 if groups_seen:
