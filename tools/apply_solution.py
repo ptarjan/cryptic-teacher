@@ -2092,6 +2092,8 @@ def promote_clues_only(record, fill):
     each an answer or {"answer", "definition"} as elsewhere."""
     if record.get("cluesUnplaced"):
         return promote_jigsaw(record, fill)
+    bare = fill.get(clues_only.UNNUMBERED) if record.get(clues_only.UNNUMBERED) else None
+    fill = {d: v for d, v in fill.items() if bare is None or d != clues_only.UNNUMBERED}
     if set(fill) != set(clues_only.DIRECTIONS) or not all(
             isinstance(v, list) for v in fill.values()):
         return None, None, [(f"{record['id']} is held clues-only: the fill is "
@@ -2099,6 +2101,8 @@ def promote_clues_only(record, fill):
                              "in the order the file lists them")]
     answers = {d: [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
                    for v in fill[d]] for d in clues_only.DIRECTIONS}
+    if bare is not None:
+        answers[clues_only.UNNUMBERED] = held_letters(record, bare, normalise)
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems

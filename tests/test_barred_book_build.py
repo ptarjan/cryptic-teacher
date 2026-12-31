@@ -58,6 +58,20 @@ grid, problems = built(loose, letters)
 check("a grid with room for a lost clue is not settled", (grid, "clue would be lost" in " ".join(problems)), (None, True))
 check("the same list, its page proving it whole, is", built({**loose, "id": "book-31029"}, letters), (CIPHER, []))
 
+# The page draws one down light with neither number nor clue, and numbers the rest as if it were not there.
+short, given = held("book-31044", DNB)
+at = next(i for i, light in enumerate(short["clues"]["down"])
+          if light["number"] not in {n["number"] for n in short["clues"]["across"]} and light["length"] > 4)
+number, bare = short["clues"]["down"].pop(at)["number"], given["down"].pop(at)
+for light in short["clues"]["across"] + short["clues"]["down"]:
+    light["number"] -= light["number"] > number
+check("without word of it the list settles nothing", built(short, given)[0], None)
+puzzle, problems = clues_only.promote({**short, "unnumbered": True}, {**given, "unnumbered": bare})
+check("a light with neither number nor clue is placed", (problems, puzzle and puzzle.get("bars")), ([], DNB))
+if puzzle:
+    check("it is held as an unclued run", ([light["solution"] for light in puzzle["unclued"]], puzzle["unnumberedRuns"][0]["length"],
+                                           len(puzzle["entries"])), ([bare], len(bare), len(light_cells(DNB)) - 1))
+
 check("a numbered list is solvable cold", clues_only.cold_solvable(record), True)
 for light in record["clues"]["down"]:
     light.pop("number")

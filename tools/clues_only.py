@@ -705,8 +705,8 @@ def _book_grid(record, answers, max_nodes, groups):
 
 
 def _printed_lights(record):
-    """[across, down]: `record`'s clues in entries_from_slots' shape."""
-    return [[[None, light.get("length"), "clues-only", {"clue": light["clue"].get("text"),
+    """[across, down]: `record`'s clues in entries_from_slots' shape, a blank for one the page left without words."""
+    return [[[None, light.get("length"), "clues-only", {"clue": " " if light["clue"].get("missing") else light["clue"].get("text"),
                                                         "enumeration": light["clue"].get("enumeration")}]
              for light in record["clues"][d]] for d in DIRECTIONS]
 
@@ -737,6 +737,10 @@ WHOLE_BARRED = {
 }
 
 
+# On a barred list and its fill: the page draws one light with neither a number nor a clue, whose answer the solve gives.
+UNNUMBERED = "unnumbered"
+
+
 def numbered(record):
     """Whether every clue `record` holds keeps the number its paper prints: what a barred grid is worked out from."""
     clues = record.get("clues") or {}
@@ -755,19 +759,54 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
     dims = record["dimensions"]
     if any(len(answers[d]) != len(record["clues"][d]) for d in DIRECTIONS):
         return None, ["the answers are not one a clue"]
-    got = barred_grid.settle_sizes([(light["number"], d, light.get("length"), word)
-                                    for d in DIRECTIONS for light, word in zip(record["clues"][d], answers[d])],
-                                   [(dims["cols"], dims["rows"])], max_nodes, whole=record["id"] in WHOLE_BARRED)
+    lights = [(light["number"], d, light.get("length"), word)
+              for d in DIRECTIONS for light, word in zip(record["clues"][d], answers[d])]
+    size, whole = (dims["cols"], dims["rows"]), record["id"] in WHOLE_BARRED
+    bare = answers.get(UNNUMBERED) if record.get(UNNUMBERED) else None
+    if record.get(UNNUMBERED) and not bare:
+        return None, ["the light with neither number nor clue has no answer, and nothing else says where it goes"]
+    got = (_with_unnumbered(lights, bare, size, max_nodes, whole) if bare else
+           barred_grid.settle_sizes(lights, [size], max_nodes, whole=whole))
     if got["status"] != "settled":
         return None, [f"no single barred grid holds these answers: {got['status']}, {got['why']}"]
-    found = [(n, cells[0][1], cells[0][0], len(cells), d) for (n, d), cells in light_cells(got["bars"]).items()]
+    cells = light_cells(got["bars"])
+    run = cells.pop(got["bare"]) if bare else None
+    # The page's numbers leave out the light it does not number.
+    shift = {n: n - bool(bare and n > got["bare"][0]) for n, _ in cells}
+    found = [(shift[n], at[0][1], at[0][0], len(at), d) for (n, d), at in cells.items()]
     entries, problems = entries_from_slots(found, *_printed_lights(record))
     if problems:
         return None, problems
-    puzzle, problems = _book_puzzle(record, entries, dims["cols"], dims["rows"])
-    if not problems:
-        puzzle["bars"] = got["bars"]
-    return puzzle, problems
+    puzzle, problems = _book_puzzle(record, entries, *size)
+    if problems:
+        return None, problems
+    puzzle["bars"] = got["bars"]
+    if bare:
+        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in run], "solution": bare}]
+        puzzle["unnumberedRuns"] = [{"x": run[0][1], "y": run[0][0], "direction": got["bare"][1], "length": len(run)}]
+    return puzzle, []
+
+
+def _with_unnumbered(lights, bare, size, max_nodes, whole):
+    """barred_grid.settle_sizes for a list whose page also draws one light, holding `bare`, with neither number nor
+    clue: it is tried at every place in the numbering, both ways, and one grid of them all has to be the only one.
+    `bare` in the result is (its number were it given one, its direction)."""
+    import barred_grid
+    last, spent, found = max(n for n, *_ in lights), 0, {}
+    for at in range(1, last + 2):
+        moved = [(n + (n >= at), *rest) for n, *rest in lights]
+        for way in DIRECTIONS:
+            got = barred_grid.settle_sizes([*moved, (at, way, len(bare), bare)], [size], max_nodes - spent, whole=whole)
+            spent += got["nodes"]
+            if got["status"] in ("several", "stopped"):
+                return got
+            if got["status"] == "settled":
+                found[tuple(got["bars"])] = {**got, "bare": (at, way)}
+            if len(found) > 1:
+                return {**got, "status": "several", "why": "more than one grid fits"}
+            if spent >= max_nodes:
+                return {**got, "status": "stopped", "why": f"the search stopped at {max_nodes} squares"}
+    return next(iter(found.values()), {"status": "none", "why": "no grid of this size fits"})
 
 
 # The jigsaw fitter's budget: a real 15x15 proves its one grid in a few hundred
