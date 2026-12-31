@@ -106,9 +106,9 @@ main(async () => {
   check(namedSquares(S.pick).map(spot).join(" ") === `${spot(last26)} ${spot(first1)}` && spot(S.cur) === spot(last26),
     "a line lights the squares its name gives by the edges");
   // Two diagrams, each numbered from 1 (openGrid `diagrams`): a line lights the number of its own; a piece's answer lights none.
-  const twice = labels.map((r) => r.map(() => "")), flat = (y) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length: 5, clue: { lines: [] } });
+  const twice = labels.map((r) => r.map(() => "")), wholeRow = (y) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length: 5, clue: { lines: [] } });
   twice[0][1] = "1"; twice[1][3] = "1";
-  open({ ...FIXTURE, squareLabels: twice, entries: [0, 1, 2, 3, 4].map(flat),
+  open({ ...FIXTURE, squareLabels: twice, entries: [0, 1, 2, 3, 4].map(wholeRow),
          openGrid: { way: "strips", diagrams: [{ heading: "A", rows: 1 }, { heading: "B", rows: 4 }], pieces: { heading: "Pieces", words: "" } },
          offGrid: ["A", "B", "Pieces"].map((heading) => ({ heading, label: "1", clue: { text: "Fit", enumeration: "3" } })) });
   const inEach = ["1-offgrid", "2-offgrid", "3-offgrid"].map((id) => { pickLine(S.byId[id], true); return namedSquares(S.pick).map(spot).join(" "); });

@@ -745,7 +745,7 @@ def test_running_text_names_the_squares_whose_cards_add_up_to_its_missing_words(
         done = copy.deepcopy(p)
         done["offGrid"][0]["clue"]["text"] = said
         for e, row in zip(done["entries"], rows):
-            e["solution"] = "".join(row)
+            e["solution"], e["split"] = "".join(row), "/".join(row)
         done["fullSquares"] = [{"x": row.index("10"), "y": y, "holds": "10"} for y, row in enumerate(rows)]
         done["openGrid"] = {"way": "sum", **({"words": words} if words is not None else {})}
         return open_grid.faults(done)
