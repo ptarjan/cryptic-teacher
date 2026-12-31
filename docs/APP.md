@@ -27,8 +27,7 @@ Terms used below:
 - **A puzzle that is not a cryptic has no cryptic rungs.** The index row's
   `style: "straight"` (`tools/puzzle_style.py`: the 1930 Listeners and Times,
   a 1970 Guardian run) drops the indicator, type and blocks rungs, leaving the
-  definition and the walkthrough, and `#puzzle-style` says above the clues why
-  (`#puzzle-style-elsewhere` where the puzzle has `wordplayElsewhere`: its clues do hold wordplay, for other answers).
+  definition and the walkthrough, and `#puzzle-style` says above the clues why.
   Difficulty, the family counts and the hinting queues leave these puzzles
   out or take them last. The picker, the archive and the puzzle page say
   "not rated" and why (`puzzle_style.UNRATED`), never a blank.

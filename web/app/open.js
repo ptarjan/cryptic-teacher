@@ -302,9 +302,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     showKeys();
     $("puzzle-unverified").textContent = unverifiedNote(S.meta, S.P);
     $("puzzle-unverified").classList.toggle("hidden", !S.meta.solutionsUnofficial);
-    const elsewhere = S.P.wordplayElsewhere === true;
-    $("puzzle-style").classList.toggle("hidden", S.meta.style !== "straight" || elsewhere);
-    if ($("puzzle-style-elsewhere")) $("puzzle-style-elsewhere").classList.toggle("hidden", !elsewhere);   // absent from a page cached before it
+    $("puzzle-style").classList.toggle("hidden", S.meta.style !== "straight");
     const reprinted = reprintNote(id);
     $("puzzle-reprint").textContent = reprinted;
     $("puzzle-reprint").classList.toggle("hidden", !reprinted);
