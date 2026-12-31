@@ -615,11 +615,45 @@
     "countFrom": "grid"
    },
    "solution": "PIE",
-   "annotationWithheld": {
-    "why": "This and 15 down mix to make a pirate: the clue only says that the answer and RAT together are an anagram of PIRATE, and no word defines the answer",
-    "clue": "This and 15 down mix to make a pirate",
-    "answer": "PIE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "This and",
+       "at": 0,
+       "note": "this stands for the missing word, which is pooled with another one"
+      },
+      {
+       "text": "mix to make",
+       "at": 17,
+       "note": "mixing disturbs the order, so the pooled letters are rearranged into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pirate",
+       "at": 29,
+       "gives": "PIRATE",
+       "note": "the word is used for its own letters, without the article"
+      },
+      {
+       "words": "15 down",
+       "at": 9,
+       "gives": "RAT",
+       "note": "the answer at 15 down is RAT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two ingredients are stirred together and a buccaneer is the result.",
+     "walkthrough": "The clue has no definition: take the letters of 15 down out of 'pirate' and rearrange what is left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mix"
+    }
    }
   },
   {
@@ -939,11 +973,49 @@
     "countFrom": "grid"
    },
    "solution": "ROE",
-   "annotationWithheld": {
-    "why": "Mixed tail of 18 down: the clue only says to rearrange OER, the end of WRONGDOER, and no word defines the answer",
-    "clue": "Mixed tail of 18 down",
-    "answer": "ROE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed",
+       "at": 0,
+       "note": "something mixed has had its order disturbed, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tail of",
+         "at": 6,
+         "note": "a tail is the hind part, so only the closing letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "18 down",
+         "at": 14,
+         "gives": "WRONGDOER",
+         "note": "the answer at 18 down is WRONGDOER"
+        },
+        {
+         "gives": "WRONGD"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something odd has happened to the hind end of another entry.",
+     "walkthrough": "Solve 18 down first: this clue has no definition and only says where its three letters come from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -960,11 +1032,37 @@
     "countFrom": "grid"
    },
    "solution": "LID",
-   "annotationWithheld": {
-    "why": "Unmixed tail of 20 down: the clue only says to take the last three letters of SQUALID, and no word defines the answer",
-    "clue": "Unmixed tail of 20 down",
-    "answer": "LID",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unmixed tail of",
+       "at": 0,
+       "note": "a tail is the hind part, and unmixed says its letters stay in the order they are printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "20 down",
+       "at": 16,
+       "gives": "SQUALID",
+       "note": "the answer at 20 down is the word for filthy and wretched"
+      },
+      {
+       "gives": "SQUA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hind end of another entry has been left just as it was.",
+     "walkthrough": "Solve 20 down first. 'Unmixed' is there because the clue to 21 down asks for a mixed tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
