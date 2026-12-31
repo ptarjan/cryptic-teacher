@@ -45,12 +45,12 @@ Fix and rerun. A pass files the fill and prints the copy to annotate.
 A blog puzzle takes no model fill ("not written" is no error): give its answers in your `_ann` file.
 
 Annotate each `(MODEL)` answer from its wordplay. Once `annotate_check.py` says `clean`,
-end with the confidence line.
+end with the confidence line, no summary.
 
 ## Method
 
 1. **Cold pass.** Answer only clues you are sure of.
-2. **Crossing pass.** Work the entries with the most letters crossed.
+2. **Crossing pass.** Work the most-crossed entries.
 3. **Last few.** When the crossings refuse a parse, the parse is wrong.
 
 The check misses two wrong answers sharing a crossing letter, and an answer
