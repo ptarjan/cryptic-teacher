@@ -41,7 +41,9 @@ def row_problems(pid, eid, row, puzzle):
         out.append(f"{pid} {eid}: corrects {served!r} to itself")
     if len(served) != len(corrected) or len(corrected) != entry["length"]:
         out.append(f"{pid} {eid}: {served}/{corrected} against a light of {entry['length']}")
-    if not (source_rows.is_bare_letters(served) and source_rows.is_bare_letters(corrected)):
+    # A puzzle answered in another alphabet (Listener 274, Greek) holds its capitals and no letter of ours.
+    bare = (lambda w: source_rows.is_grid_answer(w, puzzle)) if source_rows.own_alphabet(puzzle) else source_rows.is_bare_letters
+    if not (bare(served) and bare(corrected)):
         out.append(f"{pid} {eid}: {served}/{corrected} is not bare letters")
     if len(why) < 40:
         out.append(f"{pid} {eid}: the note is not evidence")

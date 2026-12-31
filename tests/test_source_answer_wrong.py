@@ -56,6 +56,22 @@ from _check import got_want_below as same, fails
 
 # That every row names a real entry which holds what the row says is asked where every puzzle is read, in
 # tests/test_puzzle_invariants.py (_source_rows.Rows).
+print("a row is in the letters its puzzle is answered in")
+
+
+def bare_faults(served, corrected, **keys):
+    puzzle = {**keys, "entries": [{"number": 1, "direction": "across", "length": len(corrected), "solution": corrected}]}
+    row = (served, corrected, "a note long enough to be taken for the evidence a row needs")
+    return sum("is not bare letters" in p for p in row_problems("x-1", "1-across", row, puzzle))
+
+
+same("Greek capitals in a Greek puzzle", bare_faults("ΙΣΕΡΙΥ", "ΙΣΕΡΙΑ", alphabet="greek"), 0)
+same("none in a puzzle that names no alphabet", bare_faults("ΙΣΕΡΙΥ", "ΙΣΕΡΙΑ"), 1)
+same("and none of ours in a Greek one", (bare_faults("ISERIU", "ΙΣΕΡΙΑ", alphabet="greek"), bare_faults("ISERIU", "ISERIA", alphabet="greek")), (1, 1))
+same("small or accented letters are not the grid's", bare_faults("ισεριυ", "ΙΣΕΡΙΑ", alphabet="greek"), 1)
+same("A-Z as ever", (bare_faults("ISERIU", "ISERIA"), bare_faults("ISE-IU", "ISERIA")), (0, 1))
+
+
 print("the correction happens, and only where the table says")
 
 
