@@ -812,11 +812,32 @@
     "countFrom": "grid"
    },
    "solution": "GET",
-   "annotationWithheld": {
-    "why": "'Only half a target': half of 'target' gives GET, but every word of the clue is wordplay and no word defines the answer",
-    "clue": "Only half a target",
-    "answer": "GET",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Only half a",
+       "at": 0,
+       "note": "half of something is one of its two equal parts, and here it is the second part that is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "target",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archer has just a portion of the board to aim at.",
+     "walkthrough": "The clue does not say which half to keep; the crossing letters settle that it is the second. It has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "target"
+    }
    }
   },
   {
@@ -1159,11 +1180,40 @@
     "countFrom": "grid"
    },
    "solution": "ESSENE",
-   "annotationWithheld": {
-    "why": "'Essence lacking century': 'Essence' without C for century gives ESSENE, but every word of the clue is wordplay and no word defines the answer",
-    "clue": "Essence lacking century",
-    "answer": "ESSENE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 8,
+       "note": "to lack something is to be without it, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Essence",
+       "at": 0,
+       "gives": "ESSENCE",
+       "note": "the word is used as it is printed, before anything is taken away"
+      },
+      {
+       "words": "century",
+       "at": 16,
+       "gives": "C",
+       "note": "a century is a hundred, and C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perfume or a spirit seems to be missing a hundred years.",
+     "walkthrough": "The clue has no separate definition: every word goes to the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
    }
   },
   {
