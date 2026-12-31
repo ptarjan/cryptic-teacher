@@ -2066,12 +2066,24 @@ def annex_said(typings, stem):
                         for d in typings])
 
 
+def body_of(rows, grid, printed):
+    """`printed`, the numbers our reader read on `grid`, at their places in the typed `rows`, where `grid` is those rows
+    but for the ones above and below that are narrower at both ends (a foot under the diagram, Listener 3203: our reader boxes the
+    widest part), square for square and bar for bar; else None."""
+    grid, rows = list(grid), list(rows)
+    wide = [y for y, row in enumerate(rows) if not (row[0] == row[-1] == "#")]
+    if not wide or len(grid) == len(rows) or grid != rows[wide[0]:wide[-1] + 1]:
+        return None
+    return [[y + wide[0], x, n] for y, x, n in printed]
+
+
 def unlike_ours(ours, rows, at, beside_right=False):
     """(the numbers our reader read off a grid of the typed `rows`' size, None), or (None, why): it read none, or one that
     is not the number `at` ({cell: number}) has there. A grid of ours one row or column larger is of that size where that
     line is no part of the grid (without_strip); it must then have the typed one's every bar too. With a grid typed to
     the right of the numbered one (`beside_right`, annex.py), a wider grid of ours holds both: the numbered one is its
-    left columns, and a number it read past them is one the typed grid has not."""
+    left columns, and a number it read past them is one the typed grid has not. A grid of ours may be the typed one
+    less its narrower rows (body_of)."""
     def size(grid):
         return len(grid), len(grid[0])
 
@@ -2079,6 +2091,8 @@ def unlike_ours(ours, rows, at, beside_right=False):
     read = [printed for grid, printed in seen if size(grid) == size(rows)]
     if not read and beside_right:
         read = [printed for grid, printed in seen if len(grid) == len(rows) and len(grid[0]) > len(rows[0])]
+    if not read:
+        read = [there for grid, printed in seen if (there := body_of(rows, grid, printed))]
     if not read and seen:
         cut = [c for grid, printed in seen for c in without_strip(grid, printed) if size(c[0]) == size(rows)]
         read = [printed for grid, printed in cut if grid == list(rows)]
@@ -3110,7 +3124,55 @@ def parted_puzzle(fgl, laid, rows, numbers, preamble):
     return puzzle, own, None
 
 
-def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, seen=None):
+#: A preamble that says each clue leads to one or more answers and the number in brackets after it is how many, not a length
+#: ("clues to one or more answers (in entry order ...) as indicated by the bracketed numbers", Listener 3203).
+COUNTS_ANSWERS = re.compile(
+    r"\b(?:one|two)\s+or\s+more\s+(?:answers|words|solutions)\b[^.]*\b(?:indicated|shown|given)\s+by\s+the\s+(?:bracketed\s+(?:numbers?|figures?)"
+    r"|(?:numbers?|figures?)\s+in\s+(?:brackets|parentheses))"
+    r"|\b(?:bracketed\s+(?:numbers?|figures?)|(?:numbers?|figures?)\s+in\s+(?:brackets|parentheses))\s+(?:indicates?|shows?|gives?|(?:is|are))\s+"
+    r"(?:the\s+number\s+of|how\s+many)\s+(?:answers|words|solutions)\b", re.IGNORECASE)
+
+
+def counting_answers(lines, preamble):
+    """The clue `lines`, on a page whose `preamble` says the number in brackets counts a clue's answers (COUNTS_ANSWERS), with
+    that number in the clue's words, for `enumeration` is a length; any other page's as they are."""
+    if not COUNTS_ANSWERS.search(" ".join((preamble or "").split())):
+        return lines
+    out = []
+    for line in lines:
+        clue = dict(line["clue"])
+        if count := clue.pop("enumeration", None):
+            clue["text"] = f"{clue['text']} ({count})"
+        out.append({**line, "clue": clue})
+    return out
+
+
+def lines_by_edge(puzzle, edges):
+    """Why the clue lines of `puzzle` (`offGrid`), labelled as the page labels its rows or columns outside the grid (`edges`, its
+    `edgeLabels`), are not each for the one light of its row or column; None where they are, each then given that light
+    (`among`), or where no line has such a label. A label on two rows, a row of no light or of two, and a light or a line left over
+    are each refused: the page does not say which line is for which light."""
+    ways = {"left": ("across", "y"), "right": ("across", "y"), "top": ("down", "x"), "bottom": ("down", "x")}
+    lines = [line for line in puzzle["offGrid"] if not line.get("noAnswer") and not line.get("notEntered")]
+    names = [str(line.get("label") or "") for line in lines]
+    sides = {side: said["labels"] for side, said in (edges or {}).items() if side in ways and set(names) & {*filter(None, said["labels"])}}
+    if not lines or not sides:
+        return None
+    if len({ways[side] for side in sides}) > 1 or len({tuple(labels) for labels in sides.values()}) > 1:
+        return "the clue lines are labelled as both the rows and the columns are, or as two sides label them differently"
+    (way, axis), labels = ways[next(iter(sides))], next(iter(sides.values()))
+    bare = [e for e in puzzle["entries"] if "lines" in e["clue"]]
+    if sorted(names) != sorted(filter(None, labels)) or len(set(names)) != len(names) or len(bare) != len(lines):
+        return "the labels of the clue lines are not those beside the grid, one to each light with no clue"
+    for line, name in zip(lines, names):
+        there = [e for e in bare if e["direction"] == way and e["position"][axis] == labels.index(name)]
+        if len(there) != 1:
+            return f"{name} labels {len(there)} lights with no clue"
+        line["among"] = [held_copies.light_of(there[0])]
+    return None
+
+
+def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, seen=None, edges=None):
     """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose clue `lines` go where
     they fit, among lights it prints no number for: its numbers run 1, 2, 3 ... on light starts, each a clued light's, and
     the lights with no clue are as many, and as long, as the lines and the preamble make them (loose_misfit). None says
@@ -3118,8 +3180,10 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     even where its first square has the number of a clued light that crosses it there. A printed number with no clue is an
     unclued light's where the page's rows of what was `seen` on the whole of it (seen_rows) say so, and it keeps that
     number. A numbered clue may be for two lights ("39, 40"), as on any grid. `proof`: the page's row of
-    unclued_miscount, whose printed solution says how many lights are unclued where the preamble does not. Else (None, {}, why)."""
+    unclued_miscount, whose printed solution says how many lights are unclued where the preamble does not. `edges`: the
+    labels the page prints beside its rows and columns, which may be those of its lines (lines_by_edge). Else (None, {}, why)."""
     import reconstruct_grid as rg
+    lines = counting_answers(lines, preamble)
     clues, given, usual, rest = laid["clues"], {}, {}, []
     lights = rg.light_cells(rows)
     if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)) \
@@ -3163,7 +3227,10 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
         else:
             e["number"] = int(usual[lid].split("-")[0])
     puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
-    puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True, "offGrid": lines})
+    puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True,
+                   "offGrid": [dict(line) for line in lines]})
+    if not headed and (why := lines_by_edge(puzzle, edges)):
+        return None, {}, why
     if headed:
         puzzle["headLetters"] = {"x": 0, "y": 0}
         if why := head_letters.faults(puzzle):
@@ -3380,8 +3447,14 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     elif parted:
         puzzle, own, why = (None, {}, "loose clues") if loose else parted_puzzle(fgl, laid, rows, carried[0], preamble)
     else:
-        proof = unclued_miscount.ROWS.get(pid)
-        puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble, proof, seen_rows().get(pid))
+        proof, edges = unclued_miscount.ROWS.get(pid), {}
+        if looks := seen_shapes().get(pid, {}).get("edgeLabels"):
+            said, why = shape_values({"edgeLabels": looks})
+            if why:
+                return None, {}, why
+            edges = said["edgeLabels"]
+        loose = counting_answers(loose, preamble)
+        puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble, proof, seen_rows().get(pid), edges)
         if not why:
             to_usual = {f"{carried[0][c[0]]}-{d}": f"{n}-{d}" for (n, d), c in rg.light_cells(rows).items()
                         if c[0] in carried[0]}

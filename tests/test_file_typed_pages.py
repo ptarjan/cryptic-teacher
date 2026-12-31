@@ -1414,6 +1414,49 @@ def test_lights_that_are_not_clued_are_said_unclued():
     assert not typed.SAYS_UNCLUED.search("The definition is not always clued first.")
 
 
+def test_our_reader_s_grid_less_a_narrower_foot_tries_the_typed_one():
+    body, foot = [".b..", "...r", "...."], ["#..#", "#..#"]
+    def ours(rows):
+        return [{"grid": {"rows": rows}, "fit": {"printed": [[0, 0, 1], [1, 1, 3]]}}]
+    at = {(0, 0): 1, (1, 1): 3}
+    assert typed.unlike_ours(ours(body), [*body, *foot], at) == ([[0, 0, 1], [1, 1, 3]], None)
+    head = {(y + 2, x): n for (y, x), n in at.items()}
+    assert typed.unlike_ours(ours(body), [*foot, *body], head) == ([[2, 0, 1], [3, 1, 3]], None)
+    assert "does not number" in typed.unlike_ours(ours(body), [*body, *foot], {**at, (1, 1): 4})[1]
+    for wrong in ([".b..", "....", "...."], body[:2]):     # another bar, a row of the full width missed
+        assert "our reader's grid is" in typed.unlike_ours(ours(wrong), [*body, *foot], at)[1]
+    assert "our reader's grid is" in typed.unlike_ours(ours(body), [*body, "#..."], at)[1]
+
+
+#: Listener 3203's words.
+BRACKETS_COUNT = ("Across clues by row I-X consist of clues to one or more answers (in entry order, run together but not "
+                  "overlapping) as indicated by the bracketed numbers.")
+
+
+def test_a_bracketed_number_the_preamble_calls_a_count_of_answers_is_no_length():
+    lines = [{"label": "I", "clue": {"text": "Wine turned heavy", "enumeration": "3"}}, {"label": "II", "clue": {"text": "Bare"}}]
+    for said in (BRACKETS_COUNT, "The number in brackets is the number of answers.", "Bracketed figures show how many words each clue gives."):
+        assert [line["clue"] for line in typed.counting_answers(lines, said)] == [{"text": "Wine turned heavy (3)"}, {"text": "Bare"}], said
+    for said in ("", "Bracketed numbers are the lengths of the answers.", "Each clue leads to one or more answers. Lengths are shown."):
+        assert typed.counting_answers(lines, said) is lines, said
+    assert lines[0]["clue"]["enumeration"] == "3"
+
+
+def test_lines_labelled_as_the_rows_are_each_go_to_the_one_light_of_their_row():
+    def page(names=("I", "II"), at=(0, 2)):
+        return {"entries": [{"number": n, "direction": "across", "position": {"x": 0, "y": y}, "clue": {"lines": []}} for n, y in enumerate(at, 1)],
+                "offGrid": [{"label": name, "clue": {"text": "A clue"}} for name in names]}
+    edges = {"left": {"labels": ["I", "", "II"]}}
+    good = page()
+    assert typed.lines_by_edge(good, edges) is None and [line["among"] for line in good["offGrid"]] == [["1-across"], ["2-across"]]
+    for plain in (page(names=("a", "b")), page(names=("", ""))):     # not the page's row labels: which light is not said
+        assert typed.lines_by_edge(plain, edges) is None and not any("among" in line for line in plain["offGrid"])
+    assert typed.lines_by_edge(page(), {}) is None
+    for wrong in (page(names=("I", "I")), page(names=("I", "III")), page(at=(0, 1)), page(at=(0, 0)), page(at=(0, 2, 2)), page(names=("I",))):
+        assert typed.lines_by_edge(wrong, edges), wrong
+    assert "both" in typed.lines_by_edge(page(), {**edges, "top": {"labels": ["I", "II"]}})
+
+
 def test_a_told_barred_grid_leaves_its_unnumbered_runs_of_two():
     import file_gale_listener as fgl
     rows = ["....", ".r..", "....", "...."]

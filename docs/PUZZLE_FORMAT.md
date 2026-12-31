@@ -542,7 +542,8 @@ order, before any alteration (Listener 3509): each line's `solution` is its own 
 Where the page says a line's answer goes in one of a few lights and leaves which to the solver, the item has
 `"among": ["1-down", "2-down"]` (Listener 4221, two clues for each two radii side by side). As many lines name those lights as
 there are of them, and a solved light names one of its own (`puzzle_integrity.among_faults`). On an `isometric` board alone lines share some
-lights and not others (Listener 1789, each clue for one of two sides of a solid), as many answers in all as lights. A line may name one light alone. With `answers: 4` one goes in each of four, in no told order. The app has a button at the line
+lights and not others (Listener 1789, each clue for one of two sides of a solid), as many answers in all as lights. A line may name one light alone: where the lines are labelled as the page labels its rows or columns outside the grid (`edgeLabels`), each is for the one light
+of its row (Listener 3203, `file_typed_pages.lines_by_edge`; there the number in brackets is how many answers run together in the row, so it stays in `clue.text`). With `answers: 4` one goes in each of four, in no told order. The app has a button at the line
 for each light, and at a light shows the clues it may answer, but not which.
 
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
@@ -1861,7 +1862,7 @@ tree.
     On a side that has `edgeLabels` too, begin it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
-  for each column or row and `""` for none, and its `caption`, printed outside them:
+  for each column or row (three characters at most, or a Roman numeral of four, "VIII") and `""` for none, and its `caption`, printed outside them:
   `{"top": {"labels": ["1", "2", ...], "caption": "NORTH"}, "left": {"labels": ["A", ...]}}`.
   A clue that names squares by them keeps the name as its entry's `label` (`edge_faults`).
   A side the page divides in equal parts, each with its name ("Section A" beside the upper rows, "Section B" beside the lower), has
