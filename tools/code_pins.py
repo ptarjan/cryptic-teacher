@@ -759,6 +759,10 @@ STANDS = {
     # read or join changes. The keys named are those the results stand under.
     "92683c65aa846339": "a6548a3fab6bc688",  # the readKey: laptop_ocr.read_key, warm_first
     "52cb3d2e53fab539": "864478899b99e355",  # file_gale_listener's join_key
+    # A loose page's numbered clue may be for two lights, a loose line's count may be of the word clued, and U = up turns a
+    # down light (listener-1727): no scan is read or joined otherwise.
+    "142be76755a1d504": "a6548a3fab6bc688",  # the readKey: laptop_ocr.read_key, warm_first
+    "398928bcf77d95c4": "864478899b99e355",  # file_gale_listener's join_key
 }
 
 

@@ -2554,13 +2554,18 @@ def turned_lights(labels, lights, preamble, squares=()):
 
 #: A page's key to a letter after its clue numbers, "R = reversed.": each light so marked is entered backwards.
 KEYED_BACK = re.compile(r"(?<![\w.])R\s*=\s*revers", re.IGNORECASE)
+#: And its key to the letter of a down light that is, "U = up" (Listener 1712).
+KEYED_UP = re.compile(r"(?<![\w.])U\s*=\s*up\b", re.IGNORECASE)
 
 
 def marked_back(puzzle):
-    """The lights of `puzzle` whose `label` marks their own number R ("*63R", "19R., 64 down R"), where its preamble has the
-    key (KEYED_BACK)."""
-    return {held_copies.light_of(e) for e in puzzle["entries"] if re.match(rf"\W*{e['number']}R\b", e.get("label") or "")} \
-        if KEYED_BACK.search(puzzle.get("preamble") or "") else set()
+    """The lights of `puzzle` whose `label` marks their own number R ("*63R", "19R., 64 down R"), and the down lights it
+    marks U, each where its preamble has the key to that letter (KEYED_BACK, KEYED_UP)."""
+    said = puzzle.get("preamble") or ""
+    marks = {"across": "R" * bool(KEYED_BACK.search(said))}
+    marks["down"] = marks["across"] + "U" * bool(KEYED_UP.search(said))
+    return {held_copies.light_of(e) for e in puzzle["entries"] if (keyed := marks[e["direction"]])
+            and re.match(rf"\W*{e['number']}[{keyed}]\b", e.get("label") or "")}
 
 
 def label_clues(puzzle, labels):
@@ -3082,12 +3087,10 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     which line it answers, or that it is unclued: each is filed `unnumbered`, under a number after the last printed one,
     even where its first square has the number of a clued light that crosses it there. A printed number with no clue is an
     unclued light's where the page's rows of what was `seen` on the whole of it (seen_rows) say so, and it keeps that
-    number. `proof`: the page's row of unclued_miscount, whose printed solution says how many lights are unclued where
-    the preamble does not. Else (None, {}, why)."""
+    number. A numbered clue may be for two lights ("39, 40"), as on any grid. `proof`: the page's row of
+    unclued_miscount, whose printed solution says how many lights are unclued where the preamble does not. Else (None, {}, why)."""
     import reconstruct_grid as rg
     clues, given, usual, rest = laid["clues"], {}, {}, []
-    if grouped := sorted(k for k, c in clues.items() if c.get("group")):
-        return None, {}, f"linked clues {grouped}"
     lights = rg.light_cells(rows)
     if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)) \
             or set(numbers) - {cells[0] for cells in lights.values()}:
@@ -3098,8 +3101,10 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
             given[f"{n}-{way}"], usual[f"{n}-{way}"] = clues[key], key
         else:
             rest.append((way, cells[0], f"{n}-{way}", len(cells)))
-    if odd := sorted(set(clues) - set(usual.values())):
+    ours = {key: lid for lid, key in usual.items()}
+    if odd := sorted({*clues, *(g for c in clues.values() for g in c.get("group") or ())} - set(ours)):
         return None, {}, f"clues without a light: {odd}"
+    given = {lid: {**c, "group": [ours[g] for g in c["group"]]} if c.get("group") else c for lid, c in given.items()}
     stray = set(numbers.values()) - {int(k.split("-")[0]) for k in clues}
     bare = {lid: f"{numbers[cell]}-{way}" for way, cell, lid, _ in rest if numbers.get(cell) in stray}
     if stray and (set(seen or ()) != set(bare.values()) or len(bare) != len(stray)
@@ -3121,6 +3126,8 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     under = {lid: last + k for k, (_, _, lid, _) in enumerate(sorted(r for r in rest if r[2] not in bare), 1)}
     for e in puzzle["entries"]:
         lid = held_copies.light_of(e)
+        if e.get("group"):
+            e["group"] = [usual[g] for g in e["group"]]
         if lid in under:
             e.update({"number": under[lid], "unnumbered": True, "clue": {"lines": []}})
         else:
@@ -3352,7 +3359,8 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
             told = [paper_notes.mended(proof, t) for t in whole]
             why = (next(filter(None, (unclued_counts.loose_misfit(t, loose, sizes) for t in told)), None)
                    or numbered_fit(fgl, rows, {k: (c.get("text"), c.get("enumeration")) for k, c in laid["clues"].items()},
-                                   to_usual, preamble)
+                                   to_usual, preamble,
+                                   groups={k: c["group"] for k, c in laid["clues"].items() if c.get("group")})
                    or unlike_ours(ours, rows, carried[0])[1])
     return puzzle, own, f"held: {re.sub('^(held|gate): ', '', why)}" if why else None
 

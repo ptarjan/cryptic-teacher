@@ -10,6 +10,7 @@ import _calls
 import _path  # puts tools/ on sys.path
 import annotation
 import apply_solution
+import file_gale_listener as fgl
 import file_typed_pages as typed
 import groups
 import page_puzzle
@@ -197,6 +198,8 @@ def test_a_light_marked_reversed_turns_and_one_named_by_two_numbers_bends():
     other = {"number": 2, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "x"}, "label": "2R", "solution": "TAC"}
     page = {"preamble": "R = reversed.", "dimensions": {"cols": 3, "rows": 3}, "entries": [e, other]}
     assert typed.marked_back(page) == {"2-across"} and typed.marked_back({**page, "preamble": "R = Right"}) == set()
+    up = {**page, "entries": [{**e, "label": "4U"}, other]}     # "U = up" is a key of its own (Listener 1712)
+    assert typed.marked_back(up) == {"2-across"} and typed.marked_back({**up, "preamble": "R = reversed, U = up"}) == {"2-across", "4-down"}
     assert typed.turn_lights(page, typed.marked_back(page)) is None
     typed.bend_lights(page, {"4-down": (7, (1, 1))}, {(1, 1): 7, (1, 2): 4, (0, 0): 2})
     laid = {entry_id(e): e for e in page["entries"]}
@@ -348,6 +351,31 @@ def test_a_line_may_be_clue_to_several_answers():
                                   "entries": [{"length": 6, "clue": {"lines": [1]}}] * 2}, "1-offgrid") == 12
     assert "beside a count they print" in loose_misfit("", lines, [5] * 5)
     assert "answers, but the puzzle has no looseClues" in refusal(lambda p: (two(p), own_clues(p), p.pop("looseClues")))
+
+
+def test_a_count_of_the_word_clued_is_no_lights_length():
+    # Listener 1727: a line clues one partner of a firm, with its count, and the other is entered
+    lines = [{"clue": {"text": "Clue", "enumeration": str(n)}} for n in (5, 3)]
+    partner = "Each leads to a business name whose partner is to be inserted in one of the unnumbered spaces."
+    said = f"{partner} Numbers in brackets refer to the clued words."
+    assert loose_misfit(said, lines, [6, 7]) is None
+    assert "2 clue lines" in loose_misfit(said, lines, [6, 7, 8])
+    assert "are not the counts" in loose_misfit(partner, lines, [6, 7])
+    assert "are not the counts" in loose_misfit("Numbers in brackets refer to the clued words.", lines, [6, 7])
+
+
+def test_a_numbered_clue_for_two_lights_among_loose_lines():
+    # a 3x3 page that numbers its second and third rows alone, "1, 2" one clue (Listener 1727's "39, 40")
+    def build(*group):
+        laid = {"id": "listener-9999", "number": 9999, "name": "Made up", "date": "2000-01-01", "source": {"url": "u"},
+                "clues": {"1-across": {"text": "Both", "enumeration": "6", "group": list(group)}, "2-across": {"text": "See 1"}}}
+        lines = [{"label": ch, "clue": {"text": f"Clue {ch}"}} for ch in "abcd"]
+        return typed.unnumbered_puzzle(fgl, laid, ["..."] * 3, lines, {(1, 0): 1, (2, 0): 2}, "")
+    puzzle, _, why = build("1-across", "2-across")
+    assert why is None
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    assert by_id["1-across"]["group"] == ["1-across", "2-across"] and by_id["1-across"]["position"] == {"x": 0, "y": 1}
+    assert build("1-across", "3-across")[2] == "clues without a light: ['3-across']"
 
 
 def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():

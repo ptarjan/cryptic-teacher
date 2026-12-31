@@ -140,6 +140,11 @@ def unentered(preamble, lines, sizes):
 #: also appears as a 12th unnumbered entry)", over eleven clue lines (Listener 3591).
 ONE_MORE = re.compile(rf"\balso\s+appears\s+as\s+an?\s+(\d+)(?:st|nd|rd|th)\s+(?:unnumbered|un-?clued)\s+{LIGHTS}\b", re.IGNORECASE)
 
+#: The words a line clues are not those entered, and its count is of the word clued: "leads to a business name whose partner
+#: is to be inserted ... Numbers in brackets refer to the clued words" (Listener 1727)
+OTHER_ENTERED = re.compile(r"\bwhose\s+\w+\s+(?:is|are)\s+to\s+be\s+(?:inserted|entered)\b", re.IGNORECASE)
+COUNTS_THE_CLUED = re.compile(r"\b(?:numbers|figures)\s+in\s+brackets\s+refer\s+to\s+the\s+clued\s+words\b", re.IGNORECASE)
+
 
 #: Chains that run through lettered squares of the grid, each by its own route: "Six 'chains' join the top left corner of
 #: the diagram to the bottom right ... the six routes are via the squares ADM, ACLM, ..., and AJM" (Listener 2349). The
@@ -161,7 +166,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
     one for each unclued light it counts; a count it gives of the lines is theirs; and each line's own count, printed on
-    every line or on none, is the length of a light, all the lights where none is unclued. Where it speaks of unclued
+    every line or on none, is the length of a light, all the lights where none is unclued, unless the preamble says it counts
+    the word clued and another is entered (COUNTS_THE_CLUED). Where it speaks of unclued
     lights and gives no number, they are those left over, which the lines' own counts, each the length of a light, bear
     out. `altered`, the page's counts_altered row, says how many of those counts are not their light's."""
     if lines and all(line.get("noAnswer") for line in lines):
@@ -222,6 +228,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
               or (enumeration.worded(line["clue"].get("text")) or (0,))[0] for line in answers]
     if any(counts) and (size or not all(counts)):
         return "some clue lines print a count and some none, or beside one the preamble gives"
+    if not size and OTHER_ENTERED.search(text) and COUNTS_THE_CLUED.search(text):
+        return None
     wanted = Counter([size] * (len(answers) * each) if size else filter(None, counts))
     if (odd := (wanted - Counter(sizes)).total()) and not (altered and odd <= (altered["changed"] or altered["most"] or len(answers))):
         return "the lengths of the lights with no clue are not the counts of the clue lines"
