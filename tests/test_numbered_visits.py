@@ -26,6 +26,7 @@ def page(starts=(("a", 1), ("b", 6), ("c", 11)), rows=ROWS):
     for letter, n in starts:
         next(m for m in marks if (m["x"], m["y"]) == at[n])["text"] = letter
     return {
+        "id": "listener-3257", "number": 3257,
         "preamble": SAID, "marked": marks, "dimensions": {"cols": 6, "rows": 6},
         "entries": [{"number": y, "direction": "across", "position": {"x": 1, "y": y}, "length": 4,
                      "solution": "".join(PATH[n - 1] for n in row)} for y, row in enumerate(ROWS, 1)],

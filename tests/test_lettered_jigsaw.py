@@ -39,7 +39,7 @@ spaced = [line.replace("{}", " ...") for line in LINES]
 clues, why = read(one, spaced)
 if why or [count for _, count in clues or ()] != ["7", "7", "7", "2, 3", "5", "5", "5"]:
     fails.append(f"a letter's two clues were not read as two: {clues} {why}")
-elif clues[1][0] != "(B) Planted second" or clues[2][0] != "(B) Planted third answer" or clues[4][0] != "(C) ... and fifth":
+elif clues[1][0] != "(B) Planted second" or clues[2][0] != "(B) Planted third answer" or clues[4][0] != "(C) … and fifth":
     fails.append(f"the clues lost their letter or words: {clues}")
 elif why := ftp.lettered_fill(clues, GRID):
     fails.append(f"counts that fill the grid were refused: {why}")
