@@ -31,7 +31,7 @@ A.TOOLS = tmp
 Q.PATH = tmp / "shape_reannotate.json"
 Q.PATH.write_text("[]")
 Q.head_rows = lambda pid: {}
-Q.findings = lambda e, ann=None, pid=None: []
+Q.findings = lambda e, ann=None, pid=None, held=None: []
 Q.regressions = lambda e, n: []
 A.landed = lambda ann, *rest, **kw: copy.deepcopy(ann)
 

@@ -97,9 +97,9 @@ puzzle = {"id": "cryptic-23822", "entries": [held]}
 reason = "indicator_copy: `in` is printed 2 times"
 real = shape_queue.findings
 try:
-    shape_queue.findings = lambda entry, ann=None, pid=None: ["indicator_copy: x"]
+    shape_queue.findings = lambda entry, ann=None, pid=None, held=None: ["indicator_copy: x"]
     check("indicator_copy alone hides nothing", shape_queue.verdict(puzzle, {"1-across": reason}), {})
-    shape_queue.findings = lambda entry, ann=None, pid=None: ["indicator_copy: x", "span_overlap: 1 pair"]
+    shape_queue.findings = lambda entry, ann=None, pid=None, held=None: ["indicator_copy: x", "span_overlap: 1 pair"]
     check("with another finding it stays hidden", shape_queue.verdict(puzzle, {"1-across": reason}),
           {"1-across": reason})
 finally:
