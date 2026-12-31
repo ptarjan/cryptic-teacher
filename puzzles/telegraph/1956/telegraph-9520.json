@@ -227,10 +227,9 @@
    },
    "solution": "SUPPOSE",
    "annotationWithheld": {
-    "why": "Imagine coming to puzzle at the end (7): 'Imagine' defines SUPPOSE and 'puzzle' at the end gives POSE, but nothing in 'coming to' as held gives SUP; a word may be misread and there is no scan to settle it",
+    "why": "Clue as held: 'Imagine coming to puzzle at the end'. The page scan cuts off the clue's first line (only 'end (7)' shows). 'Imagine' is the definition and 'puzzle' gives POSE, but 'coming to' gives no reading for SUP.",
     "clue": "Imagine coming to puzzle at the end",
-    "answer": "SUPPOSE",
-    "recheck": "the page scan is now shown"
+    "answer": "SUPPOSE"
    }
   },
   {
@@ -517,10 +516,9 @@
    },
    "solution": "OMINOUS",
    "annotationWithheld": {
-    "why": "Threatening a ending (7): 'Threatening' defines OMINOUS, but the clue as held has lost at least one word between 'a' and 'ending', so the wordplay cannot be read, and there is no scan",
+    "why": "The scan reads 'Threatening a common-sense ending'. 'Threatening' is the definition and 'common-sense' gives the ending NOUS, but no clue word gives the first three letters, OMI.",
     "clue": "Threatening a ending",
-    "answer": "OMINOUS",
-    "recheck": "the page scan is now shown"
+    "answer": "OMINOUS"
    }
   },
   {
@@ -758,11 +756,34 @@
     "enumeration": "4"
    },
    "solution": "AMOK",
-   "annotationWithheld": {
-    "why": "It's in the afternoon, apparently, that people are likely to run it (4): people run AMOK, but the split AM OK points to the morning, not the afternoon the clue as held names; the word may be misread or a setter's slip, and there is no scan to settle it",
-    "clue": "It's in the afternoon, apparently, that people are likely to run it",
-    "answer": "AMOK",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "people are likely to run it",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM OK",
+     "parts": [
+      {
+       "words": "It's in the afternoon, apparently, that",
+       "at": 0,
+       "note": "if trouble comes only in the afternoon, then the morning, a.m., must be all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People tend to go for their jog after lunch, it seems.",
+     "walkthrough": "The clue works by implication: it says when the trouble starts, and leaves you to infer that the earlier half of the day is fine.",
+     "definitionFit": "To run this way is to rush about in a wild frenzy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -1345,16 +1366,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "French resort opposed to seventy- opposed five per cent, of what is best",
+    "text": "French resort opposed to seventy-five per cent. of what is best",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "ANTIBES",
-   "annotationWithheld": {
-    "why": "French resort opposed to seventy- opposed five per cent, of what is best (7): a stray 'opposed' has run into 'seventy-five per cent', and there is no scan to read the clue off",
-    "clue": "French resort opposed to seventy- opposed five per cent, of what is best",
-    "answer": "ANTIBES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opposed to",
+       "at": 14,
+       "gives": "ANTI",
+       "note": "anti means against"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "seventy-five per cent. of",
+         "at": 25,
+         "note": "seventy-five per cent is three quarters, so one letter of the four is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "what is best",
+         "at": 51,
+         "gives": "BEST",
+         "note": "this is the word itself, the finest"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside town in France objects to most of the finer things.",
+     "walkthrough": "The percentage is exact: three letters out of four are kept.",
+     "definitionFit": "It is a seaside town on the French Riviera, between Cannes and Nice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposed"
+    }
    }
   },
   {
