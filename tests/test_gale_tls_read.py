@@ -215,3 +215,11 @@ with tempfile.TemporaryDirectory() as empty:
 import datetime as _dt
 assert t.cite_of('"TLS Crosseord 654. " Times Literary Supplement, 23 June 2006, p. 35.') == (654, _dt.date(2006, 6, 23))
 print("ok")
+
+# a page whose gap holds other unnumbered pages is numbered by its own title, only between its neighbours' numbers
+_rows = [("a.pdf", _dt.date(1995, 8, 18), 133), ("b.pdf", _dt.date(1995, 9, 15), None), ("c.pdf", _dt.date(1995, 9, 29), None),
+         ("d.pdf", _dt.date(1995, 10, 20), 135)]
+assert t.number_from_anchors("c.pdf", _rows)[0] is None
+assert [t.number_from_title("c.pdf", _rows, n) for n in (134, 133, 135, 314, None)] == [134, None, None, None, None]
+assert t.number_from_title("d.pdf", _rows, 134) is None
+print("ok")

@@ -535,6 +535,21 @@ def number_from_anchors(name, rows):
     return rows[before][2] + 1 + between.index(at), None
 
 
+def number_from_title(name, rows, seen):
+    """`seen`, the number page `name` prints beside its title, where it lies between the numbers of the nearest anchors
+    before and after the page in `rows`; else None. It numbers a page whose gap holds other unnumbered pages too (a
+    number's solution page, a page of another feature), which number_from_anchors cannot tell apart."""
+    anchors = anchors_of(rows)
+    at = next((i for i, r in enumerate(rows) if r[0] == name), None)
+    if at is None or seen is None:
+        return None
+    before = max((i for i in anchors if i < at), default=None)
+    after = min((i for i in anchors if i > at), default=None)
+    if before is None or after is None or not rows[before][2] < seen < rows[after][2]:
+        return None
+    return seen
+
+
 def number_on_page(words):
     """The TLS number the page's OCR text prints beside its title, or None."""
     import ocr_clues
@@ -1651,10 +1666,12 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
         rows = cites()
         n, why = number_from_anchors(path.name, rows)
         how = "anchors"
+        seen = number_on_page(gl.page_words(img, key))
+        if n is None:
+            n, how = number_from_title(path.name, rows, seen), "title"
         if n is None:
             verdict["refused"] = f"no TLS number: {why}"
             return verdict, None
-        seen = number_on_page(gl.page_words(img, key))
         if seen is not None and seen != n:
             verdict["refused"] = f"the page prints No {seen}, the anchors give No {n}"
             return verdict, None
