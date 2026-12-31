@@ -112,6 +112,8 @@ def money(all_batches, start, end):
 #: like_for_like: the days a kind's usual price is taken from, the clues it needs in them, the clues under which a
 #: puzzle is a redo of a few hints, and the numbers of one paper that are of one era.
 BASE_S, KIND_CLUES, FEW, ERA = 7 * 86400, 200, 10, 2000
+#: The last hours whose price the cost alarm compares with the usual one: long enough for several batches.
+ALARM_S = 6 * 3600
 
 
 def kind_of(pid, clues):
@@ -228,7 +230,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         fresh = record_rows(args.dry_run)
-        return annotate_ledger.decide_cloud(fresh, args.dry_run, annotate_ledger.now_utc())
+        now = annotate_ledger.now_utc()
+        end = now.timestamp()
+        return annotate_ledger.decide_cloud(fresh, args.dry_run, now, like_for_like(load(), end - ALARM_S, end))
     except Exception as e:  # never fail the burn
         print(f"annotate ledger: cloud rows skipped, {type(e).__name__}: {e}")
         return 0

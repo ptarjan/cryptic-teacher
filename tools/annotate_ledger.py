@@ -793,8 +793,13 @@ def alarms(rows, state, now):
         yield text, {"unbagged": now.isoformat(timespec="seconds")}, "sessions of a few clues each"
 
 
-def decide_cloud(kinds, dry_run, now):
-    """should_wake over each cloud series of `kinds`, each with its own memory of what the room was told."""
+def decide_cloud(kinds, dry_run, now, usual=None):
+    """should_wake over each cloud series of `kinds`, each with its own memory of what the room was told.
+
+    A cloud series is whatever papers went out, and a Mephisto clue costs half as much again as a Telegraph one,
+    so the best level is only ever the cheapest mix. `usual` (burn_cloud.like_for_like's answer for the last hours,
+    None when it cannot say) decides: a rise it puts down to the mix wakes nobody (12-31: +34% on a batch of
+    Mephistos, on a night whose hints cost 0.90 of their usual price)."""
     commit = code_commit()
     for kind in sorted(kinds):
         try:
@@ -811,6 +816,12 @@ def decide_cloud(kinds, dry_run, now):
             if not reason:
                 print(f"annotate ledger: {kind}: no wake - {facts}")
                 continue
+            if usual and usual["ratio"] <= 1 + REGRESS:
+                print(f"annotate ledger: {kind}: no wake - {reason}, but the same kinds of puzzle usually cost as much "
+                      f"({usual['ratio']:.2f}x over {usual['clues']:,} clues): another mix of papers")
+                continue
+            if usual:
+                reason += f"; {usual['ratio']:.2f}x what the same kinds of puzzle usually cost"
             text = (f"Cloud hint batches cost more per hinted clue ({kind}; tools/annotate_ledger.py, rows with "
                     f"\"batch\"): {reason}\nLast batches: {', '.join(r['batch'] for r in window(rows))}. Find what "
                     "costs more in their usage and fix it.")

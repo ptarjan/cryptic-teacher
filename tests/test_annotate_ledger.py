@@ -466,5 +466,23 @@ check([r["batch"] for r in L.cloud_rows(batches, kinds, {}, "sha", {"cold", "hel
       "a batch is added once")
 check(B.cloud_kinds("old", batches["cold"], None), None, "no record of which were cold solves: no row")
 
+# decide_cloud: a dearer batch wakes the room only when the same kinds of puzzle got dearer, not when the papers changed
+def cloud_wakes(usual):
+    rows = [{"kind": "cloud-cold", "batch": f"b{i}", "sessions": 40, "puzzles": 40, "clues": 1300, "cost": 1300 * c,
+             "cost_per_clue": c, "start": (clock2 - datetime.timedelta(hours=9 - i)).isoformat(), "top_causes": [],
+             "end": (clock2 - datetime.timedelta(hours=8 - i)).isoformat()} for i, c in enumerate([.013, .013, .013, .013, .013, .02, .02, .02])]
+    told, was = [], (L.read_ledger, L.code_commit, L.wake_room.wake, L.STATE)
+    L.read_ledger, L.code_commit = lambda kind: rows, lambda: (None, None, None)
+    L.wake_room.wake, L.STATE = lambda text, *a, **k: told.append(text) or 0, L.STATE.with_name("cloud_wake_test.json")
+    L.STATE.unlink(missing_ok=True)
+    try:
+        L.decide_cloud({"cloud-cold"}, False, clock2, usual)
+    finally:
+        L.STATE.unlink(missing_ok=True)
+        L.read_ledger, L.code_commit, L.wake_room.wake, L.STATE = was
+    return told
+check([len(cloud_wakes(u)) for u in (None, {"ratio": 0.9, "clues": 20024}, {"ratio": 1.3, "clues": 20024})], [1, 0, 1],
+      "cloud cost: another mix of papers wakes nobody; a real rise, or nothing to compare with, does")
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
