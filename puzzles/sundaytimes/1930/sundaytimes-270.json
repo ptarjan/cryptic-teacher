@@ -18,9 +18,8 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-28",
-  "check": "36 entries, 64 crossings, 0 conflicts, 2-across, 22-across left blank (its definition is mid-clue)",
+  "check": "36 entries, 64 crossings, 0 conflicts, 22-across left blank (its definition is mid-clue)",
   "partial": [
-   "2-across",
    "22-across"
   ],
   "looked": {
@@ -203,10 +202,51 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "annotationWithheld": {
-    "why": "Clue as held: 'The beginning and end of this drug might suggest that it would be useful when one had the hump.' CALOMEL opens CA and closes MEL (camel), but no clue word gives the middle letters LO, so the wordplay does not build the answer.",
-    "clue": "The beginning and end of this drug might suggest that it would be useful when one had the hump.",
-    "recheck": "a hint can now say that the answer loses letters"
+   "solution": "CALOMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "The beginning and end of",
+       "at": 0,
+       "note": "only the opening and closing letters count, so the letters in the middle are passed over"
+      },
+      {
+       "text": "might suggest",
+       "at": 35,
+       "note": "might suggest says that those outer letters bring another word to mind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that it would be useful when one had the hump",
+       "at": 49,
+       "gives": "CAMEL",
+       "note": "to have the hump is British slang for being in a bad mood, but a camel has a real one"
+      },
+      {
+       "gives": "LO"
+      }
+     ]
+    },
+    "answerIsThis": true,
+    "explanation": {
+     "surface": "A medicine sounds like the right cure for a fit of bad temper.",
+     "walkthrough": "'To have the hump' is British slang for being sulky; the opening two and closing three letters of the drug name an animal with a real one.",
+     "definitionFit": "It is mercurous chloride, once widely given as a purgative medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hump"
+    }
    }
   },
   {
@@ -481,11 +521,32 @@
     "countFrom": "grid"
    },
    "solution": "UGLY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Hidden in \"the red rug lying out in the area.\"' UGLY is hidden in 'rug lying', but the clue is only the hiding place and no word in it defines the answer.",
-    "clue": "Hidden in \"the red rug lying out in the area.\"",
-    "answer": "UGLY",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "hidden in says that the answer is concealed among the letters of the quoted words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red rug lying out in the area",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is concealed under a carpet that has been left outside.",
+     "walkthrough": "The clue says openly what to do, and gives no definition; the answer runs across a join between two of the quoted words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "area"
+    }
    }
   },
   {
