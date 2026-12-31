@@ -834,6 +834,14 @@ the preamble's words for it, or, with no row, for one whose preamble and heading
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
 list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.
 
+`"uncluedChoices": true` beside `heading` is a page whose unclued entries read two ways through squares of two letters
+(Listener 3841: a country with one choice of letter, its capital with the other): `uncluedPaths` lists both readings of
+each path, the preamble counts them and says what each choice gives, and the two take a square's letters between them
+(`open_grid.choice_faults`). `"aslant": 3` beside `heading` is how many of its numbered lines run diagonally, each stating
+its `path` from its number (`open_grid.aslant_run`). A line whose answer goes in as another word there (3841's coded
+entries) takes `alteration` with the one step `replacement`, the preamble granting `replacedWord`; `hand_answers.py` files
+it as `<id> 16offgrid ANSWER>ENTRY`.
+
 A page that prints no number may name a line's first square, and its last, by the names along its edges ("B7", "B7-F9",
 Listeners 3693, 3700): the line's `label` is that name, `edgeLabels` has the edges' names, and `starts` and `ends` are the
 squares, `{"x": 1, "y": 3}`, which the app lights when the clue is chosen (`open_grid.named_faults`). A solved line begins and

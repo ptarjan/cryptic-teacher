@@ -68,7 +68,11 @@ LINED = ("cardinal", "straight", "heading", "armorial")
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
-           "overlaps": ("heading",)}
+           "overlaps": ("heading",), "uncluedChoices": ("heading",)}
+#: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
+#: two going to each (Listener 3841: a country with one choice of letter, its capital with the other). `aslant` (a count, not
+#: one of these): how many of a `heading` page's lines run diagonally from their numbers, each stating its `path`.
+CHOICE_SAID = re.compile(r"\bwith one choice of letter\b.*?\bwith the other choice of letter\b", re.I | re.S)
 #: `overlaps`: the page's own numbers and counts lay two lines of one list over one square (forced_overlap).
 #: What an `ignored` page says of the clues whose answers are not in the grid, which the solver is to find (Listener 4137; 3969:
 #: "After filling the grid, two answers will be left over").
@@ -2547,6 +2551,69 @@ def part_faults(puzzle, letters):
     return out
 
 
+#: The count of the unclued entries an `uncluedChoices` page's doubles lie in: "three unclued grid entries".
+CHOICE_COUNT = re.compile(rf"\b{unclued_counts.COUNT}\s+un-?clued\s+(?:grid\s+)?{unclued_counts.LIGHTS}\b", re.I)
+
+
+def aslant_of(puzzle):
+    """How many lines of the page its `openGrid` says run aslant (`aslant`), 0 for none."""
+    said = puzzle.get("openGrid")
+    return said.get("aslant", 0) if isinstance(said, dict) else 0
+
+
+def aslant_lines(puzzle):
+    """The lines that state the diagonal they run along, on a page that has `aslant`."""
+    if not aslant_of(puzzle) or way_of(puzzle) != "heading":
+        return []
+    return [item for item, at in headings(puzzle) if not unlaid(item) and "path" in item and not free(puzzle, item, at)]
+
+
+def aslant_run(puzzle, item, letters):
+    """(the squares of the aslant line `item`, None), or (None, why its `path` does not stand): it starts at the line's number,
+    goes on square by square along one diagonal, and its squares hold the answer's letters in turn."""
+    run = [tuple(map(int, square.split(","))) for square in item["path"].split()]
+    if starts(puzzle).get(item.get("label")) != run[:1]:
+        return None, "does not start at its number"
+    steps = {(b[0] - a[0], b[1] - a[1]) for a, b in zip(run, run[1:])}
+    if len(steps) != 1 or not all(abs(d) == 1 for d in next(iter(steps))):
+        return None, "does not run along one diagonal, square by square"
+    if "".join(letters.get(sq) or " " for sq in run) != item["solution"]:
+        return None, "does not read along its path"
+    return run, None
+
+
+def choice_said(puzzle):
+    """How many unclued entries the preamble counts on an `uncluedChoices` page, which says what one choice of letter gives
+    and what the other does; 0: none."""
+    said = preamble_grants.stated(puzzle)
+    found = {unclued_counts.number(m[1]) for m in CHOICE_COUNT.finditer(said)}
+    return found.pop() if option(puzzle, "uncluedChoices") and len(found) == 1 and CHOICE_SAID.search(said) else 0
+
+
+def choice_faults(puzzle, letters):
+    """(what is wrong with the `uncluedPaths` of an `uncluedChoices` page, the squares they show): as many runs of a row or
+    column as the preamble counts, each read two ways, the two taking the letters of each square between them."""
+    given, many, runs = puzzle.get("uncluedPaths") or [], choice_said(puzzle), {}
+    if not many:
+        return ["openGrid: `uncluedChoices` is of a page whose preamble counts its unclued entries and says what each choice of letter gives"], set()
+    for one in given:
+        runs.setdefault(one["path"], []).append(one["solution"])
+    if len(runs) != many or any(len(words) != 2 for words in runs.values()):
+        return [f"openGrid: `uncluedPaths` are two readings of each of {many} paths"], set()
+    out, seen = [], set()
+    for path, (one, other) in runs.items():
+        run = [tuple(map(int, square.split(","))) for square in path.split()]
+        steps = {(b[0] - a[0], b[1] - a[1]) for a, b in zip(run, run[1:])}
+        if steps not in ({(1, 0)}, {(0, 1)}):
+            out.append(f"openGrid: {one}: its path is no run of a row or a column")
+        elif len(one) != len(run) or len(other) != len(run) or any(
+                len(part := letters.get(sq) or "") not in (1, 2) or sorted(a + b) != sorted(part if len(part) == 2 else part * 2)
+                for sq, a, b in zip(run, one, other)):
+            out.append(f"openGrid: {one} and {other} do not share out the letters of their squares")
+        seen.update(run)
+    return out, seen
+
+
 def laid_faults(puzzle, letters):
     """What is wrong with the solved lines of a LINED page over the grid's `letters` {square: what it holds}. Each reads from
     its number, square by square; on a `heading` page two that run one way share no square, as each stops where the next
@@ -2556,8 +2623,9 @@ def laid_faults(puzzle, letters):
         return part_faults(puzzle, letters)
     size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
     out, by_name, loose, laid, sure = [], {}, [], [], []
+    aslant = aslant_lines(puzzle)
     for item, at in headings(puzzle):
-        if unlaid(item) or not item.get("solution"):
+        if unlaid(item) or not item.get("solution") or any(item is one for one in aslant):
             continue
         if free(puzzle, item, at):
             loose.append(item)
@@ -2586,6 +2654,14 @@ def laid_faults(puzzle, letters):
                 out.append(f"openGrid: {met} and {name} run {('across', 'down')[k]} over one square")
             taken.update({(k, sq): name for sq in run})
     seen = {sq for run in laid for sq in run}
+    for item in aslant:
+        if item.get("solution"):
+            run, why = aslant_run(puzzle, item, letters)
+            out += [f"openGrid: {item['label']} {item['solution']}: {why}"] if why else []
+            seen.update(run or ())
+    if option(puzzle, "uncluedChoices"):
+        why, shown = choice_faults(puzzle, letters)
+        out, seen = out + why, seen | shown
     if bare := sorted(sq for sq, part in letters.items() if len(part) > 1 and sq not in seen):
         out.append(f"openGrid: squares of several letters that no line runs through to show it: {bare[:5]}")
     if out or not any("path" in item for item in loose):
@@ -2691,11 +2767,14 @@ def faults(puzzle):
     if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
         out.append(f"openGrid {way}: takes no `{odd[0]}`")
     loose = free_lines(puzzle)
-    if puzzle.get("uncluedPaths") and not unclued_said(puzzle):
+    if puzzle.get("uncluedPaths") and not unclued_said(puzzle) and not choice_said(puzzle):
         out.append("openGrid: `uncluedPaths` are of a page whose lines state their paths, and whose preamble counts its unclued entries")
     if any("out" in item and "path" not in item for _, item in off_grid(puzzle)):
         out.append("openGrid: only a line that states its `path` has letters `out` of the grid")
-    if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in loose)):
+    aslant = aslant_lines(puzzle)
+    if aslant_of(puzzle) and (way != "heading" or len(aslant) != aslant_of(puzzle)):
+        out.append(f"openGrid: `aslant` counts the lines of a `heading` page that state a diagonal `path`: {len(aslant)} of {aslant_of(puzzle)}")
+    if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in [*loose, *aslant])):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
     out += starred_faults(puzzle)
     if way == "heading":

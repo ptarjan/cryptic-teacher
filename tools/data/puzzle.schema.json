@@ -645,6 +645,15 @@
        "description": "Only on a `jigsaw` page: it prints its pieces face down, so each is turned over before it is placed.",
        "const": true
       },
+      "uncluedChoices": {
+       "description": "`heading` only: the preamble counts unclued entries that read two ways through squares of two letters, one letter to each (Listener 3841: a country with one choice, its capital with the other). `uncluedPaths` lists both readings of each.",
+       "const": true
+      },
+      "aslant": {
+       "description": "`heading` only: how many lines run diagonally from their numbers, each stating its `path` (Listener 3841, after the way they write in Lilliput).",
+       "type": "integer",
+       "minimum": 1
+      },
       "overlaps": {
        "description": "`heading` only: the page's own numbers and counts lay two lines of one list over one square, so a line need not stop where the next begins (Listener 3955: 1 across has four letters and 3 across starts on its third).",
        "const": true
@@ -931,7 +940,7 @@
    "description": "Who wrote the hints, in the order the runs happened: exact model ids, or tools/provenance.py ANNOTATORS. Present exactly when an entry has an annotation."
   },
   "uncluedPaths": {
-   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones): each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
+   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones), or an `uncluedChoices` page's two readings of each: each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
    "type": "array",
    "minItems": 1,
    "items": {

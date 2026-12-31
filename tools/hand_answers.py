@@ -26,6 +26,9 @@ print's answer, certain, which no reread, repair or merge changes or drops
 origin stays as it was; a model-solved file's solutions.printed takes the answer too. A linked answer's
 hint that no longer checks against a replaced light goes, so its leader is annotated again.
 
+A clue line (`<id> 16offgrid WORD`) whose answer the preamble says goes into an `openGrid` as another word
+is given as `ANSWER>ENTRY` (Listener 3841), which files the `alteration` with the entry.
+
     python3 tools/hand_answers.py --squares squares.json [--apply] [answers.txt]
 
 files the squares that take several letters (`fullSquares`, tools/full_squares.py): {"<puzzle id>": [{"x": 4, "y": 2,
@@ -119,6 +122,7 @@ import answer_typo
 import based_lights
 import clash_symbols
 import column_words
+import enumeration
 import file_blog_puzzles
 import full_squares
 import paired_letters
@@ -139,7 +143,7 @@ from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 
-LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid)\s+(?P<word>[A-Za-z][A-Za-z '/\-]*)$", re.I)
+LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid)\s+(?P<word>[A-Za-z][A-Za-z '/>\-]*)$", re.I)
 
 
 def parse(text):
@@ -153,7 +157,7 @@ def parse(text):
         if not m:
             raise ValueError(f"line {n}: {raw!r} is not '<puzzle id> <light> <ANSWER>'")
         d = {"a": "across", "d": "down"}.get(m["dir"].lower(), m["dir"].lower())
-        out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z/]", "", m["word"].upper())))
+        out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z/>]" if d == "offgrid" else r"[^A-Z/]", "", m["word"].upper())))
     return out
 
 
@@ -187,13 +191,18 @@ def fill_off_grid(puzzle, number, word, replace=False, today=None):
         return f"no clue line {lid} to answer in {puzzle['id']}"
     if groups.line_lights(puzzle).get(number):
         return f"{lid} is answered by the light that names it"
-    if item.get("alsoAnswers") or "alteration" in item:
+    # "ANSWER>ENTRY": the line's answer goes into the grid as another word, by a rule the preamble states
+    answer, coded, word = word.rpartition(">")
+    if coded and (not puzzle_integrity.replaces_word(puzzle, lid) or "openGrid" not in puzzle or not answer.isalpha()):
+        return f"{lid}: nothing says its answer goes in as another word"
+    if item.get("alsoAnswers") or "alteration" in item and item["alteration"] != {"from": answer, "steps": [{"op": "replacement"}]}:
         return f"{lid} has more to its answer than one word as its clue counts it"
     if "model" in provenance.solution_detail(puzzle):
         return f"{puzzle['id']} holds a model's solve: a line's answer goes in with a reading only on a file without one"
-    count = groups.off_grid_count(puzzle, lid)
-    if len(word) != count:
-        return f"{lid} counts {count}, {word} is {len(word)}" if count else \
+    # a count that withholds its breaks, "(12, two words)", stays in the clue's text: its total counts all the same
+    count = groups.off_grid_count(puzzle, lid) or (enumeration.worded((item.get("clue") or {}).get("text")) or (0, None))[0]
+    if len(answer or word) != count:
+        return f"{lid} counts {count}, {answer or word} is {len(answer or word)}" if count else \
             f"{lid} prints no count, and nothing else holds an answer that goes in no light"
     if not word.isalpha():
         return f"{lid} takes a word of letters"
@@ -206,6 +215,8 @@ def fill_off_grid(puzzle, number, word, replace=False, today=None):
         item["solution"] = word
         item.pop("annotation", None)
         item.pop("annotationWithheld", None)
+    if coded:
+        item["alteration"] = {"from": answer, "steps": [{"op": "replacement"}]}
     mark_hand(puzzle, lid, today)
     return None
 

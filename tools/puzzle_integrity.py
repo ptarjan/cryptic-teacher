@@ -2043,6 +2043,10 @@ def check_puzzle_text(puzzle, flags):
                 puzzle, total, item["solution"], (item.get("alteration") or {}).get("from"))):
             errors.append(f"{cid}: {why}")
             continue
+        # another word goes in, where the preamble says so; line_miscount has held `from` to the count
+        if loose and "openGrid" in puzzle and (item.get("alteration") or {}).get("steps") == [{"op": "replacement"}] \
+                and replaces_word(puzzle, cid):
+            continue
         if loose and (not total or open_grid.takes_parts(puzzle) or count_waived(
                 puzzle, cid, enumeration.counts(item["clue"]["enumeration"]),
                                                 len(item.get("solution") or ""))):
