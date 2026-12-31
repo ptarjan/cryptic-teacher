@@ -3518,6 +3518,10 @@ def test_a_typed_setter_is_filed_and_no_typed_heading_line_is_skipped():
         assert heading(puzzle, both, both) is None and puzzle["setter"] == "Cinephile"
         assert heading({}, "") is None and heading({}, "setter: none\n") is None
         assert "preamble" in heading({}, both)
+        prize = "£10 book tokens to the first five correct solutions opened."
+        assert heading({}, "preamble: ", f"preamble: {prize}") is None  # a prize line and no more is no preamble
+        for more in (f"{prize} One answer is a book.", f"Asterisks mark names. {prize}", "Book tokens to the first five clues."):
+            assert "preamble" in heading({}, "preamble: ", f"preamble: {more}"), more
         assert "no heading" in heading({}, "Set by Cinephile\n")
         assert "setter" in heading({}, "setter: Cinephile", "setter: Araucaria")
         assert "setter" in heading({"setter": "Araucaria"}, "setter: Cinephile")

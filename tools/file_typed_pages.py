@@ -5650,11 +5650,16 @@ def in_story(puzzle, texts):
     return puzzle.get("runningClues") is True and all(squashed(t) in filed for t in texts)
 
 
+#: The prize line a Mephisto page prints by its grid, whole: "£10 book tokens to the first five correct solutions opened."
+PRIZE_LINE = re.compile(r"\W*(?:\d+\s+)?book\s+tokens?\s+(?:to|for)\s+(?:the\s+senders\s+of\s+)?the\s+first\s+\w+\s+correct\s+"
+                        r"solutions?\s+opened\W*", re.IGNORECASE)
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
     of the readers' would be left out without a word, or None: one under no heading (note_of reads none such), a setter that
-    is not the one filed, a preamble where none is filed."""
+    is not the one filed, a preamble where none is filed (a PRIZE_LINE with no other word is none)."""
     notes, setters = {}, {}
     for reader, folder in sorted(dirs.items()):
         path = folder / f"{stem}.note.txt"
@@ -5675,6 +5680,7 @@ def typed_heading(puzzle, dirs, stem, looks=None):
     if setters:
         puzzle.setdefault("setter", next(iter(setters.values())))
     if not puzzle.get("preamble") and (lost := [n for n, v in notes.items() if v.get("preamble")
+                                                and not PRIZE_LINE.fullmatch(v["preamble"])
                                                 and not in_story(puzzle, [v["preamble"]])]):
         return f"held: the preamble typed by {lost} is not filed: {notes[lost[0]]['preamble'][:80]!r}"
     return None
@@ -9241,6 +9247,8 @@ def main(argv=None):
             else:
                 puzzle["preamble"] = said.pop()
                 waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]} if shortened else None
+        # the letters a blot took are laid with their rows, as a Listener's are, before the words are judged
+        why = why or damaged_print.lay(puzzle, damage_of(pid))
         if why := why or unwhole(fa, puzzle, silent, waived=waived) or mephisto_shut(gm, puzzle, where[found_[0]["file"]]):
             rows[pid]["result"] = why
             return
