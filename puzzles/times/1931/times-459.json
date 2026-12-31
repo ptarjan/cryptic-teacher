@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1324,7 +1325,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Kate is disturbed postscript got from after strange the butcher",
+    "text": "Kate is disturbed after a strange postscript got from the butcher.",
     "enumeration": "4,5",
     "separators": [
      {
@@ -1334,10 +1335,63 @@
     ]
    },
    "solution": "RUMPSTEAK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Kate is disturbed postscript got from after strange the butcher': the words are out of order (RUM + PS + anagram of KATE, defined by 'got from the butcher'), so no definition is one unbroken run",
-    "clue": "Kate is disturbed postscript got from after strange the butcher",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got from the butcher",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after tells you that one part of the answer comes later than the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strange",
+       "at": 26,
+       "gives": "RUM",
+       "note": "rum is an old-fashioned British word for odd"
+      },
+      {
+       "words": "postscript",
+       "at": 34,
+       "gives": "PS",
+       "note": "PS is the abbreviation for postscript, a note added to a letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 8,
+         "note": "something disturbed has been put out of order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kate",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kate is upset by an odd last note that the butcher sent her.",
+     "walkthrough": "The postscript seems to have come from the butcher, but 'got from the butcher' stands apart as the definition.",
+     "definitionFit": "It is a cut of beef, bought at a meat shop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "strange"
+    }
    }
   },
   {

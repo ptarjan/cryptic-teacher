@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -546,10 +547,45 @@
     "enumeration": "4"
    },
    "solution": "ICON",
-   "annotationWithheld": {
-    "why": "Clue held as 'In the dictionary I study there is no Roman Law (4)': LEXICON less LEX and I + CON (study) both give ICON, but no clue word defines it, and two wordplays cannot both be written",
-    "clue": "In the dictionary I study there is no Roman Law",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "this points to the longer word in which the loss is to be made"
+      },
+      {
+       "text": "there is no",
+       "at": 26,
+       "note": "saying there is none of a thing means it is missing, so its letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dictionary I study",
+       "at": 3,
+       "gives": "LEXICON",
+       "note": "a lexicon is a dictionary, especially one of Greek, Hebrew or Arabic used by students"
+      },
+      {
+       "words": "Roman Law",
+       "at": 38,
+       "gives": "LEX",
+       "note": "lex is the Latin word for law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student complains that a reference book leaves out an ancient legal system.",
+     "walkthrough": "The words 'I study' also point to the answer by themselves, since 'con' is an old word for study. No word of the clue defines the answer, a sacred image."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Law"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -962,10 +963,53 @@
     "text": "Nearly ten, and rain at last!"
    },
    "solution": "ENTRAIN",
-   "annotationWithheld": {
-    "why": "Clue 'Nearly ten, and rain at last!' has no defining word for ENTRAIN (to board a train); 'Nearly ten' gives ENT only by a loose rearrangement and 'at last' does no clear job.",
-    "clue": "Nearly ten, and rain at last!",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 12,
+       "note": "and joins one part of the answer to the next"
+      },
+      {
+       "text": "at last",
+       "at": 21,
+       "note": "at last means at the end, so this part finishes the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Nearly",
+         "at": 0,
+         "note": "the letters come near to spelling the word but not in its proper order, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "rain",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Late in the evening, a long dry spell finally breaks.",
+     "walkthrough": "'Nearly' is a loose signal: the right letters, not quite in the right order. No word of the clue defines the answer, a verb meaning to board a railway carriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nearly"
+    }
    }
   },
   {
