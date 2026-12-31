@@ -42,7 +42,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1910,16 +1911,54 @@
    },
    "length": 12,
    "clue": {
-    "text": "Pressure created by",
+    "text": "Pressure created by PC perhaps on chest shattered lock",
     "enumeration": "12",
     "countFrom": "grid"
    },
    "solution": "TECHNOSTRESS",
-   "annotationWithheld": {
-    "why": "Held as 'Pressure created by', which stops at 'by': the words naming what creates the pressure, and so the wordplay, are missing; no scan exists to supply them.",
-    "clue": "Pressure created by",
-    "answer": "TECHNOSTRESS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pressure created by PC perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shattered",
+         "at": 40,
+         "note": "something shattered is broken to bits, so these letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on chest",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "lock",
+       "at": 50,
+       "gives": "TRESS",
+       "note": "a lock of hair is a tress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A computer weighs so heavily on someone's ribs that it breaks a fastening.",
+     "walkthrough": "'PC' suggests a police constable with a broken lock, but it is a computer, and the lock is hair.",
+     "definitionFit": "This is the strain people feel from working with computers and other new machinery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
    }
   }
  ]

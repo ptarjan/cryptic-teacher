@@ -42,7 +42,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1915,15 +1916,65 @@
    },
    "length": 10,
    "clue": {
-    "text": "Is every to capturing sandbank features on barrel weather map?",
+    "text": "Is every sailor capturing sandbank features on weather map?",
     "enumeration": "10"
    },
    "solution": "ISALLOBARS",
-   "annotationWithheld": {
-    "why": "Held as 'Is every to capturing sandbank features on barrel weather map?': 'to' and 'barrel' have strayed in from another clue, and the word giving the O and S around BAR is lost; no scan or web copy gives the print.",
-    "clue": "Is every to capturing sandbank features on barrel weather map?",
-    "answer": "ISALLOBARS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "features on weather map?",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "every",
+       "at": 3,
+       "gives": "ALL",
+       "note": "every one of a group is all of them"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "capturing",
+         "at": 16,
+         "note": "to capture something is to hold it within, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 9,
+         "gives": "OS",
+         "note": "OS is the abbreviation for ordinary seaman"
+        },
+        {
+         "words": "sandbank",
+         "at": 26,
+         "gives": "BAR",
+         "note": "a bar is a bank of sand at the mouth of a river or harbour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether all seamen who take a sandbank appear on the forecaster's chart.",
+     "walkthrough": "'Features' looks like a verb, but it is a plural noun belonging to the definition.",
+     "definitionFit": "These are lines on a meteorological chart joining places where air pressure is changing at the same rate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "features"
+    }
    }
   }
  ]
