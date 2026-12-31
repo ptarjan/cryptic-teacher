@@ -7658,8 +7658,8 @@ def split_shared(folders, stem, into):
     and the line taken out is given back for shared_lights(). Only where two or more readers each type exactly two lines, of other words, at the same
     lights, and one line is labelled with the light while the other sets no label or names other lights. Else (the folders
     as they were, {}), and the two lines hold the page (held_copies.typed_twice). Of three or more lines that each open on
-    links of their own ("3,4,16,10", "3,4,21,10" and "3,4,24,10": Guardian 20,514) one call takes the last, and leaves the
-    rest for the next."""
+    links of their own ("3,4,16,10", "3,4,21,10" and "3,4,24,10": Guardian 20,514), beside the light's one plain clue or not
+    ("7.", "7 26." and "7 5.": canberra-830806), one call takes the last linked one, and leaves the rest for the next."""
     taken, kept = {}, {}
     for n, d in folders.items():
         path = d / f"{stem}.txt"
@@ -7683,9 +7683,10 @@ def split_shared(folders, stem, into):
                 return folders, {}
             if len(read) == 2:
                 out_ = second_of(light, [v[0] for v in read])
-            else:  # three or more, each on links of its own: the last, and the next call takes the one before it
+            else:  # three or more, one of them plain at most: the last linked one, and the next call takes the one before it
                 each = [v[0] for v in read]
-                out_ = len(read) - 1 if all(two_links(light, two) for two in itertools.combinations(each, 2)) else None
+                linked = [k for k, t in enumerate(each) if head_label(light, t)[0]]
+                out_ = linked[-1] if all(second_of(light, two) is not None for two in itertools.combinations(each, 2)) else None
             if out_ is None:
                 return folders, {}
             taken[n][light] = read[out_]
@@ -10721,7 +10722,11 @@ def main(argv=None):
         # Only readings already cached: nothing here loads a text reader.
         seen = [held_copies.words(p.read_text(encoding="utf-8"))
                 for p in ftp.readings_cached(aid, ftp.zones_of(ftp.CACHE)).values() if p.exists()]
-        taken = split_page(pid)
+        further = []  # the lines past the first at one light, the last of them first
+        while taken := split_page(pid):
+            if (second := second_clues(pid, taken)) is None:
+                return
+            further.insert(0, second)
         typed_lines = {name: held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])[0] or {}
                        for name, folder in pages[pid].items()}
         bare = count_alone({name: said for name, said in typed_lines.items() if said}, own)
@@ -10730,25 +10735,27 @@ def main(argv=None):
             return
         clues, by, alike, _ = got
         own = own_left(pid, clues, own)
-        if (second := second_clues(pid, taken)) is None:
-            return
         grids = blocks_of(pid)
         drawn = typed_grid(None, grids)[0] if grids else None
         seconds = []
-        if second:
-            if not drawn:
-                row["result"] = "held: two clues at one light, and no typed grid to count their lights on"
-                return
-            seconds, why = shared_lights(second, clues, lengths_of(drawn))
+        if further and not drawn:
+            row["result"] = "held: two clues at one light, and no typed grid to count their lights on"
+            return
+        for second in further:
+            laid, why = shared_lights(second, clues, lengths_of(drawn))
             if why:
                 row["result"] = why
                 return
+            seconds += laid
         linked_heads = {light for light, (text, _) in clues.items() if labelled(light, text)}
+        labels_kept = clues  # as typed, each label on its clue
         clues = ftp.typed_pointers({light: (linked_form(light, text), count) for light, (text, count) in clues.items()})
         laid, either = alternative_counts(clues)
         # the lights the page was seen to print no clue for (tools/data/unprinted_clues.json), neither typed nor read
         unprinted = set(lay_unprinted(pid, {"clues": {}}, clues, own)["clues"]) - set(clues) | bare
-        verdict, puzzle, _ = ftp.consider(d, {}, typed=(laid, alike), drawn=drawn, unprinted=unprinted)
+        # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
+        ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
+        verdict, puzzle, _ = ftp.consider(d, {}, typed=(laid, alike), drawn=drawn, unprinted=unprinted | ends)
         if puzzle is None:
             row["result"] = "gate: " + str(verdict.get("pending") or verdict.get("refused") or verdict.get("skip"))[:300]
             return
@@ -10760,9 +10767,18 @@ def main(argv=None):
             if head in linked_heads and not next(e for e in puzzle["entries"] if held_copies.light_of(e) == head).get("group"):
                 row["result"] = f"held: two clues at {head}, the first of them not linked"
                 return
+        for e in puzzle["entries"]:
+            if held_copies.light_of(e) in ends and e["clue"].get("missing"):
+                e["clue"] = {"text": "-"}
         group_forms.join_shared(puzzle, seconds)
         import repair_fetched
         repair_fetched.self_clue_tails(puzzle)  # a further light with a clue of its own is an answer of its own too
+        # and where the count is one word over them ("9 7. Grasp sand turned over (10)"), by the label and count typed
+        named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, labels_kept,
+                           {held_copies.light_of(e): e["length"] for e in puzzle["entries"]})
+        for e in puzzle["entries"]:
+            if more := [k for k in named.get(held_copies.light_of(e), ()) if k not in (e.get("selfClued") or ())]:
+                e["selfClued"] = [*(e.get("selfClued") or ()), *more]
         keep_alternatives(puzzle, either)
         # a head's further numbers and a tail's label ("(21, 23) See 19") are the group's, not words of the clue
         linked = {i for e in puzzle["entries"] for i in e.get("group") or ()}

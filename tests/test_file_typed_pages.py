@@ -4223,6 +4223,44 @@ def test_two_linked_clues_under_one_head_are_split_and_each_counts_its_own_light
     assert seconds[0][0]["clue"] == "Other times less? (4,4)", seconds
 
 
+def test_a_light_s_plain_clue_stands_beside_several_linked_ones_and_two_plain_ones_hold():
+    plain, linked = "A 7 Stay still (5)\n", ["A 7 (7, 26) Fond of change (5, 5)\n", "A 7 (7A, 5D) Parts found (5, 5)\n",
+                                             "A 7 (7A, 13D) Stop (10)\n"]
+
+    def split_all(lines):
+        """(the lines left, the lines taken in turn) of splitting until nothing more comes out."""
+        with tempfile.TemporaryDirectory() as tmp:
+            folders, out = {}, []
+            for name in ("opus", "sonnet"):
+                folders[name] = Path(tmp) / name
+                folders[name].mkdir()
+                (folders[name] / "canberra-830806.txt").write_text(lines, encoding="utf-8")
+            while True:
+                folders, taken = typed.split_shared(folders, "canberra-830806", Path(tmp) / "split")
+                if not taken:
+                    return (folders["opus"] / "canberra-830806.txt").read_text(), out
+                out.append(taken["opus"]["7-across"][0])
+
+    said = [line[4:].rsplit(" (", 1)[0] for line in linked]
+    # wherever the plain clue stands, it is the one left
+    for k in range(len(linked) + 1):
+        assert split_all("".join([*linked[:k], plain, *linked[k:]])) == (plain, said[::-1]), k
+    # two plain clues, one label twice, or the same words twice are no answers that share a light
+    for extra in ("A 7 Another plain one (5)\n", "A 7 (7A, 5D) Parts lost (5, 5)\n", "A 7 (7A, 6D) Stay still (10)\n"):
+        lines = "".join([plain, *linked, extra])
+        assert split_all(lines) == (lines, []), extra
+
+
+def test_a_one_word_count_over_a_light_with_its_own_clue_makes_it_an_answer_of_its_own():
+    cells = {"7-across": 5, "9-across": 5, "20-down": 5}
+    clues = {"7-across": ("Stay still", "5"), "9-across": ("(9, 7) Grasp sand turned over", "10"),
+             "20-down": ("(20, 7A) A superb partnership?", "10")}
+    groups = {"9-across": ["9-across", "7-across"], "20-down": ["20-down", "7-across"]}
+    assert typed.self_clued(groups, clues, cells) == {"9-across": ["7-across"], "20-down": ["7-across"]}
+    # a bare number the count does not bear out may be misread
+    assert typed.self_clued(groups, {**clues, "9-across": ("(9, 7) Grasp sand turned over", "9")}, cells) == {"20-down": ["7-across"]}
+
+
 def test_a_round_grid_with_a_clueless_number_and_a_one_letter_word_leaves_both_lights_right():
     clues = {str(n): {"clue": "" if n == 2 else f"Clue {n}", "enum": None} for n in range(1, 9)}
     page = {"clues": clues, "labels": {}, "preamble": None}
