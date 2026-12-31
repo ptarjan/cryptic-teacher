@@ -55,9 +55,10 @@ def total(count):
     return sum(map(int, re.findall(r"\d+", count or "")))
 
 
-#: A count the paper prints with a note on its words, "(11, three words)", "(9, hyphen)", "(12, hyphenated)": typed_clues leaves it in the
+#: A count the paper prints with a note on its words, "(11, three words)", "(9, hyphen)", "(8, two words, with hyphen)": typed_clues leaves it in the
 #: clue's words, and its one figure is still the printed length of the light.
-NOTED = re.compile(r"\(\s*(\d{1,2})\s*,\s*(?:(?:one|two|three|four|five|six)\s+words|hyphen(?:ed|ated)?)\s*\)$")
+NOTED = re.compile(r"\(\s*(\d{1,2})\s*,\s*(?:(?:one|two|three|four|five|six)\s+words"
+                   r"(?:,\s*with\s+hyphen)?|hyphen(?:ed|ated)?)\s*\)$")
 
 
 def printed_total(clue):
