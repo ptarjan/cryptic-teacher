@@ -366,7 +366,8 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
-    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights; `loose`: the page's
+    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights, or as that text and a list of words
+    down the columns, which the grid's lights and squares fit (column_words.tried); `loose`: the page's
     clue lines with no number (`offGrid` items), which may be all it has (unnumbered_clues)."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")

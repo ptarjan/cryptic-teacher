@@ -143,6 +143,11 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   preamble, and `puzzle_integrity` holds the puzzle to them: the across lights are `unclued`, A to Z; the short words are `unnumbered` entries; the lists are `offGrid`, under their titles.
   Readers type the down clues in `<id>.txt`, with a clue number that prints more than a number before the words, `D 42 (42U) the clue (6)`, and the lists in `<id>.loose`,
   `- [13 (R)] the clue`. The letters go in `tools/data/listener_shape_eye.tsv` as `printed`, the marks in `tools/data/listener_marks_eye.tsv`.
+- `columnWords`: `{"2": 3, "3": 3, "10": 3}`, on a page whose narrative clues the across lights and whose numbered clues are for words lying somewhere down the columns, in the
+  columns' order (Listener 1192): the columns the preamble gives a number of words, counted from 1. No whole column is a light, and the grid prints no number (`noNumbers`,
+  `lightPaths` `line`). `tools/column_words.py` works the across lights out of the bars, one square between two bars among them; the narrative is the first line of `offGrid`,
+  `noAnswer`, and each numbered clue a line under its printed `label`, which no light names. `puzzle_integrity` holds the counts to the squares, and a solved puzzle's words to its columns.
+  Readers type all the clues in `<id>.loose`: `= the narrative`, then `- [8 rev.] the clue (5)`, `- [10 and 2] the clue (3,4)` and `= [2] See 10.`; `<id>.txt` is empty.
 - `numberedLists`: `[{"name": "England 1st innings", "way": "back", "lines": [12, 1]}, ...]`, on a page that numbers each list of its clues from 1 (Listeners 3140, 3216): a
   list's lights run its `way` (`across`, `back` for right to left, `down`, `up`) in its rows or columns, counted from 1 and in the order the numbers go; a line in a list each way
   has two lights, one from each end. Each entry's `label` is its number and list, `3 England 1st innings`, `squareLabels` holds every number printed, `2 5` for two in a square, and

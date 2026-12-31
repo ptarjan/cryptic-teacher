@@ -145,6 +145,7 @@ from pathlib import Path
 import annex
 import barred_lights
 import byline
+import column_words
 import cube
 import damaged_print
 import downloads
@@ -3453,6 +3454,15 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     alphabet = letters and inserts.SAYS.search(preamble or "")
     lone = not (parted or counted or note or opposite or loose) and len(typed) > 1 and len(carried) > 1 \
         and lone_clues([*typed.values()][0], carried[0], laid["clues"])
+    columned = column_words.SAYS.search(preamble or "")
+    if columned:  # a grid that prints no number, so no reader types one
+        if len(typed) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or len(whole) < 2 or not all(map(column_words.SAYS.search, whole)):
+            return None, {}, "held: words down the columns want two readers who type the grid and the preamble's words for them alike"
+        if laid["clues"] or not loose:
+            return None, {}, "held: words down the columns: every clue is a line of the .loose, the narrative first"
+        rows = [*typed.values()][0]
+        puzzle, why = column_words.puzzle_of(fgl.build({**laid, "clues": {}}, rows), rows, loose, next(iter(filter(None, carried)), {}), preamble)
+        return puzzle, {}, f"held: words down the columns: {why}" if why else None
     if not (parted or counted or note or opposite or lone or alphabet):
         return None
     if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
@@ -9422,7 +9432,8 @@ def main(argv=None):
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
-                                            story=all(story_typed(d, stem) for d in pages[pid].values()),
+                                            story=all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
+                                                      for d in pages[pid].values()),
                                             loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0])
             if got:
                 grid_told[pid], rows[pid]["grid"] = {**got, "parts": parted.get("at") or set()}, " ".join(got["row"][1:])

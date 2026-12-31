@@ -208,6 +208,7 @@ import note_entry  # answers entered as the notes they name
 import clash_numbers  # letters that clash give way to their difference
 import clue_reads
 import clue_text
+import column_words
 import count_leak
 import cryptic_epoch
 import damaged_print
@@ -1600,6 +1601,7 @@ def check_paths(puzzle, flags):
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
                 *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle),
                 *inserts.faults(puzzle, "inserts" in puzzle and grid_of(puzzle)),
+                *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
@@ -1623,7 +1625,7 @@ def check_paths(puzzle, flags):
     capitals = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
     apart = way == "line" and any(re.fullmatch(r"[A-Z]" if not e.get("cells") else r"\d+[-\u2013\u2014]\d+", e.get("label") or "")
                                   for e in entries)
-    if not {"board", "openGrid", "numberedLists"} & set(puzzle) and not capitals and not any(e.get("cells") for e in entries):
+    if not {"board", "columnWords", "openGrid", "numberedLists"} & set(puzzle) and not capitals and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -2217,7 +2219,7 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and lit and not lights and not item.get("notEntered") and "openGrid" not in puzzle \
+        if solved and lit and not lights and not item.get("notEntered") and not {"openGrid", "columnWords"} & set(puzzle) \
                 and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
