@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -625,11 +626,32 @@
     "enumeration": "5"
    },
    "solution": "EASEL",
-   "annotationWithheld": {
-    "why": "A form of lease: an anagram of 'lease' signalled by 'A form of', and no word in the clue defines EASEL",
-    "clue": "A form of lease",
-    "answer": "EASEL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A form of",
+       "at": 0,
+       "note": "a form of something is another shape it can take, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lease",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is naming a type of rental agreement.",
+     "walkthrough": "The clue has no definition: it suggests a legal document, but the form is a new order of the letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {

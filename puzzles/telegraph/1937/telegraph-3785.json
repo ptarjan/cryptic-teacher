@@ -396,11 +396,41 @@
     "enumeration": "4"
    },
    "solution": "DAIS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A lie herein is the making of some newspapers'. DAILIES less LIE gives DAIS, which uses the clue's words as wordplay, and no word defines DAIS.",
-    "clue": "A lie herein is the making of some newspapers",
-    "answer": "DAIS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "herein is the making of",
+       "at": 6,
+       "note": "putting something in here makes a longer word, so take it out of that word to get back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some newspapers",
+       "at": 30,
+       "gives": "DAILIES",
+       "note": "dailies are newspapers that come out every day"
+      },
+      {
+       "words": "A lie",
+       "at": 0,
+       "gives": "LIE",
+       "note": "the word lie is used as it stands, and the article is not needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cynic says that some papers depend on printing untruths.",
+     "walkthrough": "The clue has no definition: 'herein' means inside the word you want, so work back from the longer word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "making"
+    }
    }
   },
   {
@@ -1325,11 +1355,32 @@
     "enumeration": "4"
    },
    "solution": "TEAM",
-   "annotationWithheld": {
-    "why": "Clue as held: 'This is made of meat'. TEAM is an anagram of 'meat' signalled by 'made of', and only 'This' is left, so no word defines TEAM.",
-    "clue": "This is made of meat",
-    "answer": "TEAM",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This is made of",
+       "at": 0,
+       "note": "the word wanted is built from the same letters as what follows, put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish is described by its main ingredient.",
+     "walkthrough": "The clue has no definition: 'made of' sounds like a recipe, but the ingredients are letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -1501,14 +1552,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Part of an ea — ring",
+    "text": "Part of an ear-ring",
     "enumeration": "4"
    },
    "solution": "NEAR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Part of an ea — ring'. NEAR seems to run through 'an ear-ring', but the print is broken at 'ea — ring' and no word defines NEAR.",
-    "clue": "Part of an ea — ring",
-    "answer": "NEAR"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of the letters that follow is wanted, taken as one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an ear-ring",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing a component of a piece of jewellery.",
+     "walkthrough": "The clue has no definition: the part wanted is a run of letters that crosses from one word into the next, not a hook or a clasp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
