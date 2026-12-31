@@ -380,11 +380,32 @@
     "enumeration": "5"
    },
    "solution": "OUTER",
-   "annotationWithheld": {
-    "why": "A change of route: 'change of' shuffles ROUTE to give OUTER, which uses every word, and no word is left to define the answer; the whole clue does not describe it either",
-    "clue": "A change of route",
-    "answer": "OUTER",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change of",
+       "at": 0,
+       "note": "a change is being made to what comes next, so its letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "route",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller decides to go a different way.",
+     "walkthrough": "It reads as a diversion on a journey, but the thing being changed is the word 'route' itself. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "route"
+    }
    }
   },
   {
@@ -793,11 +814,46 @@
     "enumeration": "5"
    },
    "solution": "YACHT",
-   "annotationWithheld": {
-    "why": "A backward feature of the saw-tooth caymans: YACHT is hidden backwards in 'tooTH CAYmans', which uses every word but the article 'A', and nothing in the clue defines the answer",
-    "clue": "A backward feature of the saw-tooth caymans",
-    "answer": "YACHT",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "A backward",
+       "at": 0,
+       "note": "backward says the letters found are to be read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "feature of",
+         "at": 11,
+         "note": "a feature of something is a part of it, so the letters lie within the words in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the saw-tooth caymans",
+         "at": 22,
+         "gives": "THCAY",
+         "note": "the letters run across the end of one word into the start of the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some primitive characteristic belongs to a jagged-toothed kind of alligator.",
+     "walkthrough": "The 'A' at the start belongs with 'backward' and defines nothing. Caymans are South American relatives of the alligator, but only their letters matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {

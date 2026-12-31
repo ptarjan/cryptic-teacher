@@ -713,11 +713,32 @@
     "enumeration": "5"
    },
    "solution": "OWNED",
-   "annotationWithheld": {
-    "why": "No dew can give it: the answer is an anagram of 'No dew', but no word of the clue defines it ('it' only stands for the answer)",
-    "clue": "No dew can give it",
-    "answer": "OWNED",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can give it",
+       "at": 7,
+       "note": "one set of letters can give another when they are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No dew",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dry morning is no help if moisture is what you want.",
+     "walkthrough": "It reads as a remark about dry weather, but 'No dew' matters only for its five letters. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dew"
+    }
    }
   },
   {
@@ -1089,11 +1110,44 @@
     "enumeration": "6"
    },
    "solution": "ARTERY",
-   "annotationWithheld": {
-    "why": "Guns are ill in this: ILL placed in the answer makes ARTILLERY ('Guns'), but no word of the clue defines the answer ('this' only stands for it)",
-    "clue": "Guns are ill in this",
-    "answer": "ARTERY",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "are",
+       "at": 5,
+       "note": "'are' works as an equals sign here: the longer word is the same as the shorter one with a piece put into it"
+      },
+      {
+       "text": "in this",
+       "at": 13,
+       "note": "'this' is the answer and another piece sits in it to make a longer word, so that piece must come out again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Guns",
+       "at": 0,
+       "gives": "ARTILLERY",
+       "note": "artillery is the collective word for large guns"
+      },
+      {
+       "words": "ill",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weapons seem to have fallen sick in some place or condition.",
+     "walkthrough": "The clue works backwards: put 'ill' into the missing word and you have a word for big guns. Nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ill"
+    }
    }
   },
   {

@@ -349,11 +349,36 @@
     "enumeration": "7"
    },
    "solution": "DRAGGLE",
-   "annotationWithheld": {
-    "why": "'This can be made from egg and lard': DRAGGLE is an anagram of 'egg' and 'lard', but no word in the clue defines it",
-    "clue": "This can be made from egg and lard",
-    "answer": "DRAGGLE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This can be made from",
+       "at": 0,
+       "note": "the answer is made from the letters supplied, so they are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "egg",
+       "at": 22
+      },
+      {
+       "words": "lard",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook lists the ingredients of a simple dish.",
+     "walkthrough": "It reads like a recipe, but the ingredients supply letters, not food. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -648,11 +673,43 @@
     "enumeration": "4"
    },
    "solution": "FEAR",
-   "annotationWithheld": {
-    "why": "'This with the inside is proverbially light': putting 'the' inside the answer makes FEATHER, but no word in the clue defines FEAR",
-    "clue": "This with the inside is proverbially light",
-    "answer": "FEAR",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This with",
+       "at": 0,
+       "note": "'This' stands for the answer, and another piece is added to it to make a longer word"
+      },
+      {
+       "text": "inside is",
+       "at": 14,
+       "note": "the added piece goes inside the answer, so it must be taken out of the longer word again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "proverbially light",
+       "at": 24,
+       "gives": "FEATHER",
+       "note": "'as light as a feather' is the proverbial comparison"
+      },
+      {
+       "words": "the",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something with a certain interior is famous for weighing very little.",
+     "walkthrough": "The clue works backwards: put the actual word 'the' into the missing word and you have the thing in the saying. Nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "the"
+    }
    }
   },
   {
@@ -664,15 +721,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Withoutthe vowels it might explode",
+    "text": "Without the vowels it might explode",
     "enumeration": "5"
    },
    "solution": "TENET",
-   "annotationWithheld": {
-    "why": "'Without the vowels it might explode': taking the vowels out of the answer leaves TNT, but no word in the clue defines TENET",
-    "clue": "Withoutthe vowels it might explode",
-    "answer": "TENET",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "the answer lacks something in the form described, so what was lost has to be put back"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "it",
+         "at": 19,
+         "note": "'it' is the answer in its stripped form, so a letter that was lost has to go back inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "might explode",
+         "at": 22,
+         "gives": "TNT",
+         "note": "TNT is a high explosive"
+        },
+        {
+         "words": "the vowels",
+         "at": 8,
+         "gives": "E",
+         "note": "one of the two lost vowels, which the solver has to supply"
+        }
+       ]
+      },
+      {
+       "words": "the vowels",
+       "at": 8,
+       "gives": "E",
+       "note": "the other lost vowel, which is the same letter again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking something away seems to leave a dangerous device.",
+     "walkthrough": "The clue works backwards: strip the vowels from the missing word and an explosive remains. Nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "explode"
+    }
    }
   },
   {
@@ -729,11 +833,34 @@
     "enumeration": "4"
    },
    "solution": "ISIS",
-   "annotationWithheld": {
-    "why": "'Exists in duplicate': 'Exists' gives IS, written twice for ISIS, but no word in the clue defines the river or the goddess",
-    "clue": "Exists in duplicate",
-    "answer": "ISIS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "in duplicate",
+       "at": 7,
+       "note": "a document in duplicate comes as two copies, so the piece is written twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exists",
+       "at": 0,
+       "gives": "IS",
+       "note": "'is' can mean exists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are two copies of some document.",
+     "walkthrough": "'In duplicate' is the language of office paperwork, here applied to a tiny verb. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duplicate"
+    }
    }
   },
   {
@@ -749,11 +876,43 @@
     "enumeration": "4"
    },
    "solution": "DOOR",
-   "annotationWithheld": {
-    "why": "'This die is desperate advice': the answer followed by 'die' makes DO OR DIE, but no word in the clue defines DOOR",
-    "clue": "This die is desperate advice",
-    "answer": "DOOR",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "'This' stands for the answer, which has another piece written after it to make a longer run, so that piece must come off"
+      },
+      {
+       "text": "is",
+       "at": 9,
+       "note": "'is' works as an equals sign: the answer and the added piece together equal the longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "desperate advice",
+       "at": 12,
+       "gives": "DOORDIE",
+       "note": "'do or die' urges a last all-out effort, whatever the risk"
+      },
+      {
+       "words": "die",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single gambling cube is said to be a reckless recommendation.",
+     "walkthrough": "The clue works backwards: write 'die' after the missing word, change the spaces, and a desperate slogan appears. Nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "die"
+    }
    }
   },
   {
@@ -1125,11 +1284,32 @@
     "enumeration": "7"
    },
    "solution": "NEMESIS",
-   "annotationWithheld": {
-    "why": "'It can be made to seem sin': NEMESIS is an anagram of 'seem sin', but no word in the clue defines it",
-    "clue": "It can be made to seem sin",
-    "answer": "NEMESIS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It can be made to",
+       "at": 0,
+       "note": "the letters can be made into something else when they are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seem sin",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something innocent can be presented as if it were wicked.",
+     "walkthrough": "It reads as a moral remark, but 'seem sin' matters only for its seven letters. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seem"
+    }
    }
   },
   {
