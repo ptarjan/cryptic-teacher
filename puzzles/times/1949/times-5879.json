@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "A storage cabinet with a door, as in a gym or school, is the kind that gets initials carved on it; Davy Jones's is the sea bed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "initials"
@@ -100,7 +100,6 @@
      "definitionFit": "Gazing at oneself, the word that pairs with 'glass' for a mirror and with 'good' for handsome."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -148,7 +147,6 @@
      "definitionFit": "The idiom means raising a false alarm, from the boy in Aesop who shouted about a predator too often."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Heights"
@@ -191,7 +189,6 @@
      "definitionFit": "Writers of short prose compositions on a subject; the form's name comes from the French for an attempt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "trying"
@@ -234,7 +231,6 @@
      "definitionFit": "A piper plays the Scottish wind instrument with a leather bag and drones, so a piper's son could steal it from his father."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -274,7 +270,6 @@
      "definitionFit": "Fools or donkeys; Euclid's fifth proposition is called their bridge, the pons asinorum, because slow learners fail to cross it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bridge"
@@ -317,7 +312,6 @@
      "definitionFit": "Romeo's line uses a word for danger: a look from her threatens him more than twenty swords."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -358,7 +352,6 @@
      "definitionFit": "Giacomo Puccini was the Italian composer of the opera Madama Butterfly, set in Nagasaki."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "notes"
@@ -407,7 +400,6 @@
      "definitionFit": "The liqueur is gin flavoured with blackthorn berries, so it is a spirit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "volatile"
@@ -449,7 +441,6 @@
      "definitionFit": "In an engine the tube-shaped chamber holds the piston, where fuel burns or steam expands to give power."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "contains"
     }
@@ -491,7 +482,6 @@
      "definitionFit": "Homer's epic poem tells of a journey lasting ten years, written in hexameter verse, so it is a record of distance in years and metre."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "metre"
@@ -532,7 +522,6 @@
      "definitionFit": "The hot, dusty wind blowing from North Africa across the Mediterranean is a hot gust."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "blow"
@@ -575,7 +564,6 @@
      "definitionFit": "Saying the opposite of what one means for effect is a form of wit, and its spelling suggests a rusting metal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "rust"
@@ -652,7 +640,6 @@
      "definitionFit": "Presents are things that are received, and one says thank you for them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -693,7 +680,6 @@
      "definitionFit": "The economic policy of reducing the money supply is used to bring prices down, the opposite of inflation."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "rise"
@@ -742,7 +728,6 @@
      "definitionFit": "Livestock fattened for slaughter, shown and judged at agricultural shows."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "show"
     }
@@ -761,10 +746,54 @@
     "enumeration": "9"
    },
    "solution": "ARMADILLO",
-   "annotationWithheld": {
-    "why": "Confused drama ill-finished comes to nothing (9): the wordplay gives ARMAD + ILL + O, but no clue word defines ARMADILLO",
-    "clue": "Confused drama ill-finished comes to nothing",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finished comes to",
+       "at": 19,
+       "note": "what something comes to when finished is its ending, so the next part goes on the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confused",
+         "at": 0,
+         "note": "confused means muddled, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drama",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "ill",
+       "at": 15
+      },
+      {
+       "words": "nothing",
+       "at": 37,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled play with a poor ending turns out to be a failure.",
+     "walkthrough": "'Ill-finished' looks like one description of the play; break it at the hyphen. No word of the clue defines the armoured animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -816,7 +845,6 @@
      "definitionFit": "The nursery-rhyme man could eat no fat, an aversion a Minister of Food facing fat shortages would like the nation to share."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "aversion"
     }
@@ -854,7 +882,6 @@
      "definitionFit": "The Indian city in Rajasthan gave its name to riding breeches, tight below the knee, so both senses meet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Riding"
@@ -901,7 +928,6 @@
      "definitionFit": "A prehistoric man living in a rock shelter, also a brutish man to be wary of; 'cave' is Latin for beware."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -950,7 +976,6 @@
      "definitionFit": "In Shakespeare's The Winter's Tale she is one of the shepherd girls at the sheep-shearing feast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -991,7 +1016,6 @@
      "definitionFit": "Writing tools with a graphite core, called lead, running down the centre of a wooden casing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "lead"
@@ -1040,7 +1064,6 @@
      "definitionFit": "Carrying goods or people by aircraft, as in the Berlin supply operation, lifts supplies into the sky."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "raising"
@@ -1081,7 +1104,6 @@
      "definitionFit": "Mischievous wickedness worthy of a devil goes further than the mischief of a little imp."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -1099,10 +1121,50 @@
     "enumeration": "5"
    },
    "solution": "LIEGE",
-   "annotationWithheld": {
-    "why": "I am among four finalists in college (5): I inside LEGE (last four of college) gives LIEGE, but no clue word defines LIEGE",
-    "clue": "I am among four finalists in college",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am among",
+       "at": 2,
+       "note": "to be among others is to stand in the midst of them, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "four finalists in",
+         "at": 11,
+         "note": "finalists are those that come at the end, so the closing four letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "college",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "the word I is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is one of a few people about to sit their last examinations.",
+     "walkthrough": "The 'finalists' are letters, not students. No word of the clue defines the answer, a feudal lord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "finalists"
+    }
    }
   },
   {
@@ -1141,7 +1203,6 @@
      "definitionFit": "Rousseau's 1762 treatise on education is titled after the boy pupil it follows, so it came from his pen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Issue"
@@ -1182,7 +1243,6 @@
      "definitionFit": "One who gives something, such as blood or money, is the source of the presents received."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1223,7 +1283,6 @@
      "definitionFit": "The Roman city near Naples was buried under volcanic ash when Vesuvius erupted in AD 79."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "ash"
@@ -1266,7 +1325,6 @@
      "definitionFit": "Benvenuto Cellini was a celebrated Italian Renaissance goldsmith and sculptor, an old master craftsman."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "head"
     }
@@ -1308,7 +1366,6 @@
      "definitionFit": "Fat is melted and clarified to make dripping or lard, the cookery sense of the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "treated"
@@ -1358,7 +1415,6 @@
      "definitionFit": "A tight undergarment stiffened with whalebone holds and supports the body, a kind of support."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bracing"
