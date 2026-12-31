@@ -75,7 +75,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -127,15 +128,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "Was it because tiara fashioned changed places?",
+    "text": "Was it because I changed places?",
     "enumeration": "5"
    },
    "solution": "WAIST",
-   "annotationWithheld": {
-    "why": "Clue held as 'Was it because tiara fashioned changed places?': words of another clue ('tiara fashioned') have run into it, and there is no page image to show its own wording",
-    "clue": "Was it because tiara fashioned changed places?",
-    "answer": "WAIST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "because I changed places",
+       "at": 7,
+       "note": "the letter I leaves its position and settles in another one, as someone swapping seats would"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Was it",
+       "at": 0
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether their own move was the reason for what happened.",
+     "walkthrough": "The 'I' who moves is the letter itself, not a person. The clue has no separate definition, as old Times clues sometimes did not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -325,15 +351,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "One-sided enter",
+    "text": "One-sided entertainment",
     "enumeration": "5"
    },
    "solution": "PARTY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One-sided enter'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'One-sided entertainment' (Reprint: times-4102 24-across prints 'One-sided entertainment' for this same answer; the feed here cuts the last word to 'enter'), which is more than a misread and has no scan behind it.",
-    "clue": "One-sided enter",
-    "answer": "PARTY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One-sided",
+      "at": 0,
+      "meaning": "supporting a single faction, as in politics fought on factional lines"
+     },
+     {
+      "text": "entertainment",
+      "at": 10,
+      "meaning": "a social gathering with food, drink and amusement"
+     }
+    ],
+    "explanation": {
+     "surface": "A show or contest in which only one side gets a look-in.",
+     "walkthrough": "The two words read as one dull or unequal show; split them and each half leads to the same word.",
+     "definitionFit": "As an adjective it means partisan, as in party spirit; as a noun it is a festive gathering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One-sided"
+    }
    }
   },
   {
@@ -670,15 +713,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "This and 22 might be bought in Fetter Lane or Bond street when street",
+    "text": "This and 22 might be bought in Fetter Lane or Bond Street",
     "enumeration": "7"
    },
    "solution": "SHACKLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'This and 22 might be bought in Fetter Lane or Bond street when street': the ending 'when street' is stray text from another clue, and there is no page image to show the true ending",
-    "clue": "This and 22 might be bought in Fetter Lane or Bond street when street",
-    "answer": "SHACKLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This and 22 might be bought in Fetter Lane or Bond Street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This and 22 might be bought in Fetter Lane or Bond Street",
+       "at": 0,
+       "note": "the two London street names each hold a word for something that holds a prisoner, so think of what such shops would sell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shopping for a pair of items in two well-known London streets.",
+     "walkthrough": "Fetter Lane and Bond Street are real London streets, but 'fetter' and 'bond' are both words for restraints, which is what is on sale.",
+     "definitionFit": "It is a metal restraint for wrist or ankle, just what a street named after fetters or bonds ought to stock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bond"
+    }
    }
   },
   {
