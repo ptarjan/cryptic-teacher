@@ -841,8 +841,8 @@ STANDS = {
     # The write gate lets a clue keep two printed counts, the light taking one, and a count printed before a pointer
     # to the preamble. Both forms were refused at the gate, and no kept read or join holds one, so none changes. The
     # keys named are those of master before the edit.
-    "268f8b24c4abdd62": "32b8a477e21a043d",  # the readKey: laptop_ocr.read_key, warm_first
-    "01e9763da7266ab2": "d3f7f5371020ec6e",  # file_gale_listener's join_key
+    "badbdb8da2e2d34d": "c254501a3c6b748f",  # the readKey: laptop_ocr.read_key, warm_first
+    "0e8d183d0dbde2ff": "6e6ac20ba121f2b1",  # file_gale_listener's join_key
 }
 
 
