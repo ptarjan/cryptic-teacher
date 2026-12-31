@@ -125,8 +125,8 @@ SEEN = re.compile(rf"^([AD]) (\d{{1,2}}) (?:\[({BRACKETED})\]|_([^_]+)_)$")
 THROUGH = re.compile(r"^T (\d{1,2}) (\S.*)$")
 LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
 LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
-#: Words in italics, or the front of one, "the _bright_est"; a mark that could as well open the next pair ("_a_b_") is neither.
-ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?!_|[^\W_]+_)")
+#: Words in italics, or the front of one, "the _bright_est", or letters after a fraction, "½_S_"; a mark that could as well open the next pair ("_a_b_") is neither.
+ITALIC = re.compile(r"(?<![^\W¼½¾⅓⅔])(?<!_)_(?=[^\s_])([^_]*[^\s_])_(?!_|[^\W_]+_)")
 #: A clue in italics to the end of its count, "_the clue (5)_": the words' own marks close before the count, which the filer reads by itself.
 ITALIC_COUNT = re.compile(r"(_[^_]*\w[^_]*?)(\s*\([^()_]*\d[^()_]*\))_\s*$")
 #: A heading that says its lights run aslant (file_typed_pages.sloped_lights lays them).
