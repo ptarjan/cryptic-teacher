@@ -3627,6 +3627,18 @@ def test_a_typed_setter_is_filed_and_no_typed_heading_line_is_skipped():
         assert "setter" in heading({}, "setter: Cinephile", "setter: Araucaria")
         assert "setter" in heading({"setter": "Araucaria"}, "setter: Cinephile")
 
+        # thanks printed after the name are kept apart from it (Listener 3148), and never dropped or filed on one typing
+        for thanks in ("(with acknowledgements to the shade of W. McNaught)", "(after Ximenes, with apologies)"):
+            puzzle = {}
+            assert heading(puzzle, f"setter: Leon {thanks}", f"setter: by Leon {thanks}") is None
+            assert puzzle == {"setter": "Leon", "setterNote": thanks}
+            assert "alike by two" in heading({}, f"setter: Leon {thanks}", "setter: Leon")
+            assert "alike by two" in heading({}, f"setter: Leon {thanks}", "setter: Leon (with thanks to Ploy)")
+            assert "is not filed" in heading({}, f"setter: Leon {thanks}", f"setter: Lion {thanks}")
+        for name in ("Leon (and Ploy)", "Leon (with Ploy)"):  # a bracket that thanks nobody stays in the byline
+            puzzle = {}
+            assert heading(puzzle, f"setter: {name}", f"setter: {name}") is None and puzzle == {"setter": name}
+
 
 def test_a_side_mark_is_compared_by_what_it_says_not_how_it_is_bracketed():
     def filed(text):

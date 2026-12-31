@@ -279,7 +279,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     const heading = headingParts(S.P.name, S.meta);
     $("puzzle-title").innerHTML =
       esc(heading.name) +
-      (setter ? ` — set by <em>${setterLink(setter)}</em>` : "") +
+      (setter ? ` — set by <em>${setterLink(setter)}</em>${S.P.setterNote ? ` ${esc(S.P.setterNote)}` : ""}` : "") +
       (when.words ? ` <span class="muted">· ${heading.date}</span>` : "") +
       " " + hintsBadge(openHas(), openBlog()) +
       // Some answers are this site's own solve (tools/apply_solution.py), and the checker marks letters against

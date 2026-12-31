@@ -59,6 +59,11 @@
    "minLength": 1,
    "description": "The byline as printed. Absent when the paper names no setter, which Times, Telegraph and Metro puzzles never do."
   },
+  "setterNote": {
+   "type": "string",
+   "pattern": "^\\(.+\\)$",
+   "description": "The setter's thanks or apologies printed in brackets after the name, as printed: \"(with acknowledgements to the shade of W. McNaught)\" (Listener 3148). Only beside a `setter`."
+  },
   "date": {
    "description": "The calendar day the paper printed it, YYYY-MM-DD (ISO 8601), in the paper's own timezone. A book puzzle holds `year` instead; a puzzle holds exactly one of the two.",
    "type": "string",

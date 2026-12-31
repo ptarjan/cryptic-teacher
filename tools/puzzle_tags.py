@@ -242,7 +242,7 @@ _PLAIN = NO_TAG + "part of every puzzle"
 _PREAMBLE = NO_TAG + "the preamble states it, which special-rules reads"
 KEY_TAGS = {
     "puzzle": {
-        **dict.fromkeys(("id", "number", "prize", "title", "label", "setter", "date", "year",
+        **dict.fromkeys(("id", "number", "prize", "title", "label", "setter", "setterNote", "date", "year",
                          "preambleReport", "paperErrorNote", "awaitsPreamble", "solutionNote",
                          "source", "solutions", "annotatedBy"), _BOOKKEEPING),
         **dict.fromkeys(("dimensions", "entries"), _PLAIN),

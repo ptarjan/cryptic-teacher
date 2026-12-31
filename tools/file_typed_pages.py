@@ -5957,6 +5957,18 @@ def note_of(path):
 
 BYLINE = re.compile(r"^(?:set\s+)?by\s+", re.IGNORECASE)
 
+#: A byline whose name is followed by the setter's thanks or apologies to somebody, in brackets: "Leon (with acknowledgements to
+#: the shade of W. McNaught)" (Listener 3148). The name is the setter, and the bracket the puzzle's `setterNote`.
+THANKING = re.compile(r"(?P<name>[^()]*[^()\s])\s*(?P<note>\((?:with|after)\b[^()]*\b(?:acknowledge?ments?|apolog(?:y|ies)|thanks)\b[^()]*\))",
+                      re.IGNORECASE)
+
+
+def split_byline(typed):
+    """(the setter, the thanks printed after the name or None) of a typed setter line."""
+    byline = BYLINE.sub("", typed)
+    thanking = THANKING.fullmatch(byline)
+    return (thanking["name"], thanking["note"]) if thanking else (byline, None)
+
 
 def in_story(puzzle, texts):
     """Whether the running text of `puzzle`, after its preamble, holds every one of `texts`: a story that is the whole of
@@ -5993,8 +6005,9 @@ def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
     of the readers' would be left out without a word, or None: one under no heading (note_of reads none such), a setter that
-    is not the one filed, a preamble where none is filed (a PRIZE_LINE with no other word is none)."""
-    notes, setters = {}, {}
+    is not the one filed, a preamble where none is filed (a PRIZE_LINE with no other word is none). The thanks after a name
+    (THANKING) are filed as `setterNote` when two of the notes type them alike; until then they hold the page."""
+    notes, setters, thanks = {}, {}, {}
     for reader, folder in sorted(dirs.items()):
         path = folder / f"{stem}.note.txt"
         for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
@@ -6004,15 +6017,19 @@ def typed_heading(puzzle, dirs, stem, looks=None):
                 return f"held: {reader} typed a note line under no heading: {line.strip()[:80]!r}"
         notes[reader] = note_of(path)
         if setter := notes[reader].get("setter"):
-            setters[reader] = BYLINE.sub("", setter)
+            setters[reader], thanks[reader] = split_byline(setter)
     for name, folder in sorted((looks or {}).items()):
         if setter := note_of(folder / f"{stem}.note.txt").get("setter"):
-            setters[f"look {name}"] = BYLINE.sub("", setter)
+            setters[f"look {name}"], thanks[f"look {name}"] = split_byline(setter)
     for reader, setter in setters.items():
         if squashed(puzzle.get("setter") or next(iter(setters.values()))) != squashed(setter):
             return f"held: the setter {reader} typed is not filed: {setter[:80]!r}"
     if setters:
         puzzle.setdefault("setter", next(iter(setters.values())))
+    if said := {n: note for n, note in thanks.items() if note}:
+        if len({squashed(note) for note in said.values()}) > 1 or len(said) < 2:
+            return f"held: the words after the setter's name are not typed alike by two: {said}"
+        puzzle["setterNote"] = next(iter(said.values()))
     if not puzzle.get("preamble") and (lost := [n for n, v in notes.items() if v.get("preamble")
                                                 and not PRIZE_LINE.fullmatch(v["preamble"])
                                                 and not in_story(puzzle, [v["preamble"]])]):

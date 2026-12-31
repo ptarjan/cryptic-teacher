@@ -42,6 +42,10 @@ Shape (see "The wordplay tree" below):
 }
 ```
 
+`setterNote` is the setter's thanks or apologies printed in brackets after the name ("(with acknowledgements to the shade of W.
+McNaught)", Listener 3148), as printed; `setter` is the name alone. A typist writes the whole byline on the note's `setter:` line,
+bracket and all, and the filer parts them once two notes have the bracket alike.
+
 A barred grid (the Mephisto, the Listener) also has `bars`, a string per row with a character per cell:
 `r` for a bar on the cell's right, `b` for one below it, `+` for both, `.` for neither. A blocked grid
 has no `bars`, and its black squares are the cells that no entry covers. `bars` holds the bars the page prints

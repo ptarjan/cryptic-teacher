@@ -373,7 +373,8 @@ def page_description(n, puz, annotated):
 def page_facts(puz, row):
     """The line of facts under the heading: setter, date, ratings and grid."""
     setter, when = puz.get("setter"), datestr(puz)
-    facts = [f"Set by: <strong>{setter_link(setter)}</strong>"] if setter else []
+    noted = f' {esc(puz["setterNote"])}' if puz.get("setterNote") else ""
+    facts = [f"Set by: <strong>{setter_link(setter)}</strong>{noted}"] if setter else []
     if when:
         facts.append(f"Published: <strong>{esc(when)}</strong>")
     if row and row["band"]:

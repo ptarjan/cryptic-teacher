@@ -1967,6 +1967,8 @@ def check_setter(puzzle, flags):
     and the filer files it only once its page names none."""
     pid, setter = puzzle["id"], puzzle.get("setter")
     series = series_meta.of(puzzle) or "cryptic"  # a file stores none
+    if puzzle.get("setterNote") and not setter:
+        flags.append(("SETTER", pid, "a setterNote is printed after a setter's name, and this puzzle has no setter"))
     if setter is None:
         scanned = provenance.channel_of(
             (puzzle.get("source") or {}).get("acquiredBy")) == "newspaper"
