@@ -211,6 +211,7 @@ import note_entry  # answers entered as the notes they name
 import clash_numbers  # letters that clash give way to their difference
 import clue_reads
 import clue_text
+import bar_paths
 import column_words
 import count_leak
 import cryptic_epoch
@@ -1609,6 +1610,8 @@ def check_paths(puzzle, flags):
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
                 *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle),
                 *inserts.faults(puzzle, "inserts" in puzzle and grid_of(puzzle)),
+                *bar_paths.faults(puzzle, "lightsCrossBars" in puzzle and grid_of(puzzle),
+                                  [[(y, x) for x, y in groups.cells(e)] for e in entries]),
                 *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
@@ -2172,7 +2175,7 @@ def loose_faults(puzzle):
     # Listener 509's names: each line is for the letters of the squares that print its own letter, "(a)", not for a light.
     marks = {m.get("text") for m in puzzle.get("marked") or []}
     keyed = all((item.get("label") or "").strip("()") in marks for item in items)
-    if not lit and not items[0].get("heading") and not keyed:
+    if not lit and not items[0].get("heading") and not keyed and not bar_paths.chained(puzzle):  # Listener 1688's chain
         return ["looseClues, but every light has a clue of its own: drop the flag"]
     # Listener 2636's code-words: a list the page prints under a title of its own beside a clue for every light. It is
     # no second copy of those clues.

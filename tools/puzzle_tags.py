@@ -247,7 +247,7 @@ KEY_TAGS = {
                          "source", "solutions", "annotatedBy"), _BOOKKEEPING),
         **dict.fromkeys(("dimensions", "entries"), _PLAIN),
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
-        **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "squareLabels",
+        **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "lightsCrossBars", "squareLabels",
                          "unnumberedRuns", "solid", "headLetters"), _NUMBERING),
         **dict.fromkeys(("marked", "dotted", "dashedBars", "unruled", "blank", "drawn"), _DECORATION),
         "finish": NO_TAG + "an answer: a tag would tell the solver that the grid ends as a picture",

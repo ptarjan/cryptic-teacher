@@ -378,14 +378,16 @@ def unnumbered_clues(line, readers, preamble, loose):
     return None
 
 
-def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None):
+def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None, run=None):
     """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "moved": put_right's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
     reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights, or as that text and a list of words
     down the columns, which the grid's lights and squares fit (column_words.tried); `loose`: the page's
-    clue lines with no number (`offGrid` items), which may be all it has (unnumbered_clues)."""
+    clue lines with no number (`offGrid` items), which may be all it has (unnumbered_clues); `run(rows, numbers)`: ({light: its
+    cells}, why) of a page whose words say its lights run from their numbers by the way and count typed, whatever bars they cross
+    (bar_paths.RUN_AS_INDICATED). Its counts lay the lights, so they prove no bar: the two readings must."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
@@ -408,18 +410,23 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     elif not lists and (not (letters or story) or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
         return None, "held: the settled grid has no typed clues to be tried by"
     unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or () if (y, x) not in moved}
-    lights = (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})
+    if run and (method != "readings" or letters or len(lists) < 2):
+        return None, "held: lights that run as their counts say, bars or no bars, take two readings of the grid and two typed lists"
+    lights, why = run(rows, numbers) if run else (None, None)
+    if why:
+        return None, f"gate: the settled grid's lights by the typed ways and counts: {why}"
+    lights = lights or (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})
     lone = {at for at, n in numbers.items() if n in (line.get("lone") or ())}
     if len(lone) != len(line.get("lone") or ()) or any(k.split("-")[0] in map(str, line["lone"]) for k in {k for c in lists for k in c} if lone):
         return None, "gate: a number the settled grid calls lone is not in it, or has a clue"
     if lights is None or numbers and not letters and set(numbers) - lone != {c[0] for k, c in lights.items() if not k.startswith("r")}:
         return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
-    lights, beyond, why = past_last(lights, numbers, lists)
+    lights, beyond, why = (lights, {}, None) if run else past_last(lights, numbers, lists)
     if why:
         return None, why
     if lost := sorted({k for clues in lists for k in clues} - set(lights)):
         return None, f"gate: typed clues on no light of the settled grid: {lost[:6]}"
-    bent, why = bent_lights(line, rows, lights, {k for clues in lists for k in clues})
+    bent, why = ({}, None) if run else bent_lights(line, rows, lights, {k for clues in lists for k in clues})
     if why:
         return None, why
     two = [line["folder"] / str(p) for p in line.get("files") or ()]
@@ -433,7 +440,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     if method != "readings" and any(p.samefile(r) for p in files for r in readers if r.exists()):
         return None, "held: the settled grid's evidence is a reader's own typing"
     score, why, off = 1.0, None, {}
-    if alike or method == "counts":
+    if (alike or method == "counts") and not run:
         shift = steady_shift(pid, preamble)
         if alike and letters:     # lettered_pages.lettered_puzzle asks why a light has no clue
             unsaid = lambda *_: []

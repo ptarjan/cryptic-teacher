@@ -143,6 +143,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import annex
+import bar_paths
 import barred_lights
 import byline
 import column_words
@@ -2708,6 +2709,8 @@ KEYED_UP = re.compile(r"(?<![\w.])U\s*=\s*up\b", re.IGNORECASE)
 def marked_back(puzzle):
     """The lights of `puzzle` whose `label` marks their own number R ("*63R", "19R., 64 down R"), and the down lights it
     marks U, each where its preamble has the key to that letter (KEYED_BACK, KEYED_UP)."""
+    if puzzle.get("lightsCrossBars"):  # laid the way their labels say already
+        return set()
     said = puzzle.get("preamble") or ""
     marks = {"across": "R" * bool(KEYED_BACK.search(said))}
     marks["down"] = marks["across"] + "U" * bool(KEYED_UP.search(said))
@@ -3031,6 +3034,53 @@ def reversed_lights(rows, numbers, preamble, ways):
     return lights, None
 
 
+#: The way letters of a page whose lights run as indicated (bar_paths), each with its list and its step (down, right).
+WAY_STEPS = {"A": ("across", 0, 1), "B": ("across", 0, -1), "D": ("down", 1, 0), "U": ("down", -1, 0)}
+
+
+def lights_by_count(rows, numbers, typed, names):
+    """({light id: cells}, {light id: [head, tail]}, None) of a RUN_AS_INDICATED page: from the square its number is printed
+    in, each clue's light runs the way its name says (`names`, {light id: "9U. +34D"}: typed_forms.names_typed) for as many
+    squares as its count (`typed`, {light id: (text, count)}), bars or no bars; a joined clue's count, "+34D", less its
+    tail's, which is clued "See 9" with its own. Else (None, None, why): a name that is not its light's, a tail that points
+    elsewhere, or a square off the grid or in a block."""
+    at = {n: cell for cell, n in numbers.items()}
+    lights, groups = {}, {}
+    for lid, (_, count) in typed.items():
+        number, way = lid.split("-")
+        name = re.fullmatch(r"(\d+)([ABDU])\.?(?:\s*\+\s*(\d+)([ABDU]))?", (names or {}).get(lid) or "")
+        if not name or name[1] != number or WAY_STEPS[name[2]][0] != way or int(number) not in at or not re.fullmatch(r"\d+", count or ""):
+            return None, None, f"{lid} has no number, count and way of its own: {(names or {}).get(lid)!r} ({count})"
+        size = int(count)
+        if name[3]:
+            tail = f"{name[3]}-{WAY_STEPS[name[4]][0]}"
+            if not re.match(rf"See {number}\b", typed.get(tail, ("",))[0]) or not re.fullmatch(r"\d+", typed[tail][1] or ""):
+                return None, None, f"{lid} runs on into {tail}, which is not clued \"See {number}\" with a count"
+            groups[lid], size = [lid, tail], size - int(typed[tail][1])
+        (y, x), (_, down, right) = at[int(number)], WAY_STEPS[name[2]]
+        cells = [(y + i * down, x + i * right) for i in range(size)]
+        if size < 2 or any(not (0 <= r < len(rows) and 0 <= c < len(rows[0])) or rows[r][c] == "#" for r, c in cells):
+            return None, None, f"{lid} runs off the grid or into a block: {size} squares from {cells[:1]}"
+        lights[lid] = cells
+    pointed = {k for k, (text, _) in typed.items() if re.match(r"See \d+", text or "")}
+    if pointed != {tail for _, tail in groups.values()}:
+        return None, None, f"clues that point to a joined clue and those joined are not the same: {sorted(pointed ^ {t for _, t in groups.values()})}"
+    return lights, groups, None
+
+
+def counted_alike(lists, names, rows, numbers):
+    """({light id: cells}, None) that lights_by_count lays by each reader's own list of `lists`, the same by all, one at least
+    crossing a bar (else the bars tell the lights, as on any page); else (None, why)."""
+    laid = [lights_by_count(rows, numbers, clues, names) for clues in lists]
+    if why := next((why for *_, why in laid if why), None):
+        return None, why
+    if any(one != laid[0] for one in laid[1:]):
+        return None, "the readers' counts lay different lights"
+    if not bar_paths.crossing(rows, laid[0][0].values()):
+        return None, "none of them crosses a bar"
+    return laid[0][0], None
+
+
 def joined_lights(rows, numbers, preamble):
     """({"6-across": [(row, col), ...]}, None) of a typed grid whose opposite edges join (EDGES_JOINED): every light of
     two squares or more, from the square a bar or block stands before, on over the edge to the next bar or block; else
@@ -3133,14 +3183,21 @@ def lights_apart(rows, numbers, preamble, apart):
     return lights, ends, None
 
 
-def line_puzzle(rows, numbers, clues, preamble, typed, ways, apart=None):
+def line_puzzle(rows, numbers, clues, preamble, typed, ways, apart=None, counted=None):
     """(puzzle, None): the unsolved `lightPaths` "line" puzzle of a typed grid whose lights the preamble says do not all
     run across or down between bars (joined_lights, sloped_lights, reversed_lights), each clue on the light from its
     printed number and no light without one; else (None, why). `clues`: {light id: {"text", "enumeration"?, "asPrinted"?}}; `typed`:
     {light id: (text, count)}; `ways`: way_labels'. Where a clue has a way, every entry has its `label`; with `apart`
-    (lights_apart) those lights alone have theirs, and the lights a clue is linked to need no clue."""
+    (lights_apart) those lights alone have theirs, and the lights a clue is linked to need no clue. `counted`: the names of the
+    clues of a RUN_AS_INDICATED page, whose lights are told by them and may cross bars (lights_by_count, `lightsCrossBars`)."""
     ends, tails = set(), {t for c in clues.values() for t in (c.get("group") or ())[1:]} if apart else set()
-    if apart:
+    if counted:
+        lights, groups, why = lights_by_count(rows, numbers, typed, counted)
+        apart = apart or {k: re.match(r"\d+[A-Z]", name)[0] for k, name in counted.items() if k in (lights or ())}
+        clues = {k: {**c, "text": unlabelled(k, c.get("text") or "")[0],
+                     **({"group": groups[k]} if k in (groups or {}) else {})}
+                 for k, c in clues.items()}
+    elif apart:
         lights, ends, why = (None, None, f"ways typed on {sorted(ways)}") if ways else lights_apart(rows, numbers, preamble, apart)
     elif EDGES_JOINED.search(preamble):
         lights, why = (None, f"ways typed on {sorted(ways)}") if ways else joined_lights(rows, numbers, preamble)
@@ -3167,7 +3224,7 @@ def line_puzzle(rows, numbers, clues, preamble, typed, ways, apart=None):
                         **({"cells": [{"x": c, "y": r} for r, c in cells]} if cells != run else {}),
                         **({"group": clues[lid]["group"]} if apart and clues.get(lid, {}).get("group") else {}),
                         "clue": {**clue, **({} if "missing" in clue else {"text": WAY_LABEL.sub("", clue.get("text") or "")})}, "solution": None})
-    return {"dimensions": {"cols": len(rows[0]), "rows": len(rows)}, "lightPaths": "line",
+    return {"dimensions": {"cols": len(rows[0]), "rows": len(rows)}, "lightPaths": "line", **({"lightsCrossBars": True} if counted else {}),
             "squareLabels": [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))],
             "entries": entries, "preamble": preamble}, None
 
@@ -9596,7 +9653,9 @@ def main(argv=None):
                                             seen_of(pid, "blank"),
                                             story=all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
                                                       for d in pages[pid].values()),
-                                            loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0])
+                                            loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0],
+                                            run=functools.partial(counted_alike, lists, typed_forms.names_typed(forms_of.get(pid)))
+                                            if bar_paths.RUN_AS_INDICATED.search(told) else None)
             if got:
                 grid_told[pid], rows[pid]["grid"] = {**got, "parts": parted.get("at") or set()}, " ".join(got["row"][1:])
         if why:
@@ -10482,8 +10541,10 @@ def main(argv=None):
         marks = marked_squares(marks_of(pid), len(size[0]), len(size))[0] or [] if marks_of(pid) else []
         if letters:
             letters = letters, marks
-        if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
-                                  by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others):
+        by_way = bar_paths.RUN_AS_INDICATED.search(preamble or "")  # its lights are laid by their names and counts, below
+        if not by_way and (formed := printed_form(
+                fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
+                by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others)):
             puzzle, under, why = formed
             why = why or by_letter and lettered_pages.signs_held(puzzle, typings, laid["clues"])
             if not why and second:
@@ -10510,7 +10571,7 @@ def main(argv=None):
                 return
             gale_page(pid, fgl.TOOL, puzzle, *({k: said[v] for k, v in under.items() if v in said} for said in (own, by)))
             return
-        if loose:
+        if loose and not by_way:
             drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             rows_, why = loose_grid(fgl, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid, preamble,
@@ -10539,7 +10600,7 @@ def main(argv=None):
         marked = any(WAY_LABEL.match(text or "") for t in typings.values() for text, _ in t.values())
         aslant = marked and typed_forms.aslant(forms_of.get(pid))
         apart = typed_forms.named_apart(forms_of.get(pid))
-        forms = [p for p in (EDGES_JOINED, SLOPING, *([ENTERED_BACK] if marked else [])) if p.search(preamble or "")]
+        forms = [p for p in (EDGES_JOINED, SLOPING, bar_paths.RUN_AS_INDICATED, *([ENTERED_BACK] if marked else [])) if p.search(preamble or "")]
         if carried and not apart and any(isinstance(n, str) for v in carried for n in v.values()):
             row["result"] = 'held: a letter is printed in a square and no clue is typed by it ("A 40 [B] ...")'
             return
@@ -10557,9 +10618,15 @@ def main(argv=None):
                 ways, why = way_labels(typings)
                 if not why:
                     rows_typed = [*typed.values()][0]
-                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble or "", clues, ways, apart)
+                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble or "", clues, ways, apart,
+                                              typed_forms.names_typed(forms_of.get(pid)) if bar_paths.RUN_AS_INDICATED in forms else None)
                     if not why:
                         puzzle = lined(fgl.build(laid, rows_typed), puzzle)
+                        if loose:
+                            puzzle.update({"looseClues": True, "offGrid": loose})
+                        if by_way and bar_paths.CHAIN.search(preamble):
+                            chain, why = bar_paths.chain_light(rows_typed, preamble, loose)
+                            puzzle["unclued"] = [chain]
                 bare = {n: {k: (WAY_LABEL.sub("", text or ""), count) for k, (text, count) in t.items()}
                         for n, t in typings.items()}
                 waived = not why and source_rows.counts_altered(pid, preamble) and {
