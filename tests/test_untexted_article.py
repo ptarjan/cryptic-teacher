@@ -66,6 +66,15 @@ def test_two_typings_and_the_row_file_an_article_with_no_text(tmp_path, monkeypa
     assert puzzle["source"]["url"].endswith("/1001") and len(puzzle["entries"]) == 16
 
 
+def test_every_reader_heading_it_english_files_whatever_else_the_article_prints(tmp_path, monkeypatch):
+    noted = {name: {"note.txt": "setter: Custos\ntitle: English cryptic 747C\n"} for name in ("one", "two")}
+    for title in ("", "Australian cryptic 302"):
+        result, puzzle = filed(tmp_path, monkeypatch, noted, row=("1989-02-01", title))
+        assert result == "files", (title, result)
+    noted["two"] = {"note.txt": "setter: Custos\n"}
+    assert "not the English cryptic's" in filed(tmp_path, monkeypatch, noted, row=("1989-02-01", "Australian cryptic 302"))[0]
+
+
 def test_every_other_gate_stands(tmp_path, monkeypatch):
     assert "gives no date" in filed(tmp_path, monkeypatch, row=("", "English cryptic 747C"))[0]
     assert "number and date disagree" in filed(tmp_path, monkeypatch, row=("1989-02-02", "English cryptic 747C"))[0]

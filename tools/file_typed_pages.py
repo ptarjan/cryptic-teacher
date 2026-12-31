@@ -10118,7 +10118,8 @@ def main(argv=None):
             looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
             why = "held: figures beside a grid, and no clue typed"
-        if (not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
+        # plain "# Across" and "# Down" headings leave {"words": {}}: nothing is typed
+        if (not why and forms_of[pid] not in ({}, {"words": {}}) and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
                 and not lays_italics(series_meta.parse_id(pid)[0], forms_of[pid], routes)):
             why = "held: a name, heading, setting or figure is typed of a page whose filer lays none"
         if why:
@@ -11175,7 +11176,9 @@ def main(argv=None):
                 row["result"] = ("gate: the article's text is not cached, and neither its --editions row (\"title\") nor every "
                                  "reader's note (\"title:\") gives the puzzle's heading")
                 return
-            for head in filter(None, [told_head.get(pid), *heads]):
+            # One article may print both: where every reader heads the typed puzzle English, the row may name the other
+            told = None if all(head and "english cryptic" in head.lower() for head in heads) else told_head.get(pid)
+            for head in filter(None, [told, *heads]):
                 if "cryptic" not in head.lower() or "australian" in head.lower():
                     row["result"] = f"gate: the heading is not the English cryptic's: {head}"[:300]
                     return
