@@ -850,6 +850,9 @@ STANDS = {
     # a number after a quoted clue is not read as its count
     "acf3554ccd6bacdb": "248eb828dae8af65",  # the readKey: laptop_ocr.read_key, warm_first
     "b8db15cb1f0afadf": "2f5a73de47ff3055",  # file_gale_listener's join_key
+    # "shaded": "unsure" is a value the filer and the checks know: no kept read or join holds one, so none comes out otherwise
+    "0054647563c68854": "2c548e3eb0b512e1",  # the readKey: laptop_ocr.read_key, warm_first
+    "c3bf5ae67518b8a6": "8c4f2e055b32cb60",  # file_gale_listener's join_key
 }
 
 
