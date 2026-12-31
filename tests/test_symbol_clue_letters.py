@@ -22,5 +22,13 @@ def test_an_unknown_in_a_sum_is_a_letter_printed():  # Listener 2989
     assert "x" not in ocr_clues.lone_printed("Man x with 4 on the x-ray")
 
 
+def test_a_letter_dotted_or_crossed_is_printed():  # Telegraph 10599
+    for text, letter in (("Could one trust him to dot more than one i without getting muddled? (5)", "i"), ("Forgot to cross his t in a letter", "t")):
+        assert letter in ocr_clues.lone_printed(text), text
+        assert not [t for t, why in ocr_clues.suspect(text, printed=file_held_copies.odd_alike(text)) if why == "a stray letter"]
+    for text, letter in (("Cross t he road", "t"), ("More than one i dentity", "i"), ("Dot t he one", "t")):
+        assert letter not in ocr_clues.lone_printed(text), text
+
+
 if __name__ == "__main__":
     _calls.run(globals())

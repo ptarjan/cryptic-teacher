@@ -4960,11 +4960,16 @@ def lone_printed(text):
 LISTED_LETTER = re.compile(r"[a-z][,?]?")
 
 
+#: The letter a clue says is dotted or crossed, a word that counts or owns it right before it ("to dot more than one i").
+DOTTED_LETTER = re.compile(r"\b(?:dot(?:s|ted|ting)?\b.*\b(?:one|two|three|each|every|my|his|her|your|our|their) [ij]"
+                           r"|cross(?:es|ed|ing)?\b.*\b(?:one|two|three|each|every|my|his|her|your|our|their) t)$", re.I)
+
+
 def letter_named(raw):
     """The places in a clue's tokens `raw` where the print names a small letter: one of a list of three or more, two of
     them with commas ("a, b, c, d, f or g?"); in its own brackets before the clue's end ("(c) Wanting a drink?"); spelt out by its own word
-    ("b for bird", not "t for the"); asked for at the clue's end ("clue for t?"); and an "o" before a word inside a double-quoted line,
-    the vocative ('"—, o shores, and ring, o bells"')."""
+    ("b for bird", not "t for the"); asked for at the clue's end ("clue for t?"); one it dots or crosses (DOTTED_LETTER); and an "o" before a word inside a
+    double-quoted line, the vocative ('"\u2014, o shores, and ring, o bells"')."""
     named, run = set(), []
     for i, t in enumerate([*raw, ""]):
         if LISTED_LETTER.fullmatch(t):
@@ -4979,7 +4984,8 @@ def letter_named(raw):
         if (re.fullmatch(r"\([a-z]\)", t) and i < len(raw) - 1  # at the end it stands where the count does
                 or re.fullmatch("[a-z]", t) and raw[i + 1:i + 2] == ["for"] and re.match(rf"(?!(?:the|to|that|this)\b){t}[a-z]", " ".join(raw[i + 2:i + 3]), re.I)
                 or re.fullmatch(r"[a-z]\?", t) and i == len(raw) - 1 and raw[i - 1:i] == ["for"]
-                or t == "o" and quoted and raw[i + 1:i + 2] and raw[i + 1][:1].isalpha()):
+                or t == "o" and quoted and raw[i + 1:i + 2] and raw[i + 1][:1].isalpha()
+                or DOTTED_LETTER.search(" ".join(raw[:i + 1]))):
             named.add(i)
     return named
 

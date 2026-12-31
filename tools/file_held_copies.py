@@ -312,6 +312,7 @@ def typed_clues(paths, moved=None):
             if not m:
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
+            said = re.sub(r"(\(\d{1,2}(?:[,-]\d{1,2})*)\s*,\s*\)$", r"\1)", said)  # "(5,)", a comma with no number after it
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
                 said = f"{bracketed_tail(m.group(2), tail.group(0))} {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)

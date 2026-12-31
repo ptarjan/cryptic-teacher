@@ -1837,6 +1837,8 @@ def test_a_stop_printed_inside_the_count_bracket_is_no_part_of_the_count():
         path = Path(tmp) / "canberra-850405.txt"
         path.write_text("A 10 Gives precedence to Cuban overture (7.)\n", encoding="utf-8")
         assert held.typed_clues([path]) == ({"10-across": ("Gives precedence to Cuban overture", "7")}, None)
+        path.write_text("D 14 Making dingo perform (5,)\nD 15 Not one (5,,)\n", encoding="utf-8")  # Telegraph 21756
+        assert held.typed_clues([path]) == ({"14-down": ("Making dingo perform", "5"), "15-down": ("Not one (5,,)", None)}, None)
 
 
 def test_counts_a_preamble_leaves_part_of_the_answer_out_of_are_waived():

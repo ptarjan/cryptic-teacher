@@ -893,6 +893,10 @@ STANDS = {
     "48c473f7294ee440": "a49103fcb0d52d51",  # file_gale_listener's join_key
     "29a23fa93294fd6b": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "fcca2b8e65d02872": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # ocr_clues.lone_printed takes a letter the clue dots or crosses ("dot more than one i"): asked, as before, only of a token
+    # in `asPrinted` and of what two readers typed. No read of a scan or join changes.
+    "bc201f8093406e39": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "174a541549aefd8b": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 
