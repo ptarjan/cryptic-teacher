@@ -244,7 +244,9 @@ with tempfile.TemporaryDirectory() as d:
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     import fetch_puzzle
+    import puzzle_paths
     real, fetch_puzzle.puzzle_path = fetch_puzzle.puzzle_path, lambda series, n: tmp / f"{series}-{n}.json"
+    files, puzzle_paths.puzzle_files = puzzle_paths.puzzle_files, lambda *series: sorted(tmp.glob("mephisto-*.json"))
     try:
         rows = []
         for n, text, day in ((1, "A clue", "1977-05-01"), (2, "", "1977-05-08"), (3, "A clue", "1999-01-01")):
@@ -255,12 +257,17 @@ with tempfile.TemporaryDirectory() as tmp:
         filed = g.filed_whole("mephisto", tmp / "ledger.jsonl")
         check("only the puzzle filed whole on its date ends its page, a later crash row or not", {"1.pdf"}, filed)
         pages = sorted(tmp.glob("*.pdf"))
+        (tmp / "mephisto-4.json").write_text(json.dumps({"date": "1977-05-22", "entries": [{"clue": {"text": "A clue"}}],
+            "source": {"url": "https://link.gale.com/apps/doc/FP1800718776/STHA?sid=bookmark-STHA"}}))
+        check("nor is the page a whole puzzle links, whatever its reads said", {"1.pdf", "GALE_FP1800718776.pdf"},
+              g.filed_whole("mephisto", tmp / "ledger.jsonl"))
         check("its page is not planned", {"p:2.pdf", "p:3.pdf"},
               {u["rel"] for u in g.plan_pages("p:", pages, lambda n: False, lambda n: g.STAMP_REREAD, filed)})
         check("one asked for by name still is", 3,
               len(g.plan_pages("p:", pages, lambda n: False, lambda n: jumbo.ASKED_REASON, filed)))
     finally:
         fetch_puzzle.puzzle_path = real
+        puzzle_paths.puzzle_files = files
 
 if fails:
     sys.exit(f"{len(fails)} failed")

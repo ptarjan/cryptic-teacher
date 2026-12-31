@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 import archive_org_listener as al
 import file_archive_org_puzzles as fa
+import downloads
 import gale_inbox as gi
 import scan_queue
 
@@ -266,17 +267,20 @@ def held_whole(path):
     if _HELD.get(path, (None,))[0] != at:
         puzzle = json.loads(path.read_text())
         whole = all(((e.get("clue") or {}).get("text") or "").strip() for e in puzzle["entries"])
-        _HELD[path] = (at, puzzle.get("date") if whole else None)
+        docs = downloads.GALE_DOC_ID.findall((puzzle.get("source") or {}).get("url") or "")
+        _HELD[path] = (at, puzzle.get("date") if whole else None, docs)
     return _HELD[path][1]
 
 
 def filed_whole(series, ledger):
     """{page file name} of the pages in `ledger` whose number and date, as last read, are those of a puzzle filed with a clue
-    on every light. A read gives a held puzzle only the clues it lacks (file_held), so theirs can give nothing: 12-30, after
+    on every light, and of the pages such puzzles were filed from (source.url): a page may be misnumbered as read (12-31: 57
+    Mephistos, most one low) or only ever have crashed. A read gives a held puzzle only the clues it lacks (file_held), so theirs can give nothing: 12-30, after
     the typed pages were filed, 2,900 of the 3,450 Mephisto, Jumbo and TLS pages due were such, at 5 to 25 minutes each.
     The last row with a number is asked, since a crash's row has none."""
+    import puzzle_paths
     from fetch_puzzle import puzzle_path
-    seen = {}
+    seen, linked = {}, {doc for path in puzzle_paths.puzzle_files(series) if held_whole(path) for doc in _HELD[path][2]}
     try:
         lines = Path(ledger).read_text().splitlines()
     except OSError:
@@ -288,7 +292,8 @@ def filed_whole(series, ledger):
             continue
         if row.get("file") and row.get("number") and row.get("date"):
             seen[row["file"]] = (row["number"], row["date"])
-    return {name for name, (n, day) in seen.items() if held_whole(puzzle_path(series, n)) == day}
+    return {name for name, (n, day) in seen.items() if held_whole(puzzle_path(series, n)) == day} \
+        | {f"GALE_{doc}.pdf" for doc in linked}
 
 
 def plan_pages(prefix, pages, done, reason, filed=()):
