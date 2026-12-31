@@ -89,6 +89,14 @@ check("a double definition that leaves a content word is still refused", ["no_tr
     {"definitions": [{"text": "Moral tale"}, {"text": "part"}]}, clue="Moral tale displayed, in part"))
 check("a single definition that leaves only a link word is still refused", ["no_tree"], redo(
     {"definitions": [{"text": "Moral tale"}], "wordplay": None}, clue="Moral tale in"))
+placeholder = {"definitions": [], "wordplay": {"op": "cryptic", "parts": [{"words": "See preamble", "at": 0}]}}
+by_preamble = {"definedByPreamble": True}
+check("a clue that only points at the preamble may lose its placeholder tree", [],
+      redo(by_preamble, old=placeholder, clue="See preamble"))
+check("not without definedByPreamble", ["no_tree"], redo({"definitions": []}, old=placeholder, clue="See preamble"))
+check("not where the clue has words beside the pointer", ["no_tree"],
+      redo(by_preamble, old=placeholder, clue='[see preamble] "In Trump I reside"'))
+check("nor an ordinary clue called definedByPreamble", ["no_tree"], redo(by_preamble))
 check("no old tree means no loss", [], redo({"definitions": [], "wordplay": None}, old={"definitions": []}))
 bare = {"definitions": good["definitions"], "wordplay": {
     "op": "cryptic", "parts": [{"words": "part", "at": 25}, {"words": "Moral tale, displayed, in", "at": 0}]}}

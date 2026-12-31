@@ -7,6 +7,7 @@ import copy
 import os
 import re
 import lesson_checks
+import preamble_grants
 import wordplay
 import annotation
 import definitions
@@ -199,7 +200,8 @@ def redo_regressions(old, new, clue):
     nulled the wordplay, flattened it or dropped Spooner would pass them
     (timesjumbo-1784 6d, 10-17: the redo dropped "displayed, in"):
       - no_tree: a tree where there was one is not replaced by none (a double
-        definition covering every clue word is not a loss);
+        definition covering every clue word is not a loss, nor is a definedByPreamble
+        redo of a clue that only points at the preamble);
       - lost_spoonerism: a Spooner clue keeps its spoonerism;
       - dropped_words: a clue word in a leaf or indicator of the old tree stays in
         a leaf, indicator, definition or link word of the new one;
@@ -208,6 +210,9 @@ def redo_regressions(old, new, clue):
     out = []
     wp = new.get("wordplay")
     if not wp or not (wp.get("op") or wp.get("words")):
+        # A clue that only points at the preamble has no wordplay: the tree on file is a placeholder.
+        if new.get("definedByPreamble") is True and preamble_grants.only_points(clue):
+            return out
         if old.get("wordplay"):
             defs = new.get("definitions") or []
             # The link word between two definitions ("Actor in court formerly") is no unexplained word.
