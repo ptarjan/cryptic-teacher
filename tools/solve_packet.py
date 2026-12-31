@@ -462,6 +462,9 @@ def line_lines(puzzle):
     if not puzzle.get("looseClues"):
         return []
     lights, traced, way = groups.line_lights(puzzle), "openGrid" in puzzle, open_grid.way_of(puzzle)
+
+    def turned(item, lid):
+        return lid + (" read backwards" if lid in (item.get("backwards") or ()) else "")
     where = named_squares(puzzle) if way == "edge" else {}
     out = ["CLUE LINES (the page leaves where each answer runs to the solver, so the lights below are only the rows of the "
            "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
@@ -513,7 +516,7 @@ def line_lines(puzzle):
                       if item.get("notEntered") else "")
                    + (f" -- goes in {'each' if item.get('answers', 1) == len(item['among']) > 1 else 'one'} of {', '.join(item['among'])}" if item.get("among") else "")
                    + (f" -- its {len(item['lights'])} answers go, in this order, at "
-                      f"{'; '.join(' then '.join(answer) for answer in item['lights'])} (the page says so: name no \"line\")"
+                      f"{'; '.join(' then '.join(turned(item, lid) for lid in answer) for answer in item['lights'])} (the page says so: name no \"line\")"
                       if item.get("lights") else f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
     if traced:
         return [*out, ""]

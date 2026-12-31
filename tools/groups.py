@@ -656,14 +656,27 @@ def unclued(puzzle):
     return [(f"{k}-unclued", light) for k, light in enumerate(puzzle.get("unclued") or [], 1)]
 
 
+#: A preamble whose clues under two numbers lead to one word each, entered at neither: "At the first of the two numbers a
+#: synonym, at the second an antonym, of the word must be entered" (Listener 1583).
+_WORD_PAIRS = re.compile(r"\bprefixed\s+by\s+two\s+numbers\b.{0,200}?\bat\s+the\s+first\s+of\s+the\s+two\s+numbers\b"
+                         r".{0,80}?\bat\s+the\s+second\b", re.IGNORECASE | re.DOTALL)
+
+
+def word_pairs(preamble):
+    """Whether `preamble` says a clue under two numbers leads to a word that goes in neither light, but one it calls for in
+    each. So the clue's count is of no light, and a light may be named by several such clues."""
+    return bool(_WORD_PAIRS.search(preamble or ""))
+
+
 def line_lights(puzzle):
     """{k: [entry]} of a `looseClues` puzzle: the lights that answer clue line k (`offGrid`, from 1), as their
-    `clue.lines` say, in entry order, or as the line's own `lights` do, in the order printed. A line no light names is not
-    in it."""
-    out, named = {}, {k: item["lights"] for k, item in enumerate(puzzle.get("offGrid") or [], 1) if "lights" in item}
+    `clue.lines` say, in entry order, or as the line's own `lights` do, in the order printed, each as the line reads it
+    (read_in). A line no light names is not in it."""
+    out, named = {}, {k: item for k, item in enumerate(puzzle.get("offGrid") or [], 1) if "lights" in item}
     if named:
         by_id = {entry_id(e): e for e in puzzle["entries"]}
-        out = {k: [by_id[lid] for answer in lights for lid in answer if lid in by_id] for k, lights in named.items()}
+        out = {k: [read_in(item, by_id[lid]) for answer in item["lights"] for lid in answer if lid in by_id]
+               for k, item in named.items()}
     for e in puzzle.get("entries") or []:
         for k in (e.get("clue") or {}).get("lines") or []:
             if k not in named:
@@ -704,13 +717,16 @@ def off_grid_count(puzzle, cid):
     """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where that is
     not all of what is printed (source_rows.meant_count). A line that says it has several `answers` and prints one count
     is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198),
-    or where each answer is the whole clue's (`alsoAnswers`), whose count is then every answer's."""
+    or where each answer is the whole clue's (`alsoAnswers`), whose count is then every answer's. The count of a word that
+    goes in no light (word_pairs) is none of the line's."""
     import enumeration
     from source_rows import meant_count
     if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"]["way"] in UNCOUNTED:
         return 0
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]
+    if "lights" in item and word_pairs(puzzle.get("preamble")):
+        return 0
     said = item["clue"].get("enumeration")
     count = sum(enumeration.counts(meant_count(puzzle, cid, said) or said))
     lights = [e.get("length") for e in line_lights(puzzle).get(k) or []]

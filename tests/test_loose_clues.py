@@ -3,6 +3,7 @@
 breaks each check, and the solve and filing tools read and write its lines."""
 import copy
 import json
+import tempfile
 from pathlib import Path
 
 import _calls
@@ -128,6 +129,67 @@ def test_a_pair_headed_by_two_numbers_is_built_and_files():
     assert "counts 4 letters at 1-across, 5 squares" in built([{**lines[0], "clue": {"text": "x", "enumeration": "4;5"}}])[2]
     assert "leaves which answer" in built(lines, "The two answers of a pair are entered in either order.")[2]
     assert "names no one light at 1" in built([{k: v for k, v in lines[0].items() if k != "heading"}])[2]
+
+
+#: The rule of Listener 1583, where a clue's count is of a word that goes in no light.
+WORD_PAIRS = ("Each of the clues prefixed by two numbers leads to a word of the number of letters indicated. At the first of the two "
+              "numbers a synonym, at the second an antonym, of the word must be entered in the diagram. All other clues are normal.")
+
+
+def test_two_numbers_of_one_word_may_share_a_light_and_read_it_backwards():
+    import file_gale_listener as fgl
+    import reconstruct_grid as rg
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    numbers = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
+    lines = [{"heading": "ACROSS", "label": "1, 5", "clue": {"text": "A tree", "enumeration": "4"}},
+             {"label": "4B-3, 1D", "clue": {"text": "A bush", "enumeration": "7"}},
+             {"heading": "DOWN", "label": "2U, 5", "clue": {"text": "A hedge", "enumeration": "3"}}]
+    laid = {"id": "listener-0", "number": 1, "name": "n", "date": HELD["date"], "source": HELD["source"], "clues": {}}
+    puzzle, _, why = typed.named_puzzle(fgl, laid, rows, copy.deepcopy(lines), numbers, {}, WORD_PAIRS, {})
+    assert why is None, why
+    # 3 and 5 start no light of their list's own way, and 5 across is named twice
+    assert [item["lights"] for item in puzzle["offGrid"]] == [
+        [["1-across"], ["5-across"]], [["4-across", "3-down"], ["1-down"]], [["2-down"], ["5-across"]]]
+    assert [item.get("backwards") for item in puzzle["offGrid"]] == [None, ["4-across"], ["2-down"]]
+    puzzle["preamble"] = WORD_PAIRS
+    assert puzzle_integrity.loose_faults(puzzle) == [] and groups.off_grid_count(puzzle, "1-offgrid") == 0
+    assert "4-across read backwards then 3-down; 1-down" in "\n".join(solve_packet.line_lines(puzzle))
+
+    def faults(k, preamble=WORD_PAIRS, **keys):
+        page = {**copy.deepcopy(puzzle), "preamble": preamble}
+        page["offGrid"][k].update(keys)
+        return str(puzzle_integrity.named_faults(page, page["offGrid"]))
+    assert faults(0) == "[]"
+    assert "backwards is None" in faults(1, backwards=None) and "backwards is ['1-across']" in faults(0, backwards=["1-across"])
+    assert "names one light twice" in faults(0, label="1, 1", lights=[["1-across"], ["1-across"]])
+    assert "5-across: 2 answers" in faults(0, preamble="Clues are in pairs.")
+    # the line's word has the light's letters from its far end
+    for e in puzzle["entries"]:
+        e["solution"] = {"2-down": "EGDEH", "5-across": "ABCDE"}.get(entry_id(e))
+    assert [e["solution"] for e in groups.line_lights(puzzle)[3]] == ["HEDGE", "ABCDE"]
+
+
+def test_a_settled_grid_asks_no_clue_of_a_light_such_a_line_names():
+    lights = {"1-across": [1], "5-across": [2], "4-across": [3], "3-down": [4], "1-down": [5]}
+    with tempfile.TemporaryDirectory() as tmp:
+        dirs = {name: Path(tmp) / name for name in ("a", "b")}
+        for d in dirs.values():
+            d.mkdir()
+            (d / "p.loose").write_text("# ACROSS\n- [1, 5] A tree (4)\n- [4B-3, 1D] A bush (7)\n", encoding="utf-8")
+            (d / "p.note.txt").write_text(f"preamble: {WORD_PAIRS}\n", encoding="utf-8")
+        left = lambda bare: typed.clues_elsewhere(dirs, {}, "p", lambda lights, bare, agreed: list(bare), lights, bare, True)
+        assert left(list(lights)) == [] and left([*lights, "2-down"]) == ["2-down"]
+        (dirs["b"] / "p.loose").write_text("# ACROSS\n- [4B-3, 1D] A bush (7)\n", encoding="utf-8")
+        assert left(list(lights)) == ["1-across", "5-across"], "both readers name it"
+
+
+def test_only_that_rule_parts_two_numbers_over_one_count():
+    line = {"label": "36, 45D-39", "clue": {"text": "x", "enumeration": "5"}}
+    assert typed.label_lights(line, True) == [[(36, "", None)], [(45, "D", None), (39, "", None)]]
+    assert typed.label_lights(line) is None
+    assert typed.label_lights({**line, "label": "55U-57U"}, True) is None and typed.label_lights({**line, "label": "1, 2, 3"}, True) is None
+    assert groups.word_pairs(WORD_PAIRS)
+    assert not groups.word_pairs("Clues prefixed by two numbers lead to two answers, entered at the first and at the second.")
 
 
 def test_a_light_marked_reversed_turns_and_one_named_by_two_numbers_bends():

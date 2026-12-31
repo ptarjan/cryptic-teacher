@@ -15,7 +15,7 @@ const FIXTURE = require("./fixtures/loose-clues.json");
 main(async () => {
   const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
   const { checkSolvedEntries, gridDone, isEntrySolved, noHintsSolve } = await app("check");
-  const { offGridEntries, shownName } = await app("entry"), { renderScore } = await app("score"), { panelView } = await app("panelview");
+  const { entryId, lineSquare, offGridEntries, shownName } = await app("entry"), { renderScore } = await app("score"), { panelView } = await app("panelview");
   const { squareChars } = await app("text");
   const row = (id) => ["across", "down", "offgrid"].flatMap((d) => element("clues-" + d).children).find((li) => li.id === "clue-" + id);
   // refreshClues finds a row by its id, which this bare page does not know.
@@ -274,6 +274,12 @@ main(async () => {
   check(!isEntrySolved(S.byId["4-offgrid"]), "it is not solved yet");
   type("3-down"); type("5-across");
   check(isEntrySolved(S.byId["4-offgrid"]), "and is once both are in");
+  const goes = (at) => lineSquare(S.byId["4-offgrid"], at), size = S.byId["3-down"].length;
+  check(entryId(goes(0)[0]) === "3-down" && goes(0)[1] === 0 && entryId(goes(size)[0]) === "5-across", "its letters go along its lights in turn");
+  // Listener 1583's "2U": the line reads the light from its far end, and the grid holds it from its number.
+  open({ ...FIXTURE, offGrid: FIXTURE.offGrid.map((o, k) => (k !== 3 ? o
+    : { ...o, label: "3U, 5", answers: 2, lights: [["3-down"], ["5-across"]], backwards: ["3-down"] })) });
+  check(entryId(goes(0)[0]) === "3-down" && goes(0)[1] === size - 1 && goes(size)[1] === 0, "one it reads backwards from its far end");
 
   // Clues under the page's own headings (clueGroups), in its order.
   const lists = () => ["across", "down"].map((d) => element("clues-" + d).children

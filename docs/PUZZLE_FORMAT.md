@@ -565,6 +565,12 @@ such a line too, `"label": "1,33", "answers": 2, "lights": [["1-across"], ["33-a
 `<id>.loose`, under `# ACROSS` and `# DOWN` where the page heads them so (which is how a number that starts a light each way is told),
 with `<id>.numbers`, and an empty `<id>.txt` if every clue is one of a pair. Each count must be its light's. Where the preamble leaves which answer
 goes in which light to the solver, the page is held.
+Where the preamble says a clue under two numbers leads to a word entered at neither ("At the first of the two numbers a synonym, at the second
+an antonym, of the word must be entered", Listener 1583, `groups.word_pairs`), its count is of no light, and several lines may name one. "47B-46,
+45D" is `"answers": 2, "lights": [["47-across", "46-down"], ["45-down"]], "backwards": ["47-across"]`: a hyphen joins two whole lights, and
+`backwards` lists those this line reads from their far end, as its label marks them (B across, U down), while another line may read the same
+light forwards. A number with no letter is of its list's way, or of the other where its list has no such light. Typed as the page has it, `- [47B-46, 45D] the clue (6)`,
+in `<id>.loose` under `# ACROSS` and `# DOWN`, the other clues in `<id>.txt`, with `<id>.numbers` and `<id>.grid`, all by two readers alike.
 Two clues run together for two lights of a numbered grid, in either order and with ordinary clues about them (Listener 2592), are a line
 with `answers: 2` and those two lights as its `among`: `{"label": "4/5", "after": "3-down", "clue": {"text": "...", "enumeration": "2,6"},
 "answers": 2, "among": ["4-down", "5-down"]}`. The two lights have `"lines": []`: no unsolved file says which answer is whose. Typed

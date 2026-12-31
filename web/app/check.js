@@ -3,7 +3,7 @@ import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
 import { arrived, beacon } from "./count.js";
 import { solvedWith } from "./hints.js";
-import { entryId, entryKey, hasSolutions, holderOf, partOf, squareOf, unheld } from "./entry.js";
+import { entryId, entryKey, hasSolutions, holderOf, lineSquare, partOf, squareOf, unheld } from "./entry.js";
 import { saveState } from "./progress.js";
 import { nuxAdvance } from "./newcomer.js";
 import { paperHides } from "./paper.js";
@@ -194,7 +194,7 @@ import { refreshAll } from "./open.js";
       e.typed = e.solution.slice(0, at + 1) + e.typed.slice(at + 1);
       e.revealed = true;
       if (e.named) {  // the letter goes in its light, which the page names
-        const [l, n] = e.lights.flatMap((id) => entryCells(S.byId[id]).map((_, k) => [S.byId[id], k]))[at];
+        const [l, n] = lineSquare(e, at);
         revealCell(cellAt(l, n), partOf(l, n));
       }
       chargeLetter(entryId(e) + "#" + at);

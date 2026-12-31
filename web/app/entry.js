@@ -78,6 +78,7 @@ import { valueNote } from "./values.js";
     const lights = o.lights ? o.lights.flat()
       : puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];
     if (o.lights) v.named = o.lights;
+    if (o.backwards) v.backwards = o.backwards;   // those of them the line reads from the far end
     if (o.among) v.among = o.among;
     if (lights.length) v.lights = lights;
     if (!o.alsoAnswers) return [v];
@@ -94,6 +95,11 @@ import { valueNote } from "./values.js";
   });
   // The clue lines that name light `e` in their printed label (`lights`): the page's own words for it, or some of them.
   export const linesNaming = (e, puz) => (puz.offGrid || []).filter((o) => (o.lights || []).flat().includes(entryId(e)));
+  // The light, and the place in it, that letter `at` of a line that names its lights goes in, as the line reads them.
+  export const lineSquare = (e, at) => e.lights.flatMap((id) => {
+    const light = S.byId[id], squares = Array.from({ length: light.length }, (_, k) => [light, k]);
+    return (e.backwards || []).includes(id) ? squares.reverse() : squares;
+  })[at];
   // The clue lines the page says light `e` answers one of (`among`): which one is the solver's to find.
   export const linesOffered = (e, puz) => (puz.offGrid || []).filter((o) => (o.among || []).includes(entryId(e)));
   // Whether a clue of the list already stands for light `e`: a looseClues line with an answer, which is what is counted.

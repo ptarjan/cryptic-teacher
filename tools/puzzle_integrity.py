@@ -2032,7 +2032,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "alteration", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
+LINE_KEYS = ("after", "alteration", "among", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram").
@@ -2075,11 +2075,15 @@ def chain_faults(puzzle, named):
 
 def named_faults(puzzle, items):
     """What is wrong with the lines whose printed label names their lights (`offGrid` `lights`): not a list of lights for
-    each of the line's `answers`, a light the puzzle has not or two answers have, a label whose numbers are not theirs, or a
-    light that has no clue of its own and does not name the line."""
+    each of the line's `answers`, a light the puzzle has not or two answers have, a label whose numbers are not theirs, a
+    light that has no clue of its own and does not name the line, or lights read backwards (`backwards`) that the label does
+    not mark so. On a page of groups.word_pairs two lines may name one light, and "45D-39" is two whole lights."""
     out, by_id, taken = [], {entry_id(e): e for e in puzzle.get("entries") or []}, Counter()
+    pairs = groups.word_pairs(puzzle.get("preamble"))
     for k, item in enumerate(items, 1):
         if "lights" not in item:
+            if "backwards" in item:
+                out.append(f"{groups.line_name(puzzle, k)}: backwards, but its label names no lights")
             continue
         name, lights = groups.line_name(puzzle, k), [lid for answer in item["lights"] for lid in answer]
         taken.update(lights)
@@ -2088,14 +2092,21 @@ def named_faults(puzzle, items):
         if gone := [lid for lid in lights if lid not in by_id]:
             out.append(f"{name}: names {', '.join(gone)}, no light of the puzzle")
             continue
-        said = re.findall(r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
+        if pairs and len(set(lights)) < len(lights):
+            out.append(f"{name}: names one light twice")
+        said = re.findall(r"\d+" if pairs else r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
         if said != [str(by_id[lid]["number"]) for lid in lights]:
             out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
+        elif pairs or "backwards" in item:
+            marked = groups.marked_in({**item, "group": lights}) or set()
+            read = [lid for lid in lights if (lid in marked) != groups.runs_back(by_id[lid])]
+            if read != (item.get("backwards") or []):
+                out.append(f"{name}: backwards is {item.get('backwards')}, and its label has {read or 'none'} read so")
         out += [f"{lid}: names {name}, whose label is of other lights" for lid, e in by_id.items()
                 if k in ((e.get("clue") or {}).get("lines") or ()) and lid not in lights]
         out += [f"{lid}: {name} names it, and it has neither that line nor a clue of its own" for lid in lights
                 if k not in (by_id[lid]["clue"].get("lines") or ()) and not by_id[lid]["clue"].get("text")]
-    return out + [f"{lid}: {n} answers of the lines that name their lights" for lid, n in taken.items() if n > 1]
+    return out + [f"{lid}: {n} answers of the lines that name their lights" for lid, n in taken.items() if n > 1 and not pairs]
 
 
 def among_faults(puzzle, items):

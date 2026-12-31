@@ -738,6 +738,11 @@ STANDS = {
     # page printing it on two lights. So no kept read or join changes. The keys named are master's without the edit.
     "db60e58dc8c728d0": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
     "e228429cf00bf811": "4975ef4242e46e46",  # file_gale_listener's join_key
+    # Clue lines under two numbers of one word (groups.word_pairs, listener-1583) and
+    # a line's `backwards`: asked only of a line that names its lights, which only typed
+    # pages file. So no read or join changes. The keys named are those the results stand under.
+    "347d633c89e84ca2": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
+    "1bcc60b4fbbfea11": "4975ef4242e46e46",  # file_gale_listener's join_key
 }
 
 
