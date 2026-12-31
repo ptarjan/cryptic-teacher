@@ -198,6 +198,7 @@ page = put("pages/unconfigured.pdf", b"M" * 100)
 check("no desktop copy named: the media disk is read", downloads.read_bytes(page) == b"M" * 100 and not asks)
 os.environ["CT_DESKTOP_MEDIA_COPY"] = "box:/copy"
 page = put("pages/here.pdf", b"M" * 100)
+del slept[:]        # the disk read above was paced
 check("a page of the right size comes from the desktop, not the media disk",
       downloads.read_bytes(page) == b"P" * 100 and asks == [["media/pages/here.pdf"]] and not slept)
 check("and carries the media file's mtime", copy_of(page).stat().st_mtime_ns == page.stat().st_mtime_ns)

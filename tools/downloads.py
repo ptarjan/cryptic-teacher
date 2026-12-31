@@ -208,11 +208,10 @@ def _seen_there():
 def _saw_there():
     """Remember that ROOT was just seen there. Only that: "not there" is never remembered."""
     if (memo := _there_memo()) is not None:
-        tmp = memo.with_name(f".{memo.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        import json_merge
         with contextlib.suppress(OSError):
             memo.parent.mkdir(parents=True, exist_ok=True)
-            tmp.write_text(str(ROOT))
-            os.replace(tmp, memo)
+            json_merge.write_atomic(memo, str(ROOT), sync=False)
 
 
 def _forget_there():

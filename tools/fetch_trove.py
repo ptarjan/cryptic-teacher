@@ -90,8 +90,8 @@ import json_merge
 #: The tools modules a queue unit's fetch_unit may load, loaded as the unit
 #: starts (under the queue's code lock, edition_queue.snapshot).
 #: test_edition_queue.py checks this is what code_reach finds it reaching.
-MODULES = ("downloads", "footprint", "http_fetch", "json_merge", "local_config", "media_manifest", "ocr_clues",
-           "scan_queue", "trove_grid", "trove_pairs", "trove_solution_ocr")
+MODULES = ("desktop_busy", "desktop_hosts", "downloads", "footprint", "http_fetch", "json_merge", "local_config",
+           "media_manifest", "ocr_clues", "saved_scans", "scan_queue", "trove_grid", "trove_pairs", "trove_solution_ocr")
 
 
 def atomic(path, mode="w"):
