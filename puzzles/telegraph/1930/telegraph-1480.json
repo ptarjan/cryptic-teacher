@@ -144,6 +144,11 @@
     "answer": "FRUSTRATE",
     "sure": 98,
     "flag": false
+   },
+   "23-down": {
+    "answer": "REPAST",
+    "sure": 72,
+    "flag": false
    }
   }
  },
@@ -429,11 +434,55 @@
     "countFrom": "grid"
    },
    "solution": "AVERSE",
-   "annotationWithheld": {
-    "why": "Starts with state and ends with a tongue (6): the wordplay is AVER (state) at the start overlapping ERSE (a tongue) at the end, and no word of the clue defines the answer",
-    "clue": "Starts with state and ends with a tongue",
-    "answer": "AVERSE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Starts with",
+       "at": 0,
+       "note": "starts with means this piece comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 12,
+       "gives": "AVER",
+       "note": "to aver is to state something firmly"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "and ends with",
+         "at": 18,
+         "note": "ends with means the word supplies only the ending, since its opening letters are already in place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tongue",
+         "at": 32,
+         "gives": "ERSE",
+         "note": "Erse is an old name for the Gaelic language of Ireland or Scotland"
+        },
+        {
+         "gives": "ER"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something opens with a nation and closes with part of the mouth.",
+     "walkthrough": "'State' is a verb here and 'tongue' a language. The two words overlap by two letters, which are written once; nothing in the clue describes the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
    }
   },
   {
@@ -1128,11 +1177,32 @@
     "countFrom": "grid"
    },
    "solution": "REPAST",
-   "annotationWithheld": {
-    "why": "\"off which you might make this\" (6): the clue is cut short at the start; the thing 'off which' the meal is made is missing, and there is no scan to supply it",
-    "clue": "off which you might make this",
-    "answer": "REPAST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "off which you might make this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "off which you might make this",
+       "at": 0,
+       "note": "the clue runs on from the one before it, 'A horsey dish', and to make a meal off something is to eat it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be made from a dish meant for horses.",
+     "walkthrough": "The small 'off' shows that the sentence began in 22 down, 'A horsey dish'; read the two clues together.",
+     "definitionFit": "To dine off a dish is to make a meal of it, and this is a formal word for a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {

@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "30 entries, 49 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "24-across",
+    "was": "ITEM",
+    "now": "IDEA",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "ARCHITECT",
@@ -128,6 +136,16 @@
    "29-across": {
     "answer": "PRETENDER",
     "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SHAWL",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "IDEA",
+    "sure": 95,
     "flag": false
    }
   }
@@ -685,16 +703,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "A wrap for the very young or very old. PRIZEWINNERS:",
+    "text": "A wrap for the very young or very old.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "SHAWL",
-   "annotationWithheld": {
-    "why": "'A wrap for the very young or very old. PRIZEWINNERS:': the stray word 'PRIZEWINNERS:' has run in from the next column, and there is no scan to read the clue from",
-    "clue": "A wrap for the very young or very old. PRIZEWINNERS:",
-    "answer": "SHAWL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wrap for the very young or very old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wrap for the very young or very old",
+       "at": 0,
+       "note": "a loose woollen covering, seen both round a baby in arms and over an elderly person's shoulders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Babies and pensioners share the same warm covering.",
+     "walkthrough": "The clue is a plain description; the two ages are the two typical wearers.",
+     "definitionFit": "It is a cloth wound round a baby or worn about the shoulders by an elderly person."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -897,11 +935,31 @@
     "countFrom": "grid"
    },
    "solution": "THROW",
-   "annotationWithheld": {
-    "why": "'Changed worth.': THROW is an anagram of 'worth' signalled by 'Changed', and no word of the clue defines the answer",
-    "clue": "Changed worth.",
-    "answer": "THROW",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Changed",
+       "at": 0,
+       "note": "changed means altered, so the letters it points at are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worth",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the wordplay; nothing in it describes the answer, as this paper allowed at the time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worth"
+    }
    }
   },
   {
@@ -1087,16 +1145,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "A preliminary to in.. mention.",
+    "text": "A preliminary to invention.",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ITEM",
-   "annotationWithheld": {
-    "why": "'A preliminary to in.. mention.': the word beginning 'in' is cut short in the feed, there is no scan, and the missing letters cannot be known",
-    "clue": "A preliminary to in.. mention.",
-    "answer": "ITEM",
-    "recheck": "the page scan is now shown"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A preliminary to invention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A preliminary to invention",
+       "at": 0,
+       "note": "what an inventor must have in mind before anything can be made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has to come first before anything new can be created.",
+     "walkthrough": "The clue is a plain hint: ask what an inventor needs before starting work.",
+     "definitionFit": "An inventor begins with a thought, and the new device follows from it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
