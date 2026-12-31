@@ -274,6 +274,28 @@ def _printed_lights(puzzle):
     return {light(e) for e in puzzle["entries"] if entry_id(e) in printed}
 
 
+def _unclued_filled(target, source):
+    """`target`'s `unclued` lights, each with the answer `source` holds for the light of the same cells where its own
+    has none. By cells, since the two prints list them in any order and their numbers may differ."""
+    held = {tuple((c["x"], c["y"]) for c in u["cells"]): u for u in source.get("unclued") or [] if u.get("solution")}
+    return [{**u, "solution": s["solution"]}
+            if not u.get("solution") and (s := held.get(tuple((c["x"], c["y"]) for c in u["cells"]))) else u
+            for u in target.get("unclued") or []]
+
+
+def _with_unclued(target, source):
+    """`target`, answered already, with the `unclued` answers only `source` holds, or None where there are none to
+    take. Both must rest on the same kind of solve and give every clued light one answer: then the two grids are one,
+    and the unclued lights' letters are the ones the target's own answers cross."""
+    origins = {(p.get("solutions") or {}).get("origin") for p in (target, source)}
+    held = {light(e): e.get("solution") for e in source["entries"]}
+    if len(origins) != 1 or any(not e.get("solution") or e["solution"] != held.get(light(e))
+                                for e in target["entries"]):
+        return None
+    filled = _unclued_filled(target, source)
+    return {**target, "unclued": filled} if filled != (target.get("unclued") or []) else None
+
+
 def carried(target, source):
     """`target` (an unsolved copy of a puzzle) with the answers of `source`
     (another print of it that answers), or None where nothing is to carry.
@@ -285,14 +307,15 @@ def carried(target, source):
     model or write-up check line says where the answers came from. A model
     copy whose other print is published takes that key (mismatch() has shown
     the two agree where both answer, or differ in a light or two, where the
-    key wins). Call mismatch() first."""
+    key wins). The answers of `unclued` lights travel with them, and alone to
+    a copy that holds every other answer (_with_unclued). Call mismatch() first."""
     origin = (target.get("solutions") or {}).get("origin")
     given = (source.get("solutions") or {})
     if origin == "unsolved":
         if any(e.get("solution") for e in target["entries"]) or given.get("origin") in (None, "unsolved", "unknown"):
             return None
     elif not (origin == "model" and given.get("origin") == "published"):
-        return None  # a model fill takes the paper's own key, nothing else replaces answers
+        return _with_unclued(target, source)  # a model fill takes the paper's own key, nothing else replaces answers
     held = {light(e): e for e in source["entries"]}
     # where the model was wrong the key's answer goes in; the caller grades the miss
     # (puzzle_write.grade_model_fill drops the annotation written for the wrong answer)
@@ -327,7 +350,8 @@ def carried(target, source):
     solutions = dict(given)
     if given["origin"] in ("model", "writeup") and solutions.get("check"):
         solutions["check"] = f"{solutions['check']}; carried from {source['id']}, another print of this puzzle"
-    return {**target, "entries": entries, "solutions": solutions}
+    unclued = {"unclued": _unclued_filled(target, source)} if target.get("unclued") else {}
+    return {**target, "entries": entries, **unclued, "solutions": solutions}
 
 
 def hinted(target, source):

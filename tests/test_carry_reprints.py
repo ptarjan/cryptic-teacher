@@ -48,6 +48,24 @@ run((
     ("a model never replaces a model", R.carried(model, puzzle("x-1", "model", ["CAT", "DOG"])), None),
 ))
 
+# The lights with no clue are matched by their cells: the two prints list them in any order.
+top, side = ([{"x": x, "y": 0} for x in range(3)], [{"x": 0, "y": y} for y in range(3)])
+ten = {**model, "unclued": [{"cells": side, "solution": "TAR"}, {"cells": top, "solution": "TIN"}]}
+bare = [{"cells": top}, {"cells": side}]
+of = lambda t, s=ten: [u.get("solution") for u in (R.carried({**t, "unclued": bare}, s) or {}).get("unclued", ())]
+twin = puzzle("book-4", "model", ["CAT", "DOG"], model="other")
+run((
+    ("unclued answers go with the rest", of(unsolved), ["TIN", "TAR"]),
+    ("and alone to a copy with every other answer", of(twin), ["TIN", "TAR"]),
+    ("whose own solve stays", R.carried({**twin, "unclued": bare}, ten)["solutions"], twin["solutions"]),
+    ("not where a clued answer differs", of(puzzle("book-4", "model", ["CAT", "DIG"])), []),
+    ("nor from a model into a published copy", of(published), []),
+    ("an unclued answer held is not replaced",
+     R.carried({**twin, "unclued": [{"cells": top, "solution": "TON"}]}, ten), None),
+    ("an unclued light the source leaves blank stays blank",
+     [u.get("solution") for u in R.carried({**unsolved, "unclued": bare}, model)["unclued"]], [None, None]),
+))
+
 # A figure that is an answer's number goes with that answer, between two prints of the same bases only.
 bases = {"values": {"C": 0}, "across": [9], "down": [5]}
 figures = puzzle("book-3", "model", ["332", "61"], model="opus", check="2 entries")
