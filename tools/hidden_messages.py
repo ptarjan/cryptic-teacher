@@ -655,7 +655,9 @@ _OF_CLUES = re.compile(r"\b(clues?|wordplay|subsidiary)\b", re.I)
 #: Surplus words that are read as words: "The redundant words, in clue order, form ten definitions" (Listener 3340). No
 #: letter of them is read, so a clue's surplus word there names no hidden letter.
 _WORDS_DEFINE = re.compile(rf"\b(?:{SURPLUS})\s+words\b[^.;]{{0,40}}?"
-                           r"\b(?:form|make|give|provide|constitute)\s+(?:\w+\s+){0,3}?definitions\b", re.I)
+                           r"\b(?:form|make|give|provide|constitute)\s+(?:\w+\s+){0,3}?definitions\b"
+                           # "contain an extra word; these define in order five elements" (listener-4048)
+                           rf"|\b(?:{SURPLUS})\s+words?\s*[.;,:]\s*these(?:\s+words)?(?:,?\s+in\s+(?:clue\s+)?order,?)?\s+define\b", re.I)
 _SURPLUS_WORD = re.compile(rf"\b(?:{SURPLUS})\s+words?\b", re.I)
 
 
