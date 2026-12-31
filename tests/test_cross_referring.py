@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import file_typed_pages as typed_pages
+import _calls
 
 
 def test_a_bracketed_number_naming_another_clue_before_the_count_is_printed():
@@ -23,3 +24,7 @@ def test_a_dash_after_a_bracket_of_words_stays():
     text = "Drink back Scotch (first one) \u2014 lovely and beautiful"
     parsed, why = ftp.typed_lists({"15-across": (text, "4"), "1-down": ("Some words", "4")})
     assert not why and parsed["across"][0]["text"] == text
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
