@@ -1909,9 +1909,8 @@ def _poll(now, read):
             continue
         got, waiting, notes = set(rec.get("got", ())), 0, {}
         fresh = sha and sha != rec.get("sha")
-        if fresh:
-            fetched(batch)
         if fresh or (sha and rec.get("land")):
+            fetched(batch)   # a sha the record has seen says nothing of the ref: a copied clone may lack it
             lent = {j["ids"][0]: j for j in jobs_of(rec)}
             pushed = {pid: listed for pid, listed in results(ref).items() if pid in lent and pid not in got}
             mine = dict.fromkeys(pushed)

@@ -1416,6 +1416,16 @@ class Reads(Files):
         cb.poll()
         self.assertTrue(cb.batches()["batch-a"].get("closed"))
 
+    def test_a_batch_whose_ref_is_gone_is_fetched_though_its_record_has_seen_the_head(self):
+        self.lend("batch-a", "times-1")
+        self.push("batch-a", {"times-1": result(base=self.base)})
+        head = self.git("ls-remote", "origin", f"refs/heads/{cb.BRANCH}batch-a").split()[0]
+        with cb.locked():
+            cb._save("batch-a", {**cb.batches()["batch-a"], "sha": head, "land": "cloud"})
+        self.assertEqual(self.git("for-each-ref", cb.REF), "")
+        cb.poll()
+        self.assertEqual([p.name for p in (cb.root() / "in").glob("[a-z]*")], ["times-1"])
+
     def test_a_fetch_that_fails_as_one_is_made_for_each(self):
         self.lend("batch-a", "times-1")
         self.push("batch-a", {"times-1": result(base=self.base)})
