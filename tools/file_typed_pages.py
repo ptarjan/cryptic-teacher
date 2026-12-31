@@ -1648,8 +1648,9 @@ def misnumbered(rows, clues):
 def outvoted(ours, typed, clues):
     """The grid that stands against our reader's `ours`, or None: typed alike twice (a reader and a second, or a closer
     look), at most two squares from ours unless ours is another puzzle's (the Quick's beside it: most typed clues disagree
-    with its numbering), sound as a picture's grid is asked to be, every typed clue on a light of it,
-    and the clue numbering and counts bearing it out better than ours."""
+    with its numbering) or a misread one (no half-turn symmetry, where the typed grid has it and every one of its lights a
+    clue with a count that fills it: Telegraph 10206), sound as a picture's grid is asked to be, every typed clue on a
+    light of it, and the clue numbering and counts bearing it out better than ours."""
     import trove_grid
     grids = list(typed.values())
     if len(grids) < 2 or any(g != grids[0] for g in grids) or not clues:
@@ -1660,7 +1661,8 @@ def outvoted(ours, typed, clues):
     anothers = misnumbered(ours, clues) > len(clues) // 2  # another puzzle's grid may be of another size
     near = [len(r) for r in rows] == [len(r) for r in ours] \
         and sum(a != b for x, y in zip(rows, ours) for a, b in zip(x, y)) <= 2
-    if not (near or anothers) or trove_grid.unchecked(rows) or rows != [r[::-1] for r in rows[::-1]] \
+    misread = ours != [r[::-1] for r in ours[::-1]] and all(n for _, n in clues.values()) and not misnumbered(rows, clues)
+    if not (near or anothers or misread) or trove_grid.unchecked(rows) or rows != [r[::-1] for r in rows[::-1]] \
             or set(clues) - set(lengths_of(rows)):
         return None
     return rows if misnumbered(rows, clues) < misnumbered(ours, clues) else None
