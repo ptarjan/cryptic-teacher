@@ -480,13 +480,17 @@ def printed(clue):
 
 
 #: A closing count that offers two cuttings of one total, "(3, 3 or 6)", "(4/2, 2)": no `enumeration` holds both.
-ALTERNATIVE_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*(?:\s*(?:\bor\b|/)\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)+)\s*\)(?=[.?!]?$)")
+#: A comma may stand before the "or", "(2, 3, or 3, 2)", and a note on the words before the cuttings, "(two words\u20145, 5 or 4, 6)".
+ALTERNATIVE_COUNT = re.compile(
+    r"\s*\(\s*(?:(?:two|three|four|five|six) words[\s,.:;\-\u2013\u2014]+)?"
+    r"(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*(?:\s*(?:(?:,\s*)?\bor\b|/)\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)+)\s*\)(?=[.?!]?$)",
+    re.IGNORECASE)
 
 
 def alternative_total(m):
     """The total of an ALTERNATIVE_COUNT match whose cuttings differ and add up alike, else None: "3/5", one count with a
     stroke between its words (Cryptic 25193), offers no choice."""
-    parts = re.split(r"\bor\b|/", m[1])
+    parts = [part.strip(" ,") for part in re.split(r"\bor\b|/", m[1])]
     cuts = [tuple(map(int, re.findall(r"\d+", part))) for part in parts]
     # "5, 3 or 5-3": the same numbers parted two ways, which "or" offers and a stroke does not
     ways = {re.sub(r"\s", "", part) for part in parts} if re.search(r"\bor\b", m[1]) else set(cuts)

@@ -53,5 +53,18 @@ def test_or_offers_the_same_numbers_parted_two_ways():
     m = enumeration.ALTERNATIVE_COUNT.search("Hold over (5, 3 or 5, 3)")
     assert enumeration.alternative_total(m) is None
 
+
+def total_of(clue):
+    m = enumeration.ALTERNATIVE_COUNT.search(clue)
+    return m and enumeration.alternative_total(m)
+
+
+def test_a_comma_or_a_note_on_the_words_may_stand_in_a_choice_of_counts():
+    assert total_of("Row about nothing (2, 3, or 3, 2)") == 5
+    assert total_of("Essential to breeders (two words\u20145, 5 or 4, 6)") == 10
+    assert total_of("Essential to breeders (two words\u20145, 5 or 4, 7)") is None
+    assert total_of("Essential to breeders (two words\u20145, 5)") is None
+
+
 if __name__ == "__main__":
     _calls.run(globals())
