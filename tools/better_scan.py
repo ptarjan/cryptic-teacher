@@ -10,6 +10,7 @@ A row whose reason is BY_HAND is a puzzle that has been read and needs a fix of 
 five puzzles: a Listener read twice, or a book's puzzle its text alone does not settle. It is counted as "none/by-hand", and its page is not read again
 (tools/gale_listener.py). The filers never ask here, so each run still tries it, and only filing it ends this.
 """
+import collections
 import json
 import re
 from pathlib import Path
