@@ -1054,12 +1054,14 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
                 mended = puzzle_write.prepared(puzzle_path(series, copy_["number"]), copy.deepcopy(mended), fa.TOOL, dry_run=True)
             said = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
             final = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in mended["entries"]}
-            if gone := lost_words(said, final):
+            if gone := lost_words(said, final, counts_of(mended)):
                 result = f"held: the write would lose or change words of {changes(said, final, gone)}"
     else:
         result = "held"
     if typed:
-        lost = sorted(k for k, (was_, now) in changed.items() if (typed is True or k in typed) and words(was_) != words(now))
+        counts = counts_of(puzzle)
+        lost = sorted(k for k, (was_, now) in changed.items()
+                      if (typed is True or k in typed) and words(unstopped(was_, counts.get(k))) != words(now))
         if result == "files" and lost:
             result = f"held: decide() would change the typed words of {lost}"
         elif result == "held":
@@ -1090,15 +1092,33 @@ def unwhole_why(fa, puzzle, verdict):
     return "; ".join(said)
 
 
-def lost_words(typed, filed):
+#: A clue's closing count with a full stop straight after it and nothing more, "(8)." (Sunday Times 3112).
+STOPPED_COUNT = re.compile(r"\s*\(([^()]*)\)\.$")
+
+
+def unstopped(text, count):
+    """`text` without a closing count "(8)." that the write takes off into clue.enumeration (`count`): a lone full stop
+    directly after the count is no word. As it was where the count is another, or the write holds none."""
+    m = STOPPED_COUNT.search(text or "")
+    return text[:m.start()] if m and count and "".join(m[1].split()) == "".join(count.split()) else text
+
+
+def counts_of(puzzle):
+    """{light: clue.enumeration} of `puzzle`."""
+    return {light_of(e): (e.get("clue") or {}).get("enumeration") for e in puzzle["entries"]}
+
+
+def lost_words(typed, filed, counts=None):
     """The lights whose clue in `filed` ({light: text}) lacks or changes a word or number of the `typed` one ({light:
-    text}). Joins at a hyphen or apostrophe are no loss; nor is the light's own label, gone into its group."""
+    text}). Joins at a hyphen or apostrophe are no loss; nor is the light's own label, gone into its group, nor a
+    stopped count gone into the clue's enumeration (unstopped; `counts`: counts_of the filed puzzle)."""
     from file_typed_pages import unlabelled
 
     def tokens(text):
         return re.findall(r"[^\W_]+", re.sub(r"[-'\u2019\u2010\u2011]", "", (text or "").lower()))
     return sorted(k for k, text in typed.items()
-                  if k in filed and tokens(filed[k]) not in (tokens(text), tokens(unlabelled(k, text)[0])))
+                  if k in filed and tokens(filed[k]) not in [tokens(t) for said in (text, unstopped(text, (counts or {}).get(k)))
+                                                             for t in (said, unlabelled(k, said)[0])])
 
 
 def changes(typed, filed, lights):

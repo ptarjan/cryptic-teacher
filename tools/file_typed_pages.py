@@ -5868,7 +5868,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
         return f"held: the write would change the typed words of {lost}", None
     told = {held_copies.light_of(e): (e.get("clue") or {}).get("text") or "" for e in seen[0]["entries"]}
     final = {held_copies.light_of(e): (e.get("clue") or {}).get("text") or "" for e in seen[1]["entries"]}
-    if lost := held_copies.lost_words(told, final):
+    if lost := held_copies.lost_words(told, final, held_copies.counts_of(seen[1])):
         return f"held: the write would lose or change words of {held_copies.changes(told, final, lost)}", None
     if cut := cut_preamble(puzzle.get("preamble"), seen[1].get("preamble")):
         return f"held: the write would leave out of the preamble: {'; '.join(repr(s[:160]) for s in cut)}", None
@@ -7480,7 +7480,7 @@ def keep_printed(puzzle, alike):
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
         text = clue.get("text") or ""
-        lost = held_copies.lost_words({light: text}, now)
+        lost = held_copies.lost_words({light: text}, now, held_copies.counts_of(mended))
         end = text.split()[-1:]
         if lost and clue.get("enumeration") and end[0].isdigit() and text.split()[:-1] == now[light].split():
             clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *end]))

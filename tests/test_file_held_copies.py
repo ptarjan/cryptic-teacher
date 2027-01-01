@@ -312,6 +312,19 @@ def test_a_typed_clue_that_loses_a_number_or_word_is_named():
     assert held.lost_words(typed, filed) == ["27-across"]
 
 
+def test_a_full_stop_directly_after_a_closing_count_is_no_lost_word():
+    typed = {"1-across": "The sun (8).", "2-down": "Pot-herb (3, 5)."}
+    filed = {"1-across": "The sun", "2-down": "Potherb"}
+    assert held.lost_words(typed, filed, {"1-across": "8", "2-down": "3,5"}) == []
+
+
+def test_a_stopped_count_excuses_no_other_loss():
+    filed = {"1-across": "The sun"}
+    for typed, count in (("The sun (8).", None), ("The sun (8).", "7"), ("The sun (8). Bright", "8"),
+                         ("The big. sun (8).", "8"), ("The sun 8.", "8"), ("The sun (8) today.", "8")):
+        assert held.lost_words({"1-across": typed}, filed, {"1-across": count}) == ["1-across"], (typed, count)
+
+
 def test_a_number_that_is_a_lights_is_not_cut_as_the_total_of_a_count():
     import clue_repair
     assert clue_repair.trailing_count("Cheat to get double 7", "3-4", {7, 27}) == "Cheat to get double 7"
