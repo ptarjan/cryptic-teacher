@@ -13,6 +13,8 @@ Every reader types the page's files alike:
                   bars are the solver's to find.
                   "paper white": the squares in no diagram are paper, not black squares.
                   "clues shared": a clue line clues every light of its name, one answer each ("answers").
+                  "clues halved": a clue line is for the two lights of its name, and half its one answer goes in each,
+                  either half in either ("halved"). A name with one light has an ordinary clue.
                   "clues split": it is a clue for each of them in turn, "a : b : c", one more for each diagram of open bars.
                   "clues each": the page prints a line for each of them.
                   "clues listed": the page prints a list for each diagram, whose heading names it, so each clue is its own
@@ -58,7 +60,7 @@ from barred_lights import length_of
 from grid_lights import read_grid
 
 PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
-CLUES = ("shared", "split", "each", "listed", "in order", "loose", "not entered")
+CLUES = ("shared", "halved", "split", "each", "listed", "in order", "loose", "not entered")
 #: A light's name in the list of its own diagram: its number, "A" or "D" where the list says the way, "R" for reversed.
 LISTED = re.compile(r"(\d+)([AD]?)(R?)")
 #: Between two clues of a "clues split" line.
@@ -188,6 +190,12 @@ def lay(lines, may, told, size):
             if count and count != lengths[0]:
                 return None, None, f"the clue {name} counts {count} letters, its light has {lengths[0]}"
             total[key], own[lights[0]] = 1, line["clue"]
+            continue
+        if how == "halved":
+            if len(lights) != 2 or spare or total[key] or lengths[0] != lengths[1] or count and count != sum(lengths):
+                return None, None, f"the clue {name} is not one answer halved between two lights: counts {count}, lights {lengths}"
+            add({**rest, "halved": True})
+            total[key] = 2
             continue
         if count and any(n != count for n in lengths) and not (how == "shared" and count == sum(lengths)):
             return None, None, f"the clue {name} counts {count} letters, its lights have {lengths}"

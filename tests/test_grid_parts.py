@@ -104,6 +104,17 @@ def test_a_count_that_is_neither_one_lights_nor_all_of_theirs_is_held():
     assert by_label(told)["5A left"]["clue"] == {"missing": True} and faults(told) == []
 
 
+def test_a_halved_line_is_one_answer_over_the_two_lights_of_its_name():
+    halved = {"1-across": ("one", "6"), "4-across": ("two", "6"), "5-across": ("three", "6"),
+              "1-down": ("four", None), "2-down": ("five", "6"), "3-down": ("six", "6")}
+    p, why = page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues halved\n", clues=halved)
+    assert why is None and faults(p) == [], why
+    assert [(i["label"], i.get("halved"), i.get("answers")) for i in p["offGrid"]] == [
+        ("4", True, None), ("5", True, None), ("1", True, None), ("2", True, None), ("3", True, None)]
+    assert "half its one answer" in "".join(solve_packet.part_lines(p))
+    assert "halved" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues halved\n", clues={**halved, "4-across": ("two", "3")})[1]
+
+
 def test_a_page_that_counts_its_unclued_lights_says_of_no_line_how_many_answers_it_has():
     p, why = page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\nunclued 2\n", clues=SHARED)
     assert not why and not any("answers" in i for i in p["offGrid"]) and faults(p) == []
