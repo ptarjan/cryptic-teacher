@@ -991,6 +991,11 @@ STANDS = {
     # rejoined by themselves. The keys named are those the results stand under.
     "55e908b8442362fa": "e2ea77ff7b60150d",  # the readKey: laptop_ocr.read_key, warm_first
     "db28e01ddfb319ef": "8b2375b8c300641a",  # file_gale_listener's join_key
+    # puzzle_integrity.check_rewrite counts a light laid from its other end, no square changed, as an answer kept
+    # (turned_in_place, Listener 1037): asked only as a held puzzle is rewritten that way, which no reading does. So no kept
+    # read or join changes. The keys named are those the results stand under.
+    "69c500a5eb3b15cc": "e2ea77ff7b60150d",  # the readKey: laptop_ocr.read_key, warm_first
+    "a2aeb0c244819303": "8b2375b8c300641a",  # file_gale_listener's join_key
 }
 
 

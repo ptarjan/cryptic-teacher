@@ -4555,6 +4555,15 @@ def accounted_for(new, eid, was):
     return bool(row and list(row[:2]) == [was, now]) or (pinned.get(eid) == was and now != was)
 
 
+def turned_in_place(was, entries):
+    """Whether one light of `entries` is the held light `was` read from its other end: the same squares along the exact
+    reverse path, each still holding the letter it held. A round grid's radials filed as plain runs from the rim, then
+    laid from the centre out as the preamble prints them, change their answer strings and no square (Listener 1037)."""
+    path, held = groups.cells(was), full_squares.parts(was)
+    return len(held) == len(path) and any(
+        e.get("solution") and groups.cells(e) == path[::-1] and full_squares.parts(e) == held[::-1] for e in entries)
+
+
 def check_rewrite(old, new, flags):
     """What writing `new` over the file's `old` may not lose: a clue's words,
     and the puzzle itself (most of its answers gone is another puzzle).
@@ -4602,10 +4611,11 @@ def check_rewrite(old, new, flags):
     # A light the new file still has but leaves blank is an answer withdrawn
     # (a model's fill over a blog write-up taken back), not another puzzle's.
     blank = {entry_id(e) for e in new.get("entries") or [] if not e.get("solution")}
-    held = [(entry_id(e), e["solution"]) for e in old.get("entries") or []
+    held = [(entry_id(e), e["solution"], e) for e in old.get("entries") or []
             if e.get("solution") and entry_id(e) not in blank]
     now = {e.get("solution") for e in new.get("entries") or [] if e.get("solution")}
-    kept = sum(a in now or accounted_for(new, eid, a) for eid, a in held)
+    kept = sum(a in now or accounted_for(new, eid, a) or turned_in_place(e, new.get("entries") or [])
+               for eid, a, e in held)
     if len(held) >= 4 and len(now) >= 4 and kept * 2 < len(held):
         flags.append(("FILED", new["id"], f"would replace the held puzzle with another: "
                       f"{kept} of its {len(held)} answers kept; a source under a misprinted "
