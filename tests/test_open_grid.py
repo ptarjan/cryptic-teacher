@@ -2466,6 +2466,15 @@ def test_a_line_that_crosses_an_offset_goes_on_a_row_lower_or_higher():
     assert "goes on 1 row lower" in solve_packet.open_way(page())
 
 
+def test_series_chains_follow_the_digits():
+    """Listener 3062: each digit is the last of the sum of the two before, and overlapping pairs name squares."""
+    up, down = open_grid.series_chains([(0, 1), (2, 8)], (10, 10))
+    assert [len(chain) for chain in up] == [60, 60, 20, 20]
+    assert up[0][:5] == [(0, 8), (1, 8), (1, 7), (2, 6), (3, 4)] and down[1][:2] == [(1, 0), (1, 1)]
+    page = {"preamble": "", "dimensions": {"cols": 10, "rows": 10}, "openGrid": {"way": "series"}, "entries": [], "offGrid": []}
+    assert any("starting pairs" in why for why in open_grid.series_faults(page))
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

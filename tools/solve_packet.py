@@ -325,6 +325,8 @@ OPEN_WAYS = {
               "to the left. Each list is one player's throws from square 1: a word takes the squares after the word before. A Ladder-word "
               "starts on the last square of the word before and goes straight up; a Snake-word starts there and goes a row down at each "
               "step, one column to either side. State each line's squares.",
+    "series": "The lines take, in clue order, the squares that the preamble's digit series name in overlapping pairs, one chain "
+              "after another. State each line's squares.",
     "golf": "The grid is a golf course. A line with a number is a hole: from its tee (printed for 1 and 10, else beside the green "
             "before) straight or with one right-angle turn to a circled green, no two holes sharing a square. A line with a letter "
             "goes straight down that column. State each line's squares.",

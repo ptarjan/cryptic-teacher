@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3309,6 +3309,74 @@ def golf_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: Listener 3062's two series, each digit the last of the sum of the two before it, and what its preamble says of the squares left.
+SERIES_STARTS = re.compile(r"\bsum of the previous two\b.*?\bstarting pairs (\d), (\d) and (\d), (\d)\b", re.I | re.S)
+SERIES_LEFT = re.compile(r"\bthe (one|two|three|four|five|six) squares? not covered by these chains\b", re.I)
+
+
+def series_chains(starts, size):
+    """The squares of the chains a `series` page draws, for the y co-ordinate counted up from the bottom row and then down from
+    the top: for each starting pair, the overlapping pairs of its digits' series until the start comes round, read (x, y) and
+    (y, x)."""
+    pairs = []
+    for a, b in starts:
+        run = [(a, b)]
+        while (step := (run[-1][1], sum(run[-1]) % 10)) != (a, b) and len(run) <= 100:
+            run.append(step)
+        pairs.append(run)
+    for up in (True, False):
+        yield [[(x, size[1] - 1 - y if up else y) for x, y in ((t, s) if turned else (s, t) for s, t in run)]
+               for run in pairs for turned in (False, True)]
+
+
+def series_faults(puzzle):
+    """What is wrong with a `series` page, solved or not: its preamble gives two starting pairs of digits, each digit after them
+    the last of the sum of the two before. Once solved, the lines, in clue order, take the squares of one chain after another
+    (series_chains), each chain used up once, and the squares on no chain are as many as the preamble says. The paths are
+    the series', so the proof (unproved) pays only for the order of the chains and which way y counts."""
+    preamble = preamble_grants.stated(puzzle)
+    if not (said := SERIES_STARTS.search(preamble)):
+        return ["openGrid series: the preamble does not give the starting pairs of series that add the previous two digits"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid series: takes no `{odd[0]}`"]
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if size != (10, 10):
+        return ["openGrid series: a digit names a column or a row, so the grid is 10 by 10"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    starts = [(int(said[1]), int(said[2])), (int(said[3]), int(said[4]))]
+    laid, called = [], []
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            return [f"openGrid series: line {k}: {word or 'no answer'} does not read along its `path`"]
+        laid.append(run)
+        called.append(f"line {k} {word}")
+    for chains in series_chains(starts, size):
+        left, now = list(chains), []
+        for k, run in enumerate(laid, 1):
+            if not now:
+                now = next((chain for chain in left if chain[:len(run)] == run), [])
+                if not now:
+                    break
+                left.remove(now)
+            if now[:len(run)] != run:
+                break
+            now = now[len(run):]
+        else:
+            if left or now:
+                return [f"openGrid series: the lines use up {len(chains) - len(left) - bool(now)} of the {len(chains)} chains"]
+            off = len(letters.keys() - {sq for run in laid for sq in run})
+            count = SERIES_LEFT.search(preamble)
+            if count and off != ("one", "two", "three", "four", "five", "six").index(count[1].lower()) + 1:
+                return [f"openGrid series: {off} squares are on no chain, and the preamble says {count[1]}"]
+            return unproved(called, laid, log2(factorial(len(chains))) + 1, [0] * len(laid))
+    return ["openGrid series: the lines do not follow one another along the series' chains"]
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -4005,6 +4073,8 @@ def faults(puzzle):
         return out or maze_faults(puzzle)
     if way_of(puzzle) == "snakes":
         return out or snakes_faults(puzzle)
+    if way_of(puzzle) == "series":
+        return out or series_faults(puzzle)
     if way_of(puzzle) == "golf":
         return out or golf_faults(puzzle)
     if way_of(puzzle) == "elbow":
