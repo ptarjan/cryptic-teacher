@@ -341,6 +341,9 @@ def faults(puzzle):
                                                if not numbered(puzzle, run)]
     apart = {who for who, run in paths[len(puzzle["entries"]):] if all(at in has for at in run) and (shaded_round(puzzle, has, run) or side_line(puzzle, has, run))}
     diagonal = {entry_id(e) for e in puzzle["entries"] if between_numbers(puzzle, e)}
+    drawn = ring_lights.rule_of(puzzle)
+    if drawn.get("way") == "path":   # one drawn path leaves the squares it goes round and comes back: ring_lights.path_faults holds it
+        apart |= {entry_id(e) for e in puzzle["entries"]} - set(drawn.get("told", ()))
     # cards lie apart, and a light may skip some; where the page lists each light's cells, its `route` says them, side by side or not
     for k, (who, run) in enumerate(paths if puzzle.get(square_values.KEY) != "card" and puzzle.get("lightPaths") != "listed" else ()):
         if who in apart:

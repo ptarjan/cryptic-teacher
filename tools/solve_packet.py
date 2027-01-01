@@ -790,7 +790,12 @@ BOARD_FIGURES = {
 def figure_board_lines(puzzle):
     """What a solver is told of a `tiles` board that is a figure, of lights that close on themselves, and of a page with no clue."""
     out = [BOARD_FIGURES[net]] if (net := (puzzle.get("board") or {}).get("net")) in BOARD_FIGURES else []
-    if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("squares") == "light":
+    if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("way") == "path":
+        out.append("LIGHTS ALONG A PATH: but for " + ", ".join(puzzle["startHidden"].get("told", ())) + ", which are read plainly, each answer follows the one path "
+                   "the page draws, one way only and closing on itself, from a square the page does not tell. A light's squares are listed along that path, from "
+                   "the topmost of them, and a crossing's pos counts them so and says nothing of the letter's place. Give the answer as it is read; where each "
+                   "starts is worked out from the whole fill.")
+    elif (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("squares") == "light":
         rule = puzzle["startHidden"]
         out.append("LIGHTS THAT GO ROUND: where a light's squares close on themselves its answer is read round them, clockwise"
                    + (", but anticlockwise for " + ", ".join(rule["anticlockwise"]) if "anticlockwise" in rule

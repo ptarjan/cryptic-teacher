@@ -321,6 +321,11 @@ import { signNote } from "./turned.js";
   };
   const roundOf = (e) => {
     const { cells, mid: [mu, mv], near } = spotsOf(e);
+    // Lights that follow a path the page draws, which may cross itself, go along it from the topmost square, and of those the leftmost.
+    if (S.P.startHidden.way === "path") {
+      const first = cells.reduce((best, c, i) => (c.y - cells[best].y || c.x - cells[best].x) < 0 ? i : best, 0);
+      return [...cells.slice(first), ...cells.slice(0, first)].map(({ x, y }) => ({ x, y }));
+    }
     // The top left is at -0.75 pi exactly, so it comes to 0; a whole turn added before the remainder would round it to the end.
     const place = ({ u, v }) => {
       const angle = Math.atan2(v - mv, u - mu) + 0.75 * Math.PI;

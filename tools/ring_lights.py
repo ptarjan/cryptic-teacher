@@ -5,7 +5,8 @@ else its page does (`squares`, `centre`, `way`, `numbersSpell`,
 `sidesSpell`, `centres`, `centreIn`, `centreIs`, `pair`, `beside`,
 `anticlockwise`, `told`, `open`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
-number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
+number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. `way` "path" is a page
+that draws the one path its lights follow, which may cross itself: their `cells` go along it, unsolved from the topmost, and of those the leftmost. Once every answer is known only one grid agrees at every crossing (`turn`)."""
 import itertools
 import math
 import re
@@ -80,7 +81,11 @@ def _middle(squares, rule):
 
 
 def clockwise(squares, rule=None):
-    """`squares` clockwise about their middle from the top left, a square in the middle last."""
+    """`squares` clockwise about their middle from the top left, a square in the middle last. Those of a drawn path (`way` "path")
+    stay in its order, from the topmost of them, and of those the leftmost."""
+    if (rule or {}).get("way") == "path":
+        first = min(range(len(squares)), key=lambda i: squares[i][::-1])
+        return [*squares[first:], *squares[:first]]
     (u, v), near = _middle(squares, rule)
     spots = dict(zip(squares, _spots(squares, rule)))
 
@@ -202,7 +207,7 @@ def ways(squares, rule=None):
     if rule.get("way") == "any":
         return [list(order) for order in itertools.permutations(squares)]
     middle, round_it = (squares[-1:], squares[:-1]) if "centre" in rule else ([], squares)
-    turns = {"clockwise": [round_it], "anticlockwise": [round_it[::-1]]}.get(rule.get("way"), [round_it, round_it[::-1]])
+    turns = {"clockwise": [round_it], "anticlockwise": [round_it[::-1]], "path": [round_it]}.get(rule.get("way"), [round_it, round_it[::-1]])
     found = [way[i:] + way[:i] for way in turns for i in range(len(round_it))]
     places = {None: [0], "first": [0], "end": [0, len(squares) - 1]}.get(rule.get("centre"), range(len(squares)))
     return [way[:k] + middle + way[k:] for way in found for k in places]
@@ -330,6 +335,32 @@ def lettered_faults(puzzle):
             if (item.get("notEntered") is not True if item in numbered else "notEntered" in item or set(item.get("among") or ()) != set(lights))]
 
 
+#: "All other clues are to be entered following the 'Möbius' path as 'Listener' in the example shown; the starting position must be
+#: determined by other words cross-checking" (Listener 3033).
+DRAWN_PATH = re.compile(r"\bentered\s+following\s+the\b[^.;]{1,30}\bpath\b[^.;]{1,40}\bin\s+the\s+example\s+shown\W+(?:the\s+)?start(?:ing)?\s+"
+                        r"(?:position|square|cell)\s+must\s+be\s+(?:determined|found)\b", re.I)
+
+
+def path_faults(puzzle):
+    """What is wrong with a page whose lights follow one drawn path (`way` "path"): the preamble says so, the `told` lights are those in
+    one row or column, and every other light of one length is the same path, moved."""
+    rule = {k: v for k, v in rule_of(puzzle).items() if k != LAID}
+    if (rule.get("way") == "path") != bool(DRAWN_PATH.search(puzzle.get("preamble") or "")):
+        return ['startHidden.way "path" goes with a preamble that says the clues are entered following the path in the example, and with no other']
+    if rule.get("way") != "path":
+        return []
+    lights = {entry_id(e): groups.cells(e) for e in puzzle["entries"]}
+    plain = {eid for eid, squares in lights.items() if not bends(squares)}
+    if rule.get("squares") != "light" or set(rule) - {"squares", "way", "told"} or set(rule.get("told", ())) != plain or plain == set(lights):
+        return ['startHidden.way "path" goes with `squares` light and, as `told`, each light in one row or column, and with nothing else']
+    shapes = defaultdict(set)
+    for eid, squares in lights.items():
+        if eid not in plain:
+            (x, y), *_ = along = clockwise(squares, rule)
+            shapes[len(along)].add(tuple((u - x, v - y) for u, v in along))
+    return [f"startHidden.way \"path\": the lights of {long} squares do not follow one path" for long, found in sorted(shapes.items()) if len(found) > 1]
+
+
 def light_faults(puzzle, e, name):
     """What is wrong with the squares of light `e`, whose printed number is `name`."""
     rule = rule_of(puzzle)
@@ -349,7 +380,8 @@ def light_faults(puzzle, e, name):
             return ["it has a square in the middle of the others, and startHidden has no `centre`"]
         if e.get("solution"):
             return [] if read_so(squares, squares, rule_for(rule, entry_id(e))) else ["its cells do not go once round, or not the way the page says"]
-        return [] if squares == clockwise(squares, rule) else ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
+        return [] if squares == clockwise(squares, rule) else ["an unsolved light's cells go " + ("along its path from the topmost" if rule.get("way") == "path" else "clockwise from the top left")
+                                                            + ": nobody has found where it starts"]
     if not at or len(at) > 1 and rule.get("squares") != "printed":
         return [f"{name!r} is printed in {len(at)} squares, not one"]
     whole, squares = printed_ring(at, rule, about(puzzle)), groups.cells(e)
@@ -513,7 +545,8 @@ def drawn_start_faults(puzzle, rule, printed):
     out, every = [], {entry_id(e): groups.cells(e) for e in puzzle["entries"]}
     thick = rule.get("way") == "clockwise" and re.search(r"\bbeginning\s+at\s+the\s+thick(?:er)?\s+radi(?:i|us)\b", printed, re.I)
     drawn = "way" not in rule and START_DRAWN.search(printed) or FROM_CENTRE.search(printed)
-    if "told" in rule and (rule.get("squares") != "light" or not rule["told"] or not set(rule["told"]) < set(every) or not (thick or drawn)):
+    if "told" in rule and rule.get("way") != "path" and (   # those of a path are path_faults'
+            rule.get("squares") != "light" or not rule["told"] or not set(rule["told"]) < set(every) or not (thick or drawn)):
         out.append("startHidden.told lists the lights, and not all of them, whose start the page draws and its preamble speaks of, of a page whose lights go round squares of their own, "
                    "`clockwise` or as the page draws")
     if "open" in rule:
@@ -527,7 +560,7 @@ def spell_faults(puzzle):
     """What is wrong with `startHidden.numbersSpell` or `sidesSpell`, the preamble's words for what the letters in the numbered
     squares, or in the outer lines of the grid, make in some order: the preamble prints them, and a solved grid holds just
     those letters there."""
-    out, printed = [], " ".join(str(puzzle.get("preamble") or "").split())
+    out, printed = path_faults(puzzle), " ".join(str(puzzle.get("preamble") or "").split())
     rule = rule_of(puzzle)
     if "centres" in rule:
         if rule["centres"] != "different" or "centre" not in rule or not re.search(r"\bdifferent\s+in\s+each\s+case\b", printed, re.I):

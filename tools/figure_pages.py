@@ -7,7 +7,7 @@ four faces folded out; `patches`, regions between thick lines cut into spaces by
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
 `cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `hexagons`, upright
 columns of them, some grey; `masonry`, a wall with a hole; `lettered`, lettered
-cells that each hold a number; `magic`, magic squares of cards; `flower`, petals out from the centre and lights round some of its rings;
+cells that each hold a number; `magic`, magic squares of cards; `loops`, lights along a Möbius path; `flower`, petals out from the centre and lights round some of its rings;
 `brain`, a hexagon of cells named from its middle column; `hands`, the four hands of a game of bridge. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
@@ -1738,6 +1738,70 @@ def hands(clues, preamble, spec, board, size, made):
     return body
 
 
+# --- lights that follow a Möbius path ---------------------------------------------------------------------------------
+#: The path of the page's example, LISTENER, in squares from the one right of and below the circled number: it crosses itself and closes.
+MOBIUS = [(0, -1), (-1, 0), (-2, 1), (-2, -2), (-1, -1), (0, 0), (1, 1), (1, -2)]
+
+
+def loops_board(spec):
+    """`size` [columns, rows]; `numbers` {"1": [x, y]} the crossing of the grid's lines each circled number is printed on; `letters`
+    {"a": [x, y]} the square each letter is printed in."""
+    cols, rows = spec["size"]
+    lights = {}
+    for name, (x, y) in spec["numbers"].items():
+        run = [(x + dx, y + dy) for dx, dy in MOBIUS]
+        inside = [0 <= u < cols and 0 <= v < rows for u, v in run]
+        if not all(inside):
+            inside = [at in ((0, -1), (-1, 0), (-1, -1), (0, 0)) for at in MOBIUS]   # by the edge, the four squares round the number alone
+        lights[name] = [at for at, on in zip(run, inside) if on]
+        if any(not (0 <= u < cols and 0 <= v < rows) for u, v in lights[name]):
+            raise Held(f"number {name} is not printed inside the grid")
+    return polygons({(x, y): square(x, y) for y in range(rows) for x in range(cols)}), [cols, rows], {"lights": lights}
+
+
+def loops(clues, preamble, spec, board, size, made):
+    """Lights that follow the Möbius path the page draws (Listener 3033), from a square the solver finds, and lettered ones entered plainly."""
+    says(preamble, {"that the clues follow the path of the example": ring_lights.DRAWN_PATH.pattern})
+    ways = {re.sub(r"-(?:across|down)$", "", k): (k, (re.search(r"-(across|down)$", k) or [None, None])[1]) for k in clues}
+    same_names(ways, [*spec["numbers"], *spec["letters"]])
+    entries, told, squares = [], [], [[""] * size[0] for _ in range(size[1])]
+    linked = {k: re.findall(r"\d+", said) for k, said in made["labels"].items() if re.fullmatch(r"\d+(?:\s*(?:&|and|,)\s*\d+)+", said)}
+    for name in sorted(spec["numbers"], key=int):
+        text, count = clues[ways[name][0]]
+        whole = linked.get(name, [name])
+        if whole[0] != name or count and total(count) != sum(len(made["lights"][n]) for n in whole):
+            raise Held(f"clue {name}'s count ({count}) is not its light's {len(made['lights'][name])} squares")
+        cells = ring_lights.clockwise(made["lights"][name], {"way": "path"})
+        entries.append(light(int(name), "across", cells, worded((text, count)), label=name, **({"group": [f"{n}-across" for n in whole]} if len(whole) > 1 else {})))
+    for n, (name, (x, y)) in enumerate(sorted(spec["letters"].items()), max(map(int, spec["numbers"])) + 1):
+        key, way = ways[name]
+        if not way or not clues[key][1]:
+            raise Held(f"the typing does not say which way {name} runs, and how far")
+        cells = [(x + k, y) if way == "across" else (x, y + k) for k in range(total(clues[key][1]))]
+        if any(u >= size[0] or v >= size[1] for u, v in cells):
+            raise Held(f"{name} runs off the grid")
+        squares[y][x] = name
+        told.append(f"{n}-{way}")
+        entries.append(light(n, way, cells, worded(clues[key]), label=name))
+    u, v = size[0] / 2, size[1] / 2
+    drawn = []
+    def circled(name, x, y):   # white over the grid's lines inside the ring alone: no letter is under it
+        cross = [(a * u, b * v) for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1)) for u, v in (((.22, .11), (.11, .11), (.11, .22)) if a == b else ((.11, .22), (.11, .11), (.22, .11)))]
+        drawn.extend([{"points": [[round(x + u, 3), round(y + v, 3)] for u, v in cross], "closed": True, "fill": "paper", "line": False},
+                      {"circle": [x, y, 0.23], "width": "thin"}, {"words": name, "at": [x, y], "size": 0.24}])
+    for name, (x, y) in spec["numbers"].items():
+        circled(name, x - u, y - v)
+    y0 = -v - 3
+    for (x, y), ch in zip(MOBIUS, "LISTENER"):
+        drawn += [{"points": [[x + a, y0 + y + b] for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))], "closed": True},
+                  {"words": ch, "at": [x + .5, y0 + y + .5], "size": 0.65}]
+    for side in (-1, 1):   # from the lower square out, up that side and in to the upper one
+        for line in ([(2, 2), (2.6, 2.5)], [(2.6, 2.5), (2.9, 2.5), (3, 2.3), (3, 0)], [(3, 0), (3, -2), (2.8, -2.4), (2.5, -2.5), (2.2, -2.35), (2.04, -2.04)]):
+            drawn.append({"points": [[round(u + side * x, 3), round(v + y0 + y, 3)] for x, y in line], "dashed": True, "arrow": True})   # a plain line is measured from the corner
+    circled("1", 0, y0)
+    return {"startHidden": {"squares": "light", "way": "path", "told": told}, "squareLabels": squares, "drawn": drawn, "entries": entries}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
@@ -1746,7 +1810,8 @@ FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clo
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
            "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered), "flower": (flower_board, flower),
            "brain": (brain_board, brain), "hands": (hands_board, hands),
-           "cards": (cards_board, cards), "carousel": (carousel_board, carousel), "magic": (magic_board, magic)}
+           "cards": (cards_board, cards), "carousel": (carousel_board, carousel), "magic": (magic_board, magic),
+           "loops": (loops_board, loops)}
 
 
 def board_of(grid):

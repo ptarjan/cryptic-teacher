@@ -865,4 +865,21 @@ held("a hand of twelve cards", bridge(), {"hands": {**DEAL, "North": [3, 3, 2, 4
 held("a count that is not its suit's", bridge(**{"unnumbered-4": "4"}), {"hands": DEAL}, "has 5 squares")
 held("a clue named for no hand", bridge({**NAMED, "unnumbered-1": "N."}), {"hands": DEAL}, "not named by a hand")
 
+# Lights that follow the M\u00f6bius path of the page's example from a square the solver finds (Listener 3033), and lettered ones entered plainly.
+said = ("The two across and two down clues are entered normally. All other clues are to be entered following the \u2018M\u00f6bius\u2019 path as \u2018Listener\u2019 in the "
+        "example shown; the starting position must be determined by other words cross-checking.")
+looped = page([*map(str, range(1, 6)), "a-across", "b-down", "c-down", "d-across"], said)
+for k, clue in looped["clues"].items():
+    clue["enum"] = "8" if k == "3" else "4"
+row = {"loops": {"size": [4, 4], "numbers": {"1": [1, 1], "2": [3, 1], "3": [2, 2], "4": [1, 3], "5": [3, 3]}, "letters": {"a": [0, 0], "b": [1, 0], "c": [3, 0], "d": [0, 3]}}}
+body = passes("lights along a M\u00f6bius path", looped, row)
+by = {e["number"]: e for e in body["entries"]}
+check("a light goes along the path, which crosses itself, from the topmost square", cells(by[3]) == [(0, 0), (1, 1), (2, 2), (3, 3), (3, 0), (2, 1), (1, 2), (0, 3)], cells(by[3]))
+check("one by the edge has the four squares about its number", cells(by[1]) == [(1, 0), (0, 1), (0, 0), (1, 1)] or cells(by[1]) == [(0, 0), (1, 1), (1, 0), (0, 1)], cells(by[1]))
+check("the lettered lights alone start where they are told", body["startHidden"] == {"squares": "light", "way": "path", "told": ["6-across", "7-down", "8-down", "9-across"]}, body["startHidden"])
+held("a preamble that does not say so", {**looped, "preamble": said.replace("following the", "near the")}, row, "follow the path of the example")
+off = {**body, "preamble": said, "entries": [{**e, "cells": [*e["cells"][:1], e["cells"][2], e["cells"][1], e["cells"][3]]} if e["number"] == 4 else e for e in body["entries"]]}
+check("a light that leaves the path is a fault", ring_lights.path_faults({**body, "preamble": said}) == [] and "do not follow one path" in str(ring_lights.path_faults(off)), ring_lights.path_faults(off))
+check("so is the rule on a page that does not say it", "goes with a preamble" in str(ring_lights.path_faults({**body, "preamble": "Solve."})))
+
 sys.exit(1 if fails else 0)

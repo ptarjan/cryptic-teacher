@@ -51,6 +51,18 @@ main(async () => {
     buildModel();
     check(select.walkCells(S.entries[0]).map((c) => `${c.x},${c.y}`).join(" ") === says, "a ring's strip goes clockwise, the middle last");
   }
+  // A drawn path that crosses itself: along it from the topmost square, whatever square its answer starts in, and one way only.
+  const loop = [[2, 1], [1, 2], [0, 3], [0, 0], [1, 1], [2, 2], [3, 3], [3, 0]].map(([x, y]) => ({ x, y })), blank = ["", "", "", ""];
+  S.P = { id: "listener-1", dimensions: { rows: 4, cols: 4 }, lightPaths: "line", startHidden: { squares: "light", way: "path" },
+    squareLabels: [blank, blank, blank, blank], entries: [light(1, loop, "LISTENER")] };
+  buildModel();
+  check(select.walkCells(S.entries[0]).map((c) => `${c.x},${c.y}`).join(" ") === "0,0 1,1 2,2 3,3 3,0 2,1 1,2 0,3", "a path's strip goes along the path");
+  S.cur = { x: 1, y: 1, dir: "across" };
+  select.moveSpatial(-1, 0);
+  select.moveSpatial(1, 0);
+  S.cur = { x: 2, y: 2, dir: "across" };
+  check(walk(3, () => select.moveInEntry(1)) === "3,3 3,0 2,1", "typing goes along the path");
+
   // Six triangles round a number whose own square takes a letter: round, then that one.
   const six = [[1, 1], [1, 0], [2, 0], [2, 1], [1, 2], [0, 2], [0, 1]].map(([x, y]) => ({ x, y }));
   S.P = { id: "listener-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", startHidden: { centre: "any" },
