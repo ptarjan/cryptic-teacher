@@ -3519,6 +3519,22 @@ check("a Gale document held under another number is refused on any date; the hol
                            f.same_scan(19131, gale_url, D("1993-01-19"), "times"),
                            f.same_scan(19132, url, D("1993-01-20"), "times")])
 
+# page_url(): a leaf of a Times Gale edition that the page list gives its own document is linked to that page, not to
+# the date's address (times-17005 on leaf 1 of 1986-03-29 was refused as the page 17006 holds).
+two_pages = Path(os.environ["TMP"]) / "GaleTimes1986UKEnglish" / "1986-03-29"
+two_pages.mkdir(parents=True)
+date_url, own_url = (f"https://go.gale.com/ps/retrieve.do?docId=GALE%7C{doc}&prodId=TTDA&userGroupName=alberta_portal"
+                     for doc in ("IF0503027096", "IF0503027055"))
+(two_pages / "pages.json").write_text(json.dumps({"url": date_url, "crossword_pages": [
+    {"leaf": 0, "file": "GALE_IF0503027096.pdf"}, {"leaf": 1, "file": "GALE_IF0503027055.pdf"}, {"leaf": 2}]}))
+check("a leaf with its own document is linked to it; one without has the date's address", [date_url, own_url, date_url],
+      [f.page_url(two_pages, {}, leaf) for leaf in (0, 1, 2)])
+(scan_root / "puzzles" / "times" / "1993" / "times-19133.json").write_text(
+    json.dumps({"date": "1986-03-29", "source": {"url": date_url}}))
+check("two puzzles of a date claiming one address are refused; the one on its own page is not", [True, None],
+      ["19133" in (f.same_scan(19134, f.page_url(two_pages, {}, 2), D("1986-03-29"), "times") or ""),
+       f.same_scan(19134, f.page_url(two_pages, {}, 1), D("1986-03-29"), "times")])
+
 # held_dates() and held_scans() share one parse per file (held_files): a
 # read unit forked after plan() warmed it parses no file of the series,
 # and a file that changes is parsed again.

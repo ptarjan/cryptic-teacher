@@ -445,8 +445,9 @@ def leaf_documents(pages):
 
 def leaf_address(url, documents, leaf):
     """`url`, a Gale edition's pages.json "url", as leaf `leaf`'s address: the url is the first page's document, and a
-    page added since (gale_inbox.merge_edition) is another, which `documents` (leaf_documents) names."""
-    shown = GALE_DOC.search(url)
+    page added since (gale_inbox.merge_edition) is another, which `documents` (leaf_documents) names. In either shape
+    of address (downloads.GALE_DOC_ID): a permalink, or the Times' and the Listener's "docId=GALE%7C..."."""
+    shown = downloads.GALE_DOC_ID.search(url)
     doc = documents.get(str(leaf))
     return url[:shown.start(1)] + doc + url[shown.end(1):] if shown and doc else url
 

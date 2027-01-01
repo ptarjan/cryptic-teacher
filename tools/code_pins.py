@@ -1549,6 +1549,10 @@ STANDS = {
     # mark, which no reading writes: only typing does. So no read or join changes. The keys named are those the results stand under.
     "5b317619dc848e17": "c61f9fd135cbffb1",  # the readKey: laptop_ocr.read_key, warm_first
     "0b22594f8da94858": "e8ecff210efa60a9",  # file_gale_listener's join_key
+    # leaf_address reads a "docId=GALE%7C..." edition address as it does a permalink, so a later leaf of a Times Gale edition
+    # is linked to its own document. A read differs only on such a leaf, where the date's address could refuse it as a page
+    # another number holds; no kept read that stood changes but for that link. Reasoned, not measured on kept results.
+    "8f70d24707e7349d": "6cbc519ff11c7f0c",  # the readKey: laptop_ocr.read_key, warm_first
 }
 
 
