@@ -155,6 +155,7 @@ import damaged_print
 import downloads
 import drawn_art
 import enumeration
+import fa_papers
 import file_held_copies as held_copies
 import head_letters
 import inserts
@@ -5364,12 +5365,37 @@ def page_address(fa, d, edition, leaf):
     return url
 
 
+#: A line that names an earlier puzzle: "Winners of Beelzebub Prize Crossword No 216", "Solution to ...".
+EARLIER_PUZZLE = re.compile(r"winner|solution", re.IGNORECASE)
+
+
+def beelzebub_headed(fa, d, leaf, number):
+    """Whether the page prints the Beelzebub No `number`: the heading and the entry instruction the reader titles a
+    Beelzebub folder's page by (fa.indy_sunday_headings), in our readers' cached reads of the whole page. The one number
+    the instructions name ("Mark entries Beelzebub 697 and send") outranks a heading's, which is easily misread; with no
+    instruction every reader must read `number` in a heading. False where a reader has no read of the page cached."""
+    import clue_text
+    heads, entries, named = [], set(), False
+    for words in fa.gale_page_reads(d, leaf):
+        lines = fa.printed_lines(words)
+        said = [t for t in (" ".join(str(w[4]) for w in ws) for ws in lines) if not EARLIER_PUZZLE.search(t)]
+        named = named or any(fa.beelzebub_page([[(0, 0, 0, 0, t)]]) for t in said)
+        entries |= {int(m[1]) for t in said if (m := fa.IOS_ENTRIES.search(t) or fa.IOS_ENTRIES_SEND.search(t))}
+        heads.append({clue_text.number_digits(clue_text.digits_read(m[1])) for t in said
+                      if (m := fa.IOS_HEAD_BEELZEBUB.search(t) or fa.IOS_BEELZEBUB_TITLE.match(t))})
+    if len(entries) == 1:
+        return named and number in entries
+    return bool(heads) and all(number in numbers for numbers in heads)
+
+
 def new_copy(fa, pages, typed, clues=None, told=None, series=None):
     """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
     clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}. `told`: a barred page's grid proven off its
     clue numbers and counts (--told "rows"), taken in place of any reading; told_bars then holds it to its checks.
     `series`: the typed puzzle's (default: the one the page's paper files as), one its paper prints: an Independent on
-    Sunday page files its Beelzebub by default and carries its Quixote (the paper's own series) beside it."""
+    Sunday page files its Beelzebub by default and carries its Quixote (the paper's own series) beside it. A page of the
+    Prize Crossword's folders files as a Beelzebub only under that puzzle's own heading (beelzebub_headed) and on a barred
+    grid: both papers number alike, so the number and the day tell neither from the other."""
     if len(pages) != 1:
         return None, None, f"gate: {'two pages' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
     (edition, was, read_at, hit), = pages.values()
@@ -5402,7 +5428,14 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None):
         return None, None, why
     paper = fa.paper_of(d)
     series = series or fa.filing_series(paper)
-    if series not in (fa.filing_series(paper), paper.series):
+    if paper is fa_papers.GALE_INDY_PRIZE and series == fa.filing_series(fa_papers.GALE_INDY_SUNDAY):
+        if not beelzebub_headed(fa, d, leaf, number):
+            return None, None, (f"gate: the pages of {edition} file no {series} puzzle but one they head as such, and our "
+                                f"reads of leaf {leaf} show no heading of Beelzebub No {number}")
+        if not set("".join(rows)) & set("rb+"):
+            return None, None, f"gate: the typed grid has no bars, and a {series} puzzle's is barred"
+        paper = fa_papers.GALE_INDY_SUNDAY  # the Beelzebub's own
+    elif series not in (fa.filing_series(paper), paper.series):
         return None, None, f"gate: the pages of {edition} file no {series} puzzle"
     url = page_address(fa, d, edition, leaf)
     puzzle = fa.build(number, day, rows, "image", {}, edition, leaf, series=series,

@@ -3379,6 +3379,50 @@ def test_a_page_is_made_under_the_typed_puzzles_series():
         assert "file no times puzzle" in typed.new_copy(stub, pages, {}, told=grid, series="times")[2]
 
 
+def test_a_prize_folders_page_files_as_a_beelzebub_only_under_that_heading():
+    """beelzebub-218 stands on a page of the Prize Crossword's folders, and both puzzles are No 218 of 3 April 1994."""
+    import file_archive_org_puzzles as fa
+    edition = "GaleIndependentSundayPrize1994UKEnglish/1994-04-03"
+    blocks = ["." * 15 if r % 2 == 0 else ".#" * 7 + "." for r in range(15)]
+    barred = [".....brr.b..", ".....b...b..", "rrrrrb...b..", "b..b.b.r.b..", "b...+rrb.b..", "....b..+rrr.",
+              "rr+rb..b...b", "..b.rr+.b..b", "..br..b.....", "..b...+rrrr.", "..b...b.....", "...rr......."]
+    beelzebub, prize = "BEELZEBUB PRIZE Crossword No 218", "The Prize Crossword No 218"
+    entry = "Mark entries Beelzebub 218 and send to"
+
+    def page(*lines):
+        return [(100, 100 + 100 * i, 900, 140 + 100 * i, text) for i, text in enumerate(lines)]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / edition).mkdir(parents=True)
+        (Path(tmp) / edition / "pages.json").write_text("{}")
+        (Path(tmp) / edition / "leaf_0000.jpg").write_bytes(b"a page")
+
+        def made(reads, grid, series):
+            stub = SimpleNamespace(**{k: getattr(fa, k) for k in (
+                "PAGE_URL", "paper_of", "edition_date", "filing_series", "build", "printed_lines", "beelzebub_page", "IOS_ENTRIES",
+                "IOS_ENTRIES_SEND", "IOS_HEAD_BEELZEBUB", "IOS_BEELZEBUB_TITLE")},
+                CACHE=Path(tmp), CROPS=Path(tmp), gale_page_reads=lambda d, leaf: reads)
+            pages = {edition: (edition, {"number": 218, "leaf": 0}, "", {"number": 218, "leaf": 0})}
+            copy_, _, why = typed.new_copy(stub, pages, {}, told=grid, series=series)
+            return copy_ and copy_["id"], why
+
+        for reads in ([page(beelzebub), page("BEEIZEBUBPRIZECrosswordNO218")],
+                      [page("Beelzebub Prize Crossword No 2I8", "Another column"), page(beelzebub)],
+                      [page("Beelzebub Prize Crossword No 213", entry), page(beelzebub)]):
+            assert made(reads, barred, "beelzebub") == ("beelzebub-218", None), reads
+        for reads in ([page(prize), page(prize)], [],                                  # an ordinary prize page, an unread one
+                      [page(prize, "Winners of Beelzebub Prize Crossword No 218: A Solver")] * 2,
+                      [page(beelzebub), page(prize)],                                   # one reader's word alone
+                      [page(beelzebub.replace("218", "219"))] * 2,
+                      [page(beelzebub, entry.replace("218", "219"))] * 2):
+            got, why = made(reads, barred, "beelzebub")
+            assert got is None and "file no beelzebub puzzle" in why, (reads, got, why)
+        got, why = made([page(beelzebub)] * 2, blocks, "beelzebub")
+        assert got is None and "has no bars" in why, why
+        assert made([page(prize)] * 2, blocks, "indysunday") == ("indysunday-218", None)
+        assert "file no times puzzle" in made([page(beelzebub)] * 2, barred, "times")[1]
+
+
 def test_a_filed_puzzle_of_another_series_or_with_other_clues_is_not_replaced():
     def puzzle(pid, text):
         return {"id": pid, "number": 958, "date": "2008-06-22",
