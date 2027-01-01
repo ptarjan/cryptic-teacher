@@ -17,10 +17,22 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "writeup",
+  "blog": "fifteensquared",
+  "url": "https://fifteensquared.net/2007/10/20/guardian-24207-sat-13-octengimatist-double-entendre/",
+  "date": "2007-10-20",
+  "check": "5 of 33 entries read from the write-up, every crossing agreeing; 28 already in the file",
+  "graded": {
+   "1-down": "fifteensquared",
+   "6-down": "fifteensquared",
+   "9-across": "fifteensquared",
+   "10-across": "fifteensquared",
+   "11-across": "fifteensquared"
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
  ],
  "entries": [
   {
@@ -45,15 +57,33 @@
      }
     ]
    },
-   "solution": "CLIC",
+   "solution": "ABIT",
    "group": [
     "1-down",
     "6-down"
    ],
-   "annotationWithheld": {
-    "why": "Rather unconvincing description of anorexic patient (1,3,4): the answer is A BIT THIN (double definition), but the grid on file holds the garbled CLIC/LIIN across two lights, which no answer correction accepts; the stored solution needs repair to ABIT/THIN.",
-    "clue": "Rather unconvincing description of anorexic patient",
-    "answer": "CLIC"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather unconvincing",
+      "at": 0,
+      "meaning": "a story that is hard to believe is said to be somewhat weak"
+     },
+     {
+      "text": "description of anorexic patient",
+      "at": 20,
+      "meaning": "someone who has lost far too much weight might be described this way"
+     }
+    ],
+    "explanation": {
+     "surface": "A remark about how a very underweight person looks.",
+     "definitionFit": "A weak excuse is called thin, and so is a person who is underweight, each to some degree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
    }
   },
   {
@@ -275,7 +305,7 @@
    "clue": {
     "text": "See 1"
    },
-   "solution": "LIIN"
+   "solution": "THIN"
   },
   {
    "number": 7,
@@ -361,7 +391,7 @@
      }
     ]
    },
-   "solution": "LEAUTIFUL"
+   "solution": "BEAUTIFUL"
   },
   {
    "number": 10,
@@ -375,11 +405,42 @@
     "text": "I'm surprised its main resident's number is 6660?",
     "enumeration": "5"
    },
-   "solution": "IELLO",
-   "annotationWithheld": {
-    "why": "I'm surprised its main resident's number is 6660? (5): the answer is HELLO (HELL, whose resident's number is 666, + 0 as O), but the grid on file holds IELLO; it needs H from the garbled 6 down light, stored as LIIN for THIN.",
-    "clue": "I'm surprised its main resident's number is 6660?",
-    "answer": "IELLO"
+   "solution": "HELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm surprised",
+      "at": 0,
+      "note": "a greeting word also used to express surprise"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "its main resident's number is 666",
+       "at": 14,
+       "gives": "HELL",
+       "note": "the devil rules this place, and 666 is the number of the beast"
+      },
+      {
+       "words": "0",
+       "at": 47,
+       "gives": "O",
+       "note": "nought looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is astonished to hear what number a householder has.",
+     "walkthrough": "The printed 6660 splits into 666, which points to the devil's home, and a final nought.",
+     "definitionFit": "People exclaim it when something surprising catches their attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -394,11 +455,43 @@
     "text": "Wild animal audibly entering forest here",
     "enumeration": "5"
    },
-   "solution": "CAIGA",
-   "annotationWithheld": {
-    "why": "Wild animal audibly entering forest here (5): the answer is TAIGA (sounds like TIGER), but the grid on file holds CAIGA; it needs T from the garbled 1 down light, stored as CLIC for ABIT.",
-    "clue": "Wild animal audibly entering forest here",
-    "answer": "CAIGA"
+   "solution": "TAIGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forest here",
+      "at": 29,
+      "note": "the northern coniferous forest belt is known by this name"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAIGA",
+     "indicators": [
+      {
+       "text": "audibly",
+       "at": 12,
+       "note": "audibly means going by sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wild animal",
+       "at": 0,
+       "gives": "TIGER",
+       "note": "a tiger is a wild animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast can be heard making its way into the woods.",
+     "definitionFit": "The taiga is the great conifer forest of Siberia and the far north."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entering"
+    }
    }
   },
   {
@@ -540,10 +633,33 @@
     "24-across",
     "12-across"
    ],
-   "annotationWithheld": {
-    "why": "Song requesting fair and touching conditions for relationship?: the answer is IF I SAID YOU HAD A BEAUTIFUL BODY WOULD YOU HOLD IT AGAINST ME, but the grid on file holds LEAUTIFUL at 9 across; it needs B from the garbled 1 down light, stored as CLIC for ABIT.",
-    "clue": "Song requesting fair and touching conditions for relationship?",
-    "answer": "IFISAID"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song requesting fair and touching conditions for relationship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Song requesting fair and touching conditions for relationship",
+       "at": 0,
+       "note": "a title that is one long chat-up line: a compliment on good looks, then a question about whether physical contact would be resented"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A song sets terms for romance that involve good looks and contact.",
+     "walkthrough": "'fair' points to beauty and 'touching' to holding someone against you, the two halves of the title.",
+     "definitionFit": "The Bellamy Brothers hit asks whether a compliment would be taken amiss if followed by an embrace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "touching"
+    }
    }
   },
   {
