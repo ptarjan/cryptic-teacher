@@ -1089,6 +1089,11 @@ STANDS = {
     # the results stand under.
     "66bb7a4afddaeb6b": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "05f5443a6292ace2": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # A Listener whose every clue is in Greek letters alone has the alphabet filed (alphabet_clued): no page these readers
+    # hold has such clues, and what they ask or keep of any other is as it was. Reasoned, not measured on kept results.
+    # The keys named are those the results stand under.
+    "b0c94777970f02de": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "0fbb2ffb145b0e25": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 

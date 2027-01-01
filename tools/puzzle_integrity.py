@@ -3881,7 +3881,7 @@ def check_alphabet(puzzle, flags):
         if (named := alphabet_titled(puzzle)) and series_meta.of(puzzle) == "listener":
             flags.append(("SHAPE", puzzle.get("id"), f"the title says the answers are in {named}: file alphabet: {named!r}"))
         elif (named := alphabet_clued(puzzle)) and series_meta.of(puzzle) == "listener":
-            flags.append(("SHAPE", puzzle.get("id"), f"a clue's anagram has the letters of its answer in {named}: file alphabet: {named!r}"))
+            flags.append(("SHAPE", puzzle.get("id"), f"a clue's anagram, or every clue, is in {named} letters: file alphabet: {named!r}"))
         return
     pid = puzzle.get("id")
     if isinstance(named := puzzle["alphabet"], dict):

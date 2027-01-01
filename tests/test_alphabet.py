@@ -88,6 +88,15 @@ for what, clue, length, more, want in (
     page = {"id": "listener-99999", "title": "Latin", "entries": [{**LIGHT, "length": length, "clue": {"text": clue}, **more}]}
     same(f"an alphabet a clue proves: {what}", source_rows.alphabet_clued(page), want)
     same(f"  and the check asks for it: {what}", (flags(**page), flags(**page, **({"alphabet": want} if want else {}))), (int(bool(want)), 0))
+# Listener 1672: every clue is a line of Aeschylus, its answer's squares standing in the gap.
+LINE, EIGHT = "\u03c0\u03ae\u03b4\u03b7\u03bc\u03b1 16, 38, 53 \u1f10\u03ba \u03bd\u03b5\u1f7c\u03c2", [{**LIGHT, "number": n} for n in range(1, 9)]
+for what, lines, more, want in (
+        ("every clue is Greek", [LINE] * 8, {}, "greek"), ("one clue has words of ours", [LINE] * 7 + ["A leap, \u03c0\u03ae\u03b4\u03b7\u03bc\u03b1"], {}, None),
+        ("one clue is lost", [LINE] * 7 + [""], {}, None), ("too few clues", [LINE] * 7, {}, None),
+        ("the answers are in our letters", [LINE] * 8, {"preamble": "Greek words should be written in Latin characters."}, None)):
+    page = {"id": "listener-99999", "title": "Dramatic (K)night", **more,
+            "entries": [{**e, "clue": {"text": line}} for e, line in zip(EIGHT, lines)]}
+    same(f"an alphabet the clues are in: {what}", source_rows.alphabet_clued(page), want)
 same("another series is not asked", flags(id="azed-9", title="Greek"), 0)
 ran = {**GREEK, "solutions": {"origin": "model", "model": "opus"}, "entries": [{**LIGHT, "solution": "ΝΑΙ"}]}
 same("a run's answers come with their alphabet",
