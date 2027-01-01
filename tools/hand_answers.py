@@ -1319,7 +1319,7 @@ def lines_entered(puzzle, answers, told, thick):
 
 
 #: The heading over a solution grid that names its puzzle by date alone: the one set the day before.
-DAY_BEFORE = re.compile(r"yesterday\W?s solution", re.IGNORECASE)
+DAY_BEFORE = re.compile(r"yesterday\W?s solution|solution (?:of|to) yesterday\W?s (?:puzzle|crossword)\.?", re.IGNORECASE)
 
 
 def sorted_lines(puzzle, letters):
@@ -1392,6 +1392,8 @@ def printed_list(path):
                 continue
             puzzle = read_puzzle_file(file)
             day = datetime.datetime.strptime(row["page_date"].strip(), "%y%m%d").date()
+            if day > datetime.date.today():  # strptime takes 30 for 2030; no page was printed later than today
+                day = day.replace(year=day.year - 100)
             if row.get("both_readers_agree", "").strip() != "yes":
                 refused.append((pid, "its two readers do not agree"))
             elif not DAY_BEFORE.fullmatch(row.get("heading", "").strip()):
@@ -1405,6 +1407,12 @@ def printed_list(path):
                     typed[pid]["reader-3"] = [{**grid, "grid": third.split("/")}]
                 pages.append((pid, str(day), f"picture {row.get('picture', '').strip()}"))
     return pages, typed, refused
+
+
+def plain_numbers(grids):
+    """`grids` with a number typed as the caption prints it, "1,993", told as 1993; any other number stays as typed."""
+    return [{**g, "number": g["number"].replace(",", "")} if re.fullmatch(r"\d{1,3}(?:,\d{3})+", str(g.get("number"))) else g
+            for g in grids]
 
 
 def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None, typed=None, sources_of=None):
@@ -1434,7 +1442,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             out["refused"].append((pid, "every light is answered"))
             continue
         readings = typed[pid] if typed is not None else {
-            f.parent.name: json.loads(f.read_text())["grids"] for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
+            f.parent.name: plain_numbers(json.loads(f.read_text())["grids"]) for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
         readings, why = named_signs.settled(puzzle, readings)
         if why:
             out["refused"].append((pid, why))
