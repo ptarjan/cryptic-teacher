@@ -111,6 +111,18 @@ def groups_said(text):
     return said[0] if len(said) == 1 and said[0][0] == said[0][1] + said[0][2] else None
 
 
+#: What the columns of each of several grids take, and that the page leaves which to the solver ("In each of grids 1-6, solvers must
+#: determine in which columns to enter two thematic words and the four clued answers", Listener 3605).
+GRIDS = re.compile(rf"\bIn\s+each\s+of\s+grids\s+1\s*[-\u2013]\s*{COUNT},\s+solvers\s+must\s+determine\s+in\s+which\s+columns\s+to\s+enter\s+"
+                   rf"{COUNT}\s+thematic\s+words?\s+and\s+the\s+{COUNT}\s+clued\s+answers\b", re.IGNORECASE)
+
+
+def grids_said(text):
+    """(how many grids, how many columns each has, how many of them no clue is for, how many are clued) by a GRIDS preamble, or None."""
+    said = [tuple(map(number, m.groups())) for m in GRIDS.finditer(text or "")]
+    return (said[0][0], said[0][1] + said[0][2], *said[0][1:]) if len(said) == 1 else None
+
+
 #: Unclued entries run round the edge, whose sides the page prints no number for, and others that stand among its numbered
 #: lights ("six unclued entries in the clockwise perimeter, together with the three other unclued entries", Listener 3612).
 PERIMETER_BESIDE = re.compile(rf"\b{COUNT}\s+un-?clued\s+{LIGHTS}\s+in\s+the\s+(?:clockwise\s+)?perimeter,?\s+together\s+with\s+(?:the\s+)?"

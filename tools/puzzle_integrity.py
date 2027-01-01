@@ -1423,6 +1423,9 @@ def lone_faults(puzzle):
         return [*out, *one_letter_faults(puzzle, lone)]
     if puzzle.get("lightPaths") == "listed":   # the clue names its square, which no side shuts (Listener 1652)
         return out
+    numbered = {(x, y): str(label) for y, row in enumerate(puzzle["squareLabels"]) for x, label in enumerate(row) if label}
+    if lone and len(lone) == len(puzzle["entries"]) and numbered == {(e["position"]["x"], e["position"]["y"]): str(e["number"]) for e in puzzle["entries"]}:
+        return out   # every light is one square and each square prints its own number: none begins a longer run (Listener 2146)
     run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
     if (puzzle.get("board") or {}).get("shape") == "tiles":   # its cells lie apart or meet as the board says, not as squares do
         run = {(way, (y, x)) for way, (y, x) in lone if tiles.goes_on(puzzle, (x, y), way)}
@@ -1501,7 +1504,10 @@ def no_number_faults(puzzle):
         pass    # lettered.faults has asked that no letter names them
     elif any("spare" in line for line in lines):
         # Every radius is of one group, clued or spare, and the words round the rings lie in open chains.
-        grouped = Counter(lid for line in lines for lid in line.get("among") or ())
+        sets = [tuple(line.get("among") or ()) for line in lines]
+        if unclued_counts.grids_said(puzzle.get("preamble")):   # each grid's columns are for all the lines under its title
+            sets = set(sets)
+        grouped = Counter(lid for of in sets for lid in of)
         whole = {entry_id(e) for e in flagged if e.get("chain") != "open"}
         if set(grouped) != whole or set(grouped.values()) != {1}:
             out.append(f"{', '.join(sorted(set(grouped) ^ whole) or [lid for lid, n in grouped.items() if n > 1])}: not in one group of the lines with a `spare` light")
@@ -2442,7 +2448,8 @@ def among_faults(puzzle, items):
         while more := {n for n, other in sets.items() if n not in near and set(other) & held}:
             near |= more
             held.update(*(sets[n] for n in more))
-        answers = sum(items[n - 1].get("answers", 1) + items[n - 1].get("spare", 0) for n in near)
+        # Lines that share one set of lights each say how many of it no clue is for, and count them once (Listener 3605).
+        answers = sum(items[n - 1].get("answers", 1) for n in near) + max(items[n - 1].get("spare", 0) for n in near)
         if any(set(sets[n]) != set(lights) for n in near) and (puzzle.get("board") or {}).get("net") != "isometric" or answers != len(held) * words:
             out.append(f"{name}: the lines that share its lights {', '.join(lights)} have {answers} answers, not {'one' if words == 1 else words} for each of {len(held)}")
         if {"lights", "noAnswer", "notEntered"} & set(items[k - 1]) or items[k - 1].get("answers", 1) > len(lights):
@@ -2451,6 +2458,13 @@ def among_faults(puzzle, items):
                 for n in ((by_id.get(lid) or {}).get("clue") or {}).get("lines") or () if n not in sharing]
     # Lights of a group that its paragraph does not clue (Listener 3995): the preamble counts both parts of every group.
     said = unclued_counts.groups_said(puzzle.get("preamble"))
+    if grids := unclued_counts.grids_said(puzzle.get("preamble")):   # the lines for the columns of a grid (Listener 3605)
+        _, columns, spare, clued = grids
+        sharing = Counter(tuple(lights) for lights in sets.values())
+        return out + [f"{groups.line_name(puzzle, k)}: {sharing[tuple(lights)]} lines for {len(lights)} lights, `spare` {items[k - 1].get('spare', 0)}, "
+                      f"and the preamble says a grid has {columns} columns, {spare} of them with no clue"
+                      for k, lights in sets.items() if (len(lights), items[k - 1].get("spare", 0), sharing[tuple(lights)]) != (columns, spare, clued)
+                      and (any(lid.endswith("-down") for lid in lights) or "spare" in items[k - 1])]
     out += [f"{groups.line_name(puzzle, k)}: `spare` is the lights the line has no clue for, and the preamble says {said or 'nothing'} of them"
             for k, item in enumerate(items, 1) if ("spare" in item or said and "among" in item)
             and (len(item.get("among") or ()), item.get("spare"), item.get("answers")) != said]

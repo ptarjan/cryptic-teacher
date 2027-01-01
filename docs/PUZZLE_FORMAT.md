@@ -841,6 +841,14 @@ clock patience (Listeners 1667, 1744, 1823): the ring from the outside and the h
 the word goes from one to the next the shortest way, round their ring where both stand in one. Where two such ways are left the light has both (`otherCells`); the page is held where more are, or where the count is not that many cells.
 The word-chain that goes round to the centre is the `unclued` rings.
 
+`cardiagram` `{"size": [across, down], "strip": ["10D", ...]}`, a pack laid out in rows and numbered row by row, each card a light of one letter with its own clue, and under it
+a row of boxes, the card the page prints over each in `strip` (Listener 2146). The boxes are `unclued`. Where every light is one square and each square prints its own number, no light is
+part of a longer run, and `oneSquareLights` needs no bars between them.
+
+`grids` `{"side": 6, "rows": [["1", "2", ...], ["5", ...]]}`, square grids in rows of three, with the numbers beside each row of grids (Listener 3605). The clues are `looseClues` under the page's own
+titles: each of the three under "Row 1" is `among` that row of the three grids, and each of those under "Grid 1" `among` the columns of that grid, with `spare`, on every one of them, how many
+columns no clue is for, as the preamble says (`unclued_counts.grids_said`). The rows with no number are `unclued`, across all three grids.
+
 `cards` `{"card": [wide, high], "rows": [[x, y, step along, step down, how many, (wide, high)], ...], "names": {"A": ["W", "1.1", "1.2"], ...}}`, a table of playing cards, each card of a
 run and each later run lying over those before it, a card named by its run and place, and each letter by the side of its first card it stands on (`""` where the page
 prints it elsewhere) with the cards of its line (Listeners 2052, 2773, 3049). It may have `letters` `[[text, side, card], ...]`, `words` `[[text, x, y, size], ...]`, `arrows` and `lines` the page draws,

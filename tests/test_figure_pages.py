@@ -559,4 +559,45 @@ for name, doubled in (("Ab-Ac", 0), ("Ab", 2)):
     told = [f for f in check_geometry({"id": "listener-9001", "title": "", **body}) if "share it" in f] if body else [why]
     check(f"a light named {name!r} along its row's own", len(told) == doubled, told)
 
+# Cards in rows, each a light of one letter, over a row of boxes with a card printed above each.
+said = ("Each card is a numbered light and carries a letter value. Where cards coincide with those mentioned in the 4-square cardiagram, the letter "
+        "is to appear there as well. When completed, the cardiagram spells out a phrase.")
+row = {"cardiagram": {"size": [3, 2], "strip": ["10D", "5H", "KC", "AS"]}}
+body = passes("numbered cards", page("123456", said), row)
+check("each card is a light of one square and the boxes have no clue", [cells(e) for e in body["entries"]] == [[(x, y)] for y in range(2) for x in range(3)]
+      and len(body["unclued"][0]["cells"]) == 4 and body["squareLabels"][1] == ["4", "5", "6", ""])
+check("a page that numbers every square shows each is a light", pi.lone_faults(body) == [], pi.lone_faults(body))
+fewer = {**body, "squareLabels": [body["squareLabels"][0], ["4", "5", "", ""], *body["squareLabels"][2:]]}
+check("one that leaves a number out does not", any("longer run" in f for f in pi.lone_faults(fewer)), pi.lone_faults(fewer))
+held("a card with no clue", page("12345", said), row, "are not the same")
+held("a card printed over two boxes", page("123456", said), {"cardiagram": {**row["cardiagram"], "strip": ["10D", "5H", "KC", "5H"]}}, "there twice")
+held("boxes that are not as many as the preamble says", page("123456", said), {"cardiagram": {**row["cardiagram"], "strip": ["10D", "5H", "KC"]}}, "has 3 squares")
+held("cards the page does not say are lights", page("123456", said.replace("numbered light", "playing card")), row, "each card is a light")
+
+# Two rows of three grids: the clues under a row's number are for the three grids, those under a grid's title for its columns.
+said = ("In rows 1-4, solvers must determine in which grid to enter the answers. The other two rows contain a quotation.\n"
+        "In each of grids 1-6, solvers must determine in which columns to enter one thematic word and the two clued answers.")
+titles = [f"Row {n}" for n in range(1, 5) for _ in range(3)] + [f"Grid {n}" for n in range(1, 7) for _ in range(2)]
+
+
+def sixfold(titles, said=said):
+    typed = page([f"unnumbered-{k}" for k in range(1, len(titles) + 1)], said)
+    return {**typed, "labels": dict(zip(typed["clues"], titles))}
+
+
+row = {"grids": {"side": 3, "rows": [["1", "2"], ["3", "4"]]}}
+body = passes("grids in rows of three", sixfold(titles), row)
+lines = body["offGrid"]
+by_id = {pi.entry_id(e): e for e in body["entries"]}
+check("a row's clue is for that row of one of three grids", [cells(by_id[lid]) for lid in lines[3]["among"]] == [[(g * 3 + x, 1) for x in range(3)] for g in range(3)])
+check("a grid's clue is for one of its columns, one of which no clue is for", [cells(by_id[lid]) for lid in lines[-1]["among"]]
+      == [[(6 + x, 3 + y) for y in range(3)] for x in range(3)] and lines[-1]["spare"] == 1 and "spare" not in lines[0])
+check("the rows with no number run across the three grids and have no clue", [len(u["cells"]) for u in body["unclued"]] == [9, 9])
+short = [*lines[:-1], {k: v for k, v in lines[-1].items() if k != "spare"}]
+check("a line that does not say a column is spare is a fault", pi.among_faults(body, short) != [])
+check("and so is a line given another grid's columns", pi.among_faults(body, [*lines[:-1], {**lines[-1], "among": lines[-3]["among"]}]) != [])
+held("a clue under the wrong title", sixfold([*titles[:-1], "Grid 1"]), row, "under each title")
+held("a page whose count of columns is not the grid's", sixfold(titles, said.replace("the two clued", "the three clued")), row, "what the 3 columns")
+held("a page whose rows are numbered out of order", sixfold(titles), {"grids": {"side": 3, "rows": [["3", "4"], ["1", "2"]]}}, "do not run from 1")
+
 sys.exit(1 if fails else 0)

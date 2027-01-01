@@ -5,7 +5,7 @@ A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says 
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
-`cards`, playing cards dealt on a table. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+`cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -19,6 +19,7 @@ import nets
 import ring_lights
 import tiles
 import two_routes
+import unclued_counts
 from tiled_pages import Held, light, loose, round_rule, same_names, total, worded
 
 
@@ -887,7 +888,6 @@ def dial(clues, preamble, spec, board, size, made):
                         for k, (name, (way, cells)) in enumerate(lights.items(), 1)]}
 
 
-#: What a row names each figure by: (its board, its form).
 # --- cards on a table, some lying over others ----------------------------------------------------------------------------
 
 #: Where a light's letter stands by its first card: which way out from the middle of the card.
@@ -1040,11 +1040,94 @@ def letter_by(letter, side, card, arrows, art):
             *([{"points": art(reach(0.42 * lean), reach(0.05)), "arrow": True}] if arrows else [])]
 
 
+# --- numbered cards over a row of boxes ----------------------------------------------------------------------------------
+
+def square(x, y, wide=1.0, high=1.0):
+    return [(x, y), (x + wide, y), (x + wide, y + high), (x, y + high)]
+
+
+def cardiagram_board(spec):
+    """`size` [how many cards across, how many down], numbered row by row; `strip`, the card printed over each box of the row below."""
+    (across, down), strip = spec["size"], spec["strip"]
+    wide = across * 1.15 / len(strip)
+    cells = {(x, y): square(x, y) for y in range(down) for x in range(across)}
+    left = (across - wide * len(strip)) / 2
+    cells.update({(k, down): square(left + k * wide, down + 1.1, wide, wide * 1.3) for k in range(len(strip))})
+    return polygons(cells), [max(across, len(strip)), down + 1], {"over": [(left + (k + .5) * wide, down + .85) for k in range(len(strip))]}
+
+
+def cardiagram(clues, preamble, spec, board, size, made):
+    """A pack laid out in rows (Listener 2146): each card is a light of one letter, with a number and a clue, and the boxes under the cards
+    printed below take the letters of a phrase, which no clue is for."""
+    says(preamble, {"that each card is a light": r"\bEach\s+card\s+is\s+a\s+numbered\s+light\b", "what the boxes hold": r"\bcardiagram\s+spells\s+out\s+a\s+phrase\b"})
+    (across, down), strip = spec["size"], spec["strip"]
+    if not re.search(rf"\b{len(strip)}-square\s+cardiagram\b", preamble):
+        raise Held(f"the preamble does not say that the cardiagram has {len(strip)} squares")
+    if odd := [card for card in strip if not re.fullmatch(r"(?:A|[2-9]|10|[JQK])[SHDC]", card)] or [card for card, n in Counter(strip).items() if n > 1]:
+        raise Held(f"{odd[0]} over a box is no card, or is there twice")
+    same_names(clues, [str(n) for n in range(1, across * down + 1)])
+    mx, my = middle_of(board, *size)
+    return {"oneSquareLights": True,
+            "squareLabels": [[str(y * across + x + 1) if x < across and y < down else "" for x in range(size[0])] for y in range(size[1])],
+            "entries": [light(y * across + x + 1, "across", [(x, y)], worded(clues[str(y * across + x + 1)])) for y in range(down) for x in range(across)],
+            "unclued": [{"cells": [{"x": k, "y": down} for k in range(len(strip))], "note": "The cardiagram"}],
+            "drawn": [{"words": card, "at": [round(x - mx, 3), round(y - my, 3)], "size": 0.24} for card, (x, y) in zip(strip, made["over"])]}
+
+
+# --- square grids in rows of three ---------------------------------------------------------------------------------------
+
+def grids_board(spec):
+    """`side`, the squares of a grid each way; `rows`, the numbers beside each row of grids, top down, each row of grids three wide."""
+    side, rows = spec["side"], spec["rows"]
+    if any(len(names) > side for names in rows):
+        raise Held("more numbers stand beside a row of grids than it has rows")
+    cells = {(x, r * side + y): square(x, r * (side + 1.5) + y) for r in range(len(rows)) for y in range(side) for x in range(3 * side)}
+    bars = [[k * side - 1, y, k * side, y] for k in (1, 2) for y in range(len(rows) * side)]
+    return {**polygons(cells), "bars": bars}, [3 * side, len(rows) * side], {}
+
+
+def grids(clues, preamble, spec, board, size, made):
+    """Rows clued together and columns clued together (Listener 3605): the three clues under "Row 1" are for that row of the three grids
+    side by side, and those under "Grid 1" for columns of it, two of whose columns no clue is for. The page leaves the solver to find
+    which. The rows with no number, across the three grids, are a quotation."""
+    side, rows = spec["side"], spec["rows"]
+    at = {name: r * side + y for r, names in enumerate(rows) for y, name in enumerate(names)}
+    says(preamble, {"which grid a row's answers are for": rf"\bIn\s+rows\s+1\s*[-\u2013]\s*{len(at)},\s+solvers\s+must\s+determine\s+in\s+which\s+grid\s+to\s+enter\b",
+                    "what the other rows are": r"\bThe\s+other\s+(?:\w+)\s+rows\s+contain\b"})
+    if list(at) != [str(k) for k in range(1, len(at) + 1)]:
+        raise Held("the numbers beside the rows do not run from 1")
+    said = unclued_counts.grids_said(preamble)
+    if not said or said[:2] != (3 * len(rows), side):
+        raise Held(f"the preamble does not say what the {side} columns of each of {3 * len(rows)} grids are")
+    _, _, spare, clued = said
+    bare = [y for y in range(size[1]) if y not in at.values()]
+    if unclued_counts.number(re.search(r"\bThe\s+other\s+(\w+)\s+rows\b", preamble, re.IGNORECASE)[1]) != len(bare):
+        raise Held(f"the preamble counts other rows than the {len(bare)} with no number")
+    runs = {f"Row {name}": [("across", [(g * side + x, y) for x in range(side)]) for g in range(3)] for name, y in at.items()}
+    runs.update({f"Grid {r * 3 + g + 1}": [("down", [(g * side + x, r * side + y) for y in range(side)]) for x in range(side)]
+                 for r in range(len(rows)) for g in range(3)})
+    want = Counter({title: 3 if title.startswith("Row") else clued for title in runs})
+    titles = [made["labels"].get(name) for name in clues]
+    if Counter(titles) != want:
+        raise Held(f"the clues under each title are not those of the board: {dict((Counter(titles) - want) + (want - Counter(titles)))}")
+    entries, ids = loose({(title, k): (*run, {}) for title, them in runs.items() for k, run in enumerate(them)}, 0)
+    lines = [{**({"heading": title} if k == 0 or titles[k - 1] != title else {}), "clue": worded(clue), "among": [ids[title, k] for k in range(len(runs[title]))],
+              **({"spare": spare} if title.startswith("Grid") else {})} for k, (title, clue) in enumerate(zip(titles, clues.values()))]
+    mx, my = middle_of(board, *size)
+    top = lambda y: y + 1.5 * (y // side)
+    drawn = [{"words": name, "at": [round(-.45 - mx, 3), round(top(y) + .5 - my, 3)], "size": 0.5} for name, y in at.items()]
+    drawn += [{"words": f"Grid {r * 3 + g + 1}", "at": [round((g + .5) * side - mx, 3), round(top(r * side) - .5 - my, 3)], "size": 0.6}
+              for r in range(len(rows)) for g in range(3)]
+    return {"entries": entries, "offGrid": lines, "looseClues": True, "drawn": drawn,
+            "unclued": [{"cells": [{"x": x, "y": y} for x in range(size[0])], "note": "Part of the quotation"} for y in bare]}
+
+
+#: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
-           "dial": (dial_board, dial),
+           "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids),
            "cards": (cards_board, cards)}
 
 
