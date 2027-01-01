@@ -207,6 +207,16 @@ def test_one_reader_is_held_unless_ours_bears_him_out_or_asked():
 ROWS = ["." * 9 if r % 2 == 0 else ".#" * 4 + "." for r in range(9)]
 
 
+def test_a_folder_with_a_barred_grid_alone_is_a_reading_of_the_grid(tmp_path):
+    rows = [".r.", "b..", "..."]
+    for name in ("opus", "grid1", "grid2"):
+        (tmp_path / name).mkdir()
+    for name in ("grid1", "grid2"):
+        (tmp_path / name / "listener-1.grid").write_text("\n".join(rows))
+    got = typed.bar_typings(tmp_path, {"opus": tmp_path / "opus"}, "listener-1")
+    assert got == {"grid1": rows, "grid2": rows}
+
+
 def test_a_typed_grid_is_ours_or_two_readers():
     off = ["#" + ROWS[0][1:], *ROWS[1:]]
     assert typed.typed_grid(ROWS, {"a": ROWS, "b": off}) == (ROWS, None) and typed.typed_grid(ROWS, {}) == (ROWS, None)

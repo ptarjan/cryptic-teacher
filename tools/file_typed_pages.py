@@ -2162,6 +2162,18 @@ def barred_rows(path, margins=False):
     return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else rows if margins else unmargined(rows)
 
 
+def grid_folders(folder, readers, stem):
+    """{reader: folder} of page `stem`: its `readers`', and those of the --readings `folder` whose reader typed the page's
+    .grid and no .txt, which readers_of does not list (typed_grids takes them for blocks)."""
+    alone = {d.name: d for d in folder.iterdir() if d.is_dir() and (d / f"{stem}.grid").exists()} if folder else {}
+    return dict(sorted({**alone, **readers}.items()))
+
+
+def bar_typings(folder, readers, stem):
+    """{reader: rows} of page `stem`'s barred .grid files in grid_folders."""
+    return {n: g for n, d in grid_folders(folder, readers, stem).items() if (g := barred_rows(d / f"{stem}.grid"))}
+
+
 def outside(rows):
     """`rows` as a puzzle's `blank`: "o" for each "#" joined to the edge of the rectangle by others, the paper outside a
     printed outline that is none (a flask, a pitch), "." for every other square."""
@@ -10358,7 +10370,7 @@ def main(argv=None):
     def bars_of(pid):
         if pid in grid_told:
             return settled_grid.witnesses(grid_told[pid])
-        return {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
+        return bar_typings(args.readings, pages[pid], stem_of[pid])
 
     def in_lists(pid):
         return any(numbered_lists.typed(d, stem_of[pid]) for d in pages[pid].values())
@@ -10368,7 +10380,7 @@ def main(argv=None):
             return [{**grid_told[pid]["numbers"], **grid_told[pid]["beyond"]} or None] * 2
         if in_lists(pid):  # each list's own, which name no light alone
             return [None] * len(pages[pid])
-        return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]
+        return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in grid_folders(args.readings, pages[pid], stem_of[pid]).values()]
 
     def two_or_settled(pid):
         """Whether the page's readers are two (settled_grid.one_typing) and what a --grids line says of it holds; else its
