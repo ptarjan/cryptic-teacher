@@ -72,6 +72,18 @@ def test_the_counts_of_a_preamble():
     assert said("Solutions that could have been unclued") == []
 
 
+def test_an_unclued_light_told_by_its_place_behind_the_counted_ones():
+    text = "Two unclued solutions define parts of 2 across (two words), which is defined by the third."
+    assert typed.told_behind(text, 2, {"2-across"}) == 2           # the third, and 2 across that it defines
+    assert typed.told_behind(text, 2, set()) == typed.told_behind(text, 2, {"3-across"}) == 1
+    assert typed.told_behind(text.replace("third", "fourth"), 2, {"2-across"}) == 0  # no place next behind the two
+    assert typed.told_behind("In the third row two unclued solutions meet 2 across.", 2, {"2-across"}) == 0
+    grid = lambda said: typed.unnumbered_solutions(ROWS, [AT, AT], {"1-across"}, said, {"2-across"})[2]
+    assert "not as many" in grid(text)                             # four told, two lights with no clue
+    assert "not as many" in grid("One unclued solution defines 2 across, which is defined by the second.")
+    assert grid("One unclued solution is a theme, which is defined by the second.") is None
+
+
 def test_a_number_the_cut_edge_takes():
     assert typed.edge_numbers(ROWS, {(0, 1): 1}, {1}) == {(0, 1): 1}
     assert typed.edge_numbers(ROWS, {(2, 0): 3, (0, 0): 1}, {1, 2, 3}) == {(2, 0): 3, (0, 0): 1, (1, 0): 2}

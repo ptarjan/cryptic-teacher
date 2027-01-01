@@ -65,6 +65,21 @@ def test_black_squares_shut_one_off_as_bars_do():
     assert walled(p) == [({"x": 0, "y": 4}, 6, "across", True)]
 
 
+def test_a_clueless_light_the_page_was_seen_to_number_is_walled_off_by_its_row():
+    def light(n, x, y, way, size, **clue):
+        return {"number": n, "position": {"x": x, "y": y}, "direction": way, "length": size, "clue": clue or {"missing": True}}
+    row = {"p-1": {"5-across": "page seen: no line for 5, though the diagram numbers its square"}}
+    for pid, table, clue, want in (("p-1", row, {}, 1), ("p-2", row, {}, 0), ("p-1", {"p-1": {"4-down": "seen"}}, {}, 0),
+                                   ("p-1", row, {"text": "A clue"}, 0)):   # a clued one stays refused outside the Listener
+        p = {"id": pid, "dimensions": {"cols": 3, "rows": 4}, "entries": [
+            light(1, 0, 0, "across", 3), light(1, 0, 0, "down", 3), light(5, 0, 3, "across", 3, **clue)]}
+        typed.wall_off(p, seen_only=True, table=table)
+        assert [(e["number"], e["direction"]) for e in p["entries"] if "uncrossed" in e] == [(5, "across")] * want
+    crossed = {"id": "p-1", "dimensions": {"cols": 3, "rows": 3}, "entries": [light(5, 0, 0, "across", 3), light(1, 0, 0, "down", 3)]}
+    typed.wall_off(crossed, seen_only=True, table=row)
+    assert walled(crossed) == []
+
+
 def test_the_mark_is_held_to_the_grid(tmp_path, monkeypatch):
     p = filed(tmp_path, monkeypatch)[1]
     bare, crossed = copy.deepcopy(p), copy.deepcopy(p)

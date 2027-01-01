@@ -6931,19 +6931,22 @@ def cut_preamble(said, filed):
     return [s for s in re.split(r"(?<=[.!?])\s+", want) if squashed(s) not in squashed(filed)] or [want]
 
 
-def wall_off(puzzle):
+def wall_off(puzzle, seen_only=False, table=None):
     """Mark `uncrossed` each light of `puzzle` with a clue, its own or its group's, that the typed grid shuts off from every
     other light. One with no clue is so only where the page was seen to number it (listener_puzzle), or a clue's link names
-    it ("40, 44."), or they are one across and one down and the preamble speaks of "the indexing row and column" (4263)."""
+    it ("40, 44."), or they are one across and one down and the preamble speaks of "the indexing row and column" (4263), or
+    it has its own row in unprinted_clues.json: the page was seen to number it. `seen_only`: no light but those of a row."""
     import groups
     import unclued_counts
     linked = {k for e in puzzle["entries"] for k in [*(e.get("group") or ()), *(e["clue"].get("text") and e["clue"].get("group") or ())]}
+    seen = (unprinted_table() if table is None else table).get(puzzle.get("id")) or {}
     if not puzzle.get("lightPaths"):
         alone = groups.crossing_nothing(puzzle, puzzle["entries"])
         if unclued_counts.INDEX_LIGHTS.search(puzzle.get("preamble") or "") and sorted(k.split("-")[1] for k in alone) == ["across", "down"]:
             linked |= set(alone)
         for e in puzzle["entries"]:
-            if (e["clue"].get("text") or held_copies.light_of(e) in linked) and held_copies.light_of(e) in alone:
+            k, said = held_copies.light_of(e), e["clue"].get("text")
+            if k in alone and (not said and k in seen or not seen_only and (said or k in linked)):
                 e["uncrossed"] = True
 
 
@@ -6960,8 +6963,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False, bare=False):
         return why, None
     join_semicolons(puzzle)
     seen_brackets(puzzle)
-    if series == "listener":
-        wall_off(puzzle)
+    wall_off(puzzle, seen_only=series != "listener")
     if why := worded_misfit(puzzle) or unintroduced(puzzle, bare):
         return f"held: {why}", None
     verdict, seen = {"typed": True}, []  # scan_queue.keep_longer_text: a typed clue may be shorter than the held one
@@ -7373,6 +7375,10 @@ THE_OTHERS = re.compile(rf"\bthe\s+other\s+{unclued_counts.COUNT}\b", re.IGNOREC
 #: set of seven objects", the numbered ones.
 UNNUMBERED_ONE = re.compile(r"\bthe\s+unnumbered\s+(?:solution|light|entry)\b", re.IGNORECASE)
 OTHERS_OF_A_SET = re.compile(rf"\bthe\s+other\s+unclued\s+(?:solutions|lights|entries)\b[^.;]*\ba\s+set\s+of\s+{unclued_counts.COUNT}\b", re.IGNORECASE)
+#: One unclued solution told after the count of the rest, by its place behind them: "Six unclued solutions ... define parts of 30 across,
+#: which is defined by the seventh".
+PLACE_BEHIND = re.compile(r"\bthe\s+(second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\b", re.IGNORECASE)
+PLACES = "second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split()
 #: A preamble that says the whole edge of the grid has no clue ("the unclued perimeter of the grid", "The perimeter is unclued").
 UNCLUED_PERIMETER = re.compile(r"\b(?:the|an)\s+unclued\s+perimeter\b|\bthe\s+perimeter\s+(?:is|are)\s+unclued\b", re.IGNORECASE)
 #: The standing line under every Mephisto's clues, which one reader may type as the end of its preamble.
@@ -7393,6 +7399,15 @@ def perimeter_unclued(rows, lights, blank, text):
     last, end = len(rows) - 1, len(rows[0]) - 1
     edge = {k for k, cells in lights.items() if all(y in (0, last) or x in (0, end) for y, x in cells)}
     return bool(edge) and set(blank) == edge and bool(UNCLUED_PERIMETER.search(text) or PERIMETER_WRITTEN.search(text))
+
+
+def told_behind(text, said, silent):
+    """How many unclued lights the preamble `text` tells of beyond the `said` it counts, where it goes on to the next by its place
+    (PLACE_BEHIND: "the seventh" after six): that one, and the numbered lights with no clue, `silent`, where it names them and no
+    other (names_lights: "30 across", which the counted ones define)."""
+    counted = UNCLUED_SOLUTIONS.search(text)
+    places = [PLACES.index(m[1].lower()) + 2 for m in PLACE_BEHIND.finditer(text, counted.end())] if counted else []
+    return 1 + (len(silent) if silent and names_lights(text, silent) else 0) if places == [said + 1] else 0
 
 
 def noted_preamble(note):
@@ -7439,7 +7454,7 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     if len(said) > 1 or silent and not said and (long_ or not names_lights(text, silent)) \
             and not perimeter_unclued(rows, lights, [*blank, *(to_usual[k] for k in silent)], text):
         return None, None, "held: printed numbers: the preamble does not count the unclued solutions, or counts them twice"
-    if said and said[0] + sum(unclued_counts.number(n) for n in THE_OTHERS.findall(text)) != len(counted):
+    if said and said[0] + sum(unclued_counts.number(n) for n in THE_OTHERS.findall(text)) + told_behind(text, said[0], silent) != len(counted):
         return None, None, f"held: printed numbers: {len(counted)} lights have no clue, not as many as the preamble counts"
     return to_usual, blank, None
 
