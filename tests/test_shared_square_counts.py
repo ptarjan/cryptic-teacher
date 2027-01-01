@@ -27,6 +27,8 @@ def said(count, label="(1, 2D)"):
 def test_squares_two_lights_cross_in():
     assert groups.shared_squares(COPY["entries"][:2]) == 1
     assert groups.shared_squares([COPY["entries"][0], COPY["entries"][2]]) == 0
+    unplaced = [{k: v for k, v in e.items() if k != "position"} for e in COPY["entries"][:2]]
+    assert groups.shared_squares(unplaced) == 0  # lights no grid has placed yet
 
 
 def test_a_label_is_borne_out_by_either_count():

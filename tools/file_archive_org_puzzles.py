@@ -24912,7 +24912,7 @@ def faults(puzzle):
             text = text[:text.rindex("(")].rstrip()
         if count and len(e.get("group") or ()) > 1 and ocr_clues.count_total(count) != cells:
             # a linked answer's count may take a square two of its lights cross in once (groups.shared_squares)
-            once = cells - groups.shared_squares([by_id[i] for i in e["group"]])
+            once = cells - groups.shared_squares([by_id[i] for i in e["group"] if i in by_id])
             cells = once if ocr_clues.count_total(count) == once else cells
         why = ocr_clues.fault(text, count, cells, clue.get("asPrinted") or ()) \
             or count_spliced(clue.get("text"), said)

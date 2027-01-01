@@ -337,8 +337,8 @@ def cells(e):
 def shared_squares(entries):
     """How many squares the lights `entries` of one linked answer have twice: an answer that turns from one light into the
     other where they cross has one letter there, and the print may count it once ("19 and 20 An embarrassing dependent (11)"
-    over an across light that ends where the down one starts: Times 3,491)."""
-    squares = [at for e in entries for at in cells(e)]
+    over an across light that ends where the down one starts: Times 3,491). A light no grid has placed yet has none to share."""
+    squares = [at for e in entries if e.get("cells") or e.get("position") for at in cells(e)]
     return len(squares) - len(set(squares))
 
 
