@@ -4,7 +4,8 @@ its clues whole (--boards DIR/<reader>/listener-<n>.json) and its board as two a
 The row is the puzzle's `board` (docs/PUZZLE_FORMAT.md) with, where the page has them, what is not the board's own (READ_ONLY):
 `headings`, over its clue lists in their order; `numbers`, {"12": [x, y]}, where each is printed; `blank`, as in the puzzle
 file; `marked`, the same; `lights`, {"12-across": [[x, y], ...]}, a light that does not run as `runs` has it; and `unclued`, the
-lights with no clue, each by its name or its cells. `noClueList` is a page of a diagram and a preamble alone.
+lights with no clue, each by its name or its cells. `noClueList` is a page of a diagram and a preamble alone. `embedded` is a
+`crossed` page whose numbered squares each have their word in the square and the four hexagons about it.
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
 import re
@@ -13,7 +14,7 @@ import groups
 import nets
 import tiles
 
-READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList"}
+READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded"}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -82,6 +83,24 @@ def pentagons(clues, preamble, grid, cols, rows):
     return {"startHidden": round_rule(preamble), "looseClues": True, "entries": entries + more, "offGrid": lines,
             "clueGroups": [{"heading": heads[0], "lights": [f"{n}-across" for n in range(1, len(level) + 1)]},
                            {"heading": heads[1], "lights": [f"{n}-down" for n in range(1, len(upright) + 1)]}]}
+
+
+def embedded(clues, preamble, grid, cols, rows):
+    """A numbered square in each octagon of a `crossed` net, four hexagons about it: one letter of its word goes in the
+    square, which one the solver finds, and the rest clockwise round it (`startHidden`), as the preamble must say."""
+    import ring_lights
+    if not re.search(r"\bwritten\s+clockwise\b", preamble, re.IGNORECASE):
+        raise Held("the preamble does not say the letters are written clockwise")
+    wide, deep = cols // 2, rows // 2
+    same_names(clues, [str(n) for n in range(1, wide * deep + 1)])
+    rule = {"squares": "compass", "centre": "any", "way": "clockwise"}
+    entries, labels = [], [[""] * cols for _ in range(rows)]
+    for n in range(1, wide * deep + 1):
+        j, i = divmod(n - 1, wide)
+        x, y = 2 * i + 1, 2 * j + 1
+        labels[y][x] = str(n)
+        entries.append(light(n, "across", ring_lights.ring(x, y, rule), worded(clues[str(n)])))
+    return {"startHidden": rule, "squareLabels": labels, "entries": entries}
 
 
 def headings(grid, *many):
@@ -287,7 +306,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights"} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded"} & set(grid))
 
 
 def tiled_puzzle(typed, grid):
@@ -321,7 +340,7 @@ def tiled_puzzle(typed, grid):
             raise Held(f"the board does not say its {missing[0]}")
         if why := tiles.size_fault(board, cols, rows):
             raise Held(why)
-        form = FORMS.get(grid.get("net"))
+        form = embedded if grid.get("embedded") else FORMS.get(grid.get("net"))
         body = form(clues, preamble, grid, cols, rows) if form else barred(clues, preamble, grid, cols, rows, labels)
     except Held as why:
         return None, f"held: {why}"
