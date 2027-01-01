@@ -99,6 +99,12 @@ def rows_in(path):
     return rows if sound(rows) else None
 
 
+def down_last(name):
+    """Sorts the two letters of one square: the down light's small Latin letter after a capital or a Greek one (Listener 928's
+    "β x")."""
+    return name.islower() and not lettered.GREEK.fullmatch(name), name
+
+
 def named_by_letter(rows, numbers, unnumbered=(), clued=()):
     """lights_named of a page that names its lights by letters (tools/lettered.py), under our numbers for them, by which its typed
     clues go to the filer."""
@@ -392,7 +398,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         return None, "held: the settled grid is not the rows of a .grid file"
     numbers = {}
     for n, y, x in line.get("numbers") or ():
-        numbers[y, x] = " ".join(sorted((numbers[y, x], n))) if isinstance(numbers.get((y, x)), str) else n
+        numbers[y, x] = " ".join(sorted((numbers[y, x], n), key=down_last)) if isinstance(numbers.get((y, x)), str) else n
     letters = lettered.by_letter(lettered.print_labels(rows, numbers))
     lists = [clues for clues in lists if clues]
     if not lists and loose and not (letters or story):

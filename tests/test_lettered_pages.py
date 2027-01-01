@@ -5,6 +5,7 @@ import copy
 import json
 
 import _calls
+import file_gale_listener as fgl
 import file_typed_pages as typed
 import lettered_pages
 import page_puzzle
@@ -13,7 +14,8 @@ import reconstruct_grid
 import settled_grid
 import solve_packet
 import source_rows
-from test_lettered import CASED, ROWS, SAID, SUMS
+import typed_forms
+from test_lettered import CASED, ONE_RUN, ROWS, SAID, SUMS, page
 
 NOTE = f"preamble: {SAID} Every entry is a whole number and none of them begins with a zero.\n"
 
@@ -235,6 +237,19 @@ def test_a_light_of_one_square_on_a_page_of_loose_lines_is_not_missing_a_clue(tm
                                                            "note.txt": "preamble: Each line is the sum of two lights.\n"}, settled=lines)
     assert passes(result) and faults(written(p)) == [], (result, p and faults(written(p)))
     assert [e["clue"] for e in p["entries"] if e["length"] == 1] == [{"lines": []}] * 2
+
+
+def test_a_letter_that_names_a_light_is_no_stray_in_a_number_puzzle():
+    lit = typed_forms.lettered_lights(ROWS, ONE_RUN)
+
+    def why(clue, **marks):
+        puzzle = page(ONE_RUN, {k: clue if k[0] == "f" else "The sum of two others" for k in lit}, preamble=None)[0]
+        return typed.unwhole(fgl.fa, {**puzzle, **marks})
+    for clue in ("b reversed", "The sum of h, d, and g", "Twice √(g reversed)"):
+        assert why(clue, numeric=True) is None, (clue, why(clue, numeric=True))
+        assert "a word no list knows" in why(clue), clue  # in a puzzle of words a letter alone is a slip of the reading
+    for clue in ("x reversed", "The sum of h, x, and g", "Twice √(x reversed)"):  # no light goes by x
+        assert "a word no list knows" in why(clue, numeric=True), clue
 
 
 if __name__ == "__main__":

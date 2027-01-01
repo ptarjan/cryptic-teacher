@@ -6128,6 +6128,24 @@ def clueless(puzzle, seen):
             and ("lines" in e["clue"] or e["clue"] == {"missing": True} and lid in seen)}
 
 
+#: The arithmetic that may touch a light's name in a clue: brackets and a root before it, brackets, powers, primes and stops after.
+NAMED_LIGHT = re.compile(r"(?<!\S)([(\[{]*)(√?)([(\[{]*)(\w(?:['′])?)([)\]}]*[²³⁴]?[)\]}]*[.,;:!?]*)(?!\S)")
+
+
+def figures_for_names(puzzle):
+    """`puzzle` with a figure for each letter that names a light of its own in its clues, for the test for stray letters:
+    in a number puzzle whose lights go by letters, "b reversed" and "√(g reversed)" name lights. A letter that no light
+    goes by stays as it is, and so does every clue of a puzzle of words."""
+    names = {e["label"] for e in puzzle["entries"] if re.fullmatch(r"[^\W\d_]['′]?", e.get("label") or "")}
+    if puzzle.get("numeric") is not True or not names:
+        return puzzle
+
+    def figure(m):
+        return f"{m[1]}{m[3]}2{re.sub('[²³⁴]', '', m[5])}" if m[4] in names else m[0]
+    return {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": NAMED_LIGHT.sub(figure, e["clue"]["text"])}}
+                                  if (e.get("clue") or {}).get("text") else e for e in puzzle["entries"]]}
+
+
 def unwhole(fa, puzzle, unclued=(), waived=None):
     """Why `puzzle` is not whole by the test every filer files on (fa.complete) or has a blank_line, or None. `waived`:
     meant_counts'."""
@@ -6145,6 +6163,7 @@ def unwhole(fa, puzzle, unclued=(), waived=None):
     if DIGIT_TOTALS.search(puzzle.get("preamble") or ""):  # the letter in a clue's closing bracket is no stray one
         puzzle = {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": re.sub(r" \([a-j]\)$", "", e["clue"]["text"])}}
                                         if (e.get("clue") or {}).get("text") else e for e in puzzle["entries"]]}
+    puzzle = figures_for_names(puzzle)
     if fa.complete(puzzle, set(unclued)):
         return None
     bad = fa.faults(puzzle)
@@ -11524,7 +11543,10 @@ def main(argv=None):
                 long = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
                 waived = long if "solutionNote" in puzzle else {
                     k: sum(long[g] for g in laid["clues"][k].get("group") or [k]) for k in others if k in long} or None
-                why = mark_page(pid, puzzle) or lost_print(listed, typings, preamble) or unwhole(fgl.fa, asked, bare, waived)
+                why = mark_page(pid, puzzle) or lost_print(listed, typings, preamble)
+                if puzzle.get("numeric"):  # marked only now, after `asked` was made
+                    asked = {**asked, "numeric": True}
+                why = why or unwhole(fgl.fa, asked, bare, waived)
             if why:
                 row["result"] = why
                 return

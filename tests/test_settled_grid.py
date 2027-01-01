@@ -188,6 +188,9 @@ with tempfile.TemporaryDirectory() as tmp:
     reader("b", "claude-sonnet-5-6", flipped(0, 6))
     check("nor where one typed another grid", NO_TWO in bare(), True)
 
+for pair, order in (("x\u03b2", "\u03b2 x"), ("aB", "B a"), ("Ab", "A b")):
+    check(f"a square's two letters, {order}", " ".join(sorted(pair, key=sg.down_last)), order)
+
 TOOL = Path(sg.__file__).with_name("code_pins.py")
 before = TOOL.read_bytes()
 shown = subprocess.run([sys.executable, TOOL, "--print"], capture_output=True, text=True, check=True).stdout
