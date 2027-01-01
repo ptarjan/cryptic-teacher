@@ -2407,6 +2407,23 @@ def test_an_elbow_line_is_the_light_at_its_number_and_a_down_one():
     assert any("does not go by its `path`" in why for why in wrong), wrong
 
 
+def test_snakes_and_ladders_lines_follow_one_another_along_the_board():
+    """Listener 2313: the board fixes where every throw lands; only a snake chooses a side."""
+    assert open_grid.snakes_track((2, 2)) == [(0, 1), (1, 1), (1, 0), (0, 0)]
+
+    def page(laid=(("AB", "0,1 1,1", "Throw"), ("BC", "1,1 1,0", "Ladder-word"), ("CD", "1,0 0,1", "Snake-word")), **change):
+        return {"preamble": "Snake-words and ladder-words are unclued.", "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line",
+                "looseClues": True, "openGrid": {"way": "snakes"},
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("XC", "DB"))],
+                "offGrid": [{"label": str(k), "clue": {"text": text}, "solution": word, "path": path}
+                            for k, (word, path, text) in enumerate(laid, 1)], **change}
+
+    assert any("does not speak" in why for why in open_grid.snakes_faults(page(preamble="")))
+    wrong = open_grid.snakes_faults(page(laid=(("AB", "0,1 1,1", "Throw"), ("BC", "1,1 1,0", "Throw"))))
+    assert any("line 2: BC does not go by its `path`" in why for why in wrong), wrong
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

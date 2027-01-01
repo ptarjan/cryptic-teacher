@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3114,6 +3114,59 @@ def elbow_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: A `snakes` page (Listener 2313): two players' throws follow one another round a snakes-and-ladders board.
+SNAKES = re.compile(r"\bsnake-words\b.{0,80}\bladder-words\b", re.I | re.S)
+
+
+def snakes_track(size):
+    """The squares of a snakes-and-ladders board of `size` from square 1, bottom left: along the rows, each the other way."""
+    cols, rows = size
+    return [(x if k % 2 == 0 else cols - 1 - x, rows - 1 - k) for k in range(rows) for x in range(cols)]
+
+
+def snakes_faults(puzzle):
+    """What is wrong with a `snakes` page, solved or not: its preamble speaks of snake-words and ladder-words. Once solved, each
+    list (begun by a heading) goes along snakes_track from square 1, each line on the squares after the line before. A line
+    clued "Ladder-word" instead starts on the last square of the one before and goes straight up; a "Snake-word" starts there
+    and goes a row down at each step, one column to either side. So the only free choice is a snake's side at each step."""
+    if not SNAKES.search(preamble_grants.stated(puzzle)):
+        return ["openGrid snakes: the preamble does not speak of snake-words and ladder-words"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid snakes: takes no `{odd[0]}`"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    track = snakes_track((puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]))
+    place = {sq: k for k, sq in enumerate(track)}
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, laid, called, own, at = [], [], [], [], -1
+    for k, item in enumerate(lines, 1):
+        if item.get("heading"):
+            at = -1
+        word, text = item.get("solution") or "", (item.get("clue") or {}).get("text") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        kind = next((name for name in ("ladder", "snake") if text.strip().lower().startswith(f"{name}-word")), None)
+        steps = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(run, run[1:])]
+        if not word or len(run) != len(word) or any(sq not in place for sq in run):
+            good = False
+        elif kind is None:
+            good = run == track[at + 1:at + 1 + len(run)]
+        else:
+            good = at >= 0 and run[0] == track[at] and all(
+                step == (0, -1) if kind == "ladder" else step[1] == 1 and abs(step[0]) == 1 for step in steps)
+        if not good:
+            return [f"openGrid snakes: line {k}: {word or 'no answer'} does not go by its `path` from where the line before it ends"]
+        if [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid snakes: line {k}: {word} does not read along its `path`")
+        at = place[run[-1]]
+        laid.append(run)
+        called.append(f"line {k} {word}")
+        own.append(len(steps) if kind == "snake" else 0)
+    if bare := sorted(set(letters) - {sq for run in laid for sq in run}):
+        out.append(f"openGrid snakes: letters on no line: {bare[:5]}")
+    return out or unproved(called, laid, sum(own), own)
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -3801,6 +3854,8 @@ def faults(puzzle):
         return out or bend_faults(puzzle)
     if way_of(puzzle) == "maze":
         return out or maze_faults(puzzle)
+    if way_of(puzzle) == "snakes":
+        return out or snakes_faults(puzzle)
     if way_of(puzzle) == "elbow":
         return out or elbow_faults(puzzle)
     if way_of(puzzle) == "superimposed":

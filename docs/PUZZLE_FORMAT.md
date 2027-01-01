@@ -937,6 +937,11 @@ column j to row a, column n. The proof pays only for how each pair shares (`open
 begin horizontally, left to right, and end vertically downwards; the rest begin vertically upwards and end horizontally, right to left", which
 the preamble has to say, on a barred diagram. Each solved line states its `path`; each down light serves one line and half go each way
 (`open_grid.elbow_faults`).
+`{"way": "snakes"}` (Listener 2313): the preamble speaks of snake-words and ladder-words. Each list (begun by a heading) goes
+along a snakes-and-ladders board from square 1, bottom left, rows alternately right and left, each line on the squares after
+the one before. A line clued "Ladder-word" starts on the last square of the one before and goes straight up; a "Snake-word"
+starts there and goes a row down at each step, one column to either side. Each line states its `path`.
+
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

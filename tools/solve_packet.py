@@ -321,6 +321,10 @@ OPEN_WAYS = {
     "superimposed": "Two puzzles share the grid. A row or column letter has two answers that go forward along that row or column and "
                     "take every square of it between them, the first listed from its first square. A label such as ej-an runs straight from "
                     "row e, column j to row a, column n. State each line's squares.",
+    "snakes": "The board is a snakes-and-ladders board, square 1 at the bottom left, the rows numbered alternately to the right and "
+              "to the left. Each list is one player's throws from square 1: a word takes the squares after the word before. A Ladder-word "
+              "starts on the last square of the word before and goes straight up; a Snake-word starts there and goes a row down at each "
+              "step, one column to either side. State each line's squares.",
     "elbow": "Each answer is the across light that starts at its number followed by a down light, or a down light read upwards "
              "followed by that across light read backwards, half of them each way; every down light serves one answer. State each "
              "line's squares.",
