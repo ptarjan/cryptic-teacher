@@ -4508,6 +4508,14 @@ def test_a_line_that_stands_for_several_is_typed_out():
     assert typed.second_of("27-across", same, ("4, 6", None)) is None
 
 
+def test_a_bare_pointer_line_is_parted_where_its_number_has_two_clues():
+    """ftcryptic-10577: "12, 14 See 25" where two clues are printed at 25."""
+    line, first, second = "A 12,14 See 25", "A 25,17,17,19,22 Whenever I (40)", "A 25,1 down,4,12,14 across Whenever the (28)"
+    assert typed.parted_lines(line, [line, first, second]) == ["A 12 See 25", "A 14 See 25"]
+    for lines in ([line, first], [line, first, "D 25 Other (4)"], [line, first, second, "A 14 Its own (6)"]):
+        assert typed.parted_lines(line, lines) == [line]
+
+
 def test_a_misnumbered_clue_is_found_beside_linked_lights_with_no_line():
     lengths = {"1-down": 6, "2-down": 6, "15-down": 8, "14-across": 10, "18-across": 10, "22-across": 6}
     clues = {"1-down": ("(1, 2) Feature", "6,6"), "15-down": ("Chase", "8"), "14-across": ("Unit", "6,4"),

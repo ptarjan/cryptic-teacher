@@ -9732,19 +9732,28 @@ TAIL_SET = re.compile(r"^([AD]) (\d{1,2}) \((\d{1,2})(?:, ?\d{1,2})*, ?(\d{1,2})
 
 #: The line of several lights that only points at their head, "D 11 (11 and 14) See 5".
 TAILS_POINT = re.compile(r"^([AD]) (\d{1,2}) \((\d{1,2}(?:\s*(?:,|&|and\b)\s*\d{1,2})+)\)\s+(See \d.*)$")
+#: The same with its label as printed, "A 12,14 See 25".
+TAILS_BARE = re.compile(r"^([AD]) ((\d{1,2})(?:\s*,\s*\d{1,2})+)\s+(See (\d{1,2})\b.*)$")
 #: One clue with two answers, whose words name the second's lights and whose counts a semicolon parts: "A 27 (27, 28, 9) Just so \u2013
 #: but 27, 28, 7 will need to be remade (5-3,5; 5-3,3)" (ftcryptic-10643).
 TWO_ANSWERS = re.compile(r"^(([AD]) (\d{1,2})) \((\d{1,2}(?:, \d{1,2})+)\) (.*\bbut (\d{1,2}(?:, \d{1,2})+) .*) \(([\d,-]+); ([\d,-]+)\)$")
 
 
 def parted_lines(line, lines):
-    """The lines `line` of a reader's `lines` stands for: each light's own "See 5" for a TAILS_POINT line, where no other line is
-    typed at the further lights; the two linked lines of a TWO_ANSWERS one, each with its own count, both heads the line's light
-    and the two lists of lights different; else the line itself."""
+    """The lines `line` of a reader's `lines` stands for: each light's own "See 5" for a TAILS_POINT line, where no other
+    line is typed at the further lights, and for a TAILS_BARE one where besides two clues are typed at the one number it
+    points at (ftcryptic-10577's 25: one of them alone names 12 and 14, so pointer_labels() has no head for both); the two
+    linked lines of a TWO_ANSWERS one, each with its own count, both heads the line's light and the two lists of lights
+    different; else the line itself."""
     whole, line = line, line.strip()
     if (m := TAILS_POINT.match(line)) and only_pointer(m[4]):
         first, *more = re.findall(r"\d+", m[3])
         if first == m[2] and not any(other.strip().startswith(f"{m[1]} {n} ") for n in more for other in lines):
+            return [f"{m[1]} {n} {m[4]}" for n in (first, *more)]
+    if (m := TAILS_BARE.match(line)) and only_pointer(m[4]) \
+            and max(sum(bool(re.match(rf"{way} {m[5]}\b", other.strip())) for other in lines) for way in "AD") == 2:
+        first, *more = re.findall(r"\d+", m[2])
+        if not any(re.match(rf"{m[1]} {n}\b", other.strip()) for n in more for other in lines):
             return [f"{m[1]} {n} {m[4]}" for n in (first, *more)]
     if (m := TWO_ANSWERS.match(line)) and m[4] != m[6] and m[3] == m[4].split(",")[0] == m[6].split(",")[0]:
         return [f"{m[1]} ({m[4]}) {m[5]} ({m[7]})", f"{m[1]} ({m[6]}) {m[5]} ({m[8]})"]
