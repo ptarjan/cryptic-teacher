@@ -513,8 +513,11 @@ body, why = gridded({"1": ("Ring", None)}, ["b..", "...", "..."], {(1, 1): 1}, P
 check("two answers of four run round a number, and the page's bars are kept", why is None and body["startHidden"] == {"pair": True}
       and body["bars"][0] == "b.." and paths({**body, "preamble": PAIR_TEXT}) == [], (why, body))
 check("which only a page of four-letter answers says", any("startHidden.pair" in f for f in paths({**body, "preamble": RING_TEXT})))
-check("a ring whose letters go in any way is held", "any order" in gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1},
-      "Answers have nine letters, one in the central square and the remainder in any way surrounding it.")[1])
+body, why = gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1},
+                    "Answers have nine letters, one in the central square and the remainder in any way surrounding it.")
+check("nine letters that go in any way file by their rule", why is None and body["startHidden"] == {"centre": "any", "way": "any"}, (why, body))
+body, why = gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1}, "Answers have eight letters, which go in any way surrounding the number.")
+check("but eight that leave the number's own square empty are held", body is None and "any order" in (why or ""), (why, body))
 CROSS_TEXT = "The four letters are arranged clockwise round the numeral. The clues are in groups."
 check("a ring page with a titled list waits for .loose",
       ".loose" in gridded({"unnumbered-1": ("Ring", None)}, CROSS, {(1, 1): 1}, CROSS_TEXT)[1])
