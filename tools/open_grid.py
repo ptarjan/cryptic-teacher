@@ -1795,13 +1795,119 @@ COLUMN_ROWS = re.compile(r"([A-Z]) (\d+(?:\.\d+)+)")
 
 def printed_path(puzzle, item):
     """The squares that the label of the line `item` prints for its answer, by the names along the page's edges: a column and
-    one row a letter (COLUMN_ROWS). None where the label is no such list, names a square the edges do not, or has not one
-    row for each letter: the line is then laid by the fill's choice, and priced."""
+    one row a letter (COLUMN_ROWS), or on a page of INCREMENTS the first square, whence the page's own steps lead (stepped_path).
+    None where the label is no such list, names a square the edges do not, or has not one row for each letter: the line is then
+    laid by the fill's choice, and priced."""
+    if steps_by_edges(puzzle):
+        return stepped_path(puzzle, item, len(item.get("solution") or ""))[0]
     found = COLUMN_ROWS.fullmatch((item.get("label") or "").strip())
     if not found or len(rows := found[2].split(".")) != len(item.get("solution") or ""):
         return None
     squares = [square_named(puzzle.get("edgeLabels") or {}, found[1] + row) for row in rows]
     return None if None in squares else [tuple(sq) for sq in squares]
+
+
+#: "The positions of subsequent letters are derived by the addition or subtraction of the appropriate increments" (Listener 1929).
+INCREMENTS = re.compile(r"\bsubsequent\s+letters\s+are\s+derived\s+by\s+the\s+addition\s+or\s+subtraction\s+of\s+the\s+appropriate\s+increments\b", re.I)
+#: The square such a page's label names, "9,6R": its column and row from 1, R where the answer stands reversed. "3,6-2" is the second line from there.
+FIRST_SQUARE = re.compile(r"(\d+),\s*(\d+)\s*(R?)(?:-(\d+))?")
+#: Its example: "A four-lettered 'addition 8, 9' will be entered in 8, 9; 12, 10; 4, 11; 9, 3 respectively".
+STEPPED = re.compile(r"\b(addition|subtraction)\s+(\d+,\s*\d+)\W+will\s+be\s+entered\s+in\s+(\d+,\s*\d+(?:;\s*\d+,\s*\d+)+)", re.I)
+
+
+def steps_by_edges(puzzle):
+    """Whether the preamble has each letter's square lead to the next by the increments printed along the grid's edges (INCREMENTS)."""
+    return way_of(puzzle) is None and bool(INCREMENTS.search(puzzle.get("preamble") or ""))
+
+
+def increments(puzzle):
+    """((each column's increment, each row's), None) as `edgeLabels` print them, "8(4)" for the eighth's 4, or (None, why)."""
+    edges, out = puzzle.get("edgeLabels") or {}, []
+    for side, n in (("top", puzzle["dimensions"]["cols"]), ("left", puzzle["dimensions"]["rows"])):
+        found = [re.fullmatch(r"(\d+)\s*\((\d+)\)", name or "") for name in (edges.get(side) or {}).get("labels") or ()]
+        if not all(found) or [int(m[1]) for m in found] != list(range(1, n + 1)):
+            return None, f"the preamble has increments lead from letter to letter, and `edgeLabels` does not print one for each of {n} at the {side}"
+        out.append([int(m[2]) for m in found])
+    return tuple(out), None
+
+
+def stepped(by, at, n, sign):
+    """The `n` squares from `at` on, each the one before with its column's and its row's increment added (`sign` 1) or taken away (-1), round the edges."""
+    run = [at] if n else []
+    while len(run) < n:
+        x, y = run[-1]
+        run.append(((x + sign * by[0][x]) % len(by[0]), (y + sign * by[1][y]) % len(by[1])))
+    return run
+
+
+def stepped_path(puzzle, item, n):
+    """(the `n` squares of the line `item` of a page of INCREMENTS, None), or (None, why) where the page does not lay it: its label
+    names the first, and the heading of its list, Addition or Subtraction, says which way the increments go."""
+    by, why = increments(puzzle)
+    if why:
+        return None, why
+    for sign, at, squares in STEPPED.findall(puzzle["preamble"]):
+        run = [tuple(int(k) - 1 for k in square.split(",")) for square in (at, *squares.split(";"))]
+        if not all(inside(sq, (len(by[0]), len(by[1]))) for sq in run) or run[1:] != stepped(by, run[0], len(run) - 1, 1 if sign.lower() == "addition" else -1):
+            return None, f"the increments of `edgeLabels` do not make the preamble's example, {squares}"
+    label, names = item.get("label") or "", [one.get("label") or "" for one in puzzle.get("offGrid") or ()]
+    if names.count(label) != 1:
+        return None, f"its label {label!r} is that of {names.count(label)} lines"
+    earlier = [(m[1], m[2]) for name in names[:names.index(label)] if (m := FIRST_SQUARE.fullmatch(name))]
+    heading = next((one["heading"] for one in puzzle["offGrid"][names.index(label)::-1] if one.get("heading")), "")
+    named = FIRST_SQUARE.fullmatch(label)
+    at = named and (int(named[1]) - 1, int(named[2]) - 1)
+    if not named or not inside(at, (len(by[0]), len(by[1]))):
+        return None, f"its label {label!r} names no first square"
+    if int(named[4] or 1) != earlier.count((named[1], named[2])) + 1:
+        return None, f"its label {label!r} does not count the lines from that square"
+    signs = {word.lower() for word in re.findall(r"\b(?:addition|subtraction)\b", heading, re.I)}
+    if len(signs) != 1:
+        return None, "no `heading` over its list says whether the increments are added or subtracted (Addition, Subtraction)"
+    return stepped(by, at, n, 1 if signs == {"addition"} else -1), None
+
+
+def stepped_lines(puzzle, letters, told):
+    """({line id: (the letters entered, its `path`)}, None) of the answers `told` {line id: ANSWER} on a page of INCREMENTS, or
+    (None, why): each reads in `letters` {square: letter} along the squares the page gives it, backwards where its label has the
+    page's R and nowhere else, and together they run through every square."""
+    out, met = {}, set()
+    for cid, item in off_grid(puzzle):
+        run, why = stepped_path(puzzle, item, len(told[cid]))
+        if why:
+            return None, f"{cid}: {why}"
+        entered = told[cid][::-1] if stands_reversed(item) else told[cid]
+        if (held := "".join(letters.get(sq, "?") for sq in run)) != entered:
+            return None, f"{cid}: {told[cid]} does not read {'backwards ' if stands_reversed(item) else ''}along the increments from {item['label']}, where the solution has {held}"
+        met.update(run)
+        out[cid] = entered, " ".join(f"{x},{y}" for x, y in run)
+    if bare := sorted(set(letters) - met):
+        return None, f"no line of --lines runs through {len(bare)} squares of the printed solution: {bare[:5]}"
+    return out, None
+
+
+def stands_reversed(item):
+    """Whether the label of a line of a page of INCREMENTS has the page's R."""
+    return bool((named := FIRST_SQUARE.fullmatch(item.get("label") or "")) and named[3])
+
+
+def stepped_faults(puzzle):
+    """What is wrong with the solved lines of a page of INCREMENTS: each states as its `path` the squares the page gives it, and is an
+    answer reversed just where its label has the page's R. Their letters are held to the grid with every stated path's (crossed_faults)."""
+    out = []
+    for cid, item in off_grid(puzzle):
+        if not (word := item.get("solution")):
+            continue
+        run, why = stepped_path(puzzle, item, len(word))
+        came = item.get("alteration") or {}
+        turned = came.get("from") == word[::-1] and [step.get("op") for step in came.get("steps") or ()] == ["reversal"]
+        if not why and item.get("path") != " ".join(f"{x},{y}" for x, y in run):
+            why = "its `path` is not the squares the increments lead to"
+        if not why and not (not came and word == word[::-1] or (turned if stands_reversed(item) else not came)):     # a palindrome shows no change
+            why = "a line is an answer reversed where its label has R, and there alone"
+        if why:
+            out.append(f"openGrid: {item.get('label') or cid} {word}: {why}")
+    return out
 
 
 #: "an endless chain of links overlapping by two or three letters" (Listener 2459), on a page whose own bars draw its track.
@@ -5380,6 +5486,8 @@ def faults(puzzle):
     if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in [*loose, *aslant])):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
     out += starred_faults(puzzle)
+    if steps_by_edges(puzzle):
+        out += stepped_faults(puzzle)
     if way == "heading":
         out += heading_faults(puzzle)
         if option(puzzle, "overlaps") and not forced_overlap(puzzle):

@@ -112,6 +112,10 @@ Where the preamble numbers the shaded squares in the order they are visited, 1-6
 3257), type the numbers printed with the solution in the grid's "visits": [[1, 48, ...], ...], a list a row. The lettered clues' answers
 are read along them, each from the square that shows its letter.
 
+Where the preamble has increments along the grid's edges lead from each letter to the next (Listener 1929), --lines gives the answer of every
+line, as the clue has it, and needs no --bars: each is read along the squares that its label, its list's heading (Addition or Subtraction) and
+the increments give, backwards where the label has R, and every square of the solution must be on a line (open_grid.stepped_lines).
+
 Where each clue leads to a name and the grid holds a two-letter form of it (`openGrid` `labelled`, tools/index_marks.py), --lines gives the name of
 every line, and "by", the model that worked them out from the clues.
 
@@ -1279,7 +1283,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
     its own must name; of a `columnWords` or `openGrid` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}):
-    an open grid's are all the runs between the bars of its printed solution (lines_entered).
+    an open grid's are all the runs between the bars of its printed solution (lines_entered), or read along the squares the page's
+    increments lead to (open_grid.stepped_lines).
     Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}})."""
     import apply_solution
@@ -1404,6 +1409,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 laid, why = open_grid.track_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])},
                                                   {cid: told[cid] for cid, _ in groups.off_grid(puzzle)})
                 entered, paths = told, paths | (laid or {})
+            elif open_grid.steps_by_edges(puzzle):      # its words step about the grid by the increments at its edges, and it has no bars
+                laid, why = open_grid.stepped_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told)
+                entered, paths = {cid: run for cid, (run, _) in (laid or {}).items()}, {cid: path for cid, (_, path) in (laid or {}).items()}
             else:
                 entered, why = lines_entered(puzzle, answers, told, thick)
             if why:

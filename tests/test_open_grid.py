@@ -1238,6 +1238,78 @@ def test_a_label_that_prints_each_square_of_a_line_leaves_nothing_to_choose():
     assert any("squares its label prints" in why for why in open_grid.faults(page(label="B 1.2.3")))
 
 
+def stepping_page(headings=("ADDITION", "SUBTRACTION"), labels=("1,1", "1,2R", "1,3", "1,4", "1,1-2"), top=("1(2)", "2(2)", "3(3)", "4(1)"),
+                  example="'addition 1, 1' will be entered in 1, 1; 3, 4; 2, 2; 4, 3", **change):
+    """A page like Listener 1929's, unsolved: four lines add the increments from the first column, and one takes them away from 1,1."""
+    first = {0: headings[0], 4: headings[1]}
+    return {"preamble": "The positions of subsequent letters are derived by the addition or subtraction of the appropriate increments (x\u2032, y\u2032). "
+                        f"A four-lettered {example} respectively. R = reversed.",
+            "squareLabels": [[""] * 4 for _ in range(4)], "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "looseClues": True, "openGrid": True,
+            "edgeLabels": {"top": {"labels": list(top)}, "left": {"labels": ["1(3)", "2(1)", "3(2)", "4(2)"]}},
+            "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 4, "clue": {"lines": []}, "solution": row}
+                        for y, row in enumerate(("ABCD", "EFGH", "IJKL", "MNOP"))],
+            "offGrid": [{**({"heading": first[k]} if first.get(k) else {}), "label": label, "clue": {"text": "x"}} for k, label in enumerate(labels)], **change}
+
+
+STEPPED_TOLD = {"1-offgrid": "AOFL", "2-offgrid": "PBKE", "3-offgrid": "ICNH", "4-offgrid": "MGJD", "5-offgrid": "AGD"}
+STEPPED_LAID = {"1-offgrid": ("AOFL", "0,0 2,3 1,1 3,2"), "2-offgrid": ("EKBP", "0,1 2,2 1,0 3,3"), "3-offgrid": ("ICNH", "0,2 2,0 1,3 3,1"),
+                "4-offgrid": ("MGJD", "0,3 2,1 1,2 3,0"), "5-offgrid": ("AGD", "0,0 2,1 3,0")}
+
+
+def stepped_page(**change):
+    """stepping_page with its answers filed."""
+    page = stepping_page(**change)
+    for (cid, item), word in zip(open_grid.off_grid(page), STEPPED_TOLD.values()):
+        run, path = STEPPED_LAID[cid]
+        item.update(solution=run, path=path, **({"alteration": {"from": word, "steps": [{"op": "reversal"}]}} if run != word else {}))
+    return page
+
+
+def test_answers_step_about_the_grid_by_the_increments_at_its_edges():
+    """Listener 1929: a label gives the first square and the increments of each square's column and row the next, whichever way its list goes."""
+    letters = {(k % 4, k // 4): ch for k, ch in enumerate("ABCDEFGHIJKLMNOP")}
+
+    def why(told=None, **change):
+        return open_grid.stepped_lines(stepping_page(**change), letters, {**STEPPED_TOLD, **(told or {})})[1]
+    assert open_grid.stepped_lines(stepping_page(), letters, STEPPED_TOLD) == (STEPPED_LAID, None)
+    # the answers
+    assert "AOFK does not read along the increments from 1,1, where the solution has AOFL" in why({"1-offgrid": "AOFK"})
+    assert "5-offgrid: AOF does not read" in why({"5-offgrid": "AOF"})                  # what the increments added would spell
+    assert "EKBP does not read backwards" in why({"2-offgrid": "EKBP"})                 # as entered, where the label has R
+    assert "HNCI does not read along" in why({"3-offgrid": "HNCI"})                     # reversed, where it has none
+    assert "runs through 1 squares of the printed solution: [(3, 0)]" in why({"4-offgrid": "MGJ", "5-offgrid": "AG"})
+    # what the page prints
+    assert "no `heading`" in why(headings=(None, "SUBTRACTION")) and "no `heading`" in why(headings=("Addition or subtraction", "SUBTRACTION"))
+    assert "5-offgrid: AGD does not read" in why(headings=("ADDITION", None))           # the list above it runs on
+    assert "1-offgrid: AOFL does not read" in why(headings=("SUBTRACTION", "ADDITION"))
+    assert "preamble's example" in why(top=("1(2)", "2(2)", "3(3)", "4(2)"), example="'addition 4, 1' will be entered in 4, 1; 1, 4; 3, 2; 2, 3")
+    assert "preamble's example" in why(example="'subtraction 1, 1' will be entered in 1, 1; 3, 4; 2, 2; 4, 3")
+    assert "for each of 4 at the top" in why(top=("1(2)", "2(2)", "3(3)")) and "at the top" in why(top=("1(2)", "3(3)", "2(2)", "4(1)"))
+    assert "for each of 4 at the left" in why(edgeLabels={"top": stepping_page()["edgeLabels"]["top"]})
+    assert "names no first square" in why(labels=("5,1", "1,2R", "1,3", "1,4", "1,1")) and "names no first square" in why(labels=("A", "1,2R", "1,3", "1,4", "1,1"))
+    assert "that of 2 lines" in why(labels=("1,1", "1,2R", "1,3", "1,4", "1,1"))
+    assert "does not count" in why(labels=("1,1", "1,2R", "1,3", "1,4", "1,1-3")) and "does not count" in why(labels=("1,1-2", "1,2R", "1,3", "1,4", "1,1"))
+    assert why(labels=("1,1", "1,2R", "1,3", "1,4", "1,2-2"), told={"5-offgrid": "ECH"}) is None       # counted by the square, not by the R
+
+
+def test_a_line_filed_on_a_page_of_increments_keeps_to_them():
+    def wrong(k, **keys):
+        page = stepped_page()
+        page["offGrid"][k] = {key: value for key, value in {**page["offGrid"][k], **keys}.items() if value is not None}
+        return open_grid.faults(page)
+    assert open_grid.faults(stepping_page()) == [] == open_grid.faults(stepped_page())
+    assert any("not the squares the increments lead to" in one for one in wrong(4, path="0,0 2,3 1,1"))
+    assert any("not the squares the increments lead to" in one for one in wrong(4, path=None))
+    assert wrong(0, solution="AOFK") != []                                              # the square holds another letter
+    back = {"from": "HNCI", "steps": [{"op": "reversal"}]}
+    assert any("where its label has R" in one for one in wrong(2, alteration=back))
+    assert any("where its label has R" in one for one in wrong(1, alteration=None))
+    assert any("where its label has R" in one for one in wrong(1, alteration={"from": "PBKF", "steps": [{"op": "reversal"}]}))
+    assert any("no `heading`" in one for one in open_grid.faults(stepped_page(headings=(None, None))))
+    plain = stepped_page(preamble="R = reversed.")                                      # the page's words are what lets its lines step
+    assert not open_grid.steps_by_edges(plain) and open_grid.faults(plain) != []
+
+
 def test_an_endless_chain_goes_round_the_one_track_its_bars_draw():
     """Listener 2459: links that overlap by two or three letters, every other one from the square its label names."""
     edges = {"top": {"labels": list("ABCD")}, "left": {"labels": ["1", "2"]}}

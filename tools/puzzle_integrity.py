@@ -1464,11 +1464,7 @@ def no_number_faults(puzzle):
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
     last = max(lettered.numbers(names).values() if by_letter else (int(n) for row in names for n in map(lettered_number, row) if n.isdigit()),
                default=max((e["number"] for e in puzzle["entries"] if e not in flagged), default=0))
-    # A ring's solved cells start where its answer does, so it is numbered by where it stands unsolved.
-    ringed = ring_lights.rule_of(puzzle).get("squares") == "light"
-    def stands(e):
-        return ring_lights.unlaid(puzzle, e)[0] if ringed else (e["position"]["x"], e["position"]["y"])
-    placed = sorted(flagged, key=lambda e: (e["direction"], stands(e)[1], stands(e)[0]))
+    placed = sorted(flagged, key=lambda e: (e["direction"], ring_lights.stands(puzzle, e)[::-1]))
     if [e.get("number") for e in placed] != list(range(last + 1, last + 1 + len(placed))):
         out.append(f"unnumbered lights take the numbers after {last}, the across ones in reading order and then the down")
     return out
@@ -1778,7 +1774,7 @@ def check_paths(puzzle, flags):
         bad("numbersInside is for squareLabels without lightPaths")
     if "startHidden" in puzzle and way != "line":
         bad("startHidden goes with lightPaths line")
-    elif "startHidden" in puzzle and puzzle.get("squareLabels"):
+    elif "startHidden" in puzzle and (puzzle.get("squareLabels") or puzzle.get("noNumbers") is True):
         for why in ring_lights.spell_faults(puzzle):
             bad(why)
     if "openGrid" in puzzle and way != "line":
@@ -1819,9 +1815,9 @@ def check_paths(puzzle, flags):
             if not e.get("cells") or groups.cells(e) != named:
                 bad(f"{entry_id(e)}: its {key} {e.get(key)!r} is not its cells by the names along the grid's edges")
     elif unprinted:
-        starts = sorted({(e["position"]["y"], e["position"]["x"]) for e in entries})
-        if off := [entry_id(e) for e in entries
-                   if e["number"] != starts.index((e["position"]["y"], e["position"]["x"])) + 1]:
+        stands = [ring_lights.stands(puzzle, e)[::-1] for e in entries]
+        starts = sorted(set(stands))
+        if off := [entry_id(e) for e, at in zip(entries, stands) if e["number"] != starts.index(at) + 1]:
             bad(f"{off[0]}: with noNumbers the lights take 1, 2, 3 ... by their first squares in reading order")
     elif not names or len(names) != rows or any(len(row) != cols for row in names):
         bad(f"lightPaths needs squareLabels of {rows} rows of {cols}")
@@ -1884,7 +1880,7 @@ def check_paths(puzzle, flags):
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
-            if e.get("unnumbered") and ring_lights.rule_of(puzzle).get("squares") == "light":
+            if (unprinted or e.get("unnumbered")) and ring_lights.rule_of(puzzle).get("squares") == "light":
                 for why in ring_lights.light_faults(puzzle, e, None):   # it goes round, though the page names it nowhere
                     bad(f"{eid}: {why}")
             if squared:

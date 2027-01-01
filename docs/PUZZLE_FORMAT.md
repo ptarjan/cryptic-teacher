@@ -841,6 +841,10 @@ wherever the solve's own letters suit it), or from a solve that gives each line'
 the apply reads off the two, and the line has to go straight to the edge it leaves by (`open_grid.out_faults`). Where the preamble counts
 A line whose label prints the square of every letter, a column and then the rows in turn by `edgeLabels` ("B 7.6.9.1.8", Listener 2459),
 leaves the fill nothing to choose: its `path` must be those squares, and it costs the proof nothing (`open_grid.printed_path`).
+So does one on a page where "the positions of subsequent letters are derived by the addition or subtraction of the appropriate increments"
+(Listener 1929): its label is the first square, "9,6R", column and row from 1, `edgeLabels` has each one's increment in brackets, "8(4)", and the
+`heading` over its list, Addition or Subtraction, says which way they go, on past an edge to the other side. Its `path` must be those squares, and its
+answer stands reversed (`alteration`) where the label has R and there alone (`open_grid.stepped_faults`). Two lines from one square are "6,5R" and "6,5-2".
 Where the preamble says "an endless chain of links overlapping by two or three letters" and the page's `bars` leave each square open to just two
 others, so that they draw one closed track through the grid (the same puzzle, `open_grid.barred_track`), the other lines are the links: each `path`
 goes along the track, all one way, from the square its label names if it has one, and shares with the next as many squares as the preamble says
@@ -2507,7 +2511,9 @@ tree.
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
-  and on at the left; an edge the page does close has its `r` in the last column of `bars`).
+  and on at the left; an edge the page does close has its `r` in the last column of `bars`). A ring of its own squares
+  (`startHidden` `squares` `"light"`, Listener 3642) counts by where it stands unsolved, its top left, and keeps that
+  number when its solved `cells` start elsewhere (`ring_lights.stands`).
 - `barsToAdd`, `blocksToAdd` and `digits` (typed `true`), `blank`, `board` (an `octagon` one), `dashedBars`, `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable`, `printed` and `steps` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). `drawn` that is all plain lines through whole and half squares goes by that rule. Any other art
   is typed once: the first row holds the shapes, and the next reader lays our drawing of them beside the page

@@ -1344,6 +1344,11 @@ STANDS = {
     # page's does, and a preamble that calls the lights' letters numbers files numeric: no scan is read or joined otherwise.
     "926e48ad94175b79": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "cbe53fdc70d079c9": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Words that step about an open grid by the increments printed at its edges (open_grid.steps_by_edges, Listener 1929), and rings of a
+    # page with no numbers counted by where they stand unsolved (ring_lights.stands, Listener 3642): asked only of a typed page whose
+    # preamble has those words, or that is both `startHidden` and `noNumbers`. Reasoned, not measured on kept results.
+    "469424b61d4bcbb8": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "afa3526c0b5a3716": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

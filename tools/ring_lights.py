@@ -289,6 +289,13 @@ def unlaid(puzzle, e):
     return printed_ring(at, rule, about(puzzle))
 
 
+def stands(puzzle, e):
+    """The square (x, y) that the lights of a page which numbers none are counted by: the first of `e`, or of a ring of its own
+    squares (`squares` "light") where it starts unsolved. A solved ring starts where its answer does, often in a square it shares
+    with another (Listener 3642), and its number is not to change as it is solved."""
+    return unlaid(puzzle, e)[0] if rule_of(puzzle).get("squares") == "light" else (e["position"]["x"], e["position"]["y"])
+
+
 def set_cells(e, squares):
     if squares == groups.cells(e):
         return   # a plain run states no cells
@@ -339,7 +346,7 @@ def bare(text):
 
 def hubs(puzzle):
     """The squares that hold a printed number."""
-    return [(x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, name in enumerate(row) if name]
+    return [(x, y) for y, row in enumerate(puzzle.get("squareLabels") or ()) for x, name in enumerate(row) if name]
 
 
 def sides(puzzle):

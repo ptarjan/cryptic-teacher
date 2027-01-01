@@ -363,12 +363,12 @@ filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
 check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
 # A grid filed whole through --grids where some clues hold no light, or some lights no clue.
-def through(of, lines=None, bars=None, write=False):
+def through(of, lines=None, bars=None, write=False, rows=("CAT", "O#E", "W#A")):
     """What apply_grids says of `of`, three readers alike, writing nothing unless told."""
     d = Path(tempfile.mkdtemp())
     for r in "abc":
         (d / "in" / r).mkdir(parents=True)
-        (d / "in" / r / "1.json").write_text(json.dumps({"grids": sheet()}))
+        (d / "in" / r / "1.json").write_text(json.dumps({"grids": sheet(rows)}))
     (d / "times-1.json").write_text(json.dumps(of))
     if bars:
         (d / "bars").mkdir()
@@ -404,6 +404,23 @@ check("a line read both ways in its word square has an across and a down light (
 check("any other line has one", H.lines_fault(spare, {"1-across": 1, "1-down": 1, "2-down": 2}))
 check("and it has neither one alone nor two the same way", H.lines_fault(both, {"1-across": 1, "2-down": 2})
       and H.lines_fault(both, {"1-down": 1, "2-down": 1, "1-across": 2}))
+
+# Words that step about an open grid by the increments at its edges have no bars to run between (Listener 1929)
+stepping = {**blank, "preamble": "The positions of subsequent letters are derived by the addition or subtraction of the "
+            "appropriate increments.", "squareLabels": [[""] * 3] * 3, "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "looseClues": True,
+            "openGrid": True, "edgeLabels": {"top": {"labels": ["1(1)", "2(1)", "3(1)"]}, "left": {"labels": ["1(1)", "2(1)", "3(1)"]}},
+            "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []}, "solution": None}
+                        for y in range(3)],
+            "offGrid": [{"heading": "ADDITION", "label": "1,1", "clue": {"text": "x", "enumeration": "3"}},
+                        {"label": "2,1R", "clue": {"text": "y", "enumeration": "3"}},
+                        {"heading": "SUBTRACTION", "label": "1,2", "clue": {"text": "z", "enumeration": "3"}}]}
+runs, stood = {"1-offgrid": "AEI", "2-offgrid": "GFB", "3-offgrid": "DCH"}, ("ABC", "DEF", "GHI")
+check("words that step by the increments are filed without bars", through(stepping, runs, rows=stood) == "filed")
+check("not one that does not read along them", "1-offgrid: AEH does not read along the increments" in through(stepping, {**runs, "1-offgrid": "AEH"}, rows=stood))
+check("nor where the page does not say which way they go",
+      "no `heading`" in through({**stepping, "offGrid": [{k: v for k, v in one.items() if k != "heading"} for one in stepping["offGrid"]]}, runs, rows=stood))
+check("and a page that does not say its words step still wants its bars",
+      "--bars does not give the bars" in through({**stepping, "preamble": "The bars are to be found."}, runs, rows=stood))
 
 # A square no clue answers and the print fills, as the centres of a solid's faces, is read as the print has it
 centred = {**blank, "unclued": [{"number": 9, "direction": "across", "position": {"x": 1, "y": 1}, "length": 1}]}
