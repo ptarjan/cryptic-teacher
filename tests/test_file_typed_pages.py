@@ -2783,7 +2783,7 @@ def test_a_typed_clue_that_would_land_nowhere_holds_the_page():
     """Listener 1110: a clue numbered "18A" must not vanish because its reader's other lines, or another reader, file."""
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "c.txt"
-        for line in ("A 18A Pull by the ears (5)", "A 18A-19B. Pull by the ears (5)", "18 Pull by the ears (5)"):
+        for line in ("A 18A Pull by the ears (5)", "A 18A-19B Pull by the ears (5)", "18 Pull by the ears (5)"):
             path.write_text(f"A 18 Scotland (6)\n{line}\n")
             assert "lands on no light" in held.vanishing(path), line
         path.write_text("A 18 Scotland (6)\nA 18 Pull by the ears (5)\n")
