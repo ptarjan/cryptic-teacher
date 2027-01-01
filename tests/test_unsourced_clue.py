@@ -84,6 +84,18 @@ class UnsourcedClue(unittest.TestCase):
             change(self.entry(puzzle))
             self.assertTrue(any("clue.unsourced goes with" in f for f in self.flags(puzzle)))
 
+    def test_a_light_seen_printed_without_a_clue_holds_no_words(self):
+        """clue.unprinted, the other wordless light: nothing was lost, so nothing else may stand beside it."""
+        for clue, fine in (({"missing": True, "unprinted": True}, True), ({"unprinted": True}, False),
+                           ({"missing": True, "unprinted": True, "text": "Some words"}, False),
+                           ({"missing": True, "unprinted": True, "unsourced": True}, False)):
+            puzzle = self.marked()
+            self.entry(puzzle)["clue"] = clue
+            self.assertEqual(not any("clue.unprinted goes with" in f for f in self.flags(puzzle)), fine, clue)
+        mended = source_rows.mend_found_words({"entries": [
+            {"clue": {"missing": True, "unprinted": True, "text": "Some words"}}]})
+        self.assertEqual(mended["entries"][0]["clue"], {"text": "Some words"})
+
     def test_no_solve_is_asked_for_it(self):
         puzzle = self.marked()
         self.assertFalse(puzzle_io.blank_lights_asked_again(puzzle))
