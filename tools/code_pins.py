@@ -1430,6 +1430,10 @@ STANDS = {
     # parts that the code, docs and tests name has such a list, and one typed so was held before.
     "a48572cbd3602ee0": "cb13732f8c15c206",  # the readKey: laptop_ocr.read_key, warm_first
     "4a5be8bb057dc253": "1e4a0e80f10b8759",  # file_gale_listener's join_key
+    # Clues that are games, letters with a number, and keywords apart (Listeners 2906, 705, 2949): none of 136606 filed puzzles,
+    # 3897 with a preamble, has words or squares these read, and every filed page with an empty way has its openGrid.
+    "0a7c1d758daa76c2": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
+    "356f41d875d07b8c": "41cec7d05018196a",  # file_gale_listener's join_key
 }
 
 
