@@ -966,6 +966,13 @@ def count_alone(readings, own):
             and not worded(k, own.get(k, ("",))[0])}
 
 
+def alone_lines(rows, files, own):
+    """The lights whose count alone is a whole line (settled's `alone`): `rows`, unprinted_clues.json's, and those two of
+    the readers' `files` type as a count and no word (count_alone), which are read alike whether or not a row says why."""
+    typed = {path.parent.name: typed_clues([path])[0] or {} for path in files}
+    return set(rows) | count_alone({name: said for name, said in typed.items() if said}, own)
+
+
 def addresses_solvers(words):
     """Whether a page's head words (file_trove_puzzles.head_note's second) speak to the solver: a preamble, not furniture."""
     return bool(re.search(r"\bsolvers\b|\bunclued\b", words, re.IGNORECASE))
@@ -13435,6 +13442,7 @@ def main(argv=None):
             got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number
         else:
             taken = split_page(pid)
+            alone = alone_lines(alone, [d / f"{stem_of[pid]}.txt" for d in pages[pid].values()], own)
             if not (got := settle(pid, own, prints, alone, saved)):
                 return
         clues, by, alike, readers = got
