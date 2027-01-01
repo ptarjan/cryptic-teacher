@@ -2651,7 +2651,8 @@ def loose_fill(puzzle, fill):
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
-        if isinstance(given, dict) and given.get("from") and entry_instructions.stated(puzzle):     # the whole answer says how it is laid
+        # the whole answer says how it is laid, and a brick's says by its lost letter which shape it takes
+        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) == "bricks"):
             item["alteration"] = {"from": as_held(puzzle, given["from"])}
     # A page that counts unclued entries keeps its paths, as nothing else says where those are.
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and not open_grid.unclued_said(puzzle) and (way := open_grid.proved_way(filled)):

@@ -955,6 +955,10 @@ states its `path`.
 overlapping pairs of their digits name squares, read (x, y) and (y, x). The lines, in clue order, use up one of the four chains
 after another. The squares on no chain are as many as the preamble says. Each line states its `path`.
 
+`{"way": "bricks"}` (Listener 3417): the preamble has bricks of four squares fall in clue order, each named by the letter
+its answer loses, and row clues in order from the bottom. Each brick's line states its `path`, left to right and top to
+bottom, and keeps its word as `alteration.from`. The brick rests on the floor or on an earlier one, and the bricks fill the grid.
+
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

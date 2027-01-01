@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3377,6 +3377,77 @@ def series_faults(puzzle):
     return ["openGrid series: the lines do not follow one another along the series' chains"]
 
 
+#: Listener 3417's falling bricks, each named by the letter its answer loses, and the order of both lists of clues.
+BRICKS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bbricks\b[^.]*?\bfour\s+squares\b[^.]*?\bfall\b", r"\bdeleted\s+letter\s+indicates\s+the\s+shape\s+of\s+the\s+brick\b",
+    r"\bbrick\s+clues\s+appear\s+in\s+the\s+order\s+in\s+which\s+the\s+bricks\s+were\s+built\s+up\b",
+    r"\brow\s+clues\s+appear\s+in\s+order\s+from\s+the\s+bottom\b"))
+#: The squares of each brick, one way up: the other ways are its quarter turns.
+BRICKS = {"I": ((0, 0), (1, 0), (2, 0), (3, 0)), "O": ((0, 0), (1, 0), (0, 1), (1, 1)), "T": ((0, 0), (1, 0), (2, 0), (1, 1)),
+          "L": ((0, 0), (0, 1), (0, 2), (1, 2)), "J": ((1, 0), (1, 1), (1, 2), (0, 2)),
+          "S": ((1, 0), (2, 0), (0, 1), (1, 1)), "Z": ((0, 0), (1, 0), (1, 1), (2, 1))}
+
+
+def turns(shape):
+    """The ways a brick of `shape` can lie, each as its squares set against the top and left, in reading order."""
+    out = set()
+    for _ in range(4):
+        left, top = min(x for x, _ in shape), min(y for _, y in shape)
+        out.add(tuple(sorted(((x - left, y - top) for x, y in shape), key=lambda sq: sq[::-1])))
+        shape = [(-y, x) for x, y in shape]
+    return out
+
+
+def brick_faults(puzzle):
+    """What is wrong with a `bricks` page, solved or not: its preamble says BRICKS_WORDS and its lines are one for each four
+    squares and then one for each row. Once solved, a row's line reads along its row, the first at the bottom. Each brick's
+    line, whose answer is its word less one letter (`alteration.from`), reads its `path` left to right and top to bottom, in
+    a brick that the lost letter names, which rests on the floor or on an earlier brick; together the bricks fill the grid.
+    So the proof (unproved) pays for where each brick lies and which way up."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in BRICKS_WORDS):
+        return ["openGrid bricks: the preamble does not say what the bricks are, how one is named and the order of both lists"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid bricks: takes no `{odd[0]}`"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    lines, count = [item for _, item in off_grid(puzzle)], cols * rows // 4
+    if cols * rows % 4 or len(lines) != count + rows:
+        return [f"openGrid bricks: {len(lines)} lines, not {count} for the bricks and {rows} for the rows"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    laid, own, called, full = [], [], [], set()
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        if k > count:
+            run = [(x, rows - (k - count)) for x in range(cols)]
+        else:
+            run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            return [f"openGrid bricks: line {k}: {word or 'no answer'} does not read along "
+                    f"{'its row' if k > count else 'its `path`'}"]
+        laid.append(run)
+        called.append(f"line {k} {word}")
+        if k > count:
+            own.append(0)
+            continue
+        whole = (item.get("alteration") or {}).get("from") or ""
+        lost = {ch for i, ch in enumerate(whole) if whole[:i] + whole[i + 1:] == word}
+        left, top = min(x for x, _ in run), min(y for _, y in run)
+        shape = tuple((x - left, y - top) for x, y in run)
+        named = next((ways for ch in sorted(lost) if ch in BRICKS and shape in (ways := turns(BRICKS[ch]))), None)
+        if named is None:
+            return [f"openGrid bricks: line {k}: {word} from {whole or 'nothing'} is not a brick that the lost letter names, "
+                    "read left to right and top to bottom"]
+        if full & set(run) or not any(y == rows - 1 or (x, y + 1) in full for x, y in run):
+            return [f"openGrid bricks: line {k}: {word} does not come to rest on the floor or an earlier brick"]
+        full |= set(run)
+        own.append(log2(cols * rows) + log2(len(named)))
+    if len(full) != cols * rows:
+        return [f"openGrid bricks: the bricks fill {len(full)} of the {cols * rows} squares"]
+    return unproved(called, laid, sum(own), own)
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -4073,6 +4144,8 @@ def faults(puzzle):
         return out or maze_faults(puzzle)
     if way_of(puzzle) == "snakes":
         return out or snakes_faults(puzzle)
+    if way_of(puzzle) == "bricks":
+        return out or brick_faults(puzzle)
     if way_of(puzzle) == "series":
         return out or series_faults(puzzle)
     if way_of(puzzle) == "golf":
