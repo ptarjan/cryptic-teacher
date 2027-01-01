@@ -132,6 +132,14 @@ refuses("a shaded square left out", SHADED, "share no side", reads(0, 1, 2, 3, 4
 refuses("areas apart on a page that does not say so", SHADED, "share no side", lambda p: p.update(preamble="Two squares are shaded."))
 refuses("areas apart that are not shaded", SHADED, "share no side", lambda p: p["marked"].pop())
 
+# One whole side of the board, on a page whose preamble speaks of its perimeter lines (Listener 3186): its points meet only at corners.
+SIDED = board(5, 3, [light(1, (1, 0), (2, 1), (1, 2), (0, 1))], net="crossed")
+SIDED.update(preamble="A quotation is begun in two of the perimeter lines.", unclued=[{"cells": [{"x": x, "y": 0} for x in (1, 3)]}])
+check("a whole side of the board need not be a path", faults(SIDED) == [], faults(SIDED))
+refuses("a side read backwards", SIDED, "share no side", lambda p: p["unclued"][0]["cells"].reverse())
+refuses("a row inside the board", SIDED, "share no side", lambda p: p["unclued"][0].update(cells=[{"x": x, "y": 1} for x in (0, 2, 4)]))
+refuses("a side on a page that does not say so", SIDED, "share no side", lambda p: p.update(preamble="A quotation is begun."))
+
 
 def cell(n, **new):
     return lambda p: p["board"]["cells"][n].update(new)

@@ -1349,6 +1349,10 @@ STANDS = {
     # preamble has those words, or that is both `startHidden` and `noNumbers`. Reasoned, not measured on kept results.
     "469424b61d4bcbb8": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "afa3526c0b5a3716": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # One whole side of a drawn board as an unclued light (tiles.side_line, Listener 3186): asked only of a puzzle on a tiles board
+    # whose preamble speaks of its perimeter lines, in a check of the filed puzzle. Reasoned, not measured on kept results.
+    "7f573466aeda8969": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "357b3362f5c1a542": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

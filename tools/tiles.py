@@ -231,6 +231,22 @@ def shaded_round(puzzle, has, run):
     return all(steps) and abs(sum(steps) - math.tau) < 1e-6
 
 
+#: "... part of a quotation ... begun in two of the perimeter lines" (Listener 3186).
+PERIMETER_LINES = re.compile(r"\bperimeter\s+lines\b", re.I)
+
+
+def side_line(puzzle, has, run):
+    """Whether `run` is one whole side of the board, every cell of its outermost row or column and in order, on a page whose
+    preamble speaks of its perimeter lines (PERIMETER_LINES): on a net of points they meet only at corners."""
+    if not PERIMETER_LINES.search(" ".join((puzzle.get("preamble") or "").split())):
+        return False
+    for k in (0, 1):
+        for edge in (min(at[k] for at in has), max(at[k] for at in has)):
+            if run == sorted(at for at in has if at[k] == edge):
+                return len(run) > 1
+    return False
+
+
 def between_numbers(puzzle, e):
     """Whether light `e` is labelled by the two numbers printed at its ends ("27-29") and runs straight between them: along a row, a
     column or, as the preamble of Listener 1602 has it, a diagonal, whose squares touch only at a corner."""
@@ -272,11 +288,11 @@ def faults(puzzle):
     out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
     paths = lights[:len(puzzle["entries"])] + [(who, run) for who, run in lights[len(puzzle["entries"]):]
                                                if not numbered(puzzle, run)]
-    apart = {who for who, run in paths[len(puzzle["entries"]):] if all(at in has for at in run) and shaded_round(puzzle, has, run)}
+    apart = {who for who, run in paths[len(puzzle["entries"]):] if all(at in has for at in run) and (shaded_round(puzzle, has, run) or side_line(puzzle, has, run))}
     diagonal = {entry_id(e) for e in puzzle["entries"] if between_numbers(puzzle, e)}
     for who, run in paths if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
         if who in apart:
-            continue   # its squares go on side by side within each shaded area, which shaded_round asks
+            continue   # shaded_round asks how its squares go on within each shaded area, and a side's only go along it
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
         out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
                 if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal)]
