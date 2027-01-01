@@ -5941,3 +5941,25 @@ def test_a_look_that_types_a_linked_clue_again_under_its_tail_is_no_clue_of_the_
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_word_unread_in_its_middle_agrees_with_the_word_another_typed_in_full():
+    whole, blotted = "Vanity will sicken soon (Milton)", "Vanity will si{?}en soon (Milton)"
+    looks = {"opus": {"16-down": (whole, "8")}, "sonnet": {"16-down": (blotted, "8")}}
+    weigh = lambda want, looks: typed.weighed("16-down", (want, "8"), looks, {"one": {"16-down": (blotted, "8")}}, set(),
+                                              "the ink", "SPECKLED", "the next week's page")[0]
+    assert weigh(whole, looks) == ["opus", "sonnet"]
+    # it supplies no word: with nobody typing it in full, the line does not stand
+    assert weigh(whole, {"sonnet": looks["sonnet"]}) is None
+    # letters read that differ are another word, and so is a gap of more than three
+    for other in ("Vanity will sadden soon (Milton)", "Vanity will sickeeen soon (Milton)", "Vanity will sien soon (Milton)"):
+        assert typed.gap_filled(blotted, other) == blotted
+        assert weigh(other, {"opus": {"16-down": (other, "8")}, "sonnet": looks["sonnet"]}) is None
+
+
+def test_a_jumbo_lays_italics_and_no_other_form():
+    routes = {"timesjumbo": None, "listener": None}
+    italics = {("italics", "41-across"): [(0, 8)]}
+    assert typed.lays_italics("timesjumbo", italics, routes)
+    assert not typed.lays_italics("listener", italics, routes)
+    assert not typed.lays_italics("timesjumbo", {"setting": []}, routes)

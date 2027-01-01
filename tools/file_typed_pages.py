@@ -477,6 +477,25 @@ def lookalike(light, want, looks, typings, ink, models=None):
         f"none: {'; '.join(f'{n} read {s}' for n, s in listed.items())}; the ink: {ink}")
 
 
+#: A mark of the unread with read letters either side: a blot inside one word.
+MID_UNREAD = re.compile(r"(?<=\w)\{\?\}(?=\w)")
+
+
+def gap_filled(text, want):
+    """`text` with a word unread in its middle ("si{?}en") written as `want`'s word at the same place, where the letters read
+    either side are that word's and the gap takes 1 to 3 letters; `text` as it was where not."""
+    words, full = text.split(), want.split()
+    if len(words) != len(full):
+        return text
+    bare = lambda word: re.sub(r"^\W+|(?<!\{\?\})\W+$", "", word)
+    for at, (mine, theirs) in enumerate(zip(words, full)):
+        parts = MID_UNREAD.split(bare(mine))
+        if len(parts) == 2 and "{" not in parts[0] + parts[1] + theirs and re.fullmatch(
+                rf"{re.escape(parts[0])}[^\W\d_]{{1,3}}{re.escape(parts[1])}", bare(theirs), re.I):
+            words[at] = theirs
+    return " ".join(words) if words != text.split() else text
+
+
 def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=None):
     """(the names of `looks` that read `light` as `want`, a (text, count), why it stands), or (None, why it does not).
     With the `answer` the paper's own solution on `page` prints, one look is enough, where the count is the answer's own; an
@@ -486,21 +505,21 @@ def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=No
     `typings`: {reader: {light: (text, count)}}."""
     import quotes
     from puzzle_io import clue_words
-    ended = lambda text: re.sub(r"(?<=\w)\{\?\}", "", text) if answer else text
+    ended = lambda text: re.sub(r"(?<=\w)\{\?\}(?!\w)", "", text) if answer else text
     split = lambda text: [w for w in map(clue_words, text.split()) if w]
-    said = {n: (ended(look[light][0]), look[light][1]) for n, look in looks.items() if light in look}
+    said = {n: (ended(gap_filled(look[light][0], want[0])), look[light][1]) for n, look in looks.items() if light in look}
     said = {n: v for n, v in said.items() if v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")}
     if not answer and not want[1] and not any(n for of in (*looks.values(), *typings.values()) for _, n in of.values()):
         return misread(light, want, said, typings, ink, models)
     agree = sorted(n for n, v in said.items() if v[1] == want[1] and same_words(v[0], want[0]))
     apart = sorted(set(said) - set(agree))
-    for text in [v[0] for v in said.values()] + [t[light][0] for t in typings.values() if light in t]:
+    for text in [v[0] for v in said.values()] + [gap_filled(t[light][0], want[0]) for t in typings.values() if light in t]:
         off = [a != b for a, b in zip(split(text), split(want[0]))]
         if len(split(text)) != len(split(want[0])) or sum(off) > (light in cut):
             return None, f"another reading has other words: {text}"
     if not ink.strip() or not want[1] or unread("".join(want)):
         return None, "the line lacks its count or what the ink shows"
-    if not any(quotes.straight(said[n][0]) == quotes.straight(want[0]) for n in agree):
+    if not any(quotes.straight(ended(looks[n][light][0])) == quotes.straight(want[0]) for n in agree):
         return None, "no look reads it so"
     if answer:
         if not page.strip() or [len(re.sub(r"[^A-Z]", "", w)) for w in re.split(r"[ -]+", answer.strip())] != [
@@ -9455,8 +9474,8 @@ def listed_light(clue, label):
 
 def lays_italics(series, forms, routes):
     """Whether the typed `forms` of a page are a clue's italics alone, and its filer lays those: a page of no route of its
-    own, or a Mephisto."""
-    return (series not in routes or series == "mephisto") and italics_alone(forms)
+    own, a Mephisto or a Jumbo."""
+    return (series not in routes or series in ("mephisto", "timesjumbo")) and italics_alone(forms)
 
 
 def italics_alone(forms):
@@ -12327,7 +12346,7 @@ def main(argv=None):
             row["result"] = why + f" ({unread})" * bool(unread)
             return
         puzzle, why = jumbo_puzzle(gjr, path, number, day, grid, clues, alike, page_ws, gl.line_height(page_ws))
-        if why := why or unwhole(fa, puzzle):
+        if why := why or unwhole(fa, puzzle) or typed_forms.lay(puzzle, forms_of.get(pid)):
             row["result"] = why
             return
         gale_page(pid, gjr.TOOL, puzzle, {}, renumbered_by(pid, by, moved_clues(pid, clues)))
