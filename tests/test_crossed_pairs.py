@@ -9,7 +9,7 @@ from _check import got_want_below as same, fails
 
 SAYS = "Every clue is in fact two clues side by side to two intersecting lights. Which of the answers are Across and which Down is revealed."
 ROWS = ("CATS", "XOXE", "XEXA", "OWLX")
-PAGE = {"id": "listener-99999", "preamble": SAYS, "openGrid": {"way": "either"}, "looseClues": True, "dimensions": {"cols": 4, "rows": 4},
+PAGE = {"id": "listener-99999", "preamble": SAYS, "openGrid": {"way": "either"}, "looseClues": True, "lightPaths": "line", "squareLabels": [[""] * 4] * 4, "dimensions": {"cols": 4, "rows": 4},
         "entries": [{"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4, "solution": row}
                     for n, row in enumerate(ROWS, 1)]}
 LETTERS = {(x, y): ch for y, row in enumerate(ROWS) for x, ch in enumerate(row)}
