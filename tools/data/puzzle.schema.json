@@ -401,6 +401,10 @@
    "description": "Answers run into each other along a light, sharing the cells where they overlap (a jigsaw whose answers have more letters than its lights have cells: Genius No 267, jigsaw_fit.fit_shared). Two entries of one direction may then share cells, neither inside the other, and each entry is numbered at its own first cell.",
    "const": true
   },
+  "columnsOnly": {
+   "description": "The diagram's lights are its columns alone, each named at its head (`edgeLabels`.top), and its rows are no lights; `bars` are what the page rules in the diagram and part no light (tools/puzzle_integrity.py columns_fault; Listeners 1679, 1776).",
+   "const": true
+  },
   "lightPaths": {
    "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels`, or a `line` one `noNumbers` (tools/puzzle_integrity.py check_paths).",
    "enum": ["line", "listed"]

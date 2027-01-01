@@ -10026,6 +10026,57 @@ def margin_puzzle(fgl, reading, typed, margin, looks):
     return {**puzzle, "edgeLabels": edges, "squareLabels": printed, "clueGroups": listed}, None
 
 
+def columns_of(folder, number):
+    """The diagram of a page whose lights are its columns alone, as every listener-<n>.<reader>.columns says it alike,
+    two readers at least: {"heads": the names over the columns, "rows": how many squares each holds, "bars": as filed};
+    (None, why) where they do not."""
+    seen = []
+    for path in sorted(folder.glob(f"listener-{number}.*.columns")):
+        read = json.loads(path.read_text(encoding="utf-8"))
+        bars = [row.translate(str.maketrans("|_", "rb")) for row in read["bars"]]
+        if len(read["heads"]) != read["cols"] or [len(r) for r in bars] != [read["cols"]] * read["rows"] \
+                or set("".join(bars)) - set("rb+.") or read.get("other"):
+            return None, f"held: {path.name} is no diagram of columns"
+        seen.append({"heads": read["heads"], "rows": read["rows"], "bars": bars})
+    if len(seen) < 2 or any(v != seen[0] for v in seen):
+        return None, "held: two readers must read the diagram of columns alike"
+    return seen[0], None
+
+
+def columns_puzzle(fgl, reading, typed, diagram, looks):
+    """(the unsolved puzzle, None) of a page whose lights are its columns alone (columns_of), or (None, why it is held).
+    A column's clue is typed under the name at its head. A page whose clues are typed under no head (all "unnumbered-n",
+    relations between the lights) lists them as lines with no answer of their own. `looks` as in margin_puzzle."""
+    heads, rows = diagram["heads"], diagram["rows"]
+    keys = [list(t["clues"]) for t in typed.values()]
+    if len(keys) < 2 or any(k != keys[0] for k in keys):
+        return None, "held: two readers must name the clues alike"
+    loose = all(re.fullmatch(r"unnumbered-\d+", k) for k in keys[0])
+    if not loose and sorted(keys[0]) != sorted(heads):
+        return None, "held: the clues' names are not those at the heads of the columns"
+    said = {name: {k: (c.get("clue") or "", c.get("enum")) for k, c in t["clues"].items()} for name, t in typed.items()}
+    seen = {name: {k: tuple(v) for k, v in of.items()} for name, of in looks.items()}
+    # settled knows a clue by a light's number and way: the light of its column, else its place among the lines
+    at = {k: f"{k.split('-')[1]}-across" if loose else f"{heads.index(k) + 1}-down" for k in keys[0]}
+    said = {name: {at[k]: v for k, v in of.items()} for name, of in said.items()}
+    clues, _, _, lines = settled(said, looks=seen)
+    if lines:
+        return None, "held: the readers differ on clues: " + " / ".join(lines)
+    preambles = {" ".join((t.get("preamble") or "").split()) for t in typed.values()}
+    if len(preambles) != 1:
+        return None, "held: the readers differ on the preamble"
+    text = lambda k: clues[at[k]][0] + (f" ({clues[at[k]][1]})" if clues[at[k]][1] else "")
+    entries = [{"number": x + 1, "direction": "down", "position": {"x": x, "y": 0}, "length": rows, "label": head,
+                "clue": {"lines": []} if loose else {"text": text(head)}} for x, head in enumerate(heads)]
+    body = {"dimensions": {"cols": len(heads), "rows": rows}, "preamble": preambles.pop(), "noNumbers": True,
+            "columnsOnly": True, "edgeLabels": {"top": {"labels": heads}}, "entries": entries}
+    if set("".join(diagram["bars"])) - {"."}:
+        body["bars"] = diagram["bars"]
+    if loose:
+        body |= {"looseClues": True, "offGrid": [{"noAnswer": True, "clue": {"text": text(k)}} for k in keys[0]]}
+    return {**fgl.build(reading, ["." * len(heads)] * rows), **body}, None
+
+
 def one_list(rows, keys):
     """({key: light}, None) of a page that prints its clues in one numbered list with no Across or Down: a clue under a
     bare number ("7") is the light that starts at it in the grid `rows`. (None, why) where a number starts two lights, which
@@ -10469,9 +10520,11 @@ def file_lists(args):
         return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"))
     for number in args.listed:
         pid = f"listener-{number}"
-        body, why, by_grid, margin = None, None, False, None
+        body, why, by_grid, margin, columns = None, None, False, None, None
         try:
-            if args.lists and any(args.lists.glob(f"{pid}.*.edges")):
+            if args.lists and any(args.lists.glob(f"{pid}.*.columns")):
+                typed, (columns, why) = answers(number), columns_of(args.lists, number)
+            elif args.lists and any(args.lists.glob(f"{pid}.*.edges")):
                 typed, (margin, why) = answers(number), margin_of(args.lists, number)
             elif args.lists:
                 typed = answers(number)
@@ -10481,7 +10534,7 @@ def file_lists(args):
                 # its lights are those of the typed grid, unless its clues name or list where they run
                 by_grid = any(rows for rows, _, _ in layout.values()) and (
                     pid in opened or not placed_by_name(typed, layout))
-            if not by_grid and not margin and not why:
+            if not by_grid and not margin and not columns and not why:
                 body, why = listed(number, typed, layout) if args.lists else boarded(number)
         except ValueError as err:
             why = f"held: {err}"
@@ -10491,10 +10544,12 @@ def file_lists(args):
             reading = row and gl.reading({"file": f"GALE_{doc}.pdf", "docId": doc, "times": doc.startswith("IF")}, row, {}, {})
         if not why and not reading:
             why = "held: the index or no saved page knows the number"
-        if not why and margin:
+        if not why and (margin or columns):
             looks = {p.name.split(".")[1]: json.loads(p.read_text(encoding="utf-8"))
                      for p in sorted(args.lists.glob(f"{pid}.*.look"))}
-            puzzle, why = margin_puzzle(fgl, reading, typed, margin, looks)
+            puzzle, why = (margin_puzzle(fgl, reading, typed, margin, looks) if margin else
+                           columns_puzzle(fgl, reading, typed, columns, looks))
+            why = why or laid(pid, puzzle)
         elif not why and by_grid:
             puzzle, why = gridded(number, typed, layout, reading)
         elif not why:

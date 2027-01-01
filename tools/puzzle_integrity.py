@@ -1892,6 +1892,17 @@ def check_paths(puzzle, flags):
                 bad(f"{eid}: route {e['route']!r} is not its cells, which are {'-'.join(held)}")
 
 
+def columns_fault(puzzle):
+    """Why `columnsOnly` is not the diagram's, or None: its lights are one down light to each column, named by the name
+    at that column's head (`edgeLabels`), and the page prints no number."""
+    heads = ((puzzle.get("edgeLabels") or {}).get("top") or {}).get("labels") or []
+    lit = [(e.get("direction"), (e.get("position") or {}).get("x"), e.get("label")) for e in puzzle.get("entries") or []]
+    if puzzle.get("noNumbers") is not True or lit != [("down", x, name) for x, name in enumerate(heads)] \
+            or len(heads) != (puzzle.get("dimensions") or {}).get("cols"):
+        return "columnsOnly: not one down light to a column, each named at its head, on a page with no numbers"
+    return None
+
+
 def check_grid(puzzle, flags):
     """The grid the entries describe, from tools/apply_solution.py — the same
     check that gates a model fill before it is written. It is asked of the whole
@@ -1901,6 +1912,8 @@ def check_grid(puzzle, flags):
     dims = puzzle.get("dimensions") or {}
     unforgivable = {off_board(e, dims.get("cols"), dims.get("rows"))
                     for e in puzzle.get("entries") or []} - {None}
+    if "columnsOnly" in puzzle and (why := columns_fault(puzzle)):
+        flags.append(("GRID", pid, why))
     for problem in check_geometry(puzzle):
         if (pid, problem) in PUBLISHED_WRONG and problem not in unforgivable:
             continue

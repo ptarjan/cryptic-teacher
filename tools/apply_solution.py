@@ -277,6 +277,8 @@ def check_geometry(puzzle):
 
     if "openGrid" in puzzle:
         return problems  # its entries are its rows (open_grid.faults); which lights cross where is the solver's to find
+    if "columnsOnly" in puzzle:
+        return problems  # its lights are its columns, which cross nothing (puzzle_integrity.columns_fault)
     if puzzle.get("noClueList"):
         return problems  # its lights are what the preamble says of the diagram, and need cross nothing
     if "columnWords" in puzzle:

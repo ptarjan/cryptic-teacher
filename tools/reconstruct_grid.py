@@ -1244,7 +1244,10 @@ def grid_of(puzzle):
         for cx, cy in groups.cells(e):
             if 0 <= cx < cols and 0 <= cy < rows:
                 white[cy][cx] = True
-    if puzzle.get("bars"):
+    if puzzle.get("columnsOnly"):
+        # The rows are no lights, and what the page rules across the columns (Listener 1776's pentominoes) parts none.
+        grid = tuple("".join("r" if c else "#" for c in row) for row in white)
+    elif puzzle.get("bars"):
         # A barred grid may have black squares too (Listener No 29): a square
         # no light covers is black, unless an unclued light has it (No 93's
         # greeting), as a lone square between bars is in no entry.
