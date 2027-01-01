@@ -4128,6 +4128,30 @@ def lettered_fill(clues, rows):
     return None if said == cells else f"held: the clues count {said} letters and the grid's lights {cells}"
 
 
+def anywhere(preamble):
+    """Whether `preamble` tells the solver to fit the answers into the diagram where they will go, a jigsaw's rule."""
+    return bool(re.search(r"\bjigsaw-?\s?wise\b|\bwherever they will go\b", preamble or "", re.I))
+
+
+def jigsaw_record(copy_, clues, preamble, generator):
+    """(clues-only record, None) of a page whose one list, numbered by no light of its blank diagram, is a jigsaw's
+    (ftcryptic-6517's 28 under ACROSS, "numbered in alphabetical order of their solutions"), or (None, why): the clues
+    must be 1 to their number in turn, all of one way, and their counts the lights of the grid `copy_` length for length."""
+    import clues_only
+    way = {k.split("-")[1] for k in clues}
+    order = sorted(clues, key=lambda k: int(k.split("-")[0]))
+    if len(way) != 1 or [int(k.split("-")[0]) for k in order] != list(range(1, len(clues) + 1)):
+        return None, "held: a jigsaw's clues are not one list numbered from 1"
+    counts = sorted(sum(enumeration.counts(clues[k][1])) if clues[k][1] else 0 for k in order)
+    if counts != sorted(e["length"] for e in copy_["entries"]):
+        return None, "held: a jigsaw's counts are not the lengths of the grid's lights"
+    size = copy_["dimensions"]
+    white = {cell for e in copy_["entries"] for cell in as_cells(e)}
+    grid = ["".join("." if (x, y) in white else "#" for x in range(size["cols"])) for y in range(size["rows"])]
+    record, problems = clues_only.from_jigsaw(copy_, [clues[k] for k in order], preamble, generator, grid)
+    return (None, f"gate: {problems}"[:300]) if problems else (record, None)
+
+
 def loose_of(path, part=False):
     """(the clue lines a reader's .loose file holds, as `offGrid` items, None), or (None, why); (None, None) with no file.
     With `part`, a line holding what its reader could not make out is {"unread": True}."""
@@ -11308,6 +11332,20 @@ def main(argv=None):
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return
         clues, by, alike, readers = got
+        told = [{n: p for n, d in folders.items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
+                for folders in (pages[pid], seen_notes)]
+        if len(told[0]) + len(told[1]) >= 2 and (preamble := preamble_of(None, *told)[0]) and anywhere(preamble):
+            import clues_only
+            import puzzle_schema
+            record, why = jigsaw_record(copy_, clues, preamble, fa.TOOL)
+            if why := why or puzzle_schema.validate_clues_only(record):
+                row["result"] = why if isinstance(why, str) else f"gate: {why}"[:300]
+                return
+            shown[pid] = record
+            if args.file:
+                clues_only.write(record)
+            row["result"] = "filed" if args.file else "files"
+            return
         clues = meant_pointers(pid, moved_clues(pid, clues))
         by = renumbered_by(pid, by, clues)
         slips = misnumbered_each_way(lengths, clues)

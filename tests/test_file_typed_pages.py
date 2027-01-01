@@ -4258,6 +4258,22 @@ def test_a_misnumbered_clue_is_found_beside_linked_lights_with_no_line():
     assert typed.misnumbered_each_way(lengths, {**clues, "1-down": ("Feature", "6")}) == {}
 
 
+def test_a_numbered_list_that_goes_anywhere_is_a_jigsaw_record():
+    """ftcryptic-6517: 28 clues under ACROSS, "numbered in alphabetical order of their solutions"."""
+    said = "Solutions are to be inserted in the diagram jigsaw-wise, wherever they will go."
+    assert typed.anywhere(said) and not typed.anywhere("One answer is a jigsaw.")
+    copy = {"id": "ftcryptic-1", "number": 1, "series": "ftcryptic", "name": "No 1", "date": "1987-12-30",
+            "dimensions": {"cols": 3, "rows": 3}, "source": {"url": "https://example.org/1"},
+            "entries": [{"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}},
+                        {"number": 1, "direction": "down", "length": 3, "position": {"x": 0, "y": 0}}]}
+    clues = {"2-across": ("Second", "3"), "1-across": ("First", "3")}
+    record, why = typed.jigsaw_record(copy, clues, said, "tools/x.py")
+    assert why is None and record["cluesUnplaced"] and record["grid"] == ["...", ".##", ".##"]
+    assert [c["clue"]["text"] for c in record["clues"]["unplaced"]] == ["First", "Second"]
+    for wrong in ({**clues, "2-across": ("Second", "4")}, {"1-across": clues["1-across"], "2-down": clues["2-across"]}):
+        assert typed.jigsaw_record(copy, wrong, said, "tools/x.py")[0] is None
+
+
 def test_a_shared_head_s_group_takes_a_tail_with_a_clue_of_its_own():
     """ftcryptic-5715: "20, 22" (4,10) over 22 across's own clue (10), and "20, 26, 24D" (4,5,4)."""
     def copy():
