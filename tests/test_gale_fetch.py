@@ -860,6 +860,23 @@ gale_inbox_lay = gale_inbox.lay_out_fetched
 gale_inbox.lay_out_fetched = lambda *a, **k: kept.append("laid out")
 gf.file_page(b"%PDF", "TTDA", D(2006, 8, 12), "IF0000000194", le)
 assert kept == [("GALE_IF0000000194.pdf", f"{gf.GALE_ROOT}/Listener/Times/Fetched")], kept
+# A Times page asked for by number on an unfiled Listener's day is the Listener reader's too; another puzzle's is not.
+_index, _filed = gale_listener.index, gale_listener.filed_numbers
+gale_listener.index = lambda *a, **k: [{"number": 3389, "title": "Waterstone's", "date": D(1996, 12, 21)}]
+gale_listener.filed_numbers = lambda *a: set()
+_asked = {"asked": 59, "title": "Crossword", "page": 59}
+assert gf.for_listener("TTDA", D(1996, 12, 21), _asked)
+assert gf.for_listener("TTDA", D(1996, 12, 21), {**_asked, "title": "Listener Crossword No 3389"})
+assert not gf.for_listener("TTDA", D(1996, 12, 21), {**_asked, "title": "The Times Crossword No 20,357"})
+assert not gf.for_listener("TTDA", D(1996, 12, 21), {**_asked, "title": "Christmas Jumbo Crossword"})
+assert not gf.for_listener("TTDA", D(1996, 12, 23), _asked) and not gf.for_listener("TGRH", D(1996, 12, 21), _asked)
+assert not gf.for_listener("TTDA", D(1996, 12, 21), {"title": "Crossword"})
+kept.clear()
+gf.file_page(b"%PDF", "TTDA", D(1996, 12, 21), "IF0502196944", _asked)
+assert kept == [("GALE_IF0502196944.pdf", gf.FETCHED_DIR), ("GALE_IF0502196944.pdf", gf.TIMES_LISTENER_DIR), "laid out"], kept
+gale_listener.filed_numbers = lambda *a: {3389}
+assert not gf.for_listener("TTDA", D(1996, 12, 21), _asked)
+gale_listener.index, gale_listener.filed_numbers = _index, _filed
 gf.put, gale_inbox.lay_out_fetched = real_put, gale_inbox_lay
 # The solution editions of unanswered puzzles come ahead of the Times' backlog and every generic row,
 # whether or not that date's own puzzle is filed; a date in `got` or known absent is left out.

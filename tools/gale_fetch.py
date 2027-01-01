@@ -1139,6 +1139,24 @@ def put(body, name, folder=FETCHED_DIR):
     ssh(f"mkdir -p {q(folder)} && cat > {q(tmp)} && mv -f {q(tmp)} {q(folder + '/' + name)}", input=body)
 
 
+#: A contents title that is another of the Saturday Times' puzzles, so never its Listener.
+NOT_LISTENER_PAGE = re.compile(r"\bcrossword\W+n[o0]\b|\bjumbo\b|\btimes ?(two|2)\b|\bconcise\b", re.IGNORECASE)
+
+
+def for_listener(prod, day, e):
+    """Whether a Times page asked for by number (page-N, scan-N: e's "asked") is also the Listener reader's: printed on
+    the day of a Listener not yet filed, under no other puzzle's title. Its contents title is often just "Crossword",
+    so the request cannot say which it is; the reader can."""
+    if prod != "TTDA" or "asked" not in e:
+        return False
+    title = e.get("title") or ""
+    if NOT_LISTENER_PAGE.search(title) and gale_docs.listener_article([title]) is None:
+        return False
+    import gale_listener
+    row = gale_listener.by_date(gale_listener.index(times=True, fetch=False), day)
+    return bool(row) and row["date"] == day and row["number"] not in gale_listener.filed_numbers()
+
+
 def file_page(body, prod, day, doc, e):
     """Keep the PDF on the Mac and lay it out as issue `day`'s: a
     Listener page for its reader (a report's entry carries its issue's
@@ -1149,6 +1167,8 @@ def file_page(body, prod, day, doc, e):
         gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod, staging=TGRH_STAGING)
         return
     put(body, f"GALE_{doc}.pdf", fetched_dir(prod, e.get("kind"), day))
+    if for_listener(prod, day, e):
+        put(body, f"GALE_{doc}.pdf", TIMES_LISTENER_DIR)
     if e.get("kind") in gale_docs.KINDS and e["kind"] not in (gale_docs.INDA_PRIZE_KIND, gale_docs.BEELZEBUB_KIND):
         # Not that date's edition (the daily crossword's) nor a magazine
         # page: only kept, and so, with no local layout, nothing to guard
@@ -1659,7 +1679,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 got.add(doc)
                 mine.add(doc)
                 doc = chosen["doc"].upper()
-            e = chosen
+            # A page asked for stays one, whichever scan its grid was found on (for_listener).
+            e = {**({"asked": e["asked"]} if "asked" in e else {}), **chosen}
         else:
             tried = 1 + len(e.get("others") or ())
             if e.get("how") == "page guess":  # looked up again, by previews (gale_docs.stale)
