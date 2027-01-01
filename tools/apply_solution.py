@@ -2357,6 +2357,44 @@ def prove_altered(puzzle, raw, fill, froms, mid):
                    for eid in changed if made.get(eid))
 
 
+#: unproved_crossings names at most this many other words for one answer.
+MAX_NAMED = 6
+
+
+def unproved_crossings(puzzle, fill, froms, cells, mid):
+    """What a run is told of the answers that cross a light of `mid`, left blank for a mid-clue definition: its answer is not
+    filed, so its letter there proves nothing, yet check_fill counted the square as agreed (TRIE, from TRIER, held up by the
+    answer refused at 49-across, which is TRIO, from TRIOR: "Juror and what he does, we hear, with state participation").
+    Each is named whose letter in such a square, changed, makes another listed word, entered by the same alteration; "" when
+    none is. It is said where the run is told to mend the light anyway, and refuses nothing. An answer the paper printed is not doubted."""
+    lexicon, froms, said = wordplay._lexicon_words(), dict(froms), []
+    sure = {*mid, *provenance.printed_answers(puzzle)}
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        entered = held_letters(puzzle, fill.get(eid) or "", normalise)
+        if eid in sure or entry.get("group") or not entered.isalpha() or len(entered) != entry["length"]:
+            continue
+        whole, rivals = held_letters(puzzle, froms.get(eid) or "", normalise) or entered, []
+        # A square another light crosses too is still checked.
+        loose = [i for i, at in enumerate(groups.cells(entry)) if (others := cells.get(at, {}).keys() - {eid}) and others <= set(mid)]
+        steps = (altered(puzzle, eid, whole, entered)[0] or {}).get("steps") if whole != entered and loose else None
+        for i, c in itertools.product(loose, "ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
+            laid = entered[:i] + c + entered[i + 1:]
+            if c == entered[i]:
+                continue
+            if whole == entered:
+                rivals += [laid] if laid in lexicon else []
+                continue
+            words = [whole[:at] + c + whole[at + 1:] for at, held in enumerate(whole) if held == entered[i]]
+            rivals += [f"{laid} from {w}" for w in dict.fromkeys(words)
+                       if w in lexicon and steps and (altered(puzzle, eid, w, laid)[0] or {}).get("steps") == steps]
+        if rivals:
+            said.append(f"{eid} {entered}{f' from {whole}' if whole != entered else ''} (or {', '.join(rivals[:MAX_NAMED])}"
+                        f"{' or others' if len(rivals) > MAX_NAMED else ''})")
+    return (f" The refused answer's letters prove nothing where it crosses {'; '.join(said)}. Reparse each of these without that "
+            f"letter: the right word is the one whose wordplay uses every word of its clue.") if said else ""
+
+
 def partial_plan(puzzle, rest, refused, middle):
     """The entry ids of the lights to leave blank: `middle` when every other check passed (`rest`
     is empty) and every refusal of check_definitions is a mid-clue definition, of 1 to MAX_PARTIAL
@@ -3027,7 +3065,7 @@ def main():
         problems = []
         print(f"{args.number}: the definition of {', '.join(mid)} sits mid-clue and is refused; "
               f"every other check passed, so the rest is filed and that light left blank (solutions.partial). "
-              f"{PROVE_IT}{prove_altered(puzzle, raw, fill, froms, mid)}")
+              f"{PROVE_IT}{prove_altered(puzzle, raw, fill, froms, mid)}{unproved_crossings(judged, fill, froms, cells, mid)}")
     if not problems:
         problems = check_sources(puzzle, fill, typos=typos)
     print(f"{args.number}: {len(puzzle['entries'])} entries, {len(fill)} answers given, "

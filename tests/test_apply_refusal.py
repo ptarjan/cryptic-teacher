@@ -341,6 +341,21 @@ check("the one answer with no from under a heading that alters the others is ref
 check("a heading that alters none passes", not topped(set()))
 check("without the headings the page passes", not topped({"1-down"}, {**medley, "clueGroups": []}))
 check("notAltered lets it stand under a heading", not topped({"1-down"}, stand={"1-down"}))
+# listener-3265 TRIO (TRIOR), answered TRIE (TRIER): only 49-across, refused for its definition and left blank, held its E.
+juror = {"preamble": "The lights derive from the answers by either adding or deducting a top or tail.", "entries": [
+    {"number": 37, "direction": "down", "position": {"x": 2, "y": 0}, "length": 4,
+     "clue": {"text": "Juror and what he does, we hear, with state participation."}},
+    {"number": 49, "direction": "across", "position": {"x": 0, "y": 3}, "length": 4, "clue": {"text": "Cross of an ox"}}]}
+juror_cells = {**{(2, i): {"37-down": ch, "x": ch} for i, ch in enumerate("TRI")}, (2, 3): {"37-down": "E", "49-across": "E"}}
+blanked = lambda ans="TRIE", whole="TRIER", cells=juror_cells, mid=("49-across",): apply_solution.unproved_crossings(
+    juror, {"37-down": ans, "49-across": "ANEA"}, {"37-down": whole} if whole else {}, cells, mid)
+check("an answer held up by a light left blank is named, with the other word it may be",
+      "37-down TRIE from TRIER (or TRIO from TRIOR)" in blanked())
+check("so is one entered as clued", "37-down TRIE (or " in blanked(whole=None) and "TRIO" in blanked(whole=None))
+check("one that crosses no light left blank is not", not blanked(mid=("50-across",)))
+check("nor one whose square another light checks too", not blanked(
+    cells={**juror_cells, (2, 3): {"37-down": "E", "49-across": "E", "x": "E"}}))
+check("nor one no other listed word fits", not blanked("TRIS", "TRIST", {**juror_cells, (2, 3): {"37-down": "S", "49-across": "S"}}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):
