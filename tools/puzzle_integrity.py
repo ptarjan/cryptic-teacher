@@ -1371,6 +1371,21 @@ def past_last_fault(puzzle, e):
     return None
 
 
+def margin_named_faults(puzzle, flagged):
+    """no_number_faults of the lights a page names by the letters outside its grid (`edgeLabels`) where no number is
+    printed in their first square: each takes a number of ours after the last printed, in reading order."""
+    at = {(y, x): int(n) for y, row in enumerate(puzzle.get("squareLabels") or ()) for x, n in enumerate(row) if n.isdigit()}
+    if not at:
+        return ["unnumbered lights named at the edge need the page's numbers (squareLabels)"]
+    placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
+    out = [f"{entry_id(e)}: `unnumbered`, and its first square prints a number"
+           for e in placed if (e["position"]["y"], e["position"]["x"]) in at]
+    last = max(at.values())
+    if [e.get("number") for e in placed] != list(range(last + 1, last + 1 + len(placed))):
+        out.append(f"unnumbered lights take the numbers after {last}, the across ones in reading order and then the down")
+    return out
+
+
 def no_number_faults(puzzle):
     """What is wrong with the `unnumbered` lights: they are exactly the lights with no clue of their own (`clue.lines`),
     with those whose number has no clue as many and as long as the clue lines and the preamble make them
@@ -1381,6 +1396,9 @@ def no_number_faults(puzzle):
     if not flagged:
         return []
     names = puzzle.get("squareLabels") or []
+    if "edgeLabels" in puzzle and "numberedParts" not in puzzle and all(
+            e.get("label") in line_named(puzzle, e) and (e.get("clue") or {}).get("text") for e in flagged):
+        return margin_named_faults(puzzle, flagged)
     if by_letter := lettered.by_letter(names) and "numberedParts" not in puzzle:
         out = [f"{entry_id(e)}: `unnumbered` on a lettered page, and it has a clue" for e in flagged
                if e.get("clue") not in ({"missing": True}, {"lines": []})]

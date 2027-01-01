@@ -9948,6 +9948,84 @@ def edge_puzzle(fgl, reading, typed, layout, shapes):
     return {**puzzle, **shapes}, None
 
 
+def margin_of(folder, number):
+    """(grid rows, {cell: printed number}, edgeLabels) of a page that letters its rows outside the grid and numbers only
+    some squares: what every listener-<n>.<reader>.grid, .numbers and .edges ("left <row or column from 0> <name>" a
+    line) say alike, two readers at least; (None, why) where they do not."""
+    seen = {}
+    for path in sorted(folder.glob(f"listener-{number}.*.edges")):
+        stem = path.name[:-len(".edges")]
+        grid, named = folder / f"{stem}.grid", collections.defaultdict(dict)
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            if not (m := re.fullmatch(r"(left|right|top|bottom) (?:row|col)?(\d+) (\S+)", line.strip())):
+                return None, f"held: {path.name}: {line!r} is not a side, a row or column and its name"
+            named[m[1]][int(m[2])] = m[3]
+        if not grid.exists():
+            return None, f"held: {path.name} has no .grid beside it"
+        rows = [line.strip() for line in grid.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("SIZE")]
+        if not rows or len({len(r) for r in rows}) != 1 or set("".join(rows)) - set("rb+.#"):
+            return None, f"held: {grid.name} is no barred grid"
+        sizes = {"left": len(rows), "right": len(rows), "top": len(rows[0]), "bottom": len(rows[0])}
+        edges = {side: {"labels": [names.get(i, "") for i in range(sizes[side])]} for side, names in named.items()}
+        seen[stem] = (rows, numbers_of(folder / f"{stem}.numbers"), edges)
+    if len(seen) < 2 or any(v != next(iter(seen.values())) for v in seen.values()):
+        return None, "held: two readers must read the grid, its numbers and the names at its edge alike"
+    return next(iter(seen.values())), None
+
+
+def margin_puzzle(fgl, reading, typed, margin, looks):
+    """(the unsolved puzzle, None) of a page that letters its rows outside the grid for the across clues and numbers its
+    down clues in the squares (margin_of), or (None, why it is held). A light the page names by a letter, at a square
+    with no number, is `unnumbered`: its `number` is ours, after the last printed. `looks`: {name: {typed key: [text,
+    count]}}, closer looks at single clues (settled)."""
+    import reconstruct_grid as rg
+    rows, numbers, edges = margin
+    if not numbers:
+        return None, "held: no numbers are read"
+    lights = rg.light_cells(rows)
+    letters = edges.get("left", {}).get("labels") or []
+    key_of, label = {}, {}
+    for (n, way), cells in lights.items():
+        y, x = cells[0]
+        name = letters[y] if way == "across" and y < len(letters) and len(cells) == len(rows[0]) else None
+        if name:
+            key_of[f"{name}-across".lower()], label[f"{n}-{way}"] = f"{n}-{way}", name
+        elif way == "down" and (y, x) in numbers:
+            key_of[f"{numbers[y, x]}-down"], label[f"{n}-{way}"] = f"{n}-{way}", str(numbers[y, x])
+    keys = {k for t in typed.values() for k in t["clues"]}
+    if len(label) != len(lights) or {k.lower() for k in keys} != set(key_of):
+        return None, "held: the clues' names and numbers are not those of the grid's lights one for one"
+    said = {name: {k: (c.get("clue") or "", c.get("enum")) for k, c in t["clues"].items()} for name, t in typed.items()}
+    seen = {name: {k: tuple(v) for k, v in of.items()} for name, of in looks.items()}
+    clues, _, _, lines = settled(said, looks=seen)
+    if lines:
+        return None, "held: the readers differ on clues: " + " / ".join(lines)
+    typed = {name: {**t, "clues": {key_of[k.lower()]: {**c, "clue": clues[k][0], "enum": clues[k][1]}
+                                   for k, c in t["clues"].items()}} for name, t in typed.items()}
+    puzzle, why = grid_puzzle(fgl, reading, typed, dict.fromkeys(typed, (rows, None, {})))
+    if why:
+        return None, why
+    last = max(numbers.values())
+    for e in sorted(puzzle["entries"], key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"])):
+        if e["direction"] == "across":   # a down clue's name is its number
+            e["label"] = label[held_copies.light_of(e)]
+        here = (e["position"]["y"], e["position"]["x"])
+        if here in numbers:
+            e["number"] = numbers[here]
+        else:
+            last += 1
+            e["number"], e["unnumbered"] = last, True
+        if "id" in e:
+            e["id"] = f"{e['number']}-{e['direction']}"
+    order = lambda e: (e["position"]["y"], e["position"]["x"]) if e["direction"] == "across" else (e["number"], 0)
+    listed = [{"heading": way.title(), "lights": [f"{e['number']}-{way}" for e in
+               sorted((e for e in puzzle["entries"] if e["direction"] == way), key=order)]} for way in ("across", "down")]
+    printed = [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
+    return {**puzzle, "edgeLabels": edges, "squareLabels": printed, "clueGroups": listed}, None
+
+
 def one_list(rows, keys):
     """({key: light}, None) of a page that prints its clues in one numbered list with no Across or Down: a clue under a
     bare number ("7") is the light that starts at it in the grid `rows`. (None, why) where a number starts two lights, which
@@ -10391,9 +10469,11 @@ def file_lists(args):
         return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"))
     for number in args.listed:
         pid = f"listener-{number}"
-        body, why, by_grid = None, None, False
+        body, why, by_grid, margin = None, None, False, None
         try:
-            if args.lists:
+            if args.lists and any(args.lists.glob(f"{pid}.*.edges")):
+                typed, (margin, why) = answers(number), margin_of(args.lists, number)
+            elif args.lists:
                 typed = answers(number)
                 layout = layout_of(args.lists, number, typed, opened[pid][1] if pid in opened else None)
                 if pid not in opened and (told := by_row(number, typed, layout)):
@@ -10401,7 +10481,7 @@ def file_lists(args):
                 # its lights are those of the typed grid, unless its clues name or list where they run
                 by_grid = any(rows for rows, _, _ in layout.values()) and (
                     pid in opened or not placed_by_name(typed, layout))
-            if not by_grid:
+            if not by_grid and not margin and not why:
                 body, why = listed(number, typed, layout) if args.lists else boarded(number)
         except ValueError as err:
             why = f"held: {err}"
@@ -10411,7 +10491,11 @@ def file_lists(args):
             reading = row and gl.reading({"file": f"GALE_{doc}.pdf", "docId": doc, "times": doc.startswith("IF")}, row, {}, {})
         if not why and not reading:
             why = "held: the index or no saved page knows the number"
-        if not why and by_grid:
+        if not why and margin:
+            looks = {p.name.split(".")[1]: json.loads(p.read_text(encoding="utf-8"))
+                     for p in sorted(args.lists.glob(f"{pid}.*.look"))}
+            puzzle, why = margin_puzzle(fgl, reading, typed, margin, looks)
+        elif not why and by_grid:
             puzzle, why = gridded(number, typed, layout, reading)
         elif not why:
             frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
