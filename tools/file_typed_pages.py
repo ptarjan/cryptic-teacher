@@ -11534,7 +11534,7 @@ def file_lists(args):
             if why:
                 return None, why
             typed = untabled_answers(typed, agreed["preambleTable"])
-        return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"))
+        return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"), f"listener-{number}")
     for number in args.listed:
         pid = f"listener-{number}"
         body, why, by_grid, margin, columns = None, None, False, None, None

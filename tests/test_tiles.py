@@ -339,5 +339,34 @@ def inside_board(shape):
 check("a triangle board's plain lines are in the net's units and the rest of its art is measured from the middle",
       all(inside_board(shape) for shape in drawn))
 
+# A table of lettered boxes whose clues are sums at no box, and a board whose lights go one way with counts the preamble alters.
+def ruled_board(cols, rows, **more):
+    lines = [{"points": [[x, 0], [x, rows]]} for x in range(cols + 1)] + [{"points": [[0, y], [cols, y]]} for y in range(rows + 1)]
+    return {"shape": "tiles", "curves": lines, "cells": [{"at": [x, y], "in": [x + .5, y + .5]} for y in range(rows) for x in range(cols)], "size": [cols, rows], **more}
+
+
+def tiled(clues, preamble, grid, pid=None):
+    page = {"clues": {k: {"clue": text, "enum": count} for k, (text, count) in clues.items()}, "preamble": preamble, "labels": {}}
+    return tiled_pages.tiled_puzzle({"a": page, "b": page}, grid, pid)
+
+
+sums, two = {"1": ("3A = 7C", None)}, "A, B, C, D are different two digit numbers."
+body, why = tiled(sums, two, ruled_board(2, 2, boxes={"names": list("ABCD")}))
+check("a table of lettered boxes files a light of one square for each and its sums as lines", not why and [e["label"] for e in body["entries"]] == list("ABCD")
+      and body["offGrid"] == [{"label": "1", "noAnswer": True, "clue": {"text": "3A = 7C"}}] and body["oneSquareLights"])
+check("a box too few is refused", "boxes are named" in (tiled(sums, two, ruled_board(2, 2, boxes={"names": list("ABC")}))[1] or ""))
+check("a preamble that says no two digits is refused", "two digits" in (tiled(sums, "Numbers.", ruled_board(2, 2, boxes={"names": list("ABCD")}))[1] or ""))
+check("a clue that is no sum of the boxes is refused", "no sum" in (tiled({"1": ("A word", "4")}, two, ruled_board(2, 2, boxes={"names": list("ABCD")}))[1] or ""))
+
+radial, cut = {f"{n}-down": ("A clue", "7") for n in (1, 2, 3)}, "The letters are deleted, leaving four letters in each case."
+spokes = ruled_board(3, 4, numbers={"1": [0, 0], "2": [1, 0], "3": [2, 0]}, ways=["down"])
+check("a count the preamble alters is measured by its source row", tiled(radial, cut, spokes, "listener-1204")[1] is None)
+check("and is refused where the page has no such row", "its count is" in (tiled(radial, cut, spokes, "listener-1")[1] or ""))
+check("or where the preamble does not say it", "its count is" in (tiled(radial, "Enter them.", spokes, "listener-1204")[1] or ""))
+check("a count shorter than its light is refused under the row", "its count is" in (tiled({**radial, "2-down": ("A clue", "3")}, cut, spokes, "listener-1204")[1] or ""))
+fours = {name: ("A clue", "4") for name in radial}
+check("rounds of cells owe a number where the row names no ways", "no number is typed" in (tiled(fours, cut, {k: v for k, v in spokes.items() if k != "ways"})[1] or "")
+      and tiled(fours, cut, spokes)[1] is None)
+
 sys.exit(1 if fails else 0)
 

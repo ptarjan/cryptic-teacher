@@ -419,7 +419,10 @@ own under the grid, and a check asks for both; a half has a key too, and may be 
   has only what is printed in a cell.
 - A page with no lights that names each of its squares and gives sums of them (Listener 2341, a cube of 27 lettered cells and a table to fill) is a `tiles` board of the table's
   boxes: an entry of one square for each, its letter the `label` and in `squareLabels`, `looseClues` with every sum a `noAnswer` line, and the picture of the cube a
-  `sketch` in `figures`, its cells' letters as `words`. The app shows the sums as the list, and does not list the squares.
+  `sketch` in `figures`, its cells' letters as `words`. The app shows the sums as the list, and does not list the squares. Its row of `listener_boards_eye.tsv` says
+  `"boxes": {"names": [...], "figures": [...]}`, the letters in reading order (`tiled_pages.boxes`); the page's table of places is its `preambleTable`.
+- A row of a `tiles` board says `"ways": ["down"]` where its lights all go one way (Listeners 1204, 1453, 1560, 1719: radial lights alone), so that the rounds of cells owe no number. Its
+  counts are the lights' lengths, or as the page's row of `listener_counts_altered.tsv` has it, or as `printed_count_wrong.json` mends one.
 
 A puzzle that enters some answers as the dictionary's pronunciation of them (Listener 3429: MISHIT as MIS'HIT, WHEUGH as HU)
 files `respelt`: `{"words": "FOR six-letter solutions, entries ...", "length": 6}`, `words` the preamble's own and `length` the

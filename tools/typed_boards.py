@@ -859,7 +859,7 @@ def paragraph_round(typed, grid):
                               for n, (r, a) in zip(numbers, at)]}, None
 
 
-def board_puzzle(typed, readings, told=None):
+def board_puzzle(typed, readings, told=None, pid=None):
     """(the attributes and entries of a page whose grid is no rectangle, None), or (None, why it is held). `typed`: its
     readers' whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'."""
     if len(readings) < 2 or any(r != readings[0] for r in readings):
@@ -875,7 +875,7 @@ def board_puzzle(typed, readings, told=None):
     if "paragraphs" in grid:
         return paragraph_round(typed, grid)
     if grid.get("shape") == "tiles" and tiled_pages.takes(grid):
-        return tiled_pages.tiled_puzzle(typed, grid)
+        return tiled_pages.tiled_puzzle(typed, grid, pid)
     if grid.get("shape") == "tiles":
         return None, "held: the lights of a board of tiles are typed as a grid's, under --readings or --lists"
     clues, preamble, why = board_words(typed, grid)

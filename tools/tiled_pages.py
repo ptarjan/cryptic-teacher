@@ -18,13 +18,14 @@ import groups
 import nets
 import reel_boards
 import ring_lights
+import source_rows
 import tiles
 
 #: The boards of reel_boards.py, by the key a row types each as, and what `startHidden` says of its lights beside the way round.
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
 #: The figures of figure_pages.py, by the key a row names each by.
 FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches", "football", "globe")
-READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", *FIGURES}
+READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -299,10 +300,37 @@ LINKED = re.compile(r"(\d+)\s*(R?)\.?\s*&\s*(\d+)\s*(R?)\.?")
 FROM_TO = re.compile(r"\d+-\d+")
 
 
-def barred(clues, preamble, grid, cols, rows, labels):
+def boxes(clues, preamble, grid, cols, rows):
+    """A table of boxes, one to each letter the page names (`boxes`: {"names", "figures"}), its clues sums of the letters
+    that stand at no box (docs/PUZZLE_FORMAT.md, Listener 2341)."""
+    names, room = grid["boxes"]["names"], cols * rows
+    if len(set(names)) != room or len(names) != room:
+        raise Held(f"{len(set(names))} boxes are named, and the board has {room}")
+    if not re.search(r"\btwo[- ]digit\b", preamble):
+        raise Held("the preamble does not say that a box holds two digits")
+    known = set(names)
+    for name, (text, count) in clues.items():
+        if count or "=" not in text or not known & set(re.findall(r"[A-Za-z]", text)):
+            raise Held(f"clue {name} is no sum of the boxes' letters")
+    places = [(n % cols, n // cols) for n in range(room)]
+    return {"lightPaths": "listed", "numeric": True, "squaresHold": "two digits", "oneSquareLights": True, "looseClues": True,
+            "squareLabels": [names[y * cols:(y + 1) * cols] for y in range(rows)],
+            **({"figures": grid["boxes"]["figures"]} if grid["boxes"].get("figures") else {}),
+            "entries": [light(n, "across", [at], {"lines": []}, label=name) for n, (name, at) in enumerate(zip(names, places, strict=True), 1)],
+            "offGrid": [{"label": name, "noAnswer": True, "clue": worded(clue)} for name, clue in clues.items()]}
+
+
+def off_count(ruled, way, count, long):
+    """True if a light of `long` cells is not what its printed `count` says; `ruled`: the page's source_rows.counts_altered
+    row, where its preamble says how its counts differ from its lights."""
+    fits = source_rows.altered_lengths(ruled[way], [int(n) for n in re.findall(r"\d+", count)]) if ruled else {total(count)}
+    return fits is not None and long not in fits
+
+
+def barred(clues, preamble, grid, cols, rows, labels, pid=None):
     """An ordinary barred grid on a board of any net: each light from its printed number to the next bar, or as `lights` has it;
     beside them the lights the board's figure names itself, and `labels` ({name: "20R"}) for those entered backwards."""
-    printed = {n: tuple(at) for n, at in (grid.get("numbers") or {}).items()}
+    printed, ruled = {n: tuple(at) for n, at in (grid.get("numbers") or {}).items()}, source_rows.counts_altered(pid, preamble)
     own = nets.named(grid, cols, rows)
     at = {}
     for n, place in printed.items():
@@ -315,7 +343,7 @@ def barred(clues, preamble, grid, cols, rows, labels):
     for way, cells in runs(grid, cols, rows, 2, inside | set(hub)):
         if cells[0] in at:
             found[f"{at[cells[0]]}-{way}"] = cells
-        elif len(cells) > 2:
+        elif len(cells) > 2 and way in grid.get("ways", (way,)):   # `ways`: the only ways its lights go
             stray.append(cells)
     for name, cells in (grid.get("lights") or {}).items():
         found[name] = [tuple(c) for c in cells]
@@ -346,7 +374,7 @@ def barred(clues, preamble, grid, cols, rows, labels):
             raise Held(f"clue {name!r} names no light")
         cells, count = found[name], clues[name][1]
         long = len(cells) + len(found.get(tails.get(name), ()))
-        if count and total(count) != long:
+        if count and off_count(ruled, m[2], source_rows.printed_count_wrong(pid, name, count) or count, long):
             raise Held(f"light {name} has {long} cells, its count is ({count})")
         said = labels.get(name) or ""
         back = name in turned or re.fullmatch(rf"{m[1]}\s*R\.?", said)
@@ -400,7 +428,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", *REELS, *FIGURES} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", "boxes", *REELS, *FIGURES} & set(grid))
 
 
 #: The one net of a dodecahedron the page prints, as (face, the way its next lies, next): 2 hangs under 1, 2 to 6 stand in a row with their
@@ -589,8 +617,8 @@ def triangles(clues, preamble, grid, labels):
             **({"offGrid": lines, "looseClues": True} if lines else {})}
 
 
-def tiled_puzzle(typed, grid):
-    """(the attributes and entries of the page, None), or (None, why it is held). `typed` {reader: {"clues", "labels", "preamble"}}."""
+def tiled_puzzle(typed, grid, pid=None):
+    """(the attributes and entries of the page, None), or (None, why it is held). `typed` {reader: {"clues", "labels", "preamble"}}; `pid`: the page's id, for its source rows."""
     import figure_pages   # which imports this module
     import file_typed_pages   # which imports typed_boards, which imports this module
     if "globe" in grid:
@@ -643,11 +671,13 @@ def tiled_puzzle(typed, grid):
             body = figure_pages.filed(figure, clues, preamble, grid, labels, heads[0])
         elif reel:
             body = reels(clues, preamble, grid, reel)
+        elif "boxes" in grid:
+            body = boxes(clues, preamble, grid, cols, rows)
         elif "rounds" in grid:
             body = rounds(clues, preamble, grid, cols, rows, [labels, *others])
         else:
             form = embedded if grid.get("embedded") else FORMS.get(grid.get("net"))
-            body = form(clues, preamble, grid, cols, rows) if form else barred(clues, preamble, grid, cols, rows, labels)
+            body = form(clues, preamble, grid, cols, rows) if form else barred(clues, preamble, grid, cols, rows, labels, pid)
     except Held as why:
         return None, f"held: {why}"
     body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "board": board,
