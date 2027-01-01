@@ -7,7 +7,7 @@
 
 Each line is "<puzzle id> <light> <ANSWER>", e.g. "times-1234 14A MARSHALL". The light is the clue
 number and A (across) or D (down), or "3-offgrid", the third clue of those answered in no light (`offGrid`), whose
-answer must have the count its clue prints; blank lines and "#" comments are skipped. A line is refused,
+answer must have the count its clue prints, or the length the preamble says every word has (stated_length); blank lines and "#" comments are skipped. A line is refused,
 and nothing of it written, unless the answer is letters only, as long as the light, agrees with
 every letter its crossings already hold, and the light is blank (a held answer is replaced only
 with --replace). With --replace a puzzle's lines are judged together as one final state: a new word
@@ -156,6 +156,7 @@ import source_rows
 import squares_in_turn
 import web_clue_proof
 from puzzle_write import write_puzzle_file
+from unclued_counts import COUNT, number as counted
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 
@@ -197,10 +198,22 @@ def mark_hand(puzzle, lid, today=None):
         solutions["origin"] = "published"  # the print's answers are now the file's first
 
 
+#: A preamble that gives every word one length ("All the words are four-lettered", Listener 885; "All answers are nine letters
+#: long", 4162). "All the across words are ..." and "three- or four-lettered" are not it, nor is one with an exception.
+STATED_LENGTH = re.compile(rf"\ball\s+(?:of\s+)?(?:the\s+)?(?:words|answers|solutions)\s+are\s+(?:of\s+)?{COUNT}[\s-]+"
+                           r"(?:letter(?:ed|s)?(?:\s+long|\s+words)?)\b(?![^.;]*\b(?:except|(?<!\ball )but|save|unless|apart|other)\b)", re.IGNORECASE)
+
+
+def stated_length(preamble):
+    """The one length `preamble` says every word has, else None."""
+    said = {counted(m[1]) for m in STATED_LENGTH.finditer(preamble or "")}
+    return said.pop() if len(said) == 1 else None
+
+
 def fill_off_grid(puzzle, number, word, replace=False, today=None):
     """Answer clue line `number` of `offGrid`, whose word the paper prints beside its solution as it goes in no light
     (Listener 1583), and mark it hand; the refusal as a string, else None. It crosses nothing, so the count its clue
-    prints is all that holds it, and a line without one is refused."""
+    prints is all that holds it, or the length the preamble gives every word; a line with neither is refused."""
     lid = f"{number}-{groups.OFF_GRID}"
     item = dict(groups.off_grid(puzzle)).get(lid)
     if item is None:
@@ -216,7 +229,8 @@ def fill_off_grid(puzzle, number, word, replace=False, today=None):
     if "model" in provenance.solution_detail(puzzle):
         return f"{puzzle['id']} holds a model's solve: a line's answer goes in with a reading only on a file without one"
     # a count that withholds its breaks, "(12, two words)", stays in the clue's text: its total counts all the same
-    count = groups.off_grid_count(puzzle, lid) or (enumeration.worded((item.get("clue") or {}).get("text")) or (0, None))[0]
+    count = groups.off_grid_count(puzzle, lid) or (enumeration.worded((item.get("clue") or {}).get("text")) or (0, None))[0] \
+        or stated_length(puzzle.get("preamble"))
     if len(answer or word) != count:
         return f"{lid} counts {count}, {answer or word} is {len(answer or word)}" if count else \
             f"{lid} prints no count, and nothing else holds an answer that goes in no light"

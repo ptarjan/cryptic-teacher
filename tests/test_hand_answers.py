@@ -52,6 +52,16 @@ loose = {**puzzle(), "solutions": {"origin": "unsolved"},
 off = lambda n, word, p=loose, **kw: H.fill(p, n, "offgrid", word, today="2026-11-06", **kw)
 check("an off-grid answer its clue counts otherwise is refused", "counts 3" in off(1, "GOAT"))
 check("so is one whose clue has no count", "prints no count" in off(2, "GOAT"))
+four = {**copy.deepcopy(loose), "preamble": "All the words are four-lettered, and each has all but one of its letters in common with the next."}
+check("unless the preamble gives every word its length", off(2, "MILK", four) is None and four["offGrid"][1]["solution"] == "MILK"
+      and four["solutions"] == {"origin": "published", "hand": {"2-offgrid": "2026-11-06"}})
+check("which the word must have", "counts 4" in off(2, "WATER", {**copy.deepcopy(loose), "preamble": four["preamble"]}))
+check("the clue's own count comes first", "counts 3" in off(1, "GOAT", four))
+for said, length in (("All answers are nine letters long; those to down clues must be jumbled.", 9), ("All of the words are of 5 letters.", 5),
+                     ("All the across words are four-lettered.", None), ("All the words are three- or four-lettered.", None),
+                     ("All the words are four-lettered except the last.", None), ("All the words are four-lettered, but for the first.", None), ("All words are in Chambers. Four-letter words are clued.", None),
+                     ("All the words are four-lettered. All answers are six letters long.", None), (None, None)):
+    check(f"a stated length: {said}", H.stated_length(said) == length)
 check("and one of no line the puzzle has", "no clue line 3-offgrid" in off(3, "GOAT"))
 check("a write-up files none", "write-up" in off(1, "DOG", blog="x"))
 check("nor does a run over a model's solve", "model" in off(1, "DOG", {**loose, "solutions": {"origin": "model", "model": "m"}}))
@@ -68,6 +78,9 @@ check("a held one is not replaced", "already holds DOG" in off(1, "CAT"))
 check("provenance takes the mark", not any("solutions.hand" in f for f in provenance.check(loose)))
 check("but not on a line without an answer", any("solutions.hand" in f for f in provenance.check(
     {**loose, "solutions": {"origin": "published", "hand": {"2-offgrid": "2026-11-06"}}})))
+noted = {**copy.deepcopy(loose), "solutions": {"origin": "published", "notes": ["1. Dog (hidden)."]}}
+check("the printed notes stand on a published key", not any("solutions.notes" in f for f in provenance.check(noted)))
+check("and on no other", any("solutions.notes" in f for f in provenance.check({**noted, "solutions": {"origin": "model", "model": "m", "notes": ["x"]}})))
 check("a line given twice is refused", "given twice" in H.clashing(loose, H.parse("times-1 1-offgrid DOG\ntimes-1 1-offgrid CAT")))
 
 p = puzzle()

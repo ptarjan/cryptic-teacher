@@ -2524,6 +2524,10 @@ Other fields:
   "numbered in the (clue) order they are visited" as a magic square (Listener 3257). Each lettered `offGrid` clue has the letters met from
   the square that shows its letter to the next clue's. The sums of rows and columns and each answer are worked out again on every check
   (`tools/numbered_visits.py`).
+- `solutions.notes` ([paragraph]) holds what the paper prints beside the solution of a `published` answer key about the puzzle, the setter's
+  notes or the editor's report, word for word and misprints with it: where a quotation is from, how a clue works, a slip owned up to
+  (Listeners 885, 967, 2033). The names of prizewinners and the standing rules are left out. An equals sign with a 2 over it, equal both as
+  sums and as sums of squares, is written `=²`. An answer named there is also filed as the line's `solution`, with its `hand` mark.
 - `solutions.workedOut` ({line id: who}) lists the `offGrid` lines of a `published` answer key whose answer the print does not show, as no
   light holds it: each was worked out, by the model named from its clue (Listener 529's rungs that are not entered) or as the `sum` its
   clue gives on the printed lights (Listener 1825's X, Y and Z, `tools/lettered_sums.py`, worked out again on every check). Of a line

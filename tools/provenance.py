@@ -1160,6 +1160,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # The clue lines whose answer the print does not show (unprinted_lines)
     if origin == "published" and (puzzle.get("solutions") or {}).get("workedOut"):
         solutions["workedOut"] = puzzle["solutions"]["workedOut"]
+    # What the paper prints beside the solution of how it comes out, in its own words
+    if origin == "published" and (puzzle.get("solutions") or {}).get("notes"):
+        solutions["notes"] = puzzle["solutions"]["notes"]
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -1281,6 +1284,8 @@ def check(puzzle):
         findings.append("solutions.placed quotes a printed answer key, and these answers are not one's")
     if "visits" in solutions and origin != "published":
         findings.append("solutions.visits copies the numbers of a printed answer key, and these answers are not one's")
+    if "notes" in solutions and origin != "published":
+        findings.append("solutions.notes quotes what is printed with an answer key, and these answers are not one's")
     if "workedOut" in solutions:
         unshown, listed = unprinted_lines(puzzle), solutions["workedOut"]
         if origin != "published" or not isinstance(listed, dict) or not listed or not set(listed) <= set(unshown):
