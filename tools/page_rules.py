@@ -1,7 +1,7 @@
 """Open pages whose preamble alone says which squares each clue's light takes, filed from their printed solutions.
 
 Such a page's squares show no light of their own, so the printed grid cannot say which run answers which clue (`openGrid`, its names
-its own). The preamble does, in one of four ways:
+its own). The preamble does, in one of six ways:
 
 - a chain (Listener 2107): "The across lights form a continuous chain of 39 words, each of which begins with the last two letters of its
   predecessor", written along the rows, each running on into the next and the last into the first. The words of --lines make that
@@ -17,10 +17,16 @@ its own). The preamble does, in one of four ways:
 - circled lights (Listener 2154): an across line has two answers, the first from margin to margin and the second from some square on and
   round to it again. A down light runs from its number, on over the foot of its column, to a bar or to the next number, and is jumbled
   unless the preamble excepts it ("with the exception of 3, 10, 16 rev. and 19 are jumbled").
+- cycled answers (Listener 3313): "all answers undergo "cycling" before entry", one or more letters moved from the start to the end, and each list
+  is headed by the way its answers travel: one headed North or West ends at its number. A label of two numbers, "11 & 12", is a light in two
+  parts, the run at each number in turn. Every run of two squares or more between the page's bars is a light's or a part of one.
+- a folded cube (Listener 2305): "The diagram may be folded so as to form a cube, along each edge of which opposed letters are the same. Parallel
+  lights on the same face read in the same direction". Each list is headed by its face, whose numeral the diagram prints beside it, and each light
+  crosses its face, all the across lights of a face one way and all its down lights one way.
 
 `stated(puzzle)`: whether the page is one of these. `leaders(puzzle, told)`: the answers of its "See 18." lines.
 `lay(puzzle, letters, told)`: each line's `path`, along which the printed `letters` read its answer, or a circled page's jumble of it.
-`laid_bits(puzzle, letters)`: what choice the rule left each line of a displaced or circled page, whose paths must be those it gives.
+`laid_bits(puzzle, letters)`: what choice the rule left each line of a displaced, circled, cycled or folded page, whose paths must be those it gives.
 `steps(word, run)`: how an answer came to be entered as another `run` of letters.
 """
 import re
@@ -57,6 +63,18 @@ CIRCLED = re.compile(r"\bone\s+group\s+read\s+continuously\s+from\s+the\s+left\s
 #: "the lights also circle, and with the exception of 3, 10, 16 rev. and 19 are jumbled"
 JUMBLED = re.compile(r"\blights\s+also\s+circle,\s+and\s+with\s+the\s+exception\s+of\s+((?:\d+(?:\s+rev\.)?(?:,\s*|\s+and\s+|\s+))+)are\s+jumbled\b", re.I)
 
+CYCLED = re.compile(r"\ball\s+answers\s+undergo\s+\W?cycling\W?\s+before\s+entry\b", re.I)
+#: The heading of a list of cycled answers: (whether its runs go down, whether they travel back to their number)
+COMPASS = {"north": (True, True), "south": (True, False), "east": (False, False), "west": (False, True)}
+
+
+#: "The diagram may be folded so as to form a cube, along each edge of which opposed letters are the same. Parallel lights on the same face read in the
+#: same direction; ... All lights are of seven letters."
+FOLDED = re.compile(r"\bfolded\s+so\s+as\s+to\s+form\s+a\s+cube,\s+along\s+each\s+edge\s+of\s+which\s+opposed\s+letters\s+are\s+the\s+same\.\s+"
+                    r"Parallel\s+lights\s+on\s+the\s+same\s+face\s+read\s+in\s+the\s+same\s+direction\b.*?\bAll\s+lights\s+are\s+of\s+(\w+)\s+letters", re.I | re.S)
+#: "Face II — Across", over the first of a face's lists
+FACE = re.compile(r"Face\s+([IVX]+)\s*\W\s*Across", re.I)
+
 
 def chained(puzzle):
     """How many words the preamble says make the closed chain along the rows, or None."""
@@ -84,9 +102,25 @@ def circled(puzzle):
     return {n: bool(back) for n, back in re.findall(r"(\d+)(\s+rev\.)?", found[1], re.I)} if found else None
 
 
+def cycled(puzzle):
+    """Whether the preamble has every answer cycled before entry."""
+    return bool(puzzle.get("bars") and CYCLED.search(puzzle.get("preamble") or ""))
+
+
+def folded(puzzle):
+    """How many squares each light takes, the side of a face, where the preamble folds the diagram to a cube; or None."""
+    found = FOLDED.search(puzzle.get("preamble") or "")
+    return number(found[1]) if found else None
+
+
+def alters(puzzle):
+    """Whether the rule enters an answer otherwise than it is read, so that the printed solution does not show it."""
+    return circled(puzzle) is not None or cycled(puzzle)
+
+
 def way_of(puzzle):
     """What lays the lights of `puzzle` by the rule its preamble gives, or None."""
-    return next((lays for states, lays in ((chained, chain_paths), (turned, turned_paths), (displaced, displaced_paths), (circled, circled_paths)) if states(puzzle)), None)
+    return next((lays for states, lays in ((chained, chain_paths), (turned, turned_paths), (displaced, displaced_paths), (circled, circled_paths), (cycled, cycled_paths), (folded, folded_paths)) if states(puzzle)), None)
 
 
 def stated(puzzle):
@@ -94,9 +128,14 @@ def stated(puzzle):
     return puzzle.get("openGrid") == {"ownNames": True} and bool(way_of(puzzle))
 
 
-def steps(word, run):
-    """The steps of the `alteration` that makes an answer `word` the letters `run` along its squares."""
-    return [{"op": "reversal" if run == word[::-1] else "anagram"}]
+def cycles(word):
+    """What `word` may be entered as, its first letters moved to its end."""
+    return {word[k:] + word[:k] for k in range(1, len(word))} - {word}
+
+
+def steps(word, run, moved=False):
+    """The steps of the `alteration` that makes an answer `word` the letters `run` along its squares: `moved`, where the page cycled it."""
+    return [{"op": "move"}] if moved else [{"op": "reversal" if run == word[::-1] else "anagram"}]
 
 
 def leaders(puzzle, told):
@@ -119,16 +158,16 @@ def lay(puzzle, letters, told):
     laid, why = way_of(puzzle)(puzzle, letters, told, lines)
     if why:
         return None, why
-    for cid, run in laid.items() if circled(puzzle) is None else ():     # a circled page's own rule says which lights are jumbled
+    for cid, run in laid.items() if not alters(puzzle) else ():     # such a rule holds its own lights to the letters
         if (held := "".join(letters.get(sq, "?") for sq in run)) != told[cid]:
             return None, f"{cid}: {told[cid]} does not read along its squares in the printed solution, which hold {held}"
     return {cid: " ".join(f"{x},{y}" for x, y in run) for cid, run in laid.items()}, None
 
 
 def laid_bits(puzzle, letters):
-    """({line id: the bits of choice its light took}, None) on a solved page of displaced or circled lights, whose rule leaves a light little choice,
+    """({line id: the bits of choice its light took}, None) on a solved page of displaced, circled, cycled or folded lights, whose rule leaves a light little choice,
     or (None, why) where its lines' paths are not those the rule gives their answers over the grid's `letters`. None on any other page."""
-    if puzzle.get("openGrid") != {"ownNames": True} or not (displaced(puzzle) or circled(puzzle) is not None):
+    if puzzle.get("openGrid") != {"ownNames": True} or not (displaced(puzzle) or alters(puzzle) or folded(puzzle)):
         return None
     lines = {f"{k}-offgrid": item for k, item in enumerate(puzzle["offGrid"], 1)}
     told = {cid: (item.get("alteration") or {}).get("from") or item["solution"] for cid, item in lines.items()}
@@ -137,6 +176,9 @@ def laid_bits(puzzle, letters):
         why = f"{odd[0]}: its `path` is {lines[odd[0]].get('path')}, and the preamble's rule lays it {paths[odd[0]]}"
     if why:
         return None, why
+    if folded(puzzle):      # which way the lights of each list run: the first says it of them all
+        heads = [item.get("heading") for item in lines.values()]
+        return {cid: float(bool(head)) for cid, head in zip(lines, heads)}, None
     out, runs, down = {}, bar_runs(puzzle), False
     for cid, item in lines.items():
         down = (item.get("heading") or "down" * down).lower() == "down"
@@ -144,6 +186,8 @@ def laid_bits(puzzle, letters):
         if displaced(puzzle):       # at each bar it stops or goes on into one of the runs there
             ends = {run[-1] for (way, at), run in runs.items() if way == down and at in path}
             out[cid] = sum(log2(1 + len(next_runs(runs, down, sq))) for sq in path if sq in ends)
+        elif cycled(puzzle):        # how many of its letters moved
+            out[cid] = log2(len(path) - 1)
         elif not down:              # where its second answer starts
             out[cid] = log2(puzzle["dimensions"]["cols"])
         else:                       # the order of its letters, where it is jumbled
@@ -311,14 +355,17 @@ def numbered(puzzle):
 
 
 def bar_runs(puzzle):
-    """{(whether it goes down, its first square): its squares} of each run of squares from bar to bar, those of one square too."""
+    """{(whether it goes down, its first square): its squares} of each run of squares from bar to bar, those of one square too. None goes over a blank square."""
     cols, rows, runs = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"], {}
+    blank = {(x, y) for y, row in enumerate(puzzle.get("blank") or ()) for x, ch in enumerate(row) if ch != "."}
     for down, lasts, sides in ((False, cols - 1, "r+"), (True, rows - 1, "b+")):
         for line in range(cols if down else rows):
             run = []
             for k in range(lasts + 1):
-                run.append(x_y := (line, k) if down else (k, line))
-                if k == lasts or puzzle["bars"][x_y[1]][x_y[0]] in sides:
+                x, y = (line, k) if down else (k, line)
+                if (x, y) not in blank:
+                    run.append((x, y))
+                if run and (k == lasts or (x, y) in blank or puzzle["bars"][y][x] in sides):
                     runs[down, run[0]] = run
                     run = []
     return runs
@@ -396,4 +443,71 @@ def circled_paths(puzzle, letters, told, lines):
         out[cid] = run
     if Counter(sq for cid, _, down in named if down for sq in out[cid]) != Counter((x, y) for x in range(cols) for y in range(rows)):
         return None, "the down lights do not take each square once"
+    return out, None
+
+
+def cycled_paths(puzzle, letters, told, lines):
+    """({line id: its squares, the way it travels}, None) on a page of cycled answers, or (None, why)."""
+    runs, at, out, head = {key: run for key, run in bar_runs(puzzle).items() if len(run) > 1}, numbered(puzzle), {}, None
+    for cid, item in lines:
+        head, label = (item.get("heading") or head or "").lower(), item.get("label") or ""
+        if head not in COMPASS:
+            return None, f"{cid}: its list is not headed by the way its answers travel"
+        (down, back), path = COMPASS[head], []
+        for name in label.split(" & "):     # "11 & 12" is a light in two parts
+            run = runs.pop((down, at[name][0]), None) if len(at.get(name, ())) == 1 else None
+            if not run:
+                return None, f"{cid}: {name!r} is no one number that starts a run between bars that no line before has"
+            path += run[::-1] if back else run
+        if (held := "".join(letters.get(sq, "?") for sq in path)) not in cycles(told[cid]):
+            return None, f"{cid}: {told[cid]} cycled is not {held}, which the printed solution has at {label}"
+        out[cid] = path
+    if runs:
+        return None, f"the run at {min(at for _, at in runs)} is in no light"
+    return out, None
+
+
+def folded_paths(puzzle, letters, told, lines):
+    """({line id: its squares, as its answer reads}, None) on a page folded to a cube, or (None, why)."""
+    from open_grid import cube_edges        # which imports this module
+    side, at, faces = folded(puzzle), {}, {}
+    blank = puzzle.get("blank") or [""] * puzzle["dimensions"]["rows"]
+    net = {(x // side, y // side) for y in range(puzzle["dimensions"]["rows"]) for x in range(puzzle["dimensions"]["cols"]) if blank[y][x:x + 1] in ("", ".")}
+    if not (edges := cube_edges(net, side)):
+        return None, f"the diagram's faces of {side} squares a side fold to no cube"
+    if odd := [group for group in edges if len({letters[sq] for sq in group if sq in letters}) > 1]:
+        return None, f"squares {sorted(odd[0])} come together on the cube and hold different letters"
+    for art in puzzle.get("drawn") or ():
+        if "words" in art:
+            x, y = art["at"]
+            faces[art["words"]] = min(net, key=lambda f: (f[0] * side + side / 2 - x) ** 2 + (f[1] * side + side / 2 - y) ** 2)
+    if len(faces) != 6 or set(faces.values()) != net:
+        return None, "the diagram does not print a numeral beside each face"
+    for mark in puzzle["marked"]:
+        at.setdefault((mark["x"] // side, mark["y"] // side, mark["text"]), []).append((mark["x"], mark["y"]))
+    lists, face, down = {}, None, None
+    for cid, item in lines:
+        if head := item.get("heading"):
+            named, down = FACE.fullmatch(head), head.lower() == "down"
+            face = faces.get(named[1]) if named else face if down else None
+        if not face or len(starts := at.get((*face, item.get("label")), ())) != 1:
+            return None, f"{cid}: no one square of its face is numbered {item.get('label')}"
+        x, y = starts[0]
+        run = [(x, face[1] * side + k) if down else (face[0] * side + k, y) for k in range(side)]
+        if run[0] != (x, y) or any(run in [r for _, r in held] for held in lists.values()):
+            return None, f"{cid}: no light of its own starts at {item.get('label')}"
+        lists.setdefault((face, down), []).append((cid, run))
+    out = {}
+    for held in lists.values():
+        ways = [{cid: run[::step] for cid, run in held} for step in (1, -1)]
+        fits = [way for way in ways if all("".join(letters.get(sq, "?") for sq in run) == told[cid] for cid, run in way.items())]
+        if len(fits) != 1:
+            return None, f"{', '.join(told[cid] for cid, _ in held)} do not all read one way along their face in the printed solution"
+        out.update(fits[0])
+    for fx, fy in net:
+        for down in (False, True):
+            for j in range(side):
+                run = [(fx * side + j, fy * side + k) if down else (fx * side + k, fy * side + j) for k in range(side)]
+                if all(sq in letters for sq in run) and not any(run == r for _, r in lists.get(((fx, fy), down), ())):
+                    return None, f"the run from {run[0]} is in no light"
     return out, None

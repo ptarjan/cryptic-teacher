@@ -122,9 +122,9 @@ line, as the clue has it, and needs no --bars: each is read along the squares th
 the increments give, backwards where the label has R, and every square of the solution must be on a line (open_grid.stepped_lines).
 
 Where the preamble alone says which squares an open page's lights take, along a closed chain with a down run for each number, turned by
-their first letters, displaced at the bars or circling (tools/page_rules.py, Listeners 2107, 2097, 1981 and 2154), --lines gives the answer of
-every line but those that say "See 18.", and each is read along the squares its label and the preamble give. Where lights circle, an across
-line's two answers are given end to end, and "by" is the model that worked out the answers of the jumbled lights.
+their first letters, displaced at the bars, circling, cycled or folded to a cube (tools/page_rules.py, Listeners 2107, 2097, 1981, 2154, 3313 and 2305), --lines gives the
+answer of every line but those that say "See 18.", and each is read along the squares its label and the preamble give. Where lights circle, an across
+line's two answers are given end to end. "by" is the model that worked out the answers of jumbled or cycled lights.
 
 Where some lights hold another clue's answer, unchanged (Listener 2644: "1 across was clued by 7 down"), --sources gives each such light the
 clue it answers, as the printed solution lists them, each clue once. The preamble must grant `clueElsewhere`.
@@ -1566,7 +1566,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             fill_ = {lid: {"answer": word} for lid, word in (answers | told).items()}
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
-            if page_rules.circled(puzzle) is not None:
+            if page_rules.alters(puzzle):
                 solver = told.pop("by", None) or solver
             told = {**page_rules.leaders(puzzle, told), **told} if page_rules.stated(puzzle) else told
             if arrowed_starts.stated(puzzle):       # the print shows what goes in, and whoever read the clues put each lost letter back
@@ -1691,7 +1691,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if told and "openGrid" in puzzle:
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:
-                    item["alteration"] = arrowed_starts.alteration(told[cid]) if arrowed_starts.stated(puzzle) else {"from": fill_[cid]["from"], "steps": page_rules.steps(told[cid], fill_[cid]["answer"]) if page_rules.stated(puzzle) else [
+                    item["alteration"] = arrowed_starts.alteration(told[cid]) if arrowed_starts.stated(puzzle) else {"from": fill_[cid]["from"], "steps": page_rules.steps(told[cid], fill_[cid]["answer"], page_rules.cycled(puzzle)) if page_rules.stated(puzzle) else [
                         {"op": "symbol" if unannounced_signs.sign(puzzle) in fill_[cid]["answer"] and unannounced_signs.KEY in puzzle else "reversal"}]}
         for cid, item in groups.off_grid(puzzle):
             if cid in shared:

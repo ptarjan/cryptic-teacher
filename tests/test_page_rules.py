@@ -172,6 +172,92 @@ def test_circled_refused():
     check("with another sentence it is no such page", not P.stated(circled(preamble=DEALT.replace("circling round", "going on"))[0]))
 
 
+CYCLING = 'Clues are normal, but all answers undergo "cycling" before entry in the diagram.'
+
+
+def cycled(change=None, rows=("CAT", "OWE"), labels=("1 & 2", "3", "1", "4"), heads=("North", "South", "East", "West"), **kw):
+    """Two rows, all of whose answers are cycled: the one headed North goes up column 1 and then up column 2."""
+    return ({"preamble": CYCLING, "openGrid": OWN, "dimensions": {"cols": 3, "rows": 2}, "bars": ["...", "..."],
+             "marked": [{"x": x, "y": y, "text": name} for name, x, y in (("1", 0, 0), ("2", 1, 0), ("3", 2, 0), ("4", 0, 1))],
+             "offGrid": lined(labels, dict(enumerate(heads))), **kw},
+            letters(rows), {"1-offgrid": "WAOC", "2-offgrid": "ET", "3-offgrid": "TCA", "4-offgrid": "OEW", **(change or {})})
+
+
+def test_cycled():
+    check("the page cycles its answers", P.stated(cycled()[0]) and P.cycled(cycled()[0]) and P.circled(cycled()[0]) is None)
+    check("each travels as its list is headed, one in two parts", P.lay(*cycled()) == (
+        {"1-offgrid": "0,1 0,0 1,1 1,0", "2-offgrid": "2,0 2,1", "3-offgrid": "0,0 1,0 2,0", "4-offgrid": "2,1 1,1 0,1"}, None))
+    check("its letters were moved", P.steps("ET", "TE", True) == [{"op": "move"}])
+
+
+def test_cycled_refused():
+    def why(change=None, **kw):
+        return P.lay(*cycled(change, **kw))[1] or ""
+    check("an altered answer", "3-offgrid: TCX cycled is not CAT" in why({"3-offgrid": "TCX"}))
+    check("one that is not cycled", "3-offgrid: CAT cycled is not CAT" in why({"3-offgrid": "CAT"}))
+    check("one that travels the other way", "4-offgrid: WEO cycled is not EWO" in why({"4-offgrid": "WEO"}))
+    check("a light in two parts whose label prints one number", "1-offgrid: WAOC cycled is not OC" in why(labels=("1", "3", "1", "4")))
+    check("and the part so left over", "the run at (1, 0) is in no light" in why({"1-offgrid": "CO"}, labels=("1", "3", "1", "4")))
+    check("its parts in the other order", "1-offgrid: WAOC cycled is not WAOC" in why(labels=("2 & 1", "3", "1", "4")))
+    check("a run that two lines take", "2-offgrid: '1' is no one number" in why(labels=("1 & 2", "1", "1", "4")))
+    check("an answer over a bar", "3-offgrid: TCA cycled is not CA" in why(bars=[".r.", "..."]))
+    check("or over a blank square", "'3' is no one number" in why(blank=["..o", "..."]))
+    check("a list headed by no way to travel", "not headed by the way" in why(heads=("Across", "South", "East", "West")))
+    check("with another sentence it is no such page", not P.stated(cycled(preamble=CYCLING.replace("all answers", "six answers"))[0]))
+
+
+def folded(change=None, swap=None, **kw):
+    """A net of six full faces of three squares, a letter for each place on the cube. The across lights of the second face and the down ones of the last run backwards."""
+    import open_grid
+    net, names = [(0, 0), (0, 1), (1, 1), (2, 1), (3, 1), (0, 2)], ["I", "II", "III", "IV", "V", "VI"]
+    held = {(x * 3 + i, y * 3 + j): "UVWXYZ"[k] for k, (x, y) in enumerate(net) for i in range(3) for j in range(3)}
+    for k, group in enumerate(sorted(map(sorted, open_grid.cube_edges(set(net), 3)))):
+        held.update({sq: "ABCDEFGHIJKLMNOPQRST"[k % 20] for sq in group})
+    held.update(swap or {})
+    lines, told, marks, drawn = [], {}, [], []
+    for name, (x, y) in zip(names, net):
+        drawn.append({"words": name, "at": [x * 3 - 0.5 if x == 0 else x * 3 + 1.5, y * 3 + 1.5 if x == 0 else 6.8]})
+        marks += [{"x": x * 3 + i, "y": y * 3 + j, "text": str(n)} for n, (i, j) in enumerate(((0, 0), (1, 0), (2, 0), (0, 1), (0, 2)), 1)]
+        for down, at in ((False, ("1", "4", "5")), (True, ("1", "2", "3"))):
+            for j, label in enumerate(at):
+                word = "".join(held[(x * 3 + j, y * 3 + k) if down else (x * 3 + k, y * 3 + j)] for k in range(3))
+                lines.append({**({} if j else {"heading": "Down" if down else f"Face {name} — Across"}), "label": label, "clue": {"text": "Word"}})
+                told[f"{len(lines)}-offgrid"] = word[::-1] if (name, down) in (("II", False), ("VI", True)) else word
+    blank = ["".join("." if (x // 3, y // 3) in net else "o" for x in range(12)) for y in range(9)]
+    return ({"preamble": FOLDING, "openGrid": OWN, "dimensions": {"cols": 12, "rows": 9}, "blank": blank, "marked": marks, "drawn": drawn,
+             "offGrid": lines, **kw}, held, {**told, **(change or {})})
+
+
+FOLDING = ("The diagram may be folded so as to form a cube, along each edge of which opposed letters are the same. Parallel lights on the same face read in the "
+           "same direction. All lights are of three letters.")
+
+
+def test_folded():
+    page, held, told = folded()
+    paths, why = P.lay(page, held, told)
+    check("the page folds to a cube", P.stated(page) and P.folded(page) == 3 and not why)
+    check("one face's lights forwards, another's backwards", (paths["1-offgrid"], paths["7-offgrid"]) == ("0,0 1,0 2,0", "2,3 1,3 0,3"))
+
+
+def test_folded_refused():
+    def why(change=None, **kw):
+        return P.lay(*folded(change, **kw))[1] or ""
+    told = folded()[2]
+    check("an altered answer", "do not all read one way" in why({"2-offgrid": told["2-offgrid"][:2] + "Z"}))
+    check("one light of a face turned alone", "do not all read one way" in why({"8-offgrid": told["8-offgrid"][::-1]}))
+    check("an edge whose letters differ", "hold different letters" in why(swap={(0, 0): "Z"}))
+    check("a diagram without its numerals", "does not print a numeral" in why(drawn=[]))
+    page, held, _ = folded()
+    page["offGrid"][1]["label"] = "1"
+    check("two lines at one number", "no light of its own" in P.lay(page, held, told)[1])
+    page["offGrid"][1]["label"] = "9"
+    check("a number its face has not", "no one square of its face" in P.lay(page, held, told)[1])
+    page, held, _ = folded()
+    page["offGrid"].pop()
+    check("a run that no line takes", "is in no light" in P.lay(page, held, told)[1])
+    check("with another sentence it is no such page", not P.stated(folded(preamble=FOLDING.replace("Parallel lights", "Lights"))[0]))
+
+
 def filed(page):
     """(the page with its lines solved as the filer writes them, its letters)."""
     puzzle, held, told = page
@@ -179,7 +265,7 @@ def filed(page):
         item = puzzle["offGrid"][int(cid.split("-")[0]) - 1]
         item.update(path=path, solution="".join(held[tuple(map(int, sq.split(",")))] for sq in path.split()))
         if item["solution"] != told[cid]:
-            item["alteration"] = {"from": told[cid], "steps": P.steps(told[cid], item["solution"])}
+            item["alteration"] = {"from": told[cid], "steps": P.steps(told[cid], item["solution"], P.cycled(puzzle))}
     return puzzle, held
 
 
@@ -187,8 +273,10 @@ def test_laid_bits():
     check("a displaced light may stop at a bar or go on into a run there", [round(2 ** n) for n in P.laid_bits(*filed(displaced()))[0].values()] == [3, 3, 3, 4, 4, 3])
     check("a circled row has one square to choose, a jumble its order, and what is not jumbled nothing",
           [round(2 ** n) for n in P.laid_bits(*filed(circled()))[0].values()] == [3] * 4 + [1, 1, 24, 2])
+    check("a cycled answer, how many letters moved", [round(2 ** n) for n in P.laid_bits(*filed(cycled()))[0].values()] == [3, 1, 2, 2])
+    check("a folded list, which way it runs", sum(P.laid_bits(*filed(folded()))[0].values()) == 12)
     check("no other page is priced so", P.laid_bits({"preamble": "All clues are normal.", "openGrid": OWN}, {}) is None)
-    for page in (displaced, circled):
+    for page in (displaced, circled, cycled, folded):
         puzzle, held = filed(page())
         puzzle["offGrid"][0]["path"] = " ".join(puzzle["offGrid"][0]["path"].split()[::-1])
         check("a path the rule does not give", "the preamble's rule lays it" in P.laid_bits(puzzle, held)[1])
@@ -199,6 +287,6 @@ def test_laid_bits():
     check("an altered answer of a jumbled light", "is no jumble of TAPE" in P.laid_bits(puzzle, held)[1])
 
 
-for test in (test_chain, test_chain_refused, test_turned, test_turned_refused, test_displaced, test_displaced_refused, test_circled, test_circled_refused, test_laid_bits):
+for test in (test_chain, test_chain_refused, test_turned, test_turned_refused, test_displaced, test_displaced_refused, test_circled, test_circled_refused, test_cycled, test_cycled_refused, test_folded, test_folded_refused, test_laid_bits):
     test()
 sys.exit(1 if fails else 0)

@@ -933,7 +933,9 @@ and the page turns or mirrors each entry after the clue names its first square (
 Its preamble may instead displace every light to
 the next line at a bar (Listener 1981: each `path` is whole runs between bars), or have every light circle (Listener 2154): there an across line has `answers: 2`, its
 `solution` the two end to end and its `path` the row twice, and a jumbled down line's `solution` is its letters as entered, `alteration` `from` the answer, which
-`solutions.workedOut` marks (`tools/page_rules.py`). A square of an open grid may print two numbers, `"2 26"` (4269) or `"6/7"` (3009), each a line's start; on an `ownNames` page that is the `text` of the square's mark. `{"way": "heading"}` is a page of ordinary lights that prints their numbers and no bars (Listener 4062): a line runs right
+`solutions.workedOut` marks (`tools/page_rules.py`). Or it may cycle every answer, its first letters moved to its end (Listener 3313): a `path` runs the way
+its list is headed, North and West back to the number, and a label "11 & 12" is a light in two parts, one run after the other. Or the diagram folds to a cube, each list headed by its face (Listener 2305): a `path` crosses its
+face, the parallel lights of a face all one way, and squares that come together on the cube hold one letter. A square of an open grid may print two numbers, `"2 26"` (4269) or `"6/7"` (3009), each a line's start; on an `ownNames` page that is the `text` of the square's mark. `{"way": "heading"}` is a page of ordinary lights that prints their numbers and no bars (Listener 4062): a line runs right
 from its number in the Across list and down in the Down one, or whichever of the two the solve finds where the list has no such headings
 (Listener 3841, whose two clues at 22 go one each way), past no edge and through no bar the page does print, and where it stops is the
 solver's to find. Its clue's count is of what it enters (digits, in 4062), not of squares: `cardinal`, `straight` and `heading`
