@@ -1194,5 +1194,28 @@ for what, change in (("an answer altered in the square", lambda p: p["entries"][
     change(bad)
     check(f"{what} is a fault", any("disputed" in f for f in provenance.check(bad, apply_solution.hint_proves)))
 
+# Every light read off the print settles a write-up's or a model's file as published, through apply.
+def settled(solutions, lines, **change):
+    held = {**puzzle(), "solutions": solutions, **change}
+    held["entries"][2]["solution"] = "TEA"
+    out = []
+    with mock.patch.object(H.puzzle_paths, "find", lambda pid: Path("times-1.json")), \
+            mock.patch.object(H, "read_puzzle_file", lambda path: copy.deepcopy(held)), \
+            mock.patch.object(H, "write_puzzle_file", lambda path, p: out.append(p)):
+        got = H.apply(H.parse(lines), write=True, replace=True)
+    return got["refused"] or out[0]["solutions"]
+
+
+every = "times-1 1A CAT\ntimes-1 1D COW\ntimes-1 2D TEA"
+blogged = {"origin": "writeup", "blog": "fifteensquared", "url": "https://x.test/a", "date": "2000-01-02", "check": "2 of 3 entries"}
+got = settled(blogged, every)
+check("a write-up's file every light of which is read off the print is published", got.get("origin") == "published"
+      and set(got) == {"origin", "hand"} and len(got["hand"]) == 3)
+got = settled(blogged, "times-1 1A CAT\ntimes-1 1D COW")
+check("one light still the write-up's keeps it a write-up's", got.get("origin") == "writeup" and got.get("url") == "https://x.test/a")
+got = settled({"origin": "model", "model": "m", "date": "2000-01-02", "check": "3 entries"}, every)
+check("so a model's file, remembering it was one", got.get("origin") == "published" and got.get("previousOrigin") == "model"
+      and set(got) == {"origin", "previousOrigin", "hand"})
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

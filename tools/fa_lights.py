@@ -18,7 +18,7 @@ import puzzle_schema
 import trove_solution_ocr
 import vlm_reader as vlm
 from fa_titles import entry_cells
-from groups import entry_id
+from groups import cells, entry_id
 
 TOOL = edition_commit.TOOL
 #: The prompt of the VLM's one ask about a light the solution grid's cells left unread.
@@ -1221,22 +1221,48 @@ def unconflicted(old, puzzle):
     return puzzle
 
 
-def settle_printed(old, before, guessed, changed, ours):
+def settle_printed(old, before, guessed, changed, ours, read=()):
     """After merge_answers took a reading of the paper's grid into model-solved file `old` (`before` its copy then, `guessed`
     provenance.model_answers(before), `changed` the merge's changes): each of our guesses the print replaced is graded through
     fetch_puzzle.grade_model_fill (the miss recorded, its annotation dropped for redo), the one grader every key's arrival
     uses; and when every light is now the print's (solutions.printed lists them all) the model's detail goes, the origin
-    published (provenance.drop_solution_detail: stamp keeps previousOrigin "model"). A light in `ours` (words this tool
-    solved) is never the print's: nothing is graded or dropped then."""
+    published (previousOrigin "model"). A light in `ours` (words this tool solved) is never the print's: nothing is graded
+    or dropped then.
+
+    A write-up's file settles the same way once a person has read every light off the print (solutions.hand): the print is
+    its key then, and the write-up's url and count go, which a published file has no place for. In either, an offGrid
+    answer must be hand-read or workedOut, and an unclued one crossed in every square or among the `read` numbers (the
+    unclued lights this run read off the print)."""
     if any(k in ours for k in changed):
         return
     miss = {k: guessed[k] for k, now in changed.items() if now and guessed.get(k) and guessed[k] != now}
     if miss:
         from fetch_puzzle import grade_model_fill
         grade_model_fill(old, miss, held=before)
-    printed = provenance.printed_answers(old)
-    if "model" in provenance.solution_detail(old) and all(e.get("solution") and entry_id(e) in printed for e in old["entries"]):
-        old["solutions"] = provenance.drop_solution_detail(old)["solutions"]
+    detail = provenance.solution_detail(old)
+    hand = provenance.hand_lights(old)
+    if "model" in detail:
+        printed = provenance.printed_answers(old)
+    elif "blog" in detail:
+        printed = hand
+    else:
+        return
+    if not all(e.get("solution") and entry_id(e) in printed for e in old["entries"]):
+        return
+    worked = (old.get("solutions") or {}).get("workedOut") or {}
+    if any(line.get("solution") and f"{n}-offgrid" not in hand and f"{n}-offgrid" not in worked
+           for n, line in enumerate(old.get("offGrid") or (), 1)):
+        return
+    crossed = {(c["x"], c["y"]) for u in old.get("unclued") or () for c in u.get("cells") or ()}
+    for e in old["entries"]:
+        crossed.difference_update(cells(e))
+    if any(u.get("solution") and n not in read and crossed & {(c["x"], c["y"]) for c in u["cells"]}
+           for n, u in enumerate(old.get("unclued") or (), 1)):
+        return
+    solutions = provenance.drop_solution_detail(old)["solutions"]
+    if "model" in detail:
+        solutions["previousOrigin"] = "model"
+    old["solutions"] = {**solutions, "origin": "published"}
 
 
 def sync_printed(old, changed):

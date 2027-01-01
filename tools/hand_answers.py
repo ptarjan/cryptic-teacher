@@ -161,6 +161,7 @@ puzzle's own `alphabet` (Greek). A square the puzzle lists as empty (`fullSquare
 """
 import argparse
 import collections
+import copy
 import csv
 import datetime
 import hashlib
@@ -755,6 +756,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         had = [key for key in ("hand", "workedOut") if (puzzle.get("solutions") or {}).get(key)]
         failed = False
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
+        held_before, guessed = copy.deepcopy(puzzle), provenance.model_answers(puzzle)
         together = {(r[1], r[2]) for r in lines} if replace else set()
         mutual = clashing(puzzle, lines) if replace else None
         if turned:
@@ -776,6 +778,12 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
                                if not any(r == x[0] for x in out["refused"])]
             continue
         follow_lines(puzzle, was)
+        if not (post or model or turned):
+            # every light now read off the print: the key is the paper's, and a model's or write-up's detail goes
+            import file_archive_org_puzzles as archive
+            archive.settle_printed(puzzle, held_before, guessed, {entry_id(e): e.get("solution") for e in puzzle["entries"]
+                                                                 if e.get("solution") != was[entry_id(e)]},
+                                   (), read={r[1] for r in lines if r[2] == UNCLUED})
         why = stirred_lights.said(puzzle) and stir(puzzle, lines, stirred) or post and writeup_detail(puzzle, post) or any(r[2] == groups.OFF_GRID for r in lines) and rung_fault(puzzle)
         if not why and full_squares.KEY in puzzle:
             why = squares_fault(puzzle) or "; ".join(
