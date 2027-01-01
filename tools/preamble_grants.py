@@ -160,6 +160,8 @@ TWO_STEPS = "twoSteps"
 #: (Listener 3007: "Thirty-eight radial solutions run from the rim inwards, the other ten vice versa").
 TURNED_ABOUT = re.compile(r"(?i)\bvice versa\b|\bbackwards?\b|\brevers(?:e|ed|al)\b|\bcentre (?:to|towards) (?:the )?(?:circumference|rim|perimeter)\b"
                           r"|\b(?:from the centre|centre outwards)\b")
+#: The same said of a round grid's radial lights alone (Listener 2892: "radially outwards or inwards").
+EITHER_WAY = re.compile(TURNED_ABOUT.pattern + r"|\b(?:outwards?\s+or\s+inwards?|inwards?\s+or\s+outwards?)\b")
 #: A `solutionNote` by which each answer is entered as its odd letters and then its last one, so one of odd length has that letter
 #: twice (Listener 3769, "Miscellaneous Pieces": ONYCHIA goes in as OYHAA).
 ODD_THEN_LAST = re.compile(r"\bentered using only their odd letters and their final letter\b", re.I)
@@ -903,7 +905,7 @@ def used(puzzle, entry):
     out = {k for tree in [ann.get("wordplay"), *(ann.get("alsoWordplay") or [])] for k in _device_kinds(tree, ops)}
     if ann.get("definedByPreamble") is True and not pointed_at(puzzle, entry):    # which needs no grant, so uses none up
         out.add(NO_DEFINITION)
-    if (entry.get("alteration") or {}).get("builds") == "entered":
+    if (entry.get("alteration") or {}).get("builds"):
         out.add(BUILDS_ENTRY)
     if ann.get("removedWord"):
         out.add(REMOVED_WORD)

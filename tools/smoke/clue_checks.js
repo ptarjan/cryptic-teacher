@@ -4,7 +4,7 @@
 
 // The word the clue itself solves to: `alteration.from` where the grid holds it altered,
 // unless the wordplay builds the entry (builtLetters in formula.js).
-const clueWord = (e) => (e.alteration && e.alteration.builds !== "entered" && e.alteration.from)
+const clueWord = (e) => (e.alteration && e.alteration.builds === "beforeReversal") ? e.alteration.steps.at(-2).gives : (e.alteration && e.alteration.builds !== "entered" && e.alteration.from)
   || e.annotation.answer;
 
 const squares = (s) => String(s || "").replace(/&[#\w]+;/g, "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();

@@ -451,9 +451,31 @@ def _ana_in_deletion(node):
     return changed
 
 
+def _spare_in_fodder(tree):
+    """del(ana(A + B), X) or del(C + ana(A + B), X) with X a bare letter no clue word gives, as the same tree with X taken
+    out of the one piece that holds it, ana(A + del(B, X)); None where X stands twice or outside the anagram."""
+    parts = tree.get("parts") or []
+    if tree.get("op") != "deletion" or tree.get("indicators") or len(parts) != 2 or parts[1].get("op") or parts[1].get("words"):
+        return None
+    spare = W.letters(parts[1].get("gives") or "")
+    beside = parts[0]["parts"] if parts[0].get("op") == "charade" else [parts[0]]
+    leaves = [(top, leaf) for top in beside for leaf in (top["parts"] if top.get("op") == "anagram" else [top])]
+    if len(spare) != 1 or any(leaf.get("op") for _, leaf in leaves):
+        return None
+    holders = [(top, leaf) for top, leaf in leaves for ch in W.letters(leaf.get("gives") or leaf.get("words") or "") if ch == spare]
+    if len(holders) != 1 or holders[0][0].get("op") != "anagram":
+        return None
+    leaf = holders[0][1]
+    held = dict(leaf)
+    leaf.clear()
+    leaf.update({"op": "deletion", "parts": [held, parts[1]]})
+    return parts[0]
+
+
 def _ana_deletion(tree, clue, answer, a):
     """del(ana(F), D), which the evaluator refuses (the cut needs the anagram's letters in order), is the
-    composite anagram comp(F, D): the letters are F's minus D's and the answer gives the order. Both
+    composite anagram comp(F, D): the letters are F's minus D's and the answer gives the order. Where D is a letter
+    the clue does not speak of (a preamble's spare one), it comes out of the piece that holds it (_spare_in_fodder). Both
     indicators are kept (the deletion's first). Anagrams inside sub, a selection or a homophone stay
     refused: where the cut falls in the rearranged letters is not the clue's to say."""
     try:
@@ -462,9 +484,11 @@ def _ana_deletion(tree, clue, answer, a):
     except W.WordplayError as e:
         if ANA_DELETION_REFUSED not in str(e):
             return None
-    fixed = copy.deepcopy(tree)
-    if not _ana_in_deletion(fixed):
-        return None
+    fixed = _spare_in_fodder(copy.deepcopy(tree))
+    if fixed is None:
+        fixed = copy.deepcopy(tree)
+        if not _ana_in_deletion(fixed):
+            return None
     W.evaluate(copy.deepcopy(fixed), answer)
     new = W.render(fixed)
     W.parse(new, clue)

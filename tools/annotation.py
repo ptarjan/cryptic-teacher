@@ -59,10 +59,18 @@ def _clone(x):
     return copy.deepcopy(x)
 
 
+#: `alteration.builds` of an answer changed and then entered backwards, whose wordplay builds the changed form still forwards.
+BEFORE_REVERSAL = "beforeReversal"
+
+
 def alteration_from(entry):
     """The word the entry's wordplay builds where the preamble alters answers before entry: its
-    `alteration.from`, or None when it has none or builds the form entered (`builds: entered`)."""
+    `alteration.from`, or None when it has none or builds the form entered (`builds: entered`). With `builds:
+    beforeReversal` it is what the steps before the last, a reversal, give (Listener 2892: RESTATE, RESTTE, entered ETTSER)."""
     alt = (entry or {}).get("alteration")
+    if isinstance(alt, dict) and alt.get("builds") == BEFORE_REVERSAL:
+        steps = alt.get("steps") or []
+        return (steps[-2].get("gives") if len(steps) > 1 else None) or alt.get("from")
     if isinstance(alt, dict) and alt.get("from") and alt.get("builds") != "entered":
         return alt["from"]
     return None

@@ -1286,6 +1286,10 @@ STANDS = {
     # gap as dots. Neither is asked of a page being read or joined.
     "657d0f6753e879c0": "ee3be92dd251424c",  # the readKey: laptop_ocr.read_key, warm_first
     "26b4e879114eb73d": "fa190ad2988ed38d",  # file_gale_listener's join_key
+    # listener-2892 and -4269, 2027-01-01: the checks of an alteration take one more value of `builds`, which a person files, and the
+    # mends of a hint reach the lines of no light. Neither is asked of a page being read or joined.
+    "844d1ba652dd5312": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
+    "d7c279aa6c9f774b": "b0a92e553130a531",  # file_gale_listener's join_key
 }
 
 

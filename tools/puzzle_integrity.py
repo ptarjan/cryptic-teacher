@@ -3518,6 +3518,14 @@ def check_alterations(puzzle, flags):
         if not e.get("solution"):
             flags.append(("ALTERED", pid, f"{where}: an alteration with no solution to end on"))
             continue
+        if alt.get("builds") == annotation.BEFORE_REVERSAL:
+            ends = [s.get("op") for s in alt.get("steps") or []]
+            if not definitions.wordplay_builds_entry(puzzle, where):
+                flags.append(("ALTERED", pid, (f"{where}: `builds: beforeReversal`, but the preamble, as read in "
+                              f"preambleGrants, does not say this clue's wordplay builds the altered form")))
+            if len(ends) < 2 or ends[-1] != "reversal" or not preamble_grants.EITHER_WAY.search(preamble_grants.stated(puzzle) or ""):
+                flags.append(("ALTERED", pid, (f"{where}: `builds: beforeReversal` is for an answer altered and then, as the last "
+                              f"step, reversed, where the preamble has entries run either way")))
         if alt.get("builds") == "entered" and not definitions.wordplay_builds_entry(puzzle, where):
             flags.append(("ALTERED", pid, (f"{where}: `builds: entered`, but the preamble, as read in "
                           f"preambleGrants, does not say this clue's wordplay builds the form entered")))

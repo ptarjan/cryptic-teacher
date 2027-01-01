@@ -86,6 +86,20 @@ check("anaInDeletion: the new wp gives the answer", gives(a["wp"], CLUE, "PERHAP
 check("anaInDeletion: a wrong answer is not mended", not mend("anaInDeletion", {"wp": WP}, CLUE, "PERHAPT"))
 check("anaInDeletion: an anagram under sub is left alone",
       not mend("anaInDeletion", {"wp": "sub<lost>(ana<rare>([sapphire]), [someone]I, [a]A)"}, CLUE, "PERHAPS"))
+# A spare letter no word of the clue takes out (Listener 4269) comes out of the piece that holds it.
+for clue, answer, wp, want in (
+        ("Bill's bad luck \u2014 throw account out", "WROATH", "del(ana<out>([throw] + [account]AC), C)", "ana<out>([throw] + del([account]AC, C))"),
+        ("Hugo tormented castrated boar", "HOG", "del(ana<tormented>([Hugo]), U)", "ana<tormented>(del([Hugo], U))"),
+        ("Clumsy person messed up pli\u00e9 after school", "SCHLEP", "del([school]SCH +<after> ana<messed up>([pli\u00e9]), I)",
+         "[school]SCH +<after> ana<messed up>(del([pli\u00e9], I))")):
+    a = {"wp": wp}
+    check(f"anaInDeletion: {answer}, refused as written", not gives(wp, clue, answer))
+    check(f"anaInDeletion: {answer}, its spare letter goes from the one piece that holds it",
+          mend("anaInDeletion", a, clue, answer) and a["wp"] == want and gives(a["wp"], clue, answer), a["wp"])
+    check(f"anaInDeletion: {answer} misspelt stays refused", not mend("anaInDeletion", {"wp": wp}, clue, answer[:-1] + "X"))
+a = {"wp": "del(ana<out>([throw] + [hat]), H)"}
+check("anaInDeletion: a letter in two pieces is taken from neither", mend("anaInDeletion", a, "throw hat out", "THROWAT")
+      and a["wp"].startswith("comp<out>("), a["wp"])
 check("anaInDeletion: no clue or answer, no change", not mend("anaInDeletion", {"wp": WP}, "", ""))
 
 # noteLetters: a lone leaf of "keys" over an A-G answer is one note per letter

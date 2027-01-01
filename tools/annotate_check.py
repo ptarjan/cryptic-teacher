@@ -1114,8 +1114,10 @@ class Draft:
 
     @cached_property
     def by_id(self):
-        """{entry id: the entry as its hint is read against it} (read_by_id), of the corrected puzzle."""
-        return read_by_id(self.corrected["entries"], self.ann)
+        """{clue id: the entry, or the clue line of no light (offGrid) as one, that its hint is read against} (read_by_id), of
+        the corrected puzzle. Every mend finds the clue and the answer here (Listener 4269: 60 lines, none of them mended)."""
+        lines = {cid: groups.as_entry(self.corrected, cid) for cid, _ in groups.off_grid(self.corrected)}
+        return {**lines, **read_by_id(self.corrected["entries"], self.ann)}
 
     def row(self, eid):
         """The source_clue_wrong row filed for `eid`, or None."""
