@@ -1150,6 +1150,22 @@ def test_two_lines_make_each_body_between_them():
     assert "`partSquares` is of" in open_grid.part_page_faults(page(openGrid={"way": "cardinal", "partSquares": words}))[0]
 
 
+def test_a_label_that_prints_each_square_of_a_line_leaves_nothing_to_choose():
+    """Listener 2459: "B 7.6.9.1.8" is the column, then the row of each letter in turn."""
+    edges = {"top": {"labels": list("ABC")}, "left": {"labels": ["1", "2", "3"]}}
+
+    def page(path="1,0 1,2 1,1", label="B 1.3.2"):
+        return {"dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "looseClues": True, "openGrid": True, "edgeLabels": edges,
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("ACE", "BTG", "DAF"))],
+                "offGrid": [{"label": label, "clue": {"text": "x"}, "solution": "CAT", "path": path}]}
+    assert open_grid.printed_path(page(), page()["offGrid"][0]) == [(1, 0), (1, 2), (1, 1)]
+    assert open_grid.printed_path(page(), page(label="B 1.3")["offGrid"][0]) is None        # a row short: the fill lays it
+    assert open_grid.printed_path(page(), page(label="D 1.3.2")["offGrid"][0]) is None      # no such column
+    assert open_grid.faults(page()) == []
+    assert any("squares its label prints" in why for why in open_grid.faults(page(label="B 1.2.3")))
+
+
 def test_each_light_bends_once_and_ends_where_the_next_begins():
     """Listener 1430: a chain of lights from number to number, each with one bend, in a list of no order."""
     said = ("Every light changes direction once and only once. The last letter of each light is the initial letter of the next one. Numbers in the "

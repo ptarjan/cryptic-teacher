@@ -692,6 +692,9 @@ wherever the solve's own letters suit it), or from a solve that gives each line'
 0, of the square of each letter), which stays on the line in the file. Where the preamble says a word may be too long ("the ball is out (the word is too long)", Listener
 3520), a line's `path` may have fewer squares than its answer has letters: the letters past the edge are filed as the line's `out`, which
 the apply reads off the two, and the line has to go straight to the edge it leaves by (`open_grid.out_faults`). Where the preamble counts
+A line whose label prints the square of every letter, a column and then the rows in turn by `edgeLabels` ("B 7.6.9.1.8", Listener 2459),
+leaves the fill nothing to choose: its `path` must be those squares, and it costs the proof nothing (`open_grid.printed_path`).
+
 unclued entries on such a page ("Four long unclued entries", Listener 3398), a solve gives each with its path ("1-unclued") and they are filed as
 `uncluedPaths`, apart from `unclued`, which the page places and the app shows. They cross the lines as any line does, but as no clue proves
 their words, each costs the proof the choice of its letters (`open_grid.guess_bits`): one of the word list for a listed word in it, one of 26 for

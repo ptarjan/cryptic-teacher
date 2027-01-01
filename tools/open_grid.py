@@ -1536,6 +1536,21 @@ def named_ends(edges, label):
     return None if len(at) > 2 or None in at else (*at, None)[:2]
 
 
+#: A line's label that prints its whole path: the column, then the row of each letter in turn, "B 7.6.9.1.8" (Listener 2459).
+COLUMN_ROWS = re.compile(r"([A-Z]) (\d+(?:\.\d+)+)")
+
+
+def printed_path(puzzle, item):
+    """The squares that the label of the line `item` prints for its answer, by the names along the page's edges: a column and
+    one row a letter (COLUMN_ROWS). None where the label is no such list, names a square the edges do not, or has not one
+    row for each letter: the line is then laid by the fill's choice, and priced."""
+    found = COLUMN_ROWS.fullmatch((item.get("label") or "").strip())
+    if not found or len(rows := found[2].split(".")) != len(item.get("solution") or ""):
+        return None
+    squares = [square_named(puzzle.get("edgeLabels") or {}, found[1] + row) for row in rows]
+    return None if None in squares else [tuple(sq) for sq in squares]
+
+
 def named_faults(puzzle):
     """What is wrong with the lines' `starts` and `ends`: squares of the grid that the line's `label` names by the names
     along its edges, on a way that goes on from a first square (NAMED)."""
@@ -3204,24 +3219,33 @@ def laid_faults(puzzle, letters):
         out.append(f"openGrid: squares of several letters that no line runs through to show it: {bare[:5]}")
     if out or not any("path" in item for item in loose):
         return out
-    names, told = [], []
+    names, told, chosen = [], [], []
     for item in loose:
         run, word, why = stated_path(puzzle, item, None)
         if not why and any(letters.get(sq) != ch for sq, ch in zip(run, word)):
             why = "does not read along its path"
-        names.append(f"{item.get('label') or 'a line'} {item['solution']}")
-        told.append((run, word, next(iter(run), None)))
+        name = f"{item.get('label') or 'a line'} {item['solution']}"
+        page = printed_path(puzzle, item)
+        if not why and page and [tuple(sq) for sq in run] != page:
+            why = "does not run through the squares its label prints"
         if why:
-            out.append(f"openGrid: {names[-1]}: {why}")
-    if out:
+            out.append(f"openGrid: {name}: {why}")
+        elif page:
+            laid.append(run)        # the page laid it: no choice to price, and its crossings check the others
+        else:
+            chosen.append(item)
+            names.append(name)
+            told.append((run, word, next(iter(run), None)))
+    loose = chosen
+    if out or not loose:        # nothing the fill chose: nothing to prove
         return out
     # lists the page enters by methods of their own (SETS_APART) are priced one by one
     lists = [[id(item) for item in items] for _, items in loose_lists(puzzle)] if SETS_APART.search(preamble_grants.stated(puzzle)) else [
         [id(item) for item in loose]]
-    priced = [path_choices([line for item, line in zip(loose, told) if id(item) in ids], size) for ids in lists]
+    priced = [path_choices(mine, size) for ids in lists if (mine := [line for item, line in zip(loose, told) if id(item) in ids])]
     total, own = sum(bits for bits, _ in priced), [bits for _, each in priced for bits in each]
     # which mark each starts at: a choice of them all together, but of one line alone, told where every other starts, none is left
-    marks = {id(item) for item in starred(puzzle)[0]}
+    marks = {id(item) for item in starred(puzzle)[0]} & {id(item) for item in loose}
     where = [0 if id(item) in marks else log2(len(letters)) for item in loose]      # any other line, at any square
     total += log2(factorial(len(marks))) + log2(len(letters)) * (len(loose) - len(marks))
     return unproved(names, [run for run, _, _ in told], total, [bits + more for bits, more in zip(own, where)], laid)
