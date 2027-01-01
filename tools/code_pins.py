@@ -1589,6 +1589,10 @@ STANDS = {
     # annotation's wordplay, so no kept read or join changes. The keys named are those of master before the edit.
     "43b48db1bc2a8881": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "e0a3745dcdb640b8": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # source_rows.COUNTS_STATED reads "Number of letters refers to surname only" (Listener 805, the light a first name): counts_waived
+    # answers differently only for a preamble with those words. Reasoned, not measured on kept results.
+    "22edffaa67985128": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "9d10c7f1e03bb8bf": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 

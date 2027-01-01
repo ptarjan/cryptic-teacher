@@ -4770,6 +4770,26 @@ def test_a_page_s_count_rows_wait_while_its_puzzle_has_the_grid_s_own_numbers():
         assert typed.source_rows.printed_count_wrong("listener-0", "41-down", "4") == "5"
 
 
+def test_a_linked_light_with_no_line_of_its_own_points_to_its_head():
+    # "10 & 11U." names 11 down in the head's line and the down list skips 11 (Listener 805)
+    clues = {"10-across": {"text": "Clerical"}, "31-down": {"text": "Met"}, "35-down": {"text": "See 31"}}
+    groups = {"10-across": ["10-across", "11-down"], "31-down": ["31-down", "34-down", "35-down"]}
+    laid = typed.lineless_tails(clues, groups)
+    assert laid["11-down"] == {"text": "See 10 across", "ours": True}
+    assert laid["34-down"] == {"text": "See 31", "ours": True}
+    assert laid["35-down"] == {"text": "See 31"}  # a typed line stands as typed
+    assert set(laid) == {*clues, "11-down", "34-down"}  # no light outside a link
+    assert "11-down" not in typed.lineless_tails({}, groups)  # no head's line, no pointer
+
+
+def test_a_count_of_the_surname_only_is_not_the_lights():
+    said = "Number of letters refers to surname only—_e.g._ ‘ Lion's damp-proof home ’ (6)=DRYDEN=JOHN"
+    assert typed.source_rows.counts_waived({"preamble": said})
+    for other in ("Clues refer to surnames only.", "The number of letters refers to the light.",
+                  "Numbers of letters refer to each word of a surname."):
+        assert not typed.source_rows.counts_waived({"preamble": other}), other
+
+
 def test_a_linked_pointer_says_the_grids_number_in_the_join_and_the_printed_one_after():
     """The page's 3 across is the grid's 4 across, and 1 across is unclued: a tail still saying "See 3" was re-pointed at
     the unclued light across it."""

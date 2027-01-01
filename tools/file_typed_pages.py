@@ -4502,6 +4502,19 @@ def pointers_to(clues, heads):
     return out
 
 
+def lineless_tails(clues, groups):
+    """`clues` ({light: clue}, under the page's own numbers) with our pointer to the head laid on each light a link of
+    `groups` ({head: its lights, head first}) takes and no line of the page is headed by: "10 & 11U." names 11 down in the
+    head's own line, and the down list skips 11 (Listener 805). The join would lay it as a clue the reading lost."""
+    out = dict(clues)
+    for head, group in groups.items():
+        number, way = head.split("-")
+        for tail in group[1:]:
+            if head in out and tail not in out:
+                out[tail] = {"text": f"See {number}" + ("" if tail.endswith(f"-{way}") else f" {way}"), "ours": True}
+    return out
+
+
 def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
     """The joined `puzzle` (numbered as light_cells numbers `rows`) numbered as the page prints: each entry under its
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
@@ -14607,7 +14620,8 @@ def main(argv=None):
             mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
-                         for k, c in pointers_to({k: c for k, c in meant.items() if k in to_usual}, to_usual).items()}
+                         for k, c in pointers_to({k: c for k, c in lineless_tails(meant, groups).items() if k in to_usual},
+                                                 to_usual).items()}
                 meant.update({lid: {"text": "", "noCluePrinted": True} for lid in blank})
                 mine_ = set()
             sought = set(seen["seen"]) if seen.get("twice") else set()

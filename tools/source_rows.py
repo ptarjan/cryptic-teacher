@@ -464,6 +464,9 @@ COUNTS_STATED = re.compile(
     r"|\b(?:numbers?|figures?)\s+in\s+brackets\s+refers?\s+to\s+(?:the\s+words\s+indicated\b|first\s+names\b"
     r"|the\s+length\s+of\s+the\s+untreated\b|the\s+position\s+of\b)"
     r"|\blengths\s+of\s+all\s+three\s+words\b"
+    # or of one name of what the clue means, the light being another ("Number of letters refers to surname only", the
+    # light a first name: Listener 805)
+    r"|\bnumbers?\s+of\s+letters\s+refers?\s+to\s+(?:the\s+)?surnames?\s+only\b"
     r"|\blead\s+to\s+the\s+title\s+of\b[^.]{0,40}?\bas\s+indicated\s+in\s+parentheses\b"
     # or that answers go into the diagram in another size than their letters
     r"|\banswers?\b[^.]{0,40}?\b(?:written|inserted|entered)\b[^.]{0,30}?\b(?:in\s+half\s+as\s+many\s+squares"
