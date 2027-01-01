@@ -543,6 +543,11 @@ peony = "A peony (letters mixed)."
 check("a jumble the clue states is refused with no from", "gives no \"from\"" in "".join(mixed_clue(peony)))
 check("so is one whose clue opens with the word", mixed_clue("(mixed) Patagonian deity (Shaks.).", "SEBESOT"))
 check("the jumble with its from passes", not mixed_clue(peony, "ONSELEIN", {"46-across": "SELENION"}))
+check("one holding a letter its from lacks is refused, the letters named",
+      "no jumble of SELENION, which lacks its I/U" in "".join(mixed_clue(peony, froms={"46-across": "SELENION"})))
+check("one the clue says is short of letters passes", not mixed_clue(
+    "contendunt ludo et fulva — harena (letters mixed and 3 missing).", "LACTTN", {"46-across": "LUCTANTUR"}))
+check("one the clue says has a letter added passes", not mixed_clue("A peony (letters mixed and one added).", "ONSELEINS", {"46-across": "SELENION"}))
 check("notAltered lets the jumble stand", not mixed_clue(peony, stand={"46-across"}))
 check("a light left blank is not asked about its jumble", not mixed_clue(peony, skip={"46-across"}))
 check("a mixture of other lights is not one of this", not mixed_clue("(11 with mixed 40) Aries usually figures in them.", "ZODIACX"))

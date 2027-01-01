@@ -2646,13 +2646,24 @@ def check_said_mixed(puzzle, fill, froms, stand=(), skip=()):
     problems: nothing shows they are a jumble of anything (ONSILEIU for "A peony (letters mixed)", which is ONSELEIN, from
     SELENION; its wrong I and the one in ABICICRA held each other up). In the Listeners of 1930-39 it fires on none of the 8 such
     answers the paper's key gives, each of which has its `from`, and on 3 of the 4 a model filled, which have none.
+    Nor may one hold a letter its `from` lacks (ONSILEIU from SELENION, which fill_alterations reads as a substitution), unless
+    the bracket adds one: this fires on none of the 9 in the Listeners that have a `from`.
     `stand`: the entry ids the fill says go in as clued (its "notAltered"). `skip`: those not asked."""
     problems = []
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         answer = held_letters(puzzle, fill.get(eid) or "", normalise)
         said = LETTERS_MIXED.search(entry["clue"].get("text") or "")
-        if said and answer and eid not in stand and eid not in skip and not dict(froms).get(eid) and answer not in wordplay._lexicon_words():
+        if not said or not answer or eid in stand or eid in skip:
+            continue
+        if whole := held_letters(puzzle, dict(froms).get(eid) or "", normalise):
+            over = "".join(sorted((Counter(answer) - Counter(whole)).elements()))
+            if over and not re.search(r"(?i)\b(?:add|extra)", said[0]):
+                problems.append(
+                    f"{eid}: the clue says {said[0]!r}, but {answer} is no jumble of {whole}, which lacks its {'/'.join(over)}. If {whole} "
+                    f"is what the rest of the clue defines, jumble its own letters and reparse the crossing answers that refuse them; "
+                    f"if not, find the word that has these letters. If the clue means something else, add \"notAltered\": true to the entry")
+        elif answer not in wordplay._lexicon_words():
             problems.append(
                 f"{eid}: the clue says {said[0]!r}, but {answer} gives no \"from\", so nothing shows it is a jumble of a word. Which word "
                 f"does the rest of the clue define, and has it just these letters, less any the clue says are missing? If so add it as "
