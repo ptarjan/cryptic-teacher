@@ -2102,7 +2102,7 @@ def lopsided_parts(rows, diagrams, clues, loose):
     prints its count, which parted_page then holds to its lights, every light to a line."""
     if square_parts(diagrams) or rows == [r[::-1] for r in rows[::-1]]:
         return None
-    if loose or not clues or not all(map(parted_pages.counted, clues.values())):
+    if loose or not clues or not all(map(barred_lights.length_of, clues.values())):
         return "held: the typed grid is not half-turn symmetric, and not every clue line prints the count that bears it out"
     return None
 

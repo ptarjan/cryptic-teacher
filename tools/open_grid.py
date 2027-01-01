@@ -4334,7 +4334,7 @@ def faults(puzzle):
         return out + why
     if way_of(puzzle) == "cited":
         out += cited_page_faults(puzzle)
-        if out or not all(e.get("solution") for e in entries):
+        if out or not all("solution" in e for e in entries):      # a row left wholly empty is solved, as ""
             return out
         return cited_faults(puzzle, {sq: part for e in entries for sq, part in zip(cells(e), parts(e))})
     if says_cites(puzzle):

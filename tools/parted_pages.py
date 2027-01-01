@@ -54,6 +54,7 @@ import enumeration
 import grid_parts
 import groups
 import line_squares
+from barred_lights import length_of
 from grid_lights import read_grid
 
 PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
@@ -150,11 +151,6 @@ def frame(rows, names, told):
             **({"blank": paper} if any("o" in row for row in paper) else {})}, None
 
 
-def counted(clue):
-    """The letters a clue's count makes, 0 for a clue that prints none."""
-    return sum(enumeration.counts(clue.get("enumeration") or "")) or (enumeration.worded(clue.get("text")) or (0,))[0]
-
-
 def printed_lines(clues, loose):
     """The page's clue lines as `offGrid` items: `clues` ({"7-across": clue}), Across and then Down, and the .loose ones."""
     out, under = [], None
@@ -185,7 +181,7 @@ def lay(lines, may, told, size):
         lights, name = may.get(key) or [], f"[{line.get('label')}]" + (f" {key[1]}" if key else "")
         if not lights:
             return None, None, f"the clue {name} names no light with a clue"
-        lengths, count = [size[at] for at in lights], counted(line["clue"])
+        lengths, count = [size[at] for at in lights], length_of(line["clue"])
         if len(lights) == 1 and not spare:
             if total[key]:
                 return None, None, f"two clues {name} for one light"
@@ -264,7 +260,7 @@ def lay_listed(lines, puzzle, may, size):
             return held(f"the list {heading!r} of a diagram is typed after one that names none")
         said = f"[{line.get('label')}] of {heading!r}"
         found = [at for to in ("across", "down") if way in (None, to) for at in may.get((name, to), ()) if grid_parts.holds(part, *at[1])]
-        clue, count, tails = line["clue"], counted(line["clue"]), []
+        clue, count, tails = line["clue"], length_of(line["clue"]), []
         if linked := LINKED.match(clue.get("text") or ""):
             tails = LINK.findall(linked[0])
             clue = {**clue, "text": clue["text"][linked.end():]}
@@ -327,7 +323,7 @@ def lay_ordered(lines, told, called, size):
         many[part["name"], way] += 1
         if many[part["name"], way] > len(lit):
             return None, f"more clues than the {len(lit)} lights of {part['name']} {way}"
-        if (count := counted(line["clue"])) and count not in {size[at] for at in lit}:
+        if (count := length_of(line["clue"])) and count not in {size[at] for at in lit}:
             return None, f"a clue of {part['name']} {way} counts {count} letters, and no light of it has as many"
     if lost := [p["name"] for p in told["parts"] if not any(name == p["name"] for name, _ in many)]:
         return None, f"no list names the diagram {lost[0]!r}"
@@ -371,7 +367,7 @@ def layered_page(fgl, laid, told, rows, names, preamble, called, boxed=frozenset
         return None, (), f"no light {odd[0][1]} starts at {odd[0][0]}"
     size = {(n, way): len(lights[way, start]) for (n, way), start in at.items()}
     if wrong := [f"{n} {way} counts {k}, its light has {size[n, way]}" for (n, way), clue in clued.items()
-                 if (k := counted(clue)) and k != size[n, way]]:
+                 if (k := length_of(clue)) and k != size[n, way]]:
         return None, (), "; ".join(wrong[:3])
     named = {(way, at[n, way]) for n, way in (*clued, *bare)}
     idle = [f"{way} from row {start[0]}, column {start[1]}" for (way, start), run in lights.items() if len(run) > 2 and (way, start) not in named]
@@ -418,7 +414,7 @@ def squares_named(told, rows, names, lines, typed):
     for line, (part, way) in zip(lines, theirs, strict=True):
         if part["prints"] == "squares":
             at = [square for square, name in names.items() if name == line.get("label") and grid_parts.holds(part, *square)]
-            size = counted(line["clue"])
+            size = length_of(line["clue"])
             if len(at) != 1 or not way or not size:
                 return None, None, f"the clue {line.get('label')!r} of {part['name']} names no one square, way and count"
             run = line_squares.along(at[0], way, size)
@@ -457,7 +453,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     if told["unnumbered"] and not listed:
         return None, (), "\"unclued unnumbered\" goes with \"clues listed\""
     shorts = {(part["name"], name, way) for line, (part, name, way, _) in zip(lines, listed_keys(lines, told["parts"]), strict=True)
-              if name and (way or counted(line["clue"]) == 2)} if listed else set()
+              if name and (way or length_of(line["clue"]) == 2)} if listed else set()
     # a run of two squares that no clue names is no light (reconstruct_grid.grid_of)
     runs, every = [], rg.light_cells(rows)
     for (_, way), cells in every.items():

@@ -176,7 +176,7 @@ hinted["offGrid"][0]["annotation"]["definitions"][0].update(text="for skirt", at
 check("one that is not in the turned words is refused", True, any(
     "for skirt" in m for m in validate_annotations.validate_puzzle(hinted, {})[1]))
 
-NOTED = puzzle([entry(1, "Hsld drgs hrm (anag.)", "WISHTONWISH", "Show with sin (anag.)"), entry(2, "Dance", "HULA")],
+NOTED = puzzle([entry(1, "Hsld drgs hrm (anag.)", "WISHTONWISH", "Show with sin (anag.)"), entry(2, "Wzmxv", "HULA", "Dance")],
                clueCode={chr(65 + i): chr(90 - i) for i in range(26)})
 check("a note the page prints in clear after a coded clue stays in clear", "", said(NOTED))
 for what, to in (("the note left out of the reading", "Show with sin"), ("the words before the note decoded wrong", "Shop with sin (anag.)")):

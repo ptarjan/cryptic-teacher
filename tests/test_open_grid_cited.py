@@ -13,10 +13,13 @@ SAID = "In the clues, a square is denoted by two letters: its column's, then its
 
 def page():
     """Two lines, sharing the square AX. The last row's squares are named by no clue."""
+    def row(n, split):      # a row as a fill files it: its letters, and what each square holds
+        return {"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4, "clue": {"lines": []},
+                "solution": split.replace("/", ""), "split": split}
+
     def line(label, text, count, answer):
         return {"label": label, "clue": {"text": text, "enumeration": count}, "solution": answer}
-    entries = [{"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4, "clue": {"lines": []},
-                "solution": word} for n, word in ((1, "C/A//T"), (2, "O/W//"), (3, "///"))]
+    entries = [row(n, split) for n, split in ((1, "C/A//T"), (2, "/W//"), (3, "///"))]
     return {"preamble": SAID, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "cited"},
             "squareLabels": [[""] * 4 for _ in range(3)], "dimensions": {"cols": 4, "rows": 3},
             "edgeLabels": {"top": {"labels": list("ABCD")}, "right": {"labels": list("XYZ")}},
@@ -74,10 +77,10 @@ def test_where_the_preamble_blacks_in_the_unlisted_squares_they_hold_nothing():
 
     def filled(p):
         p["preamble"] = black
-        p["entries"][2]["solution"] = "E///"
+        p["entries"][2].update(solution="E", split="E///")
     assert "has them blacked in" in faults(filled)
     assert faults(lambda p: p.update(preamble=black)) == ""
-    assert faults(lambda p: p["entries"][2].update(solution="E///")) == ""
+    assert faults(lambda p: p["entries"][2].update(solution="E", split="E///")) == ""
 
 
 def test_an_unsolved_page_owes_no_letters():

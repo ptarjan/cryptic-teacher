@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import _calls
 import full_squares
 import settled_grid
 
@@ -21,3 +22,7 @@ def test_the_other_lights_are_still_held():
 
 def test_halves_said_of_the_word():
     assert full_squares.HALVED.search("Each answer is to be entered in half as many squares as the word contains letters")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

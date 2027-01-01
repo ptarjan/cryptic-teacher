@@ -12,6 +12,7 @@ import puzzle_integrity
 import reconstruct_grid
 import settled_grid
 import solve_packet
+import source_rows
 from test_lettered import CASED, ROWS, SAID, SUMS
 
 NOTE = f"preamble: {SAID} Every entry is a whole number and none of them begins with a zero.\n"
@@ -72,6 +73,12 @@ def faults(puzzle):
     return [why for kind, _, why in flags if kind != "PROV"]
 
 
+def written(puzzle):
+    """A page of sums with the `numeric` that puzzle_write stamps on filing; the shown page has not been through it."""
+    assert source_rows.number_clues(puzzle)
+    return {**puzzle, "numeric": True}
+
+
 def test_a_page_with_no_clue_and_sides_with_no_letter(tmp_path, monkeypatch):
     rows, printed = ["....."] * 5, {(0, 1): "a", (0, 2): "b", (0, 3): "c", (1, 0): "d", (2, 0): "e", (3, 0): "f"}
     sides = [(0, 0, "across"), (4, 0, "across"), (0, 0, "down"), (0, 4, "down")]
@@ -127,7 +134,7 @@ def test_a_lettered_light_walled_off_on_a_page_of_loose_lines(tmp_path, monkeypa
                                                           "note.txt": "preamble: Each line is the sum of two lights.\n"}, settled=lines)
 
     result, p = of_lines(tmp_path / "used", letters.values())
-    assert passes(result) and faults(p) == [], (result, p and faults(p))
+    assert passes(result) and faults(written(p)) == [], (result, p and faults(written(p)))
     assert [(e["label"], e["direction"], e["length"]) for e in p["entries"] if e.get("uncrossed")] == [(letters[3, 0], "across", 7)]
     # a light whose letter no line uses is not marked, and the gate refuses it
     assert "crossing nothing" in of_lines(tmp_path / "unused", [name for name in letters.values() if name != letters[3, 0]])[0]
@@ -226,7 +233,7 @@ def test_a_light_of_one_square_on_a_page_of_loose_lines_is_not_missing_a_clue(tm
     loose = "".join(f"= [{k}] {name} + {name}.\n" for k, name in enumerate(LETTERS.values(), 1))
     result, p = _listener_page.filed(folder, monkeypatch, {"grid": "\n".join(WALLED) + "\n", "numbers": number_lines(LETTERS), "txt": "", "loose": loose,
                                                            "note.txt": "preamble: Each line is the sum of two lights.\n"}, settled=lines)
-    assert passes(result) and faults(p) == [], (result, p and faults(p))
+    assert passes(result) and faults(written(p)) == [], (result, p and faults(written(p)))
     assert [e["clue"] for e in p["entries"] if e["length"] == 1] == [{"lines": []}] * 2
 
 
