@@ -5380,16 +5380,25 @@ def meant_typed(pid, clues):
     return {k: (text, meant[k]["enumeration"]) for k, (text, _) in clues.items()}, printed
 
 
+def printed_line(light, was):
+    """(the light a reader types the printed line `was` of a CLUE_NUMBER_WRONG row under, the words and count after its
+    number), or None for a line that opens on no number. The line stands in the row's own list ("22 Words (7)"), or in the
+    other, which the row then names before it: "D 26 See 29" is an across light's pointer set at the foot of the Down list."""
+    if m := re.match(r"(?:([AD]) )?(\d+) (.+)", was or ""):
+        way = {"A": "across", "D": "down"}.get(m[1], light.split("-")[1])
+        return f"{int(m[2])}-{way}", m[3]
+    return None
+
+
 def moved_clues(pid, clues):
     """`clues` ({light: (text, count)}) with a clue the page prints under another light's number moved to its own: each
     CLUE_NUMBER_WRONG row of `pid` whose printed line ("22 Words (7)") is the words typed there, its own light left
     untyped."""
     out = dict(clues)
     for (row_pid, light), (was, belongs, _why) in source_rows.CLUE_NUMBER_WRONG.items():
-        if row_pid != pid or not was or light in out or not (m := re.match(r"(\d{1,2}) (.+)", was)):
+        if row_pid != pid or light in out or not (line := printed_line(light, was)):
             continue
-        at = f"{int(m.group(1))}-{light.split('-')[1]}"
-        said = held_copies.COUNT.sub("", m.group(2))
+        at, said = line[0], held_copies.COUNT.sub("", line[1])
         if at in out and held_copies.words(out[at][0]) == held_copies.words(said):
             out[light] = out.pop(at)
     return out
@@ -5400,16 +5409,15 @@ def moved_lines(pid):
     cannot first be typed beside the number's own."""
     out = {}
     for (row_pid, light), (was, _belongs, _why) in source_rows.CLUE_NUMBER_WRONG.items():
-        if row_pid == pid and was and (m := re.match(r"(\d{1,2}) (.+)", was)):
-            said = held_copies.COUNT.sub("", m.group(2))
-            out[f"{int(m.group(1))}-{light.split('-')[1]}", held_copies.words(said)] = light
+        if row_pid == pid and (line := printed_line(light, was)):
+            out[line[0], held_copies.words(held_copies.COUNT.sub("", line[1]))] = light
     return out
 
 
 def renumbered_by(pid, by, clues):
     """`by` ({light: readers}) under the lights moved_clues() left the clues on."""
-    moved = {light: f"{int(re.match(r"\d+", was)[0])}-{light.split('-')[1]}" for (row_pid, light), (was, _, _) in
-             source_rows.CLUE_NUMBER_WRONG.items() if row_pid == pid and was and light in clues}
+    moved = {light: line[0] for (row_pid, light), (was, _, _) in source_rows.CLUE_NUMBER_WRONG.items()
+             if row_pid == pid and light in clues and (line := printed_line(light, was))}
     return {**by, **{light: by[at] for light, at in moved.items() if light not in by and at in by}}
 
 
@@ -5417,8 +5425,8 @@ def own_left(pid, clues, own):
     """`own` ({light: our reading's line}) less the lines at the printed number's light of each clue a CLUE_NUMBER_WRONG
     row of `pid` moved off it, where `clues` leaves that light with none: it can then be one the page prints no clue for
     (unprinted_of)."""
-    left = {f"{int(re.match(r"\d+", was)[0])}-{light.split('-')[1]}" for (row_pid, light), (was, _, _) in
-            source_rows.CLUE_NUMBER_WRONG.items() if row_pid == pid and was and light in clues} - set(clues)
+    left = {line[0] for (row_pid, light), (was, _, _) in source_rows.CLUE_NUMBER_WRONG.items()
+            if row_pid == pid and light in clues and (line := printed_line(light, was))} - set(clues)
     return {k: v for k, v in own.items() if k not in left}
 
 

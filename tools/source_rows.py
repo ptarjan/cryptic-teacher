@@ -1210,6 +1210,7 @@ DIAGRAM_BAR_WRONG = load_source_table("diagram_bar_wrong")
 # The clue lists a copy numbers wrong or leaves a clue out of, more than andlit_azed.clue_sequence reads by order alone:
 # {(puzzle id, entry id): (the clue's first line as printed, that line as the light's own number makes it, why)}. A
 # clue left out has None for its printed line, and for the other too when nothing proves its words: it files missing.
+# A printed line set in the other list from its light's names that list first ("D 26 See 29", file_typed_pages.printed_line).
 CLUE_NUMBER_WRONG = load_source_table("clue_number_wrong")
 
 
