@@ -9,6 +9,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import copy
 import hashlib
 import json
+import re
 import tempfile
 from pathlib import Path
 import _path  # puts tools/ on sys.path
@@ -362,8 +363,8 @@ filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
 check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
 # A grid filed whole through --grids where some clues hold no light, or some lights no clue.
-def through(of, lines=None, bars=None):
-    """What apply_grids says of `of`, three readers alike, writing nothing."""
+def through(of, lines=None, bars=None, write=False):
+    """What apply_grids says of `of`, three readers alike, writing nothing unless told."""
     d = Path(tempfile.mkdtemp())
     for r in "abc":
         (d / "in" / r).mkdir(parents=True)
@@ -374,7 +375,7 @@ def through(of, lines=None, bars=None):
         (d / "bars" / "1.json").write_text(json.dumps({"bars": bars}))
     find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
     try:
-        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], lines_of=lines and {"1": lines}, bars=bars and d / "bars")
+        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], write, lines_of=lines and {"1": lines}, bars=bars and d / "bars")
     finally:
         H.puzzle_paths.find = find
     return got["refused"][0][1] if got["refused"] else "filed"
@@ -505,6 +506,52 @@ for name, got, said in (
 H.MISSING_BARS = held_table
 filed_puzzles = [line.split("\t") for line in held_table.read_text().splitlines()[1:]]
 check("each row on file says what was seen", all(len(r) == 4 and r[3] for r in filed_puzzles))
+
+
+# A bar only the print has (Listener 3055): only where a row cites the page read, and the clue counts the light the bar makes.
+held_table, H.ADDED_BARS = H.ADDED_BARS, Path(tempfile.mkdtemp()) / "solution_bars_added.tsv"
+over = {**copy.deepcopy(barred), "bars": ["r..", "...", "..."]}
+
+
+def adopted(bars, *rows, count="2", url="https://x.org/GM1&u", of=over):
+    """(why not, the puzzle after) of a 3x3 whose 2-down counts `count`, `rows` on file."""
+    H.ADDED_BARS.write_text("puzzle\tbar\tsolution\tlight\tseen\n" + "".join("\t".join(r) + "\n" for r in rows))
+    got = copy.deepcopy(of)
+    next(e for e in got["entries"] if entry_id(e) == "2-down")["clue"]["enumeration"] = count
+    return H.adopt_bars(got, bars, url), got
+
+
+cited, has = ("times-1", "row 2 column 3 below", "GM1", "2-down", "looked at enlarged"), ["r..", "..b", "..."]
+why, got = adopted(has, cited)
+check("a bar only the print has is taken on its row", why is None and got["bars"] == has and H.bars_fault(got, has) is None)
+check("its light is cut to it, and the bar listed", got["barsLeftOut"] == {"added": [[1, 2, "b"]]}
+      and [e["length"] for e in got["entries"] if entry_id(e) == "2-down"] == [2])
+for name, (why, got), said in (
+        ("not off another page", adopted(has, cited, url="https://x.org/GM2"), "not the one it cites"),
+        ("nor where the print lacks it", adopted(["r..", "...", "..."], cited), "the print has no such bar"),
+        ("nor where no clue counts the light it makes", adopted(has, cited, count="3"), "2-down counts 3, and the bar makes it 2"),
+        ("nor where the clue has no count", adopted(has, cited, count=""), "counts nothing"),
+        ("nor where the puzzle has it", adopted(has, cited, of=barred), "has it already"),
+        ("nor for a light it does not cut", adopted(has, (*cited[:3], "1-down", "x")), "does not cut 1-down")):
+    check(name, said in (why or "") and "barsLeftOut" not in got)
+why, got = adopted(has, ("times-2", *cited[1:]))
+check("another puzzle's row takes nothing, and the bar holds the print", why is None and "1 bars are not" in H.bars_fault(got, has))
+why, got = adopted([".r.", "..b", "..."], cited)
+check("every other side still holds it", why is None and "2 bars are not" in H.bars_fault(got, [".r.", "..b", "..."]))
+H.ADDED_BARS = held_table
+check("each added bar on file cites a page and says what was seen", all(
+    len(r) == 5 and re.fullmatch(r"row \d+ column \d+ (right|below)", r[1]) and all(r)
+    for r in (line.split("\t") for line in held_table.read_text().splitlines()[1:])))
+noted = copy.deepcopy(blank)
+noted["entries"][2]["annotationWithheld"] = {"why": "its answer is not filed", "clue": noted["entries"][2]["clue"].get("text", "")}
+written, keep = [], H.write_puzzle_file
+H.write_puzzle_file = lambda path, filled: written.append(filled)
+try:
+    said = through(noted, write=True)
+finally:
+    H.write_puzzle_file = keep
+check("a note on why a light has no hint goes when the print answers it", said == "filed"
+      and [e["solution"] for e in written[0]["entries"]] == ["CAT", "COW", "TEA"] and "annotationWithheld" not in written[0]["entries"][2])
 
 
 # A misprinted number (Listener 3492's solution is headed "4392: Crewel by Kea"): the title, the setter and the bars name it.

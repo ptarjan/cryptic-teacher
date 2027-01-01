@@ -123,11 +123,13 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     that its first row is level with; or `below`, and the column; negative where it starts
     above or left of the grid's first, as a row that runs out beyond both sides does: `beside: below -2`), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
     The filer judges the page without it, by whatever route its clues take, and lays it on last.
-- `barsLeftOut`: `{"added": [[row, column, "r"|"b"]], "notAdopted": [...]}`, from 0: bars the printed diagram leaves out, which its
+- `barsLeftOut`: `{"added": [[row, column, "r"|"b"]], "notAdopted": [...]}` (the second where there are any), from 0: bars the printed diagram leaves out, which its
   printed solution shows (Listener 3100). `bars` has the added ones; the diagram as printed is `bars` without them. `notAdopted` records
   the other sides where the solution's print differs from `bars`; none of them is filed. Told to the filer as `--told`'s "barsLeftOut"
   with a "solution" proof (`file_typed_pages.solution_proven`), which takes all of: the printed numbers fit with the added bars and not
   without them, two readings of the solution agree on a letter in every square, and both show every added bar.
+  For a puzzle filed before its solution (Listener 3055), a row of `tools/data/solution_bars_added.tsv` gives the bar, and
+  `hand_answers.adopt_bars` takes it only off the page the row cites and where the clue counts the light it makes.
 - `solid`: the parts are a cube (`tools/cube.py` has the rules and the checks). It is not for an `openGrid`, whose way `block` says it.
   - `"layers"`: the parts, all of one size, are its layers in order, and one numbering runs on over them, 1, 2, 3 ... along the rows of the
     first, then of the next (Listeners 1177, 1302, 1663, 2713). A number stands where a light starts across, down or through, which may be a

@@ -583,7 +583,7 @@
   "barsLeftOut": {
    "description": "Bars the printed diagram leaves out and a printed solution shows (Listener 3100), in `bars` already. `added`: each as [row, column, `r` (right of the square) or `b` (below it)], from 0. `notAdopted`: every other side, told the same way, where a reading of that solution's print differs from the filed grid (file_typed_pages.solution_proven).",
    "type": "object",
-   "required": ["added", "notAdopted"],
+   "required": ["added"],
    "additionalProperties": false,
    "properties": {
     "added": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"anyOf": [{"type": "integer", "minimum": 0}, {"enum": ["r", "b"]}]}}},

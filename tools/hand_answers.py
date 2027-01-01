@@ -92,7 +92,8 @@ A solution the paper headed with another puzzle's number is taken where data/sol
 the puzzle's own and not the captioned one's (caption_slip).
 
 A print that leaves out a bar of the puzzle's own grid is taken where data/solution_bars_missing.tsv names that side, on two readings of the
-puzzle's page that both have it (bars_left_out); a bar the print has and the puzzle lacks is refused always. The answers of clues with no light
+puzzle's page that both have it (bars_left_out). A bar the print has and the puzzle's page lacks is refused, but where data/solution_bars_added.tsv names
+that side and the solution's page, and a clue counts the light it makes (adopt_bars): the puzzle then has it, as `barsLeftOut`. The answers of clues with no light
 (`offGrid`) are not on the print: those filed stay, and a puzzle with one unanswered is refused. In --lines, where every clue line has its
 light, lights left over are the ones the page does not clue.
 
@@ -676,7 +677,7 @@ def bars_left_out(puzzle, table=None):
 
 def bars_fault(puzzle, bars):
     """Why `bars`, a printed solution's thick lines, are not `puzzle`'s own, or None: each side between two squares of its
-    lights is compared. A bar the print has and the puzzle lacks is always a fault; one it leaves out is none where
+    lights is compared. A bar the print has and the puzzle lacks (adopt_bars is before this) is always a fault; one it leaves out is none where
     bars_left_out has it."""
     if not bars:
         return "a barred grid, and no bars were read off the print"
@@ -694,6 +695,40 @@ def bars_fault(puzzle, bars):
         return f"{MISSING_BARS.name} says the print leaves out a bar it does not: {', '.join(stale)}"
     off = [side for side, ours in off.items() if not (ours and side in left_out)]
     return f"{len(off)} bars are not the puzzle's: {', '.join(off[:4])}" if off else None
+
+
+#: The bars only the printed solution has, each wanted by the length its clue counts: puzzle, "row 5 column 13 right", the solution's page
+#: (its document id, which the page's URL names), the clue whose light it ends, and what was seen on both pages.
+ADDED_BARS = Path(__file__).resolve().parent / "data" / "solution_bars_added.tsv"
+
+
+def adopt_bars(puzzle, bars, url, table=None):
+    """Why a bar ADDED_BARS gives `puzzle` does not stand, or None once each is in its `bars` and `barsLeftOut`, and the light it ends is
+    cut to it. A row stands only where the page at `url` is the one it cites, `bars`, read off that page, have the side, the puzzle's
+    own do not, and the clue it names counts exactly the squares up to it, and not the whole light."""
+    for line in (table or ADDED_BARS).read_text(encoding="utf-8").splitlines()[1:]:
+        pid, side, page, light, _ = line.split("\t")
+        if pid != puzzle["id"]:
+            continue
+        said = re.fullmatch(r"row (\d+) column (\d+) (right|below)", side)
+        y, x, mark = int(said[1]) - 1, int(said[2]) - 1, said[3][0]
+        entry = next(e for e in puzzle["entries"] if entry_id(e) == light)
+        run, count = squares(entry), re.findall(r"\d+", entry["clue"].get("enumeration") or "")
+        beyond = (x + 1, y) if mark == "r" else (x, y + 1)
+        kept = next((k for k, pair in enumerate(zip(run, run[1:]), 1) if pair == ((x, y), beyond)), None)
+        held = puzzle["bars"][y][x]
+        why = ("the page read is not the one it cites" if page not in url
+               else "the print has no such bar" if not bars or bars[y][x] not in (mark, "+")
+               else "the puzzle has it already" if held in (mark, "+")
+               else f"it does not cut {light}" if kept is None or "cells" in entry or len(entry.get("group") or ()) > 1
+               else f"{light} counts {'-'.join(count) or 'nothing'}, and the bar makes it {kept}" if sum(map(int, count)) != kept else None)
+        if why:
+            return f"{side}: {ADDED_BARS.name} gives the puzzle this bar of the print's, but {why}"
+        row = puzzle["bars"][y]
+        puzzle["bars"][y] = row[:x] + (mark if held == "." else "+") + row[x + 1:]
+        entry["length"] = kept
+        puzzle.setdefault("barsLeftOut", {"added": []})["added"].append([y, x, mark])
+    return None
 
 
 def plain(entry, altered):
@@ -1238,6 +1273,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
         mine = (altered or {}).get(str(puzzle["number"])) or {}
         proofs, proved = (proofs_of or {}).get(str(puzzle["number"])), {}
+        if "bars" in puzzle and (why := adopt_bars(puzzle, thick, url)):
+            out["refused"].append((pid, why))
+            continue
         lay_radials(puzzle)
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
         if in_figures(puzzle, readings):
@@ -1374,6 +1412,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)].replace("/", "")
+            if e["solution"] != was[entry_id(e)]:
+                e.pop("annotationWithheld", None)   # it was about the old answer, or there being none
             e.pop("split", None)
             if "/" in answers[entry_id(e)]:
                 e["split"] = answers[entry_id(e)]
