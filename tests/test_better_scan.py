@@ -180,6 +180,42 @@ def the_list_loads():
     check(not parked & {e.id for e in entries.values() if e.reason == S.BY_HAND}, "one parked for its form is not here")
 
 
+def a_puzzle_on_the_site_is_set_aside_until_finished():
+    on = set_aside.on_site
+    listed = {"listener-1": "why"}
+    check(on("listener-1", True, False, None, listed) == "why", "a listed puzzle with no hints is set aside")
+    check(on("listener-1", True, True, None, listed) is None, "answered and hinted, it no longer is")
+    check(on("times-1", False, False, "numbers", {}) == set_aside.ONSITE["numbers"], "a number puzzle with no answers")
+    check(on("times-1", True, False, "numbers", {}) is None, "solved, it only waits for hints")
+    check(on("times-1", False, False, None, {}) is None, "with no reason it stays in its pile")
+
+
+def the_on_site_list_loads_and_refuses_a_bad_line():
+    check(set_aside.load_later(), "the real list loads")
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "later.tsv"
+        for bad in ("listener-1\tno date\n", "listener-999999\tNot a puzzle we hold\t2027-01-01\n",
+                    "listener-1079\t" + "word " * 21 + "\t2027-01-01\n"):
+            path.write_text(bad)
+            try:
+                set_aside.load_later(path)
+                check(False, f"took {bad!r}")
+            except ValueError:
+                pass
+
+
+def the_piles_fall_by_what_is_set_aside():
+    def row(n, **more):
+        return {"id": f"times-{n}", "series": "times", "hasSolutions": False, "annotated": False, **more}
+    rows = [row(1, later="numbers"), row(2, later="withheld", hasSolutions=True), row(3)]
+    before = progress.index_counts([{**r, "later": None} for r in rows], {})["times"]
+    after = progress.index_counts(rows, {})["times"]
+    check(before == [3, 1, 0] and after == [3, 1, 0, 1, 0], f"only the unsolved one is set aside: {after}")
+    was, now = (progress.split([10, 10, *c[:3], None, None, None, *c[3:]], {}) for c in (before, after))
+    check(now.target == was.target - 1 and now.piles["answers"] == was.piles["answers"] - 1, "left falls by one")
+    check(now.absent["by-hand"] == was.absent["by-hand"] + 1 and now.hinted == was.hinted, "and set aside rises by one")
+
+
 counted_apart()
 returned_on_a_new_scan()
 ignored_once_filed()
@@ -191,4 +227,7 @@ the_reasons_are_in_one_fold()
 by_hand_with_a_scan_ends_on_a_new_one()
 by_hand_is_not_read_again_but_still_filed()
 the_list_loads()
+a_puzzle_on_the_site_is_set_aside_until_finished()
+the_on_site_list_loads_and_refuses_a_bad_line()
+the_piles_fall_by_what_is_set_aside()
 sys.exit(1 if fails else 0)

@@ -55,10 +55,10 @@ left = {plan.row_hold({"series": "listener", **row}): [pid] for pid, row in rows
 assert pr.kinds_left({**left, plan.QUIZ: ["q"]}) == {"n": "numbers", "p": "intro", "c": "clueless", "w": "notready"}, left
 assert set(pr.kinds_left(left).values()) <= set(pr.SAYS)
 # A solved number puzzle is finished, as the progress page counts it (progress.index_counts); an unsolved one waits
-# for its answers.
+# for its answers, set aside and in no pile.
 parked = {"listener-1": "numbers", "listener-2": "numbers", "listener-3": "intro"}
 assert pr.of_hints({}, T, (T, {}, parked), frozenset(), {}, {}, lambda pid: pid != "listener-2", {})[0] == {
-    "listener/answers": {"listener-2": "numbers"}, "listener/hints": {"listener-3": "intro"}}
+    "listener/hints": {"listener-3": "intro"}}
 # A clue the cut judgement holds is a reason for an unanswered puzzle, and for an answered one only with more
 # doubts than a run withholds, or with a neighbour's words run into a clue unless it owes others alone; a page asked for
 # again is one too, and a recorded reason comes first.

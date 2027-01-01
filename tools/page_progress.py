@@ -190,12 +190,14 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
                if done else ""))
 
 
-def aside_fold(splits, filed, entries=None):
+def aside_fold(splits, filed, entries=None, onsite=()):
     """The one closed fold saying why the puzzles set aside are, each reason with its count, the commonest first.
-    `filed` is the ids on the site, `entries` set_aside.load()'s answer."""
+    `filed` is the ids on the site, `entries` set_aside.load()'s answer, `onsite` the sentence of each puzzle on the
+    site that is set aside (set_aside.on_site)."""
     entries = set_aside.load() if entries is None else entries
     why = collections.Counter(set_aside.said(e) for e in entries.values()
                               if e.id not in filed and any(map(splits[e.series].absent.get, ASIDE) if e.series in splits else ()))
+    why.update(onsite)
     if not why:
         return ""
     rows = "".join(f"<li><b>{n:,}</b> {esc(text)}</li>" for text, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0])))
@@ -270,9 +272,14 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     whole = done_by(None if None in wait else max(wait), today)
     lead = f"{stages[0]:,} of the {target:,} puzzles in our target have full hints: {share}. {left:,} left"
     lead += f", done by about {whole}." if left and whole != NO_DATE else "."
-    here = f"All {held:,} puzzles on the site have hints."
+    later = set_aside.load_later()
+    onsite = [why for p in idx["puzzles"] if (why := set_aside.on_site(
+        p.get("id"), p.get("hasSolutions"), p.get("annotated") or puzzle_io.takes_no_hints(p), p.get("later"), later))]
+    held += len(onsite)  # set aside, and on the site still
+    here = f"All {held:,} puzzles on the site have hints" + (f" but {len(onsite):,} set aside." if onsite else ".")
     if todo:
-        here = f"{todo:,} of the {held:,} puzzles on the site still need hints."
+        here = f"{todo:,} of the {held:,} puzzles on the site still need hints"
+        here += f", and {len(onsite):,} more are set aside." if onsite else "."
         if done_by(site, today) != NO_DATE:
             here += f" They should all have them by about {done_by(site, today)}."
     numbers = sum(1 for p in idx["puzzles"] if p.get("hasSolutions") and puzzle_io.number_puzzle(p))
@@ -292,7 +299,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
             left_table(kinds, wait, today, Trends(nights, by_kind, counts.get("at"))), recount_note(today),
             "<h2>By paper</h2>", f'<p>Open a paper to see its piles.<span id="piles-age" data-from="{LIVE_PILES}"></span></p>',
             paper_bars(splits, wait, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at"))),
-            aside_fold(splits, {p.get("id") for p in idx["puzzles"]}),
+            aside_fold(splits, {p.get("id") for p in idx["puzzles"]}, onsite=onsite),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
             (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week.</p>'),

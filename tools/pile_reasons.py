@@ -17,6 +17,8 @@ import os
 import sys
 from pathlib import Path
 
+import set_aside
+
 HOME = Path.home()
 HOUR = 3600
 HINTS, PAGES = ("answers", "hints"), ("download", "unlisted")
@@ -190,15 +192,19 @@ def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved
                 return "misread"
         joins[pid] = waits.get(pid, now)
         return "join" if now - joins[pid] < JOIN_MAX else None
-    out = collections.defaultdict(dict)
+    out, later = collections.defaultdict(dict), set_aside.load_later()
     for pid, fact in facts.items():
+        row = fact.get("row", {})
         if "record" in fact:   # held as its clues alone: the grid pile's
             continue
+        if set_aside.on_site(pid, row.get("hasSolutions"), row.get("annotated"), row.get("later"), later):
+            continue   # set aside: in no pile
         pile = "hints" if fact["row"].get("hasSolutions") else "answers"
         out[f"{fact['row']['series']}/{pile}"][pid] = kind(pid, fact, pile)
     for pid, why in left.items():
         done = solved(pid)
-        if not (done and why == "numbers"):   # solved, it is finished (puzzle_io.hints_complete)
+        # Solved, a number puzzle is finished (puzzle_io.hints_complete); unsolved, it is set aside.
+        if why != "numbers" and not set_aside.on_site(pid, done, False, None, later):
             out[f"{pid.rsplit('-', 1)[0]}/{'hints' if done else 'answers'}"][pid] = why
     state["joining"], state["looked"] = joins, now
     return dict(out), at

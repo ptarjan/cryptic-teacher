@@ -69,6 +69,7 @@ from pathlib import Path
 import coverage_plans
 import renamed_ids
 import series as series_meta
+import set_aside
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "tools" / "data" / "progress.json"
@@ -80,8 +81,11 @@ COUNTS = ROOT / "tools" / "data" / "progress_counts.json"
 #: COUNTS has them, "clues": {s: clue_lists() of that night, where it was counted}}}. One line a day, merged per day
 #: (tools/json_merge.py). The buckets are kept, not the piles they make, so a new plan redraws every night alike.
 PILE_NIGHTS = ROOT / "tools" / "data" / "pile_nights.json"
-PHASES = ("known", "acquired", "filed", "solved", "hinted", "downloaded", "queued", "recoverable")
-KNOWN, ACQUIRED, FILED, SOLVED, HINTED, DOWNLOADED, QUEUED, RECOVERABLE = range(len(PHASES))
+#: The last two count the puzzles on the site set aside (set_aside.on_site) among the unsolved and among the solved
+#: with no hints: they are in neither pile and not in the target.
+PHASES = ("known", "acquired", "filed", "solved", "hinted", "downloaded", "queued", "recoverable",
+          "answers_later", "hints_later")
+KNOWN, ACQUIRED, FILED, SOLVED, HINTED, DOWNLOADED, QUEUED, RECOVERABLE, ANSWERS_LATER, HINTS_LATER = range(len(PHASES))
 
 
 def load(path=None):
@@ -111,23 +115,31 @@ def save(days, path=None):
 
 
 def file_counts(rows):
-    """{series: [filed, solved, hinted]} from (series, solved, hinted) rows."""
+    """{series: [filed, solved, hinted]} from (series, solved, hinted[, set aside]) rows; a series with a puzzle set
+    aside (set_aside.on_site) has two more, those unsolved and those solved."""
     out = collections.defaultdict(lambda: [0, 0, 0])
-    for series, solved, hinted in rows:
+    later = collections.defaultdict(lambda: [0, 0])
+    for series, solved, hinted, *aside in rows:
         c = out[series]
         c[0] += 1
         c[1] += bool(solved)
         c[2] += bool(solved and hinted)
-    return dict(out)
+        if aside and aside[0]:
+            later[series][bool(solved)] += 1
+    return {s: c + later[s] if s in later else c for s, c in out.items()}
 
 
-def index_counts(puzzles):
+def index_counts(puzzles, later=None):
     """file_counts() of index rows (puzzles/index.json's "puzzles"), whose
-    hasSolutions, annotated, numeric and quotations are the same tests progress_record.puzzle_row()
-    applies to the files (puzzle_io.puzzle_is_solved / hints_complete)."""
+    hasSolutions, annotated, numeric, quotations and later are the same tests progress_record.puzzle_row()
+    applies to the files (puzzle_io.puzzle_is_solved / hints_complete / stuck_unsolved)."""
     import puzzle_io
-    return file_counts((p["series"], p.get("hasSolutions"), p.get("annotated") or puzzle_io.takes_no_hints(p))
-                       for p in puzzles)
+    later = set_aside.load_later() if later is None else later
+
+    def row(p):
+        solved, hinted = p.get("hasSolutions"), p.get("annotated") or puzzle_io.takes_no_hints(p)
+        return p["series"], solved, hinted, set_aside.on_site(p.get("id"), solved, hinted, p.get("later"), later)
+    return file_counts(map(row, puzzles))
 
 
 def own(row):
@@ -175,9 +187,10 @@ def day_row(files, ledger, backlog=None):
     led = (ledger or {}).get("series", {})
     backlog = backlog or {}
     return {s: [*(own(led[s]) if s in led else [None, None]),
-                *files.get(s, [0, 0, 0]),
+                *files.get(s, [0, 0, 0])[:3],
                 *backlog.get(s, [None, None]),
-                recoverable(led[s]) if s in led else None]
+                recoverable(led[s]) if s in led else None,
+                *(files.get(s, [])[3:] or [None, None])]
             for s in sorted(files.keys() | led.keys() | backlog.keys())}
 
 
@@ -214,7 +227,7 @@ def with_today(days, files, today):
         head = old[:2] if old[KNOWN] is not None else carried.get(s, [None, None])
         tail = old[DOWNLOADED:QUEUED + 1] if old[QUEUED] is not None else queue.get(s, [None, None])
         fix = old[RECOVERABLE] if old[RECOVERABLE] is not None else fixable.get(s)
-        row[s] = head + list(files.get(s, [0, 0, 0])) + tail + [fix]
+        row[s] = head + files.get(s, [0, 0, 0])[:3] + tail + [fix] + (files.get(s, [])[3:] or [None, None])
     days[today] = dict(sorted(row.items()))
     return dict(sorted(days.items()))
 
@@ -249,7 +262,7 @@ def with_counts(row, counts):
     out = {s: list(c) for s, c in row.items()}
     for s in counts.get("piles", {}):
         known = counts["series"][s][:2]
-        out[s] = known + out.get(s, [None, None, 0, 0, 0, None, None, None])[2:]
+        out[s] = known + out.get(s, [None, None, 0, 0, 0])[2:]
     return out
 
 
@@ -275,6 +288,12 @@ def count_clue_lists(paths, root=ROOT):
                                if stem not in renamed)
 
 
+def _later(c, filed, solved, hinted):
+    """(answers, hints) of `c`'s puzzles set aside, never more than wait for each."""
+    answers, hints = [n or 0 for n in [*c[ANSWERS_LATER:], 0, 0][:2]]
+    return min(answers, filed - solved), min(hints, solved - hinted)
+
+
 def split(c, buckets, gridless=0):
     """The Split of one series' row `c`, its ledger `buckets` ({"<source>/<cause>": puzzles}) and its clue_lists().
 
@@ -285,6 +304,7 @@ def split(c, buckets, gridless=0):
     known, _, filed, solved, hinted = c[:5]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
+    answers_later, hints_later = _later(c, filed, solved, hinted)
     piles, absent = collections.Counter(), collections.Counter()
     for name, n in buckets.items():
         bucket = tuple(name.split("/", 1))
@@ -298,7 +318,8 @@ def split(c, buckets, gridless=0):
         off = min(max(over, 0), piles[key])
         piles[key] -= off
         over -= off
-    piles["hints"], piles["answers"] = solved - hinted, filed - solved
+    piles["hints"], piles["answers"] = solved - hinted - hints_later, filed - solved - answers_later
+    absent["by-hand"] += answers_later + hints_later
     return Split(hinted, {k: n for k, n in piles.items() if n}, {k: n for k, n in absent.items() if n})
 
 
@@ -313,7 +334,8 @@ def site_piles(days):
             filed, solved, hinted = c[2:5]
             solved = min(solved, filed)
             hinted = min(hinted, solved)
-            now.update({(s, "hints"): solved - hinted, (s, "answers"): filed - solved})
+            answers_later, hints_later = _later(c, filed, solved, hinted)
+            now.update({(s, "hints"): solved - hinted - hints_later, (s, "answers"): filed - solved - answers_later})
             mark.update({(s, "hints"): -hinted, (s, "answers"): -solved})
         marks.append((day, mark))
     fell = coverage_plans.last_fell(marks)
@@ -339,7 +361,7 @@ def nested(c):
     known and not yet downloaded, never below 0. A series the ledger does not
     count has no known, so its whole is its downloaded and it has no reread;
     known is never below it."""
-    known, _, filed, solved, hinted, _, queued, fixable = [*c, *[None] * (len(PHASES) - len(c))]
+    known, _, filed, solved, hinted, _, queued, fixable = [*c, *[None] * len(PHASES)][:8]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
     unread = queued or 0

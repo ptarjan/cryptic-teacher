@@ -46,6 +46,7 @@ import pile_notes
 import pile_reasons
 import progress
 import series as series_meta
+import set_aside
 import wake_room
 from coverage_plans import SCANS, SITE
 from pile_notes import NOTES, STORE
@@ -292,37 +293,41 @@ def commits(old, new):
     return out
 
 
-def stage(puzzle):
-    """(answers, hints, solved, hinted): how many a puzzle has of each, and the index's own word on whether that is all."""
+def stage(puzzle, later):
+    """(answers, hints, solved, hinted, aside): how many a puzzle has of each, the index's own word on whether that is
+    all, and whether it is set aside (set_aside.on_site, `later` its hand list): then it is in no pile."""
     import puzzle_io  # slow, so only where commits came
     entries, solved = puzzle["entries"], puzzle_io.puzzle_is_solved(puzzle)
-    return (sum(bool(e.get("solution")) for e in entries), sum(bool(e.get("annotation")) for e in entries),
-            solved, solved and puzzle_io.hints_complete(puzzle))
+    hinted = solved and puzzle_io.hints_complete(puzzle)
+    return (sum(bool(e.get("solution")) for e in entries), sum(bool(e.get("annotation")) for e in entries), solved,
+            hinted, bool(set_aside.on_site(puzzle.get("id"), solved, hinted, puzzle_io.stuck_unsolved(puzzle), later)))
 
 
 def commit_events(old, new):
-    out = []
+    out, later = [], set_aside.load_later()
     for at, files, dropped, book in commits(old, new):
         if book:
             out.append({"at": at, "paper": "book", "pile": "book", "action": "read"})
         held = blobs([s for pair in files.values() for s in pair if s])
         for pid, (before, after) in files.items():
             puzzle, (series, number) = held[after], series_meta.parse_id(pid)
-            answers, hints, solved, hinted = stage(puzzle)
+            answers, hints, solved, hinted, aside = stage(puzzle, later)
             ev = {"at": at, "paper": series}
             if before is None:
                 out.append({**ev, "action": "filed", "key": puzzle.get("date"), "number": number,
                             **({"pile": "grid"} if pid in dropped else {}),
-                            "to": None if hinted else "hints" if solved else "answers"})
+                            "to": None if hinted or aside else "hints" if solved else "answers"})
                 continue
-            had = stage(held[before])
-            if solved and not had[2]:
-                out.append({**ev, "pile": "answers", "action": "filed", "to": None if hinted else "hints"})
+            had = stage(held[before], later)
+            if solved and not had[2] and not had[4]:
+                out.append({**ev, "pile": "answers", "action": "filed", "to": None if hinted or aside else "hints"})
+            elif aside and not had[4]:  # it leaves its pile, neither finished nor on to another
+                out.append({**ev, "pile": "hints" if solved else "answers", "action": "filed"})
             elif answers > had[0]:
                 out.append({**ev, "pile": "answers", "action": "read"})
-            if hinted and not had[3]:
+            if hinted and not had[3] and not had[4]:
                 out.append({**ev, "pile": "hints", "action": "filed"})
-            elif hints > had[1] and not hinted:
+            elif hints > had[1] and not hinted and not aside:
                 out.append({**ev, "pile": "hints", "action": "read"})
     return out
 

@@ -30,7 +30,7 @@ import solver_pick  # the "Solvers' pick" mark: clues two or more commenters nam
 import style_profile  # its bands, which the views in an index row depend on
 import whole_set  # one pass over the set at a time
 from json_merge import write_atomic  # every puzzle file's layout, written whole or not at all
-from puzzle_io import clue_coverage, puzzle_is_annotated, puzzle_is_solved, read_puzzle_view, unannotated_clues
+from puzzle_io import clue_coverage, puzzle_is_annotated, puzzle_is_solved, read_puzzle_view, stuck_unsolved, unannotated_clues
 from puzzle_paths import puzzle_files, shim_path
 from shims import COMPACT, has_blog_hints, shim_text, with_blog_facts
 from source_rows import SOURCE_ANSWER_WRONG
@@ -119,6 +119,8 @@ def index_row(path):
         # once more for those lights (cold_solvable; the solve ledger stops a second try on the same
         # inputs), and the puzzle is hinted round them either way (prereset_plan.backlog).
         **({"modelPartial": True} if not solved and provenance.model_partial(p) else {}),
+        # Why no run can finish its answers: /progress/ sets it aside (set_aside.on_site).
+        **({"later": cause} if not solved and (cause := stuck_unsolved(p)) else {}),
         # Written only where every blank light is one whose printed clue we do not hold (clue.unsourced):
         # there is nothing to solve, so the hint queue takes the puzzle as it stands (cold_start_row).
         **({"unsourced": len(blank)} if not solved and (blank := [e for e in p["entries"] if not e.get("solution")])

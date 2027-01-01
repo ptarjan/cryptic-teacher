@@ -553,6 +553,20 @@ def blank_lights_asked_again(puzzle):
     return bool(blank)
 
 
+def stuck_unsolved(puzzle):
+    """Why no run can finish the answers of an unsolved puzzle, for set_aside.on_site: "numbers", a number puzzle
+    whose answers we do not hold; "withheld", a model's solve left blank only lights whose clue is withheld or not
+    held and every other clue is hinted or withheld; else None."""
+    if puzzle_is_solved(puzzle):
+        return None
+    if number_puzzle(puzzle):
+        return "numbers"
+    if (provenance.model_partial(puzzle) and not blank_lights_asked_again(puzzle) and puzzle_is_annotated(puzzle)
+            and all(item.get("solution") for _, item in groups.off_grid(puzzle))):
+        return "withheld"
+    return None
+
+
 def withheld_stands(entry):
     """Whether `entry` is withheld and its clue still reads as it did when the
     run withheld it. A clue cut short in the OCR, mended since (a re-read, a

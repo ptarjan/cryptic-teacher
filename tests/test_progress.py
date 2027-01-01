@@ -39,18 +39,18 @@ rows = [("times-1", "times", "2026-10-01", "2026-10-01", True),
 ledgers = {"2026-10-03": {"series": {"times": {"exist": 10, "filed": 3}}}}
 days = R.backfill_days(rows, {"times-2": "2026-10-04"}, ledgers, "2026-10-04")
 assert list(days) == ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04"], list(days)
-assert days["2026-10-01"] == {"times": [None, None, 2, 1, 1, None, None, None]}, days["2026-10-01"]
-assert days["2026-10-03"] == {"azed": [None, None, 1, 1, 1, None, None, None],
-                              "times": [10, 3, 3, 2, 1, None, None, None]}, days["2026-10-03"]
+assert days["2026-10-01"] == {"times": [None, None, 2, 1, 1, None, None, None, None, None]}, days["2026-10-01"]
+assert days["2026-10-03"] == {"azed": [None, None, 1, 1, 1, None, None, None, None, None],
+                              "times": [10, 3, 3, 2, 1, None, None, None, None, None]}, days["2026-10-03"]
 # times-2's hints date from its Annotate commit, not its filing.
-assert days["2026-10-04"]["times"] == [None, None, 3, 2, 2, None, None, None], days["2026-10-04"]
+assert days["2026-10-04"]["times"] == [None, None, 3, 2, 2, None, None, None, None, None], days["2026-10-04"]
 # A ledger with buckets gives the series' actionable puzzles; one saved without
 # buckets (progress_counts.json) its own `recoverable`; neither, None.
 bucketed = {"series": {"times": {"exist": 10, "filed": 3, "buckets": [
     {"puzzles": 4, "actionable": True}, {"puzzles": 2, "actionable": True}, {"puzzles": 9, "actionable": False}]},
     "azed": {"exist": 5, "filed": 1, "recoverable": 7}, "book": {"exist": 5, "filed": 1}}}
-assert P.day_row({}, bucketed) == {"times": [10, 3, 0, 0, 0, None, None, 6], "azed": [5, 1, 0, 0, 0, None, None, 7],
-                                   "book": [5, 1, 0, 0, 0, None, None, None]}, P.day_row({}, bucketed)
+assert P.day_row({}, bucketed) == {"times": [10, 3, 0, 0, 0, None, None, 6, None, None], "azed": [5, 1, 0, 0, 0, None, None, 7, None, None],
+                                   "book": [5, 1, 0, 0, 0, None, None, None, None, None]}, P.day_row({}, bucketed)
 
 path = Path(os.environ["TMP"]) / "progress.json"
 P.save(days, path)
@@ -61,7 +61,7 @@ assert '"times":[10,3,3,2,1]' in path.read_text(), path.read_text()
 # The read queue: downloaded and queued, recorded on two nights.
 days["2026-10-05"] = P.day_row({"times": [3, 2, 2], "azed": [1, 1, 1]}, None, {"times": [100, 40]})
 days["2026-10-07"] = P.day_row({"times": [3, 2, 2], "azed": [1, 1, 1]}, None, {"times": [110, 30]})
-assert days["2026-10-07"]["times"] == [None, None, 3, 2, 2, 110, 30, None]
+assert days["2026-10-07"]["times"] == [None, None, 3, 2, 2, 110, 30, None, None, None]
 P.save(days, path)
 assert P.load(path) == days
 
@@ -142,18 +142,18 @@ with tempfile.TemporaryDirectory() as t:
     assert E.listener_counts(inbox, store) == [8, 2, 6, 2], E.listener_counts(inbox, store)
 
 live = P.with_today(days, {"times": [5, 4, 3], "azed": [1, 1, 1]}, "2026-10-08")
-assert live["2026-10-08"] == {"azed": [None, None, 1, 1, 1, None, None, None],
-                              "times": [10, 3, 5, 4, 3, 110, 30, None]}, live["2026-10-08"]
-assert P.totals(live["2026-10-08"]) == [10, 3, 6, 5, 4, 110, 30, None]
+assert live["2026-10-08"] == {"azed": [None, None, 1, 1, 1, None, None, None, None, None],
+                              "times": [10, 3, 5, 4, 3, 110, 30, None, None, None]}, live["2026-10-08"]
+assert P.totals(live["2026-10-08"]) == [10, 3, 6, 5, 4, 110, 30, None, None, None]
 # The recoverable count carries forward like the queue: from the newest earlier
 # night that has it, and a day's own is kept.
 fixed = {"2026-10-05": {"times": [10, 3, 3, 2, 2, 100, 40, 12]}, "2026-10-06": {"times": [10, 3, 3, 2, 2, 100, 40, None]}}
-assert P.with_today(fixed, {"times": [4, 3, 2]}, "2026-10-07")["2026-10-07"]["times"] == [10, 3, 4, 3, 2, 100, 40, 12]
+assert P.with_today(fixed, {"times": [4, 3, 2]}, "2026-10-07")["2026-10-07"]["times"] == [10, 3, 4, 3, 2, 100, 40, 12, None, None]
 assert P.with_today({**fixed, "2026-10-07": {"times": [None, None, 0, 0, 0, None, None, 5]}},
-                    {"times": [4, 3, 2]}, "2026-10-07")["2026-10-07"]["times"] == [10, 3, 4, 3, 2, 100, 40, 5]
+                    {"times": [4, 3, 2]}, "2026-10-07")["2026-10-07"]["times"] == [10, 3, 4, 3, 2, 100, 40, 5, None, None]
 # Filling it from saved ledgers: only the days that have a known and no count.
 fd = {"2026-10-05": {"times": [10, 3, 3, 2, 2, 100, 40, None], "azed": [None, None, 1, 1, 1, None, None, None]},
-      "2026-10-06": {"times": [10, 3, 3, 2, 2, 100, 40, 99]}, "2026-10-07": {"times": [10, 3, 3, 2, 2, None, None, None]}}
+      "2026-10-06": {"times": [10, 3, 3, 2, 2, 100, 40, 99, None, None]}, "2026-10-07": {"times": [10, 3, 3, 2, 2, None, None, None, None, None]}}
 assert R.fill_recoverable(fd, {"2026-10-05": bucketed, "2026-10-06": bucketed}) == ["2026-10-05"]
 assert fd["2026-10-05"]["times"][7] == 6 and fd["2026-10-05"]["azed"][7] is None
 assert fd["2026-10-06"]["times"][7] == 99 and fd["2026-10-07"]["times"][7] is None
@@ -317,7 +317,7 @@ idx2 = {"puzzles": [{"series": "times", "hasSolutions": True, "annotated": True}
                    + [{"series": "azed", "hasSolutions": True, "annotated": True}]}
 ided(idx2)
 live = P.with_today(P.load(path), P.index_counts(idx2["puzzles"]), "2026-10-09")["2026-10-09"]
-assert live == {"times": [10, 3, 10, 8, 6, 30, 4, None], "azed": [None, None, 1, 1, 1, None, None, None]}, live
+assert live == {"times": [10, 3, 10, 8, 6, 30, 4, None, None, None], "azed": [None, None, 1, 1, 1, None, None, None, None, None]}, live
 chain = P.nested_totals(live)
 assert chain == [11, 11, 11, 9, 7, 11], chain   # times: known 10, downloaded 10 + min(4, 0)
 assert all(a >= b for a, b in zip(chain[:5], chain[1:5])) and chain[0] >= chain[5] >= chain[1], chain

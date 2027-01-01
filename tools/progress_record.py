@@ -32,6 +32,7 @@ import progress
 import puzzle_paths
 import renamed_ids
 import series as series_meta
+import set_aside
 
 #: puzzle_row() per file, kept between runs: {"code": code_digest(), "rows":
 #: {path: [size, mtime_ns, row]}}, so a night re-reads only the files that moved.
@@ -51,7 +52,7 @@ def code_digest():
 
 
 def puzzle_row(path):
-    """(id, series, acquiredOn, solved on or None, hinted) for one puzzle file."""
+    """(id, series, acquiredOn, solved on or None, hinted, puzzle_io.stuck_unsolved) for one puzzle file."""
     p = puzzle_io.read_puzzle_file(path)
     # The view drops an annotation whose tree does not give its answer and
     # touches nothing else these read, so a raw file that is unannotated is
@@ -69,7 +70,7 @@ def puzzle_row(path):
     # The index's own tests (hasSolutions, annotated or taking no hint), so a night's row and the
     # page build's overlay (progress.index_counts) count the same puzzles.
     solved = max(got, sol.get("date") or got) if puzzle_io.puzzle_is_solved(p) else None
-    return p["id"], series, got, solved, puzzle_io.hints_complete(p)
+    return p["id"], series, got, solved, puzzle_io.hints_complete(p), puzzle_io.stuck_unsolved(p)
 
 
 #: Wall-clock seconds a night spends re-deriving rows that are only stale (their
@@ -146,7 +147,8 @@ def cached_rows(paths, cache=None, clock=time.monotonic, budget=REFRESH_SECONDS,
         keys[str(path)] = key
         stamps[key] = stamp
         hit = held.get(key)
-        if isinstance(hit, list) and len(hit) >= 3 and hit[:2] == stamp:
+        # An unsolved row from before it carried its cause is read again at once, not when the budget reaches it.
+        if isinstance(hit, list) and len(hit) >= 3 and hit[:2] == stamp and (hit[2][3] or len(hit[2]) > 5):
             out[key] = tuple(hit[2])
             digest = hit[3] if len(hit) > 3 else old
             when[key] = hit[4] if len(hit) > 4 else 0
@@ -257,7 +259,10 @@ def record(today=None):
         # next run (warm) records the night's row.
         print(f"progress row skipped: {UNREAD} files not read yet")
         return None
-    files = progress.file_counts((s, solved, hinted) for _, s, _, solved, hinted in rows)
+    later = set_aside.load_later()
+    files = progress.file_counts((s, solved, hinted, set_aside.on_site(pid, solved, hinted, cause[0] if cause else None,
+                                                                      later))
+                                 for pid, s, _, solved, hinted, *cause in rows)
     days = progress.load()
     if os.environ.get("GITHUB_ACTIONS"):
         # CI holds neither the coverage ledger nor the media disk: the home server's
@@ -400,7 +405,7 @@ def backfill_days(rows, annotated, ledgers, until):
     rows are puzzle_row()s; annotated is annotate_dates(); ledgers maps a day
     to its saved ledger."""
     events = collections.defaultdict(list)  # day -> [(series, phase index)]
-    for pid, series, got, solved, hinted in rows:
+    for pid, series, got, solved, hinted, *_ in rows:
         events[got].append((series, 0))
         if solved:
             events[solved].append((series, 1))
