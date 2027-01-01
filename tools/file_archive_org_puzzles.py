@@ -37899,6 +37899,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     verdict["id"] = puzzle["id"]
     if commit is None:
         def commit(where, puzzle, verdict):
+            import puzzle_write
+            puzzle_write.ungrade(puzzle["id"])    # nothing is written, so a grade of it leaves no row
             return False
     held_at = ("held", puzzle["number"])
     held_path = path(held_at, series, puzzles)

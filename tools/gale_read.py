@@ -13,6 +13,7 @@ import archive_org_listener as al
 import file_archive_org_puzzles as fa
 import downloads
 import gale_inbox as gi
+import puzzle_write
 import scan_queue
 
 
@@ -443,6 +444,7 @@ def take_solution(verdict, last, todo, solve, target, old, tool, judge=None, not
     if new is not None:
         refused = (judge(new, found) if judge else None) or write_solved(target, old, new, tool)
         if refused:
+            puzzle_write.ungrade(new["id"])    # a refusal before the write leaves no grade either
             verdict["refused"] = refused
             new = None
         else:

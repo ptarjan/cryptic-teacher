@@ -674,8 +674,10 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     local_mirror.check()
     vlm_guard(f"{puzzle.get('id')}")
     import puzzle_integrity  # it imports the write path, so not at the top
+    import puzzle_write  # nor this
     from groups import entry_id
     if notes := solution_notes(puzzle):
+        puzzle_write.ungrade(puzzle.get("id"))    # a refusal before the write leaves no grade of it, as the write's own does
         verdict["refusedWrite"] = (f"refusing to write {puzzle.get('id')}: {len(notes)} of its clues are a solution column's notes "
                                    f"({notes[0]!r})")
         return False
@@ -686,6 +688,7 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     if bled:
         # a clue holding another's text or the page's: blank for the re-read, unless the held file has words for it
         if not blank_flawed or bled.keys() & held_words(path):
+            puzzle_write.ungrade(puzzle.get("id"))
             verdict["refusedWrite"] = f"refusing to write {puzzle.get('id')}: " + "; ".join(f"{k} {v}" for k, v in bled.items())
             return False
         import source_rows

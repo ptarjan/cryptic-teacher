@@ -2,8 +2,10 @@
 """File a puzzle: every mend and refusal (prepared), the disk half that ends in its shim (write_puzzle_file),
 merging annotations into a refetch, and the reprint and book yields."""
 
+import atexit
 import importlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -421,19 +423,36 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     the path without writing a file, shim, index entry, ledger line or book
     twin: a caller's count of what would file is the real run's count.
 
+    A grade of this puzzle (grade_model_fill) stands only with the file: its misses are in
+    tools/data/blind_misses.json while the write is judged, and a write that raises before the file is
+    replaced puts the puzzle's former row back (ungrade).
+
     Inside the corpus the caller's path names the puzzle, not the place: the
     file goes where puzzle_paths.file_for() puts it, and any copy of the same
     id in another year folder is removed, so a corrected date moves the file
     and no writer can file a puzzle under the wrong year. Outside it (fixtures,
     a fetcher's --out-dir) the path is used as given."""
     path = Path(path)
+    if dry_run:
+        prepared_puzzle = prepared(path, puzzle, generator, dry_run, awaits, [])
+        return puzzle_paths.file_for(prepared_puzzle) if puzzle_paths.in_corpus(path) else path
+    pid = puzzle.get("id")
+    _lay_grade(pid, puzzle)
+    try:
+        dest = _write_judged(path, puzzle, generator, awaits)
+    except BaseException:
+        ungrade(pid)    # nothing once the file is written (_write_judged settles the grade there)
+        raise
+    return dest
+
+
+def _write_judged(path, puzzle, generator, awaits):
+    """write_puzzle_file's write, its grade's misses in the ledger."""
     yielded = []
-    puzzle = prepared(path, puzzle, generator, dry_run, awaits, yielded)
+    puzzle = prepared(path, puzzle, generator, False, awaits, yielded)
     corpus = puzzle_paths.in_corpus(path)
     held = puzzle_paths.find(puzzle["id"]) if corpus else (path if path.exists() else None)
     dest = puzzle_paths.file_for(puzzle) if corpus else path
-    if dry_run:
-        return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Whole or not at all: a long job's checkpoint (tools/durable.sh) commits
     # the corpus while its writer is still filing, and a kill mid-write must
@@ -441,6 +460,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     text = puzzle_text(puzzle)
     clues_were = clue_store.keys_in(held) if held else None
     write_atomic(dest, text)
+    _GRADES.pop(puzzle["id"], None)    # on disk, so its misses stand whatever the steps below meet
     if corpus and puzzle_paths.PUZZLE_DIR == puzzle_paths.ROOT / "puzzles" and clues_were != clue_keys(puzzle):
         clue_store.keep(text)   # another process's rewrite is judged against it before it is committed
     if held and held.resolve() != dest.resolve():
@@ -721,28 +741,102 @@ def record_misses(pid, wrong, marked=None):
     rather than merged into, so a later pass that gets the clue right clears
     the exemption instead of leaving it standing for ever, while the misses of
     lights an earlier grade marked and this one did not stand.
+
+    The row stands only once the puzzle is written: until then it is a grade
+    write_puzzle_file's refusal, or ungrade(), takes back.
     """
-    path = ROOT / "tools" / "data" / "blind_misses.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # Filing units run at once (a read that takes a print over a model's solve grades here): the file is read, changed and
-    # replaced whole under a lock file, as reprints._edit_pending does its list.
+    mine = {eid: ours for eid, ours, _theirs in wrong}
+    grade = _GRADES.get(pid)
+
+    def graded(row):
+        kept = {eid: ours for eid, ours in row.items() if marked is not None and eid not in marked}
+        return {**kept, **mine}
+    path = _misses_path()
+    if grade is None or grade["path"] != path:
+        grade = _GRADES[pid] = {"path": path, "process": os.getpid(), "former": None, "marked": set(), "misses": {}, "laid": None}
+    before, after = _edit_misses(path, pid, graded)
+    if grade["laid"] is None:
+        grade["former"] = before
+    # None: every light of the puzzle, for good
+    grade["marked"] = None if marked is None or grade["marked"] is None else grade["marked"] | set(marked)
+    grade["misses"] = {**{eid: ours for eid, ours in grade["misses"].items() if marked is not None and eid not in marked}, **mine}
+    grade["laid"] = after
+
+
+#: {puzzle id: its grade} for each puzzle graded in this process whose file is not written yet: the ledger's `path`, the
+#: `process` that graded it, the puzzle's `former` row, the lights `marked` (None: all), the `misses` {light: our answer},
+#: and the row `laid` in the ledger (None: taken back out by ungrade).
+_GRADES = {}
+
+
+def _misses_path():
+    return ROOT / "tools" / "data" / "blind_misses.json"
+
+
+def _edit_misses(path, pid, change):
+    """Replace the row of `pid` in the ledger at `path` by change(its row, {} for none); (the row before, the row after).
+
+    Filing units run at once (a read that takes a print over a model's solve grades here): the file is read, changed and
+    replaced whole under a lock file, as reprints._edit_pending does its list."""
     import fcntl  # POSIX only: the desktop imports this module too
+    path.parent.mkdir(parents=True, exist_ok=True)
     with open(path.with_suffix(".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data = {}
-        kept = {eid: mine for eid, mine in (data.get(pid) or {}).items()
-                if marked is not None and eid not in marked}
-        kept.update({eid: mine for eid, mine, _theirs in wrong})
-        if kept:
-            data[pid] = kept
+        before = dict(data.get(pid) or {})
+        after = change(dict(before))
+        if after:
+            data[pid] = after
         else:
             data.pop(pid, None)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(dump_lines(data), encoding="utf-8")
         tmp.replace(path)
+    return before, after
+
+
+def _lay_grade(pid, puzzle):
+    """Put in the ledger what the grade of `pid` says of `puzzle`, about to be written: a light is a miss while the
+    file's answer is not ours. So a write tried again after a refusal (scan_queue.file_puzzle blanks a clue and asks
+    once more) has its row, and a file that keeps our answers after a grade was given up has none."""
+    grade = _GRADES.get(pid)
+    if grade is None or grade["path"] != _misses_path():
+        return
+    have = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
+    stand = {eid: ours for eid, ours in grade["misses"].items() if have.get(eid) not in (None, "", ours)}
+    given_up = grade["misses"].keys() - stand.keys()
+    marked = grade["marked"]
+
+    def lay(now):
+        if grade["laid"] is None:
+            grade["former"] = now    # taken back out since, and perhaps changed by another process
+        kept = {eid: ours for eid, ours in grade["former"].items()
+                if eid in given_up or (marked is not None and eid not in marked)}
+        return {**kept, **stand}
+    _before, grade["laid"] = _edit_misses(grade["path"], pid, lay)
+
+
+def ungrade(pid):
+    """Put back the ledger row `pid` had before the grade whose file was never written: for a caller that grades and then
+    leaves the puzzle as it was. Nothing for a puzzle with no such grade, or whose row another process has since changed.
+    The grade is remembered, for a second try at the write (_lay_grade)."""
+    grade = _GRADES.get(pid)
+    if grade is None or grade["laid"] is None or not grade["path"].exists():
+        return
+    laid, former = grade["laid"], grade["former"]
+    _edit_misses(grade["path"], pid, lambda row: dict(former) if row == laid else row)
+    grade["laid"] = None
+
+
+@atexit.register
+def _ungrade_unwritten():
+    """A grade whose puzzle this process never wrote (a dry run, a later refusal) leaves no row."""
+    for pid, grade in _GRADES.items():
+        if grade["process"] == os.getpid():
+            ungrade(pid)
 
 
 def print_grade(puzzle, graded, marked=None, against="the published answers"):

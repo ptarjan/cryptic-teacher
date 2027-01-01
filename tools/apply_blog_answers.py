@@ -1170,7 +1170,7 @@ def grade_post(path, puzzle, recs, check_only, log):
     try:
         write_puzzle_file(path, new)
     except (Exception, SystemExit) as e:
-        puzzle_write.record_misses(pid, [], guessed)
+        puzzle_write.ungrade(pid)
         log(f"{pid}: REFUSED on write: {str(e)[:200]}")
         return "write refused"
     puzzle_write.print_grade(new, wrong, guessed, "the blog's answers")

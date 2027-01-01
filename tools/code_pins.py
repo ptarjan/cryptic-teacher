@@ -1186,6 +1186,10 @@ STANDS = {
     # (source_rows.alphabet_titled): asked as a file is written or checked, of Listener 664's page alone. No scan read or join changes.
     "9445f98bcd8a50a5": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
     "526e9016ce9bc052": "223d20d32ff3a77d",  # file_gale_listener's join_key
+    # A puzzle's row in blind_misses.json is put back when the write it was graded for is refused (puzzle_write.ungrade): what
+    # is noted of a solve, asked of no page's reading or join. Reasoned, not measured on kept results.
+    "6d552a73bcb30a92": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
+    "6b14778bb8eed4d4": "223d20d32ff3a77d",  # file_gale_listener's join_key
 }
 
 

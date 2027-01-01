@@ -41,7 +41,7 @@ import puzzle_integrity
 import puzzle_paths
 import renamed_ids
 import reprints
-from puzzle_write import grade_model_fill, is_book, write_puzzle_file
+from puzzle_write import grade_model_fill, is_book, ungrade, write_puzzle_file
 from puzzle_io import read_puzzle_file
 
 
@@ -156,12 +156,16 @@ def write_carried(tid, sid, new, path, err=sys.stderr, generator=None, dry_run=F
     if set(provenance.check(judged)) - before:
         print(f"{tid}: provenance findings after carrying from {sid}, left: "
               f"{sorted(set(provenance.check(judged)) - before)[:3]}", file=err)
+        ungrade(tid)
         return False
     try:
         write_puzzle_file(path, new, generator=generator, dry_run=dry_run)
     except puzzle_integrity.RefusedWrite as why:
         print(f"{tid}: write refused: {why}", file=err)
         return False
+    finally:
+        if dry_run:    # the grade was for the gate alone
+            ungrade(tid)
     return True
 
 
