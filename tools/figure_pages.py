@@ -4,7 +4,7 @@ A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says 
 `wheels`, circles that overlap in a square lattice; `stars`, six points round each number; `clock`, a ring of rings; `lattice`,
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
-pentagons and hexagons (tools/football.py). Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -17,7 +17,7 @@ import groups
 import nets
 import ring_lights
 import tiles
-from tiled_pages import Held, light, loose, round_rule, same_names, worded
+from tiled_pages import Held, light, loose, round_rule, same_names, total, worded
 
 
 def says(preamble, wanted):
@@ -761,11 +761,79 @@ def globe(clues, preamble, spec, board, size, made):
             "marked": [{"x": x, "y": y, "shaded": True} for x, y in made["shaded"]]}
 
 
+# --- a hexagon cut in six wedges, its words named by the numbers they pass ---------------------------------------------
+
+#: The wedges as a reader names them, in the order a row of the grid goes round.
+WEDGES = ("top", "upper right", "lower right", "bottom", "lower left", "upper left")
+
+
+def hexagram_board(spec):
+    """`numbers` {"12": [wedge, ring from the outside, cell clockwise], ...}; `star`, where the page marks the first cell of its chain."""
+    rings = spec["rings"]
+    spot = lambda at: (WEDGES.index(at[0]) * (rings + 1 - at[1]) + at[2] - 1, at[1] - 1)
+    at = {n: spot(where) for n, where in spec["numbers"].items()}
+    board, size = {"net": "web", "sides": 6}, [6 * rings, rings]
+    if set(at) != {str(n) for n in range(1, len(at) + 1)} or len(set(at.values())) != len(at):
+        raise Held("the numbers of the hexagon are not 1, 2, 3 ... each in a cell of its own")
+    if any(not (1 <= ring <= rings and 1 <= k <= rings + 1 - ring) for _, ring, k in spec["numbers"].values()):
+        raise Held("a number of the hexagon stands in no cell of it")
+    return board, size, {"at": at, "star": spot(spec["star"]) if spec.get("star") else None}
+
+
+def shortest(beside, a, b):
+    """Every shortest way from cell `a` to cell `b`, each cell beside the last."""
+    ways, done = [[a]], {a}
+    while ways and not any(way[-1] == b for way in ways):
+        ways = [[*way, to] for way in ways for to in beside[way[-1]] if to not in done]
+        done |= {way[-1] for way in ways}
+    return [way for way in ways if way[-1] == b]
+
+
+def hexagram(clues, preamble, spec, board, size, made):
+    """A word goes from number to number of its clue's name, the shortest way, and along their ring where both stand in one. Its
+    count must be that many cells, and a way the page leaves open holds the page. One chain of words goes round to the centre."""
+    says(preamble, {"where the chain goes": r"\bword-chain\b.*\brunning\s+clockwise\s+to\s+the\s+cent(?:re|er)\b",
+                    "how a name shows where its word goes": r"\bnumbers\s+will\s+suffice\s+to\s+show\s+the\s+running\s+of\s+the\s+words\b"})
+    has, at = tiles.corners({"shape": "tiles", **board}, *size), made["at"]
+    beside = {a: [b for b in has if b != a and tiles.follows(board, has, a, b)] for a in has}
+    first = made["star"] if re.search(r"\bat\s+the\s+asterisk\b", preamble) else at.get("1") if re.search(r"\bat\s+1\b", preamble) else None
+    if first != (0, 0):
+        raise Held("the chain does not begin in the first cell of the top, where the preamble says it does")
+    entries = []
+    for k, (name, clue) in enumerate(clues.items(), 1):
+        label = re.sub(r"-+", "-", made["labels"].get(name) or "")
+        passed = label.split("-")
+        if not re.fullmatch(r"\d+(-\d+){1,2}", label) or not set(passed) <= set(at):
+            raise Held(f"clue {name} is not named by two or three numbers of the hexagon: {label!r}")
+        run = [at[passed[0]]]
+        for a, b in itertools.pairwise(at[n] for n in passed):
+            ways = shortest(beside, a, b)
+            if a[1] == b[1]:
+                ways = [way for way in ways if {y for _, y in way} == {a[1]}]
+            if len(ways) != 1:
+                raise Held(f"{label} may go {len(ways)} ways, and the page does not say which")
+            run += ways[0][1:]
+        if clue[1] and total(clue[1]) != len(run):
+            raise Held(f"{label} has {len(run)} cells, its count is ({clue[1]})")
+        entries.append(light(k, "across", run, worded(clue), label=label))
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for n, (x, y) in at.items():
+        labels[y][x] = n
+    if made["star"]:
+        x, y = made["star"]
+        if labels[y][x]:
+            raise Held("the asterisk stands in a numbered cell")
+        labels[y][x] = "*"
+    return {"squareLabels": labels, "entries": entries,
+            "unclued": [{"cells": [{"x": x, "y": y} for x in range(6 * (size[1] - y))], "note": f"The word-chain, clockwise to the centre: ring {y + 1} of {size[1]}"}
+                        for y in range(size[1])]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
-           "globe": (globe_board, globe)}
+           "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram)}
 
 
 def board_of(grid):

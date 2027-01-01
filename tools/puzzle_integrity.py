@@ -1951,6 +1951,8 @@ def check_paths(puzzle, flags):
             board = puzzle.get("board") or {}
             if board.get("shape") == "tiles" and e.get("label") in nets.named(board, cols, rows):
                 continue   # a light the board's figure names: tiles.faults has its cells
+            if board.get("shape") == "tiles" and tiles.past_numbers(puzzle, e):
+                continue   # named by the three numbers it goes through
             if "startHidden" in puzzle:
                 for why in ring_lights.light_faults(puzzle, e, name):
                     bad(f"{eid}: {why}")

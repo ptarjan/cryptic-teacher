@@ -267,6 +267,14 @@ def between_numbers(puzzle, e):
     return all(ends) and e.get("label") == "-".join(ends) and len(steps) == 1 and max(map(abs, next(iter(steps)))) == 1
 
 
+def past_numbers(puzzle, e):
+    """Whether light `e` is labelled by three numbers printed in its cells ("25-37-47", Listener 1214): at its first, at one it goes through and at its last."""
+    run, labels = groups.cells(e), puzzle["squareLabels"]
+    printed = [labels[y][x] for x, y in run if 0 <= y < len(labels) and 0 <= x < len(labels[y])]
+    names = (e.get("label") or "").split("-")
+    return len(names) == 3 and all(names) and len(printed) == len(run) > 2 and [printed[0], printed[-1]] == names[::2] and names[1] in printed[1:-1]
+
+
 def faults(puzzle):
     """What is wrong with a puzzle on a `tiles` board: keys that are not its net's, numbers that do not fit the grid, typed
     cells that are no cells, a light, letter, number or mark where there is no cell, and a step of a light or a bar

@@ -374,6 +374,28 @@ for name, (board, _, drawn) in {"a triangle of triangles": tiled_pages.triangle_
     within(name, {"dimensions": dict(zip(("cols", "rows"), board["size"], strict=True)), "drawn": drawn, "entries": [],
                   "board": {"shape": "tiles", "points": board["points"], "cells": board["cells"]}})
 
+CHAIN = ("The word-chain, beginning at 1 and running clockwise to the centre of the puzzle, consists of nine words. "
+         "Where the words are indirect, three numbers will suffice to show the running of the words.")
+HEXAGRAM = {"rings": 2, "numbers": {"1": ["top", 1, 1], "2": ["upper right", 1, 1], "3": ["upper right", 2, 1], "4": ["top", 1, 2]}}
+
+
+def chained(*names, count=None, preamble=CHAIN):
+    return {"clues": {f"c{k}": {"clue": f"Clue {k}", "enum": count} for k, _ in enumerate(names)}, "labels": {f"c{k}": n for k, n in enumerate(names)}, "preamble": preamble}
+
+
+body = passes("words past the numbers of a hexagon", chained("1-2-3", "1--3"), {"hexagram": HEXAGRAM})
+check("a word goes by way of its middle number, and round the ring between two in one ring",
+      [(e["label"], cells(e)) for e in body["entries"]] == [("1-2-3", [(0, 0), (1, 0), (2, 0), (1, 1)]), ("1-3", [(0, 0), (0, 1), (1, 1)])], body["entries"])
+check("the chain fills the rings", [len(u["cells"]) for u in body["unclued"]] == [12, 6])
+check("a light is named by three numbers only where it passes the middle one", tiles.past_numbers(body, body["entries"][0])
+      and not tiles.past_numbers(body, {**body["entries"][0], "label": "1-9-3"}))
+star = {**HEXAGRAM, "star": ["top", 1, 1], "numbers": {"1": ["top", 1, 2], "2": ["upper right", 1, 1]}}
+passes("a chain from the asterisk", chained("1-2", preamble=CHAIN.replace("at 1 ", "at the asterisk, ")), {"hexagram": star})
+held("a word two ways are left for", chained("4-3"), {"hexagram": HEXAGRAM}, "may go 2 ways")
+held("a count that is not the cells", chained("1-3", count="4"), {"hexagram": HEXAGRAM}, "has 3 cells")
+held("a name that is no number of the hexagon", chained("1-7"), {"hexagram": HEXAGRAM}, "not named by")
+held("a chain that begins elsewhere", chained("1-2"), {"hexagram": star}, "does not begin in the first cell")
+
 # A dashed line with a width in squares has its dashes in squares: shorter than any side, with gaps between.
 svg = draw_art.drawing({"id": "listener-9001", "dimensions": {"cols": 2, "rows": 2}, "entries": [],
                         "drawn": [{"points": [[0, 1], [2, 1]], "dashed": True, "width": 0.1}]})
