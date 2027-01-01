@@ -115,6 +115,24 @@ def test_a_lettered_light_that_nothing_clues_is_one_a_row_names(tmp_path, monkey
     assert "and one is typed" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE}, [ALONE], seen={"q-down": ("p", "r")})[0]
 
 
+def test_a_lettered_light_walled_off_on_a_page_of_loose_lines(tmp_path, monkeypatch):
+    rows = [".......", ".......", "bbbbbbb", "bbbbbbb", ".......", ".......", "......."]
+    letters = dict(zip(sorted({cells[0] for cells in reconstruct_grid.light_cells(rows).values()}), "abcdefghijklmnopqrstuvwxyz"))
+
+    def of_lines(folder, used):
+        folder.mkdir()
+        lines = settled(tmp_path, rows, letters, [])
+        loose = "".join(f"= [{k}] {name} + {name}.\n" for k, name in enumerate(used, 1))
+        return _listener_page.filed(folder, monkeypatch, {"grid": "\n".join(rows) + "\n", "numbers": number_lines(letters), "txt": "", "loose": loose,
+                                                          "note.txt": "preamble: Each line is the sum of two lights.\n"}, settled=lines)
+
+    result, p = of_lines(tmp_path / "used", letters.values())
+    assert passes(result) and faults(p) == [], (result, p and faults(p))
+    assert [(e["label"], e["direction"], e["length"]) for e in p["entries"] if e.get("uncrossed")] == [(letters[3, 0], "across", 7)]
+    # a light whose letter no line uses is not marked, and the gate refuses it
+    assert "crossing nothing" in of_lines(tmp_path / "unused", [name for name in letters.values() if name != letters[3, 0]])[0]
+
+
 TABLES = [{"after": "stand in this way:", "boxed": True, "rows": [["_x_", "1/2*", "3/4"], ["_y_", "5/6", "7/8*"]]},
           {"after": "_E_ in this:", "rows": [["P", "Q"], ["R", "S"]]}]
 TOLD = f"preamble: {SAID} The points A to E stand in this way: and the lights _A_ to _E_ in this: and no entry begins with a zero.\n\n* These two are found last.\n"
@@ -194,6 +212,22 @@ def test_letters_a_preamble_writes_joined():
     assert joined("the lights FE and BD are unclued", set("ABDEF")) == set("BDEF")
     assert joined("the lights FE and BD are unclued", {"B", "D", "FE", "F", "E"}) == set("BD")
     assert not joined("a UK setter; it's OK; THE END", set("ABDEFK"))
+
+
+def test_a_sum_uses_a_letter_with_a_figure_under_it():
+    said = lettered_pages.cited_names(["(B, g\u2081), (l, ke\u2081)."], "")
+    assert {"g\u2081", "e\u2081", "B", "k"} <= said
+
+
+def test_a_light_of_one_square_on_a_page_of_loose_lines_is_not_missing_a_clue(tmp_path, monkeypatch):
+    folder = tmp_path / "lines"
+    folder.mkdir()
+    lines = settled(tmp_path, WALLED, LETTERS, [list(ALONE)])
+    loose = "".join(f"= [{k}] {name} + {name}.\n" for k, name in enumerate(LETTERS.values(), 1))
+    result, p = _listener_page.filed(folder, monkeypatch, {"grid": "\n".join(WALLED) + "\n", "numbers": number_lines(LETTERS), "txt": "", "loose": loose,
+                                                           "note.txt": "preamble: Each line is the sum of two lights.\n"}, settled=lines)
+    assert passes(result) and faults(p) == [], (result, p and faults(p))
+    assert [e["clue"] for e in p["entries"] if e["length"] == 1] == [{"lines": []}] * 2
 
 
 if __name__ == "__main__":

@@ -179,10 +179,11 @@ def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None):
 
 def cited_names(texts, preamble):
     """The letters `texts`, sums, name lights by ("K\u00b2 + (2n)\u00b2", "BS - G"), those that stand alone in the `preamble`, and any
-    number with a half in either."""
+    number with a half, or letter with a figure or a line under it ("g\u2081"), in either."""
     halves = set(lettered.HALF.findall(" ".join([*texts, preamble or ""])))
+    marked = set(re.findall(r"[A-Za-z][\u2080-\u2089\u0332]", " ".join([*texts, preamble or ""])))
     said = {ch for text in texts for run in re.findall(r"[A-Za-z]+", text) if len(run) < 4 for ch in (*run, run)}
-    return halves | said | set(re.findall(r"(?<![\w'])([A-Za-z]{1,2})(?![\w'])", preamble or ""))
+    return halves | marked | said | set(re.findall(r"(?<![\w'])([A-Za-z]{1,2})(?![\w'])", preamble or ""))
 
 
 def between(clued, way, start):
@@ -284,9 +285,9 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
             e["unnumbered"] = True
     for ours, (cell,) in lone.items():
         n, way = ours.split("-")
-        clue = laid["clues"].get(ours) or {"missing": True}
+        clue = laid["clues"].get(ours) or ({"lines": []} if loose else {"missing": True})
         puzzle["entries"].append({"number": int(n), "direction": way, "position": {"x": cell[1], "y": cell[0]}, "length": 1, "label": lettered.name_of(names, *cell, way),
-                                  "clue": {k: v for k, v in clue.items() if k in ("text", "enumeration", "asPrinted", "missing") and v}, "solution": None})
+                                  "clue": {k: v for k, v in clue.items() if k == "lines" or k in ("text", "enumeration", "asPrinted", "missing") and v}, "solution": None})
     puzzle["entries"].sort(key=lambda e: (e["direction"], lettered.place(e)))
     puzzle.update({**({"preamble": preamble} if preamble else {}), "squareLabels": names,
                    **({"looseClues": True, "offGrid": loose} if loose else {} if clues or lone else {"noClueList": True}),
@@ -294,9 +295,9 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     if why := next(iter(lettered.faults(puzzle, [*((k.split("-")[1], cells) for k, (_, cells) in lights.items()),
                                                  *((k.split("-")[1], cells) for k, cells in lone.items())])), None):
         return None, why
-    walled = groups.crossing_nothing(puzzle, puzzle["entries"]) if unnamed else ()
-    for e in puzzle["entries"]:     # the filer marks one with a clue (wall_off)
-        if "unnumbered" in e and held_copies.light_of(e) in walled:
+    walled = groups.crossing_nothing(puzzle, puzzle["entries"]) if unnamed or loose else ()
+    for e in puzzle["entries"]:     # the filer marks one with a clue (wall_off); no loose line is a light's own
+        if ("unnumbered" in e or loose and e.get("label") in cited) and held_copies.light_of(e) in walled:
             e["uncrossed"] = True
     return puzzle, None
 
