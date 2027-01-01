@@ -834,7 +834,9 @@ the diagram prints (`marked`) is a letter of the grid. `{"way": "plain"}` is a p
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
 and a solved line reads along a row or down a column; with `"wraps": true` one that goes over the right or the bottom edge goes on at
-the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. Any bars and black squares the page does print are filed as in any
+the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. `{"way": "either", "inwards": true}`
+is a page whose answers each begin at an edge and read away from it, leftwards from the right edge and upwards from the bottom one, each from an end
+of its own (Listener 3185, a bridge table with a hand at each side). Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
 on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
 (Listener 4003). `"drift": {"words": "Below the line, answers reading across may drift gently up and down", "after": 7}` (Listener 3418, `plain`)

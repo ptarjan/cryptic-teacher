@@ -493,6 +493,9 @@ def open_way(puzzle):
         said = EITHER_WAY
     if open_grid.option(puzzle, "stops"):
         said = said.replace(", on at the opposite edge", ", not past an edge")
+    if open_grid.option(puzzle, "inwards"):
+        said += (" Each answer begins in an end square of a row or a column and reads away from that edge: rightwards from the left edge, leftwards "
+                 "from the right, down from the top, up from the bottom. No two begin at the same end of one line.")
     if open_grid.option(puzzle, "overlaps"):
         said += " Two answers of one list may share squares: a line need not stop where the next one's number stands."
     if open_grid.takes_parts(puzzle):

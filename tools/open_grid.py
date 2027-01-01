@@ -71,8 +71,10 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `barred`: the page prints every bar, so each run between them is a light (tools/barred_lights.py).
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
-           "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
+           "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"), "inwards": ("either",),
            "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",)}
+#: `inwards`: an answer begins in an end square of its row or column and reads away from that edge, so leftwards from the right one and
+#: upwards from the bottom one, and no two begin at the same end of a line (Listener 3185, whose four bridge hands lie along the edges).
 #: `northing`: a reference of four figures counts its rows from the foot of the grid, as a map's does (Listener 1539, whose solution says
 #: "numbered by the co-ordinates of their south-west corners, easting being taken before northing").
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
@@ -712,6 +714,26 @@ def strung(puzzle):
     return {"across": rest, "down": sorted(rest)}
 
 
+def inward_faults(puzzle, letters, lines):
+    """What is wrong with the answers of an `inwards` page of `lines`: each is to read from an end of a row or a column away from
+    that edge, and each from an end of its own."""
+    runs = [run for line in lines_of(puzzle, letters)[None] for run in (line, line[::-1])]
+    taken = {}
+
+    def seat(k, tried):
+        for end, run in enumerate(runs):
+            if end not in tried and run.startswith(lines[k]["solution"]):
+                tried.add(end)
+                if end not in taken or seat(taken[end], tried):
+                    taken[end] = k
+                    return True
+        return False
+
+    return [f"openGrid: line {k + 1}: {item['solution']} does not read inwards from an edge"
+            + (" where no other answer begins" if any(run.startswith(item["solution"]) for run in runs) else "")
+            for k, item in enumerate(lines) if item.get("solution") and not unlaid(item) and not seat(k, set())]
+
+
 def runs_in(answer, run, ring=False):
     """Whether `answer` reads in `run`, the letters of a row or a column (read_off); on a `ring` its end goes on to its start."""
     return answer in run or ring and len(answer) <= len(run) and answer in run * 2
@@ -905,7 +927,7 @@ def plain_faults(puzzle):
         return barred_lights.joined_faults(puzzle, headings(puzzle))
     if way == "feet":
         return hexameters.faults(puzzle)
-    if odd := [name for name in ("wraps", "barred") if option(puzzle, name) and way not in OPTIONS[name]]:
+    if odd := [name for name in ("wraps", "barred", "inwards") if option(puzzle, name) and way not in OPTIONS[name]]:
         return [f"openGrid {way}: takes no `{odd[0]}`"]
     if "drift" in puzzle["openGrid"] and (why := drift_page_faults(puzzle)):
         return why
@@ -973,6 +995,8 @@ def plain_faults(puzzle):
     if crossed_pairs(puzzle):
         return out + [f"openGrid: line {k}: {why}" for k, (item, _) in enumerate(lines, 1)
                       if item.get("solution") and not unlaid(item) and (why := pair_fault(puzzle, letters, item))]
+    if option(puzzle, "inwards"):
+        return out + inward_faults(puzzle, letters, [item for item, _ in lines])
     unread = [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
               for k, (item, at) in enumerate(lines, 1)
               if item.get("solution") and not unlaid(item) and at != "drawn" and not any(

@@ -266,6 +266,22 @@ def test_an_answer_of_a_plain_page_that_wraps_goes_on_at_the_start_of_its_row_or
     assert open_grid.faults({**p, "openGrid": {"way": "string", "wraps": True}}) == ["openGrid string: takes no `wraps`"]
 
 
+def test_an_answer_of_an_inwards_page_reads_away_from_the_edge_it_begins_at():
+    p = {**blank("either", "AB", "DC", "EFG", "HD"), "openGrid": open_grid.typed_way("either inwards")}
+    assert p["openGrid"] == {"way": "either", "inwards": True}
+    for k, word in enumerate(("ABCD", "EFGH")):    # DC from the right edge, HD from the bottom one
+        p["entries"][k]["solution"] = word
+    assert open_grid.faults(p) == []
+    def told(*words):
+        return open_grid.faults({**p, "offGrid": [{"clue": {"text": "A clue"}, "solution": word} for word in words]})
+    assert told("BC") == ["openGrid: line 1: BC does not read inwards from an edge"]    # a run of the row, but from no end of it
+    assert told("DC", "DCB") == ["openGrid: line 2: DCB does not read inwards from an edge where no other answer begins"]
+    assert told("D", "DCB") == []    # D leaves the end of the row to the other answer and begins at the top of its column
+    assert open_grid.faults({**p, "openGrid": {"way": "plain", "inwards": True}}) == ["openGrid plain: takes no `inwards`"]
+    assert "leftwards from the right" in solve_packet.open_way(p)
+    assert "leftwards from the right" not in solve_packet.open_way({**p, "openGrid": {"way": "either"}})
+
+
 def blank(way, *words):
     return {"dimensions": {"cols": 4, "rows": 2}, "lightPaths": "line", "openGrid": {"way": way}, "looseClues": True,
             "squareLabels": [[""] * 4 for _ in range(2)], "entries": open_grid.row_entries(["...."] * 2),

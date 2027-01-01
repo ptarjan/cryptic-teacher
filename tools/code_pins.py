@@ -1209,6 +1209,10 @@ STANDS = {
     # loose_uncounted asks what it asked before of every other page. Reasoned, not measured.
     "42c558803b84c208": "74ef668daee939d5",  # the readKey: laptop_ocr.read_key, warm_first
     "54327d1f89876ca9": "3dc12571dc3ff8dc",  # file_gale_listener's join_key
+    # An `either` page may say its answers read inwards from the edges (`inwards`): a new word of an open row, no page read
+    # before says it.
+    "48c879d491919d08": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "3394e8baf78c3bbd": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 
