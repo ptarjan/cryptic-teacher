@@ -499,7 +499,7 @@ WAYS = {"a": "across", "across": "across", "ac": "across", "d": "down", "down": 
 #: share, "See 7 and 8" or "See 25 across, or 14 down" (The Nation, No 729: label_links holds such a one to its heads).
 #: The way may stand close, "See 14Dn" (Independent 5646).
 SEE_ITEM = r"\d{1,2}(?:\s*(?:across|down|ac|dn)\b\.?)?"
-SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,\s*or\b|,|&|and\b|or\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
+SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,\s*(?:or|and)\b|,|&|and\b|or\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
 
 
 def points_at(text, number, direction):

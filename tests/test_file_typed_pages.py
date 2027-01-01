@@ -4153,6 +4153,17 @@ def test_a_linked_clue_beside_a_plain_one_is_taken_out_for_alsoleads():
     # a light two heads share points at both ("See 1 & 3A"): no clue of its own
     assert typed.shared_lights(taken["m0"], {**clues, "4-across": ("See 1 & 3A", None)}, cells)[1] is None
     assert not typed.only_pointer("See the light & shade")
+    assert typed.only_pointer("See 12 across, 5 down, and 13 down")
+    assert not typed.only_pointer("See 12 across, 5 down, and beyond")
+    from file_held_copies import SEE_LIST
+    assert SEE_LIST.fullmatch("See 12 across, 5 down, and 13 down")
+
+
+def test_a_misprinted_pointer_is_read_as_its_row_has_it(monkeypatch):
+    rows = {("p", "19-down"): ("See 14", "See 15", "why"), ("p", "1-down"): ("Wrods", "Words", "why")}
+    monkeypatch.setattr(typed.source_rows, "SOURCE_CLUE_WRONG", rows)
+    clues = {"19-down": ("See 14.", None), "1-down": ("Wrods", "5"), "2-down": ("See 14", None)}
+    assert typed.meant_pointers("p", clues) == {**clues, "19-down": ("See 15", None)}
 
 
 def test_a_head_slash_tail_label_is_moved_to_its_head():

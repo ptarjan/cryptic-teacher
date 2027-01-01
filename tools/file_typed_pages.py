@@ -5404,6 +5404,17 @@ def moved_clues(pid, clues):
     return out
 
 
+def meant_pointers(pid, clues):
+    """`clues` ({light: (text, count)}) with each pointer the page misprints ("See 14" for the head at 15) as its
+    source_clue_wrong row has it: a pointer is read for the light it names, before any link is laid by it."""
+    out = dict(clues)
+    for light, (text, count) in clues.items():
+        row = source_rows.source_row(pid, light)
+        if row and not count and only_pointer(text) and only_pointer(row[1]) and text.strip().rstrip(".") == row[0]:
+            out[light] = row[1], count
+    return out
+
+
 def moved_lines(pid):
     """typed_clues()'s `moved` for `pid`: moved_clues() for a number the page prints twice, where the misnumbered clue
     cannot first be typed beside the number's own."""
@@ -8698,8 +8709,10 @@ def split_shared(folders, stem, into):
 
 
 def only_pointer(text):
-    """Whether a line only sends the solver to other lights: "See 33", or "See 33 & 41A" where two heads share it."""
-    return all(POINTER.fullmatch(p if "see" in p.lower() else f"see {p}") for p in re.split(r"&|\band\b", text))
+    """Whether a line only sends the solver to other lights: "See 33", "See 33 & 41A" where two heads share it,
+    or the comma list "See 12 across, 5 down, and 13 down"."""
+    return all(POINTER.fullmatch(p if "see" in p.lower() else f"see {p}")
+               for p in re.split(r",\s*and\b|&|,|\band\b", text))
 
 
 def shared_lights(shared, clues, cells, joint=None):
@@ -11131,7 +11144,7 @@ def main(argv=None):
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return
         clues, by, alike, readers = got
-        clues = moved_clues(pid, clues)
+        clues = meant_pointers(pid, moved_clues(pid, clues))
         by = renumbered_by(pid, by, clues)
         slips = misnumbered_each_way(lengths, clues)
         for printed, light in slips.items():
