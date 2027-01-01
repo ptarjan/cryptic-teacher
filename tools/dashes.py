@@ -28,7 +28,7 @@ a word or quote after it. Left alone:
     gross'", "like smiling --\""): a blank for the quotation's missing words;
   - a dash closed up on a one-letter word ("b— off", "b-- off", "I—I",
     "—k off"): a bowdlerised word or a stammer.
-  - a minus sign ("−") in a sum, a clue that holds a figure or "=" and no word
+  - a minus sign ("−") in a sum, a clue that holds a figure, "=" or "+" and no word
     of four letters ("= (r − 3)⁵ − (r − 4)⁵").
 A blank printed " — " between words ("Thus — doth make") is already the
 house form, so no rule has to tell it from a dash.
@@ -120,7 +120,7 @@ def _gap(m, text):
 
 def _is_sum(text):
     """Whether `text` is a number puzzle's sum, where "−" is a minus and no dash."""
-    return bool(re.search(r"[\d=]", text)) and not re.search(r"[^\W\d_]{4}", text)
+    return bool(re.search(r"[\d=+]", text)) and not re.search(r"[^\W\d_]{4}", text)
 
 
 def _dash_spans(text):
