@@ -8717,6 +8717,10 @@ def seen_marks(path=MARKS_SEEN):
     return dict(out)
 
 
+#: A clue typed under the number of its light where the page misprints it: "7 [printed 1]".
+WRONG_KEY = re.compile(r"(\d+) \[printed (\d+)\]")
+
+
 def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     """(the puzzle's dimensions, squareLabels, entries and preamble, or None; why it is held) of a page that lists
     each light's squares (`lightPaths` "listed"), from the whole answers of its readers ({name: {"clues", "labels",
@@ -8759,6 +8763,8 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
                     squares = names_listed(re.sub(r"^\s*\(?[A-Za-z]\)?\.\s*", "", labels.get(k.lower()) or ""), where)[0]
             else:
                 squares, words, count = listed_light(clue, labels.get(k.lower()))
+                if not squares:  # numbers between semicolons, with no brackets: "on thy soul 41; 48; 46" (Listener 1714)
+                    squares, words = names_listed(clue.get("clue") or "", where)
             if eye := seen.get(k.lower()):
                 # a row that gives the clue gives its count too, none where the page prints none
                 squares = eye[0]
@@ -8785,6 +8791,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
     entries, covered = [], set()
+    again, misprinted = any(re.fullmatch(r"\d+-\d+", k) for k in lists), any(map(WRONG_KEY.fullmatch, lists))
     for i, k in enumerate(lists, 1):
         printed = lists[k][min(lists[k])]
         squares = route_names(printed)
@@ -8793,12 +8800,18 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         covered.update(squares)
         cells = [{"x": where[n][0], "y": where[n][1]} for n in squares]
         text, count = clues[at[k]]
-        counted, plus = re.fullmatch(r"(\d+)(?:-\d+)?", k), axes and named["axes"][0][0][0] == "+"
-        if counted and axes:  # "10-2" is the second clue 10 of a page whose lists each count from 1
-            label = counted[1] if k != str(i) else None
+        # "10-2" is the second clue 10 of a page whose lists each count from 1: every clue there has the number it prints
+        if axes and (counted := re.fullmatch(r"(\d+)(?:-\d+)?", k)):
+            label = counted[1] if again else None
         else:
-            label = None if axes and not (k.isalpha() and plus) else names[k]
-        entries.append({"number": i, "direction": "across", **({"label": label} if label else {}), "route": printed,
+            label = None if axes and not (k.isalpha() and named["axes"][0][0][0] == "+") else names[k]
+        wrong = WRONG_KEY.fullmatch(k)
+        if wrong and wrong[1] != str(i):
+            return None, f"held: {k} is clue {i} of the page"
+        if misprinted and k == str(i):
+            label = None
+        entries.append({"number": i, "direction": "across", **({"label": label} if label and not wrong else {}),
+                        **({"printedNumber": int(wrong[2])} if wrong else {}), "route": printed,
                         "position": cells[0], "length": len(cells), "cells": cells,
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
     # A page's own list of the squares no clue fills (Listener 1652 uses three in a clue's text alone) must be exactly those left.
@@ -8823,6 +8836,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         if why:
             return None, why
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed", **({"marked": marked} if marked else {}),
+            **({"oneSquareLights": True} if any(e["length"] == 1 for e in entries) else {}),
             "squareLabels": square_names, "entries": entries,
             **({"unclued": [{"cells": [{"x": x, "y": y} for x in range(cols)]} for y in range(rows)]}
                if named and named["unclued"] == "rows" else {}),
@@ -9671,7 +9685,15 @@ def file_lists(args):
             # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
             return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions,
                                shapes.get("edgeLabels"))
-        return listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
+        puzzle, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
+        printed, unread = figures_beside(args.lists, number, typed)
+        edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "edgeLabels"})
+        unread = unread or bad
+        if puzzle and edges:
+            puzzle.update(edges)
+        if puzzle and printed:
+            puzzle["figures"] = [typed_forms.as_printed(f, puzzle.get("preamble") or "") for f in printed]
+        return (None, unread) if unread else (puzzle, why)
 
     def by_row(number, typed, layout):
         """row_way's of a page, where every reader's typing has it."""

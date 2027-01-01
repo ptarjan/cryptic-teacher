@@ -1338,6 +1338,8 @@ def lone_faults(puzzle):
     out = [] if lone else ["oneSquareLights, but no light is one square"]
     if "squareLabels" not in puzzle:
         return [*out, "oneSquareLights needs the page's numbers, squareLabels"]
+    if puzzle.get("lightPaths") == "listed":   # the clue names its square, which no side shuts (Listener 1652)
+        return out
     run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
     return out + [f"the one-square {way} light at row {y + 1}, column {x + 1} is part of a longer run"
                   for way, (y, x) in lone if (way, (y, x)) in run]
@@ -1482,6 +1484,10 @@ def check_clue_groups(puzzle, flags):
                for k, g in enumerate(puzzle["clueGroups"], 1) if k > 1 and not g.get("heading") and not g.get("gap")]
     faults += [f"group {k} is set apart by a `gap`: from clues printed before it, and under no heading"
                for k, g in enumerate(puzzle["clueGroups"], 1) if g.get("gap") and (k == 1 or k - 1 in wide or k in wide or g.get("heading"))]
+    printed = {entry_id(e): e.get("label") or str(e["number"]) for e in puzzle.get("entries") or []}
+    faults += [f"group {k} is `renumbered`: a later group, its first clue printed 1, in a page that numbers its clues by labels"
+               for k, g in enumerate(puzzle["clueGroups"], 1)
+               if g.get("renumbered") and (k == 1 or printed.get((g.get("lights") or [""])[0]) != "1")]
     flags += [("SHAPE", puzzle.get("id"), f"clueGroups: {why}") for why in faults]
 
 
@@ -1643,6 +1649,8 @@ def check_paths(puzzle, flags):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
+    if puzzle.get("oneSquareLights") is not True and (one := [entry_id(e) for e in entries if len(e.get("cells") or "xx") == 1]):
+        bad(f"{one[0]} lists one square: a page with such lights says oneSquareLights")
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
                 *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle),
                 *inserts.faults(puzzle, "inserts" in puzzle and grid_of(puzzle)),
@@ -1720,12 +1728,16 @@ def check_paths(puzzle, flags):
     # a linked light with no clue but "See 22" is known by its head, so a head of its own number may stand beside it (Listener 2789)
     tails = {k for e in entries for k in e.get("group", [])[1:]}
     # An across and a down light of one number may print one label ("(24)*" at both, Listener 422): each list names its own.
-    named = defaultdict(list)
+    # So does each list that counts its clues from 1 again (`renumbered`, Listener 1852).
+    named, listing, k = defaultdict(list), {}, 0
+    for g in puzzle.get("clueGroups") or ():
+        k += bool(g.get("renumbered"))
+        listing.update(dict.fromkeys(g.get("lights") or (), k))
     for e in entries:
         if e.get("label") and e.get("chain") != "open" and not (entry_id(e) in tails and re.match(r"See \d", (e.get("clue") or {}).get("text") or "")):
-            named[e["label"]].append(e)
+            named[e["label"], listing.get(entry_id(e), 0)].append(e)
     if any(len(es) > 1 and not (way == "line" and len({e["number"] for e in es}) == 1 and len({e["direction"] for e in es}) == len(es)
-                                and number_label(es[0]["number"], label)) for label, es in named.items()):
+                                and number_label(es[0]["number"], label)) for (label, _), es in named.items()):
         bad("two entries have one label")
     for e in entries:
         eid, listed = entry_id(e), e.get("cells")

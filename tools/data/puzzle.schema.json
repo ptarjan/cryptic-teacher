@@ -794,7 +794,7 @@
    "enum": [true, "bars"]
   },
   "oneSquareLights": {
-   "description": "Some lights are a single square, shut on both sides, that the page numbers and clues (Listener 1269, whose answers lose their repeated letters). `squareLabels` has every printed number (tools/puzzle_integrity.py lone_faults).",
+   "description": "Some lights are a single square, shut on both sides, that the page numbers and clues (Listener 1269, whose answers lose their repeated letters). `squareLabels` has every printed number (tools/puzzle_integrity.py lone_faults). On a page whose clues list their squares (`lightPaths` `listed`), a light whose list is one square (Listener 1652).",
    "const": true
   },
   "lightsCrossBars": {
@@ -1101,6 +1101,10 @@
      },
      "gap": {
       "description": "A space alone sets this group's clues apart from the group before: the page prints no heading over them (Listener 3224's sets of four).",
+      "const": true
+     },
+     "renumbered": {
+      "description": "This group's clues are numbered from 1 again, however far the groups before it count (Listener 1852's four lists). The printed numbers are the entries' `label`s, each once from here to the next such group.",
       "const": true
      },
      "lights": {
@@ -2270,9 +2274,9 @@
      "minimum": 1
     },
     "cells": {
-     "description": "A light of a puzzle with `lightPaths`: its squares, 0-based, in the order its solution is written, `position` the first and `length` their number. A square may come twice where the paper lists it twice.",
+     "description": "A light of a puzzle with `lightPaths`: its squares, 0-based, in the order its solution is written, `position` the first and `length` their number. A square may come twice where the paper lists it twice. One square alone goes with `oneSquareLights`.",
      "type": "array",
-     "minItems": 2,
+     "minItems": 1,
      "items": {
       "type": "object",
       "required": ["x", "y"],
