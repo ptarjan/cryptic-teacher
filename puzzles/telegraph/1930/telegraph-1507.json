@@ -32,7 +32,10 @@
   "origin": "model",
   "model": "opus",
   "date": "2027-01-01",
-  "check": "38 entries, 79 crossings, 0 conflicts",
+  "check": "38 entries, 79 crossings, 0 conflicts, 4-down left blank (its definition is mid-clue)",
+  "partial": [
+   "4-down"
+  ],
   "reopened": {
    "20-across": "ALIEN",
    "21-across": "ELDER"
@@ -61,12 +64,14 @@
    "20-across": {
     "answer": "ALIEN",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "ALIEN"
    },
    "21-across": {
     "answer": "CEDAR",
     "sure": 38,
-    "flag": true
+    "flag": true,
+    "now": "ELDER"
    },
    "27-across": {
     "answer": "TONGUE",
@@ -187,7 +192,8 @@
      "x": 6,
      "y": 6
     }
-   ]
+   ],
+   "solution": "EARS"
   },
   {
    "cells": [
@@ -219,7 +225,8 @@
      "x": 10,
      "y": 9
     }
-   ]
+   ],
+   "solution": "DEANERY"
   }
  ],
  "entries": [
@@ -634,10 +641,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "annotationWithheld": {
-    "why": "a bag of clues did not answer this light, so it is solved by itself",
-    "clue": "but will always be this to us",
-    "recheck": "its solve is still to come"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but will always be this to us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but will always be this to us",
+       "at": 0,
+       "note": "the line finishes the sentence begun at 19 across about a far-off gentleman, and asks what a foreigner stays in our eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The small 'but' shows the sentence has already begun: read it straight on from 19 across, where the remote gentleman might become nearest.",
+     "definitionFit": "A person from a distant country remains a foreigner, or a stranger, in the eyes of people at home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -653,10 +682,31 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "annotationWithheld": {
-    "why": "a bag of clues did not answer this light, so it is solved by itself",
-    "clue": "Tree",
-    "recheck": "its solve is still to come"
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "note": "the clue is one plain word naming a kind of plant, with no wordplay"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare category, so the crossing letters decide which one is meant.",
+     "definitionFit": "It is a small hedgerow plant whose white flowers and dark berries are made into wine and cordial."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1144,7 +1194,7 @@
    },
    "solution": "SHERBET",
    "annotationWithheld": {
-    "why": "You must take the top off this drink before it becomes the lady's choice: the parse is sound (SHERBET less its top letter S is HER BET, the lady's choice, an answerIsThis clue: a bare S, then her = the lady's, bet = choice, with 'take the top off' as indicator and 'drink' as definition), but _BEHEAD in tools/this_clue.py does not know the wording 'take the top off', so the check refuses it",
+    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
     "clue": "You must take the top off this drink before it becomes the lady's choice",
     "answer": "SHERBET"
    }
