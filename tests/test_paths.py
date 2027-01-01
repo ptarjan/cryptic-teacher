@@ -840,7 +840,8 @@ check("blank cells the solver may show are squares to black out", shape_faults(
     blocksToAdd=True, preamble="Solvers may present blank cells however they see fit.") == ([], []))
 check("cells left blank by the page are not", "speaks of no squares" in str(shape_faults(blocksToAdd=True, preamble="Two blank cells hold a name.")[0]))
 check("a page may call them heavy lines, to be marked or discovered", all(pi.ADDS_BARS.search(said) for said in (
-    "The ends are to be marked by heavy lines.", "Bars must be marked.", "The bars are to be discovered.", "Solvers must use bars to partition it.")))
+    "The ends are to be marked by heavy lines.", "Bars must be marked.", "The bars are to be discovered.", "Solvers must use bars to partition it.",
+    "It is necessary to put in the conventional numbers as well as the (180 degree) rotationally symmetrical bars.")))
 check("blocks to add stand where the preamble speaks of squares to black out", all(
     shape_faults(blocksToAdd=True, preamble=said) == ([], []) for said in (
         "The stops are blacked-out squares.", "The blocked cells are symmetrical.", "Solvers must add the blocks.", "Unused cells may be blacked out.")))

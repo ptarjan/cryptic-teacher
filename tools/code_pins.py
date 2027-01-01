@@ -1033,6 +1033,10 @@ STANDS = {
     # same pass for a clue seen printed. Only a clue of that shape is judged otherwise. Reasoned, not measured on kept results.
     "159b66d18eadee17": "332f1f6d3444a10e",  # the readKey: laptop_ocr.read_key, warm_first
     "71ef7fc22f19354b": "5462f5d6d833fc3a",  # file_gale_listener's join_key
+    # ADDS_BARS reads "put in ... as well as the (180 degree) rotationally symmetrical bars" (Listener 3304): asked only of a
+    # puzzle with `barsToAdd` or an open grid, which only typed pages file. So no read or join changes. The keys named are those the results stand under.
+    "aefb547c6449c0a8": "f981656b5c274eba",  # the readKey: laptop_ocr.read_key, warm_first
+    "75a7e845c2f80709": "aef6d65f92e3f11c",  # file_gale_listener's join_key
 }
 
 
