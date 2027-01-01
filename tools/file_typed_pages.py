@@ -8356,7 +8356,7 @@ NAMES_SEEN = Path(__file__).resolve().parent / "data" / "listener_names_eye.tsv"
 
 
 def seen_names(path=NAMES_SEEN):
-    """{page: {"names": [[a square's name, "" for none, ...], ...], "axes": (columns, rows) or None, "unclued": bool}} of
+    """{page: {"names": [[a square's name, "" for none, ...], ...], "axes": (columns, rows) or None, "unclued": "rows", squares or ""}} of
     NAMES_SEEN's rows that say who looked. A column named "+a" is one whose letter the page prints after its row's."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
@@ -8371,7 +8371,7 @@ def seen_names(path=NAMES_SEEN):
                                 else lines[y] + cols[x][1:] if cols and cols[x][0] == "+"
                                 else cols[x] + lines[y] if cols else str(next(count)) for x, ch in enumerate(row)]
                                for y, row in enumerate(rows)],
-                     "axes": (cols, lines) if cols else None, "unclued": unclued == "rows"}
+                     "axes": (cols, lines) if cols else None, "unclued": unclued}
     return out
 
 
@@ -8388,12 +8388,14 @@ def run_together(text, where):
 def names_listed(text, where):
     """("OB-ZA-PE", the clue's words) of a clue that its squares' names head or end, each between commas or semicolons, or
     in brackets with nothing between them ("4S1W, 4N2E So cautious", "Move to and fro. TK, TH, NH.", "King (BgBjGj)"),
-    `where` holding every name of the grid; ("", `text`) where they do neither. A clue of squares alone has no words."""
+    `where` holding every name of the grid; ("", `text`) where they do neither. A clue of squares alone has no words. A
+    full stop misprinted for a comma is between two names as well ("4N7W. 2N2W, 1N1W"), and one square is a list where it
+    ends the clue in brackets of its own, "(GQ)"."""
     name = "(?:" + "|".join(sorted(map(re.escape, where), key=len, reverse=True)) + r")(?![A-Za-z0-9])"
-    listed, near = rf"{name}(?:\s*[,;]\s*{name})+", name.removesuffix(r"(?![A-Za-z0-9])")
+    listed, near = rf"{name}(?:\s*[,;.]\s*{name})+", name.removesuffix(r"(?![A-Za-z0-9])")
     m = (re.match(rf"\s*\(?({listed})\)?\s*[.:]?(?:\s+|$)", text or "")
          or re.search(rf"(?:^|(?<=[\s.!?]))\(?({listed})\)?\.?\s*$", text or "")
-         or re.search(rf"\(((?:{near}){{2,}})\)\.?\s*$", text or ""))
+         or re.search(rf"\(((?:{near}){{2,}}|{name})\)\.?\s*$", text or ""))
     if not m:
         return "", text
     return "-".join(re.findall(near, m[1])), (text[:m.start()] + text[m.end():]).strip()
@@ -8659,7 +8661,16 @@ HEADED = re.compile(r"\s*([^:;]*[^:;\s])\s*:\s*(\d+[ad]?(?:\s*,\s*\d+[ad]?)*)\s*
 def headed_groups(text, lights):
     """(the `clueGroups` a headings text lists, None), (None, why the page is held), or (None, None) for a text that lists
     no clues. `lights` are the puzzle's light ids. A number that starts two of them takes the way its letter says ("26d"),
-    or the one its heading does ("THEMATIC ACROSS")."""
+    or the one its heading does ("THEMATIC ACROSS"). A heading with a colon or an example printed under it, or a group with a
+    `foot`, is typed as JSON, a group each, `lights` the same list of numbers (Listener 1852)."""
+    if text.startswith("["):
+        out = []
+        for group in json.loads(text):
+            one, why = headed_groups(f"X: {group['lights']}", lights)
+            if why or not one:
+                return None, why or f"held: the typed heading {group['heading']!r} lists no lights"
+            out.append({**group, "lights": one[0]["lights"]})
+        return out, None
     parts = [(part, HEADED.fullmatch(part)) for part in text.strip().rstrip(".").split(";")]
     if not any(m for _, m in parts):
         return None, None
@@ -8777,10 +8788,17 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         covered.update(squares)
         cells = [{"x": where[n][0], "y": where[n][1]} for n in squares]
         text, count = clues[at[k]]
-        entries.append({"number": i, "direction": "across", **({} if axes and not (k.isalpha() and named["axes"][0][0][0] == "+") else {"label": names[k]}), "route": printed,
+        counted, plus = re.fullmatch(r"(\d+)(?:-\d+)?", k), axes and named["axes"][0][0][0] == "+"
+        if counted and axes:  # "10-2" is the second clue 10 of a page whose lists each count from 1
+            label = counted[1] if k != str(i) else None
+        else:
+            label = None if axes and not (k.isalpha() and plus) else names[k]
+        entries.append({"number": i, "direction": "across", **({"label": label} if label else {}), "route": printed,
                         "position": cells[0], "length": len(cells), "cells": cells,
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
-    if missed := [n for n in where if n not in covered]:
+    # A page's own list of the squares no clue fills (Listener 1652 uses three in a clue's text alone) must be exactly those left.
+    alone = named["unclued"].split(",") if named and named["unclued"] not in ("", "rows") else []
+    if missed := sorted({n for n in where if n not in covered} ^ set(alone), key=str):
         return None, f"held: the lists do not cover squares {', '.join(missed)}"
     if solutions:
         grids = {tuple(g) for g in solutions}
@@ -8802,7 +8820,8 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed", **({"marked": marked} if marked else {}),
             "squareLabels": square_names, "entries": entries,
             **({"unclued": [{"cells": [{"x": x, "y": y} for x in range(cols)]} for y in range(rows)]}
-               if named and named["unclued"] else {}), **({"preamble": preamble} if preamble else {})}, None
+               if named and named["unclued"] == "rows" else {}),
+            **({"unclued": [{"cells": [{"x": where[n][0], "y": where[n][1]}]} for n in alone]} if alone else {}), **({"preamble": preamble} if preamble else {})}, None
 
 
 #: A light named by the two printed numbers it runs between ("37-5"), and one by its number and the way it runs ("6SW",

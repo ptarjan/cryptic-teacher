@@ -1824,7 +1824,8 @@ tree.
   four). A reader types `# [gap]` for the space. The filer writes it from two agreeing rows of
   `tools/data/listener_headings_eye.tsv` whose text is `HEADING: 11, 13; HEADING:
   1, 9, 26d` (`a` or `d` where a number starts both, unless the heading says
-  ACROSS or DOWN); headings with no clue numbers go in the `preamble`.
+  ACROSS or DOWN); headings with no clue numbers go in the `preamble`. A text that starts with `[` is the groups as JSON,
+  `[{"heading": ..., "lights": "1, 2, 3", "foot": ...}]`, for a heading or a foot with a colon or a semicolon in it (Listener 1652).
 - `runningClues`: `true` where the page prints its clues one after another as one text, a story or a poem, not as a
   list. Each clue is its light's own, as ever; their order is `clueGroups`', or by number where there is none. A text
   that does not say where one clue ends and the next begins is a `looseClues` puzzle whose lines are all `noAnswer`, a
