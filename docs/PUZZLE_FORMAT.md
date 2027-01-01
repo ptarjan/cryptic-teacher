@@ -906,6 +906,11 @@ finish", and "The last letter of each light is the initial letter of the next on
 begins. The list is in no order, so a line's `label` says nothing of its start, and each solved line states its `path`: two straight runs, from a
 number to a number. The lines make one chain from the first, every number is an end of one and every letter on one; the proof pays for the chain's
 order and for each line's choice of bent ways from where the one before ends (`open_grid.bend_faults`).
+`{"way": "maze"}` (Listener 2717): the bars are a maze's walls, and "All lights are entered sideways and down through the maze, never up. All lights,
+except the way out, finish at a dead-end"; the preamble has to say both. Each solved line states its `path`: from its number's square, left, right
+or down, through no bar and over no square twice, to a square with nowhere new to go on to; one line, the way out, may stop short of that, at the
+bottom right square. The bars leave so few such walks that the proof pays only for which of them a line took (`open_grid.maze_faults`). Where the
+paper misprints a line's count, its row of `tools/data/printed_count_wrong.json` is `<id>/<k>-offgrid`.
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

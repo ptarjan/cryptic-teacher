@@ -312,6 +312,9 @@ OPEN_WAYS = {
              "numbered square, over no square twice. The preamble gives the first clue's start. The answers make one chain: each starts in the square where "
              "the one before it ends. The list is not in the chain's order, and its own numbers are not the squares'. Every number "
              "is the start or the finish of some answer.",
+    "maze": "The diagram's bars are the walls of a maze. Each answer starts in the square of its number and goes left, right or down from "
+            "square to square, never up, through no bar and over no square twice, and finishes at a dead end; one answer, the way out, "
+            "finishes instead at the bottom right square.",
     "walk": "The list is four paths, each from a corner. The answers of a path, end to end, are one walk, a letter to a square, across or down from "
             "square to touching square and back over squares where it likes: each answer starts in its numbered square, which touches the last "
             "square of the one before. One path alone ends on the central square, whose letter is X. In all four walks together two steps "

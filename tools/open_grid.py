@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -2895,6 +2895,70 @@ def bend_faults(puzzle):
     return out or unproved(called, laid, sum(own) + log2(factorial(len(laid) - 1)), own)
 
 
+#: What a `maze` page (Listener 2717) has to say, each with the words that say it.
+MAZE_WORDS = {
+    "lights go sideways and down through the maze, never up": re.compile(r"\bentered sideways and down through the maze, never up\b", re.I),
+    "each light but the way out finishes at a dead end": re.compile(r"\ball lights, except the way out, finish at a dead[- ]end\b", re.I)}
+
+
+def maze_steps(at, size, bars):
+    """The squares a `maze` line may go on to from `at`: left, right or down, through no printed bar."""
+    return [to for to in ((at[0] - 1, at[1]), (at[0] + 1, at[1]), (at[0], at[1] + 1)) if inside(to, size) and not walled(at, to, bars)]
+
+
+def maze_walks(run, n, size, bars):
+    """Each way on from `run` to `n` squares, none twice, that finishes at a dead end (no square left to go on to) or at the way out, the
+    bottom right square."""
+    onward = [to for to in maze_steps(run[-1], size, bars) if to not in run]
+    if len(run) == n:
+        return [run] if not onward or run[-1] == (size[0] - 1, size[1] - 1) else []
+    return [walk for to in onward for walk in maze_walks([*run, to], n, size, bars)]
+
+
+def maze_faults(puzzle):
+    """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
+    Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
+    dead end, and it finishes at the bottom right; every letter is on a line. The bars leave few walks, so the proof (unproved) pays only for
+    which of them each line took."""
+    preamble, names, bars = preamble_grants.stated(puzzle), puzzle["squareLabels"], puzzle.get("bars")
+    if lost := [said for said, words in MAZE_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid maze: the preamble does not say that {lost[0]}"]
+    if not bars:
+        return ["openGrid maze: the diagram has no bars for the maze's walls"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid maze: takes no `{odd[0]}`"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    numbered = {name: (x, y) for y, row in enumerate(names) for x, name in enumerate(row) if name}
+    out, called, laid, own, through = [], [], [], [], []
+    for k, item in enumerate(lines, 1):
+        word, label = item.get("solution") or "", re.match(r"\d+", item.get("label") or "")
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        start = numbered.get(label[0]) if label else None
+        walks = maze_walks([start], len(word), size, bars) if start and word else []
+        if run not in walks:
+            out.append(f"openGrid maze: line {k}: {word or 'no answer'} does not go by its `path` from its number, sideways and down through "
+                       "no bar, to a dead end or the way out")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid maze: line {k}: {word} does not read along its `path`")
+        else:
+            called.append(f"line {k} {word}")
+            laid.append(run)
+            own.append(log2(len(walks)))
+            if any(to not in run for to in maze_steps(run[-1], size, bars)):
+                through.append(k)
+    if out:
+        return out
+    if len(through) > 1:
+        out.append(f"openGrid maze: only the way out finishes short of a dead end, and lines {through[:5]} do")
+    if bare := sorted(letters.keys() - {sq for run in laid for sq in run}):
+        out.append(f"openGrid maze: no line runs through {bare[0][0]},{bare[0][1]}, whose letter nothing shows")
+    return out or unproved(called, laid, sum(own), own)
+
+
 #: What a `walk` page (Listener 2614) has to say, each with the words that say it.
 WALK_WORDS = {
     "a path starts in each corner": re.compile(r"\bstarting in each corner is a\b[^.]*\bpath\b", re.I),
@@ -3468,6 +3532,8 @@ def faults(puzzle):
         return out or coordinate_faults(puzzle)
     if way_of(puzzle) == "bends":
         return out or bend_faults(puzzle)
+    if way_of(puzzle) == "maze":
+        return out or maze_faults(puzzle)
     if way_of(puzzle) == "walk":
         return out or walk_faults(puzzle)
     if way_of(puzzle) == "rows":

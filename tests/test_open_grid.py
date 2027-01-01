@@ -2310,3 +2310,21 @@ def test_a_square_of_an_open_grid_may_print_two_numbers(tmp_path):
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
+
+
+def test_a_maze_line_goes_down_or_across_through_no_bar_to_a_dead_end():
+    """Listener 2717: the bars are a maze's walls, and they leave so few walks that a bend is no free choice."""
+    said = ("All lights are entered sideways and down through the maze, never up. All lights, except the way out, finish at a dead-end.")
+
+    def page(laid=(("1", "CAT", "0,0 1,0 1,1"), ("2", "OT", "0,1 1,1")), **change):
+        return {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "maze"},
+                "bars": ["r.", ".."], "squareLabels": [["1", ""], ["2", ""]],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("CA", "OT"))],
+                "offGrid": [{"label": k, "clue": {"text": "x"}, "solution": word, "path": path} for k, word, path in laid], **change}
+
+    assert any("does not say that lights go sideways" in why for why in open_grid.maze_faults(page(preamble="")))
+    assert any("no bars" in why for why in open_grid.maze_faults(page(bars=None)))
+    assert not [why for why in open_grid.maze_faults(page()) if "openGrid maze" in why]
+    barred = open_grid.maze_faults(page(bars=["r.", ".."]))
+    assert any("line 1: CAT does not go by its `path`" in why for why in barred)
