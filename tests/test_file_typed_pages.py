@@ -561,6 +561,9 @@ def test_a_listener_page_our_reader_stored_no_reading_of_takes_the_index_and_led
     assert got["name"] == "Listener crossword No 11: A Title" and "preamble" not in got
     saved["a"]["why"] = "no Listener clue lists found on the Times page"  # the same day's su doku page beside Listener 3861's
     assert typed.unread_reading(gl, 11, idx, saved, where)["source"]["file"] == "GM2500000002.pdf"
+    saved["b"]["why"] = saved["a"]["why"]    # neither has a list: the one that is No 11 by its date alone may be another page of that day
+    saved["a"]["how"], saved["b"]["how"] = "Times citation date", "file name number"
+    assert typed.unread_reading(gl, 11, idx, saved, where)["source"]["file"] == "GM2500000002.pdf"
     assert typed.unread_reading(gl, 12, idx, saved, where) is None  # the index prints no puzzle
     assert typed.unread_reading(gl, 11, idx, saved, {}) is None  # no saved page
 

@@ -8293,13 +8293,15 @@ def unread_reading(gl, number, idx, saved, where):
     """The reading of a Listener page our own reader stored none of (no reading of its list parses, or it found no list):
     no clue and no preamble of ours, the number, title, setter and date the index's (`idx`), the source the ledger's
     (`saved`, gale_listener.load_ledger; `where`: {name: path} of the saved pages). Among the pages ledgered as the number,
-    one a list was found on comes first. None where the index or no saved page knows the number."""
+    one a list was found on comes first, then one that says its number: a Times page that has it by its date alone may be
+    another of that day's (Listener 3583). None where the index or no saved page knows the number."""
     row = next((r for r in idx if r["number"] == number and gl.printed(r)), None)
-    mine = sorted(((e.get("why") or "").startswith(("no clue list", "no Listener clue list")), e["file"]) for e in saved.values()
+    mine = sorted(((e.get("why") or "").startswith(("no clue list", "no Listener clue list")), e.get("how") == "Times citation date", e["file"])
+                  for e in saved.values()
                   if e.get("number") == number and e["file"] in where)
     if not row or not mine:
         return None
-    name = mine[0][1]
+    name = mine[0][2]
     doc = gl.gi.DOC_ID.search(name) or re.match(r"(GM\d{8,12})\b", name)
     return gl.reading({"file": name, "docId": doc.group(1).upper() if doc else None, "times": gl.is_times(where[name])},
                       row, {}, {})
