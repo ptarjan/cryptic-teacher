@@ -229,6 +229,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // prose is cut out, each piece leaving a break: "built from any" reads
       // as OMAN, and no clue put it there.
       let bare = html
+        // The preamble, quoted whole by the rung that says it does a definition's work, stands over the grid from the start:
+        // "The other lights" is no leak of LIGHT (Listener 2282).
+        .replace(/(the puzzle's preamble\s+(?:does|says what goes here): )<q>[^<]*<\/q>/g, "$1")
         .replace(/<span class="(?:step-label|formula-lead)">[^<]*<\/span>/g, " ")
         // A block or chip boundary is a break, not a join: the muted note
         // "...a hundred" then the chip "The last sheep..." read as HUNDREDTH
@@ -273,6 +276,10 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       spellsOut("<p>With other botanical specimens: herb</p>", ["HERB"], "With other botanical specimens") &&
       spellsOut("<p>other botanical</p>", ["HERB"], "With other specimens"),
       "an answer that runs across the clue's own words is no leak where a rung quotes the whole clue, and the answer itself is");
+    assert(!spellsOut("<p>No words in this clue define the answer: the puzzle's preamble\n          does: <q>The other lights are normal.</q></p>", ["LIGHT"]) &&
+      spellsOut("<p>No words in this clue define the answer: the puzzle's preamble\n          does: <q>All are normal.</q> A light.</p>", ["LIGHT"]) &&
+      spellsOut("<p>Look at <q>the other lights</q></p>", ["LIGHT"]),
+      "an answer in the preamble a rung quotes is no leak, and anywhere else it is");
     for (const cd of cds.filter(mine)) {
       const ans = (cd.e.annotation.answer || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       const where = `${cd.id} ${entryId(cd.e)} (${ans})`;
