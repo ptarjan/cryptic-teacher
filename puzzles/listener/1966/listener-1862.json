@@ -53,8 +53,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "44 entries, 73 crossings, 0 conflicts",
+  "reopened": {
+   "19-down": "RAMBLERS"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "AESIR",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PULE",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "EDDA",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "IRON",
+    "sure": 88,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "WATTS",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TITHE",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "RATTLERS",
+    "sure": 62,
+    "flag": true
+   },
+   "35-down": {
+    "answer": "EGER",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,6 +118,62 @@
    "clue": {
     "text": "Leading characters of British Guiana, between them, have old-fashioned drug",
     "enumeration": "5"
+   },
+   "solution": "BHANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 71
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between them",
+       "at": 38,
+       "note": "between two things means in the gap separating them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Leading characters of",
+         "at": 0,
+         "note": "leading characters are the ones that come at the front, so only the initials are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "British",
+         "at": 22
+        },
+        {
+         "words": "Guiana",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "have old-fashioned",
+       "at": 52,
+       "gives": "HAN",
+       "note": "'han' is an obsolete plural form of 'have', found in Chaucer and Spenser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top people in a South American colony share an out-of-date narcotic.",
+     "walkthrough": "'Old-fashioned' looks as if it describes the drug, but it describes 'have'. British Guiana was the colony that became Guyana in 1966.",
+     "definitionFit": "Bhang is a preparation of cannabis leaves used in India, so it is a narcotic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-fashioned"
+    }
    }
   },
   {
@@ -79,7 +186,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "STARTS"
   },
   {
    "number": 9,
@@ -92,6 +200,32 @@
    "clue": {
     "text": "This includes Odin and others, dwellers in 2D",
     "enumeration": "5"
+   },
+   "solution": "AESIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This includes Odin and others, dwellers in 2D",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This includes Odin and others, dwellers in 2D",
+       "at": 0,
+       "note": "the collective name for the chief Norse gods, who live in the place clued at 2 down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain description that leans on 2 down: each of the two entries helps to confirm the other.",
+     "definitionFit": "The Norse pantheon headed by Odin, with Thor and Balder among its members, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -105,6 +239,29 @@
    "clue": {
     "text": "Whine, not unlike what Jacques said infants do",
     "enumeration": "4"
+   },
+   "solution": "PULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whine",
+      "at": 0,
+      "meaning": "to cry in a thin, complaining voice"
+     },
+     {
+      "text": "not unlike what Jacques said infants do",
+      "at": 7,
+      "meaning": "in As You Like It, Jaques has the infant 'mewling and puking'; mewling is feeble crying"
+     }
+    ],
+    "explanation": {
+     "surface": "A complaint is likened to the noise of babies in Shakespeare.",
+     "walkthrough": "The speech is 'All the world's a stage' from As You Like It. The word wanted resembles 'mewl' in sense and 'puke' in spelling, hence 'not unlike'.",
+     "definitionFit": "To whimper feebly is what a peevish person does and what the infant in Shakespeare's seven ages does too."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -118,6 +275,49 @@
    "clue": {
     "text": "Former head of state followed by old comedian having no teeth!",
     "enumeration": "8"
+   },
+   "solution": "EDENTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having no teeth",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 21,
+       "note": "followed by means the next piece comes directly behind the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Former head of state",
+       "at": 0,
+       "gives": "EDEN",
+       "note": "Anthony Eden was British Prime Minister from 1955 to 1957; strictly he headed the government"
+      },
+      {
+       "words": "old comedian",
+       "at": 33,
+       "gives": "TATE",
+       "note": "Harry Tate was a British music-hall comedian, famous for his motoring sketch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired leader is trailed by an ageing, gummy comic.",
+     "walkthrough": "'Having no teeth' seems to describe the comedian, but it is the definition on its own.",
+     "definitionFit": "This is the zoologist's adjective for toothless animals, as used of sloths and anteaters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -131,6 +331,42 @@
    "clue": {
     "text": "Time for half a rubber",
     "enumeration": "3"
+   },
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "half",
+       "at": 9,
+       "note": "half means that just one of two equal parts is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rubber",
+       "at": 14,
+       "gives": "ERASER",
+       "note": "a rubber is the British word for a pencil eraser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a chance to play part of a match at bridge.",
+     "walkthrough": "'Rubber' suggests a set of games at bridge; here it is the thing that removes pencil marks.",
+     "definitionFit": "A long period of history, such as the Victorian one, is a stretch of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rubber"
+    }
    }
   },
   {
@@ -144,6 +380,29 @@
    "clue": {
     "text": "Countess Ciano's stories?",
     "enumeration": "4"
+   },
+   "solution": "EDDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Countess Ciano",
+      "at": 0,
+      "meaning": "the first name of Mussolini's eldest daughter, who married the Italian foreign minister Count Ciano"
+     },
+     {
+      "text": "stories",
+      "at": 17,
+      "meaning": "a medieval Icelandic collection of Norse myths and legends"
+     }
+    ],
+    "explanation": {
+     "surface": "An Italian noblewoman has some tales to tell.",
+     "walkthrough": "The Countess was Mussolini's daughter; her first name is all that is needed.",
+     "definitionFit": "It is the first name of Mussolini's daughter, and also the title of the old Icelandic books of Norse tales."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -157,6 +416,49 @@
    "clue": {
     "text": "The noise keener makes lamenting one departed — tut!",
     "enumeration": "3"
+   },
+   "solution": "OCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tut",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "departed",
+       "at": 37,
+       "note": "departed means gone away, so some letters leave"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The noise keener makes lamenting",
+       "at": 0,
+       "gives": "OCHONE",
+       "note": "'ochone' is the Irish and Scottish cry of a mourner; a keener wails for the dead"
+      },
+      {
+       "words": "one",
+       "at": 33,
+       "gives": "ONE",
+       "note": "one is taken simply as the written word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mourner wails for somebody who has died.",
+     "walkthrough": "'One departed' looks like the dead person, but it is an instruction. A keener is an Irish mourner who wails at funerals.",
+     "definitionFit": "Both are exclamations of impatience or regret, this one being Scottish and Irish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "departed"
+    }
    }
   },
   {
@@ -170,6 +472,31 @@
    "clue": {
     "text": "Club initially associated with famous law lord",
     "enumeration": "4"
+   },
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0,
+      "meaning": "one of the numbered metal-headed clubs in a golfer's bag"
+     },
+     {
+      "text": "initially associated with famous law lord",
+      "at": 5,
+      "meaning": "F. E. Smith, Lord Birkenhead, was known by his initials, and Fe is a chemical symbol"
+     }
+    ],
+    "explanation": {
+     "surface": "A society had early links with a celebrated judge.",
+     "walkthrough": "The law lord is F. E. Smith, Lord Birkenhead, Lord Chancellor from 1919 to 1922 and always known as 'F. E.'; read his initials as a chemical symbol.",
+     "definitionFit": "It is a golfer's metal club, and the metal whose chemical symbol matches the initials of F. E. Smith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Club"
+    }
    }
   },
   {
@@ -183,6 +510,34 @@
    "clue": {
     "text": "Do they measure the power to 'improve each shining hour'?",
     "enumeration": "5"
+   },
+   "solution": "WATTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they measure the power to 'improve each shining hour'?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they measure the power to 'improve each shining hour'?",
+       "at": 0,
+       "note": "units of power share their name with the hymn-writer whose busy bee improves 'each shining hour'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation is from Isaac's poem 'How doth the little busy bee', which Lewis Carroll parodied in Alice. The same name, as a plural, measures electrical power.",
+     "definitionFit": "These are units of electrical power, and the surname of the Isaac who wrote of the bee improving each shining hour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
    }
   },
   {
@@ -195,7 +550,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ATTAIN"
   },
   {
    "number": 24,
@@ -208,6 +564,58 @@
    "clue": {
     "text": "Horrified, Silver gets the first letter from Trelawney",
     "enumeration": "6"
+   },
+   "solution": "AGHAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horrified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silver",
+       "at": 11,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "gets",
+       "at": 18,
+       "gives": "HAS",
+       "note": "gets is used in the sense of possesses"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first letter from",
+         "at": 23,
+         "note": "the first letter from a word is its initial, the only part wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trelawney",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long John is shocked when the squire's correspondence begins to arrive.",
+     "walkthrough": "Long John Silver and Squire Trelawney are both characters in Treasure Island, which disguises the metal.",
+     "definitionFit": "Someone struck with horror or shock is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Silver"
+    }
    }
   },
   {
@@ -221,6 +629,48 @@
    "clue": {
     "text": "He stands before the peak in the old black wood",
     "enumeration": "5"
+   },
+   "solution": "HEBEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old black wood",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "stands before",
+       "at": 3,
+       "note": "standing before something means coming ahead of it in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is used exactly as it is written"
+      },
+      {
+       "words": "the peak",
+       "at": 17,
+       "gives": "BEN",
+       "note": "a ben is a mountain peak in Scotland, as in Ben Nevis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man pauses in an ancient dark forest and looks at a mountain.",
+     "walkthrough": "'Wood' is timber here, not a forest, and 'old' marks the spelling as obsolete.",
+     "definitionFit": "This is an obsolete spelling of ebony, the dark timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -234,6 +684,57 @@
    "clue": {
     "text": "Plant 28, cut a bit off then move it",
     "enumeration": "4"
+   },
+   "solution": "ANIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "then move it",
+       "at": 24,
+       "note": "moving something changes its position, so the letters left are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut a bit off",
+         "at": 10,
+         "note": "cutting a bit off means a small part is removed, here a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "28",
+         "at": 6,
+         "gives": "LIANA",
+         "note": "the answer at 28 down, a tropical climber"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is told to put in number 28, prune it and transplant it.",
+     "walkthrough": "'Plant' reads as an instruction to a gardener, but it is a noun.",
+     "definitionFit": "This is the indigo, a shrub from which blue dye is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
    }
   },
   {
@@ -246,7 +747,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "RIPE"
   },
   {
    "number": 34,
@@ -259,6 +761,42 @@
    "clue": {
     "text": "Wrigglers in muddy sediment",
     "enumeration": "4"
+   },
+   "solution": "EELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrigglers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "muddy",
+       "at": 13,
+       "note": "to muddy something is to stir it up and confuse it, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sediment",
+       "at": 19,
+       "gives": "LEES",
+       "note": "lees are the dregs that settle in wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small creatures squirm about in the silt at the bottom of a river.",
+     "walkthrough": "The surface fits the creatures' real home, so 'muddy' is easily taken for plain description.",
+     "definitionFit": "These long, slippery fish are well known for squirming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "muddy"
+    }
    }
   },
   {
@@ -272,6 +810,43 @@
    "clue": {
     "text": "A 'small deer' returns, just the same as in '41",
     "enumeration": "3"
+   },
+   "solution": "TAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the same as in '41",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 15,
+       "note": "returns means comes back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A 'small deer'",
+       "at": 0,
+       "gives": "RAT",
+       "note": "in King Lear, Edgar eats 'mice and rats, and such small deer', where deer means animals in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little animal comes back, unchanged since the middle of the war.",
+     "walkthrough": "'41 looks like the year 1941 but points to clue 41, whose answer means the same. 'Small deer' is Shakespeare's phrase for vermin.",
+     "definitionFit": "It is an informal word for a seaman, as is the answer at 41 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deer"
+    }
    }
   },
   {
@@ -284,7 +859,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "CABBAGES"
   },
   {
    "number": 39,
@@ -297,6 +873,42 @@
    "clue": {
     "text": "Interpretation — of Cowper by Cecil, maybe",
     "enumeration": "4"
+   },
+   "solution": "REDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interpretation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 37,
+       "note": "maybe suggests other possibilities, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of Cowper by Cecil",
+       "at": 17,
+       "gives": "DEER",
+       "note": "Lord David Cecil's life of the poet William Cowper is called The Stricken Deer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic gives his reading of an eighteenth-century poet.",
+     "walkthrough": "The biography is The Stricken Deer, a phrase from Cowper's own poetry. 'Stricken' in that title also suggests that the animal's letters are disturbed.",
+     "definitionFit": "It is an archaic noun for advice or the explaining of a riddle or dream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Interpretation"
+    }
    }
   },
   {
@@ -310,6 +922,60 @@
    "clue": {
     "text": "Riotous Communist, found after, in French river",
     "enumeration": "5"
+   },
+   "solution": "INDRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French river",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found after",
+       "at": 19,
+       "note": "found after something means coming later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 32,
+       "gives": "IN",
+       "note": "in is used exactly as it is written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Riotous",
+         "at": 0,
+         "note": "riotous means wild and disorderly, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Communist",
+         "at": 8,
+         "gives": "RED",
+         "note": "a red is an informal name for a communist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violent left-winger is pulled out of the water in France.",
+     "walkthrough": "'In' looks as if it only places the body in the river, but it supplies letters.",
+     "definitionFit": "It is a tributary of the Loire, and gives its name to a department of central France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -323,6 +989,49 @@
    "clue": {
     "text": "A lemur strangely at home on the seven seas",
     "enumeration": "6"
+   },
+   "solution": "SAILOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at home on the seven seas",
+      "at": 18,
+      "note": "describes a person whose life is spent afloat"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 8,
+       "note": "strangely means in an odd way, so the letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "lemur",
+       "at": 2,
+       "gives": "LORIS",
+       "note": "a loris is a small, slow, nocturnal primate related to the lemurs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Madagascan primate is oddly comfortable on the ocean.",
+     "walkthrough": "'Lemur' itself is not rearranged: a shorter-named relative has to be found first.",
+     "definitionFit": "A mariner is someone who is at home on the oceans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "strangely"
+    }
    }
   },
   {
@@ -336,6 +1045,60 @@
    "clue": {
     "text": "See; returning. Mother Earth enfolds the stupid ones",
     "enumeration": "5"
+   },
+   "solution": "GEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the stupid ones",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enfolds",
+       "at": 29,
+       "note": "enfolds means wraps itself round, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother Earth",
+       "at": 16,
+       "gives": "GE",
+       "note": "Ge, also spelt Gaia, is the Greek goddess of the earth"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 5,
+         "note": "returning means coming back, so the letters are read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "See",
+         "at": 0,
+         "gives": "SEE",
+         "note": "see is used exactly as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look: the earth goddess comes back and embraces the foolish.",
+     "walkthrough": "The full stop after 'returning' is there to mislead: that word belongs with 'See', not with 'Mother Earth'.",
+     "definitionFit": "Calling people by the name of this farmyard bird means they are silly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -348,7 +1111,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BABEL"
   },
   {
    "number": 2,
@@ -361,6 +1125,60 @@
    "clue": {
     "text": "Abyssinian prince wanders round the garden where the Norwegian gods dwelt",
     "enumeration": "8"
+   },
+   "solution": "ASGARTHR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where the Norwegian gods dwelt",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 26,
+       "note": "round means on all sides of something, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wanders",
+         "at": 18,
+         "note": "wandering means straying from a fixed course, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Abyssinian prince",
+         "at": 0,
+         "gives": "RAS",
+         "note": "a ras was a prince or governor in Ethiopia, formerly called Abyssinia"
+        }
+       ]
+      },
+      {
+       "words": "the garden",
+       "at": 32,
+       "gives": "GARTH",
+       "note": "garth is an old or dialect word for a yard or garden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Ethiopian royal strolls through the grounds of an ancient Norse home.",
+     "walkthrough": "The entry is an unusual spelling, longer by two letters than the form most books print.",
+     "definitionFit": "In Norse myth this was the heavenly home of Odin and his fellows, more often spelt Asgard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanders"
+    }
    }
   },
   {
@@ -373,7 +1191,8 @@
    "length": 3,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "NIL"
   },
   {
    "number": 4,
@@ -386,6 +1205,48 @@
    "clue": {
     "text": "People with a craze to join in different styles of handwriting",
     "enumeration": "8"
+   },
+   "solution": "FADDISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People with a craze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "different styles of handwriting",
+       "at": 31,
+       "gives": "FISTS",
+       "note": "a fist is an informal word for a person's handwriting"
+      },
+      {
+       "words": "to join",
+       "at": 20,
+       "gives": "ADD",
+       "note": "to add is to join one thing to another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enthusiasts ought to get together although their scripts do not match.",
+     "walkthrough": "'Different' only marks the plural here; it is not a signal to rearrange anything.",
+     "definitionFit": "These are followers of a passing enthusiasm, such as a diet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -398,7 +1259,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SPED"
   },
   {
    "number": 6,
@@ -411,6 +1273,42 @@
    "clue": {
     "text": "Some of the choir-boys change Latin form of surplice",
     "enumeration": "5"
+   },
+   "solution": "ALTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some of the choir-boys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 23,
+       "note": "change means alter, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin form of surplice",
+       "at": 30,
+       "gives": "STOLA",
+       "note": "a stola was a long Roman robe, and the Latin word behind the priest's stole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few young singers swap their church robes for a Roman style.",
+     "walkthrough": "The setter is loose in equating the Roman robe with a surplice, the white linen gown that choristers wear.",
+     "definitionFit": "These singers take the part just below the trebles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -424,6 +1322,33 @@
    "clue": {
     "text": "It only needs one of the 10 to make this",
     "enumeration": "5"
+   },
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It only needs one of the 10 to make this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It only needs one of the 10 to make this",
+       "at": 0,
+       "note": "one part out of ten is what was once paid to the church"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The 10' tempts you towards the title, or to clue 10, but it is the plain fraction. Parishioners once gave this share of their produce to the church.",
+     "definitionFit": "It is a tenth part, so one out of ten equal shares makes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -436,7 +1361,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SPEED"
   },
   {
    "number": 11,
@@ -449,6 +1375,62 @@
    "clue": {
     "text": "For sloth, the Errant Damsel is down on you, one hears",
     "enumeration": "4"
+   },
+   "solution": "UNAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sloth",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is down on",
+       "at": 29,
+       "note": "in a down entry, something resting down on another thing is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Errant Damsel",
+       "at": 11,
+       "gives": "UNA",
+       "note": "Una is the wandering lady of Spenser's Faerie Queene, companion of the Redcrosse Knight"
+      },
+      {
+       "op": "homophone",
+       "spelt": "U",
+       "indicators": [
+        {
+         "text": "one hears",
+         "at": 45,
+         "note": "one hears means going by the ear, not by the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 40,
+         "gives": "YOU",
+         "note": "you is said just like the name of a single letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wandering lady is said to scold you for your laziness.",
+     "walkthrough": "'Sloth' suggests laziness, and 'down on' disapproval; the sloth is the animal.",
+     "definitionFit": "This is the South American two-toed animal of that kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sloth"
+    }
    }
   },
   {
@@ -462,6 +1444,53 @@
    "clue": {
     "text": "What he drops when he's 'umble leaves enough for these birds",
     "enumeration": "4"
+   },
+   "solution": "URIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enough for these birds",
+      "at": 38,
+      "note": "what is left is enough to name them; it is a genus, so one word covers several species"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "What he drops",
+       "at": 0,
+       "note": "dropping something means letting it go, and a speaker who says 'umble lets go of an aitch"
+      },
+      {
+       "text": "leaves",
+       "at": 31,
+       "note": "leaves means goes away, so something is taken out of what was there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when he's 'umble",
+       "at": 14,
+       "gives": "URIAH",
+       "note": "Uriah Heep in David Copperfield is always calling himself 'umble'"
+      },
+      {
+       "gives": "H",
+       "note": "the aitch that is missing from the start of 'umble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest man lets fall enough crumbs to feed the birds.",
+     "walkthrough": "Uriah Heep is the hypocritical clerk in Dickens's David Copperfield. The answer is a scientific genus name.",
+     "definitionFit": "It is the genus of the guillemots, seabirds of northern cliffs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -475,6 +1504,42 @@
    "clue": {
     "text": "Small thanks, with a cry of joy that's Greek, I see",
     "enumeration": "4"
+   },
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek, I see",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a cry of joy",
+       "at": 19,
+       "gives": "IO",
+       "note": "'io' is an exclamation of joy or triumph, borrowed from Greek and Latin"
+      },
+      {
+       "words": "Small thanks",
+       "at": 0,
+       "gives": "TA",
+       "note": "ta is a short, informal British word of thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Little gratitude is shown, though someone shouts happily on recognising a foreign language.",
+     "walkthrough": "'I see' looks like a remark, but it is the letter I, as a Greek would know it. 'Small' also hints at the word's other sense, a tiny amount.",
+     "definitionFit": "It is the letter of the Greek alphabet that corresponds to our I."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -501,6 +1566,39 @@
    "clue": {
     "text": "The daub I used in the usual way",
     "enumeration": "8"
+   },
+   "solution": "HABITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the usual way",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "used",
+       "at": 11,
+       "note": "used means put to work, so the letters are exploited to make something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The daub I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter describes a smear of colour applied by the normal method.",
+     "definitionFit": "It is a formal word for a customary manner or tendency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daub"
+    }
    }
   },
   {
@@ -514,6 +1612,46 @@
    "clue": {
     "text": "Contentment in wine — no, quite the reverse",
     "enumeration": "4"
+   },
+   "solution": "TENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means that one thing is found within another"
+      },
+      {
+       "text": "no, quite the reverse",
+       "at": 22,
+       "note": "the speaker corrects the order just given, so what was said to be inside is really outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Contentment",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker claims to find happiness in the bottle, then takes it back.",
+     "walkthrough": "'Quite the reverse' does not turn any letters round. It swaps the two halves of the statement: wine in contentment, not contentment in wine.",
+     "definitionFit": "It is a deep-red Spanish wine, often used at Communion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -527,6 +1665,41 @@
    "clue": {
     "text": "The lance-corporal shows spirit",
     "enumeration": "4"
+   },
+   "solution": "ELAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spirit",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "corporal",
+       "at": 10,
+       "note": "corporal means of the body, so look within the body of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The lance",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior soldier displays courage.",
+     "walkthrough": "'Lance-corporal' has to be split: 'corporal' is not a rank here but an adjective meaning bodily.",
+     "definitionFit": "It means dash or vigorous style, as when something is performed with spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corporal"
+    }
    }
   },
   {
@@ -540,6 +1713,57 @@
    "clue": {
     "text": "Hell! or an unfinished common swear-word",
     "enumeration": "5"
+   },
+   "solution": "ORCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 6,
+       "gives": "OR",
+       "note": "or is used exactly as it is written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 12,
+         "note": "unfinished means the end is missing, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "common swear-word",
+         "at": 23,
+         "gives": "CUSS",
+         "note": "cuss is an informal word for a curse"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody swears, and breaks off halfway through a worse oath.",
+     "walkthrough": "'Hell!' looks like the first of two oaths, but it is the place.",
+     "definitionFit": "It is a Roman name for the underworld, and for its god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hell"
+    }
    }
   },
   {
@@ -553,6 +1777,40 @@
    "clue": {
     "text": "Fix up a nail for climbing plants",
     "enumeration": "5"
+   },
+   "solution": "LIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "climbing plants",
+      "at": 18,
+      "note": "the clue is plural, but the word can stand for such growth in general"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fix up",
+       "at": 0,
+       "note": "fixing up means arranging or putting in order, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nail",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener puts in a support for the ivy.",
+     "definitionFit": "It is a woody climber of tropical forests, the word being used here for the growth as a whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fix"
+    }
    }
   },
   {
@@ -566,6 +1824,48 @@
    "clue": {
     "text": "Jewish harp without the Spanish sharp point",
     "enumeration": "5"
+   },
+   "solution": "NEBEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jewish harp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "the definition lacking the second piece leaves the first, so the two together make the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sharp point",
+       "at": 32,
+       "gives": "NEB",
+       "note": "a neb is a beak, and so a pointed tip"
+      },
+      {
+       "words": "the Spanish",
+       "at": 20,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical instrument lacks the spike that Spaniards fit to it.",
+     "walkthrough": "Read it as a subtraction: the harp without the Spanish 'the' is a sharp point. 'Jewish harp' is not the small twanged jew's harp.",
+     "definitionFit": "It is the Hebrew stringed instrument mentioned in the Bible, a kind of harp or lyre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -578,7 +1878,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BEAD"
   },
   {
    "number": 32,
@@ -591,6 +1892,41 @@
    "clue": {
     "text": "Pointed in an absurd eerie way",
     "enumeration": "5"
+   },
+   "solution": "URDEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pointed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means that the letters are found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an absurd eerie way",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gestured in a ridiculous and spooky manner.",
+     "walkthrough": "'Pointed' looks like a verb, but it is an adjective from heraldry.",
+     "definitionFit": "In heraldry it describes a cross whose arms end in points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Pointed"
+    }
    }
   },
   {
@@ -604,6 +1940,34 @@
    "clue": {
     "text": "You will not find this bore in the club",
     "enumeration": "4"
+   },
+   "solution": "EGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You will not find this bore in the club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You will not find this bore in the club",
+       "at": 0,
+       "note": "this bore is a wave that runs up a river with the tide, not a tedious person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The club bore is the member who corners you with long stories. This one belongs in an estuary such as the Severn's.",
+     "definitionFit": "It is a rare spelling of eagre, the tidal wave that rushes up a river estuary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -616,7 +1980,8 @@
    "length": 3,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ONE"
   }
  ]
 }
