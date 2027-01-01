@@ -29,8 +29,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "34 entries, 86 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "MASTER",
+    "sure": 90,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "PUBLIC",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SHAPES",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "STERN",
+    "sure": 93,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "BACHELORSHIP",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "ANTECEDENTS",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +81,41 @@
    "clue": {
     "text": "Commercial vassal on a trading-vessel",
     "enumeration": "11"
+   },
+   "solution": "MERCHANTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trading-vessel",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Commercial",
+       "at": 0,
+       "gives": "MERCHANT",
+       "note": "merchant as an adjective means to do with trade, as in a merchant bank"
+      },
+      {
+       "words": "vassal",
+       "at": 11,
+       "gives": "MAN",
+       "note": "in feudal times a lord's man was his vassal, sworn to serve him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feudal servant engaged in trade is aboard a cargo ship.",
+     "walkthrough": "The old feudal sense is the key: a vassal doing homage declared himself his lord's 'man'.",
+     "definitionFit": "This is a ship that carries cargo for profit rather than a warship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vassal"
+    }
    }
   },
   {
@@ -56,6 +129,29 @@
    "clue": {
     "text": "Temper — that's what one has to gain control over",
     "enumeration": "6"
+   },
+   "solution": "MASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temper — that's what one has to",
+      "at": 0,
+      "meaning": "a person is expected to govern an angry temper, and this is the verb for doing so"
+     },
+     {
+      "text": "gain control over",
+      "at": 32,
+      "meaning": "to get the upper hand of something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The opening looks like a noun to be defined, tempting you to METTLE, but it is the thing one ought to bring under command.",
+     "definitionFit": "To get the better of something, such as one's own anger, is to conquer it and take command."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Temper"
+    }
    }
   },
   {
@@ -69,6 +165,50 @@
    "clue": {
     "text": "As these have shells most are not changing to cases",
     "enumeration": "12"
+   },
+   "solution": "ENTOMOSTRACA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As these have shells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 34,
+         "note": "changing means becoming different, so the letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "most are not",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "cases",
+       "at": 46,
+       "gives": "CA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Since these creatures have shells already, few of them are switching to boxes.",
+     "walkthrough": "The abbreviation for 'cases' is one that Chambers lists but few solvers meet elsewhere.",
+     "definitionFit": "These are small crustaceans, such as water fleas and barnacles, which are typically covered by a shell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cases"
+    }
    }
   },
   {
@@ -82,6 +222,43 @@
    "clue": {
     "text": "Lie about something which was real",
     "enumeration": "4"
+   },
+   "solution": "RIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something which was real",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean facing the other way, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lie",
+       "at": 0,
+       "gives": "LAIR",
+       "note": "to lair is to lie down, used of an animal in its den"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tells an untruth concerning a thing that truly happened.",
+     "walkthrough": "'Lie' is not a falsehood but what an animal does in its den, and 'real' is not 'genuine' but an old spelling and a coin.",
+     "definitionFit": "This is an old spelling of 'real', in the sense of royal, and was once the name of a coin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "real"
+    }
    }
   },
   {
@@ -95,6 +272,64 @@
    "clue": {
     "text": "Obstacle which is placed in the rear — one with a point in it",
     "enumeration": "10"
+   },
+   "solution": "HINDERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstacle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "placed in the rear",
+       "at": 18,
+       "gives": "HINDER",
+       "note": "hinder as an adjective means at the back, as in an animal's hinder parts"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 43,
+         "note": "with shows that one piece possesses another"
+        },
+        {
+         "text": "in it",
+         "at": 56,
+         "note": "in it says that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 39,
+         "gives": "ACE",
+         "note": "an ace is a one in cards or dice"
+        },
+        {
+         "words": "a point",
+         "at": 48,
+         "gives": "N",
+         "note": "N for north is a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left a spiky barrier round the back.",
+     "walkthrough": "The sharp 'point' is only a direction on the compass. The answer is an older spelling that keeps an extra E.",
+     "definitionFit": "Something that gets in the way and slows progress is a barrier to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -108,6 +343,41 @@
    "clue": {
     "text": "Not once firm — that's abominable",
     "enumeration": "6"
+   },
+   "solution": "NEFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abominable",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not once",
+       "at": 0,
+       "gives": "NE",
+       "note": "ne is an obsolete word for not, and once flags that it is no longer used"
+      },
+      {
+       "words": "firm",
+       "at": 9,
+       "gives": "FAST",
+       "note": "fast means firmly fixed, as in holding fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is appalled at never having shown any backbone.",
+     "walkthrough": "'Not once' reads as 'never', but 'once' means 'formerly', pointing to an old word for 'not'.",
+     "definitionFit": "This rare Latin-based adjective means wicked or unspeakable, related to the more familiar 'nefarious'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -121,6 +391,58 @@
    "clue": {
     "text": "Place of trade — one with a name of battle",
     "enumeration": "7"
+   },
+   "solution": "MARTIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of battle",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with sets further pieces alongside what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Place of trade",
+       "at": 0,
+       "gives": "MART",
+       "note": "a mart is a market or trading centre"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a",
+       "at": 26,
+       "gives": "A"
+      },
+      {
+       "words": "name",
+       "at": 28,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A market town shares its title with a famous military engagement.",
+     "walkthrough": "The name of a particular battle, such as MARENGO, is a tempting first thought; 'of' starts the definition, making it an adjective.",
+     "definitionFit": "Mars was the Roman god of war, and this adjective can mean belonging to him and so to fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -134,6 +456,40 @@
    "clue": {
     "text": "Supine throat trouble? Then you'll need a nerve specialist to cope",
     "enumeration": "12"
+   },
+   "solution": "NEUROPATHIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nerve specialist to cope",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 14,
+       "note": "trouble means disturbance, so the letters are stirred into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Supine throat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient lying down with a sore throat needs an expert to treat it.",
+     "walkthrough": "An ear, nose and throat doctor would be the natural choice on the surface, but the definition asks for another kind of expert.",
+     "definitionFit": "The Greek parts of this word mean 'nerve' and 'disease', giving a doctor who treats disorders of the nerves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trouble"
+    }
    }
   },
   {
@@ -147,6 +503,57 @@
    "clue": {
     "text": "The property of an insolvent person however valued slumps at first",
     "enumeration": "6"
+   },
+   "solution": "ASSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The property of an insolvent person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "however",
+       "at": 36,
+       "gives": "AS",
+       "note": "as can mean though or however, in phrases like 'brave as he was'"
+      },
+      {
+       "words": "valued",
+       "at": 44,
+       "gives": "SET",
+       "note": "set can mean valued or priced, as when a figure is set on something"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 58,
+         "note": "at first points to the opening of a word, so only its initial letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slumps",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bankrupt's belongings drop sharply in price to begin with, whatever they are worth.",
+     "walkthrough": "The definition is the legal sense, the estate available to pay someone's debts, and not simply belongings in general.",
+     "definitionFit": "In bankruptcy law this is the word for what a debtor owns that can be used to pay creditors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slumps"
+    }
    }
   },
   {
@@ -160,6 +567,59 @@
    "clue": {
     "text": "A product of coal-tar — one which with iodine has a limit",
     "enumeration": "7"
+   },
+   "solution": "ANILINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A product of coal-tar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 34,
+       "note": "with sets the next piece alongside what is already there"
+      },
+      {
+       "text": "has",
+       "at": 46,
+       "note": "has shows that a further piece is attached at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "AN",
+       "note": "the indefinite article an stands for one"
+      },
+      {
+       "words": "iodine",
+       "at": 39,
+       "gives": "I",
+       "note": "I is the chemical symbol for iodine"
+      },
+      {
+       "words": "a limit",
+       "at": 50,
+       "gives": "LINE",
+       "note": "a line can be a boundary or limit, as in drawing the line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist notes that a coal-tar derivative can only take so much iodine.",
+     "walkthrough": "The whole clue sounds like one chemistry note, but only the opening words describe the substance; the iodine is just its symbol.",
+     "definitionFit": "It is an oily chemical once obtained from coal-tar and used in making dyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
    }
   },
   {
@@ -173,6 +633,39 @@
    "clue": {
     "text": "Passengers will be safer if properly treated",
     "enumeration": "5"
+   },
+   "solution": "FARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passengers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if properly treated",
+       "at": 25,
+       "note": "treating something means working on it, so the letters are processed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "safer",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers face less danger when they are looked after well.",
+     "definitionFit": "A taxi driver calls the people who pay to ride by the name of the money they hand over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
    }
   },
   {
@@ -186,6 +679,58 @@
    "clue": {
     "text": "Users of tin including one amalgam containing tin",
     "enumeration": "12"
+   },
+   "solution": "STANNIFEROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "containing tin",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 13,
+       "note": "including means taking something in, so an extra piece joins the material"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amalgam",
+         "at": 27,
+         "note": "an amalgam is a mixture, so the letters are blended together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Users of tin",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "AN",
+       "note": "the indefinite article an stands for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some metalworkers, one of them using a mixed alloy, have tin in their materials.",
+     "walkthrough": "An amalgam is strictly an alloy with mercury, which keeps the surface metallic; here it only means a mixture.",
+     "definitionFit": "The Latin for the metal is stannum, source of its symbol Sn, and the ending means 'bearing'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "amalgam"
+    }
    }
   },
   {
@@ -199,6 +744,41 @@
    "clue": {
     "text": "Contrivance once ploughed then manoeuvred",
     "enumeration": "10"
+   },
+   "solution": "ENGINEERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manoeuvred",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Contrivance",
+       "at": 0,
+       "gives": "ENGINE",
+       "note": "an engine is a mechanical contrivance or device"
+      },
+      {
+       "words": "once ploughed",
+       "at": 12,
+       "gives": "ERED",
+       "note": "to ere, or ear, is an obsolete verb meaning to plough, and once flags the old usage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm machine turned over the field one time and was then steered away.",
+     "walkthrough": "'Once' means 'formerly' here, pointing to a verb for ploughing that has long been out of use.",
+     "definitionFit": "To bring something about by clever planning is to contrive or wangle it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -212,6 +792,41 @@
    "clue": {
     "text": "Sword-blade which may have been looted in Spain",
     "enumeration": "6"
+   },
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sword-blade which may have been looted in Spain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may have been",
+       "at": 18,
+       "note": "may have been suggests another possible form, so the letters could once have stood in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looted",
+       "at": 32
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A weapon was perhaps plundered by soldiers on a Spanish campaign.",
+     "walkthrough": "The whole clue doubles as a description, since the Spanish city that gave these blades their name is where one might be plundered.",
+     "definitionFit": "Fine swords were made in this Spanish city, and a blade from there took the city's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looted"
+    }
    }
   },
   {
@@ -225,6 +840,48 @@
    "clue": {
     "text": "Rushed violently forward — then back",
     "enumeration": "4"
+   },
+   "solution": "TORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rushed violently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 27,
+       "note": "then means next in order, so one piece is followed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forward",
+       "at": 17,
+       "gives": "TO",
+       "note": "to as an adverb can mean forward, as in the phrase to and fro"
+      },
+      {
+       "words": "back",
+       "at": 32,
+       "gives": "RE",
+       "note": "re- is the prefix meaning back, as in return or repay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone charged ahead wildly and then came back again.",
+     "walkthrough": "'Back' looks like an instruction to turn letters round, but here it is a prefix with that meaning.",
+     "definitionFit": "To tear along is to race at a furious pace, and this is its past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -238,6 +895,40 @@
    "clue": {
     "text": "This type of ensemble may require display",
     "enumeration": "6"
+   },
+   "solution": "EMBLEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "require display",
+       "at": 26,
+       "note": "something that requires display is not yet on view, so it must be picked out from the words given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ensemble may",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of outfit perhaps ought to be shown off.",
+     "walkthrough": "'Type' is not 'kind' here but the older sense of a symbol that stands for something else.",
+     "definitionFit": "A type, in an older sense, is a symbol or figure that represents something, as a dove does peace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -251,6 +942,51 @@
    "clue": {
     "text": "A leg-of-mutton sleeve which a giddy girl turns to!",
     "enumeration": "5"
+   },
+   "solution": "GIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leg-of-mutton sleeve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a giddy girl",
+       "at": 29,
+       "gives": "GIG",
+       "note": "gig is an old word for a flighty, giddy girl"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 42,
+         "note": "turns means goes about, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flighty girl takes a fancy to a puffed style of sleeve.",
+     "walkthrough": "'Turns to' reads as 'resorts to', but the two words do separate jobs. The old sense of the flighty girl is in Chambers.",
+     "definitionFit": "The French-derived word for a leg of mutton is also used for a sleeve of that shape, full at the shoulder and tight at the wrist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -264,6 +1000,39 @@
    "clue": {
     "text": "Proceed to a Union Territory in West of India",
     "enumeration": "3"
+   },
+   "solution": "GOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Union Territory in West of India",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Proceed",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go is to proceed"
+      },
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travel to an Indian territory on the western side of the country.",
+     "walkthrough": "The clue dates from before 1987, when this former Portuguese possession was still a Union Territory; it is now a state.",
+     "definitionFit": "This former Portuguese colony on India's west coast was governed from Delhi as a Union Territory until 1987."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -277,6 +1046,40 @@
    "clue": {
     "text": "Russian measure used in rivers, tidal fluctuations and the like",
     "enumeration": "5"
+   },
+   "solution": "VERST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 16,
+       "note": "used in says that the letters are found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rivers, tidal fluctuations and the like",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Russians have a unit for gauging waterways, tides and similar things.",
+     "walkthrough": "The surface suggests a depth or flow of water, but the unit is one of distance on land.",
+     "definitionFit": "It is an old Russian unit of length, a little over a kilometre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -290,6 +1093,40 @@
    "clue": {
     "text": "I've unwisely made a bid",
     "enumeration": "3"
+   },
+   "solution": "VIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bid",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unwisely made",
+       "at": 5,
+       "note": "something unwisely made is put together badly, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I've",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker regrets an offer at an auction.",
+     "walkthrough": "'Made' belongs with 'unwisely', not with 'a bid': the definition is a noun, an obsolete one from card games.",
+     "definitionFit": "In old card games this was the noun for a stake or challenge, before the modern verb meaning to compete."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -303,6 +1140,48 @@
    "clue": {
     "text": "Attention given to reach the distance at which sound can be heard",
     "enumeration": "7"
+   },
+   "solution": "EARSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the distance at which sound can be heard",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 10,
+       "note": "given to shows one piece being handed on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attention",
+       "at": 0,
+       "gives": "EAR",
+       "note": "ear can mean attention, as in lending someone an ear"
+      },
+      {
+       "words": "reach",
+       "at": 19,
+       "gives": "SHOT",
+       "note": "shot can mean range or reach, as in the old bow-shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An effort is made to get close enough to pick up a noise.",
+     "walkthrough": "'Reach' looks like a verb meaning 'arrive at', but it is a noun meaning 'range'.",
+     "definitionFit": "Anyone within this range is near enough to hear what is said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
    }
   },
   {
@@ -316,6 +1195,46 @@
    "clue": {
     "text": "I provided counsel with a line to be taken under pressure",
     "enumeration": "6"
+   },
+   "solution": "ISOBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a line to be taken under pressure",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "provided",
+       "at": 2,
+       "gives": "SO",
+       "note": "so can mean provided that, as in 'so long as'"
+      },
+      {
+       "words": "counsel",
+       "at": 11,
+       "gives": "BAR",
+       "note": "the bar is the body of barristers, or counsel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adviser tells a lawyer what argument to use when things get tough.",
+     "walkthrough": "'Under pressure' sounds like stress, but the pressure is atmospheric and the line is drawn on a weather map.",
+     "definitionFit": "On a weather map this line joins places with the same atmospheric pressure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressure"
+    }
    }
   },
   {
@@ -329,6 +1248,53 @@
    "clue": {
     "text": "A hard excrescence — one which goes backward on the outer ear",
     "enumeration": "5"
+   },
+   "solution": "PINNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the outer ear",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A hard excrescence",
+       "at": 0,
+       "gives": "PIN",
+       "note": "a pin is, in an old sense, a hard growth, such as one on a hawk's foot"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes backward",
+         "at": 31,
+         "note": "going backward means travelling the other way, so the piece is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "AN",
+         "note": "the indefinite article an stands for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty hard growth is spreading back across somebody's ear.",
+     "walkthrough": "The growth wants to be the definition, but the body part at the other end is. The hard growth is an old sense from falconry.",
+     "definitionFit": "Anatomists use this Latin word, meaning a feather or wing, for the visible flap on the side of the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -342,6 +1308,29 @@
    "clue": {
     "text": "The sort of tavern which is open to all",
     "enumeration": "6"
+   },
+   "solution": "PUBLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of tavern",
+      "at": 0,
+      "meaning": "the word that goes before 'house' in the full name for a pub"
+     },
+     {
+      "text": "open to all",
+      "at": 28,
+      "meaning": "not private, so anyone may use it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Britain a pub's full name is two words, the second being 'house'; the first is wanted here.",
+     "definitionFit": "A British pub is formally this kind of house, and the same adjective describes anything that everyone may enter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -355,6 +1344,33 @@
    "clue": {
     "text": "The forms which figures take",
     "enumeration": "6"
+   },
+   "solution": "SHAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The forms which figures take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The forms which figures take",
+       "at": 0,
+       "note": "figures suggests numbers or people filling in forms, but these are outlines, such as those of geometry or the human body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Figures' suggests numbers and 'forms' paperwork, but the figures are those of geometry or the body.",
+     "definitionFit": "Circles and squares are figures in geometry, and each is known by its outline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forms"
+    }
    }
   },
   {
@@ -368,6 +1384,29 @@
    "clue": {
     "text": "Government which is unrelenting",
     "enumeration": "5"
+   },
+   "solution": "STERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Government",
+      "at": 0,
+      "meaning": "an old noun sense: the steering or governing of a ship, and so direction generally"
+     },
+     {
+      "text": "unrelenting",
+      "at": 20,
+      "meaning": "severe and refusing to soften"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is an obsolete sense given in Chambers, linked with steering; the second is the everyday adjective.",
+     "definitionFit": "An obsolete noun for steering or rule shares its spelling with the adjective for someone harsh and unyielding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Government"
+    }
    }
   },
   {
@@ -381,6 +1420,56 @@
    "clue": {
     "text": "Highly priced article reduced owing to scarcity",
     "enumeration": "6"
+   },
+   "solution": "DEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scarcity",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Highly priced",
+       "at": 0,
+       "gives": "DEAR",
+       "note": "dear means costly"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduced",
+         "at": 22,
+         "note": "reduced means made smaller, so the piece is cut short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "article",
+         "at": 14,
+         "gives": "THE",
+         "note": "the is the definite article in grammar"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive item has had its price cut because there are so few of them.",
+     "walkthrough": "'Article' looks like goods in a shop, and 'reduced' like a sale price; the article is a grammatical one.",
+     "definitionFit": "Both words describe a serious lack of something, as when food is in short supply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -394,6 +1483,48 @@
    "clue": {
     "text": "If it is removed from regular courses they then become circles",
     "enumeration": "4"
+   },
+   "solution": "ORBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "circles",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is removed from",
+       "at": 6,
+       "note": "being removed from something means being taken out of it, so letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regular courses",
+       "at": 22,
+       "gives": "ORBITS",
+       "note": "orbits are the regular paths that planets and satellites follow"
+      },
+      {
+       "words": "it",
+       "at": 3,
+       "gives": "IT",
+       "note": "the word it is used here simply as its own two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take one dish off the standard menu and the meals start going round and round.",
+     "walkthrough": "'It' seems to refer to something unstated, but the clue means the word itself. The regular courses are those followed by planets.",
+     "definitionFit": "An orb can be a circle or a disc as well as a globe, and here there are several."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "courses"
+    }
    }
   },
   {
@@ -407,6 +1538,47 @@
    "clue": {
     "text": "Moor on which there is a big German gun",
     "enumeration": "6"
+   },
+   "solution": "BERTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big German gun",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on which there is",
+       "at": 5,
+       "note": "on which there is says that a further piece is attached to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moor",
+       "at": 0,
+       "gives": "BERTH",
+       "note": "to berth a ship is to moor it"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enormous piece of enemy artillery stands on a stretch of open heath.",
+     "walkthrough": "'Moor' looks like heathland but is the verb used of ships. Big Bertha was the nickname of a huge German howitzer of the First World War.",
+     "definitionFit": "Allied soldiers nicknamed the huge German howitzer of the First World War 'Big' followed by this woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Moor"
+    }
    }
   },
   {
@@ -420,6 +1592,40 @@
    "clue": {
     "text": "In the north in the sky this is watery",
     "enumeration": "4"
+   },
+   "solution": "THIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "watery",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the letters lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the north in the sky",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something up in the northern heavens looks rather damp.",
+     "walkthrough": "A rainy sky makes RAIN tempting, but the definition is an adjective.",
+     "definitionFit": "Watery soup or milk is weak and lacks body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watery"
+    }
    }
   },
   {
@@ -433,6 +1639,34 @@
    "clue": {
     "text": "A single man when at the bottom still gets a degree",
     "enumeration": "12"
+   },
+   "solution": "BACHELORSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A single man when at the bottom still gets a degree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A single man when at the bottom still gets a degree",
+       "at": 0,
+       "note": "the state of an unmarried man is also the standing of someone who holds the lowest degree a university gives"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At the bottom' suggests the worst student in the class, but it is the degree that ranks lowest, below master and doctor.",
+     "definitionFit": "One word covers both being an unmarried man and holding a university's first and lowest degree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
    }
   },
   {
@@ -446,6 +1680,41 @@
    "clue": {
     "text": "Bill's bashful still according to Spenser",
     "enumeration": "5"
+   },
+   "solution": "ACCOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still according to Spenser",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill's",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to ac"
+      },
+      {
+       "words": "bashful",
+       "at": 7,
+       "gives": "COY",
+       "note": "coy means shy or bashful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spenser reports that William has not got over his shyness.",
+     "walkthrough": "'Still' seems to mean 'even now', but it is a verb. Edmund Spenser was the Elizabethan poet whose archaic words setters often borrow.",
+     "definitionFit": "In Spenser's poetry this verb means to calm or quieten, which is to still."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -459,6 +1728,46 @@
    "clue": {
     "text": "Enter as a piece of news from the Times — i.e. if unusual",
     "enumeration": "7"
+   },
+   "solution": "ITEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enter as a piece of news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if unusual",
+       "at": 47,
+       "note": "unusual means out of the ordinary, so the letters are not in their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Times",
+       "at": 34
+      },
+      {
+       "words": "i.e.",
+       "at": 42,
+       "gives": "IE",
+       "note": "the abbreviation for 'that is' supplies its two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor copies down a story from a London paper, provided it is out of the ordinary.",
+     "walkthrough": "The Times is the London newspaper on the surface, but the clue only wants the letters of its name.",
+     "definitionFit": "A piece of news is one entry in a list, and this verb means to record things one by one in that way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
    }
   },
   {
@@ -472,6 +1781,29 @@
    "clue": {
     "text": "Previous history of nouns to which relative pronouns refer",
     "enumeration": "11"
+   },
+   "solution": "ANTECEDENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Previous history",
+      "at": 0,
+      "meaning": "someone's background, family and past life"
+     },
+     {
+      "text": "nouns to which relative pronouns refer",
+      "at": 20,
+      "meaning": "in grammar, the earlier words that who, which or that point back to"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Relative' hints at family history, but it is a term from grammar: in 'the man who called', 'who' points back to 'man'.",
+     "definitionFit": "A person's past and the nouns that come before 'who' or 'which' share a plural meaning 'things going before'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relative"
+    }
    }
   }
  ]
