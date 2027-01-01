@@ -166,7 +166,7 @@ def ring_puzzle(rows, numbers, clues, rule):
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
               "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings",
-              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings"}
+              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -262,7 +262,8 @@ def board_words(typed, grid):
     for name, t in sorted(typed.items()):
         labels = {k: re.sub(r"\s*[-\u2010-\u2015]\s*", "-", v).strip(" .") for k, v in (t.get("labels") or {}).items() if v}
         names = {k: v for k, v in labels.items() if "shape" in grid and BETWEEN.fullmatch(v)}
-        if said := {k: v for k, v in labels.items() if k not in names and re.sub(r"[\s.]", "", v) != k}:
+        if said := {k: v for k, v in labels.items() if k not in names and re.sub(r"[\s.]", "", v) != k
+                    and not ("shape" in grid and v == f"{k}*")}:   # a star beside the number goes with the clue's words
             return None, None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
         for k, clue in t["clues"].items():
             if k in blank:
@@ -272,6 +273,8 @@ def board_words(typed, grid):
             words, count = seen if isinstance(seen := eye.get(k), list) else (seen or clue.get("clue") or "", clue.get("enum"))
             count = count and re.sub(r"^\d+ words:\s*(?=\d+,)", "", count)  # "5 words: 4, 5, 3, 3, 9"
             count = count and re.sub(r",\s+(?=\d)", ",", count)
+            if "shape" in grid and labels.get(k) == f"{k}*" and not words.startswith("*"):
+                words = f"*{words}"
             read.setdefault(name, {})[light] = file_typed_pages.in_the_words((words, count))
     if stray := sorted(set(eye) - set(numbers)):
         return None, None, f"held: a clue was seen for {stray[0]}, which no reader typed"
@@ -472,12 +475,17 @@ def board_puzzle(typed, readings, told=None):
     if not why and "strips" in grid:
         body, why = strip_puzzle(clues, preamble, grid, told)
     else:
+        if "shape" not in grid and grid.get("lists") and not why:   # a star beside a list's number goes with the clue's words
+            keyed = next(iter(round_keys(typed, grid)[0].values()))
+            grid = {**grid, "starred": {light for light, mark in keyed.values() if mark and re.fullmatch(r"\*+\d+", mark)}}
         body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
     if why:
         return None, why
     if "shape" not in grid:
         keyed = next(iter(round_keys(typed, grid)[0].values()))
-        marks = {light: mark for light, mark in keyed.values() if mark}
+        marks = {light: mark for light, mark in keyed.values() if mark and light not in grid.get("starred", ())}
+        if grid.get("lists") and marks:
+            return None, f"held: `lists` number each light as its list does, and a reader typed {min(marks.values())!r}"
         both = collections.Counter(e["number"] for e in body["entries"])
         for e in body["entries"]:
             # the second light of a number that has two is <n>-2, as barred_round() names it
@@ -717,8 +725,9 @@ def round_puzzle(clues, grid):
         if odd := (set(clues) | blank) ^ set(placed):
             return None, f"held: the clues and the lights the bars make are not the same: {sorted(odd)}"
     entries, wordless, labels = [], [], [[""] * cols for _ in range(rows)]
+    lists = grid.get("lists")   # the page's own lists, each numbered from 1: [[heading, [light, ...]], ...]
     for (x, y), k in printed.items():
-        labels[y][x] = "" if numbered_ring else k
+        labels[y][x] = "" if numbered_ring else re.sub(r"\D", "", k) if lists else k
     # a light the page names by a letter is numbered after the last that has a number, and its name is its label
     lettered = {k: i for i, k in enumerate((k for k in placed if not NUMBERED.fullmatch(k)), 1 + max((int(k.split("-")[0]) for k in placed if NUMBERED.fullmatch(k)), default=0))}
     for k in sorted(placed, key=lambda k: [lettered[k]] if k in lettered else [int(n) for n in k.split("-")]):
@@ -820,10 +829,20 @@ def round_puzzle(clues, grid):
     groups_ = [{"heading": head, "lights": [f"{e['number']}-{way}" for e in entries if e["direction"] == way]} for way, head in headed.items()]
     if headed and (len(headed) != 2 or loose or not all(g["lights"] for g in groups_)):
         return None, "held: `headings` are two, over the lights that go round and those that go in"
+    if lists:   # every light says its number in its own list, which begins again at 1
+        if headed or grouped or sorted(k for _, at in lists for k in at) != sorted(ids):
+            return None, "held: `lists` are the page's own lists, each light in one of them once"
+        by_id = {f"{e['number']}-{e['direction']}": e for e in entries}
+        for k, i in ids.items():
+            by_id[i]["label"] = re.search(r"\d+", k)[0]
+            if k in grid.get("starred", ()):
+                by_id[i]["clue"]["text"] = "*" + by_id[i]["clue"]["text"]
+        groups_ = [{"heading": head, **({"renumbered": True} if i else {}), "lights": [ids[k] for k in at]}
+                   for i, (head, at) in enumerate(lists)]
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
             "board": shape, **({"looseClues": True} if loose else {}),
             **({"bars": bars} if grid.get("bars") or inner else {}), "squareLabels": labels, "entries": entries,
-            **({"offGrid": lines} if loose else {}), **({"clueGroups": groups_} if headed else {}),
+            **({"offGrid": lines} if loose else {}), **({"clueGroups": groups_} if headed or lists else {}),
             **({"drawn": [{"points": [at]} for at in grid["dots"]]} if grid.get("dots") else {}),
             **({"unclued": unclued} if unclued else {}),
             **({"marked": sorted(marked, key=lambda m: (m["y"], m["x"]))} if marked else {})}, None
