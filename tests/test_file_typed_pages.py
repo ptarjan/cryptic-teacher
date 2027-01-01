@@ -5539,5 +5539,12 @@ def test_a_dated_mephisto_takes_the_page_editions_names_though_the_ledger_never_
     assert "--editions names the page" in typed.headed_as(gm, got[0], "no number read")
 
 
+def test_the_statistics_offer_is_no_part_of_a_preamble(tmp_path):
+    note = tmp_path / "listener-3713.note.txt"
+    note.write_text("preamble: Put a slip on the grid. \u25cf Listener crossword statistics, plus personal records, are available.\n",
+                    encoding="utf-8")
+    assert typed.note_of(note) == {"preamble": "Put a slip on the grid."}
+
+
 if __name__ == "__main__":
     _calls.run(globals())

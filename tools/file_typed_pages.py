@@ -645,6 +645,10 @@ STANDING_RULES = re.compile(r"(?:^|\s+)CROSSWORD RULES\W*\(1\) (?:.*?)\bEditor['
                             re.DOTALL)
 
 
+#: The paper's offer of its yearly statistics, printed under the entry notes and typed on as the preamble's end (Listener 3713).
+STATISTICS_NOTICE = re.compile(r"(?:^|\s+)\u25cf\s*Listener crossword statistics\b.*$", re.DOTALL)
+
+
 def untitled(preamble, titles, clues):
     """`preamble` without the page's titles over its clues where they were typed again after it: all of them in their order,
     each alone or with the numbers of the clues under it, first and last."""
@@ -6807,7 +6811,7 @@ def note_of(path):
         if at:
             out[at] = " ".join(f"{out.get(at, '')} {line}".split())
     if "preamble" in out:  # the rules stand under every puzzle of their years, and are no part of this one's instructions
-        out["preamble"] = STANDING_RULES.sub("", out["preamble"]).strip()
+        out["preamble"] = STATISTICS_NOTICE.sub("", STANDING_RULES.sub("", out["preamble"])).strip()
     return {k: v for k, v in out.items() if not (NO_NOTE.match(v) or k == "preamble" and TYPIST_REMARK.match(v))}
 
 
