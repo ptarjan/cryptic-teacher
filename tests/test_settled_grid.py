@@ -10,6 +10,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import code_pins
+import puzzle_integrity
 import reconstruct_grid
 import settled_grid as sg
 from _check import got_want_expected_brackets as check, fails
@@ -265,6 +266,34 @@ with tempfile.TemporaryDirectory() as tmp:
 
 for pair, order in (("x\u03b2", "\u03b2 x"), ("aB", "B a"), ("Ab", "A b")):
     check(f"a square's two letters, {order}", " ".join(sorted(pair, key=sg.down_last)), order)
+
+# a light that goes on into a second line, taken only where the page says so (Times 2,180)
+SAYS = "[N.B.—It will be seen that some of the solutions are continued into a second line.]"
+FIRST = {"1-across": [(0, 2), (0, 3), (0, 4)], "3-across": [(2, 0), (2, 1)], "r1-across": [(1, 0), (1, 1)]}
+LISTS = [{"1-across": ("Liar !", "3,2"), "3-across": ("Repair", "2")}]
+check("one run that fits is taken", sg.second_lines(FIRST, LISTS, SAYS, 5), {"1-across": [(1, 0), (1, 1)]})
+check("not without the page's word", sg.second_lines(FIRST, LISTS, "", 5), None)
+check("not where two runs fit", sg.second_lines({**FIRST, "r2-across": [(2, 0), (2, 1)]}, LISTS, SAYS, 5), None)
+check("not where a run is left over", sg.second_lines({**FIRST, "r2-across": [(3, 0), (3, 1), (3, 2)]}, LISTS, SAYS, 5), None)
+check("not where the lists' counts differ", sg.second_lines(FIRST, [*LISTS, {"1-across": ("Liar !", "3,3")}], SAYS, 5), None)
+check("not from short of the right edge", sg.second_lines(FIRST, LISTS, SAYS, 6), None)
+check("not to a run three rows down", sg.second_lines({**FIRST, "r1-across": [(3, 0), (3, 1)]}, LISTS, SAYS, 5), None)
+
+WRAPPED = {"id": "times-1", "dimensions": {"cols": 5, "rows": 3}, "lightPaths": "line", "preamble": SAYS,
+           "squareLabels": [["", "", "1", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]],
+           "entries": [{"number": 1, "direction": "across", "position": {"x": 2, "y": 0}, "length": 5,
+                        "cells": [{"x": x, "y": y} for x, y in ((2, 0), (3, 0), (4, 0), (0, 1), (1, 1))],
+                        "clue": {"text": "Liar !", "enumeration": "3,2"}}]}
+
+
+def path_faults(puzzle):
+    flags = []
+    puzzle_integrity.check_paths(puzzle, flags)
+    return [why for _, _, why in flags if "neighbour" in why or "step" in why or "next" in why]
+
+
+check("such a light is a path", path_faults(WRAPPED), [])
+check("and none without the page's word", len(path_faults({**WRAPPED, "preamble": ""})), 1)
 
 TOOL = Path(sg.__file__).with_name("code_pins.py")
 before = TOOL.read_bytes()

@@ -215,6 +215,27 @@ def drawn_clueless(light, lights, clued):
     return (light[0] == "r" or len(lights[light]) == 2) and crossed(light, lights, clued)
 
 
+def second_lines(lights, lists, preamble, cols):
+    """{light: the (y, x) squares of the line it goes on into} of a page whose preamble says that some solutions are
+    continued into a second line (puzzle_integrity.SECOND_LINE, Times 2,180): an across light that ends at the right edge,
+    short of its count by just one of the runs the page gives no number, which opens at the left edge one row or two
+    further down. None where the page does not say so, the lists count such a light apart, or any such run is no one light's."""
+    from puzzle_integrity import SECOND_LINE, next_line
+    if not SECOND_LINE.search(preamble or "") or not lists:
+        return None
+    runs = {k: at for k, at in lights.items() if k[0] == "r" and k.endswith("-across")}
+    took = {}
+    for k in {k for clues in lists for k in clues if k in lights and k.endswith("-across")} - set(runs):
+        totals = {printed_total(clues.get(k, ("", None))) for clues in lists}
+        if lights[k][-1][1] != cols - 1 or totals == {len(lights[k])}:
+            continue
+        fits = [r for r, at in runs.items() if totals == {len(lights[k]) + len(at)}]
+        if len(fits) != 1 or not next_line(lights[k][-1][::-1], runs[fits[0]][0][::-1], cols):
+            return None
+        took[k] = fits[0]
+    return {k: runs[r] for k, r in took.items()} if took and sorted(took.values()) == sorted(runs) else None
+
+
 def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=None, over=()):
     """Why the `lights` are not what the counts of the typed `lists` hold them to, or None. `off`: {way: squares a light
     has more than its count}, where the page's preamble says so (steady_shift). `misprinted`: a dict, given where two
@@ -434,7 +455,7 @@ def unnumbered_clues(line, readers, preamble, loose):
 
 
 def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None, run=None, over=()):
-    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
+    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "second": second_lines', "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
@@ -500,7 +521,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         return None, f"held: the settled grid's evidence is not there: {' and '.join(names)}"
     if method != "readings" and any(p.samefile(r) for p in files for r in readers if r.exists()):
         return None, "held: the settled grid's evidence is a reader's own typing"
-    score, why, off = 1.0, None, {}
+    score, why, off, second = 1.0, None, {}, None
     if (alike or method == "counts") and not run:
         shift = steady_shift(pid, preamble)
         if alike and letters:     # lettered_pages.lettered_puzzle asks why a light has no clue
@@ -509,7 +530,10 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
             lists = [{k: (NOTED.sub("", text or ""), None) for k, (text, _) in clues.items()} for clues in lists]  # the filer's to judge
         if paired_pages.SAYS.search(preamble or ""):    # each clue is two, for two lights
             lists = [paired_pages.unfolded(clues, lights) for clues in lists]
-        why = by_counts(lights, lists, shift, off if alike else None, tails_of, unsaid, over)
+        second = second_lines(lights, lists, preamble, len(rows[0])) if alike else None
+        whole = {k: [*at, *(second or {}).get(k, ())] for k, at in lights.items()
+                 if not any(at == tail for tail in (second or {}).values())}
+        why = by_counts(whole, lists, shift, off if alike else None, tails_of, unsaid, over)
     if why or method == "counts" or alike and method == "readings":
         pass
     elif method == "picture":
@@ -526,7 +550,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
     words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
     row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
-    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "bent": bent, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
+    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "bent": bent, "beyond": beyond, "off": off, "second": second, "row": [" ".join(cell.split()) for cell in row]}, None
 
 
 def settled_lines(paths):

@@ -4508,6 +4508,30 @@ def test_a_line_that_stands_for_several_is_typed_out():
     assert typed.second_of("27-across", same, ("4, 6", None)) is None
 
 
+def test_one_label_with_or_in_it_stands_for_two_answers():
+    """ftcryptic-8641: "15, 5 (or 26), 20 Yearn to appear tough (or unworried) (4,4,4)"."""
+    line = "A 15 (15, 5 (or 26), 20) Yearn (or not) (4,4,4)"
+    both = ["A 15 (15, 5, 20) Yearn (or not) (4,4,4)", "A 15 (15, 26, 20) Yearn (or not) (4,4,4)"]
+    assert typed.parted_lines(line, [line]) == both
+    for other in ("A 15 (5, 15 (or 26), 20) Yearn (4,4,4)",   # does not open on the clue's own number
+                  "A 15 (15, 5 (or 20), 20) Yearn (4,4,4)",   # names a light twice
+                  "A 15 (15, 5, 20) Yearn (or 26) (4,4,4)"):  # the words' own bracket, not the label's
+        assert typed.or_answers(other) is None, other
+    texts = ["(15, 5, 20) Yearn", "(15, 26, 20) Yearn"]
+    assert typed.second_of("15-across", texts, ("4,4,4", "4,4,4"), forked=True) == 1
+    assert typed.second_of("15-across", texts, ("4,4,4", "4,4,4")) is None  # two lines typed apart say nothing of an "or"
+
+
+def test_the_second_answer_may_take_a_light_whose_own_clue_says_see_the_head():
+    shared = {"15-across": ("(15, 26, 20) Yearn", "4,4,4")}
+    clues = {"15-across": ("Yearn", "4,4,4"), "26-down": ("See 15 for loco-motion?", "4"), "20-across": ("See 15 as convenience", "4")}
+    cells = {"15-across": 4, "26-down": 4, "20-across": 4}
+    got, why = typed.shared_lights(shared, clues, cells)
+    assert why is None and got[0][0]["lights"] == [(15, "across"), (26, "down"), (20, "across")]
+    for own in (("Motion of a train", "4"), ("See 16 for loco-motion?", "4"), ("See 15 for loco-motion?", "5")):
+        assert typed.shared_lights(shared, {**clues, "26-down": own}, cells)[0] is None, own
+
+
 def test_a_bare_pointer_line_is_parted_where_its_number_has_two_clues():
     """ftcryptic-10577: "12, 14 See 25" where two clues are printed at 25."""
     line, first, second = "A 12,14 See 25", "A 25,17,17,19,22 Whenever I (40)", "A 25,1 down,4,12,14 across Whenever the (28)"

@@ -6330,7 +6330,30 @@ def settled_numbering(copy_, line):
     to_usual = {f"{numbers[c[0]]}-{d}": f"{n}-{d}" for (n, d), c in lights.items() if c[0] in numbers}
     numbered_as_printed(puzzle, rows, to_usual, [lid for lid, *_ in blank])
     puzzle["unnumberedRuns"] = [{"x": c[0][1], "y": c[0][0], "direction": d, "length": len(c)} for _, d, c in blank]
-    return copy_ if corner_lights(puzzle, line["bent"]) else puzzle
+    if corner_lights(puzzle, line["bent"]):
+        return copy_
+    lay_second_lines(puzzle, line)
+    return puzzle
+
+
+def lay_second_lines(puzzle, line):
+    """Give each light of the numbered grid `puzzle` that its settled `line` continues into a second line (settled_grid.second_lines)
+    the squares of both, out of the runs the page leaves unnumbered."""
+    if not (tails := line.get("second")):
+        return
+    cols, numbers = puzzle["dimensions"]["cols"], line["numbers"]
+    for e in puzzle["entries"]:
+        if tail := tails.get(held_copies.light_of(e)):
+            e["cells"] = [{"x": x, "y": y} for x, y in as_cells(e)] + [{"x": x, "y": y} for y, x in tail]
+            e["length"] = len(e["cells"])
+    starts = {tail[0] for tail in tails.values()}
+    for key, at in (("unnumberedRuns", lambda run: run), ("unclued", lambda light: light["cells"][0])):
+        left = [one for one in puzzle.get(key) or () if (at(one)["y"], at(one)["x"]) not in starts]
+        puzzle.pop(key, None)
+        if left:
+            puzzle[key] = left
+    puzzle["lightPaths"] = "line"
+    puzzle["squareLabels"] = [[str(numbers.get((y, x), "")) for x in range(cols)] for y in range(puzzle["dimensions"]["rows"])]
 
 
 def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None, facts=None):
@@ -9718,17 +9741,18 @@ def head_label(light, text):
     return {f"{int(re.match(r'[0-9]+', n)[0])}-{LETTERED.get(n[-1], way)}" for n in named}, m
 
 
-def second_of(light, texts, counts=()):
+def second_of(light, texts, counts=(), forked=False):
     """Which of the two clue `texts` typed at `light` split_shared() takes out, 0 or 1, or None where they are no two answers
     that share it: the second of two linked to other lights, the linked one beside a plain one. Two of the same words
-    ("27, 17. P.M. (4, 6)" and "27, 31. P.M. (4, 8)": Times 2,482) are two by their printed `counts`, where those differ."""
+    ("27, 17. P.M. (4, 6)" and "27, 31. P.M. (4, 8)": Times 2,482) are two by their printed `counts`, where those differ,
+    or where one printed label named both (`forked`: an OR_LABEL line)."""
     labels = [head_label(light, t) for t in texts]
     named = [lights for lights, _ in labels]
     if len({held_copies.words(t[m.end():] if m else t) for t, (_, m) in zip(texts, labels)}) == 1:
         # one clue for two answers, whose own words name the second's lights (two_answers)
         if not all(named) or named[0] == named[1]:
             return None
-        return 1 if (all(counts) and len(set(counts)) == 2) or labels[1][1][1] in texts[1][labels[1][1].end():] else None
+        return 1 if forked or (all(counts) and len(set(counts)) == 2) or labels[1][1][1] in texts[1][labels[1][1].end():] else None
     if all(named):
         return 1 if named[0] != named[1] else None
     if any(named) and not any(p.match(texts[0 if named[1] else 1]) for p in (LABEL, CHAINED)):
@@ -9756,13 +9780,29 @@ TAILS_BARE = re.compile(r"^([AD]) ((\d{1,2})(?:\s*,\s*\d{1,2})+)\s+(See (\d{1,2}
 #: but 27, 28, 7 will need to be remade (5-3,5; 5-3,3)" (ftcryptic-10643).
 TWO_ANSWERS = re.compile(r"^(([AD]) (\d{1,2})) \((\d{1,2}(?:, \d{1,2})+)\) (.*\bbut (\d{1,2}(?:, \d{1,2})+) .*) \(([\d,-]+); ([\d,-]+)\)$")
 
+#: One clue with two answers whose label says so, "15, 5 (or 26), 20 Yearn to appear tough (or unworried) (4,4,4)"
+#: (ftcryptic-8641): 15, 5, 20 is one and 15, 26, 20 the other, both of the one count.
+OR_LABEL = re.compile(r"^([AD] (\d{1,2})) \((\d{1,2})((?:, \d{1,2})*), (\d{1,2}) \(or (\d{1,2})\)((?:, \d{1,2})*)\) (.+)$")
+
+
+def or_answers(line):
+    """The two linked lines an OR_LABEL `line` stands for, or None: its label opens on the clue's own number and names no light twice."""
+    m = OR_LABEL.match(line.strip())
+    if not m or m[2] != m[3]:
+        return None
+    lists = [f"{m[3]}{m[4]}, {one}{m[7]}" for one in (m[5], m[6])]
+    named = re.findall(r"\d+", f"{lists[0]}, {m[6]}")
+    return [f"{m[1]} ({some}) {m[8]}" for some in lists] if len(set(named)) == len(named) else None
+
 
 def parted_lines(line, lines):
     """The lines `line` of a reader's `lines` stands for: each light's own "See 5" for a TAILS_POINT line, where no other
     line is typed at the further lights, and for a TAILS_BARE one where besides two clues are typed at the one number it
     points at (ftcryptic-10577's 25: one of them alone names 12 and 14, so pointer_labels() has no head for both); the two
     linked lines of a TWO_ANSWERS one, each with its own count, both heads the line's light and the two lists of lights
-    different; else the line itself."""
+    different; the two of an OR_LABEL one (or_answers); else the line itself."""
+    if both := or_answers(line):
+        return both
     whole, line = line, line.strip()
     if (m := TAILS_POINT.match(line)) and only_pointer(m[4]):
         first, *more = re.findall(r"\d+", m[3])
@@ -9810,6 +9850,8 @@ def slash_heads(folders, stem, into):
         for f in d.glob(f"{stem}.*"):
             (new[n] / f.name).write_bytes(f.read_bytes())
         (new[n] / f"{stem}.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+        if forked := [line.strip() for line in lines if or_answers(line)]:  # for split_shared(), which sees the two lines alone
+            (new[n] / f"{stem}.forked").write_text("\n".join(forked) + "\n", encoding="utf-8")
     return new
 
 
@@ -9849,6 +9891,9 @@ def split_shared(folders, stem, into):
             if m := held_copies.TYPED.match(line.strip()):
                 at.setdefault(f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}", []).append(i)
         taken[n], out = {}, set()
+        fork = d / f"{stem}.forked"  # the lights whose one label names two answers (slash_heads)
+        forked = {f"{int(m[2])}-{'across' if m[1][0] == 'A' else 'down'}" for line in
+                  (fork.read_text(encoding="utf-8").splitlines() if fork.exists() else ()) if (m := OR_LABEL.match(line))}
         one_line[n] = {light: (where[0], held_copies.TYPED.match(lines[where[0]].strip()).group(3))
                        for light, where in at.items() if len(where) == 1}
         for light, where in at.items():
@@ -9867,7 +9912,7 @@ def split_shared(folders, stem, into):
             if not all(read):
                 return folders, {}
             if len(read) == 2:
-                out_ = second_of(light, *zip(*read))
+                out_ = second_of(light, *zip(*read), forked=light in forked)
             else:  # three or more, one of them plain at most: the last linked one, and the next call takes the one before it
                 linked = [k for k, v in enumerate(read) if head_label(light, v[0])[0]]
                 out_ = linked[-1] if all(second_of(light, *zip(*two)) is not None
@@ -9911,7 +9956,13 @@ def shared_lights(shared, clues, cells, joint=None):
     further ones with a clue of its own in `clues` (the page's other lines), and the printed count must be their cells. A
     label that turns a light round ("(16R-57)") is kept as the item's `label`: the group cannot say it. `joint`: {head: the
     group of its first clue}, whose lights the second may take with a clue of their own, as the first does (Guardian
-    20,514's 10 across, "10,23", ends all three of 3 down's)."""
+    20,514's 10 across, "10,23", ends all three of 3 down's). So it may a light whose own clue sends the solver to the head
+    and fills it, where the count breaks at each light ("See 15 for loco-motion? (4)", ftcryptic-8641's 26 down)."""
+    import group_repair
+
+    def points_home(k, head, cuts):
+        m = re.match(r"See (\d+)\b", clues[k][0].strip())
+        return cuts and m and m[1] == head.split("-")[0] and clues[k][1] == str(cells[k])
     out = []
     for head, (text, count) in shared.items():
         tails = resolved_tails(head, {**clues, head: (text, count)}, cells) if head in cells else None
@@ -9922,8 +9973,9 @@ def shared_lights(shared, clues, cells, joint=None):
         count = str(noted[1]) if noted else count
         if not count or sum(cells[k] for k in group) != sum(map(int, re.findall(r"\d+", count))):
             return None, f"held: the second clue at {head} ({[(k, cells[k]) for k in group]}) counts {count}, not its cells"
+        cuts = group_repair._cuts_into([int(n) for n in re.findall(r"\d+", count)], [cells[k] for k in group])
         if own := [k for k in tails if (t := clues.get(k, ("",))[0].strip()) and not only_pointer(t)
-                   and k not in (joint or {}).get(head, ())]:
+                   and k not in (joint or {}).get(head, ()) and not points_home(k, head, cuts)]:
             return None, f"held: the second clue at {head} takes {own}, which has a clue of its own"
         lights = [(int(k.split("-")[0]), k.split("-")[1]) for k in group]
         label = head_label(head, text)[1]
@@ -12802,7 +12854,8 @@ def main(argv=None):
         # the lights of the clues printed with no number: every one no numbered clue, nor the group of one, takes
         unnumbered = set(lengths) - set(clues) - unprinted - {k for g in groups.values() for k in g} if loose else set()
         unprinted = unprinted | unnumbered
-        if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues, unprinted,
+        told = grid_told.get(pid) or {}  # its rows, where a light goes on into a second line: no straight run draws that
+        if short := unclued_of_walled(told["rows"] if told.get("second") else fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues, unprinted,
                                       uncounted_of(pid, clues)):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
             return

@@ -1553,6 +1553,11 @@ STANDS = {
     # is linked to its own document. A read differs only on such a leaf, where the date's address could refuse it as a page
     # another number holds; no kept read that stood changes but for that link. Reasoned, not measured on kept results.
     "8f70d24707e7349d": "6cbc519ff11c7f0c",  # the readKey: laptop_ocr.read_key, warm_first
+    # puzzle_integrity.check_paths lets an across light go on from the right edge to the left one on a page whose preamble says
+    # "solutions are continued into a second line". Only a filed light with `cells` comes there, and no reading of these pages
+    # writes one on such a page. Reasoned, not measured on kept results.
+    "427835b4b8d09ef8": "4d7b0064cda3031f",  # the readKey: laptop_ocr.read_key, warm_first
+    "d4c9f003f14359e8": "2c954b40c179e35a",  # file_gale_listener's join_key
 }
 
 

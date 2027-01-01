@@ -1674,6 +1674,17 @@ def check_clue_groups(puzzle, flags):
     flags += [("SHAPE", puzzle.get("id"), f"clueGroups: {why}") for why in faults]
 
 
+#: A page whose lights may end at the right edge and go on in the next row that has one: "some of the solutions are
+#: continued into a second line" (Times 2,180).
+SECOND_LINE = re.compile(r"\bsolutions\s+are\s+continued\s+into\s+a\s+second\s+line\b", re.I)
+
+
+def next_line(end, start, cols):
+    """Whether a light may go on from the square `end` to `start`, both (x, y), on a SECOND_LINE page: from the right edge to the
+    left one of the row below, or of the one under a row of crossings."""
+    return end[0] == cols - 1 and start[0] == 0 and start[1] - end[1] in (1, 2)
+
+
 #: A preamble whose across answers pass over the grid's central column.
 COLUMN_IGNORED = re.compile(r"\bcentral\s+column\s+is\s+ignored\s+when\s+entering\b", re.I)
 
@@ -2012,10 +2023,13 @@ def check_paths(puzzle, flags):
                 if len(set(squares)) != len(squares):
                     bad(f"{eid}: a line passes a square twice")
                 over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
+                wraps = e["direction"] == "across" and SECOND_LINE.search(puzzle.get("preamble") or "")
                 ringed = (puzzle.get("board") or {}).get("shape") in ("round", "tiles", "hex")  # its steps are board_faults'
                 # a light round its number is judged whole (ring_lights.light_faults)
                 for (x, y), (u, v) in zip(squares, squares[1:]) if not (ringed or "startHidden" in puzzle or cube.layered(puzzle)) else ():
                     if over is not None and (x, u, v) == (over - 1, over + 1, y):
+                        continue
+                    if wraps and next_line((x, y), (u, v), cols):
                         continue
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
