@@ -6,6 +6,14 @@
  "date": "1991-12-14",
  "preamble": "All words clued have been mutilated by pairing across and down clues in accordance with the numbers bracketed before the clue numbers, and transferring a single letter from one of the pair to the other (e.g. “fizz” and “sister” could become “fizsz’ and “siter”). The nature and position of extraneous letters are confirmed by intersection with correctly entered portions of lights. Half of the across lights contain extra letters, with obvious consequences. In bracketed number order, the transferred letters spell out a simple phrase whose identification is essential for a unique solution. Numbers bracketed after the clues indicate length of lights.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "MISDIRECTED LETTERS",
+   "kind": "alteration",
+   "direction": "across",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -33,8 +41,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "36 entries, 84 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -48,6 +62,84 @@
    "clue": {
     "text": "I'm myself in rainwear, not a sham",
     "enumeration": "4"
+   },
+   "solution": "MIIC",
+   "alteration": {
+    "from": "MIMIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sham",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells us that one piece is worn by another, sitting between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 24,
+         "note": "not says that something is absent and so has to be dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rainwear",
+         "at": 14,
+         "gives": "MAC",
+         "note": "a mac is a raincoat"
+        },
+        {
+         "words": "a",
+         "at": 28,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "I'm is taken without its apostrophe"
+        },
+        {
+         "words": "myself",
+         "at": 4,
+         "gives": "I",
+         "note": "the speaker refers to himself or herself as I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a raincoat insists on being genuine.",
+     "walkthrough": "'Not a sham' reads as one phrase; break it after 'a', because only the last word is the definition.",
+     "definitionFit": "As adjectives both can describe something imitated or pretended, like a mock battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -68,6 +160,49 @@
       "length": 4
      }
     ]
+   },
+   "solution": "TISAR",
+   "alteration": {
+    "from": "TSAR",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was dominant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that the word is to be found within the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cats, a Rice/Lloyd-Webber hit",
+       "at": 19,
+       "gives": "TSAR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls the star performer of a famous West End musical.",
+     "walkthrough": "Cats is the musical by Andrew Lloyd Webber; the slash and the comma vanish when its letters are read straight through.",
+     "definitionFit": "The emperor of Russia held absolute power over his country until 1917."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dominant"
+    }
    }
   },
   {
@@ -82,6 +217,49 @@
    "clue": {
     "text": "Essentially American hero",
     "enumeration": "6"
+   },
+   "solution": "PERSEU",
+   "alteration": {
+    "from": "PERSEUS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hero",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Essentially",
+       "at": 0,
+       "gives": "PERSE",
+       "note": "the Latin phrase 'per se' means in itself, or essentially"
+      },
+      {
+       "words": "American",
+       "at": 12,
+       "gives": "US",
+       "note": "US is the abbreviation for United States, used as an adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is, at bottom, a champion from the United States.",
+     "walkthrough": "'Essentially' looks like an instruction to take the middle of 'American'; it is a plain synonym, and the champion is Greek.",
+     "definitionFit": "In Greek myth he slew the Gorgon Medusa and rescued Andromeda."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Essentially"
+    }
    }
   },
   {
@@ -96,6 +274,59 @@
    "clue": {
     "text": "Some land both sides of the ridge",
     "enumeration": "6"
+   },
+   "solution": "ARDETE",
+   "alteration": {
+    "from": "ARETE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ridge",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Some land",
+       "at": 0,
+       "gives": "ARE",
+       "note": "an are is a metric unit of land, a hundred square metres"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "both sides of",
+         "at": 10,
+         "note": "both sides means the outside edges, so only the first and last letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ground lies on either flank of a hill crest.",
+     "walkthrough": "'Both sides of the ridge' sounds like one place, but the phrase stops at 'the'.",
+     "definitionFit": "It is a sharp mountain crest, of the kind left between two glaciers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sides"
+    }
    }
   },
   {
@@ -110,6 +341,49 @@
    "clue": {
     "text": "Cake is father's choice",
     "enumeration": "7"
+   },
+   "solution": "PIASTRY",
+   "alteration": {
+    "from": "PASTRY",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father's",
+       "at": 8,
+       "gives": "PAS",
+       "note": "father is pa, so father's is pa's, without the apostrophe"
+      },
+      {
+       "words": "choice",
+       "at": 17,
+       "gives": "TRY",
+       "note": "try is an old adjective meaning choice or excellent, found in Spenser and Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad has picked what to have for tea.",
+     "walkthrough": "'Choice' looks like a noun, the thing father picked; it is an adjective, and a very old one.",
+     "definitionFit": "A small sweet baked item, such as a Danish, can be called by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "choice"
+    }
    }
   },
   {
@@ -124,6 +398,49 @@
    "clue": {
     "text": "Right about trim",
     "enumeration": "6"
+   },
+   "solution": "REDESS",
+   "alteration": {
+    "from": "REDRESS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "trim",
+       "at": 12,
+       "gives": "DRESS",
+       "note": "to dress something is to trim or decorate it, as with a hat or a shop window"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is correct on the subject of a haircut.",
+     "walkthrough": "'Right' wants to be the abbreviation R; it is the definition, and a verb.",
+     "definitionFit": "Both are verbs for putting a wrong straight, as in correcting a grievance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -138,6 +455,56 @@
    "clue": {
     "text": "Rose has lost one close relative in Alabama",
     "enumeration": "5"
+   },
+   "solution": "BRERE",
+   "alteration": {
+    "from": "BRER",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "close relative in Alabama",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 5,
+       "note": "has lost signals that something is missing and must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rose",
+       "at": 0,
+       "gives": "BRIER",
+       "note": "a brier is a wild rose"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Rose mourns a family member in the American South.",
+     "walkthrough": "Rose is a plant, not a bereaved woman. Southern American dialect gives the definition, as in the Uncle Remus tales of a famous rabbit.",
+     "definitionFit": "It is a dialect form of 'brother' in the southern United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rose"
+    }
    }
   },
   {
@@ -152,6 +519,53 @@
    "clue": {
     "text": "Rough sea — it's here for the rest of the afternoon",
     "enumeration": "7"
+   },
+   "solution": "SIESTAC",
+   "alteration": {
+    "from": "SIESTA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rest of the afternoon",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rough",
+       "at": 0,
+       "note": "rough suggests disorder, so the letters are churned into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea",
+       "at": 6
+      },
+      {
+       "words": "it's",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Choppy water has set in until evening.",
+     "walkthrough": "'Rest' is repose, not remainder, so the forecast turns into a nap.",
+     "definitionFit": "It is a nap taken after lunch in hot countries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -166,6 +580,50 @@
    "clue": {
     "text": "Sergeant's misused outstanding quality",
     "enumeration": "8"
+   },
+   "solution": "GREANESS",
+   "alteration": {
+    "from": "GREATNESS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outstanding quality",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misused",
+       "at": 11,
+       "note": "misused means wrongly handled, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sergeant's",
+       "at": 0,
+       "gives": "SERGEANTS",
+       "note": "all nine letters are used, including the s after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An NCO's finest attribute has been wasted.",
+     "walkthrough": "The S of 'Sergeant's' belongs to the fodder; it is not a link.",
+     "definitionFit": "This is the property of being eminent or exceptionally distinguished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "misused"
+    }
    }
   },
   {
@@ -180,6 +638,54 @@
    "clue": {
     "text": "New joke by English member of the plum family",
     "enumeration": "8"
+   },
+   "solution": "GRENGAGE",
+   "alteration": {
+    "from": "GREENGAGE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "member of the plum family",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "New",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "green can mean new or inexperienced, like a raw recruit"
+      },
+      {
+       "words": "joke",
+       "at": 4,
+       "gives": "GAG",
+       "note": "a gag is a comedian's joke"
+      },
+      {
+       "words": "English",
+       "at": 12,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English relative of the Plums has thought up a fresh wisecrack.",
+     "walkthrough": "The plum family is botanical, not a household named Plum, and 'new' is not the usual N.",
+     "definitionFit": "It is a small sweet fruit with yellowish-green skin, a variety of plum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    }
    }
   },
   {
@@ -194,6 +700,49 @@
    "clue": {
     "text": "Morse, for one, very smart, becomes a diver",
     "enumeration": "7"
+   },
+   "solution": "IDAPPER",
+   "alteration": {
+    "from": "DIDAPPER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a diver",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Morse, for one",
+       "at": 0,
+       "gives": "DI",
+       "note": "a DI is a Detective Inspector; Morse was a detective of about that rank, in truth a Chief Inspector"
+      },
+      {
+       "words": "very smart",
+       "at": 16,
+       "gives": "DAPPER",
+       "note": "dapper means neat and very smartly dressed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The brainy television detective takes up scuba diving.",
+     "walkthrough": "Inspector Morse is the Oxford detective of Colin Dexter's novels. 'Smart' is about clothes rather than brains.",
+     "definitionFit": "It is an old name for the dabchick or little grebe, a bird that plunges under water for food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diver"
+    }
    }
   },
   {
@@ -208,6 +757,67 @@
    "clue": {
     "text": "Sewers once required them; a drop of Dettol would modernise them",
     "enumeration": "5"
+   },
+   "solution": "NEEES",
+   "alteration": {
+    "from": "NEELES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sewers once required them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would",
+       "at": 44,
+       "note": "would marks what follows from adding the other piece, so that piece has to be taken off again to get back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "modernise them",
+       "at": 50,
+       "gives": "NEEDLES",
+       "note": "needles is the modern spelling of the old word wanted"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a drop of",
+         "at": 27,
+         "note": "a drop is a tiny amount, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dettol",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old drains were filthy, and a splash of disinfectant would bring them up to date.",
+     "walkthrough": "The sewers are people who sew, not drains. Dettol is a British disinfectant, and adding its initial turns the obsolete spelling into today's.",
+     "definitionFit": "An obsolete spelling of the pointed tools used with thread by people who stitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sewers"
+    }
    }
   },
   {
@@ -222,6 +832,68 @@
    "clue": {
     "text": "Pearl's uncertain about marks for embroidery",
     "enumeration": "6"
+   },
+   "solution": "SAMPLR",
+   "alteration": {
+    "from": "SAMPLER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embroidery",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncertain",
+         "at": 8,
+         "note": "uncertain means not settled, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pearl's",
+         "at": 0,
+         "gives": "PEARLS",
+         "note": "all six letters are used, including the s after the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "marks",
+       "at": 24,
+       "gives": "M",
+       "note": "M is the abbreviation for marks, the old German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pearl does not know what score her needlework deserves.",
+     "walkthrough": "'Uncertain about' is one phrase in the story, but its two words give two separate instructions.",
+     "definitionFit": "It is a piece of needlework made to show off a range of stitches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -236,6 +908,51 @@
    "clue": {
     "text": "Restrict the movements of one after the other, it's said",
     "enumeration": "7"
+   },
+   "solution": "INTTERN",
+   "alteration": {
+    "from": "INTERN",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restrict the movements of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INTERN",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 47,
+       "note": "it's said means a phrase is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one after the other",
+       "at": 26,
+       "gives": "INTURN",
+       "note": "things done one after the other are done in turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that people are being confined singly.",
+     "walkthrough": "'Of one after the other' runs on smoothly, but the definition ends at 'of'.",
+     "definitionFit": "To confine someone within a country or camp, especially during a war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "movements"
+    }
    }
   },
   {
@@ -250,6 +967,61 @@
    "clue": {
     "text": "A bit over active, it sends the blood coursing through one's veins",
     "enumeration": "6"
+   },
+   "solution": "TAORTA",
+   "alteration": {
+    "from": "AORTA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it sends the blood coursing through one's veins",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 6,
+       "note": "over here means across to or on top of, so one piece stands before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bit",
+       "at": 2,
+       "gives": "ORT",
+       "note": "an ort is an old word for a scrap or leftover morsel"
+      },
+      {
+       "words": "active",
+       "at": 11,
+       "gives": "A",
+       "note": "A is the grammatical abbreviation for active"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hyperactivity gives someone a thrill.",
+     "walkthrough": "The thrill is literal: the definition describes circulation.",
+     "definitionFit": "It is the great artery that carries blood from the heart to be sent round the body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coursing"
+    }
    }
   },
   {
@@ -264,6 +1036,47 @@
    "clue": {
     "text": "A Jurassic rock by another name",
     "enumeration": "6"
+   },
+   "solution": "ALIASE",
+   "alteration": {
+    "from": "ALIAS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by another name",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Jurassic rock",
+       "at": 2,
+       "gives": "LIAS",
+       "note": "Lias is the rock of the Lower Jurassic, limestone and shale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient stone is known under a different title.",
+     "walkthrough": "'By' is part of the definition, which is an adverb rather than a noun.",
+     "definitionFit": "As an adverb it means otherwise known as, as in police records."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -278,6 +1091,66 @@
    "clue": {
     "text": "Molten tin put in before being fully formed",
     "enumeration": "5"
+   },
+   "solution": "ENTIE",
+   "alteration": {
+    "from": "ENTIRE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being fully formed",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 11,
+       "note": "put in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 18,
+       "gives": "ERE",
+       "note": "ere is a poetic word for before"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Molten",
+         "at": 0,
+         "note": "molten metal has lost its solid shape, so the letters can flow into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Liquid metal is poured into a mould before the casting is finished.",
+     "walkthrough": "'Before' belongs to the wordplay, not to the time of the casting.",
+     "definitionFit": "Something whole, with no part missing, is complete."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -292,6 +1165,61 @@
    "clue": {
     "text": "Speculate about showing mushroom",
     "enumeration": "4"
+   },
+   "solution": "CEPS",
+   "alteration": {
+    "from": "CEP",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mushroom",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean turned round, so what is found reads backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "showing",
+         "at": 16,
+         "note": "showing means letting something be seen, so a run of letters is on view"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Speculate",
+         "at": 0,
+         "gives": "PEC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders aloud whether a fungus is coming up.",
+     "walkthrough": "'Speculate about' looks like a phrase for guessing; it is letters followed by a direction.",
+     "definitionFit": "It is an edible fungus with a brown cap, Boletus edulis, prized in cookery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -306,6 +1234,66 @@
    "clue": {
     "text": "Tearing about after dad in Paris, looking foreign",
     "enumeration": "12"
+   },
+   "solution": "MPEREGRINATE",
+   "alteration": {
+    "from": "PEREGRINATE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking foreign",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after tells us that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dad in Paris",
+       "at": 20,
+       "gives": "PERE",
+       "note": "père is French for father"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 8,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tearing",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chases their father round the French capital and seems to be a tourist.",
+     "walkthrough": "'Tearing about' is rushing in the story. The adjective is rare: Shakespeare uses it in Love's Labour's Lost.",
+     "definitionFit": "As a rare adjective it describes someone with the air of a traveller from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tearing"
+    }
    }
   },
   {
@@ -320,6 +1308,61 @@
    "clue": {
     "text": "Heavy rock I deliver in clubs",
     "enumeration": "5"
+   },
+   "solution": "IRIDC",
+   "alteration": {
+    "from": "IRIDIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy rock",
+      "at": 0,
+      "note": "heavy rock points to heavy metal, and the word wanted is the adjective for one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 11
+      },
+      {
+       "words": "deliver",
+       "at": 13,
+       "gives": "RID",
+       "note": "to rid someone of something is to deliver or free them from it"
+      },
+      {
+       "words": "in",
+       "at": 21,
+       "gives": "I",
+       "note": "i' is an old and dialect shortening of in"
+      },
+      {
+       "words": "clubs",
+       "at": 24,
+       "gives": "C",
+       "note": "C is the abbreviation for clubs, the card suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician plays loud music in night spots.",
+     "walkthrough": "Heavy rock is otherwise called heavy metal, and the metal here is one of the densest known.",
+     "definitionFit": "The adjective means 'of iridium', an extremely dense metal, so literally heavy metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -334,6 +1377,50 @@
    "clue": {
     "text": "He gave Celts a scare and can do the same for us",
     "enumeration": "7"
+   },
+   "solution": "CSAESAR",
+   "alteration": {
+    "from": "CAESAR",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gave Celts a scare and can do the same for us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can do the same for us",
+       "at": 26,
+       "note": "he can give us the same thing, if the letters of his name are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scare",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man who frightened the Celts could frighten us too.",
+     "walkthrough": "The whole clue describes the man, and its second half says that his own name can give 'a scare'.",
+     "definitionFit": "The Roman general fought the Celtic tribes of Gaul and twice invaded Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "same"
+    }
    }
   },
   {
@@ -348,6 +1435,56 @@
    "clue": {
     "text": "Puff goes from talking to sauce",
     "enumeration": "7"
+   },
+   "solution": "RESSING",
+   "alteration": {
+    "from": "DRESSING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sauce",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "goes from",
+       "at": 5,
+       "note": "goes from means departs, so one piece leaves another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talking to",
+       "at": 15,
+       "gives": "ADDRESSING",
+       "note": "addressing a person or a meeting is talking to them"
+      },
+      {
+       "words": "Puff",
+       "at": 0,
+       "gives": "AD",
+       "note": "a puff is a piece of extravagant publicity, so an ad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Puff stops chatting and takes up cheek or drink.",
+     "walkthrough": "'From talking to sauce' seems to be a journey from one thing to another, but 'to' belongs with 'talking'.",
+     "definitionFit": "It is a liquid mixture poured on salad, such as vinaigrette."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Puff"
+    }
    }
   },
   {
@@ -362,6 +1499,37 @@
    "clue": {
     "text": "Leaves all debts settled",
     "enumeration": "4"
+   },
+   "solution": "QUTS",
+   "alteration": {
+    "from": "QUITS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves",
+      "at": 0,
+      "meaning": "a verb: departs from, or gives up a job"
+     },
+     {
+      "text": "all debts settled",
+      "at": 7,
+      "meaning": "describes people who are even, neither owing the other anything"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Leaves' could be foliage or pages; here it is a verb.",
+     "definitionFit": "Someone who departs from a job does this, and people who owe each other nothing are said to be this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaves"
+    }
    }
   },
   {
@@ -376,6 +1544,56 @@
    "clue": {
     "text": "Island after island produces anteaters",
     "enumeration": "6"
+   },
+   "solution": "MARNIS",
+   "alteration": {
+    "from": "MANIS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anteaters",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after tells us that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Island",
+       "at": 0,
+       "gives": "MAN",
+       "note": "the Isle of Man lies in the Irish Sea"
+      },
+      {
+       "words": "island",
+       "at": 13,
+       "gives": "IS",
+       "note": "the Isle of Man lies in the Irish Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One isle after another breeds insect-eating animals.",
+     "walkthrough": "The two islands are not treated alike: one is named and the other merely abbreviated.",
+     "definitionFit": "This is the genus of the pangolins, the scaly mammals that feed on ants and termites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -390,6 +1608,53 @@
    "clue": {
     "text": "The workshy Disraeli could make these AI",
     "enumeration": "5"
+   },
+   "solution": "IDLRS",
+   "alteration": {
+    "from": "IDLERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The workshy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 21,
+       "note": "could make says that one set of letters can be assembled from others, the wanted word among them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disraeli",
+       "at": 12
+      },
+      {
+       "words": "AI",
+       "at": 38,
+       "note": "these two letters are the ones added to the wanted word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian prime minister could turn lazy people into first-rate ones.",
+     "walkthrough": "'These' stands for the word wanted: it and AI together use the same letters as 'Disraeli'. The story reads AI as A1, first-class.",
+     "definitionFit": "They are people who avoid doing any work, lazy folk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "AI"
+    }
    }
   },
   {
@@ -404,6 +1669,49 @@
    "clue": {
     "text": "Hide where Ierapetra can be found?",
     "enumeration": "6"
+   },
+   "solution": "SERETE",
+   "alteration": {
+    "from": "SECRETE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "where Ierapetra can be found",
+       "at": 5,
+       "gives": "SE",
+       "note": "the town is in the south-east of its island, and SE is south-east"
+      },
+      {
+       "words": "where Ierapetra can be found",
+       "at": 5,
+       "gives": "CRETE",
+       "note": "Ierapetra is a town on the coast of the largest Greek island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be looking for a leather shop in a Greek town.",
+     "walkthrough": "Ierapetra is a real town, and its position on the map, compass point first, supplies every letter.",
+     "definitionFit": "As verbs, both mean to put something where others will not find it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hide"
+    }
    }
   },
   {
@@ -418,6 +1726,67 @@
    "clue": {
     "text": "Order article phoned in about",
     "enumeration": "8"
+   },
+   "solution": "ATRRANGE",
+   "alteration": {
+    "from": "ARRANGE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article",
+       "at": 6,
+       "gives": "A",
+       "note": "the indefinite article is a"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in tells us that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 24,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        },
+        {
+         "words": "phoned",
+         "at": 14,
+         "gives": "RANG",
+         "note": "someone who phoned a person rang them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer rings up to buy something they have read about.",
+     "walkthrough": "'Phoned in' is one act in the story, but 'in' is a separate instruction.",
+     "definitionFit": "As verbs, both mean to put things into a proper sequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -432,6 +1801,83 @@
    "clue": {
     "text": "Places devoted to consumption free to change part of creed Conservatives follow",
     "enumeration": "12"
+   },
+   "solution": "REFECTEORIES",
+   "alteration": {
+    "from": "REFECTORIES",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places devoted to consumption",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 73,
+       "note": "follow says that this piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to change",
+         "at": 35,
+         "note": "to change means to become different, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "free",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 45,
+         "note": "only a part is wanted, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creed",
+         "at": 53
+        }
+       ]
+      },
+      {
+       "words": "Conservatives",
+       "at": 59,
+       "gives": "TORIES",
+       "note": "Tories are members of the British Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shopping centres are allowed to alter the beliefs of right-wing politicians.",
+     "walkthrough": "The consumption is eating, not shopping or tuberculosis.",
+     "definitionFit": "They are the dining halls of monasteries and colleges, where meals are eaten."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumption"
+    }
    }
   },
   {
@@ -446,6 +1892,49 @@
    "clue": {
     "text": "He has privileges given away to staff",
     "enumeration": "8"
+   },
+   "solution": "FREDEMAN",
+   "alteration": {
+    "from": "FREEMAN",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has privileges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "given away",
+       "at": 18,
+       "gives": "FREE",
+       "note": "something given away costs nothing"
+      },
+      {
+       "words": "to staff",
+       "at": 29,
+       "gives": "MAN",
+       "note": "to man a post or a ship is to staff it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer's perks have been handed over to the workers.",
+     "walkthrough": "'Staff' is a verb here, not a body of employees.",
+     "definitionFit": "Someone granted the freedom of a city enjoys certain rights there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -460,6 +1949,64 @@
    "clue": {
     "text": "Scythe, handle — the way it ends hasn't altered",
     "enumeration": "7"
+   },
+   "solution": "SNEATLH",
+   "alteration": {
+    "from": "SNEATH",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scythe, handle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 40,
+       "note": "altered means changed, so the letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "way it ends",
+         "at": 21,
+         "note": "the way a word ends is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "hasn't",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody examines an old farm tool whose tip is as it always was.",
+     "walkthrough": "The comma is there to mislead: a scythe's handle is a single thing with a dialect name of its own.",
+     "definitionFit": "It is a dialect and American word for the long curved shaft of a mowing tool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "altered"
+    }
    }
   },
   {
@@ -474,6 +2021,49 @@
    "clue": {
     "text": "S.A. bird cold, not having sex",
     "enumeration": "7"
+   },
+   "solution": "AGAMEIC",
+   "alteration": {
+    "from": "AGAMIC",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not having sex",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "S.A. bird",
+       "at": 0,
+       "gives": "AGAMI",
+       "note": "the agami is the trumpeter, a crane-like bird of South America"
+      },
+      {
+       "words": "cold",
+       "at": 10,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frosty creature from South America shows no interest in mating.",
+     "walkthrough": "S.A. is South America, though it is also an old abbreviation for sex appeal, which suits the story.",
+     "definitionFit": "In biology it means asexual, reproducing without the union of male and female cells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
    }
   },
   {
@@ -488,6 +2078,57 @@
    "clue": {
     "text": "In Britain he could be said to marry a great deal",
     "enumeration": "6"
+   },
+   "solution": "MAELOT",
+   "alteration": {
+    "from": "MATELOT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Britain he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "could be said to",
+       "at": 14,
+       "note": "these words hand the description over to the pieces that spell him out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marry",
+       "at": 31,
+       "gives": "MATE",
+       "note": "to mate is to pair up or marry"
+      },
+      {
+       "words": "a great deal",
+       "at": 37,
+       "gives": "LOT",
+       "note": "a lot is a great deal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British man seems to have had a good many weddings.",
+     "walkthrough": "The word is British slang, borrowed from French, which is why the clue sends us to Britain.",
+     "definitionFit": "It is British slang, taken from French, for a sailor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "marry"
+    }
    }
   },
   {
@@ -502,6 +2143,53 @@
    "clue": {
     "text": "Prince leaves with child on the throne",
     "enumeration": "6"
+   },
+   "solution": "REGNAN",
+   "alteration": {
+    "from": "REGNANT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the throne",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 7,
+       "note": "leaves means departs, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "with child",
+       "at": 14,
+       "gives": "PREGNANT",
+       "note": "a woman who is with child is expecting a baby"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal father walks out and his infant is left as monarch.",
+     "walkthrough": "'With child' is the old phrase for expecting, not a description of the prince's companion.",
+     "definitionFit": "It means reigning, and often follows its noun, as in 'queen' and this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "child"
+    }
    }
   },
   {
@@ -516,6 +2204,49 @@
    "clue": {
     "text": "Orcadian's small, quiet and spine-chilling",
     "enumeration": "5"
+   },
+   "solution": "PEERI",
+   "alteration": {
+    "from": "PEERIE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orcadian's small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 18,
+       "gives": "P",
+       "note": "P stands for piano, the musical direction to play quietly"
+      },
+      {
+       "words": "spine-chilling",
+       "at": 28,
+       "gives": "EERIE",
+       "note": "something eerie is weird and frightening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Orkney is little, silent and frightening.",
+     "walkthrough": "An Orcadian comes from the Orkney Islands off northern Scotland; the 's shows that the word is one such a person would use.",
+     "definitionFit": "This is the Orkney and Shetland dialect word for little."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   },
   {
@@ -530,6 +2261,48 @@
    "clue": {
     "text": "Divine collapsed in apse",
     "enumeration": "5"
+   },
+   "solution": "SPRAE",
+   "alteration": {
+    "from": "SPAE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collapsed in",
+       "at": 7,
+       "note": "something that has collapsed in has lost its structure, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apse",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman has fainted in church.",
+     "walkthrough": "'Divine' looks like a clergyman; it is a verb, and the word wanted is Scots.",
+     "definitionFit": "It is a Scots verb meaning to foretell or prophesy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divine"
+    }
    }
   },
   {
@@ -544,6 +2317,66 @@
    "clue": {
     "text": "Conceal origin of trouble in band",
     "enumeration": "4"
+   },
+   "solution": "STAH",
+   "alteration": {
+    "from": "STASH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in tells us that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "band",
+       "at": 29,
+       "gives": "SASH",
+       "note": "a sash is a band of cloth worn round the waist or over the shoulder"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "origin of",
+         "at": 8,
+         "note": "the origin of something is where it starts, so the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trouble",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pop group's members cover up what started their quarrel.",
+     "walkthrough": "The band is worn, not heard.",
+     "definitionFit": "To put money or goods away in a secret place is to keep them out of sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
    }
   }
  ]
