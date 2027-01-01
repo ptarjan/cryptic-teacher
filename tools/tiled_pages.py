@@ -317,6 +317,7 @@ def triangle_board(spec):
     three or six cells of each triangle clockwise, and what is drawn over them). A letter mirrored across a side is one cell
     that lies on both its triangles, so the side is drawn over the cell, broken where the letters stand. Triangles are numbered
     row by row from the top; a vertex (j, i) is the i-th along the level line j."""
+    import drawn_art
     n, two = spec["side"], spec.get("letters", 1) == 2
     long = 4.5 if two else 3
     high = long * math.sqrt(3) / 2
@@ -377,11 +378,12 @@ def triangle_board(spec):
             to = part(spot(*corners[2]), middle[t], .3) if spec["at"] == "corner" else middle[t]
             drawn.append({"words": str(t), "at": list(move(to)), "size": 0.35})
     drawn += [{"words": word, "at": list(move((x * long, j * high))), "size": 0.5} for word, x, j in spec.get("words") or ()]
-    # what is drawn is measured from the middle of the board
-    wide, deep = (max(q[k] for q in points) / 2 for k in (0, 1))
+    # a plain line on a `tiles` board is in the net's units; anything else is measured from the middle of the board
+    wide, deep = ((min(q[k] for q in points) + max(q[k] for q in points)) / 2 for k in (0, 1))
     for shape in drawn:
-        for q in shape.get("points") or [shape["at"]]:
-            q[0], q[1] = round(q[0] - wide, 3), round(q[1] - deep, 3)
+        if not drawn_art.is_plain(shape):
+            for q in shape.get("points") or [shape["at"]]:
+                q[0], q[1] = round(q[0] - wide, 3), round(q[1] - deep, 3)
     return {"points": [list(q) for q in points], "cells": cells, "size": [cols, len(rows)]}, lights, drawn
 
 
@@ -400,7 +402,7 @@ def triangles(clues, preamble, grid, labels):
                  for k, clue in clues.items()]
     elif clued == "own":
         same_names(set(clues) | {str(t) for t in lights}, [str(t) for t in lights])
-        entries = [light(t, "across", cells, worded(clues[str(t)]) if str(t) in clues else {"lines": []})
+        entries = [light(t, "across", cells, worded(clues[str(t)]) if str(t) in clues else {"missing": True})
                    for t, cells in lights.items()]
     elif clued == "heads":
         named = []

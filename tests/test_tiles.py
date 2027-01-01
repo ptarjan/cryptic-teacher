@@ -16,6 +16,7 @@ from _check import detailed_below as check, fails
 import file_typed_pages as typed
 import puzzle_integrity as pi
 import puzzle_schema
+import drawn_art
 import tiled_pages
 import tiles
 
@@ -231,4 +232,17 @@ body, why = tiled_pages.tiled_puzzle({"a": plain, "b": plain}, {"shape": "tiles"
 check("lines for no numbered triangle go among all the lights, of six cells where a side has two letters",
       why is None and [e["length"] for e in body["entries"]] == [6] * 4 and all(len(o["among"]) == 4 for o in body["offGrid"]))
 
+board, _, drawn = tiled_pages.triangle_board({"side": 5, "letters": 2, "clued": "own", "at": "middle"})
+low, high = (tuple(f(q[k] for q in board["points"]) for k in (0, 1)) for f in (min, max))
+
+
+def inside_board(shape):
+    off = (0, 0) if drawn_art.is_plain(shape) else tuple((a + b) / 2 for a, b in zip(low, high, strict=True))
+    return all(low[k] - 1 <= q[k] + off[k] <= high[k] + 1 for q in shape.get("points") or [shape["at"]] for k in (0, 1))
+
+
+check("a triangle board's plain lines are in the net's units and the rest of its art is measured from the middle",
+      all(inside_board(shape) for shape in drawn))
+
 sys.exit(1 if fails else 0)
+
