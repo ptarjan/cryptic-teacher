@@ -5635,5 +5635,21 @@ def test_a_count_most_looks_give_and_the_light_takes_beats_a_typing_that_does_no
     assert held.looked_counts("ftcryptic-1", {"23-down": 6}, clues, said("5", "5")) == clues
 
 
+def test_a_pointer_that_letters_its_way_points_at_the_head():
+    assert held.points_at("See 12D.", 12, "down") and not held.points_at("See 12D.", 12, "across")
+    assert held.points_at("See 16A.", 16, "across") and held.points_at("See 14Dn", 14, "down")
+
+
+def test_a_linked_clue_with_a_count_for_each_answer_counts_them_all():
+    cells = {"1-across": 13, "10-across": 9}
+    text = "(1, 10) A contraption (6, 7) and an order (4, 5) familiar to 14"
+    clues = {"1-across": (text, None), "10-across": ("See 1A.", None)}
+    assert typed.split_link_counts(clues, cells)["1-across"] == (text, "6,7,4,5")
+    # counts that do not fill the lights, and a line that ends in its own count, are left
+    assert typed.split_link_counts(clues, {**cells, "10-across": 8}) == clues
+    ends = {**clues, "1-across": (text, "7")}
+    assert typed.split_link_counts(ends, cells) == ends
+
+
 if __name__ == "__main__":
     _calls.run(globals())

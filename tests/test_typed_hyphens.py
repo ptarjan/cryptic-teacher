@@ -118,12 +118,21 @@ def test_a_heading_line_is_no_clue():
         assert file_held_copies.typed_clues([path]) == ({"1-across": ("Cat", "5"), "2-down": ("Dog", "3")}, None)
 
 
-def test_a_spaced_hyphen_all_readers_type_beside_long_dashes_stands():
-    import file_typed_pages as ft
-    text = "Ran \u2014 and hid\nA scud - thud\n"
-    assert ft.told_apart([text, text], "scud", "thud")
-    assert not ft.told_apart([text], "scud", "thud")
-    assert not ft.told_apart([text, "A scud - thud\n"], "scud", "thud")
+def test_a_stroke_every_reading_spaces_on_both_sides_is_a_dash():
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    import file_typed_pages as pages
+    import ocr_clues
+    line = "A 3 Duly tips - excessively so? (8)\n"
+    with tempfile.TemporaryDirectory() as d, mock.patch.object(ocr_clues, "compound", lambda a, b: (0, 0)):
+        one, two = _typed(Path(d), "a.txt", line), _typed(Path(d), "b.txt", line)
+        assert pages.spaced_hyphens([one, two]) == (set(), set())
+        # one reading alone, or one that differs or leaves a side unspaced, settles nothing
+        assert pages.spaced_hyphens([one]) == (set(), {("tips", "excessively")})
+        for other in ("tips- excessively", "tips -excessively", "tips excessively", "tips, excessively"):
+            third = _typed(Path(d), "c.txt", f"A 3 Duly {other} so? (8)\n")
+            assert ("tips", "excessively") in pages.spaced_hyphens([one, two, third])[1], other
 
 
 if __name__ == "__main__":

@@ -1188,8 +1188,8 @@ def spaced_hyphens(files):
     typing and look of it) type spaced, lower case. A compound: a line of these files closes it up, or
     the corpus's clues print it hyphenated and the typing sets a long stroke long elsewhere, or its second half is a
     participle ("light - headed"): "Open sea - going around" is a dash between the halves of "sea-going". A typing that sets its dashes " - " (PLAIN_DASH) has a dash in each, unless one of those facts
-    speaks for the compound, which then stays undecided. Where no fact speaks for a compound and two files or more all type
-    the pair spaced with a long dash elsewhere, they have told the two apart, and it stands as they typed it."""
+    speaks for the compound, which then stays undecided. Where no fact speaks for a compound and two files or more all set
+    the pair with a space on both sides of the stroke, it is a dash between words (agreed_spaced)."""
     import ocr_clues
     said = [path.read_text(encoding="utf-8") for path in files if path.exists()]
     shut = {(a.lower(), b.lower()) for text in said for a, b in re.findall(r"(?<![\w-])([^\W\d_]+)-([^\W\d_]+)(?![\w-])", text)}
@@ -1204,15 +1204,17 @@ def spaced_hyphens(files):
                 continue
             if known and not dashes_so:
                 joined.add(pair)
-            elif known or listed or not (dashes_so or told_apart(said, a, b)):
+            elif known or listed or not (dashes_so or agreed_spaced(said, a, b)):
                 open_.add(pair)
     return joined - open_, open_
 
 
-def told_apart(said, a, b):
-    """Whether two texts or more (`said`, a page's files) all type `a` - `b` spaced and each has a long dash too."""
-    pair = re.compile(rf"(?<![\w-]){re.escape(a)} - {re.escape(b)}(?![\w-])", re.IGNORECASE)
-    return len(said) > 1 and all("\u2014" in text and pair.search(text) for text in said)
+def agreed_spaced(said, a, b):
+    """Whether two texts or more (`said`, a page's files) set the words `a`, `b`, and every time one of them does, a
+    stroke stands between the two with a space on both sides: separate readings agree on a dash between words."""
+    gaps = [re.findall(rf"(?<![\w-]){re.escape(a)}(?![\w])([^\w\n]*)(?<![\w]){re.escape(b)}(?![\w-])", text, re.IGNORECASE)
+            for text in said]
+    return sum(map(bool, gaps)) > 1 and all(re.fullmatch("[ \t]+[-\u2013\u2014][ \t]+", gap) for found in gaps for gap in found)
 
 
 def unstretched(text, joined):
@@ -7658,6 +7660,24 @@ def listener_reading(reading, clues, alike, cells=None, alone=()):
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
 
 
+#: A count a linked clue prints among its words, for one of its answers ("(6, 7) and an order (two words) (4, 5)").
+EARLIER_COUNT = re.compile(r"\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\s*\)")
+
+
+def split_link_counts(clues, cells):
+    """`clues` ({light: (text, count)}) with the count of a linked clue that prints one for each answer, all among its
+    words, made the count of them all: its LABEL names the lights and the counts fill them. A line that ends in the last
+    of them is left as it is: the writer takes that count off, and the words would end "9 (4) and"."""
+    out = dict(clues)
+    for head, (text, count) in clues.items():
+        if count or not (head in cells and labelled(head, text) and (tails := resolved_tails(head, clues, cells))):
+            continue
+        among = [re.sub(r"\s+", "", n) for n in EARLIER_COUNT.findall(unlabelled(head, text)[0])]
+        if len(among) > 1 and sum(map(int, re.findall(r"\d+", ",".join(among)))) == sum(cells[k] for k in (head, *tails)):
+            out[head] = text, ",".join(among)
+    return out
+
+
 def resolved_tails(head, clues, cells):
     """[light id] the lights the LABEL of `head`'s typed clue (`clues` {light: (text, count)}) names after it, each one
     light of `cells`, or None: with no label, or a number that is no light or could be either of two. A lettered number
@@ -11244,7 +11264,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        clues = relabelled_links(slashed_counts(clues, lengths), lengths)
+        clues = relabelled_links(split_link_counts(slashed_counts(clues, lengths), lengths), lengths)
         link_shared_heads(copy_, clues, further)
         clues, groups = link_groups(copy_, clues, {*(unprinted_table().get(pid) or ())} - set(clues))
         unprinted = unprinted_of(pid, copy_, clues)  # its table says what the page was seen to print

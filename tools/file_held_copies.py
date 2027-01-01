@@ -497,16 +497,20 @@ WAYS = {"a": "across", "across": "across", "ac": "across", "d": "down", "down": 
 
 #: A pointer and nothing else as a list prints one: "See 1", "See 1 down", or, on a light two linked answers
 #: share, "See 7 and 8" or "See 25 across, or 14 down" (The Nation, No 729: label_links holds such a one to its heads).
-#: The way may stand close, "See 14Dn" (Independent 5646).
-SEE_ITEM = r"\d{1,2}(?:\s*(?:across|down|ac|dn)\b\.?)?"
+#: The way may stand close, "See 14Dn" (Independent 5646), or be a letter, as the typed filer writes a tail it lays
+#: itself ("See 12D.").
+SEE_WAY = r"across|down|ac|dn|a|d"
+SEE_ITEM = rf"\d{{1,2}}(?:\s*(?:{SEE_WAY})\b\.?)?"
 SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,\s*(?:or|and)\b|,|&|and\b|or\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
+#: Each light such a pointer names: (number, way or "").
+SEE_NAMED = re.compile(rf"(\d{{1,2}})(?:\s*({SEE_WAY})\b)?", re.IGNORECASE)
 
 
 def points_at(text, number, direction):
     """Whether `text` is such a pointer naming the clue of light `number`-`direction`."""
     m = SEE_LIST.fullmatch(text)
     return bool(m) and any(int(n) == int(number) and WAYS.get(way.lower(), "") in ("", direction)
-                           for n, way in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE))
+                           for n, way in SEE_NAMED.findall(m.group(1)))
 
 
 def whole_clue(copy_, light, clues):
@@ -527,7 +531,7 @@ def points_nowhere(copy_, light, text, clues):
     m = SEE_LIST.fullmatch(text)
     ids = {k for e in copy_["entries"] if not whole_clue(copy_, k := light_of(e), clues)}
     return bool(m) and f"\u201c{text.rstrip('.')}\u201d" in (paper_notes.of(copy_.get("id")) or "") and not any(
-        f"{int(n)}-{d}" in ids for n, way in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)
+        f"{int(n)}-{d}" in ids for n, way in SEE_NAMED.findall(m.group(1))
         for d in ([WAYS[way.lower()]] if way else ["across", "down"]))
 
 
@@ -651,7 +655,7 @@ def label_links(copy_, clues):
         if leader in groups or leader in grouped or not (found := counted_label(leader, clues, cells)):
             continue
         group, start = found
-        named = {n for n, _ in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", " ".join(
+        named = {n for n, _ in SEE_NAMED.findall(" ".join(
             clues[k][0] for k in group if k in clues and SEE_LIST.fullmatch(clues[k][0])))}
         if named - {leader.split("-")[0]} - {g[0].split("-")[0] for g in (*groups.values(), *grouped.values()) if set(g) & set(group)} \
                 or any(SEE_LIST.fullmatch(clues[k][0]) and not points_at(clues[k][0], *leader.split("-")) for k in group if k in clues):
@@ -707,7 +711,7 @@ def half_taken(clues, groups):
 def either_heads(clues):
     """{light: [(number, direction or "")]} of the lines of `clues` that point at one head "or" another."""
     return {k: [(str(int(n)), WAYS.get(way.lower(), "")) for n, way in
-                re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)]
+                SEE_NAMED.findall(m.group(1))]
             for k, (text, _) in clues.items() if (m := SEE_LIST.fullmatch(text or "")) and re.search(r"\bor\b", text, re.IGNORECASE)}
 
 
