@@ -602,11 +602,19 @@ def counted_label(light, clues, cells):
         return (sum(k in clues and not SEE_LIST.fullmatch(clues[k][0]) for k in group if k != light),
                 len(set(itertools.accumulate(cells[k] for k in group)) - ends), sum(not k.endswith(direction) for k in group))
     ends = set(itertools.accumulate(parts))
-    fits = sorted((g for g in itertools.product(*choices) if light in g and len(set(g)) == len(g)
-                   and sum(cells[k] for k in g) == sum(parts)), key=rank)
+    # (a light comes twice only where its number does, and the count then holds both: count_fills)
+    fits = sorted((g for g in itertools.product(*choices) if light in g and g.count(light) == 1
+                   and count_fills(g, count, cells)), key=rank)
     if not fits or len(fits) > 1 and rank(fits[0]) == rank(fits[1]):
         return None
     return list(fits[0]), m.end()
+
+
+def count_fills(group, count, cells):
+    """Whether the parts of the printed `count` are the cells ({light: length}) of `group`'s lights, a light it holds twice
+    counted twice: the one proof that a label naming a light twice is the print's and no number read twice."""
+    return bool(count) and all(cells.get(k) for k in group) \
+        and sum(map(int, re.findall(r"\d+", count))) == sum(cells[k] for k in group)
 
 
 def repeating_label(light, clues, cells):
@@ -658,10 +666,13 @@ def label_links(copy_, clues):
         other = "down" if direction == "across" else "across"
         pointer = lambda k: (points_at(out[k][0], number, direction) or points_at(out[k][0], number, other)
                              or (k, direction) in misprinted and leader == misprinted[k, direction])
-        group, unsaid = [leader], False
+        group, unsaid, again = [leader], False, False
         for n, said in label[0]:
             ways = [said] if said else [direction, other]
             named = [k for way in ways if (k := f"{int(n)}-{way}") in ids and k not in group]
+            if not named:  # an answer that reads a light twice (count_fills holds it to the count)
+                named = [k for way in ways if (k := f"{int(n)}-{way}") in group[1:]]
+                again = again or bool(named)
             free = [k for k in named if k not in clues or pointer(k)]
             if not free and not (said and named):
                 if len(named) != 1 or (named[0] in clues and label_of(named[0], clues[named[0]][0])):
@@ -672,8 +683,10 @@ def label_links(copy_, clues):
             if unsaid and (any(k not in cells for k in group)
                            or not countless and sum(map(int, re.findall(r"\d+", count or ""))) != sum(cells[k] for k in group)):
                 continue
+            if again and not count_fills(group, count, cells):
+                continue
             out[leader] = (text[label[1]:], count)
-            for tail in group[1:]:
+            for tail in dict.fromkeys(group[1:]):
                 out.setdefault(tail, (f"See {number}", None))
                 if tail in clues and not pointer(tail):
                     own.setdefault(leader, []).append(tail)
@@ -694,7 +707,7 @@ def label_links(copy_, clues):
             continue  # a pointer that names another head alone
         out[leader] = clues[leader][0][start:], clues[leader][1]
         groups[leader] = group
-        if clued := [k for k in group if k != leader and k in clues and not SEE_LIST.fullmatch(clues[k][0])]:
+        if clued := [k for k in dict.fromkeys(group) if k != leader and k in clues and not SEE_LIST.fullmatch(clues[k][0])]:
             own[leader] = clued
     for tail in {k for g in groups.values() for k in g} - set(clues):  # no line of its own: it points at every head that takes it
         if leaders := [k for k, g in groups.items() if tail in g and tail != k]:

@@ -529,5 +529,30 @@ def test_a_light_with_no_line_points_at_both_heads_of_one_number():
     assert [e.get("group") for e in got["entries"]] == [["1-across", "5-across"], None, ["1-down", "2-down", "5-across"], None]
 
 
+def test_a_label_naming_a_light_twice_links_it_twice_where_the_count_does():
+    """ftcryptic-10577: "25, 17, 17, 19, 22", 40 letters only with 17 across counted twice."""
+    cells = {"25-across": 9, "17-across": 7, "19-across": 7, "19-down": 7, "22-across": 10}
+    head = "(25, 17, 17, 19, 22) Whenever I find one"
+    pointers = {"17-across": ("See 25", None), "19-across": ("See 25", None), "22-across": ("See 25", None)}
+    group = ["25-across", "17-across", "17-across", "19-across", "22-across"]
+    copy_ = {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": n} for k, n in cells.items()]}
+    for said in (head, "25-across"):
+        text = head if said == head else ", 17, 17, 19, 22 Whenever I find one"
+        clues = {"25-across": (text, "5,4,2,5,2,5,7,4,6"), **pointers}
+        out, got = held.label_links(copy_, clues)
+        assert out["25-across"][0] == "Whenever I find one", text
+        assert got["entries"][0]["group"] == group, text
+        short = {**clues, "25-across": (text, "33,2")}  # a count that holds neither reading
+        assert "group" not in held.label_links(copy_, short)[1]["entries"][0], text
+    import file_typed_pages as typed
+    clues = {"25-across": (head, "40"), **pointers}
+    assert typed.resolved_tails("25-across", clues, cells) == group[1:]
+    assert typed.resolved_tails("25-across", {**clues, "25-across": (head, "33")}, cells) is None
+    assert typed.label_groups(clues, cells)[1] == {"25-across": group}
+    assert typed.overlinked({"25-across": group}, clues, cells=cells) == []
+    assert typed.overlinked({"25-across": group}, {**clues, "25-across": (head, "33")}, cells=cells) == ["17-across"]
+    assert typed.overlinked({"25-across": group}, clues) == ["17-across"]
+
+
 if __name__ == "__main__":
     _calls.run(globals())

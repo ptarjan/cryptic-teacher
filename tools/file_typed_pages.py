@@ -2898,17 +2898,19 @@ def shared_by_print(groups, clues, cells):
     return out
 
 
-def overlinked(groups, clues, silent=(), own=None, printed=()):
+def overlinked(groups, clues, silent=(), own=None, printed=(), cells=None):
     """The lights `groups` ({leader: [lights, the leader first]}) links more than the print says. A light ends two answers
     only where it heads none and its own line in `clues` ({light: (text, count)}) names each of their leaders ("See 8D
-    and 43A.", "See 1 across or 19 down"), or is told to have no line (`silent`); one named under a single leader, or set
-    twice in one link, is a label misread. A light an answer takes that is one of its own (`own`: self_clued's) is not
+    and 43A.", "See 1 across or 19 down"), or is told to have no line (`silent`); one named under a single leader is a
+    label misread, and so is one set twice in one link, unless the leader's count holds it twice in `cells` ({light:
+    length}: held_copies.count_fills). A light an answer takes that is one of its own (`own`: self_clued's) is not
     that answer's tail; nor is one misread whose every leader's link is `printed` (shared_by_print's)."""
     from puzzle_io import names_leaders
     heads = {}
     for head, group in groups.items():
-        for light in group[1:]:
-            if light not in (own or {}).get(head, ()) or group.count(light) > 1:
+        twice = len(set(group)) < len(group) and held_copies.count_fills(group, (clues.get(head) or ("", None))[1], cells or {})
+        for light in [k for k in dict.fromkeys(group[1:]) if k != head] if twice else group[1:]:
+            if light not in (own or {}).get(head, ()) or group.count(light) > 1 and not twice:
                 heads.setdefault(light, []).append(head)
     out = []
     for light, of in heads.items():
@@ -8605,9 +8607,12 @@ def resolved_tails(head, clues, cells):
         if len(got) > 1:  # "(70U, 21)" over 21 across "See 70U." and 21 down "See 19."
             got = [k for k in got if (m := POINTER.fullmatch(clues.get(k, ("",))[0].strip()))
                    and int(m.group(1)) == int(head.split("-")[0])]
-        if len(got) != 1 or got[0] in out:
+        if len(got) != 1:
             return None
         out.append(got[0])
+    # a light named twice is an answer that reads it twice only where the count says so
+    if len(set(out)) < len(out) and not held_copies.count_fills([head, *out], clues[head][1], cells):
+        return None
     return out
 
 
@@ -8854,7 +8859,7 @@ def label_groups(clues, cells, links=None, lineless=()):
     found = {head: tails for head, tails in found.items() if all(pointed_at(head, k) for k in tails)}
     misled = held_copies.half_taken(clues, {head: [head, *tails] for head, tails in found.items()})
     found = {head: tails for head, tails in found.items() if head not in misled}
-    named = collections.Counter(k for tails in found.values() for k in tails)
+    named = collections.Counter(k for tails in found.values() for k in set(tails))
     laid, groups = dict(clues), {}
     for head in twice:
         laid[head] = unlabelled(head, clues[head][0])[0], clues[head][1]
@@ -13887,7 +13892,7 @@ def main(argv=None):
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
             both = self_clued(groups, clues, cells, told.get("groups") or ())
             links_said = shared_by_print(groups, clues, cells)
-            if not why and overlinked(groups, clues, told.get("silent") or (), both, links_said):
+            if not why and overlinked(groups, clues, told.get("silent") or (), both, links_said, cells):
                 why = "two links take one light"
             if why:
                 row["result"] = f"held: printed numbers: {why}"
