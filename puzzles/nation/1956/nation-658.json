@@ -16,8 +16,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "31 entries, 50 crossings, 0 conflicts",
+  "reopened": {
+   "18-across": "TRAWLS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "POORRICHARD",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OVERTHROW",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "COTTERPIN",
+    "sure": 95,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TRAWLS",
+    "sure": 70,
+    "flag": true
+   },
+   "19-down": {
+    "answer": "ROLLER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "ARBITERS",
+    "sure": 95,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "USING",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +82,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POORRICHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first of his name belies the epithet, but his 24 is famous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first of his name belies the epithet, but his 24 is famous",
+       "at": 0,
+       "note": "the opening letters of a man's first name contradict the description put before it, and he is known for the yearly book clued at 24"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man whose first name makes nonsense of his nickname is remembered for one achievement.",
+     "walkthrough": "'First' means the opening four letters of his forename, which say he is wealthy. Benjamin Franklin published his yearly book under this pen name from 1732.",
+     "definitionFit": "This was Benjamin Franklin's pen name for his yearly book, and the forename starts with a word for wealthy, against the epithet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -49,6 +124,31 @@
    "clue": {
     "text": "Behave like they did to Peron! (Men sometimes advance on one.)",
     "enumeration": "9"
+   },
+   "solution": "OVERTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behave like they did to Peron",
+      "at": 0,
+      "meaning": "to remove a ruler by force, as happened to Argentina's president Juan Peron in 1955"
+     },
+     {
+      "text": "Men sometimes advance on one",
+      "at": 32,
+      "meaning": "in baseball, a ball hurled past the fielder it was meant for, letting runners take another base"
+     }
+    ],
+    "explanation": {
+     "surface": "A revolt like the one against Argentina's president, with soldiers moving forward against a single target.",
+     "walkthrough": "The 'Men' are not troops but baseball runners, who move up a base when a fielder's aim is too long.",
+     "definitionFit": "Peron was ousted by a coup in 1955; in baseball, runners move up a base when a fielder's ball sails past its target."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Men"
+    }
    }
   },
   {
@@ -62,6 +162,12 @@
    "clue": {
     "text": "Storm passage.",
     "enumeration": "7"
+   },
+   "solution": "RAILWAY",
+   "annotationWithheld": {
+    "why": "'Storm passage.' The only parse is RAIL (storm) + WAY (passage), which uses both words of the clue, so no word is left to define RAILWAY.",
+    "clue": "Storm passage.",
+    "answer": "RAILWAY"
    }
   },
   {
@@ -75,6 +181,48 @@
    "clue": {
     "text": "The progression of 22 and 11 without a grabber.",
     "enumeration": "4"
+   },
+   "solution": "INTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The progression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 29,
+       "note": "without says that something is missing, so those letters are taken away wherever they fall"
+      }
+     ],
+     "parts": [
+      {
+       "words": "22 and 11",
+       "at": 19,
+       "gives": "BRINGTOBEAR",
+       "note": "the numbers point to the linked answer at 22 Down and 11 Across, all its letters in a row"
+      },
+      {
+       "words": "a grabber",
+       "at": 37,
+       "gives": "GRABBER",
+       "note": "grabber is used exactly as spelt, seven letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sequence of two numbers goes ahead with nobody there to snatch at it.",
+     "walkthrough": "The letters to be lost are scattered and out of order, but the four that stay are already in the right order.",
+     "definitionFit": "The preposition expresses movement from outside to inside, which is the progress meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progression"
+    }
    }
   },
   {
@@ -88,6 +236,36 @@
    "clue": {
     "text": "What the farmer laid at rest? (It still might be kicking, however.)",
     "enumeration": "7"
+   },
+   "solution": "HOEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It still might be kicking, however",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HOE DOWN",
+     "parts": [
+      {
+       "words": "What the farmer laid at rest",
+       "at": 0,
+       "note": "a farmer who stops work puts a long-handled weeding tool on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer has buried an animal that may not be quite dead.",
+     "walkthrough": "The burial is a false trail: the farmer has only put a garden tool on the ground. The kicking is done by dancers.",
+     "definitionFit": "It is a lively American country dance or party, where people kick up their heels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kicking"
+    }
    }
   },
   {
@@ -101,6 +279,48 @@
    "clue": {
     "text": "Sailor extremely free of anything fanatical.",
     "enumeration": "5"
+   },
+   "solution": "RABID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fanatical",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "extremely",
+       "at": 7,
+       "note": "extremely is read as 'at the extremes', so one piece stands at both ends with the other between"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free of anything",
+       "at": 17,
+       "gives": "RID",
+       "note": "to free someone of a thing is to rid them of it"
+      },
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is entirely without zeal of any kind.",
+     "walkthrough": "'Extremely' looks like a mere intensifier of 'free'; here it says where the letters stand.",
+     "definitionFit": "Someone wildly extreme in their views is described with this word, as in a frenzied supporter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -114,6 +334,48 @@
    "clue": {
     "text": "Sew up Guido's \"do\" in 9.",
     "enumeration": "6"
+   },
+   "solution": "SUTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sew up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 23,
+       "gives": "SURE",
+       "note": "the number points to the answer at 9 Across, a word for certain"
+      },
+      {
+       "words": "Guido's \"do\"",
+       "at": 7,
+       "gives": "UT",
+       "note": "Guido of Arezzo, the medieval monk who named the notes of the scale, called the first one ut, now sung as do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Guido needs his hairdo stitched up by nine o'clock.",
+     "walkthrough": "'Do' is the note of the scale, not a party or a hairstyle.",
+     "definitionFit": "A surgeon who closes a wound with stitches does this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -127,6 +389,40 @@
    "clue": {
     "text": "It seems as though my friend dined in good taste.",
     "enumeration": "6"
+   },
+   "solution": "PALATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good taste",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "my friend",
+       "at": 19,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "dined",
+       "at": 29,
+       "gives": "ATE",
+       "note": "dined means ate a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion appears to have eaten with refinement.",
+     "definitionFit": "A person with a discerning sense of flavour is said to have a good one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -140,6 +436,46 @@
    "clue": {
     "text": "Certain to be extremely like 7.",
     "enumeration": "4"
+   },
+   "solution": "SURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "extremely like",
+       "at": 14,
+       "note": "extremely is read as 'at the extremes', so only the outer parts are kept and the centre goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7",
+       "at": 29,
+       "gives": "SUTURE",
+       "note": "the number points to the answer at 7 Down, a word for stitching"
+      },
+      {
+       "gives": "TU",
+       "note": "the two letters at the very centre are the ones lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is bound to bear a very strong resemblance to the number seven.",
+     "walkthrough": "Here the extremes are two letters at each end, not just the first and last. The clue at 7 Down points back to this one, so solve one from its definition.",
+     "definitionFit": "Someone who has no doubt about a thing is this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -164,10 +500,46 @@
      }
     ]
    },
+   "solution": "INTHE",
    "group": [
     "10-across",
     "14-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can't be guilty",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "evidently",
+       "at": 13,
+       "note": "evidently is a loose signal that the evidence lies in the letters on show, which are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Catherine L.",
+       "at": 0,
+       "gives": "CATHERINEL",
+       "note": "the name and its initial supply ten letters, used as they are spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named in a court report must plainly be innocent.",
+     "walkthrough": "The odd initial is there to make up the letter count.",
+     "definitionFit": "A suspect shown to have no part in the crime is free of suspicion, so innocent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "evidently"
+    }
+   }
   },
   {
    "number": 11,
@@ -179,7 +551,8 @@
    "length": 4,
    "clue": {
     "text": "See 22 down"
-   }
+   },
+   "solution": "BEAR"
   },
   {
    "number": 12,
@@ -198,6 +571,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OURTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "obviously has its",
+       "at": 10,
+       "note": "obviously has its tells you the play owns the letters that come next, in an arrangement you must find"
+      }
+     ],
+     "parts": [
+      {
+       "words": "own tour",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage production is travelling the country with a company to itself.",
+     "walkthrough": "The signal is light: nothing says outright that the letters are rearranged.",
+     "definitionFit": "Thornton Wilder's 1938 drama about Grover's Corners, New Hampshire, has this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tour"
+    }
    }
   },
   {
@@ -211,6 +618,42 @@
    "clue": {
     "text": "Benny seems to be a pretty nice fellow.",
     "enumeration": "7"
+   },
+   "solution": "GOODMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pretty nice",
+       "at": 20,
+       "gives": "GOOD",
+       "note": "something pretty nice is good"
+      },
+      {
+       "words": "fellow",
+       "at": 32,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Benny comes across as pleasant company.",
+     "walkthrough": "The first name alone is the definition, pointing to a famous surname.",
+     "definitionFit": "Benny was the first name of this American clarinettist and bandleader, the 'King of Swing'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Benny"
+    }
    }
   },
   {
@@ -223,7 +666,8 @@
    "length": 5,
    "clue": {
     "text": "See 10 across."
-   }
+   },
+   "solution": "CLEAR"
   },
   {
    "number": 15,
@@ -239,6 +683,40 @@
     "asPrinted": [
      "fradulent."
     ]
+   },
+   "solution": "BETRAYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delivery, when fradulent",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might involve",
+       "at": 0,
+       "note": "it might involve says these letters could go to make up the answer, in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barley at",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest grain merchant is cheating over a consignment of cereal.",
+     "walkthrough": "The delivery is not of goods: it is handing someone over to an enemy. 'Fradulent' is the clue's spelling of 'fraudulent'.",
+     "definitionFit": "Treacherously handing a person over to their enemies is a dishonest kind of delivery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivery"
+    }
    }
   },
   {
@@ -252,6 +730,52 @@
    "clue": {
     "text": "If you turn around in here, you'll get the measurement of such places, perhaps.",
     "enumeration": "6"
+   },
+   "solution": "NICHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such places, perhaps",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "turn around",
+       "at": 7,
+       "note": "turn around asks for a short run of letters to be read backwards where it stands"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the measurement",
+       "at": 39,
+       "gives": "INCHES",
+       "note": "small lengths are measured in inches"
+      },
+      {
+       "words": "in",
+       "at": 19,
+       "gives": "IN",
+       "note": "the word in is used as it is spelt"
+      },
+      {
+       "gives": "NI",
+       "note": "the two letters as they stand after the turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spin on the spot in a small space and you will find out how big it is.",
+     "walkthrough": "The clue works from the answer: turn 'in' around there and a measurement appears.",
+     "definitionFit": "They are small recesses in a wall, tight spaces that might be measured in small units."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -271,6 +795,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COTTERPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This isn't what a peasant might get stuck with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This isn't what a peasant might get stuck with",
+       "at": 0,
+       "note": "an old word for a peasant farmer stands before a sharp thing that sticks you, but the whole names a mechanical fastener"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor farm worker is spared being landed with something unwanted.",
+     "walkthrough": "'Stuck with' means pricked by, not burdened with. A cotter was a Scottish peasant who held a cottage in return for labour.",
+     "definitionFit": "It is a split metal fastener that holds machine parts together, nothing to do with pricking farm tenants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuck"
+    }
    }
   },
   {
@@ -297,6 +850,30 @@
    "clue": {
     "text": "Pigeon or canary (with a cylindrical body?)",
     "enumeration": "6"
+   },
+   "solution": "ROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigeon or canary",
+      "at": 0,
+      "meaning": "one name is shared by a pigeon that tumbles in flight and a canary with a soft trilling song"
+     },
+     {
+      "text": "a cylindrical body",
+      "at": 23,
+      "meaning": "a solid tube-shaped object that turns, such as the one used to flatten a lawn"
+     }
+    ],
+    "explanation": {
+     "surface": "A pet bird has an oddly tubular figure.",
+     "walkthrough": "The body is a solid shape, not the bird's own.",
+     "definitionFit": "There are a pigeon and a canary of this name, and it is also a cylinder that turns, as on a lawn or in a press."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
    }
   },
   {
@@ -310,6 +887,48 @@
    "clue": {
     "text": "Of course the fancy work inside makes for development!",
     "enumeration": "7"
+   },
+   "solution": "STATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "development",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 25,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Of course",
+       "at": 0,
+       "gives": "SURE",
+       "note": "'of course' and 'sure' are both ways of saying yes"
+      },
+      {
+       "words": "the fancy work",
+       "at": 10,
+       "gives": "TAT",
+       "note": "to tat is to make lace by hand, a kind of fancy needlework"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elaborate interior decoration naturally helps a building project along.",
+     "walkthrough": "'Of course' looks like a passing remark but supplies letters. 'Fancy work' is the old term for decorative needlework.",
+     "definitionFit": "A person's height or standing is the degree of growth they have reached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -323,6 +942,34 @@
    "clue": {
     "text": "Their power is decisive.",
     "enumeration": "8"
+   },
+   "solution": "ARBITERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their power is decisive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their power is decisive",
+       "at": 0,
+       "note": "the power belongs to people whose job is to decide, when two sides cannot agree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some mighty force will settle the outcome of a war.",
+     "walkthrough": "'Decisive' is literal: what they have is the power to decide.",
+     "definitionFit": "They are the people appointed to settle disputes, so their authority lies in making decisions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decisive"
+    }
    }
   },
   {
@@ -347,10 +994,35 @@
      }
     ]
    },
+   "solution": "BRINGTO",
    "group": [
     "22-down",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put pressure on",
+      "at": 0,
+      "meaning": "to apply force or influence to something"
+     },
+     {
+      "text": "as Goldilocks might do with herself",
+      "at": 17,
+      "meaning": "the girl in the fairy tale delivers her own person to the furry owner of the house"
+     }
+    ],
+    "explanation": {
+     "surface": "Goldilocks is making herself work harder.",
+     "walkthrough": "The idiom is usually used of influence or force. In the fairy tale, Goldilocks walks into the home of three furry animals.",
+     "definitionFit": "The idiom means to apply pressure or influence; taken literally, Goldilocks takes herself to one of the three animals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Goldilocks"
+    }
+   }
   },
   {
    "number": 23,
@@ -369,6 +1041,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 31,
+       "note": "around says that one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tear",
+       "at": 26,
+       "gives": "RIP",
+       "note": "to tear is to rip"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 14,
+         "note": "wild suggests disorder, so the letters are thrown into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "animal",
+         "at": 19,
+         "gives": "GNU",
+         "note": "a gnu is a large African antelope"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Your shout is enough to send a beast racing about in a frenzy.",
+     "walkthrough": "'Tear around' looks like one phrase for racing about; split it, and 'tear' is the ripping kind.",
+     "definitionFit": "To telephone somebody is to call them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
    }
   },
   {
@@ -382,6 +1108,41 @@
    "clue": {
     "text": "You might even find a clam an informative thing!",
     "enumeration": "7"
+   },
+   "solution": "ALMANAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "informative thing",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "You might even find",
+       "at": 0,
+       "note": "you might even find says the answer can be discovered in these letters once they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a clam an",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a shellfish, or a person who never talks, can tell you something.",
+     "walkthrough": "A clam is proverbially silent, hence the 'even'.",
+     "definitionFit": "It is a yearly book of facts, such as calendars, tides and weather forecasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clam"
+    }
    }
   },
   {
@@ -394,7 +1155,8 @@
    "length": 5,
    "clue": {
     "text": "See 26 across"
-   }
+   },
+   "solution": "AGAIN"
   },
   {
    "number": 26,
@@ -418,10 +1180,61 @@
      }
     ]
    },
+   "solution": "TIMEAND",
    "group": [
     "26-across",
     "25-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on a recurring basis",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "add",
+       "at": 19,
+       "note": "add says that what comes next is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Check the pace",
+       "at": 0,
+       "gives": "TIME",
+       "note": "to time a runner is to check how fast they go"
+      },
+      {
+       "words": "and",
+       "at": 15,
+       "gives": "AND"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "words": "profit",
+       "at": 25,
+       "gives": "GAIN",
+       "note": "a profit is a financial gain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business watches its speed of work and makes money regularly.",
+     "definitionFit": "Something that keeps on happening, repeatedly, happens this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
+   }
   },
   {
    "number": 27,
@@ -433,7 +1246,8 @@
    "length": 4,
    "clue": {
     "text": "See 30 across"
-   }
+   },
+   "solution": "BING"
   },
   {
    "number": 28,
@@ -446,6 +1260,46 @@
    "clue": {
     "text": "Heralds don't get any money in England, as she proves.",
     "enumeration": "4"
+   },
+   "solution": "HERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she proves",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "don't get any",
+       "at": 8,
+       "note": "don't get any says that something is missing, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heralds",
+       "at": 0
+      },
+      {
+       "words": "money in England",
+       "at": 22,
+       "gives": "LSD",
+       "note": "LSD stands for pounds, shillings and pence, the English currency until 1971"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman shows that official messengers in England go unpaid.",
+     "walkthrough": "The three money letters are not in their usual order in the word. 'She' alone points to a goddess.",
+     "definitionFit": "She was the queen of the Greek gods, wife of Zeus, and the clue refers to her only as 'she'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heralds"
+    }
    }
   },
   {
@@ -459,6 +1313,35 @@
    "clue": {
     "text": "An employer might be.",
     "enumeration": "5"
+   },
+   "solution": "USING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An employer might be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An employer might be",
+       "at": 0,
+       "note": "to employ a thing is to put it to work, so this is what an employer is doing at that moment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are left wondering what a boss could turn out to be.",
+     "walkthrough": "'Employer' suggests a boss, but to employ is also simply to make use of something.",
+     "definitionFit": "To employ something is to make use of it, so an employer is busy doing this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "employer"
+    }
    }
   },
   {
@@ -473,10 +1356,46 @@
     "text": "Sounding allied to a cherry and a type of cherry.",
     "enumeration": "8"
    },
+   "solution": "PLUM",
    "group": [
     "30-across",
     "27-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "allied to a cherry",
+       "at": 9,
+       "gives": "PLUM",
+       "note": "the plum is a close relative of the cherry, in the same genus, Prunus"
+      },
+      {
+       "words": "a type of cherry",
+       "at": 32,
+       "gives": "BING",
+       "note": "the Bing is a dark sweet cherry, widely grown in the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has a name that makes you think of two related cherries.",
+     "walkthrough": "'Sounding' looks like a homophone signal; it is the definition, in the sense of measuring depth.",
+     "definitionFit": "To measure the depth of water with a weighted line is to sound it, and this is another word for doing so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sounding"
+    }
+   }
   },
   {
    "number": 31,
@@ -489,6 +1408,36 @@
    "clue": {
     "text": "Not fine enough to be a type of 3? (Some of its users came north some time ago.)",
     "enumeration": "11"
+   },
+   "solution": "UNDERGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type of 3? (Some of its users came north some time ago.)",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UNDER GROUND",
+     "parts": [
+      {
+       "words": "Not fine enough",
+       "at": 0,
+       "note": "coffee that is still too coarse has not been milled for long enough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A substandard thing was used by people who moved north years ago.",
+     "walkthrough": "'Fine' is about powder, not quality. The 3 is the answer at 3 Down. The users who came north were people escaping slavery in the American South.",
+     "definitionFit": "The network of secret routes that helped enslaved people escape to the northern states had this name, as do city train systems."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
    }
   }
  ]
