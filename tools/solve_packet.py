@@ -29,6 +29,7 @@ import entry_method
 import full_squares
 import grid_parts
 import heading_code
+import chess_lights
 import kept_letters
 import left_blank
 import open_grid
@@ -331,6 +332,10 @@ OPEN_WAYS = {
               "each line's squares.",
     "chessmen": "The top and bottom rows come first. Then each piece's words, in turn, each move starting on the last letter of "
                 "the one before, from its back-row square to a square of its kind in the bottom row. State each line's squares.",
+    "chessboard": "The board is empty but for the piece named: White's men start on the bottom two rows and Black's on the top two, the "
+                  "Queen's Rook's file on the left. Each line starts on its man's own square and makes three of his moves, a pawn's first "
+                  "of one square or two. Two different lines use every square. State each line's four squares, landings only, "
+                  "and where the letters go in in another order than the answer's, the answer as `from`.",
     "bricks": "Each brick's line gives its word as `from` and states the squares of its brick left to right, top to bottom. The "
               "lines for the rows follow, the first at the bottom.",
     "bishops": "Each clue has two answers, one for each bishop, each from a square that prints its number to the next pawn (a block) or "
@@ -429,6 +434,10 @@ KEPT_LETTERS = ('A line goes in as its letters among {kept} alone, and its clue 
                 '"<the letters entered>", "from": "<the whole answer>", "definition": ...}}. The lines fill the grid: they cut every row and '
                 "every column into whole entries, each line used once. An answer with none of those letters enters nothing: give it whole, "
                 "with no `from`.")
+#: The same of a chess board (chess_lights), whose lines cut no row.
+KEPT_ON_BOARD = ('A line goes in as its letters among {kept} alone, and its clue counts the whole answer: give both, "1-offgrid": {{"answer": '
+                 '"<the letters entered>", "from": "<the whole answer>", "definition": ..., "path": "0,7 0,5 2,5 2,1"}}. A line the preamble '
+                 'enters in reverse also gives "via": ["<the letters before they are reversed>"].')
 
 
 #: How a solve finds where the lines of a page of open_grid.LAID run.
@@ -594,7 +603,7 @@ def line_lines(puzzle):
               if (grants := full_squares.granted(puzzle)) else "")
            + (" A row of one square left empty is given as \"/\"."
               if "openGrid" in puzzle and full_squares.fill_finds(puzzle) and any(e["length"] == 1 for e in puzzle["entries"]) else "")
-           + (f" {KEPT_LETTERS.format(kept=''.join(sorted(kept)))}" if (kept := kept_letters.stated(puzzle)) else "")
+           + (f" {(KEPT_ON_BOARD if open_grid.way_of(puzzle) == chess_lights.WAY else KEPT_LETTERS).format(kept=''.join(sorted(kept)))}" if (kept := kept_letters.stated(puzzle)) else "")
            + (f" {MARKED_SQUARE.format(number=number)}" if (number := preamble_grants.marked_number(puzzle)) else "")
            + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."
               if "blocksToAdd" in puzzle else "")

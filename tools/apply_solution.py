@@ -77,6 +77,7 @@ from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import annex
 import annotation
+import chess_lights
 import clash_numbers
 import clue_reads
 import clue_text
@@ -476,7 +477,7 @@ def check_off_grid(puzzle, fill, froms=None):
                                          or open_grid.counts_squares(puzzle) or count_waived(puzzle, cid, [count], len(answer))):
             # Its lights count it (loose_fill).
             problems += [] if answer else [f"{cid}: no answer given, by a light that names the line or by itself"]
-            if answer and count and (why := puzzle_integrity.line_miscount(puzzle, count, answer, froms.get(cid))):
+            if answer and count and (why := puzzle_integrity.line_miscount(puzzle, count, answer, froms.get(cid), cid)):
                 problems.append(f"{cid}: {why}")
             continue
         if len(answer) != want:
@@ -2867,8 +2868,9 @@ def loose_fill(puzzle, fill):
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
-        # the whole answer says how it is laid, and a brick's says by its lost letter which shape it takes
-        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) == "bricks"):
+        # the whole answer says how it is laid, a brick's says by its lost letter which shape it takes, and a chess piece's gives the
+        # letters whose order its clue tells (chess_lights.misordered)
+        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", chess_lights.WAY)):
             item["alteration"] = {"from": as_held(puzzle, given["from"])}
     # A page that counts unclued entries keeps its paths, as nothing else says where those are.
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and not open_grid.unclued_said(puzzle) and (way := open_grid.proved_way(filled)):

@@ -12,6 +12,7 @@ import re
 from collections import Counter
 from string import ascii_uppercase
 
+import chess_lights
 import preamble_grants
 
 #: "every letter other than AEIOU must be deleted", "all letters except vowels are omitted".
@@ -19,6 +20,10 @@ KEPT = re.compile(r"\b(?i:every|all|each)\s+(?i:letters?\s+(?:other\s+than|excep
                   r"[^.;]*\b(?i:deleted|omitted|removed|dropped|left\s+out)\b")
 #: The same said by the letters that go: "Every answer goes into the grid without the letters N, E, S and W".
 LOST = re.compile(r"\b(?i:every|all|each)\s+(?i:answers?)\b[^.;]*\b(?i:without)\s+(?i:the|its|their)\s+(?i:letters)\s+([A-Z](?:,\s*[A-Z])*,?\s+and\s+[A-Z])\b")
+#: The same said of the vowels, which the preamble may list: "From the word clued the vowels are deleted", "From the word so defined,
+#: the vowels A, E, I, O, U, and Y are removed".
+VOWELS = re.compile(r"\b(?i:from\s+the\s+word\s+(?:so\s+)?(?:clued|defined),?\s+the\s+vowels)(?:\s+([A-Z](?:,\s*[A-Z])*,?\s+and\s+[A-Z]),?)?"
+                    r"\s+(?i:are\s+(?:all\s+)?(?:deleted|removed|omitted))\b")
 #: The preamble says how the solver's bars lie: "180 degree symmetry", "symmetrical when rotated through 180°".
 HALF_TURN = re.compile(r"\b180[\s-]*(?:degrees?|°)[\s-]*(?:rotational\s+)?symmetr|\bsymmetrical\s+when\s+rotated\s+through\s+180\s*(?:°|degrees\b)", re.I)
 #: Squares may stand between two bars, in no entry that way: "Some squares are part of one entry only".
@@ -32,6 +37,8 @@ def stated(puzzle):
     said = preamble_grants.stated(puzzle) if "openGrid" in (puzzle or {}) else ""
     if m := KEPT.search(said):
         return set("AEIOU" if m[1].lower() == "vowels" else m[1])
+    if m := VOWELS.search(said):
+        return set(ascii_uppercase) - set(re.findall(r"\b[A-Z]\b", m[1]) if m[1] else "AEIOU")
     m = LOST.search(said)
     return set(ascii_uppercase) - set(re.findall(r"\b[A-Z]\b", m[1])) if m else None
 
@@ -49,11 +56,15 @@ def unkept(puzzle, answer):
     return None if not kept or not kept & set(answer) or set(answer) <= kept else misentered(puzzle, answer, answer)
 
 
-def misentered(puzzle, answer, whole):
-    """Why the line entered as `answer` is not the kept letters of `whole`, the answer its clue leads to, or None."""
+def misentered(puzzle, answer, whole, line=None):
+    """Why the line entered as `answer` is not the kept letters of `whole`, the answer its clue leads to, or None. `line`, its id,
+    where the preamble may enter that one in reverse (chess_lights.backward)."""
     kept = stated(puzzle)
     want = "".join(ch for ch in whole if ch in kept) if kept else answer
-    return None if want == answer else f"{whole} is entered as {want or 'nothing'}, by the letters the preamble keeps, not as {answer}"
+    turned = bool(kept) and chess_lights.backward(puzzle, line)
+    want = want[::-1] if turned else want
+    return None if want == answer else (f"{whole} is entered as {want or 'nothing'}, by the letters the preamble keeps"
+                                        f"{', in reverse' if turned else ''}, not as {answer}")
 
 
 def cuts(line, left):

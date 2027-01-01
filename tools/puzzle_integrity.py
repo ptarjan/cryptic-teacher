@@ -2174,7 +2174,7 @@ def check_puzzle_text(puzzle, flags):
         if (item.get("group") and total == groups.line_entry(puzzle, cid)["length"]) or (cid in carried and not total):
             continue
         if loose and total and item.get("solution") and (why := line_miscount(
-                puzzle, total, item["solution"], (item.get("alteration") or {}).get("from"))):
+                puzzle, total, item["solution"], (item.get("alteration") or {}).get("from"), cid)):
             errors.append(f"{cid}: {why}")
             continue
         # another word goes in, where the preamble says so; line_miscount has held `from` to the count
@@ -3378,20 +3378,21 @@ def moved_steps(puzzle, fill, froms):
     return {i: [{"op": "anagram", "gives": fill[at], "at": at}, {"op": "replacement"}] for i, (at,) in homes.items()}
 
 
-def line_miscount(puzzle, count, answer, whole):
+def line_miscount(puzzle, count, answer, whole, line=None):
     """What is wrong with the count of a clue line of an `openGrid` that prints `count` letters, or None: `answer` is what
     goes in the grid, `whole` the answer it was altered from, or None. Where the preamble lets the two differ the count is
     the clued answer's, so a line of another length has to say that one, and of that many letters. Where the preamble says
     which letters are entered, those are what goes in (kept_letters). Where it says the counts are of the cells an entry takes
     (source_rows.CELLS_COUNTED), the count is held to what goes in and to nothing else. Where it says they are of an entry
-    that skips letters of its answer (source_rows.SKIPPED_COUNTED), an altered line is held to that."""
+    that skips letters of its answer (source_rows.SKIPPED_COUNTED), an altered line is held to that. `line` is the line's id, for a
+    page that enters one of them in reverse."""
     if "openGrid" not in puzzle or not (whole or len(answer) != count):
         return kept_letters.unkept(puzzle, answer) if "openGrid" in puzzle else None
     if open_grid.counts_squares(puzzle):
         return None     # it counts squares, some of several letters: open_grid.part_faults holds each line to them
     if cells_counted(puzzle):
         return (f"{answer} takes {len(answer)} cells, and its clue counts {count}, which the preamble says are cells" if len(answer) != count
-                else kept_letters.misentered(puzzle, answer, whole) if whole else None)
+                else kept_letters.misentered(puzzle, answer, whole, line) if whole else None)
     if whole and skipped_lines(puzzle) is not None:
         return misskipped(count, answer, whole)
     if not whole:
@@ -3399,7 +3400,7 @@ def line_miscount(puzzle, count, answer, whole):
                 "beside the letters entered")
     if len(whole) != count:
         return f"{whole}, the answer {answer} is altered from, is {len(whole)} letters, and its clue counts {count}"
-    return kept_letters.misentered(puzzle, answer, whole)
+    return kept_letters.misentered(puzzle, answer, whole, line)
 
 
 def check_alterations(puzzle, flags):

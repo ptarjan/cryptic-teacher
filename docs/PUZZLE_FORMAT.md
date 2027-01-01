@@ -907,7 +907,8 @@ line used once, by bars of half-turn symmetry where the preamble says the solver
 name the letters that go ("without the letters N, E, S and W", Listener 2817, in a report `beside` the preamble): an answer that has no
 other letter enters nothing and is given whole, and where it says some squares are part of one entry only, those may stand alone between
 bars one way. It needs its row in
-`listener_counts_altered.tsv`, and its bars are not filed. Where the preamble has squares left
+`listener_counts_altered.tsv`, and its bars are not filed. It may also name the vowels as what goes ("From the word clued the vowels
+are deleted", or with the list, Y among them: Listeners 2117, 1533). Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`; a row
 all empty is its strokes alone, `"///"` over four, and a row of one square `"/"` or `""`, `full_squares.left_bare`, Listener 3674) and a
 line reads past them; the grant's `count`, where the page says how many ("includes 22 blank squares", 3595), has to be met. Code reads the plain
@@ -1037,6 +1038,12 @@ down first. The page places every move, so no line states a `path`.
 each word is a move, starting on the last letter of the one before, to a square of its kind in the bottom row. The lines for the
 top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states
 its `path`, which lies as its piece moves, and the lines fill the grid.
+
+`{"way": "chessboard"}` (Listeners 1533, 2117, 2140; `chess_lights`): one line for each of the 32 men, under headings that name White
+and Black and labels that name the man ("QKtP", "Q.R.P"). Each line states its `path` of four squares, from the man's own square (White
+at the bottom) by three of its moves on an otherwise empty board, and each square is used by two lines. The fill pays for the legal
+moves each man had, and the words have to fill the board in one way only. The line the preamble enters in reverse is held to that,
+and where it says the letters go in the order a later word of the clue first has them, they do, from the answer in `alteration`.
 
 `{"way": "rounds"}` (Listener 3086): each row and column of the diagram is three holes of golf in order, and each hole is
 clued four times, once a round. Each line states its `path`. Each row or column holds three lines end to end, for holes 1
