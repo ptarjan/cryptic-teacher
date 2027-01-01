@@ -9293,8 +9293,13 @@ def unprinted_path(labels, preamble, edges):
     (bare numbers), or their names and squares are read off `edges`, the labels printed along the grid's sides."""
     if not SAYS_CHAIN.search(preamble or ""):
         return "held: the page prints no square numbers, and its preamble does not say how the path runs"
-    if not edges and (CO_ORDINATES.search(preamble) or not all(label.isdigit() or label.startswith("unnumbered")
-                                                              for label in labels)):
+    # or by letters running a, b, ... z, aa in the order typed, where the preamble says the clues are in sequence
+    # (Listener 1540's "*(a)" to "*(bb)")
+    letters = [re.sub(r"[*()]", "", label) for label in labels]
+    lettered = (letters == [chr(ord("a") + i % 26) * (i // 26 + 1) for i in range(len(letters))]
+                and bool(re.search(r"\bclues?\b[^.]*\bsequence\b", preamble, re.IGNORECASE)))
+    sequence = lettered or all(label.isdigit() or label.startswith("unnumbered") for label in labels)
+    if not edges and (CO_ORDINATES.search(preamble) or not sequence):
         return ("held: the page places its answers by co-ordinates, and the labels along its edges are not typed "
                 "(two readings of `edgeLabels`)")
     return None

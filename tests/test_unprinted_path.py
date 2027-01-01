@@ -17,6 +17,12 @@ def test_no_word_of_the_path():
     assert "how the path runs" in ft.unprinted_path(["1", "2"], "Clues are normal.", None)
 
 
+def test_lettered_clues_the_preamble_puts_in_sequence():
+    said = SPIRAL + " Each clue is in its correct sequence."
+    assert ft.unprinted_path(["*(a)", "(b)"], said, None) is None
+    assert "edgeLabels" in ft.unprinted_path(["(b)", "(a)"], said, None)
+
+
 def test_places_need_edge_labels():
     for labels, preamble in ((["1G", "B 7.6."], SPIRAL), (["a", "b"], SPIRAL),
                              (["1"], SPIRAL + " Enter letters by co-ordinates.")):
