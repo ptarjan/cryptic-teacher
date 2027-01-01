@@ -4721,6 +4721,8 @@ def king_faults(puzzle):
     preamble = preamble_grants.stated(puzzle).replace("\u2019", "'")
     if lost := [said for said, words in KING_WORDS.items() if not words.search(preamble)]:
         return [f"openGrid kings: the preamble does not say that {lost[0]}"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid kings: takes no `{odd[0]}`"]
     if any(map(any, puzzle["squareLabels"])):
         return ["openGrid kings: the squares of its clues are named by the edges of the grid, and none prints a name"]
     size, out, lit = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), [], []

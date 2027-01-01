@@ -521,7 +521,8 @@ for _series in series_table.SERIES:
         ACQUISITION_BY_SOURCE.setdefault((_series, _blog), (BLOG_FILER[_blog],))
 # A newspaper puzzle whose held copy came out of a book: the book file is
 # renamed to the paper's number, and keeps the route its clues were read by.
-ACQUISITION_BY_SOURCE[("toughie", "archive.org")] = ("tools/acquire_book.py",)
+for _series in ("toughie", "listener"):
+    ACQUISITION_BY_SOURCE[(_series, "archive.org")] = ("tools/acquire_book.py",)
 #: The write-up hosts cryptics.georgeho.org scraped, each with the series
 #: tools/file_georgeho_puzzles.py files from it.
 GEORGEHO_HOSTS = {

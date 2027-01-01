@@ -166,7 +166,7 @@ def group1():
     from fetch_puzzle import puzzle_files
     from puzzle_io import read_puzzle_file
 
-    total = sym = min1_row = min2_row = min1_col = min2_col = gap_row = gap_col = 0
+    total = sym = min1_row = min2_row = min1_col = min2_col = gap_row = gap_col = halves = 0
     thin = short = 0
     for path in list(puzzle_files())[::int(os.environ["STEP"])]:
         puzzle = read_puzzle_file(path)
@@ -175,7 +175,9 @@ def group1():
         # barred grid has no black squares, so the blocked-grid conventions say
         # nothing about it. Nor of one with white paper in it (`blank`: diagrams side
         # by side, Listener 1177's cube), which grid_of has as "#" though none is black.
-        if puzzle.get("unclued") or puzzle.get("bars") or puzzle.get("blank"):
+        # Nor of lights that go by paths, over a board of another net or down columns with no rows
+        # (Listeners 1858, 2553, 1679), nor of two grids on one page (Telegraph 16914's L and S).
+        if any(puzzle.get(key) for key in ("unclued", "bars", "blank", "lightPaths", "board", "openGrid", "columnsOnly", "numberedParts")):
             continue
         grid = R.grid_of(puzzle)
         rows, cols = len(grid), len(grid[0])
@@ -216,11 +218,18 @@ def group1():
 
         lines = [[c == "." for c in row] for row in grid]
         columns = [[lines[y][x] for y in range(rows)] for x in range(cols)]
-        if min(sum(line) for line in lines) >= 1:
+
+        def halved(groups):
+            """True if one line with no white, inside the grid, is all that is bare: two halves that no light joins (Sunday Times 1147)."""
+            bare = [k for k, group in enumerate(groups) if not any(group)]
+            return len(bare) == 1 and 0 < bare[0] < len(groups) - 1
+
+        halves += halved(lines) or halved(columns)
+        if min(sum(line) for line in lines) >= 1 or halved(lines):
             min1_row += 1
         if min(sum(line) for line in lines) >= 2:
             min2_row += 1
-        if min(sum(col) for col in columns) >= 1:
+        if min(sum(col) for col in columns) >= 1 or halved(columns):
             min1_col += 1
         if min(sum(col) for col in columns) >= 2:
             min2_col += 1
@@ -253,6 +262,7 @@ def group1():
             pmf *= (total - allowed) / (allowed + 1) * p / (1 - p)
             allowed += 1
     print("ASYMMETRIC_ALLOWED", allowed)
+    print("IN_HALVES", halves)
     print("ROWS_AT_LEAST_ONE_WHITE", min1_row)
     print("ROWS_AT_LEAST_TWO_WHITE", min2_row)
     print("COLS_AT_LEAST_ONE_WHITE", min1_col)
@@ -266,6 +276,9 @@ def group1():
     # diamond, prints `#######.#######` as its first and last rows.
     ragman = next(p for p in puzzle_files() if p.name == "listener-1199.json")
     print("LISTENER_1199_BROKEN", repr(R.conventions_broken(R.grid_of(read_puzzle_file(ragman)))))
+    # Two halves of seven columns with a black one between, the Christmas puzzle of 1946.
+    halved_grid = next(p for p in puzzle_files() if p.name == "sundaytimes-1147.json")
+    print("SUNDAYTIMES_1147_BROKEN", repr(R.conventions_broken(R.grid_of(read_puzzle_file(halved_grid)))))
     print("NO_TWO_BARE_ROWS", gap_row)
     print("NO_TWO_BARE_COLS", gap_col)
     print("HAS_A_TWO_CELL_LIGHT", short)
@@ -529,8 +542,12 @@ n_total = int(field("TOTAL", out1))
 print(f"  (corpus: {n_total} puzzles)")
 # The strict rules are enforced with no exception at all, so anything short of
 # every puzzle here is the tool refusing to find a grid somebody published.
+# But for a grid printed as two halves that no light joins, which the tool does not return and says so of (SUNDAYTIMES_1147_BROKEN).
+# Those are held to the allowance symmetry has, so that a bare line cannot become common unseen.
 same("every puzzle has one or more white cells in every row", field("ROWS_AT_LEAST_ONE_WHITE", out1), n_total)
 same("and one or more in every column", field("COLS_AT_LEAST_ONE_WHITE", out1), n_total)
+most("no more than the allowed few are printed as two halves", field("IN_HALVES", out1), field("ASYMMETRIC_ALLOWED", out1))
+check(out1, "SUNDAYTIMES_1147_BROKEN ['a column has no white cell'", "and the tool says why it cannot return one that is")
 check(out1, "GENIUS_209_BROKEN []", "Genius 209, with a one-cell column, breaks none of the tool's rules")
 check(out1, "LISTENER_1199_BROKEN []", "Listener 1,199, with one-cell rows, breaks none of the tool's rules")
 # The live corpus is filed continuously and a few filed grids are mis-read (sundaytel-1207, -1210, -1229

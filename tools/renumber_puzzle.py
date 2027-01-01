@@ -6,7 +6,8 @@
 
 git-moves the file into NEW_ID's place (the year folder of --date, else of the puzzle's date), sets its id, number
 and date, and stages it with the renamed_ids.json row and every side list's rows (tools/renamed_ids.py --stage).
-Hints, answers and solutions are the file's own and go with it. It refuses a NEW_ID that is filed: in a chain,
+A puzzle out of a book goes to the paper's own number the same way (book-31044 listener-3098): its `source` is
+then the paper's (provenance.stamp), with no book block. Hints, answers and solutions are the file's own and go with it. It refuses a NEW_ID that is filed: in a chain,
 free the number first and COMMIT that move before the next, so git sees each as a rename.
 
     python3 tools/renumber_puzzle.py --swap A B   # each of two filed under the other's number and day
@@ -21,6 +22,7 @@ import sys
 
 import gitio
 import json_merge
+import provenance
 import puzzle_schema
 import renamed_ids
 import series
@@ -35,6 +37,18 @@ def filed(pid):
     return listed[0] if listed else None
 
 
+def moved(puzzle, new, day):
+    """`puzzle` under the id `new` and the date `day`: one out of a book that goes to a paper has the source of that paper's."""
+    was, (name, number) = series.parse_id(puzzle["id"])[0], series.parse_id(new)
+    if was != name and not (provenance.is_book(was) and not provenance.is_book(name)):
+        raise SystemExit("renumber_puzzle: moves a number within one series, or a book's puzzle to its paper")
+    puzzle = {**puzzle, "id": new, "number": number, "date": day}
+    if was == name:
+        return puzzle
+    puzzle.pop("year", None)   # the book's, where the paper has a day
+    return provenance.stamp(puzzle, puzzle["source"]["acquiredBy"])
+
+
 def renumber(old, new, date=None):
     """Stage the move of `old` to `new`; returns the new path."""
     source = filed(old)
@@ -42,17 +56,17 @@ def renumber(old, new, date=None):
         raise SystemExit(f"renumber_puzzle: {old} is not filed")
     if filed(new):
         raise SystemExit(f"renumber_puzzle: {new} is filed; move it first and commit that")
-    name, number = series.parse_id(new)
-    if series.parse_id(old)[0] != name:
-        raise SystemExit("renumber_puzzle: moves a number within one series")
+    name = series.parse_id(new)[0]
     path = ROOT / source
     puzzle = json.loads(path.read_text(encoding="utf-8"))
-    day = date or puzzle["date"]
+    day = date or puzzle.get("date")
+    if not day:
+        raise SystemExit(f"renumber_puzzle: {old} has no date: give --date")
     datetime.date.fromisoformat(day)
+    puzzle = moved(puzzle, new, day)
     target = f"puzzles/{name}/{day[:4]}/{new}.json"
     (ROOT / target).parent.mkdir(parents=True, exist_ok=True)
     gitio.out("mv", "--sparse", source, target, repo=ROOT)
-    puzzle.update(id=new, number=number, date=day)
     json_merge.write_atomic(ROOT / target, json_merge.puzzle_text(puzzle_schema.order(puzzle)))
     gitio.out("add", "--sparse", "--", target, repo=ROOT)
     if renamed_ids.main(["--stage"]):

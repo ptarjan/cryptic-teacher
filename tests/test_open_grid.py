@@ -1462,7 +1462,8 @@ def test_each_light_bends_once_and_ends_where_the_next_begins():
     assert "does not read along" in wrong(page(laid=[laid[0], ("EEK", laid[1][1]), laid[2]]))[0]
     # Its rows are worked out from the paths alone, and no line need start at the square of its label: line 2's is not at 2.
     words, paths = ({f"{k}-offgrid": one[i] for k, one in enumerate(laid, 1)} for i in (0, 1))
-    assert open_grid.rows_traced(page(laid=()), words, paths) == ({1: "CA", 2: "LKT", 3: "EO"}, None)
+    bare = page(laid=(), offGrid=[{"label": str(k), "clue": {"text": "x"}} for k in (1, 2, 3)])
+    assert open_grid.rows_traced(bare, words, paths) == ({1: "CA", 2: "LKT", 3: "EO"}, None)
     assert "no line runs through 2,0" in wrong(page(rows=((0, "CAB"), (0, "LKT"), (1, "EO"))))[0]
     assert "no line starts or finishes at 5" in wrong(page(squareLabels=[["1", "5", ""], ["", "4", "2"], ["", "3", ""]]))[0]
     size = (3, 3)

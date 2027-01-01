@@ -307,7 +307,13 @@ jobs:
           done
           echo "(check seconds, side by side on shared cores: ${times[*]})"
           if [ "${#fails[@]}" -gt 0 ]; then
-            echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
+            # Under each name its last lines but for the row cache's and the timer's, which bury what it found.
+            echo "FAILED: ${#fails[@]}"
+            for name in "${fails[@]}"; do
+              echo "  - $name"
+              { grep -vE '^(row cache for|row share:|puzzle_integrity: )' "$RUNNER_TEMP/$name.log" || true; } | tail -n 20 | sed 's/^/      /'
+            done
+            exit 1
           fi
       # One save an hour of each store, or when the code its rows are keyed by moves (row_cache._note_code; a save
       # whose key is taken is skipped, and the pushes after it then made every row again, 265 s each): a save

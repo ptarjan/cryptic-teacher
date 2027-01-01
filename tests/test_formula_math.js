@@ -280,6 +280,12 @@ function fixtures() {
   const lf = appFormula.formulaOf(lnar, appFormula.buildingBlocks(lnar));
   if (appFormula.builtLetters(lnar) !== "LNAR" || !lf.lead.startsWith("grid entry (4) =") || lf.after) bad.push("builds-entered clue reads: " + formulaText(lf) + " / " + lf.after);
   if (appFormula.builtLetters({ ...lnar, alteration: { from: "LUNAR", steps: [] } }) !== "LUNAR") bad.push("builtLetters ignores alteration.from");
+  // listener-2892 11-down: SWELLS with WE turned about builds SEWLLS, which is SEAWALLS less its As; the entry is that backwards.
+  const turned = { answer: "SEAWALLS", type: ["reversal"], definitions: [{ text: "Coastal defences" }],
+    wordplay: { op: "reversal", words: "surges", gives: "SEWLLS" }, blocks: [{ clueFragment: "surges", gives: "SEWLLS" }], entered: "SLLWES",
+    alteration: { from: "SEAWALLS", steps: [{ op: "deletion", gives: "SEWLLS" }, { op: "reversal", gives: "SLLWES" }], builds: "beforeReversal" } };
+  const tf = appFormula.formulaOf(turned, appFormula.buildingBlocks(turned));
+  if (appFormula.builtLetters(turned) !== "SEWLLS" || tf.lead !== "altered answer (6) =" || tf.after !== "then reversal \u2192 grid entry (6)") bad.push("builds-beforeReversal clue reads: " + formulaText(tf) + " / " + tf.after);
   return bad;
 }
 

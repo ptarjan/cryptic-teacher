@@ -124,7 +124,12 @@ import { holdsHalves, squaresHold } from "./values.js";
         li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take, but for one whose word goes in no square.
-        if (e.named) li.appendChild(lightButtons(e.named.map(([first]) => first))); else if (e.offGrid && (e.length || (S.P.openGrid || {}).way === "sum")) li.appendChild(offGridBox(e));
+        if (e.named) {
+          const first = e.named.map(([id]) => id);
+          li.appendChild(lightButtons(first));
+          // Lights listed at this line alone, whose names its label does not give (Listener 2266's couplets): paper shows them too.
+          if (first.some((id) => atItsLine(S.byId[id]) && !labelNames(e.label, S.byId[id]))) li.classList.add("lights-here");
+        } else if (e.offGrid && (e.length || (S.P.openGrid || {}).way === "sum")) li.appendChild(offGridBox(e));
         if (e.among) li.appendChild(lightButtons(e.among));
         li.insertAdjacentHTML("beforeend", lineEnds(e));
         // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
@@ -176,6 +181,9 @@ import { holdsHalves, squaresHold } from "./values.js";
   const clueLineHTML = (o) => (o.label ? `<span class="clue-num">${esc(o.label)}</span>` : "")
     + `<span class="clue-text">${plainClueHTML(o)}</span>` + lineEnds(o);
   const atItsLine = (e) => (e.clue.lines || []).length > 0 && linesNaming(e, S.P).length > 0;
+  // Whether a line's printed label gives the light's name, or the number of one with no name.
+  const wordsOf = (text) => ` ${(String(text || "").match(/\p{L}+|\p{N}+/gu) || []).join(" ")} `;
+  const labelNames = (label, e) => wordsOf(label).includes(wordsOf(e.label || e.printedNumber || e.number));
   // The lines a light answers, once it is right: until then the page never says which they are, but where a line's own
   // label names the light. A light with a clue of its own may be named by a line as well.
   const listed = (lines) => lines.map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ");

@@ -1508,7 +1508,7 @@ html.ct-nopush #btn-notify { display: none; }
 @media print {
   @page { margin: 12mm; }
   body > :not(#app), #app > :not(.puzzle-head, .layout), .puzzle-head > :not(h2, p),
-  #app .left-col > :not(#grid-wrap), #grid-wrap > :not(#grid), .checkers, .to-lights { display: none; }
+  #app .left-col > :not(#grid-wrap), #grid-wrap > :not(#grid), .checkers, .clue-list li:not(.lights-here) .to-lights { display: none; }
   :root { --bg: #fff; --fg: #000; --muted: #444; --line: #999; }
   body { max-width: none; padding: 0; }
   /* Browsers leave backgrounds off paper, and the black squares are backgrounds. */
@@ -1545,6 +1545,9 @@ html.ct-nopush #btn-notify { display: none; }
   .clue-list ol { font-size: 10pt; line-height: 1.3; }
   .clue-list li { padding: 2px 0; break-inside: avoid; }
   .clue-num { flex-shrink: 1; max-width: 45%; }
+  /* The names of lights no list but this line has: words on paper, not buttons. */
+  .to-lights { flex: 0 1 auto; gap: 0 12px; }
+  .to-lights .ghost { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
   .clue-list li.active { background: none; outline: 0; }
   .clue-list li.solved { opacity: 1; }
   .clue-list li.solved .clue-text::after { content: none; }

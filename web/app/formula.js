@@ -212,14 +212,15 @@ import { alterationWords, lostParts, wpKnown, wpLetters, wpPickWords, wpResults 
     const walked = walkTree(tree, blocks, built, lostParts(ann));
     const parts = walked ? walked.toks : flatParts(tree, blocks, built);
     // A wordplay that builds the entered form counts the grid entry's letters, not the defined word's.
-    const lead = (entered ? "grid entry" : (ann.definitions || []).length && !ann.definedByPreamble ? "definition" : "answer")
+    // One that builds the altered form before a last turn counts that form's.
+    const lead = (entered ? "grid entry" : beforeReversal(ann) ? "altered answer" : (ann.definitions || []).length && !ann.definedByPreamble ? "definition" : "answer")
       + ` (${letterCount(built)}) =`;
     // The step from the built answer to the grid entry, said by its length only.
     // An answer that goes in at another clue's light (a step's `at`) leaves this one's entry to that clue: say where it goes.
     const there = ((ann.alteration || {}).steps || []).find((x) => x.at);
     const after = there ? `then ${alterationWords(there.op)} \u2192 entered at ${there.at.replace("-across", "A").replace("-down", "D")}`
       : ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
-      ? `then ${(ann.alteration.steps || []).map((x) => alterationWords(x.op)).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() || hasMarks() || alphabetKeys().length ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
+      ? `then ${(ann.alteration.steps || []).slice(beforeReversal(ann) ? -1 : 0).map((x) => alterationWords(x.op)).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() || hasMarks() || alphabetKeys().length ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
     const masked = (p) => (typeof p === "string" ? maskAnswer(p, built)
       : typeof p === "object" ? { ...p, show: maskAnswer(p.show, built), hide: maskAnswer(p.hide, built) } : p);
     return { after, lead: maskAnswer(lead, built), parts: parts.map(masked), chips: chipsOf(ann, blocks, built),
@@ -228,11 +229,14 @@ import { alterationWords, lostParts, wpKnown, wpLetters, wpPickWords, wpResults 
 
   // The letters the clue's wordplay builds (the same rule as wordplay_letters in tools/annotation.py):
   // `alteration.from` where the preamble alters answers before entry, unless the alteration says it
-  // `builds: "entered"`; else the answer.
+  // `builds: "entered"`, or `builds: "beforeReversal"`, where it is what the steps before the last, a reversal, give
+  // (Listener 2892: RESTATE, RESTTE, entered ETTSER); else the answer.
   function builtEntered(ann) {
     return !!(ann.alteration && ann.alteration.builds === "entered");
   }
+  const beforeReversal = (ann) => !!ann.alteration && ann.alteration.builds === "beforeReversal";
   export function builtLetters(ann) {
     const alt = ann.alteration;
+    if (beforeReversal(ann)) return ((alt.steps || []).at(-2) || {}).gives || alt.from || ann.answer;
     return (alt && alt.from && !builtEntered(ann) && alt.from) || ann.answer;
   }
