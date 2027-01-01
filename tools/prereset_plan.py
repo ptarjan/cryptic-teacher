@@ -203,6 +203,13 @@ BY_DEMAND = ["everyman", "indysunday", "quiptic", "cryptic", "independent"]
 LAST = ["canberra", "listener"]
 
 
+#: What row_hold says of a puzzle, where another tool tells these apart (pile_reasons.kinds_left).
+QUIZ = "a quotation quiz, which takes no hints"
+NUMERICAL = "numerical, parked"
+NO_PREAMBLE = "awaits its preamble (puzzle_integrity.awaits_preamble)"
+TOO_FEW_CLUES = "too few of its clues are held to solve it (puzzle_io.cold_solvable)"
+
+
 def row_hold(row):
     """Why the index row alone keeps an unhinted puzzle out of the queue, None when it does not. backlog() leaves
     out exactly these, and print_backlog names them with this reason."""
@@ -210,17 +217,17 @@ def row_hold(row):
     if not series.is_cryptic(row["series"]):
         return "not a cryptic series"
     if quotation_quiz(row):
-        return "a quotation quiz, which takes no hints"
+        return QUIZ
     if takes_no_hints(row):
-        return "numerical, parked"
+        return NUMERICAL
     if row.get("awaitsPreamble"):
-        return "awaits its preamble (puzzle_integrity.awaits_preamble)"
+        return NO_PREAMBLE
     if row.get("hasSolutions") or row.get("modelPartial") or cold_solvable(row):
         return None
     if row.get("writeupKeyed"):
         return ("keyed by a blog's write-up with a light still blank, which no model fills (provenance.writeup_keyed): "
                 "compare the post and its comments, the reader may be right and the post wrong")
-    return "too few of its clues are held to solve it (puzzle_io.cold_solvable)"
+    return TOO_FEW_CLUES
 
 
 def rejudged(rows, read=None):

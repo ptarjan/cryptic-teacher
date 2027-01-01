@@ -43,7 +43,10 @@ SAYS = {
     "held": "held back until a set date while their clues are checked",
     "blank": "hinted but for an answer no clue explains, and not asked for again",
     "short": "hinted but for an answer whose clue we do not hold, or that the write-up it came from leaves out",
-    "notready": "waiting for their printed introduction, or of a kind we do not solve",
+    "numbers": "number puzzles, which the hint writer does not take",
+    "intro": "waiting for their printed introduction",
+    "clueless": "with too few of their clues printed or held to be solved from them",
+    "notready": "of a kind we do not solve",
     "copy": "a copy of a puzzle that has its answers",
     "misread": "a clue looks misread, page to be reread",
     "scan": "waiting for the scan reader to read their page again",
@@ -61,6 +64,14 @@ SAYS = {
 MOVING = {"queue", "join", "line"}
 
 
+def kinds_left(left):
+    """{id: kind} of `left`, {why the index row alone keeps a puzzle out of the queue (prereset_plan.row_hold): [ids]}.
+    A quotation quiz is in no pile, as it is complete without hints (puzzle_io.hints_complete)."""
+    import prereset_plan as plan
+    says = {plan.NUMERICAL: "numbers", plan.NO_PREAMBLE: "intro", plan.TOO_FEW_CLUES: "clueless"}
+    return {i: says.get(why, "notready") for why, ids in left.items() if why != plan.QUIZ for i in ids}
+
+
 def read_facts():
     """(when they were made, {id: fact}, {id: kind} of those whose index row alone holds them) of the newest judgement here."""
     import burn_facts
@@ -68,8 +79,7 @@ def read_facts():
         head = json.loads(f.readline())
         facts = {pid: json.loads(fact) for pid, _, fact in (line.partition("\t") for line in f)}
     whole = head["whole"]
-    return head["at"], facts, {**dict.fromkeys((i for ids in whole["left"].values() for i in ids), "notready"),
-                               **dict.fromkeys(whole.get("blank", ()), "short")}
+    return head["at"], facts, {**kinds_left(whole["left"]), **dict.fromkeys(whole.get("blank", ()), "short")}
 
 
 def queue_files():
