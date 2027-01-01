@@ -1357,7 +1357,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if set(told) != asked:
                 out["refused"].append((pid, "--lines does not give an answer for each clue line of an open grid, and for nothing else"))
                 continue
-            entered, why = lines_entered(puzzle, answers, told, thick)
+            if open_grid.barred_track(puzzle):      # its links overlap round the bars' one track: no run between bars is an answer
+                laid, why = open_grid.track_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])},
+                                                  {cid: told[cid] for cid, _ in groups.off_grid(puzzle)})
+                entered, paths = told, paths | (laid or {})
+            else:
+                entered, why = lines_entered(puzzle, answers, told, thick)
             if why:
                 out["refused"].append((pid, why))
                 continue

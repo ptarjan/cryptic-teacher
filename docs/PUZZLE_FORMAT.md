@@ -805,6 +805,11 @@ wherever the solve's own letters suit it), or from a solve that gives each line'
 the apply reads off the two, and the line has to go straight to the edge it leaves by (`open_grid.out_faults`). Where the preamble counts
 A line whose label prints the square of every letter, a column and then the rows in turn by `edgeLabels` ("B 7.6.9.1.8", Listener 2459),
 leaves the fill nothing to choose: its `path` must be those squares, and it costs the proof nothing (`open_grid.printed_path`).
+Where the preamble says "an endless chain of links overlapping by two or three letters" and the page's `bars` leave each square open to just two
+others, so that they draw one closed track through the grid (the same puzzle, `open_grid.barred_track`), the other lines are the links: each `path`
+goes along the track, all one way, from the square its label names if it has one, and shares with the next as many squares as the preamble says
+(`open_grid.track_faults`). `hand_answers.py --lines` works the paths out from the printed solution (`open_grid.track_lines`). The bars lay every
+step, so the proof pays only for the one way round and for each start that no label names.
 
 unclued entries on such a page ("Four long unclued entries", Listener 3398), a solve gives each with its path ("1-unclued") and they are filed as
 `uncluedPaths`, apart from `unclued`, which the page places and the app shows. They cross the lines as any line does, but as no clue proves

@@ -1788,6 +1788,77 @@ def printed_path(puzzle, item):
     return None if None in squares else [tuple(sq) for sq in squares]
 
 
+#: "an endless chain of links overlapping by two or three letters" (Listener 2459), on a page whose own bars draw its track.
+ENDLESS_CHAIN = re.compile(r"\bendless\s+chain\s+of\s+links\s+overlapping\s+by\s+(two|three)(?:\s+or\s+(three|four))?\s+letters\b", re.I)
+
+
+def barred_track(puzzle):
+    """The squares in turn of the one closed track that the page's `bars` draw through its whole grid, each open to just two of
+    its neighbours, where the preamble says ENDLESS_CHAIN; else None."""
+    bars, cols, rows = puzzle.get("bars"), puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if way_of(puzzle) is not None or not bars or not ENDLESS_CHAIN.search(puzzle.get("preamble") or ""):
+        return None
+    track = [(0, 0)]
+    while True:
+        x, y = track[-1]
+        on = [sq for sq in ((x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)) if inside(sq, (cols, rows)) and not walled((x, y), sq, bars)]
+        if len(on) != 2:
+            return None
+        ahead = next(sq for sq in on if sq != track[-2]) if len(track) > 1 else on[0]
+        if ahead == track[0]:
+            return track if len(track) == cols * rows else None
+        track.append(ahead)
+
+
+def track_lines(puzzle, letters, told):
+    """({line id: its `path`}, None) of the answers `told` {line id: ANSWER} on a page with a barred_track, or (None, why): each
+    lies on the squares its label prints (printed_path), or reads along the track of `letters` {square: letter}, from the square
+    its label names if it names one. Where a word reads at two places ("ELAN"), the chain they make (track_faults) says which."""
+    track, out, links = barred_track(puzzle), {}, {}
+    for cid, item in zip(told, (item for _, item in off_grid(puzzle))):
+        word = told[cid]
+        if squares := printed_path(puzzle, {**item, "solution": word}):
+            out[cid] = squares
+            continue
+        first = named_ends(puzzle.get("edgeLabels") or {}, item.get("label")) if item.get("label") else None
+        stretches = [(way[k:] + way[:k])[:len(word)] for way in (track, track[::-1]) for k in range(len(way))]
+        links[cid] = item, [run for run in stretches if (not first or run[0] == tuple(first[0])) and [letters.get(sq) for sq in run] == list(word)]
+        if not links[cid][1]:
+            return None, f"{cid}: {word} does not read along the track of the bars{' from the square its label names' if first else ''}"
+    if (many := prod(len(found) for _, found in links.values())) > 4096:
+        return None, f"the lines read along the track of the bars in {many} ways"
+    chains = [laid for laid in product(*(found for _, found in links.values()))
+              if not track_faults(puzzle, [(cid, item, run) for (cid, (item, _)), run in zip(links.items(), laid)])]
+    if len(chains) != 1:
+        return None, f"the lines make the preamble's endless chain along the track of the bars in {len(chains)} ways, not one"
+    out |= dict(zip(links, chains[0]))
+    return {cid: " ".join(f"{x},{y}" for x, y in out[cid]) for cid in told}, None
+
+
+def track_faults(puzzle, links):
+    """What is wrong with the `links` [(name, line, its squares)] of a page with a barred_track, those no label lays: each goes
+    along the track, all one way, from the square its label names if it names one, and shares with the next as many squares as
+    the preamble says (ENDLESS_CHAIN)."""
+    track, wanted = barred_track(puzzle), ["two", "three", "four"]
+    said = [wanted.index(word.lower()) + 2 for word in ENDLESS_CHAIN.search(puzzle["preamble"]).groups() if word]
+    at, n = {sq: k for k, sq in enumerate(track)}, len(track)
+    ways = {(at[b] - at[a]) % n for _, _, run in links for a, b in zip(run, run[1:])}
+    if ways not in ({1}, {n - 1}):
+        return ["openGrid: the links do not all go one way along the track that the bars draw"]
+    out = []
+    for name, item, run in links:
+        first = named_ends(puzzle.get("edgeLabels") or {}, item.get("label")) if item.get("label") else None
+        if first and tuple(first[0]) != run[0]:
+            out.append(f"openGrid: {name} does not start at the square its label names")
+    back = ways == {n - 1}
+    order = sorted(links, key=lambda one: -at[one[2][0]] if back else at[one[2][0]])
+    for (name, _, run), (after, _, then) in zip(order, [*order[1:], order[0]]):
+        gap = (at[then[0]] - at[run[0]]) * (-1 if back else 1) % n
+        if len(run) - gap not in said:
+            out.append(f"openGrid: {name} and {after} overlap by {len(run) - gap} letters, and the preamble says {' or '.join(map(str, said))}")
+    return out
+
+
 def named_faults(puzzle):
     """What is wrong with the lines' `starts` and `ends`: squares of the grid that the line's `label` names by the names
     along its edges, on a way that goes on from a first square (NAMED)."""
@@ -2823,7 +2894,13 @@ def crossed_faults(puzzle, letters):
                                                          for some in (names, lines, start, laid, told, own, guessed))
         if not lines:
             return out
-    total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
+    if stated and not clash and len(laid) == len(lines) and barred_track(puzzle):    # the bars lay every step: the start, and one way for all
+        if out := [*out, *track_faults(puzzle, [(name, item, run) for name, item, (run, _, _) in zip(names, lines, told)])]:
+            return out
+        start = [[told_[0][0]] if item.get("label") else [] for item, told_ in zip(lines, told)]
+        total, own = 1.0, [0.0] * len(lines)
+    else:
+        total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
     if way in (None, "path") and entry_instructions.stated(puzzle):     # a line whose answer spells its path chose no bend
         own = [bits if (said := entry_instructions.bits(puzzle, item, run)) is None else min(bits, said)
                for bits, item, (run, _, _) in zip(own, lines, told)]

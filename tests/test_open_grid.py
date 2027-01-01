@@ -1209,6 +1209,33 @@ def test_a_label_that_prints_each_square_of_a_line_leaves_nothing_to_choose():
     assert any("squares its label prints" in why for why in open_grid.faults(page(label="B 1.2.3")))
 
 
+def test_an_endless_chain_goes_round_the_one_track_its_bars_draw():
+    """Listener 2459: links that overlap by two or three letters, every other one from the square its label names."""
+    edges = {"top": {"labels": list("ABCD")}, "left": {"labels": ["1", "2"]}}
+
+    def page(words=("ABCD", "EFGH", "CDEF", "GHAB"), paths=("0,0 1,0 2,0 3,0", "3,1 2,1 1,1 0,1", "2,0 3,0 3,1 2,1", "1,1 0,1 0,0 1,0"), **change):
+        return {"preamble": "An endless chain of links overlapping by two or three letters.", "squareLabels": [[""] * 4 for _ in range(2)],
+                "dimensions": {"cols": 4, "rows": 2}, "lightPaths": "line", "looseClues": True, "openGrid": True, "edgeLabels": edges, "bars": [".bb.", "...."],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 4, "clue": {"lines": []}, "solution": row}
+                            for y, row in enumerate(("ABCD", "HGFE"))],
+                "offGrid": [{**({"label": label} if label else {}), "clue": {"text": "x"}, "solution": word, "path": path}
+                            for label, word, path in zip(("1A", "2D", None, None), words, paths)], **change}
+    track = [(0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (2, 1), (1, 1), (0, 1)]
+    assert open_grid.barred_track(page()) == track
+    assert open_grid.barred_track(page(preamble="")) is None
+    assert open_grid.barred_track(page(bars=[".b..", "...."])) is None      # a square open on three sides
+    assert open_grid.barred_track(page(bars=[".r..", ".r.."])) is None      # two tracks
+    assert open_grid.faults(page()) == []
+    letters, told = dict(zip(track, "ABCDEFGH")), {f"{k}-offgrid": word for k, word in enumerate(("ABCD", "EFGH", "CDEF", "GHAB"), 1)}
+    assert open_grid.track_lines(page(), letters, told) == ({f"{k}-offgrid": one["path"] for k, one in enumerate(page()["offGrid"], 1)}, None)
+    assert "does not read along the track" in open_grid.track_lines(page(), letters, {**told, "1-offgrid": "BCDE"})[1]     # not from 1A
+    assert "in 0 ways" in open_grid.track_lines(page(), letters, {**told, "3-offgrid": "DEF"})[1]                         # overlaps by one
+    short = page(words=("ABCD", "EFGH", "DEF", "GHAB"), paths=("0,0 1,0 2,0 3,0", "3,1 2,1 1,1 0,1", "3,0 3,1 2,1", "1,1 0,1 0,0 1,0"))
+    assert any("overlap by 1 letters" in why for why in open_grid.faults(short))
+    moved = page(words=("BCDE", "EFGH", "CDEF", "GHAB"), paths=("1,0 2,0 3,0 3,1", "3,1 2,1 1,1 0,1", "2,0 3,0 3,1 2,1", "1,1 0,1 0,0 1,0"))
+    assert any("does not start at the square its label names" in why for why in open_grid.faults(moved))
+
+
 def test_two_fills_of_one_grid_put_a_letter_each_in_every_square():
     """Listener 1486: two solutions of one design, each clue's answers its light in the one and in the other."""
     said = ("The puzzle, when the 'blacks' have been filled in, is symmetrical about the centre. There are two solutions; the 'design' is the same for "
