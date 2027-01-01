@@ -975,6 +975,11 @@ its clue, and a letter must stand where its reference says (`open_grid.cited_fau
 is a misprint (1522's "CF"): the fill's `path` gives that one square, which keeps the half that does name one. The
 squares no clue names hold what the preamble has the solver insert, and are empty where it has them blacked in. `"northing": true`
 says that figures count the rows from the foot of the grid, as a map's do (Listener 1539, whose solution says so).
+`"sheets": {"U": "0,0,3,4,73", "Q": "3,0,10,4,03"}` says that the grid is sheets of a map (Listener 1621, "U83, V97"): for each
+sheet letter its first column and row in the grid, its columns and rows, and the figures east and north of its top left square, which
+rise by one to the right and up the page. Every square is in one sheet and named by the clues just once, no reference is a misprint, and the
+lines between the sheets are `drawn`, not `bars` (`open_grid.sheet_faults`). In `tools/data/listener_open_eye.tsv` it is
+`cited sheets=U:0,0,3,4,73;Q:3,0,10,4,03`.
 `"firstLast": true` says that each clue names the squares of its answer's first and last figures alone, row and then column,
 and the answer is the straight run between them (Listener 1049's "17,15"). `"labelled": true` says that each line's `label` is the
 printed numbers of its two squares ("1, 2"), where a form of the name clued goes that the preamble says the puzzle explains (Listener

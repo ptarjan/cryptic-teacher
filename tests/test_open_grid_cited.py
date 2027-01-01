@@ -8,6 +8,7 @@ import file_typed_pages as typed
 import full_squares
 import groups
 import open_grid
+import solve_packet
 
 SAID = "In the clues, a square is denoted by two letters: its column's, then its row's."
 
@@ -162,6 +163,77 @@ def test_figures_may_count_the_rows_from_the_foot_and_the_unlisted_squares_are_b
     assert open_grid.blacked({**p, "preamble": SAID}) == set()
     p["offGrid"][0]["clue"]["text"] = "AX, BX, DX Pet"
     assert "of references in figures" in open_grid.cited_page_faults(p)[0]
+
+
+def sheet_page():
+    """A made-up map: sheet K, one column, left of sheet M, three columns, and clues that name each square once."""
+    p = page()
+    del p["edgeLabels"]
+    p["preamble"] = "Answers to clues must be entered in squares listed; accents to be ignored."
+    p["openGrid"] = open_grid.typed_way("cited sheets=K:0,0,1,3,92;M:1,0,3,3,02")
+    lines = (("1", "K92, M02, M22, M00. Pet with tail", "CATS"), ("2", "M12, K91, M01, M11. Farm animal", "COWS"),
+             ("3", "M21, K90, M10, M20. Night bird", "OWLS"))
+    p["offGrid"] = [{"label": n, "clue": {"text": text, "enumeration": "4"}, "solution": answer} for n, text, answer in lines]
+    for row, letters in zip(p["entries"], ("CACT", "OWSO", "WSLS")):
+        row.update(solution=letters, split="/".join(letters))
+    for item in p["offGrid"]:
+        item["path"] = open_grid.cited_path(p, item)
+    return p
+
+
+def test_a_reference_may_be_a_sheet_of_a_map_with_a_figure_east_and_one_north():
+    """Listener 1621, two sheets by two."""
+    p = sheet_page()
+    assert p["openGrid"] == {"way": "cited", "sheets": {"K": "0,0,1,3,92", "M": "1,0,3,3,02"}}
+    assert open_grid.faults(p) == []
+    assert p["offGrid"][0]["path"] == "0,0 1,0 3,0 1,2"
+    held = {(x, y): ch for y, row in enumerate(("CACT", "OWSO", "WSLS")) for x, ch in enumerate(row)}
+    assert {cid: word for cid, (word, _) in open_grid.cited_answers(p, held)[0].items()} == {
+        "1-offgrid": "CATS", "2-offgrid": "COWS", "3-offgrid": "OWLS"}
+    assert "M02 is the square 1,0" in solve_packet.open_way(p)
+    # a page not filed as sheets reads no such reference
+    assert open_grid.printed_refs(p["offGrid"][0]) == []
+
+
+def test_the_sheets_cover_the_grid_and_the_clues_name_each_square_once():
+    def held(change):
+        p = sheet_page()
+        change(p)
+        return " | ".join(open_grid.faults(p))
+
+    def sheets(**said):
+        return lambda p: p["openGrid"].update(sheets=said)
+
+    def clue(text):
+        return lambda p: p["offGrid"][0]["clue"].update(text=text)
+    cover = "cover each square of the grid once"
+    assert cover in held(sheets(K="0,0,1,3,92"))                            # columns in no sheet
+    assert cover in held(sheets(K="0,0,2,3,82", M="1,0,3,3,02"))            # a column in two
+    assert cover in held(sheets(K="0,0,1,3,92", M="1,0,3,3,82"))            # a figure past 9
+    assert cover in held(sheets(K="0,0,1,3,91", M="1,0,3,3,02"))            # and one below 0
+    assert cover in held(sheets(K="0,0,1,3", M="1,0,3,3,02"))
+    assert cover in held(lambda p: p["openGrid"].update(sheets=True))
+    twice = held(clue("K92, M02, M22, M02. Pet with tail"))
+    assert "more than once: [(1, 0)]" in twice and "no clue names these squares: [(1, 2)]" in twice
+    assert "name no square of the sheets: ['1-offgrid: K82']" in held(clue("K92, M02, M22, K82. Pet with tail"))
+    assert "lists 3 squares and counts 4" in held(clue("K92, M02, M22. Pet with tail"))
+    assert "prints no list of squares" in held(clue("Pet with tail"))
+    assert "not in the squares its clue prints" in held(lambda p: p["offGrid"][0].update(path="0,0 1,0 3,0 2,2"))
+    assert "the grid does not hold letters [3]" in held(lambda p: p["entries"][0].update(solution="CACS", split="C/A/C/S"))
+    assert "between the sheets K and M, which is `drawn`" in held(lambda p: p.update(bars=["r...", "....", "...."]))
+    assert held(lambda p: p.update(bars=[".r..", "....", "...."])) == ""
+    assert "no other option" in held(lambda p: p["openGrid"].update(northing=True))
+    assert "`sheets` are of a `cited` page" in held(lambda p: p["openGrid"].update(way="either"))
+    assert "does not say that the clues name the squares" in held(lambda p: p.update(preamble="Answers go in any way."))
+
+
+def test_a_row_of_the_eye_file_gives_each_sheet_once():
+    for wrong in ("cited sheets=", "cited sheets=K:0,0,1,3", "cited sheets=K:0,0,1,3,92;K:1,0,3,3,02", "either sheets=K:0,0,1,3,92", "cited sheets"):
+        try:
+            open_grid.typed_way(wrong)
+        except ValueError:
+            continue
+        raise AssertionError(wrong)
 
 
 def test_the_page_must_say_so_and_one_that_does_must_be_filed_so():

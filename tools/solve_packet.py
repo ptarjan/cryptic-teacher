@@ -562,6 +562,10 @@ def open_way(puzzle):
     said = LABELLED if open_grid.option(puzzle, "labelled") else OPEN_WAYS[open_grid.way_of(puzzle)]
     if open_grid.way_of(puzzle) == "own" and not any("way" in item for item in puzzle["offGrid"]):
         said = EITHER_WAY
+    if open_grid.has_sheets(puzzle):
+        said += (" The grid is sheets of a map. A reference is a sheet's letter, a figure for the column and a figure for the row, which rises up "
+                 "the page. " + " ".join(f"{letter}{min(at)[0]}{max(n for _, n in at)} is the square {','.join(map(str, min(at.values())))}, the top left "
+                                         f"one of its sheet." for letter, at in open_grid.sheets_of(puzzle).items()))
     if open_grid.option(puzzle, "stops"):
         said = said.replace(", on at the opposite edge", ", not past an edge")
     if open_grid.option(puzzle, "inwards"):

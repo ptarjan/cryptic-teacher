@@ -152,6 +152,7 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
 #: upwards from the bottom one, and no two begin at the same end of a line (Listener 3185, whose four bridge hands lie along the edges).
 #: `northing`: a reference of four figures counts its rows from the foot of the grid, as a map's does (Listener 1539, whose solution says
 #: "numbered by the co-ordinates of their south-west corners, easting being taken before northing").
+#: `sheets`, of a `cited` page too, is no word alone but the squares of each sheet of a map (sheets_of).
 #: `labelled`: a line's label is the numbers of its two squares, and what goes there is a form of the name clued (tools/index_marks.py).
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
 #: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
@@ -207,7 +208,7 @@ PRINTED_BARS = ("kings",)
 #: A `cited` page's clues print the square of each letter of their answers, in order (Listeners 1495, 1522, 1539, 1653): the
 #: words of the preamble that say so.
 CITES_SAID = re.compile(
-    r"\banswers\s+to\s+(?:the\s+)?clues\s+are\s+to\s+be\s+entered\s+in\s+(?:the\s+)?squares\s+listed\b"
+    r"\banswers\s+to\s+(?:the\s+)?clues\s+(?:are\s+to|must)\s+be\s+entered\s+in\s+(?:the\s+)?squares\s+listed\b"
     r"|\bin\s+the\s+clues(?:\s+which\s+follow|\s+below)?,?\s+(?:e\.g\.,?\s+)?"
     r"(?:a\s+square\s+is\s+denoted\s+by\s+two\s+letters\b|(?-i:[A-Z]{2})\s+(?:is|would\s+be)\s+the\s+(?:square|letter)\b)"
     r"|\beach\s+word\s+is\s+clued\s+by\s+its\s+individual\s+letters\b"
@@ -225,19 +226,80 @@ FIRST_LAST = re.compile(r"(?:^|\s)([1-9])([1-9])\s*,\s*([1-9])([1-9])\s*$")
 #: One list keeps to one of these, so "BX. It's" ends its list at BX (Listener 1522).
 REF_SHAPES = ("[A-Z]{2}", "[A-Z][a-z]", r"\d{4}")
 REF = f"(?:{'|'.join(REF_SHAPES)})"
-REFS = "(?:" + "|".join(rf"{ref}(?:\s*[,;.]\s*{ref}\b)+" for ref in REF_SHAPES) + ")"
+#: A reference on a page whose grid is sheets of a map (`sheets`, Listener 1621): the sheet's letter, one figure east and one north ("U83").
+SHEET_REF = r"[A-Z]\d{2}"
+#: One sheet as `sheets` has it: its first column and row in the grid, its columns and rows, and the two figures of its top left square.
+SHEET = re.compile(r"(\d+),(\d+),([1-9]\d?),([1-9]\d?),(\d)(\d)")
 
 
-def printed_refs(item):
-    """The references to squares that the clue of the line `item` prints, in order, [] where it prints no list of them."""
+def refs_in(shapes):
+    """The pattern of a list of references that keeps to one of `shapes`."""
+    return "(?:" + "|".join(rf"{ref}(?:\s*[,;.]\s*{ref}\b)+" for ref in shapes) + ")"
+
+
+REFS, SHEET_REFS = refs_in(REF_SHAPES), refs_in((SHEET_REF,))
+
+
+def printed_refs(item, sheets=False):
+    """The references to squares that the clue of the line `item` prints, in order, [] where it prints no list of them: to squares of the
+    `sheets` of a map, or of one grid."""
     text = (item.get("clue") or {}).get("text") or ""
-    said = re.match(rf"\s*({REFS})\b", text) or re.search(rf"\b({REFS})\s*[.…)]*\s*$", text)
-    return re.findall(REF, said[1]) if said else []
+    one, many = (SHEET_REF, SHEET_REFS) if sheets else (REF, REFS)
+    said = re.match(rf"\s*({many})\b", text) or re.search(rf"\b({many})\s*[.…)]*\s*$", text)
+    return re.findall(one, said[1]) if said else []
+
+
+def has_sheets(puzzle):
+    """Whether the page's grid is filed as sheets of a map (`sheets`)."""
+    return isinstance(puzzle.get("openGrid"), dict) and "sheets" in puzzle["openGrid"]
+
+
+def sheets_of(puzzle):
+    """{sheet letter: {(east, north) figure: (column, row)}} of the page's `sheets`: a sheet's figures rise by one a square to the right and
+    fall by one a square downwards, as a map's do. {} where the value is no such thing, or a figure would pass 0 or 9."""
+    said, out = puzzle["openGrid"]["sheets"], {}
+    for letter, text in said.items() if isinstance(said, dict) else ():
+        m = SHEET.fullmatch(text) if isinstance(text, str) and re.fullmatch("[A-Z]", letter) else None
+        if not m:
+            return {}
+        x, y, cols, rows, east, north = map(int, m.groups())
+        if east + cols > 10 or north - rows < -1:
+            return {}
+        out[letter] = {(east + i, north - j): (x + i, y + j) for i in range(cols) for j in range(rows)}
+    return out
+
+
+def sheet_faults(puzzle):
+    """What is wrong with the `sheets` of a `cited` page: they cover the grid, each square in one sheet, the line between two sheets is a rule
+    drawn on the map and no bar, and the clues name every square of the grid once."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if any(name in puzzle["openGrid"] for name in ("northing", "firstLast", "labelled")) or puzzle.get("edgeLabels"):
+        return ["openGrid cited: a page of `sheets` has its references from them alone, with no other option and no `edgeLabels`"]
+    sheets = sheets_of(puzzle)
+    every = sorted((x, y) for x in range(cols) for y in range(rows))
+    if sorted(sq for sheet in sheets.values() for sq in sheet.values()) != every:
+        return ["openGrid cited: `sheets` gives each sheet letter its first column and row, its columns and rows, and the figures of its top left "
+                "square, which stay within 0 to 9, and the sheets cover each square of the grid once"]
+    of = {sq: letter for letter, sheet in sheets.items() for sq in sheet.values()}
+    out = [f"openGrid cited: a bar at {x},{y} is the line between the sheets {of[x, y]} and {of[on]}, which is `drawn`"
+           for y, row in enumerate(puzzle.get("bars") or ()) for x, mark in enumerate(row)
+           for on, marks in (((x + 1, y), "r+"), ((x, y + 1), "b+")) if mark in marks and on in of and of[on] != of[x, y]]
+    named = [sq for _, item in off_grid(puzzle) for sq in squares_said(puzzle, item)]
+    if stray := [f"{name}: {ref}" for name, item in off_grid(puzzle)
+                 for ref, sq in zip(printed_refs(item, True), squares_said(puzzle, item)) if None in sq]:
+        out.append(f"openGrid cited: these references name no square of the sheets: {stray[:5]}")
+    if twice := sorted({sq for sq in named if None not in sq and named.count(sq) > 1}):
+        out.append(f"openGrid cited: the clues name these squares more than once: {twice[:5]}")
+    if missed := sorted({*every} - {*named}):
+        out.append(f"openGrid cited: no clue names these squares: {missed[:5]}")
+    return out
 
 
 def ref_parts(puzzle, ref):
     """(the column, the row) that the reference `ref` names, each None where it names none of the grid's."""
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if has_sheets(puzzle):
+        return sheets_of(puzzle).get(ref[0], {}).get((int(ref[1]), int(ref[2])), (None, None))
     if ref.isdigit():
         x, y = (v if v < n else None for v, n in zip((int(ref[:2]), int(ref[2:])), size))
         return x, size[1] - 1 - y if y is not None and option(puzzle, "northing") else y
@@ -268,7 +330,8 @@ def squares_said(puzzle, item):
     """What the clue of the line `item` of a `cited` page says of the square of each letter, in order: ref_parts of each reference."""
     if index_marks.filed(puzzle):
         return index_marks.squares(puzzle, item)
-    return first_last(puzzle, item) if option(puzzle, "firstLast") else [ref_parts(puzzle, ref) for ref in printed_refs(item)]
+    return first_last(puzzle, item) if option(puzzle, "firstLast") else [
+        ref_parts(puzzle, ref) for ref in printed_refs(item, has_sheets(puzzle))]
 
 
 def cited_path(puzzle, item):
@@ -296,7 +359,7 @@ def cited_answers(puzzle, held, said=None):
     the reference does name holds the letter."""
     out, said = {}, dict(said or {})
     for cid, item in off_grid(puzzle):
-        refs, squares = printed_refs(item), []
+        refs, squares = printed_refs(item, has_sheets(puzzle)), []
         parts, word = squares_said(puzzle, item), said.pop(cid, None)
         if not any(None in sq for sq in parts):
             if word:
@@ -350,7 +413,7 @@ def cited_page_faults(puzzle):
             out.append(f"openGrid cited: line {name}: its clue lists {len(refs)} squares and counts {count}")
         elif not any(None not in ref for ref in refs):
             out.append(f"openGrid cited: line {name}: none of its references names a square of the grid")
-    return out
+    return out + (sheet_faults(puzzle) if has_sheets(puzzle) else [])
 
 
 def cited_faults(puzzle, letters):
@@ -1245,13 +1308,18 @@ def typed_way(text):
     the lines of a list the preamble says are unclued without saying which (unclued_faults).
     "bars-counted" says the labels of an `edge` page count the bars of their lines (counted_faults), and "crosses" that its first clues are to the
     strokes drawn over the squares (cross_faults).
-    After another way, its OPTIONS: "cardinal stops unprinted", "plain morse". ValueError for anything else."""
+    After another way, its OPTIONS: "cardinal stops unprinted", "plain morse", and after `cited` the `sheets` of a map (sheets_of):
+    "cited sheets=U:0,0,3,4,73;Q:3,0,10,4,03". ValueError for anything else."""
     if not text:
         return True
     if text == "own-names":
         return {"ownNames": True}
     way, *more = text.split()
     if way != "edge":
+        if way == "cited" and len(more) == 1 and (m := re.fullmatch(rf"sheets=([A-Z]:{SHEET.pattern}(?:;[A-Z]:{SHEET.pattern})*)", more[0])):
+            pairs = [sheet.split(":") for sheet in m[1].split(";")]
+            if len(dict(pairs)) == len(pairs):
+                return {"way": way, "sheets": dict(pairs)}
         spare = "spare-twos" in more    # the row's words are then the preamble's, for `spareTwos` (file_typed_pages.open_puzzle)
         more = [word for word in more if word != "spare-twos"]
         if way not in WAYS or any(way not in OPTIONS.get(word, ()) for word in more) or spare and "barred" not in more:
@@ -6290,6 +6358,8 @@ def faults(puzzle):
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
         out.append("openGrid: `elided` is of a `feet` page")
+    if has_sheets(puzzle) and way_of(puzzle) != "cited":
+        out.append("openGrid: `sheets` are of a `cited` page")
     if why := part_page_faults(puzzle) + offset_page_faults(puzzle) + two_fill_page_faults(puzzle) + apart_faults(puzzle):
         return out + why
     if way_of(puzzle) == "cited":
