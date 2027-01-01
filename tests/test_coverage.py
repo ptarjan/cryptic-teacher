@@ -504,6 +504,8 @@ cov._gale_docs = lambda: ({"TGRH/1971-04-09": {"why": cov.NO_ISSUE}, "TGRH/1955-
                            "TGRH/1926-05-06": {"doc": "a1"}, "TGRH/1971-01-02": {"why": "no crossword"}, "LSNR/1950-12-20": {"doc": "a1"}}, {"A1"})
 assert [cov.scanless("telegraph", d) for d in ("1971-04-09", "1955-04-05", "1926-05-06", "1971-01-02")] == \
     [("none", "no-issue-holiday"), ("none", "no-issue"), ("gale", "page-held"), ("gale", "not-listed")]
+# An issue that says it printed no crossword leaves the target too, though its page is held.
+assert cov.no_issue("telegraph", "1977-01-03") == "no-issue"
 assert cov.gale_cause("listener", "1950-12-23") == "by-hand-only"
 assert cov.gale_cause("listener", "1950-12-23", 4) == "page-held"
 cov._gale_docs = _docs

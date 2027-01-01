@@ -241,7 +241,7 @@ def _causes():
         "none that day", False, False)
     out[("none", "no-issue")] = Cause(
         "tools/gale_docs.py", "no issue printed or held: Gale's list of the paper's issues has none that day (a strike, "
-        "as in March-April 1955, or an issue lost to the archive)", False, False)
+        "as in March-April 1955, or an issue lost to the archive), or the issue says no crossword was printed", False, False)
     out[("none", "not-in-gale")] = Cause(
         "tools/gale_docs.py", "not in Gale: its issue's contents name no such crossword (gale_docs.absent), and no other "
         "free source prints it", False, False)
@@ -903,6 +903,8 @@ def gale_spans():
 #: Times' unlisted dates of 1930-72 are Good Fridays, Boxing Days and strikes too, but for 3 with an issue.
 NO_ISSUE_SERIES = ("telegraph", "times")
 NO_ISSUE = "Gale has no issue that day"
+#: Dates whose issue is held and says on its own page that no crossword was printed, counted as "no-issue".
+NO_CROSSWORD_PRINTED = {"telegraph": ("1977-01-03",)}
 
 
 def public_holiday(day):
@@ -921,6 +923,8 @@ def no_issue(series, date):
     has none (its lookup's "why"); else None. An issue whose contents name no crossword is not one."""
     if series not in NO_ISSUE_SERIES:
         return None
+    if date in NO_CROSSWORD_PRINTED.get(series, ()):
+        return "no-issue-holiday" if public_holiday(datetime.date.fromisoformat(date)) else "no-issue"
     docs = _gale_docs()[0]
     if not any((docs.get(prefix + date) or {}).get("why") == NO_ISSUE for prefix in gale_keys().get(series, ())):
         return None
