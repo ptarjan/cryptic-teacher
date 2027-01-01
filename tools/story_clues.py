@@ -46,6 +46,12 @@ REFERRED = re.compile(r"(\d{1,2})\.?\s*([a-z])\.?")
 #: The star a page's footnote explains, between a cite's number and its way, "34**U"; and a chain of bare numbers before one with a way, "27-14-28A".
 STARRED = re.compile(r"(?<=\d)\*+(?=[ABDRU](?![A-Za-z]))")
 CHAINED = re.compile(r"(?<![\d,.])((?:\d{1,2}-)+\d{1,2})([ABDRU])(?![A-Za-z])")
+#: A page's own word that its bracketed counts are of words, not letters: "the numbers in brackets indicate the number of words in the answer".
+WORD_COUNTS = re.compile(r"\bnumbers? in brackets (?:indicates?|gives?|is|are) the number of words in (?:the|each) answers?\b")
+#: The heading over the clues, which one typist sets in the running text and another leaves out: "Humpty-Dumpty-ish! CLUES Watts Ena Name?"
+HEADING = re.compile(r"(?<=[.!?:])\s+(?:CLUES|Clues:)(?=\s+[^\sa-z])")
+#: The row of stars between a page's instructions and its story.
+STARS = re.compile(r"(?:\*\s*){3}(?=[^\s*])")
 BLANK = re.compile(r"\u2026|\.(?:\s?\.){2,3}")
 
 
@@ -160,13 +166,14 @@ def referred(lines, table, rows, at, head):
 
 
 def split(text):
-    """(the instructions, the story) of `text`: the story starts at the first sentence after the page's key, or its count of unclued lights, that cites."""
-    start = max((m.end() for rule in (KEY, UNCLUED) for m in rule.finditer(text)), default=0)
+    """(the instructions, the story) of `text`: the story starts at the first sentence after the page's key, or its count of unclued lights, that cites.
+    A key with no cite after it is printed at the story's foot and stays in it: "... any further 23A. A=Across, D=Down, R=Reversed, U=Up."."""
+    start = max((m.end() for rule in (KEY, UNCLUED) for m in rule.finditer(text) if cites(text[m.end():])), default=0)
     first = next((at for *_, at in cites(text[start:])), None)
     if first is None:
         return text, ""
     start += max((m.end() for m in SENTENCE.finditer(text[start:start + first])), default=0)
-    return text[:start].strip(), text[start:].strip()
+    return text[:start].strip(), re.sub(rf"^{STARS.pattern}", "", text[start:].strip())
 
 
 def diagonal(rows, at, ends):
@@ -249,9 +256,12 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
     row of paper_error_notes.json, for a cite the paper misprinted (mended)."""
     if len(texts) < 2 or len(grids) < 2 or len(numbers) < 2:
         return None
+    # where one typist set the heading, the story starts under it: the pages' words are then held to one another without it
+    headed = next((parts for t in texts if head is None and len(parts := HEADING.split(t)) == 2 and cites(parts[1])), None)
+    texts = [HEADING.sub(" ", t) for t in texts] if headed else texts
     # the anagram mark says nothing of the light: the cites are read without it, the filed words keep it
     unmarked = (lambda t: ANAGRAM_MARK.sub(r"\1", t)) if ANAGRAM_KEY.search(f"{head or ''} {texts[0]}") else lambda t: t
-    preamble, story = split(texts[0]) if head is None else (head, texts[0])
+    preamble, story = [part.strip() for part in headed] if headed else split(texts[0]) if head is None else (head, texts[0])
     rows, at = grids[0], numbers[0]
     starts, through = collections.defaultdict(dict), set()
     for (_, way), cells in rg.light_cells(rows).items():
@@ -261,7 +271,8 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
     lights = {(n, way) for n, ways in starts.items() for way in ways}
     printed, story = story, mended(unmarked(story), note, starts)
     said_text = unmarked(texts[0])
-    found = joined(cites(story), story, starts)
+    worded = bool(WORD_COUNTS.search(preamble))  # its counts are of words, and hold a light to that many squares at least
+    found = cites(story) if worded else joined(cites(story), story, starts)
     named = {n for chain, *_ in found for n, *_ in chain}
     if not lights or len(named & set(starts)) < SHARE * len(starts):
         return None
@@ -318,7 +329,7 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
             ways[n, have[0]].add(back)
             size += starts[n][have[0]] + short
         else:
-            if count and count != size and not (len(chain) == 1 and count > size and f"{chain[0][0]}-{have[0]}" in over):
+            if count and (count > size if worded else count != size) and not (len(chain) == 1 and count > size and f"{chain[0][0]}-{have[0]}" in over):
                 bad.append(f"{said!r} ({size} squares)")
     if bad:
         return None, f"held: clues in running text: {len(bad)} cites do not fit the grid: {'; '.join(bad[:6])}"

@@ -230,5 +230,33 @@ def test_a_table_names_the_line_each_light_is_in():
     assert "leaves out" in story_clues.referred(lines, where, rows, AT, head)
 
 
+def test_a_count_of_words_is_no_length():
+    """The Listener No 1079: "the numbers in brackets indicate the number of words in the answer"."""
+    said = "The numbers in brackets indicate the number of words in the answer. "
+    worded = STORY.replace("1A (5)", "1A (2)").replace("1D (5)", "1D (1)")
+    found, why = read(said + worded)
+    assert why is None, why
+    assert found["story"] == worded, found
+    assert "cites do not fit" in read(worded)[1], "a page that does not say so"
+    assert "cites do not fit" in read(said + worded.replace("1A (2)", "1A (6)"))[1], "more words than squares"
+
+
+def test_a_heading_one_typist_set_is_where_the_story_starts():
+    """The Listener No 304: "Humpty-Dumpty-ish! CLUES Watts Ena Name?"."""
+    bare = "All are names. " + STORY
+    found, why = read("All are names. CLUES " + STORY, bare)
+    assert why is None, why
+    assert (found["preamble"], found["story"]) == ("All are names.", STORY), found
+    found, why = read("All are names. NAMES " + STORY, bare)
+    assert why, "any other word only one reader has still holds the page"
+
+
+def test_a_key_at_the_foot_stays_in_the_story():
+    """The Listener No 1643: the story ends "A=Across, D=Down, R=Reversed, U=Up."."""
+    found, why = read("* * * " + STORY + " B = Back : U = Up.")
+    assert why is None, why
+    assert found["story"].endswith("U = Up.") and not found["preamble"].endswith("U = Up."), found
+
+
 if __name__ == "__main__":
     _calls.run(globals())

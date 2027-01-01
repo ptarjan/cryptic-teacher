@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # light_cites takes a lettered cite after an initial ("B.38A"), and damaged_print lays lost letters on a running-clues page's
+    # one text: the first is asked of typed preambles and stories, the second of rows of listener_shape_eye.tsv, and no kept
+    # read or join has either. Reasoned, not measured on kept results. The keys named are those the results stand under.
+    "27116c9732a5c27d": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "12707955c443899e": "ce0ddecb732bee9e",  # file_gale_listener's join_key
     # downloads.page_folder / PAGE_FOLDERS (local_config page_folders): which copy of a file is opened on a machine that keeps
     # some media folders itself, never what is in it. Reasoned: with no page_folders every path is what it was.
     "bce8b4e928349a51": "9fe468dbcdfc6ac5",  # the readKey: laptop_ocr.read_key, warm_first

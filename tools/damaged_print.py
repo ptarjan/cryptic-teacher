@@ -29,6 +29,8 @@ from groups import entry_id, is_pointer
 MARK = "\u25af"
 #: The most letters one place may have lost, where nothing is restored there.
 MOST = 2
+#: The name `damagedClues` gives the one text of a page whose clues are a story (`runningClues`), whose lights have no clue of their own.
+STORY = "story"
 UNREAD = re.compile(r"\{\?\}|\[\?\]")
 RUN = re.compile(MARK + "+")
 #: A run of letters and marks: what stands between spaces, hyphens, apostrophes and stops.
@@ -111,6 +113,12 @@ def read_otherwise(text, places, others):
 def lay(puzzle, places):
     """Put `places` ({"3-down": [{"lost": 1}]}) on the clues they name as `damaged`; why the page is held, or None."""
     clues = {entry_id(e): e.get("clue") or {} for e in puzzle["entries"]}
+    lines = puzzle.get("offGrid") or []
+    if STORY in places and puzzle.get("runningClues") is True and len(lines) == 1:
+        clue = clues[STORY] = lines[0]["clue"]  # a word lost whole has one mark already (preambles_agreed)
+        spots, left = re.compile(f"{UNREAD.pattern}|{MARK}"), iter(places[STORY])
+        if len(spots.findall(clue["text"])) == len(places[STORY]):
+            clue["text"] = spots.sub(lambda _: MARK * next(left)["lost"], clue["text"])
     for light, said in places.items():
         if text := clues.get(light, {}).get("text"):
             clues[light]["text"] = remarked(text, said)

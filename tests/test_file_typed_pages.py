@@ -1659,6 +1659,22 @@ def test_our_reader_s_grid_less_a_narrower_foot_tries_the_typed_one():
     assert "our reader's grid is" in typed.unlike_ours(ours(body), [*body, "#..."], at)[1]
 
 
+def test_examples_in_capitals_are_no_prize_notice():
+    """Listener 3083: EDITOR is one of four words with letters in common."""
+    said = "Each rung is a word with five letters in common with its neighbours (e.g. DISTIL, LISTED, STRIDE, EDITOR, etc). All clues are normal."
+    assert not typed.loose_notice(said)
+    for notice in (said + " Send entries to the Editor by the closing date.", "Solutions to THE EDITOR, THE TIMES, LONDON. All clues are normal.",
+                   said.replace("(e.g. DISTIL, LISTED, STRIDE, EDITOR, etc)", "(e.g. by post to the EDITOR)")):
+        assert typed.loose_notice(notice), notice
+
+
+def test_a_slash_the_preamble_explains_is_no_paragraph_mark():
+    """Listener 3619: '; / means "divided by"'."""
+    sign = 'The sign ^ means "to the power of"; / means "divided by".'
+    assert not typed.PARAGRAPH_MARK.search(sign)
+    assert typed.PARAGRAPH_MARK.sub(" ", "Clues are normal. / Solvers must shade it.") == "Clues are normal. Solvers must shade it."
+
+
 #: Listener 3203's words.
 BRACKETS_COUNT = ("Across clues by row I-X consist of clues to one or more answers (in entry order, run together but not "
                   "overlapping) as indicated by the bracketed numbers.")

@@ -8236,6 +8236,10 @@ AWARDS = re.compile(r"\b(?:will|shall|is\s+to|are\s+to)\s+(?:each\s+)?(?:receive
 OTHER_EDITOR = re.compile(r"\bEditor\s+of\s+_?((?!The\b|THE\b|Listener\b|LISTENER\b)[A-Z][\w'\u2019]*(?:\s+[A-Z][\w'\u2019]*)*)")
 
 
+#: Examples a preamble lists in capitals, "(e.g. DISTIL, LISTED, STRIDE, EDITOR, etc)" (Listener 3083): words, and no notice.
+EXAMPLES = re.compile(r"\(e\.g\.,?\s+[A-Z]+(?:,\s+[A-Z]+){2,}(?:,?\s+etc\.?)?\)")
+
+
 def loose_notice(text):
     """Whether `text`, read alike as a preamble, holds the competition's notice, which is none of it. A sentence that says who
     wins what, after one that instructs the solver, is the preamble's own though it names the Editor or a book token
@@ -8245,6 +8249,7 @@ def loose_notice(text):
     import gale_preamble
     for name in OTHER_EDITOR.findall(text):  # that editor, by the paper's name before or after, is not the notice's
         text = re.sub(rf"\bEditor(?=\s+of\s+_?{re.escape(name)})|(?<={re.escape(name)} )Editor\b", "editor", text)
+    text = EXAMPLES.sub(lambda m: m[0].lower(), text)
     told = False
     for sentence in boilerplate._sentences(text):
         own = told and AWARDS.search(sentence) and not re.search(r"closing\s*date|marked", sentence, re.IGNORECASE)
@@ -8262,8 +8267,9 @@ def underscores_in(text):
     return re.sub(r"(?<=\w)([.,;:!?]+)_(?!\w)", r"_\1", text or "")
 
 
-#: The " / " a typist writes where a preamble starts a new paragraph: after a sentence's stop.
-PARAGRAPH_MARK = re.compile(r"(?<=[.!?:;]) / (?=\S)")
+#: The " / " a typist writes where a preamble starts a new paragraph: after a sentence's stop. A sign the preamble explains is
+#: its own: "; / means "divided by"" (Listener 3619).
+PARAGRAPH_MARK = re.compile(r"(?<=[.!?:;]) / (?=\S)(?!(?:means|is|signifies|denotes|stands\s+for)\b)")
 
 
 def preamble_of(own, notes, looks=None):

@@ -164,4 +164,20 @@ check("another word of its length is no quote of it", not hint(one, {"explanatio
 check("a run is told the restored words, and how wordplay takes their letters",
       "'old' is restored" in dp.told(two) and "`gives`" in dp.told(two) and "`gives`" not in dp.told(LATIN))
 
+# --- a page whose clues are a story has one text, and "story" names it (Listener 1137: "they ferri d to Fowey") ---
+STORY = {"story": [{"lost": 1}, {"lost": 2}]}
+
+
+def told_as_story(running=True, text="They ferri{?}d 1A to{?} 2D", said=STORY):
+    page = {**puzzle({}), "offGrid": [{"clue": {"text": text}}], **({"runningClues": True} if running else {})}
+    return dp.lay(page, said), page["offGrid"][0]["clue"]
+
+
+check("a story's lost letters are marked in its one text", told_as_story() == (
+    None, {"text": "They ferri\u25afd 1A to\u25af\u25af 2D", "damaged": STORY["story"]}))
+check("on a page with a clue for each light `story` names nothing", str(told_as_story(False)[0]).startswith("held: the damage told of story"))
+check("nor is a story with fewer typed gaps than told filed", str(told_as_story(text="They ferri{?}d 1A")[0]).startswith("held"))
+check("nor one that lost a whole word", "whole word" in str(told_as_story(text="you {?} 1A", said={"story": [{"lost": 2}]})[0]))
+
+
 sys.exit(1 if fails else 0)
