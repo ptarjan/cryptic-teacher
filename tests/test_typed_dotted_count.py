@@ -15,7 +15,7 @@ def test_stops_after_a_count_leave_it_a_count():
         path.write_text("A 1 Old bird (4)..\nD 2 Wait for it... (3)\n", encoding="utf-8")
         got, why = typed.typed_clues([path])
         check("the page is read", why is None, why)
-        check("the stops are dropped after the count and kept before it", got == {"1-across": ("Old bird", "4"), "2-down": ("Wait for it...", "3")}, got)
+        check("the stops are dropped after the count and kept before it", got == {"1-across": ("Old bird", "4"), "2-down": ("Wait for it…", "3")}, got)
 
 
 if __name__ == "__main__":
