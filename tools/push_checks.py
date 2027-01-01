@@ -3,10 +3,11 @@
 
     python3 tools/push_checks.py [BASE]     # tools/push_checked.sh; BASE default origin/master; exit 1 names what it refuses
 
-It refuses two things. A commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
+It refuses three things. A commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
 but for the few files tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public).
 And a fast-tier test this push leaves opening a puzzle the light checkout lacks (tools/light_named.py), which turns
-every deploy check red. Every other rule is CI's, after the push.
+every deploy check red. And a module rule web/app/ newly breaks (tools/app_rules.js): app.js is not built, so the whole
+deploy stops. Every other rule is CI's, after the push.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
     python3 tools/push_checks.py --quick BASE TIP    # --hold, but for puzzles the validator has not answered for in this push
@@ -35,6 +36,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import drop_credit
@@ -625,6 +627,22 @@ def arrived(base, tip, asked):
             *(f"{table} {p}" for (table, _), f in sorted(faults.items()) for p in f.problems)]
 
 
+def app_problems(rev):
+    """The module rules web/app/ breaks as `rev` has it, a line each."""
+    with tempfile.TemporaryDirectory() as root:
+        tar = subprocess.run(["git", "-C", str(REPO), "archive", rev, "web/app"], capture_output=True, check=True)
+        subprocess.run(["tar", "-x", "-C", root], input=tar.stdout, check=True)
+        said = subprocess.run(["node", str(ROOT / "tools" / "web_build.js"), "--check", root], capture_output=True,
+                              text=True, check=True).stdout
+    return [line.strip() for line in said.splitlines() if line.strip()]
+
+
+def new_app_problems(base):
+    if not git("diff", "--name-only", f"{base}...{HEAD}", "--", "web/app", text=True).strip():
+        return []
+    return new_only(app_problems(HEAD), app_problems(base))
+
+
 def main(argv):
     global REPO
     sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
@@ -651,6 +669,7 @@ def main(argv):
     # Only what this push brings: a fault master already has holds no one else's push.
     if unlisted := light_named.problems(REPO, HEAD):
         bad += new_only(unlisted, light_named.problems(REPO, base))
+    bad += new_app_problems(base)
     for problem in bad:
         print(f"push_checks: {problem}")
     return 1 if bad else 0

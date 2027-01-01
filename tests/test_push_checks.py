@@ -341,5 +341,21 @@ def test_a_slow_check_says_what_took_the_time(tmp_path):
     assert rc == 0 and " for 3 files, " in err and "schema 0." in err, err
 
 
+def test_a_push_that_newly_breaks_an_app_module_rule(tmp_path, monkeypatch):
+    values, board = "web/app/values.js", "web/app/board.js"
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    monkeypatch.setattr(push_checks, "app_problems", lambda rev: [
+        line for line in ["both declare HALF"]
+        if "HALF" in push_checks.git("show", f"{rev}:{board}", text=True)])
+    push(tmp_path, {values: "export const HALF = 1;\n", board: "let a;\n"})
+    push(tmp_path, {board: "const HALF = 2;\n"})
+    assert push_checks.new_app_problems("HEAD^") == ["both declare HALF"]
+    push(tmp_path, {board: "const HALF = 3;\n"})
+    assert push_checks.new_app_problems("HEAD^") == []   # master's own fault holds no one else's push
+    push(tmp_path, {"README": "x"})
+    assert push_checks.new_app_problems("HEAD^") == []
+
+
 if __name__ == "__main__":
     _calls.run(globals())
