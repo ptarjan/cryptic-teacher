@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "PREDICATE",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "COLLISIONS",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "UNRULED",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TOPIC",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ABOLISH",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,56 @@
    "clue": {
     "text": "Anticipates being confused without a cleaning agent.",
     "enumeration": "10"
+   },
+   "solution": "ANTISEPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cleaning agent",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being confused",
+       "at": 12,
+       "note": "things in confusion are out of their proper order, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 27,
+         "note": "without means lacking, so something has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anticipates",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with no soap or detergent looks ahead while in a muddle.",
+     "walkthrough": "'Without a cleaning agent' reads as one phrase, but the break falls after 'a', the one letter to lose.",
+     "definitionFit": "Such a substance cleans a wound by killing the germs on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -42,6 +125,55 @@
    "clue": {
     "text": "If an American soldier led them, they'd become much bigger.",
     "enumeration": "4"
+   },
+   "solution": "ANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If an American soldier led them, they'd become much bigger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "If",
+       "at": 0,
+       "note": "if sets up a supposed case: the longer word exists only when the extra piece is there, so take it away"
+      },
+      {
+       "text": "led them, they'd become",
+       "at": 23,
+       "note": "to lead is to go in front, so the piece at the front belongs to the longer word only and has to come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much bigger",
+       "at": 47,
+       "gives": "GIANTS",
+       "note": "giants are much bigger than ordinary creatures"
+      },
+      {
+       "words": "an American soldier",
+       "at": 3,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Troops would grow in strength under a commander from the United States.",
+     "walkthrough": "The clue works forwards from the answer: put the soldier in front of these tiny creatures and they turn enormous.",
+     "definitionFit": "These insects are tiny, so becoming much bigger would be a real change for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "led"
+    }
    }
   },
   {
@@ -66,13 +198,42 @@
      }
     ]
    },
+   "solution": "THEFACE",
    "group": [
     "2-down",
     "26-down",
     "19-across",
     "24-across",
     "3-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Features equivalent to many ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Features equivalent to many ways",
+       "at": 0,
+       "note": "features make up a person's looks, and ways are the slopes in a shipyard down which a new vessel slides into the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some characteristics are as good as having lots of methods.",
+     "walkthrough": "The line is from Marlowe's play Doctor Faustus, about Helen of Troy. Her looks sent a great fleet to sea, the work of many slipways.",
+     "definitionFit": "Helen of Troy's beauty sent the Greek fleet to war, so her looks did the work of many slipways."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +245,8 @@
    "length": 5,
    "clue": {
     "text": "See 2 down."
-   }
+   },
+   "solution": "SHIPS"
   },
   {
    "number": 4,
@@ -97,6 +259,30 @@
    "clue": {
     "text": "Base things on something other than the subject under discussion.",
     "enumeration": "9"
+   },
+   "solution": "PREDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Base things on",
+      "at": 0,
+      "meaning": "a verb: to found an argument or a claim on something"
+     },
+     {
+      "text": "something other than the subject under discussion",
+      "at": 15,
+      "meaning": "a noun from grammar: the part of a sentence that says something about the subject"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Subject' is the grammatical one, not a matter being talked about.",
+     "definitionFit": "As a verb it means to found a statement on something; as a noun it is the part of a sentence that is not the subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "subject"
+    }
    }
   },
   {
@@ -110,6 +296,49 @@
    "clue": {
     "text": "Want work? Try in addition to make it with this water.",
     "enumeration": "5"
+   },
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in addition to make it with",
+       "at": 15,
+       "note": "the longer word is made by an addition, so go back to the answer by taking the added piece off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Want work",
+       "at": 0,
+       "gives": "INDUSTRY",
+       "note": "industry is work, which is what is wanted here"
+      },
+      {
+       "words": "Try",
+       "at": 11,
+       "gives": "TRY",
+       "note": "the word try is used as its own three letters"
+      }
+     ]
+    },
+    "answerIsThis": true,
+    "explanation": {
+     "surface": "A job adviser suggests an extra effort involving some water.",
+     "walkthrough": "The clue runs forwards from the answer: this river with 'Try' added becomes the work that is wanted.",
+     "definitionFit": "It is the great river that flows through Pakistan to the Arabian Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Try"
+    }
    }
   },
   {
@@ -123,6 +352,77 @@
    "clue": {
     "text": "No back-twist on 12 to make this box.",
     "enumeration": "4"
+   },
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this box",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 20,
+       "note": "to make one thing out of another is to build it afresh from the same parts, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No",
+         "at": 0,
+         "note": "no means there is none of something, so a run of letters has to be taken away"
+        },
+        {
+         "text": "on",
+         "at": 14,
+         "note": "on points to the longer word from which something is to be missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "12",
+         "at": 17,
+         "gives": "PARSNIPS",
+         "note": "the number points to the solution at 12 across, a root vegetable in the plural"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 3,
+           "note": "back means going the other way, so a piece is read from its end to its start"
+          }
+         ],
+         "parts": [
+          {
+           "words": "twist",
+           "at": 8,
+           "gives": "SPIN",
+           "note": "to twist is to turn round and round, as a dancer or a top does"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for building a crate warn against a wrong turn.",
+     "walkthrough": "The hyphen in 'back-twist' is a disguise: 'back' tells you what to do with a synonym of 'twist'. The box is a fight, not a container.",
+     "definitionFit": "Both are verbs for what fighters do in the ring, especially in light practice bouts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -142,6 +442,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRORATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "According to a certain rate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "thereof",
+       "at": 39,
+       "note": "thereof means 'of that', so the words just before it are the material the answer is made of"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or a part",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charge is worked out at a fixed price, or some fraction of it.",
+     "walkthrough": "'Or a part thereof' sounds like the small print of a tariff, but its words supply the letters.",
+     "definitionFit": "The Latin phrase means in proportion, as when a part-time worker is paid a share of the full wage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -154,7 +488,8 @@
    "length": 10,
    "clue": {
     "text": "See 10 across."
-   }
+   },
+   "solution": "RESISTANCE"
   },
   {
    "number": 9,
@@ -167,6 +502,47 @@
    "clue": {
     "text": "Swift, perhaps, but not exactly as the artist is.",
     "enumeration": "8"
+   },
+   "solution": "SATIRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but not exactly as",
+       "at": 16,
+       "note": "not exactly as something is means it is changed from how it stands, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the artist",
+       "at": 35,
+       "gives": "ARTIST",
+       "note": "the word artist is used as its own letters"
+      },
+      {
+       "words": "is",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is probably quick, though not in quite the same way as the painter.",
+     "walkthrough": "'Swift' looks like an adjective or a bird; it is Jonathan Swift, the author of Gulliver's Travels.",
+     "definitionFit": "Jonathan Swift mocked the follies of his age in Gulliver's Travels, so he is an example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
    }
   },
   {
@@ -191,11 +567,40 @@
      }
     ]
    },
+   "solution": "THELINE",
    "group": [
     "10-across",
     "27-across",
     "8-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wire should obviously be either thicker or have better conductivity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This wire should obviously be either thicker or have better conductivity",
+       "at": 0,
+       "note": "a fat wire, or one of a good conductor, lets current through more easily; the familiar phrase means the easiest course to take"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrician grumbles that the wiring is not up to the job.",
+     "walkthrough": "The electrical facts are sound: a thicker wire, or one of a better conductor, opposes the current less. The everyday phrase is about taking the easy way out.",
+     "definitionFit": "Electricians measure how much a wire opposes the current in ohms, and this description asks for the wire with the fewest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wire"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,6 +613,34 @@
    "clue": {
     "text": "Did George find one of them so grand?",
     "enumeration": "7"
+   },
+   "solution": "DRAGONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did George find one of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "so grand",
+       "at": 28,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks whether George ever came across anything as splendid.",
+     "walkthrough": "George looks like any acquaintance; he is England's patron saint, famous for the beast he killed.",
+     "definitionFit": "Saint George slew one of these fire-breathing monsters in the legend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "George"
+    }
    }
   },
   {
@@ -221,6 +654,41 @@
    "clue": {
     "text": "Equal cuts of food.",
     "enumeration": "8"
+   },
+   "solution": "PARSNIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Equal",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par means equality, as in 'on a par with'"
+      },
+      {
+       "words": "cuts",
+       "at": 6,
+       "gives": "SNIPS",
+       "note": "snips are small cuts made with scissors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher shares out portions of meat of the same size.",
+     "walkthrough": "'Cuts of food' suggests joints of meat, but the food is a vegetable.",
+     "definitionFit": "These are pale, sweet root vegetables, often served roasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cuts"
+    }
    }
   },
   {
@@ -234,6 +702,36 @@
    "clue": {
     "text": "Self-announcement of the master scientist of the religious leaders?",
     "enumeration": "5"
+   },
+   "solution": "IMAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the religious leaders",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM A MS",
+     "parts": [
+      {
+       "words": "Self-announcement of the master scientist",
+       "at": 0,
+       "note": "MS is the American abbreviation for Master of Science, and a holder of that degree could introduce themselves this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great scientist proclaims himself to the clergy.",
+     "walkthrough": "'Master scientist' is a graduate with a master's degree in science, not a genius.",
+     "definitionFit": "They lead the prayers in mosques."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "master"
+    }
    }
   },
   {
@@ -247,6 +745,35 @@
    "clue": {
     "text": "Such meetings are usually unscheduled.",
     "enumeration": "10"
+   },
+   "solution": "COLLISIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such meetings are usually unscheduled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such meetings are usually unscheduled",
+       "at": 0,
+       "note": "two moving vehicles can meet as well as two people, and nobody plans for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some business gatherings are called without being put in the diary.",
+     "walkthrough": "The meetings are not of people round a table but of things that run into each other.",
+     "definitionFit": "Cars or ships that crash have met by accident, not by appointment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meetings"
+    }
    }
   },
   {
@@ -260,6 +787,34 @@
    "clue": {
     "text": "Works with a rope.",
     "enumeration": "5"
+   },
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Works",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "a rope",
+       "at": 11,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor or a steeplejack earns a living with a line.",
+     "walkthrough": "'Works' looks like a verb, but it is a plural noun here.",
+     "definitionFit": "It is the Latin plural of 'opus', a composer's or writer's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Works"
+    }
    }
   },
   {
@@ -273,6 +828,45 @@
    "clue": {
     "text": "Take a card in a fast shuffle? It's simple!",
     "enumeration": "8"
+   },
+   "solution": "ARCADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's simple",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take tells the solver to pick up some words and use them"
+      },
+      {
+       "text": "fast shuffle",
+       "at": 17,
+       "note": "to shuffle is to mix up the order, as a dealer does with a pack"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a card in a",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conjuror invites you to draw from the pack and says there is nothing to it.",
+     "walkthrough": "'A' before 'fast' is part of the material, not of the instruction. Arcadia was the Greek region poets made a picture of innocent country life.",
+     "definitionFit": "The word describes an idyllic, rustic way of life, free of complication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "card"
+    }
    }
   },
   {
@@ -286,6 +880,40 @@
    "clue": {
     "text": "Cross-section of our life caught in a camera.",
     "enumeration": "9"
+   },
+   "solution": "AMERICANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross-section of our life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "caught",
+       "at": 26,
+       "note": "caught can mean tangled up, as in a net, so the letters are in a tangle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a camera",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snapshot records a typical slice of society.",
+     "walkthrough": "'Our' is the voice of The Nation, a New York magazine, so the life is that of the United States.",
+     "definitionFit": "Things typical of the history and culture of the United States give a picture of how its people live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {
@@ -299,6 +927,53 @@
    "clue": {
     "text": "Bundle up, and speak well of it; it's worked out very nicely.",
     "enumeration": "9"
+   },
+   "solution": "ELABORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's worked out very nicely",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bundle",
+         "at": 0,
+         "gives": "BALE",
+         "note": "a bale is a large bundle, as of hay or cotton"
+        }
+       ]
+      },
+      {
+       "words": "speak well of it",
+       "at": 15,
+       "gives": "ORATE",
+       "note": "to orate is to speak in the polished manner of a public speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wrap yourself warmly and praise the arrangement, which has turned out splendidly.",
+     "walkthrough": "'Bundle up' sounds like advice to dress warmly; the two words do separate jobs. 'Speak well' is about skill, not praise.",
+     "definitionFit": "As an adjective it describes something planned or made with great care and detail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bundle"
+    }
    }
   },
   {
@@ -321,7 +996,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "LAUNCHEDA"
   },
   {
    "number": 20,
@@ -334,6 +1010,30 @@
    "clue": {
     "text": "Blank paper is; anarchists want to be.",
     "enumeration": "7"
+   },
+   "solution": "UNRULED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blank paper is",
+      "at": 0,
+      "meaning": "plain paper has no lines printed across it"
+     },
+     {
+      "text": "anarchists want to be",
+      "at": 16,
+      "meaning": "anarchists want no government over them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The joke rests on two senses of 'rule': to draw a line, and to govern.",
+     "definitionFit": "Plain sheets carry no lines, and people who reject all government wish to live with nobody in charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blank"
+    }
    }
   },
   {
@@ -347,6 +1047,34 @@
    "clue": {
     "text": "A different kind of subject than the complement of 4.",
     "enumeration": "5"
+   },
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A different kind of subject than the complement of 4",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A different kind of subject than the complement of 4",
+       "at": 0,
+       "note": "4 down is a grammar term for one of the two parts of a sentence; the other part is called the subject, and another sense of that word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is offered a course unlike the one that goes with number four.",
+     "walkthrough": "In grammar the subject completes a sentence with 4 down. The subject wanted is the kind people talk about.",
+     "definitionFit": "A theme for conversation or an essay is a subject too, though not the grammatical one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
    }
   },
   {
@@ -360,6 +1088,41 @@
    "clue": {
     "text": "Mute female swans I've observed to be thoughtful.",
     "enumeration": "7"
+   },
+   "solution": "PENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "observed to be thoughtful",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mute female swans",
+       "at": 0,
+       "gives": "PENS",
+       "note": "a female swan is called a pen; the mute swan is a common species"
+      },
+      {
+       "words": "I've",
+       "at": 18,
+       "gives": "IVE",
+       "note": "I've gives its own letters, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher notices silent birds that seem lost in contemplation.",
+     "walkthrough": "'I've observed' reads as one phrase; cut it after 'I've'. 'Mute' names a species of swan and is not a silence signal.",
+     "definitionFit": "It describes someone who looks deep in reflection, often a little sadly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mute"
+    }
    }
   },
   {
@@ -373,6 +1136,34 @@
    "clue": {
     "text": "Rides the sort of thing horses are.",
     "enumeration": "5"
+   },
+   "solution": "SIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sort of thing horses are",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rides",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person gets about on horseback, or on something like it.",
+     "walkthrough": "'Rides' looks like the verb that goes with horses, but it only supplies letters.",
+     "definitionFit": "A stallion that fathers a foal is its sire, so horses are begotten in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rides"
+    }
    }
   },
   {
@@ -391,7 +1182,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THOUSAND"
   },
   {
    "number": 24,
@@ -404,6 +1196,52 @@
    "clue": {
     "text": "Paul's companion or the Roman emperor? Either could make it suit to a \"T.\"",
     "enumeration": "5"
+   },
+   "solution": "TITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paul's companion or the Roman emperor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to a \"T.\"",
+       "at": 65,
+       "gives": "T",
+       "note": "the letter T is printed for the solver to add"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Either could make it",
+         "at": 39,
+         "note": "to make one thing from another is to build it from the same parts, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suit",
+         "at": 60
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor might please either a saint's friend or a Caesar with a perfect fit.",
+     "walkthrough": "'To suit to a T' means to suit perfectly; here the phrase is taken at its word, as one word joined to one letter.",
+     "definitionFit": "One man of this name received a letter from Saint Paul in the New Testament; another ruled Rome from AD 79 to 81."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -416,7 +1254,8 @@
    "length": 5,
    "clue": {
     "text": "See 29 across."
-   }
+   },
+   "solution": "SHOWS"
   },
   {
    "number": 26,
@@ -434,7 +1273,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THAT"
   },
   {
    "number": 27,
@@ -456,7 +1296,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "OFLEAST"
   },
   {
    "number": 28,
@@ -469,6 +1310,35 @@
    "clue": {
     "text": "They tried to drink unsuccessfully.",
     "enumeration": "7"
+   },
+   "solution": "ABOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They tried to drink unsuccessfully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They tried to drink unsuccessfully",
+       "at": 0,
+       "note": "a verb is wanted between 'to' and 'drink'; the people are the American campaigners whose ban on alcohol lasted from 1920 to 1933"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some would-be boozers could not get the stuff down.",
+     "walkthrough": "'Drink' is a noun here, meaning alcohol, and 'they' are the supporters of Prohibition in the United States.",
+     "definitionFit": "Prohibitionists wanted to do away with alcohol, and their ban was repealed in 1933."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -503,10 +1373,34 @@
     "damagedCount": "▯,▯",
     "countFrom": "grid"
    },
+   "solution": "SIDE",
    "group": [
     "29-across",
     "25-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand-by on Midway",
+      "at": 13,
+      "meaning": "the midway is the part of an American fair or circus lined with minor attractions, which are its regular stand-by"
+     },
+     {
+      "text": "▯▯idently the flank is exposed",
+      "at": 34,
+      "meaning": "the first word is restored as 'Evidently'; a flank is the part of the body or army to left or right, and if it is exposed it can be seen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Midway' suggests the Pacific island and its 1942 battle, and 'flank' keeps up the military picture; the setting is a fairground.",
+     "definitionFit": "Fairgrounds have small extra attractions beside the main one, and a flank left uncovered is in plain view."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Midway"
+    }
+   }
   },
   {
    "number": 30,
@@ -519,6 +1413,40 @@
    "clue": {
     "text": "Men's assets scarcely disturb them; some find this disturbing!",
     "enumeration": "10"
+   },
+   "solution": "ASSESSMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some find this disturbing",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scarcely disturb them",
+       "at": 13,
+       "note": "to disturb things is to move them out of their places, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men's assets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rich men lose no sleep over their wealth, though others find that upsetting.",
+     "walkthrough": "'Disturb' and 'disturbing' do different jobs: one is the signal, the other describes a taxpayer's feelings.",
+     "definitionFit": "Having your property valued for tax, or your work judged, can be upsetting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "disturb"
+    }
    }
   }
  ]
