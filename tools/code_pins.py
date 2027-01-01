@@ -977,6 +977,10 @@ STANDS = {
     # only from --boards. So no kept read or join changes. Reasoned, not measured on kept results.
     "00dc8499f4a6d06e": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "55b0471f9a5cf8ff": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # Two bishops who answer one clue each their own way (open_grid's `bishops`, puzzle_integrity, Listener 873): asked only of that way, which no
+    # puzzle had and no reading writes. So no kept read or join changes. Reasoned, not measured on kept results.
+    "608adbc49cecc999": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "f9ba1b4b1f4659c8": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

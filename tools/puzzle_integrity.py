@@ -2314,7 +2314,8 @@ def loose_faults(puzzle):
         if several := item.get("alsoAnswers"):
             if item.get("answers") != 1 + len(several):
                 out.append(f"{name}: alsoAnswers with `answers` {item.get('answers')}, not {1 + len(several)}")
-            if not TWO_IN_ONE.search(puzzle.get("preamble") or ""):
+            # (open_grid.bishop_faults asks for a `bishops` page's own words)
+            if not TWO_IN_ONE.search(puzzle.get("preamble") or "") and open_grid.way_of(puzzle) != "bishops":
                 out.append(f"{name}: alsoAnswers, but the preamble does not say a clue gives two answers")
             if len({e.get("length") for e in lights}) > 1 or len(answer or "") % (1 + len(several)):
                 out.append(f"{name}: alsoAnswers, but its answers are not all of one length")
@@ -2335,7 +2336,7 @@ def loose_faults(puzzle):
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))
         if solved and "lights" not in item and item.get("answers", len(lights)) != len(lights) \
-                and not (open_grid.two_fills(puzzle) and not lights):     # (open_grid.two_fill_faults puts both answers in their light)
+                and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) == "bishops") and not lights):    # (open_grid lays both answers)
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
         if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')

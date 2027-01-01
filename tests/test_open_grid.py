@@ -2528,6 +2528,27 @@ def test_rounds_need_the_preambles_three_holes_a_line():
     assert any("72 lines" in why for why in open_grid.rounds_faults(said))
 
 
+def test_two_bishops_answer_each_clue_going_down_and_up():
+    """Listener 873: one goes down from a number's square of his colour and the other up from its other, as far as a pawn or the edge."""
+    said = ("The diagram is a chess-board with pawns acting as stops. Each light is a bishop's move. There are two bishops, one moving "
+            "always diagonally down on squares of his own colour, and his opponent correspondingly up. Both bishops answer the whole "
+            "clue in every case, but they return different answers.")
+
+    def page(answers=("SONO", "GOTO"), names=("1", "", "2"), **more):
+        line = {"clue": {"text": "x", "enumeration": "2"}, "answers": 2, "alsoAnswers": [{}]}
+        return {"preamble": said, "dimensions": {"cols": 3, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "bishops"}, "squareLabels": [list(names), list(names)],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []},
+                             "solution": word} for y, word in enumerate(("SOG", "NOT"))],
+                "offGrid": [{"heading": f"Moves to the {side}", "label": label, "solution": word, **line}
+                            for side, label, word in zip(("Right", "Left"), "12", answers)], **more}
+    assert open_grid.bishop_lights(page(), 0) == ([[[(0, 0), (1, 1)], [(0, 1), (1, 0)]], [[(2, 0), (1, 1)], [(2, 1), (1, 0)]]], None)
+    assert open_grid.faults(page()) == []
+    for why, wrong in (("is not two answers", page(answers=("NOSO", "GOTO"))), ("does not say that pawns", page(preamble="Two bishops.")),
+                       ("moves 1 squares", page(names=("2", "", "1"))), ("takes no", page(openGrid={"way": "bishops", "unprinted": True}))):
+        assert any(why in said for said in open_grid.faults(wrong)), why
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

@@ -333,6 +333,9 @@ OPEN_WAYS = {
                 "the one before, from its back-row square to a square of its kind in the bottom row. State each line's squares.",
     "bricks": "Each brick's line gives its word as `from` and states the squares of its brick left to right, top to bottom. The "
               "lines for the rows follow, the first at the bottom.",
+    "bishops": "Each clue has two answers, one for each bishop, each from a square that prints its number to the next pawn (a block) or "
+               "the edge, diagonally to the side its list's heading says: one bishop always goes down, the other always up, on the "
+               "other colour. Give the two end to end, the one going down first.",
     "series": "The lines take, in clue order, the squares that the preamble's digit series name in overlapping pairs, one chain "
               "after another. State each line's squares.",
     "golf": "The grid is a golf course. A line with a number is a hole: from its tee (printed for 1 and 10, else beside the green "

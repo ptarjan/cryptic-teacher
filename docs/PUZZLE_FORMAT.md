@@ -960,6 +960,11 @@ after another. The squares on no chain are as many as the preamble says. Each li
 its answer loses, and row clues in order from the bottom. Each brick's line states its `path`, left to right and top to
 bottom, and keeps its word as `alteration.from`. The brick rests on the floor or on an earlier one, and the bricks fill the grid.
 
+`{"way": "bishops"}` (Listener 873): two bishops answer each clue, one going diagonally down on squares of his own colour and
+the other up, from the two squares that print its number, to the side the list's heading names, as far as a pawn (no square of
+the entries) or the edge. Each line has `answers: 2` and one of `alsoAnswers`, its `solution` the two end to end, the one going
+down first. The page places every move, so no line states a `path`.
+
 `{"way": "chessmen"}` (Listener 2015): the preamble stands a back row of chessmen on the top row of an elongated board, and
 each word is a move, starting on the last letter of the one before, to a square of its kind in the bottom row. The lines for the
 top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states

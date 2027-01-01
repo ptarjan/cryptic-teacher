@@ -42,7 +42,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -3449,6 +3449,74 @@ def brick_faults(puzzle):
     return unproved(called, laid, sum(own), own)
 
 
+#: A `bishops` page (Listener 873): one clue for two lights, which two bishops take from squares of one number.
+BISHOPS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bpawns\b[^.]*?\bstops\b", r"\beach\s+light\s+is\s+a\s+bishop\Ws\s+move\b",
+    r"\bone\s+moving\s+always\s+diagonally\s+down\s+on\s+squares\s+of\s+his\s+own\s+colour\W\s*and\s+his\s+opponent\s+correspondingly\s+up\b",
+    r"\bboth\s+bishops\s+answer\s+the\s+whole\s+clue\b[^.]*?\breturn\s+different\s+answers\b"))
+BISHOPS_SIDE = re.compile(r"\bto\s+the\s+(left|right)\W*$", re.I)
+
+
+def bishop_lights(puzzle, colour):
+    """([(down light, up light)] for each line, why not). Both start at squares that print the line's number, the bishop going
+    down on the squares whose column and row add to an even number (`colour` 0) or an odd one (1), the other on the rest. Each
+    goes to the side its list's heading names, as far as a pawn, which is no square of the entries, or the board's edge."""
+    white, names = {sq for e in puzzle["entries"] for sq in cells(e)}, puzzle["squareLabels"]
+    out, heading = [], ""
+    for k, item in enumerate(puzzle["offGrid"], 1):
+        heading, label = item.get("heading") or heading, item.get("label")
+        if not (side := BISHOPS_SIDE.search(heading)) or not label:
+            return [], f"line {k} is under no heading that says left or right, or has no number"
+        dx, pair = 1 if side[1].lower() == "right" else -1, []
+        for down in (True, False):
+            at = [(x, y) for y, row in enumerate(names) for x, name in enumerate(row)
+                  if label in two_numbers(name) and (x + y) % 2 == (colour if down else 1 - colour)]
+            if len(at) != 1:
+                return [], f"{label} is printed on {len(at)} squares of the colour of the bishop going {'down' if down else 'up'}"
+            run, sq = [], at[0]
+            while sq in white:
+                run.append(sq)
+                sq = moved(sq, (dx, 1 if down else -1))
+            if moved(at[0], (-dx, -1 if down else 1)) in white:
+                return [], f"{label} starts a move {'down' if down else 'up'} at no pawn and no edge"
+            pair.append(run)
+        count = item["clue"].get("enumeration")
+        if len(pair[0]) != len(pair[1]) or count and str(len(pair[0])) != count:
+            return [], f"{label} to the {side[1].lower()} moves {len(pair[0])} squares down and {len(pair[1])} up, and its clue counts {count}"
+        out.append(pair)
+    return out, None
+
+
+def bishop_faults(puzzle):
+    """What is wrong with a `bishops` page, solved or not: its preamble says BISHOPS_WORDS, each clue has two answers, and the
+    numbers, headings, pawns and counts place every move one way only (bishop_lights), and every square is on a move.
+    Once solved, a line's answer is the two end to end, the one going down first, and they differ. The page lays every
+    light, so the letters that cross are all the proof there is to ask for."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in BISHOPS_WORDS):
+        return ["openGrid bishops: the preamble does not say that pawns stop two bishops, one going down and one up, who answer one clue differently"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way"}):
+        return [f"openGrid bishops: takes no `{odd[0]}`"]
+    lines = puzzle.get("offGrid") or []
+    if odd := [k for k, item in enumerate(lines, 1) if item.get("answers") != 2 or len(item.get("alsoAnswers") or ()) != 1]:
+        return [f"openGrid bishops: each clue has an answer for each bishop, so `answers` 2 and one of `alsoAnswers`: lines {odd[:5]}"]
+    tried = [bishop_lights(puzzle, colour) for colour in (0, 1)]
+    laid = [lights for lights, why in tried if why is None]
+    if len(laid) != 1:
+        return [f"openGrid bishops: {why}" for _, why in tried if why] or ["openGrid bishops: either bishop could be the one going down"]
+    used = {sq for pair in laid[0] for run in pair for sq in run}
+    if odd := sorted(sq for e in puzzle["entries"] for sq in cells(e) if sq not in used):
+        return [f"openGrid bishops: squares that are on no move: {odd[:5]}"]
+    letters = {sq: part for e in puzzle["entries"] if e.get("solution") for sq, part in zip(cells(e), parts(e))}
+    out = []
+    for item, pair in zip(lines, laid[0]):
+        word = item.get("solution")
+        down, up = ("".join(letters.get(sq) or " " for sq in run) for run in pair)
+        if word and " " not in down + up and (word != down + up or down == up):
+            out.append(f"openGrid bishops: {item['label']}: {word} is not two answers, {down} going down and {up} going up")
+    return out
+
+
 #: Listener 2015: a back row of chessmen crosses an elongated board, one word a move, to the like squares at the other end.
 CHESSMEN_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
     r"\bback\s+row\s+of\s+a\s+set\s+of\s+white\s+chessmen\b", r"\bmoves\s+in\s+the\s+orthodox\s+fashion\b",
@@ -4289,6 +4357,8 @@ def faults(puzzle):
         return out or brick_faults(puzzle)
     if way_of(puzzle) == "series":
         return out or series_faults(puzzle)
+    if way_of(puzzle) == "bishops":
+        return out or bishop_faults(puzzle)
     if way_of(puzzle) == "golf":
         return out or golf_faults(puzzle)
     if way_of(puzzle) == "elbow":
