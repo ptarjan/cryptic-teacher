@@ -324,5 +324,15 @@ def test_what_is_banned():
         assert not picture_guard.banned(path, (ROOT / path).read_bytes()), path
 
 
+def test_numbers_in_a_row():
+    """Every number a byte can be written as is caught in a long list, and a short list of any is let by at once."""
+    for n in (*map(str, range(256)), "00", "07", "000", "007", "042"):
+        assert picture_guard.NUMBERS.fullmatch(f"{n}, ".encode() * 1500), n
+    for n in ("256", "260", "300", "999", "1000"):
+        assert not picture_guard.NUMBERS.search(f"{n}, ".encode() * 1500), n
+    for n in range(10, 20):
+        assert not picture_guard.banned("a.json", (f"{n}, " * 1499 + "x").encode()), n
+
+
 if __name__ == "__main__":
     _calls.run(globals())

@@ -40,7 +40,8 @@ LONG = re.compile(rb"[A-Za-z0-9+/_-]{1500,}")
 #: A data: address with something in it, and bytes written out as escapes or as a list of numbers.
 DATA_URL = re.compile(rb"data:(?:image|application|font|audio|video)/[^,\s]{0,80},[^\s\"'()<>]{200,}", re.I)
 ESCAPED = re.compile(rb"(?:(?:\\{1,2}|0)(?:x|u00)[0-9a-f]{2}[\s,]*){300,}", re.I)
-NUMBERS = re.compile(rb"(?<!\d)(?:(?:25[0-5]|2[0-4]\d|[01]?\d?\d)[\s,]+){1500,}")
+#: One way only to read each number: with "[01]?\d?\d" a "10" had two, and 30 of them in a row took 2^30 tries.
+NUMBERS = re.compile(rb"(?<!\d)(?:(?:25[0-5]|2[0-4]\d|[01]\d\d|\d\d|\d)[\s,]+){1500,}")
 #: Shorter pieces of base64: words that mix capitals, small letters and digits. A file may gain PIECES bytes of them,
 #: not counting the scans' ids ("GaleIndependent2002UKEnglish/2002-03-02"), which the ledgers list by the hundred.
 PIECE = re.compile(rb"(?<![A-Za-z0-9+/_-])(?![A-Za-z]{1,40}\d{4}[A-Za-z]{0,20}/\d{4}-\d\d-\d\d(?:_\d{1,6})?(?![A-Za-z0-9+/_-]))"
