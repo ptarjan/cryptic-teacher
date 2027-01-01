@@ -119,6 +119,9 @@ def sound(rows):
 
 
 def rows_in(path):
+    """The rows of a typed .grid file, or None where there is no such file or it is no grid."""
+    if not path.is_file():
+        return None
     rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     return rows if sound(rows) else None
 

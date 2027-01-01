@@ -2835,9 +2835,9 @@ def blank_faults(puzzle, white):
 
 def number_label(number, label):
     """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back", "(**4U)",
-    after the number of the pair it is printed in, "(2) 7", after another light of its link and its way, "3 Dn. & 35**", or
+    after the number of the pair it is printed in, "(2) 7" or "(2). 7", after another light of its link and its way, "3 Dn. & 35**", or
     after a short word, "Anag. 21"?"""
-    return bool(re.fullmatch(rf"(?:\(\d{{1,2}}\) ?|\d{{1,2}} (?:Ac|Dn)\. & )?\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?|[A-Za-z]{{3,10}}\. )?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
+    return bool(re.fullmatch(rf"(?:\(\d{{1,2}}\)\.? ?|\d{{1,2}} (?:Ac|Dn)\. & )?\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?|[A-Za-z]{{3,10}}\. )?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
 
 
 def headed_link(e):

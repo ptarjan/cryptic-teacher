@@ -309,6 +309,12 @@ def path_faults(puzzle):
 check("such a light is a path", path_faults(WRAPPED), [])
 check("and none without the page's word", len(path_faults({**WRAPPED, "preamble": ""})), 1)
 
+with tempfile.TemporaryDirectory() as tmp:
+    typed_grid = Path(tmp, "listener-0.grid")
+    check("a reader who typed no grid has no rows", sg.rows_in(typed_grid), None)
+    typed_grid.write_text("r.\n.b\n", encoding="utf-8")
+    check("one who typed one has its rows", sg.rows_in(typed_grid), ["r.", ".b"])
+
 TOOL = Path(sg.__file__).with_name("code_pins.py")
 before = TOOL.read_bytes()
 shown = subprocess.run([sys.executable, TOOL, "--print"], capture_output=True, text=True, check=True).stdout

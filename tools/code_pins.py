@@ -1598,6 +1598,10 @@ STANDS = {
     # measured on kept results: seven stored Listener clues open so, none in a group.
     "da24d49b57c6fd82": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "469757e09384d2a5": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # puzzle_integrity.number_label takes a stop after the bracket of the pair's number, "(1). 1" (Listener 3101), which it refused
+    # before: only typed labels have one. Reasoned, not measured on kept results.
+    "2ca45e8958107393": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "8048ebdb5b9754ad": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 

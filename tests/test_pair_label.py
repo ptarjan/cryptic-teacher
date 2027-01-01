@@ -14,6 +14,13 @@ def test_the_pair_number_stands_before_the_clue_number():
     assert not puzzle_integrity.number_label(7, "(2) 17")
 
 
+def test_the_pair_number_may_have_a_stop_after_its_bracket():
+    assert puzzle_integrity.number_label(1, "(1). 1")
+    assert puzzle_integrity.number_label(26, "(13). 26")
+    assert not puzzle_integrity.number_label(7, "(2). 8")
+    assert not puzzle_integrity.number_label(7, "(2).. 7")
+
+
 def test_a_name_that_is_only_the_pair_number_takes_the_clue_number():
     with tempfile.TemporaryDirectory() as tmp:
         folders = {}
@@ -24,10 +31,6 @@ def test_a_name_that_is_only_the_pair_number_takes_the_clue_number():
         out, forms, why = typed_forms.taken(folders, "listener-0", pathlib.Path(tmp, "plain"), None)
         assert why is None, why
         assert "(2) 7" in str(forms), forms
-
-
-if __name__ == "__main__":
-    _calls.run(globals())
 
 
 if __name__ == "__main__":
