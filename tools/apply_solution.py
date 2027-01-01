@@ -2663,6 +2663,12 @@ def loose_fill(puzzle, fill):
                 item.pop("out", None)
                 if past := open_grid.left_out(puzzle, {**item, "solution": as_held(puzzle, given.get("answer") or "")}):
                     item["out"] = past
+    # A `cited` page prints each line's squares; a fill's own path stands only over a reference that names none.
+    if "openGrid" in puzzle and open_grid.way_of(puzzle) == "cited":
+        for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)):
+            given = fill.get(cid)
+            if path := open_grid.cited_path(puzzle, item) or isinstance(given, dict) and given.get("path"):
+                item["path"] = path
     # The unclued entries of such a page (open_grid.unclued_said) are no light and no line of the list.
     if open_grid.unclued_said(puzzle) and (bare := sorted((k for k in fill if re.fullmatch(r"\d+-unclued", k)), key=lambda k: int(k.split("-")[0]))):
         given = [fill.pop(k) for k in bare]

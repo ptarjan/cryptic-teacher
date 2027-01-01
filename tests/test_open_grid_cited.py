@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""An `openGrid` page whose clues print the square of each letter of their answers (`cited`): a made-up 4x3 page, and one
+change breaks each check."""
+import copy
+
+import _path  # puts tools/ on sys.path
+import full_squares
+import groups
+import open_grid
+
+SAID = "In the clues, a square is denoted by two letters: its column's, then its row's."
+
+
+def page():
+    """Two lines, sharing the square AX. The last row's squares are named by no clue."""
+    def line(label, text, count, answer):
+        return {"label": label, "clue": {"text": text, "enumeration": count}, "solution": answer}
+    entries = [{"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4, "clue": {"lines": []},
+                "solution": word} for n, word in ((1, "C/A//T"), (2, "O/W//"), (3, "///"))]
+    return {"preamble": SAID, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "cited"},
+            "squareLabels": [[""] * 4 for _ in range(3)], "dimensions": {"cols": 4, "rows": 3},
+            "edgeLabels": {"top": {"labels": list("ABCD")}, "right": {"labels": list("XYZ")}},
+            "offGrid": [line("1", "Pet. AX, BX, DX", "3", "CAT"), line("2", "AX, BY; Farm animal", "2", "CW")], "entries": entries}
+
+
+def solved():
+    p = page()
+    for item in p["offGrid"]:
+        item["path"] = open_grid.cited_path(p, item)
+    return p
+
+
+def faults(change):
+    p = solved()
+    change(p)
+    return " | ".join(open_grid.faults(p))
+
+
+def test_the_printed_references_are_the_squares_and_the_page_may_leave_others_empty():
+    p = solved()
+    assert [item["path"] for item in p["offGrid"]] == ["0,0 1,0 3,0", "0,0 1,1"]
+    assert open_grid.faults(p) == []
+    assert full_squares.fill_finds(p)
+    assert open_grid.cited_path(p, {"clue": {"text": "0303, 0100. Aim"}}) is None       # three columns along is the last; there is no fourth row
+    assert open_grid.printed_refs({"clue": {"text": "An OK word, TV set"}}) == []
+
+
+def test_a_letter_must_stand_where_its_reference_says():
+    assert "not in the squares its clue prints" in faults(lambda p: p["offGrid"][0].update(path="0,0 1,0 2,0"))
+    assert "does not hold letters [3]" in faults(lambda p: p["offGrid"][0].update(solution="CAB"))
+    assert "for 2 letters" in faults(lambda p: p["offGrid"][0].update(solution="CA"))
+    assert "prints Q at 3,0" in faults(lambda p: p.update(marked=[{"x": 3, "y": 0, "text": "Q"}]))
+
+
+def test_a_misprinted_reference_leaves_one_square_to_the_path_which_keeps_the_half_that_names_one():
+    def misprint(p, path):
+        p["offGrid"][0]["clue"]["text"] = "Pet. AX, BX, DA"     # column D, no row A
+        assert open_grid.cited_path(p, p["offGrid"][0]) is None
+        p["offGrid"][0]["path"] = path
+        return open_grid.faults(p)
+    assert misprint(solved(), "0,0 1,0 3,0") == []
+    assert "not in the squares" in " | ".join(misprint(solved(), "0,0 1,0 2,0"))
+
+
+def test_the_page_must_say_so_and_one_that_does_must_be_filed_so():
+    assert "does not say that the clues name the squares" in faults(lambda p: p.update(preamble="Answers go in any way."))
+    assert "lists 3 squares and counts 4" in faults(lambda p: p["offGrid"][0]["clue"].update(enumeration="4"))
+    assert "prints no list of squares" in faults(lambda p: p["offGrid"][0]["clue"].update(text="Pet"))
+    assert "the way is `cited`" in faults(lambda p: p.update(openGrid={"way": "either"}))
+
+
+def test_where_the_preamble_blacks_in_the_unlisted_squares_they_hold_nothing():
+    black = "Answers to clues are to be entered in squares listed; squares not listed are to be blacked in."
+
+    def filled(p):
+        p["preamble"] = black
+        p["entries"][2]["solution"] = "E///"
+    assert "has them blacked in" in faults(filled)
+    assert faults(lambda p: p.update(preamble=black)) == ""
+    assert faults(lambda p: p["entries"][2].update(solution="E///")) == ""
+
+
+def test_an_unsolved_page_owes_no_letters():
+    p = page()
+    for row in (*p["entries"], *(item for _, item in groups.off_grid(p))):
+        row.pop("solution")
+    assert open_grid.faults(copy.deepcopy(p)) == []
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

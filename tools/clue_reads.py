@@ -83,6 +83,15 @@ def _halves(own, reads, other):
             if own.startswith(reads[:n]) and other.endswith(reads[n:]) and len(own) > n and len(other) > len(reads) - n]
 
 
+#: A setter's note that a coded page prints in clear after the coded clue (Listener 1080: "Hsld drgs hrm (anag.)").
+TAG = re.compile(r"\s*\(anag\.\)\s*$")
+
+
+def tagged(text):
+    """Whether `text` ends with TAG."""
+    return bool(TAG.search(text))
+
+
 def problems(puzzle):
     """[(entry id, what is wrong)] of the puzzle's `reads`, and of a `clueCode` with none."""
     lines = dict(off_grid(puzzle))
@@ -111,9 +120,11 @@ def problems(puzzle):
         elif not at:
             if not code:
                 out.append((i, f"`{KEY}` with neither the puzzle's {CODE} nor a `tailAt` to show it is what is printed"))
-            elif encoded(reads["text"], code) != letters(own):
-                out.append((i, f"{reads['text']!r} in the code of {named} is {encoded(reads['text'], code)}, "
-                               f"and the page prints {letters(own)}"))
+            elif tagged(reads["text"]) != tagged(own):
+                out.append((i, f"the page prints {TAG.pattern} outside the code: {own!r} and {reads['text']!r} must both end with it, or neither"))
+            elif encoded(TAG.sub("", reads["text"]), code) != letters(TAG.sub("", own)):
+                out.append((i, f"{reads['text']!r} in the code of {named} is {encoded(TAG.sub('', reads['text']), code)}, "
+                               f"and the page prints {letters(TAG.sub('', own))}"))
         elif at not in ids or at == i or at.partition("-")[2] != i.partition("-")[2]:
             out.append((i, f"tailAt {at!r} is not another clue of its list"))
         elif not (cut := _halves(own, reads["text"], ids[at]["clue"].get("text") or "")):

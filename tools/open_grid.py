@@ -41,7 +41,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", label_squares.WAY, "bends", "walk", "cube")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -113,6 +113,96 @@ WORD_KEY = "-word"
 CITE_LIKE = re.compile(r"(?<![\w-])(?=[A-Z\d-]*[A-Z])(?=[A-Z\d-]*\d)[A-Z\d]+-[A-Z\d]+(?![\w-])")
 #: The ways whose lines may have their first square, and their last, from the names along the grid's edges (`starts`, `ends`).
 NAMED = (None, "path", "compass", "mines", "points", "touching", "own", *RUNS)
+
+
+#: A `cited` page's clues print the square of each letter of their answers, in order (Listeners 1495, 1522, 1539, 1653): the
+#: words of the preamble that say so.
+CITES_SAID = re.compile(
+    r"\banswers\s+to\s+(?:the\s+)?clues\s+are\s+to\s+be\s+entered\s+in\s+(?:the\s+)?squares\s+listed\b"
+    r"|\bin\s+the\s+clues(?:\s+which\s+follow|\s+below)?,?\s+(?:e\.g\.,?\s+)?"
+    r"(?:a\s+square\s+is\s+denoted\s+by\s+two\s+letters\b|(?-i:[A-Z]{2})\s+(?:is|would\s+be)\s+the\s+(?:square|letter)\b)", re.I)
+#: And that the squares no clue names hold nothing.
+UNLISTED_BLACK = re.compile(r"\bsquares\s+not\s+listed\s+are\s+to\s+be\s+blacked\s+(?:in|out)\b", re.I)
+#: One reference to a square, and the list of them that a clue of such a page begins or ends with: two letters, the names
+#: of its column and row along the edges (`edgeLabels`), or four figures, two of the column and two of the row, from 0.
+REF = r"(?:[A-Z]{2}|\d{4})"
+REFS = rf"{REF}(?:\s*[,;]\s*{REF})+"
+
+
+def printed_refs(item):
+    """The references to squares that the clue of the line `item` prints, in order, [] where it prints no list of them."""
+    text = (item.get("clue") or {}).get("text") or ""
+    said = re.match(rf"\s*({REFS})\b", text) or re.search(rf"\b({REFS})\s*[.…]*\s*$", text)
+    return re.findall(REF, said[1]) if said else []
+
+
+def ref_parts(puzzle, ref):
+    """(the column, the row) that the reference `ref` names, each None where it names none of the grid's."""
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if ref.isdigit():
+        return tuple(v if v < n else None for v, n in zip((int(ref[:2]), int(ref[2:])), size))
+    edges = puzzle.get("edgeLabels") or {}
+    found = []
+    for name, sides, n in zip(ref, (("top", "bottom"), ("left", "right")), size):
+        labels = next((edges[side]["labels"] for side in sides if side in edges), [])
+        found.append(labels.index(name) if name in labels and len(labels) == n else None)
+    return tuple(found)
+
+
+def cited_path(puzzle, item):
+    """The `path` that the printed references of the line `item` give it, or None where one of them names no square."""
+    squares = [ref_parts(puzzle, ref) for ref in printed_refs(item)]
+    return " ".join(f"{x},{y}" for x, y in squares) if squares and not any(None in sq for sq in squares) else None
+
+
+def says_cites(puzzle):
+    """Whether the page says its clues name their squares, and every line of it prints such a list."""
+    lines = [item for _, item in off_grid(puzzle)]
+    return bool(lines and CITES_SAID.search(puzzle.get("preamble") or "") and all(map(printed_refs, lines)))
+
+
+def cited_page_faults(puzzle):
+    """What keeps a page from being `cited`: its preamble must say so, and each line must print one reference a letter."""
+    out = [] if CITES_SAID.search(puzzle.get("preamble") or "") else [
+        "openGrid cited: the preamble does not say that the clues name the squares of their answers"]
+    for name, item in off_grid(puzzle):
+        refs, count = printed_refs(item), (item.get("clue") or {}).get("enumeration") or ""
+        if not refs:
+            out.append(f"openGrid cited: line {name}: its clue prints no list of squares")
+        elif count and sum(map(int, re.findall(r"\d+", count))) != len(refs):
+            out.append(f"openGrid cited: line {name}: its clue lists {len(refs)} squares and counts {count}")
+        elif not any(None not in ref_parts(puzzle, ref) for ref in refs):
+            out.append(f"openGrid cited: line {name}: none of its references names a square of the grid")
+    return out
+
+
+def cited_faults(puzzle, letters):
+    """What is wrong with the solved lines of a `cited` page over the grid's `letters` {square: what it holds, "" empty}. The
+    page lays every line, so there is no path to prove: each letter stands where its reference says. Only a reference that
+    names no square, a misprint, leaves its square to the line's `path`, which must keep the half of it that does name one."""
+    out, named = [], set()
+    for name, item in off_grid(puzzle):
+        if not item.get("solution"):
+            return []       # said of the lines (puzzle_integrity.loose_faults)
+        refs = [ref_parts(puzzle, ref) for ref in printed_refs(item)]
+        run = [tuple(map(int, square.split(","))) for square in (item.get("path") or "").split()]
+        word = item["solution"]
+        if len(run) != len(word) or len(refs) != len(word):
+            out.append(f"openGrid cited: line {name} {word}: its path has {len(run)} squares and its clue lists {len(refs)}, "
+                       f"for {len(word)} letters")
+            continue
+        named |= set(run)
+        if off := [k for k, (sq, ref) in enumerate(zip(run, refs), 1)
+                   if (sq != ref if None not in ref else not any(a == b for a, b in zip(sq, ref)))]:
+            out.append(f"openGrid cited: line {name} {word}: letters {off[:5]} are not in the squares its clue prints")
+        elif wrong := [k for k, (sq, letter) in enumerate(zip(run, word), 1) if letters.get(sq) != letter]:
+            out.append(f"openGrid cited: line {name} {word}: the grid does not hold letters {wrong[:5]} in their squares")
+    if UNLISTED_BLACK.search(puzzle.get("preamble") or "") and (more := sorted(sq for sq, ch in letters.items() if ch and sq not in named)):
+        out.append(f"openGrid cited: no clue names these squares, and the preamble has them blacked in: {more[:5]}")
+    for mark in puzzle.get("marked") or []:     # a capital on the diagram is a letter it prints (Listener 1495's T)
+        if re.fullmatch("[A-Z]", mark.get("text") or "") and letters.get((mark["x"], mark["y"])) != mark["text"]:
+            out.append(f"openGrid cited: the diagram prints {mark['text']} at {mark['x']},{mark['y']}")
+    return out
 
 
 #: What a page with one clash in every row says of it (`rowClash`, Listener 4019).
@@ -3207,6 +3297,13 @@ def faults(puzzle):
         out.append("openGrid: `elided` is of a `feet` page")
     if why := part_page_faults(puzzle):
         return out + why
+    if way_of(puzzle) == "cited":
+        out += cited_page_faults(puzzle)
+        if out or not all(e.get("solution") for e in entries):
+            return out
+        return cited_faults(puzzle, {sq: part for e in entries for sq, part in zip(cells(e), parts(e))})
+    if says_cites(puzzle):
+        out.append("openGrid: the preamble says the clues name the squares of their answers, and every line lists them: the way is `cited`")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     if way_of(puzzle) == label_squares.WAY:

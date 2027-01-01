@@ -206,6 +206,9 @@ def preamble_lines(puzzle):
 
 #: What an `openGrid`'s way (tools/open_grid.py) asks of a line's answer in the grid.
 OPEN_WAYS = {
+    "cited": "Each clue prints the square of every letter of its answer, in order, as the preamble names them: the letters go in "
+             "those squares, and each row holds what lands in it, a square with nothing in it left empty (\"A/B//C\"). Give a line a "
+             "\"path\" (column,row from 0 of each letter) only where one of its references is a misprint that names no square.",
     "cardinal": "Each answer reads in one straight line left, right, up or down from the square of its number, on at the opposite "
                 "edge.",
     "straight": "Each answer reads in one straight line, in any of the eight directions, from the square of its number, on at "

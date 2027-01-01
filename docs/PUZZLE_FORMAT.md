@@ -713,7 +713,14 @@ these must prove their own paths (`open_grid.unproved`): the letters that two li
 20 bits the choices made in laying the lines, and every line shares one. Where the preamble says that answers contain the way they are
 entered (Listener 3286), a line whose whole answer (`alteration.from`) has one part OVER, ABOVE, ON, UNDER or BELOW the other, and which lies
 just so, is held to the choice of that word and not to its bends (`tools/entry_instructions.py`). A square no line runs through is left empty
-(`fullSquares`), which needs no grant. `{"way": "plain"}` is a page
+(`fullSquares`), which needs no grant. `{"way": "cited"}` is a page whose every clue prints the square of each letter of
+its answer, in order, before or after its words, and says so (`open_grid.CITES_SAID`; Listeners 1495, 1522, 1539, 1653):
+two letters, the names of the column and row along the edges (`edgeLabels`), or four figures, two of the column and two
+of the row, from 0. Nothing is chosen, so there is no path to prove: `apply_solution.py` writes each line's `path` from
+its clue, and a letter must stand where its reference says (`open_grid.cited_faults`). A reference that names no square
+is a misprint (1522's "CF"): the fill's `path` gives that one square, which keeps the half that does name one. The
+squares no clue names hold what the preamble has the solver insert, and are empty where it has them blacked in. A capital
+the diagram prints (`marked`) is a letter of the grid. `{"way": "plain"}` is a page
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
 and a solved line reads along a row or down a column; with `"wraps": true` one that goes over the right or the bottom edge goes on at
@@ -1584,7 +1591,8 @@ tree.
 - `clue.reads` is for a clue that is not solved from the words printed at its number: `{"text": "Measures heat", "tailAt":
   "11-across"}`. The clue's `text` stays as printed, `reads.text` is the clue as it is solved, and the hints quote that. It is
   used in three ways, and each is proved from the print (`tools/clue_reads.py`). In code (Listener 1503): the puzzle's
-  `clueCode` is the code word, and `reads.text` put into the code gives the printed letters exactly; where one rule changes each
+  `clueCode` is the code word, and `reads.text` put into the code gives the printed letters exactly (a note "(anag.)" that the
+  page prints in clear after a coded clue ends both); where one rule changes each
   letter for another (Listener 3622) it is the letter each is printed as, `{"A": "X", "B": "C"}`, and two clues or more read by it. In two places (Listener
   779): the second part is printed at the end of the clue at `tailAt`, in the same list, each part is used once, and nothing
   printed is left over; a cut may fall inside a word ("Medes" and "Roley" are Medley and Roes). Rotated (Listener
