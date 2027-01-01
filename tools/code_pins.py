@@ -1416,6 +1416,10 @@ STANDS = {
     # italics laid on a page typed as lists, and a printed line with words after its blank: no scan is read otherwise
     "4be5247900120234": "62d3c9a3fa8f2047",  # the readKey: laptop_ocr.read_key, warm_first
     "b3442fda2267f761": "654cb5974e3f3b4f",  # file_gale_listener's join_key
+    # Two lists of clues in hexagon tiles whose start is hidden (Listener 2877: ring_lights, typed_boards, puzzle_integrity).
+    # Measured: all 3883 pages with a preamble among 136588 files read as before.
+    "64ff2b6f36f361dd": "9c74583767e7902b",  # the readKey: laptop_ocr.read_key, warm_first
+    "6a0cb2de577c6a0c": "ca87426656a53a8a",  # file_gale_listener's join_key
 }
 
 
