@@ -1198,6 +1198,9 @@ STANDS = {
     # answers are numbers of from one to five digits" (source_rows.NUMBERS_STATED): asked of Listener 1049's page alone. No scan read or join changes.
     "e61ae879af49109b": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
     "41e0fe62bc274035": "223d20d32ff3a77d",  # file_gale_listener's join_key
+    # provenance keeps and checks solutions.notes, the words printed beside a solution: a new key, which no scan read or join writes.
+    "d048f99af2d0cdb1": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
+    "78c678622ae191c7": "223d20d32ff3a77d",  # file_gale_listener's join_key
 }
 
 
