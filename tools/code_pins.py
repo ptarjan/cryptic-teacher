@@ -1163,6 +1163,11 @@ STANDS = {
     # and only such a page's light may cross nothing. It reads no other page another way.
     "65b4aabccd642d66": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "93a2c113e8c2b05d": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # Sums on lettered lights (lettered_sums), radials that read in and out by turns, a whole radius over nested rings as a
+    # straight run, and solutions.workedOut: each needs its own page's preamble, a round board's rings or the key, which no
+    # scan's page has. Reasoned, not measured on kept results.
+    "47424d2181cc2d64": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "1f0dc620a8cd739c": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 
