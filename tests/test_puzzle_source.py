@@ -39,6 +39,11 @@ def entry(eid, num, solution="ANSWERED"):
             "group": [eid]}
 
 
+def paper_entry(eid, num, solution="ANSWERED"):
+    """A light as the Guardian's page gives it: the clue one line, its count at the end."""
+    return {**entry(eid, num, solution), "clue": "A clue with words in it (8)"}
+
+
 def refused(solutions, want):
     p = {"id": "cryptic-30066", "number": 30066, "series": "cryptic",
          "source": {"publisher": "Guardian", "url": "https://x/",
@@ -53,7 +58,7 @@ def gather():
     data = {"id": "crosswords/prize/30066", "number": 30066,
             "name": "Prize crossword No 30,066", "creator": {"name": "Tramp"},
             "date": 1784764800000, "dimensions": {"rows": 15, "cols": 15},
-            "entries": [entry("1-across", 1, ""), entry("2-across", 2, "")]}
+            "entries": [paper_entry("1-across", 1, ""), paper_entry("2-across", 2, "")]}
 
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
@@ -76,7 +81,7 @@ def gather():
 
         # A write-up's answers arrive on a fresh fetch, which states only the
         # detail; the model fill they replace is remembered.
-        data["entries"] = [entry("1-across", 1), entry("2-across", 2)]
+        data["entries"] = [paper_entry("1-across", 1), paper_entry("2-across", 2)]
         fresh = provenance.with_solution_detail(fetcher.convert(data), {
             "blog": "fifteensquared", "url": "https://fifteensquared.net/x/",
             "date": "2026-09-28", "check": "2 entries verified"})
@@ -86,7 +91,7 @@ def gather():
 
         # The paper prints its key: a fresh fetch carries no detail, so the answers
         # are the publisher's, the guess is remembered, the arrival date is kept.
-        data["entries"] = [entry("1-across", 1), entry("2-across", 2)]
+        data["entries"] = [paper_entry("1-across", 1), paper_entry("2-across", 2)]
         puzzle_write.write_puzzle_file(path, fetcher.convert(data))
         p = puzzle_io.read_puzzle_file(path)
         print("PUBLISHED", json.dumps(p["solutions"]), p["source"]["acquiredOn"])
