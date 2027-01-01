@@ -343,6 +343,14 @@ def spell_faults(puzzle):
             letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
             if repeats(middles({entry_id(e): groups.cells(e) for e in puzzle["entries"]}, rule), letters):
                 out.append("startHidden.centres: two of the middle squares hold the same letter")
+    if bool(EQUAL_WAYS.search(printed)) != ("equalWays" in rule):
+        out.append("startHidden.equalWays goes with a preamble that says an equal number of the answers go clockwise and anticlockwise, and with no other")
+    elif "equalWays" in rule and ("way" in rule or "squares" in rule or "pair" in rule or len(puzzle["entries"]) % 2):
+        out.append("startHidden.equalWays is for an even number of lights, each read either way round its number")
+    elif "equalWays" in rule and all(e.get("solution") for e in puzzle["entries"]):
+        laid = [(groups.cells(e), e["solution"]) for e in puzzle["entries"]]
+        if not equal(senses(squares, word, rule)[frozenset(zip(squares, word))] for squares, word in laid):
+            out.append("startHidden.equalWays: more of the answers go one way round than the other")
     if "centreIn" in rule:
         count, held = rule["centreIn"], sum(centred(groups.cells(e), rule) for e in puzzle["entries"])
         if (type(count) is not int or not 0 < count < len(puzzle["entries"]) or "centre" not in rule or "squares" in rule
@@ -412,6 +420,28 @@ class Beside:
         return any(letters[a] < letters[b] and self.far(a) > self.far(b)
                    and all(alike(letters[b], letters[to]) for to in self.over[a]) and all(alike(letters[a], letters[to]) for to in self.over[b])
                    for a, b in itertools.permutations(self.rings[eid], 2))
+
+
+#: "proceed clockwise or anti-clockwise (an equal number each way)" (Listener 2807): half the lights are read each way (`equalWays`).
+EQUAL_WAYS = re.compile(r"\bclockwise\W+(?:or|and)\s+(?:anti|counter)-?\s?clockwise\W+(?:in\s+|with\s+)?(?:an\s+)?equal\s+numbers?"
+                        r"(?:\s+(?:of|going)\b[\w\s]*?)?\s+(?:each|either)\s+way\b", re.I)
+
+
+def senses(squares, word, rule=None):
+    """{the squares each letter of `word` goes in: the ways round, "clockwise" and "anticlockwise", that put them there}. ZEBEDEE may be laid
+    alike both ways."""
+    out = defaultdict(set)
+    for way in ("clockwise", "anticlockwise"):
+        for path in ways(squares, {**(rule or {}), "way": way}):
+            out[frozenset(zip(path, word))].add(way)
+    return out
+
+
+def equal(each):
+    """Whether as many lights can be read one way as the other: `each`, the senses of every light, and None for one not laid yet, which
+    may be either."""
+    each = list(each)
+    return all(sum(one == {way} for one in each) * 2 <= len(each) for way in ("clockwise", "anticlockwise")) and len(each) % 2 == 0
 
 
 def one_of(puzzle):
@@ -498,6 +528,7 @@ def placings(rings, words, rule=None, given=None, made=(), same=None):
     unlike = middles(rings, rule) if (rule or {}).get("centres") == "different" else set()
     orders = {eid: apart(ways(squares, rule_for(rule, eid)), words[eid]) for eid, squares in rings.items()}
     beside = Beside(rings) if (rule or {}).get("beside") else None
+    turned = {eid: senses(squares, words[eid], rule) for eid, squares in rings.items()} if (rule or {}).get("equalWays") else None
     crosses = defaultdict(set)
     for eid, squares in rings.items():
         for at in squares:
@@ -519,6 +550,9 @@ def placings(rings, words, rule=None, given=None, made=(), same=None):
         eid = order[k]
         for way in orders[eid]:
             laid = [(same.get(at, at), ch) for at, ch in zip(way, words[eid])]
+            if turned and not equal(turned[other][frozenset(zip(path, words[other]))] if path else None
+                                    for other, path in {**dict.fromkeys(rings), **chosen, eid: way}.items()):
+                continue
             new = {at: ch for at, ch in laid if at not in letters}
             if any({**new, **letters}[at] != ch for at, ch in laid):
                 continue

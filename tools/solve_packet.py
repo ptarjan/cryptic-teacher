@@ -704,6 +704,9 @@ def figure_board_lines(puzzle):
                    + ("the first, " if rule["centre"] == "first" else "")
                    + "which goes in the numbered square itself. Give such an answer whole. An answer runs clockwise or anticlockwise from a square the page "
                      "does not tell, and a crossing's pos says nothing of the letter's place; where each starts is worked out from the whole fill.")
+    if (puzzle.get("startHidden") or True) is not True and "equalWays" in puzzle["startHidden"]:
+        out.append("HALF EACH WAY: as many answers are read clockwise round their numbers as anticlockwise. Give each as it is read; where each starts, and which "
+                   "way it goes, is worked out from the whole fill.")
     if (puzzle.get("startHidden") or True) is not True and "beside" in puzzle["startHidden"]:
         out.append("LETTERS PLACED BY THE ALPHABET: the letters of an answer go into its light's squares in any order, each next in the alphabet (A and Z are next "
                    "to each other) to every letter over a thick line from it. Give the answer as it is read; where each letter goes is worked out from the whole fill.")

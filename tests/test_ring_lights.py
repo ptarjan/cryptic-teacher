@@ -175,6 +175,32 @@ check("a blank light goes clockwise", ring_lights.light_faults(puzzle, blank, "2
 check("and is laid again from its answer", ring_lights.settled(puzzle, "2-across", "XEACYDZ")["entries"][1]["cells"] == laid)
 check("and not from one that fits nowhere", ring_lights.settled(puzzle, "2-across", "QQQQQQQ") is puzzle)
 
+# As many lights clockwise as anticlockwise (`equalWays`, Listener 2807) settles one that reads either way.
+EQUAL = "The word for each number may start at any of its eight squares and proceed clockwise or anti-clockwise (an equal number each way)."
+apiece = {"1": ring_lights.ring(1, 1), "2": ring_lights.ring(6, 1)}
+# VEGETATE turns about its V and G, as in the page: the two may be swapped, and the word runs the other way.
+pair = {"1": "ABCDEFGH", "2": "VEGETATE"}
+known = {at: ch for at, ch in zip(apiece["1"], pair["1"])}
+known.update({at: ch for at, ch in zip(apiece["2"], pair["2"]) if ch not in "VG"})
+both = ring_lights.placings(apiece, pair, given=known)
+one = ring_lights.placings(apiece, pair, {"equalWays": True}, known)
+check("a word that fits both ways is two layouts", len(both) == 2, both)
+check("an equal number each way leaves one", len(one) == 1 and ring_lights.senses(apiece["2"], pair["2"])[
+    frozenset(zip(one[0]["2"], pair["2"]))] == {"anticlockwise"}, one)
+check("a word alike both ways counts for either", ring_lights.equal([{"clockwise"}, {"clockwise", "anticlockwise"}])
+      and not ring_lights.equal([{"clockwise"}, {"clockwise"}]) and not ring_lights.equal([{"clockwise"}]))
+halves = {"startHidden": {"equalWays": True}, "preamble": EQUAL, "entries": [
+    {"number": n, "direction": "across", "length": 8, "cells": [{"x": x, "y": y} for x, y in one[0][str(n)]], "solution": pair[str(n)]} for n in (1, 2)]}
+check("half each way passes", ring_lights.spell_faults(halves) == [], ring_lights.spell_faults(halves))
+over = copy.deepcopy(halves)
+ring_lights.set_cells(over["entries"][1], next(w["2"] for w in both if w != one[0]))
+for name, puzzle, says in (("more one way", over, "more of the answers go one way"),
+                           ("a preamble that does not say it", {**halves, "preamble": "Go clockwise or anti-clockwise."}, "goes with a preamble"),
+                           ("a preamble that says it with no key", {**halves, "startHidden": True}, "goes with a preamble"),
+                           ("an odd number of lights", {**halves, "entries": halves["entries"][:1]}, "an even number"),
+                           ("one way told", {**halves, "startHidden": {"equalWays": True, "way": "clockwise"}}, "an even number")):
+    check(f"refused: equal ways with {name}", any(says in f for f in ring_lights.spell_faults(puzzle)), ring_lights.spell_faults(puzzle))
+
 # An unclued light's letters in a fill.
 WORDS = {"id": "x-1", "dimensions": {"cols": 2, "rows": 1}, "unclued": [{"cells": [{"x": 0, "y": 0}, {"x": 1, "y": 0}]}], "entries": []}
 CELLS = {(0, 0): {"1-down": "A"}}

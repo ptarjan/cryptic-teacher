@@ -508,6 +508,10 @@ for words, want in (("NINE OF US", None), ("ALL NINE OK", {"centre": "any", "num
     body, why = gridded({str(n): ("Ring", None) for n in range(1, 10)}, ["." * 27] * 3, NINE, SPELLS + words + ".")
     check(f"what the numbered squares spell is filed where it can fill them: {words}", why is None
           and body["startHidden"] == (want or {"centre": "any"}), (why, body and body["startHidden"]))
+EQUAL_TEXT = "Each answer, of eight letters, goes around its number from any square, clockwise or anti-clockwise (an equal number each way)."
+body, why = gridded({"1": ("Ring", None), "2": ("Round", None)}, ["." * 6] * 3, {(1, 1): 1, (4, 1): 2}, EQUAL_TEXT)
+check("as many answers each way is filed from the preamble", why is None and body["startHidden"] == {"equalWays": True}
+      and paths({**body, "preamble": EQUAL_TEXT}) == [], (why, body and body["startHidden"]))
 PAIR_TEXT = "Each pair of four-letter answers around a number is entered back to back, one clockwise and the other anticlockwise."
 body, why = gridded({"1": ("Ring", None)}, ["b..", "...", "..."], {(1, 1): 1}, PAIR_TEXT)
 check("two answers of four run round a number, and the page's bars are kept", why is None and body["startHidden"] == {"pair": True}

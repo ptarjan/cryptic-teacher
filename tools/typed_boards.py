@@ -105,7 +105,9 @@ def ring_rule(rows, numbers, preamble):
             CLOCKWISE.search(part) and re.search(r"\b(?:round|around|compass|inserted|entered)\b", part, re.IGNORECASE)
             for part in re.split(r"[.;]\s", text)):
         rule["way"] = "clockwise"
-    # What the preamble says the letters of some squares make in some order: a fill is held to it.
+    # How many go each way, and what the letters of some squares make in some order, by the preamble: a fill is held to both.
+    if "way" not in rule and "pair" not in rule and ring_lights.EQUAL_WAYS.search(text):
+        rule["equalWays"] = True
     edges = {(x, y) for x, y in white if x in (0, len(rows[0]) - 1) or y in (0, len(rows) - 1)}
     rule.update(ring_lights.said(text, {"sidesSpell": len(edges), **({"numbersSpell": len(numbers)} if "centre" in rule else {})}))
     return rule or True, None

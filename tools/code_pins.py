@@ -1190,6 +1190,10 @@ STANDS = {
     # is noted of a solve, asked of no page's reading or join. Reasoned, not measured on kept results.
     "6d552a73bcb30a92": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
     "6b14778bb8eed4d4": "223d20d32ff3a77d",  # file_gale_listener's join_key
+    # A ring page whose preamble says an equal number of its answers go each way (startHidden `equalWays`, ring_lights, typed_boards):
+    # asked only of such a typed page. The key named takes in open_grid's `northing`, of cited pages alone. No scan read or join changes.
+    "148f2713d3140cc3": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
+    "7bd24b9ea694166e": "223d20d32ff3a77d",  # file_gale_listener's join_key
 }
 
 
