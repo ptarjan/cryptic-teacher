@@ -1576,6 +1576,11 @@ STANDS = {
     # page is read and joined, so no kept read or join changes. The keys named are those of master before the edit.
     "50c255388d57db3e": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "8dd9674ab3da9e18": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # preamble_grants.sound_entered grants noDefinition where a preamble says every word entered sounds like its clue's answer
+    # and means another thing. It is asked only as a preamble is read, so no kept read or join changes. The keys named are
+    # those of master before the edit.
+    "cbe1ed49192afb62": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "cff4fd58e43b869a": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 

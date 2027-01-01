@@ -542,4 +542,13 @@ same("partnerClue for the lines of two answers", G.with_squares_read(pair, []),
 same("no line of two answers, no grant", G.with_squares_read({**pair, "offGrid": pair["offGrid"][1:]}, []), [])
 same("the preamble says nothing of two, no grant", G.with_squares_read({**pair, "preamble": "Punctuation is to be ignored."}, []), [])
 
+HEARD = ("The words to be inserted in the diagram sound the same as the answers to the clues, but are spelt differently "
+         "(and, of course, have different meanings). Thus the clue ' vision ' would be answered by ' site '.")
+same("every word entered by sound, of another meaning, leaves each clue without its definition",
+     G.with_squares_read({"preamble": HEARD}, []), [{"grants": ["noDefinition"], "words": HEARD.split(". Thus")[0]}])
+for said in ("Some answers are homophones and are to be entered as heard.",
+             "The words to be inserted in the diagram sound the same as the answers to the clues.",
+             "Twelve of the words to be inserted in the diagram sound the same as the answers to the clues, but have different meanings."):
+    same(f"an ordinary homophone preamble does not earn it: {said}", G.with_squares_read({"preamble": said}, []), [])
+
 sys.exit(1 if fails else 0)

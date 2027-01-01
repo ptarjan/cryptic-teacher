@@ -631,6 +631,19 @@ def counted_undefined(puzzle):
     return {"grants": [NO_DEFINITION], **({"clues": [said["way"].lower()]} if said["way"] else {}), "count": count, "words": said[0]} if count else None
 
 
+#: "The words to be inserted in the diagram sound the same as the answers to the clues, but are spelt differently (and, of course,
+#: have different meanings)" (Listener 758): every light is another word than its clue's answer, so no clue defines its light.
+#: Said of all the words, and with the different meaning: a preamble of homophones, or of some entries, says neither.
+SOUND_ENTERED = re.compile(r"(?:^|[.!?]\s+)((?:all )?the words to be (?:inserted|entered)\b[^.!?]{0,40}?\bsounds? (?:the same as|like) the answers to "
+                           r"the clues\b[^.!?]{0,80}?\bdifferent meanings\b\)?)", re.I)
+
+
+def sound_entered(puzzle):
+    """The `noDefinition` grant that the preamble's own words make by SOUND_ENTERED, or None."""
+    said = SOUND_ENTERED.search(stated(puzzle))
+    return said and {"grants": [NO_DEFINITION], "words": said[1]}
+
+
 def mixed_clues(puzzle):
     """The `definitionAnywhere` grant that the preamble's own words make by MIXED_CLUES, naming the lights of the length
     they give, or None where those are not as many as counted."""
@@ -692,6 +705,8 @@ def with_squares_read(puzzle, grants):
         grants.append(mixed)
     if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
         grants.append(none)
+    if (heard := sound_entered(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
+        grants.append(heard)
     if (pairs := two_solutions(puzzle)) and not any(PARTNER_CLUE in (g.get("grants") or ()) for g in grants):
         grants.append(pairs)
     if listed := listed_partial(puzzle):
