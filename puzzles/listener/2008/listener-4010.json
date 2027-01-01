@@ -1,0 +1,3371 @@
+{
+ "id": "listener-4010",
+ "number": 4010,
+ "title": "Euclid’s Algorithm",
+ "setter": "Aedites",
+ "date": "2008-11-29",
+ "preamble": "All entries are distinct five-digit integers whose factors are restricted to the first 22 prime numbers, 2 to 79, such that there are no repeated factors in any entry. No entry starts with a zero. Circular entries (labelled A to Z) are read clockwise, and radial entries (labelled 1 to 40) are read from the rim to the centre. When a circular entry intersects a radial entry, the clue gives their highest common factor as a product of primes, which are represented by different letters of the alphabet. If the two entries are co-prime (that is they have no factor in common), the clue is omitted.",
+ "looseClues": true,
+ "lightPaths": "line",
+ "squareLabels": [
+  [
+   "",
+   "A",
+   "",
+   "",
+   "",
+   "",
+   "B",
+   "",
+   "",
+   "",
+   "",
+   "C",
+   "",
+   "",
+   "",
+   "",
+   "D",
+   "",
+   "",
+   "",
+   "",
+   "E",
+   "",
+   "",
+   "",
+   "",
+   "F",
+   "",
+   "",
+   "",
+   "",
+   "G",
+   "",
+   "",
+   "",
+   "",
+   "H",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "J",
+   "",
+   "",
+   "",
+   "",
+   "K",
+   "",
+   "",
+   "",
+   "",
+   "L",
+   "",
+   "",
+   "",
+   "",
+   "M",
+   "",
+   "",
+   "",
+   "",
+   "N",
+   "",
+   "",
+   "",
+   "",
+   "O",
+   "",
+   "",
+   "",
+   "",
+   "P",
+   "",
+   "",
+   "",
+   "",
+   "I",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "R",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "S",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "T",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Q",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "V",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "W",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "X",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "U",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Y",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Z",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "dimensions": {
+  "cols": 40,
+  "rows": 5
+ },
+ "source": {
+  "publisher": "Listener",
+  "url": "https://go.gale.com/ps/retrieve.do?docId=GALE%7CIF0503955057&prodId=TTDA&userGroupName=alberta_portal",
+  "retrievedFrom": "newspaper",
+  "acquiredBy": "tools/file_gale_listener.py",
+  "acquiredOn": "2026-12-31",
+  "gridOrigin": "published"
+ },
+ "solutions": {
+  "origin": "unsolved"
+ },
+ "board": {
+  "shape": "round",
+  "rings": [
+   40,
+   40,
+   20,
+   20,
+   10
+  ]
+ },
+ "drawn": [
+  {
+   "words": "1",
+   "at": [
+    0.5,
+    -6.39
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "2",
+   "at": [
+    1.5,
+    -6.23
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "3",
+   "at": [
+    2.45,
+    -5.92
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "4",
+   "at": [
+    3.35,
+    -5.46
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "5",
+   "at": [
+    4.16,
+    -4.87
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "6",
+   "at": [
+    4.87,
+    -4.16
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "7",
+   "at": [
+    5.46,
+    -3.35
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "8",
+   "at": [
+    5.92,
+    -2.45
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "9",
+   "at": [
+    6.23,
+    -1.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "10",
+   "at": [
+    6.39,
+    -0.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "11",
+   "at": [
+    6.39,
+    0.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "12",
+   "at": [
+    6.23,
+    1.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "13",
+   "at": [
+    5.92,
+    2.45
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "14",
+   "at": [
+    5.46,
+    3.35
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "15",
+   "at": [
+    4.87,
+    4.16
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "16",
+   "at": [
+    4.16,
+    4.87
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "17",
+   "at": [
+    3.35,
+    5.46
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "18",
+   "at": [
+    2.45,
+    5.92
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "19",
+   "at": [
+    1.5,
+    6.23
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "20",
+   "at": [
+    0.5,
+    6.39
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "21",
+   "at": [
+    -0.5,
+    6.39
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "22",
+   "at": [
+    -1.5,
+    6.23
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "23",
+   "at": [
+    -2.45,
+    5.92
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "24",
+   "at": [
+    -3.35,
+    5.46
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "25",
+   "at": [
+    -4.16,
+    4.87
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "26",
+   "at": [
+    -4.87,
+    4.16
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "27",
+   "at": [
+    -5.46,
+    3.35
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "28",
+   "at": [
+    -5.92,
+    2.45
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "29",
+   "at": [
+    -6.23,
+    1.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "30",
+   "at": [
+    -6.39,
+    0.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "31",
+   "at": [
+    -6.39,
+    -0.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "32",
+   "at": [
+    -6.23,
+    -1.5
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "33",
+   "at": [
+    -5.92,
+    -2.45
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "34",
+   "at": [
+    -5.46,
+    -3.35
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "35",
+   "at": [
+    -4.87,
+    -4.16
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "36",
+   "at": [
+    -4.16,
+    -4.87
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "37",
+   "at": [
+    -3.35,
+    -5.46
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "38",
+   "at": [
+    -2.45,
+    -5.92
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "39",
+   "at": [
+    -1.5,
+    -6.23
+   ],
+   "size": 0.5
+  },
+  {
+   "words": "40",
+   "at": [
+    -0.5,
+    -6.39
+   ],
+   "size": 0.5
+  }
+ ],
+ "numeric": true,
+ "entries": [
+  {
+   "number": 1,
+   "direction": "down",
+   "position": {
+    "x": 0,
+    "y": 0
+   },
+   "length": 5,
+   "label": "1",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 2,
+   "direction": "down",
+   "position": {
+    "x": 1,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 4
+    }
+   ],
+   "label": "2",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 3,
+   "direction": "down",
+   "position": {
+    "x": 2,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 4
+    }
+   ],
+   "label": "3",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 4,
+   "direction": "down",
+   "position": {
+    "x": 3,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 4
+    }
+   ],
+   "label": "4",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 5,
+   "direction": "down",
+   "position": {
+    "x": 4,
+    "y": 0
+   },
+   "length": 5,
+   "label": "5",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 6,
+   "direction": "down",
+   "position": {
+    "x": 5,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ],
+   "label": "6",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 7,
+   "direction": "down",
+   "position": {
+    "x": 6,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ],
+   "label": "7",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 8,
+   "direction": "down",
+   "position": {
+    "x": 7,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 7,
+     "y": 0
+    },
+    {
+     "x": 7,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ],
+   "label": "8",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 9,
+   "direction": "down",
+   "position": {
+    "x": 8,
+    "y": 0
+   },
+   "length": 5,
+   "label": "9",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 10,
+   "direction": "down",
+   "position": {
+    "x": 9,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 9,
+     "y": 0
+    },
+    {
+     "x": 9,
+     "y": 1
+    },
+    {
+     "x": 8,
+     "y": 2
+    },
+    {
+     "x": 8,
+     "y": 3
+    },
+    {
+     "x": 8,
+     "y": 4
+    }
+   ],
+   "label": "10",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 11,
+   "direction": "down",
+   "position": {
+    "x": 10,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 1
+    },
+    {
+     "x": 10,
+     "y": 2
+    },
+    {
+     "x": 10,
+     "y": 3
+    },
+    {
+     "x": 8,
+     "y": 4
+    }
+   ],
+   "label": "11",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 12,
+   "direction": "down",
+   "position": {
+    "x": 11,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 11,
+     "y": 0
+    },
+    {
+     "x": 11,
+     "y": 1
+    },
+    {
+     "x": 10,
+     "y": 2
+    },
+    {
+     "x": 10,
+     "y": 3
+    },
+    {
+     "x": 8,
+     "y": 4
+    }
+   ],
+   "label": "12",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 13,
+   "direction": "down",
+   "position": {
+    "x": 12,
+    "y": 0
+   },
+   "length": 5,
+   "label": "13",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 14,
+   "direction": "down",
+   "position": {
+    "x": 13,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 13,
+     "y": 0
+    },
+    {
+     "x": 13,
+     "y": 1
+    },
+    {
+     "x": 12,
+     "y": 2
+    },
+    {
+     "x": 12,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 4
+    }
+   ],
+   "label": "14",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 15,
+   "direction": "down",
+   "position": {
+    "x": 14,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 14,
+     "y": 0
+    },
+    {
+     "x": 14,
+     "y": 1
+    },
+    {
+     "x": 14,
+     "y": 2
+    },
+    {
+     "x": 14,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 4
+    }
+   ],
+   "label": "15",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 16,
+   "direction": "down",
+   "position": {
+    "x": 15,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 15,
+     "y": 0
+    },
+    {
+     "x": 15,
+     "y": 1
+    },
+    {
+     "x": 14,
+     "y": 2
+    },
+    {
+     "x": 14,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 4
+    }
+   ],
+   "label": "16",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 17,
+   "direction": "down",
+   "position": {
+    "x": 16,
+    "y": 0
+   },
+   "length": 5,
+   "label": "17",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 18,
+   "direction": "down",
+   "position": {
+    "x": 17,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 17,
+     "y": 0
+    },
+    {
+     "x": 17,
+     "y": 1
+    },
+    {
+     "x": 16,
+     "y": 2
+    },
+    {
+     "x": 16,
+     "y": 3
+    },
+    {
+     "x": 16,
+     "y": 4
+    }
+   ],
+   "label": "18",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 19,
+   "direction": "down",
+   "position": {
+    "x": 18,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 18,
+     "y": 0
+    },
+    {
+     "x": 18,
+     "y": 1
+    },
+    {
+     "x": 18,
+     "y": 2
+    },
+    {
+     "x": 18,
+     "y": 3
+    },
+    {
+     "x": 16,
+     "y": 4
+    }
+   ],
+   "label": "19",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 20,
+   "direction": "down",
+   "position": {
+    "x": 19,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 19,
+     "y": 0
+    },
+    {
+     "x": 19,
+     "y": 1
+    },
+    {
+     "x": 18,
+     "y": 2
+    },
+    {
+     "x": 18,
+     "y": 3
+    },
+    {
+     "x": 16,
+     "y": 4
+    }
+   ],
+   "label": "20",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 21,
+   "direction": "down",
+   "position": {
+    "x": 20,
+    "y": 0
+   },
+   "length": 5,
+   "label": "21",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 22,
+   "direction": "down",
+   "position": {
+    "x": 21,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 21,
+     "y": 0
+    },
+    {
+     "x": 21,
+     "y": 1
+    },
+    {
+     "x": 20,
+     "y": 2
+    },
+    {
+     "x": 20,
+     "y": 3
+    },
+    {
+     "x": 20,
+     "y": 4
+    }
+   ],
+   "label": "22",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 23,
+   "direction": "down",
+   "position": {
+    "x": 22,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 22,
+     "y": 0
+    },
+    {
+     "x": 22,
+     "y": 1
+    },
+    {
+     "x": 22,
+     "y": 2
+    },
+    {
+     "x": 22,
+     "y": 3
+    },
+    {
+     "x": 20,
+     "y": 4
+    }
+   ],
+   "label": "23",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 24,
+   "direction": "down",
+   "position": {
+    "x": 23,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 23,
+     "y": 0
+    },
+    {
+     "x": 23,
+     "y": 1
+    },
+    {
+     "x": 22,
+     "y": 2
+    },
+    {
+     "x": 22,
+     "y": 3
+    },
+    {
+     "x": 20,
+     "y": 4
+    }
+   ],
+   "label": "24",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 25,
+   "direction": "down",
+   "position": {
+    "x": 24,
+    "y": 0
+   },
+   "length": 5,
+   "label": "25",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 26,
+   "direction": "down",
+   "position": {
+    "x": 25,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 25,
+     "y": 0
+    },
+    {
+     "x": 25,
+     "y": 1
+    },
+    {
+     "x": 24,
+     "y": 2
+    },
+    {
+     "x": 24,
+     "y": 3
+    },
+    {
+     "x": 24,
+     "y": 4
+    }
+   ],
+   "label": "26",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 27,
+   "direction": "down",
+   "position": {
+    "x": 26,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 26,
+     "y": 0
+    },
+    {
+     "x": 26,
+     "y": 1
+    },
+    {
+     "x": 26,
+     "y": 2
+    },
+    {
+     "x": 26,
+     "y": 3
+    },
+    {
+     "x": 24,
+     "y": 4
+    }
+   ],
+   "label": "27",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 28,
+   "direction": "down",
+   "position": {
+    "x": 27,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 27,
+     "y": 0
+    },
+    {
+     "x": 27,
+     "y": 1
+    },
+    {
+     "x": 26,
+     "y": 2
+    },
+    {
+     "x": 26,
+     "y": 3
+    },
+    {
+     "x": 24,
+     "y": 4
+    }
+   ],
+   "label": "28",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 29,
+   "direction": "down",
+   "position": {
+    "x": 28,
+    "y": 0
+   },
+   "length": 5,
+   "label": "29",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 30,
+   "direction": "down",
+   "position": {
+    "x": 29,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 29,
+     "y": 0
+    },
+    {
+     "x": 29,
+     "y": 1
+    },
+    {
+     "x": 28,
+     "y": 2
+    },
+    {
+     "x": 28,
+     "y": 3
+    },
+    {
+     "x": 28,
+     "y": 4
+    }
+   ],
+   "label": "30",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 31,
+   "direction": "down",
+   "position": {
+    "x": 30,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 1
+    },
+    {
+     "x": 30,
+     "y": 2
+    },
+    {
+     "x": 30,
+     "y": 3
+    },
+    {
+     "x": 28,
+     "y": 4
+    }
+   ],
+   "label": "31",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 32,
+   "direction": "down",
+   "position": {
+    "x": 31,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 31,
+     "y": 0
+    },
+    {
+     "x": 31,
+     "y": 1
+    },
+    {
+     "x": 30,
+     "y": 2
+    },
+    {
+     "x": 30,
+     "y": 3
+    },
+    {
+     "x": 28,
+     "y": 4
+    }
+   ],
+   "label": "32",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 33,
+   "direction": "down",
+   "position": {
+    "x": 32,
+    "y": 0
+   },
+   "length": 5,
+   "label": "33",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 34,
+   "direction": "down",
+   "position": {
+    "x": 33,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 33,
+     "y": 0
+    },
+    {
+     "x": 33,
+     "y": 1
+    },
+    {
+     "x": 32,
+     "y": 2
+    },
+    {
+     "x": 32,
+     "y": 3
+    },
+    {
+     "x": 32,
+     "y": 4
+    }
+   ],
+   "label": "34",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 35,
+   "direction": "down",
+   "position": {
+    "x": 34,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 34,
+     "y": 0
+    },
+    {
+     "x": 34,
+     "y": 1
+    },
+    {
+     "x": 34,
+     "y": 2
+    },
+    {
+     "x": 34,
+     "y": 3
+    },
+    {
+     "x": 32,
+     "y": 4
+    }
+   ],
+   "label": "35",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 36,
+   "direction": "down",
+   "position": {
+    "x": 35,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 35,
+     "y": 0
+    },
+    {
+     "x": 35,
+     "y": 1
+    },
+    {
+     "x": 34,
+     "y": 2
+    },
+    {
+     "x": 34,
+     "y": 3
+    },
+    {
+     "x": 32,
+     "y": 4
+    }
+   ],
+   "label": "36",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 37,
+   "direction": "down",
+   "position": {
+    "x": 36,
+    "y": 0
+   },
+   "length": 5,
+   "label": "37",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 38,
+   "direction": "down",
+   "position": {
+    "x": 37,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 37,
+     "y": 0
+    },
+    {
+     "x": 37,
+     "y": 1
+    },
+    {
+     "x": 36,
+     "y": 2
+    },
+    {
+     "x": 36,
+     "y": 3
+    },
+    {
+     "x": 36,
+     "y": 4
+    }
+   ],
+   "label": "38",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 39,
+   "direction": "down",
+   "position": {
+    "x": 38,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 38,
+     "y": 0
+    },
+    {
+     "x": 38,
+     "y": 1
+    },
+    {
+     "x": 38,
+     "y": 2
+    },
+    {
+     "x": 38,
+     "y": 3
+    },
+    {
+     "x": 36,
+     "y": 4
+    }
+   ],
+   "label": "39",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 40,
+   "direction": "down",
+   "position": {
+    "x": 39,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 39,
+     "y": 0
+    },
+    {
+     "x": 39,
+     "y": 1
+    },
+    {
+     "x": 38,
+     "y": 2
+    },
+    {
+     "x": 38,
+     "y": 3
+    },
+    {
+     "x": 36,
+     "y": 4
+    }
+   ],
+   "label": "40",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 41,
+   "direction": "across",
+   "position": {
+    "x": 1,
+    "y": 0
+   },
+   "length": 5,
+   "label": "A",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 42,
+   "direction": "across",
+   "position": {
+    "x": 6,
+    "y": 0
+   },
+   "length": 5,
+   "label": "B",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 43,
+   "direction": "across",
+   "position": {
+    "x": 11,
+    "y": 0
+   },
+   "length": 5,
+   "label": "C",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 44,
+   "direction": "across",
+   "position": {
+    "x": 16,
+    "y": 0
+   },
+   "length": 5,
+   "label": "D",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 45,
+   "direction": "across",
+   "position": {
+    "x": 21,
+    "y": 0
+   },
+   "length": 5,
+   "label": "E",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 46,
+   "direction": "across",
+   "position": {
+    "x": 26,
+    "y": 0
+   },
+   "length": 5,
+   "label": "F",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 47,
+   "direction": "across",
+   "position": {
+    "x": 31,
+    "y": 0
+   },
+   "length": 5,
+   "label": "G",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 48,
+   "direction": "across",
+   "position": {
+    "x": 36,
+    "y": 0
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 36,
+     "y": 0
+    },
+    {
+     "x": 37,
+     "y": 0
+    },
+    {
+     "x": 38,
+     "y": 0
+    },
+    {
+     "x": 39,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "label": "H",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 49,
+   "direction": "across",
+   "position": {
+    "x": 37,
+    "y": 1
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 37,
+     "y": 1
+    },
+    {
+     "x": 38,
+     "y": 1
+    },
+    {
+     "x": 39,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "label": "I",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 50,
+   "direction": "across",
+   "position": {
+    "x": 2,
+    "y": 1
+   },
+   "length": 5,
+   "label": "J",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 51,
+   "direction": "across",
+   "position": {
+    "x": 7,
+    "y": 1
+   },
+   "length": 5,
+   "label": "K",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 52,
+   "direction": "across",
+   "position": {
+    "x": 12,
+    "y": 1
+   },
+   "length": 5,
+   "label": "L",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 53,
+   "direction": "across",
+   "position": {
+    "x": 17,
+    "y": 1
+   },
+   "length": 5,
+   "label": "M",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 54,
+   "direction": "across",
+   "position": {
+    "x": 22,
+    "y": 1
+   },
+   "length": 5,
+   "label": "N",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 55,
+   "direction": "across",
+   "position": {
+    "x": 27,
+    "y": 1
+   },
+   "length": 5,
+   "label": "O",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 56,
+   "direction": "across",
+   "position": {
+    "x": 32,
+    "y": 1
+   },
+   "length": 5,
+   "label": "P",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 57,
+   "direction": "across",
+   "position": {
+    "x": 38,
+    "y": 2
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 38,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 2
+    }
+   ],
+   "label": "Q",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 58,
+   "direction": "across",
+   "position": {
+    "x": 8,
+    "y": 2
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 8,
+     "y": 2
+    },
+    {
+     "x": 10,
+     "y": 2
+    },
+    {
+     "x": 12,
+     "y": 2
+    },
+    {
+     "x": 14,
+     "y": 2
+    },
+    {
+     "x": 16,
+     "y": 2
+    }
+   ],
+   "label": "R",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 59,
+   "direction": "across",
+   "position": {
+    "x": 18,
+    "y": 2
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 18,
+     "y": 2
+    },
+    {
+     "x": 20,
+     "y": 2
+    },
+    {
+     "x": 22,
+     "y": 2
+    },
+    {
+     "x": 24,
+     "y": 2
+    },
+    {
+     "x": 26,
+     "y": 2
+    }
+   ],
+   "label": "S",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 60,
+   "direction": "across",
+   "position": {
+    "x": 28,
+    "y": 2
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 28,
+     "y": 2
+    },
+    {
+     "x": 30,
+     "y": 2
+    },
+    {
+     "x": 32,
+     "y": 2
+    },
+    {
+     "x": 34,
+     "y": 2
+    },
+    {
+     "x": 36,
+     "y": 2
+    }
+   ],
+   "label": "T",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 61,
+   "direction": "across",
+   "position": {
+    "x": 34,
+    "y": 3
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 34,
+     "y": 3
+    },
+    {
+     "x": 36,
+     "y": 3
+    },
+    {
+     "x": 38,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 3
+    }
+   ],
+   "label": "U",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 62,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 3
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 8,
+     "y": 3
+    },
+    {
+     "x": 10,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 3
+    }
+   ],
+   "label": "V",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 63,
+   "direction": "across",
+   "position": {
+    "x": 14,
+    "y": 3
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 14,
+     "y": 3
+    },
+    {
+     "x": 16,
+     "y": 3
+    },
+    {
+     "x": 18,
+     "y": 3
+    },
+    {
+     "x": 20,
+     "y": 3
+    },
+    {
+     "x": 22,
+     "y": 3
+    }
+   ],
+   "label": "W",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 64,
+   "direction": "across",
+   "position": {
+    "x": 24,
+    "y": 3
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 24,
+     "y": 3
+    },
+    {
+     "x": 26,
+     "y": 3
+    },
+    {
+     "x": 28,
+     "y": 3
+    },
+    {
+     "x": 30,
+     "y": 3
+    },
+    {
+     "x": 32,
+     "y": 3
+    }
+   ],
+   "label": "X",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 65,
+   "direction": "across",
+   "position": {
+    "x": 0,
+    "y": 4
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 4
+    },
+    {
+     "x": 8,
+     "y": 4
+    },
+    {
+     "x": 12,
+     "y": 4
+    },
+    {
+     "x": 16,
+     "y": 4
+    }
+   ],
+   "label": "Y",
+   "clue": {
+    "lines": []
+   }
+  },
+  {
+   "number": 66,
+   "direction": "across",
+   "position": {
+    "x": 20,
+    "y": 4
+   },
+   "length": 5,
+   "cells": [
+    {
+     "x": 20,
+     "y": 4
+    },
+    {
+     "x": 24,
+     "y": 4
+    },
+    {
+     "x": 28,
+     "y": 4
+    },
+    {
+     "x": 32,
+     "y": 4
+    },
+    {
+     "x": 36,
+     "y": 4
+    }
+   ],
+   "label": "Z",
+   "clue": {
+    "lines": []
+   }
+  }
+ ],
+ "offGrid": [
+  {
+   "label": "A3",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "A6",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "B7",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "B8",
+   "noAnswer": true,
+   "clue": {
+    "text": "m"
+   }
+  },
+  {
+   "label": "B9",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "D17",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "D18",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "D19",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "D20",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "E23",
+   "noAnswer": true,
+   "clue": {
+    "text": "af"
+   }
+  },
+  {
+   "label": "E25",
+   "noAnswer": true,
+   "clue": {
+    "text": "ct"
+   }
+  },
+  {
+   "label": "E26",
+   "noAnswer": true,
+   "clue": {
+    "text": "aft"
+   }
+  },
+  {
+   "label": "F27",
+   "noAnswer": true,
+   "clue": {
+    "text": "bt"
+   }
+  },
+  {
+   "label": "F28",
+   "noAnswer": true,
+   "clue": {
+    "text": "lt"
+   }
+  },
+  {
+   "label": "F29",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "F30",
+   "noAnswer": true,
+   "clue": {
+    "text": "bt"
+   }
+  },
+  {
+   "label": "F31",
+   "noAnswer": true,
+   "clue": {
+    "text": "tw"
+   }
+  },
+  {
+   "label": "G32",
+   "noAnswer": true,
+   "clue": {
+    "text": "ns"
+   }
+  },
+  {
+   "label": "G33",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "G34",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "G35",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "H1",
+   "noAnswer": true,
+   "clue": {
+    "text": "n"
+   }
+  },
+  {
+   "label": "H39",
+   "noAnswer": true,
+   "clue": {
+    "text": "b"
+   }
+  },
+  {
+   "label": "H40",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "I1",
+   "noAnswer": true,
+   "clue": {
+    "text": "fnu"
+   }
+  },
+  {
+   "label": "I2",
+   "noAnswer": true,
+   "clue": {
+    "text": "lnu"
+   }
+  },
+  {
+   "label": "I38",
+   "noAnswer": true,
+   "clue": {
+    "text": "hl"
+   }
+  },
+  {
+   "label": "I40",
+   "noAnswer": true,
+   "clue": {
+    "text": "hl"
+   }
+  },
+  {
+   "label": "J4",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "J5",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "J7",
+   "noAnswer": true,
+   "clue": {
+    "text": "p"
+   }
+  },
+  {
+   "label": "K8",
+   "noAnswer": true,
+   "clue": {
+    "text": "fl"
+   }
+  },
+  {
+   "label": "K9",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "K10",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "K11",
+   "noAnswer": true,
+   "clue": {
+    "text": "lt"
+   }
+  },
+  {
+   "label": "K12",
+   "noAnswer": true,
+   "clue": {
+    "text": "lt"
+   }
+  },
+  {
+   "label": "L13",
+   "noAnswer": true,
+   "clue": {
+    "text": "af"
+   }
+  },
+  {
+   "label": "L14",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "L16",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "L17",
+   "noAnswer": true,
+   "clue": {
+    "text": "fnw"
+   }
+  },
+  {
+   "label": "M19",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "M22",
+   "noAnswer": true,
+   "clue": {
+    "text": "h"
+   }
+  },
+  {
+   "label": "N23",
+   "noAnswer": true,
+   "clue": {
+    "text": "alm"
+   }
+  },
+  {
+   "label": "N26",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "O28",
+   "noAnswer": true,
+   "clue": {
+    "text": "gt"
+   }
+  },
+  {
+   "label": "O29",
+   "noAnswer": true,
+   "clue": {
+    "text": "ft"
+   }
+  },
+  {
+   "label": "O30",
+   "noAnswer": true,
+   "clue": {
+    "text": "ft"
+   }
+  },
+  {
+   "label": "O31",
+   "noAnswer": true,
+   "clue": {
+    "text": "gt"
+   }
+  },
+  {
+   "label": "O32",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "P33",
+   "noAnswer": true,
+   "clue": {
+    "text": "e"
+   }
+  },
+  {
+   "label": "P34",
+   "noAnswer": true,
+   "clue": {
+    "text": "e"
+   }
+  },
+  {
+   "label": "P37",
+   "noAnswer": true,
+   "clue": {
+    "text": "eu"
+   }
+  },
+  {
+   "label": "Q1",
+   "noAnswer": true,
+   "clue": {
+    "text": "w"
+   }
+  },
+  {
+   "label": "Q3",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "Q6",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "Q7",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "Q8",
+   "noAnswer": true,
+   "clue": {
+    "text": "r"
+   }
+  },
+  {
+   "label": "Q39",
+   "noAnswer": true,
+   "clue": {
+    "text": "rw"
+   }
+  },
+  {
+   "label": "R9",
+   "noAnswer": true,
+   "clue": {
+    "text": "ak"
+   }
+  },
+  {
+   "label": "R10",
+   "noAnswer": true,
+   "clue": {
+    "text": "w"
+   }
+  },
+  {
+   "label": "R12",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "R13",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "R14",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "R15",
+   "noAnswer": true,
+   "clue": {
+    "text": "v"
+   }
+  },
+  {
+   "label": "R17",
+   "noAnswer": true,
+   "clue": {
+    "text": "kw"
+   }
+  },
+  {
+   "label": "R18",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "S19",
+   "noAnswer": true,
+   "clue": {
+    "text": "n"
+   }
+  },
+  {
+   "label": "S20",
+   "noAnswer": true,
+   "clue": {
+    "text": "n"
+   }
+  },
+  {
+   "label": "S22",
+   "noAnswer": true,
+   "clue": {
+    "text": "d"
+   }
+  },
+  {
+   "label": "S25",
+   "noAnswer": true,
+   "clue": {
+    "text": "d"
+   }
+  },
+  {
+   "label": "S26",
+   "noAnswer": true,
+   "clue": {
+    "text": "r"
+   }
+  },
+  {
+   "label": "S27",
+   "noAnswer": true,
+   "clue": {
+    "text": "e"
+   }
+  },
+  {
+   "label": "T29",
+   "noAnswer": true,
+   "clue": {
+    "text": "fnt"
+   }
+  },
+  {
+   "label": "T30",
+   "noAnswer": true,
+   "clue": {
+    "text": "fnt"
+   }
+  },
+  {
+   "label": "T31",
+   "noAnswer": true,
+   "clue": {
+    "text": "knt"
+   }
+  },
+  {
+   "label": "T32",
+   "noAnswer": true,
+   "clue": {
+    "text": "nt"
+   }
+  },
+  {
+   "label": "T34",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "T36",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "T37",
+   "noAnswer": true,
+   "clue": {
+    "text": "ftu"
+   }
+  },
+  {
+   "label": "T38",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "U1",
+   "noAnswer": true,
+   "clue": {
+    "text": "fu"
+   }
+  },
+  {
+   "label": "U2",
+   "noAnswer": true,
+   "clue": {
+    "text": "u"
+   }
+  },
+  {
+   "label": "U3",
+   "noAnswer": true,
+   "clue": {
+    "text": "b"
+   }
+  },
+  {
+   "label": "U4",
+   "noAnswer": true,
+   "clue": {
+    "text": "f"
+   }
+  },
+  {
+   "label": "U35",
+   "noAnswer": true,
+   "clue": {
+    "text": "b"
+   }
+  },
+  {
+   "label": "U36",
+   "noAnswer": true,
+   "clue": {
+    "text": "bf"
+   }
+  },
+  {
+   "label": "U37",
+   "noAnswer": true,
+   "clue": {
+    "text": "fu"
+   }
+  },
+  {
+   "label": "U39",
+   "noAnswer": true,
+   "clue": {
+    "text": "b"
+   }
+  },
+  {
+   "label": "V5",
+   "noAnswer": true,
+   "clue": {
+    "text": "b"
+   }
+  },
+  {
+   "label": "V6",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "V8",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "V10",
+   "noAnswer": true,
+   "clue": {
+    "text": "bw"
+   }
+  },
+  {
+   "label": "V11",
+   "noAnswer": true,
+   "clue": {
+    "text": "bdl"
+   }
+  },
+  {
+   "label": "V12",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "W15",
+   "noAnswer": true,
+   "clue": {
+    "text": "r"
+   }
+  },
+  {
+   "label": "W16",
+   "noAnswer": true,
+   "clue": {
+    "text": "r"
+   }
+  },
+  {
+   "label": "W17",
+   "noAnswer": true,
+   "clue": {
+    "text": "ku"
+   }
+  },
+  {
+   "label": "W18",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "W19",
+   "noAnswer": true,
+   "clue": {
+    "text": "ak"
+   }
+  },
+  {
+   "label": "W21",
+   "noAnswer": true,
+   "clue": {
+    "text": "u"
+   }
+  },
+  {
+   "label": "W23",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "X25",
+   "noAnswer": true,
+   "clue": {
+    "text": "c"
+   }
+  },
+  {
+   "label": "X26",
+   "noAnswer": true,
+   "clue": {
+    "text": "k"
+   }
+  },
+  {
+   "label": "X29",
+   "noAnswer": true,
+   "clue": {
+    "text": "n"
+   }
+  },
+  {
+   "label": "X30",
+   "noAnswer": true,
+   "clue": {
+    "text": "n"
+   }
+  },
+  {
+   "label": "X31",
+   "noAnswer": true,
+   "clue": {
+    "text": "kn"
+   }
+  },
+  {
+   "label": "X32",
+   "noAnswer": true,
+   "clue": {
+    "text": "ns"
+   }
+  },
+  {
+   "label": "Y1",
+   "noAnswer": true,
+   "clue": {
+    "text": "fn"
+   }
+  },
+  {
+   "label": "Y2",
+   "noAnswer": true,
+   "clue": {
+    "text": "ln"
+   }
+  },
+  {
+   "label": "Y3",
+   "noAnswer": true,
+   "clue": {
+    "text": "n"
+   }
+  },
+  {
+   "label": "Y4",
+   "noAnswer": true,
+   "clue": {
+    "text": "fn"
+   }
+  },
+  {
+   "label": "Y5",
+   "noAnswer": true,
+   "clue": {
+    "text": "af"
+   }
+  },
+  {
+   "label": "Y6",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "Y8",
+   "noAnswer": true,
+   "clue": {
+    "text": "flr"
+   }
+  },
+  {
+   "label": "Y9",
+   "noAnswer": true,
+   "clue": {
+    "text": "art"
+   }
+  },
+  {
+   "label": "Y10",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Y11",
+   "noAnswer": true,
+   "clue": {
+    "text": "lt"
+   }
+  },
+  {
+   "label": "Y12",
+   "noAnswer": true,
+   "clue": {
+    "text": "alt"
+   }
+  },
+  {
+   "label": "Y13",
+   "noAnswer": true,
+   "clue": {
+    "text": "afr"
+   }
+  },
+  {
+   "label": "Y14",
+   "noAnswer": true,
+   "clue": {
+    "text": "a"
+   }
+  },
+  {
+   "label": "Y15",
+   "noAnswer": true,
+   "clue": {
+    "text": "r"
+   }
+  },
+  {
+   "label": "Y16",
+   "noAnswer": true,
+   "clue": {
+    "text": "flr"
+   }
+  },
+  {
+   "label": "Y17",
+   "noAnswer": true,
+   "clue": {
+    "text": "fnt"
+   }
+  },
+  {
+   "label": "Y18",
+   "noAnswer": true,
+   "clue": {
+    "text": "fnt"
+   }
+  },
+  {
+   "label": "Y19",
+   "noAnswer": true,
+   "clue": {
+    "text": "ant"
+   }
+  },
+  {
+   "label": "Y20",
+   "noAnswer": true,
+   "clue": {
+    "text": "flnt"
+   }
+  },
+  {
+   "label": "Z21",
+   "noAnswer": true,
+   "clue": {
+    "text": "w"
+   }
+  },
+  {
+   "label": "Z22",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "Z23",
+   "noAnswer": true,
+   "clue": {
+    "text": "al"
+   }
+  },
+  {
+   "label": "Z25",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Z26",
+   "noAnswer": true,
+   "clue": {
+    "text": "art"
+   }
+  },
+  {
+   "label": "Z27",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Z28",
+   "noAnswer": true,
+   "clue": {
+    "text": "lt"
+   }
+  },
+  {
+   "label": "Z29",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Z30",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Z31",
+   "noAnswer": true,
+   "clue": {
+    "text": "tw"
+   }
+  },
+  {
+   "label": "Z32",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Z33",
+   "noAnswer": true,
+   "clue": {
+    "text": "ar"
+   }
+  },
+  {
+   "label": "Z34",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "Z35",
+   "noAnswer": true,
+   "clue": {
+    "text": "l"
+   }
+  },
+  {
+   "label": "Z36",
+   "noAnswer": true,
+   "clue": {
+    "text": "r"
+   }
+  },
+  {
+   "label": "Z37",
+   "noAnswer": true,
+   "clue": {
+    "text": "t"
+   }
+  },
+  {
+   "label": "Z38",
+   "noAnswer": true,
+   "clue": {
+    "text": "lrt"
+   }
+  },
+  {
+   "label": "Z39",
+   "noAnswer": true,
+   "clue": {
+    "text": "rtw"
+   }
+  },
+  {
+   "label": "Z40",
+   "noAnswer": true,
+   "clue": {
+    "text": "alt"
+   }
+  }
+ ]
+}
