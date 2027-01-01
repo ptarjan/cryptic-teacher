@@ -344,6 +344,24 @@ gap["entries"][3]["length"] = 3
 check("and the words named in a ring fill it", any("do not fill it" in f for f in every(gap)))
 check("an ordinary round page wraps no radius", any("does not go straight in" in f for f in every({**wrapped, "board": {"shape": "round"}})))
 
+# A radius numbered at the hub and read outwards, and one answer over two lights.
+OUTWARD = {"rings": [6] * 3, "bars": {"1": [1, 4]}, "lights": {"2": [1, 2, "down", -3], "7": [0, 1, "across", 3], "8": [5, 1, "across", -3]}, "linked": {"7": ["8"]}, "unclued": ["8"]}
+typed = {str(k): (f"Clue {k}", "6" if k == 7 else None) for k in range(1, 8)}
+body, why = round_page(OUTWARD, **typed)
+by_id = {f"{e['number']}-{e['direction']}": e for e in (body or {"entries": []})["entries"]}
+check("a radius numbered at the hub is read outwards", why is None and every({"id": "round-14", **body}) == []
+      and [c["y"] for c in by_id["2-down"]["cells"]] == [2, 1, 0], why or every({"id": "round-14", **body}))
+check("one answer over two lights is clued at the first", why is None and by_id["7-across"]["group"] == ["7-across", "8-across"]
+      and by_id["8-across"]["clue"]["text"] == "See 7", why)
+check("and is held where both lights have a clue of their own", "one answer over lights" in (round_page(
+    {**OUTWARD, "unclued": []}, **typed, **{"8": ("Another", None)})[1] or ""))
+body, why = round_page({"rings": [6] * 3, "sectors": ["I", "II"], "bars": {"0": [1]}, "unclued": [1, 2],
+                        "lights": {"1": [0, 0, "across", 6], **{str(100 + n): [n, 0, "down", 3] for n in range(6)}},
+                        "groups": [["I", [100, 101, 102], ["I", "I-2", "I-3"]], ["II", [103, 104, 105], ["II", "II-2", "II-3"]]]},
+                       **{k: (f"Clue {k}", None) for k in ("1", "I", "I-2", "I-3", "II", "II-2", "II-3")})
+check("words with numbers go round a grid whose radii are clued by sector", why is None and every({"id": "round-15", **body}) == []
+      and body["squareLabels"][0] == ["1", *[""] * 5], why or every({"id": "round-15", **body}))
+
 # A word read anticlockwise, and a ring cut finer than the one outside it.
 back = {**copy.deepcopy(ROUND), "entries": [*ROUND["entries"], light(5, "across", 1, 1, 3, [(1, 1), (0, 1), (3, 1)])]}
 back["squareLabels"][1][1] = "5"

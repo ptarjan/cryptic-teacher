@@ -18,6 +18,8 @@ def test_lights_the_preamble_names_come_off_a_count_of_the_others():
 def test_the_unclued_entry_is_one_in_its_direction():
     said = "The unclued across entry is the author."
     assert unclued_counts.unclued_said(said) == (1, None)
+    each = "Each segment I-XII contains one unclued thematic entry (rim to centre)"
+    assert unclued_counts.unclued_said(each) == (12, None)
     assert unclued_counts.unclued_said("The unclued entries are authors.") == (None, unclued_counts.UNCOUNTED)
     assert unclued_counts.unclued_said("The unclued entry crosses two others, both unclued.") == (None, unclued_counts.UNCOUNTED)
     assert typed.accounts_for(said, ["5-across"], ["5-across", "5-down"])

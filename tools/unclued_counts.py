@@ -85,6 +85,11 @@ UNCLUED_LONG = re.compile(rf"\b(?:those|{LIGHTS})\s+of\s+{COUNT}(?:,\s+{COUNT})?
                           r"(?:not\s+clued|un-?clued)\b", re.IGNORECASE)
 
 
+#: So many unclued lights in each of a run of parts ("Each segment I-XII contains one unclued thematic entry", Listener 3371).
+IN_EACH = re.compile(rf"\beach\s+(?:segment|sector)\s+I\s*[-\u2013]\s*([IVX]+)\s+contains\s+{COUNT}\s+un-?clued\s+(?:thematic\s+)?{LIGHTS}\b", re.IGNORECASE)
+ROMAN = dict(zip("I II III IV V VI VII VIII IX X XI XII".split(), range(1, 13)))
+
+
 def unclued_said(text):
     """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
     if (total := counted_in_parts(text)) is not None:
@@ -94,6 +99,8 @@ def unclued_said(text):
         counts = {sum(ways.values())}
     if len(counts) > 1:
         return None, f"the preamble counts unclued lights as {sorted(counts)}"
+    if not counts and (m := IN_EACH.search(text)) and m[1].upper() in ROMAN:
+        counts = {ROMAN[m[1].upper()] * number(m[2])}
     if not counts and (one := the_unclued(text)):
         return len(one), None
     if not counts and re.search(r"\bun-?clued\b", text, re.IGNORECASE):
