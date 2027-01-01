@@ -424,7 +424,9 @@ def open_way(puzzle):
         said += " Two answers of one list may share squares: a line need not stop where the next one's number stands."
     if open_grid.takes_parts(puzzle):
         said += (" A clue's count is of squares. Some hold several letters, of which each line through one takes some, in a row: HOLY WAR and "
-                 "RAWHEAD, both (4), meet at HOLYHEAD.")
+                 "RAWHEAD, both (4), meet at HOLYHEAD.") if open_grid.counts_squares(puzzle) else (
+                 " A clue's count is of letters. The squares the preamble speaks of each hold a whole name of one list, every member once, and a "
+                 "line through one may take only part of it, in a row: HOLY WAR and RAWHEAD would meet at HOLYHEAD.")
     if at := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("starred"):
         said += f" Each line under {at['heading']} starts at a square that prints {at['mark']}, one line at each."
     if many := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("ignored"):

@@ -2101,7 +2101,7 @@ def check_puzzle_text(puzzle, flags):
         if loose and "openGrid" in puzzle and (item.get("alteration") or {}).get("steps") == [{"op": "replacement"}] \
                 and replaces_word(puzzle, cid):
             continue
-        if loose and (not total or open_grid.takes_parts(puzzle) or count_waived(
+        if loose and (not total or open_grid.counts_squares(puzzle) or count_waived(
                 puzzle, cid, enumeration.counts(item["clue"]["enumeration"]),
                                                 len(item.get("solution") or ""))):
             continue
@@ -3237,7 +3237,7 @@ def line_miscount(puzzle, count, answer, whole):
     (source_rows.CELLS_COUNTED), the count is held to what goes in and to nothing else."""
     if "openGrid" not in puzzle or not (whole or len(answer) != count):
         return None
-    if open_grid.takes_parts(puzzle):
+    if open_grid.counts_squares(puzzle):
         return None     # it counts squares, some of several letters: open_grid.part_faults holds each line to them
     if cells_counted(puzzle):
         return (f"{answer} takes {len(answer)} cells, and its clue counts {count}, which the preamble says are cells" if len(answer) != count

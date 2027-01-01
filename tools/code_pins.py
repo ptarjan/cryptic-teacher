@@ -934,6 +934,11 @@ STANDS = {
     # that key, which a typed page alone files, after its page is read. So no read or join changes. Reasoned, not measured on kept results.
     "da57f14801f74a68": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "a2ab635a6afc3f82": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's `partSquares` on a page whose full squares hold a list (open_grid, listener-3634 and 3638): asked only of a puzzle with
+    # that key, set by hand once its page is read. These keys also cover 36f5bd30ddb, which moved them with no pin: a count that prints
+    # "6,-3" is taken, which was refused before. So no kept read or join changes. Reasoned, not measured on kept results.
+    "2c11ec2bc7b70469": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "123139a691035ce1": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

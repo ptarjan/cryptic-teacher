@@ -727,7 +727,11 @@ reads it ("listener-773/3-offgrid"). Where the preamble has the solver ignore so
 (Listener 4137, and 3969's "two answers will be left over", 3130's five "definitionless clues" that "do not lead to across or down lights"): a solved list has just so many answers that do not read in the grid. `"partSquares":
 "Dots should be placed in squares which are required to contain more than one letter"` (Listener 3451, `cardinal`, whose clues count squares)
 has each line take some of the letters of a full square, in a row, and leave the rest: HOLY WAR and RAWHEAD meet at HOLYHEAD. Each line then reads
-over just as many squares as its clue counts, and each letter of a full square is one that some line takes (`open_grid.part_faults`). `"starred":
+over just as many squares as its clue counts, and each letter of a full square is one that some line takes (`open_grid.part_faults`). Where the clues count letters, the
+words have to say that the full squares hold a list, and a `fullSquares` grant goes with them: all its members, each in one square
+(`open_grid.LISTED_SQUARES`, `member_faults`). Listener 3638 (`cardinal`) has "squares need to accommodate several letters, comprising all members (no duplicates) of
+a famous list"; 3634 (`either`) has "drawing the various bodies, the relative positions of which can be confirmed with compasses", where a line
+across and a line down make each name between them and the bodies stand further from the Sun in their order (`split_faults`). `"starred":
 {"heading": "Thematic clues: Set 1", "mark": "*", "words": "Asterisks indicate the starting points for the Set 1 answers"}` beside `heading`
 (Listener 4059) has each line of that list, which have no number, start at a square of its own that prints that mark (`marked`), so its proof pays for which mark and
 not for any square; and where the preamble has its "sets with different methods of entry", the paths of each list are priced apart

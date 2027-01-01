@@ -450,7 +450,7 @@ def check_off_grid(puzzle, fill, froms=None):
         answer = as_held(puzzle, fill.get(cid) or "")
         want = groups.as_entry(puzzle, cid)["length"]
         if puzzle.get("looseClues") and (not (count := groups.off_grid_count(puzzle, cid))
-                                         or open_grid.takes_parts(puzzle) or count_waived(puzzle, cid, [count], len(answer))):
+                                         or open_grid.counts_squares(puzzle) or count_waived(puzzle, cid, [count], len(answer))):
             # Its lights count it (loose_fill).
             problems += [] if answer else [f"{cid}: no answer given, by a light that names the line or by itself"]
             if answer and count and (why := puzzle_integrity.line_miscount(puzzle, count, answer, froms.get(cid))):

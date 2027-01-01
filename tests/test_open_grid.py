@@ -1098,6 +1098,57 @@ def test_a_line_takes_part_of_a_full_square_where_the_clues_count_squares():
     assert "no count" in open_grid.part_faults(page(across=("HOLYWAR", None)), letters)[0]
 
 
+def test_full_squares_hold_a_list_where_the_clues_count_letters():
+    """Listener 3638: every president has one square, and a line may take part of a name."""
+    words = "squares need to accommodate several letters, comprising all members (no duplicates) of a famous list"
+    names = sorted(open_grid.MEMBERS["presidents"])
+
+    def page(**change):
+        return {"preamble": f"37 {words}.", "openGrid": {"way": "cardinal", "partSquares": words}, "dimensions": {"cols": 37, "rows": 1},
+                "preambleGrants": [{"words": words, "grants": ["fullSquares"]}], "squareLabels": [[str(k) for k in range(1, 38)]],
+                "offGrid": [{"label": str(k), "clue": {"text": "x", "enumeration": str(len(name))}, "solution": name}
+                            for k, name in enumerate(names, 1)], "entries": [], **change}
+    letters = {(x, 0): name for x, name in enumerate(names)}
+    assert open_grid.part_page_faults(page()) == [] == open_grid.part_faults(page(), letters)
+    assert "36 members of a list of 37" in open_grid.part_faults(page(), {**letters, (0, 0): "BUSH"})[0]
+    assert "no member of the list" in open_grid.part_faults(page(), {**letters, (0, 0): "GORE"})[0]
+    short = page()
+    short["offGrid"][0]["solution"] = names[0][:-1]
+    assert "not every letter of which a line takes" in open_grid.part_faults(short, letters)[0]
+    short["offGrid"][0]["solution"] = "ZEBRA"
+    assert "does not read from its number in the grid" in open_grid.part_faults(short, letters)[0]
+    for wrong in (page(preamble="Another."), page(openGrid={"way": "either", "partSquares": words}),
+                  page(openGrid={"way": "cardinal", "partSquares": "squares need to accommodate several letters"})):
+        assert "`partSquares` is of a `cardinal` page" in open_grid.part_page_faults(wrong)[0]
+        assert any("`partSquares` is of" in why for why in open_grid.faults(wrong))
+    assert "goes with a `fullSquares` grant" in open_grid.part_page_faults(page(preambleGrants=[]))[0]
+
+
+def test_two_lines_make_each_body_between_them():
+    """Listener 3634: a line across and a line down each take part of a body, and the bodies stand in order from the Sun."""
+    words = "drawing the various bodies, the relative positions of which can be confirmed with compasses"
+    at = {"PLUTO": (11, 0), "NEPTUNE": (9, 1), "URANUS": (6, 2), "JUPITER": (3, 5), "EARTH": (3, 7), "SATURN": (8, 7), "VENUS": (1, 8),
+          "MARS": (5, 8), "MERCURY": (2, 10), "SUN": (0, 11)}
+    letters, answers = {sq: body for body, sq in at.items()}, ["UNX", "QS"]
+    letters |= {(1, 11): "X", (0, 10): "Q"}
+    for body, (x, y) in at.items():
+        if body != "SUN":
+            cut = 1 if body == "VENUS" else 2
+            letters |= {(x - 1, y): "X", (x, y + 1): "Q"}
+            answers += ["X" + body[:cut], body[cut:] + "Q"]
+
+    def page(answers=answers, **change):
+        return {"preamble": f"Solvers finish by {words}.", "openGrid": {"way": "either", "partSquares": words}, "dimensions": {"cols": 12, "rows": 12},
+                "preambleGrants": [{"words": words, "grants": ["fullSquares"]}], "entries": [],
+                "offGrid": [{"label": str(k), "clue": {"text": "x", "enumeration": str(len(a))}, "solution": a} for k, a in enumerate(answers)], **change}
+    assert open_grid.part_page_faults(page()) == [] == open_grid.split_faults(page(), letters)
+    assert "holds SUN, which no two lines" in open_grid.split_faults(page(["NX", *answers[1:]]), letters)[0]
+    assert "ZEBRA does not read across or down" in open_grid.split_faults(page(["ZEBRA", *answers[1:]]), letters)[0]
+    swapped = {**letters, at["MARS"]: "EARTH", at["EARTH"]: "MARS"}
+    assert "in the order of their orbits" in open_grid.split_faults(page(), swapped)[0]
+    assert "`partSquares` is of" in open_grid.part_page_faults(page(openGrid={"way": "cardinal", "partSquares": words}))[0]
+
+
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():
     p = starred(*COLUMNS)
     p["offGrid"][8]["heading"] = "Set B"
