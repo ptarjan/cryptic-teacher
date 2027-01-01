@@ -1531,8 +1531,10 @@ def board_faults(puzzle):
     if board is None:
         return []
     cols, rows, names = size["cols"], size["rows"], puzzle.get("squareLabels")
-    if puzzle.get("lightPaths") != "line" or not names:
-        return ["board goes with lightPaths line and squareLabels"]
+    # a round page may list each light's squares by name (Listener 1780), and then no light follows a ring or a radius
+    listed = puzzle.get("lightPaths") == "listed" and board["shape"] == "round"
+    if not (listed or puzzle.get("lightPaths") == "line") or not names:
+        return ["board goes with lightPaths line and squareLabels, or a round one with lightPaths listed"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
     if board["shape"] == "tiles":
         return tiles.faults(puzzle)
@@ -1583,7 +1585,7 @@ def board_faults(puzzle):
     used += [("a bar", (x, y)) for y, row in enumerate(puzzle.get("bars") or []) for x, ch in enumerate(row) if ch != "."]
     out += [f"{who}: ({x}, {y}) is inside the square held at ({held(x, y)}, {y})" for who, (x, y) in used
             if 0 <= x < cols and 0 <= y < rows and held(x, y) != x]
-    for e, cells in lights:
+    for e, cells in [] if listed else lights:
         # a word read round the ring the other way takes the square before at every step (Listener 3672)
         way = -1 if e["direction"] == "across" and len(cells) > 1 and all(
             y == v and 0 <= y < rows and (u + cols // rings[y]) % cols == held(x, y) for (x, y), (u, v) in zip(cells, cells[1:])) else 1

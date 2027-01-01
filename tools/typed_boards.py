@@ -163,10 +163,13 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: Cells of any other shape are {"shape": "tiles", ...}, the `board` just as the puzzle file holds it (docs/PUZZLE_FORMAT.md);
 #: the page's clues and lights are typed as those of a grid of squares (--readings, --lists), and seen_shapes() lays it on them;
 #: but where the board or its row says the lights itself, tools/tiled_pages.py files the page from --boards.
+#:
+#: A round grid whose clues each list their squares says `rings`, `black` and `listed`, the letters of its sectors
+#: clockwise from the top, or what its rings and sectors are called (listed_round).
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
               "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings",
-              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists"}
+              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists", "listed"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -456,6 +459,30 @@ def strip_puzzle(clues, preamble, grid, told):
     return (None, f"held: {why[0]}") if (why := open_grid.faults({**body, "preamble": preamble})) else (body, None)
 
 
+def listed_round(typed, grid):
+    """(a round grid whose clues each list their squares, or None; why it is held). `listed` has the letters of its sectors,
+    clockwise from the top, and a square is named by its sector's letter and its ring's number, 1 the innermost; or it is
+    {"rings": what the page calls each ring, outermost first, "sectors": each sector, clockwise from the top}, and a square
+    is named by its ring and then its sector (Listener 1671's latitude and time zone). `marked` is as on other round grids,
+    with no text."""
+    import file_typed_pages
+    rings, sectors = grid["rings"], grid["listed"]
+    heads = None
+    if isinstance(sectors, dict):
+        heads, sectors = sectors["rings"], sectors["sectors"]
+    if set(rings) != {len(sectors)} or heads and len(heads) != len(rings):
+        return None, "held: `listed` is a name for each square of every ring"
+    black = {int(y): set(at) for y, at in (grid.get("black") or {}).items()}
+    names = [["" if x + 1 in black.get(y, ()) else f"{heads[y]}{letter}" if heads else f"{letter}{len(rings) - y}"
+              for x, letter in enumerate(sectors)] for y in range(len(rings))]
+    mark = {int(y) * len(sectors) + int(number): {} for y, at in (grid.get("marked") or {}).items() for number in at}
+    size = {"rows": len(rings), "columns": len(sectors), "highest_number": None}
+    body, why = file_typed_pages.listed_puzzle({name: {**t, "diagram": size} for name, t in typed.items()}, [],
+                                               marks=[mark, mark] if mark else (),   # the two rows that agree
+                                               named={"names": names, "axes": None, "unclued": ""})
+    return ({**body, "board": {"shape": "round", "rings": rings}} if body else None), why
+
+
 def board_puzzle(typed, readings, told=None):
     """(the attributes and entries of a page whose grid is no rectangle, None), or (None, why it is held). `typed`: its
     readers' whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'."""
@@ -465,6 +492,8 @@ def board_puzzle(typed, readings, told=None):
     if len(typed) < 2:
         return None, "held: one reader alone typed the page"
     grid = readings[0]
+    if "listed" in grid:
+        return listed_round(typed, grid)
     if grid.get("shape") == "tiles" and tiled_pages.takes(grid):
         return tiled_pages.tiled_puzzle(typed, grid)
     if grid.get("shape") == "tiles":
