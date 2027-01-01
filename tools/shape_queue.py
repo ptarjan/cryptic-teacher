@@ -630,7 +630,7 @@ def findings(entry, ann=None, pid=None, held=None):
         ann = entry["annotation"]
     entry = hidden_messages.leftover(entry)
     got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid) if held is None else held,
-                    _running_text(pid, entry_id(entry)), _partner(entry, pid))
+                    _running_text(pid, entry), _partner(entry, pid))
     if pid and _bare_anagram_signal(entry, entry.get("annotation") if ann is None else ann, pid):
         got = got + ["bareAnagramSignal: " + WHY["bareAnagramSignal"]]
     if _filler_fit(entry, entry.get("annotation") if ann is None else ann):
@@ -756,9 +756,9 @@ def _defs_for(misplaced, ann):
 _running_cache = {}
 
 
-def _running_text(pid, eid):
+def _running_text(pid, entry):
     """True where the clue's unfiled words are no link words: the preamble hides each answer's definition and letter
-    mixture in filler prose (definitions.running_text_device), or a grant says clue `eid` holds the two
+    mixture in filler prose (definitions.running_text_device), or a grant says clue `entry` holds the two
     (definitions.mixture_clue)."""
     if not pid:
         return False
@@ -778,7 +778,7 @@ def _running_text(pid, eid):
         hit = (((str(path), mtime)), json.loads(open(path, encoding="utf-8").read()))
         if mtime is not None:
             _running_cache[pid] = hit
-    return running_text_device(hit[1]) or mixture_clue(hit[1], eid)
+    return running_text_device(hit[1]) or mixture_clue(hit[1], entry_id(entry))
 
 
 def _partner(entry, pid):
@@ -1436,7 +1436,7 @@ def settled(entry, reason, puzzle=None):
     fired = {f.split(":")[0] for f in findings(entry, pid=pid)}
     clue = (entry.get("clue") or {}).get("text", "")
     import annotation
-    judged = [_judged(whole, r, _misplaced(entry, pid), _running_text(pid, entry_id(entry)), _partner(entry, pid)) for r in annotation.routes(ann)]
+    judged = [_judged(whole, r, _misplaced(entry, pid), _running_text(pid, entry), _partner(entry, pid)) for r in annotation.routes(ann)]
     for n in names:
         if n in fired:
             return False

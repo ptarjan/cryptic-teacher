@@ -9881,7 +9881,7 @@ def blank_rows(ours, typed, solution, barred):
         if len(prints) != 1 or not (rows := list(prints.pop())):
             return None, "held: the solver adds the bars, and our reading has no one grid of the diagram" if barred else None
     if any(set(row) - {".", "#"} for row in rows):
-        return None, "held: the solver adds the bars, and the typed grid draws some" if grids else None
+        return None, "held: the solver adds the bars, and the grid as read draws some" if barred else None
     if any((len(g), len(g[0])) != (len(rows), len(rows[0])) for g in solution.values()):
         return None, "held: the printed solution is not the size of the blank diagram"
     return rows, None

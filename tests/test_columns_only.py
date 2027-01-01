@@ -1,12 +1,10 @@
 """A diagram whose lights are its columns alone (`columnsOnly`, Listener 1776)."""
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import apply_solution  # noqa: E402
-import puzzle_integrity  # noqa: E402
-import reconstruct_grid  # noqa: E402
+import _path  # puts tools/ on sys.path
+import apply_solution
+import puzzle_integrity
+import reconstruct_grid
 
 
 def puzzle():

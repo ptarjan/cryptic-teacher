@@ -3993,7 +3993,7 @@ def test_clues_printed_apart_with_no_number_take_the_lights_no_numbered_clue_has
     assert "loose clues" in typed.lay_loose(page([5, 15, 4, 4]), lines, {"2-across", "3-across", "4-across"})
     assert "every light" in typed.lay_loose(page([5]), lines, set())
     assert [e["clue"].get("missing") for e in typed.unlined(laid)["entries"]] == [None, True, True]
-    known = SimpleNamespace(suspect=lambda text: "hitcb" if "hitcb" in text else None)
+    known = SimpleNamespace(suspect=lambda text, printed=(): "hitcb" if "hitcb" in text else None)
     assert typed.loose_suspect(known, laid) is None
     assert "hitcb" in typed.loose_suspect(known, {"offGrid": [{"clue": {"text": "Tramp has to hitcb"}}]})
 

@@ -471,9 +471,9 @@ def test_a_label_chained_with_hyphens_is_a_linked_label():
     assert held.apart("A 5 2-3 years (4)") == "A 5 2-3 years (4)"
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_label_typed_at_no_light_of_the_grid_names_no_group():
     assert held.counted_label("10-down", {"10-down": ("(10, 2) Words", "8")}, {"2-down": 8}) is None
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

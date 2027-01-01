@@ -48,6 +48,8 @@ CENTRAL = {
 #: (file, enclosing function) -> why a hit there is not an OCR/text fix.
 #: Keep it short: a real text fix moves to clue_text.py instead of landing here.
 ALLOWED = {
+    ("file_typed_pages.py", "columns_of"): "the marks a reader drew a diagram's bars with, as the letters a puzzle's `bars` hold; no text of a source",
+    ("source_rows.py", "punctuated"): "builds the squares of a `punctuationSquares` answer, one mark a square; answers, not clue text",
     ("printed_blanks.py", "place"): "comparison key: whether the clue with its blank put back differs from the filed one in anything but dashes and spaces; never written back",
     ("file_typed_pages.py", "marked_by_two"): "comparison key: whether a closer look read the same words, dashes and quotes alike; only its stars are set, into the typed text as it stands",
     ("lettered_pages.py", "signs"): "comparison key: whether two readers typed the signs of a sum alike, a minus of any length; never written back",

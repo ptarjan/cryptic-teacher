@@ -149,9 +149,10 @@ def normal(text):
     return mapped(text)[0]
 
 
-#: A dash before a letter or digit standing alone that no word follows ("Cube \u2014 D", not "Square \u2014 a multiple of D"),
+#: A dash before a letter or digit standing alone ("Cube \u2014 D"), but for an article, "I" or a digit that a word follows
+#: ("Square \u2014 a multiple of D"),
 #: spaced or closed up on both sides ("D\u2014K"). In a number puzzle that is a number taken away, so the dash is a minus.
-_TAKES_AWAY = re.compile(f"(?: \u2014 |(?<=[\\w)\\]\u2032\u2033])\u2014)(?=\\w(?!\\w|[{_SP}]+[^\\W\\d_]{{2}}))")
+_TAKES_AWAY = re.compile(f"(?: \u2014 |(?<=[\\w)\\]\u2032\u2033])\u2014)(?=\\w(?!\\w)(?![aAI\\d][{_SP}]+[^\\W\\d_]{{2}}))")
 MINUS = " \u2212 "
 
 

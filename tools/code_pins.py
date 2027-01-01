@@ -1055,6 +1055,11 @@ STANDS = {
     # of master before the edit.
     "5289ec46bec7cbc6": "458d5193b73ecf97",  # the readKey: laptop_ocr.read_key, warm_first
     "eda8c236cf27b9cb": "6fa907fc1f7b8fb7",  # file_gale_listener's join_key
+    # dashes._TAKES_AWAY leaves a dash only for a/A/I or a digit a word follows, and blank_rows words one refusal by `barred`.
+    # The first acts as a puzzle is written, which every write does again; the second changes a reason, no puzzle. Reasoned,
+    # not measured on kept results. The keys stood as are those computed on master before the edit, themselves unpinned.
+    "4f1a1e6996e32882": "b2dbcbfd363a0f77",  # the readKey: laptop_ocr.read_key, warm_first
+    "e2ba3e05c7746999": "3e1070521de4c2fb",  # file_gale_listener's join_key
 }
 
 
