@@ -505,7 +505,7 @@ def content_hash(puzzle):
     that a re-fetch which happens to emit them in another order still matches. Clues
     printed off the grid count too: a setter's word ladders share one frame of clueless lights. A
     `looseClues` puzzle's lines all count, those with no answer of their own (`noAnswer`) as well: two
-    number puzzles can share a diagram and differ in nothing else."""
+    number puzzles can share a diagram (Listener 355 and 537 print the same one) and differ in nothing else."""
     entries = sorted(
         (entry_id(e), e.get("number"), e.get("direction"),
          (e.get("position") or {}).get("x"), (e.get("position") or {}).get("y"),
