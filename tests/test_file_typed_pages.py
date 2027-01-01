@@ -2734,16 +2734,18 @@ def test_a_count_inside_a_clue_the_page_ends_on_none_is_its_own_words():
     import interleaved
 
     def marked(pid, text, count=None):
+        counted = [{"number": n, "direction": "across", "length": 5, "clue": {"text": t, "enumeration": "5"}}
+                   for n, t in enumerate(("Fruit", "Beast", "River", "Poet", "Dance", "Tree"), 1)]  # the list prints counts
         p = {"id": pid, "entries": [
-            {"number": 15, "direction": "down", "length": 3, "clue": {"text": "Vehicle (3) which,"}},
+            *counted, {"number": 15, "direction": "down", "length": 3, "clue": {"text": "Vehicle (3) which,"}},
             {"number": 16, "direction": "down", "length": 3, "clue": {"text": text, **({"enumeration": count} if count else {})}}]}
         typed.printed_repeats(p, {}, {"opus": None, "sonnet": None})
-        return p["entries"][1]["clue"].get("printedReference")
+        return p["entries"][-1]["clue"].get("printedReference")
     own = "if this colour (3), is found in Yorkshire"
     assert interleaved.interleaved_clues({"16-down": own})
     assert marked("telegraph-4286", own)
     assert not marked("telegraph-4285", own)  # no row
-    assert not marked("telegraph-4286", own, "3")  # a count at the line's end
+    assert not marked("telegraph-4286", own, "4")  # a count at the line's end, and not this light's
     assert not marked("telegraph-4286", "if this colour (3) Found in Yorkshire")  # a second clue run in
 
 

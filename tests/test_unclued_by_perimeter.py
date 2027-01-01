@@ -1,5 +1,7 @@
 """Loose clue pages whose preamble, and no count, says how the clue lines make the lights (Listeners 1612, 3535, 3615, 3655)."""
 
+import _calls
+import _path  # puts tools/ on sys.path
 import unclued_counts
 
 DOUBLE = ("The perimeter entries (each of two words) are clued normally; two are proper names. Every other clue is really two "
@@ -36,3 +38,7 @@ def test_torn_clues_print_each_length_twice():
     some = lines("5   6", "8   5, 1", "8 5")
     assert unclued_counts.loose_misfit(torn, some, [5, 6, 8]) is None
     assert unclued_counts.loose_misfit(torn, some, [5, 7, 8])
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

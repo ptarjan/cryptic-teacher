@@ -257,7 +257,7 @@ check("a list in brackets at the clue's end is the light's", why is None and bod
       and body["entries"][0]["clue"]["text"] == "Vessel")
 
 
-def named_page(names, axes, labels, unclued=False):
+def named_page(names, axes, labels, unclued=""):
     """What a page of three lights files as whose squares have `names`, its lists standing in the readers' labels."""
     page = {"clues": {k: {"clue": k * 3} for k in "abc"}, "labels": dict(zip("abc", labels)),
             "diagram": {"rows": 2, "columns": 3, "highest_number": None}}
@@ -268,7 +268,7 @@ def named_page(names, axes, labels, unclued=False):
 LETTERED = [["a1", "b1", "c1"], ["a2", "b2", "c2"]], (["a", "b", "c"], ["1", "2"])
 body, why = named_page(*LETTERED, ["2 b-c", "a-b", "a 2, 1"])
 check("a list with no head is on the row before it", why == "held: the lists do not cover squares b1, c1")
-body, why = named_page(*LETTERED, ["1 a-c", "a 2, 1", "2 b-c"], unclued=True)
+body, why = named_page(*LETTERED, ["1 a-c", "a 2, 1", "2 b-c"], unclued="rows")
 check("lists by row and column file",
       why is None and [e["route"] for e in body["entries"]] == ["a1-b1-c1", "a2-a1", "b2-c2"]
       and len(body["unclued"]) == 2 and paths({"id": "named-1", **body}) == [])
@@ -281,7 +281,7 @@ def paired_page(*texts, labels=("1", "*2")):
     page = {"clues": {str(i): {"clue": t} for i, t in enumerate(texts, 1)}, "labels": {str(i): v for i, v in enumerate(labels, 1)},
             "diagram": {"rows": 2, "columns": 3, "highest_number": None}}
     return file_typed_pages.listed_puzzle({"one": page, "two": page}, [],
-                                          named={"names": PAIRED[0], "axes": PAIRED[1], "unclued": False})
+                                          named={"names": PAIRED[0], "axes": PAIRED[1], "unclued": ""})
 
 
 body, why = paired_page("CaAaBb Trifle", "BaAb Box with a lid")
@@ -297,7 +297,7 @@ check("squares named by two figures file",
 # A light's squares as a person read them off the page stand in for what the readers typed for it.
 inside = reader(a="Vessel in 1, 2 and 4")
 # A page that prints a row's name before its column's, and its list at either end of the clue.
-AFTER = {"names": [["1Nx", "1Ny"], ["1Sx", "1Sy"]], "axes": (["+x", "+y"], ["1N", "1S"]), "unclued": False}
+AFTER = {"names": [["1Nx", "1Ny"], ["1Sx", "1Sy"]], "axes": (["+x", "+y"], ["1N", "1S"]), "unclued": ""}
 where = {n: 0 for row in AFTER["names"] for n in row}
 for text, squares, words in (("1Nx, 1Sy So cautious", "1Nx-1Sy", "So cautious"), ("Move, droll fellow. 1Nx; 1Sy.", "1Nx-1Sy", "Move, droll fellow."),
                              ("King in\u2014gulled (1Nx1Sy)", "1Nx-1Sy", "King in\u2014gulled"), ("Denied in red (1Nx,1Sy).", "1Nx-1Sy", "Denied in red"),
