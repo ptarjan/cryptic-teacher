@@ -197,6 +197,7 @@ for said in ("Each of the 13 items of food or drink is clued (in italics) simply
              "With one exception, the definitions in these clues have been modified, and are offered with the setter's complements.",
              "Some or all of the digits in the clue have been replaced by underscores ( _ ).",
              "These drinking words have been deleted before being put in the diagram.",
+             "These words give the best indication as to how the lettering of the legend has been modified.",   # Listener 1602
              # Listener 2604's rule, in other words.
              "The wordplay for a misprinted answer leads to its corrected form."):
     told = {"preamble": said + " The clue for 5 down has been corrected.", "entries": []}

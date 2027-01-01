@@ -22,7 +22,9 @@ import tiles
 
 #: The boards of reel_boards.py, by the key a row types each as, and what `startHidden` says of its lights beside the way round.
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
-READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron"}
+#: The figures of figure_pages.py, by the key a row names each by.
+FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid")
+READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -398,7 +400,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", *REELS} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", *REELS, *FIGURES} & set(grid))
 
 
 #: The one net of a dodecahedron the page prints, as (face, the way its next lies, next): 2 hangs under 1, 2 to 6 stand in a row with their
@@ -589,6 +591,7 @@ def triangles(clues, preamble, grid, labels):
 
 def tiled_puzzle(typed, grid):
     """(the attributes and entries of the page, None), or (None, why it is held). `typed` {reader: {"clues", "labels", "preamble"}}."""
+    import figure_pages   # which imports this module
     import file_typed_pages   # which imports typed_boards, which imports this module
     said = {name: without_headings(t["preamble"], grid.get("rounds") or grid.get("headings") or ()) for name, t in typed.items() if t.get("preamble")}
     preamble = grid.get("preamble") or file_typed_pages.preamble_of(None, said)[0]
@@ -613,16 +616,17 @@ def tiled_puzzle(typed, grid):
         made = dodecahedron_board((grid["dodecahedron"] or {}).get("ways") or {})[0]
     try:
         reel = reel_board(grid)
+        figure = figure_pages.board_of(grid)
     except Held as why:
         return None, f"held: {why}"
-    grid = {**grid, **made, **({**reel["board"], "size": reel["size"]} if reel else {})}
+    grid = {**grid, **made, **({**reel["board"], "size": reel["size"]} if reel else {}), **({**figure[1], "size": figure[2]} if figure else {})}
     size = grid.get("size") or (SIZED[grid["net"]](grid) if grid.get("net") in SIZED else None)
     if not size:
         return None, "held: the row does not say the `size` of its grid, [columns, rows]"
     cols, rows = size
     board = {k: v for k, v in grid.items() if k not in READ_ONLY | {"doc", "size"}}
     try:
-        if missing := [k for k in tiles.KEYS[board.get("net", "")][0] if k not in board]:
+        if missing := [k for k in tiles.KEYS[board.get("net") or ("curves" if "curves" in board else "")][0] if k not in board]:
             raise Held(f"the board does not say its {missing[0]}")
         if why := tiles.size_fault(board, cols, rows):
             raise Held(why)
@@ -630,6 +634,11 @@ def tiled_puzzle(typed, grid):
             body = triangles(clues, preamble, grid, labels)
         elif "dodecahedron" in grid:
             body = dodecahedron(clues, preamble, grid)
+        elif figure:
+            heads = [{k: c.get("heading") or "" for k, c in t["clues"].items()} for t in typed.values()]
+            if any(said != heads[0] for said in heads):
+                raise Held("the readers differ on the clues' headings")
+            body = figure_pages.filed(figure, clues, preamble, grid, labels, heads[0])
         elif reel:
             body = reels(clues, preamble, grid, reel)
         elif "rounds" in grid:
@@ -643,7 +652,7 @@ def tiled_puzzle(typed, grid):
             "squareLabels": [[""] * cols for _ in range(rows)], **body, "preamble": preamble,
             **{k: grid[k] for k in ("blank", "marked") if k in grid}}
     lit = {at for e in body["entries"] for at in groups.cells(e)} | {(c["x"], c["y"]) for u in body.get("unclued") or () for c in u["cells"]}
-    if "rounds" in grid:   # a numbered square holds its number alone
+    if figure or "rounds" in grid:   # a numbered square holds its number alone
         lit |= {(x, y) for y, row in enumerate(body["squareLabels"]) for x, label in enumerate(row) if label}
     dark = {(x, y) for y, row in enumerate(grid.get("blank") or ()) for x, ch in enumerate(row) if ch == "o"}
     if bare := sorted(set(tiles.corners(board, cols, rows)) - lit - dark, key=lambda at: at[::-1]):

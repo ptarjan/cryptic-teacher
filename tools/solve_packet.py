@@ -693,6 +693,7 @@ def figure_board_lines(puzzle):
         out.append("LIGHTS THAT GO ROUND: where a light's squares close on themselves its answer is read round them, clockwise"
                    + (", but anticlockwise for " + ", ".join(rule["anticlockwise"]) if "anticlockwise" in rule
                       else "" if rule.get("way") == "clockwise" else " or anticlockwise") + ", from a square the page does not tell"
+                   + (", but for " + ", ".join(rule["told"]) + ", which start at their first square and whose pos is the letter's place" if "told" in rule else "")
                    + (", and one in the middle holds a letter of it" if "centre" in rule else "")
                    + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")

@@ -1,0 +1,507 @@
+"""Typed pages whose board is a figure of its own, laid here from what two readers say of it; tools/tiled_pages.py files them.
+
+A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says what a page of that kind may have otherwise:
+`wheels`, circles that overlap in a square lattice; `stars`, six points round each number; `clock`, a ring of rings; `lattice`,
+circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
+four faces folded out. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
+import itertools
+import math
+import re
+from collections import Counter
+
+import enumeration
+import groups
+import ring_lights
+import tiles
+from tiled_pages import Held, light, loose, round_rule, same_names, worded
+
+
+def says(preamble, wanted):
+    """Holds a page whose preamble lacks one of `wanted`, {what it should say: how}."""
+    for what, words in wanted.items():
+        if not re.search(words, preamble or "", re.IGNORECASE | re.DOTALL):
+            raise Held(f"the preamble does not say {what}")
+
+
+def centres(rows):
+    """{number: (place, row)} of rows typed [[the first place, [number, or null for one filled in, ...]], ...], and the places filled in."""
+    at, filled = {}, []
+    for y, (first, numbers) in enumerate(rows):
+        for k, n in enumerate(numbers):
+            if n is None:
+                filled.append((first + k, y))
+            elif n in at:
+                raise Held(f"{n} is in two places of the figure")
+            else:
+                at[n] = (first + k, y)
+    if list(at) != list(range(1, len(at) + 1)):
+        raise Held("the figure is not numbered from 1 in the order of its rows")
+    return at, filled
+
+
+def repeated(points, step):
+    """[(x, y, n)]: the runs of `points` along a row, n of them `step` apart."""
+    out = []
+    for y in sorted({y for _, y in points}):
+        for x in sorted(x for x, v in points if v == y):
+            if out and out[-1][1] == y and abs(out[-1][0] + out[-1][2] * step - x) < 1e-6:
+                out[-1][2] += 1
+            else:
+                out.append([x, y, 1])
+    return out
+
+
+def middle_of(board, cols, rows):
+    points = [q for cell in tiles.corners(board, cols, rows).values() for q in cell]
+    return tuple((min(q[k] for q in points) + max(q[k] for q in points)) / 2 for k in (0, 1))
+
+
+def polygons(cells):
+    """The `points` and `cells` of {place in the grid: its corners}."""
+    points, out = [], []
+    for at, corners in cells.items():
+        held = []
+        for x, y in corners:
+            q = [round(x, 3), round(y, 3)]
+            k = next((k for k, p in enumerate(points) if math.dist(p, q) < 0.01), None)
+            if k is None:
+                points.append(q)
+            held.append(len(points) - 1 if k is None else k)
+        out.append({"at": list(at), "corners": held})
+    return {"points": points, "cells": out}
+
+
+def round_light(number, cells, clue, rule, board, way="across", **more):
+    """An unsolved light round `cells`, in the order that says nothing of where it starts."""
+    laid = ring_lights.rule_of({"startHidden": rule, "board": board})
+    return light(number, way, ring_lights.clockwise(cells, laid), clue, **more)
+
+
+# --- circles that overlap, a letter in each lens and one in the middle -------------------------------------------------
+
+def wheels_board(spec):
+    at, filled = centres(spec["rows"])
+    if any(x != int(x) for x, _ in [*at.values(), *filled]):
+        raise Held("wheels stand in columns, a whole number along")
+    spot = lambda p: (2 * int(p[0]) + 1, 2 * p[1] + 1)
+    hubs, black = {n: spot(p) for n, p in at.items()}, [spot(p) for p in filled]
+    circles = {(x + a, y + b) for x, y in [*hubs.values(), *black] for a, b in ((0, 0), (2, 0), (-2, 0), (0, 2), (0, -2))}
+    lens = {(x + a, y + b) for x, y in hubs.values() for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+    step = lambda n, on: {"repeat": [{"times": n, **({"at": [2, 0]} if on else {}), "by": [2, 0]}]} if n > 1 else {}
+    board = {"curves": [{"circle": [x, y, 1.4142], **step(n, False)} for x, y, n in repeated(circles, 2)],
+             "cells": [{"at": [x, y], "in": [x, y], **step(n, True)} for some in (set(hubs.values()), lens) for x, y, n in repeated(some, 2)]}
+    size = [2 * max(int(x) for x, _ in [*at.values(), *filled]) + 3, 2 * len(spec["rows"]) + 1]
+    return board, size, {"hubs": hubs, "black": black}
+
+
+def wheels(clues, preamble, spec, board, size, made):
+    """A word of five in each numbered circle: its middle first or last, and the four lenses round it."""
+    says(preamble, {"how long the words are": r"\beach\s+of\s+five\s+letters\b",
+                    "that a word begins or ends in the middle": r"\bbeginning\s+or\s+ending\s+in\s+the\s+numbered\s+cent(?:re|er)s\b",
+                    "what the middle letters make": r"\bletters\s+in\s+the\s+numbered\s+cent(?:re|er)s\b"})
+    hubs, rule = made["hubs"], round_rule(preamble, centre="end")
+    same_names(clues, [str(n) for n in hubs])
+    entries = [round_light(n, [(x, y), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)], worded(clues[str(n)]), rule, board)
+               for n, (x, y) in hubs.items()]
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for n, (x, y) in hubs.items():
+        labels[y][x] = str(n)
+    u, v = middle_of(board, *size)
+    arc = lambda x, y: (f"M{x - u - 1:g},{y - v - 1:g}" + "".join(f" A1.4142 1.4142 0 0 0 {x - u + a:g},{y - v + b:g}"
+                                                                  for a, b in ((1, -1), (1, 1), (-1, 1), (-1, -1))) + " Z")
+    return {"startHidden": rule, "entries": entries, "squareLabels": labels,
+            "unclued": [{"cells": [{"x": x, "y": y} for x, y in hubs.values()], "note": "The letters in the numbered centres, in the order of the numbers"}],
+            **({"drawn": [{"path": arc(x, y), "fill": "black"} for x, y in made["black"]]} if made["black"] else {})}
+
+
+# --- stars: six points round each number -------------------------------------------------------------------------------
+
+#: How far apart the numbers of a row are, and its rows; the sides of a star lie level or at 45 degrees.
+STAR, STAR_ROW = 5, 2.5
+
+
+def stars_board(spec):
+    at, filled = centres(spec["rows"])
+    if filled:
+        raise Held("a star of the figure has no number")
+    a, h = STAR / 2, STAR_ROW / 2
+    left = min(x for x, _ in at.values())
+    hubs = {n: ((x - left) * STAR + 2 * a, (y + 1) * STAR_ROW) for n, (x, y) in at.items()}
+    tips, cells, lights = {}, {}, {}
+    for n, (x, y) in hubs.items():
+        cells[0, n - 1] = [(x - a, y), (x - a / 2, y - h), (x + a / 2, y - h), (x + a, y), (x + a / 2, y + h), (x - a / 2, y + h)]
+        rim = cells[0, n - 1]
+        # the side k of the middle, and the point of the star beyond it
+        beyond = [(x - 3 * a / 2, y - h), (x, y - 2 * h), (x + 3 * a / 2, y - h), (x + 3 * a / 2, y + h), (x, y + 2 * h), (x - 3 * a / 2, y + h)]
+        lights[n] = []
+        for k, far in enumerate(beyond):
+            corners = [rim[k], far, rim[(k + 1) % 6]]
+            key = tuple(sorted((round(p, 2), round(q, 2)) for p, q in corners))
+            if key not in tips:
+                tips[key] = (k + 1, n - 1)
+                cells[k + 1, n - 1] = corners
+            lights[n].append(tips[key])
+    return polygons(cells), [7, len(at)], {"lights": lights}
+
+
+def stars(clues, preamble, spec, board, size, made):
+    """A word in the six points about each number. The first and the last may have no clue, where the preamble speaks of them."""
+    says(preamble, {"that the lights go round their numbers": r"\baround\s+their\s+numbers\b.*\bpoint\s+of\s+a\s+star\b"})
+    lights, rule = made["lights"], round_rule(preamble)
+    bare = [n for n in lights if str(n) not in clues]
+    if bare:
+        says(preamble, {f"what {n} is, and it has no clue": rf"\b{n}\b" for n in bare})
+    same_names(set(clues) | {str(n) for n in bare}, [str(n) for n in lights])
+    checked_by(preamble, lights.values())
+    entries = [round_light(n, cells, worded(clues[str(n)]) if str(n) in clues else {"missing": True}, rule, board, label=str(n))
+               for n, cells in lights.items()]
+    return {"startHidden": rule, "entries": entries, "squareLabels": [[str(n), *[""] * 6] for n in lights]}
+
+
+def checked_by(preamble, lights, apart=()):
+    """Holds a page whose preamble spells its unchecked letters in capitals and whose board has more of them, or fewer."""
+    said = re.search(r"\bUnchecked\s+letters\b[^.]*?\b([A-Z]{2,}(?:\s+[A-Z]{2,})+)", preamble)
+    alone = [at for at, n in Counter(at for cells in lights for at in cells).items() if n == 1 and at not in apart]
+    if said and len(re.sub(r"\s", "", said[1])) != len(alone):
+        raise Held(f"the preamble spells {len(re.sub(r'\s', '', said[1]))} unchecked letters, and {len(alone)} cells are in one light")
+
+
+# --- a clock of rings --------------------------------------------------------------------------------------------------
+
+#: How far each ring's middle is from the clock's, and a ring's two edges, in squares.
+CLOCK, INNER, OUTER = 6.318, 2.03, 3.03
+
+
+def clock_board(spec):
+    """Ring k is row k, `turn` degrees on from the one before it and from the top. Columns: its own cells clockwise from the one
+    outwards, then the two it shares with the ring after it. `lines` are the bearings of the short lines across ring 0."""
+    if spec.get("rings") != 12 or sorted(spec.get("lines") or ()) != [0, 105, 255]:
+        raise Held("a `clock` is laid for 12 `rings` with `lines` across the first at 0, 105 and 255 degrees from the top")
+    on = lambda t, r=(INNER + OUTER) / 2: [round(r * math.sin(math.radians(t)), 3), round(-CLOCK - r * math.cos(math.radians(t)), 3)]
+    spin = {"times": 12, "turn": 30, "about": [0, 0]}
+    board = {"curves": [{"circle": [0, -CLOCK, r], "repeat": [spin]} for r in (OUTER, INNER)]
+             + [{"points": [on(t, INNER), on(t, OUTER)], "repeat": [spin]} for t in spec["lines"]],
+             "cells": [{"at": [x, 0], "in": on(t), "repeat": [{**spin, "at": [0, 1]}]} for x, t in enumerate((20, 86, 124, 180, 236, 274, 340, 55.3, 154.7))]}
+    lights = [[(0, k), (7, k), (1, k), (2, k), (8, k), (3, k), (8, (k - 1) % 12), (4, k), (5, k), (7, (k - 1) % 12), (6, k)] for k in range(12)]
+    return board, [9, 12], {"lights": lights}
+
+
+def clock(clues, preamble, spec, board, size, made):
+    """A word round each ring, clockwise; each clue is double, and its first part leads to its ring, which the page does not say."""
+    says(preamble, {"that each ring has a double clue": r"\beach\s+ring\b.*\bdouble\s+clue\b", "that the clue's first part names the ring": r"\bnumber\s+indicates\s+the\s+ring\b",
+                    "how long the lights are": r"\beleven-letter(?:ed)?\s+lights\b"})
+    if len(clues) != len(made["lights"]) or any(not re.fullmatch(r"unnumbered-\d+", k) for k in clues):
+        raise Held(f"{len(clues)} clues with no number for the {len(made['lights'])} rings")
+    if single := [text for text, _ in clues.values() if not re.search(r"[:;?!.]\s+\S", text)]:
+        raise Held(f"a clue is not double: {single[0]!r}")
+    rule = round_rule(preamble)
+    laid = ring_lights.rule_of({"startHidden": rule, "board": board})
+    entries, ids = loose({k: ("across", ring_lights.clockwise(cells, laid), {}) for k, cells in enumerate(made["lights"])}, 0)
+    among = sorted(ids.values(), key=lambda i: int(i.split("-")[0]))
+    dots = [[round(CLOCK * math.sin(math.radians(30 * k)), 3), round(-CLOCK * math.cos(math.radians(30 * k)), 3), 0.14] for k in range(12)]
+    return {"startHidden": rule, "looseClues": True, "entries": entries, "offGrid": [{"clue": worded(clue), "among": among} for clue in clues.values()],
+            "drawn": [{"circle": dot, "fill": "black"} for dot in dots] + [{"circle": [0, 0, round(r, 3)]} for r in (CLOCK - OUTER, CLOCK + OUTER, CLOCK + OUTER + 0.42)]}
+
+
+# --- circles joined by lines -------------------------------------------------------------------------------------------
+
+#: From one upright line to the next, and a circle's radius.
+LINE, CIRCLE = 1.8, 0.95
+
+
+def lattice_board(spec):
+    """`lines`: for each upright line, its places from the top, [height, the number in its circle or null where lines only meet].
+    The spaces are cells in the rows after the circles'."""
+    places = {(x, y): n for x, line in enumerate(spec["lines"]) for y, n in line}
+    if any((x + y) % 2 != (sum(next(iter(places))) % 2) for x, y in places):
+        raise Held("two places of the lattice are beside one another, which no line joins")
+    numbers = {n: at for at, n in places.items() if n is not None}
+    if sorted(numbers) != list(range(1, len(numbers) + 1)):
+        raise Held("the circles are not numbered from 1, each once")
+    spaces = sorted({tuple(sorted(three)) for x, y in places for three in (((x, y), (x, y + 2), (x + 1, y + 1)), ((x, y), (x, y + 2), (x - 1, y + 1)))
+                     if all(at in places for at in three)}, key=lambda three: (sum(y for _, y in three), three))
+    shaded = {tuple(sorted(map(tuple, three))) for three in spec.get("shaded") or ()}
+    if odd := shaded - set(spaces):
+        raise Held(f"a shaded space is none of the lattice's: {min(odd)}")
+    spot = lambda at: (at[0] * LINE, at[1] * LINE)
+    curves = [{"circle": [round(v, 3) for v in (*spot(at), CIRCLE)]} for at in numbers.values()]
+    for a, b in sorted({pair for three in spaces for pair in itertools.combinations(three, 2)}):
+        (ax, ay), (bx, by) = spot(a), spot(b)
+        long = math.dist((ax, ay), (bx, by))
+        cut = [CIRCLE / long if places[end] is not None else 0 for end in (a, b)]
+        if sum(cut) < 1:
+            curves.append({"points": [[round(ax + (bx - ax) * f, 3), round(ay + (by - ay) * f, 3)] for f in (cut[0], 1 - cut[1])]})
+    wide = max(len(numbers) // 4, 10)
+    cells = {n: ((n - 1) % wide, (n - 1) // wide) for n in numbers}
+    first = (len(numbers) - 1) // wide + 1
+    held = {three: (k % wide, first + k // wide) for k, three in enumerate(spaces)}
+    sides = Counter(pair for three in spaces for pair in itertools.combinations(three, 2))
+    middle = lambda three: [round(sum(spot(at)[k] for at in three) / 3, 3) for k in (0, 1)]
+    board = {"curves": curves, "cells": [{"at": list(cells[n]), "in": [round(v, 3) for v in spot(numbers[n])]} for n in sorted(numbers)]
+             + [{"at": list(at), "in": middle(three)} for three, at in held.items()]}
+    return board, [wide, first + (len(spaces) - 1) // wide + 1], {
+        "numbers": {n: cells[n] for n in sorted(numbers)}, "shaded": [held[three] for three in spaces if three in shaded],
+        "lights": {n: [held[three] for three in spaces if numbers[n] in three] for n in sorted(numbers)},
+        "inside": [held[three] for three in spaces if all(sides[pair] == 2 for pair in itertools.combinations(three, 2))]}
+
+
+def lattice(clues, preamble, spec, board, size, made):
+    """Six letters of each answer in the spaces round its number, and the rest of it in the ring, where the number is."""
+    says(preamble, {"that six spaces go round each ring": r"\bsix\s+spaces\s+around\s+the\s+numbered\s+rings\b",
+                    "what goes in the rings": r"\bbeginnings,\s+endings,\s+or\s+both\b.*\bin\s+the\s+numbered\s+rings\b"})
+    lights, rule = made["lights"], round_rule(preamble)
+    same_names(clues, [str(n) for n in lights])
+    if odd := [n for n, cells in lights.items() if len(cells) != 6]:
+        raise Held(f"ring {odd[0]} has not six spaces round it")
+    plain = re.search(r"\bUnchecked\s+letters\s+in\s+the\s+plain\s+perimeter\b", preamble)
+    checked_by(preamble, lights.values(), {*made["shaded"], *(made["inside"] if plain else ())})
+    entries = [round_light(n, cells, worded(clues[str(n)]), rule, board, label=str(n)) for n, cells in lights.items()]
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for n, (x, y) in made["numbers"].items():
+        labels[y][x] = str(n)
+    return {"startHidden": rule, "entries": entries, "squareLabels": labels,
+            **({"marked": [{"x": x, "y": y, "shaded": True} for x, y in made["shaded"]]} if made["shaded"] else {})}
+
+
+# --- seven-sided blocks ------------------------------------------------------------------------------------------------
+
+#: The corners of a block that points up, clockwise from the far one, about the place its lines meet; and each way's quarter turns.
+BLOCK = [(0, -3), (2, -2), (2, 0), (1, 2), (-1, 2), (-2, 0), (-2, -2)]
+TURNS = {"up": 0, "right": 1, "down": 2, "left": 3}
+
+
+def blocks_board(spec):
+    """`blocks`: [x, y, which way it points, the corner its thick radius runs to, counted clockwise from the far one] of each. Block
+    k is row k, and its triangles clockwise from the far corner."""
+    corners = []
+    for x, y, way, _ in spec["blocks"]:
+        turned = BLOCK
+        for _ in range(TURNS[way]):
+            turned = [(-v, u) for u, v in turned]
+        corners.append([(x + u, y + v) for u, v in turned])
+    left, top = (min(q[k] for rim in corners for q in rim) for k in (0, 1))
+    hubs = [(x - left, y - top) for x, y, _, _ in spec["blocks"]]
+    corners = [[(x - left, y - top) for x, y in rim] for rim in corners]
+    cells = {(k, b): [hubs[b], rim[k], rim[(k + 1) % 7]] for b, rim in enumerate(corners) for k in range(7)}
+    return polygons(cells), [7, len(hubs)], {"hubs": hubs, "corners": corners, "off": (left, top)}
+
+
+def in_reading_order(entries, last):
+    """Lights the page does not number, each with the number of ours its place gives it: after `last`, the across ones first."""
+    stands = sorted(entries, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
+    for n, e in enumerate(stands, last + 1):
+        e["number"] = n
+    return stands
+
+
+def outline(corners, start):
+    """The cells with a side on the figure's edge, clockwise from cell `start`."""
+    sides = {(rim[k], rim[(k + 1) % 7]): (k, b) for b, rim in enumerate(corners) for k in range(7)}
+    after = {a: b for a, b in sides if (b, a) not in sides}
+    side = next((side for side, at in sides.items() if at == start and side[1] in after and after.get(side[0]) == side[1]), None)
+    if side is None:
+        raise Held("the triangle numbered 1 is not on the edge of the figure")
+    out = []
+    while not out or out[0] != sides[side]:
+        out.append(sides[side])
+        side = (side[1], after[side[1]])
+    return out
+
+
+def blocks(clues, preamble, spec, board, size, made):
+    """A word of seven round each block from its thick radius, and one of six round each place where three blocks meet, which starts
+    the page does not say where. The clues are in no order."""
+    says(preamble, {"that the words of seven begin at the thick radii": r"\bseven-lettered\s+lights\b.*\bbeginning\s+at\s+the\s+thicker\s+radii\b.*\bclockwise\b",
+                    "where the words of six are": r"\bwhere\s+three\s+blocks\s+meet\b.*\bsix-lettered\s+lights\b",
+                    "that the clues are in no order": r"\bclues\s+are\s+given\s+in\s+no\s+special\s+order\b"})
+    corners, count = made["corners"], len(spec["blocks"])
+    sevens = [[((thick + k) % 7, b) for k in range(7)] for b, (*_, thick) in enumerate(spec["blocks"])]
+    meets = {}
+    for b, rim in enumerate(corners):
+        for k, q in enumerate(rim):
+            meets.setdefault(q, []).append([(k, b), ((k - 1) % 7, b)])
+    sixes = [[at for two in found for at in two] for _, found in sorted(meets.items(), key=lambda kv: kv[0][::-1]) if len(found) == 3]
+    lengths = Counter(str(count) for _, count in clues.values())
+    if lengths != Counter({"6": len(sixes), "7": count}):
+        raise Held(f"{len(sixes)} places where three blocks meet and {count} blocks, for clues of {dict(lengths)}")
+    edge = outline(corners, tuple(spec["first"]))
+    if not (said := re.search(r"\b([\w-]+)\s+of\s+the\s+triangles\s+have\s+one\s+side\b", preamble, re.IGNORECASE)) or said[1].casefold() != counted(len(edge)):
+        raise Held(f"{len(edge)} triangles have a side on the edge of the figure, which is not what the preamble says")
+    rule = {"squares": "light", "way": "clockwise"}
+    k, b = spec["first"]
+    squares = [["1" if (x, y) == (k, b) else "" for x in range(size[0])] for y in range(size[1])]
+    entries = [light(0, "across", cells, {"lines": []}, unnumbered=True) for cells in sevens]
+    entries += [round_light(0, cells, {"lines": []}, rule, board, unnumbered=True) for cells in sixes]
+    entries = in_reading_order(entries, 1)
+    ids = [groups.entry_id(e) for e in sorted(entries, key=lambda e: -e["length"])]
+    rule["told"] = ids[:count]
+    lines = [{"label": made["labels"].get(k) or k.split("-")[0], "clue": worded(clue), "among": ids[count:] if clue[1] == "6" else ids[:count]} for k, clue in clues.items()]
+    u, v = middle_of(board, *size)
+    art = lambda points: [[round(x - u, 3), round(y - v, 3)] for x, y in points]
+    left, top = made["off"]
+    laid = lambda points: [(x - left, y - top) for x, y in points]
+    drawn = [{"points": art(laid(square)), "closed": True, "fill": "black"} for square in spec.get("black") or ()]
+    drawn += [{"points": art(rim), "closed": True, "width": "bar"} for rim in corners]
+    drawn += [{"points": art([made["hubs"][b], rim[spec["blocks"][b][3]]]), "width": "bar"} for b, rim in enumerate(corners)]
+    drawn += [{"points": art(laid(line)), "dashed": True, "width": 0.12} for line in spec.get("dashed") or ()]
+    return {"startHidden": rule, "looseClues": True, "entries": entries, "offGrid": lines, "drawn": drawn, "squareLabels": squares,
+            "unclued": in_turn(board, size, edge, "The triangles on the perimeter, clockwise from the one numbered 1")}
+
+
+def counted(n):
+    """A count as the page spells it, from twenty: "thirty-two"."""
+    ones = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    tens = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+    return tens[n // 10 - 2] + (f"-{ones[n % 10]}" if n % 10 else "") if 20 <= n < 100 else str(n)
+
+
+def in_turn(board, size, run, note):
+    """The `unclued` lights of a run of cells that in places only touch at a corner: one for each stretch whose cells share sides, in turn."""
+    shapes, parts = tiles.corners(board, *size), [[run[0]]]
+    for a, b in itertools.pairwise(run):
+        if tiles.follows(board, shapes, a, b):
+            parts[-1].append(b)
+        else:
+            parts.append([b])
+    return [{"cells": [{"x": x, "y": y} for x, y in part], "note": f"{note}: part {n} of {len(parts)}"} for n, part in enumerate(parts, 1)]
+
+
+# --- a pyramid, its faces folded out -----------------------------------------------------------------------------------
+
+#: The side of a square of the base, the depth of a tier, and how far the tip is from the base, in sides of the whole base.
+STONE, TIER, TIP = 2.8, 0.1258, 0.84
+FACES = {"North": 0, "East": 1, "South": 2, "West": 3}
+
+
+def pyramid_board(spec):
+    """`base`: the numbers of its squares row by row, null for a black one. Each face's sectors are numbered clockwise round the
+    pyramid, 1 to 6, and its tiers from the tip; tier 1 holds those numbers and no cell. A face is the rows after the base's, a row
+    for each tier and a column for each sector."""
+    base = spec["base"]
+    if len(base) != 6 or any(len(row) != 6 for row in base) or spec.get("sectors") != 6 or spec.get("tiers") != 6:
+        raise Held("a `pyramid` is laid for a base six squares each way and faces of 6 `sectors` and 6 `tiers`")
+    side, half = 6 * STONE, 3 * STONE
+    cells = {(x, y): [(x * STONE - half + a * STONE, y * STONE - half + b * STONE) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
+             for y, row in enumerate(base) for x, n in enumerate(row) if n is not None}
+
+    def on(face, tier, line):
+        """Where the line `line` of a face, 0 to 6, crosses the foot of `tier`."""
+        up = (6 - tier) * TIER * side
+        x, y = (line / 6 - 0.5) * side * (1 - up / (TIP * side)), -half - up
+        for _ in range(face):
+            x, y = -y, x
+        return x, y
+    for face in range(4):
+        for tier, k in itertools.product(range(2, 7), range(6)):
+            cells[k, 6 + 5 * face + tier - 2] = [on(face, tier - 1, k), on(face, tier - 1, k + 1), on(face, tier, k + 1), on(face, tier, k)]
+    return polygons(cells), [6, 26], {"on": on}
+
+
+def pyramid(clues, preamble, spec, board, size, made):
+    """Two tiers and every sector of a face have clues, the sectors' letters mixed; words run between two numbers of the base; and the
+    legend that goes round the other tiers and then, the other way, in through the base has none."""
+    says(preamble, {"how the faces are cut": r"\beach\s+face\s+has\s+six\s+horizontal\s+tiers\s+and\s+six\s+sectors\b",
+                    "where the legend runs": r"\b2nd,\s+4th,\s+and\s+6th\s+tiers,\s+a\s+legend\b.*\bagainst\s+the\s+sun\b.*\bhelically,?\s+with\s+the\s+sun\b.*\bto\s+square\s+(\d+)\b",
+                    "which tiers have clues": r"\b3rd\s+and\s+5th\)\s+bear\b.*\blights\s+of\s+six\s+letters\b",
+                    "that the sectors are mixed": r"\bsectors\s+on\s+each\s+face\s+bear\b.*\bmixed\s+five-letter\s+lights\b",
+                    "where the words of the base run": r"\bfrom\s+the\s+given\s+end-numbers\b"})
+    labels, heads = made["labels"], made["heads"]
+    at = {n: (x, y) for y, row in enumerate(spec["base"]) for x, n in enumerate(row) if n is not None}
+    row = lambda face, tier: 6 + 5 * FACES[face] + tier - 2
+    entries, lines, taken, head = [], [], set(), None
+
+    def line(cells, way, clue, label, heading, own=None):
+        nonlocal head
+        entries.append(light(0, way, cells, {"lines": []}, unnumbered=True, **(own or {})))
+        lines.append({**({"heading": heading} if heading != head else {}), "label": label, "clue": worded(clue)})
+        head = heading
+    for k, clue in clues.items():
+        label, heading = labels.get(k) or k.split("-")[0], heads.get(k) or ""
+        if ends := re.fullmatch(r"(\d+)-(\d+)", label):
+            a, b = (at.get(int(n)) for n in ends.groups())
+            run = straight_between(a, b) if a and b else None
+            every = re.search(r"\ball\s+(\w+)-letter\s+words\s+unless\s+indicated\b", heading, re.IGNORECASE)
+            count = int(clue[1] or 0) or (enumeration.NUMBER_WORDS.get(every[1].casefold()) if every else None)
+            if not run or len(run) != count:
+                raise Held(f"{label} is no straight run of the base as long as its clue says")
+            line(run, "down" if run[0][0] == run[1][0] else "across", clue, label, "The Base-square", {"label": label})
+            continue
+        what = re.fullmatch(r"CLUES TO (TIERS 3 AND 5|SECTORS) / (North|East|South|West) Face:?", heading)
+        if not what or (what[0], label) in taken or label not in (("3", "5") if what[1].startswith("TIERS") else tuple("123456")):
+            raise Held(f"clue {k} is for no tier or sector of a face: {heading!r}, {label!r}")
+        taken.add((what[0], label))
+        if what[1].startswith("TIERS"):
+            line([(x, row(what[2], int(label))) for x in range(6)], "across", clue, label, f"Tiers 3 and 5: {what[2]} Face")
+        else:
+            line([(int(label) - 1, row(what[2], tier)) for tier in range(2, 7)], "down", clue, label, f"Sectors: {what[2]} Face")
+    if len(taken) != 32:
+        raise Held(f"{len(taken)} clues for the 32 tiers and sectors")
+    laid, entries = entries, in_reading_order(entries, max(at))
+    for one, e in zip(lines, laid, strict=True):    # its label is a tier's or a sector's number, or two squares', not the light's own
+        one["among"] = [groups.entry_id(e)]
+    last = int(re.search(r"\bto\s+square\s+(\d+)\b", preamble, re.IGNORECASE)[1])
+    unclued = [{"cells": [{"x": x, "y": row(face, tier)} for x in range(5, -1, -1)], "note": f"The legend: tier {tier}, {face} Face"}
+               for tier in (2, 4, 6) for face in ("West", "South", "East", "North")]
+    unclued.append({"cells": [{"x": x, "y": y} for x, y in inwards(at, last)], "note": f"The legend: the base, from 1 in to {last}"})
+    squares = [["" if n is None else str(n) for n in row_] for row_ in spec["base"]] + [[""] * 6 for _ in range(20)]
+    u, v = middle_of(board, *size)
+    drawn = [{"points": [[round(a, 3), round(b, 3)] for a, b in (made["on"](face, 1, k), made["on"](face, 0.35, k))]} for face in range(4) for k in range(7)]
+    for face in range(4):
+        for k in range(6):
+            (ax, ay), (bx, by) = made["on"](face, 0.7, k), made["on"](face, 0.7, k + 1)
+            drawn.append({"words": str(k + 1), "at": [round((ax + bx) / 2 - u, 3), round((ay + by) / 2 - v, 3)], "size": 0.22, **({"turn": 90 * face if face < 3 else -90} if face else {})})
+        for tier in range(2, 7):
+            (ax, ay), (bx, by) = made["on"](face, tier - 0.5, 0), made["on"](face, tier - 0.5, 6)
+            far = 0.5 / math.dist((ax, ay), (bx, by))
+            drawn.append({"words": str(tier), "at": [round(ax - (bx - ax) * far - u, 3), round(ay - (by - ay) * far - v, 3)], "size": 0.4, **({"turn": 90 * face if face < 3 else -90} if face else {})})
+    x, y = next((x, y) for y, row_ in enumerate(spec["base"]) for x, n in enumerate(row_) if n is None)
+    corner = lambda a, b: [round((x + a) * STONE - 3 * STONE - u, 3), round((y + b) * STONE - 3 * STONE - v, 3)]
+    drawn.append({"points": [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)], "closed": True, "fill": "black"})
+    return {"looseClues": True, "entries": entries, "offGrid": lines, "unclued": unclued, "squareLabels": squares, "drawn": drawn}
+
+
+def straight_between(a, b):
+    """The squares from `a` to `b` along a row, a column or a diagonal, or None."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    long = max(abs(dx), abs(dy))
+    return [(a[0] + k * dx // long, a[1] + k * dy // long) for k in range(long + 1)] if long and {abs(dx), abs(dy)} <= {0, long} else None
+
+
+def inwards(at, last):
+    """The squares from 1 in round the base with the sun, along its top first, to square `last`."""
+    free, out = set(at.values()), [at[1]]
+    way = (1, 0)
+    while out[-1] != at[last]:
+        x, y = out[-1]
+        for _ in range(4):
+            on = (x + way[0], y + way[1])
+            if on in free and on not in out:
+                break
+            way = (-way[1], way[0])
+        else:
+            raise Held(f"no way in round the base comes to {last}")
+        out.append(on)
+    return out
+
+
+#: What a row names each figure by: (its board, its form).
+FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
+           "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid)}
+
+
+def board_of(grid):
+    """(the key, the board, its size, what its form needs) of a row that names a figure, or None."""
+    for key, (board, _) in FIGURES.items():
+        if key in grid:
+            try:
+                made, size, more = board(grid[key])
+            except (KeyError, TypeError, ValueError, AttributeError) as why:
+                raise Held(f"the row does not say all of its `{key}`: {why!r}") from why
+            return key, {"shape": "tiles", **made}, size, more
+    return None
+
+
+def filed(figure, clues, preamble, grid, labels, heads):
+    key, board, size, made = figure
+    return FIGURES[key][1](clues, preamble, grid[key], board, size, {**made, "labels": labels, "heads": heads})

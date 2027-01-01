@@ -1176,6 +1176,12 @@ STANDS = {
     # scan's page has openGrid.
     "cf8ff8befdeff101": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "fc89f6f7f972cdd7": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # Pages of one figure (figure_pages), a light whose start the page draws (startHidden `told`) and one aslant between its two
+    # numbers (tiles.between_numbers): asked only of a typed page with those keys. And errata keeps a preamble's "as to how the ...
+    # has been modified", which Listener 1602 prints. So no read or join of a scan's page changes but for those words.
+    # Reasoned, not measured on kept results. The keys named are those of master before the edit.
+    "3c4408e0e03adbc4": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
+    "90c685389f9e28e3": "223d20d32ff3a77d",  # file_gale_listener's join_key
 }
 
 

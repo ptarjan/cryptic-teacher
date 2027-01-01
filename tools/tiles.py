@@ -201,6 +201,15 @@ def numbered(puzzle, run):
     return [labels.get(at) for at in run] == [str(n) for n in range(1, len(labels) + 1)]
 
 
+def between_numbers(puzzle, e):
+    """Whether light `e` is labelled by the two numbers printed at its ends ("27-29") and runs straight between them: along a row, a
+    column or, as the preamble of Listener 1602 has it, a diagonal, whose squares touch only at a corner."""
+    run, labels = groups.cells(e), puzzle["squareLabels"]
+    ends = [labels[y][x] if 0 <= y < len(labels) and 0 <= x < len(labels[y]) else "" for x, y in (run[0], run[-1])]
+    steps = {(c - a, d - b) for (a, b), (c, d) in itertools.pairwise(run)}
+    return all(ends) and e.get("label") == "-".join(ends) and len(steps) == 1 and max(map(abs, next(iter(steps)))) == 1
+
+
 def faults(puzzle):
     """What is wrong with a puzzle on a `tiles` board: keys that are not its net's, numbers that do not fit the grid, typed
     cells that are no cells, a light, letter, number or mark where there is no cell, and a step of a light or a bar
@@ -231,10 +240,11 @@ def faults(puzzle):
     out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
     paths = lights[:len(puzzle["entries"])] + [(who, run) for who, run in lights[len(puzzle["entries"]):]
                                                if not numbered(puzzle, run)]
+    diagonal = {entry_id(e) for e in puzzle["entries"] if between_numbers(puzzle, e)}
     for who, run in paths if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
         out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
-                if a in has and b in has and not follows(board, has, a, b, bool(about))]
+                if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal)]
     names = nets.named(board, cols, rows)
     out += [f"{entry_id(e)}: its label is the board's own light {e['label']}, and its cells are not"
             for e in puzzle["entries"] if e.get("label") in names and groups.cells(e) != names[e["label"]]]

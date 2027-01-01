@@ -131,10 +131,12 @@ CONDITIONAL = re.compile(r"\W*(?:when|once|after|before|if|as soon as)\b", re.I)
 #: So is any sentence naming no number and speaking of "these clues" or "some or all of the" clues, and "Each of the
 #: 13 items of food or drink is clued (in italics) by ..." (2368), or of words in the grid "replaced by an x" (3273).
 #: So is what a clue's wordplay leads to: "the subsidiary indication of the misprinted light refers to its corrected form" (2604).
+#: And what the solver is to find out: "the best indication as to how the lettering of the legend has been modified" (1602).
 SET_RULE = re.compile(r"\bdefinitions in (?:these|those|the|all|most|some) clues have been (?:" + FIXED + r")\b"
                       r"|\breplaced by (?:underscores|dashes|asterisks|dots|blanks)\b"
                       r"|\beach of\b[^.]*\bclued\b"
                       r"|\b(?:refers?|leads?|appl(?:y|ies)) to (?:its|their) corrected forms?\b"
+                      r"|\bas to how the [^.\d]*\b(?:has|have) been (?:" + FIXED + r")\b"
                       r"|\A(?!\D*\d)[\s\S]*\b(?:these clues|some or all of the|words have been replaced by an? [a-z])\b", re.I)
 
 
