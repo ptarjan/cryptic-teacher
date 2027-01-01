@@ -25,8 +25,43 @@
   "model": "claude-opus-5-6",
   "date": "2027-01-01",
   "check": "29 entries, 54 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "1-across": {
+    "answer": "BANGER",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SPACEBAR",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SHRINKINGVIOLET",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "UNIT",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "INAJIFFY",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TOPS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +75,30 @@
     "text": "Meat product that's dangerous if it goes off",
     "enumeration": "6"
    },
-   "solution": "BANGER"
+   "solution": "BANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat product",
+      "at": 0,
+      "meaning": "British slang for a sausage"
+     },
+     {
+      "text": "that's dangerous if it goes off",
+      "at": 13,
+      "meaning": "a loud firework, which can hurt someone when it explodes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Food 'goes off' when it spoils, so the clue reads like a hygiene warning; here the going off is an explosion.",
+     "definitionFit": "British slang uses one word both for a sausage and for a noisy firework."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 2,
@@ -54,7 +112,40 @@
     "text": "Said when mourning an absence",
     "enumeration": "5"
    },
-   "solution": "ALACK"
+   "solution": "ALACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said when mourning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 19,
+       "gives": "A",
+       "note": "the indefinite article, in its other form"
+      },
+      {
+       "words": "absence",
+       "at": 22,
+       "gives": "LACK",
+       "note": "an absence of something is a want or shortage of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grieves aloud for a person who is no longer there.",
+     "definitionFit": "It is an old exclamation of sorrow or regret, the sort of cry a mourner utters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absence"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +159,71 @@
     "text": "Seabird, and another circling island with rising volume",
     "enumeration": "9"
    },
-   "solution": "GUILLEMOT"
+   "solution": "GUILLEMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seabird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "circling",
+         "at": 21,
+         "note": "circling means going round, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another",
+         "at": 13,
+         "gives": "GULL",
+         "note": "another seabird, since the clue has just mentioned one"
+        },
+        {
+         "words": "island",
+         "at": 30,
+         "gives": "I",
+         "note": "I is the abbreviation for island, as on maps"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 42,
+         "note": "in a down clue rising means going up the grid, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "volume",
+         "at": 49,
+         "gives": "TOME",
+         "note": "a volume is a book, especially a large one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two birds wheel round an island, getting noisier all the time.",
+     "walkthrough": "'Another' leans on the definition: it asks for a second seabird. 'Volume' is a thing on a shelf, not loudness.",
+     "definitionFit": "This is a black and white auk that nests on sea cliffs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volume"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +247,30 @@
    "group": [
     "4-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company sell-off",
+      "at": 0,
+      "meaning": "a firm raising money by offering new shares to its existing shareholders"
+     },
+     {
+      "text": "that's of interest to Amnesty International",
+      "at": 17,
+      "meaning": "a matter concerning human freedoms, which that organisation campaigns about"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Amnesty International is a charity that campaigns for human freedoms, so the second half takes the phrase literally instead of financially.",
+     "definitionFit": "In finance it is a sale of new shares to existing holders; taken literally, it is a question about human freedoms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,7 +290,30 @@
      }
     ]
    },
-   "solution": "SPACEBAR"
+   "solution": "SPACEBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause of division between characters",
+      "at": 0,
+      "meaning": "the long key on a keyboard that puts a gap between typed letters"
+     },
+     {
+      "text": "Star Wars cantina",
+      "at": 40,
+      "meaning": "a place serving drinks to travellers from other planets"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The film's cantina is a rough drinking den full of aliens, so 'characters' looks like its customers; they are typed letters.",
+     "definitionFit": "One is the keyboard key that separates typed words; the other is a pub among the planets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +333,30 @@
      }
     ]
    },
-   "solution": "SHRINKINGVIOLET"
+   "solution": "SHRINKINGVIOLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A victim of lack of confidence",
+      "at": 0,
+      "meaning": "an idiom for a very shy, timid person"
+     },
+     {
+      "text": "plant suffering from negative growth",
+      "at": 32,
+      "meaning": "a small purple flower that is getting smaller"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Negative growth' is business jargon for contraction, so 'plant' can look like a factory; it is a flower.",
+     "definitionFit": "The idiom describes a painfully timid person; read literally, it is a flower getting smaller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +370,41 @@
     "text": "I cart RAF all over the place",
     "enumeration": "8"
    },
-   "solution": "AIRCRAFT"
+   "solution": "AIRCRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I cart RAF all over the place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all over the place",
+       "at": 11,
+       "note": "all over the place means scattered in disorder, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I cart RAF",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A weary driver ferries air force personnel to every corner of the country.",
+     "walkthrough": "The whole clue also serves as the definition, spoken by the machines themselves. The RAF is Britain's Royal Air Force.",
+     "definitionFit": "Planes and helicopters are what carry Royal Air Force crews around the world."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "cart"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +418,41 @@
     "text": "Supply ecstasy and crack",
     "enumeration": "5"
    },
-   "solution": "EQUIP"
+   "solution": "EQUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ecstasy",
+       "at": 7,
+       "gives": "E",
+       "note": "E is the slang abbreviation for the drug ecstasy"
+      },
+      {
+       "words": "crack",
+       "at": 19,
+       "gives": "QUIP",
+       "note": "a crack is a witty remark, as in wisecrack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dealer is told to provide two illegal drugs.",
+     "walkthrough": "Two drugs side by side set the scene, but only the first is one: the 'crack' is a joke.",
+     "definitionFit": "To supply someone with what they need is to kit them out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crack"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +479,71 @@
      "p"
     ]
    },
-   "solution": "ABITSTEEP"
+   "solution": "ABITSTEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inappropriately priced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 43,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "crazily",
+           "at": 35,
+           "note": "crazily means in a wild, disordered way, so the letters are jumbled"
+          }
+         ],
+         "parts": [
+          {
+           "words": "best tea's",
+           "at": 24,
+           "gives": "BESTTEA",
+           "note": "the two words as printed, without the possessive ending"
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 49,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "p",
+       "at": 53,
+       "gives": "P",
+       "note": "the letter as printed, short for penny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finest brew is on sale for a mad sum of roughly a penny.",
+     "walkthrough": "The surface suggests the tea is far too cheap, but the definition means the price is wrong in the other direction.",
+     "definitionFit": "It is a British colloquial complaint that something costs rather too much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +557,78 @@
     "text": "One having fish found in lake gets runs — he'll call in sick",
     "enumeration": "10"
    },
-   "solution": "MALINGERER"
+   "solution": "MALINGERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he'll call in sick",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "found in",
+         "at": 16,
+         "note": "found in means located inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lake",
+         "at": 25,
+         "gives": "MERE",
+         "note": "a mere is a lake or pond, as in Windermere"
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "having",
+           "at": 4,
+           "note": "having means possessing, so one piece has the next one attached to it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "A",
+           "note": "one can be replaced by the indefinite article, as in one or a hundred"
+          },
+          {
+           "words": "fish",
+           "at": 11,
+           "gives": "LING",
+           "note": "a ling is a long, slender food fish related to the cod"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "runs",
+       "at": 35,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler eats something caught in a lake, suffers an upset stomach and misses work.",
+     "walkthrough": "'Runs' follows the fish so neatly that it looks like a stomach upset; it is the cricket score.",
+     "definitionFit": "This person pretends to be ill in order to dodge work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +642,30 @@
     "text": "Detachment, one found in column to the right?",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detachment",
+      "at": 0,
+      "meaning": "a group of soldiers forming part of a larger force"
+     },
+     {
+      "text": "one found in column to the right",
+      "at": 12,
+      "meaning": "in school arithmetic, a single whole number belongs in the rightmost column, beside the tens"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Column' sounds like marching troops, but it belongs to sums set out as hundreds, tens and ones.",
+     "definitionFit": "A military detachment is a self-contained body of troops, and in arithmetic the rightmost column holds the ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "column"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +679,64 @@
     "text": "Special key not unknown to give admission",
     "enumeration": "8"
    },
-   "solution": "SKELETON"
+   "solution": "SKELETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Special key not unknown to give admission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Special",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for special, as in S Level, an old British exam"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 12,
+         "note": "not rules something out, so a piece is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "key",
+         "at": 8
+        },
+        {
+         "words": "unknown",
+         "at": 16,
+         "gives": "Y",
+         "note": "Y is a usual algebraic unknown, along with X and Z"
+        }
+       ]
+      },
+      {
+       "words": "to give admission",
+       "at": 24,
+       "gives": "LETON",
+       "note": "to let on is to admit or reveal something"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A particular key has been known to get people through a door.",
+     "walkthrough": "The whole clue doubles as the definition. In the wordplay 'admission' is a confession, not entry.",
+     "definitionFit": "It names a master key filed down so that it opens many different locks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admission"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +750,40 @@
     "text": "Stewed tripes, as ready as can be",
     "enumeration": "6"
    },
-   "solution": "RIPEST"
+   "solution": "RIPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as ready as can be",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Stewed",
+       "at": 0,
+       "note": "stewed means cooked until broken down, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tripes",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offal has simmered in the pot until it is perfectly cooked.",
+     "walkthrough": "Tripe is cow's stomach, an old-fashioned British dish, so the whole clue seems to stay in the kitchen.",
+     "definitionFit": "Fruit in this state is at its very peak, fully mature for eating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stewed"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +797,42 @@
     "text": "Turncoats do",
     "enumeration": "4"
    },
-   "solution": "SCAM"
+   "solution": "SCAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn",
+       "at": 0,
+       "note": "to turn something is to make it face the other way, so the letters read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coats",
+       "at": 4,
+       "gives": "MACS",
+       "note": "macs are raincoats, short for mackintoshes in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traitors really do behave like that.",
+     "walkthrough": "'Turncoats' has to be split into an instruction and some clothing. 'Do' is a noun here, British slang.",
+     "definitionFit": "To do someone is to cheat or swindle them, and a do can be the swindle itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +852,48 @@
      }
     ]
    },
-   "solution": "CREAMSODA"
+   "solution": "CREAMSODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "concluding passage",
+       "at": 23,
+       "gives": "CODA",
+       "note": "a coda is the closing section of a piece of music"
+      },
+      {
+       "words": "a load of pages",
+       "at": 4,
+       "gives": "REAMS",
+       "note": "reams are large quantities of paper; one ream is 500 sheets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slips a pile of sheets into the final section of a book.",
+     "walkthrough": "'Pop' looks like a verb, telling you to put the pages somewhere; it is a fizzy drink.",
+     "definitionFit": "It is a sweet, fizzy, vanilla-flavoured soft drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pop"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +907,42 @@
     "text": "Shopper replacing French water",
     "enumeration": "8"
    },
-   "solution": "INFORMER"
+   "solution": "INFORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shopper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "replacing",
+       "at": 8,
+       "gives": "INFOR",
+       "note": "a substitute who comes on is in for the player who went off"
+      },
+      {
+       "words": "French water",
+       "at": 18,
+       "gives": "MER",
+       "note": "mer is the French word for sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer swaps one bottle of Evian for another.",
+     "walkthrough": "'French water' suggests 'eau', but here it is a larger body of water.",
+     "definitionFit": "To shop someone is British slang for betraying them to the police, so this is a grass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shopper"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +956,57 @@
     "text": "Tear into one breaking up performance",
     "enumeration": "9"
    },
-   "solution": "RENDITION"
+   "solution": "RENDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "performance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tear",
+       "at": 0,
+       "gives": "REND",
+       "note": "to rend is to rip violently"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking up",
+         "at": 14,
+         "note": "breaking up means falling to pieces, so the letters are scattered and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic lays into an act that is falling apart on stage.",
+     "walkthrough": "'Tear into' reads as one phrase meaning attack; separate the two words, since only the second is rearranged.",
+     "definitionFit": "A singer's version or interpretation of a song is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +1020,41 @@
     "text": "Terrier holds down singer",
     "enumeration": "8"
    },
-   "solution": "PINSCHER"
+   "solution": "PINSCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "holds down",
+       "at": 8,
+       "gives": "PINS",
+       "note": "pins means keeps someone fixed in place, as a wrestler does"
+      },
+      {
+       "words": "singer",
+       "at": 19,
+       "gives": "CHER",
+       "note": "Cher is the American singer of Believe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small dog has a vocalist trapped on the floor.",
+     "definitionFit": "It is a German breed of dog; the Dobermann is the best-known type."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +1068,81 @@
     "text": "When new choppers come in, cut centre of tree by half and reduce top of greenery",
     "enumeration": "8"
    },
-   "solution": "TEETHING"
+   "solution": "TEETHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When new choppers come in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "cut centre of",
+         "at": 27,
+         "note": "cut means shorten, and the centre of a four-letter word is its two middle letters"
+        },
+        {
+         "text": "by half",
+         "at": 46,
+         "note": "by half means only one letter of a pair is lost, not both"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 41
+        },
+        {
+         "gives": "RE",
+         "note": "the two middle letters, the centre of the word"
+        },
+        {
+         "gives": "E",
+         "note": "what is left when that middle pair is halved"
+        }
+       ]
+      },
+      {
+       "words": "reduce",
+       "at": 58,
+       "gives": "THIN",
+       "note": "to thin is to make something less dense, as with hair or plants"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 65,
+         "note": "the top of a word is its first letter, above all in a down column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greenery",
+         "at": 72
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With sharper axes delivered, the gardeners are told to hack back a trunk and its foliage.",
+     "walkthrough": "'Choppers' look like axes, with all that cutting to follow; it is British slang for something in the mouth.",
+     "definitionFit": "It is the stage when a baby's first gnashers push through the gums."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "choppers"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,10 +1153,62 @@
    },
    "length": 4,
    "clue": {
-    "text": "Neck at the back of gym after end of lesson",
+    "text": "Neck at the back of a gym after end of lesson",
     "enumeration": "4"
    },
-   "solution": "NAPE"
+   "solution": "NAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neck at the back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 32,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lesson",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "a gym",
+       "at": 20,
+       "gives": "APE",
+       "note": "a as printed, then PE, physical education, the school lesson held in a gym"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two pupils kiss behind the sports hall when class is over.",
+     "walkthrough": "'Neck' looks like a verb meaning to kiss and cuddle; it is the part of the body.",
+     "definitionFit": "It is the rear part of the neck, also called the scruff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Neck"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +1222,41 @@
     "text": "Money fools common people",
     "enumeration": "6"
    },
-   "solution": "MASSES"
+   "solution": "MASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "common people",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the abbreviation for money, as in M0 and M4, measures of the money supply"
+      },
+      {
+       "words": "fools",
+       "at": 6,
+       "gives": "ASSES",
+       "note": "asses are foolish people, as well as donkeys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealth makes idiots of ordinary folk.",
+     "walkthrough": "'Fools' looks like a verb meaning tricks, but it is a plural noun.",
+     "definitionFit": "Ordinary folk, considered as one great crowd, are called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fools"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1270,60 @@
     "text": "I'm back in M&S for top telly prizes",
     "enumeration": "6"
    },
-   "solution": "EMMIES"
+   "solution": "EMMIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top telly prizes",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "M&S",
+       "at": 12,
+       "gives": "EMES",
+       "note": "the names of the two letters spelled out, em and es"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "the two letters as printed, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper returns to a department store to pick up television awards.",
+     "walkthrough": "M&S is the British chain Marks & Spencer. Here each letter is written out by name, and the '&' is dropped.",
+     "definitionFit": "These are the American awards for excellence in television."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "M&S"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1360,30 @@
      }
     ]
    },
-   "solution": "INAJIFFY"
+   "solution": "INAJIFFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instantly",
+      "at": 0,
+      "meaning": "an informal phrase meaning very quickly"
+     },
+     {
+      "text": "enveloped",
+      "at": 10,
+      "meaning": "inside a padded postal bag, known by a brand name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Enveloped' usually means surrounded; here it is literal, and the envelope is a padded one sold in Britain under a brand name.",
+     "definitionFit": "The phrase means very quickly, and also describes something posted in a padded bag of that brand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "enveloped"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1397,48 @@
     "text": "Scripture taken by distant brother",
     "enumeration": "5"
    },
-   "solution": "FRIAR"
+   "solution": "FRIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brother",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 10,
+       "note": "taken by means seized or held by, so one piece is gripped inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distant",
+       "at": 19,
+       "gives": "FAR",
+       "note": "far means a long way off"
+      },
+      {
+       "words": "Scripture",
+       "at": 0,
+       "gives": "RI",
+       "note": "RI is religious instruction, an old name for the school subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aloof sibling teaches the Bible class.",
+     "walkthrough": "'Distant brother' sounds like a cold relative, but the brother belongs to a religious order.",
+     "definitionFit": "He is a member of a religious order such as the Franciscans, addressed as Brother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brother"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1452,29 @@
     "text": "Kills the best",
     "enumeration": "4"
    },
-   "solution": "TOPS"
+   "solution": "TOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kills",
+      "at": 0,
+      "meaning": "slang for murders or executes"
+     },
+     {
+      "text": "the best",
+      "at": 6,
+      "meaning": "an informal way to say that something is first-rate"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves join up as a murder of the finest; cut it after the first word.",
+     "definitionFit": "Slang uses it for bumping someone off, and informally it describes anything that can't be beaten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kills"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1494,62 @@
      }
     ]
    },
-   "solution": "HOLYSPIRIT"
+   "solution": "HOLYSPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a member of Trinity",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Transformed",
+         "at": 0,
+         "note": "transformed means changed in form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish poly",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 31,
+         "note": "finally means at the end, so only the closing letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "student",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Dublin polytechnic student ends up at a grander college.",
+     "walkthrough": "Trinity is a Dublin college, which the Irish student makes you think of; the one meant is Christian doctrine.",
+     "definitionFit": "In Christian belief the Trinity is Father, Son and this third person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trinity"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1569,93 @@
      }
     ]
    },
-   "solution": "WATERRAT"
+   "solution": "WATERRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who's undermining banks",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 40,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close of",
+         "at": 46,
+         "note": "the close of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dow",
+         "at": 55
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "collapses",
+         "at": 5,
+         "note": "collapses means falls into a heap, so the letters end up in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rate",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "drops",
+         "at": 24,
+         "note": "drops means lets go of, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 21,
+         "gives": "RATE",
+         "note": "it refers back to the word 'Rate'"
+        },
+        {
+         "words": "a quarter",
+         "at": 30,
+         "gives": "E",
+         "note": "E is east, one of the four quarters of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Interest rates crash and then slide again after Wall Street shuts, threatening lenders.",
+     "walkthrough": "The banks belong to a river, not to finance, and the undermining is real digging.",
+     "definitionFit": "This is the riverside vole, which burrows into the edges of streams."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banks"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1669,40 @@
     "text": "Guard southern gate",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 6,
+       "gives": "S"
+      },
+      {
+       "words": "gate",
+       "at": 15,
+       "gives": "ENTRY",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is ordered to protect the south entrance of a fort.",
+     "walkthrough": "'Guard' looks like an order to protect the gate, but it is a noun.",
+     "definitionFit": "It is a soldier posted to keep watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guard"
+    }
+   }
   }
  ]
 }
