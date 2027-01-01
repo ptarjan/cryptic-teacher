@@ -341,9 +341,9 @@ check("the anagram adjacency rules are shape rules no source relaxes",
 
 
 # A link word filed as the anagram indicator is refused where the anagram may go unsignalled.
-def bare_signal(texts, series="sundaytimes", date="1954-11-07", pid="sundaytimes-1"):
+def bare_signal(texts, series="sundaytimes", date="1954-11-07", pid="sundaytimes-1", fodder=None):
     ann = {"wordplay": {"op": "anagram", "indicators": [{"text": t} for t in texts],
-                        "parts": [{"words": "Conifers"}]}}
+                        "parts": [fodder or {"words": "Conifers"}]}}
     errors, warnings = [], []
     V.check_bare_signal_where_unsignalled(S.of({"id": pid, "date": date}), pid, "16D", ann, errors, warnings)
     return errors
@@ -355,6 +355,13 @@ check("a real indicator, alone or beside a link word, is not refused",
       not any(bare_signal(t) for t in (["out"], ["about"], ["upset"], ["makes"], ["in a", "way"], ["might", "be"], ["in a mess"])))
 check("the refusal covers only the sources that may file an unsignalled anagram",
       not bare_signal(["in"], date="1985-01-01"))
+# Listener 1198's "Style from school": the clue does not print ETON, so the anagram cannot be filed as unsignalled.
+LISTENER_1953 = {"date": "1953-04-16", "pid": "listener-1198"}
+check("a link word is the signal of an anagram of a word the clue does not print",
+      not bare_signal(["from"], fodder={"words": "school", "gives": "ETON"}, **LISTENER_1953))
+check("... and is refused where the clue prints the letters, `gives` repeating them or not",
+      all(bare_signal(["from"], fodder=f, **LISTENER_1953) for f in (
+          {"words": "note"}, {"words": "note", "gives": "NOTE"}, {"words": "the orc's", "gives": "THEORC"})))
 
 
 def gate_run(pid, rule_fn, queued_reason=None, links=None):

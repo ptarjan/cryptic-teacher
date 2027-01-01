@@ -531,6 +531,16 @@ _NO_SIGNAL = re.compile(r"\b(?:no word (?:in the clue |of the clue )?(?:signals|
 NO_SIGNAL_NOTE = "no word signals the shuffle; setters of the day left that out"
 
 
+def printed_words(leaf):
+    """The words of `leaf` that print the letters it gives, cut of a possessive it leaves off ("[This orc's]THISORC"),
+    or None where they print others ("[Sir Christopher]WREN")."""
+    words = str(leaf.get("words") or "")
+    for said in (words, re.sub(r"['\u2019]s$", "", words)):
+        if not leaf.get("gives") or wordplay.letters(leaf["gives"]) == wordplay.letters(said):
+            return said
+    return None
+
+
 def printed_fodder(tree):
     """The parts of a bare whole-answer anagram as the clue's words as printed, the form unsignalled_anagrams
     takes: a leaf's `gives` that only repeats its letters ("[O.B.E.]OBE") goes, and one that only leaves off a
@@ -543,11 +553,9 @@ def printed_fodder(tree):
         if not isinstance(p, dict) or "op" in p or not p.get("words"):
             return None
         if p.get("gives"):
-            gives, words = wordplay.letters(p["gives"]), p["words"]
-            if gives != wordplay.letters(words):
-                words = re.sub(r"['\u2019]s$", "", words)
-                if gives != wordplay.letters(words):
-                    return None
+            words = printed_words(p)
+            if words is None:
+                return None
             p = {k: v for k, v in p.items() if k != "gives"} | {"words": words}
         out.append(p)
     return out or None
@@ -644,11 +652,15 @@ BARE_SIGNAL_WORDS = frozenset(
 
 def bare_word_anagram_signals(tree):
     """The indicator texts of each anagram whose indicators are all made of BARE_SIGNAL_WORDS alone. One real
-    word beside them ("in a" + "way", "might" + "be") leaves the anagram signalled."""
+    word beside them ("in a" + "way", "might" + "be") leaves the anagram signalled. Only an anagram of letters the
+    clue prints is listed: one of a word it does not print ("Style from school": ETON, TONE) can never be filed as
+    having no signal (unsignalled_anagrams), so its link word is the signal, as it is in every other year."""
     out = []
     for node in _walk(tree):
         texts = [str(i.get("text") or "") for i in node.get("indicators") or [] if isinstance(i, dict)]
         if node.get("op") != "anagram" or not texts:
+            continue
+        if any(printed_words(leaf) is None for leaf in _walk(node) if leaf.get("gives") and "op" not in leaf):
             continue
         words = [re.findall(r"[a-z']+", t.lower().replace("\u2019", "'")) for t in texts]
         if all(w and set(w) <= BARE_SIGNAL_WORDS for w in words):

@@ -175,12 +175,12 @@ times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as he
 Listener 1951-1955 was measured again on 01-01, with its hints in (no signal of all: 14 of 79, 7 of 101, 9 of 101,
 6 of 81, 5 of 122). Page crops checked, two clues or more a year, none with a sign the stored text lacks:
 listener-1086 and 1091 (1951), 1135 and 1178 (1952), 1195 and 1235 (1953), 1238, 1247 and 1274 (1954).
-An anagram of a word the clue does not print ("Style from school", ETON) is not covered: five such off-grid clues of
-1953 were withheld, and five on the grid (1952-1954) wait in the redo list with the cause `rule-no-indicator`.
+An anagram of a word the clue does not print ("Style from school", ETON) is not covered, and may name a link word.
 
 Where a band allows the bare form, an anagram whose indicators are only link words ("in", "for",
 "as", "use"; validate_shape_ops.BARE_SIGNAL_WORDS) is refused: runs had named one to pass the old
-refusal. "make", "may be", "might", "into" and "used" are not refused. Stored cases wait in the
+refusal. This holds only for letters the clue prints: an anagram of any other word cannot be filed as unsignalled,
+so there the link word is the signal ("Style from school", ETON). "make", "may be", "might", "into" and "used" are not refused. Stored cases wait in the
 redo list as `bareAnagramSignal`. Where the clue reads one way, code mends it (tools/mend_bare_signal.py,
 on fresh annotations too; `python3 tools/repairs.py bare_signal` sweeps the queued ones). A walkthrough sentence that only explains the word as the signal is replaced by one standard sentence, or dropped where the text already says the letters are rearranged; one that carries another fact is left to the model.
 
