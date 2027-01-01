@@ -4174,6 +4174,16 @@ def test_see_above_at_a_light_several_answers_end_in_is_no_introduction():
     assert "27-down" in typed.unintroduced({"id": "p", "entries": [entry(5, "Part of it"), tail]})
 
 
+def test_lights_a_head_cites_in_its_words_and_that_point_back_are_its_group():
+    cells = {"18-across": 9, "5-down": 5, "24-down": 5}
+    clues = {"18-across": ("5 down's 24 SP in sleep", "9,5,5"), "5-down": ("See 18 across and 20 down", None),
+             "24-down": ("See 18 across", None)}
+    assert typed.cited_tails("18-across", clues, cells) == ["5-down", "24-down"]
+    laid, groups = typed.label_groups(clues, cells)
+    assert groups == {"18-across": ["18-across", "5-down", "24-down"]} and laid["18-across"] == clues["18-across"]
+    assert typed.cited_tails("18-across", {**clues, "18-across": ("24 SP in sleep", "9,5")}, cells) is None
+
+
 def test_a_head_slash_tail_label_is_moved_to_its_head():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -5607,3 +5617,8 @@ def test_a_light_is_cited_only_where_one_clue_of_every_reading_names_it():
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_weight_with_grouped_thousands_is_print():
+    assert not ocr_clues.suspect("One who confiscates what weighs 1,000lbs?")
+    assert ocr_clues.suspect("a 1,00lbs weight")

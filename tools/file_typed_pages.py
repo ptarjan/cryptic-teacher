@@ -7851,6 +7851,34 @@ def spelled_tails(head, clues, cells):
     return out or None
 
 
+#: The lights a clue cites as its opening words: "5 down's 24 SP in sleep" (FT 7038).
+OPENING_CITES = re.compile(r"(?:\d{1,2}(?:\s+(?:across|down))?(?:['\u2019]s)?[\s,]+)+(?=[^\d\s])", re.IGNORECASE)
+
+
+def cited_tails(head, clues, cells):
+    """[light id] the further lights of a head printed with no label, whose own words cite them and whose count its light
+    does not fill: "5 down's 24 SP in sleep (9,5,5)" at 18 across, where 5 down's line and 24 down's only send the solver
+    to 18 across. Every light pointing at the head must be cited, in the order the words say, and the count be their cells.
+    The words stay as printed: they are part of the clue. None otherwise."""
+    text, count = clues[head]
+    opening = OPENING_CITES.match(text or "")
+    if not opening or not count or head not in cells:
+        return None
+    total = sum(map(int, re.findall(r"\d+", count)))
+    number, way = head.split("-")
+    pointers = {k for k, (said, _) in clues.items() if k != head and k in cells
+                and held_copies.SEE_LIST.fullmatch(said.strip()) and held_copies.points_at(said.strip(), number, way)}
+    tails = []
+    for cited, said in re.findall(r"(\d{1,2})(?:\s+(across|down))?", opening.group(), re.IGNORECASE):
+        got = [k for k in pointers if k.split("-")[0] == str(int(cited)) and (not said or k.endswith(said.lower()))]
+        if len(got) != 1 or got[0] in tails:
+            return None
+        tails.append(got[0])
+    if set(tails) != pointers or cells[head] == total or sum(cells[k] for k in (head, *tails)) != total:
+        return None
+    return tails
+
+
 def pointer_labels(clues, cells):
     """`clues` with the LABEL off each line that is nothing but a pointer to a head whose own label names every light the
     line's does ("(12, 14) See 20 across" under "(20, 24, 1, 14, 12) What", "(1 and 5) see 15 down" under "(15, 1 and 5
@@ -7882,9 +7910,11 @@ def label_groups(clues, cells, links=None, lineless=()):
     "21, 20", HORS and CHEF D'OEUVRE: FT 9334) and which are given no pointer."""
     links = links or {}
     clues = pointer_labels(clues, cells)
-    found, twice = {}, []
+    found, twice, cited = {}, [], set()
     for head, (text, count) in clues.items():
-        if not (head in cells and labelled(head, text)) \
+        if tails := head in cells and not labelled(head, text) and cited_tails(head, clues, cells):
+            cited.add(head)
+        elif not (head in cells and labelled(head, text)) \
                 or not (tails := resolved_tails(head, clues, cells) or unlisted_tails(head, clues, cells)):
             continue
         group = [head, *tails]
@@ -7902,8 +7932,10 @@ def label_groups(clues, cells, links=None, lineless=()):
             return True
         if UNNUMBERED_POINTER.fullmatch(clues[tail][0].strip()):
             return bool(clues[head][1])  # "See above" names no head: the head's count says its lights are filled
-        if not (m := POINTER.fullmatch(clues[tail][0].strip())):
-            return False
+        said = clues[tail][0].strip()
+        if not (m := POINTER.fullmatch(said)):  # or a list naming this head among others: "See 18 across and 20 down"
+            return bool(clues[head][1] and held_copies.SEE_LIST.fullmatch(said)
+                        and held_copies.points_at(said, *head.split("-")))
         return m.group(1) == head.split("-")[0] or bool(clues[head][1]) and any(
             m.group(1) == other.split("-")[0] and clues[other][1] and tail in tails for other, tails in found.items())
     found = {head: tails for head, tails in found.items() if all(pointed_at(head, k) for k in tails)}
@@ -7915,7 +7947,7 @@ def label_groups(clues, cells, links=None, lineless=()):
         if any(named[k] > 1 and k not in lineless and not (k in clues and clues[head][1]) for k in tails):
             continue
         number, way = head.split("-")
-        laid[head] = unlabelled(head, clues[head][0])[0], clues[head][1]
+        laid[head] = clues[head] if head in cited else (unlabelled(head, clues[head][0])[0], clues[head][1])
         for k in tails:
             if k not in lineless:
                 laid.setdefault(k, (f"See {number}{way[0].upper()}.", None))
@@ -7998,7 +8030,7 @@ def link_groups(copy_, clues, lineless=()):
     for tail in {k for group in groups.values() for k in group[1:] if k in clues}:
         heads = [head for head, group in groups.items() if tail in group[1:]]
         said = clues[tail][0].strip()
-        if len(heads) < 2 or not (POINTER.fullmatch(said) or UNNUMBERED_POINTER.fullmatch(said)):
+        if len(heads) < 2 or not only_pointer(said):
             continue
         by_id[tail]["clue"] = {"text": clues[tail][0].strip().rstrip(".")}
         for head in heads:

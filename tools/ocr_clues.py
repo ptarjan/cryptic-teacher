@@ -5152,10 +5152,10 @@ def letter_put_back(text):
 #: Tokens the print really has that suspect() would read as OCR's: a stopped
 #: abbreviation hyphened ("l.-b.-w.", "C.-in-C."), an "o'" set between hyphens
 #: ("tam-o'-shanter"), capitals parted by dashes for the letters a clue leaves
-#: out ("N—D—S"), and a weight or length ("20cwt"). The 1950-52 Gale
+#: out ("N—D—S"), and a weight or length ("20cwt", its thousands grouped "1,000lbs?"). The 1950-52 Gale
 #: Times pages whose one blank was one of these (the VLM printed it alike).
 PRINT_OWN = re.compile(r"(?:[A-Za-z]{1,3}\.?-)+[A-Za-z]{1,3}\.|[A-Za-z]+-o['’]-[A-Za-z]+(?:-[A-Za-z]+)*"
-                       r"|[A-Z]+(?:[—–]{1,2}[A-Z]+)+|\d+(?:cwt|lbs?|oz|yds?|mph|kg|mm|cm|km)\.?")
+                       r"|[A-Z]+(?:[—–]{1,2}[A-Z]+)+|(?:\d{1,3}(?:,\d{3})+|\d+)(?:cwt|lbs?|oz|yds?|mph|kg|mm|cm|km)[.?!]?")
 #: Abbreviations the lexicon lacks that a clue prints ("Mer. of Ven.", "Ven. Bede", "jnr.", "Messrs.
 #: Gog and Magog"). unspellable() read "Messrs" as a name that lost a letter ("ssr").
 UNLEXICONED_ABBREVS = {"ven", "jnr", "snr", "messrs"}
