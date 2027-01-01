@@ -121,6 +121,10 @@ Where the preamble has increments along the grid's edges lead from each letter t
 line, as the clue has it, and needs no --bars: each is read along the squares that its label, its list's heading (Addition or Subtraction) and
 the increments give, backwards where the label has R, and every square of the solution must be on a line (open_grid.stepped_lines).
 
+Where the preamble alone says which squares an open page's lights take, along a closed chain with a down run for each number or turned by
+their first letters (tools/page_rules.py, Listeners 2107 and 2097), --lines gives the answer of every line but those that say "See 18.",
+and each is read along the squares its label and the preamble give.
+
 Where some lights hold another clue's answer, unchanged (Listener 2644: "1 across was clued by 7 down"), --sources gives each such light the
 clue it answers, as the printed solution lists them, each clue once. The preamble must grant `clueElsewhere`.
 
@@ -169,6 +173,7 @@ import column_words
 import enumeration
 import file_blog_puzzles
 import full_squares
+import page_rules
 import paired_letters
 import grid_sums
 import groups
@@ -1509,12 +1514,16 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             fill_ = whole | fill_
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
+            told = {**page_rules.leaders(puzzle, told), **told} if page_rules.stated(puzzle) else told
             if set(told) != asked:
                 out["refused"].append((pid, "--lines does not give an answer for each clue line of an open grid, and for nothing else"))
                 continue
             if open_grid.barred_track(puzzle):      # its links overlap round the bars' one track: no run between bars is an answer
                 laid, why = open_grid.track_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])},
                                                   {cid: told[cid] for cid, _ in groups.off_grid(puzzle)})
+                entered, paths = told, paths | (laid or {})
+            elif page_rules.stated(puzzle):      # its preamble says which squares each label's answer takes
+                laid, why = page_rules.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told)
                 entered, paths = told, paths | (laid or {})
             elif open_grid.steps_by_edges(puzzle):      # its words step about the grid by the increments at its edges, and it has no bars
                 laid, why = open_grid.stepped_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told)
