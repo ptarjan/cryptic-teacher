@@ -28,6 +28,7 @@ import enumeration
 import full_squares
 import grid_parts
 import hexameters
+import index_marks
 import chess_lights
 import kept_letters
 import label_squares
@@ -73,11 +74,13 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"), "inwards": ("either",),
-           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",)}
+           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",),
+           "labelled": ("cited",)}
 #: `inwards`: an answer begins in an end square of its row or column and reads away from that edge, so leftwards from the right one and
 #: upwards from the bottom one, and no two begin at the same end of a line (Listener 3185, whose four bridge hands lie along the edges).
 #: `northing`: a reference of four figures counts its rows from the foot of the grid, as a map's does (Listener 1539, whose solution says
 #: "numbered by the co-ordinates of their south-west corners, easting being taken before northing").
+#: `labelled`: a line's label is the numbers of its two squares, and what goes there is a form of the name clued (tools/index_marks.py).
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
 #: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
 #: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
@@ -185,6 +188,8 @@ def first_last(puzzle, item):
 
 def squares_said(puzzle, item):
     """What the clue of the line `item` of a `cited` page says of the square of each letter, in order: ref_parts of each reference."""
+    if index_marks.filed(puzzle):
+        return index_marks.squares(puzzle, item)
     return first_last(puzzle, item) if option(puzzle, "firstLast") else [ref_parts(puzzle, ref) for ref in printed_refs(item)]
 
 
@@ -250,6 +255,8 @@ def says_first_last(puzzle):
 
 def cited_page_faults(puzzle):
     """What keeps a page from being `cited`: its preamble must say so, and each line must print one reference a letter."""
+    if index_marks.filed(puzzle):
+        return index_marks.page_faults(puzzle)
     if option(puzzle, "northing") and not all(ref.isdigit() for _, item in off_grid(puzzle) for ref in printed_refs(item)):
         return ["openGrid cited: `northing` is of references in figures"]
     said, ends = puzzle.get("preamble") or "", option(puzzle, "firstLast")
@@ -291,6 +298,8 @@ def cited_faults(puzzle, letters):
             out.append(f"openGrid cited: line {name} {word}: the grid does not hold letters {wrong[:5]} in their squares")
     if UNLISTED_BLACK.search(puzzle.get("preamble") or "") and (more := sorted(sq for sq, ch in letters.items() if ch and sq not in named)):
         out.append(f"openGrid cited: no clue names these squares, and the preamble has them blacked in: {more[:5]}")
+    if index_marks.filed(puzzle):
+        out += index_marks.faults(puzzle)
     for mark in puzzle.get("marked") or []:     # a capital on the diagram is a letter it prints (Listener 1495's T)
         if re.fullmatch("[A-Z]", mark.get("text") or "") and letters.get((mark["x"], mark["y"])) != mark["text"]:
             out.append(f"openGrid cited: the diagram prints {mark['text']} at {mark['x']},{mark['y']}")
@@ -5169,6 +5178,9 @@ def faults(puzzle):
         return cited_faults(puzzle, {sq: part for e in entries for sq, part in zip(cells(e), parts(e))})
     if says_cites(puzzle):
         out.append("openGrid: the preamble says the clues name the squares of their answers, and every line lists them: the way is `cited`")
+    if index_marks.stated(puzzle):
+        out.append("openGrid: the preamble says the puzzle explains the form its names take, and each label is two squares: the way is `cited`, "
+                   "with `labelled`")
     if says_first_last(puzzle):
         out.append("openGrid: the preamble says the clues name the squares of their first and last figures: the way is `cited`, with `firstLast`")
     if way_of(puzzle) in EMPTY:

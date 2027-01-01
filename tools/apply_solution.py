@@ -96,6 +96,7 @@ import puzzle_schema
 from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, fallen, fallen_near, misplaced_beside, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
 import provenance
 import head_letters
+import index_marks
 import open_grid
 import paired_squares
 import lettered
@@ -477,7 +478,8 @@ def check_off_grid(puzzle, fill, froms=None):
         answer = as_held(puzzle, fill.get(cid) or "")
         want = groups.as_entry(puzzle, cid)["length"]
         if puzzle.get("looseClues") and (not (count := groups.off_grid_count(puzzle, cid))
-                                         or open_grid.counts_squares(puzzle) or count_waived(puzzle, cid, [count], len(answer))):
+                                         or open_grid.counts_squares(puzzle) or index_marks.filed(puzzle)
+                                         or count_waived(puzzle, cid, [count], len(answer))):
             # Its lights count it (loose_fill).
             problems += [] if answer else [f"{cid}: no answer given, by a light that names the line or by itself"]
             if answer and count and (why := puzzle_integrity.line_miscount(puzzle, count, answer, froms.get(cid), cid)):
@@ -2973,7 +2975,8 @@ def loose_fill(puzzle, fill):
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
         # the whole answer says how it is laid, a brick's says by its lost letter which shape it takes, and a chess piece's gives the
         # letters whose order its clue tells (chess_lights.misordered)
-        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", chess_lights.WAY)):
+        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", chess_lights.WAY)
+                                                                   or index_marks.filed(puzzle)):
             item["alteration"] = {"from": as_held(puzzle, given["from"])}
     # A page that counts unclued entries keeps its paths, as nothing else says where those are.
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and not open_grid.unclued_said(puzzle) and (way := open_grid.proved_way(filled)):

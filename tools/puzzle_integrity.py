@@ -204,6 +204,7 @@ import annotation
 import boilerplate
 import cipher_square  # answers entered in a key-word's cipher
 import base_entry  # answers entered as numbers in the base of their row or column
+import index_marks  # names entered as the marks of the vehicles registered there
 import based_lights  # lights entered as numbers to the base another light names
 import turned_entry  # answers entered upside-down in an alphabet of signs
 import morse_entry  # answers entered in dots and dashes
@@ -2230,6 +2231,9 @@ def check_puzzle_text(puzzle, flags):
         if loose and "openGrid" in puzzle and (item.get("alteration") or {}).get("steps") == [{"op": "replacement"}] \
                 and replaces_word(puzzle, cid):
             continue
+        # the count is of the name, which line_miscount has held it to, and two letters go in
+        if loose and index_marks.filed(puzzle) and (item.get("alteration") or {}).get("steps") == [{"op": index_marks.OP}]:
+            continue
         if loose and (not total or open_grid.counts_squares(puzzle) or count_waived(
                 puzzle, cid, enumeration.counts(item["clue"]["enumeration"]),
                                                 len(item.get("solution") or ""))):
@@ -3314,6 +3318,8 @@ ALTERATION_OPS = {
     "morse": lambda before, after: False,
     # The answer read with the page turned, in signs that are other letters so (LYNX as UPYL): only in a puzzle that files `turnedAlphabet` (turned_entry).
     "turnedOver": lambda before, after: False,
+    # A mark of the vehicles registered at the place named (ESSEX as TW): only on an open grid that files `labelled` (index_marks).
+    "indexMark": lambda before, after: False,
 }
 
 
@@ -3363,7 +3369,8 @@ def fill_ops(puzzle, eid):
             and (op != "respelling" or respelt(puzzle)) and (op != "translation" or mixed_alphabet(puzzle))
             and (op != "halving" or full_squares.halved_page(puzzle)) and (op != "encipher" or "cipher" in (puzzle or {}))
             and (op != "noteName" or "noteNames" in (puzzle or {})) and (op != "inBase" or "numberBases" in (puzzle or {}))
-            and (op != "morse" or "inMorse" in (puzzle or {})) and (op != "turnedOver" or "turnedAlphabet" in (puzzle or {}))}
+            and (op != "morse" or "inMorse" in (puzzle or {})) and (op != "turnedOver" or "turnedAlphabet" in (puzzle or {}))
+            and (op != index_marks.OP or index_marks.filed(puzzle))}
 
 
 def alteration_ops(puzzle):
@@ -3392,6 +3399,8 @@ def alteration_ops(puzzle):
         out = {**out, "inBase": base_entry.enters(puzzle)}
     if "inMorse" in (puzzle or {}):
         out = {**out, "morse": morse_entry.signals}
+    if index_marks.filed(puzzle):
+        out = {**out, index_marks.OP: index_marks.enters}
     if "turnedAlphabet" in (puzzle or {}):
         out = {**out, "turnedOver": turned_entry.turns(puzzle)}
     if respelt(puzzle):

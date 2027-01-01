@@ -112,6 +112,9 @@ Where the preamble numbers the shaded squares in the order they are visited, 1-6
 3257), type the numbers printed with the solution in the grid's "visits": [[1, 48, ...], ...], a list a row. The lettered clues' answers
 are read along them, each from the square that shows its letter.
 
+Where each clue leads to a name and the grid holds a two-letter form of it (`openGrid` `labelled`, tools/index_marks.py), --lines gives the name of
+every line, and "by", the model that worked them out from the clues.
+
 Where the page has the solver add the blocks of an empty grid (tools/added_blocks.py, Listeners 2997 and 3710), the blocks are those its solution
 prints, held to all the preamble says of them, and each clue has the light its list gives it between them, held to its count and, with the
 letters' values typed in the grid's `note`, to its sum.
@@ -145,6 +148,7 @@ from pathlib import Path
 import added_blocks
 import answer_typo
 import batched_rows
+import index_marks
 import based_lights
 import clash_symbols
 import column_words
@@ -1318,7 +1322,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         elif "openGrid" in puzzle and open_grid.way_of(puzzle) == "cited":    # each clue prints the squares of its answer's letters
             held = {at: part for e in puzzle["entries"] for at, part in zip(
                 squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}
+            # each line's name, which the grid holds a form of, and who worked the names out
+            solver = told.pop("by", None) or solver if index_marks.filed(puzzle) else solver
+            names = {cid: told.pop(cid) for cid in list(told)} if index_marks.filed(puzzle) else {}
             cited, why = open_grid.cited_answers(puzzle, held, told)
+            if index_marks.filed(puzzle) and set(names) != {cid for cid, _ in groups.off_grid(puzzle)}:
+                why = f"--lines gives {len(names)} names, and the page has a name for each of its {len(groups.off_grid(puzzle))} clues"
             if why:
                 out["refused"].append((pid, why))
                 continue
@@ -1326,6 +1335,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in black)]
             told, whole = {}, {cid: word for cid, (word, _) in cited.items()}
             paths = {cid: path for cid, (_, path) in cited.items()}
+            altered_from = {cid: re.sub("[^A-Z]", "", name.upper()) for cid, name in names.items()}
             fill_ = whole | fill_
         elif open_grid.two_fills(puzzle):       # the blacks leave a light for each clue, in the clues' order, with an answer in each fill
             whole = open_grid.two_fill_answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
@@ -1428,6 +1438,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             item["solution"] = fill_[cid]["answer"] if told else fill_[cid]
             if cid in paths:
                 item["path"] = paths[cid]
+            if cid in paths and cid in altered_from:
+                item["alteration"] = {"from": altered_from[cid], "steps": [{"op": index_marks.OP}]}
             if told and "openGrid" in puzzle:
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:
@@ -1519,7 +1531,7 @@ def main(argv=None):
     ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
                                     "{number: {entry id: line}}, where the clues themselves, or the note under the "
                                     "solution, prove it; of a `columnWords` or `openGrid` puzzle {number: {line id: ANSWER}}, "
-                                    "an open grid's with the --bars of its solution")
+                                    "an open grid's with the --bars of its solution; of a `labelled` one the names, and \"by\", who worked them out")
     ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
                                      '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)

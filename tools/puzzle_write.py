@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import batched_rows  # a magic square clued in batches
+import index_marks  # names entered as marks, two squares to a label
 import boilerplate  # the paper's publishing notes in the preamble; see tools/boilerplate.py
 import corroborate  # every other source we hold; see tools/corroborate.py
 import dashes  # and one spelling of a dash and an ellipsis; see tools/dashes.py
@@ -254,6 +255,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
         puzzle["numeric"] = True
     # So with a magic square whose clues come in batches, a row each, and its squares hold whole numbers.
     batched_rows.lay(puzzle)
+    # And one whose labels are squares, for names that go in in a form the puzzle explains.
+    index_marks.lay(puzzle)
     # And the figures above nine its preamble says its squares hold.
     if puzzle.get("numeric") is True and "squaresHold" not in puzzle and (high := high_figures_stated(puzzle)):
         puzzle["highFigures"] = high

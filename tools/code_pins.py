@@ -1246,6 +1246,10 @@ STANDS = {
     # puzzle with both `printed` and `fullSquares`, which no scan read or join lays. Reasoned, not measured on kept results.
     "6135ff461bcdb333": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "28df7d92a1dfa714": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # The `labelled` form of an open grid (Listener 2100, names entered as index marks): asked only of a preamble that says the puzzle
+    # explains in what form its names are inserted, when the puzzle is written. No scan read or join changes. Reasoned, not measured on kept results.
+    "820c824465040710": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "f18dbba2111f7bb5": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 
