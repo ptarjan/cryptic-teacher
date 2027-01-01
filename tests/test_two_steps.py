@@ -87,4 +87,18 @@ check("an answer entered whole", 1, len(preamble_grants.problems(noted(COR, ligh
 check("words the note does not print", 1, len(preamble_grants.problems(noted(COR, HAAR, note="Answers were to be entered backwards."))))
 check("words of the note that give no rule read here", 1, len(preamble_grants.problems(noted(COR, HAAR, words="Hence answers were to be"))))
 
+# Two steps and then the entry run the other way (Listener 3007)
+THREE = {"grants": ["twoSteps"], "count": 1, "words": "after some hanky-panky", "chains": [["deletion", "anagram", "reversal"]]}
+TURNED = light(1, "TESPOT", alteration={"from": "SPOTTED", "steps": [{"op": "deletion", "gives": "SPOTTE"}, {"op": "anagram", "gives": "TOPSET"},
+                                                                     {"op": "reversal"}]})
+
+
+def run_back(*entries, said="Some run from the rim inwards, the others vice versa, after some hanky-panky.", **grant):
+    return {**page(*entries), "messages": [], "preamble": said, "preambleGrants": [{**THREE, **grant}]}
+
+
+check("two steps and a turn", [], preamble_grants.problems(run_back(TURNED)))
+check("no turn where no entry runs the other way", 1, len(preamble_grants.problems(run_back(TURNED, said="Done after some hanky-panky."))))
+check("a third step that is no turn", 1, len(preamble_grants.problems(run_back(light(1), chains=[["deletion", "reversal", "anagram"]]))))
+
 raise SystemExit(1 if fails else 0)

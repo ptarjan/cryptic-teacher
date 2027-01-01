@@ -1594,7 +1594,9 @@ tree.
   `twoSteps`, an item of its own that a person files, is for answers altered twice before entry where only a message the clues spell
   names the steps (Listener 3519: SWINGS ENTERED AS ANAGRAMS ROUNDABOUTS BACK TO FRONT): `words` quotes that message, `chains` gives the
   steps of each way (`[["deletion", "anagram"], ["insertion", "reversal"]]`) and `count` the answers so altered, exactly. A fill gives
-  the word between as `via`. It is refused unless one word of each clue gives its letter of the messages (`hidden_messages.quoted_word_problems`),
+  the word between as `via`. `words` may quote the preamble, where it states the two steps in words no single step is read from
+  (Listener 2801: "must be reduced in a logical way to fit a radial of four spaces"). A chain takes a third step only as a final
+  `reversal`, where the preamble has entries run the other way (Listener 3007: "the other ten vice versa"). It is refused unless one word of each clue gives its letter of the messages (`hidden_messages.quoted_word_problems`),
   just `count` answers go by a chain, and the letters lost by some are those gained by others (`preamble_grants.two_step_faults`).
   `words` may instead quote the rule of entry from the puzzle's `solutionNote`, where the paper printed it only with the solution (Listener
   3769: "entered using only their odd letters and their final letter", so ONYCHIA loses letters to OYHA and gains its A again). Then every

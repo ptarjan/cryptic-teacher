@@ -201,14 +201,14 @@
       "const": true
      },
      "chains": {
-      "description": "`twoSteps` only: the ops an answer goes through, in order, one list for each way the words give.",
+      "description": "`twoSteps` only: the ops an answer goes through, in order, one list for each way the words give. A third is a `reversal`, where the preamble has entries run the other way.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
       "items": {
        "type": "array",
        "minItems": 2,
-       "maxItems": 2,
+       "maxItems": 3,
        "items": {
         "enum": ["anagram", "deletion", "insertion", "reversal", "substitution", "move"]
        }

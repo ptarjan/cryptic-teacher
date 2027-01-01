@@ -146,6 +146,10 @@ DEFINITION_SWAPPED = "definitionSwapped"
 #: each covered answer is altered twice before entry, by one of the grant's `chains` of ops and no other. A person files it, with the
 #: `count` of the answers so altered, which a solved puzzle has to hold exactly (two_step_faults).
 TWO_STEPS = "twoSteps"
+#: A chain of three is two steps and then the answer turned about, and only where the preamble has entries run the other way
+#: (Listener 3007: "Thirty-eight radial solutions run from the rim inwards, the other ten vice versa").
+TURNED_ABOUT = re.compile(r"(?i)\bvice versa\b|\bbackwards?\b|\brevers(?:e|ed|al)\b|\bcentre (?:to|towards) (?:the )?(?:circumference|rim|perimeter)\b"
+                          r"|\b(?:from the centre|centre outwards)\b")
 #: A `solutionNote` by which each answer is entered as its odd letters and then its last one, so one of odd length has that letter
 #: twice (Listener 3769, "Miscellaneous Pieces": ONYCHIA goes in as OYHAA).
 ODD_THEN_LAST = re.compile(r"\bentered using only their odd letters and their final letter\b", re.I)
@@ -888,6 +892,8 @@ def problems(puzzle):
             out.append(f"preambleGrants: `halves` says how squares come to take two letters, and this grants no `{FULL_SQUARES}`")
         if TWO_STEPS in g["grants"] and (len(g["grants"]) > 1 or "clues" in g or not {"count", "chains"} <= set(g)):
             out.append(f"preambleGrants: `{TWO_STEPS}` is an item of its own, with `chains` and their `count`, and no `clues`")
+        if any(len(c) == 3 and (c[-1] != "reversal" or not TURNED_ABOUT.search(stated(puzzle))) for c in g.get("chains") or []):
+            out.append("preambleGrants: a chain of three steps ends in `reversal`, where the preamble has entries run the other way")
         if "chains" in g and TWO_STEPS not in g["grants"]:
             out.append(f"preambleGrants: `chains` says how answers are altered twice, and this grants no `{TWO_STEPS}`")
         if "letters" in g and LETTER_STEP not in g["grants"]:
