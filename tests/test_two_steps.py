@@ -177,4 +177,9 @@ led["offGrid"][8]["heading"] = "Trick 3 (East)"
 check("a trick led by one who did not win the last", True, refused("trick 3 is led by East, and trick 2 was won by West", bridge_tricks.faults(led)))
 check("its counts are of the answers clued too", True, source_rows.count_waived(DEAL, "1-offgrid", [5], 6))
 
+DUMMY = {"preamble": "Each line is a ten-letter word followed by two dummy letters.", "entries": []}
+check("dummy letters after a word are put in", True, apply_solution.step_stated(DUMMY, "insertion", "AB", "ABCD", None))
+check("... letters that only follow are not", False, apply_solution.step_stated(
+    {**DUMMY, "preamble": "Each line is a ten-letter word followed by two letters of the next."}, "insertion", "AB", "ABCD", None))
+
 raise SystemExit(1 if fails else 0)

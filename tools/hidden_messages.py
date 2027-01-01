@@ -649,7 +649,7 @@ def quoted_word_problems(puzzle):
 
 #: The words for a letter or word that is no part of what it stands in. A "rogue letter" is one put into a clue
 #: (listener-4081, 3294); one taken out of it is `added` as well.
-SURPLUS = "extra|surplus|redundant|superfluous|spare|additional|unwanted|rogue"
+SURPLUS = "extra|surplus|redundant|superfluous|extraneous|spare|additional|unwanted|rogue"
 
 DEVICE_PATTERNS = {
     "misprint": r"\bmisprint",

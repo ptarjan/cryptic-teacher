@@ -3054,7 +3054,8 @@ STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
     "reversal": r"revers|backward",
     "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",
     "deletion": r"letters? (?:is |are )?missing\b|omit|omission|remov|delet|drop|discard|swallow|los(?:e|es|ing|t)\b|do(?:es)? not occupy (?:cells|squares)\b",
-    "insertion": r"insert|extra letter|\badd(?:s|ed|ing)? (?:a|an|one|the)\b[\w ]{0,20}\bletter|letters? (?:is |are |to be |must be )?added",
+    "insertion": r"insert|extra letter|\badd(?:s|ed|ing)? (?:a|an|one|the)\b[\w ]{0,20}\bletter|letters? (?:is |are |to be |must be )?added"
+                 r"|followed by (?:(?:a|one|two|three) )?dummy letters?\b",
 }.items()}
 
 

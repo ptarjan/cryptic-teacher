@@ -1602,6 +1602,12 @@ STANDS = {
     # before: only typed labels have one. Reasoned, not measured on kept results.
     "2ca45e8958107393": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "8048ebdb5b9754ad": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # hidden_messages.SURPLUS takes "extraneous", puzzle_integrity.NOT_ENTERED one ladder's words and apply_solution.STEP_WORDS
+    # "followed by two dummy letters" (Listeners 3101, 3083, 3127): only typed Listener preambles say them, and the last is
+    # asked only as a fill is filed. So no kept read or join changes. Reasoned, not measured on kept results. The keys stood
+    # as are those computed on master before the edit.
+    "ed078e7c2ec88ca4": "4aa815694daac8dc",  # the readKey: laptop_ocr.read_key, warm_first
+    "c0881e893fc767bc": "29c689b67bc33172",  # file_gale_listener's join_key
 }
 
 

@@ -958,5 +958,11 @@ def test_lights_named_in_the_words_of_a_line():
     assert unclued_counts.named_within({"clue": {"text": "No light here"}}, counts) is None
 
 
+def test_ladder_rungs_to_be_entered_are_not_clued():
+    said = "The rungs to be entered in the diagram are not clued but must be deduced from the other rungs which are."
+    assert puzzle_integrity.NOT_ENTERED.search(said)
+    assert not puzzle_integrity.NOT_ENTERED.search(said.replace("are not clued", "are clued"))
+
+
 if __name__ == "__main__":
     _calls.run(globals())

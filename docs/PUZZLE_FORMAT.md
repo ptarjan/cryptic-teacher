@@ -2186,7 +2186,7 @@ tree.
   used in three ways, and each is proved from the print (`tools/clue_reads.py`). In code (Listener 1503): the puzzle's
   `clueCode` is the code word, and `reads.text` put into the code gives the printed letters exactly (a note "(anag.)" that the
   page prints in clear after a coded clue ends both); where one rule changes each
-  letter for another (Listener 3622) it is the letter each is printed as, `{"A": "X", "B": "C"}`, and two clues or more read by it. Where the page uses
+  letter for another (Listener 3622) it is the letter, or group of letters (Listener 756), each is printed as, `{"A": "X", "B": "CH"}`, and two clues or more read by it. Where the page uses
   several ciphers (Listener 3302), `clueCode` is a list of such maps: each clue with `reads` is printed by exactly one of them, each prints two clues or more and
   no two letters alike, and where the preamble says "Each cipher has been used on the same number of clues" they do, the clues in clear
   counted as another where it says one cipher leaves every letter unchanged. In two places (Listener

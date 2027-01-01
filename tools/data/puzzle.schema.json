@@ -423,11 +423,11 @@
    "const": true
   },
   "clueCode": {
-   "description": "The code word some clues are printed in (Listener 1503), found by the solver: their letters written in rows under it and the columns read off in the alphabetical order of its letters. Or the code letter each letter is printed as, where a rule changes them one by one (Listener 3622): `{\"A\": \"X\"}`; or a list of such maps, each clue printed by exactly one (Listener 3302). Each such clue's `reads` says what it decodes to (tools/clue_reads.py). The app names it only once a hint shows a decoded clue.",
+   "description": "The code word some clues are printed in (Listener 1503), found by the solver: their letters written in rows under it and the columns read off in the alphabetical order of its letters. Or the code letter or group of letters each letter is printed as (Listener 756), where a rule changes them one by one (Listener 3622): `{\"A\": \"X\"}`; or a list of such maps, each clue printed by exactly one (Listener 3302). Each such clue's `reads` says what it decodes to (tools/clue_reads.py). The app names it only once a hint shows a decoded clue.",
    "anyOf": [
     {"type": "string", "pattern": "^[A-Z]{2,}$"},
-    {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string", "pattern": "^[A-Z]$"}},
-    {"type": "array", "minItems": 2, "items": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string", "pattern": "^[A-Z]$"}}}
+    {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string", "pattern": "^[A-Z]+$"}},
+    {"type": "array", "minItems": 2, "items": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string", "pattern": "^[A-Z]+$"}}}
    ]
   },
   "sharedLights": {

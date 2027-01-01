@@ -13,6 +13,7 @@ import definitions
 import groups
 import preamble_grants
 import puzzle_integrity
+import puzzle_schema
 import puzzle_tags
 import solve_packet
 import validate_annotations
@@ -234,6 +235,14 @@ check("a line no torn light reads is owed one", 2, len(groups.line_clues({**TORN
 
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
+
+def refused_code(code):
+    return any("clueCode" in why for why in puzzle_schema.validate({**MAPPED, "clueCode": code}))
+
+
+check("a letter of a code may be printed as a group", False, refused_code({"V": "CACHA", "D": "C"}))
+check("... but as capitals only, and at least one", [True, True], [refused_code({"V": "cacha", "D": "C"}), refused_code({"V": "", "D": "C"})])
+check("a group is put in for its letter", "CACHAAC", clue_reads.encoded("Vad", {"V": "CACHA", "A": "A", "D": "C"}))
 
 if fails:
     raise SystemExit(len(fails))
