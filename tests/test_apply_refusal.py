@@ -268,6 +268,28 @@ check("notListed as that refusal gives it lets the answer stand", not held_up(
     "SNAR", growl, rejects={"15-across": said.split('"notListed": "')[1].split('"')[0]}))
 check("a solve's checks ask it", "but 37-down" in "".join(apply_solution.fill_problems(
     snar, {"15-across": "SNAR", "37-down": "SKRAIT"}, growl, froms={"37-down": "KRAITS"})[2]))
+# listener-477 MIU + RUS (MIURUS), answered MID and ODO: the clue lists the two lights, which the file does not link.
+mouse = {**bore, "entries": [
+    {"number": 35, "direction": "down", "position": {"x": 1, "y": 0}, "length": 3,
+     "clue": {"text": "(35, 40A) Verse with short measure from a noted animal."}},
+    {"number": 40, "direction": "across", "position": {"x": 0, "y": 2}, "length": 3, "clue": {"text": "See 35D."}}]}
+joined = lambda a, b, puzzle=mouse, **kw: apply_solution.check_joined(
+    puzzle, {"35-down": a, "40-across": b}, {(1, 0): {"35-down": "M", "x": "M"}, (1, 1): {"35-down": "I", "x": "I"},
+                                            (1, 2): {"35-down": a[2], "40-across": b[1]}}, **kw)
+worded = lambda text: {**mouse, "entries": [{**mouse["entries"][0], "clue": {"text": text}}, mouse["entries"][1]]}
+said = "".join(joined("MID", "ODO"))
+check("two lights of one answer that make no word are refused, a word that fits named", "MIDODO" in said and "MIURUS" in said)
+check("the answer they make passes", not joined("MIU", "RUS"))
+check("a clue that only names another light is not asked", not joined("MID", "ODO", worded("Verse, unlike 40A, from a noted animal.")))
+check("nor is a list that says more of a light", not joined("MID", "ODO", worded("(35, 40 rev.) Verse from a noted animal.")))
+check("nor is a light whose own clue is no pointer back", not joined("MID", "ODO", {**mouse, "entries": [
+    mouse["entries"][0], {**mouse["entries"][1], "clue": {"text": "Force."}}]}))
+check("lights the file links are asked too", joined("MID", "ODO", {**mouse, "entries": [
+    {**mouse["entries"][0], "group": ["35-down", "40-across"], "clue": {"text": "Verse"}}, mouse["entries"][1]]}))
+check("notListed as that refusal gives it lets the answer stand", not joined(
+    "MID", "ODO", rejects={"35-down": said.split('"notListed": "')[1].split('"')[0]}))
+check("a solve's checks ask it", "makes MIDODO" in "".join(apply_solution.fill_problems(
+    mouse, {"35-down": "MID", "40-across": "ODO"}, {"35-down": "Verse with short measure"})[2]))
 # A solve of this light alone has no crossing, so its refusal names more words than the grid above allows.
 solved = lambda kept=None: [p for p in apply_solution.fill_problems(
     perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2] if "no word list here has PERY" in p]

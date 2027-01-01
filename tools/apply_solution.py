@@ -109,6 +109,7 @@ import nets
 import ring_lights
 import this_clue
 import two_routes
+import see_clue
 import shared_signs
 import letter_sums
 import square_values
@@ -2064,6 +2065,68 @@ def check_listed(puzzle, fill, cells, rejects=None, skip=(), loose=None):
     return problems
 
 
+#: "(35, 40A) Verse with short measure": a clue that opens by listing the lights its one answer fills.
+LIGHTS_LISTED = re.compile(r"\(\s*(\d+\s*[a-z]*(?:\s*[,&]\s*\d+\s*[a-z]*)+)\s*\)\s*(?=\S)", re.IGNORECASE)
+
+
+def joined_lights(puzzle, entry):
+    """The lights that the one answer of `entry`'s clue fills, in order: its group's, or, where the file links none, those the
+    clue opens by listing (LIGHTS_LISTED), itself first and each other a bare "See N" back at it. [] for a light that
+    stands alone, and for a list that says more of a light than its number and direction ("38 rev., 41")."""
+    if len(entry.get("group") or []) > 1:
+        return clue_lights(puzzle, entry) or []
+    m, lights = LIGHTS_LISTED.match(entry["clue"].get("text") or ""), []
+    for said in re.split(r"[,&]", m[1]) if m else ():
+        at = re.fullmatch(r"\s*(\d+)\s*(across|down|ac|dn|a|d)?\s*", said, re.IGNORECASE)
+        way = {"a": "across", "d": "down"}.get((at[2] or "")[:1].lower()) if at else None
+        found = [e for e in puzzle["entries"] if at and e.get("number") == int(at[1]) and way in (None, e["direction"])
+                 and (e is entry if not lights else see_clue.pointer(e) in (
+                     (entry["number"], None), (entry["number"], entry["direction"])))]
+        if len(found) != 1:
+            return []
+        lights += found
+    return lights
+
+
+def check_joined(puzzle, fill, cells, rejects=None, skip=()):
+    """Answers over several lights (joined_lights) that make no word end to end, as problems: each light agrees with its
+    crossings and no other check reads them together (MID and ODO for "(35, 40A) Verse with short measure from a noted
+    animal", which is MIURUS: MIU, RUS). The word lists and _known_words lack the whole, and have words that fit every
+    letter another light checks. One whose count says several words is not asked, nor is one with a light in `skip`. Over 23
+    year folders of 7 series, 3,122 puzzles, it fires on 13 of 1,042 filed linked answers, all in 12 old Listeners and nearly
+    all names (TITMARSH); of the 414 the paper's key gives, on 2.
+    `rejects`, entry id -> the listed words (the fill's "notListed"), lets such an answer stand."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid, lights = entry_id(entry), joined_lights(puzzle, entry)
+        ids = [entry_id(x) for x in lights]
+        parts = [as_stored(entry, x, held_letters(puzzle, fill.get(i) or "", normalise)) for i, x in zip(ids, lights)]
+        whole = "".join(parts)
+        count = str(entry["clue"].get("enumeration") or "").strip()
+        if (not lights or set(ids) & set(skip) or not (whole.isascii() and whole.isalpha())
+                or any(len(part) != x["length"] for part, x in zip(parts, lights))
+                or count not in ("", str(len(whole)), *([] if entry.get("group") else [str(entry["length"])]))):
+            continue
+        lexicon = wordplay._lexicon_words()     # cached
+        if whole in lexicon or whole in _known_words():
+            continue
+        # Two long words are a phrase whose count the page does not print (GARLIC LEAVES, Listener 211).
+        if any(whole[:i] in lexicon and whole[i:] in lexicon for i in range(4, len(whole) - 3)):
+            continue
+        spots = [at for x in lights for at in groups.cells(x)]
+        checked = [bool(cells.get(at, {}).keys() - set(ids)) for at in spots]
+        again = [(spots.index(at), i) for i, at in enumerate(spots) if spots.index(at) < i]     # where two of its lights cross
+        rivals = sorted(w for w in lexicon if len(w) == len(whole)
+                        and not any(c and a != b for a, b, c in zip(w, whole, checked)) and all(w[i] == w[j] for i, j in again))
+        if set(rivals) - {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}:
+            problems.append(
+                f"{eid}: its clue has one answer, which fills {' then '.join(ids)}, and {' + '.join(parts)} makes {whole}, which no "
+                f"word list here has. {', '.join(rivals)} fits every crossing. Reparse the clue for the whole {len(whole)} letters, "
+                f"never for one light alone, and divide the answer between the lights. If {whole} is a real word, name or phrase "
+                f'that the wordplay gives, keep it and add "notListed": "{",".join(rivals)}" to {eid}')
+    return problems
+
+
 #: Words that join a clue's wordplay to its definition, beside LINK_WORDS ("A tot found in Sudanese river").
 JOINS = LINK_WORDS | {"found", "seen", "into"}
 
@@ -2763,6 +2826,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known, undefined_cells(puzzle, defs, agreed, settled))
+    rest += check_joined(puzzle, fill, agreed, kept.get("notListed"), known)
     rest += check_spelt(puzzle, fill, defs, froms, agreed, kept.get("notListed"), settled)
     rest += check_turned(puzzle, fill, defs, froms, kept.get("notListed"), settled)
     rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
