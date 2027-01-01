@@ -42,6 +42,29 @@ def test_ways_spelled_out_are_held_to_the_grid():
     assert story_clues.spelled_misfit(wrong, lengths, "“26 across (8)” should read “26 across (9)”.") is None
 
 
+def test_a_keyed_anagram_mark_is_no_part_of_the_number():
+    """The Listener No 618: "X = anagram." is said, and "4X" is light 4, its letters jumbled."""
+    found, why = read("X = anagram. " + STORY.replace("5 (5)", "5X (5)"))
+    assert why is None, why
+    assert found["preamble"] == "X = anagram." and "5X (5)" in found["story"], found
+
+
+def test_r_turns_an_across_light_and_may_stand_after_the_way():
+    """The Listener No 864: "11R", "23acRs", "33dnR"."""
+    for cite in ("4AR", "4acR", "4R"):
+        found, why = read(STORY.replace("4B", cite))
+        assert why is None, why
+        assert "4-across" in found["turned"], (cite, found)
+
+
+def test_a_bare_number_is_the_light_not_spelt_out_with_the_other_way():
+    """The Listener No 864: "27-28" is 27 across, the page writing "27dn" for the other."""
+    text = STORY.replace("1A (5)", "1 (5)").replace("1D (5)", "1dn (5)")
+    found, why = read(text)
+    assert why is None, why
+    assert "two lights at 1" in read(text.replace("1dn", "1D"))[1]
+
+
 def test_a_light_cited_both_ways_goes_forwards():
     assert read(STORY + " And 3D (5) ran home.")[0]["turned"] == {"4-across"}
 

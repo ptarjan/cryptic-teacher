@@ -12,7 +12,14 @@ from light_cites import cites
 LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecutive )?letters\b")
 FEW = {"two": 2, "three": 3, "four": 4}
 #: The page's own key to its way letters, "B = Back : D = Down : U = Up." The story starts after it.
-KEY = re.compile(r"(?<![\w.])[ABDRU]\s*=\s*(?:Across|Back|Down|Up|Revers\w*)\b[.;:,]?\s*")
+KEY = re.compile(r"(?<![\w.])[ABDRUX]\s*=\s*(?:Across|Back|Down|Up|Revers\w*|anagram)\b[.;:,]?\s*")
+#: A page's key to a letter after a cite that is no way of a light: "X = anagram.", "15X", "29AX".
+ANAGRAM_KEY = re.compile(r"(?<![\w.])X\s*=\s*anagram")
+ANAGRAM_MARK = re.compile(r"(?<![\d,.])(\d{1,2}[ADUBR]?)X(?=s?(?![A-Za-z]))")
+#: The page's own word that its lights of two squares have no clue.
+NO_PAIRS = re.compile(r"\bNo clues? (?:are|is) given (?:for|to) (?:the )?(?:2|two)[- ]letter\b")
+#: The way a page spells after a number where two lights start there, "31ac", "31dn".
+SPELT = {"across": "ac", "down": "dn"}
 #: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands", "The twenty-five ...".
 UNCLUED = re.compile(r"\b[Tt]he (\d+|[a-z]+(?:-[a-z]+)?) unclued lights\b")
 #: A cite with its way spelled out, as the Telegraph's stories give it: "28 across (5)", "6 down reversed (2, 3)".
@@ -116,6 +123,8 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
     row of paper_error_notes.json, for a cite the paper misprinted (mended)."""
     if len(texts) < 2 or len(grids) < 2 or len(numbers) < 2:
         return None
+    # the anagram mark says nothing of the light: the cites are read without it, the filed words keep it
+    unmarked = (lambda t: ANAGRAM_MARK.sub(r"\1", t)) if ANAGRAM_KEY.search(f"{head or ''} {texts[0]}") else lambda t: t
     preamble, story = split(texts[0]) if head is None else (head, texts[0])
     rows, at = grids[0], numbers[0]
     starts, through = collections.defaultdict(dict), set()
@@ -124,7 +133,8 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
         if cells[0] in at:
             starts[at[cells[0]]][way] = len(cells)
     lights = {(n, way) for n, ways in starts.items() for way in ways}
-    printed, story = story, mended(story, note, starts)
+    printed, story = story, mended(unmarked(story), note, starts)
+    said_text = unmarked(texts[0])
     found = joined(cites(story), story, starts)
     named = {n for chain, *_ in found for n, *_ in chain}
     if not lights or len(named & set(starts)) < SHARE * len(starts):
@@ -137,8 +147,10 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
     lettered = {(n, way) for chain, _, aslant, _ in found for n, way, _ in chain if way and not aslant}
     bare_too = not lights <= lettered
     ways, bad, short = collections.defaultdict(set), [], FEW[m[1]] if (m := LACK.search(preamble)) else 0
-    sloping, lone, ends = {}, set(), {n for chain, _, aslant, _ in cites(texts[0]) if aslant for n, *_ in chain}
-    for chain, count, aslant, where in cites(texts[0]):
+    sloping, lone, ends = {}, set(), {n for chain, _, aslant, _ in cites(said_text) if aslant for n, *_ in chain}
+    # on a page that writes no "B" for a light entered backwards, its "R" is backwards whichever way the light runs
+    either = not re.search(r"\d\s?B(?![A-Za-z])", said_text)
+    for chain, count, aslant, where in cites(said_text):
         if aslant:
             cells = diagonal(rows, at, [n for n, *_ in chain])
             if not cells or count not in (None, len(cells)):
@@ -158,6 +170,15 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
                 size += 1
                 continue
             have = [way] if way in starts.get(n, ()) else [] if way else [*starts.get(n, ())]
+            if not have and back and way == "across" and either and "down" in starts.get(n, ()):
+                have = ["down"]
+            # a bare number where two lights start, one of which the text cites elsewhere as "31dn", is the other
+            if len(have) > 1:
+                spelt = {w for w in have if re.search(rf"(?<![\d,.]){n}\s?{SPELT[w]}", said_text)}
+                have = [w for w in have if w not in spelt] if len(spelt) == 1 else have
+            # where the page gives no clue to a light of two squares, the clue is the longer light's
+            if len(have) > 1 and NO_PAIRS.search(f"{preamble} {said_text}"):
+                have = [w for w in have if starts[n][w] > 2] or have
             if len(have) != 1:
                 bad.append(f"{said!r} ({'two lights' if have else 'no light'} at {n})")
                 break
@@ -181,6 +202,6 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
         return None, f"held: clues in running text: no cite of {', '.join(f'{n}-{way}' for n, way in left[:8])}"
     # a light cited both ways is one the text also reads backwards: it is entered forwards
     return {"preamble": preamble, "story": printed,
-            "cited": {n for chain, *_ in cites(mended(texts[0], note, starts)) for n, *_ in chain}, "aslant": sloping,
+            "cited": {n for chain, *_ in cites(mended(said_text, note, starts)) for n, *_ in chain}, "aslant": sloping,
             "uncited": [f"{n} {way}" for n, way in left],
             "turned": {f"{n}-{way}" for (n, way), backs in ways.items() if backs == {True}}}, None
