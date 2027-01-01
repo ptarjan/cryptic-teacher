@@ -63,6 +63,7 @@ main(async () => {
   check(stepsHTML({ list: ["Court.", "1A.", "Court."], table: false, numbers: { 1: 9, 3: 1 } })
     === '<ol class="steps"><li value="9">Court.</li><li value="2">1A.</li><li value="1">Court.</li></ol>',
     "a step under an odd printed number shows it, and the next goes back to its own");
+  check(preambleHTML({ preamble: "Title: \u2013 \u2013  \u2013 \u2013" }) === "Title: \u2013 \u2013\u00a0 \u2013 \u2013", "a wide gap between dashes to write on is kept");
   check(preambleHTML({ preamble: "A & B" }) === "A &amp; B" && preambleHTML({}) === "", "a preamble with none is as printed");
   open(PUZZLE);
 

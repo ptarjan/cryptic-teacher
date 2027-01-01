@@ -29,8 +29,9 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
       `<tr>${row.map((cell) => `<td>${italic(cell)}</td>`).join("")}</tr>`).join("") + "</table>" })).concat(figures)
       .map(({ after, html }) => ({ end: preamble.indexOf(after) + after.length, html })).sort((a, b) => a.end - b.end);
     let from = 0;
+    // A wide gap between dashes to write on parts the words (Listener 3342's "Title:"), so the page keeps it.
     // A \u25af is a word the print has lost (tools/damaged_print.py), said so and never guessed.
-    const text = (to) => { const s = preamble.slice(from, to); return italic(from ? s.trimStart() : s).replace(/\u25af/g, '<span class="clue-damaged">[a word unreadable in print]</span>'); };
+    const text = (to) => { const s = preamble.slice(from, to); return italic(from ? s.trimStart() : s).replace(/\u25af/g, '<span class="clue-damaged">[a word unreadable in print]</span>').replace(/(?<=[\u2013_-]) {2,}(?=[\u2013_-])/g, "\u00a0 "); };
     return inside.map(({ end, html }) => { const said = text(end) + html; from = end; return said; }).join("") + text();
   }
   // `steps` as the page shows it, under the preamble: the numbered list its clues are the steps of, the footnote to
