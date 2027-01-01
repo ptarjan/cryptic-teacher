@@ -31,6 +31,9 @@ Every reader types the page's files alike:
                   diagram: "- [10(A)] the clue (5)", "- [11(A), 17(A), 24(B)] the clue (5,3,4)" for a linked one, "- [17(A)]
                   See 11(A)"; "- [9] the clue (9; 9)", a number alone, is a clue for each of them run together (lay_lettered).
                   "- [9(A)] (5)", a count and no words, as printed, is a light with no clue, which keeps the count.
+                  "clues in turn": one list with no diagram named in it, all typed in the .loose, and the preamble says the order
+                  ("clues to the left diagram precede those to the right diagram"): a number with a line for each diagram has
+                  them in the order of the "part" lines, and one with a single line has them run together (in_turn).
                   "clues in order": it prints a list for each diagram and way, "# I: ACROSS", and no number: a clue for some of its
                   rows (columns), "- the clue", in the order they stand in, and it does not say which have none.
                   "clues loose": the lines are named by no light. "clues not entered": they name rows, columns and diagonals
@@ -73,7 +76,7 @@ from barred_lights import length_of
 from grid_lights import read_grid
 
 PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|letters|open bars))*)")
-CLUES = ("shared", "halved", "dealt", "split", "each", "listed", "lettered", "in order", "loose", "not entered")
+CLUES = ("shared", "halved", "dealt", "split", "each", "listed", "lettered", "in turn", "in order", "loose", "not entered")
 #: A light's name in the list of its own diagram: its number, "A" or "D" where the list says the way, "R" for reversed.
 LISTED = re.compile(r"(\d+)([AD]?)(R?)")
 #: Between two clues of a "clues split" line.
@@ -84,6 +87,8 @@ LINKED = re.compile(r"(?:(?:&|and\b|,)\s*\d+(?:\s+(?:across|down)\b)?\s*)+\.(?=\
 LINK = re.compile(r"(\d+)(?:\s+(across|down))?")
 #: A light's name on a page of one list whose clues say their diagram: "24(A)".
 LETTERED = re.compile(r"(\d+)\s*\(([^()]+)\)")
+#: A preamble's word that the clues of one number stand in the diagrams' order.
+PRECEDE = re.compile(r"\bclues? (?:to|for) the \S+ (?:diagram|grid) (?:always )?precedes? (?:that|those) (?:to|for) the \S+(?: (?:diagram|grid))?\b", re.I)
 #: a clue that is its count and nothing else: "(5)", "(4,2)"
 COUNT_ALONE = re.compile(r"\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)")
 
@@ -342,6 +347,27 @@ def lay_listed(lines, puzzle, may, size):
     if lost := [p["name"] for p in puzzle["numberedParts"] if not any(grid_parts.holds(p, *at) for _, at in own)]:
         return held(f"no list names the diagram {lost[0]!r}")
     return own, items, lists, back, None
+
+
+def in_turn(lines, parts, may, size, preamble):
+    """(the clue `lines` of a "clues in turn" page as lay_lettered has them, None), or (None, why). Under a number and way with a
+    line for each of the `parts`, the first is the first part's and so on: each gets its part's name, "10" -> "10(left)". A number
+    with one line is clues run together, which count every answer: one answer's count there is a line lost."""
+    if not PRECEDE.search(" ".join((preamble or "").split())):
+        return None, '"clues in turn", and no preamble that says whose clue precedes whose'
+    keys, out, met = grid_parts.line_keys(lines), [], Counter()
+    many = Counter(keys)
+    for line, key in zip(lines, keys, strict=True):
+        label = (line.get("label") or "").strip()
+        if not key or not label.isdigit() or many[key] not in (1, len(parts)):
+            return None, f"the clue [{label}] has {many[key]} lines, neither one nor one for each diagram"
+        if many[key] > 1:
+            line = {**line, "label": f"{label}({parts[met[key]]['name']})"}
+            met[key] += 1
+        elif length_of(line["clue"]) != sum(size[at] for at in may.get(key, ())):
+            return None, f"the one clue [{label}] {key[1]} does not count the answers of every diagram"
+        out.append(line)
+    return out, None
 
 
 def lay_lettered(lines, parts, may, size):
@@ -618,12 +644,12 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     shape = {**keys, "dimensions": size, "entries": []}
     lines = printed_lines(laid["clues"], loose)
     clued, listed = {key for key in grid_parts.line_keys(lines) if key}, told["clues"] == "listed"
-    if (listed or told["clues"] in ("in order", "lettered")) and laid["clues"]:
+    if (listed or told["clues"] in ("in order", "in turn", "lettered")) and laid["clues"]:
         return None, (), "a page with a list for each diagram, or whose clues say theirs, has all its clues in the .loose"
     if told["clues"] == "in order" and told["unclued"]:
         return None, (), "\"clues in order\" leaves the lights with no clue to the solver, and some are told unclued"
-    if told["clues"] == "lettered" and told["unclued"]:
-        return None, (), "\"clues lettered\" has a clue for every light, and some are told unclued"
+    if told["clues"] in ("lettered", "in turn") and told["unclued"]:
+        return None, (), f"\"clues {told['clues']}\" has a clue for every light, and some are told unclued"
     if told["unnumbered"] and not listed:
         return None, (), "\"unclued unnumbered\" goes with \"clues listed\""
     shorts = {(part["name"], name, way) for line, (part, name, way, _) in zip(lines, listed_keys(lines, told["parts"]), strict=True)
@@ -661,6 +687,9 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
         own, items, lists, back, why = lay_listed(lines, shape, may, size)
     elif told["clues"] == "lettered":
         own, items, why = lay_lettered(lines, told["parts"], may, size)
+    elif told["clues"] == "in turn":
+        lines, why = in_turn(lines, told["parts"], may, size, preamble)
+        own, items, why = (None, None, why) if why else lay_lettered(lines, told["parts"], may, size)
     elif told["clues"] == "squares":    # no light names a line: each has squares of its own, or is the solver's to place
         own, items = {}, loose
     elif told["clues"] == "in order":
@@ -672,7 +701,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     if why:
         return None, (), why
     # a linked clue's further light with no line of its own is printed with no clue (lay_listed), if none is run together for it
-    together = {at for key in grid_parts.line_keys(items) if told["clues"] == "lettered" for at in may.get(key, ())}
+    together = {at for key in grid_parts.line_keys(items) if told["clues"] in ("lettered", "in turn") for at in may.get(key, ())}
     bare |= {ids[at] for clue in own.values() for at in clue.get("group", ()) if at not in own and at not in together}
     given = {ids[at]: {**clue, "group": [ids[a] for a in clue["group"]]} if "group" in clue else clue
              for at, clue in own.items()} | {lid: {"text": "", "noCluePrinted": True} for lid in bare}

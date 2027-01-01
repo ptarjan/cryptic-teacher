@@ -6406,12 +6406,19 @@ def alternative_counts(clues):
     return out, printed
 
 
+#: A preamble of two kinds of clue, one with the counts of two answers: "Numbers in brackets indicate which clues are which."
+BRACKETS_TELL = re.compile(r"\b(?:numbers|figures) in brackets (?:indicate|show|tell) which clues are which\b", re.I)
+
+
 def two_answer_counts(clues, lengths, files):
     """{light: (line, cells)} of the clues ({light: (text, count)}) of a page that prints to a clue the counts of two
     answers, "(7:6)", "(10; 10)", "(7, 6)", of which its light (`lengths`: {light: cells}) takes one
     (enumeration.one_of_two): `line` is the clue with the bracket as the first of the readers' `files` to type it has
     it. The form is the page's: five clues or more of a direction and over half those that print a count, so a lone
-    count that does not fill its light stays the fault it is."""
+    count that does not fill its light stays the fault it is. Over half is not asked where a reader's typed preamble (the
+    <id>.note.txt beside a file) says the figures in brackets tell which clues are to two answers (BRACKETS_TELL)."""
+    notes = [path.with_name(f"{path.stem}.note.txt") for path in files]
+    told = any(BRACKETS_TELL.search(" ".join(note.read_text(encoding="utf-8").split())) for note in notes if note.exists())
     typed = {}  # {light: [bracket as typed]}
     for path in files:
         for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
@@ -6427,7 +6434,7 @@ def two_answer_counts(clues, lengths, files):
                 bracket = next((b for b in typed.get(light, ()) if "".join(b[1:-1].split()) == "".join(count.split())),
                                f"({count})")
                 two[light] = f"{text} {bracket}", cells
-        if len(two) >= 5 and 2 * len(two) > len(counted):
+        if len(two) >= 5 and (told or 2 * len(two) > len(counted)):
             out.update(two)
     return out
 
@@ -12080,7 +12087,7 @@ def main(argv=None):
         import file_gale_listener as fgl
         row, stem = rows[pid], stem_of[pid]
         # a list for each diagram, or one whose clues say theirs, is all in the .loose: no clue at a light for the readers to settle
-        listed_only = parted[0]["clues"] in ("listed", "lettered") and not any(
+        listed_only = parted[0]["clues"] in ("listed", "lettered", "in turn") and not any(
             typed_clues([d / f"{stem}.txt"]) != ({}, None) for d in pages[pid].values())
         if not (got := ({}, {}, set(), None) if listed_only else settle(pid, prints=prints, windows=windows)):
             return
@@ -12368,11 +12375,16 @@ def main(argv=None):
             given |= {k for n, way in c["lights"][1:] if only_pointer(clues.get(k := f"{n}-{way}", ("-",))[0])}
         # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
         ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
+        # a clue printed with the counts of two answers, its light taking one, passes the gates with that one (two_answer_counts)
+        two = two_answer_counts(meant, lengths, [folder / f"{stem_of[pid]}.txt" for folder in
+                                (*looks_of.get(stem_of[pid], {}).values(), *pages[pid].values())])
+        meant = {**meant, **{light: (meant[light][0], str(cells)) for light, (_, cells) in two.items()}}
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, {*unprinted, *ends}, groups, {*uncounted, *given},
                                               lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())),
                                               looks=look_by.get(pid))
         if puzzle and not why:
             keep_printed(puzzle, alike)
+            keep_alternatives(puzzle, {light: line for light, (line, _) in two.items()})
             why = damaged_print.lay(puzzle, damage_of(pid))
         mark_rebuilt(puzzle, row)
         def numbered_slip():
@@ -12407,7 +12419,7 @@ def main(argv=None):
         # words in italics, what the page prints in its squares, and what two looks saw of its form (seen_shapes)
         if not why and (forms_of.get(pid) or marks_of(pid) or cache["shapes"].get(pid)):
             why = mark_page(pid, puzzle)
-        if (unprinted or misprinted or uncounted or pdf or seconds) and not why:
+        if (unprinted or misprinted or uncounted or pdf or seconds or two) and not why:
             # decide() files only a puzzle whole of clues and counts that fit: one the paper left a clue or a count out
             # of, or miscounted, or that gives a light two linked clues, goes through the write gates
             import quick_set_held

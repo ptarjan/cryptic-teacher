@@ -28,10 +28,12 @@ def test_the_filed_clue_keeps_both_counts_printed():
     assert not enumeration.two_answers_kept(clue, {13})
 
 
-def laid(lines):
+def laid(lines, note=""):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "canberra-000000.txt"
         path.write_text("".join(f"A {n} {words} ({count})\n" for n, words, count in lines), encoding="utf-8")
+        if note:
+            (Path(tmp) / "canberra-000000.note.txt").write_text(f"preamble: {note}\n", encoding="utf-8")
         clues = {f"{n}-across": (words, count.replace(" ", "")) for n, words, count in lines}
         return ft.two_answer_counts(clues, {light: 6 for light in clues}, [path])
 
@@ -40,6 +42,14 @@ def test_only_a_list_mostly_of_two_counts_is_read_so():
     two = [(n, f"Word {n}", "6; 7") for n in range(1, 7)]
     assert laid(two)["1-across"] == ("Word 1 (6; 7)", 6)
     assert laid(two[:2] + [(n, f"Word {n}", "6") for n in range(7, 14)]) == {}
+
+
+def test_a_preamble_that_says_the_brackets_tell_needs_no_majority():
+    two, one = [(n, f"Word {n}", "6; 7") for n in range(1, 6)], [(n, f"Word {n}", "6") for n in range(7, 14)]
+    said = "A clue is two definitions or one. Numbers in brackets indicate which clues are which."
+    assert sorted(laid(two + one, said)) == [f"{n}-across" for n in range(1, 6)]
+    assert laid(two + one, "Numbers in brackets are word lengths.") == {}
+    assert laid(two[:4] + one, said) == {}
 
 
 def test_a_count_printed_before_a_pointer_is_no_column_line():

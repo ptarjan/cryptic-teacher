@@ -52,6 +52,22 @@ for bad in (line("5(A)", ""), line("5", "", "5"), line("5(A), 5(B)", "", "10")):
     check(f"[{bad['label']}] with no words is no count alone at one light",
           "has no words" in (lay(line("1", "one : two", "7"), bad, line("5(B)", "x", "5"))[2] or ""))
 
+# one list that names no diagram, whose preamble says whose clue comes first ("clues in turn")
+SAYS = "In all cases clues to the left diagram precede those to the right diagram."
+
+
+def turn(*lines, says=SAYS):
+    return parted_pages.in_turn(list(lines), PARTS, MAY, SIZE, says)
+
+
+lines, why = turn(line("1", "one thing another", "7;7"), line("5", "top five", "5"), line("5", "bottom five", "5"))
+check("the clues of one number go to the diagrams in turn", why is None and [x["label"] for x in lines] == ["1", "5(A)", "5(B)"]
+      and lay(*lines)[0]["across", (10, 0)]["text"] == "bottom five")
+check("a single line with one answer's count is a line lost",
+      "does not count the answers" in (turn(line("1", "one", "7"), line("5", "x", "5"), line("5", "y", "5"))[1] or ""))
+check("more lines than diagrams hold the page", "has 3 lines" in (turn(*[line("5", "x", "5")] * 3)[1] or ""))
+check("the order is the preamble's to say", "no preamble" in (turn(line("1", "x", "7;7"), says="Two diagrams.")[1] or ""))
+
 # a whole page of two diagrams of one row: 1 across of A has a clue, that of B a count alone
 GRID = ["...", "###", "..."]
 TOLD = {"parts": [{"name": "A", "x": 0, "y": 0, "cols": 3, "rows": 1}, {"name": "B", "x": 0, "y": 2, "cols": 3, "rows": 1}],
