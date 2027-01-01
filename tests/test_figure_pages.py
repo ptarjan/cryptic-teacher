@@ -4,11 +4,13 @@
 #
 #     python3 tests/test_figure_pages.py
 import copy
+import re
 import sys
 
 import _path  # puts tools/ on sys.path
 from _check import detailed_below as check, fails
 
+import draw_art
 import figure_pages
 import puzzle_integrity as pi
 import ring_lights
@@ -68,7 +70,7 @@ held("unchecked letters that are not as many as the cells in one light", page("1
 said = "Each ring is serviced by a double clue. This number indicates the ring. The eleven-lettered lights go clockwise."
 names = [f"unnumbered-{k}" for k in range(1, 13)]
 row = {"clock": {"rings": 12, "lines": [0, 105, 255]}}
-body = passes("a clock", page(names, said, ": a light"), row)
+CLOCK = body = passes("a clock", page(names, said, ": a light"), row)
 check("each double clue goes among the twelve rings of eleven", [e["length"] for e in body["entries"]] == [11] * 12
       and [len(line["among"]) for line in body["offGrid"]] == [12] * 12)
 held("a clue that is not double", page(names, said), row, "is not double")
@@ -94,6 +96,7 @@ said = ("The seven-lettered lights are inserted in the blocks, beginning at the 
 typed = page([str(n) for n in range(1, 23)], said)
 for n, clue in enumerate(typed["clues"].values()):
     clue["enum"] = "7" if n < 14 else "6"
+BLOCK_PAGE = typed
 body = passes("blocks", typed, {"blocks": BLOCKS})
 told = body["startHidden"]["told"]
 check("the words of seven start where the page draws them, and no word of six does",
@@ -127,7 +130,7 @@ heads += [("The Base-square (all three-letter words unless indicated):", label) 
 for n, (heading, label) in enumerate(heads):
     typed["clues"][f"c{n}"] = {"clue": f"Clue {n}", "enum": None, "heading": heading}
     typed["labels"][f"c{n}"] = label
-body = passes("a pyramid", typed, row)
+PYRAMID = body = passes("a pyramid", typed, row)
 at = {line["label"]: line["among"] for line in body["offGrid"][-3:]}
 by_id = {pi.entry_id(e): e for e in body["entries"]}
 check("each clue has the one light its tier, sector or two squares name", all(len(line["among"]) == 1 for line in body["offGrid"])
@@ -194,5 +197,89 @@ for what, more in {"with no label": {"label": ""}, "labelled by other numbers": 
 
 check("a row that lacks part of its figure is held", "does not say all" in str(lay(page("1", "Lights go clockwise."), {"blocks": {"first": [0, 0]}})[1]))
 check("every figure has its key among the rows' keys", set(figure_pages.FIGURES) == set(tiled_pages.FIGURES))
+
+# ---- what is drawn beside the cells lies over the cells it belongs to, as the app places the two (tools/draw_art.js)
+NUMBER = r"-?\d+(?:\.\d+)?"
+
+
+def ends(d):
+    """The points a path goes through, an arc's or a curve's only where it ends."""
+    return [tuple(map(float, re.findall(NUMBER, part)[-2:])) for part in re.findall(r"[MLAC][^MLACZ]*", d)]
+
+
+def off_lines(p, lines):
+    """How far `p` is from the nearest of the board's `lines`."""
+    def far(a, b):
+        u, v = b[0] - a[0], b[1] - a[1]
+        t = max(0, min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v or 1)))
+        return ((p[0] - a[0] - t * u) ** 2 + (p[1] - a[1] - t * v) ** 2) ** 0.5
+    return min(far(*line) for line in lines)
+
+
+def placed(body):
+    """The app's own drawing of a laid page: the board's lines, and each shape's (class, points, svg), all from its left top corner."""
+    svg = draw_art.drawing({"id": "listener-9001", **body})
+    ruled, drawn = re.search(r'class="board-lines".*?</svg>', svg, re.DOTALL)[0], re.search(r'class="drawn".*?</svg>', svg, re.DOTALL)[0]
+    runs = [ends(part) for d in re.findall(r' d="([^"]*)"', ruled) for part in re.findall(r"M[^M]*", d)]
+    u, v = map(float, re.search(rf'translate\(({NUMBER}) ({NUMBER})\)', drawn).groups())
+    shapes = [(re.search(r'class="([^"]*)"', one)[1], [(x + u, y + v) for x, y in ends(re.search(r' d="([^"]*)"', one)[1])], one)
+              for one in re.findall(r"<path[^>]*>", drawn)]
+    return [pair for run in runs for pair in zip(run, run[1:] + run[:1])], shapes
+
+
+def over(name, body, near=0.1):
+    lines, shapes = placed(body)
+    wrong = [(kind, p) for kind, points, _ in shapes for p in points if off_lines(p, lines) > near]
+    check(f"{name}: each shape drawn has its corners on the lines of the cells", shapes and not wrong, wrong[:5])
+    return shapes
+
+
+def box(points):
+    return [f(p[k] for p in points) for f in (min, max) for k in (0, 1)]
+
+
+def within(name, body, past=0.05):
+    """For art that keeps to no line of the cells: it is inside the figure, or no more than `past` outside it."""
+    lines, shapes = placed(body)
+    (a, b, c, d), (e, f, g, h) = box([q for line in lines for q in line]), box([p for _, points, _ in shapes for p in points])
+    check(f"{name}: what is drawn is on the figure, not beside it", shapes and min(e - a, f - b, c - g, d - h) > -past, (a, b, c, d, e, f, g, h))
+    return (a, b, c, d), shapes
+
+
+said = ("Clue answers, each of five letters, are entered beginning or ending in the numbered centres. The letters in the numbered centres, "
+        "read in order, give a quotation." + BOTH)
+body = passes("wheels round one filled in", page("12345678", said), {"wheels": {"rows": [[0, [1, 2, 3]], [0, [4, None, 5]], [0, [6, 7, 8]]]}})
+shapes = over("wheels", body)
+check("the wheel filled in is black in the middle of the eight", [kind for kind, _, _ in shapes] == ["f-black", "edge-line"]
+      and all(abs(v - w) < 0.02 for v, w in zip(box(shapes[0][1]), (2.464, 2.464, 4.464, 4.464), strict=True)), shapes[0][1])
+
+(a, b, c, d), shapes = within("a clock", CLOCK, 1)
+rounds = [box(points) for kind, points, _ in shapes if kind == "edge-line"]
+check("the clock's circles go round its own middle", rounds and all(abs(e + g - a - c) < 0.1 and abs(f + h - b - d) < 0.1 for e, f, g, h in rounds[-3:]), rounds[-3:])
+
+square = lambda x, y: [[x, y], [x + 2, y], [x + 2, y + 2], [x, y + 2]]
+body = passes("blocks with black squares and a dashed line", BLOCK_PAGE, {"blocks": {
+    **BLOCKS, "black": [square(7, 4), square(13, 4), square(7, 10), square(13, 10)], "dashed": [[[5, 4], [7, 6]], [[7, 6], [7, 8]], [[7, 8], [5, 9]]]}})
+shapes = over("blocks", body)
+dashes = [(points, one) for kind, points, one in shapes if "dashed" in kind]
+check("a dashed line is the thinnest, over paper in place of the triangles' side", len(dashes) == 3 == sum(kind == "f-paper" for kind, _, _ in shapes)
+      and all('class="edge-line thin dashed"' in one and "non-scaling-stroke" in one for _, one in dashes))
+wide = {float(n) for _, _, one in shapes for n in re.findall(r"stroke-width:([\d.]+)", one)}
+check("a block's thick radius is a little lighter than the line round it", wide == {figure_pages.RADIUS, 0.12}, wide)
+
+shapes = over("a pyramid", PYRAMID, 0.01)
+check("the base's filled square is drawn black", "f-black" in [kind for kind, _, _ in shapes])
+
+# The two forms of tiled_pages.py that draw on a board of cells typed by their corners.
+for name, (board, _, drawn) in {"a triangle of triangles": tiled_pages.triangle_board({"side": 5, "letters": 2, "clued": "own", "at": "middle"}),
+                                "a dodecahedron's net": tiled_pages.dodecahedron_board({"1": "anticlockwise"})}.items():
+    within(name, {"dimensions": dict(zip(("cols", "rows"), board["size"], strict=True)), "drawn": drawn, "entries": [],
+                  "board": {"shape": "tiles", "points": board["points"], "cells": board["cells"]}})
+
+# A dashed line with a width in squares has its dashes in squares: shorter than any side, with gaps between.
+svg = draw_art.drawing({"id": "listener-9001", "dimensions": {"cols": 2, "rows": 2}, "entries": [],
+                        "drawn": [{"points": [[0, 1], [2, 1]], "dashed": True, "width": 0.1}]})
+found = re.search(r"stroke-width:([\d.]+);stroke-dasharray:([\d.]+) ([\d.]+)", svg)
+check("a dashed line of a width in squares shows its gaps", found and all(0 < float(n) < 0.5 for n in found.groups()), svg[-400:])
 
 sys.exit(1 if fails else 0)

@@ -48,7 +48,9 @@ BOARDS = {"straight rings": ({"shape": "round", "rings": [24, 24, 12], "sides": 
           "a diamond": ({"shape": "diamond"}, 5, 4), "hexagons": ({"shape": "hex"}, 5, 4), "hexagons in columns": ({"shape": "hex", "columns": True}, 5, 4),
           "triangles": ({"shape": "triangle"}, 5, 4), "octagons": ({"shape": "octagon"}, 5, 4), "a web": ({"shape": "tiles", "net": "web", "sides": 6}, 18, 3),
           "a leaning grid": ({"shape": "tiles", "net": "skew", "lean": [0.09, 0.08]}, 5, 4), "bricks": ({"shape": "tiles", "net": "bricks", "offsets": [0.5, 0, 0.5, 0]}, 5, 4),
-          "cells between curves": ({"shape": "tiles", "curves": [{"circle": [4, 1, 2]}, {"circle": [6, 1, 2]}], "cells": [{"at": [0, 0], "in": [3, 1]}, {"at": [1, 0], "in": [5, 1]}]}, 2, 1)}
+          "cells between curves": ({"shape": "tiles", "curves": [{"circle": [4, 1, 2]}, {"circle": [6, 1, 2]}], "cells": [{"at": [0, 0], "in": [3, 1]}, {"at": [1, 0], "in": [5, 1]}]}, 2, 1),
+          "cells between points": ({"shape": "tiles", "points": [[2, 3], [5, 3], [8, 3], [2, 5], [5, 5], [8, 5]],
+                                    "cells": [{"at": [0, 0], "corners": [0, 1, 4, 3]}, {"at": [1, 0], "corners": [1, 2, 5, 4]}]}, 2, 1)}
 for name, (board, cols, rows) in BOARDS.items():
     for what, drawn in (("art", [{"circle": [0, -6, 2], "width": "thin"}]), ("a plain line", [{"points": [[1, -2], [5, 1.5]]}])):
         asked[f"{what} on {name}"] = {**MADE["spider"], "board": board, "dimensions": {"cols": cols, "rows": rows}, "drawn": drawn}

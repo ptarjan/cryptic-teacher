@@ -107,9 +107,9 @@ def wheels(clues, preamble, spec, board, size, made):
     labels = [[""] * size[0] for _ in range(size[1])]
     for n, (x, y) in hubs.items():
         labels[y][x] = str(n)
-    u, v = middle_of(board, *size)
-    arc = lambda x, y: (f"M{x - u - 1:g},{y - v - 1:g}" + "".join(f" A1.4142 1.4142 0 0 0 {x - u + a:g},{y - v + b:g}"
-                                                                  for a, b in ((1, -1), (1, 1), (-1, 1), (-1, -1))) + " Z")
+    # beside `curves` every shape is measured as they are, and not from the middle of the board
+    arc = lambda x, y: (f"M{x - 1:g},{y - 1:g}" + "".join(f" A1.4142 1.4142 0 0 0 {x + a:g},{y + b:g}"
+                                                          for a, b in ((1, -1), (1, 1), (-1, 1), (-1, -1))) + " Z")
     return {"startHidden": rule, "entries": entries, "squareLabels": labels,
             "unclued": [{"cells": [{"x": x, "y": y} for x, y in hubs.values()], "note": "The letters in the numbered centres, in the order of the numbers"}],
             **({"drawn": [{"path": arc(x, y), "fill": "black"} for x, y in made["black"]]} if made["black"] else {})}
@@ -309,12 +309,24 @@ def outline(corners, start):
     return out
 
 
+RADIUS = 0.09   # a block's thick radius, a little lighter than the line round the block
+
+
+def strip(line, half=0.06):
+    """The corners of a narrow strip along `line`, short of both its ends."""
+    (a, b), (c, d) = line
+    far = math.dist(*line)
+    u, v = (c - a) / far * half, (d - b) / far * half
+    return [(a + u - v, b + v + u), (c - u - v, d - v + u), (c - u + v, d - v - u), (a + u + v, b + v - u)]
+
+
 def blocks(clues, preamble, spec, board, size, made):
     """A word of seven round each block from its thick radius, and one of six round each place where three blocks meet, which starts
     the page does not say where. The clues are in no order."""
     says(preamble, {"that the words of seven begin at the thick radii": r"\bseven-lettered\s+lights\b.*\bbeginning\s+at\s+the\s+thicker\s+radii\b.*\bclockwise\b",
                     "where the words of six are": r"\bwhere\s+three\s+blocks\s+meet\b.*\bsix-lettered\s+lights\b",
                     "that the clues are in no order": r"\bclues\s+are\s+given\s+in\s+no\s+special\s+order\b"})
+    import drawn_art
     corners, count = made["corners"], len(spec["blocks"])
     sevens = [[((thick + k) % 7, b) for k in range(7)] for b, (*_, thick) in enumerate(spec["blocks"])]
     meets = {}
@@ -342,9 +354,12 @@ def blocks(clues, preamble, spec, board, size, made):
     left, top = made["off"]
     laid = lambda points: [(x - left, y - top) for x, y in points]
     drawn = [{"points": art(laid(square)), "closed": True, "fill": "black"} for square in spec.get("black") or ()]
-    drawn += [{"points": art(rim), "closed": True, "width": "bar"} for rim in corners]
-    drawn += [{"points": art([made["hubs"][b], rim[spec["blocks"][b][3]]]), "width": "bar"} for b, rim in enumerate(corners)]
-    drawn += [{"points": art(laid(line)), "dashed": True, "width": 0.12} for line in spec.get("dashed") or ()]
+    # a dashed line is the page's faintest, and stands in place of the triangles' own side: paper over that shows its gaps
+    dashes = [laid(line) for line in spec.get("dashed") or ()]
+    drawn += [{"points": art(strip(line)), "closed": True, "fill": "paper", "line": False} for line in dashes]
+    drawn += [{"points": art(line), "dashed": True, "width": "thin"} for line in dashes]
+    drawn += [{"points": art([made["hubs"][b], rim[spec["blocks"][b][3]]]), "width": RADIUS} for b, rim in enumerate(corners)]
+    drawn += [{"points": art(rim), "closed": True, "width": drawn_art.BAR} for rim in corners]
     return {"startHidden": rule, "looseClues": True, "entries": entries, "offGrid": lines, "drawn": drawn, "squareLabels": squares,
             "unclued": in_turn(board, size, edge, "The triangles on the perimeter, clockwise from the one numbered 1")}
 

@@ -2299,7 +2299,7 @@ tree.
     `{"points": [[5.5, 14], [6.5, 14], [6.5, 15], [5.5, 15]], "closed": true}`, and are no row of the typed grid: its `.grid` stops at the last row of the rectangle, and no light runs into them.
   - The page's squares are not always square (2322's are wider than tall, 3564's taller). Measure x in columns and y in rows. A `circle` is round on the screen
     whatever comes of that, its radius in columns; do not type an ellipse for one.
-  - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units. Beside `curves` every shape is in the units, and from the origin, of those.
+  - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units. Beside `curves` every shape is in the units, and from the origin, of those. Cells typed by their `points` are no such case: what is drawn on them, but for a plain line, is measured from the centre of the board.
   - The art takes its room from the squares, on a phone a quarter of their size at most; what is then too wide is reached by a sideways scroll, the grid showing first (Listener 3564's loose piece of shell).
     On a side that has `edgeLabels` too, begin it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for

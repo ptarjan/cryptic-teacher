@@ -179,8 +179,9 @@ import { esc } from "./text.js";
       const kept = (svg) => (off && s.fill === "tint" ? `<g clip-path="url(#${name}-white)">${svg}</g>` : svg);
       if (s.line === false || part === "fill") return kept(fill);
       const own = typeof s.width === "number";
+      // A width in squares has its dashes in squares too, as long beside it as the style sheet's are beside a plain line.
       const drawn = (dd, dashed) => `<path class="${["edge-line", own ? "" : s.width || "", dashed ? "dashed" : ""].filter(Boolean).join(" ")}" d="${dd}"` +
-        (own ? ` style="stroke-width:${f3(s.width * it.scale)}"` : ' vector-effect="non-scaling-stroke"') + "/>";
+        (own ? ` style="stroke-width:${f3(s.width * it.scale)}${dashed ? `;stroke-dasharray:${f3(3.5 * s.width * it.scale)} ${f3(2.5 * s.width * it.scale)}` : ""}"` : ' vector-effect="non-scaling-stroke"') + "/>";
       const heads = s.arrow ? it.lines.map((l) => ({ closed: false, points: arrowHead(l.points) })) : [];
       return kept(fill + drawn(d, s.dashed) + (heads.length ? drawn(pathOf(heads)) : ""));
     }
@@ -224,7 +225,7 @@ import { esc } from "./text.js";
   export function artOf(p, { white, board, name = "art" }) {
     // On a round board a plain line's places are columns clockwise and rings in; any other shape has the board's own units.
     // On a board of `curves` every shape is in the curves' own units: one that is no plain line goes there as a group moved as a whole.
-    const onRings = (s) => (board && board.middle && !isPlain(s) ? asGroup(s, board.place(0, 0).map((v, k) => v - from[k])) : board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
+    const onRings = (s) => (board && p.board?.curves && !isPlain(s) ? asGroup(s, board.place(0, 0).map((v, k) => v - from[k])) : board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
     const wide = board ? board.width : p.dimensions.cols, high = board ? board.height || board.width : p.dimensions.rows;
     const from = board ? [wide / 2, high / 2] : [0, 0];
     const items = (p.drawn || []).map(onRings), { cols, rows } = p.dimensions, parts = p.numberedParts || [];
