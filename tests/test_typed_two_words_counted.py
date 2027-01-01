@@ -1,5 +1,6 @@
 """A page whose down lights are what two clued words have in common, each word with its own count, and whose across lights
 make a text and have no clue (made up, over Listener 1210's rule)."""
+import _calls
 import _path  # puts tools/ on sys.path
 
 import enumeration
@@ -46,3 +47,7 @@ def test_only_a_page_whose_rule_says_so_keeps_them():
     assert mine["entries"][0]["clue"].get("pairedCount") and "pairedCount" not in other["entries"][0]["clue"]
     assert fa.faults(mine) == {}
     assert "does not fill" in fa.faults(page("listener-9999", pairedCount=True))["1-down"]
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

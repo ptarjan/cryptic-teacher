@@ -6432,8 +6432,13 @@ def figures_for_names(puzzle):
 
     def figure(m):
         return f"{m[1]}{m[3]}2{re.sub('[²³⁴]', '', m[5])}" if m[4] in names else m[0]
-    return {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": LETTER_WORD.sub(figure, e["clue"]["text"])}}
-                                  if (e.get("clue") or {}).get("text") else e for e in puzzle["entries"]]}
+    def figured(clue):  # a token kept `asPrinted` has its figure too, or it is no longer the one the text holds
+        out = {**clue, "text": LETTER_WORD.sub(figure, clue["text"])}
+        if "asPrinted" in clue:
+            out["asPrinted"] = [LETTER_WORD.sub(figure, t) for t in clue["asPrinted"]]
+        return out
+    return {**puzzle, "entries": [{**e, "clue": figured(e["clue"])} if (e.get("clue") or {}).get("text") else e
+                                  for e in puzzle["entries"]]}
 
 
 def unwhole(fa, puzzle, unclued=(), waived=None):

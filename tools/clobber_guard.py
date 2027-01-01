@@ -237,15 +237,16 @@ def report(commits, i, hits):
 
 
 def unfiled(repo, commits, after):
-    """[(commit, puzzle id)] of those of `commits` titled "File <id>" where neither it nor `after` holds the puzzle."""
+    """[(commit, puzzle id)] of those of `commits` titled "File <id>" where neither it nor `after` holds the puzzle,
+    in puzzles/ or, for one filed clues-only, in clues_only/."""
     found = []
     for sha, parents, subject, _ in commits:
         if len(parents) > 1 or not (filed := FILES_ONE.match(subject)):
             continue
         pid = filed[1]
-        folder = "puzzles/" + pid.rsplit("-", 1)[0]
+        folders = [kind + pid.rsplit("-", 1)[0] for kind in PUZZLE_DIRS]
         if not any(name.rsplit("/", 1)[-1] == pid + ".json" for rev in (sha, after)
-                   for name in git(repo, "ls-tree", "-r", "--name-only", rev, "--", folder).splitlines()):
+                   for name in git(repo, "ls-tree", "-r", "--name-only", rev, "--", *folders).splitlines()):
             found.append((sha, pid))
     return found
 

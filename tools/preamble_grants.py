@@ -544,15 +544,15 @@ def regular_faults(puzzle, grant):
     """What is wrong with a grant of `regular`: clues whose letters, taken at one step from the first, spell their lights with nothing
     in the words to say so (Listener 1644's "entirely otiose" clues, every fifth letter). The preamble leaves the step to the solver,
     so a person files it, naming each clue; every solved light of them has to be spelled so, at one step for all, and no other may be."""
+    import az_letters
     import clue_reads
-    import wordplay
     if not grant.get("clues") or set(grant["clues"]) & set(GROUPS):
         return [f"preambleGrants: `{REGULAR}` names by id every clue it covers"]
     steps, lights = [], {entry_id(e): e for e in puzzle.get("entries") or []}
     for eid, e in lights.items():
         if not e.get("solution"):
             continue
-        word, text = wordplay.letters((e.get("alteration") or {}).get("from") or e["solution"]), wordplay.letters(clue_reads.text_of(e))
+        word, text = az_letters.letters((e.get("alteration") or {}).get("from") or e["solution"]), az_letters.letters(clue_reads.text_of(e))
         steps.append((eid, {n for n in range(2, MOST_STEP + 1) if text[::n] == word}))
     out = []
     shared = set.intersection(*(got for eid, got in steps if eid in grant["clues"])) if any(eid in grant["clues"] for eid, _ in steps) else set()

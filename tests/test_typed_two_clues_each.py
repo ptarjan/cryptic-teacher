@@ -1,4 +1,5 @@
 """A page that prints two clues under each across number, the second's light a down left to find, beside another crossword (made up)."""
+import _calls
 import _path  # puts tools/ on sys.path
 
 import file_typed_pages as typed
@@ -44,3 +45,7 @@ def test_a_count_of_one_word_of_two_is_no_other_columns_line():
     assert not interleaved._COUNT_WITH_WORDS.search(clue)
     assert interleaved._COUNT_WITH_WORDS.search("Watch over contract (6; find one of the words)")
     assert interleaved._COUNT_WITH_WORDS.search("Watch over contract (two notice a food short words)")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

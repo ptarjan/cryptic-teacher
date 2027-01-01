@@ -2029,7 +2029,7 @@ tree.
 - `marked` lists the squares `{x, y}` the paper marks, each once; the app
   and its print view draw them. With none of the keys below the square is printed
   outlined or heavily ruled: `{"x": 0, "y": 0}`. `text` is what is
-  printed inside it, one to five characters (an asterisk, a letter naming the square, "162½"), or up to three short things with a
+  printed inside it, one to five characters (an asterisk, a letter naming the square, "162½"; never four letters running), or up to three short things with a
   space between ("1 1̲", the numbers of two lists, Listener 2407):
   `{"x": 1, "y": 0, "text": "*"}`. It is never an answer letter; answers come only
   from entries, and a letter the setter gives the solver is `printed`.
