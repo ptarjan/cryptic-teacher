@@ -15,7 +15,7 @@ const FIXTURE = require("./fixtures/loose-clues.json");
 main(async () => {
   const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
   const { checkSolvedEntries, gridDone, isEntrySolved, noHintsSolve } = await app("check");
-  const { entryId, lineSquare, offGridEntries, shownName } = await app("entry"), { renderScore } = await app("score"), { panelView } = await app("panelview");
+  const { entryId, lineSquare, offGridEntries, shownName, slipNote } = await app("entry"), { renderScore } = await app("score"), { panelView } = await app("panelview");
   const { squareChars } = await app("text");
   const row = (id) => ["across", "down", "offgrid"].flatMap((d) => element("clues-" + d).children).find((li) => li.id === "clue-" + id);
   // refreshClues finds a row by its id, which this bare page does not know.
@@ -80,6 +80,9 @@ main(async () => {
   const both = boxes(row("3-offgrid"))[0];
   check(/8, then 4/.test(both.placeholder) && both.maxLength === 12, "the box asks for the longer answer first: " + both.placeholder);
 
+  // A page that prints no grid (openGrid `built`): the page says the sheet is paper to work on, and says it of no other.
+  check(/prints no grid/.test(slipNote({ ...FIXTURE, openGrid: { way: "plain", built: true } }))
+    && !/prints no grid/.test(slipNote({ ...FIXTURE, openGrid: { way: "plain" } })), "a built grid's sheet is called a blank sheet, and no other grid is");
   // A line whose number counts no letters (openGrid split: how far its two parts differ in length): the box takes any answer.
   open({ ...unsolved, openGrid: { way: "split" } });
   const uncounted = boxes(row("1-offgrid"))[0];
