@@ -3294,7 +3294,7 @@ def line_miscount(puzzle, count, answer, whole):
     (source_rows.CELLS_COUNTED), the count is held to what goes in and to nothing else. Where it says they are of an entry
     that skips letters of its answer (source_rows.SKIPPED_COUNTED), an altered line is held to that."""
     if "openGrid" not in puzzle or not (whole or len(answer) != count):
-        return None
+        return kept_letters.unkept(puzzle, answer) if "openGrid" in puzzle else None
     if open_grid.counts_squares(puzzle):
         return None     # it counts squares, some of several letters: open_grid.part_faults holds each line to them
     if cells_counted(puzzle):
@@ -3551,9 +3551,9 @@ def check_preamble(puzzle, flags):
     still there was written past that. `awaitsPreamble` never sits beside
     one: write_puzzle_file drops it when a preamble is filed."""
     report = puzzle.get("preambleReport")
-    if report and puzzle.get("preamble"):
+    if report and bool(puzzle.get("preamble")) != bool(report.get("beside")):
         flags.append(("SHAPE", puzzle.get("id"), "preambleReport beside a preamble: the printed wording "
-                      "replaces its description"))
+                      "replaces its description, but for what it does not say (`beside`, which needs a preamble)"))
     if report and (report.get("from") == "blog") != bool(report.get("url")):
         flags.append(("SHAPE", puzzle.get("id"), "preambleReport: `url` is the credited post of a `blog` report, "
                       "and no other has one"))

@@ -866,7 +866,10 @@ wordplay only, whose French answers are translated before entry). A fill gives `
 of any other puzzle has none, as its light has it. Where the preamble keeps only some letters ("every letter other than AEIOU must be
 deleted", Listener 3587: WRATH goes in as A), each line has to enter just those of its answer, and as so few letters read almost
 anywhere, the lines of a `plain` or `either` page with no printed bar have to cut every row and every column into whole entries, each
-line used once, by bars of half-turn symmetry where the preamble says the solver's bars have it (`tools/kept_letters.py`). It needs its row in
+line used once, by bars of half-turn symmetry where the preamble says the solver's bars have it (`tools/kept_letters.py`). The rule may
+name the letters that go ("without the letters N, E, S and W", Listener 2817, in a report `beside` the preamble): an answer that has no
+other letter enters nothing and is given whole, and where it says some squares are part of one entry only, those may stand alone between
+bars one way. It needs its row in
 `listener_counts_altered.tsv`, and its bars are not filed. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`; a row
 all empty is its strokes alone, `"///"` over four, and a row of one square `"/"` or `""`, `full_squares.left_bare`, Listener 3674) and a
@@ -1818,7 +1821,9 @@ tree.
   page and the hint run are both told it is not the printed wording. It is filed by
   hand (a row of `tools/data/preambles.json`), stands where `preamble` does (it ends
   `awaitsPreamble`, is read for `preambleGrants`, whose `words` quote its `text`),
-  and a `preamble` filed later replaces it. A quotation of the printed instructions
+  and a `preamble` filed later replaces it. Where the paper's `preamble` is held and leaves a rule for the solver to find, a report
+  with `"beside": true` stays with it and says that rule (Listener 2817: every N, E, S and W goes, as its theme POINTLESSNESS
+  says); code and the hint run read it after the preamble, and the page does not show it above the clues. A quotation of the printed instructions
   is a `preamble`, not a report.
 - Hidden-letter devices (`tools/hidden_messages.py`). An annotation's
   `hiddenLetter` is the letter its clue gives to a device the preamble

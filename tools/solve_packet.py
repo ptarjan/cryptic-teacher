@@ -427,7 +427,8 @@ MARKED_SQUARE = ("One answer, the one at {number}, is no line of letters: the wh
 #: Of a page that enters only some of each answer's letters (kept_letters).
 KEPT_LETTERS = ('A line goes in as its letters among {kept} alone, and its clue counts the whole answer: give both, "1-offgrid": {{"answer": '
                 '"<the letters entered>", "from": "<the whole answer>", "definition": ...}}. The lines fill the grid: they cut every row and '
-                "every column into whole entries, each line used once.")
+                "every column into whole entries, each line used once. An answer with none of those letters enters nothing: give it whole, "
+                "with no `from`.")
 
 
 #: How a solve finds where the lines of a page of open_grid.LAID run.

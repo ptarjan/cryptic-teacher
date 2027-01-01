@@ -574,10 +574,12 @@ def count_waived(puzzle, light, counts, *cells):
 
 
 def counts_said(puzzle):
-    """The print a COUNTS_ALTERED row's words are looked for in: the preamble, or the `solutionNote` of a page whose own
+    """The print a COUNTS_ALTERED row's words are looked for in: the preamble, with our report of what it leaves unsaid
+    (`preambleReport`, `beside`), or the `solutionNote` of a page whose own
     print does not say it, opened by the page it stands on ("[listener-1271] The apparent mistakes ...")."""
     note = (puzzle or {}).get("solutionNote")
-    return f"[{note['page']}] {note['text']}" if note else (puzzle or {}).get("preamble")
+    return f"[{note['page']}] {note['text']}" if note else (
+        preamble_grants.stated(puzzle) if ((puzzle or {}).get("preambleReport") or {}).get("beside") else (puzzle or {}).get("preamble"))
 
 
 #: The pages whose preamble tells, in words of its own, how an answer changes before entry, so that its count is not its

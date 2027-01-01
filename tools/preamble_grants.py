@@ -274,8 +274,17 @@ RUN_TOGETHER = re.compile(r"\brun[- ]together\b|\bruns? together\b|" + TWO_CLUES
 
 def stated(puzzle):
     """The special instructions held for the puzzle, spaces collapsed: the printed `preamble`, else the text of
-    its `preambleReport`, else ""."""
-    return " ".join(str(puzzle.get("preamble") or (puzzle.get("preambleReport") or {}).get("text") or "").split())
+    its `preambleReport`, else "". A report that is `beside` the printed preamble follows it."""
+    report = puzzle.get("preambleReport") or {}
+    said = [puzzle.get("preamble"), report.get("text")] if report.get("beside") else [puzzle.get("preamble") or report.get("text")]
+    return " ".join(" ".join(str(text) for text in said if text).split())
+
+
+def drop_replaced(puzzle):
+    """Take the `preambleReport` off `puzzle` where the printed `preamble` it stood for is now held. One that is `beside` says what
+    the printed preamble does not, so it stays."""
+    if puzzle.get("preamble") and not (puzzle.get("preambleReport") or {}).get("beside"):
+        puzzle.pop("preambleReport", None)
 
 
 #: How a pointer may print the answer's length: "(7)", "(two words)", "(12, three words)", "(11, hyphenated)".

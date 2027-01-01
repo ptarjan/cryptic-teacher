@@ -34,8 +34,7 @@ def apply(puzzle, row):
             out[key] = row[key]
     if row.get("cluesUnplaced"):
         out["cluesUnplaced"] = True
-    if out.get("preamble"):
-        out.pop("preambleReport", None)
+    preamble_grants.drop_replaced(out)
     if preamble_grants.stated(out) or out.get("themeClue"):
         out.pop("awaitsPreamble", None)
     return out, out != puzzle

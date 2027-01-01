@@ -288,7 +288,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
       (S.meta.solutionsUnofficial ? " " + sourceBadge(S.meta) : "") +
       " " + tagBadges(S.meta);
     // A themed puzzle's special instructions: some answers are defined by nothing else.
-    $("puzzle-preamble").innerHTML = S.P.preambleReport ? preambleReportHTML(S.P.preambleReport) : preambleHTML(S.P, preambleFigures()) + (S.P.steps ? stepsHTML(S.P.steps) : "");
+    $("puzzle-preamble").innerHTML = S.P.preambleReport && !S.P.preambleReport.beside ? preambleReportHTML(S.P.preambleReport) : preambleHTML(S.P, preambleFigures()) + (S.P.steps ? stepsHTML(S.P.steps) : "");
     // A page with no clue has it in the clue list's place (renderClues).
     $("puzzle-preamble").classList.toggle("hidden", !!S.P.noClueList || !(S.P.preamble || S.P.preambleReport));
     $("puzzle-paper-error").innerHTML = S.P.paperErrorNote ? paperErrorNoteHTML(S.P.paperErrorNote) : "";

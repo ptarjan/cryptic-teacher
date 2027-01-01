@@ -30,6 +30,15 @@ check("and only its text", True, bool(preamble_grants.problems(
 
 printed, _ = file_preambles.apply(filed, {"preamble": "Five answers are undefined."})
 check("a printed wording replaces it", False, "preambleReport" in printed)
+# What the printed preamble does not say stays beside it, and is read after it (Listener 2817).
+beside = {"from": "answers", "beside": True, "text": "Every answer loses a letter."}
+both, _ = file_preambles.apply({"id": "genius-1", "preamble": "Add the bars.", "entries": [ENTRY]}, {"preambleReport": beside})
+check("a report beside the preamble stays", beside, both.get("preambleReport"))
+check("and both are read", "Add the bars. Every answer loses a letter.", preamble_grants.stated(both))
+for said, puzzle in ((False, both), (True, {**both, "preamble": None}), (True, {**both, "preambleReport": REPORT})):
+    flags = []
+    puzzle_integrity.check_preamble(puzzle, flags)
+    check(f"{puzzle['preambleReport']} with the preamble {puzzle['preamble']!r}", said, any("beside" in str(f) for f in flags))
 
 flags = []
 puzzle_integrity.check_preamble({**filed, "preambleReport": {"from": "blog", "text": "x"}}, flags)

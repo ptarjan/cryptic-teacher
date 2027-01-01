@@ -463,9 +463,10 @@ def as_printed(text):
 
 def special_instructions(puz):
     """The preamble under the heading, chosen and worded as the solver does it (web/app/open.js drawHeading,
-    text.js preambleReportHTML): a `preambleReport` is labelled as not the printed wording."""
+    text.js preambleReportHTML): a `preambleReport` is labelled as not the printed wording, and one `beside` the printed
+    preamble, which tells what the setter left to be found, is not shown."""
     report = puz.get("preambleReport")
-    if report:
+    if report and not report.get("beside"):
         by = (f'as <a href="{esc(report["url"])}" rel="nofollow">a solver\'s blog</a> describes them'
               if report["from"] == "blog" else "as we worked them out from the answers")
         return [f'<p class="s-preamble"><b>Special instructions {by}</b> (not the printed wording): '

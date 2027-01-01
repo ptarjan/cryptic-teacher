@@ -229,8 +229,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
                   **series_meta.name_facts(puzzle)}
     # The setter's instructions recorded for this puzzle (PREAMBLE_ROWS) go on
     # whatever rewrites it: a page reader brings clues and no preamble.
-    if corpus and not puzzle.get("preamble"):
-        row = PREAMBLE_ROWS.get(puzzle["id"], {})
+    row = PREAMBLE_ROWS.get(puzzle.get("id"), {})
+    if corpus and (not puzzle.get("preamble") or (row.get("preambleReport") or {}).get("beside")):
         puzzle = {**puzzle, **{k: row[k] for k in ("preamble", "preambleReport", "themeClue", "preambleGrants")
                                if row.get(k) and not puzzle.get(k)}}
     # Our note of the paper's error is paper_notes' alone.
@@ -239,8 +239,7 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
         if note := paper_notes.of(puzzle["id"]):
             puzzle["paperErrorNote"] = note
     # A printed wording replaces a description of it.
-    if puzzle.get("preamble"):
-        puzzle.pop("preambleReport", None)
+    preamble_grants.drop_replaced(puzzle)
     # A paper's publishing notes in the preamble go, and its erratum fixes
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)

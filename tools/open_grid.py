@@ -756,6 +756,7 @@ def plain_faults(puzzle):
     if two_fills(puzzle):
         return out + two_fill_faults(puzzle, letters)
     runs = lines_of(puzzle, letters)
+    lines = [(item, at) for item, at in lines if not item.get("solution") or kept_letters.entered(puzzle, item["solution"])]
     laid = [item.get("solution") for item, _ in lines if not unlaid(item)]     # what is in the grid to run through it
     if way == "string" and all(item.get("solution") for item, _ in lines) and (
             bare := pairs_unread(puzzle, letters, laid)):

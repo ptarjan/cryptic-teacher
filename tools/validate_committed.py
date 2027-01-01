@@ -395,9 +395,10 @@ def filed_value(key, was, puzzle):
         return True, head
     if key == "fullSquares":
         return full_squares.filed_by_fill(was, puzzle), head
-    if head is None and not was.get("preamble"):
-        row = preamble_rows.held().get(was.get("id") or puzzle.get("id"), {})
-        if row.get(key) and not (key == "preambleReport" and puzzle.get("preamble")):
+    row = preamble_rows.held().get(was.get("id") or puzzle.get("id"), {})
+    beside = (row.get("preambleReport") or {}).get("beside")
+    if head is None and (beside or not was.get("preamble")):
+        if row.get(key) and not (key == "preambleReport" and puzzle.get("preamble") and not beside):
             return now == row[key], row[key]
     return False, head
 
