@@ -7154,7 +7154,8 @@ def preamble_of(own, notes, looks=None):
     import quotes
     own = None if own and unread(own) else own
     notes = {**notes, **{f"look {n}": t for n, t in (looks or {}).items()}}
-    said = without_notice({n: quotes.straight(t) for n, t in notes.items() if not unread(t, notes.values())})
+    said = without_notice({n: degrees(quotes.straight(t)) for n, t in notes.items() if not unread(t, notes.values())})
+    own = own and degrees(own)
     if not said:
         return own, None if own or not notes else "the preamble is not filed: no reading of it is whole"
     texts = [underscores_in(t) for t in (*said.values(), *([own] if own else []))]
@@ -7190,9 +7191,15 @@ def marks_said(text):
 CLUE_LINES, CLUE_LINE = 4, re.compile(r"(?:^|\s)\(?(\d{1,2})[.)]\s+[A-Z'‘\"“]")
 
 
+def degrees(text):
+    """`text` with a degree sign where it has the masculine ordinal after a number, which prints alike ("180\u00ba",
+    Listener 3155)."""
+    return re.sub("(?<=\\d)\u00ba", "\u00b0", text)
+
+
 def squashed(text):
     """The letters and digits of `text` alone, so line breaks, quote marks and stops are no difference."""
-    return re.sub(r"[\W_]+", "", (text or "").lower())
+    return re.sub(r"[\W_]+", "", degrees(text or "").lower())
 
 
 def longest_rise(numbers):
@@ -9719,7 +9726,30 @@ def own_ways(lines, headings):
     return out, None
 
 
-def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
+def blank_rows(ours, typed, solution, barred):
+    """(the rows of a diagram printed with no bar, for the open-grid route, None); (None, why it is held); or (None, None)
+    for a page that is not one. `typed` are the readers' grids, which stand where the shape table says the solver adds
+    the bars (`barred`); where none is typed, our reader's fits `ours` of the printed diagram do. The `solution` grids
+    give a size to hold it to and never a bar."""
+    grids = list(typed.values())
+    if grids:
+        if not barred:
+            return None, None
+        if len(grids) < 2 or any(g != grids[0] for g in grids):
+            return None, "held: the solver adds the bars, and the readers' typed grids are one alone or differ"
+        rows = grids[0]
+    else:
+        prints = {tuple(g["fit"].get("rows") or ()) for g in ours}
+        if len(prints) != 1 or not (rows := list(prints.pop())):
+            return None, "held: the solver adds the bars, and our reading has no one grid of the diagram" if barred else None
+    if any(set(row) - {".", "#"} for row in rows):
+        return None, "held: the solver adds the bars, and the typed grid draws some" if grids else None
+    if any((len(g), len(g[0])) != (len(rows), len(rows[0])) for g in solution.values()):
+        return None, "held: the printed solution is not the size of the blank diagram"
+    return rows, None
+
+
+def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, settled=None):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
     printed once in the grid, and each number has a clue; or the page prints no number, or two that are no clue's (a
@@ -9732,7 +9762,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     page a line may have a name that is no number, or a title of its own (open_grid.free), and a number no clue where one clue's
     answers run on along its line, each with a count ("4;4"). An `unprinted` page's list has numbers the diagram leaves out.
     On a page that prints no number, clues may name their squares by its `edges` (named_starts); on one of `pieces` the clues
-    with no number are those of the shapes."""
+    with no number are those of the shapes. `settled` are .loose lines clue_lines has already held alike."""
     import open_grid
     words, way = told
     if " ".join(words.split()) not in " ".join((preamble or "").split()):    # none, where the bars alone tell it (`barred`)
@@ -9746,9 +9776,10 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     own = own or way == "cube"    # its list names a light printed the other way "16R", and its faces by letters (open_grid.cube_faults)
     if "spareTwos" in (said if way else ()):
         said["spareTwos"] = " ".join(words.split()) or True
-    lines = open_lines(clues)
+    lines = open_lines(clues) if settled is None else settled
     # one running text that cites its lights, whose paragraphs are the whole list (tools/barred_lights.py)
-    story = not clues and bool(loose) and all(line.get("noAnswer") for line in loose[0])
+    listed = loose[0] if loose else settled
+    story = not clues and bool(listed) and all(line.get("noAnswer") for line in listed)
     if loose:
         typed, (lines, why) = lines, clue_lines(loose, preamble, {})
         # readers who typed no clue in `clues` typed the list once, in their .loose lines, which clue_lines holds alike
@@ -9773,7 +9804,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         if size != 2 * len(printed):
             return None, f"held: the clues count {size} letters, and the {len(printed)} numbered squares are used twice"
     named = {re.sub(r"(?<=\d)[a-z*]$", "", item["label"]) if "label" in item else None for item in lines}
-    if loose and not way:
+    if (loose or settled is not None) and not way:
         if printed:
             named -= {None}
         else:    # the diagram prints none, so those of the readers' .loose are the list's own
@@ -10194,8 +10225,12 @@ def typed_answers(path):
 def figures_beside(folder, number, readers):
     """(the `figures` that the readers' listener-<n>.<reader>.figures hold alike, None where none typed one, None), or (None,
     why the page is held)."""
-    texts = [p.read_text(encoding="utf-8") for name in sorted(readers)
-             if (p := folder / f"listener-{number}.{name}.figures").exists()]
+    return figures_alike([folder / f"listener-{number}.{name}.figures" for name in sorted(readers)])
+
+
+def figures_alike(paths):
+    """figures_beside's answer for the .figures files of `paths` that exist."""
+    texts = [p.read_text(encoding="utf-8") for p in paths if p.exists()]
     read = [typed_forms.read_figures(text) for text in texts]
     if bad := next((why for _, why in read if why), None):
         return None, f"held: .figures: {bad}"
@@ -11716,6 +11751,31 @@ def main(argv=None):
             return
         if loose and not by_way:
             drawn = solution_typed(pages[pid], args.readings, stem_of[pid])
+            # a blank diagram whose bars are the solver's: no bar of it is typed, and none is taken from the solution
+            if pid in (opened := seen_open()) and not laid["clues"]:
+                barred = bool((shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("barsToAdd"))
+                blank, why = blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, barred)
+                if blank and not why and carried and (len(carried) < 2 or any(v != carried[0] for v in carried)):
+                    why = "held: printed numbers: two readers do not type them alike"
+                if blank or why:
+                    if not why:
+                        body, why = open_puzzle(blank, carried[0] if carried else {}, {}, preamble, opened[pid], settled=loose)
+                    if not why:
+                        # each reader's own .figures, and those of a folder that typed nothing else
+                        beside, why = figures_alike(sorted(args.readings.glob(f"*/{stem_of[pid]}.figures")))
+                    if not why:
+                        puzzle = {**fgl.build(laid, ["." * len(blank[0])] * len(blank)), **body}
+                        if preamble:
+                            puzzle["preamble"] = preamble
+                        if beside:
+                            puzzle["figures"] = [typed_forms.as_printed(f, preamble or "") for f in beside]
+                        why = mark_page(pid, puzzle)
+                    if why:
+                        row["result"] = why
+                        return
+                    # no light has a clue of its own to name its readers by: TYPED_PAGES takes those who typed the list
+                    gale_page(pid, fgl.TOOL, puzzle, own, by or {"offGrid": list(pages[pid])})
+                    return
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             rows_, why = loose_page_grid(fgl, told, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid,
                                          preamble, carried, groups, sourced=pid in grid_told)

@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# A blank diagram whose bars are the solver's goes to the open-grid route, and no bar comes from its solution.
+import _path  # puts tools/ on sys.path
+import file_typed_pages as ft
+
+BLANK = ["....."] * 5
+
+
+def fit(rows):
+    return {"fit": {"rows": rows}}
+
+
+def test_our_blank_fit_stands_where_no_grid_is_typed():
+    barred_solution = {"a": ["..r.."] + BLANK[1:]}
+    assert ft.blank_rows([fit(BLANK)], {}, barred_solution, True) == (BLANK, None)
+    assert ft.blank_rows([fit(BLANK)], {}, {}, False) == (BLANK, None)
+
+
+def test_a_page_that_is_not_blank_is_left_or_held():
+    barred = ["..r.."] + BLANK[1:]
+    assert ft.blank_rows([fit(barred)], {}, {}, False) == (None, None)
+    assert ft.blank_rows([fit(barred)], {}, {}, True)[1]
+    assert ft.blank_rows([], {}, {}, True)[1]
+    assert ft.blank_rows([], {"a": barred, "b": barred}, {}, False) == (None, None)
+    assert ft.blank_rows([], {"a": barred, "b": barred}, {}, True)[1]
+    assert ft.blank_rows([fit(BLANK)], {"a": BLANK}, {}, True)[1]
+    assert ft.blank_rows([fit(BLANK)], {}, {"a": ["......"] * 6}, True)[1]
+
+
+def test_open_puzzle_takes_lines_already_held_alike():
+    lines = [{"label": "a", "clue": {"text": "One", "enumeration": "5"}}]
+    body, why = ft.open_puzzle(BLANK, {}, {}, "Bars need to be marked.", ("Bars need to be marked.", "either"),
+                               settled=lines)
+    assert why is None and body["offGrid"] == lines and "bars" not in body
+
+
+def test_the_ordinal_sign_after_a_number_is_a_degree_sign():
+    assert ft.squashed("a 180\u00ba turn") == ft.squashed("a 180\u00b0 turn")
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
