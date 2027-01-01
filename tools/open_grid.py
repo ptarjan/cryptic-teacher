@@ -3406,6 +3406,14 @@ def box_arms_faults(puzzle):
     return [] if sorted(middle) == sorted(centre[1]) else [f"openGrid arms: the four central cells do not hold the letters of {centre[1]}"]
 
 
+def _white_arm(beyond, grey, cell, way):
+    """The white cells in a straight line from `cell` towards `way`, as far as a cell of `grey` or the edge."""
+    run = []
+    while (cell := beyond[cell][way]) and cell not in grey:
+        run.append(cell)
+    return run
+
+
 def arms_faults(puzzle):
     """What is wrong with an `arms` page, solved or not (Listener 3529). Each line's label is a letter that one grey cell takes; its clue is the
     side of a triangle opposite that cell; and its answer is the other two sides, each written outwards from there in a straight line of white cells
@@ -3430,12 +3438,6 @@ def arms_faults(puzzle):
         return []
     held, out, uses = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}, [], Counter()
 
-    def arm(cell, way):
-        run = []
-        while (cell := beyond[cell][way]) and cell not in grey:
-            run.append(cell)
-        return run
-
     for item in lines:
         name, word = f"openGrid arms: {item['label']} {item['solution']}", item["solution"]
         long, short = map(int, item["clue"]["enumeration"].split(","))
@@ -3443,7 +3445,7 @@ def arms_faults(puzzle):
             out.append(f"{name}: its letter is in {len(at)} grey cells")
             continue
         rim = None in beyond[at[0]]
-        ways = [(arm(at[0], k), arm(at[0], (k + (1 if rim else 2)) % 6)) for k in range(6)]
+        ways = [(_white_arm(beyond, grey, at[0], k), _white_arm(beyond, grey, at[0], (k + (1 if rim else 2)) % 6)) for k in range(6)]
         run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
         if not any([len(a), len(b)] == [long, short] and a + b == run for a, b in ways):
             out.append(f"{name}: its `path` is no two whole arms of its grey cell, the second clockwise of the first")
@@ -3481,18 +3483,12 @@ def lay_arms(puzzle, held, told):
     grey = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("shaded")}
     at, laid = {**held, **{(p["x"], p["y"]): p["letter"] for p in puzzle.get("printed") or []}}, {}
 
-    def arm(cell, way):
-        run = []
-        while (cell := beyond[cell][way]) and cell not in grey:
-            run.append(cell)
-        return run
-
     for cid, item in off_grid(puzzle):
         starts = [cell for cell in grey if at.get(cell) == item.get("label")]
         if len(starts) != 1:
             return None, f"{cid}: its letter {item.get('label')} is in {len(starts)} grey cells"
         sides = len(beyond[starts[0]])
-        runs = [arm(starts[0], k) + arm(starts[0], (k + turn[starts[0]]) % sides) for k in range(sides)]
+        runs = [_white_arm(beyond, grey, starts[0], k) + _white_arm(beyond, grey, starts[0], (k + turn[starts[0]]) % sides) for k in range(sides)]
         runs = [run for run in runs if "".join(held.get(cell) or "?" for cell in run) == told[cid]]
         if len(runs) != 1:
             return None, f"{cid}: {told[cid]} is read on {len(runs)} pairs of arms of the cell {item['label']}"
