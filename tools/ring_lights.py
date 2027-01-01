@@ -216,15 +216,33 @@ def sides(puzzle):
 #: the extreme-most of each side (Listener 1550, 2049).
 _FORM = r"\s+may\s+be\s+(?:re)?arranged\s+to\s+(?:form|make|spell)\s*:\s*([^.;:]*[^.;:\s])"
 SAID = {"numbersSpell": re.compile(r"\bletters\s+(?:appearing\s+|which\s+appear\s+)?in\s+the\s+numbered\s+(?:squares|cells)" + _FORM, re.I),
-        "sidesSpell": re.compile(r"\bextreme-?\s?most\s+letters\s+(?:on|of|at)\s+each\s+side" + _FORM, re.I)}
+        # "The letters in the twenty-four peripheral hexagons can be arranged as ..." (Listener 1628).
+        "sidesSpell": re.compile(r"\b(?:extreme-?\s?most\s+letters\s+(?:on|of|at)\s+each\s+side"
+                                 r"|letters\s+in\s+the\s+(?:[a-z-]+\s+)?peripheral\s+(?:hexagons|squares|cells))"
+                                 r"(?:\s+can\s+be\s+(?:re)?arranged\s+as\s*:?\s*([^.;:]*[^.;:\s])|" + _FORM + ")", re.I)}
+#: "the letters in the squares form a 6 x 6 word square" (Listener 1628): the numbered squares, row by row, are one
+#: light the page gives no clue for, and its answer tells apart the ways round that the crossings allow.
+WORD_SQUARE = re.compile(r"\bletters\s+in\s+the\s+(?:numbered\s+)?(?:squares|cells)\s+(?:form|make)\s+an?\s+"
+                         r"(\d+)\s*(?:x|×|by)\s*(\d+)\s+word[\s-]square\b", re.I)
 
 
 def said(preamble, room):
     """{"numbersSpell" | "sidesSpell": the words `preamble` gives} of a page with `room` ({key: how many squares}) for them.
     Words of another number of letters can be no arrangement of those squares, so they are left out."""
     text = " ".join(str(preamble or "").split())
-    return {key: m[1] for key, says in SAID.items()
-            if (m := says.search(text)) and len(bare(m[1])) >= 8 and len(bare(m[1])) == room.get(key)}
+    found = {key: next(g for g in m.groups() if g) for key, says in SAID.items() if (m := says.search(text))}
+    return {key: words for key, words in found.items() if len(bare(words)) >= 8 and len(bare(words)) == room.get(key)}
+
+
+def word_square(puzzle):
+    """The `unclued` light over the numbered squares of `puzzle` where its preamble says their letters form a word
+    square (WORD_SQUARE) of as many squares as are numbered, else None."""
+    text = " ".join(str(puzzle.get("preamble") or "").split())
+    squares, m = hubs(puzzle), WORD_SQUARE.search(text)
+    if not m or int(m[1]) != int(m[2]) or int(m[1]) ** 2 != len(squares):
+        return None
+    return {"cells": [{"x": x, "y": y} for x, y in squares],
+            "note": f"The numbered squares, in order: a {m[1]} x {m[2]} word square"}
 
 
 def spelt(puzzle):

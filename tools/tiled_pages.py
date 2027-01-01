@@ -104,7 +104,10 @@ def embedded(clues, preamble, grid, cols, rows):
         x, y = 2 * i + 1, 2 * j + 1
         labels[y][x] = str(n)
         entries.append(light(n, "across", ring_lights.ring(x, y, rule), worded(clues[str(n)])))
-    return {"startHidden": rule, "squareLabels": labels, "entries": entries}
+    laid = {"preamble": preamble, "dimensions": {"cols": cols, "rows": rows}, "squareLabels": labels, "entries": entries}
+    rule.update(ring_lights.said(preamble, {"sidesSpell": len(ring_lights.sides(laid))}))
+    square = ring_lights.word_square(laid)
+    return {"startHidden": rule, "squareLabels": labels, "entries": entries, **({"unclued": [square]} if square else {})}
 
 
 def rounds(clues, preamble, grid, cols, rows, typed_labels):
