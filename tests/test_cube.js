@@ -84,6 +84,9 @@ main(async () => {
   S.P.edgesMatch = "bars";
   open(S.P);
   check(meet(1, 5) === "" && meet(0, 5) === "0,6 0,8 1,6 1,8 14,5 14,6" && /over the bar/.test(slipNote(S.P)), "over a bar inside a face too, but not one between two faces: " + meet(0, 5));
+  S.P.edgesMatch = [[[0, 4], [1, 5]]];
+  open(S.P);
+  check(meet(1, 5) === "0,4" && meet(1, 4) === "" && /folded solid/.test(slipNote(S.P)), "a page that lists the cells that meet has those alone: " + meet(1, 5));
   delete S.P.edgesMatch;
   check(!twinsOf(S.cells[4][0]).length && !slipNote(S.P), "nothing goes over on a page that does not say so");
 });

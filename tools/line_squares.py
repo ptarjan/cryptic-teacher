@@ -9,9 +9,13 @@ each line to them (`faults`)."""
 import re
 
 import enumeration
+import groups
 
 #: The preamble's words for an answer whose letters are not in their order in the squares.
 JUMBLED = re.compile(r"\bjumbled\b", re.IGNORECASE)
+#: The same of an answer that is a light's letters and one more, in the cell that light goes round ("contains all the (mixed) letters of
+#: a five-letter word ... plus one extra letter", Listener 1757).
+MIXED = re.compile(r"\bmixed\b[^.]*\bextra\s+letter\b", re.IGNORECASE)
 #: What a line that has squares of its own cannot say too: each is another place for its answer, or none.
 APART = ("lights", "among", "spread", "answers", "notEntered", "noAnswer", "after", "backwards")
 
@@ -40,6 +44,14 @@ def printed(puzzle):
     return out
 
 
+def about(puzzle, item):
+    """Whether the line's squares are those of the light that goes round its number (`startHidden`), and then the number's own."""
+    run, rule = squares(item), puzzle.get("startHidden")
+    light = next((e for e in puzzle["entries"] if e.get("label") and e["label"] == item.get("label")), None)
+    return (isinstance(rule, dict) and rule.get("squares") == "light" and light is not None and item.get("jumbled") is True
+            and item["label"] in printed(puzzle).get(run[-1], ()) and sorted(run[:-1]) == sorted((y, x) for x, y in groups.cells(light)))
+
+
 def faults(puzzle, items, white, letters):
     """What is wrong with the lines of `items` that have squares of their own: squares that are not a straight run of the grid's
     `white` ones ((x, y)), or that also have a light; a run that is not the line's count, or that does not start at the square with the line's
@@ -56,16 +68,17 @@ def faults(puzzle, items, white, letters):
             out.append(f"{name}: squares of its own beside {', '.join(both)}")
         if any((x, y) not in white for y, x in run):
             out.append(f"{name}: a square of its own is no white square of the grid")
-        if len(run) < 2 or run not in (along(run[0], "across", len(run)), along(run[0], "down", len(run))):
+        whole = len(run) > 1 and about(puzzle, item)
+        if not whole and (len(run) < 2 or run not in (along(run[0], "across", len(run)), along(run[0], "down", len(run)))):
             out.append(f"{name}: its squares are not one run")
             continue
         count, solution = sum(enumeration.counts(item["clue"].get("enumeration"))), item.get("solution")
         if count and count != len(run) or solution and len(solution) != len(run):
             out.append(f"{name}: {len(run)} squares for {count or len(solution)} letters")
             continue
-        if item.get("label") not in printed(puzzle).get(run[len(run) // 2 if mixed else 0], ()) or mixed and not len(run) % 2:
+        if not whole and (item.get("label") not in printed(puzzle).get(run[len(run) // 2 if mixed else 0], ()) or mixed and not len(run) % 2):
             out.append(f"{name}: its letter is not printed {'in the middle' if mixed else 'at the start'} of its squares")
-        if mixed and not JUMBLED.search(puzzle.get("preamble") or ""):
+        if mixed and not (MIXED if whole else JUMBLED).search(puzzle.get("preamble") or ""):
             out.append(f"{name}: jumbled, but the preamble does not say so")
         held = [letters.get((x, y)) for y, x in run]
         if solution and all(held) and (sorted(held) != sorted(solution) if mixed else held != list(solution)):

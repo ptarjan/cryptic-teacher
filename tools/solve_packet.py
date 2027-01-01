@@ -681,7 +681,8 @@ def figure_board_lines(puzzle):
     if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("squares") == "light":
         rule = puzzle["startHidden"]
         out.append("LIGHTS THAT GO ROUND: where a light's squares close on themselves its answer is read round them, clockwise"
-                   + ("" if rule.get("way") == "clockwise" else " or anticlockwise") + ", from a square the page does not tell"
+                   + (", but anticlockwise for " + ", ".join(rule["anticlockwise"]) if "anticlockwise" in rule
+                      else "" if rule.get("way") == "clockwise" else " or anticlockwise") + ", from a square the page does not tell"
                    + (", and one in the middle holds a letter of it" if "centre" in rule else "")
                    + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")
@@ -755,6 +756,9 @@ def solid_lines(puzzle):
                 + (f", but not past these squares, which have a bar behind them (column,row from 0): {shut}" if shut else "") + "."
                 + (f" It is listed below as a down light under a number of ours, with its printed name: {entry_id(first)} is {first['label']}. "
                    "\"Down\" in a clue is never one of those." if first else ""), ""]
+    if isinstance(puzzle.get("edgesMatch"), list):
+        return ["THE DIAGRAM FOLDS TO A SOLID: each two cells that meet over an edge of it hold the same letter, as the preamble says, and the check refuses "
+                "a fill where they do not. They are (column,row from 0): " + "; ".join(f"{x},{y} = {u},{v}" for (x, y), (u, v) in puzzle["edgesMatch"]), ""]
     if puzzle.get("solid") != "net":
         return []
     out = [f"THE DIAGRAMS ARE THE FACES OF A CUBE, laid out flat ({names}): it folds along each side where one lies next to another. "

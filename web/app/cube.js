@@ -62,10 +62,11 @@ import { S } from "./state.js";
   // The squares that hold what square c holds, over an edge of the cube (`edgesMatch`), at a corner two, and where that says "bars" over one of them.
   let lastTwins = [null, null];
   export function twinsOf(c) {
-    if (!c || !S.P.edgesMatch || S.P.solid !== "net") return [];
+    const told = S.P.edgesMatch, listed = Array.isArray(told);   // the net of another solid lists its own
+    if (!c || !told || !(listed || S.P.solid === "net")) return [];
     if (lastTwins[0] !== S.cells) {
       const beside = new Map(), add = (a, b) => beside.set(a, [...(beside.get(a) || []), b]);
-      meetings(S.P.numberedParts).concat(S.P.edgesMatch === "bars" ? overBars() : []).forEach((pair) => {
+      (listed ? told : meetings(S.P.numberedParts)).concat(told === "bars" ? overBars() : []).forEach((pair) => {
         const [a, b] = pair.map(([x, y]) => S.cells[y] && S.cells[y][x]);
         if (a && b) { add(a, b); add(b, a); }
       });
@@ -85,5 +86,5 @@ import { S } from "./state.js";
       + "same square of each next diagram; the Page Down and Page Up keys go that way." : "",
     (puz.board || {}).third ? `Lights run three ways: across, down (down to the right) and ${puz.board.third.toLowerCase()} (up to the right). Tap a square again to change way.` : "",
     puz.throughBars ? "A thick stroke in a square's lower right corner is a bar between it and the next layer." : "",
-    puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded cube too." : "",
+    puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded " + (Array.isArray(puz.edgesMatch) ? "solid" : "cube") + " too." : "",
     puz.edgesMatch === "bars" ? "So does one typed beside a bar inside a face, into the square over the bar." : ""].filter(Boolean);

@@ -2,7 +2,8 @@
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
-`sidesSpell`, `centres`, `centreIn`, `pair`, `beside`). An unsolved light's `cells` go clockwise from the top left,
+`sidesSpell`, `centres`, `centreIn`, `pair`, `beside`,
+`anticlockwise`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
 import itertools
@@ -10,6 +11,7 @@ import math
 import re
 from collections import Counter, defaultdict
 
+import cube
 import curves
 import enumeration
 import groups
@@ -135,10 +137,15 @@ def steps(squares):
     return paths
 
 
+def rule_for(rule, eid):
+    """`rule` for the one light `eid`: its way is the other where the page's arrow says so (`anticlockwise`)."""
+    return {**rule, "way": "anticlockwise"} if eid in (rule or {}).get("anticlockwise", ()) else rule
+
+
 def ways(squares, rule=None):
     """Every order a light's `squares` may be read in: from each square of the ring, clockwise and, but where `rule` says
-    `clockwise`, anticlockwise, the number's own square first, at either end or anywhere (`centre`); or by any path of `steps`; or in
-    `any` order."""
+    `clockwise`, anticlockwise (that alone for a light of its `anticlockwise`, rule_for), the number's own square first, at either end or
+    anywhere (`centre`); or by any path of `steps`; or in `any` order."""
     rule = rule or {}
     if rule.get("squares") == "light":
         if not bends(squares, rule):
@@ -153,7 +160,7 @@ def ways(squares, rule=None):
     if rule.get("way") == "any":
         return [list(order) for order in itertools.permutations(squares)]
     middle, round_it = (squares[-1:], squares[:-1]) if "centre" in rule else ([], squares)
-    turns = [round_it] if rule.get("way") == "clockwise" else [round_it, round_it[::-1]]
+    turns = {"clockwise": [round_it], "anticlockwise": [round_it[::-1]]}.get(rule.get("way"), [round_it, round_it[::-1]])
     found = [way[i:] + way[:i] for way in turns for i in range(len(round_it))]
     places = {None: [0], "first": [0], "end": [0, len(squares) - 1]}.get(rule.get("centre"), range(len(squares)))
     return [way[:k] + middle + way[k:] for way in found for k in places]
@@ -172,7 +179,7 @@ def light_faults(puzzle, e, name):
         if centred(squares, rule) and "centre" not in rule:
             return ["it has a square in the middle of the others, and startHidden has no `centre`"]
         if e.get("solution"):
-            return [] if squares in ways(squares, rule) else ["its cells do not go once round"]
+            return [] if squares in ways(squares, rule_for(rule, entry_id(e))) else ["its cells do not go once round, or not the way the page says"]
         return [] if squares == clockwise(squares, rule) else ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
     if not at or len(at) > 1 and rule.get("squares") != "printed":
         return [f"{name!r} is printed in {len(at)} squares, not one"]
@@ -226,7 +233,7 @@ def settled(puzzle, eid, word):
     given = {at: ch for e in puzzle["entries"] if e.get("solution") for at, ch in zip(groups.cells(e), e["solution"])}
     for _, light in groups.unclued(puzzle):
         given.update(zip(groups.cells(light), light.get("solution") or ""))
-    found = placings({eid: room(puzzle, entry, word)}, {eid: word}, rule_of(puzzle), given)
+    found = placings({eid: room(puzzle, entry, word)}, {eid: word}, rule_of(puzzle), given, same=one_of(puzzle))
     if len(found) != 1:
         return puzzle
     set_cells(laid := dict(entry), found[0][eid])
@@ -313,6 +320,10 @@ def spell_faults(puzzle):
             out.append("startHidden.centreIn is how many of the lights the preamble says take their number's own square, beside a `centre`")
         elif held > count or held != count and all(e.get("solution") for e in puzzle["entries"]):
             out.append(f"startHidden.centreIn: {held} lights take their number's own square, not {count}")
+    if "anticlockwise" in rule and (rule.get("way") != "clockwise" or rule.get("squares") != "light"
+                                    or not set(rule["anticlockwise"]) <= {entry_id(e) for e in puzzle["entries"]}
+                                    or not re.search(r"\barrows?\b", printed, re.I)):
+        out.append("startHidden.anticlockwise lists the lights whose arrow goes the other way, of a page whose lights go `clockwise` round squares of their own")
     if "pair" in rule and (set(rule) != {"pair"} or not re.search(r"\bfour-letter\b", printed, re.I)
                            or any(e["length"] != 8 for e in puzzle["entries"])):
         out.append("startHidden.pair is two answers of the preamble's four letters in a ring of eight, with nothing else said of it")
@@ -369,24 +380,31 @@ class Beside:
                    for a, b in itertools.permutations(self.rings[eid], 2))
 
 
-def placings(rings, words, rule=None, given=None, made=()):
+def one_of(puzzle):
+    """{square: the first of the squares that hold what it holds} where the page's meeting edges hold the same (`edgesMatch`)."""
+    return {(x, y): min((x, y), *((u, v) for v, u in same)) for (y, x), same in cube.alike(puzzle).items()}
+
+
+def placings(rings, words, rule=None, given=None, made=(), same=None):
     """Up to two grids that hold each word in its ring with every crossing agreeing: {id: its squares in order}. Ways of
     one word that put the same letters in the same squares (TSETSE from either T, ZEBEDEE either way round) are one, the first
-    of `ways`. `given`: {square: the letter it is known to hold}. `made`: [(squares, the letters they hold in some order)]."""
-    found, letters = [], dict(given or {})
+    of `ways`. `given`: {square: the letter it is known to hold}. `made`: [(squares, the letters they hold in some order)].
+    `same`: one_of, the squares that count as one."""
+    same = same or {}
+    found, letters = [], {same.get(at, at): ch for at, ch in (given or {}).items()}
     pools = [(set(squares), Counter(held)) for squares, held in made]
     unlike = middles(rings, rule) if (rule or {}).get("centres") == "different" else set()
-    orders = {eid: apart(ways(squares, rule), words[eid]) for eid, squares in rings.items()}
+    orders = {eid: apart(ways(squares, rule_for(rule, eid)), words[eid]) for eid, squares in rings.items()}
     beside = Beside(rings) if (rule or {}).get("beside") else None
     crosses = defaultdict(set)
     for eid, squares in rings.items():
         for at in squares:
-            crosses[at].add(eid)
+            crosses[same.get(at, at)].add(eid)
     # Each light laid touches one laid before it wherever one does, so a wrong turn is met at once.
     order, left = [], dict.fromkeys(rings)
     while left:
         done = set(order)
-        nearest = max(left, key=lambda eid: len(beside.near[eid] & done) if beside else sum(bool(crosses[at] & done) for at in rings[eid]))
+        nearest = max(left, key=lambda eid: len(beside.near[eid] & done) if beside else sum(bool(crosses[same.get(at, at)] & done) for at in rings[eid]))
         order.append(nearest)
         del left[nearest]
 
@@ -398,9 +416,10 @@ def placings(rings, words, rule=None, given=None, made=()):
             return
         eid = order[k]
         for way in orders[eid]:
-            if any(letters.get(at, ch) != ch for at, ch in zip(way, words[eid])):
+            laid = [(same.get(at, at), ch) for at, ch in zip(way, words[eid])]
+            new = {at: ch for at, ch in laid if at not in letters}
+            if any({**new, **letters}[at] != ch for at, ch in laid):
                 continue
-            new = {at: ch for at, ch in zip(way, words[eid]) if at not in letters}
             if unlike & new.keys() and repeats(unlike, {**letters, **new}):
                 continue
             used = [Counter(ch for at, ch in new.items() if at in among) for among, _ in pools]
@@ -444,7 +463,7 @@ def turn(puzzle, words):
         for at, ch in zip(groups.cells(light), words.get(uid) or light.get("solution") or ""):
             if given.setdefault(at, ch) != ch:
                 return [f"{uid}: puts {ch} in square {at}, where another unclued light has {given[at]}"]
-    found = placings(rings, words, rule, given, [(squares, bare(text)) for _, squares, text in spelt(puzzle)])
+    found = placings(rings, words, rule, given, [(squares, bare(text)) for _, squares, text in spelt(puzzle)], one_of(puzzle))
     if len(found) != 1:
         return ["no way of turning the lights round their numbers agrees at every crossing" if not found
                 else "the answers fit round their numbers in more ways than one, and not with the same letters in every "

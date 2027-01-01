@@ -7,6 +7,7 @@ file; `marked`, the same; `lights`, {"12-across": [[x, y], ...]}, a light that d
 lights with no clue, each by its name or its cells. `noClueList` is a page of a diagram and a preamble alone. `embedded` is a
 `crossed` page whose numbered squares each have their word in the square and the four hexagons about it. `rounds` is one whose
 words go round the squares, {"Line 1": [1, 2, 3], ...}: each heading over the clues, and the squares its clues are for.
+`dodecahedron` is the net of one, {"ways": {"1": "clockwise", ...}}, the way each face's arrow goes (`dodecahedron_board`).
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
 import math
@@ -18,7 +19,7 @@ import nets
 import ring_lights
 import tiles
 
-READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds"}
+READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron"}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -350,7 +351,79 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds"} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron"} & set(grid))
+
+
+#: The one net of a dodecahedron the page prints, as (face, the way its next lies, next): 2 hangs under 1, 2 to 6 stand in a row with their
+#: points down, and 11 to 7 under and between them with theirs up, 12 under 11. A way is the angle of the side between, clockwise from the right.
+STRIP = [(1, 90, 2), (2, 126, 11), (2, 54, 10), (10, -54, 3), (3, 54, 9), (9, -54, 4), (4, 54, 8), (8, -54, 5), (5, 54, 7), (7, -54, 6), (11, 90, 12)]
+#: How long a face's side is, and how far out from the middle its centre cell goes, as a part of the whole.
+FACE_SIDE, HUB = 2.6, 0.42
+
+
+def dodecahedron_board(ways):
+    """(the `points` and `cells` of a dodecahedron's net, its size, the pairs of cells that meet once it is folded, the arrows drawn in
+    it). Face n is row n - 1: five cells along its sides, clockwise from the top left, and the one in the middle last."""
+    import cube
+    import drawn_art
+    round_, flat = FACE_SIDE / 2 / math.sin(math.pi / 5), FACE_SIDE / math.tan(math.pi / 5)
+    turn = lambda angle, far, of=(0, 0): (of[0] + far * math.cos(math.radians(angle)), of[1] + far * math.sin(math.radians(angle)))
+    middle, first, folds = {1: (0, 0)}, {1: -54}, []
+    for face, way, after in STRIP:
+        middle[after], first[after] = turn(way, flat, middle[face]), -90 if first[face] == -54 else -54
+        folds.append((face, way, after))
+    # the sides of a face, each by the angle it lies at, from the one that `clockwise` puts first
+    sides = {n: sorted((first[n] + 72 * k for k in range(5)), key=lambda angle: (angle + 135) % 360) for n in middle}
+    nth = lambda n, angle: next(k for k, side in enumerate(sides[n]) if not round(side - angle) % 360)
+    left, top = (min(turn(side - 36, round_, middle[n])[k] for n in middle for side in sides[n]) for k in (0, 1))
+    points, cells, drawn = [], [], []
+
+    def point(q):
+        q = [round(q[0] - left, 3), round(q[1] - top, 3)]
+        near = next((k for k, p in enumerate(points) if math.dist(p, q) < 0.01), None)
+        if near is None:
+            points.append(q)
+        return len(points) - 1 if near is None else near
+    for n in sorted(middle):
+        rim, hub = ([point(turn(side - 36, far, middle[n])) for side in sides[n]] for far in (round_, round_ * HUB))
+        cells += [{"at": [k, n - 1], "corners": [rim[k], rim[(k + 1) % 5], hub[(k + 1) % 5], hub[k]]} for k in range(5)]
+        cells.append({"at": [5, n - 1], "corners": hub})
+        arc = [turn(angle, round_ * HUB * 0.7, middle[n]) for angle in range(150, 29, -15)]
+        drawn.append({"points": [[x - left, y - top] for x, y in (arc if ways.get(str(n)) == "anticlockwise" else arc[::-1])], "arrow": True, "width": "thin"})
+    wide, deep = ((min(q[k] for q in points) + max(q[k] for q in points)) / 2 for k in (0, 1))
+    for shape in drawn:
+        off = (0, 0) if drawn_art.is_plain(shape) else (wide, deep)
+        shape["points"] = [[round(x - off[0], 3), round(y - off[1], 3)] for x, y in shape["points"]]
+    met = cube.solid_meetings({n: 5 for n in middle}, [((a, nth(a, way)), (b, nth(b, way + 180))) for a, way, b in folds])
+    return {"points": points, "cells": cells, "size": [6, 12]}, [[[j, a - 1], [k, b - 1]] for (a, j), (b, k) in met], drawn
+
+
+def dodecahedron(clues, preamble, grid):
+    """A word of five round each face, the way of its arrow and from a cell nobody tells, clued by a letter in no order; the numbered
+    clues are for those letters, mixed, and the one in the middle."""
+    ways, names = grid["dodecahedron"]["ways"], [str(n) for n in range(1, 13)]
+    if list(ways) != names or not set(ways.values()) <= {"clockwise", "anticlockwise"}:
+        raise Held("`ways` is the way of the arrow in each face, 1 to 12")
+    for what, said in {"which clues are of group A and which of B": r"\bgroup\s+A\b.*\bsix\s+letters\b.*\bfive-letter\s+word\b.*\bgroup\s+B\b",
+                       "that the arrows show the way round": r"\binscribed\s+round\b.*\bdirections?\s+shown\s+by\s+the\s+arrows\b",
+                       "that the middle letters spell words": r"\bcentral\s+letters\s+spell\b"}.items():
+        if not re.search(said, preamble, re.IGNORECASE | re.DOTALL):
+            raise Held(f"the preamble does not say {what}")
+    letters = [name for name in clues if name not in names]
+    if [name for name in clues if name in names] != names or len(letters) != 12 or any(not re.fullmatch("[a-z]", name) for name in letters):
+        raise Held("the page's clues are not 1 to 12 and twelve letters")
+    _, met, drawn = dodecahedron_board(ways)
+    entries = [light(n, "across", [(k, n - 1) for k in range(5)], {"lines": []}, label=str(n)) for n in range(1, 13)]
+    lights = [f"{n}-across" for n in range(1, 13)]
+    lines = [{**({"heading": "Group A"} if name == "1" else {}), "label": name, "clue": worded(clues[name]),
+              "cells": [{"x": x, "y": int(name) - 1} for x in range(6)], "jumbled": True} for name in names]
+    lines += [{**({"heading": "Group B"} if name == letters[0] else {}), "label": name, "clue": worded(clues[name]), "among": lights} for name in letters]
+    rule = {"squares": "light", "way": "clockwise"}
+    if back := [f"{n}-across" for n in names if ways[n] == "anticlockwise"]:
+        rule["anticlockwise"] = back
+    return {"startHidden": rule, "looseClues": True, "edgesMatch": met, "entries": entries, "offGrid": lines, "drawn": drawn,
+            "squareLabels": [[""] * 5 + [name] for name in names],
+            "unclued": [{"cells": [{"x": 5, "y": y} for y in range(12)], "note": "The central letters, in the order of the numbers"}]}
 
 
 def triangle_board(spec):
@@ -489,6 +562,8 @@ def tiled_puzzle(typed, grid):
     if "rounds" not in grid and any(o != labels for o in others):
         return None, "held: the readers differ on the clues' labels"
     made = triangle_board(grid["triangles"])[0] if "triangles" in grid else {}
+    if "dodecahedron" in grid:
+        made = dodecahedron_board((grid["dodecahedron"] or {}).get("ways") or {})[0]
     grid = {**grid, **made}
     size = grid.get("size") or (SIZED[grid["net"]](grid) if grid.get("net") in SIZED else None)
     if not size:
@@ -502,6 +577,8 @@ def tiled_puzzle(typed, grid):
             raise Held(why)
         if "triangles" in grid:
             body = triangles(clues, preamble, grid, labels)
+        elif "dodecahedron" in grid:
+            body = dodecahedron(clues, preamble, grid)
         elif "rounds" in grid:
             body = rounds(clues, preamble, grid, cols, rows, [labels, *others])
         else:

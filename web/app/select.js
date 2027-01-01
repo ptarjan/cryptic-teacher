@@ -414,7 +414,9 @@ import { refreshAll } from "./open.js";
   // The way typing goes round a light whose start the solver has to find (`startHidden`): clockwise, or the other way
   // once the solver's last move by hand was one square anticlockwise along it.
   let turn = 1;
-  const aroundFrom = (e, i, steps) => (i + (steps * turn) + 2 * e.length) % e.length;
+  // Where the page's arrows say which lights go the other way (`anticlockwise`), each goes its own.
+  const wayRound = (e) => { const back = S.P.startHidden.anticlockwise; return back ? (back.includes(entryId(e)) ? -1 : 1) : turn; };
+  const aroundFrom = (e, i, steps) => (i + (steps * wayRound(e)) + 2 * e.length) % e.length;
   function noteTurn(from) {
     const e = S.P.startHidden && gridEntry();
     if (!e || !goesRound(e)) return;

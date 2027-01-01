@@ -7,9 +7,11 @@ that stop a through light: a string a row, "t" for a square shut off from the li
 
 "net": the parts are the faces of a cube, folding along the sides where one lies next to another. Which sides meet once it is
 folded is worked out here from how they lie, and never typed. `edgesMatch` is a page whose squares either side of an edge of
-the cube hold the same, and "bars" one where those either side of a bar inside a face do too.
+the cube hold the same, and "bars" one where those either side of a bar inside a face do too. A list of pairs of cells is
+the same of a solid that is no cube, its net a `board` of typed cells (`solid_meetings`): a dodecahedron's.
 
 Squares are (y, x) here, as reconstruct_grid has them, but where a puzzle's own `cells` are read."""
+import math
 import re
 from collections import Counter, defaultdict
 
@@ -182,6 +184,35 @@ def meetings(parts):
     return [tuple(pair) for _, pair in sorted(sides.items())]
 
 
+def solid_meetings(faces, folds):
+    """[((face, side), (face, side))] of the net of any solid three faces of which meet at each corner: `faces` {name: how many sides}, each
+    side counted clockwise, and `folds` the sides that lie together on the paper. The side k runs from corner k to corner k + 1.
+    Where three faces already meet at a corner, the two free sides there close on one another, until none is free."""
+    root = {(f, k): (f, k) for f, n in faces.items() for k in range(n)}
+
+    def corner(at):
+        while root[at] != at:
+            at = root[at]
+        return at
+    met, free, todo = [], {(f, k) for f, n in faces.items() for k in range(n)}, list(folds)
+    while todo:
+        for a, b in todo:
+            met.append((a, b))
+            free -= {a, b}
+            (f, j), (g, k) = a, b
+            for one, two in (((f, j), (g, (k + 1) % faces[g])), ((f, (j + 1) % faces[f]), (g, k))):
+                root[corner(one)] = corner(two)
+        held = defaultdict(set)
+        for f, k in root:
+            held[corner((f, k))].add(f)
+        beside = defaultdict(list)
+        for f, k in sorted(free):
+            beside[corner((f, k))].append((f, k))
+            beside[corner((f, (k + 1) % faces[f]))].append((f, k))
+        todo = [tuple(two) for at, two in beside.items() if len(held[at]) == 3 and len(two) == 2][:1]
+    return sorted(tuple(sorted(pair)) for pair in met) if not free else None
+
+
 def over_bars(puzzle):
     """[(square, square)] either side of each of the puzzle's `bars` that stands inside a face of its net."""
     out = []
@@ -195,11 +226,13 @@ def over_bars(puzzle):
 def alike(puzzle):
     """{square: the squares that hold what it holds}, itself left out, of a puzzle with `edgesMatch`: over an edge of its cube, and
     at a corner two of them; and where that is "bars" the one over a bar. {} of any other puzzle, and only squares of a light have any."""
-    if "edgesMatch" not in puzzle or puzzle.get("solid") != "net":
+    said = puzzle.get("edgesMatch")
+    if said is None or not isinstance(said, list) and puzzle.get("solid") != "net":
         return {}
     open_ = {(y, x) for item in (*puzzle["entries"], *(puzzle.get("unclued") or ())) for x, y in groups.cells(item)}
     beside = defaultdict(set)
-    for a, b in meetings(puzzle["numberedParts"]) + (over_bars(puzzle) if puzzle["edgesMatch"] == "bars" else []):
+    pairs = [((y, x), (v, u)) for (x, y), (u, v) in said] if isinstance(said, list) else meetings(puzzle["numberedParts"])
+    for a, b in pairs + (over_bars(puzzle) if said == "bars" else []):
         if a in open_ and b in open_:
             beside[a].add(b)
             beside[b].add(a)
@@ -225,6 +258,27 @@ def net_faults(puzzle):
     if folded(puzzle["numberedParts"]) is None:
         return ["the parts of a net are not six squares of one size that fold to a cube"]
     return _match_faults(puzzle) + walk_faults(puzzle)
+
+
+def board_faults(puzzle):
+    """What is wrong with the pairs of `edgesMatch` on a board of typed cells: one that is no two cells of lights, a cell in two of them,
+    or two whose outer sides are not of one length; and what is wrong with any `edgesMatch`."""
+    board, pairs = puzzle.get("board") or {}, [tuple(map(tuple, pair)) for pair in puzzle["edgesMatch"]]
+    if board.get("shape") != "tiles" or "points" not in board or "solid" in puzzle:
+        return ["edgesMatch lists pairs of cells on a `tiles` board typed by its points alone"]
+    lit = {at for e in puzzle["entries"] for at in groups.cells(e)}
+    if odd := [at for pair in pairs for at in pair if at not in lit]:
+        return [f"edgesMatch: {odd[0]} is no cell of a light"]
+    if twice := [at for at, n in Counter(at for pair in pairs for at in pair).items() if n > 1]:
+        return [f"edgesMatch: the cell {twice[0]} is in two pairs"]
+    long = {}
+    for cell in board["cells"]:
+        points = [board["points"][n] for n in cell["corners"]]
+        long[tuple(cell["at"])] = sorted(math.dist(a, b) for a, b in zip(points, points[1:] + points[:1]))
+    if odd := [pair for pair in pairs if any(abs(a - b) > 0.02 for a, b in zip(long[pair[0]], long[pair[1]], strict=False)) or
+               len(long[pair[0]]) != len(long[pair[1]])]:
+        return [f"edgesMatch: the cells {odd[0][0]} and {odd[0][1]} are not of one shape"]
+    return _match_faults(puzzle)
 
 
 def walk_faults(puzzle):

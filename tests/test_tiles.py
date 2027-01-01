@@ -232,6 +232,46 @@ body, why = tiled_pages.tiled_puzzle({"a": plain, "b": plain}, {"shape": "tiles"
 check("lines for no numbered triangle go among all the lights, of six cells where a side has two letters",
       why is None and [e["length"] for e in body["entries"]] == [6] * 4 and all(len(o["among"]) == 4 for o in body["offGrid"]))
 
+# The net of a dodecahedron: a word of five round each face the way its arrow goes, a letter in the middle, and the same letter
+# either side of each edge of the solid.
+said = ("The clues in group A lead to words of six letters; each contains all the (mixed) letters of a five-letter word, clued in group B, plus one extra letter. "
+        "The five-letter words are inscribed round the pentagons (to read in the directions shown by the arrows) so that at each edge of the solid adjacent "
+        "letters are the same. The central letters spell out a message.")
+page = {"clues": {k: {"clue": f"Clue {k}", "enum": None} for k in [str(n) for n in range(1, 13)] + list("abcdefghjkmn")}, "labels": {}, "preamble": said}
+arrows = {str(n): "clockwise" if n % 2 else "anticlockwise" for n in range(1, 13)}
+solid = {"shape": "tiles", "dodecahedron": {"ways": arrows}}
+body, why = tiled_pages.tiled_puzzle({"a": page, "b": page}, solid)
+check("a dodecahedron is laid", why is None, why)
+met = [tuple(map(tuple, pair)) for pair in body["edgesMatch"]]
+check("thirty edges, each cell on one of them, and no two faces meet twice", len({at for pair in met for at in pair}) == 60
+      and len({frozenset(y for _, y in pair) for pair in met}) == 30)
+check("the checks of a tiled board, its edges and its lines pass it", faults({"id": "listener-9001", "title": "", **body}) == []
+      and pi.grid_parts.faults(body, {}) == [] and pi.named_faults(body, body["offGrid"]) == [])
+for what, wrong in {"is in two pairs": [*body["edgesMatch"], body["edgesMatch"][0]], "no cell of a light": [[[5, 0], [5, 1]]]}.items():
+    check(f"edges that match wrongly are refused: {what}", what in str(pi.grid_parts.faults({**body, "edgesMatch": wrong}, {})))
+check("nor without the preamble's word", "does not say" in str(pi.grid_parts.faults({**body, "preamble": "Fold it."}, {})))
+solved, twin = copy.deepcopy(body), {a: b for pair in met for a, b in (pair, pair[::-1])}
+letter = {at: chr(65 + k % 26) for k, pair in enumerate(met) for at in pair}
+fill = {}
+for e in solved["entries"]:
+    ring = pi.groups.cells(e)
+    ring = ring[::-1] if e["number"] % 2 == 0 else ring
+    fill[f"{e['number']}-across"] = "".join(letter[at] for at in ring[2:] + ring[:2])
+check("each word's start is found from the letters over the edges alone", pi.ring_lights.turn(solved, fill) == []
+      and all(letter[at] == ch for e in solved["entries"] for at, ch in zip(pi.groups.cells(e), fill[f"{e['number']}-across"])))
+wrong = {**fill, "2-across": fill["2-across"][::-1]}
+check("a word read against its arrow does not fit", pi.ring_lights.turn(copy.deepcopy(body), wrong) != [])
+check("a word's way needs the page's arrows", "anticlockwise" in str(pi.ring_lights.spell_faults({**body, "preamble": "Words go round."})))
+white = {at for e in body["entries"] for at in pi.groups.cells(e)} | {(5, y) for y in range(12)}
+lines = lambda puzzle: pi.line_squares.faults(puzzle, puzzle["offGrid"], white, {})
+astray = copy.deepcopy(body)
+astray["offGrid"][0]["cells"][0]["y"] = 1
+check("a numbered clue's squares are its face's", lines(body) == [] and "not one run" in str(lines(astray)))
+check("and the preamble says they are mixed", "does not say so" in str(lines({**body, "preamble": "Jumbled."})))
+typo = {"shape": "tiles", "dodecahedron": {"ways": {**arrows, "3": "left"}}}
+check("a way that is none is held", "way of the arrow" in tiled_pages.tiled_puzzle({"a": page, "b": page}, typo)[1])
+check("the keys are in the schema", [w for w in puzzle_schema.validate(puzzle_schema.order({"id": "listener-9001", **body})) if "edgesMatch" in w or "anticlockwise" in w] == [])
+
 # Words round the numbered squares of a crossed net: the clues of a heading are for its squares, in no order.
 said = "Each word is entered clockwise at the four points of the compass round its numeral."
 words = {k: {"clue": "A clue", "enum": None} for k in ("a", "b", "a-2")}

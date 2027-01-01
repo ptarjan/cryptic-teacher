@@ -146,7 +146,11 @@ def faults(puzzle, lights, rows=()):
     `openGrid` of way `block` they are the layers of a solid, all of one size; so they are where `solid` says it, and a net's lights may list their own squares (cube.path_faults); layers have a numbering
     that runs on (cube.layer_faults, of the grid's `rows`)."""
     if "numberedParts" not in puzzle:
+        if isinstance(puzzle.get("edgesMatch"), list):
+            return cube.board_faults(puzzle)
         return [f"{key} without numberedParts" for key in ("solid", cube.SHUT, "edgesMatch") if key in puzzle]
+    if isinstance(puzzle.get("edgesMatch"), list):
+        return ["edgesMatch lists pairs of cells on a board, and a net of parts says none"]
     out = [f"{key} is for a grid whose `solid` is {kind}" for key, kind in ((cube.SHUT, "layers"), ("edgesMatch", "net"))
            if key in puzzle and puzzle.get("solid") != kind]
     if "solid" in puzzle and "openGrid" in puzzle:
