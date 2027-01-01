@@ -116,6 +116,7 @@ REPRINTS = {
         (("book-42074", "sundaytimes-2271"), "The Penguin Book of Sunday Times Crosswords vol 1 No 74, reprinting the Sunday Times of 1968-08-25"),
         (("book-42079", "sundaytimes-2290"), "The Penguin Book of Sunday Times Crosswords vol 1 No 79, reprinting the Sunday Times of 1969-01-05"),
         (("book-43011", "sundaytimes-2219"), "The Penguin Book of Sunday Times Crosswords vol 2 No 11, reprinting the Sunday Times of 1967-08-27"),
+        (("book-44029", "sundaytimes-3285"), "Sunday Times Crosswords Book, volume 1 No 29, reprinting the Sunday Times of 1989-04-30 (the book rewrites a few clues, e.g. 22 down and 27 across)"),
         (("book-43024", "sundaytimes-2458"), "The Penguin Book of Sunday Times Crosswords vol 2 No 24, reprinting the Sunday Times of 1972-04-09"),
         (("book-43040", "sundaytimes-2482"), "The Penguin Book of Sunday Times Crosswords vol 2 No 40, reprinting the Sunday Times of 1972-09-24"),
         (("book-43043", "sundaytimes-2487"), "The Penguin Book of Sunday Times Crosswords vol 2 No 43, reprinting the Sunday Times of 1972-10-29"),
