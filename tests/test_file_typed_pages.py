@@ -5508,5 +5508,20 @@ def test_a_daily_of_several_diagrams_holds_each_diagram_to_a_grids_rules():
     assert typed.diagrams_grid(["....."] * 5, {"a": whole, "b": whole}, parts)[0] is None
 
 
+def test_halves_of_one_square_are_borne_out_by_their_counts_not_their_symmetry():
+    """telegraph-16247: two 7x15 sides of one printed square, neither a grid of its own and neither symmetric."""
+    whole = [".........", ".#.#.#.#.", ".........", ".#.#.#.#.", "........#", ".#.#.#.#.", ".........", ".#.#.#.#.", "........."]
+    halves = [{"name": "L", "x": 0, "y": 0, "cols": 4, "rows": 9}, {"name": "R", "x": 4, "y": 0, "cols": 5, "rows": 9}]
+    assert typed.diagrams_grid(None, {"a": whole}, halves)[0] is None
+    assert typed.diagrams_grid(None, {"a": whole, "b": whole}, halves) == (whole, None)
+    assert typed.diagrams_grid(whole, {"a": whole, "b": whole}, halves) == (whole, None)
+    square = [{"name": "L", "x": 0, "y": 0, "cols": 9, "rows": 9}]
+    counted, bare = {"text": "Clue", "enumeration": "9"}, {"text": "Clue"}
+    assert typed.lopsided_parts(whole, halves, {"1-across": counted}, None) is None
+    assert typed.lopsided_parts(whole, halves, {"1-across": bare}, None)
+    assert typed.lopsided_parts(whole, halves, {"1-across": counted}, [{"clue": bare}])
+    assert typed.lopsided_parts(whole, square, {"1-across": bare}, None) is None
+
+
 if __name__ == "__main__":
     _calls.run(globals())

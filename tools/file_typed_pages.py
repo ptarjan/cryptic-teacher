@@ -2084,13 +2084,41 @@ def typed_grid(ours, typed, clues=None):
     return rows, None
 
 
+def square_parts(diagrams):
+    return all(p["cols"] == p["rows"] for p in diagrams)
+
+
+def lopsided_parts(rows, diagrams, clues, loose):
+    """Why the typed clue lines ({light: clue}, and the `loose` ones) do not bear out a grid of diagrams that diagrams_grid
+    passed with no look at its symmetry, or None: a square no half turn maps onto itself stands only where every line
+    prints its count, which parted_page then holds to its lights, every light to a line."""
+    if square_parts(diagrams) or rows == [r[::-1] for r in rows[::-1]]:
+        return None
+    if loose or not clues or not all(map(parted_pages.counted, clues.values())):
+        return "held: the typed grid is not half-turn symmetric, and not every clue line prints the count that bears it out"
+    return None
+
+
 def diagrams_grid(ours, typed, diagrams):
     """typed_grid of a page of several diagrams (`diagrams`, <id>.parts: {name, x, y, cols, rows} each): (the whole
     rectangle two readers typed alike, None), each diagram in it held to what typed_grid asks of a page's one grid, or
-    (None, why). `ours`, where our reader read a grid, is one of the diagrams."""
+    (None, why). `ours`, where our reader read a grid, is one of the diagrams.
+
+    Diagrams that are no squares are the sides of one printed square (Telegraph 16247, side by side), none a grid of its
+    own: the whole is held to a grid's size and rules but for its symmetry, which lopsided_parts asks of its clues."""
+    import trove_grid
     grids = list(typed.values())
     if len(grids) < 2 or any(g != grids[0] for g in grids):
         return None, "held: a grid in parts wants two readers who type the .grid alike"
+    if not square_parts(diagrams):
+        rows = grids[0]
+        if len(rows) != len(rows[0]) or len(rows) not in (*trove_grid.SIZES, *TYPED_SIZES):
+            return None, f"gate: the typed grid is {len(rows)}x{len(rows[0])}"
+        if (why := trove_grid.unchecked(rows)) and not walled(rows):
+            return None, f"gate: the typed grid: {why}"
+        if ours and ours != rows:
+            return None, "held: the typed grid is not our reader's"
+        return rows, None
     cut = {p["name"]: [row[p["x"]:p["x"] + p["cols"]] for row in grids[0][p["y"]:p["y"] + p["rows"]]] for p in diagrams}
     for name, grid in cut.items():
         if why := typed_grid(None, {"one": grid, "other": grid})[1]:
@@ -10338,6 +10366,49 @@ def main(argv=None):
             rows[pid]["result"] = why
         return not why
 
+    def parted_daily(pid, copy_, parted, prints, windows):
+        """File a daily's page of several diagrams, its layout `parted` (parted_pages.layout): parted_page's puzzle of the
+        typed clues, under the number, name, day and source of `copy_`."""
+        import file_gale_listener as fgl
+        row, stem = rows[pid], stem_of[pid]
+        if not (got := settle(pid, prints=prints, windows=windows)):
+            return
+        clues, by, alike, _ = got
+        clues = paired_clues(dash_counts(moved_clues(pid, clues)))
+        seen = looks_marked(looks_of.get(stem), args.looks, stem)
+        loose, why = loose_lines(pages[pid], seen, stem, args.one_reader)
+        said, looked = ({n: v for n, d in dirs.items() if (v := note_of(d / f"{stem}.note.txt").get("preamble"))}
+                        for dirs in (pages[pid], seen))
+        preamble = preamble_of(None, said, looked)[0] if said or looked else None
+        why = why or unfiled_preamble(preamble, said, list(looked.values()))
+        if not why:
+            told, grid, names = parted
+            shape = fa.trove_solution_ocr.puzzle_grid(copy_)
+            laid = listener_reading({**{k: copy_[k] for k in ("number", "name", "date", "source")}, "clues": {}}, clues, alike)
+            if shape and shape != grid:
+                why = "held: a grid in parts: the .parts readers' .grid is not the grid of the page"
+            why = why or lopsided_parts(grid, told["parts"], laid["clues"], loose)
+        if not why:
+            puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble,
+                                                          typed_forms.names_typed(forms_of.get(pid)), fgl.boxed_seen(pid))
+            why = why and f"held: a grid in parts: {why}"
+        if not why:
+            bare = {*bare, *(held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"])}
+            asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
+                                           for e in puzzle["entries"]]}
+            listed = {"entries": [{"number": int(k.split("-")[0]), "clue": c, "direction": k.split("-")[1]}
+                                  for k, c in laid["clues"].items()]}
+            own = ("id", "number", "series", "name", "date", "source", "setter")
+            filed_as = {**{k: v for k, v in copy_.items() if k not in ("entries", "dimensions")},
+                        **{k: v for k, v in puzzle.items() if k not in own}}
+            typings = {n: typed_clues([d / f"{stem}.txt"])[0] or {} for n, d in pages[pid].items()}
+            why = (mark_page(pid, filed_as) or lost_print(listed, typings, preamble) or unwhole(fa, asked, bare)
+                   or loose_suspect(fa, filed_as))
+        if why:
+            row["result"] = why
+            return
+        gale_page(pid, fa.TOOL, filed_as, {}, by)
+
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
@@ -10426,12 +10497,13 @@ def main(argv=None):
                     if why:
                         row["result"] = why
                         return
-            parted = parted_pages.layout([d / stem_of[pid] for d in pages[pid].values()])[0]
+            parted, odd = parted_pages.layout([d / stem_of[pid] for d in pages[pid].values()])
             copy_, page, why = new_copy(fa, known, grids, said, (told_of.get(pid) or {}).get("rows"),
                                        series, parted and parted[0]["parts"])
-            # the grid stands, but only listener_page builds `numberedParts`: filed as one grid, the parts would be lost
-            if not why and parted:
-                why = "held: a daily page of several diagrams has no route past its grid"
+            # readers who differ on the parts must not file it as one grid
+            why = why or odd
+            if not why and parted and (further or "rows" in (told_of.get(pid) or {})):
+                why = "held: a grid in parts: a second clue at a light, or a fault told of the page, would be lost"
             row["made"] = True
             if not why:
                 row["edition"], row["date"] = page[0], copy_["date"]
@@ -10441,7 +10513,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        if pid in grid_told:
+        if pid in grid_told and not parted:  # a grid in parts prints each number once a diagram, as its .numbers say
             copy_ = settled_numbering(copy_, grid_told[pid])
         noted = [note_of(d / f"{stem_of[pid]}.note.txt").get("setter") for d in pages[pid].values()]
         if setter := byline.of_typed_page(fa, copy_, page, noted):
@@ -10451,6 +10523,9 @@ def main(argv=None):
         second = our_reading(pid, copy_)
         # our reader's lines of the page are cached under the number it read it as, too
         windows = window_lines(fa, page[0], copy_["number"]) if page else []
+        if parted:
+            parted_daily(pid, copy_, parted, lambda text: any(printed_in(w, text) for w in windows), windows)
+            return
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
         if other := page and page[1].get("read_as"):
             windows += window_lines(fa, page[0], other)
