@@ -42,7 +42,7 @@ Every reader types the page's files alike:
                   "unclued unnumbered": the lights whose first square prints no number have no clue (with "clues listed").
                   "solid net": the diagrams are the six faces of a cube laid out flat, and "edges match": the preamble has the
                   squares either side of each edge of the folded cube hold the same ("edges and bars match": of each bar in a face too). "| some" after a name: a part that prints
-                  a number in a few squares.
+                  a number in a few squares. "| letters": a part where the page has entered letters of the answers in some squares (<id>.numbers has them).
                   "solid layers": the diagrams are the layers of a cube in order, and lights run through them too
                   (layered_page). No "clues" line then; "shut 2 0" is a thick side between the square in row 2, column 0 of the
                   .grid (from 0) and the like square of the next layer, a line each; "unclued 9 Down, 2 Through" lights whose
@@ -68,7 +68,7 @@ import line_squares
 from barred_lights import length_of
 from grid_lights import read_grid
 
-PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
+PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|letters|open bars))*)")
 CLUES = ("shared", "halved", "dealt", "split", "each", "listed", "lettered", "in order", "loose", "not entered")
 #: A light's name in the list of its own diagram: its number, "A" or "D" where the list says the way, "R" for reversed.
 LISTED = re.compile(r"(\d+)([AD]?)(R?)")
@@ -90,7 +90,7 @@ def read_parts(path):
             x, y, cols, rows = map(int, m.groups()[:4])
             marks = {w.strip() for w in m[6].split("|")} - {""}
             out["parts"].append({"name": m[5], "x": x, "y": y, "cols": cols, "rows": rows,
-                                 **next(({"prints": what} for what in ("names", "nothing", "some") if what in marks), {}),
+                                 **next(({"prints": what} for what in ("names", "nothing", "some", "letters") if what in marks), {}),
                                  **({"openBars": True} if "open bars" in marks else {})})
         elif line == "paper white":
             out["white"] = True

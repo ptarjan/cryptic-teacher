@@ -5,7 +5,9 @@ A part is a rectangle with a name. Its page prints clue numbers 1, 2, 3 ... in i
 of their own, letters (a capital an across light's, a small one a down light's) or a number for each row and each column;
 or (`prints: "nothing"`) none, and its lights are called by their row or column, or by the names printed beside those; or
 (`prints: "some"`) a number in a few squares, and its lights are called as if it printed none; or (`prints: "squares"`) a letter in
-some squares, wherever they stand, that its clue lines go by (tools/line_squares.py), and its lights are called so too. The parts of a `solid` are the
+some squares, wherever they stand, that its clue lines go by (tools/line_squares.py), and its lights are called so too; or
+(`prints: "letters"`) letters of the answers, which the page has entered in some squares and no clue speaks of, and its
+lights are called so too. The parts of a `solid` are the
 layers or the faces of a cube (tools/cube.py). A
 part with `openBars` leaves its bars to the solver, so its entries are its whole rows and columns, which hold the letters,
 and a line may be answered along one of them. Squares in no part are black, or white paper (`blank`), where `squareLabels`
@@ -20,7 +22,7 @@ import cube
 
 
 #: What a part prints that names none of its lights.
-NAMELESS = ("nothing", "some", "squares")
+NAMELESS = ("nothing", "some", "squares", "letters")
 
 
 def holds(part, y, x):
@@ -125,6 +127,15 @@ def part_faults(puzzle, part, lights):
         seen = [names[y][x] for y, x in cells if names[y][x]]
         if not seen or not all(len(name) == 1 and name.isalpha() for name in seen) or len(set(seen)) < len(seen):
             out.append(f"the part {name!r} prints a letter in some of its squares, each once, and no other name")
+    elif prints == "letters":
+        seen = [names[y][x] for y, x in cells if names[y][x]]
+        if not seen or not all(len(name) == 1 and name.isalpha() and name.isupper() for name in seen):
+            out.append(f"the part {name!r} prints letters of the answers, one capital to a square, and nothing else")
+        for e in puzzle["entries"]:
+            run = lights.get((e["number"], e["direction"])) or ()
+            for (y, x), letter in zip(run, e.get("solution") or ""):
+                if (y, x) in cells and names[y][x] not in ("", letter):
+                    out.append(f"the part {name!r} prints {names[y][x]} in a square where {e['number']}-{e['direction']} has {letter}")
     elif prints == "names":
         own = Counter((own_name(names[y][x], way), way) for (_, way), run in lights.items() for y, x in run[:1] if holds(part, y, x))
         if odd := sorted(f"{n or 'no name'} {way}" for (n, way), k in own.items() if not n or k > 1):

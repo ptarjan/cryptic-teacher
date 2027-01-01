@@ -509,5 +509,24 @@ def test_a_face_that_prints_one_number():
     assert any("prints a number in some" in why for why in puzzle_integrity.parts_faults(some))
 
 
+def test_a_face_with_letters_already_entered():
+    """Listener 1487: the page has W, X, Y and Z in squares of one face, each a letter of the answers that cross there."""
+    page = netted()
+    for y in range(4, 7):
+        for x in range(3):
+            page["squareLabels"][y][x] = "Z" if (y, x) == (4, 0) else ""
+    page["numberedParts"][0]["prints"] = "letters"
+    relabelled(page)
+    assert puzzle_integrity.parts_faults(page) == [] and "A: row 1" in {e["label"] for e in page["entries"]}
+    first = next(e for e in page["entries"] if e["label"] == "A: row 1")
+    for letter in "ZQ":
+        first["solution"] = letter + "AB"
+        assert bool([why for why in puzzle_integrity.parts_faults(page) if "prints Z in a square where" in why]) == (letter == "Q")
+    del first["solution"]
+    for printed in ("1", "z", "ZZ", ""):
+        page["squareLabels"][4][0] = printed
+        assert any("one capital to a square" in why for why in puzzle_integrity.parts_faults(page)), printed
+
+
 if __name__ == "__main__":
     _calls.run(globals())
