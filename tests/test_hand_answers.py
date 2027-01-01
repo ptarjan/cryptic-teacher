@@ -363,6 +363,24 @@ source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")] = ("TEN", "TEA", "why")
 check("but a proven misprint still names it",
       H.named_by_letters(clues, dict(zip("abc", other)))[1] == {"agreed": 2, "solved": 3, "lights": 3})
 del source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")]
+# A misprint on record (Listener 3731): both readers typed the letter its row says is printed, the solve has the one it stands for.
+slip = sheet(("CAT", "O#E", "W#N"))
+check("with no row the letter is not settled", "1 letters not settled: row 3 column 3 N/N" in typed(slip, slip, of=clues)[2])
+source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")] = ("TEN", "TEA", "why")
+check("with its row the misprint is put right", typed(slip, slip, of=clues)[0]["2-down"] == "TEA")
+check("one reader alone does not settle it", typed(slip, of=clues)[0] is None)
+check("nor two who differ", "not settled: row 3 column 3 N/A" in typed(slip, sheet(), of=clues)[2])
+check("nor one who could not read it", "not settled: row 3 column 3 N/?" in typed(slip, sheet(("CAT", "O#E", "W#?")), of=clues)[2])
+check("nor another letter typed there", "not settled: row 3 column 3 D/D" in typed(*[sheet(("CAT", "O#E", "W#D"))] * 2, of=clues)[2])
+check("nor a letter of the word the row does not name", "not settled: row 2 column 3 A/A" in typed(*[sheet(("CAT", "O#A", "W#N"))] * 2, of=clues)[2])
+astray = copy.deepcopy(clues)
+astray["entries"][2]["solution"] = "TED"
+check("nor a solve that has neither letter", "not settled: row 3 column 3 N/N" in typed(slip, slip, of=astray)[2])
+check("nor is it, with no solve", "not settled" in typed(slip, slip)[2])
+source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")] = ("TOA", "TEA", "why")
+check("and a row of one of two lights through the square names no misprint there",
+      H.known_misprints({**clues, "entries": clues["entries"] + [{**clues["entries"][2], "number": 9}]}) == {})
+del source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")]
 torn = regrid(["CAT", "O#E", "W#?"], ["CAT", "O#E", "W#A"], ["CAT", "O#E", "W#A"])
 check("one square of a light unread leaves it named", named(torn)[0]["2-down"] == "TEA")
 torn = regrid(["CAT", "O#?", "W#?"], ["CAT", "O#E", "W#A"], ["CAT", "O#E", "W#A"])

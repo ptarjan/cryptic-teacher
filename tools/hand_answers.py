@@ -144,7 +144,7 @@ by turns are laid its way first (lay_radials). A number that goes in no light is
 (tools/lettered_sums.py); so is a clue line that is a sum on the squares of a magic square of whole numbers and halves, whose halves are
 typed `h` in `multi` ("106h", tools/square_sums.py). So is the number that ends a page's triads (tools/root_triads.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
 `solutions.workedOut`. A misprint of the solution itself is put right by its rows in source_answer_wrong, one for each light through the
-square, and by nothing else (put_right). Where squares hold several letters the row's two answers are given cut, a part a square
+square, and by nothing else (put_right); the readers must all have typed the misprint, and a solve from the clues may have the right letter. Where squares hold several letters the row's two answers are given cut, a part a square
 ("AN/NE//CC").
 
 A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
@@ -594,6 +594,19 @@ def put_right(puzzle, letters):
             return None, (f"row {y + 1} column {x + 1}: source_answer_wrong corrects {', '.join(sorted(said))} there, and not alike "
                           f"every light through the square ({', '.join(sorted(lights[x, y]))})")
     return {**letters, **{c: next(iter(said.values())) for c, said in fixed.items()}}, None
+
+
+def known_misprints(puzzle):
+    """{(x, y): (the letter printed, the letter it stands for)} of the squares source_answer_wrong says the solution misprints, where a
+    row of every light through the square gives the same two letters. Rows of words cut a part a square are left to put_right."""
+    said, lights = {}, {}
+    for e in puzzle["entries"]:
+        row = (source_rows.SOURCE_ANSWER_WRONG.get((puzzle["id"], entry_id(e))) or ("", ""))[:2]
+        for i, c in enumerate(squares(e)):
+            lights[c] = lights.get(c, 0) + 1
+            if len(row[0]) == len(row[1]) == e["length"] and "/" not in row[0] and row[0][i] != row[1][i]:
+                said.setdefault(c, []).append((row[0][i], row[1][i]))
+    return {c: pairs[0] for c, pairs in said.items() if len(pairs) == lights[c] and len(set(pairs)) == 1}
 
 
 def slip_unproved(square, get=None):
@@ -1118,6 +1131,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     first = next(iter(typed.values()))
     told = vouched(puzzle, {entry_id(e): spelled(e, lambda x, y: first[y][x]) for e in puzzle["entries"]}, altered)
     letters, open_, bare, crossed, unread = {}, [], left_empty(puzzle), [], {}
+    misprints = known_misprints(puzzle) if solve else {}
     for y, row in enumerate(next(iter(typed.values()))):
         for x, ch in enumerate(row):
             if (x, y) in bare:      # every reader typed it empty, or the one cross the solver places
@@ -1133,6 +1147,11 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
             said = [rows[y][x] for rows in typed.values() if rows[y][x] != "?"]
             votes = collections.Counter(said + [solve[rc] for rc in [(x, y)] if rc in solve]
                                         + [told[rc] for rc in [(x, y)] if rc in told]).most_common(2)
+            # A misprint on record: every reader typed the letter its row says is printed, and the solve has the one it stands for
+            if (x, y) in misprints and ({rows[y][x] for rows in typed.values()}, solve.get((x, y))) == (
+                    {misprints[x, y][0]}, misprints[x, y][1]):
+                letters[x, y] = misprints[x, y][0]      # put_right has the rest of each row's word to be as typed
+                continue
             if not votes or votes[0][1] < 3 or len(votes) > 1 and votes[1][1] >= votes[0][1]:
                 open_.append(f"row {y + 1} column {x + 1} {'/'.join(rows[y][x] for rows in typed.values())}")
                 if not said or len({rows[y][x] for rows in typed.values()}) > 1:
