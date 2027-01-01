@@ -22,8 +22,43 @@
   "origin": "model",
   "model": "opus",
   "date": "2027-01-01",
-  "check": "29 entries, 52 crossings, 0 conflicts"
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BROWN",
+    "sure": 93,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "JOANOFARC",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "QUITTER",
+    "sure": 88,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "WOOF",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SUSPICIOUS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SMITH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +72,43 @@
     "text": "(B) Flocks get drinks, we hear",
     "enumeration": "6"
    },
-   "solution": "BEVIES"
+   "solution": "BEVIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flocks",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEVIES",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 23,
+       "note": "we hear tells you to go by the ear, not by the spelling on the page"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drinks",
+       "at": 15,
+       "gives": "BEVVIES",
+       "note": "bevvies is British slang for alcoholic drinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Groups of birds or sheep are being served at the bar.",
+     "walkthrough": "'Bevvies' is informal British usage for alcoholic drinks; only a doubled letter separates the two spellings.",
+     "definitionFit": "These are groups of birds, quails especially, or of people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drinks"
+    }
+   }
   },
   {
    "number": 1,
@@ -51,7 +122,30 @@
     "text": "(B) The common man in colour",
     "enumeration": "5"
    },
-   "solution": "BROWN"
+   "solution": "BROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The common man",
+      "at": 4,
+      "meaning": "one of the commonest British surnames, standing for any ordinary fellow"
+     },
+     {
+      "text": "colour",
+      "at": 22,
+      "meaning": "the shade of chocolate or of most tree bark"
+     }
+    ],
+    "explanation": {
+     "surface": "An ordinary fellow is shown in something brighter than black and white.",
+     "walkthrough": "'Common' means frequently found, not vulgar: the man is known by a surname shared with thousands of others.",
+     "definitionFit": "It is among the most widespread surnames in Britain, and also the shade of chocolate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +159,42 @@
     "text": "(V) Rogue out of house and home?",
     "enumeration": "7"
    },
-   "solution": "VILLAIN"
+   "solution": "VILLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rogue",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out of house",
+       "at": 10,
+       "gives": "VILLA",
+       "note": "a villa is a large house, often in the country or by the sea"
+      },
+      {
+       "words": "home",
+       "at": 27,
+       "gives": "IN",
+       "note": "in means at home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel has been evicted and has nowhere left to live.",
+     "walkthrough": "'Out of house and home' is a set phrase for being evicted, so it has to be broken up: 'house' and 'home' each do separate work.",
+     "definitionFit": "Both words name a scoundrel, like the bad character in a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +208,58 @@
     "text": "(E) Concentrating on large number in terrible need",
     "enumeration": "9"
    },
-   "solution": "ENGROSSED"
+   "solution": "ENGROSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concentrating on",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 37,
+         "note": "terrible means in a dreadful state, so the letters are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "need",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "large number",
+       "at": 21,
+       "gives": "GROSS",
+       "note": "a gross is twelve dozen, 144"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is focusing on the many people living in desperate poverty.",
+     "walkthrough": "The 'large number' is an exact one, an old trade quantity of twelve dozen.",
+     "definitionFit": "Someone wholly absorbed in a task is giving it all their attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +273,48 @@
     "text": "(F) Blond loose in marsh",
     "enumeration": "6"
    },
-   "solution": "FLAXEN"
+   "solution": "FLAXEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blond",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marsh",
+       "at": 19,
+       "gives": "FEN",
+       "note": "a fen is low, wet, marshy land"
+      },
+      {
+       "words": "loose",
+       "at": 10,
+       "gives": "LAX",
+       "note": "lax means loose or slack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fair-haired person is wandering free in a bog.",
+     "walkthrough": "'Blond' reads as a person on the loose, but it is an adjective for hair.",
+     "definitionFit": "Hair of this kind is pale yellow, like the fibre used to make linen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blond"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +328,57 @@
     "text": "(L) Short year, short time, made spring",
     "enumeration": "5"
    },
-   "solution": "LEAPT"
+   "solution": "LEAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made spring",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 4,
+         "note": "short says that something is cut off before its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 10,
+         "gives": "LEAPYEAR",
+         "note": "a leap year is one kind of year, the kind with 366 days"
+        },
+        {
+         "gives": "YEAR"
+        }
+       ]
+      },
+      {
+       "words": "short time",
+       "at": 16,
+       "gives": "T",
+       "note": "T is the abbreviation for time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief year and a brief moment brought on the season after winter.",
+     "walkthrough": "'Spring' looks like the season after all that talk of time, but it is a jump. The year in question is in fact the longest kind, and only its name is cut.",
+     "definitionFit": "To make a spring is to jump, and this is the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +392,71 @@
     "text": "(X) Photos turn up, concealed outside — nothing like a sword",
     "enumeration": "7"
    },
-   "solution": "XIPHOID"
+   "solution": "XIPHOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a sword",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 11,
+         "note": "turn up, in a clue entered downwards, sends letters back up the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Photos",
+         "at": 4,
+         "gives": "PIX",
+         "note": "pix is an informal spelling of pics, photos"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 30,
+         "note": "outside puts one piece around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "concealed",
+         "at": 20,
+         "gives": "HID",
+         "note": "hid means concealed"
+        },
+        {
+         "words": "nothing",
+         "at": 40,
+         "gives": "O",
+         "note": "O looks like a zero, nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hidden pictures come to light outdoors, and they look quite unlike a blade.",
+     "walkthrough": "'Nothing like a sword' reads as one phrase meaning the opposite of the truth; break it after 'nothing'.",
+     "definitionFit": "The word is from Greek for sword-shaped, and is used of the small pointed cartilage at the foot of the breastbone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,7 +476,52 @@
      }
     ]
    },
-   "solution": "NOSEPIECE"
+   "solution": "NOSEPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridge on specs",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 21,
+       "note": "wrongly means not in the right way, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "on spec",
+       "at": 34
+      },
+      {
+       "words": "error excepted",
+       "at": 43,
+       "gives": "EE",
+       "note": "E.E. is a commercial abbreviation for errors excepted, once printed on invoices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has built a bridge to specifications, with one speculative mistake set aside.",
+     "walkthrough": "'Specs' are spectacles, not specifications. E.E., or the fuller E. & O.E., was a standard disclaimer on invoices.",
+     "definitionFit": "On a pair of glasses it is the part that rests between the eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "specs"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +535,41 @@
     "text": "(Z) Animal study: last section: study of birds' eggs",
     "enumeration": "7"
    },
-   "solution": "ZOOLOGY"
+   "solution": "ZOOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal study",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "last section",
+       "at": 18,
+       "gives": "Z",
+       "note": "Z is the last section of an alphabetical work such as a dictionary"
+      },
+      {
+       "words": "study of birds' eggs",
+       "at": 32,
+       "gives": "OOLOGY",
+       "note": "oology is the study or collecting of birds' eggs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A course on wildlife finishes with a module about what is in the nest.",
+     "walkthrough": "Oology is a real if rare word, from the Greek for egg.",
+     "definitionFit": "It is the branch of biology concerned with creatures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "section"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +583,59 @@
     "text": "(D) Attractive girl embracing a member: if Tory fairly left-wing",
     "enumeration": "7"
    },
-   "solution": "DAMPISH"
+   "solution": "DAMPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if Tory fairly left-wing",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 20,
+       "note": "embracing means hugging, so one piece wraps its arms round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attractive girl",
+       "at": 4,
+       "gives": "DISH",
+       "note": "dish is dated slang for an attractive person"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 30,
+         "gives": "A"
+        },
+        {
+         "words": "member",
+         "at": 32,
+         "gives": "MP",
+         "note": "an MP is a Member of Parliament"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good-looking woman hugs a politician, who may be a moderate Conservative.",
+     "walkthrough": "In 1980s Britain, Conservatives who thought Margaret Thatcher's policies too harsh were nicknamed 'wets', so a mild case is only slightly wet.",
+     "definitionFit": "Left-leaning Tories were called 'wets', so one who is only fairly so is slightly moist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tory"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +649,58 @@
     "text": "(K) Among friends half a score is bent on play",
     "enumeration": "9"
    },
-   "solution": "KITTENISH"
+   "solution": "KITTENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bent on play",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Among",
+       "at": 4,
+       "note": "among means in the midst of, so one piece has another on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friends",
+       "at": 10,
+       "gives": "KITH",
+       "note": "kith means friends and acquaintances, as in kith and kin"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "half a score",
+         "at": 18,
+         "gives": "TEN",
+         "note": "a score is twenty, and half of that is ten"
+        },
+        {
+         "words": "is",
+         "at": 31,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a group of friends, ten of them are determined to have some fun.",
+     "walkthrough": "'Score' looks like part of a game because of 'play', but it is the old word for twenty.",
+     "definitionFit": "Someone in this mood is frisky, like a young cat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +714,62 @@
     "text": "(A) The enemy puts an identifying label on a single saint",
     "enumeration": "10"
    },
-   "solution": "ANTAGONIST"
+   "solution": "ANTAGONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The enemy",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 14,
+       "note": "puts means places, so the pieces are set down one next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 19,
+       "gives": "AN"
+      },
+      {
+       "words": "identifying label",
+       "at": 22,
+       "gives": "TAG",
+       "note": "a tag is a label that identifies something"
+      },
+      {
+       "words": "on",
+       "at": 40,
+       "gives": "ON"
+      },
+      {
+       "words": "a single",
+       "at": 43,
+       "gives": "I",
+       "note": "I is the Roman numeral for one, a single thing"
+      },
+      {
+       "words": "saint",
+       "at": 52,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The foe singles out one holy person and pins a badge on them.",
+     "definitionFit": "An opponent or adversary is the person on the other side of a fight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "label"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +783,42 @@
     "text": "(O) Love works: I shouldn't have said that!",
     "enumeration": "4"
    },
-   "solution": "OOPS"
+   "solution": "OOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I shouldn't have said that!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 4,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written O"
+      },
+      {
+       "words": "works",
+       "at": 9,
+       "gives": "OPS",
+       "note": "ops is short for opuses, works by a composer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone blurts out that romance succeeds, and at once regrets it.",
+     "walkthrough": "'Works' looks like a verb, but it is a plural noun, as in a composer's numbered pieces.",
+     "definitionFit": "It is the exclamation people make just after a blunder or an indiscretion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +832,43 @@
     "text": "(J) The common man sounds hers",
     "enumeration": "5"
    },
-   "solution": "JONES"
+   "solution": "JONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The common man",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "JONES",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 19,
+       "note": "sounds tells you to go by the ear, not by the spelling on the page"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hers",
+       "at": 26,
+       "gives": "JOANS",
+       "note": "Joan's means belonging to Joan, a particular woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ordinary fellow has a voice like a woman's.",
+     "walkthrough": "'Hers' does not say whose, so the woman has to be guessed: she is Joan, and what is hers is Joan's. 'Common' means frequently found, as of a surname.",
+     "definitionFit": "It is one of the most frequent surnames in Britain, above all in Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +892,35 @@
      }
     ]
    },
-   "solution": "JOANOFARC"
+   "solution": "JOANOFARC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orleanist who was staked",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orleanist who was staked",
+       "at": 4,
+       "note": "staked suggests a bet or a supporter of the French house of Orleans; think of a city relieved from siege, and of an execution by fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French royalist has had money gambled on him.",
+     "walkthrough": "An Orleanist was properly a supporter of the Orleans branch of the French royal family. Here the link is with the city, and the stake is the one used for burning.",
+     "definitionFit": "The Maid of Orleans helped lift the siege of that city in 1429 and was burnt at the stake in 1431."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staked"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +934,48 @@
     "text": "(T) Direction among little fish for one that moves his thumbs",
     "enumeration": "8"
    },
-   "solution": "TWIDDLER"
+   "solution": "TWIDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one that moves his thumbs",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 14,
+       "note": "among means in the midst of, so one piece has another on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little fish",
+       "at": 20,
+       "gives": "TIDDLER",
+       "note": "a tiddler is British informal for a very small fish, such as a stickleback"
+      },
+      {
+       "words": "Direction",
+       "at": 4,
+       "gives": "W",
+       "note": "W is the abbreviation for west, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny shoal is being guided by a creature that can wiggle its thumbs.",
+     "walkthrough": "'Little fish' looks plural beside 'among', but it is a single small one.",
+     "definitionFit": "Someone idle is said to rotate the thumbs round each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direction"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +989,58 @@
     "text": "(I) Involve devil with witch's companion in falsehood",
     "enumeration": "9"
    },
-   "solution": "IMPLICATE"
+   "solution": "IMPLICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involve",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "devil",
+       "at": 12,
+       "gives": "IMP",
+       "note": "an imp is a small devil"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 41,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "falsehood",
+         "at": 44,
+         "gives": "LIE",
+         "note": "a lie is a falsehood"
+        },
+        {
+         "words": "witch's companion",
+         "at": 23,
+         "gives": "CAT",
+         "note": "a cat is the traditional companion of a witch"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Satan and a sorceress's sidekick are to be drawn into a web of deceit.",
+     "definitionFit": "To show that someone had a part in a crime is to draw them into it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "companion"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +1054,40 @@
     "text": "(H) Scold Henry and Daniel?",
     "enumeration": "8"
    },
-   "solution": "HARRIDAN"
+   "solution": "HARRIDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scold",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 10,
+       "gives": "HARRI",
+       "note": "Harri is the Welsh form of Henry, as Harry is the English pet form"
+      },
+      {
+       "words": "Daniel",
+       "at": 20,
+       "gives": "DAN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two boys, Henry and Daniel, are to be told off.",
+     "walkthrough": "'Scold' looks like an order to tell two boys off, but it is a noun. The question mark admits the spelling: English readers expect Harry, and the form needed is the Welsh one.",
+     "definitionFit": "As a noun, the clue's word means a bossy, nagging woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scold"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +1101,58 @@
     "text": "(R) Engineer on new craft to divert a wave?",
     "enumeration": "7"
    },
-   "solution": "REFRACT"
+   "solution": "REFRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divert a wave",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on, in a clue entered downwards, sets one piece on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Engineer",
+       "at": 4,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 16,
+         "note": "new can mean fresh or changed, so the letters take on a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "craft",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's technician on a modern vessel is trying to turn the sea aside.",
+     "walkthrough": "The sea is a decoy: the 'wave' is one of light or sound.",
+     "definitionFit": "Light or sound changes direction like this when it passes from one medium into another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wave"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +1166,43 @@
     "text": "(P) Resentment at utterance of summit?",
     "enumeration": "5"
    },
-   "solution": "PIQUE"
+   "solution": "PIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resentment",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PIQUE",
+     "indicators": [
+      {
+       "text": "at utterance of",
+       "at": 15,
+       "note": "utterance is the act of speaking, so go by the ear, not by the spelling on the page"
+      }
+     ],
+     "parts": [
+      {
+       "words": "summit",
+       "at": 31,
+       "gives": "PEAK",
+       "note": "a peak is the summit of a mountain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are annoyed by a statement issued from a meeting of world leaders.",
+     "walkthrough": "'Summit' suggests a conference of leaders, but it is the top of a mountain.",
+     "definitionFit": "It is the irritation felt when one's pride has been wounded, as in a fit of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "summit"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +1216,31 @@
     "text": "(Q) Settler who gives up?",
     "enumeration": "7"
    },
-   "solution": "QUITTER"
+   "solution": "QUITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settler",
+      "at": 4,
+      "meaning": "to quit once meant to pay off a debt, so this is someone who settles what is owed"
+     },
+     {
+      "text": "who gives up",
+      "at": 12,
+      "meaning": "someone who abandons an attempt before it is finished"
+     }
+    ],
+    "explanation": {
+     "surface": "A pioneer abandons the new land and heads back home.",
+     "walkthrough": "The 'settler' looks like a colonist, but this one settles a debt: the old sense of 'quit' survives in 'we're quits'.",
+     "definitionFit": "An old sense is a person who pays a debt off; the modern one is a person who stops trying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Settler"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,7 +1254,35 @@
     "text": "(W) What the weaver's dog said?",
     "enumeration": "4"
    },
-   "solution": "WOOF"
+   "solution": "WOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the weaver's dog said?",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the weaver's dog said?",
+       "at": 4,
+       "note": "two ideas meet in one word: a noise made by a pet, and the threads that run crosswise on a loom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloth-maker's pet has apparently learned to talk.",
+     "walkthrough": "The weaver is there because the noise is also a term of the trade, another name for the weft.",
+     "definitionFit": "A bark is written this way, and it is also a name for the crosswise threads in cloth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 21,
@@ -361,7 +1296,29 @@
     "text": "(S) Wanting to question what's questionable",
     "enumeration": "10"
    },
-   "solution": "SUSPICIOUS"
+   "solution": "SUSPICIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanting to question",
+      "at": 4,
+      "meaning": "describes a person who has doubts or mistrusts someone"
+     },
+     {
+      "text": "what's questionable",
+      "at": 24,
+      "meaning": "describes a thing that gives rise to doubt, such as an unattended parcel"
+     }
+    ],
+    "explanation": {
+     "surface": "An inquirer is eager to look into something doubtful.",
+     "walkthrough": "The word faces both ways: it can describe the person who doubts or the thing that is doubted.",
+     "definitionFit": "A distrustful person has this feeling, and dubious behaviour has this look."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1332,31 @@
     "text": "(S) The common man's a forger",
     "enumeration": "5"
    },
-   "solution": "SMITH"
+   "solution": "SMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The common man",
+      "at": 4,
+      "meaning": "the commonest British surname of all, standing for any ordinary fellow"
+     },
+     {
+      "text": "a forger",
+      "at": 21,
+      "meaning": "someone who works hot metal at a forge"
+     }
+    ],
+    "explanation": {
+     "surface": "The ordinary fellow turns out to be a criminal who fakes documents.",
+     "walkthrough": "The 'forger' is no crook: he works at a forge, hammering hot metal. 'Common' means frequently found, as of a surname.",
+     "definitionFit": "It is the most frequent surname in Britain, and also a worker who shapes hot metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forger"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1370,48 @@
     "text": "(U) One following the devil would be getting off scot free",
     "enumeration": "5"
    },
-   "solution": "UNITY"
+   "solution": "UNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 8,
+       "note": "following means coming after, so the answer is what stands behind another piece in a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "getting off scot free",
+       "at": 37,
+       "gives": "IMPUNITY",
+       "note": "impunity is freedom from punishment"
+      },
+      {
+       "words": "the devil",
+       "at": 18,
+       "gives": "IMP",
+       "note": "an imp is a small devil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disciple of Satan would escape without any punishment.",
+     "walkthrough": "The clue works backwards: it tells you what the answer would become if a devil went in front of it.",
+     "definitionFit": "In mathematics this is the name for the number 1, and more generally the state of being undivided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,7 +1425,47 @@
     "text": "(M) Girl outside American city gets fever",
     "enumeration": "7"
    },
-   "solution": "MALARIA"
+   "solution": "MALARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fever",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 9,
+       "note": "outside puts one piece around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 4,
+       "gives": "MARIA",
+       "note": "Maria is a girl's name"
+      },
+      {
+       "words": "American city",
+       "at": 17,
+       "gives": "LA",
+       "note": "LA is the abbreviation for Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman living beyond the limits of a US town falls ill.",
+     "definitionFit": "It is a disease carried by mosquitoes that brings on bouts of high temperature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1479,56 @@
     "text": "(G) Fuel device, unfinished, relating to the inside",
     "enumeration": "7"
    },
-   "solution": "GASTRIC"
+   "solution": "GASTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relating to the inside",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fuel",
+       "at": 4,
+       "gives": "GAS",
+       "note": "gas is a fuel, used for heating and cooking"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 17,
+         "note": "unfinished means not completed, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "device",
+         "at": 9,
+         "gives": "TRICK",
+         "note": "a trick is a device in the sense of a clever scheme"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An incomplete piece of engine equipment has to do with the interior.",
+     "walkthrough": "'Fuel device' suggests a machine, but a 'device' can also be a ruse. The 'inside' is the one you feed.",
+     "definitionFit": "Your insides include the stomach, and this is the adjective for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "device"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1542,48 @@
     "text": "(C) Little girl has caught cold, which is infectious",
     "enumeration": "6"
    },
-   "solution": "CATCHY"
+   "solution": "CATCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "infectious",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has caught",
+       "at": 16,
+       "note": "has caught means has taken hold of, so one piece has another in its grasp"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little girl",
+       "at": 4,
+       "gives": "CATHY",
+       "note": "Cathy is a short form of Catherine, a girl's name"
+      },
+      {
+       "words": "cold",
+       "at": 27,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child has gone down with a bug that others may pick up.",
+     "walkthrough": "'Little' points to a shortened name, not to a small child. The 'cold' is the one on a tap, not the illness.",
+     "definitionFit": "Both can describe a tune that quickly gets into everyone's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "infectious"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,7 +1597,52 @@
     "text": "(Y) End of May's too soon for annual",
     "enumeration": "6"
    },
-   "solution": "YEARLY"
+   "solution": "YEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annual",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End of",
+         "at": 4,
+         "note": "end of points to the final letter of what it is attached to"
+        }
+       ],
+       "parts": [
+        {
+         "words": "May's",
+         "at": 11,
+         "gives": "MAY",
+         "note": "the month, with its 's set aside"
+        }
+       ]
+      },
+      {
+       "words": "too soon",
+       "at": 17,
+       "gives": "EARLY",
+       "note": "early can mean before the proper time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last days of May come round too quickly for a regular event.",
+     "definitionFit": "Each describes something that happens once every twelve months."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   }
  ]
 }
