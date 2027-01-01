@@ -1997,7 +1997,8 @@ tree.
     the row.
   - `pairedCount: true` with no `enumeration`: the brackets close the clue's `text` as printed, for they are no length
     of its one answer: both answers' counts, a digit total (Listener 3652), or how often its letter is used
-    (Listener 1308, `tools/letter_uses.py`: a letter used 4 times has 4 clues marked "(4)"),
+    (Listener 1308, `tools/letter_uses.py`: a letter used 4 times has 4 clues marked "(4)",
+    and where each word gives one letter to one square, the words and the squares have to pair off by those numbers),
   - `separators`: the marks inside this light's answer, in order, as
     `{"at", "mark"}`. `at` counts this light's answer letters before the mark,
     not clue characters. Each light of a linked answer carries the marks inside

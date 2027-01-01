@@ -1217,6 +1217,10 @@ STANDS = {
     # asked as a printed solution is filed. No scan read or join changes.
     "e07dc79811de343c": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "4a177f1009981058": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # letter_uses holds the words of a page whose clues each give one letter to a square (Listener 1308): asked only of a filed page whose
+    # preamble says so, once every word is known, which no scan's reading is. Reasoned, not measured.
+    "bc4e22ec550ccaf5": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "91726e6e75302b3e": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 
