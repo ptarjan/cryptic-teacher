@@ -237,7 +237,7 @@ check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
 
 def refused_code(code):
-    return any("clueCode" in why for why in puzzle_schema.validate({**MAPPED, "clueCode": code}))
+    return any("$.clueCode" in why for why in puzzle_schema.validate({**MAPPED, "clueCode": code}))
 
 
 check("a letter of a code may be printed as a group", False, refused_code({"V": "CACHA", "D": "C"}))

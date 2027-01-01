@@ -573,7 +573,7 @@ check("... and are refused when they do not", True, spare_said(mixed("CAB RI", s
 
 EXTRANEOUS = "Half of the clues each contain an extraneous letter. The transferred letters spell out a quotation."
 check("an extraneous letter is a surplus one", True, "extra" in hm.device_kinds(EXTRANEOUS))
-check("... extraneous matter is no letter device", [], hm.device_kinds(EXTRANEOUS.replace("letter.", "remark.").replace("letters", "remarks")))
+check("... extraneous matter is no letter device", False, hm.device_kinds(EXTRANEOUS.replace("letter.", "remark.").replace("letters", "remarks")))
 
 if fails:
     raise SystemExit(1 if fails else 0)
