@@ -286,8 +286,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "27 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "STAYS",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MELODEON",
+    "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "CENTRAL",
+    "sure": 93,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "WOMAN",
+    "sure": 99,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "TREASON",
+    "sure": 97,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "TIBER",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "COCHLEAR",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ELIDE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "BROWN",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ITWASALOVERANDHISLASSWITHAHEYANDAHOANDAHEYNONINO",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "WETHEGLOBECANCOMPASSSOON",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "board": {
   "shape": "tiles",
   "curves": [
@@ -2566,6 +2629,41 @@
    "clue": {
     "text": "When upset I claim in unfriendly fashion",
     "enumeration": "8"
+   },
+   "solution": "INIMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unfriendly fashion",
+      "at": 22,
+      "note": "the clue gives a noun phrase for a manner; the answer is the adjective describing that manner"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "When upset",
+       "at": 0,
+       "note": "something upset has been knocked over and disordered, so its letters fall into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I claim in",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in a bad temper puts in a demand with very little courtesy.",
+     "walkthrough": "'In' reads like part of 'in unfriendly fashion', but its two letters are needed in the fodder.",
+     "definitionFit": "Hostile behaviour, the manner of an enemy, is what this adjective describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "claim"
+    }
    }
   },
   {
@@ -2580,6 +2678,36 @@
    "clue": {
     "text": "Could this beast be shortened to Pa?",
     "enumeration": "5"
+   },
+   "solution": "PANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this beast",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "P AND A",
+     "parts": [
+      {
+       "words": "shortened to Pa",
+       "at": 20,
+       "note": "drop the joining word between the two letters of 'Pa' and only those letters are left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an animal might go by a nickname meaning father.",
+     "walkthrough": "'Pa' looks like a word for father, but it is to be taken as two separate letters with a joining word restored between them.",
+     "definitionFit": "It is a black and white bear-like animal from China that lives on bamboo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pa"
+    }
    }
   },
   {
@@ -2594,6 +2722,12 @@
    "clue": {
     "text": "Stiff, though partly pert and partly timid",
     "enumeration": "7"
+   },
+   "solution": "STARCHY",
+   "annotationWithheld": {
+    "why": "Stiff, though partly pert and partly timid: 'Stiff' defines STARCHY and 'pert' suggests ARCH, 'timid' SHY, but those parts do not account for the T, and no clue word gives it",
+    "clue": "Stiff, though partly pert and partly timid",
+    "answer": "STARCHY"
    }
   },
   {
@@ -2608,6 +2742,29 @@
    "clue": {
     "text": "Remains and supports",
     "enumeration": "5"
+   },
+   "solution": "STAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remains",
+      "at": 0,
+      "meaning": "a verb here: does not leave, continues in the same place"
+     },
+     {
+      "text": "supports",
+      "at": 12,
+      "meaning": "props, such as the ropes that brace a ship's mast"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Remains' looks like a noun, what is left over, but it is a verb.",
+     "definitionFit": "One sense is the verb for not leaving; the other is the props or ropes that hold something up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Remains"
+    }
    }
   },
   {
@@ -2622,6 +2779,12 @@
    "clue": {
     "text": "No bid begins the excitement",
     "enumeration": "7"
+   },
+   "solution": "PASSION",
+   "annotationWithheld": {
+    "why": "No bid begins the excitement: 'No bid' is PASS in bridge, which begins PASSION, but no clue word gives the remaining letters ION",
+    "clue": "No bid begins the excitement",
+    "answer": "PASSION"
    }
   },
   {
@@ -2636,6 +2799,51 @@
    "clue": {
     "text": "The country left so less than 5",
     "enumeration": "5"
+   },
+   "solution": "SPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 12,
+       "note": "what is left is the remainder, so the answer's letters are those still there at the end, in a new order"
+      },
+      {
+       "text": "less than",
+       "at": 20,
+       "note": "less means minus, so some letters are taken away from a longer set"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 30,
+       "gives": "PASSION",
+       "note": "the number points to the answer at 5 down, whose letters are used here"
+      },
+      {
+       "words": "so",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation has gone off in such a state that fewer than five remain.",
+     "walkthrough": "The 5 is a clue number, not a quantity. The letters that remain also have to be rearranged, which the clue barely signals.",
+     "definitionFit": "It is a European nation, sharing the Iberian peninsula with Portugal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {
@@ -2650,6 +2858,33 @@
    "clue": {
     "text": "One kind of organ",
     "enumeration": "8"
+   },
+   "solution": "MELODEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One kind of organ",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One kind of organ",
+       "at": 0,
+       "note": "think of a musical instrument rather than a part of the body: a small one with reeds and a keyboard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description; the only doubt is whether the organ is in the body or in the music room.",
+     "definitionFit": "It is a small reed instrument worked by bellows, and the name is also used for a type of accordion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -2664,6 +2899,12 @@
    "clue": {
     "text": "Alternative to a mischievous goddess",
     "enumeration": "5"
+   },
+   "solution": "ORATE",
+   "annotationWithheld": {
+    "why": "Alternative to a mischievous goddess: OR (alternative) + ATE (Greek goddess of mischief) builds ORATE, but no word of the clue defines it",
+    "clue": "Alternative to a mischievous goddess",
+    "answer": "ORATE"
    }
   },
   {
@@ -2678,6 +2919,32 @@
    "clue": {
     "text": "The black square on the diagram is",
     "enumeration": "7"
+   },
+   "solution": "CENTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The black square on the diagram is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The black square on the diagram is",
+       "at": 0,
+       "note": "look at where the blacked-out part of this circular diagram lies, and say what its position is"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes the printed flower-shaped diagram itself, so the solver has only to look at it.",
+     "definitionFit": "The petals radiate from the blacked-out part, which is therefore in the middle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -2692,6 +2959,33 @@
    "clue": {
     "text": "Wilkie's was in white",
     "enumeration": "5"
+   },
+   "solution": "WOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wilkie's was in white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wilkie's was in white",
+       "at": 0,
+       "note": "Wilkie is the Victorian novelist Wilkie Collins, and the clue alludes to a title of his from 1860"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wilkie could be the painter Sir David Wilkie, but it is the novelist Wilkie Collins.",
+     "definitionFit": "Wilkie Collins wrote a famous Victorian mystery novel whose title names a female figure dressed in white."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wilkie's"
+    }
    }
   },
   {
@@ -2706,6 +3000,34 @@
    "clue": {
     "text": "A major crime, but not an unreasonable one",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A major crime, but not an unreasonable one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A major crime, but not an unreasonable one",
+       "at": 0,
+       "note": "the offence is betrayal of one's country, and its name has a word for good sense within it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not an unreasonable one' is about the spelling of the crime, not about its motives.",
+     "definitionFit": "Betraying one's sovereign or state is among the gravest offences, and the word happens to contain 'reason'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unreasonable"
+    }
    }
   },
   {
@@ -2720,6 +3042,33 @@
    "clue": {
     "text": "Roman water",
     "enumeration": "5"
+   },
+   "solution": "TIBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Roman water",
+       "at": 0,
+       "note": "the water is a river, the one that flows through the city of Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Latin word for water, 'aqua', is the tempting first thought, but it is a river that is wanted.",
+     "definitionFit": "It is the river on which Rome stands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -2734,6 +3083,34 @@
    "clue": {
     "text": "Describes the twist of a shell without resort to ballistics",
     "enumeration": "8"
+   },
+   "solution": "COCHLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes the twist of a shell without resort to ballistics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describes the twist of a shell without resort to ballistics",
+       "at": 0,
+       "note": "the shell is a snail's and not a gun's, so the word wanted is an adjective for its spiral form"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ballistics' is there to rule out the artillery shell that spins in flight.",
+     "definitionFit": "The adjective means spiral like a snail's shell, and is best known from the coiled part of the inner ear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shell"
+    }
    }
   },
   {
@@ -2748,6 +3125,33 @@
    "clue": {
     "text": "Clip speech",
     "enumeration": "5"
+   },
+   "solution": "ELIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clip speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clip speech",
+       "at": 0,
+       "note": "clip is a verb here: to cut short what is spoken by leaving out a vowel or syllable"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Clip' is an instruction, a verb, so the answer is a verb too.",
+     "definitionFit": "To leave out a sound when talking, as in 'I'm' for 'I am', is to cut one's words short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clip"
+    }
    }
   },
   {
@@ -2762,6 +3166,12 @@
    "clue": {
     "text": "Drop the note of French equality and insert in an artist",
     "enumeration": "7"
+   },
+   "solution": "REGALIA",
+   "annotationWithheld": {
+    "why": "Drop the note of French equality and insert in an artist: EGALITE less the note TE, inside RA (artist), builds REGALIA, but no word of the clue defines it",
+    "clue": "Drop the note of French equality and insert in an artist",
+    "answer": "REGALIA"
    }
   },
   {
@@ -2776,6 +3186,12 @@
    "clue": {
     "text": "Humble with a hoot in the heart",
     "enumeration": "5"
+   },
+   "solution": "LOWLY",
+   "annotationWithheld": {
+    "why": "Humble with a hoot in the heart: 'Humble' defines LOWLY and the hoot is OWL at its heart, but no clue word gives the outside letters L and Y",
+    "clue": "Humble with a hoot in the heart",
+    "answer": "LOWLY"
    }
   },
   {
@@ -2790,6 +3206,12 @@
    "clue": {
     "text": "Cinders about a broken eruption",
     "enumeration": "7"
+   },
+   "solution": "ABOLISH",
+   "annotationWithheld": {
+    "why": "Cinders about a broken eruption: ASH (cinders) about an anagram of BOIL (eruption) builds ABOLISH, but no word of the clue defines it",
+    "clue": "Cinders about a broken eruption",
+    "answer": "ABOLISH"
    }
   },
   {
@@ -2804,6 +3226,34 @@
    "clue": {
     "text": "Study for introspection",
     "enumeration": "5"
+   },
+   "solution": "BROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study for introspection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Study for introspection",
+       "at": 0,
+       "note": "the study is a state of mind, not a room: a colour goes before it in the phrase for being lost in thought"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Study' seems to mean a private room or an artist's sketch; here it is part of an old phrase for a reverie.",
+     "definitionFit": "To be 'in a brown study' is an old idiom for being deep in one's own thoughts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Study"
+    }
    }
   },
   {
@@ -2818,6 +3268,12 @@
    "clue": {
     "text": "He is in the middle of unbelievers",
     "enumeration": "8"
+   },
+   "solution": "ATHEISTS",
+   "annotationWithheld": {
+    "why": "He is in the middle of unbelievers: 'unbelievers' defines ATHEISTS and HE IS stands in its middle, but no clue word gives the outside letters AT and TS",
+    "clue": "He is in the middle of unbelievers",
+    "answer": "ATHEISTS"
    }
   },
   {
@@ -2832,6 +3288,12 @@
    "clue": {
     "text": "The outskirts of 13",
     "enumeration": "5"
+   },
+   "solution": "CLEAR",
+   "annotationWithheld": {
+    "why": "The outskirts of 13: the outer letters of COCHLEAR, C and LEAR, build CLEAR, but no word of the clue defines it",
+    "clue": "The outskirts of 13",
+    "answer": "CLEAR"
    }
   },
   {
@@ -2846,6 +3308,12 @@
    "clue": {
     "text": "A deed in need brought results",
     "enumeration": "7"
+   },
+   "solution": "ENACTED",
+   "annotationWithheld": {
+    "why": "A deed in need brought results: ACT (deed) goes in the letters of NEED to build ENACTED, but those letters must be reordered to ENED and only 'brought results', the sole possible definition, is left to signal it",
+    "clue": "A deed in need brought results",
+    "answer": "ENACTED"
    }
   },
   {
@@ -2860,6 +3328,12 @@
    "clue": {
     "text": "Did the friend of Pythias return as this?",
     "enumeration": "5"
+   },
+   "solution": "NOMAD",
+   "annotationWithheld": {
+    "why": "Did the friend of Pythias return as this?: DAMON (friend of Pythias) returns as NOMAD, but 'this' only stands for the answer and no word of the clue defines it",
+    "clue": "Did the friend of Pythias return as this?",
+    "answer": "NOMAD"
    }
   },
   {
@@ -2874,6 +3348,12 @@
    "clue": {
     "text": "Anagram of this and a synonym of row",
     "enumeration": "7"
+   },
+   "solution": "INCLUDE",
+   "annotationWithheld": {
+    "why": "Anagram of this and a synonym of row: CLUE (this) with DIN (row) is an anagram of INCLUDE, but no word of the clue defines it",
+    "clue": "Anagram of this and a synonym of row",
+    "answer": "INCLUDE"
    }
   },
   {
@@ -2888,90 +3368,55 @@
    "clue": {
     "text": "D'Artagnan's comrade made these",
     "enumeration": "5"
+   },
+   "solution": "OATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "D'Artagnan's comrade made these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 21,
+       "note": "made suggests constructed, so the letters are built up into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "D'Artagnan's comrade",
+       "at": 0,
+       "gives": "ATHOS",
+       "note": "Athos is one of the Three Musketeers in the novel by Alexandre Dumas"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One of the Three Musketeers turned out some unnamed articles.",
+     "walkthrough": "There are three comrades to choose from: Porthos and Aramis are too long, which leaves one musketeer.",
+     "definitionFit": "Musketeers swore loyalty and cursed freely, so solemn vows or swear words are things such a man would make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
    "number": 25,
    "direction": "across",
    "position": {
-    "x": 21,
+    "x": 6,
     "y": 8
    },
    "length": 48,
    "cells": [
     {
-     "x": 21,
-     "y": 8
-    },
-    {
-     "x": 22,
-     "y": 5
-    },
-    {
-     "x": 22,
-     "y": 8
-    },
-    {
-     "x": 23,
-     "y": 3
-    },
-    {
-     "x": 23,
-     "y": 8
-    },
-    {
-     "x": 0,
-     "y": 6
-    },
-    {
-     "x": 0,
-     "y": 8
-    },
-    {
-     "x": 1,
-     "y": 3
-    },
-    {
-     "x": 1,
-     "y": 8
-    },
-    {
-     "x": 2,
-     "y": 5
-    },
-    {
-     "x": 2,
-     "y": 8
-    },
-    {
-     "x": 3,
-     "y": 3
-    },
-    {
-     "x": 3,
-     "y": 8
-    },
-    {
-     "x": 4,
-     "y": 5
-    },
-    {
-     "x": 4,
-     "y": 8
-    },
-    {
-     "x": 5,
-     "y": 3
-    },
-    {
-     "x": 5,
-     "y": 8
-    },
-    {
-     "x": 6,
-     "y": 6
-    },
-    {
      "x": 6,
      "y": 8
     },
@@ -3090,67 +3535,122 @@
     {
      "x": 21,
      "y": 3
+    },
+    {
+     "x": 21,
+     "y": 8
+    },
+    {
+     "x": 22,
+     "y": 5
+    },
+    {
+     "x": 22,
+     "y": 8
+    },
+    {
+     "x": 23,
+     "y": 3
+    },
+    {
+     "x": 23,
+     "y": 8
+    },
+    {
+     "x": 0,
+     "y": 6
+    },
+    {
+     "x": 0,
+     "y": 8
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 8
+    },
+    {
+     "x": 2,
+     "y": 5
+    },
+    {
+     "x": 2,
+     "y": 8
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 8
+    },
+    {
+     "x": 4,
+     "y": 5
+    },
+    {
+     "x": 4,
+     "y": 8
+    },
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 8
+    },
+    {
+     "x": 6,
+     "y": 6
     }
    ],
    "label": "A",
    "clue": {
     "text": "So sang the pages, as Touchstone requested, Of love in the Spring by young lovers protested. (17 Words)",
     "enumeration": "48"
+   },
+   "solution": "ITWASALOVERANDHISLASSWITHAHEYANDAHOANDAHEYNONINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So sang the pages, as Touchstone requested, Of love in the Spring by young lovers protested.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So sang the pages, as Touchstone requested, Of love in the Spring by young lovers protested.",
+       "at": 0,
+       "note": "two pages sing for Touchstone in Act 5 of Shakespeare's As You Like It; the song's opening lines are wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pages' are boy attendants, not leaves of a book, and Touchstone is the court fool in As You Like It.",
+     "definitionFit": "These are the first words of the springtime song that two boys perform for the fool in As You Like It."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pages"
+    }
    }
   },
   {
    "number": 26,
    "direction": "across",
    "position": {
-    "x": 22,
-    "y": 2
+    "x": 9,
+    "y": 0
    },
    "length": 24,
    "cells": [
-    {
-     "x": 22,
-     "y": 2
-    },
-    {
-     "x": 23,
-     "y": 0
-    },
-    {
-     "x": 0,
-     "y": 3
-    },
-    {
-     "x": 1,
-     "y": 0
-    },
-    {
-     "x": 2,
-     "y": 2
-    },
-    {
-     "x": 3,
-     "y": 0
-    },
-    {
-     "x": 4,
-     "y": 2
-    },
-    {
-     "x": 5,
-     "y": 0
-    },
-    {
-     "x": 6,
-     "y": 3
-    },
-    {
-     "x": 7,
-     "y": 0
-    },
-    {
-     "x": 8,
-     "y": 2
-    },
     {
      "x": 9,
      "y": 0
@@ -3202,12 +3702,84 @@
     {
      "x": 21,
      "y": 0
+    },
+    {
+     "x": 22,
+     "y": 2
+    },
+    {
+     "x": 23,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 7,
+     "y": 0
+    },
+    {
+     "x": 8,
+     "y": 2
     }
    ],
    "label": "B",
    "clue": {
     "text": "Did the Fairy King on a midsummer stage, So forecast the dream of an aeroplane age? (6 Words)",
     "enumeration": "24"
+   },
+   "solution": "WETHEGLOBECANCOMPASSSOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the Fairy King on a midsummer stage, So forecast the dream of an aeroplane age?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did the Fairy King on a midsummer stage, So forecast the dream of an aeroplane age?",
+       "at": 0,
+       "note": "the Fairy King is Oberon in A Midsummer Night's Dream, and the line wanted boasts of very fast travel round the world"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Puck's 'girdle round about the earth' is the tempting quotation, but the clue asks for the King, Oberon, in Act 4.",
+     "definitionFit": "Oberon boasts to Titania that fairies circle the earth quickly, which the clue takes as a prophecy of flying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "forecast"
+    }
    }
   },
   {
@@ -3272,6 +3844,48 @@
    "clue": {
     "text": "To see, to speak; two words unite, A high-flown office comes to sight.",
     "enumeration": "12"
+   },
+   "solution": "INSPECTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high-flown office comes to sight",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "two words unite",
+       "at": 18,
+       "note": "to unite is to join up, so a pair of words stand side by side to make one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To see",
+       "at": 0,
+       "gives": "INSPECT",
+       "note": "to inspect is to look at something closely"
+      },
+      {
+       "words": "to speak",
+       "at": 8,
+       "gives": "ORATE",
+       "note": "to orate is to make a speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sight and speech come together, and a lofty place of work appears.",
+     "walkthrough": "'High-flown' describes the grandness of the word, not an office in the sky.",
+     "definitionFit": "It is the department or post of officials who examine things, such as schools or factories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "high-flown"
+    }
    }
   }
  ]
