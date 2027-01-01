@@ -167,6 +167,7 @@ import json_merge
 import letter_uses
 import lettered
 import lettered_pages
+import magic_square
 import numbered_lists
 import ordered_clues
 import paper_notes
@@ -3980,7 +3981,7 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     ones of any page; `others` the lights whose clues count other words (counting_others)."""
     import reconstruct_grid as rg
     if by_letter:
-        return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid))
+        return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid), fgl.boxed_seen(pid))
     texts = [t for n in notes.values() if (t := n.get("preamble"))]
     whole = [t for t in texts if not unread(t, texts)]
     # beside a grid with no numbers typed the note only explains the counts of a page like any other (later_note)
@@ -12513,6 +12514,10 @@ def main(argv=None):
                 fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
                 by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others)):
             puzzle, under, why = formed
+            if not why and magic_square.KEY in puzzle:  # its empty square is a figure beside the grid, and no later pass is let without
+                beside, why = figures_alike(sorted(args.readings.glob(f"*/{stem_of[pid]}.figures")))
+                if beside:
+                    puzzle["figures"] = beside
             why = why or by_letter and lettered_pages.signs_held(puzzle, typings, laid["clues"])
             if not why and second:
                 why = f"held: a second clue at {sorted(second)} on a page in a form of its own, which would lose it"

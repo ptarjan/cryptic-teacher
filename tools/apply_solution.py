@@ -99,6 +99,7 @@ import head_letters
 import open_grid
 import paired_squares
 import lettered
+import magic_square
 import nets
 import ring_lights
 import this_clue
@@ -2977,6 +2978,11 @@ def loose_fill(puzzle, fill):
             return puzzle, [f"{', '.join(odd)}: an unclued entry gives its \"answer\" and its \"path\""]
         puzzle["uncluedPaths"] = [{"solution": as_held(puzzle, v["answer"]), "path": v["path"]} for v in given]
         filled["uncluedPaths"] = copy.deepcopy(puzzle["uncluedPaths"])
+    # The square a numerical fills beside its grid is no light and no line either.
+    if magic_square.KEY in puzzle and magic_square.KEY in fill:
+        puzzle[magic_square.KEY] = filled[magic_square.KEY] = magic_square.filled(puzzle, fill.pop(magic_square.KEY))
+    if square := magic_square.faults(filled):
+        return puzzle, square
     # The words for the squares a running text names ("2S-C-word"), or a preamble ("SL-word"), are no light and no line either.
     if worded := [k for k in fill if k.endswith(open_grid.WORD_KEY)]:
         if not (names := open_grid.word_names(puzzle)):

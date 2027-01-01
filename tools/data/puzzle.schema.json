@@ -80,6 +80,29 @@
    "minLength": 1,
    "description": "The paper's note above the clues: a themed puzzle's instructions, or an erratum. A \u25af in it is a word the print has lost (tools/damaged_print.py preamble_faults)."
   },
+  "magicSquare": {
+   "description": "A square of three that a numerical's preamble has the solver fill with the digits 1 to 9 as a magic square, beside the grid (Listener 1876; tools/magic_square.py). The page prints it empty: a `figures` diagram to `fill`. `named` are the letters the preamble gives its rows, columns and diagonals, in its order; `rows` its digits, once the puzzle is solved.",
+   "type": "object",
+   "required": [
+    "named"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "named": {
+     "type": "string",
+     "pattern": "^[A-Z]{8}$"
+    },
+    "rows": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "pattern": "^[1-9]{3}$"
+     }
+    }
+   }
+  },
   "preambleTable": {
    "description": "A table the paper prints inside its `preamble`, which runs on without it (tools/puzzle_integrity.py preamble_table_faults). `after` is the words of the preamble it stands under, found there once; `rows` are its rows, each a list of its cells as printed, left to right, \"\" for a place left empty. `boxed` where the page rules a box round every cell (a Playfair square). A page with more than one has a list of them, in the order they stand; two under the same words stand one below the other. Words in italics in a cell are `_so_`, as in the preamble.",
    "type": [

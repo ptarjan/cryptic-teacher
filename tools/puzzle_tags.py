@@ -263,7 +263,7 @@ KEY_TAGS = {
         "edgeLabels": "grid-references",
         "figures": "code-square",
         "preamble": "special-rules",
-        **dict.fromkeys(("preambleTable", "steps", "barsToAdd", "blocksToAdd", "noClueList", "edgesMatch"), _PREAMBLE),
+        **dict.fromkeys(("preambleTable", "magicSquare", "steps", "barsToAdd", "blocksToAdd", "noClueList", "edgesMatch"), _PREAMBLE),
         "preambleGrants": "letter-tricks",
         "messages": "letter-tricks",
         "noteNames": NO_TAG + "the lights it alters have a tag",

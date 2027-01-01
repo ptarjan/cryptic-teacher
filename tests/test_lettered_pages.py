@@ -114,6 +114,15 @@ def test_a_light_with_no_letter_that_nothing_crosses_and_lights_of_one_square(tm
     assert any("no light starts at the letter 'j'" in why for why in faults(bad)), faults(bad)
 
 
+def test_a_square_shut_in_with_no_letter_stands_only_where_the_page_was_seen_to_box_it(tmp_path, monkeypatch):
+    letters = {at: name for at, name in LETTERS.items() if name != "k"}
+    clues = {**CLUES, ("j", "across"): LONE["j", "across"]}
+    assert "seen boxed in" in of_grid(tmp_path, monkeypatch, WALLED, letters, clues, [ALONE])[0]
+    monkeypatch.setattr(fgl, "boxed_seen", lambda *a: {(3, 6)})
+    result, p = of_grid(tmp_path, monkeypatch, WALLED, letters, clues, [ALONE])
+    assert passes(result) and "k" not in {e.get("label") for e in p["entries"]}, result
+
+
 def test_a_lettered_light_that_nothing_clues_is_one_a_row_names(tmp_path, monkeypatch):
     clues = {light: clue for light, clue in {**CLUES, **LONE}.items() if light != ("q", "down")}
     assert "no clue is typed for the light q" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, clues, [ALONE])[0]

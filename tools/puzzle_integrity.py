@@ -243,6 +243,7 @@ import letter_sums  # clues that are sums
 import letter_uses  # a bracketed number that says how often a letter is used
 import leading_quote
 import lettered  # squareLabels with letters
+import magic_square
 import numbered_lists  # numberedLists
 import ocr_clues
 import paper_notes
@@ -1100,7 +1101,7 @@ def backwards_faults(puzzle):
 
 def check_also_printed(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *also_label_faults(puzzle), *backwards_faults(puzzle),
-                                                              *preamble_table_faults(puzzle), *step_lists.faults(puzzle)))
+                                                              *preamble_table_faults(puzzle), *step_lists.faults(puzzle), *magic_square.faults(puzzle)))
 
 
 def bold_faults(puzzle):

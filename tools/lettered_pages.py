@@ -7,6 +7,7 @@ import enumeration
 import file_held_copies as held_copies
 import groups
 import lettered
+import magic_square
 import puzzle_integrity
 import source_rows
 import typed_forms
@@ -161,7 +162,7 @@ def keep_letters(clues, alike):
             clues[light]["asPrinted"] = list(dict.fromkeys([*clues[light].get("asPrinted", ()), *odd]))
 
 
-def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None):
+def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None, boxed=frozenset()):
     """file_typed_pages.printed_form's answer for such a page: `grids` and `numbers` are each reader's, `bare` and `seen`
     lettered_puzzle's."""
     if len(numbers) < 2 or len(grids) < 2 or any(v != numbers[0] for v in numbers) or any(g != grids[0] for g in grids):
@@ -177,7 +178,7 @@ def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None):
     if loose and not laid["clues"] and lettered.SAYS_LENGTH.search(preamble or ""):
         puzzle, why = measured_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble)
         return puzzle, {}, f"held: letters in squares: {why}" if why else None
-    puzzle, why = lettered_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble, bare, seen)
+    puzzle, why = lettered_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble, bare, seen, boxed)
     return puzzle, {k: k for k in laid["clues"]}, f"held: letters in squares: {why}" if why else None
 
 
@@ -253,13 +254,14 @@ def joined_letters(preamble, printed):
     return {ch for pair in pairs if pair not in printed and set(pair) <= printed for ch in pair}
 
 
-def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=None):
+def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=None, boxed=frozenset()):
     """(the unsolved puzzle, None) of a page that prints letters in squares in place of numbers, or of some of them
     (tools/lettered.py), each clue of `laid` under our number for its light; or (None, why). A run of two squares with no
     letter is no light, but where the preamble counts such lights (lettered.told_pairs) and there are that many, and a longer one is a light only where the settled line names it, `bare` ((row, col, way)): it is `unnumbered`.
     A light with a letter and no clue is one the page prints none for only where a clue or the preamble uses its letter, or a row
     of what was `seen` on the whole page ({light: (the name before it in its list, the one after)}, seen_rows) says so. A square its bars shut on
-    both sides is a light of one square where a clue is under its letter, or its letter is used and names no other.
+    both sides is a light of one square where a clue is under its letter, or its letter is used and names no other; any other open square in no
+    light must be one of the `boxed`, seen shut in on the page (file_gale_listener.boxed_seen).
     With no clue and no line the page prints none at all. Clue lines (`loose`) with no light: sums of the letters, which leave every light with no clue
     of its own; or clues under letters no square prints, which the preamble keeps out of the diagram (Listener 1825)."""
     import file_typed_pages as typed
@@ -299,7 +301,7 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     if why := typed.numbered_fit(fgl, shut, {k: (c.get("text"), c.get("enumeration")) for k, c in clues.items()},
                            {ours: usual for usual, (ours, _) in lights.items()}, preamble,
                            {k: c["group"] for k, c in clues.items() if c.get("group")},
-                           boxed=frozenset(map(tuple, fgl.unlit(shut))) & {cell for cells in lone.values() for cell in cells}):
+                           boxed=frozenset(boxed) | frozenset(map(tuple, fgl.unlit(shut))) & {cell for cells in lone.values() for cell in cells}):
         def printed(m):
             ours, cells = lights.get(m[0], (m[0], None))
             return f"{cells and lettered.name_of(names, *cells[0], m[1]) or ours.split('-')[0]}-{m[1]}"
@@ -348,6 +350,8 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     puzzle.update({**({"preamble": preamble} if preamble else {}), "squareLabels": names,
                    **({"looseClues": True, "offGrid": loose} if loose else {} if clues or lone else {"noClueList": True}),
                    **({"oneSquareLights": True} if lone else {})})
+    if named := magic_square.told(preamble):
+        puzzle[magic_square.KEY] = {"named": named}
     if why := next(iter(lettered.faults(puzzle, [*((k.split("-")[1], cells) for k, (_, cells) in lights.items()),
                                                  *((k.split("-")[1], cells) for k, cells in lone.items())])), None):
         return None, why

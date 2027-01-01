@@ -1155,6 +1155,10 @@ STANDS = {
     # preamble says so
     "064bcb8e5de8ff41": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "6d7720658d4e16dd": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # The magic square beside a numerical's grid (magic_square), and the squares seen boxed in told to a typed lettered page
+    # (lettered_pages.form): the first needs its preamble's own words, the second a typed page, and no scan's page has either.
+    "f2f211b6a8617fc9": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "f5e2dd24caa36bd2": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
     # Spirals, a ring cut by one black square, boards whose edges meet (seam) and nets with loose clues: asked only of a
     # typed page whose grid reading has those keys, which no scan's has. Reasoned, not measured on kept results.
     "4ca5b6510c2d871b": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first

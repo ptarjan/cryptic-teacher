@@ -1687,6 +1687,14 @@ tree.
   (Listeners 338, 403) has `"table": false`: each light's clue is then ours, the steps that name it by number and letter ("37A", "2U", B for Back),
   `Steps 3 and 4`. `"numbers": {"89": 1, "85": 95}` is the number the page prints at a step where that is not its place: the first step printed again
   at the end, or a misprint.
+- `magicSquare` (puzzle level) is the square of three a numerical's preamble has the solver fill with the digits 1 to 9 as a
+  magic square, in a second diagram (Listener 1876, `tools/magic_square.py`): `{"named": "PQRSTUVW"}`, the letters the preamble
+  gives its three rows, three columns and two diagonals, in no told order; and, once the lights are answered, `"rows": ["618", "753", "294"]`.
+  The empty square itself is the page's one `diagram` in `figures` with `fill`, `[["", "", ""]] * 3`; the filer writes the key from
+  the preamble and takes the square from two readers' `.figures` ("# diagram [to fill]"). A fill gives `"magicSquare": "618/753/294"` beside
+  the lights. Refused: a digit twice, sums unlike, rows before the lights are answered or none after, and, where the preamble says each clue's
+  left-hand side M/N is an integer of digits all different, a square whose eight lines cannot be shared out to make that so,
+  as in one that is turned or mirrored.
 - `preambleTable` (puzzle level) is a table the paper prints inside the `preamble`, which is typed without it and runs on:
   `{"after": "on four and on five bells:", "rows": [["1 2 3 4", "1 2 3 4 5"], ["2 1 4 3", "2 1 4 3 5"]]}`. `after` is the words it
   stands under, found once in the preamble; a row is its cells left to right, `""` for a place left empty

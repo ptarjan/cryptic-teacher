@@ -144,6 +144,8 @@ def preamble_lines(puzzle):
                 *("  " + line for line in step_lists.lines(steps)), ""]
     for figure in puzzle.get("figures") or ():
         out += figure_lines(figure)
+    if "magicSquare" in puzzle:
+        out += ['That empty diagram is the magic square. In the fill give its rows beside the lights, as "magicSquare": "492/357/816".', ""]
     if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):
         out += ['The preamble says clues are not solved as printed. In the fill give each such answer "reads", the whole clue '
                 'put right, which its definition then quotes; for a code, also "clueCode" beside the entries: "WORD", the code word '
