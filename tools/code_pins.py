@@ -1456,6 +1456,11 @@ STANDS = {
     # `split`, which no scanned page's reading has. So no read or join changes. Reasoned, not measured.
     "34d819a678b643bd": "81dc258d91e29f85",  # the readKey: laptop_ocr.read_key, warm_first
     "b66bff8ef65d2860": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # Answers that turn at each L and R (tools/handed_turns.py, Listener 3633): open_grid acts on the key `openGrid.handed` alone, which only
+    # hand_answers writes, with a printed solution, and no read or join. Reasoned, not measured, over that one edit: the keys at the right are
+    # what the commit before it stands as.
+    "a7a3ba77f6823ecf": "b9969d68a44e1861",  # the readKey: laptop_ocr.read_key, warm_first
+    "420bd9069b9af8a8": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

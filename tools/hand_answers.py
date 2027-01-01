@@ -181,6 +181,7 @@ import page_rules
 import paired_letters
 import grid_sums
 import groups
+import handed_turns
 import kept_fill
 import knight_tours
 import letter_uses
@@ -1553,6 +1554,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 entered, paths = told, paths | (laid or {})
             else:
                 entered, why = lines_entered(puzzle, answers, told, thick)
+                if why and thick and handed_turns.stated(puzzle):      # the rule its print shows: answers turn at their own letters
+                    laid, why = handed_turns.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])},
+                                                 {cid: told[cid] for cid, _ in groups.off_grid(puzzle)}, thick)
+                    entered, paths = told, paths | (laid or {})
+                    if not why:
+                        puzzle["openGrid"] = {handed_turns.KEY: True}
             if why:
                 out["refused"].append((pid, why))
                 continue

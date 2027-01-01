@@ -1287,6 +1287,12 @@ solved line states its `path`, and the proof pays only for which way each letter
 W in an answer, or an NE, NW, SE or SW, which takes one square, turns the letters after it. Each solved line states its `path`, the
 square of such a pair twice, and the squares that hold pairs are `fullSquares` (`open_grid.turns_faults`).
 
+`{"handed": true}` (Listener 3633), with no `way`: the preamble leaves the rule of entry to the solver, so the key is written only with
+the printed solution. An answer sets off across or down, and turns left after each L and right after each R. The lines are those set
+off across along the rows, then those set off down. Each solved line states its `path`, and together they cover every square. The
+side past each end is crossed by no line, and where the preamble says the bars are symmetrical, the uncrossed sides are
+(`tools/handed_turns.py`; the filer lays the lines out on the bars printed on the solution, `handed_turns.lay`).
+
 `{"way": "series"}` (Listener 3062): the preamble gives two starting pairs of series that add the previous two digits, and
 overlapping pairs of their digits name squares, read (x, y) and (y, x). The lines, in clue order, use up one of the four chains
 after another. The squares on no chain are as many as the preamble says. Each line states its `path`.

@@ -635,11 +635,15 @@
     },
     {
      "type": "object",
-     "anyOf": [{"required": ["way"]}, {"required": ["ownNames"]}],
+     "anyOf": [{"required": ["way"]}, {"required": ["ownNames"]}, {"required": ["handed"]}],
      "additionalProperties": false,
      "properties": {
       "way": {
        "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
+      },
+      "handed": {
+       "description": "An answer turns left after each L and right after each R (Listener 3633). Written with the printed solution, as the page leaves the rule to the solver, and alone; each line states its `path` (tools/handed_turns.py).",
+       "const": true
       },
       "elided": {
        "description": "`feet` only: the letters that the lines lose by elision, as the word the preamble names (Listener 3320: CATO; tools/hexameters.py).",

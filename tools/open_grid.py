@@ -28,6 +28,7 @@ import entry_instructions
 import enumeration
 import full_squares
 import grid_parts
+import handed_turns
 import hexameters
 import index_marks
 import chess_lights
@@ -3718,6 +3719,8 @@ def crossed_faults(puzzle, letters):
         if wrong or puzzle.get("uncluedPaths") or len(places) != len(lines):
             return [*out, *(wrong or ["openGrid: the preamble has answers say where every line starts, and one has no such start"])]
         free = [bits for _, bits in places.values()]
+    if handed_turns.filed(puzzle):      # its faults() held every bend to the letters: what is left to choose is where each line starts
+        total, own, (begun, free) = 0.0, [0.0] * len(lines), handed_turns.start_bits(puzzle, lines)
     total, own = total + begun + where, [bits + more for bits, more in zip(own, free)]
     total, own = total + sum(guessed), [bits + more for bits, more in zip(own, guessed)]
     if clash:       # which squares conflict is the fill's choice, and only lines that put one letter there agree
@@ -6534,6 +6537,9 @@ def faults(puzzle):
         return out or cube_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):
         return out or diagram_faults(puzzle)
+    if handed_turns.filed(puzzle) and (why := handed_turns.faults(puzzle, [item for _, item in off_grid(puzzle)], {
+            sq: part for e in entries for sq, part in zip(cells(e), parts(e))} if all(e.get("solution") for e in entries) else {})):
+        return out + why
     way, start = way_of(puzzle), starts(puzzle)
     if (way == "block") != ("numberedParts" in puzzle):
         return [*out, "openGrid: a block, and nothing else, has its layers in numberedParts"]
