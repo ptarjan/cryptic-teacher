@@ -9686,14 +9686,17 @@ def head_label(light, text):
     return {f"{int(re.match(r'[0-9]+', n)[0])}-{LETTERED.get(n[-1], way)}" for n in named}, m
 
 
-def second_of(light, texts):
+def second_of(light, texts, counts=()):
     """Which of the two clue `texts` typed at `light` split_shared() takes out, 0 or 1, or None where they are no two answers
-    that share it: the second of two linked to other lights, the linked one beside a plain one."""
+    that share it: the second of two linked to other lights, the linked one beside a plain one. Two of the same words
+    ("27, 17. P.M. (4, 6)" and "27, 31. P.M. (4, 8)": Times 2,482) are two by their printed `counts`, where those differ."""
     labels = [head_label(light, t) for t in texts]
     named = [lights for lights, _ in labels]
     if len({held_copies.words(t[m.end():] if m else t) for t, (_, m) in zip(texts, labels)}) == 1:
         # one clue for two answers, whose own words name the second's lights (two_answers)
-        return 1 if all(named) and named[0] != named[1] and labels[1][1][1] in texts[1][labels[1][1].end():] else None
+        if not all(named) or named[0] == named[1]:
+            return None
+        return 1 if (all(counts) and len(set(counts)) == 2) or labels[1][1][1] in texts[1][labels[1][1].end():] else None
     if all(named):
         return 1 if named[0] != named[1] else None
     if any(named) and not any(p.match(texts[0 if named[1] else 1]) for p in (LABEL, CHAINED)):
@@ -9823,11 +9826,11 @@ def split_shared(folders, stem, into):
             if not all(read):
                 return folders, {}
             if len(read) == 2:
-                out_ = second_of(light, [v[0] for v in read])
+                out_ = second_of(light, *zip(*read))
             else:  # three or more, one of them plain at most: the last linked one, and the next call takes the one before it
-                each = [v[0] for v in read]
-                linked = [k for k, t in enumerate(each) if head_label(light, t)[0]]
-                out_ = linked[-1] if all(second_of(light, two) is not None for two in itertools.combinations(each, 2)) else None
+                linked = [k for k, v in enumerate(read) if head_label(light, v[0])[0]]
+                out_ = linked[-1] if all(second_of(light, *zip(*two)) is not None
+                                         for two in itertools.combinations(read, 2)) else None
             if out_ is None:
                 return folders, {}
             taken[n][light] = read[out_]

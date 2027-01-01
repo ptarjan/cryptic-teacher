@@ -4493,6 +4493,10 @@ def test_a_line_that_stands_for_several_is_typed_out():
     assert typed.parted_lines(f"A 27 (27, 28, 9) {words} (5-3,5; 5-3,3)", []) == both
     assert typed.second_of("27-across", [line[5:line.rindex(" (")] for line in both]) == 1
     assert typed.second_of("27-across", ["(27, 28, 9) Just so", "(27, 28, 7) Just so"]) is None
+    same = ["(27, 28) P.M.", "(27, 31) P.M."]
+    assert typed.second_of("27-across", same, ("4, 6", "4, 8")) == 1
+    assert typed.second_of("27-across", same, ("4, 6", "4, 6")) is None
+    assert typed.second_of("27-across", same, ("4, 6", None)) is None
 
 
 def test_a_misnumbered_clue_is_found_beside_linked_lights_with_no_line():

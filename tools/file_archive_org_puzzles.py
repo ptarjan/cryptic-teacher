@@ -24889,6 +24889,7 @@ def faults(puzzle):
     (interleaved_lights). A count printed wrong, with its row (source_rows.printed_count_wrong), is judged by the count meant,
     or by what the page's rule makes of it (source_rows.count_altered)."""
     import full_squares
+    import groups
     import source_rows
 
     def lid(e):
@@ -24896,6 +24897,7 @@ def faults(puzzle):
     length = {lid(e): e.get("length") for e in puzzle["entries"]}
     if puzzle.get("printed"):  # a square the page prints with several letters takes them all
         length = full_squares.room(puzzle)
+    by_id = {lid(e): e for e in puzzle["entries"]}
     out = {}
     for e in puzzle["entries"]:
         clue = e.get("clue") or {}
@@ -24907,6 +24909,10 @@ def faults(puzzle):
         text, two = clue.get("text"), enumeration.word_by_word(clue, {cells})
         if two and source_rows.count_altered(puzzle, lid(e), list(two), cells):  # the second word's own count, no light's
             text = text[:text.rindex("(")].rstrip()
+        if count and len(e.get("group") or ()) > 1 and ocr_clues.count_total(count) != cells:
+            # a linked answer's count may take a square two of its lights cross in once (groups.shared_squares)
+            once = cells - groups.shared_squares([by_id[i] for i in e["group"]])
+            cells = once if ocr_clues.count_total(count) == once else cells
         why = ocr_clues.fault(text, count, cells, clue.get("asPrinted") or ()) \
             or count_spliced(clue.get("text"), said)
         if why:

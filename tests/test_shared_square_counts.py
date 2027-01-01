@@ -4,6 +4,7 @@ import copy
 
 import _calls
 import _path  # puts tools/ on sys.path
+import file_archive_org_puzzles as archive
 import file_held_copies as held_copies
 import file_typed_pages as typed
 import groups
@@ -62,6 +63,15 @@ def faults(count, solutions=()):
 def test_the_solved_answer_is_held_to_either_count():
     assert not faults("8", ("POOR", "RELAT")) and not faults("9", ("POOR", "RELAT"))
     assert faults("7", ("POOR", "RELAT"))
+
+
+def test_a_copy_is_filed_with_either_count():
+    for count, fits in (("8", True), ("9", True), ("7", False)):
+        puzzle = copy.deepcopy(COPY)
+        puzzle["entries"][0].update(group=["1-across", "2-down"], clue={"text": "A made-up dependent", "enumeration": count})
+        puzzle["entries"][1]["clue"] = {"text": "See 1 across"}
+        puzzle["entries"][2]["clue"] = {"text": "Fish", "enumeration": "2"}
+        assert ("1-across" not in archive.count_faults(puzzle)) == fits, count
 
 
 if __name__ == "__main__":
