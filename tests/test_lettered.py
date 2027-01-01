@@ -64,6 +64,15 @@ def test_what_a_square_prints():
     assert lettered.numbers(rows) == {(0, 3): 1, (1, 2): 2, (0, 0): 3, (0, 2): 4, (1, 1): 5}
 
 
+def test_one_letter_in_both_cases_in_two_squares():
+    rows = [["a", "", ""], ["", "A", ""]]
+    assert lettered.cased(rows)
+    assert [lettered.name_of(rows, 0, 0, way) for way in ("across", "down")] == [None, "a"]
+    assert [lettered.name_of(rows, 1, 1, way) for way in ("across", "down")] == ["A", None]
+    # two different letters, or a Greek pair, say nothing of the way
+    assert not lettered.cased([["a", "B"]]) and not lettered.cased([["\u03c6", "\u03a6"]])
+
+
 def test_a_page_of_capitals_across_and_small_letters_down():
     puzzle, why = page(CASED, SUMS)
     assert why is None and faults(puzzle) == [], (why, faults(puzzle))

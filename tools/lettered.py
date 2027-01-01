@@ -116,8 +116,11 @@ def place(entry):
 
 
 def cased(rows):
-    """Whether capitals are across lights' and small letters down ones': some square prints one of each."""
-    return any(len(names(text)) == 2 for row in rows for text in row)
+    """Whether capitals are across lights' and small letters down ones': some square prints one of each, or one letter
+    stands as a capital in one square and small in another (Listener 2421)."""
+    every = {name for row in rows for text in row for name in names(text)}
+    return any(len(names(text)) == 2 for row in rows for text in row) or any(
+        name.swapcase() != name and name.swapcase() in every and not GREEK.fullmatch(name) for name in every)
 
 
 def name_of(rows, y, x, way):
