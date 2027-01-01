@@ -5170,16 +5170,20 @@ def countless(text):
     return re.sub(r"[\s()\d\-]+$", "", text or "")
 
 
-def typed_bars(typed, clues, uncounted=(), pid=None, sourced=False):
+def typed_bars(typed, clues, uncounted=(), pid=None, sourced=False, silent=()):
     """(rows, None) of a Mephisto whose barred grid two readers typed alike and our reader did not read so, or (None,
     why): every light clued and every count its light's (held_copies.misfit, by `pid`'s rows), its lights half-turn symmetric
     (half_turn_printed). `uncounted`: the lights the page prints with no count (uncounted_of). `sourced`: the one grid of
-    `typed` is a settled one (--grids), and needs no second."""
+    `typed` is a settled one (--grids), and needs no second. `silent`: the lights
+    the page prints no clue for (its rows of unprinted_clues.json)."""
     import reconstruct_grid as rg
     rows = next(iter(typed.values()))
     if len(typed) < (1 if sourced else 2) or any(g != rows for g in typed.values()):
         return None, "held: the typed grid is not our reader's, and not two typed alike"
-    if why := held_copies.misfit(lengths_of(rows), clues, pid=pid, uncounted=uncounted):
+    lengths = lengths_of(rows)
+    if off := sorted(set(silent) - set(lengths) | set(silent) & set(clues)):
+        return None, f"held: rows of a clue the page leaves out, at no light of the grid or at one with a clue: {off}"
+    if why := held_copies.misfit({k: n for k, n in lengths.items() if k not in silent}, clues, pid=pid, uncounted=uncounted):
         return None, f"gate: the typed grid: {why}"
     if not half_turn_printed(pid, rows):
         return None, "held: the typed grid is not half-turn symmetric"
@@ -6623,9 +6627,9 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
         checked = full_counts(lengths_of(agreed), clues, shortened)[0] if agreed else clues
         if agreed and (slip := one_number_off(lengths_of(agreed), checked, pid, uncounted)):
             told = {"clueNumber": {"printed": slip[0], "light": slip[1]}}
-            rows, why = typed_bars(typed, renumbered(told, checked), uncounted, pid, bool(sourced))
+            rows, why = typed_bars(typed, renumbered(told, checked), uncounted, pid, bool(sourced), silent)
             return moved(slip) if rows else (None, why)
-        rows, why = typed_bars(typed, checked, uncounted, pid, bool(sourced))
+        rows, why = typed_bars(typed, checked, uncounted, pid, bool(sourced), silent)
         # `and` in this order: a COUNTS_ALTERED row goes on as its rules, not as the bare True of "shortened"
         return mephisto_built(gm, row, rows, clues, alike, bool(agreed) and shortened) if rows else (None, why)
 

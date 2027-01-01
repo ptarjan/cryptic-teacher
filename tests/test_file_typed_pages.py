@@ -594,6 +594,20 @@ def test_a_typed_bar_grid_takes_a_light_seen_to_be_printed_with_no_count():
     assert typed.typed_bars(two, bare, {light}) == (rows, None)
 
 
+def test_a_typed_bar_grid_takes_a_light_the_page_prints_no_clue_for():
+    import reconstruct_grid as rg
+    rows = BARRED
+    clues = {f"{n}-{d}": ("x", str(len(cells))) for (n, d), cells in rg.light_cells(rows).items()}
+    light, other = list(clues)[:2]
+    two, left = {"a": rows, "b": rows}, {k: v for k, v in clues.items() if k != light}
+    assert light in typed.typed_bars(two, left)[1]
+    assert typed.typed_bars(two, left, silent={light}) == (rows, None)
+    # a row at a light with a clue or at no light holds the page, and a second clue gone is still missed
+    assert typed.typed_bars(two, clues, silent={light})[0] is None
+    assert typed.typed_bars(two, left, silent={light, "99-down"})[0] is None
+    assert other in typed.typed_bars(two, {k: v for k, v in left.items() if k != other}, silent={light})[1]
+
+
 def test_the_counts_settle_the_grid_and_hold_a_picture_that_passes_with_another():
     import reconstruct_grid as rg
     rows = BARRED
