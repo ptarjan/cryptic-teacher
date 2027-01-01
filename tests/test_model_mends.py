@@ -9,7 +9,7 @@ import re
 import repairs as R
 import validate_annotations as V
 import wordplay
-from _check import indented as check, fails
+from _check import detailed as check, fails
 
 
 def mend(name, a, clue, answer):

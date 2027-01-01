@@ -58,9 +58,9 @@ def test_a_clue_the_page_leaves_out():
 
 
 def test_a_mephisto_takes_the_italics_of_its_clues():
-    slope, routes = {("italics", "18-down"): [(1, 2)]}, {"mephisto": 1, "timesjumbo": 1}
+    slope, routes = {("italics", "18-down"): [(1, 2)]}, {"mephisto": 1, "timesjumbo": 1, "listener": 1}
     assert typed.lays_italics("mephisto", slope, routes) and typed.lays_italics("cryptic", slope, routes)
-    assert not typed.lays_italics("timesjumbo", slope, routes)
+    assert typed.lays_italics("timesjumbo", slope, routes) and not typed.lays_italics("listener", slope, routes)
     assert not typed.lays_italics("mephisto", {**slope, "setting": "verse"}, routes)
 
 

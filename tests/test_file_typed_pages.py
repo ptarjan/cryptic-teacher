@@ -5939,10 +5939,6 @@ def test_a_look_that_types_a_linked_clue_again_under_its_tail_is_no_clue_of_the_
     assert typed.on_heads({"b": {"29-across": twice}}, both) == {"b": {"29-across": twice}}
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_word_unread_in_its_middle_agrees_with_the_word_another_typed_in_full():
     whole, blotted = "Vanity will sicken soon (Milton)", "Vanity will si{?}en soon (Milton)"
     looks = {"opus": {"16-down": (whole, "8")}, "sonnet": {"16-down": (blotted, "8")}}
@@ -5963,3 +5959,7 @@ def test_a_jumbo_lays_italics_and_no_other_form():
     assert typed.lays_italics("timesjumbo", italics, routes)
     assert not typed.lays_italics("listener", italics, routes)
     assert not typed.lays_italics("timesjumbo", {"setting": []}, routes)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

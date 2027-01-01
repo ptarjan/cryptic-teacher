@@ -583,9 +583,9 @@ check("so does a number that starts no light", "clue 9 of one list with no Acros
 def storied(cut):
     """Why grid_puzzle holds an open page whose two readers typed one story whole, and one of whom typed `cut` from it by number."""
     story = [[{"noAnswer": True, "clue": {"text": "We sailed off in a battered old 1 (3) and met a 2 (4) at sea."}}]] * 2
-    page = {"one": {"clues": {"1": {"clue": "We sailed off in a battered old 1", "enum": "3"}}, "preamble": "Other words."},
+    page = {"one": {"clues": {"1": {"clue": "We sailed off in a battered old 1", "enum": "3"}}, "preamble": "Some quite other words."},
             "two": {"clues": {"1": {"clue": "We sailed off in a battered old 1", "enum": "3"}, "1-2": {"clue": cut, "enum": "4"}},
-                    "preamble": "Other words."}}
+                    "preamble": "Some quite other words."}}
     return file_typed_pages.grid_puzzle(file_gale_listener, READING, page, dict.fromkeys(page, (["...."] * 4, None, {})), story,
                                         ("The lights run either way.", "either"))[1]
 

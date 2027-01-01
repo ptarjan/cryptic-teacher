@@ -7,7 +7,7 @@ import sys
 import annotation
 import preamble_grants
 import puzzle_integrity
-from _check import indented as check, fails
+from _check import detailed as check, fails
 
 WORDS = "answers to each set of clues have also been so doctored in keeping with their title"
 LIGHT = {"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 6, "solution": "ETTSER",

@@ -107,6 +107,7 @@ class Fill(unittest.TestCase):
     def test_a_killed_run_lets_go_and_leaves_what_it_stored(self):
         first = self.start(slow=0.02, batch=BATCH)
         self.until(lambda: sum(self.reads().values()) > BATCH + 5)   # in its second batch
+        os.kill(first.pid, signal.SIGSTOP)   # held there with its lock: on a busy machine it could end before the second looks
         second = self.start()
         self.until(lambda: "waiting for another run" in second.stderr.readline())
         os.kill(first.pid, signal.SIGKILL)   # it alone: its forked readers live on
