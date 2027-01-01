@@ -8178,7 +8178,7 @@ def unfiled_preamble(preamble, said, looked=()):
     ran on into the clues under it (Listener 423), as long as `preamble` itself carries none."""
     said = without_notice(said)
     filed = squashed(preamble)
-    settled = bool(filed) and not carries_clue_lines(preamble) and any(squashed(t) == filed for t in looked)
+    settled = look_settles(preamble, looked)
     if not settled and any(map(carries_clue_lines, said.values())):
         return "held: the preamble carries clue lines, which no field holds"
     if settled:
@@ -8187,6 +8187,18 @@ def unfiled_preamble(preamble, said, looked=()):
         return (f"held: the preamble typed by {lost} is not filed: "
                 + "; ".join(f"{n}: {said[n][:80]!r}" for n in lost))
     return None
+
+
+def look_settles(preamble, looked):
+    """Whether a closer look (`looked`: [text]) reads `preamble` too, and so settles the readers' difference on it."""
+    filed = squashed(preamble)
+    return bool(filed) and not carries_clue_lines(preamble) and any(squashed(t) == filed for t in looked)
+
+
+def settled_preambles(preamble, said, looked):
+    """`said` ({reader: preamble}) for the checks that ask each reader's preamble: `preamble` for each where a look
+    settles their difference (look_settles), else as typed (No 3494's unclued lights)."""
+    return dict.fromkeys(said, preamble) if look_settles(preamble, looked) else said
 
 
 def replaced_preamble(own, said, looked):
@@ -13538,6 +13550,7 @@ def main(argv=None):
         if why := unfiled_preamble(preamble, said, list(looked.values())):
             row["result"] = why
             return
+        said = settled_preambles(preamble, said, list(looked.values()))
         later, why = later_note(notes, pid, preamble) if not (carried or loose) else (None, None)
         if why:
             row["result"] = why

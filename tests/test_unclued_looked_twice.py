@@ -17,6 +17,13 @@ def test_two_looks_need_no_unclued_in_the_preamble():
     assert ft.unclued_listed({**page, "twice": True, "readers": typed})[0] is None
 
 
+def test_a_preamble_a_look_settled_is_each_readers():
+    said = {"a": "Two answers are unclued.", "b": "Two answers are uncluded."}
+    assert ft.settled_preambles(said["a"], said, [said["a"]]) == {"a": said["a"], "b": said["a"]}
+    assert ft.settled_preambles(said["a"], said, []) == said
+    assert ft.settled_preambles(said["a"], said, ["Another."]) == said
+
+
 def test_looked_twice_needs_two_readers_on_every_row():
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "rows.tsv"
