@@ -380,7 +380,8 @@ A puzzle whose clues are sums on answers that are words or squares files `sums`,
 mediæval weapon"). `{"in": "squares"}`: a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023, "4356"
 for BB922). `{"in": "product"}`: a clue is the product of the values of its answer's letters, A=1 to Z=26 (Listener 861, "345,600" for
 HEPATIC). `{"in": "total"}`: a clue is those values added up (Listener 1207, "24" for CAT), which that page prints at the
-ends of its rows and columns with no list of clues, each total the clue of its light; Listeners 1068, 1119 and 1171 list them as clues, "66." for UPON. Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
+ends of its rows and columns with no list of clues, each total the clue of its light; Listeners 1068, 1119 and 1171 list them as clues, "66." for UPON. On Listener 1317 the clues name no light (`looseClues`): the filer sets
+`sums` itself, and `letter_sums.loose_faults` proves each filed answer, and their order where "the lights have been clued in alphabetical order". Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
 "5 * (? + 14) = AQDSP")`: `?` is the answer, `5D` another light's, a word in capitals its number. The check works the equation out exactly. It
 has to be true of this answer and of none within 60 of it; each number and light in it is one the clue names, and each word is printed there or named in the note. In
 `squares` the left side is the light's squares in order and the right the clue, in `product` the values of the answer's letters in order and the clue without its commas, and in both a `cryptic` hint is refused. Type `sum`; no definition where

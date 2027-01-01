@@ -603,6 +603,20 @@ def test_a_typed_outline_that_is_no_rectangle_is_refused():
     assert typed.outline_unheld(tail, ["...ss", "...ss", "...ss", "....."]) is None  # or white and ruled in squares
 
 
+def test_a_page_two_readers_say_prints_no_number_has_none_to_try_its_grid_by(monkeypatch):
+    """Listener 1317: our reader read no number there, as none is printed. One reader's word, or two that differ, does not say so."""
+    rows = {"listener-1": {"noNumbers": [True, True], "drawn": [[]]}, "listener-2": {"noNumbers": [True]}, "listener-3": {"noNumbers": [True, False]}}
+    monkeypatch.setattr(typed, "seen_shapes", lambda: rows)
+    assert [typed.prints_no_number(f"listener-{n}") for n in range(1, 5)] == [True, False, False, False]
+    page = {"preamble": "The lights have been clued by summation (where A=1, B=2, . . . Z=26).", "offGrid": [{"clue": {"text": "9"}}]}
+    typed.sums_marked(page)
+    assert page["sums"] == {"in": "total", "words": "lights have been clued by summation (where A=1, B=2, . . . Z=26"}
+    worded = {**page, "offGrid": [{"clue": {"text": "Nine"}}]}
+    del worded["sums"]
+    typed.sums_marked(worded)
+    assert "sums" not in worded
+
+
 def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
     rows = BARRED
     with tempfile.TemporaryDirectory() as tmp:

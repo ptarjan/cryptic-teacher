@@ -8,8 +8,8 @@ letters backwards. solve() tries every word of the lexicon for `@` and every who
 
 `sums.in` "product" (Listener 861): a clue is the product of the values of its answer's letters, A=1 ... Z=26.
 
-`sums.in` "total" (Listeners 1207, 1068, 1119, 1171): the same, added up. 1207 prints each row's and column's totals at its end,
-the others a list of clues ("66." for UPON).
+`sums.in` "total" (Listeners 1207, 1068, 1119, 1171, 1317): the same, added up. 1207 prints each row's and column's totals at its end,
+the others a list of clues ("66." for UPON), which on 1317 name no light (`looseClues`): loose_faults() works out each answer there.
 
 `sums.in` "order" (Listener 660): a clue gives each letter of its answer its place among them all in the order of the alphabet,
 equal letters from left to right: NAPOLEON is 4-1-8-6-3-2-7-5.
@@ -34,7 +34,8 @@ SAID = {"letters": re.compile(r"(?i)\bA\s*=\s*1\b.*\bZ\s*=\s*0\b.*\bscale of (?:
         "product": re.compile(r"(?i)\bclue is the product of the (?:numerical )?values? of (?:its|the) letters\b.*\bA\s*=\s*1\b.*\bZ\s*=\s*26\b",
                               re.DOTALL),
         "total": re.compile(r"(?i)(?:\bare the numerical totals of the letters in each word\b"
-                            r"|\beach word is clued by a number, which is the sum of the positional numbers of its letters in the alphabet\b)"
+                            r"|\beach word is clued by a number, which is the sum of the positional numbers of its letters in the alphabet\b"
+                            r"|\blights have been clued by summation\b)"
                             r".*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL),
         "order": re.compile(r"(?i)\beach letter in a word is given a number representing its relative position in the alphabet\b"),
         "code": re.compile(r"(?i)\bnumbers, all in base 16, have been encoded, each letter always representing the same hexadecimal digit\b")}
@@ -364,6 +365,25 @@ def answers(puzzle):
     return {groups.entry_id(e): az_letters.letters(e["solution"]) for e in puzzle["entries"] if e.get("solution")}
 
 
+#: What a preamble says of a list whose answers, not its clues, are in the order of the alphabet (Listener 1317).
+ALPHABETICAL = re.compile(r"(?i)\blights have been clued in alphabetical order\b")
+
+
+def loose_faults(puzzle):
+    """What is wrong with the answers of a "total" page whose clues name no light: each comes to its clue, and they stand in the order of
+    the alphabet where the preamble says so."""
+    def total(word):
+        return sum(value(ch) or 26 for ch in word)
+    lines = [((item.get("clue") or {}).get("text") or "", az_letters.letters(item["solution"]))
+             for item in puzzle.get("offGrid") or () if item.get("solution")]
+    out = [f"{KEY}: the letters of {answer} come to {total(answer)}, and its clue is {clue}" for clue, answer in lines
+           if re.fullmatch(r"\d+\.?", clue.strip()) and total(answer) != int(clue.strip(" ."))]
+    if ALPHABETICAL.search(" ".join(str(puzzle.get("preamble") or "").split())):
+        out += [f"{KEY}: {after} stands after {before}, and the clues are in the order of the alphabet"
+                for (_, before), (_, after) in zip(lines, lines[1:]) if after < before]
+    return out
+
+
 def page_faults(puzzle):
     """What is wrong with the puzzle's `sums`: `words` are the preamble's, and say what the kind needs."""
     if KEY not in puzzle:
@@ -376,6 +396,8 @@ def page_faults(puzzle):
     out = [] if SAID[said["in"]].search(plain(said["words"])) else [f"{KEY}: its `words` do not say that the clues are sums in {said['in']}"]
     if puzzle.get("numeric"):
         out.append(f"{KEY} beside numeric: such a puzzle takes no hints")
+    if said["in"] == "total":
+        out += loose_faults(puzzle)
     if said["in"] not in OF_CLUE:
         return out + ([f"{KEY}: `key` is the code of a puzzle in code"] if "key" in said else [])
     held = answers(puzzle)

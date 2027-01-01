@@ -30,6 +30,11 @@ TOTALLED = "The numbers at the end of the horizontal and vertical rows are the n
 TOTALS = {"id": "listener-1207", "dimensions": {"cols": 4, "rows": 2}, "preamble": TOTALLED + ".", "sums": {"in": "total", "words": TOTALLED},
           "solutions": {"origin": "model"}, "entries": [light(1, "across", 0, 0, "CAT", "24"), light(2, "across", 0, 1, "ZOO", "56")]}
 
+SUMMED = "lights have been clued by summation (where A=1, B=2, . . . Z=26)"
+LOOSE = {"id": "listener-1317", "dimensions": {"cols": 3, "rows": 2}, "looseClues": True, "entries": [], "sums": {"in": "total", "words": SUMMED},
+         "preamble": f"The {SUMMED}; to assist the solver, the lights have been clued in alphabetical order.",
+         "offGrid": [{"clue": {"text": "24"}, "solution": "CAT"}, {"clue": {"text": "56"}, "solution": "ZOO"}]}
+
 PLACED = "Each letter in a word is given a number representing its relative position in the alphabet"
 ORDER = {"id": "listener-660", "dimensions": {"cols": 8, "rows": 2}, "preamble": f"Note : {PLACED}, e.g. NAPOLEON.", "sums": {"in": "order", "words": PLACED},
          "solutions": {"origin": "published"}, "entries": [light(1, "across", 0, 0, "NAPOLEON", "4-1-8-6-3-2-7-5"), light(2, "across", 0, 1, "ELEVEN", "1-4-2-6-3-5")]}
@@ -62,6 +67,13 @@ for text, length in (("? = 2 * @", 5), ("@ = ? - 5 * n ^ 4", 3), ("? = @ / 5", 2
     fast = {row for row in sums.solve(text, length, lexicon=LEXICON) if row[2] is None or row[2] < 9}
     check(f"the search of {text}", True, slow <= fast and all(sums.true(tree, {"?": a, "@": w}, n) for a, w, n in fast))
 check("a pattern narrows it", {"PIKE"}, {w for _, w, _ in sums.solve("? = 2 * @", 5, pattern=PIKE2[:2] + "...", lexicon=LEXICON)})
+
+# Totals that name no light: each answer comes to its clue, and the answers stand as the preamble says.
+check("totals of no light", [], sums.page_faults(LOOSE))
+check("an unsolved one", [], sums.page_faults({**LOOSE, "offGrid": [{"clue": {"text": "24"}}]}))
+check("one that does not come to its clue", ["sums: the letters of CAB come to 6, and its clue is 24"],
+      sums.page_faults({**LOOSE, "offGrid": [{"clue": {"text": "24"}, "solution": "CAB"}]}))
+check("two out of order", ["sums: CAT stands after ZOO, and the clues are in the order of the alphabet"], sums.page_faults({**LOOSE, "offGrid": LOOSE["offGrid"][::-1]}))
 
 # What a hint has to prove.
 def said(puzzle, k, reading, note="a PIKE is a long spear"):

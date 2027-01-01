@@ -2599,13 +2599,20 @@ def unlike_ours(ours, rows, at, beside_right=False):
     return printed, None
 
 
+def prints_no_number(pid):
+    """Whether two readers say the page prints no number in its grid (a `noNumbers` row each of listener_shape_eye.tsv), so that our reader has none
+    to try the typed grid by (Listener 1317)."""
+    said, why = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "noNumbers"})
+    return not why and said.get("noNumbers") is True
+
+
 def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset(), sourced=False, beside_right=False):
     """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
     With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
     it fits their clues (typed_fit, with the squares `boxed` in on the page), and every number our reader read off a grid
     of its size starts that light. `sourced`: the grid is a --grids line's, whose evidence was run (settled_grid.checked);
     where our reader read no number on the page at all (the diagram of an early Listener is on another page), that
-    evidence stands for them. `beside_right`: unlike_ours'."""
+    evidence stands for them, and so it does where two readers say the page prints none (prints_no_number). `beside_right`: unlike_ours'."""
     import reconstruct_grid as rg
     if not typed:
         return ours, None
@@ -4262,7 +4269,8 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
                                    to_usual, preamble,
                                    groups={k: c["group"] for k, c in laid["clues"].items() if c.get("group")},
                                    boxed=fgl.boxed_seen(pid))
-                   or unlike_ours(ours, rows, carried[0])[1])
+                   or (None if prints_no_number(pid) and not carried[0] and not any(g["fit"].get("printed") for g in ours)
+                       else unlike_ours(ours, rows, carried[0])[1]))
     return puzzle, own, f"held: {re.sub('^(held|gate): ', '', why)}" if why else None
 
 
@@ -4718,7 +4726,7 @@ def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbe
         if sourced:
             size = [(len(g), len(g[0])) for g in typed.values()][0]
             ours = [g for g in ours if (len(g["fit"].get("rows") or [""]), len((g["fit"].get("rows") or [""])[0])) == size]
-        grids, why = typed_listener_grids(fgl, ours, typed, clues, sourced=sourced)
+        grids, why = typed_listener_grids(fgl, ours, typed, clues, sourced=sourced or prints_no_number(pid))
         rows = {tuple(g["fit"]["rows"]) for g in grids or ()}
         return (None, why or "held: the typed grids differ") if len(rows) != 1 else (list(rows.pop()), None)
     grids = list(solution.values())
@@ -6472,6 +6480,15 @@ def totals_marked(puzzle):
         for e in puzzle["entries"]:
             if "enumeration" not in (clue := e.get("clue") or {}) and re.search(r" \(\d\)$", clue.get("text") or ""):
                 clue["pairedCount"] = True
+
+
+def sums_marked(puzzle):
+    """File `sums` on a page whose clues name no light and are all whole numbers, where the preamble says each is its answer's letters
+    added up (Listener 1317)."""
+    import letter_sums
+    lines, says = puzzle.get("offGrid") or (), letter_sums.SAID["total"].search(puzzle.get("preamble") or "")
+    if says and lines and all(re.fullmatch(r"\d+\.?", (item.get("clue") or {}).get("text") or "") for item in lines):
+        puzzle[letter_sums.KEY] = {"in": "total", "words": says[0]}
 
 
 def words_marked(puzzle):
@@ -12783,6 +12800,7 @@ def main(argv=None):
         """Put the page's typed marks (MARKS_SEEN), dotted line (DOTTED_SEEN), shapes (SHAPES_SEEN) and clue headings
         (HEADINGS_SEEN), and what its readers typed of its clues' form (typed_forms), on
         `puzzle`; why the page is held, or None."""
+        sums_marked(puzzle)
         if "headings" not in cache:
             cache["headings"] = seen_headings()
         if headings := cache["headings"].get(pid):
@@ -13560,7 +13578,7 @@ def main(argv=None):
                 squares = {**{k: proven[k] for k in misprints.get(pid, ())}, **fuller}
                 fitted = {k: (text, str(squares[k]) if k in squares else count) for k, (text, count) in clues.items()}
                 beside = annex_said(pages[pid].values(), stem_of[pid])[0] or ()
-                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid), sourced=pid in grid_told,
+                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid), sourced=pid in grid_told or prints_no_number(pid),
                                                         beside_right=any(a["side"] == "right" for a in beside))
             if why:
                 return None, {}, why
