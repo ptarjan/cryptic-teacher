@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "OFFCOLOUR",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LOOSELEAF",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "PETTYCRIMINAL",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "HITCHHIKE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +64,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOLDMEDALLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fourth-rate in old games till trained to become this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece among the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trained",
+         "at": 30,
+         "note": "trained means drilled into a new shape, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old games till",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "Fourth-rate",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the fourth letter and the fourth grade, so it marks something as fourth-rate"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A mediocre athlete at past Olympics trains hard until they win.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'this' is what the once poor competitor turns into.",
+     "definitionFit": "Someone who used to be poor at the Olympics could, after training, finish first and stand on top of the podium."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "trained"
+    }
    }
   },
   {
@@ -55,6 +136,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OFFCOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sickly",
+      "at": 0,
+      "meaning": "slightly unwell, a mainly British sense"
+     },
+     {
+      "text": "shade of blue?",
+      "at": 7,
+      "meaning": "blue here means rude or smutty, as in a blue joke, and the word for such humour happens to mention a hue"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's unhealthy complexion seems to have taken on a bluish tint.",
+     "walkthrough": "'Blue' looks like a paint colour, but it is the blue of a risqué comedian; the question mark owns up to the play.",
+     "definitionFit": "British speakers use it for feeling slightly unwell, and it also describes smutty humour, a degree of blueness in the risqué sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -68,6 +174,47 @@
    "clue": {
     "text": "Grand featured in dreadful lament",
     "enumeration": "5"
+   },
+   "solution": "DIRGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lament",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "featured in",
+       "at": 6,
+       "note": "featured in means appearing within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreadful",
+       "at": 18,
+       "gives": "DIRE",
+       "note": "dire means dreadful"
+      },
+      {
+       "words": "Grand",
+       "at": 0,
+       "gives": "G",
+       "note": "G is the abbreviation for grand, a thousand pounds or dollars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand piano plays its part in a terrible mournful song.",
+     "definitionFit": "A mournful song sung for the dead is a lament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grand"
+    }
    }
   },
   {
@@ -81,6 +228,41 @@
    "clue": {
     "text": "Pick some tiresome lecturer",
     "enumeration": "5"
+   },
+   "solution": "ELECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 5,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tiresome lecturer",
+       "at": 10,
+       "gives": "ELECT",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students are told to choose a boring academic.",
+     "definitionFit": "To choose someone by voting is to pick them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -94,6 +276,45 @@
    "clue": {
     "text": "Unions in time-wasting actions (losing day)",
     "enumeration": "9"
+   },
+   "solution": "ALLIANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 32,
+       "note": "losing means being deprived of something, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time-wasting actions",
+       "at": 10,
+       "gives": "DALLIANCES",
+       "note": "dalliances are spells of dawdling or idle trifling"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trade unions are staging go-slows that cost a day's work.",
+     "walkthrough": "'Unions' suggests organised labour and a go-slow, but here they are simply partnerships.",
+     "definitionFit": "Countries or parties that join together for a common purpose form unions of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unions"
+    }
    }
   },
   {
@@ -113,6 +334,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOOSELEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a notebook recording an autumnal feature?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a notebook recording an autumnal feature?",
+       "at": 0,
+       "note": "one reading is a binder whose pages come out; the other is what drops from a tree in the autumn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nature lover's jotter describes the season's sights.",
+     "walkthrough": "The same words that describe a notebook with removable pages also name what blows about under trees in autumn.",
+     "definitionFit": "Such a notebook has removable pages, and its description also names what falls from a tree in autumn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -126,6 +376,40 @@
    "clue": {
     "text": "Fibre for rope and new sails",
     "enumeration": "5"
+   },
+   "solution": "SISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fibre for rope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 19,
+       "note": "new means made afresh, so the letters are put into a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sails",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's chandler lists material for rigging and replacement canvas.",
+     "walkthrough": "'New' is often just N, but here it remakes the word beside it.",
+     "definitionFit": "It comes from an agave plant and is twisted into cord and twine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -145,6 +429,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PETTYCRIMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a piffling fence!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a piffling fence!",
+       "at": 0,
+       "note": "a fence can be a person who deals in stolen goods, and piffling means trifling or of little account"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scorns a feeble garden barrier.",
+     "walkthrough": "'Fence' is not a garden barrier but a receiver of stolen goods, and a piffling one is small-time.",
+     "definitionFit": "A fence handles stolen goods, so a piffling one is a small-time crook."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fence"
+    }
    }
   },
   {
@@ -158,6 +471,41 @@
    "clue": {
     "text": "Canine resting? That's different from doggedness",
     "enumeration": "13"
+   },
+   "solution": "INTRANSIGENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doggedness",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 23,
+       "note": "different means altered, so the letters take on another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canine resting",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog lying down is hardly showing tenacity.",
+     "walkthrough": "'Canine' and 'doggedness' make a play on dogs, but the second is only stubbornness.",
+     "definitionFit": "Refusing to compromise or give way is a stubborn, dogged attitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Canine"
+    }
    }
   },
   {
@@ -171,6 +519,47 @@
    "clue": {
     "text": "Impose measure favouring the Establishment",
     "enumeration": "7"
+   },
+   "solution": "ENFORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "measure",
+       "at": 7,
+       "gives": "EN",
+       "note": "an en is a printer's unit of width"
+      },
+      {
+       "words": "favouring",
+       "at": 15,
+       "gives": "FOR",
+       "note": "for means in favour of"
+      },
+      {
+       "words": "the Establishment",
+       "at": 25,
+       "gives": "CE",
+       "note": "CE is the Church of England, the established church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bring in a law that suits the ruling class.",
+     "walkthrough": "The Establishment is not the ruling class but England's official state church.",
+     "definitionFit": "To impose a rule is to compel people to obey it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Establishment"
+    }
    }
   },
   {
@@ -190,6 +579,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOOKSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes a call",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chance of success",
+       "at": 10,
+       "gives": "LOOKIN",
+       "note": "a look-in is an informal British term for a chance of succeeding or taking part"
+      },
+      {
+       "words": "South",
+       "at": 0,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player who might win the hand makes a bid.",
+     "walkthrough": "'South' and 'call' suggest a bridge table, but the call is a visit.",
+     "definitionFit": "A person who pays someone a short visit makes a call on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -203,6 +633,47 @@
    "clue": {
     "text": "'Drown one's sorrows' is about right for such?",
     "enumeration": "5"
+   },
+   "solution": "TROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drown one's sorrows",
+       "at": 1,
+       "gives": "TOPE",
+       "note": "to tope is to drink alcohol heavily"
+      },
+      {
+       "words": "right",
+       "at": 31,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The phrase about drinking away one's troubles seems a fair example of its kind.",
+     "walkthrough": "'Such' points back to the quoted phrase: sorrows cannot literally be drowned, so the saying is an example of the answer.",
+     "definitionFit": "'Such' refers to the quoted saying, which is a figure of speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -216,6 +687,51 @@
    "clue": {
     "text": "Rep theatre's opening — cause of confusion",
     "enumeration": "9"
+   },
+   "solution": "TRAVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 14,
+         "note": "an opening is a beginning, so only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "theatre's",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "cause of confusion",
+       "at": 24,
+       "gives": "RAVELLER",
+       "note": "a raveller is someone who tangles things up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first night of a repertory theatre produces chaos.",
+     "walkthrough": "'Rep theatre' suggests a repertory company, but split the pair: the rep is in sales.",
+     "definitionFit": "A sales rep goes from place to place visiting customers, and was once known as a commercial one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rep"
+    }
    }
   },
   {
@@ -229,6 +745,48 @@
    "clue": {
     "text": "Group in church?",
     "enumeration": "5"
+   },
+   "solution": "CLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group in church?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 9,
+       "gives": "CH"
+      },
+      {
+       "words": "Group",
+       "at": 0,
+       "gives": "LOT",
+       "note": "a lot is a group or set of people or things"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "It seems to ask for the choir or the congregation.",
+     "walkthrough": "'Choir' is the tempting first answer, but no wordplay gives it; the whole clue serves as definition and wordplay.",
+     "definitionFit": "With 'the' in front, the word means the clergy, a body of people in the church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Group"
+    }
    }
   },
   {
@@ -248,6 +806,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HITCHHIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be well-thumbed, by the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could be well-thumbed, by the way",
+       "at": 0,
+       "note": "the thumb is the one held out to passing drivers, and the way is the road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A favourite book is mentioned in passing as showing its age.",
+     "walkthrough": "'Well-thumbed' suggests a worn book and 'by the way' an aside; take both literally, at the roadside.",
+     "definitionFit": "This kind of journey relies on sticking out a thumb at the roadside to get a lift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well-thumbed"
+    }
    }
   },
   {
@@ -261,6 +848,48 @@
    "clue": {
     "text": "Discharge old lag carrying couple of notes",
     "enumeration": "9"
+   },
+   "solution": "EXCRETION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 18,
+       "note": "carrying means holding, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old lag",
+       "at": 10,
+       "gives": "EXCON",
+       "note": "an old lag is British slang for a former or habitual prisoner, an ex-con"
+      },
+      {
+       "words": "couple of notes",
+       "at": 27,
+       "gives": "RETI",
+       "note": "re and ti are two notes of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-serving prisoner is released with some cash in hand.",
+     "walkthrough": "'Discharge' suggests release from prison and 'notes' suggests cash, but the discharge is bodily and the notes are sung.",
+     "definitionFit": "The body's expelling of waste matter is a discharge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discharge"
+    }
    }
   },
   {
@@ -274,6 +903,59 @@
    "clue": {
     "text": "Sociable? Once sober, gadabout appears inward",
     "enumeration": "9"
+   },
+   "solution": "EXTROVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sociable?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Once",
+       "at": 10,
+       "gives": "EX",
+       "note": "ex means former, or once"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "appears inward",
+         "at": 31,
+         "note": "appears inward means shows up on the inside, so one piece goes within the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sober",
+         "at": 15,
+         "gives": "TT",
+         "note": "TT is the abbreviation for teetotal, never drinking alcohol"
+        },
+        {
+         "words": "gadabout",
+         "at": 22,
+         "gives": "ROVER",
+         "note": "a rover is someone who wanders about"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party-goer seems withdrawn when the drink wears off.",
+     "walkthrough": "'Inward' suggests a shy person, the opposite of the answer, but it only says where a piece goes.",
+     "definitionFit": "Someone outgoing who enjoys company is sociable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inward"
+    }
    }
   },
   {
@@ -287,6 +969,53 @@
    "clue": {
     "text": "After October roster should be put up — one introducing changes",
     "enumeration": "9"
+   },
+   "solution": "INNOVATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one introducing changes",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "After October",
+       "at": 0,
+       "gives": "INNOV",
+       "note": "the time after October is 'in Nov', November being the next month"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "should be put up",
+         "at": 21,
+         "note": "put up means raised, so in a down clue the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roster",
+         "at": 14,
+         "gives": "ROTA",
+         "note": "a rota is a British word for a roster of duties"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manager plans to post a new duty list in the autumn.",
+     "walkthrough": "'Put up' suggests pinning a list on a noticeboard, but it gives a direction of reading.",
+     "definitionFit": "A person who brings in new methods or ideas is one introducing changes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -300,6 +1029,55 @@
    "clue": {
     "text": "I take it tares spread, and nettles",
     "enumeration": "9"
+   },
+   "solution": "IRRITATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nettles",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "take",
+       "at": 2,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, meaning take, as on old prescriptions"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spread",
+         "at": 16,
+         "note": "spread means scattered about, so the letters are strewn into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it tares",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener supposes that weeds of two kinds have taken over.",
+     "walkthrough": "'Nettles' looks like a second weed beside the tares, but it is a verb. R for 'take' comes from doctors' prescriptions.",
+     "definitionFit": "As a verb, to nettle someone is to annoy them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nettles"
+    }
    }
   },
   {
@@ -313,6 +1091,54 @@
    "clue": {
     "text": "Mushrooms? Enjoyable, the man said",
     "enumeration": "5"
+   },
+   "solution": "FUNGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mushrooms?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enjoyable",
+       "at": 11,
+       "gives": "FUN",
+       "note": "fun can be an adjective meaning enjoyable"
+      },
+      {
+       "op": "homophone",
+       "spelt": "GI",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 30,
+         "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the man",
+         "at": 22,
+         "gives": "GUY",
+         "note": "a guy is a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gives his approving verdict on a plate of mushrooms.",
+     "walkthrough": "'The man said' looks like a reported remark; only the man himself is heard. The question mark allows for mushrooms being just one example.",
+     "definitionFit": "Mushrooms belong to this group of organisms, along with moulds and yeasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -332,6 +1158,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INCAHOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "United",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Indian",
+       "at": 21,
+       "gives": "INCA",
+       "note": "an Inca was one of the native people of Peru, called Indians in older usage"
+      },
+      {
+       "words": "pipes",
+       "at": 28,
+       "gives": "HOOTS",
+       "note": "hoots are sounds such as a pipe or whistle makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tribes show their solidarity by smoking peace pipes.",
+     "walkthrough": "'Indian pipes' calls up the pipe of peace; separate the words, and the second is about noise. The pieces divide differently from the answer's own words.",
+     "definitionFit": "People secretly working together, in collusion, are united in a scheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pipes"
+    }
    }
   },
   {
@@ -345,6 +1206,40 @@
    "clue": {
     "text": "Bird with new crest",
     "enumeration": "5"
+   },
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crest",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "CROW",
+       "note": "a crow is a large black bird"
+      },
+      {
+       "words": "new",
+       "at": 10,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has grown a fresh tuft of feathers on its head.",
+     "walkthrough": "'Crest' suggests feathers, but it is the top of something, such as a hill.",
+     "definitionFit": "The highest part of a hill or road is its crest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crest"
+    }
    }
   },
   {
@@ -358,6 +1253,47 @@
    "clue": {
     "text": "Use abusive words in insult about North",
     "enumeration": "5"
+   },
+   "solution": "SLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use abusive words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insult",
+       "at": 21,
+       "gives": "SLAG",
+       "note": "to slag someone, or slag them off"
+      },
+      {
+       "words": "North",
+       "at": 34,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is rude about the northern part of the country.",
+     "walkthrough": "The definition is a verb here, as in a match where two people trade insults.",
+     "definitionFit": "As a verb it means to attack someone with abusive language, as in a noisy exchange of insults."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -371,6 +1307,56 @@
    "clue": {
     "text": "Second opinion almost gets the picture",
     "enumeration": "5"
+   },
+   "solution": "MOVIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the picture",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "MO",
+       "note": "a mo, short for moment, is a second"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 15,
+         "note": "almost means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "opinion",
+         "at": 7,
+         "gives": "VIEW",
+         "note": "a view is an opinion"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another doctor's advice nearly makes the patient understand.",
+     "walkthrough": "'Second opinion' belongs to a doctor's surgery, and 'gets the picture' to understanding; each phrase has to be broken up.",
+     "definitionFit": "A film shown at the cinema is also called a picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -384,6 +1370,48 @@
    "clue": {
     "text": "Steamy film packed with love",
     "enumeration": "5"
+   },
+   "solution": "MOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steamy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "packed with",
+       "at": 12,
+       "note": "packed with means filled by, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film",
+       "at": 7,
+       "gives": "MIST",
+       "note": "a mist is a thin film of moisture, as on a window"
+      },
+      {
+       "words": "love",
+       "at": 24,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An erotic movie is full of romance.",
+     "walkthrough": "'Steamy film' suggests an erotic movie, but the film is a blur on glass and the steam is real.",
+     "definitionFit": "Steam leaves things damp, so a steamy place is this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steamy"
+    }
    }
   },
   {
@@ -397,6 +1425,59 @@
    "clue": {
     "text": "Drug action's different with Ecstasy added",
     "enumeration": "7"
+   },
+   "solution": "ACONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "added",
+       "at": 37,
+       "note": "added means put on, so a further piece is joined at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 14,
+         "note": "different means altered, so the letters take on another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "action's",
+         "at": 5,
+         "gives": "ACTION",
+         "note": "the word action, with 's standing for is"
+        }
+       ]
+      },
+      {
+       "words": "Ecstasy",
+       "at": 29,
+       "gives": "E",
+       "note": "E is the slang abbreviation for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medicine has another effect when it is mixed with Ecstasy.",
+     "definitionFit": "It is a poisonous drug obtained from the monkshood plant, once used in medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "action's"
+    }
    }
   },
   {
@@ -410,6 +1491,60 @@
    "clue": {
     "text": "Like one story we're told, of Eastern origin",
     "enumeration": "7"
+   },
+   "solution": "ASIATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Eastern origin",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean like"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ATIC",
+       "indicators": [
+        {
+         "text": "we're told",
+         "at": 15,
+         "note": "we're told means we hear it, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "story",
+         "at": 9,
+         "gives": "ATTIC",
+         "note": "an attic is the top storey of a house, spelt story in America"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It resembles a tale people hear from the Orient.",
+     "walkthrough": "'Story' is not a tale but a floor of a building, which British spelling would make 'storey'.",
+     "definitionFit": "Someone or something from the continent to the east of Europe has an Eastern origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "story"
+    }
    }
   },
   {
@@ -423,6 +1558,62 @@
    "clue": {
     "text": "They'll suss out one good at informing gamblers",
     "enumeration": "13"
+   },
+   "solution": "INVESTIGATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They'll suss out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "informing",
+       "at": 29,
+       "note": "read as 'in-forming', it says that some pieces take shape inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gamblers",
+       "at": 39,
+       "gives": "INVESTORS",
+       "note": "investors put money at risk in the hope of gain"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "good",
+         "at": 21,
+         "gives": "G"
+        },
+        {
+         "words": "at",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Detectives will find the tipster who passes on racing information.",
+     "walkthrough": "'Informing' suggests a racing tipster, but it has to be split as 'in-forming'. To suss out is British slang for to work out.",
+     "definitionFit": "Detectives and other inquirers suss things out, meaning they discover the facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "informing"
+    }
    }
   }
  ]
