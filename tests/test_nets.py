@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# The figures a `tiles` board may be (tools/nets.py): diamonds in squares, a solid, a shield, a dome and joined circles. They
+# The figures a `tiles` board may be (tools/nets.py): diamonds in squares, a solid, a shield, a dome, joined circles and a globe in two maps. They
 # tile with no gap or overlap, the app draws them where the checks have them, the filer reads each page's lights off them
 # (tools/tiled_pages.py), and wrong copies are refused. Lights that go round from a start nobody tells, and a page with no clue.
 #
@@ -35,7 +35,8 @@ BOARDS = {   # name: (columns, rows, the board, its area or None where its cells
     "split shield": (7, 8, {"net": "shield", "straight": 2, "tips": [6, 4, 2, 0], "split": 1}, None),
     "dome": (10, 6, {"net": "dome", "layers": 2, "spaces": 2, "sectors": RIM, "radius": [4, 2], "heights": [1, 1, 1.5]}, None),
     "triangle of circles": (9, 4, {"net": "circles", "sides": 3, "corners": ["A", "B", "C"]}, None),
-    "square of circles": (12, 4, {"net": "circles", "sides": 4, "corners": ["A", "B", "C", "D"], "joins": "edges"}, None)}
+    "square of circles": (12, 4, {"net": "circles", "sides": 4, "corners": ["A", "B", "C", "D"], "joins": "edges"}, None),
+    "globe": (5, 5, {"net": "globe", "hemispheres": [2, 1], "turn": [8, 20]}, None)}
 cells = {name: tiles.corners({"shape": "tiles", **board}, cols, rows) for name, (cols, rows, board, _) in BOARDS.items()}
 for name, (cols, rows, board, area) in BOARDS.items():
     has = cells[name]
@@ -60,7 +61,7 @@ JS = """import("./web/app/tiles.js").then(({ tiles }) => {
     return { cells, bars: b.bars.map((line) => line.length), lines: b.lines.length, names: b.names.map((n) => n.text), right: b.step(1, 1, 1, 0) };
   })));
 });"""
-BARS = {"solid": [[1, 0, 2, 0], [1, 1, 2, 1], [2, 6, 2, 7]], "shield": [[0, 3, 1, 3], [0, 0, 1, 0]]}
+BARS = {"solid": [[1, 0, 2, 0], [1, 1, 2, 1], [2, 6, 2, 7]], "shield": [[0, 3, 1, 3], [0, 0, 1, 0]], "globe": [[1, 2, 1, 3], [4, 1, 0, 1], [0, 0, 3, 1]]}
 asked = [{"dimensions": {"cols": cols, "rows": rows}, "board": {"shape": "tiles", **board, "bars": BARS.get(name, [])}} for name, (cols, rows, board, _) in BOARDS.items()]
 drawn = dict(zip(BOARDS, json.loads(subprocess.run(["node", "-e", JS], input=json.dumps(asked), cwd=ROOT, stdout=subprocess.PIPE, text=True, check=True).stdout)))
 
@@ -76,6 +77,10 @@ for name in BOARDS:
         len(ours[at]) == len(app[at]) and all(abs(a - b) < .003 for p, q in zip(ours[at], app[at], strict=True) for a, b in zip(p, q, strict=True)) for at in ours))
 check("a bar along a curve is all of it, one between squares a line, one over a step of a solid is drawn",
       drawn["shield"]["bars"] == [5, 2] and drawn["solid"]["bars"] == [2, 2, 2], (drawn["shield"]["bars"], drawn["solid"]["bars"]))
+check("a bar where two maps of a globe meet is drawn on both, and one on a ring or about a pole once", drawn["globe"]["bars"] == [4, 4, 2, 4], drawn["globe"]["bars"])
+check("a column of a globe goes on over the rims, and nothing else does", [nets.steps((1, 2), two, BOARDS["globe"][2]) for two in ((1, 3), (2, 3))] == [True, False])
+check("a globe whose preamble names none is refused", "hemispheres of one globe" in " ".join(tiles.faults(
+    {"dimensions": {"cols": 5, "rows": 5}, "board": {"shape": "tiles", **BOARDS["globe"][2]}, "preamble": "Two round maps.", "entries": []})))
 check("a dome is named round its rim, circles at their corners", drawn["dome"]["names"] == RIM and drawn["square of circles"]["names"] == list("ABCD"))
 check("lines join circles: all neighbours, or a layer's and the edges alone", (drawn["triangle of circles"]["lines"], drawn["square of circles"]["lines"]) == (
     18 + 3 + 9 + 15, 24 + 4 * 3), (drawn["triangle of circles"]["lines"], drawn["square of circles"]["lines"]))
@@ -94,6 +99,7 @@ for what, name, change, needle in (
         ("a height too few", "dome", {"heights": [1]}, "heights for the 3 rows"),
         ("a middle wider than its dome", "dome", {"radius": [2, 4]}, "radius of the dome"),
         ("corners that are not its sides", "triangle of circles", {"corners": ["A", "B", "C", "D"]}, "do not name 3 corners"),
+        ("a globe a ring short", "globe", {"rows": 4}, "hemispheres"),
         ("a layer too few", "triangle of circles", {"rows": 3}, "have 6 columns")):
     cols, rows, board, _ = BOARDS[name]
     said = tiles.size_fault({**board, **{k: v for k, v in change.items() if k not in ("cols", "rows")}}, change.get("cols", cols), change.get("rows", rows))

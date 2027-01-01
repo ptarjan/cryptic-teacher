@@ -226,6 +226,8 @@ def faults(puzzle):
         out.append("a board of tiles has its bars in `board`")
     if not out and "net" not in board:
         out = curves.faults(board, cols, rows) if net else _typed_faults(board, cols, rows)
+    if not out and net == "globe" and not nets.GLOBE.search(puzzle.get("preamble") or ""):
+        out = ["the preamble does not say that the two maps are the hemispheres of one globe"]
     if out:
         return out
     cells, blank = corners(board, cols, rows), puzzle.get("blank") or []

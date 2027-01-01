@@ -1319,6 +1319,10 @@ STANDS = {
     # preamble with those words. No scan read or join changes. Reasoned, not measured on kept results.
     "31216f703cc8acc4": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "c0fbfd1fa91da345": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # A globe in two round maps as a board (the net `globe`, Listener 1444), its form and the refusal of a page that says no globe: only a
+    # puzzle with that net or a row with that key meets them, so no page read or filed before is read another way.
+    "1ec456e21b84b70a": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "829f88834cf9ab3f": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

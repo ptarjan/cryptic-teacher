@@ -1447,7 +1447,7 @@
     },
     "net": {
      "description": "`tiles` only: the tiling the cells are of, worked out from its own keys; absent where they are typed.",
-     "enum": ["crossed", "bricks", "web", "skew", "pentagon", "halves", "diamonds", "isometric", "shield", "dome", "circles"]
+     "enum": ["crossed", "bricks", "web", "skew", "pentagon", "halves", "diamonds", "isometric", "shield", "dome", "circles", "globe"]
     },
     "numberSide": {
      "description": "The net `crossed`: the side of a number's square, in squares, where it is not 1.",
@@ -1505,6 +1505,20 @@
      "type": "array",
      "minItems": 2,
      "items": {"type": "integer", "minimum": 1}
+    },
+    "hemispheres": {
+     "description": "The net `globe`: how many rings the left map has round its pole, and the right one.",
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {"type": "integer", "minimum": 1}
+    },
+    "turn": {
+     "description": "The net `globe`: how many degrees clockwise from the top the first line from the pole stands, on the left map and on the right.",
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {"type": "number", "minimum": 0, "maximum": 360}
     },
     "layers": {
      "description": "The net `dome`: how many rings it has outside the spaces in its middle.",

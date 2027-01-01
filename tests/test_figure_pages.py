@@ -250,6 +250,50 @@ held("a page that is no football", page(names, said.replace("football", "box")),
 held("faces that close into no ball", typed, {"football": [*BALL[:-1], [16, 17, 18, 19, 20]]}, "football")
 held("a pentagon left out", typed, {"football": BALL[:-1]}, "twelve pentagons")
 
+# ---- a globe as two round maps: six columns, two rings on the left and one on the right
+
+SAID = ("Solvers are to envisage a terrestrial globe with its hemispheres separated by a shaded band containing (commencing at 4) a phrase. The longitudinal "
+        "lights occur as hidden anagrams in the two quoted paragraphs. All are clued in their proper longitudinal sequence. Latitudinal lights are clued normally.")
+MAPS = {"left": {"rings": [6, 6], "bars": {"0": [6], "1": [6, 3]}, "inner": {"1": [5, 2]}, "outer": {"0": [2]}, "marks": {"0": {"5": 4}, "1": {"5": 2, "2": 3}}, "hub": 1,
+                 "shaded": {"0": [1, 2, 3, 4, 5, 6]}, "turn": 2},
+        "right": {"rings": [6], "bars": {"0": [1, 4]}, "outer": {"0": [4]}, "marks": {"0": {"1": 5, "4": 6}}, "hub": 7, "turn": 5}}
+
+
+def maps(side=None, **change):
+    return {"globe": {name: {**one, **(change if name == side else {})} for name, one in MAPS.items()}}
+
+
+def globe_page(names="2356ab", said=SAID):
+    made = page(list(names), said)
+    for n in {*names} - {"a", "b"}:
+        made["clues"][n]["enum"] = "3"
+    return made
+
+
+body = passes("a globe", globe_page(), maps())
+check("the lights go round each map, and from pole to pole over both rims", [(e["number"], e["direction"], e["length"]) for e in body["entries"]]
+      == [(2, "across", 3), (3, "across", 3), (5, "across", 3), (6, "across", 3), *((n, "down", 5) for n in range(8, 12)), (12, "down", 4), (13, "down", 2), (14, "down", 2)])
+check("the paragraphs count the lights from the pole and the others", [(c["answers"], c["among"]) for c in body["offGrid"]]
+      == [(4, [f"{n}-down" for n in range(8, 12)]), (3, [f"{n}-down" for n in range(12, 15)])])
+check("the band is a light with no clue, from its number", body["unclued"][0]["cells"] == [{"x": x, "y": 2} for x in (1, 2, 3, 4, 5, 0)] and len(body["marked"]) == 6)
+check("a bar on the rims is one bar, and the maps are turned by sixths of a cell", [4, 2, 4, 3] in body["board"]["bars"] and body["board"]["turn"] == [20, 50])
+other = globe_page()
+other["labels"], other["preamble"] = {"b": "b. (2, 3, etc.)"}, SAID + " LONGITUDINAL CLUES (1 to 7)"
+first = globe_page()
+first["clues"]["b"]["clue"] = "(2, 3, etc.) Clue b"
+check("words one reader has in a clue's label and the other before the clue are one typing", lay(first, maps(), other)[1] is None, lay(first, maps(), other)[1])
+held("a page of two maps that says no globe", globe_page(said=SAID.replace("globe", "map")), maps(), "a globe")
+held("a globe that does not say how its lights are clued", globe_page(said=SAID.replace("hidden anagrams", "answers")), maps(), "two paragraphs")
+held("a band that starts elsewhere", globe_page(said=SAID.replace("at 4", "at 3")), maps(), "shaded cells")
+held("a globe a clue short", globe_page("235ab"), maps(), "not the same")
+held("rims whose thick arcs do not meet", globe_page(), maps("right", outer={"0": [3]}), "do not meet")
+held("a light that starts with no number", globe_page(), maps("right", marks={"0": {"1": 5}}), "numbers")
+held("a ring with no bar", globe_page(), maps("right", bars={}), "no bar")
+held("maps of unlike rings", globe_page(), maps("right", rings=[5]), "as many cells")
+long = globe_page()
+long["clues"]["3"]["enum"] = "4"
+held("a clue longer than its light", long, maps(), "not as long")
+
 # ---- what is drawn beside the cells lies over the cells it belongs to, as the app places the two (tools/draw_art.js)
 NUMBER = r"-?\d+(?:\.\d+)?"
 

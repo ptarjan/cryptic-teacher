@@ -14,6 +14,7 @@ from collections import Counter
 import enumeration
 import football
 import groups
+import nets
 import ring_lights
 import tiles
 from tiled_pages import Held, light, loose, round_rule, same_names, worded
@@ -673,10 +674,98 @@ def soccer(clues, preamble, spec, board, size, made):
             "drawn": [{"words": str(n), "at": [round(x - u, 3), round(y - v, 3)], "size": 1} for n, (x, y) in made["hubs"].items() if n <= 20]}
 
 
+# --- a globe as two round maps -----------------------------------------------------------------------------------------
+
+def globe_typing(t):
+    """A reader's typing with the heading of the paragraphs off the end of the preamble, and the words a reader put in a clue's label after
+    its letter ("b. (2, 3, 4, etc.)") before the clue, where the other reader has them."""
+    more = {k: m[1] for k, v in (t.get("labels") or {}).items() if k in t["clues"] and (m := re.fullmatch(rf"{re.escape(k)}\.\s+(\(.*\))", v or ""))}
+    return {**t, "preamble": re.sub(r"\s+LONGITUDINAL CLUES \(1 to \d+\)$", "", t.get("preamble") or ""),
+            "labels": {k: v for k, v in (t.get("labels") or {}).items() if k not in more},
+            "clues": {k: {**c, "clue": f"{more[k]} {c.get('clue') or ''}"} if k in more else c for k, c in t["clues"].items()}}
+
+
+def globe_board(spec):
+    """`left` and `right`, each map as a reader sees it: `rings`, the cells of each ring from the rim in; the thick lines, `bars` the
+    line before a cell clockwise, `inner` the arc nearer the pole and `outer` the rim; `marks` the numbers, `hub` the pole's and
+    `shaded`, each {ring: cells}, a ring's cells numbered clockwise from the first that begins after the top; `turn` how far
+    past it that one begins, in sixths of a cell."""
+    left, right = spec["left"], spec["right"]
+    (cols, *_), rows = left["rings"], [len(m["rings"]) for m in (left, right)]
+    if {*left["rings"], *right["rings"]} != {cols}:
+        raise Held("the rings of the two maps do not all have as many cells")
+    deep, place = sum(rows), {}
+    for ring, s in itertools.product(range(rows[0]), range(1, cols + 1)):
+        place["left", ring, s] = (cols - s, rows[0] - ring)
+    for ring, s in itertools.product(range(rows[1]), range(1, cols + 1)):
+        place["right", ring, s] = (s % cols, rows[0] + 1 + ring)
+    listed = lambda side, key: {place[side, int(ring), s] for ring, cells in (spec[side].get(key) or {}).items() for s in map(int, cells)}
+    # On the left map the line before a cell clockwise is on the far side of it, and the next column begins there.
+    before = {((x - 1) % cols, y) for x, y in listed("right", "bars")} | listed("left", "bars")   # the cells with a bar after them, eastwards
+    rims = [{x for x, _ in listed(side, "outer")} for side in ("left", "right")]
+    if rims[0] != rims[1]:
+        raise Held(f"the thick arcs on the two rims do not meet: {sorted(rims[0] ^ rims[1])}")
+    above = {(x, y) for x, y in listed("left", "inner")} | {(x, y + 1) for x, y in listed("right", "inner")} | {(x, rows[0] + 1) for x in rims[0]}
+    pole = lambda x, y: (0, y) if y in (0, deep + 1) else (x, y)
+    down = []
+    for x in range(cols):
+        runs = [[(0, 0)]]
+        for y in range(1, deep + 2):
+            runs += [[]] if (x, y) in above else []
+            runs[-1].append(pole(x, y))
+        down += [run for run in runs if len(run) > 1]
+    across = []
+    for y in range(1, deep + 1):
+        starts = [x for x in range(cols) if ((x - 1) % cols, y) in before]
+        if not starts:
+            raise Held(f"a ring has no bar, and nothing says where its light starts: row {y}")
+        for a, b in zip(starts, [*starts[1:], starts[0] + cols], strict=True):
+            across += [[(x % cols, y) for x in range(a, b)]] if b - a > 1 else []
+    labels = {(0, 0): left["hub"], (0, deep + 1): right["hub"]}
+    labels |= {place[side, int(ring), int(s)]: int(n) for side in ("left", "right") for ring, marks in spec[side]["marks"].items() for s, n in marks.items()}
+    begun = {run[0] for run in (*across, *down)}
+    if sorted(labels.values()) != list(range(1, len(labels) + 1)) or begun != {*labels} - {(0, deep + 1)}:
+        raise Held(f"the numbers are not one for each cell a light starts in and the last pole's: {sorted(begun ^ ({*labels} - {(0, deep + 1)}))[:4]}")
+    bars = [[x, y, (x + 1) % cols, y] for x, y in sorted(before, key=lambda at: at[::-1])] + [[*pole(x, y - 1), *pole(x, y)] for x, y in sorted(above, key=lambda at: at[::-1])]
+    board = {"net": "globe", "hemispheres": rows, "turn": [round(m["turn"] * 60 / cols, 3) for m in (left, right)], "bars": bars}
+    return board, [cols, deep + 2], {"across": across, "down": down, "numbers": labels, "shaded": sorted(listed("left", "shaded") | listed("right", "shaded"))}
+
+
+def globe(clues, preamble, spec, board, size, made):
+    """Lights along the rings, each clued by its number, and lights from pole to pole, which two paragraphs hide the anagrams of: the
+    first those that start at the pole, the second the others in the order of their numbers. The shaded band holds a phrase with no clue."""
+    says(preamble, {"that the two maps are a globe": nets.GLOBE.pattern, "that the lights from pole to pole are hidden in two paragraphs":
+                    r"\blongitudinal\s+lights\s+occur\s+as\s+hidden\s+anagrams\s+in\s+the\s+two\s+quoted\s+paragraphs\b",
+                    "in what order they come": r"\bclued\s+in\s+their\s+proper\s+longitudinal\s+sequence\b", "that the others are clued": r"\blatitudinal\s+lights\s+are\s+clued\s+normally\b"})
+    band = re.search(r"\bshaded\s+band\s+containing\s+\(commencing\s+at\s+(\d+)\)", preamble, re.IGNORECASE)
+    numbers, shaded = made["numbers"], set(made["shaded"])
+    lone = [run for run in made["across"] if set(run) == shaded]
+    if not band or len(lone) != 1 or numbers[lone[0][0]] != int(band[1]):
+        raise Held("the shaded cells are not one light round the globe from the number the preamble says")
+    runs = {numbers[run[0]]: run for run in made["across"] if run != lone[0]}
+    same_names(clues, {"a", "b", *map(str, runs)})
+    if off := [n for n, run in runs.items() if sum(map(int, re.findall(r"\d+", clues[str(n)][1] or ""))) != len(run)]:
+        raise Held(f"clue {off[0]} is not as long as its light")
+    entries = [light(n, "across", run, worded(clues[str(n)]), **({"label": made["labels"][str(n)]} if str(n) in made["labels"] else {})) for n, run in sorted(runs.items())]
+    first, rest = [[run for run in made["down"] if (run[0] == (0, 0)) is pole] for pole in (True, False)]
+    first.sort(key=lambda run: run[1])
+    down, ids = loose({k: ("down", run, {}) for k, run in enumerate([*first, *rest])}, max(numbers.values()))
+    order = [ids[k] for k in sorted(range(len(first), len(ids)), key=lambda k: numbers[[*first, *rest][k][0]])]
+    lines = [{"label": "a", "clue": worded(clues["a"]), "answers": len(first), "among": [ids[k] for k in range(len(first))], "heading": "Longitudinal clues"},
+             {"label": "b", "clue": worded(clues["b"]), "answers": len(rest), "among": order}]
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for (x, y), n in numbers.items():
+        labels[y][x] = str(n)
+    return {"looseClues": True, "entries": entries + down, "offGrid": lines, "squareLabels": labels,
+            "unclued": [{"cells": [{"x": x, "y": y} for x, y in lone[0]], "note": "A short popular phrase"}],
+            "marked": [{"x": x, "y": y, "shaded": True} for x, y in made["shaded"]]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
-           "patches": (patches_board, patches), "football": (football_board, soccer)}
+           "patches": (patches_board, patches), "football": (football_board, soccer),
+           "globe": (globe_board, globe)}
 
 
 def board_of(grid):

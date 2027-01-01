@@ -213,7 +213,7 @@ import { FIGURES } from "./nets.js";
 
   // The board: see board.js for what a shape gives. `has` is false for a cell the paper has not (`blank`).
   export function tiles(size, board, p) {
-    const { put, fills = [], step, links, lines = [], side, names = [] } = (board.net ? NETS[board.net] : typedNet)(size, board);
+    const { put, fills = [], step, links, lines = [], side, both, names = [] } = (board.net ? NETS[board.net] : typedNet)(size, board);
     const has = (x, y) => !!put[tileKey(x, y)] && !(p.blank && p.blank[y][x] === "o");
     const held = Object.keys(put).map((k) => k.split(",").map(Number)).filter(([x, y]) => has(x, y));
     const [left, right, top, foot] = boxOf([...held.map(([x, y]) => put[tileKey(x, y)]), ...fills.map((f) => f.points),
@@ -287,9 +287,9 @@ import { FIGURES } from "./nets.js";
         const pick = level[even ? level.length - 1 : 0];
         return [pick.x, pick.y];
       },
-      bars: (board.bars || []).map(([x, y, u, v]) => {
-        const one = corners.get(tileKey(x, y));
-        return sharedSide(one, corners.get(tileKey(u, v))) || (side && side(one, u - x, v - y));
+      bars: (board.bars || []).flatMap(([x, y, u, v]) => {
+        const one = corners.get(tileKey(x, y)), two = corners.get(tileKey(u, v)), joint = sharedSide(one, two);
+        return joint || !side ? [joint] : [side(one, u - x, v - y), both && side(two, x - u, y - v)];
       }).filter(Boolean),
       lines: lines.map((line) => line.map(move)),
       names: names.map(({ text, at }) => { const [x, y] = move(at); return { text, x, y, turned: 0 }; }),

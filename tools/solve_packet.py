@@ -710,6 +710,8 @@ BOARD_FIGURES = {
     "dome": "THE GRID IS A DOME OVER A BODY OF SQUARES: the first rows are its rings from the outer one in, a column a radius from the left, then "
             "a row of the spaces in its middle, and then the body.",
     "circles": "THE GRID IS CIRCLES JOINED BY LINES: row 0 is the one in the middle, and each row under it a layer about it, clockwise from the top.",
+    "globe": "THE GRID IS A GLOBE DRAWN AS TWO ROUND MAPS: the first row is one pole and the last the other, one cell each, and each row between "
+             "is a ring that closes on itself, a column going on from one map to the other.",
 }
 
 

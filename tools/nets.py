@@ -1,5 +1,5 @@
 """The nets of a `tiles` board (docs/PUZZLE_FORMAT.md) that are a figure of their own and no plain lattice: `diamonds`,
-`isometric`, `shield`, `dome` and `circles`. Each is one function that gives the corners of the cell at a place of the rows
+`isometric`, `shield`, `dome`, `circles` and `globe`. Each is one function that gives the corners of the cell at a place of the rows
 and columns, or None where the board has none. web/app/nets.js works out the same corners; tests/test_nets.py holds the two
 together, and tools/tiles.py has the other nets and the checks. Lengths are in squares, x to the right and y down.
 
@@ -7,6 +7,7 @@ A net also says what the shape of its cells does not: which cells follow each ot
 (`steps`), and the lights the figure itself names (`named`)."""
 import itertools
 import math
+import re
 
 COS = math.sqrt(3) / 2
 
@@ -180,24 +181,55 @@ def linked(one, two, board):
     return u in {n % (sides * v) for n in near}
 
 
+# ---------- a globe as two round maps side by side, a pole in the middle of each
+
+POLE, RING, APART = 1.9, 1.2, 0.6   # a pole's radius, how deep a ring is, and the room between the maps
+PIECES = 3   # straight pieces to the arc of a cell
+#: What the preamble of such a page says: the lights go on from one map to the other.
+GLOBE = re.compile(r"\bterrestrial\s+globe\b[^.]*\bhemispheres\b", re.IGNORECASE)
+
+
+def globe(x, y, cols, rows, board):
+    """Row 0 is the left map's pole and the rows after it its rings outwards, then the right map's rings inwards and its pole. A column
+    is one stretch of longitude over both, and the next column lies anticlockwise on the left map and clockwise on the right."""
+    left, right = board["hemispheres"]
+    west, rim = y <= left, POLE + RING * left
+    if y in (0, rows - 1) and x:
+        return None
+    middle = 0 if west else rim + APART + POLE + RING * right
+    from_pole = y if west else rows - 1 - y
+    one = 360 / cols
+    start = board["turn"][0] + one * (cols - 1 - x) if west else board["turn"][1] + one * (x - 1)
+
+    def arc(radius, pieces):
+        turns = [math.radians(start + one * i / PIECES) for i in range(pieces + 1)]
+        return [(middle + radius * math.sin(t), -radius * math.cos(t)) for t in turns]
+    if not from_pole:
+        return arc(POLE, cols * PIECES - 1)
+    return [*arc(POLE + RING * from_pole, PIECES), *reversed(arc(POLE + RING * (from_pole - 1), PIECES))]
+
+
 # ---------- what the checks ask
 
 #: {net: its corners(x, y, cols, rows, board)}.
-NETS = {"diamonds": diamonds, "isometric": isometric, "shield": shield, "dome": dome, "circles": circles}
+NETS = {"diamonds": diamonds, "isometric": isometric, "shield": shield, "dome": dome, "circles": circles, "globe": globe}
 #: The keys of each beyond `shape`, `net` and `bars`: those it cannot do without, and the others.
 KEYS = {"diamonds": ((), ()), "isometric": (("heights",), ()), "shield": (("straight", "tips"), ("split",)),
-        "dome": (("layers", "spaces", "sectors", "radius"), ("heights",)), "circles": (("sides", "corners"), ("joins",))}
+        "dome": (("layers", "spaces", "sectors", "radius"), ("heights",)), "circles": (("sides", "corners"), ("joins",)),
+        "globe": (("hemispheres", "turn"), ())}
 
 
 def steps(one, two, board):
     """Whether two cells follow each other in a light by the net's own rule, or None where only a shared side says so. A light
     on one side of a solid goes on over a step of it, one among circles goes along the lines, and one up the middle line of a
-    shield goes from point to point of the cells there: "41-39" (Listener 1690)."""
+    shield goes from point to point of the cells there: "41-39" (Listener 1690). On a globe it goes from one map over the rim to the other."""
     if board.get("net") == "isometric":
         a, b = face(*one, board), face(*two, board)
         return bool(a and b) and a[0] == b[0] and abs(a[1] - b[1]) + abs(a[2] - b[2]) == 1
     if board.get("net") == "circles":
         return linked(one, two, board)
+    if board.get("net") == "globe" and {one[1], two[1]} == {board["hemispheres"][0], board["hemispheres"][0] + 1}:
+        return one[0] == two[0]
     if board.get("net") == "shield" and one[0] == two[0] == len(board["tips"]) - 1 and one[1] - two[1] == 1 and two[1] >= board["straight"]:
         return True
     return None
@@ -257,6 +289,8 @@ def size_fault(board, cols, rows):
             return f"{len(board['heights'])} heights for the {body} rows of the body"
         if not 0 < board["radius"][1] < board["radius"][0]:
             return "the radius of the dome is not more than that of its middle"
+    if net == "globe" and (cols < 3 or rows != sum(board["hemispheres"]) + 2):
+        return f"a globe of {board['hemispheres'][0]} and {board['hemispheres'][1]} rings has {sum(board['hemispheres']) + 2} rows with its poles, not {rows}"
     if net == "circles" and len(set(board["corners"])) != board["sides"]:
         return f"{board['corners']} do not name {board['sides']} corners, clockwise from the top"
     if net == "circles" and cols != board["sides"] * (rows - 1):

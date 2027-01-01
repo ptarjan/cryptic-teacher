@@ -2,7 +2,7 @@
   // tools/nets.py has the same functions for the checks, and says what each figure is; tests/test_nets.py holds the two
   // together. A net gives `put`, each cell's corners clockwise by its place "x,y", and where it needs them: `links`, the pairs
   // of cells that lines join, in place of shared sides; `lines`, drawn beside the cells; `side`, the line of a bar between
-  // two cells of a light that share no side; `names`, printed outside, each { text, at }.
+  // two cells of a light that share no side, and with `both` it is drawn on either cell; `names`, printed outside, each { text, at }.
 
   const each = ({ cols, rows }, of) => {
     const put = {};
@@ -120,4 +120,31 @@
     };
   }
 
-  export const FIGURES = { diamonds, isometric, shield, dome, circles };
+  // A globe as two round maps side by side: the left one's pole and its rings outwards, then the right one's inwards and its pole.
+  const POLE = 1.9, DEEP = 1.2, APART = 0.6, PIECES = 3;
+  function globe(size, { hemispheres: [left, right], turn }) {
+    const { cols, rows } = size, one = 360 / cols, far = 2 * POLE + DEEP * (left + right) + APART;
+    return {
+      put: each(size, (x, y) => {
+        const west = y <= left, middle = west ? 0 : far, ring = west ? y : rows - 1 - y;
+        if (!ring && x) return null;
+        const start = west ? turn[0] + one * (cols - 1 - x) : turn[1] + one * (x - 1);
+        const arc = (radius, pieces) => Array.from({ length: pieces + 1 }, (_, i) => {
+          const t = (start + one * i / PIECES) * Math.PI / 180;
+          return [middle + radius * Math.sin(t), -radius * Math.cos(t)];
+        });
+        return ring ? [...arc(POLE + DEEP * ring, PIECES), ...arc(POLE + DEEP * (ring - 1), PIECES).reverse()] : arc(POLE, cols * PIECES - 1);
+      }),
+      // A bar between the maps is on the rim of each.
+      side: (points, dx, dy) => (dy ? points.slice(0, PIECES + 1) : null),
+      both: true,
+      // The way of the arrow on the page; outwards from a rim, over it to the other map.
+      step(x, y, dx, dy, beside) {
+        const ways = beside(x, y).map((n) => ({ ...n, on: n.dx * dx + n.dy * dy })).filter((n) => n.on > 0.25).sort((a, b) => b.on - a.on);
+        if (ways.length) return [ways[0].x, ways[0].y];
+        return [x, y === left ? left + 1 : y === left + 1 ? left : y];
+      },
+    };
+  }
+
+  export const FIGURES = { diamonds, isometric, shield, dome, circles, globe };
