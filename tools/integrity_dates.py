@@ -309,7 +309,7 @@ def prize_flags(puzzle, day, below, above, beside=()):
                 for _, other_day, other in filter(None, (below, above))
                 if abs(series_meta.parse_id(other)[1] - number) <= CADENCE_REACH]
         fortnightly = series in ONCE_FORTNIGHTLY and (fortnight_run(number, beside) or puzzle["id"] in FORTNIGHT_OPENS)
-        if near and all((day - d).days != (14 if fortnightly else 7) * (number - n) for n, d, _ in near):
+        if near and not is_out_of_order(puzzle["id"], day) and all((day - d).days != (14 if fortnightly else 7) * (number - n) for n, d, _ in near):
             findings.append(f"dated {day}, " + ("not a fortnight a number from " if fortnightly else
                                                 "skipping or doubling a week from ")
                             + " and ".join(f"{other}'s {d}" for _, d, other in near))
