@@ -2,9 +2,10 @@
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
-`sidesSpell`, `centres`, `centreIn`, `pair`). An unsolved light's `cells` go clockwise from the top left,
+`sidesSpell`, `centres`, `centreIn`, `pair`, `beside`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
+import itertools
 import math
 import re
 from collections import Counter, defaultdict
@@ -109,6 +110,22 @@ def printed_ring(at, rule, steps_round=ROUND):
     return clockwise(at, rule) if rule.get("squares") == "printed" else ring(*at[0], rule, steps_round)
 
 
+def round_line(rows, x, y):
+    """The squares round the thick line that a number at (x, y) of `rows` (`bars`) stands under or right of, clockwise, in the line's
+    whole length; None where neither or both of those sides of its square are thick, the line has begun before it, or the line lies on the grid's edge."""
+    def thick(u, v, sign):
+        return 0 <= v < len(rows) and 0 <= u < len(rows[v]) and rows[v][u] in (sign, "+")
+    under, right = thick(x, y - 1, "b"), thick(x - 1, y, "r")
+    if under == right or (thick(x - 1, y - 1, "b") if under else thick(x - 1, y - 1, "r")):
+        return None
+    long = 1
+    while thick(x + long, y - 1, "b") if under else thick(x - 1, y + long, "r"):
+        long += 1
+    squares = [(u, v) for u in range(x - 1, x + long + 1) for v in (y - 1, y)] if under else [
+        (u, v) for u in (x - 1, x) for v in range(y - 1, y + long + 1)]
+    return clockwise(squares) if all(0 <= v < len(rows) and 0 <= u < len(rows[v]) for u, v in squares) else None
+
+
 def steps(squares):
     """Every path through all of `squares`, each step to a square beside, above or below."""
     paths = [[at] for at in squares]
@@ -120,7 +137,8 @@ def steps(squares):
 
 def ways(squares, rule=None):
     """Every order a light's `squares` may be read in: from each square of the ring, clockwise and, but where `rule` says
-    `clockwise`, anticlockwise, the number's own square first, at either end or anywhere (`centre`); or by any path of `steps`."""
+    `clockwise`, anticlockwise, the number's own square first, at either end or anywhere (`centre`); or by any path of `steps`; or in
+    `any` order."""
     rule = rule or {}
     if rule.get("squares") == "light":
         if not bends(squares, rule):
@@ -132,6 +150,8 @@ def ways(squares, rule=None):
     squares = clockwise(squares, rule)
     if rule.get("way") == "steps":
         return steps(squares)
+    if rule.get("way") == "any":
+        return [list(order) for order in itertools.permutations(squares)]
     middle, round_it = (squares[-1:], squares[:-1]) if "centre" in rule else ([], squares)
     turns = [round_it] if rule.get("way") == "clockwise" else [round_it, round_it[::-1]]
     found = [way[i:] + way[:i] for way in turns for i in range(len(round_it))]
@@ -316,6 +336,39 @@ def apart(paths, word):
     return list(laid.values())
 
 
+def alike(a, b):
+    """Whether two letters are next to each other in the alphabet, A and Z too."""
+    return (ord(a) - ord(b)) % 26 in (1, 25)
+
+
+class Beside:
+    """The rule of a page whose letters are next in the alphabet to those over a thick line from them (`beside`, Listener 1329):
+    of two letters of one light that could change places, the earlier is in the square nearer the grid's middle."""
+
+    def __init__(self, rings):
+        self.rings, home = rings, {at: eid for eid, squares in rings.items() for at in squares}
+        self.over = {at: [to for dx, dy in ROUND if 0 in (dx, dy) and home.get(to := (at[0] + dx, at[1] + dy), eid) != eid]
+                     for at, eid in home.items()}
+        self.near = {eid: {home[to] for at in squares for to in self.over[at]} for eid, squares in rings.items()}
+        self.middle = [(min(axis) + max(axis)) / 2 for axis in zip(*home)]
+
+    def far(self, at):
+        return round(math.dist(at, self.middle), 6)
+
+    def holds(self, eid, letters):
+        """Whether the light just laid keeps the rule, and each light all of whose neighbours are now laid its second half."""
+        if not all(alike(letters[at], letters[to]) for at in self.rings[eid] for to in self.over[at] if to in letters):
+            return False
+        return not any(self.swapped(light, letters) for light in {eid, *self.near[eid]}
+                       if all(self.rings[other][0] in letters for other in {light, *self.near[light]}))
+
+    def swapped(self, eid, letters):
+        """Whether two letters of a light could change places, and the later in the alphabet is the nearer to the middle."""
+        return any(letters[a] < letters[b] and self.far(a) > self.far(b)
+                   and all(alike(letters[b], letters[to]) for to in self.over[a]) and all(alike(letters[a], letters[to]) for to in self.over[b])
+                   for a, b in itertools.permutations(self.rings[eid], 2))
+
+
 def placings(rings, words, rule=None, given=None, made=()):
     """Up to two grids that hold each word in its ring with every crossing agreeing: {id: its squares in order}. Ways of
     one word that put the same letters in the same squares (TSETSE from either T, ZEBEDEE either way round) are one, the first
@@ -324,6 +377,7 @@ def placings(rings, words, rule=None, given=None, made=()):
     pools = [(set(squares), Counter(held)) for squares, held in made]
     unlike = middles(rings, rule) if (rule or {}).get("centres") == "different" else set()
     orders = {eid: apart(ways(squares, rule), words[eid]) for eid, squares in rings.items()}
+    beside = Beside(rings) if (rule or {}).get("beside") else None
     crosses = defaultdict(set)
     for eid, squares in rings.items():
         for at in squares:
@@ -332,7 +386,7 @@ def placings(rings, words, rule=None, given=None, made=()):
     order, left = [], dict.fromkeys(rings)
     while left:
         done = set(order)
-        nearest = max(left, key=lambda eid: sum(bool(crosses[at] & done) for at in rings[eid]))
+        nearest = max(left, key=lambda eid: len(beside.near[eid] & done) if beside else sum(bool(crosses[at] & done) for at in rings[eid]))
         order.append(nearest)
         del left[nearest]
 
@@ -355,7 +409,8 @@ def placings(rings, words, rule=None, given=None, made=()):
             for took, (_, spare) in zip(used, pools):
                 spare.subtract(took)
             letters.update(new)
-            lay(k + 1, {**chosen, eid: way})
+            if not beside or beside.holds(eid, letters):
+                lay(k + 1, {**chosen, eid: way})
             for took, (_, spare) in zip(used, pools):
                 spare.update(took)
             for at in new:

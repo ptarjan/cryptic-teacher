@@ -683,6 +683,9 @@ def figure_board_lines(puzzle):
                    + ("the first, " if rule["centre"] == "first" else "")
                    + "which goes in the numbered square itself. Give such an answer whole. An answer runs clockwise or anticlockwise from a square the page "
                      "does not tell, and a crossing's pos says nothing of the letter's place; where each starts is worked out from the whole fill.")
+    if (puzzle.get("startHidden") or True) is not True and "beside" in puzzle["startHidden"]:
+        out.append("LETTERS PLACED BY THE ALPHABET: the letters of an answer go into its light's squares in any order, each next in the alphabet (A and Z are next "
+                   "to each other) to every letter over a thick line from it. Give the answer as it is read; where each letter goes is worked out from the whole fill.")
     if (puzzle.get("startHidden") or True) is not True and "pair" in puzzle["startHidden"]:
         out.append("TWO ANSWERS A LIGHT: a light of eight holds two answers of four letters, one read clockwise and the other anticlockwise. Give the "
                    "two run together as they are entered, read one way round: TAPE and CORD as TAPEDROC.")

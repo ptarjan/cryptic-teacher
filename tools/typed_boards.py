@@ -29,6 +29,15 @@ BY_STEPS = re.compile(r"\b(?:vertically\s+or\s+horizontally|horizontally\s+or\s+
 ANY_ORDER = re.compile(r"\bin\s+any\s+(?:way|order)\s+(?:a?round|surrounding)\b", re.IGNORECASE)
 #: Two four-letter answers in the eight squares, one read each way (Listener 3201).
 PAIRED = re.compile(r"\bpair\s+of\s+four-letter\s+answers\b[^.]*\bback\s+to\s+back\b", re.IGNORECASE)
+#: Each light goes round the thick line its number stands beside, not round its number (Listener 2565); and the quotation
+#: round the whole grid that such a page may say nothing else of.
+ROUND_LINE = re.compile(r"\bsquares\s+surrounding\s+the\s+(?:heavy|thick)\s+line\s+with\s+the\s+corresponding\s+number\b", re.IGNORECASE)
+PERIMETER = re.compile(r"\bsquares\s+round\s+the\s+perimeter\s+of\s+the\s+(?:diagram|grid)\s+(?:will\s+)?contain\s+a\s+quotation\b", re.IGNORECASE)
+#: A word of five in the square of its number and the four beside it, its letters placed by those over the thick lines (Listener 1329).
+BESIDE = re.compile(r"\beach\s+letter\s+must\s+be\s+fitted\s+into\s+a\s+square\s+of\s+its\s+cross\s+so\s+that\s+the\s+letters\s+bordering\s+it\s+on\s+the"
+                    r"\s+other\s+side\s+of\s+a\s+thick\s+line\s+are\s+all\s+adjacent\s+to\s+it\s+in\s+the\s+alphabet\b", re.IGNORECASE)
+#: Words of seven and nine letters entered as eight (Listener 2807).
+DOUBLE_OR_QUIT = re.compile(r"\bseven-letter\s+words\s+the\s+middle\s+letter\s+must\s+double,\s+for\s+nine-letter\s+ones\s+it\s+must\s+quit\b", re.IGNORECASE)
 CLOCKWISE = re.compile(r"(?<!anti)(?<!anti-)(?<!counter)(?<!counter-)\bclockwise\b", re.IGNORECASE)
 EITHER_WAY = re.compile(r"\b(?:anti|counter)-?\s?clockwise\b|\beither\s+(?:direction|way)\b", re.IGNORECASE)
 
@@ -41,6 +50,13 @@ def ring_rule(rows, numbers, preamble):
     said = {_LONG.index(n) + 4 if (n := m[1].lower()) in _LONG else int(n): m[1] for m in ANSWER_LONG.finditer(text)}
     block = IN_BLOCK.search(text)
     white = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"}
+    if ROUND_LINE.search(text):
+        return {"squares": "light"}, None
+    if BESIDE.search(text):
+        return {"squares": "compass", "centre": "any", "way": "any", "beside": "alphabet"}, None
+    if DOUBLE_OR_QUIT.search(text):
+        said.pop(7, None)
+        said.pop(9, None)
     if len(set(numbers.values())) < len(numbers):
         if not LIKE_NUMBERED.search(text):
             return None, None
@@ -78,10 +94,10 @@ def ring_rule(rows, numbers, preamble):
     return rule or True, None
 
 
-def ring_puzzle(rows, numbers, clues, rule):
+def ring_puzzle(rows, numbers, clues, rule, preamble=None):
     """(the keys of a `startHidden` puzzle, None) of a page whose clues, {printed number: (text, count)}, are each
     answered round their number by `rule` (ring_rule), or (None, why it is held). No clue at all makes each light one
-    that a line of `looseClues` answers."""
+    that a line of `looseClues` answers. A quotation that `preamble` says is round the whole grid is an `unclued` light."""
     import file_typed_pages   # both import this module
     import ring_lights
     if not numbers or clues and set(numbers.values()) != set(clues):
@@ -91,11 +107,13 @@ def ring_puzzle(rows, numbers, clues, rule):
     for (r, c), n in sorted(numbers.items()):
         at[n].append((c, r))
     white = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"}
-    if told.get("squares") != "printed" and "centre" not in told:
+    if told.get("squares") not in ("printed", "light") and "centre" not in told:
         white -= {(c, r) for r, c in numbers}
     entries, covered = [], set()
     for n, places in sorted(at.items()):
-        squares = ring_lights.printed_ring(places, told)
+        squares = (ring_lights.round_line(rows, *places[0]) if told.get("squares") == "light" else ring_lights.printed_ring(places, told))
+        if not squares:
+            return None, f"held: {n} is not beside one thick line alone"
         text, count = clues.get(n, (None, None))
         if not set(squares) <= white:
             return None, f"held: the {len(squares)} squares round {n} are not all open"
@@ -106,12 +124,18 @@ def ring_puzzle(rows, numbers, clues, rule):
                         "length": len(squares), "cells": [{"x": x, "y": y} for x, y in squares],
                         "clue": {"text": text, **({"enumeration": count} if count else {})} if clues else {"lines": []},
                         "solution": None})
-    if len({e["length"] for e in entries}) > 1:
+    if told.get("squares") != "light" and len({e["length"] for e in entries}) > 1:
         return None, "held: the numbers are not each printed in as many squares"
     if missed := sorted(white - covered):
         return None, f"held: no light goes through the squares {missed}"
     bars = [row.replace("#", ".") for row in rows]
-    return {"lightPaths": "line", "startHidden": rule, **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}), "squareLabels": file_typed_pages.print_labels(rows, numbers), "entries": entries}, None
+    if "beside" in told:
+        for e in entries:
+            e["uncrossed"] = True   # no two crosses share a square
+    edge = [(x, y) for y in range(len(rows)) for x in range(len(rows[0])) if x in (0, len(rows[0]) - 1) or y in (0, len(rows) - 1)]
+    round_all = [{"cells": [{"x": x, "y": y} for x, y in ring_lights.clockwise(edge)],
+                  "note": "The perimeter, clockwise from the top left: a quotation that may begin anywhere and run either way"}] if PERIMETER.search(preamble or "") else []
+    return {"lightPaths": "line", "startHidden": rule, **({"unclued": round_all} if round_all else {}), **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}), "squareLabels": file_typed_pages.print_labels(rows, numbers), "entries": entries}, None
 
 
 #: The round grid a page prints, read off its picture: a row a reading, two a page, which must agree. `grid` is JSON:

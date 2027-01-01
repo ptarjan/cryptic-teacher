@@ -648,6 +648,10 @@ STANDS = {
     # startHidden, which only typed pages file. So no read or join changes. The keys named are those the results stand under.
     "275dc9a03ae2cbf5": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
     "791c33de77f7ae42": "4822eb505cc704b6",  # file_gale_listener's join_key
+    # ring_lights goes round a thick line (round_line), and places letters by the alphabet (startHidden `beside`, `way` any): asked only
+    # of a puzzle with startHidden, which only typed pages file. So no read or join changes. The keys named are those the results stand under.
+    "f62d1ae333b2886e": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "9f7e4ab6a9b93ce4": "dc1ad6bb114312df",  # file_gale_listener's join_key
     # Four more signs (SYMBOL_NAMES) and sharedSigns: asked only of a puzzle with symbols true, which a solve's fill files,
     # never a page's own reading. So no read or join changes. The keys named are those the results stand under.
     "044cea7759055c0e": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
