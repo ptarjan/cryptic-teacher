@@ -2299,7 +2299,7 @@ def reread_pending(path=None, now=None):
     if not path:
         if downloads.share_unreachable():
             return set()
-        path = str(downloads.ROOT / "reread_pending.txt")
+        path = str(downloads.page_folder(downloads.ROOT / "reread_pending.txt"))
     out = []
 
     def read():

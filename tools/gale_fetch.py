@@ -217,24 +217,32 @@ INBOX = f"{GALE_ROOT}/Times"
 ASIDE = "Set aside"
 #: Where each downloaded Times PDF is kept on the Mac (fetched_dir: each
 #: paper's own).
-FETCHED_DIR = f"{INBOX}/Fetched"
 #: The Listener's folder under GALE_ROOT.
 LISTENER = "Listener"
-#: The Listener's folder: on the media disk, or where this machine keeps it (local_config page_folders).
-LISTENER_DIR = (str(_kept) if (_kept := downloads.page_folder(downloads.GALE_CROSSWORDS / LISTENER)) !=
-                downloads.GALE_CROSSWORDS / LISTENER else f"{GALE_ROOT}/{LISTENER}")
+
+
+def gale_dir(*parts):
+    """A folder under the Gale folder: on the media disk, or where this machine keeps it (local_config
+    page_folders)."""
+    folder = downloads.GALE_CROSSWORDS.joinpath(*parts)
+    kept = downloads.page_folder(folder)
+    return str(kept) if kept != folder else "/".join((GALE_ROOT, *parts))
+
+
+LISTENER_DIR = gale_dir(LISTENER)
+FETCHED_DIR = gale_dir("Times", "Fetched")
 #: The Saturday Times' Listener articles (1991-2014): kept only, not laid out
 #: as an edition or a magazine page.
 TIMES_LISTENER_DIR = f"{LISTENER_DIR}/Times/Fetched"
 #: The Times Jumbo cryptic pages (gale_jumbo, 1997-2014): kept only, one
 #: GALE_<docId>.pdf each, for the desktop's reader.
-TIMES_JUMBO_DIR = f"{GALE_ROOT}/TimesJumbo/Fetched"
+TIMES_JUMBO_DIR = gale_dir("TimesJumbo", "Fetched")
 #: The Jumbo solutions (gale_docs.JUMBO_SOLUTION_KIND): their own folder, beside Fetched.
-TIMES_JUMBO_SOLUTIONS_DIR = f"{GALE_ROOT}/TimesJumbo/Solutions"
+TIMES_JUMBO_SOLUTIONS_DIR = gale_dir("TimesJumbo", "Solutions")
 #: The Sunday Times' Mephisto pages (gale_mephisto, STHA 1957-2006) and their
 #: solution pages (gale_docs.MEPHISTO_SOLUTION_KIND), laid out as the Jumbo's.
-MEPHISTO_DIR = f"{GALE_ROOT}/Mephisto/Fetched"
-MEPHISTO_SOLUTIONS_DIR = f"{GALE_ROOT}/Mephisto/Solutions"
+MEPHISTO_DIR = gale_dir("Mephisto", "Fetched")
+MEPHISTO_SOLUTIONS_DIR = gale_dir("Mephisto", "Solutions")
 CHANNEL = os.environ.get("GALE_FETCH_CHANNEL", "web.cryptic-crosswords")
 DOC = re.compile(r"[A-Z]{2}(?:[A-Z]{4})?\d{8,12}", re.IGNORECASE)
 
@@ -526,11 +534,11 @@ def fetched_dir(prod, kind=None, day=None):
     if prod == "TTDA":
         return FETCHED_DIR
     if kind == gale_docs.INDA_PRIZE_KIND:
-        return f"{GALE_ROOT}/{gale_inbox.PRIZE.folder}/Fetched"
+        return gale_dir(gale_inbox.PRIZE.folder, "Fetched")
     if prod == "LSNR":
         return f"{LISTENER_DIR}/Fetched"
     folder = (gale_inbox.other_of(prod, day) if day else gale_inbox.OTHERS[prod]).folder
-    return f"{GALE_ROOT}/{folder}/Fetched"
+    return gale_dir(folder, "Fetched")
 
 
 def prod_of(url):

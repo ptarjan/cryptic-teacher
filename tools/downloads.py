@@ -79,8 +79,8 @@ def page_folder(folder):
 GALE_DOC_ID = re.compile(r"(?:docId=GALE(?:%7C|\|)|/apps/doc/)([A-Z]{2}(?:[A-Z]{4})?\d{8,12})", re.IGNORECASE)
 #: The Times Jumbo puzzle pages (GALE_<docId>.pdf, tools/gale_fetch.py) and, apart, the solutions
 #: the Times printed a week or two later (the same naming).
-TIMES_JUMBO_FETCHED = GALE_CROSSWORDS / "TimesJumbo" / "Fetched"
-TIMES_JUMBO_SOLUTIONS = GALE_CROSSWORDS / "TimesJumbo" / "Solutions"
+TIMES_JUMBO_FETCHED = page_folder(GALE_CROSSWORDS / "TimesJumbo" / "Fetched")
+TIMES_JUMBO_SOLUTIONS = page_folder(GALE_CROSSWORDS / "TimesJumbo" / "Solutions")
 #: What an outage of the media share raises on a path under it (the Mac's SMB server refusing the
 #: session for a minute, 10-20 and 10-23: EHOSTDOWN; a dropped or stale mount: ENOTCONN, ESTALE,
 #: EIO, EBADF; a session the server restricts: EACCES, EPERM). media_down. The last two
@@ -752,12 +752,41 @@ def prefetch(srcs):
             _settle(src, dst, want)
 
 
+def _missing_here(path):
+    """The media disk's copy of the page file `path` when `path` is in a page_folders folder and is not there,
+    else None."""
+    if not PAGE_FOLDERS or Path(path).suffix.lower() not in PAGE_SUFFIXES or os.path.exists(path):
+        return None
+    path = Path(os.path.abspath(path))
+    for entry in PAGE_FOLDERS:
+        parts = Path(entry).parts
+        starts = [i for i, part in enumerate(parts) if part in (ROOT.name, GALE_CROSSWORDS.name)]
+        if starts and path.is_relative_to(entry):
+            return ROOT.parent.joinpath(*parts[starts[-1]:], path.relative_to(entry))
+    return None
+
+
+def _one_page(src):
+    """A cached copy of the one media page `src`, which its page_folders folder lacks: that file alone is asked
+    of the media disk, never a listing. FileNotFoundError when it is not there either."""
+    dst = _copy_path(src)
+    if dst.exists():
+        return dst
+    want = os.stat(src)
+    if not _make_room(want.st_size):
+        raise OSError(errno.ENOSPC, "no room to keep a copy", str(src))
+    _copy(src, dst, want.st_mtime_ns)
+    _keeping(want.st_size)
+    return dst
+
+
 def local_copy(src):
     """A path on the machine's own disk holding `src`'s bytes: `src` itself off the media disk,
     else its copy. For a reader that needs a path; one that wants the bytes calls read_bytes,
     which also serves a file there is no room to keep."""
     if not on_media(src):
-        return Path(src)
+        twin = _missing_here(src)
+        return Path(src) if twin is None else _one_page(twin)
     dst = _kept(src)
     if dst is None:
         raise OSError(errno.ENOSPC, "no room to keep a copy (downloads.read_bytes reads it without one)", str(src))
@@ -767,7 +796,7 @@ def local_copy(src):
 def read_bytes(src):
     """Path(src).read_bytes(), off the local copy when `src` is on the media disk."""
     if not on_media(src):
-        return Path(src).read_bytes()
+        return local_copy(src).read_bytes()
     dst = _kept(src)
     return paced_bytes(src) if dst is None else dst.read_bytes()
 
@@ -877,7 +906,7 @@ if os.mkdir is not _guarded_mkdir and not getattr(os.mkdir, "_media_guard", Fals
 
 # archive.org newspaper scans, <item>/<date>_<issue>/, and the filer's ledger
 # (tools/fetch_archive_org_editions.py, tools/file_archive_org_puzzles.py).
-ARCHIVE_ORG = ROOT / "archive_org_editions"
+ARCHIVE_ORG = page_folder(ROOT / "archive_org_editions")
 #: Where the archive ledgers are kept when not beside the scans: this machine's disk (the local config's ledger_root;
 #: tools/pc_ledgers.py carries their rows to and from the desktop). None: beside the scans.
 LEDGER_DIR = (Path(local_config.path("ledger_root")) / ARCHIVE_ORG.name

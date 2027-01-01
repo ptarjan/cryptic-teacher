@@ -47,7 +47,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 SERIES = "timesjumbo"
 TOOL = "tools/gale_jumbo_read.py"
-SAVED = downloads.GALE_CROSSWORDS / "TimesJumbo" / "Fetched"
+SAVED = downloads.TIMES_JUMBO_FETCHED
 STORE = Path(os.path.expanduser("~/.cache/gale_jumbo"))
 LEDGER = "ledger.jsonl"
 #: Bumped when the reading changes, so every page is read again.

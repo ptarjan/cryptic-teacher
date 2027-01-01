@@ -98,4 +98,20 @@ seen = json.loads(subprocess.run(
      str(Path(downloads.__file__).parent), *listed], env=env, capture_output=True, text=True, check=True).stdout)
 for name, here in listed.items():
     check(f"{name} is kept where page_folders lists it", seen[name] == here)
+# A page its listed folder lacks is read from the media disk, that file alone; one it holds is read there.
+editions = TMP / "here" / "cryptic-setter-data" / "archive_org_editions"
+there = TMP / "media" / "cryptic-setter-data" / "archive_org_editions" / "item"
+there.mkdir(parents=True)
+(there / "only-there.pdf").write_bytes(b"media")
+(there / "both.pdf").write_bytes(b"media")
+(editions / "item").mkdir(parents=True)
+(editions / "item" / "both.pdf").write_bytes(b"here")
+config.write_text(json.dumps({"media_root": str(TMP / "media"), "page_folders": [str(editions)]}))
+got = subprocess.run(
+    [sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import downloads; "
+     "a = downloads.ARCHIVE_ORG / 'item'; "
+     "print(downloads.ARCHIVE_ORG, downloads.read_bytes(a / 'both.pdf').decode(), "
+     "downloads.read_bytes(a / 'only-there.pdf').decode())", str(Path(downloads.__file__).parent)],
+    env=env | {"HOME": str(TMP / "home")}, capture_output=True, text=True, check=True).stdout.split()
+check("a page is read in its listed folder, else singly off the media disk", got == [str(editions), "here", "media"])
 sys.exit(1 if fails else 0)

@@ -37,8 +37,8 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 SERIES = "mephisto"
 TOOL = "tools/gale_mephisto_read.py"
-SAVED = downloads.GALE_CROSSWORDS / "Mephisto" / "Fetched"
-SOLUTIONS = downloads.GALE_CROSSWORDS / "Mephisto" / "Solutions"
+SAVED = downloads.page_folder(downloads.GALE_CROSSWORDS / "Mephisto" / "Fetched")
+SOLUTIONS = downloads.page_folder(downloads.GALE_CROSSWORDS / "Mephisto" / "Solutions")
 STORE = Path(os.path.expanduser("~/.cache/gale_mephisto"))
 LEDGER = "ledger.jsonl"
 #: Bumped when the reading changes, so every page is read again.

@@ -39,7 +39,7 @@ from gale_read import CRASH_LIMIT
 TOOLS = Path(__file__).resolve().parent
 SERIES = "tls"
 TOOL = "tools/gale_tls_read.py"
-SAVED = downloads.GALE_CROSSWORDS / "TLS" / "Fetched"
+SAVED = downloads.page_folder(downloads.GALE_CROSSWORDS / "TLS" / "Fetched")
 STORE = Path(os.path.expanduser("~/.cache/gale_tls"))
 LEDGER = "ledger.jsonl"
 #: Bumped when the reading changes, so every page is read again.
@@ -1850,7 +1850,7 @@ BYLINE_BAND = 0.25
 
 
 def back_root():
-    return downloads.GALE_CROSSWORDS / "TLS" / BACK_DIR
+    return downloads.page_folder(downloads.GALE_CROSSWORDS / "TLS" / BACK_DIR)
 
 
 def back_image(issue, root=None):

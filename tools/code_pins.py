@@ -1023,6 +1023,12 @@ STANDS = {
     # page; no kept read or join changes. Reasoned, not measured on kept results.
     "44c8f50bea6642e6": "a058c00078e4fd4e",  # the readKey: laptop_ocr.read_key, warm_first
     "d544a6a131f5cf45": "5ff3a4f462d883e4",  # file_gale_listener's join_key
+    # downloads.local_copy and read_bytes read a page its page_folders folder lacks singly off the media disk, and the
+    # archive and Gale folders resolve through page_folder. Reasoned: a held page is the same bytes from the same file,
+    # and with no page_folders entry every path is what it was.
+    "29625a7efc206935": "a885221d5d88e2e5",  # the readKey
+    "bc9b4c0273dc5a9c": "1ab038cccf800552",  # scan_anywhere
+    "baaf0f945a6c4b85": "6681e5cad55f6314",  # the Gale Listener join_key
 }
 
 

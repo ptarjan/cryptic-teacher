@@ -850,7 +850,7 @@ def not_in_gale(series, date):
 
 
 #: Where a reader that runs on another machine publishes its ledger's rows ({"number"}), beside TROVE_LIVE.
-READER_LIVE = downloads.ROOT / "_manifests"
+READER_LIVE = downloads.page_folder(downloads.ROOT / "_manifests")
 
 
 @functools.cache
@@ -1493,7 +1493,7 @@ def _trove_listed():
 #: Trove, so its ledger is the current one; the copy on this host's SSD is
 #: only what was last copied to it (Oct 17 on 2026-12-12, before the desktop's
 #: re-reads of the zones-not-fetched rows).
-TROVE_LIVE = downloads.ROOT / downloads.TROVE_LIVE
+TROVE_LIVE = READER_LIVE / Path(downloads.TROVE_LIVE).name
 TROVE_LIVE_HERE = downloads.TROVE_LIVE_HERE
 #: A Trove ledger older than this (days) is flagged in the canberra notes.
 TROVE_STALE_DAYS = 3
