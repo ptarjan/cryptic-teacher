@@ -770,7 +770,7 @@ def test_the_preamble_says_by_itself_that_squares_are_blacked_out():
 
 def test_a_diagram_that_is_the_same_upside_down_pairs_its_black_squares():
     said = "Blocks as well as bars are used, but the final diagram is symmetrical, appearing the same when rotated through 180 degrees."
-    p = {**named(["..."] * 3, {}, {"1-across": "2", "2-down": "3"}, "either"), "blocksToAdd": True, "fullSquares": [], "preamble": said}
+    p = {**named(["..."] * 3, {}, {"1": "2", "2": "3"}, "either"), "blocksToAdd": True, "fullSquares": [], "preamble": said}
     assert open_grid.faults(filled(p, [["", "A", "T"], "SOE", ["R", "P", ""]], ["AT", "AOP"])) == []
     odd = filled(p, [["", "A", "T"], "SOE", ["", "P", "R"]], ["AT", "AOP"])
     assert open_grid.faults(odd) == ["openGrid: the page's diagram is the same upside down, and the squares left empty at [(0, 0), (0, 2)] face a letter"]
