@@ -76,7 +76,7 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"), "inwards": ("either",),
            "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",),
-           "labelled": ("cited",)}
+           "labelled": ("cited",), "pairs": ("heading",), "moved": ("heading",)}
 #: `inwards`: an answer begins in an end square of its row or column and reads away from that edge, so leftwards from the right one and
 #: upwards from the bottom one, and no two begin at the same end of a line (Listener 3185, whose four bridge hands lie along the edges).
 #: `northing`: a reference of four figures counts its rows from the foot of the grid, as a map's does (Listener 1539, whose solution says
@@ -89,6 +89,8 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
 #: one of these): how many of a `heading` page's lines run diagonally from their numbers, each stating its `path`.
 CHOICE_SAID = re.compile(r"\bwith one choice of letter\b.*?\bwith the other choice of letter\b", re.I | re.S)
 #: `overlaps`: the page's own numbers and counts lay two lines of one list over one square (forced_overlap).
+#: `pairs`: two clues of one list printed at one number, whose answers make one entry between them (paired); `moved`: some answers of the
+#: Down list go down from a square that is not their number's (moved_lines). Both are Listener 4317's.
 #: What an `ignored` page says of the clues whose answers are not in the grid, which the solver is to find (Listener 4137; 3969:
 #: "After filling the grid, two answers will be left over"; 3130: "Five definitionless clues (see below) that interrupt the order do
 #: not lead to across or down lights and should be ignored during the construction of the grid pattern").
@@ -5086,6 +5088,96 @@ def aslant_run(puzzle, item, letters):
     return run, None
 
 
+#: What a `pairs` page and a `moved` one say, each with its count (Listener 4317).
+PAIRS_SAID = re.compile(rf"\b{unclued_counts.COUNT}\s+pairs\s+of\s+answers\s+must\s+have\s+certain\s+letters\s+removed\s+to\s+form\s+the\s+word"
+                        r"\s+for\s+entry\b", re.I)
+MOVED_SAID = re.compile(rf"\b{unclued_counts.COUNT}\s+down\s+answers\s+must\s+be\s+relocated\b", re.I)
+
+
+def said_many(puzzle, name, words):
+    """The count that the preamble gives by `words` on a page with the option `name`, 0 where it has neither."""
+    found = words.search(preamble_grants.stated(puzzle)) if option(puzzle, name) else None
+    return unclued_counts.number(found[1]) if found else 0
+
+
+def paired(puzzle):
+    """[(number, "across" or "down", [its lines])] of a `pairs` page: each number that heads more than one line of a list."""
+    found = {}
+    for item, at in headings(puzzle) if option(puzzle, "pairs") else ():
+        if at and not unlaid(item) and not free(puzzle, item, at):
+            found.setdefault((item.get("label"), at), []).append(item)
+    return [(name, at, lines) for (name, at), lines in found.items() if len(lines) > 1]
+
+
+def moved_lines(puzzle):
+    """The lines of the Down list of a `moved` page that state the squares they were moved to; of a pair, the one that states its word."""
+    later = [item for _, _, lines in paired(puzzle) for item in lines[1:]]
+    return [item for item, at in headings(puzzle) if option(puzzle, "moved") and at == "down" and "path" in item
+            and not unlaid(item) and not free(puzzle, item, at) and not any(item is one for one in later)]
+
+
+def not_by_count(puzzle):
+    """The numbered lines whose count is not of squares from their number: both of a pair, whose one word is shorter than either answer
+    may be, and all the Down list of a `moved` page, any of which may be somewhere else."""
+    return [item for *_, lines in paired(puzzle) for item in lines] + [
+        item for item, at in headings(puzzle) if option(puzzle, "moved") and at == "down" and not unlaid(item) and not free(puzzle, item, at)]
+
+
+def pairs_page_faults(puzzle):
+    """What is wrong with the `pairs` and the `moved` of a page, solved or not: the preamble says each with its count; as many numbers head
+    two lines of one list as it counts pairs; and a word that two answers make (`entered`) is the first's of a pair."""
+    out, pairs = [], paired(puzzle)
+    for name, words in (("pairs", PAIRS_SAID), ("moved", MOVED_SAID)):
+        if option(puzzle, name) and not said_many(puzzle, name, words):
+            out.append(f"openGrid: `{name}` is of a page whose preamble says so, with a count")
+    if not out and option(puzzle, "pairs") and (len(pairs) != (many := said_many(puzzle, "pairs", PAIRS_SAID)) or any(len(lines) != 2 for *_, lines in pairs)):
+        out.append(f"openGrid: the preamble counts {many} pairs of answers, and the numbers that head two lines or more of one list are "
+                   + (", ".join(f"{name} {at} ({len(lines)})" for name, at, lines in pairs) or "none"))
+    if odd := [item.get("label") for item in moved_lines(puzzle) if not item.get("solution")]:
+        out.append(f"openGrid: a line with no answer has a `path`: {odd[:5]}")
+    if odd := [item.get("label") for _, item in off_grid(puzzle) if "entered" in item and not any(item is lines[0] for *_, lines in pairs)]:
+        out.append(f"openGrid: `entered` is the word of a pair of answers, on the first line of the two: {odd[:5]}")
+    return out
+
+
+def pair_faults(puzzle):
+    """What is wrong with the words the solved pairs of a `pairs` page enter: each is its two answers end to end, in the order of their
+    clues, without some letters, and a letter that goes there goes every time. "Certain letters" are the same ones for every pair: none
+    that one pair loses is left in another's word."""
+    out, lost, kept = [], {}, {}
+    for name, at, lines in paired(puzzle):
+        answers, word = [item.get("solution") for item in lines], lines[0].get("entered")
+        if not word and not all(answers):
+            continue
+        said = f"openGrid: {name} {at}"
+        if not word or not all(answers):
+            out.append(f"{said}: a solved pair has its two answers and the word they make (`entered`)")
+            continue
+        both = "".join(answers)
+        if word == both or word != "".join(ch for ch in both if ch in word):
+            out.append(f"{said}: {word} is not {' and '.join(answers)}, end to end, less every one of some letters")
+        lost.update(dict.fromkeys(set(both) - set(word), word))
+        kept.update(dict.fromkeys(word, word))
+    if not out and (odd := sorted(set(lost) & set(kept))):
+        out.append(f"openGrid: {odd[0]} goes from the pair that makes {lost[odd[0]]} and stays in {kept[odd[0]]}")
+    return out
+
+
+def moved_run(puzzle, item, letters):
+    """(the squares of the line `item` of a `moved` page, None), or (None, why its `path` does not stand): straight down, square by square,
+    from a square that is not its number's, through no printed bar, and its squares hold its word's letters in turn."""
+    run, word = [tuple(map(int, square.split(","))) for square in item["path"].split()], item.get("entered") or item["solution"]
+    if run[:1] == starts(puzzle).get(item.get("label")):
+        return None, "starts at its number, so it was not moved"
+    if any((x, y + 1) != to for (x, y), to in zip(run, run[1:])):
+        return None, "does not run down a column, square by square"
+    if (bars := puzzle.get("bars")) and any(bars[y][x] in "b+" for x, y in run[:-1]):
+        return None, "runs through a printed bar"
+    if len(run) != len(word) or any(letters.get(sq) != ch for sq, ch in zip(run, word)):
+        return None, "does not read along its path"
+    return run, None
+
+
 def choice_said(puzzle):
     """How many unclued entries the preamble counts on an `uncluedChoices` page, which says what one choice of letter gives
     and what the other does; 0: none."""
@@ -5127,14 +5219,20 @@ def laid_faults(puzzle, letters):
         return part_faults(puzzle, letters)
     size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
     out, by_name, loose, laid, sure = [], {}, [], [], []
-    aslant = aslant_lines(puzzle)
+    aslant, moved = aslant_lines(puzzle), moved_lines(puzzle)
+    if why := pair_faults(puzzle):
+        return why
+    later = [item for _, _, lines in paired(puzzle) for item in lines[1:]]     # what a pair enters is its first line's `entered`
+    if (many := said_many(puzzle, "moved", MOVED_SAID)) and (len(moved) > many or len(moved) < many and all(
+            item.get("solution") for _, item in off_grid(puzzle) if not unlaid(item))):
+        return [f"openGrid: the preamble counts {many} down answers that are moved, and {len(moved)} state the `path` they were moved to"]
     for item, at in headings(puzzle):
-        if unlaid(item) or not item.get("solution") or any(item is one for one in aslant):
+        if unlaid(item) or not item.get("solution") or any(item is one for one in (*aslant, *moved, *later)):
             continue
         if free(puzzle, item, at):
             loose.append(item)
         else:
-            by_name.setdefault(item["label"], []).append((item["solution"], at if way_of(puzzle) == "heading" else None))
+            by_name.setdefault(item["label"], []).append((item.get("entered") or item["solution"], at if way_of(puzzle) == "heading" else None))
     where, why = in_order(puzzle, letters) if option(puzzle, "unprinted") else ({}, None)
     if why:
         return [why]
@@ -5149,6 +5247,14 @@ def laid_faults(puzzle, letters):
         laid += [run for _, run in ways[0]]
         if len(ways) == 1 and not where:
             sure += [(name, k, run) for k, run in ways[0]]
+    for item in moved:
+        if item.get("solution"):
+            run, why = moved_run(puzzle, item, letters)
+            if why:
+                out.append(f"openGrid: {item['label']} {item.get('entered') or item['solution']}: {why}")
+            else:
+                laid.append(run)
+                sure.append((item["label"], 1, run))
     if out:
         return out
     if way_of(puzzle) == "heading" and not option(puzzle, "overlaps"):
@@ -5225,10 +5331,12 @@ def proved_way(puzzle):
 
 
 def heading_faults(puzzle):
-    """The numbers of a `heading` page that head two lines one way: one across and one down at most, or two under no heading."""
+    """The numbers of a `heading` page that head two lines one way: one across and one down at most, or two under no heading. Those
+    of a `pairs` page are counted by pairs_page_faults."""
     many = Counter((item.get("label"), at) for item, at in headings(puzzle)
                    if not unlaid(item) and not free(puzzle, item, at))
-    return [f"openGrid heading: {n} lines at {name}" + (f" {at}" if at else "") for (name, at), n in many.items() if n > (1 if at else 2)]
+    return [f"openGrid heading: {n} lines at {name}" + (f" {at}" if at else "") for (name, at), n in many.items()
+            if n > (1 if at else 2) and not (at and option(puzzle, "pairs"))]
 
 
 #: What a `rows` page says (Listener 1604): which columns read an answer down, and that each clue holds its answer's letters, mixed.
@@ -5483,13 +5591,13 @@ def faults(puzzle):
     aslant = aslant_lines(puzzle)
     if aslant_of(puzzle) and (way != "heading" or len(aslant) != aslant_of(puzzle)):
         out.append(f"openGrid: `aslant` counts the lines of a `heading` page that state a diagonal `path`: {len(aslant)} of {aslant_of(puzzle)}")
-    if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in [*loose, *aslant])):
+    if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in [*loose, *aslant, *moved_lines(puzzle)])):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
     out += starred_faults(puzzle)
     if steps_by_edges(puzzle):
         out += stepped_faults(puzzle)
     if way == "heading":
-        out += heading_faults(puzzle)
+        out += heading_faults(puzzle) + pairs_page_faults(puzzle)
         if option(puzzle, "overlaps") and not forced_overlap(puzzle):
             out.append("openGrid: `overlaps` is of a page whose numbers and counts lay two lines of one list over one square")
     if way == "knights" and not dashed_square(puzzle):

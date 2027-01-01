@@ -3027,6 +3027,11 @@ def loose_fill(puzzle, fill):
                 item.pop("out", None)
                 if past := open_grid.left_out(puzzle, {**item, "solution": as_held(puzzle, given.get("answer") or "")}):
                     item["out"] = past
+    # The word that a pair of answers makes, and the squares of a down answer that is moved (open_grid.paired, moved_lines).
+    for key, name in (("entered", "pairs"), ("path", "moved")):
+        for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)) if open_grid.option(puzzle, name) else ():
+            if isinstance(given := fill.get(cid), dict) and given.get(key):
+                item[key] = as_held(puzzle, given[key]) if key == "entered" else given[key]
     # A `cited` page prints each line's squares; a fill's own path stands only over a reference that names none.
     if "openGrid" in puzzle and open_grid.way_of(puzzle) == "cited":
         for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)):

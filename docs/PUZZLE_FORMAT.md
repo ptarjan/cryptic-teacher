@@ -1050,7 +1050,13 @@ each path, the preamble counts them and says what each choice gives, and the two
 (`open_grid.choice_faults`). `"aslant": 3` beside `heading` is how many of its numbered lines run diagonally, each stating
 its `path` from its number (`open_grid.aslant_run`). A line whose answer goes in as another word there (3841's coded
 entries) takes `alteration` with the one step `replacement`, the preamble granting `replacedWord`; `hand_answers.py` files
-it as `<id> 16offgrid ANSWER>ENTRY`.
+it as `<id> 16offgrid ANSWER>ENTRY`. `"pairs": true` beside `heading` is a page that prints two clues at some numbers, whose two
+answers make one entry (Listener 4317: "Six pairs of answers must have certain letters removed to form the word for entry").
+Both lines have the number as `label`, each keeps its own answer as `solution`, and the first has the word in the grid as
+`entered`: the two answers end to end, less every one of some letters, the same letters for every pair (`open_grid.pair_faults`).
+`"moved": true` is that page's "Six down answers must be relocated": each of the six states its `path`, straight down from a
+square that is not its number's (`open_grid.moved_run`), and no other line has one. The preamble counts both. The words for the
+row of `listener_open_eye.tsv` are `heading pairs moved`.
 
 A page that prints no number may name a line's first square, and its last, by the names along its edges ("B7", "B7-F9",
 Listeners 3693, 3700): the line's `label` is that name, `edgeLabels` has the edges' names, and `starts` and `ends` are the

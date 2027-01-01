@@ -290,10 +290,15 @@ import { refreshAll } from "./open.js";
   }
   // The squares of a line from its number's square on, where the page tells them: its list says the way, and its one
   // count is of squares (not where a square may take several letters or none, nor where answers run on, "4;4").
+  // Of a number with two clues in one list (openGrid `pairs`) the counts are of answers that make one shorter entry, and a
+  // down answer of a `moved` page may be somewhere else: each lights its number alone.
   function countedSquares(e, start) {
-    const way = listOf(e), count = (e.clue || {}).enumeration || "";
+    const { pairs, moved } = S.P.openGrid, list = listOf(e);
+    const twin = pairs && S.P.offGrid.some((o, i) => i + 1 !== e.number && o.label === e.label && listOf({ number: i + 1 }) === list);
+    if (twin || moved && list === "down") return [start];
+    const count = (e.clue || {}).enumeration || "";
     const n = S.P.fullSquares || S.P.blocksToAdd || S.P.numeric || count.includes(";") ? 0 : (count.match(/\d+/g) || []).reduce((sum, d) => sum + Number(d), 0);
-    const run = way ? squaresFrom(start, way === "down") : [];
+    const run = list ? squaresFrom(start, list === "down") : [];
     return n && run.length >= n ? run.slice(0, n) : [start];
   }
   // The column the cursor is typing down, on such a page; [] while it goes along a row, but for one that goes on over an edge.

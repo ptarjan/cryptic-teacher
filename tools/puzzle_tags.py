@@ -356,6 +356,7 @@ KEY_TAGS = {
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
         "path": NO_TAG + "where a solve found the line; its puzzle is `winding` by its openGrid",
+        "entered": NO_TAG + "the word a pair of answers makes between them; one puzzle does it",
         "out": NO_TAG + "the letters of a solved line that fall outside the grid, beside its `path`",
     },
 }

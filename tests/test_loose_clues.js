@@ -140,6 +140,12 @@ main(async () => {
   open({ ...heads, bars: [".....", "..b..", ".....", ".....", "....."] });
   check(lighted("2-offgrid") === "2,0", "a count that does not fit before a bar lights the number alone: " + lighted("2-offgrid"));
   check(downSquares().map(spot).join(" ") === "2,0 2,1", "and typing stops there");
+  const twins = { ...heads, offGrid: [heads.offGrid[0], { label: "1", clue: { text: "Suit", enumeration: "4" } }, { ...heads.offGrid[1], label: "1" }] };
+  open({ ...twins, openGrid: { way: "heading", pairs: true } });
+  check(lighted("1-offgrid") === "0,0" && lighted("2-offgrid") === "0,0", "two clues whose answers make one entry light its number alone");
+  check(lighted("3-offgrid") === "0,0 0,1 0,2 0,3", "the down clue of that number has its squares: " + lighted("3-offgrid"));
+  open({ ...heads, openGrid: { way: "heading", moved: true } });
+  check(lighted("2-offgrid") === "2,0" && lighted("1-offgrid") === "0,0 1,0 2,0", "a down answer that may be moved lights its number alone");
   open({ ...heads, fullSquares: [] });
   check(lighted("2-offgrid") === "2,0", "as does one whose squares may take two letters");
   open({ ...heads, blocksToAdd: true });

@@ -10621,6 +10621,10 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
             why = f"held: the .loose lines are not the clues as typed: {off[:3]}"
         if why:
             return None, why
+    if open_grid.option({"openGrid": said}, "pairs"):    # the second clue of a number has none of its own (open_grid.paired)
+        for before, item in zip(lines, lines[1:]):
+            if "label" in before and not {"label", "heading"} & set(item):
+                item["label"] = before["label"]
     if two:
         lines, why = own_ways(lines, {two[1].strip().casefold(): "up", two[2].strip().casefold(): "down"})
         if why:

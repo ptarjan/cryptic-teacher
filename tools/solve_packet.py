@@ -506,6 +506,16 @@ def named_squares(puzzle):
     return out
 
 
+#: Of a page whose pairs of answers make one entry each (open_grid.paired).
+PAIRED = ("Two clues stand at one number for {names}, and the two answers make one entry, as the preamble says: the answers end to end, in the "
+          "order of their clues, less every one of some letters, the same letters for every pair. Give each clue its full answer, and the first "
+          "of the two the word that goes in the grid as well, \"{first}\": {{\"answer\": \"AESOP\", \"entered\": \"SPRY\", \"definition\": ...}}.")
+#: Of a page that moves some of its down answers (open_grid.moved_lines).
+MOVED = ("{many} of the down answers go down from a square that is not their number's, which is for you to find. Beside the \"answer\" of "
+         "each of those {many} alone give \"path\", the column and row of each square, from 0 at the top left, straight down (\"3,0 3,1 3,2\"). "
+         "Give every row's letters too.")
+
+
 def open_way(puzzle):
     """What the page's way asks of a line's answer, with what it says beside (open_grid.OPTIONS) and of the lines it leaves out."""
     said = LABELLED if open_grid.option(puzzle, "labelled") else OPEN_WAYS[open_grid.way_of(puzzle)]
@@ -574,6 +584,11 @@ def open_way(puzzle):
                  "each is the letters of one piece, jumbled. Give every row's letters.")
     if open_grid.option(puzzle, "morse"):
         said += f" {MORSE_LINES}"
+    if pairs := open_grid.paired(puzzle):
+        first = next(cid for cid, item in groups.off_grid(puzzle) if item is pairs[0][2][0])
+        said += " " + PAIRED.format(names=", ".join(f"{name} {at}" for name, at, _ in pairs), first=first)
+    if many := open_grid.said_many(puzzle, "moved", open_grid.MOVED_SAID):
+        said += " " + MOVED.format(many=many)
     if loose := open_grid.free_lines(puzzle):
         said += " " + FREE_LINES.format(names=", ".join(item.get("label") or "with no number" for item in loose)) + GIVE_PATH
     return said

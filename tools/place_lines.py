@@ -58,7 +58,8 @@ class Page:
         self.size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         self.squares = {sq for e in puzzle["entries"] for sq in groups.cells(e)}
         # the lines that read from a number, with the way their list says, if it does
-        items, loose = puzzle.get("offGrid") or [], open_grid.free_lines(puzzle)
+        items = puzzle.get("offGrid") or []
+        loose = [*open_grid.free_lines(puzzle), *open_grid.not_by_count(puzzle)]
         self.lines = [(cid, item) for cid, item in groups.off_grid(puzzle) if not any(item is one for one in loose)]
         said = open_grid.headings(puzzle)
         self.to = {f"{k}-{groups.OFF_GRID}": said[k - 1][1] for k in range(1, len(items) + 1)}

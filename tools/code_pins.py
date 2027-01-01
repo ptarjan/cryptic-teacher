@@ -1353,6 +1353,10 @@ STANDS = {
     # whose preamble speaks of its perimeter lines, in a check of the filed puzzle. Reasoned, not measured on kept results.
     "7f573466aeda8969": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "357b3362f5c1a542": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Two clues at one number whose answers make one entry, and down answers that are moved (openGrid `pairs`, `moved`, Listener 4317): asked
+    # only of a page whose row of listener_open_eye says so, which no filed page has. Reasoned, not measured on kept results.
+    "bc5e6fcfa474a891": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "5661ea0e21237b1b": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

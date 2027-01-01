@@ -129,7 +129,7 @@ import { panelView, settleAsk } from "./panelview.js";
           : offeredHTML(e) && linesOffered(e, S.P).every((o) => o.answers > 1) ? `This clue is ${linesOffered(e, S.P)[0].answers} run together, and one of its answers goes here: ${offeredHTML(e)}. Which one is for you to find.`
           : offeredHTML(e) ? `This light answers one of these clues: ${offeredHTML(e)}. Which one is for you to find.`
           : S.P.openGrid && S.P.openGrid.way === "heading"
-          ? "A row holds letters of several answers. Each clue’s answer starts at its number and runs right or down; where it stops is for you to find."
+          ? `A row holds letters of several answers. Each clue’s answer starts at its number and runs right or down${S.P.openGrid.moved ? ", but for the down answers that the preamble moves" : ""}; where it stops is for you to find.`
           : S.P.headLetters ? headedHTML(e)
           : (S.P.offGrid || []).every((o) => o.notEntered) ? "The page prints no clue for this light: working out what goes in it is part of the puzzle."
           : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p>${isEntrySolved(e) ? enteredHTML({ alteration: e.alteration, entered: e.solution }) : ""}</div>`

@@ -768,6 +768,14 @@
        "description": "`heading` only: the preamble counts unclued entries that read two ways through squares of two letters, one letter to each (Listener 3841: a country with one choice, its capital with the other). `uncluedPaths` lists both readings of each.",
        "const": true
       },
+      "pairs": {
+       "description": "`heading` only: the preamble counts pairs of answers that make one entry between them, and as many numbers head two clues of one list, each line with the number as its `label` (Listener 4317). The first line of a solved pair has the word as `entered`.",
+       "const": true
+      },
+      "moved": {
+       "description": "`heading` only: the preamble counts down answers that are entered somewhere else than at their numbers (Listener 4317). Each of those states its `path`.",
+       "const": true
+      },
       "aslant": {
        "description": "`heading` only: how many lines run diagonally from their numbers, each stating its `path` (Listener 3841, after the way they write in Lilliput).",
        "type": "integer",
@@ -2178,9 +2186,14 @@
       "minLength": 1
      },
      "path": {
-      "description": "`openGrid` only, where the page leaves how a line runs to the solver (tools/open_grid.py STATED, free_lines): the column and row, from 0, of the square of each letter it enters, as the solve found them.",
+      "description": "`openGrid` only, where the page leaves how a line runs to the solver (tools/open_grid.py STATED, free_lines, moved_lines): the column and row, from 0, of the square of each letter it enters, as the solve found them.",
       "type": "string",
       "pattern": "^[0-9]+,[0-9]+( [0-9]+,[0-9]+)*$"
+     },
+     "entered": {
+      "description": "`openGrid.pairs` only, on the first line of a solved pair: the word its answer and the next line's make, end to end less every one of some letters (AESOP and AIRY make SPRY, Listener 4317). `solution` is the line's own answer.",
+      "type": "string",
+      "pattern": "^[A-Z]+$"
      },
      "out": {
       "description": "Beside `path`, where the preamble says a word may be too long for the grid (Listener 3520, a tennis court): the last letters of `solution`, which fall past the edge the line runs straight to and are in no square.",
