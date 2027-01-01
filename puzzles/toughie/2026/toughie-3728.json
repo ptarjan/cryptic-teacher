@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -84,7 +85,6 @@
      "definitionFit": "A pop-up is a browser window that opens uninvited, typically an advert that users close straight away."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "shopper"
     }
@@ -158,7 +158,6 @@
      "definitionFit": "Pectoral is the adjective for anything relating to the chest, like the pectoral muscles, so it describes what belongs to a breast."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cuts"
     }
@@ -247,7 +246,6 @@
      "definitionFit": "A pot herb is any leafy plant grown to cook as greens or to season food, so it is a flavoursome vegetable."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "nails"
     }
@@ -315,7 +313,6 @@
      "definitionFit": "To part brass rags is a naval idiom for quarrelling and ending a friendship, so it is how sailors describe having a row."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Row"
@@ -415,7 +412,6 @@
      "definitionFit": "A thick ear is a swollen ear from a blow, the clout traditionally given as a punishment for bad behaviour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Hastings"
     }
@@ -449,49 +445,57 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "opening in",
-       "note": "an opening is the start of something, so only the first letter of the place is used"
-      }
-     ],
      "parts": [
       {
        "words": "In",
+       "at": 0,
        "gives": "HIP",
        "note": "something in is fashionable, or hip"
       },
       {
        "words": "theatre",
+       "at": 3,
        "gives": "REP",
-       "note": "rep is repertory theatre"
+       "note": "rep is short for repertory theatre, where one company stages a series of plays"
       },
       {
-       "words": "London",
-       "gives": "L",
-       "note": "the first letter of London"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening in",
+         "at": 11,
+         "note": "an opening is the start of something, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "London",
+         "at": 22
+        }
+       ]
       },
       {
        "words": "a",
-       "note": "taken as written"
+       "at": 30,
+       "gives": "A"
       },
       {
        "words": "joint",
+       "at": 32,
        "gives": "CEMENT",
-       "note": "cement is what joins bricks, and to cement is to join"
+       "note": "to joint things is to fasten them together, as cement does"
       }
      ]
     },
     "explanation": {
-     "surface": "A show opening in a London theatre is a cooperative venture between producers.",
-     "walkthrough": "'In theatre' and 'joint operation' both point at surgery, which hides that every word is a piece of wordplay; 'joint' supplies CEMENT, not the definition.",
-     "definitionFit": "Swapping a worn hip joint for an artificial one is a common surgical procedure, carried out in an operating theatre."
+     "surface": "A show having its first night in the West End is a cooperative venture between producers.",
+     "walkthrough": "'Theatre' and 'joint operation' both point at surgery, which is where the answer lies, yet only the last word defines it: 'joint' is a piece of the wordplay.",
+     "definitionFit": "Swapping a worn ball-and-socket joint for an artificial one is a common surgical procedure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
-     "misdirectedWord": "joint"
+     "misdirectedWord": "theatre"
     }
    }
   },
@@ -596,7 +600,6 @@
      "definitionFit": "Can't Buy Me Love is a 1964 Beatles hit, its title completing the proverb about money."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "hit"
     }
@@ -644,7 +647,6 @@
      "definitionFit": "Extrema are the maximum and minimum points of a function, so every value of it lies between those bounds."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "remains"
     }
@@ -694,7 +696,6 @@
      "definitionFit": "To remit is to send or transfer, as in remitting money or remitting a case to another court."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cycle"
     }
@@ -768,7 +769,6 @@
      "definitionFit": "A chief constable heads a British police force, so is the most senior copper, slang for police officer."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "current"
     }
@@ -817,7 +817,6 @@
      "definitionFit": "Catarrh is the build-up of mucus in the nose and throat that comes with a head cold."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "caught"
@@ -871,7 +870,6 @@
      "definitionFit": "A pinetum is an arboretum planted with pines and other conifers, a specialised kind of tree plantation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Fly"
     }
@@ -993,7 +991,6 @@
      "definitionFit": "Doing one's level best means giving one's utmost, a peak of effort, the highest one can reach."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "number"
     }
@@ -1130,7 +1127,6 @@
      "definitionFit": "Arboriculture is the cultivation of trees, so the adjective describes anything relating to growing and planting them."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "greens"
     }
@@ -1211,7 +1207,6 @@
      "definitionFit": "A by-street is a side street or back road, one off the main routes that few people know."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "round"
     }
@@ -1264,7 +1259,6 @@
      "definitionFit": "Present company means the people here at this moment, as in 'present company excepted'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Two"
     }
@@ -1338,7 +1332,6 @@
      "definitionFit": "Revenge is retaliation for a wrong, the reprisal that settles a score for an aggrieved party."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "score"
     }
@@ -1426,7 +1419,6 @@
      "definitionFit": "Aufgabe is the German noun for a task or assignment, so it is what a German speaker calls a task."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Dame"
     }
@@ -1531,7 +1523,6 @@
      "definitionFit": "To have a time of it is an idiom for going through difficulties, so to have a hard struggle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "penning"
     }
@@ -1578,7 +1569,6 @@
      "definitionFit": "Hello! magazine is known for glossy features on the royal family, so it carries royal news to readers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Guy's"
     }
@@ -1710,7 +1700,6 @@
      "definitionFit": "Linear B is the Bronze Age Greek writing system of Mycenae and Crete, deciphered by Michael Ventris."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bank"
@@ -1763,7 +1752,6 @@
      "definitionFit": "A neonate is a newborn baby, someone who has very recently arrived in the world."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "hoovered"
@@ -1821,7 +1809,6 @@
      "definitionFit": "The oleaster is a shrub, wild olive or Russian olive, that bears small fragrant flowers; in crosswords a flower is any flowering plant."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Circle"
     }
@@ -1878,7 +1865,6 @@
      "definitionFit": "A race is one example of an athletics event, a single contest within a meeting."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "climax"
     }

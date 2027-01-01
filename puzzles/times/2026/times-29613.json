@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -86,7 +87,6 @@
      "definitionFit": "Sappho is one of the most famous poets of ancient Greece."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "program"
     }
@@ -133,7 +133,6 @@
      "definitionFit": "Waves or wind that buffet a thing hit it hard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Buffeted"
     }
@@ -163,46 +162,50 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "cases",
-       "note": "cases means encloses, so the word for legal wraps around the letter for succeeded"
+       "text": "against",
+       "at": 22,
+       "note": "against can mean touching or right beside, so one piece is set up next to another"
       }
      ],
      "parts": [
       {
        "words": "local",
+       "at": 30,
        "gives": "PUB",
-       "note": "your local is your nearest pub"
+       "note": "in Britain your local is the neighbourhood pub"
       },
       {
        "op": "container",
        "indicators": [
         {
-         "text": "against",
-         "note": "against means set up close beside, so the legal-cases group sits right next to the local"
+         "text": "cases",
+         "at": 6,
+         "note": "to case something is to enclose it, so one piece wraps around another"
         }
        ],
        "parts": [
         {
          "words": "Legal",
+         "at": 0,
          "gives": "LICIT",
-         "note": "licit = lawful"
+         "note": "licit means lawful"
         },
         {
          "words": "succeeded",
+         "at": 12,
          "gives": "S",
-         "note": "s = succeeded, the genealogy abbreviation"
+         "note": "S is the abbreviation for succeeded, used in lists of rulers and family trees"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Lawsuits are won against a regional newspaper's PR person.",
-     "walkthrough": "Legal cases looks like a noun phrase about lawsuits; it is LICIT casing S. 'Local' as a noun is British for the neighbourhood pub.",
-     "definitionFit": "A publicist handles press and publicity for a client."
+     "surface": "Lawsuits are won against a regional newspaper's representative.",
+     "walkthrough": "'Legal cases' looks like a noun phrase about lawsuits; split it, and 'cases' is a verb.",
+     "definitionFit": "Someone who handles the media for a client, winning them coverage, does this job."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cases"
     }
@@ -270,7 +273,6 @@
      "definitionFit": "Honey is the sweet syrup made by bees, commonly drizzled over a bowl of yoghurt."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "perfect"
     }
@@ -326,7 +328,6 @@
      "definitionFit": "An omelette is beaten eggs cooked in a pan."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "shells"
@@ -405,7 +406,6 @@
      "definitionFit": "A medical officer is a physician in charge of health in an organisation or the forces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "refurbished"
     }
@@ -468,7 +468,6 @@
      "definitionFit": "Something libellous damages a person's reputation in writing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Call"
     }
@@ -535,7 +534,6 @@
      "definitionFit": "Torsos, formally torsi, are human trunks: the body without head or limbs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "trunks"
@@ -622,7 +620,6 @@
      "definitionFit": "To energise someone is to give them vigour and enthusiasm, the same as invigorating them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "uniform"
     }
@@ -696,7 +693,6 @@
      "definitionFit": "Long-term memory is the brain's store of lasting memories."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "lines"
     }
@@ -760,7 +756,6 @@
      "definitionFit": "The outlaw of Sherwood Forest is the hero of a long-running English legend, so his name stands for the story."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Liberal"
     }
@@ -821,7 +816,6 @@
      "definitionFit": "A barge is a long flat-bottomed boat used on canals and rivers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "westbound"
     }
@@ -869,7 +863,6 @@
      "definitionFit": "Chi (qi) is the vital energy of Chinese philosophy."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -935,7 +928,6 @@
      "definitionFit": "Yogic flying is hopping along while sitting in the lotus position."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "story-telling"
@@ -994,7 +986,6 @@
      "definitionFit": "Both verbs mean to mix things together."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Combine"
     }
@@ -1042,7 +1033,6 @@
      "definitionFit": "A glissando is a rapid slide through successive pitches on an instrument or voice."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "out"
     }
@@ -1105,7 +1095,6 @@
      "definitionFit": "Lionesses do most of the hunting for a pride."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "regularly"
     }
@@ -1149,7 +1138,6 @@
      "definitionFit": "An eye-opener is a surprising revelation, and a muscle that raises the eyelid opens the eye."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1196,7 +1184,6 @@
      "definitionFit": "A regional use: what Britons call a lift, Americans (across the Atlantic) call by this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rocks"
     }
@@ -1243,7 +1230,6 @@
      "definitionFit": "Lithium is a chemical element, the lightest metal."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "left"
     }
@@ -1281,7 +1267,6 @@
      "definitionFit": "A faster abstains from food as penance; faster also means more quickly."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1347,7 +1332,6 @@
      "definitionFit": "A speaker's delivery is their manner of speaking, so speech here means oral delivery."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "delivery"
     }
@@ -1440,7 +1424,6 @@
      "definitionFit": "The Venus de Milo is the ancient Greek marble statue in the Louvre."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "over"
@@ -1494,7 +1477,6 @@
      "definitionFit": "This is a group of nine performers, or a piece written for them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "without"
     }
@@ -1552,7 +1534,6 @@
      "definitionFit": "Olive is a dull yellowish-green colour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "egg"
     }
@@ -1605,7 +1586,6 @@
      "definitionFit": "An informal, chiefly American word for a dad."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Love"
     }
@@ -1658,7 +1638,6 @@
      "definitionFit": "A tenon is the projecting tongue that fits into a mortise to make a joint."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "joint"
@@ -1726,7 +1705,6 @@
      "definitionFit": "Both nouns name a willingness to do as one is told."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "German"
     }
@@ -1809,7 +1787,6 @@
      "definitionFit": "A retronym is a new label for an old thing, coined because newer technology made the original word ambiguous."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Revised"
     }
@@ -1856,7 +1833,6 @@
      "definitionFit": "Going through someone's pockets means hunting through them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "degrees"
     }
