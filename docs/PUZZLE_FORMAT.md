@@ -149,6 +149,10 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     On a `tiles` `board` typed by its points that is the net of another solid, it is the list of the pairs of cells `[[x, y], [x, y]]` that meet once it is folded
     (Listener 1757's dodecahedron), which the filer works out (`cube.solid_meetings`), or that stand either side of a thick line
     where the preamble says their letters are the same (Listener 1655's honeycomb, `seam`).
+  - Layers' lights may list their own squares too (Listeners 1637, 1746: `lightPaths` `"listed"`, `cube.list_faults`): each layer has the same letters at
+    its edges, so `squareLabels` names a square once in each layer, every part `prints` `nothing`, and `clueGroups` has a list headed with each
+    part's name, whose lights lie wholly in it. Typed in `listener_names_eye.tsv`, the layers one above the other, `down` a piece a layer: its heading, its
+    first and last clue and its rows, `Shelf 1 = A-D: f g h j k; Shelf 2 = E-G: f g h j k`; and in `<id>.parts`, as any layers.
   - A net's lights may list their own squares (`lightPaths`): rings of a `startHidden` page, each round a square of its own (Listener 1405), or squares named by the
     letters along the edges (Listener 1740, `listed` with `edgeLabels`). The parts then say how the net folds and nothing of the lights' names. An `unclued` light through
     every square, "moving a square at a time", is held to squares that share a side on the cube, over its folded edges as well. Faces the page heads alike, "?", are named

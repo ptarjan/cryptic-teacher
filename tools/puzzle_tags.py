@@ -600,7 +600,7 @@ def tags(puzzle):
         "jigsaw-pieces": any(f["kind"] == "piece" for f in puzzle.get("figures") or ()),
         "several-answers": any("answers" in line or "alsoAnswers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
-        "three-ways": bool(third_way.called(puzzle)) or cube.layered(puzzle),
+        "three-ways": bool(third_way.called(puzzle)) or (cube.layered(puzzle) and puzzle.get("lightPaths") != "listed"),
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
         # but for one whose answers run across and down, its diagram empty or not, and one whose answers are a letter each.
         "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and "solid" not in puzzle and not blank \

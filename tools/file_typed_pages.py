@@ -1020,6 +1020,10 @@ def in_the_words(said):
     return said
 
 
+#: A count that says its answer is hyphened, "9, hyphen": no enumeration, and a clue's own words where a page prints it (Listener 3402).
+HYPHEN_TOLD = re.compile(r"\d{1,2}\s*,\s*hyphen(?:ed|ated)?", re.IGNORECASE)
+
+
 def one_spelling(said):
     """A (text, count) with its number of words inside the bracket, "(9, 2 words)" and no count, however the reader set
     it (enumeration.noted_words): what two readings are compared as. Any other (text, count) as it is."""
@@ -9211,15 +9215,45 @@ SQUARES_LAST = re.compile(rf"\s*\(\s*{_SQUARES}\s*\)\s*$")
 NAMES_SEEN = Path(__file__).resolve().parent / "data" / "listener_names_eye.tsv"
 
 
+#: One layer of a NAMES_SEEN row's `down`: the heading over its clues, the first and the last of them, and its rows' names.
+LAYER_ROWS = re.compile(r"\s*([^=;:]*[^=;:\s])\s*=\s*(\w+)-(\w+)\s*:\s*([^;:=]+)")
+
+
+def layered_lists(layers, keys):
+    """({clue key: its layer's place in `layers`}, None) of clues `keys`, in the page's order, each layer's from its first to its last; or
+    (None, why): the layers must take every clue once, in order."""
+    keys, out = list(keys), {}
+    for n, layer in enumerate(layers):
+        if layer["first"] not in keys or layer["last"] not in keys:
+            return None, f"held: no clue {layer['first']} or {layer['last']} for {layer['heading']!r}"
+        under = keys[keys.index(layer["first"]):keys.index(layer["last"]) + 1]
+        if not under or under[0] != next((k for k in keys if k not in out), None) or any(k in out for k in under):
+            return None, f"held: the clues under {layer['heading']!r} do not follow those of the layer before"
+        out.update(dict.fromkeys(under, n))
+    if left := [k for k in keys if k not in out]:
+        return None, f"held: clue {left[0]} is under no layer"
+    return out, None
+
+
 def seen_names(path=NAMES_SEEN):
     """{page: {"names": [[a square's name, "" for none, ...], ...], "axes": (columns, rows) or None, "unclued": "rows", squares or ""}} of
-    NAMES_SEEN's rows that say who looked. A column named "+a" is one whose letter the page prints after its row's."""
+    NAMES_SEEN's rows that say who looked. A column named "+a" is one whose letter the page prints after its row's. Diagrams one
+    above the other whose rows have the same letters each (the layers of a solid, Listener 1637) give `down` a part each, its heading
+    over the clues and the first and last of them: "Shelf 1 = A-D: f g h j k; Shelf 2 = E-G: f g h j k", read as "layers":
+    [{"heading", "first", "last", "rows": (from, to)}]."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
         page, grid, across, down, unclued, who = line.split("\t")
         if not who.strip():
             continue
-        rows, cols, lines = grid.split("/"), across.split(), down.split()
+        layers, lines = [], []
+        for part in down.split(";") if "=" in down else ():
+            m = LAYER_ROWS.fullmatch(part)
+            if not m:
+                raise ValueError(f"{path.name}: {page}: no layer's rows: {part.strip()!r}")
+            layers.append({"heading": m[1], "first": m[2].lower(), "last": m[3].lower(), "rows": (len(lines), len(lines) + len(m[4].split()))})
+            lines += m[4].split()
+        rows, cols, lines = grid.split("/"), across.split(), lines or down.split()
         if cols and ({len(row) for row in rows} != {len(cols)} or len(rows) != len(lines)):
             raise ValueError(f"{path.name}: {page}: its rows and columns are not as many as their names")
         count = iter(range(1, sum(map(len, rows)) + 1))
@@ -9227,7 +9261,7 @@ def seen_names(path=NAMES_SEEN):
                                 else lines[y] + cols[x][1:] if cols and cols[x][0] == "+"
                                 else cols[x] + lines[y] if cols else str(next(count)) for x, ch in enumerate(row)]
                                for y, row in enumerate(rows)],
-                     "axes": (cols, lines) if cols else None, "unclued": unclued}
+                     "axes": (cols, lines) if cols else None, "unclued": unclued, **({"layers": layers} if layers else {})}
     return out
 
 
@@ -9670,6 +9704,8 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
             if not squares:
                 return None, f"held: {name}: light {k} has no list of squares"
             lists.setdefault(k.lower(), {})[name] = squares
+            if HYPHEN_TOLD.fullmatch(count or ""):
+                words, count = f"{words} ({count})", None
             # settled() keys a light by number and direction: all across, numbered in clue order
             light = at.setdefault(k.lower(), f"{len(at) + 1}-across")
             read.setdefault(name, {})[light] = words, count
@@ -9681,15 +9717,21 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     clues, _, _, lines = settled(read)
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
+    layers, under = (named or {}).get("layers") or [], {}
+    if layers:
+        under, why = layered_lists(layers, lists)
+        if why:
+            return None, why
+    spots = [{n: (x, y) for y in range(*layer["rows"]) for x, n in enumerate(square_names[y]) if n} for layer in layers] or [where]
     entries, covered = [], set()
     again, misprinted = any(re.fullmatch(r"\d+-\d+", k) for k in lists), any(map(WRONG_KEY.fullmatch, lists))
     for i, k in enumerate(lists, 1):
         printed = lists[k][min(lists[k])]
-        squares = route_names(printed)
-        if not all(n in where for n in squares):
+        squares, spot = route_names(printed), spots[under.get(k, 0)]
+        if not all(n in spot for n in squares):
             return None, f"held: light {names[k]} lists a square the grid has not: {printed}"
-        covered.update(squares)
-        cells = [{"x": where[n][0], "y": where[n][1]} for n in squares]
+        covered.update(spot[n] for n in squares)
+        cells = [{"x": spot[n][0], "y": spot[n][1]} for n in squares]
         text, count = clues[at[k]]
         # "10-2" is the second clue 10 of a page whose lists each count from 1: every clue there has the number it prints
         if axes and (counted := re.fullmatch(r"(\d+)(?:-\d+)?", k)):
@@ -9707,13 +9749,13 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
     # A page's own list of the squares no clue fills (Listener 1652 uses three in a clue's text alone) must be exactly those left.
     alone = named["unclued"].split(",") if named and named["unclued"] not in ("", "rows") else []
-    if missed := sorted({n for n in where if n not in covered} ^ set(alone), key=str):
+    if missed := sorted({n for spot in spots for n, at in spot.items() if at not in covered} ^ set(alone), key=str):
         return None, f"held: the lists do not cover squares {', '.join(missed)}"
     if solutions:
         grids = {tuple(g) for g in solutions}
         grid = "".join(next(iter(grids)))
         if len(grids) != 1 or len(grid) != rows * cols or not all(
-                grid[y * cols + x].isalpha() for x, y in where.values()):
+                grid[y * cols + x].isalpha() for spot in spots for x, y in spot.values()):
             return None, "held: the typed solution grid is not one full grid of letters"
         for e in entries:
             e["solution"] = "".join(grid[c["y"] * cols + c["x"]] for c in e["cells"]).upper()
@@ -9729,6 +9771,8 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed", **({"marked": marked} if marked else {}),
             **({"oneSquareLights": True} if any(e["length"] == 1 for e in entries) else {}),
             "squareLabels": square_names, "entries": entries,
+            **({"clueGroups": [{"heading": layer["heading"], "lights": [at[k] for k in lists if under[k] == n]}
+                               for n, layer in enumerate(layers)]} if layers else {}),
             **({"unclued": [{"cells": [{"x": x, "y": y} for x in range(cols)]} for y in range(rows)]}
                if named and named["unclued"] == "rows" else {}),
             **({"unclued": [{"cells": [{"x": where[n][0], "y": where[n][1]}]} for n in alone]} if alone else {}), **({"preamble": preamble} if preamble else {})}, None

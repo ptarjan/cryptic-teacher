@@ -155,7 +155,7 @@ def faults(puzzle, lights, rows=()):
     each prints what it says it does (part_faults); a name in a square of no part is on white paper; and each entry's `label`
     is the one all that gives it (labels). `number` stays the whole grid's sequence (puzzle_integrity.check_numbering). On an
     `openGrid` of way `block` they are the layers of a solid, all of one size; so they are where `solid` says it, and a net's lights may list their own squares (cube.path_faults); layers have a numbering
-    that runs on (cube.layer_faults, of the grid's `rows`)."""
+    that runs on (cube.layer_faults, of the grid's `rows`), or clues that list squares of one layer each (cube.list_faults)."""
     if "numberedParts" not in puzzle:
         if isinstance(puzzle.get("edgesMatch"), list):
             return cube.board_faults(puzzle)
@@ -190,7 +190,7 @@ def faults(puzzle, lights, rows=()):
     if block:
         return [] if len({(p["cols"], p["rows"]) for p in parts}) == 1 else ["the layers of a solid are not all of one size"]
     if cube.layered(puzzle):
-        return cube.layer_faults(puzzle, rows)
+        return cube.list_faults(puzzle) if puzzle.get("lightPaths") == "listed" else cube.layer_faults(puzzle, rows)
     out = cube.net_faults(puzzle) if puzzle.get("solid") == "net" else []
     out += [why for part in parts for why in part_faults(puzzle, part, lights)]
     want = labels(puzzle, lights)

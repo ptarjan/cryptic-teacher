@@ -763,6 +763,9 @@ def solid_lines(puzzle):
         return [f"THE LIGHTS RUN THREE WAYS over a board of hexagons: across, down, and {name}, from a square to the one right of it in the "
                 f"row above (column+1, row-1). {name} lights are listed below as down lights under numbers of ours, with their printed names: "
                 f"{entry_id(first)} is {first['label']}. In a clue \"9 {name.lower()}\" is the light printed 9 {name}, and \"down\" is never one of those.", ""]
+    if cube.layered(puzzle) and puzzle.get("lightPaths") == "listed":
+        return [f"THE GRID IS A CUBE, its layers laid out in order ({names}): a square of one lies against the same square of the next. Each "
+                "light is the squares its clue lists, all in the layer its clue is headed with, and the same names stand in every layer.", ""]
     if cube.layered(puzzle):
         first = next((e for e in puzzle["entries"] if cube.way_of(puzzle, e) == "through"), None)
         shut = " ".join(f"{x},{y}" for y, x in sorted(cube.shut_squares(puzzle)))

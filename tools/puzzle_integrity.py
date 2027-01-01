@@ -1806,10 +1806,11 @@ def check_paths(puzzle, flags):
         return
     if way == "listed":
         counted = defaultdict(int)
-        for row in names or []:
-            for name in row:
-                counted[name] += 1
-        if twice := sorted(n for n, k in counted.items() if n and k > 1):
+        layers = puzzle["numberedParts"] if cube.layered(puzzle) else ()    # each layer names its own squares (cube.list_faults)
+        for y, row in enumerate(names or []):
+            for x, name in enumerate(row):
+                counted[name, (cube.place(layers, (y, x)) or (None,))[0]] += 1
+        if twice := sorted(n for (n, _), k in counted.items() if n and k > 1):
             bad(f"squareLabels names two squares {twice[0]!r}")
     for why in lettered.length_faults(puzzle):
         bad(why)

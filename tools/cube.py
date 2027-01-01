@@ -3,7 +3,8 @@ flat. tools/grid_parts.py has the parts themselves.
 
 "layers": the parts, all of one size, are the slabs of a solid in order, and one numbering runs on over them. A light runs
 across or down in one of them, or through, from a square to the like square of each next layer. `throughBars` are the thick sides
-that stop a through light: a string a row, "t" for a square shut off from the like square of the next layer.
+that stop a through light: a string a row, "t" for a square shut off from the like square of the next layer. Layers whose clues
+list their squares (`lightPaths` "listed") have no such lights or numbers (`list_faults`).
 
 "net": the parts are the faces of a cube, folding along the sides where one lies next to another. Which sides meet once it is
 folded is worked out here from how they lie, and never typed. `edgesMatch` is a page whose squares either side of an edge of
@@ -92,6 +93,36 @@ def printed_number(entry):
 def sequence(parts, printed):
     """The numbers of `printed` ({square: number}) in the order the squares come, layer by layer along the rows."""
     return [printed[at] for at in sorted((at for at in printed if place(parts, at)), key=lambda at: place(parts, at))]
+
+
+def list_faults(puzzle):
+    """What is wrong with layers whose clues list their squares by the letters at each layer's own edges (`lightPaths` "listed", Listeners
+    1637 and 1746), which are the same in every layer: the layers are of one size and lie one below another or side by side with the
+    same names, or a black square, at each place; each prints no number; and a `clueGroups` list headed with each layer's name holds
+    just the lights in it, every light wholly in one layer, so that a name means one square."""
+    parts, names = puzzle["numberedParts"], puzzle["squareLabels"]
+    if len({(p["cols"], p["rows"]) for p in parts}) != 1:
+        return ["the layers of a solid are not all of one size"]
+    if SHUT in puzzle or any(p.get("prints") != "nothing" for p in parts):
+        return ["layers whose clues list their squares print no numbers and have no throughBars"]
+    for y in range(parts[0]["rows"]):
+        for x in range(parts[0]["cols"]):
+            if len({names[p["y"] + y][p["x"] + x] for p in parts} - {""}) > 1:
+                return [f"the layers name the square {(x, y)} two ways"]
+    listed = defaultdict(list)
+    for group in puzzle.get("clueGroups") or ():
+        for light in group.get("lights") or ():
+            listed[light].append(group.get("heading"))
+    called = {h for under in listed.values() for h in under}
+    if called != {p["name"] for p in parts}:
+        return ["layers whose clues list their squares have a list of clues headed with each layer's name, and no other"]
+    out = []
+    for e in puzzle["entries"]:
+        light = f"{e['number']}-{e['direction']}"
+        held = {(place(parts, (y, x)) or (None,))[0] for x, y in groups.cells(e)}
+        if held != {parts.index(p) for p in parts if [p["name"]] == listed[light]}:
+            out.append(f"{light} is not wholly in the one layer its clue stands under")
+    return out
 
 
 def layer_faults(puzzle, rows):

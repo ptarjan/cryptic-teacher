@@ -21,6 +21,7 @@ import file_gale_listener
 import drawn_art
 import file_typed_pages
 import gale_listener
+import grid_parts
 import groups
 import paper_notes
 import puzzle_integrity as pi
@@ -647,6 +648,45 @@ check("a grid that is not the named one holds it", "squares are named" in filed_
 check("so does a number printed in a square no list names", "print something" in filed_net(numbers="7 0 2\n")[1])
 five = NET_PARTS.replace("part 6 2 2 2 Face 5 | nothing\n", "").replace("part 4 2 2 2", "part 4 2 4 2")
 check("faces that fold to no cube are refused by the checks", any("fold to a cube" in str(f) for f in paths({"id": "listed-net", **filed_net((five, five))[0]})))
+
+# The layers of a solid, each with the same letters at its edges: a clue's squares are those of the layer it is headed with.
+def shelves(down, lists):
+    """What listed_puzzle makes of two layers, two squares by two, whose clues a, b, ... list `lists`."""
+    with tempfile.TemporaryDirectory() as tmp:
+        table = pathlib.Path(tmp) / "names.tsv"
+        table.write_text(f"page\tgrid\tacross\tdown\tunclued\tlooked\nlistener-1\t../#./../..\ta b\t{down}\t\ta look\n", encoding="utf-8")
+        named = file_typed_pages.seen_names(table)["listener-1"]
+    page = {"preamble": "The two shelves are placed one above the other.", "diagram": {"rows": 2, "columns": 2, "highest_number": None},
+            "labels": {k: k.upper() + "." for k in lists}, "clues": {k: {"clue": f"{said} Words of a clue", "enum": str(len(said.split()))} for k, said in lists.items()}}
+    page["clues"]["b"]["enum"] = "4, hyphen"
+    return file_typed_pages.listed_puzzle({"one": page, "two": page}, [], named=named)
+
+
+SHELF_LISTS = {"a": "af, bg, bf", "b": "bg, af, bf, ag", "c": "ag, af, bf"}
+SHELF_DOWN = "Shelf 1 = A-A: f g; Shelf 2 = B-C: f g"
+body, why = shelves(SHELF_DOWN, SHELF_LISTS)
+check("layers with the same letters file", why is None and [[(c["x"], c["y"]) for c in e["cells"]] for e in body["entries"]] == [
+    [(0, 0), (1, 1), (1, 0)], [(1, 3), (0, 2), (1, 2), (0, 3)], [(0, 3), (0, 2), (1, 2)]], (why, body))
+check("their clues are grouped by layer", body["clueGroups"] == [
+    {"heading": "Shelf 1", "lights": ["1-across"]}, {"heading": "Shelf 2", "lights": ["2-across", "3-across"]}])
+check("a count that says hyphen stays in the clue's words", body["entries"][1]["clue"] == {"text": "Words of a clue (4, hyphen)"}, body["entries"][1]["clue"])
+SHELVES = {"id": "listed-layers", **body, "solid": "layers", "numberedParts": [
+    {"name": f"Shelf {n + 1}", "x": 0, "y": 2 * n, "cols": 2, "rows": 2, "prints": "nothing"} for n in (0, 1)]}
+check("the checks pass it", paths(SHELVES) == [] and grid_parts.faults(SHELVES, {}) == [], (paths(SHELVES), grid_parts.faults(SHELVES, {})))
+check("without the layers a name on two squares is refused", any("names two squares" in str(f) for f in paths(
+    {k: v for k, v in SHELVES.items() if k not in ("solid", "numberedParts")})))
+twice = copy.deepcopy(SHELVES)
+twice["squareLabels"][1][1] = "bf"
+check("so is a name twice in one layer", any("names two squares" in str(f) for f in paths(twice)))
+moved = copy.deepcopy(SHELVES)
+moved["entries"][0]["cells"][0]["y"] = 2
+check("a light in two layers is refused", any("not wholly in the one layer" in f for f in grid_parts.faults(moved, {})))
+headless = copy.deepcopy(SHELVES)
+headless["clueGroups"][0]["heading"] = "Shelf 9"
+check("so is a list headed with no layer", any("headed with each layer's name" in f for f in grid_parts.faults(headless, {})))
+check("a square a layer's own clues leave out holds it", "do not cover" in shelves(SHELF_DOWN, {**SHELF_LISTS, "a": "af, bf"})[1])
+check("so does a clue under no layer", "under no layer" in shelves("Shelf 1 = A-A: f g; Shelf 2 = B-B: f g", SHELF_LISTS)[1])
+check("and layers out of the clues' order", "do not follow" in shelves("Shelf 1 = B-C: f g; Shelf 2 = A-A: f g", SHELF_LISTS)[1])
 
 # A reader's page loads whole or as the bare object, and one that does not read is named, not counted as absent.
 with tempfile.TemporaryDirectory() as tmp:
