@@ -2051,6 +2051,8 @@ tree.
   clues; they are drawn white, with lines between the `s` squares alone, and the area's edge drawn (`blank_faults`).
   Readers type them `#` in `<id>.grid`, with no bar against them, and two rows of
   `tools/data/listener_shape_eye.tsv` give the area. Where the preamble has the solver put letters there, they are `unclued` instead.
+  The bars make runs of holes inside a grid (Listener 4038): laying `blank` takes its squares out of `unclued` and
+  `unnumberedRuns` (`file_typed_pages.off_blank`).
 - `board` is the shape of a grid that is no rectangle of squares. Rows, columns, entries, `bars` and answers stay as in
   any puzzle; only the drawing and the arrow keys follow the shape (`web/app/board.js`). It goes with `lightPaths: line`
   and `squareLabels`, which hold the printed numbers (`puzzle_integrity.board_faults`). `tools/file_typed_pages.py --boards` files a typed page

@@ -9143,6 +9143,42 @@ def shape_values(readings):
     return out, None
 
 
+def off_blank(puzzle):
+    """Take the squares of the puzzle's `blank` out of its `unclued` lights and its `unnumberedRuns`: the grid's bars make a
+    run of a hole the page prints white (Listener 4038), and it holds no letter. What is left of a light either side of a
+    hole is a light where it is two squares or more, else no light. A light with a `solution` is left whole, for
+    puzzle_integrity.blank_faults to refuse."""
+    import reconstruct_grid as rg
+    holes = {(y, x) for y, row in enumerate(puzzle["blank"]) for x, ch in enumerate(row) if ch in "os"}
+
+    def pieces(cells):
+        runs = [[]]
+        for cell in cells:
+            if cell in holes:
+                runs.append([])
+            else:
+                runs[-1].append(cell)
+        return [tuple(run) for run in runs if len(run) > 1]
+    lights, runs = [], []
+    for light in puzzle.get("unclued") or ():
+        cells = [(c["y"], c["x"]) for c in light.get("cells") or ()]
+        if light.get("solution") or not holes & set(cells):
+            lights.append(light)
+        else:
+            lights += [{**light, "cells": [{"x": x, "y": y} for y, x in piece]} for piece in pieces(cells)]
+    for run in puzzle.get("unnumberedRuns") or ():
+        cells = rg.run_cells(run)
+        if holes & set(cells):
+            runs += [{"x": p[0][1], "y": p[0][0], "direction": run["direction"], **({"length": len(p)} if len(p) > 2 else {})} for p in pieces(cells)]
+        else:
+            runs.append(run)
+    for key, left in (("unclued", lights), ("unnumberedRuns", runs)):
+        if left:
+            puzzle[key] = left
+        else:
+            puzzle.pop(key, None)
+
+
 def lay_shapes(puzzle, values):
     """Put the attributes `values` (shape_values) on `puzzle`, those of its clues on their entries; why the page is held,
     or None."""
@@ -9153,6 +9189,8 @@ def lay_shapes(puzzle, values):
         if why := lay(puzzle, values.get(attribute, none)):
             return why
     puzzle.update({attribute: value for attribute, value in values.items() if attribute not in of_clues})
+    if "blank" in values:
+        off_blank(puzzle)
     if "board" in values and not puzzle.get("lightPaths"):
         # a board prints its numbers itself: each is the one of the light that starts there
         starts = {(e["position"]["x"], e["position"]["y"]): str(e["number"]) for e in puzzle["entries"]}

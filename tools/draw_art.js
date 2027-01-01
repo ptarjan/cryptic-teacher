@@ -28,8 +28,8 @@ const SQUARE = 40, EDGE = 30;
   let squares = "";
   if (!board) {
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const blank = ((puzzle.blank || [])[y] || "")[x] === "o";
-      if (isWhite(x, y)) squares += `<rect x="${x * SQUARE}" y="${y * SQUARE}" width="${SQUARE}" height="${SQUARE}" fill="#fff" stroke="#999" stroke-width="1"/>`;
+      const paper = ((puzzle.blank || [])[y] || "")[x], blank = paper === "o";
+      if (isWhite(x, y) || paper === "s") squares += `<rect x="${x * SQUARE}" y="${y * SQUARE}" width="${SQUARE}" height="${SQUARE}" fill="#fff" stroke="#999" stroke-width="1"/>`;
       else if (!blank && !(art.through && art.through(x, y))) squares += `<rect x="${x * SQUARE}" y="${y * SQUARE}" width="${SQUARE}" height="${SQUARE}" fill="#000"/>`;
     }
     if (!art.alone) squares += `<rect width="${cols * SQUARE}" height="${rows * SQUARE}"/>`;
