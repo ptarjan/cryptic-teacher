@@ -122,8 +122,10 @@ def definition_lights(puzzle):
     with no wordplay or a cryptic one, not printed, graded, reopened or looked
     at, and not part of a linked answer, one a themed puzzle alters (the
     crossings spell the altered form, so a solver from the clue always differs),
-    a light holding the answers of several clues (the prompt shows only one)
-    or one whose clue only points at another ("See 9D.": the prompt does not show that one)."""
+    a light holding the answers of several clues (the prompt shows only one),
+    one whose clue only points at another ("See 9D.": the prompt does not show that one)
+    or one the preamble defines (`definedByPreamble`: "Team C" is a row of a league table the
+    prompt does not show, Listener 3342)."""
     if provenance.solution_origin_from_file(puzzle) != "model" or puzzle.get("numeric") is True:
         return []
     skip = settled_ids(puzzle) | set(leader_of(puzzle["entries"]))
@@ -132,6 +134,7 @@ def definition_lights(puzzle):
         ann = e.get("annotation")
         if (entry_id(e) in skip or not isinstance(ann, dict) or not letters(e.get("solution"))
                 or e.get("alteration") or shares_light(e) or len(e.get("group") or []) > 1
+                or ann.get("definedByPreamble") is True
                 or not (e.get("clue") or {}).get("text") or points_on(e["clue"]["text"])):
             continue
         wp = ann.get("wordplay")

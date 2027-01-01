@@ -47,6 +47,13 @@ for said, want in (("See 9D.", ["16-across"]), ("See 2 (6)", ["16-across"]), ("S
     check(f"a light is looked at unless its clue only points at another: {said}",
           [entry_id(e) for e in S.definition_lights(points)] == want)
 
+# Listener 3342's 20 across: "Team C", whose letters are a row of the league table the preamble describes. Shown the clue
+# alone, the second solver said CLIQUE and the right answer, POINTE, was blanked.
+themed = copy.deepcopy(base)
+next(e for e in themed["entries"] if entry_id(e) == "12-across")["annotation"] = {"definedByPreamble": True}
+check("a light the preamble defines is not looked at",
+      [entry_id(e) for e in S.definition_lights(themed)] == ["16-across"])
+
 # What the second solver is shown: the clue, its enumeration and crossing letters.
 text = S.prompt_text(base, S.definition_lights(base))
 lines = text.split("\n")
