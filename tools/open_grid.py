@@ -130,8 +130,10 @@ CITES_SAID = re.compile(
 UNLISTED_BLACK = re.compile(r"\bsquares\s+not\s+listed\s+are\s+to\s+be\s+blacked\s+(?:in|out)\b", re.I)
 #: One reference to a square, and the list of them that a clue of such a page begins or ends with: two letters, the names
 #: of its column and row along the edges (`edgeLabels`; "Gb", Listener 1586, whose rows have small ones), or four figures, two of the column and two of the row, from 0.
-REF = r"(?:[A-Z]{2}|[A-Z][a-z]|\d{4})"
-REFS = rf"{REF}(?:\s*[,;.]\s*{REF})+"
+#: One list keeps to one of these, so "BX. It's" ends its list at BX (Listener 1522).
+REF_SHAPES = ("[A-Z]{2}", "[A-Z][a-z]", r"\d{4}")
+REF = f"(?:{'|'.join(REF_SHAPES)})"
+REFS = "(?:" + "|".join(rf"{ref}(?:\s*[,;.]\s*{ref}\b)+" for ref in REF_SHAPES) + ")"
 
 
 def printed_refs(item):

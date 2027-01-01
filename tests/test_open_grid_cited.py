@@ -55,6 +55,14 @@ def test_a_list_parted_by_full_stops_may_stand_in_brackets():
     assert open_grid.CITES_SAID.search("(Each word is clued by its individual letters, e.g., GT would mean the centre square.)")
 
 
+def test_a_short_word_after_the_list_is_none_of_its_squares():
+    """Listener 1522: the clue's own first word may be a capital and a small letter, as no reference before it is."""
+    for text in ("LS, LX, EX. It's an extra", "LS, LX, EX. We hear of it", "LS, LX, EX. Isle"):
+        assert open_grid.printed_refs({"clue": {"text": text}}) == ["LS", "LX", "EX"], text
+    assert open_grid.printed_refs({"clue": {"text": "An extra (LS, LX, EX)"}}) == ["LS", "LX", "EX"]
+    assert open_grid.printed_refs({"clue": {"text": "0413, 0510. 12 of them"}}) == ["0413", "0510"]
+
+
 def test_the_rows_may_have_small_letters():
     """Listener 1586: "Gb" is column G and row b."""
     p = page()
