@@ -177,7 +177,8 @@ import { signNote } from "./turned.js";
     return dsrc ? { ...ann, definitionSource: h.definitionSource, definitionClue: (dsrc.clue && dsrc.clue.text) || "" } : ann;
   };
   // What the clue itself solves to: `alteration.from` where the grid holds something else, else the solution.
-  const clueAnswer = (e) => (e.alteration && e.alteration.from) || (e.solution || "").replace(/_/g, " ");    // "_": a space in a square
+  // "_": a space in a square.
+  const clueAnswer = (e) => (e.alteration && e.alteration.from) || (e.solution || "").replace(/_/g, " ");
   // A definition's `at` counts code points (a Python str index); a JS string index counts UTF-16 units. This
   // converts one to the other.
   export const cpToIdx = (s, at) => {

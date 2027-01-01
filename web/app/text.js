@@ -60,7 +60,7 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
   const MARK_CLASS = "'\\-";
   // `punctuationSquares`: a space, an apostrophe, a hyphen or "!" of an answer takes a square: PUNCTUATION_MARKS in
   // tools/source_rows.py. The space is held as "_" and drawn as the visible space.
-  export const hasPunctuation = () => !!(S.P && S.P.punctuationSquares);
+  const hasPunctuation = () => !!(S.P && S.P.punctuationSquares);
   const PUNCTUATION_CLASS = "_'!\\-";
   const asPunctuated = (s) => (s || "").replace(/\s/g, "_").replace(/[\u2018\u2019\u2032\u00b4]/g, "'")
     .replace(/[\u2010\u2011\u2013\u2014\u2212]/g, "-").normalize("NFD").replace(/\p{M}/gu, "");
