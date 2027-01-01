@@ -147,6 +147,23 @@ def unentered(preamble, lines, sizes):
 #: also appears as a 12th unnumbered entry)", over eleven clue lines (Listener 3591).
 ONE_MORE = re.compile(rf"\balso\s+appears\s+as\s+an?\s+(\d+)(?:st|nd|rd|th)\s+(?:unnumbered|un-?clued)\s+{LIGHTS}\b", re.IGNORECASE)
 
+#: Each clue line but those of the perimeter's four lights gives two answers, and a phrase the solver completes stands at
+#: numbered lights no line clues: "The perimeter entries (each of two words) are clued normally; ... Every other clue is
+#: really two clues ... complete the six-word phrase at 24 across, 12 down" (Listener 3535).
+TWO_BUT_ROUND = re.compile(r"\bperimeter\s+entries\b[^.;]*\bare\s+clued\s+normally\b.*\bevery\s+other\s+clue\s+is\s+really\s+two\s+clues\b", re.IGNORECASE)
+PHRASE_AT = re.compile(r"\bcomplete\s+the\s+\w+-word\s+phrase\s+at\s+((?:(?:,|and|\s)*\d+\s+(?:across|down)\b)+)", re.IGNORECASE)
+#: The four sides are a quotation, and its author goes in lights named by letters: "The perimeter quotation (whose author should
+#: be entered in X and Y across)"; the clues that print no count are to answers of one length, "a hidden jumble of a
+#: four-letter solution" (Listener 3615).
+ROUND_QUOTED = re.compile(r"\bperimeter\s+quotation\s+\(whose\s+author\s+should\s+be\s+entered\s+in\s+([A-Z](?:(?:,\s*|\s+and\s+)[A-Z])*)\s+(?:across|down)\)")
+UNPRINTED_SIZE = re.compile(rf"\bthese\s+clues\s+contain\s+a\s+hidden\s+jumble\s+of\s+an?\s+{COUNT}-letter\s+solution\b", re.IGNORECASE)
+#: Clues torn in two and pasted to halves of others: "giving thirty-two new 'scrambled' clues ... The numerals give the length of
+#: the word as originally clued" (Listeners 1612, 1741). Each line prints the lengths of two words, and each word is in two lines.
+TORN = re.compile(rf"\bthe\s+fragments\s+were\s+then\s+pasted\s+together\b.*\bgiving\s+{COUNT}\s+new\s+\W?scrambled\W?\s+clues\b", re.IGNORECASE)
+#: Clue lines whose answers go in one square each, which is no light: "answers to two further clues must be replaced by a
+#: single-letter grid entry" (Listener 3655).
+ONE_SQUARE = re.compile(rf"\banswers\s+to\s+{COUNT}\s+(?:further\s+)?clues\s+must\s+be\s+replaced\s+by\s+a\s+single-letter\s+grid\s+entry\b", re.IGNORECASE)
+
 #: The words a line clues are not those entered, and its count is of the word clued: "leads to a business name whose partner
 #: is to be inserted ... Numbers in brackets refer to the clued words" (Listener 1727)
 OTHER_ENTERED = re.compile(r"\bwhose\s+\w+\s+(?:is|are)\s+to\s+be\s+(?:inserted|entered)\b", re.IGNORECASE)
@@ -240,6 +257,23 @@ def loose_misfit(preamble, lines, sizes, altered=None):
             return why
     if not unclued and (more := ONE_MORE.search(text)) and int(more[1]) == len(answers) + 1:
         unclued = 1
+    printed = [bool(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) for line in answers]
+    if not unclued and (torn := TORN.search(text)):
+        said = [sum(map(int, re.findall(r"\d+", part))) for line in answers
+                for part in re.split(r"(?<![,\s])\s+", ((line.get("clue") or {}).get("enumeration") or "").strip())]
+        return None if len(answers) == len(sizes) == number(torn[1]) and Counter(said) == Counter([*sizes, *sizes]) else \
+            "the two lengths each torn clue prints are not those of every light twice"
+    if TWO_BUT_ROUND.search(text) and (at := PHRASE_AT.search(text)) and not any(printed):
+        want = 2 * len(answers) - 4 + len(re.findall(r"\d+", at[1]))
+        return None if len(sizes) == want else f"{len(sizes)} lights with no clue, where the double clues, the perimeter and the phrase make {want}"
+    if not any(printed) and (single := ONE_SQUARE.search(text)):
+        want = len(answers) - number(single[1]) + unclued
+        return None if len(sizes) == want else f"{len(sizes)} lights with no clue, where the clue lines and preamble make {want}"
+    if not unclued and (quoted := ROUND_QUOTED.search(text)) and (unprinted := UNPRINTED_SIZE.search(text)):
+        want = Counter(sum(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) or number(unprinted[1]) for line in answers)
+        spare = len(sizes) - 4 - len(re.findall(r"\b[A-Z]\b", quoted[1]))
+        return None if spare == len(answers) and not want - Counter(sizes) else \
+            "the lights with no clue are not those of the clue lines, the perimeter and its author"
     if ALTERNATE.search(text):
         if unclued:
             return "a chain clued at alternate words, beside a count of unclued lights"
