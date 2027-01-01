@@ -2394,6 +2394,8 @@ tree.
   degrees" (Listener 3502) each empty square faces an empty one (`open_grid.unpaired`). The writer sets the key itself on a `plain` or
   `either` page whose preamble says it outright, "Blocks as well as bars are used", "blacken all unfilled cells"
   (`source_rows.blocks_stated`), and such a page without it is refused. A page may have `barsToAdd` too (Listener 4145).
+  A `plain` page with no bars whose clues are numbered, or "clued in numerical order", is filed from its printed solution by `hand_answers.py --grids`
+  (`tools/added_blocks.py`, Listeners 2997 and 3710): the blocks printed there are its `fullSquares`, and its lines are answered by the runs between them.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights

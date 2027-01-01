@@ -111,6 +111,10 @@ Where the preamble numbers the shaded squares in the order they are visited, 1-6
 3257), type the numbers printed with the solution in the grid's "visits": [[1, 48, ...], ...], a list a row. The lettered clues' answers
 are read along them, each from the square that shows its letter.
 
+Where the page has the solver add the blocks of an empty grid (tools/added_blocks.py, Listeners 2997 and 3710), the blocks are those its solution
+prints, held to all the preamble says of them, and each clue has the light its list gives it between them, held to its count and, with the
+letters' values typed in the grid's `note`, to its sum.
+
 An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). Radials a preamble has read in and out
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
 (tools/lettered_sums.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
@@ -136,6 +140,7 @@ import re
 import sys
 from pathlib import Path
 
+import added_blocks
 import answer_typo
 import based_lights
 import clash_symbols
@@ -815,7 +820,8 @@ def typed_grid(puzzle, grids):
                 for y in range(puzzle["dimensions"]["rows"])]
     else:
         want = archive.trove_solution_ocr.puzzle_grid(puzzle)
-    if black := open_grid.blacked(puzzle):      # drawn blank, and printed black in the solution
+    # drawn blank, and printed black in the solution
+    if black := left_empty(puzzle) if added_blocks.stated(puzzle) else open_grid.blacked(puzzle):
         want = ["".join("#" if (x, y) in black else ch for x, ch in enumerate(row)) for y, row in enumerate(want)]
     if ["".join("#" if ch == "#" else "." for ch in r) for r in rows] != want:
         off = [f"row {i + 1}" for i, w in enumerate(want)
@@ -1204,6 +1210,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if open_grid.two_fills(puzzle) and not puzzle.get(full_squares.KEY):    # the solver fills in the blacks its solution prints
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in open_grid.two_fill_blacks(
                 puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
+        if added_blocks.stated(puzzle) and not puzzle.get(full_squares.KEY):    # the solver's blocks are those its solution prints
+            puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in added_blocks.blacks(
+                puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
         spelled = None if why else named_by_letters(puzzle, readings)[1]
@@ -1254,6 +1263,15 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 out["refused"].append((pid, why))
                 continue
             told, whole = {}, told
+            fill_ = whole | fill_
+        elif not told and added_blocks.stated(puzzle):      # the runs between the blocks are the clues' lights
+            whole, why = added_blocks.answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
+                squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])},
+                [g.get("note") for r in readers for g in readings[r]], [(f"{k}-offgrid", item, way) for k, (item, way) in enumerate(
+                    open_grid.headings(puzzle), 1)])
+            if why:
+                out["refused"].append((pid, why))
+                continue
             fill_ = whole | fill_
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
