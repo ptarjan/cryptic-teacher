@@ -534,7 +534,8 @@ def squares_named(told, rows, names, lines, typed):
 
 def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxed=frozenset()):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page of several diagrams, or (None, (), why). `laid`: the
-    reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s."""
+    reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s;
+    `boxed` the squares seen framed on the page and in no light (fgl.boxed_seen), filed as unclued ones."""
     import reconstruct_grid as rg
     if told["keys"].get("solid") == "layers":
         return layered_page(fgl, laid, loose, told, rows, names, preamble, called or {}, boxed)
@@ -569,7 +570,12 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
         if len(cells) == 2 and part.get("prints") not in grid_parts.NAMELESS and not (
                 {(part.get("name"), name, way), (part.get("name"), name, None)} & shorts if listed else (name, way) in clued):
             runs.append((way, cells))
-    lights = rg.light_cells(rg.shut(rows, runs))
+    # a run that lies wholly in squares seen boxed in, as across a frame two squares wide, is no light
+    framed = [(way, cells) for (_, way), cells in every.items() if set(cells) <= set(boxed)]
+    runs = [run for run in runs if run not in framed]
+    lights = rg.light_cells(rg.shut(rows, runs + framed))
+    if lit := sorted(set(boxed) & {at for cells in lights.values() for at in cells}):
+        return None, (), f"seen boxed in, and in a light: {lit[:3]}"
     called = grid_parts.labels(shape, lights)
     ids = {(way, cells[0]): f"{n}-{way}" for (n, way), cells in lights.items()}
     unclued = set(told["unclued"]) if isinstance(told["unclued"], list) else set()
@@ -604,7 +610,9 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     bare |= {ids[at] for clue in own.values() for at in clue.get("group", ()) if at not in own and at not in together}
     given = {ids[at]: {**clue, "group": [ids[a] for a in clue["group"]]} if "group" in clue else clue
              for at, clue in own.items()} | {lid: {"text": "", "noCluePrinted": True} for lid in bare}
-    puzzle = fgl.build({**laid, "clues": given}, rg.shut(rows, runs), rows, runs)
+    puzzle = fgl.build({**laid, "clues": given}, rg.shut(rows, runs + framed), rows, runs)
+    if boxed:
+        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells]} for cells in fgl.boxed_lights(rows, boxed)]
     for e in puzzle["entries"]:
         at, lid = (e["direction"], (e["position"]["y"], e["position"]["x"])), f"{e['number']}-{e['direction']}"
         e["label"] = re.sub(r"(?<=\d)([AD])(?= )", r"\1R", called[at], count=1) if at in back else called[at]

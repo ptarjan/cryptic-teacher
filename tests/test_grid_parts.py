@@ -31,7 +31,7 @@ THREE = "part 0 0 3 3 one | names\npart 4 0 3 3 two | names\npart 8 0 3 3 three 
 SPLIT = "# ACROSS\n" + "".join(f"- [{n}] p{n} : q{n} : r{n}\n" for n in "ABC") + "# DOWN\n" + "".join(f"- [{n}] p{n} : q{n} : r{n}\n" for n in "abc")
 
 
-def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second=None):
+def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second=None, boxed=frozenset()):
     """(the puzzle, why) of a page two readers typed so; `second` {ending: text} is what the second one typed otherwise."""
     with tempfile.TemporaryDirectory() as tmp:
         stems = [Path(tmp, reader) for reader in "ab"]
@@ -48,7 +48,7 @@ def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second
         return None, why
     laid = {"id": "listener-9999", "number": 9999, "name": "Made up", "date": "2000-01-01", "source": {"url": "u"},
             "clues": {k: {"text": text, "enumeration": count} for k, (text, count) in (clues or {}).items()}}
-    puzzle, _, why = parted_pages.parted_page(fgl, laid, items or [], *got, preamble)
+    puzzle, _, why = parted_pages.parted_page(fgl, laid, items or [], *got, preamble, boxed=boxed)
     return puzzle, why
 
 
@@ -569,6 +569,21 @@ def test_two_like_grids_share_each_clue_and_a_shortened_answer_is_read_whole():
     fill["1-across"]["from"] = "CAAZT"     # A and Z go before entry, and the clue is to the whole word
     assert apply_solution.loose_fill(copy.deepcopy(p), fill)[1] == []
     assert fill["1-offgrid"]["answer"] == "CAAZTSAG" and fill["2-offgrid"]["answer"] == "APEOLE"    # the left grid's first
+
+FRAMED = ".bb.#....\nr.r.#....\nrb+.#....\n....#....\n"
+
+
+def test_a_frame_in_the_middle_of_a_part_is_in_no_light():
+    """Listener 1508: a frame two squares wide and two deep stands in the middle of each face, and the clues are for what runs round it."""
+    parts, loose = "part 0 0 4 4 I | nothing\npart 5 0 4 4 II | nothing\npaper white\nclues loose\n", "- [1] Made up (4)\n"
+    inside = {(y, x) for y in (1, 2) for x in (1, 2)}
+    p, why = page(FRAMED, "", parts, loose=loose, boxed=inside)
+    assert not why and len(p["entries"]) == 4 + 8, why
+    assert {(c["y"], c["x"]) for light in p["unclued"] for c in light["cells"]} == inside
+    unseen, why = page(FRAMED, "", parts, loose=loose)
+    assert not why and len(unseen["entries"]) == 4 + 4 + 8 and "unclued" not in unseen
+    assert "in a light" in page(FRAMED, "", parts, loose=loose, boxed=inside | {(0, 0)})[1]
+
 
 if __name__ == "__main__":
     import _calls
