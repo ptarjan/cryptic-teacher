@@ -27,7 +27,8 @@ origin stays as it was; a model-solved file's solutions.printed takes the answer
 hint that no longer checks against a replaced light goes, so its leader is annotated again.
 
 A clue line (`<id> 16offgrid WORD`) whose answer the preamble says goes into an `openGrid` as another word
-is given as `ANSWER>ENTRY` (Listener 3841), which files the `alteration` with the entry.
+is given as `ANSWER>ENTRY` (Listener 3841), which files the `alteration` with the entry. So is a light's answer the preamble has
+stirred before entry ("listener-3689 1D FAYRIE>FIAERY", tools/stirred_lights.py).
 
     python3 tools/hand_answers.py --turn [--apply] answers.txt
 
@@ -211,6 +212,7 @@ import source_rows
 import square_sums
 import square_values
 import squares_in_turn
+import stirred_lights
 import unannounced_signs
 import unclued_counts
 import web_clue_proof
@@ -235,8 +237,41 @@ def parse(text):
         if not m:
             raise ValueError(f"line {n}: {raw!r} is not '<puzzle id> <light> <ANSWER>'")
         d = {"a": "across", "d": "down"}.get(m["dir"].lower(), m["dir"].lower())
-        out.append((m["id"].lower(), int(m["num"]), d, re.sub(rf"[^{LETTERS}/{'>' if d == 'offgrid' else ''}]", "", m["word"].upper())))
+        out.append((m["id"].lower(), int(m["num"]), d, re.sub(rf"[^{LETTERS}/>]", "", m["word"].upper())))
     return out
+
+
+def stirred_rows(puzzle, rows):
+    """(`rows` with the letters entered for each ANSWER>ENTRY, {(number, direction): ANSWER} of those, None), or (rows, {}, why) where
+    the puzzle has no answer stirred before entry (stirred_lights) or a line is no such answer."""
+    out, answers = [], {}
+    for row in rows:
+        if row[2] != groups.OFF_GRID and ">" in row[3]:
+            answer, _, entered = row[3].partition(">")
+            if not stirred_lights.said(puzzle):
+                return rows, {}, f"{row[3]}: the preamble of {puzzle['id']} has no answer stirred before entry"
+            if not stirred_lights.alteration(answer, entered):
+                return rows, {}, f"{entered} is not the letters of {answer} in another order"
+            answers[row[1], row[2]] = answer
+            row = (*row[:3], entered)
+        out.append(row)
+    return out, answers, None
+
+
+def stir(puzzle, rows, answers):
+    """Put the alteration of each of `answers` (stirred_rows) on its light, filled by now, and take one off a light of `rows` with
+    none; what is then wrong, or None."""
+    for e in puzzle["entries"]:
+        if (e["number"], e["direction"]) not in {(r[1], r[2]) for r in rows}:
+            continue
+        was, now = e.get("alteration"), answers.get((e["number"], e["direction"]))
+        if now:
+            e["alteration"] = stirred_lights.alteration(now, e["solution"])
+        elif stirred_lights.stirred(e):
+            del e["alteration"]
+        if was != e.get("alteration"):
+            e.pop("annotation", None)    # it explained another answer
+    return "; ".join(stirred_lights.faults(puzzle)) or None
 
 
 def drop_refuted(solutions, lid):
@@ -668,6 +703,10 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
             out["refused"] += [(r, f"{pid} is not filed") for r in items]
             continue
         puzzle = read_puzzle_file(path)
+        items, stirred, why = stirred_rows(puzzle, items)
+        if why or stirred and (model or turned):
+            out["refused"] += [(r, why or "ANSWER>ENTRY is for answers read in print") for r in items]
+            continue
         lines = [r for r in items if r[1:3] != SQUARES]
         if pid in squares:
             puzzle[full_squares.KEY] = squares[pid]
@@ -696,7 +735,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
                                if not any(r == x[0] for x in out["refused"])]
             continue
         follow_lines(puzzle, was)
-        why = post and writeup_detail(puzzle, post) or any(r[2] == groups.OFF_GRID for r in lines) and rung_fault(puzzle)
+        why = stirred_lights.said(puzzle) and stir(puzzle, lines, stirred) or post and writeup_detail(puzzle, post) or any(r[2] == groups.OFF_GRID for r in lines) and rung_fault(puzzle)
         if not why and full_squares.KEY in puzzle:
             why = squares_fault(puzzle) or "; ".join(
                 said for s in squares.get(pid) or () if "slip" in s for said in [slip_unproved(s, get)] if said)

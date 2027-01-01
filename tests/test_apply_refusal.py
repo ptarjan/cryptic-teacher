@@ -508,6 +508,7 @@ promised = lambda said, froms=(), **kw: apply_solution.check_promised({"preamble
 one_space = "NOTE.—In one space an anagram is required."
 check("a promised anagram that no answer is entered as is refused", "no answer gives a \"from\"" in "".join(promised(one_space)))
 check("so is a count of answers to be jumbled", promised("Ten answers must be jumbled before entry."))
+check("so is a count of the lights just named (Listener 3689)", promised("Six-letter radials read inwards, but eight of these must be stirred before entry."))
 check("an answer with its from passes", not promised(one_space, {"27-across": "TROCHE"}))
 check("notAltered lets a fill with none stand", not promised(one_space, stand={"27-across"}))
 check("a clue that holds a jumble promises no altered answer", not promised(

@@ -111,6 +111,7 @@ import two_routes
 import shared_signs
 import letter_sums
 import square_values
+import stirred_lights
 import stowaways
 import groups
 import heading_code
@@ -2537,7 +2538,8 @@ def check_promised(puzzle, froms, stand=()):
     """A fill that alters no answer though the preamble says some go in as anagrams (JUMBLES_PROMISED), as a problem: the light
     meant was forced from its crossings (ROTULE for "Lozenge containing 18 ingredients", which is TROCHE entered as ROTCHE).
     `stand`: the entry ids the fill says go in as clued (its "notAltered"); any one lets the fill stand."""
-    said = JUMBLES_PROMISED.search(preamble_grants.stated(puzzle) or "")
+    text = preamble_grants.stated(puzzle) or ""
+    said = JUMBLES_PROMISED.search(text) or stirred_lights.STATED.search(text)
     if not said or stand or any(dict(froms).values()):
         return []
     return [f"the preamble says {said[0]!r}, but no answer gives a \"from\", so none goes in as an anagram. Find the light meant: "

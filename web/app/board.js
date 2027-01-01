@@ -17,17 +17,19 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
 
   // Row 0 is the outer ring and column 0 the first segment clockwise from twelve o'clock. A ring of fewer segments
   // than the outer one (`rings`) has squares several columns wide, each held at its first column; `turned` is how many
-  // columns past the top each ring's first line stands. Under an `arrow` the first segment stands in the middle at the
-  // top. A `numberRing` is one more ring outside row 0, row -1 here, and no row of the puzzle.
+  // columns past the top each ring's first line stands, and `halved` names the squares a line cuts in two.
+  // Under an `arrow` the first segment stands in the middle at the top. A `numberRing` is one more ring outside row 0,
+  // row -1 here, and no row of the puzzle.
   // With `sides` each ring line runs straight from spoke to spoke, so many of them, the first at the top. `centre` is what the
   // page has inside the innermost ring: how `deep` in radius, and its `fill`. On a `spiral` each ring runs on into the
   // one inside it, as the groove of a record does, and black fills what is left of the outer circle and the inner.
-  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow, sides, centre, spiral }, { blank } = {}) {
+  function round({ cols, rows }, { rings, turned, halved, numberRing, sectors = [], arrow, sides, centre, spiral }, { blank } = {}) {
     const turn = 2 * Math.PI / cols;
     const from = arrow ? -turn / 2 : 0;
     const wide = Array.from({ length: rows }, (_, y) => (rings ? cols / rings[y] : 1));
+    const cuts = new Set((halved || []).map(String)), finer = new Set((halved || []).map(([, y]) => y));
     // The hole in the middle is as big as the narrowest square needs.
-    const label = centre ? centre.deep : Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
+    const label = centre ? centre.deep : Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w / (finer.has(y) ? 2 : 1) * turn) - (rows - y - 0.5)));
     const hole = label + (spiral ? 1 : 0);   // where the innermost ring begins
     if (numberRing) wide[-1] = 1;
     const rim = hole + rows + (numberRing ? 1 : 0);
@@ -40,9 +42,11 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
     };
     const arc = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => point(r, a + (b - a) * i / n));
     const circle = (r) => Array.from({ length: 97 }, (_, i) => point(r + i / 96, i * Math.PI / 48));   // of a spiral's page
+    const whole = (x, y) => (x - (x - ((turned || [])[y] || 0) + cols) % wide[y] + cols) % cols;
+    const span = (x, y) => (cuts.has(`${whole(x, y)},${y}`) ? wide[y] / 2 : wide[y]);   // of the square column x runs through
     const first = (x, y) => {
-      const past = (turned || [])[y] || 0;
-      return (x - (x - past + cols) % wide[y] + cols) % cols;
+      const at = whole(x, y), half = span(x, y);
+      return (at + ((x - at + cols) % cols < half ? 0 : half)) % cols;
     };
     return {
       width: 2 * mid,
@@ -54,7 +58,7 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
         { points: [...arc(winds, 0, 2 * Math.PI, 96), ...circle(r).reverse()], fill: "black" }))
         : centre && centre.deep ? [{ points: arc(hole, 0, 2 * Math.PI, 96), fill: centre.fill || "paper" }] : [],
       square(x, y) {
-        const out = hole + rows - y, a = from + x * turn, b = a + wide[y] * turn, n = ARC * wide[y];
+        const out = hole + rows - y, a = from + x * turn, b = a + span(x, y) * turn, n = ARC * span(x, y);
         const across = (out - 0.5) * (b - a), outline = { t: arc(out, a, b, n), r: [point(out, b), point(out - 1, b)],
           b: arc(out - 1, b, a, n), l: [point(out - 1, a), point(out, a)] };
         // Round a small centre, or none, a square narrows to a wedge: its letter stands where it is widest.
@@ -71,7 +75,7 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
       },
       step(x, y, dx, dy) {
         if (dx && spiral) return [(x + dx + cols) % cols, y + Math.floor((x + dx) / cols)];
-        if (dx) return [(x + dx * wide[y] + cols) % cols, y];
+        if (dx) return [dx > 0 ? (x + span(x, y)) % cols : first((x - 1 + cols) % cols, y), y];
         return wide[y + dy] ? [first(x, y + dy), y + dy] : [x, y + dy];
       },
       // Each name lies along its sector's edge, turned over below the middle so that it reads left to right.

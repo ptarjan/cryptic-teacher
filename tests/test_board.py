@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import apply_solution
 import file_typed_pages as typed
 import puzzle_integrity as pi
+import ring_lights
 import solve_packet
 
 
@@ -209,7 +210,25 @@ refuses(RING, "a square the turned ring has not", "is inside the square held at"
 refuses(RING, "a turn as wide as a square", "how many columns past the top", lambda p: p["board"].update(turned=[0, 2, 1]))
 refuses(RING, "a number ring over clues not numbered in turn", "not numbered 1 to 8", lambda p: p["offGrid"][0].update(label="9"))
 refuses(RING, "a dot outside the number ring", "off the round board", lambda p: p["drawn"].append({"points": [[0, -2]]}))
-for what, reading, said in (("a number ring with something in it", {**TURNED, "circled": {"0": [1]}}, "has nothing in it"),
+# A ring of four whose last square, which runs over the top, is cut in two (Listener 3689 has two such in a ring of 15).
+HALVED = {**TURNED, "cut": {"2": [8]}}
+body, why = made(seen=(HALVED, HALVED), typed_=typed_page(map(str, range(1, 9)), lambda n: "3"))
+CUT = {"id": "round-6", **(body or {})}
+check("a page some of whose squares are cut in two is held for nothing", why is None and every(CUT) == [] and CUT["board"]["halved"] == [[7, 1]])
+check("a radius runs through the half under it", [[x for x, _ in apply_solution.groups.cells(CUT["entries"][n])] for n in (0, 7)]
+      == [[0, 0, 5], [7, 7, 5]])
+refuses(CUT, "a radius that takes the other half", "no radius runs through", lambda p: p["entries"][0]["cells"].__setitem__(1, {"x": 7, "y": 1}))
+refuses(CUT, "the whole of a square that is cut", "is inside the square held at", lambda p: p["board"].pop("halved"))
+refuses(CUT, "a cut where no square begins", "no square of ring 1 begins at column 2", lambda p: p["board"]["halved"].append([2, 1]))
+refuses(CUT, "a cut of a square one column wide", "which no line halves", lambda p: p["board"]["halved"].append([2, 0]))
+refuses(CUT, "a cut named twice", "or one twice", lambda p: p["board"]["halved"].append([7, 1]))
+halves = CUT["board"]
+check("the squares of a cut ring go round in turn", ring_lights.ring_squares(halves, 8, 1) == [1, 3, 5, 7, 0]
+      and [ring_lights.round_from(halves, 8, 7, 1, n) for n in (-1, 0, 1, 2)] == [5, 7, 0, 1])
+check("a bar before a half ends the light of the square before it", [[c["x"] for c in lit["cells"]] for lit in typed.typed_boards.ring_lights(
+    [".", ".", ".", ".", ".", "r", ".", "r"], 1, ring_lights.ring_squares(halves, 8, 1))] == [[7], [0, 1, 3, 5]])
+for what, reading, said in (("a cut where no square begins", {**TURNED, "cut": {"2": [3]}}, "no square of ring 1 begins at column 2"),
+                            ("a number ring with something in it", {**TURNED, "circled": {"0": [1]}}, "has nothing in it"),
                             ("a turn that is not one for each ring", {**TURNED, "turned": [0, 0, 1]}, "does not say for each ring")):
     got = made(seen=(reading, reading), typed_=typed_page(map(str, range(1, 9))))
     check(f"a page is held for {what}", got[0] is None and said in got[1])

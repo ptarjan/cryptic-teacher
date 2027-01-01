@@ -523,6 +523,10 @@ changed has a `substitution` step, and a light that is then simplified by i² = 
 is a `fullSquares` one that `holds` "-1". `tools/paired_letters.py` holds a solved page to one table of 13 pairs, one simplified
 light in each set of `clueGroups`, and the clue of each other light to the number its set was turned to (`clueElsewhere`).
 
+Where the preamble has a count of the answers stirred before entry ("Six-letter radials ... but eight of these must be stirred
+before entry", Listener 3689), each of those has one `anagram` step. `tools/stirred_lights.py` holds a solved page to the count, and
+to the radials where they are what is counted; `hand_answers.py` takes such an answer as `ANSWER>ENTRY`.
+
 Lights may be numbers to the base another light names ("UNCLUED lights are all square. They, and the answers to the starred
 clues, are to be entered in _1ac_ fashion", 1 across being HEXADECIMAL, Listener 3213). `tools/based_lights.py` reads the words:
 each such light is a number to that base, an unclued one a square where the page says so, and nothing else holds a figure but the
@@ -2527,6 +2531,9 @@ tree.
     round its ring as a bar does (Listener 3018). A clue typed `13e` is clue 13: the letter is that of the light that says how its word goes in (Listener 3055).
     Where the lines of the rings do not meet, `"turned": [0, 1, 0, 2]` is how many columns past the top each ring's first line
     stands: with `rings` [16, 8] and `turned` [0, 1] the inner squares are held at 1, 3 ... 15, that at 15 running over the top.
+    Where a line cuts some squares of a ring in two, `"halved": [[12, 2], [26, 2]]` names them, [column, ring] of where each whole square
+    begins, and each half is a square held at its own first column: a ring of 15 with two cut has 17 (Listener 3689). Its seen row has
+    `"cut": {"2": [13, 27]}`, the segments from 1 as in its `bars` (`ring_lights.halved_faults`).
     A ring may be cut finer than the one outside it (Listener 3656's [26, 26, 13, 13, 26, 26]): of two neighbours one count is a
     whole share of the other. A light round a ring runs clockwise, or anticlockwise from end to end where the page says so
     (Listener 3672), its `cells` in the order it reads. A radius may have the `label` its clue prints, `"3R"`, `"3*"` or `"3R*"`,

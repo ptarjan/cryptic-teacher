@@ -59,6 +59,14 @@ main(async () => {
       light(2, "down", at(1, 0), 3, [at(1, 0), at(1, 1), at(1, 2)])] };
   buildModel();
   check(walk(0, 0, IN, IN, RIGHT) === "7,1 5,2 1,2", "a turned ring's square is held at its first column, over the top");
+  S.P.board = { shape: "round", rings: [8, 4, 2], turned: [0, 1, 1], halved: [[7, 1]] };
+  check(walk(6, 1, RIGHT, RIGHT, RIGHT, LEFT, LEFT, LEFT) === "0,1 1,1 3,1 1,1 0,1 7,1",
+        "a square cut in two is two steps, each half held at its own first column");
+  check(walk(0, 0, IN, IN, OUT) === "0,1 5,2 5,1" && walk(7, 0, IN) === "7,1", "a radius goes in to the half under it");
+  const halved = boardOf(S.P), size = ([x, y], [u, v]) => Math.hypot(x - u, y - v);
+  check(Math.abs(size(halved.square(7, 1).at, halved.square(0, 1).at) * 2 - size(halved.square(1, 1).at, halved.square(3, 1).at)) < halved.width / 10,
+        "the halves are drawn half as wide");
+  S.P.board = turned;
   const ring = boardOf(S.P), centre = ring.width / 2, over = ring.square(7, 1).at;
   check(Math.abs(over[0] - centre) < 1e-9 && over[1] < centre, "and stands across the top");
   const drawn = boardLines(ring, S.P, (x, y) => !!S.cells[y][x]);

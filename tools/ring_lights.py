@@ -102,9 +102,46 @@ def about(puzzle):
 
 def held(board, cols, x, y):
     """The column that holds the square of ring `y` which column `x` of a `round` board runs through: its first, where
-    the ring has fewer squares than there are columns (`rings`), counted on from where its lines stand (`turned`)."""
+    the ring has fewer squares than there are columns (`rings`), counted on from where its lines stand (`turned`). One cut in
+    two (`halved`) is two squares, each held at its own first column."""
     wide, turned = cols // board["rings"][y] if "rings" in board else 1, board["turned"][y] if "turned" in board else 0
-    return (x - (x - turned) % wide) % cols
+    past = (x - turned) % wide
+    first = (x - past) % cols
+    return (first + wide // 2) % cols if past >= wide / 2 and [first, y] in board.get("halved", ()) else first
+
+
+def ring_squares(board, cols, y):
+    """The columns that hold the squares of ring `y` of a `round` board, clockwise from its first line."""
+    turned = board["turned"][y] if "turned" in board else 0
+    return [x for x in ((turned + i) % cols for i in range(cols)) if held(board, cols, x, y) == x]
+
+
+def columns(board, cols, x, y):
+    """The columns that the square of ring `y` under column `x` of a `round` board runs through."""
+    first, wide = held(board, cols, x, y), cols // board["rings"][y] if "rings" in board else 1
+    return {at for at in ((first + i) % cols for i in range(wide)) if held(board, cols, at, y) == first}
+
+
+def round_from(board, cols, x, y, n):
+    """The column of the square `n` squares clockwise of that held at `x` in ring `y` (anticlockwise, below 0). Of a column that
+    holds no square, as far on as the ring's squares are wide: it holds none there either."""
+    squares, wide = ring_squares(board, cols, y), cols // board["rings"][y] if "rings" in board else 1
+    return squares[(squares.index(x) + n) % len(squares)] if x in squares else (x + n * wide) % cols
+
+
+def halved_faults(board, cols):
+    """What is wrong with the `halved` of a `round` board, the squares of a ring that a line cuts in two (Listener 3689): each
+    begins where the board's `rings` and `turned` have a square, and is an even number of columns wide, so that its halves are columns too."""
+    if "halved" not in board:
+        return []
+    whole, rings = {k: v for k, v in board.items() if k != "halved"}, board.get("rings") or []
+    out = [] if board["halved"] and len({tuple(at) for at in board["halved"]}) == len(board["halved"]) else ["`halved` names no square, or one twice"]
+    for x, y in board["halved"]:
+        if not (0 <= y < len(rings) and 0 <= x < cols) or held(whole, cols, x, y) != x:
+            out.append(f"halved: no square of ring {y} begins at column {x}")
+        elif cols // rings[y] % 2:
+            out.append(f"halved: the square ({x}, {y}) is {cols // rings[y]} columns wide, which no line halves")
+    return out
 
 
 def bends(squares, rule=None):
@@ -932,7 +969,7 @@ def worded(puzzle):
     numbers = [int(n) for n in head.split("/")]
     if not all(1 <= n <= len(wide) for n in numbers):
         return set(), []
-    rings = [[(x, len(wide) - n) for x in range(0, cols, cols // wide[len(wide) - n])] for n in numbers]
+    rings = [[(x, len(wide) - n) for x in ring_squares(board, cols, len(wide) - n)] for n in numbers]
     unclued = [groups.cells(light) for light in puzzle.get("unclued") or []]
     return (mine, rings) if all(ring in unclued for ring in rings) else (set(), [])
 

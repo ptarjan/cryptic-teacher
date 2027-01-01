@@ -1541,6 +1541,10 @@ STANDS = {
     # full-squares grant by counts, or a count slip on record takes the new paths; a read or a join writes none of those. Reasoned, not measured.
     "063de82b2fc1ffde": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "428eb275c9286c74": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # A ring's squares that a line cuts in two (`halved`, ring_lights, typed_boards, Listener 3689) and answers stirred before entry
+    # (stirred_lights): no seen row has the first yet, and no other preamble on record the words of the second. Reasoned, not measured.
+    "007e79610148fe9d": "4f62b3a713f98434",  # the readKey: laptop_ocr.read_key, warm_first
+    "b05105fbc99ab828": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

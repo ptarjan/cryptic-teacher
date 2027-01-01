@@ -162,8 +162,8 @@ def test_wrong_spirals_are_held():
 
 
 def test_a_black_square_ends_a_word_round_its_ring():
-    assert len(typed_boards.ring_lights("......", 0, 1, 6, {3})[0]["cells"]) == 5, "a ring without numbers is cut at its bars alone"
-    (cut,) = typed_boards.ring_lights("......", 0, 1, 6, {3}, stops={3})
+    assert len(typed_boards.ring_lights("......", 0, list(range(6)), {3})[0]["cells"]) == 5, "a ring without numbers is cut at its bars alone"
+    (cut,) = typed_boards.ring_lights("......", 0, list(range(6)), {3}, stops={3})
     assert [c["x"] for c in cut["cells"]] == [3, 4, 5, 0, 1]
     grid = {"rings": [6, 6, 6], "numbers": {"0": [1, 2, 4, 5, 6]}, "black": {"0": [3]}}
     lights, _, why = typed_boards.barred_round(grid, ["......"] * 3, {"shape": "round"}, {0: {3}})

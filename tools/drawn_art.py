@@ -240,7 +240,8 @@ class Grid:
         shape = (self.board or {}).get("shape")
         half = math.sqrt(3) / 2
         if shape == "round":    # board.js, `round`: the hole, the rings, and the room for what is printed round them
-            wide = [self.cols / n for n in self.board.get("rings") or [self.cols] * self.rows]
+            halved = {y for _, y in self.board.get("halved") or ()}
+            wide = [self.cols / n / (2 if y in halved else 1) for y, n in enumerate(self.board.get("rings") or [self.cols] * self.rows)]
             self.hole = self.board["centre"]["deep"] if "centre" in self.board else max(0.5, *(0.7 / (w * 2 * math.pi / self.cols) - (self.rows - y - 0.5) for y, w in enumerate(wide)))
             x = y = self.hole + self.rows + ("numberRing" in self.board) + (1.1 if "sectors" in self.board or "arrow" in self.board else 0.05)
         elif shape == "diamond":

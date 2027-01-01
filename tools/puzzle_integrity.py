@@ -274,6 +274,7 @@ import reprints
 import quoted_lights  # quotedLights
 import ring_lights  # startHidden
 import clash_dots  # a dot where two entries clash
+import stirred_lights  # answers a preamble has stirred before entry
 import paired_letters  # letters entered as those a hidden phrase puts above them
 import shared_signs  # sharedSigns
 import square_sums
@@ -1730,7 +1731,7 @@ def board_faults(puzzle):
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
     if board["shape"] == "tiles":
         return tiles.faults(puzzle)
-    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre", "wraps", "spiral"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
+    own = {"diamond": set(), "round": {"rings", "turned", "halved", "numberRing", "sectors", "arrow", "sides", "centre", "wraps", "spiral"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
@@ -1753,6 +1754,8 @@ def board_faults(puzzle):
     turned = board.get("turned", [0] * rows)
     if len(turned) != rows or any(not 0 <= t < cols // n for t, n in zip(turned, rings)) or "turned" in board and not any(turned):
         return [f"turned {turned} is not, for each of {rows} rows, how many columns past the top its first line stands"]
+    if why := ring_lights.halved_faults(board, cols):
+        return why
     out = [f"{len(sectors)} sectors do not share {cols} columns"] if cols % len(sectors) else []
     out += number_ring_faults(puzzle, rings)
     low = -1 if "numberRing" in board else 0
@@ -1771,8 +1774,6 @@ def board_faults(puzzle):
     def held(x, y):
         return ring_lights.held(board, cols, x, y)
 
-    def columns(x, y):
-        return {(x + i) % cols for i in range(cols // rings[y])}
     used = [(entry_id(e), at) for e, cells in lights for at in cells]
     used += [(f"unclued light {n}", (c["x"], c["y"])) for n, u in enumerate(puzzle.get("unclued") or [], 1) for c in u["cells"]]
     used += [("a mark", (m["x"], m["y"])) for m in puzzle.get("marked") or []]
@@ -1783,7 +1784,7 @@ def board_faults(puzzle):
     for e, cells in [] if listed else lights:
         # a word read round the ring the other way takes the square before at every step (Listener 3672)
         way = -1 if e["direction"] == "across" and len(cells) > 1 and all(
-            y == v and 0 <= y < rows and (u + cols // rings[y]) % cols == held(x, y) for (x, y), (u, v) in zip(cells, cells[1:])) else 1
+            y == v and 0 <= y < rows and ring_lights.round_from(board, cols, u, y, 1) == held(x, y) for (x, y), (u, v) in zip(cells, cells[1:])) else 1
         for pair in zip(cells, cells[1:]):
             (x, y), (u, v) = pair if e["direction"] == "across" else sorted(pair, key=lambda at: at[1])
             if "wraps" in board and e["direction"] == "down" and (x, y, v) == (u, 0, rows - 1):
@@ -1792,12 +1793,12 @@ def board_faults(puzzle):
                 continue
             if spiral and e["direction"] == "across" and y * cols + x + 1 == v * cols + u:
                 continue   # along the spiral, from one ring on into the next
-            if e["direction"] == "across" and (spiral or (u, v) != ((held(x, y) + way * (cols // rings[y])) % cols, y)):
+            if e["direction"] == "across" and (spiral or (u, v) != (ring_lights.round_from(board, cols, held(x, y), y, way), y)):
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) is not the next square of its ring")
             if e["direction"] == "down" and v - y != 1:
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) does not go straight in")
         # One column runs through every square of a radius: where the rings are turned, two squares may touch and no more.
-        if e["direction"] == "down" and all(0 <= y < rows for _, y in cells) and not set.intersection(*(columns(x, y) for x, y in cells)):
+        if e["direction"] == "down" and all(0 <= y < rows for _, y in cells) and not set.intersection(*(ring_lights.columns(board, cols, x, y) for x, y in cells)):
             out.append(f"{entry_id(e)}: no radius runs through its squares, so it does not go straight in")
     return out
 
@@ -1844,9 +1845,9 @@ def ringed_radial(board, cols, squares):
     """Whether `squares` are a whole radius of a round grid whose inner rings have fewer squares (`rings`), from the rim or from the
     centre: a straight line on the page, though its columns change where a ring's square is several columns wide. Each ring's squares
     share the columns evenly, and no ring has more than the one outside it. Not of a grid some of whose rings are `turned`, where a
-    radius does not run straight in."""
+    radius does not run straight in, or have squares `halved`."""
     rings = board.get("rings") or []
-    if board.get("shape") != "round" or board.get("turned") or len(rings) < 2 or len(squares) != len(rings):
+    if board.get("shape") != "round" or board.get("turned") or board.get("halved") or len(rings) < 2 or len(squares) != len(rings):
         return False
     if any(n < 1 or cols % n for n in rings) or rings != sorted(rings, reverse=True) or rings[0] == rings[-1]:
         return False
@@ -3711,7 +3712,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
-              + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)
+              + paired_letters.faults(puzzle) + stirred_lights.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)
               + numbered_visits.faults(puzzle) + lettered_sums.faults(puzzle) + root_triads.faults(puzzle) + square_sums.faults(puzzle) + clash_symbols.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
