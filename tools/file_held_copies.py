@@ -411,7 +411,7 @@ def typed_twice(path, moved=None):
 
 
 #: A line that opens as a clue line does, with a clue's number.
-NUMBERED = re.compile(r"^(?:[AD]\s*)?\d")
+NUMBERED = re.compile(r"^(?:[AD?]\s*)?\d")
 
 
 def vanishing(path, moved=None):

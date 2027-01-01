@@ -13403,6 +13403,8 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
+        pages[pid] = typed_forms.numbered_only(pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.numbered",
+                                               drawn_alike(bars_of(pid)))
         pages[pid] = slash_heads(pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.slash")  # before any gate reads them
         pages[pid], marked_of[pid], why = marked_typings(pages[pid], stem_of[pid], pid, Path(plain_pages.name) / f"{pid}.marked")
         if why:

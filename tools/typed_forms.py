@@ -135,6 +135,10 @@ LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
 ITALIC = re.compile(r"(?<![^\W¼½¾⅓⅔])(?<!_)_(?=[^\s_])([^_]*[^\s_])_(?!_|[^\W_]+_)")
 #: A clue in italics to the end of its count, "_the clue (5)_": the words' own marks close before the count, which the filer reads by itself.
 ITALIC_COUNT = re.compile(r"(_[^_]*\w[^_]*?)(\s*\([^()_]*\d[^()_]*\))_\s*$")
+#: Words a reader set between asterisks for italics, "*See preamble*": a pair round words, never a lone star, which is a mark.
+STARRED = re.compile(r"(?<![\w*])\*(?=[^\s*])([^*]*[^\s*])\*(?![\w*])")
+#: The same on the words of a count, "(8, *two words*)", which is read as a count: its marks are dropped.
+STARRED_IN_COUNT = re.compile(r"(\(\d[\d ,-]*, ?)\*([a-z][a-z ]*[a-z])\*\)")
 #: A heading that says its lights run aslant (file_typed_pages.sloped_lights lays them).
 ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
 #: The name of a light that is no number of ours: the letter its first square prints ("[A]", Listener 4223), or under an
@@ -185,6 +189,7 @@ def left(text):
 def notation(text, verse):
     """(`text` plain, the letters left after each of its line ends, [(letters left at the start, at the end)] of its
     italics)."""
+    text = STARRED.sub(r"_\1_", STARRED_IN_COUNT.sub(r"\1\2)", text))
     text = ITALIC_COUNT.sub(r"\1_\2", text)
     plain = " ".join(ITALIC.sub(r"\1", LINE_END.sub(" ", text) if verse else text).split())
     left_at = (lambda t: len(COUNTED.findall(t))) if held_copies.CITED_COUNTS.match(plain) else left
@@ -459,7 +464,7 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
             said, ends, italics = notation(m[3], setting == "verse")
             if (plain_said := our_halves(said, lit))[1]:
                 return None, None, f"{light} names {plain_said[1]}, which no square of the typed .numbers prints"
-            if ends or italics or plain_said[0] != said:
+            if ends or italics or plain_said[0] != said or STARRED_IN_COUNT.search(m[3]):
                 said = plain_said[0]
                 line = f"{m[1]} {m[2]} {said}"
             found.update({(what, light): value for what, value in (("ends", ends), ("italics", italics)) if value})
@@ -636,6 +641,44 @@ def undamaged(folders, stem, into):
             for path in folders[name].glob(f"{stem}.*"):
                 (out[name] / path.name).write_bytes(path.read_bytes())
             (out[name] / f"{stem}.note.txt").write_text(parts[name][0] + now, encoding="utf-8")
+    return out
+
+
+#: A clue the page heads with a number and no direction, typed "? 20" (Listener 4006's Snippets).
+NUMBER_ALONE = re.compile(r"^\?\s*(\d{1,2})\s+(?=\S)")
+#: A light a typed line already names, and the one count closing a line.
+NAMED_LINE = re.compile(r"^([AD]) ?(\d{1,2})\b")
+ONE_COUNT = re.compile(r"\((\d{1,2})\)\s*\.?\s*$")
+
+
+def numbered_only(folders, stem, into, lengths):
+    """`folders` ({reader: folder}) with each "? N" line of `stem` laid as the clue of N's across or down light: such folders
+    are copies under `into`. `lengths` ({light id: squares}) is the grid two readers drew alike, or None. Laid only where every
+    clue file types the same numbers with the same counts, exactly one light starting at each has no line in any file, and the
+    count is that light's squares; else, and where one line of the page fails, the folders stand as typed and the filer
+    refuses the lines."""
+    files = {name: path.read_text(encoding="utf-8").splitlines() for name, folder in folders.items()
+             if (path := folder / f"{stem}.txt").exists()}
+    alone = [sorted(((m[1], c[1] if (c := ONE_COUNT.search(line)) else "") for line in lines if (m := NUMBER_ALONE.match(line))))
+             for lines in files.values()]
+    if not lengths or len(files) < 2 or not alone[0] or any(a != alone[0] for a in alone):
+        return folders
+    named = {f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}" for lines in files.values() for line in lines
+             if (m := NAMED_LINE.match(line))}
+    way_of = {}
+    for number, count in alone[0]:
+        free = [way for way in ("across", "down") if f"{int(number)}-{way}" in lengths.keys() - named]
+        if len(free) != 1 or number in way_of or not count or lengths[f"{int(number)}-{free[0]}"] != int(count):
+            return folders
+        way_of[number] = free[0][0].upper()
+    out = dict(folders)
+    for name, lines in files.items():
+        out[name] = into / str(name)
+        out[name].mkdir(parents=True, exist_ok=True)
+        for path in folders[name].glob(f"{stem}.*"):
+            (out[name] / path.name).write_bytes(path.read_bytes())
+        (out[name] / f"{stem}.txt").write_text("".join(
+            NUMBER_ALONE.sub(lambda m: f"{way_of[m[1]]} {int(m[1])} ", line) + "\n" for line in lines), encoding="utf-8")
     return out
 
 
