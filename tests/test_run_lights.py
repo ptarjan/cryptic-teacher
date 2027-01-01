@@ -59,4 +59,50 @@ for what, got, said in (
         ("one light twice", held([line("(A1\u2013C1)")] * 2), "another clue's"),
         ("a quoted line the grid has not", held(preamble=PREAMBLE.replace("A and C", "A and G")), "line G is no row")):
     check(f"held: {what}", said in got, got)
+
+# Listener 2533: columns named by letters, whose clues stand under the rows they go down, and words that footprints walk.
+NAMED = {"top": {"labels": ["a", "b", "c"]}, "left": {"labels": ["1", "2", "3", "4", "5", "6"]}}
+SQUARES = ["..."] * 6
+WALK = "Two characters proceed in an appropriate manner from a2 to a3. The letters of the 6 down clues are to be mixed."
+
+
+def column(label, heading=None):
+    return {**({"heading": heading} if heading else {}), "label": label, "clue": {"text": "Part of plant"}}
+
+
+def foot(x, y, turn=0, **more):
+    return {"shapes": [{"path": "M -0.2 0 L 0.2 0"}], "at": [x, y], "turn": turn, **more}
+
+
+LISTS = [{**line("a1\u2013c1"), "heading": "Clues\u2014normal: Across"}, {**line("b2-b5", "4"), "heading": "Down"},
+         column("a", "Clues\u2014mixed: 1-3"), column("b"), column("c"), column("a", "4-6"), column("b"), column("c")]
+FEET = [foot(0.5, 1.3, repeat={"times": 2, "step": [1, 0]}), foot(2.6, 1.6, 45), foot(2.5, 2.3, 180, repeat={"times": 2, "step": [-1, 0]}),
+        foot(0.2, 2.6, 99), {"points": [[2.5, 1.9], [2.5, 2.1]], "arrow": True}]
+
+
+def walked(lines=LISTS, drawn=FEET, preamble=WALK):
+    got, why = run_lights.puzzle_body(lines, NAMED, SQUARES, preamble, drawn)
+    return got or {}, why or ""
+
+
+got, why = walked()
+check("the form is known by lists under rows, beside a light named by its squares",
+      run_lights.named_by_runs(LISTS) and not run_lights.named_by_runs(LISTS[2:]) and not why, why)
+check("a column under rows is named by its end squares", [e["label"] for e in got.get("entries", ())] == [
+    "a1-c1", "b2-b5", "a1-a3", "b1-b3", "c1-c3", "a4-a6", "b4-b6", "c4-c6"], got)
+check("the lists keep their headings", [(g["heading"], len(g["lights"])) for g in got.get("clueGroups", ())] == [
+    ("Clues\u2014normal: Across", 1), ("Down", 1), ("Clues\u2014mixed: 1-3", 3), ("4-6", 3)], got.get("clueGroups"))
+check("lights of one column that overlap are shared, and the first form has none", got.get("sharedLights") is True and "sharedLights" not in body)
+check("the footprints walk row by row, each row the way its toes point", [[(c["x"], c["y"]) for c in u["cells"]] for u in got.get("unclued", ())] == [
+    [(0, 1), (1, 1), (2, 1), (2, 2), (1, 2), (0, 2)]], got.get("unclued"))
+check("no walk where the preamble says none", "unclued" not in walked(preamble="")[0])
+check("a label of two numbers names no light", run_lights.run_label({"label": "3-5"}) is None and run_lights.run_label({"label": "a1-b2"}) is None)
+for what, why, said in (
+        ("a list with a column left out", walked([*LISTS[:3], *LISTS[4:]])[1], "not one for each column"),
+        ("a light named by squares with no count", walked([line("a1-c1", ""), *LISTS[1:]])[1], "not the count"),
+        ("a walk and no footprints", walked(drawn=None)[1], "no footprints"),
+        ("two footprints in one square", walked(drawn=[*FEET, foot(0.4, 1.7)])[1], "two footprints"),
+        ("toes both ways in a row", walked(drawn=[foot(0.5, 1.3, 180), *FEET[1:], foot(1.5, 1.3)])[1], "do not point one way"),
+        ("a walk that ends elsewhere", walked(preamble=WALK.replace("a3", "c3"))[1], "do not go row by row")):
+    check(f"held: {what}", said in why, why)
 sys.exit(1 if fails else 0)

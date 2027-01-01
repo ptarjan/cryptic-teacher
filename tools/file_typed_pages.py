@@ -13093,7 +13093,7 @@ def main(argv=None):
                 seen, why = shape_values(cache["shapes"].get(pid) or {})
                 blank, why = (None, why) if why else blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, True)
                 if not why:
-                    body, why = run_lights.puzzle_body(loose, (seen or {}).get("edgeLabels"), blank, preamble)
+                    body, why = run_lights.puzzle_body(loose, (seen or {}).get("edgeLabels"), blank, preamble, (seen or {}).get("drawn"))
                 if not why:
                     puzzle = {**fgl.build(laid, blank), **body, **({"preamble": preamble} if preamble else {})}
                     why = mark_page(pid, puzzle)
