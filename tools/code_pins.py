@@ -1363,6 +1363,9 @@ STANDS = {
     # two answers of a line are held to read apart in order of number; no scan reads that rule
     "0d42ad50ab204fc6": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "d35f840c953031b6": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # a loose line's count may be of its across light, by words only this preamble has; no kept read has them
+    "f395da98c290db00": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "90473af74ae84f59": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

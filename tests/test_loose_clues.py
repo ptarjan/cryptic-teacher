@@ -338,6 +338,26 @@ def test_a_chain_holds_its_lines_answers_end_to_end():
         assert said in refusal(change), (name, refusal(change))
 
 
+def test_a_count_is_of_the_across_light_where_the_preamble_says_so():
+    """Listener 3746: each line's count is the length of the entry at its across number, its down light uncounted."""
+    page = {"looseClues": True, "preamble": "Numbers in brackets refer to the length of the entry at the across number.",
+            "entries": [{"number": 1, "direction": "across", "length": 6, "clue": {"lines": [1]}},
+                        {"number": 6, "direction": "across", "length": 5, "clue": {"lines": [2]}},
+                        {"number": 2, "direction": "down", "length": 8, "clue": {"lines": []}}],
+            "offGrid": [{"label": "1", "answers": 2, "clue": {"text": "A clue", "enumeration": "6"}},
+                        {"label": "6", "answers": 2, "clue": {"text": "Another (5; one of two words)"}}]}
+    assert groups.across_count_faults(page) == [] and groups.off_grid_count(page, "1-offgrid") == 0
+    plain = {**page, "preamble": "Two clues side by side."}
+    assert groups.across_count_faults(plain) == [] and groups.off_grid_count(plain, "1-offgrid") == 6
+    for change, says in ((lambda p: p["entries"][0].update(length=7), "it counts 6, and 1-across has 7 squares"),
+                         (lambda p: p["entries"][1].update(length=6), "it counts 5, and 6-across has 6 squares"),
+                         (lambda p: p["entries"][0].update(clue={"lines": []}), "no such light names it"),
+                         (lambda p: p["offGrid"][1].update(label="2"), "no such light names it")):
+        bad = copy.deepcopy(page)
+        change(bad)
+        assert says in str(groups.across_count_faults(bad)), says
+
+
 def test_a_line_may_be_clue_to_several_answers():
     def two(p, n=2):
         p["offGrid"][3]["answers"] = n

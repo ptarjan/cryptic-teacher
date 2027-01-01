@@ -715,6 +715,8 @@ Two more keys of a `looseClues` puzzle say what its page does. An item's `answer
 is clue to, each in a light of its own (Nation 3460's to-do list, which prints no enumeration; an Azed "Right and
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many
 lights. Where it prints one count and each of its lights is that long, the count is each light's (Listener 4198).
+Where the preamble says "Numbers in brackets refer to the length of the entry at the across number" (Listener 3746: `groups.across_counted`, no key),
+a line's `label` is the number of an across light that names it, the count is that light's squares, and nothing is counted of the line's own answers.
 Where the preamble says each clue is two, one answer "to be entered at the across number given and the other as an intersecting down"
 (Listener 3746), each line has `answers: 2` and its across number as its `label`, that across light names it, each down has `"lines": []`
 until it is solved, and then names a line whose across light it crosses (`paired_pages.crossing_faults`). The printed count is the across light's. A Right and Left is two diagrams side by side (`numberedParts`), a line's two lights being those of its `label`

@@ -730,15 +730,44 @@ def line_name(puzzle, k):
 UNCOUNTED = ("split", "points", "sum")
 
 
+#: The count a line prints is the length of one of its two lights, as entered (Listener 3746).
+ACROSS_COUNTED = re.compile(r"\bnumbers in brackets refer to the length of the entry at the across number\b", re.I)
+
+
+def across_counted(puzzle):
+    """Whether the preamble says each loose line's count is of the across light its label numbers, and not of its answers."""
+    return bool(puzzle.get("looseClues") and ACROSS_COUNTED.search(puzzle.get("preamble") or ""))
+
+
+def across_count_faults(puzzle):
+    """The lines of an across_counted() page whose printed count is not the length of the across light of their number, which names them."""
+    import enumeration
+    if not across_counted(puzzle):
+        return []
+    across = {str(e["number"]): e for e in puzzle["entries"] if e["direction"] == "across"}
+    out = []
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        light, clue = across.get(item.get("label")), item["clue"]
+        # "(6; one of two words)" says how its answer is broken, and the 6 is the light's all the same.
+        counts = enumeration.counts(clue.get("enumeration")) or [int(n) for n in re.findall(r"\((\d+);[^()]*\)$", clue.get("text") or "")]
+        if not light or k not in ((light.get("clue") or {}).get("lines") or ()):
+            out.append(f"{line_name(puzzle, k)}: its count is of the across light of its number, and no such light names it")
+        elif light["length"] != sum(counts) and sum(counts):
+            out.append(f"{line_name(puzzle, k)}: it counts {sum(counts)}, and {entry_id(light)} has {light['length']} squares")
+    return out
+
+
 def off_grid_count(puzzle, cid):
     """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where that is
     not all of what is printed (source_rows.meant_count). A line that says it has several `answers` and prints one count
     is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198),
     or where each answer is the whole clue's (`alsoAnswers`), whose count is then every answer's. The count of a word that
-    goes in no light (word_pairs) is none of the line's."""
+    goes in no light (word_pairs) is none of the line's, and nor is one that the preamble says is of its across light (ACROSS_COUNTED)."""
     import enumeration
     from source_rows import meant_count
     if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"].get("way") in UNCOUNTED:
+        return 0
+    if across_counted(puzzle):
         return 0
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]

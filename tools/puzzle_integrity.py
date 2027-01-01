@@ -2458,7 +2458,7 @@ def loose_faults(puzzle):
             for k, item in enumerate(items, 1) if item.get("after", None) not in {None, *clued}]
     runs = [e["solution"] for e in lit if e.get("chain") == "open" and e.get("solution")]
     solved, circling = puzzle_is_solved(puzzle), ring_lights.worded(puzzle)[0]
-    out += ring_lights.worded_faults(puzzle)
+    out += ring_lights.worded_faults(puzzle) + groups.across_count_faults(puzzle)
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
                                                      if not item.get("noAnswer") and not item.get("solution")]):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
