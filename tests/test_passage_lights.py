@@ -51,7 +51,7 @@ def test_a_portion_of_another_length_is_named_in_our_note():
 
 def test_a_page_typed_wrong_is_refused():
     good = ["5<u>;8</u>46<u>(3</u>", "<u>4);</u>9<u>;)</u><u>1234</u>0"]
-    assert "3 portions" in made(["<u>;8</u>", "<u>(34);</u><u>;)</u>1234"])[1]
+    assert "3 portions" in made(["<u>;8</u>0", "<u>(34);</u><u>;)</u>1234"])[1]
     assert "an underline alone" in made([good[0], "<u>4);9<u>;)</u><u>1234</u>0"])[1]
     assert "row 3, column 1: the bars start no light there and the page prints 4" in made(good, frame=None)[1]
     assert "the page prints no number" in made(good, numbers={k: n for k, n in NUMBERS.items() if n != 3})[1]

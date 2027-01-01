@@ -99,7 +99,7 @@ for what, name, change, needle in (
         ("a height too few", "dome", {"heights": [1]}, "heights for the 3 rows"),
         ("a middle wider than its dome", "dome", {"radius": [2, 4]}, "radius of the dome"),
         ("corners that are not its sides", "triangle of circles", {"corners": ["A", "B", "C", "D"]}, "do not name 3 corners"),
-        ("a globe a ring short", "globe", {"rows": 4}, "hemispheres"),
+        ("a globe a ring short", "globe", {"rows": 4}, "has 5 rows with its poles"),
         ("a layer too few", "triangle of circles", {"rows": 3}, "have 6 columns")):
     cols, rows, board, _ = BOARDS[name]
     said = tiles.size_fault({**board, **{k: v for k, v in change.items() if k not in ("cols", "rows")}}, change.get("cols", cols), change.get("rows", rows))
@@ -275,6 +275,7 @@ refuses("a page of blank clues that does not say so", "circles", "clues are blan
 
 # ---------- what a solver is told
 said = {name: "\n".join(solve_packet.board_lines(p)) for name, p in filed.items()}
+said["globe"] = "\n".join(solve_packet.figure_board_lines({"board": BOARDS["globe"][2]}))    # no page of this file is a globe
 check("the packet says what the rows of each figure are", all(solve_packet.BOARD_FIGURES[name] in said[name] for name in solve_packet.BOARD_FIGURES))
 check("and which way a light goes round, and that a page has no clue", "clockwise, from a square" in said["pentagon"] and "or anticlockwise" in said["diamonds"]
       and "in the middle" in said["diamonds"] and all("PRINTS NO CLUE" in said[name] for name in ("circles", "one ring")))
