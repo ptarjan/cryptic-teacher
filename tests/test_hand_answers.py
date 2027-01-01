@@ -363,12 +363,12 @@ filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
 check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
 # A grid filed whole through --grids where some clues hold no light, or some lights no clue.
-def through(of, lines=None, bars=None, write=False, rows=("CAT", "O#E", "W#A"), sources=None, put=None):
+def through(of, lines=None, bars=None, write=False, rows=("CAT", "O#E", "W#A"), sources=None, put=None, multi=None):
     """What apply_grids says of `of`, three readers alike, writing nothing unless told; `put`, a dict, takes what it would write."""
     d = Path(tempfile.mkdtemp())
     for r in "abc":
         (d / "in" / r).mkdir(parents=True)
-        (d / "in" / r / "1.json").write_text(json.dumps({"grids": sheet(rows)}))
+        (d / "in" / r / "1.json").write_text(json.dumps({"grids": [{**sheet(rows)[0], "multi": multi or []}]}))
     (d / "times-1.json").write_text(json.dumps(of))
     if bars:
         (d / "bars").mkdir()
@@ -709,6 +709,35 @@ check("and a star with no list", packs([])[1] is not None)
 check("figures in it want the waiver", "neither a letter" in packs([[1, 2, "10"]])[1])
 check("with it they stand", packs([[1, 2, "10"]], of={**packed, "digits": True, "preamble": packed["preamble"] + " Figures are entered."})[1] is None)
 check("a minus sign wants its own", "neither a letter" in packs([[1, 2, "-1"]], of={**packed, "digits": True})[1])
+# A whole value to a square (`squaresHold`): every square of a page of playing cards is `*`, its rank and suit in `multi`
+CARDS = {**copy.deepcopy(blank), "numeric": True, "squaresHold": "card", "dimensions": {"cols": 3, "rows": 2},
+         "entries": [{**entry(n, way, x, y, "K" * size, None), "clue": {"text": "20"}}
+                     for n, way, x, y, size in ((1, "across", 0, 0, 2), (1, "down", 0, 0, 2), (2, "across", 1, 1, 1))],
+         "unclued": [{"cells": [{"x": 2, "y": 0}]}, {"cells": [{"x": 2, "y": 1}]}]}
+DEALT = {(1, 1): "10H", (1, 2): "2D", (1, 3): "7S", (2, 1): "AC", (2, 2): "kd", (2, 3): "9C"}
+
+
+def deal(of=CARDS, first="10H"):
+    """typed_grid of `of` on the cards dealt, `first` in place of the first."""
+    return H.typed_grid(of, [{**sheet(("***", "***"))[0], "multi": [[y, x, card] for (y, x), card in {**DEALT, (1, 1): first}.items()]}])
+
+
+check("a card to a square is read whole", deal()[0] is not None and deal()[0][0] == ["10H", "2D", "7S"] and deal()[0][1] == ["AC", "KD", "9C"])
+check("only where the puzzle says its squares hold cards", "the preamble is not read to say so" in deal(
+    {k: v for k, v in CARDS.items() if k != "squaresHold"})[1])
+for no_card in ("11H", "1H", "9X", "K", "10", "9HH", "H9", "9H/2D"):
+    check(f"{no_card} is no card", "no card" in (deal(first=no_card)[1] or ""))
+check("nor is a lone character in the rows", "no card" in (H.typed_grid(CARDS, [{**sheet(("7**", "***"))[0], "multi": [
+    [y, x, card] for (y, x), card in DEALT.items() if (y, x) != (1, 1)]}])[1] or ""))
+check("a square not read is not a wrong card", H.typed_grid(CARDS, [{**sheet(("?**", "***"))[0], "multi": [
+    [y, x, card] for (y, x), card in DEALT.items() if (y, x) != (1, 1)]}])[1] is None)
+check("a card is no value of two digits", "no number of two digits" in (deal({**CARDS, "squaresHold": "two digits"})[1] or ""))
+taken, dealt = {}, [[y, x, card] for (y, x), card in DEALT.items()]
+check("three readers alike file a card a square", through(CARDS, rows=("***", "***"), multi=dealt, put=taken) == "filed")
+check("every light is filed with its cut, one of one square too", [(e["solution"], e.get("split")) for e in taken.get("entries", ())] ==
+      [("10H2D", "10H/2D"), ("10HAC", "10H/AC"), ("KD", "KD")])
+check("and so is a light with no clue", [(u["solution"], u.get("split")) for u in taken.get("unclued", ())] == [("7S", "7S"), ("9C", "9C")])
+check("a typing of no card files nothing", "no card" in through(CARDS, rows=("***", "***"), multi=[[1, 1, "K"]] + dealt[1:]))
 flags = []
 one = entry(1, "across", 0, 0, "123", "123")
 H.puzzle_integrity.check_length({"id": "listener-1", "numeric": True, "entries": [one]}, [one], flags)
