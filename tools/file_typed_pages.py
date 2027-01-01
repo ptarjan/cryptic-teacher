@@ -102,7 +102,7 @@ word is corrected: a line-end hyphen stands as typed, and a reader's word one le
 look reads it so.
 Number, day and title are ours, never the typed files'; so is the setter, but where ours names none: then one our reader
 never read that the typists' notes give and the series' files already name (byline.of_typed_page), else the typed one
-(typed_heading), which also holds the page where a typed setter or preamble would be left out. No answer is filed. A clue
+(typed_heading, which files a title of the puzzle's own where two readings of the page type it alike), which also holds the page where a typed setter or preamble would be left out. No answer is filed. A clue
 filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it. A page with no reading of
 ours (Mephisto, the Jumbo) gets no such rows, only its line in data/typed_pages.tsv saying who typed it (typed_record).
@@ -191,6 +191,7 @@ import chess_game
 import half_columns
 import jumping_lights
 import saved_scans
+import series as series_table
 import settled_grid
 import source_rows
 import tiled_pages
@@ -8051,13 +8052,33 @@ def printed_setter(setters, readers):
     return next((s for s in setters.values() if not s.isupper()), None) or next(iter(setters.values()))
 
 
+#: The words of a paper's standing heading: one of nothing but these and its series' name is no title of the puzzle's own.
+HEADING_WORDS = frozenset("""a an and by competition cross crossword crosswords cryptic daily day days general giant in jumbo large mail morning
+    new no number of our post prize puzzle puzzles quick s solution special sunday monday tuesday wednesday thursday friday saturday the this to
+    today todays week weekend weekly weeks word words""".split())
+
+
+def own_title(title, series_name=""):
+    """Whether a typed `title` names the puzzle ("SPARE PARTS"), not only the heading every one of its series stands under
+    ("The Times Crossword Puzzle No. 1,822", "PRIZE CROSSWORD")."""
+    words = re.findall(r"[^\W\d_]+", title.lower().replace("'", "").replace("\u2019", ""))
+    return bool(set(words) - HEADING_WORDS - set(re.findall(r"[^\W\d_]+", series_name.lower())))
+
+
+def printed_title(titles, series_name=""):
+    """The title of the puzzle's own that two or more readings of its page typed alike (`titles`, each reading's or None), else
+    None: one reading's word, or two that differ, files no title."""
+    own = [t for t in titles if t and own_title(t, series_name)]
+    return own[0] if len(own) >= 2 and len({squashed(t) for t in own}) == 1 else None
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
-    """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
+    """Gives `puzzle` the title two readings type alike (printed_title) where it has none, and the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
     of the readers' would be left out without a word, or None: one under no heading (note_of reads none such), a setter that
     is not the one filed, a preamble where none is filed (a PRIZE_LINE with no other word is none). The thanks after a name
     (THANKING) are filed as `setterNote` when two of the notes type them alike; until then they hold the page."""
-    notes, setters, thanks = {}, {}, {}
+    notes, setters, thanks, titles = {}, {}, {}, []
     for reader, folder in sorted(dirs.items()):
         path = folder / f"{stem}.note.txt"
         for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
@@ -8069,8 +8090,13 @@ def typed_heading(puzzle, dirs, stem, looks=None):
         if setter := notes[reader].get("setter"):
             setters[reader], thanks[reader] = split_byline(setter)
     for name, folder in sorted((looks or {}).items()):
-        if setter := note_of(folder / f"{stem}.note.txt").get("setter"):
+        seen = note_of(folder / f"{stem}.note.txt")
+        titles.append(seen.get("title"))
+        if setter := seen.get("setter"):
             setters[f"look {name}"], thanks[f"look {name}"] = split_byline(setter)
+    titles += [note.get("title") for note in notes.values()]
+    if not puzzle.get("title") and (title := printed_title(titles, series_table.SERIES.get(stem.split("-")[0], {}).get("publisher", ""))):
+        puzzle["title"] = title
     if printed := printed_setter(setters, notes):
         puzzle["setter"] = printed
     for reader, setter in setters.items():

@@ -4152,6 +4152,31 @@ def test_rows_printed_in_a_preamble_are_never_filed_run_on():
         assert heading(verse, verse, verse, verse.replace(" man /", " man")) is not None
 
 
+def test_a_printed_title_two_readings_type_alike_is_filed():  # Times 1762, 1798, 1822
+    with tempfile.TemporaryDirectory() as tmp:
+        dirs = {n: Path(tmp, n) for n in ("a", "look")}
+        for d in dirs.values():
+            d.mkdir()
+
+        def title(a, look, puzzle=None, stem="times-1822"):
+            puzzle = puzzle or {}
+            for n, text in (("a", a), ("look", look)):
+                (dirs[n] / f"{stem}.note.txt").write_text(f"title: {text}\nsetter: \n", encoding="utf-8")
+            assert typed.typed_heading(puzzle, {"a": dirs["a"]}, stem, {"eye": dirs["look"]}) is None
+            return puzzle.get("title")
+
+        assert title("SPARE PARTS", "Spare Parts") == "Spare Parts"
+        assert title("A POET\u2019S EPITAPH", "A POET'S EPITAPH") == "A POET'S EPITAPH"
+        assert title("SPARE PARTS", "") is None and title("SPARE PARTS", "SPARE PART") is None
+        assert title("SPARE PARTS", "SPARE PARTS", {"title": "Other"}) == "Other"
+        # the heading all of a paper's puzzles stand under names none of them
+        for heading in ("THE TIMES CROSSWORD PUZZLE No. 1,822", "PRIZE CROSSWORD", "To-day's Puzzle", "PRIZE COMPETITION"):
+            assert title(heading, heading) is None, heading
+        heading = "Daily Telegraph and Morning Post Crossword Puzzle No. 4,325"
+        assert title(heading, heading, stem="telegraph-4325") is None
+        assert title(heading, "SPARE PARTS", stem="telegraph-4325") is None
+
+
 def test_a_typed_setter_is_filed_and_no_typed_heading_line_is_skipped():
     with tempfile.TemporaryDirectory() as tmp:
         dirs = {n: Path(tmp, n) for n in "ab"}
