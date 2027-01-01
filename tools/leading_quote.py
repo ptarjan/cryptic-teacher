@@ -56,7 +56,7 @@ _NUMBER = re.compile(r"[ \t]*\d{1,2}[ \t]*[.\-—]?[ \t]*(?=[A-Z])")
 _CONTRACTION = re.compile(r"(?:s|t|d|ll|re|ve|m)(?![A-Za-z])")
 # Elisions quotes._ELISION does not hold, read before a capital consonant.
 _MORE_ELISION = re.compile(
-    r"(?:struth|strewth|scuse|spose|fraid|gator|possum|cello|phone|plane|bus|nam|zine|twixt|mid|midst|mongst)(?![A-Za-z])", re.I)
+    r"(?:struth|strewth|scuse|spose|fraid|gator|possum|cello|phone|plane|bus|nam|zine|twixt|mid|midst|mongst|flu)(?![A-Za-z])", re.I)
 _CONSONANT = re.compile(r"[ \t]+|[B-DF-HJ-NP-TV-Z]")
 _ATTRIBUTION = re.compile(r"(?<=\S)[ \t]*\([ \t]*[A-Z][^()]*\)[ \t.]*$")
 
