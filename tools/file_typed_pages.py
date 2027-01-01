@@ -10608,6 +10608,7 @@ def main(argv=None):
         from fetch_puzzle import puzzle_path
         series, number = series_meta.parse_id(pid)
         day, like = day_of[pid], None
+        parted = None  # only a new copy's page is asked its layout
         further = []  # the lines past the first at one light, the last of them first
         while taken := split_page(pid):
             if (second := second_clues(pid, taken)) is None:

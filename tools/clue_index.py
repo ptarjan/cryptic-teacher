@@ -147,6 +147,9 @@ REPRINTS = {
         (("book-42053", "sundaytimes-2262"), "Penguin Book of Sunday Times Crosswords vol 1 No 53, reprinting the Sunday Times of 1968-06-23 (the book revises a few clues, e.g. 1 and 10 across)"),
         (("book-11076", "times-23114"), "Times Cryptic Crossword Book 13 No 76, reprinting the Times of 2005-10-22 (the newspaper scan cuts three clues short)"),
         (("book-23178", "telegraph-19944"), "The Daily Telegraph Big Book of Brain Sharpener Cryptic Crosswords vol 1 No 178, reprinting the Telegraph of 1990-03-06"),
+        (("book-31019", "listener-3128"), "The Listener Crossword vol 1 No 19, reprinting the Listener Crossword in the Times of 1991-12-14 (the book rewords the preamble)"),
+        (("book-31013", "listener-3295"), "The Listener Crossword vol 1 No 13, reprinting the Listener Crossword in the Times of 1995-03-04 (the book rewords the preamble and 9 down)"),
+        (("book-31029", "listener-3302"), "The Listener Crossword vol 1 No 29, reprinting the Listener Crossword in the Times of 1995-04-22 (the book file's text differs by a letter or so in some cipher clues and in 8 down; the book's own page was not seen)"),
     )
 }
 # Series that bought another paper's puzzles and printed them weeks later:
