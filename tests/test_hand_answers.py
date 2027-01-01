@@ -494,6 +494,33 @@ for name, got in (("another setter's", headed("Solution to 4392: Crewel by Mango
     check(f"{name} is not the puzzle's", got[0] is None and "grids under No 3492" in got[2])
 check("nor on other bars", "bars are not" in headed("Solution to 4392: Crewel by Kea", bars=["+..", "..b", "..."])[2])
 
+# A solution headed with the next puzzle's number (Listener 3571's is headed 3572): a row on file and the bars of both puzzles say so.
+slip_dir = Path(tempfile.mkdtemp())
+slips, find_was = H.CAPTION_SLIPS, H.puzzle_paths.find
+
+
+def slipped(row=("listener-3571", "3572", "the bars looked at"), typed_bars=own, captioned=("...", "...", "..."), caption="Solution to No 3572 Balance"):
+    """Whether typed_grid takes a grid captioned 3572 as 3571's; `captioned` the bars filed for 3572, None where it is not filed."""
+    H.CAPTION_SLIPS = slip_dir / "slips.tsv"
+    H.CAPTION_SLIPS.write_text("puzzle\tcaptioned\tseen\n" + ("\t".join(row) + "\n" if row else ""))
+    (slip_dir / "listener-3572.json").write_text(json.dumps({"id": "listener-3572", "bars": captioned and list(captioned)}))
+    H.puzzle_paths.find = lambda pid: slip_dir / "listener-3572.json" if captioned and pid == "listener-3572" else None
+    try:
+        return H.typed_grid({**barred, "id": "listener-3571", "number": 3571, "title": "Misery", "setter": "Mass"}, [
+            {**sheet(("CAT", "OXE", "WYA"), "3572", caption)[0], "bars": typed_bars}])[0] is not None
+    finally:
+        H.CAPTION_SLIPS, H.puzzle_paths.find = slips, find_was
+
+
+check("a recorded slip of the caption on the puzzle's own bars", slipped())
+for name, got in (("a caption no row names", slipped(row=None)), ("a row of another puzzle", slipped(row=("listener-3570", "3572", "x"))),
+                  ("a row that says nothing seen", slipped(row=("listener-3571", "3572", ""))),
+                  ("a bar that is not the puzzle's", slipped(typed_bars=["+..", *own[1:]])), ("no bars typed", slipped(typed_bars=None)),
+                  ("bars the captioned puzzle has too", slipped(captioned=own)), ("a captioned puzzle not filed", slipped(captioned=None)),
+                  ("a number the caption does not print", slipped(caption="Solution to Balance"))):
+    check(f"{name} is no slip", not got)
+check("each slip on file says what was seen", all(len(line.split("\t")) == 3 and line.split("\t")[2] for line in slips.read_text().splitlines()[1:]))
+
 # Greek answers are typed in Greek, and no other puzzle's are (Listener 261).
 greek = {**copy.deepcopy(blank), "alphabet": "greek"}
 check("a Greek grid", (typed(*[sheet(("ΝΑΙ", "Ο#Σ", "Ω#Α"))] * 3, of=greek)[0] or {}).get("1-down") == "ΝΟΩ")

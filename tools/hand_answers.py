@@ -88,6 +88,9 @@ a light the print enters otherwise goes. Leave out a puzzle that alters its answ
 
 A line of an open numerical that only relates numbers of its grid is marked `noAnswer` where the print makes it true (tools/grid_sums.py).
 
+A solution the paper headed with another puzzle's number is taken where data/solution_caption_slips.tsv says so, and every reader's bars are
+the puzzle's own and not the captioned one's (caption_slip).
+
 A print that leaves out a bar of the puzzle's own grid is taken where data/solution_bars_missing.tsv names that side, on two readings of the
 puzzle's page that both have it (bars_left_out); a bar the print has and the puzzle lacks is refused always. The answers of clues with no light
 (`offGrid`) are not on the print: those filed stay, and a puzzle with one unanswered is refused. In --lines, where every clue line has its
@@ -685,6 +688,26 @@ def misnumbered(puzzle, grid):
     return bool("bars" in puzzle and near and words(said) in caption and all(name.strip() and name in caption for name in names))
 
 
+#: The solutions a paper headed with another puzzle's number: puzzle, the number the caption prints, and what was seen on the page by
+#: the one who looked. A row alone takes nothing: caption_slip holds the bars to both puzzles.
+CAPTION_SLIPS = Path(__file__).resolve().parent / "data" / "solution_caption_slips.tsv"
+
+
+def caption_slip(puzzle, grid, table=None):
+    """Whether CAPTION_SLIPS says the number over `grid`, a reader's, is the paper's slip for `puzzle`'s (Listener 3571's solution is
+    headed 3572), and its bars bear that out: as the reader typed them, every row is the puzzle's, and they are not those of the puzzle
+    the caption names, which must be filed with its bars to tell."""
+    said = str(grid.get("number") or "")
+    rows = [line.split("\t") for line in (table or CAPTION_SLIPS).read_text(encoding="utf-8").splitlines()[1:]]
+    if not any(row[:2] == [puzzle["id"], said] and row[2].strip() for row in rows if len(row) == 3):
+        return False
+    if not puzzle.get("bars") or grid.get("bars") != puzzle["bars"] or said not in re.findall(r"\d+", grid.get("caption") or ""):
+        return False
+    path = puzzle_paths.find(f"{puzzle['id'].rsplit('-', 1)[0]}-{said}")
+    other = path and read_puzzle_file(path).get("bars")
+    return bool(other and other != grid["bars"])
+
+
 def lit_squares(puzzle):
     """The (x, y) of each square of a light, clued or not."""
     return {c for light in (*puzzle["entries"], *(puzzle.get("unclued") or ())) for c in squares(light)}
@@ -731,7 +754,7 @@ def typed_grid(puzzle, grids):
     number = str(puzzle["number"])
     mine = [g for g in grids if str(g.get("number")) == number
             and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,]?\s?(?=\d{3})", "", g.get("caption") or ""))]
-    mine = mine or [g for g in grids if misnumbered(puzzle, g)]
+    mine = mine or [g for g in grids if misnumbered(puzzle, g) or caption_slip(puzzle, g)]
     if not mine and "bars" in puzzle and len(grids) == 1 and grids[0].get("number") is None:
         mine = grids
     if len(mine) != 1:
