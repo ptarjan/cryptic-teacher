@@ -12,7 +12,8 @@ from _check import want_got_args as check, fails
 
 READINGS = {"A LAKE": {"MERE": 9}, "PART OF THE FACE": {"CHIN": 5}, "TRAIL": {"PATH": 7}, "GEMS": {"OPALS": 4},
             "FIFTY": {"L": 9}, "A QUESTION": {"ASK": 5}, "ENERGY": {"E": 9}, "SEVERE": {"STERN": 4}, "THIN": {"LEAN": 6}}
-INDICATORS = {"anagram": frozenset({"MIXED", "BROKEN"}), "reversal": frozenset({"RETURNING"})}
+INDICATORS = {"anagram": frozenset({"MIXED", "BROKEN"}), "reversal": frozenset({"RETURNING"}),
+              "container": frozenset({"SWALLOWING"})}
 S._held_readings = lambda: READINGS
 S._held_indicators = INDICATORS.__getitem__
 

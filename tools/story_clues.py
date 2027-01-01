@@ -7,6 +7,7 @@ import re
 import reconstruct_grid as rg
 from column_words import number_said
 from light_cites import WAYS, cites
+from paper_notes import MENDS
 
 #: Answers that are all entered with as many letters left out: their counts are that many more than their squares.
 LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecutive )?letters\b")
@@ -27,8 +28,6 @@ SPELLED = re.compile(r"(?<![\d,.])(\d{1,2}) (across|down)\b(?: (?:reversed|behea
 SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
 #: Slanting lights listed under their own heading, by the numbers at their ends: "DIAGONALS ... ‘1-60 12-56’".
 HEADED_SLANTS = re.compile(r"\bDIAGONALS\b[^‘“'\"]{0,300}[‘“'\"]\s?(\d{1,2}-\d{1,2}(?:\s+\d{1,2}-\d{1,2})*)\s?[’”'\"]")
-#: The paper's own wrong cite, as its row of paper_error_notes.json quotes it: "“25 Dn.” should read “26 Dn.”".
-MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
 #: The least share of a page's numbers its text cites before the page is taken for a story.
 #: A page with no ordinary clues, whose text hides each answer's letters, mixed, in groups: it cites no light.
 HIDDEN = re.compile(r"\bletters of (?:the )?successive answers\b[^:]{0,100}?\bmixed, in groups embedded\b")

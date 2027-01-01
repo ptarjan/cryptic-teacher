@@ -16,7 +16,7 @@ from math import isqrt
 
 import groups
 from lettered_sums import NoSum, work
-from story_clues import MENDS
+from paper_notes import MENDS
 
 #: The Times set a tick for the root sign.
 TRIADS = re.compile(r"\bclues are all triads α\s*,\s*β\s*,\s*γ such that [√✓]\s*α\s*\+\s*[√✓]\s*β\s*=\s*[√✓]\s*γ")

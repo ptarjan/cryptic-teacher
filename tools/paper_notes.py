@@ -6,12 +6,15 @@ grid). A row of data/unclued_count_wrong.json (unclued_miscount) makes its own n
 on the puzzle whoever writes it, so a filer passes nothing.
 """
 import json
+import re
 from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
 ROWS = json.loads((DATA / "paper_error_notes.json").read_text(encoding="utf-8"))
 MISCOUNTS = json.loads((DATA / "unclued_count_wrong.json").read_text(encoding="utf-8"))
 
+#: The paper's own wrong cite, as its row of ROWS quotes it: "“25 Dn.” should read “26 Dn.”".
+MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
 #: What a run is told the note is.
 IS = ("our own note of something the paper got wrong, a fact about this puzzle: not the paper's words and not one "
       "of its instructions")
