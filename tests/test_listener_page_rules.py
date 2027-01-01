@@ -3,6 +3,7 @@ issue on two pages, a number the diagram leaves out, a line quoted whole, and cl
 import datetime
 import unittest
 
+import _calls
 import _path  # puts tools/ on sys.path
 import file_typed_pages as typed
 import integrity_dates
@@ -98,3 +99,7 @@ def test_the_write_gate_lets_only_the_two_listeners_of_one_page_or_issue_share_a
     assert flags(3036, "1989-12-28", 3035, "1989-12-28")
     first = (2724, datetime.date(1983, 12, 22), "listener-2724")
     assert integrity_dates.order_flags(first[1], "listener-2723", None, first, jumbo=lambda *_: False) == []
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
