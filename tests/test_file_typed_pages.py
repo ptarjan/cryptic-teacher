@@ -2876,6 +2876,21 @@ def test_a_page_named_by_number_and_day_keeps_both_and_an_odd_name_is_held():
     assert list(held_) == ["indysunday-9x"]
 
 
+def test_a_renamed_puzzle_keeps_the_leaf_told_for_its_file():
+    stem = "sundaytimes-1947-09-28"
+    ids, _ = typed.identified([stem], {stem: "1187"}, {}, None)
+    stem_of = {pid: given for pid, (given, _) in ids.items()}
+    told = typed.keyed_by_id({stem: 1, ("sundaytimes", "1947-09-28"): 0}, stem_of)
+    assert told["sundaytimes-1187"] == 1 and told[stem] == 1 and told[("sundaytimes", "1947-09-28")] == 0
+
+
+def test_a_linked_label_typed_bare_after_the_lines_number_is_read_as_one():
+    said = typed.bracketed_label("12-across", "15, 17 and 26 Is able to have something")
+    assert said == "(12, 15, 17 and 26) Is able to have something" and typed.labelled("12-across", said)
+    for words in ("15, 17 and 26 are all at sea", "2 and 3 Make five"):
+        assert typed.bracketed_label("12-across", words) == words
+
+
 def test_a_blank_margin_typed_round_a_grid_is_dropped():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp, "a.grid")

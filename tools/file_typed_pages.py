@@ -1077,6 +1077,10 @@ def bracketed_label(light, text):
     Child", Beelzebub 568); `text` itself where it opens with neither."""
     if m := re.match(r"\(((?:and\b|&)\s*\d{1,2}[ADUB]?)\)\s*(?=\W*[^\W\d_])", text or ""):
         return f"({light.split('-')[0]} {m.group(1)}) {text[m.end():]}"
+    # "12 15, 17 and 26 Is able" (Nation 1120): a comma and an "and", and the words open on a capital, so a clue
+    # that speaks of numbered lights ("15, 17 and 26 are ...") is left as it is
+    if m := re.match(r"(\d{1,2}(?:\s*,\s*\d{1,2})+\s*(?:and\b|&)\s*\d{1,2})\s+(?=[A-Z])", text or ""):
+        return f"({light.split('-')[0]}, {m[1]}) {text[m.end():]}"
     m = re.match(r"((?:&\s*\d{1,2}\s+)+)(?=\W*[^\W\d_])", text or "")
     return f"({light.split('-')[0]} {m.group(1).strip()}) {text[m.end():]}" if m else text
 
@@ -1943,6 +1947,12 @@ def day_gap(fa, series, day, held=None):
     held = fa.held_dates(series) if held is None else held
     number = fa.implied(datetime.date.fromisoformat(day), held)
     return None if number in held or day in {str(on)[:10] for on in held.values()} else number
+
+
+def keyed_by_id(table, stem_of):
+    """`table`, which --editions keys by the given id (a file's stem), with a puzzle filed under another id (`stem_of`,
+    {puzzle id: stem}) found under that id too."""
+    return {**table, **{pid: table[stem] for pid, stem in stem_of.items() if stem in table}}
 
 
 def identified(stems, printed, told, titled, days=None):
@@ -12950,6 +12960,8 @@ def main(argv=None):
     pages = {pid: typed[stem] for pid, (stem, _) in ids.items()}
     stem_of = {pid: stem for pid, (stem, _) in ids.items()}
     day_of = {pid: day for pid, (_, day) in ids.items()}
+    told_edition, told_leaf, told_date, told_head = (keyed_by_id(t, stem_of) for t in
+                                                     (told_edition, told_leaf, told_date, told_head))
     for series in {series_meta.parse_id(pid)[0] for pid in pages}:
         if not (fa.ROOT / "puzzles" / series).is_dir():
             ap.error(f"no puzzles/{series} in this checkout: the write gates would have nothing to judge against")
