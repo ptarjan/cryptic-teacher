@@ -1,4 +1,6 @@
 """file_typed_pages: a typed hyphen is joined only where the page shows it at a line's end."""
+from unittest import mock
+
 import _calls
 import _path  # puts tools/ on sys.path
 
@@ -17,6 +19,30 @@ def test_a_half_that_is_no_word_needs_no_line():
     ended = file_typed_pages.ended_on([[[0, 0, 1, 1, "a line with no hyphen"]]])
     word, compound = lambda w: w.lower() in {"document", "ment", "potherb", "pot", "herb"}, lambda a, b: (0, 5)
     assert clue_text.line_end_hyphens("docu-ment of Pot-herb", word, compound, ended) == "document of Pot-herb"
+
+
+def test_a_hyphen_the_typings_agree_on_stays_though_a_half_is_no_word():
+    import file_typed_pages as pages
+    import ocr_clues
+    said = "He left shame-facedly, say"
+    agreed = pages.agreed_hyphens([{"28-across": (said, "7")}, {"28-across": (said, "7")}])
+    assert agreed == {"28-across": {("shame", "facedly")}}
+    nowhere = pages.ended_on([[[0, 0, 1, 1, "a line with no hyphen"]]])
+    at_end = pages.ended_on([[[0, 0, 1, 1, "He left shame-"], [0, 0, 1, 1, "facedly, say (7)"]]])
+    with mock.patch.object(ocr_clues, "is_word", lambda w: w.lower() in {"shame", "shamefacedly"}), \
+            mock.patch.object(ocr_clues, "compound", lambda a, b: (0, 0)):
+        assert pages.line_ends_joined(said, nowhere, agreed["28-across"]) == said
+        assert pages.line_ends_joined(said, at_end, agreed["28-across"]) == "He left shamefacedly, say"
+        assert pages.line_ends_joined(said, nowhere) == "He left shamefacedly, say"
+        of = lambda text: {"28-across": (text, "7")}
+        assert pages.settled({"a": of(said), "b": of(said)})[0]["28-across"][0] == said
+
+
+def test_one_typing_or_two_at_odds_agree_on_no_hyphen():
+    import file_typed_pages as pages
+    hyphened, shut = {"1-across": ("A docu-ment", "4")}, {"1-across": ("A document", "4")}
+    assert pages.agreed_hyphens([hyphened]) == {}
+    assert pages.agreed_hyphens([hyphened, shut]) == {"1-across": set()}
 
 
 def test_a_stop_of_anag_before_its_comma_is_print():

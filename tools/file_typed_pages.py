@@ -1430,11 +1430,12 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
                                   if v[1] == count and same_words(v[0], text)])
         text = look_hyphens(text, count, {n: v for n, v in seen.items() if n in looked})
         # A word one reader left broken at a line's end ("instruc-tion") and another typed whole is that word: the second
-        # typing stands in for the page's line where our reader read none (line_end_hyphens' own tests hold)
+        # typing stands in for the page's line where our reader read none (line_end_hyphens' own tests hold). Where none
+        # typed it whole, the page's lines have had their say already
         others = [v[0] for v in picked.values()]
         if not misprinted:
-            text = line_ends_joined(text, lambda a, b: any(
-                re.search(rf"(?<![\w-]){a}{b}(?![\w-])", o) for o in others))
+            text = line_ends_joined(text, lambda a, b: True if any(
+                re.search(rf"(?<![\w-]){a}{b}(?![\w-])", o) for o in others) else None)
         clues[light] = marked_by_two(quotes.straight(text), count, seen), count
         aside = {n: v for n, v in seen.items() if n not in picked and v[1] == count
                  and said_of(v[0]) == said_of(clues[light][0])}
@@ -1634,14 +1635,33 @@ def cited_not_counts(readings, line):
     return {k for k, _ in found} | left
 
 
-def line_ends_joined(text, ended):
+#: A hyphen shut up between two words, as clue_text.line_end_hyphens reads one.
+SHUT_HYPHEN = re.compile(r"(?<![\w-])([A-Za-z]{2,})-([a-z]{2,})(?![\w-])")
+
+
+def agreed_hyphens(typings):
+    """{light: {(a, b)}}, lower case: the hyphens every one of `typings` ([{light: (text, count)}]) that has the light
+    sets in it, where two or more have it."""
+    said = collections.defaultdict(list)
+    for clues in typings:
+        for light, (text, _) in clues.items():
+            said[light].append({(a.lower(), b.lower()) for a, b in SHUT_HYPHEN.findall(text)})
+    return {light: set.intersection(*of) for light, of in said.items() if len(of) > 1}
+
+
+def line_ends_joined(text, ended, agreed=()):
     """clue_text.line_end_hyphens of `text`; a clue a crop was seen to print in these very words keeps its hyphens
-    ("may be de-range!", Mephisto 194)."""
+    ("may be de-range!", Mephisto 194). `agreed`: the hyphens its typings agree on (agreed_hyphens), joined only where
+    `ended` shows a line ending at one, whatever the halves are ("shame-facedly", Independent 1362)."""
     import clue_text
     import ocr_clues
     if source_rows.seen_print(text):
         return text
-    return clue_text.line_end_hyphens(text, ocr_clues.is_word, ocr_clues.compound, ended)
+
+    def shown(a, b):
+        said = ended(a, b)
+        return None if said is False and (a.lower(), b.lower()) in agreed else said
+    return clue_text.line_end_hyphens(text, ocr_clues.is_word, ocr_clues.compound, shown)
 
 
 def unlisted_lights(pid, lists, table=None):
@@ -11586,6 +11606,8 @@ def main(argv=None):
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
         joined, open_ = spaced_hyphens([folder / f"{stem_of[pid]}.txt" for _, folder, _ in sources])
+        agreed = agreed_hyphens(typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))[0] or {}
+                                for folder in pages[pid].values())
         for name, folder, into in sources:
             if lost := held_copies.vanishing(folder / f"{stem_of[pid]}.txt", moved_of(pid)):
                 row["result"] = f"held: {name}: {lost}"[:300]
@@ -11594,7 +11616,7 @@ def main(argv=None):
             for light in damage.keys() & (clues or {}).keys():
                 clues[light] = damaged_print.marked(clues[light][0], damage[light]), clues[light][1]
             if not misprinted:  # under a misprinting preamble every mark stands as typed
-                clues = clues and {k: (line_ends_joined(t, ended_on(windows)), n)
+                clues = clues and {k: (line_ends_joined(t, ended_on(windows), agreed.get(k, ())), n)
                                    for k, (t, n) in clues.items()}
                 clues = clues and {k: (unstretched(t, joined), n) for k, (t, n) in clues.items()}
             if clues and (told := told_of.get(pid) or {}).get("silent"):
@@ -13324,7 +13346,8 @@ def main(argv=None):
             return {}
         import clue_text
         import ocr_clues
-        joined = {name: {k: (line_ends_joined(t, ended_on(())), n)
+        agreed = agreed_hyphens(taken.values())
+        joined = {name: {k: (line_ends_joined(t, ended_on(()), agreed.get(k, ())), n)
                          for k, (t, n) in said.items()} for name, said in taken.items()}
         second, differ_on = {}, []
         for light in dict.fromkeys(k for said in joined.values() for k in said):  # of the readers who typed its pair: split_shared()
