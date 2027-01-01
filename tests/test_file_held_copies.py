@@ -561,5 +561,36 @@ def test_a_full_stop_after_a_count_is_no_word_of_the_clue(tmp_path):
     assert held.typed_clues([path]) == ({"22-down": ("Was Buller one?", "7"), "21-down": ("A really magnificent b", "6"),
                                          "5-down": ("Stories of a forest", "10,5")}, None)
 
+
+def test_counts_off_their_lights_need_the_pages_row_and_its_words(tmp_path):
+    import source_rows
+    words = "two clues are to be replaced by other words"
+    (rows := tmp_path / "rows.tsv").write_text(
+        f"page\tacross\tdown\tchanged\twords\tlooked\nlistener-1\t-1,0\t0,2\t2\t{words}\tseen\n", encoding="utf-8")
+    lengths = {"1-across": 4, "3-across": 6, "2-down": 7}
+    clues = {"1-across": ("One.", "5"), "3-across": ("Kept.", "6"), "2-down": ("Two.", "5")}
+
+    def gate(pid="listener-1", preamble=f"The answers to {words}.", at=lengths, said=clues):
+        return held.misfit(at, said, pid=pid, altered=source_rows.counts_altered(pid, preamble, rows))
+
+    assert gate() is None
+    assert "does not fit" in gate(pid="listener-2")  # no row
+    assert "does not fit" in gate(preamble="Solve as usual.") and "does not fit" in gate(preamble=None)
+    assert "3-across" in gate(at={**lengths, "3-across": 8})  # an amount the row does not give
+    assert "3 lights differ" in gate(at={**lengths, "3-across": 5})
+    assert "1 lights differ" in gate(at={**lengths, "1-across": 5})
+    assert "3-across" in gate(said={**clues, "3-across": ("Kept.", None)})  # a lost count is still held
+    assert "numbers differ" in gate(at={**lengths, "9-down": 3})
+
+
+def test_a_typed_page_is_judged_by_the_row_its_own_preamble_earns(monkeypatch):
+    import file_archive_org_puzzles as fa
+    import source_rows
+    asked = []
+    monkeypatch.setattr(source_rows, "counts_altered", lambda pid, preamble: asked.append((pid, preamble)))
+    copy_ = {"id": "listener-1", "entries": [{"number": 1, "direction": "across", "length": 2, "clue": {"missing": True}}]}
+    puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("One", "3")}, preamble="As printed.")
+    assert puzzle is None and "does not fit" in why and asked == [("listener-1", "As printed.")]
+
 if __name__ == "__main__":
     _calls.run(globals())

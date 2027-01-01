@@ -496,10 +496,11 @@ def runs_into_next(clues):
     return out
 
 
-def misfit(lengths, clues, countless=False, pid=None, uncounted=(), omitted=()):
+def misfit(lengths, clues, countless=False, pid=None, uncounted=(), omitted=(), altered=None):
     """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None. `countless`: the
     paper prints no counts, so a clue without one is whole (count_of). `uncounted`: the lights whose line the page prints
-    with none, in a paper that counts the others. `omitted`: the lights the print left the count off (omitted_counts)."""
+    with none, in a paper that counts the others. `omitted`: the lights the print left the count off (omitted_counts).
+    `altered`: the page's counts_altered row, whose words its preamble has: the counts are off their lights as it says and no more."""
     missing, extra = sorted(set(lengths) - set(clues)), sorted(set(clues) - set(lengths))
     if missing or extra:
         return f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
@@ -512,7 +513,15 @@ def misfit(lengths, clues, countless=False, pid=None, uncounted=(), omitted=()):
             return count_fits(pid, light, count, lengths[light])
         total = worded_total(text, lengths[light])
         return countless or light in uncounted or light in omitted if total is None else total == lengths[light]
-    wrong = sorted(k for k, (text, count) in clues.items() if not whole(k, text, count))
+    judged = {}
+    if altered:
+        import enumeration
+        import source_rows
+        judged = {k: (said, lengths[k]) for k, (_, count) in clues.items()
+                  if count and sum(said := enumeration.counts(source_rows.printed_count_wrong(pid, k, count) or count))}
+        if why := source_rows.misaltered(altered, judged):
+            return f"gate: {why}"
+    wrong = sorted(k for k, (text, count) in clues.items() if k not in judged and not whole(k, text, count))
     if wrong:
         return f"gate: the count does not fit the light in {wrong}"
     return None
@@ -894,18 +903,21 @@ def figureless(clues):
     return not any(n or COUNT_LEFT.search(t) or worded_total(t) or WORDS_NOTE.search(t) for t, n in clues.values())
 
 
-def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=(), shown=None, looks=None):
+def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=(), shown=None, looks=None,
+               preamble=None):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
     show whether the paper prints counts, for a copy with none read (default: the copy). `unprinted`: lights the page prints
     no clue for, filed {"missing": true}; one the list prints as its number and count alone keeps the count, which fills
     its light or its group as any clue's does. `groups`: {leader: its group} the list's own labels say (label_groups).
     `uncounted`: lights whose line the page prints with no count (misfit). `looks`: the closer looks at single clues
-    (looked_counts)."""
+    (looked_counts). `preamble`: the one the page is filed with, which may say that its counts are not its lights'
+    (source_rows.counts_altered)."""
     import enumeration
     import ocr_clues
     import puzzle_io
     import quick_set_held
+    import source_rows
     lengths = full_squares.room(copy_)
     typed_lights = set(clues)
     if apart := sorted(k for k, (text, _) in clues.items() if ocr_clues.typed_apart(text)):
@@ -965,7 +977,8 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
     clues = {k: v for k, v in clues.items() if k not in kept}
     clues = looked_counts(copy_.get("id"), lengths, clues, looks)
     omitted = set() if countless else omitted_counts(clues, shown)
-    if why := misfit(lengths, clues, countless, copy_.get("id"), uncounted, omitted):
+    if why := misfit(lengths, clues, countless, copy_.get("id"), uncounted, omitted,
+                     source_rows.counts_altered(copy_.get("id"), preamble)):
         return None, why
     bare.update({k: {"enumeration": str(lengths[k]), "countFrom": "grid"} for k in omitted})
     puzzle = copy.deepcopy(copy_)

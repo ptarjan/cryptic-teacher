@@ -13115,9 +13115,14 @@ def main(argv=None):
         two = two_answer_counts(meant, lengths, [folder / f"{stem_of[pid]}.txt" for folder in
                                 (*looks_of.get(stem_of[pid], {}).values(), *pages[pid].values())], firsts)
         meant = {**meant, **{light: (meant[light][0], str(cells)) for light, (_, cells) in two.items()}}
+        said = {n: p for n, d in pages[pid].items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
+        looked = {n: p for n, d in seen_notes.items()
+                  if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
+        # one reader's preamble stands on a closer look's that says the same
+        preamble = copy_.get("preamble") or said and len(said) + len(looked) >= 2 and preamble_of(None, said, looked)[0]
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, {*unprinted, *ends}, groups, {*uncounted, *given},
                                               lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())),
-                                              looks=look_by.get(pid))
+                                              looks=look_by.get(pid), preamble=preamble)
         if puzzle and not why:
             keep_printed(puzzle, alike)
             keep_alternatives(puzzle, {light: line for light, (line, _) in two.items()})
@@ -13141,12 +13146,7 @@ def main(argv=None):
         if not why:
             paired_brackets(puzzle, by)
             printed_repeats(puzzle, by, pages[pid])
-        said = {n: p for n, d in pages[pid].items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
-        looked = {n: p for n, d in seen_notes.items()
-                  if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
-        # one reader's preamble stands on a closer look's that says the same
-        if not why and said and len(said) + len(looked) >= 2 and not puzzle.get("preamble") \
-                and (preamble := preamble_of(None, said, looked)[0]):
+        if not why and preamble and not puzzle.get("preamble"):
             puzzle["preamble"] = preamble
         if loose and not why:
             why = lay_loose(puzzle, loose, unnumbered)
@@ -13155,12 +13155,15 @@ def main(argv=None):
         # words in italics, what the page prints in its squares, and what two looks saw of its form (seen_shapes)
         if not why and (forms_of.get(pid) or marks_of(pid) or cache["shapes"].get(pid)):
             why = mark_page(pid, puzzle)
-        if (unprinted or misprinted or uncounted or pdf or seconds or two) and not why:
+        # the counts the page's row says are not its lights': typed_copy held each to it
+        altered = not why and source_rows.counts_altered(pid, puzzle.get("preamble"))
+        if (unprinted or misprinted or uncounted or pdf or seconds or two or altered) and not why:
             # decide() files only a puzzle whole of clues and counts that fit: one the paper left a clue or a count out
             # of, or miscounted, or that gives a light two linked clues, goes through the write gates
             import quick_set_held
             solid = solid_lines(pid, typed_grids(args.readings, stem_of[pid]))
-            why = quick_set_held.held(puzzle) or unwhole(fa, unlined(puzzle), unprinted, solid=solid) or loose_suspect(fa, puzzle)
+            why = quick_set_held.held(puzzle) or unwhole(fa, unlined(puzzle), unprinted, lengths if altered else None, solid) \
+                or loose_suspect(fa, puzzle)
             if not why:
                 printed_back(puzzle, misprinted)
                 gale_page(pid, gts.TOOL if pdf else fa.TOOL, puzzle, {} if pdf else own, by)
