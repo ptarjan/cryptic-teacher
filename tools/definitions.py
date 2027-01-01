@@ -63,6 +63,17 @@ def running_text_device(puzzle):
     return bool(RUNNING_TEXT_DEVICE.search((puzzle or {}).get("preamble") or ""))
 
 
+#: "Half the remaining clues each contain a definition and a letter mixture" (Listeners 3146, 3322): the two sit
+#: in a sentence whose other words are surface. It says so of some clues, which their grant names.
+MIXTURE_CLUE = re.compile(r"(?i)\b(?:contains?|includes?)\s+a\s+definition\s+and\s+a\s+letter\s+mixture\b")
+
+
+def mixture_clue(puzzle, eid):
+    """Whether a grant of clue `eid` quotes the preamble saying it holds a definition and a letter mixture
+    (MIXTURE_CLUE). Only then are that clue's unfiled words no link words."""
+    return any(MIXTURE_CLUE.search(g.get("words") or "") for g in preamble_grants.of_entry(puzzle or {}, eid))
+
+
 #: How the sentence that says so opens where it speaks of one list only: "Across clues contain a one-word definition of the
 #: light to be entered at that number, but belong as a whole to ... Down clues are normal" (Listener 3293).
 ONE_LIST = re.compile(r"(?i)\s*(?:(?:all|the)\s+)*(across|down)\s+clues?\b")
@@ -241,7 +252,9 @@ REMOVED_WORD = re.compile(
     r"|\b(?:one|a)\s+word\b[^.]{0,90}\.\s+When\s+(?:this|it)\s+is\s+(?:deleted|removed)\b"
     r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b"
     r"(?!\s+from\s+(?:the|each|its|their|every)\s+answers?\b)"
-    r"|\bclues?\s+contains?\s+(?:one|a)\s+word\b[^.]{0,60}?\bcan\b[^.,;]{0,30}?\bbe\s+(?:ignored|disregarded)\b")
+    r"|\bclues?\s+contains?\s+(?:one|a)\s+word\b[^.]{0,60}?\bcan\b[^.,;]{0,30}?\bbe\s+(?:ignored|disregarded)\b"
+    # "A THIRD of the clues have each been augmented by one word" (Listener 3322)
+    r"|\bclues\b[^.]{0,40}?\b(?:augmented|lengthened|padded)\s+(?:by|with)\s+(?:one|a|an)\s+(?:(?:extra|additional|unwanted)\s+)?word\b")
 
 
 def removed_word_device(puzzle, eid):
