@@ -5497,15 +5497,15 @@ def test_a_daily_with_a_light_its_page_leaves_unnumbered_is_numbered_as_the_sett
 
 def test_a_daily_of_several_diagrams_holds_each_diagram_to_a_grids_rules():
     """telegraph-16914: two grids side by side are no half-turn symmetric rectangle; each alone must be a grid."""
-    one = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    one = [".........", ".#.#.#.#."] * 4 + ["........."]
     whole = [row + "#" + row for row in one]
-    parts = [{"name": "L", "x": 0, "y": 0, "cols": 5, "rows": 5}, {"name": "S", "x": 6, "y": 0, "cols": 5, "rows": 5}]
+    parts = [{"name": "L", "x": 0, "y": 0, "cols": 9, "rows": 9}, {"name": "S", "x": 10, "y": 0, "cols": 9, "rows": 9}]
     assert typed.diagrams_grid(None, {"a": whole, "b": whole}, parts) == (whole, None)
     assert typed.diagrams_grid(None, {"a": whole}, parts)[0] is None
-    bent = [*whole[:1], ".#.#.#.###.", *whole[2:]]
+    bent = [whole[0], whole[1][:12] + "#" + whole[1][13:], *whole[2:]]
     rows, why = typed.diagrams_grid(None, {"a": bent, "b": bent}, parts)
     assert rows is None and why.endswith("(diagram S)")
-    assert typed.diagrams_grid(["....."] * 5, {"a": whole, "b": whole}, parts)[0] is None
+    assert typed.diagrams_grid(["." * 9] * 9, {"a": whole, "b": whole}, parts)[0] is None
 
 
 def test_halves_of_one_square_are_borne_out_by_their_counts_not_their_symmetry():

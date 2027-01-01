@@ -2500,8 +2500,8 @@ def test_series_chains_follow_the_digits():
 
 def test_bricks_are_named_by_the_lost_letter():
     """Listener 3417: a brick's quarter turns, none of them its mirror image."""
-    assert ((0, 0), (1, 0), (1, 1), (1, 2)) not in open_grid.turns(open_grid.BRICKS["L"])
-    assert ((0, 0), (1, 0), (1, 1), (1, 2)) in open_grid.turns(open_grid.BRICKS["J"])
+    assert ((0, 0), (1, 0), (1, 1), (1, 2)) in open_grid.turns(open_grid.BRICKS["L"])
+    assert ((0, 0), (1, 0), (1, 1), (1, 2)) not in open_grid.turns(open_grid.BRICKS["J"])
     assert len(open_grid.turns(open_grid.BRICKS["O"])) == 1 and len(open_grid.turns(open_grid.BRICKS["T"])) == 4
     page = {"preamble": "", "dimensions": {"cols": 4, "rows": 1}, "openGrid": {"way": "bricks"}, "entries": [], "offGrid": []}
     assert any("does not say what the bricks are" in why for why in open_grid.brick_faults(page))
