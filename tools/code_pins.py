@@ -1323,6 +1323,10 @@ STANDS = {
     # puzzle with that net or a row with that key meets them, so no page read or filed before is read another way.
     "1ec456e21b84b70a": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "829f88834cf9ab3f": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # The shaded areas of a drawn board read clockwise round it (tiles.shaded_round, Listener 2766): asked only of a puzzle on a `tiles`
+    # board whose preamble has those words, in a check of the filed puzzle. Reasoned, not measured on kept results.
+    "0045961ddd0949aa": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "e85bf9d537e16205": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

@@ -2297,6 +2297,8 @@ tree.
     octagons at its sides, so no line leaves it aslant. No bars. Filed with `--lists` from two `board` rows of
     `tools/data/listener_shape_eye.tsv`, `.grid` and `.numbers` typed as for squares.
   - `"bars": [[x, y, u, v], ...]` on either, and on `tiles`, is the thick lines, each the side two squares share.
+  - On `tiles`, an `unclued` light goes from side to side, but for every numbered square in order (Listener 1353) and for the page's `shaded` areas
+    where the preamble has them "read downwards, taking them in clockwise order round the grid" (Listener 2766, `tiles.shaded_round`).
   - `{"shape": "tiles"}`: cells of any other shape (`web/app/tiles.js`; `tools/tiles.py` checks them). Each stands at a place
     (x, y) of the rows and columns; a place the board has no cell for holds nothing, and its cells that are not on the paper
     are `o` in `blank`. A cell in no light with a `squareLabels` number holds that number alone, one with none is black, and a
