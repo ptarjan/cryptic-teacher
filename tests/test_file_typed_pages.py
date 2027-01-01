@@ -466,6 +466,38 @@ def test_a_preamble_accounts_for_the_lights_it_names_or_counts():
         assert not typed.accounts_for(preamble, blank, grid | blank), preamble
 
 
+def test_a_quotation_made_of_lights_accounts_for_exactly_them():
+    grid = lights_of("1a", "1d", "4d", "5a", "10a", "13d", "14d", "22a", "24a")
+    said = "'The 22ac and 14dn 13dn 24ac, 10ac.'"
+    five = lights_of("22a", "14d", "13d", "24a", "10a")
+    assert typed.accounts_for(said, five, grid)
+    for preamble, blank in (
+            (said, five | lights_of("5a")),  # a light more than it names
+            (said, five - lights_of("10a")),  # one it names has a clue
+            (said.replace("10ac", "10"), five),  # 10 is not said to be across
+            (said.replace("10ac", "10ac 22ac"), five),  # one named twice
+            (said.strip("'"), five),  # no quotation
+            (said + " Answers are of two lengths.", five),
+            ("'The 22ac and 14dn'", lights_of("22a", "14d"))):  # two are too few
+        assert not typed.accounts_for(preamble, blank, grid), preamble
+
+
+def test_a_list_that_ends_the_preamble_and_the_clues_that_share_their_words_account_for_lights():
+    grid = lights_of("1a", "1d", "9a", "21d", "24a", "27a", "27d", "28a", "39a")
+    said = "Empire Builders famous in history are in the following clues: Across 1, 9. Down 1, 21."
+    four = lights_of("1a", "9a", "1d", "21d")
+    assert typed.accounts_for(said, four, grid)
+    assert not typed.accounts_for(said, four | lights_of("39a"), grid)
+    assert not typed.accounts_for(said, four - lights_of("9a"), grid)
+    assert not typed.accounts_for(said + " They are entered backwards.", four, grid)
+    bare = four | lights_of("27a", "39a")
+    clues = {"24-across": "(With 27 across) 'A citizen of no mean city'.", "28-across": "With 39 this crushes ore not enemies."}
+    assert typed.shared_with(clues, bare, grid) == lights_of("27a", "39a")
+    for text in ("With 27 what builders did.",  # either of two lights
+                 "With 39 and 1 this crushes ore.", "Crushes ore with 39.", "With 39 across and 9 down."):
+        assert not typed.shared_with({"28-across": text}, bare, grid), text
+
+
 def test_lights_named_before_other_clues_are_accounted_for():
     said = ("The following are for the building: 1 and 1D (25), 11(R) and 5(R) (14), 17(R) (5), 52 (13). "
             "Other clues are :\u2014")

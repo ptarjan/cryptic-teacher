@@ -9475,10 +9475,42 @@ def headed_unclued(before, text):
     return bool(title and re.search(rf"\b{re.escape(title[1])}\s+(?:\(|are\s+|is\s+)un-?clued\b", text, re.IGNORECASE))
 
 
+#: Words sending the solver to a list of lights that ends the preamble ("Empire Builders famous in history are in the
+#: following clues: Across 1, 9. Down 1, 21.", Listener 115).
+FOLLOWING_LIGHTS = re.compile(r"\bare\s+(?:in|at)\s+the\s+following\s+(?:clues|lights|places|entries)\s*:\s*$", re.IGNORECASE)
+#: A light cited in a quotation with its way, and nothing between them but a space ("22ac", "14 dn").
+_WAYED = re.compile(r"(?<![\w.])(\d{1,2})\s?(ac|dn|across|down)\b\.?", re.IGNORECASE)
+#: A clue that opens by sharing its words with another light ("(With 27 across) 'A citizen'", "With 39 this crushes ore").
+SHARED_WITH = re.compile(r"^\(?\s*With\s+(\d{1,2})(?:\s+(across|down|ac|dn)\b\.?)?(?!\s*[\d&]|\s+(?:and|across|down|ac|dn)\b)", re.IGNORECASE)
+
+
+def quoted_lights(text, lights):
+    """The lights a preamble that is one quotation, and nothing else, stands in place of words of it ("'The 22ac and 14dn
+    13dn 24ac'", Listener 108): three or more, each with its way and a light of `lights`, none twice, and no other number
+    in it. None for any other preamble."""
+    if not (m := re.fullmatch(r"(['\"])(.+)\1\.?", text.strip())) or re.search(r"\d", _WAYED.sub(" ", m[2])):
+        return None
+    named = [f"{int(n)}-{'across' if way[0] in 'aA' else 'down'}" for n, way in _WAYED.findall(m[2])]
+    return set(named) if len(named) >= 3 and len(set(named)) == len(named) and set(named) <= set(lights) else None
+
+
+def shared_with(clues, blank, lights):
+    """The lights of `blank` that a clue of `clues` ({id: text}) opens by sharing its words with (SHARED_WITH): by its
+    way, or by its number where that is one light of the grid."""
+    out = set()
+    for text in clues.values():
+        if m := SHARED_WITH.match(" ".join(str(text or "").split())):
+            ways = ["across" if m[2][0] in "aA" else "down"] if m[2] else ["across", "down"]
+            at = [k for way in ways if (k := f"{int(m[1])}-{way}") in lights]
+            out |= set(at) & set(blank) if len(at) == 1 else set()
+    return out
+
+
 def accounts_for(preamble, blank, lights, runs=()):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
-    are" (clued_above), or indicates them part by part (lights_by_part); or it speaks of the one unclued
+    are" (clued_above), or indicates them part by part (lights_by_part), or is a quotation with them in place of words
+    (quoted_lights), or ends on their list (FOLLOWING_LIGHTS); or it speaks of the one unclued
     light (unclued_counts.the_unclued); or it counts as many unclued
     lights as are blank (counted_blank), those whose passage it tells of apart (told_of_light), and `runs` together (`runs`: the unclued lights
     told as unnumbered runs, which have no id to be among `blank`)."""
@@ -9486,7 +9518,8 @@ def accounts_for(preamble, blank, lights, runs=()):
     text = quotes.straight(" ".join(str(preamble or "").split()))
     listed = plain_lights(text)
     if blank and (clued_above(listed, lights) == set(blank) or second_answers(text, lights, blank)
-                  or ordered_way(text, lights, blank) or linked_way(text, lights, blank) or lights_by_part(text, blank) == set(blank)):
+                  or ordered_way(text, lights, blank) or linked_way(text, lights, blank) or lights_by_part(text, blank) == set(blank)
+                  or quoted_lights(text, lights) == set(blank)):
         return True
     for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)
@@ -9496,7 +9529,8 @@ def accounts_for(preamble, blank, lights, runs=()):
             continue
         rest = re.sub(r"\([^()]*\)", " ", listed[:m.start()] + " " + listed[m.end():])
         if NO_CLUE.search(sentence_of(listed, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest) \
-                or headed_unclued(listed[:m.start()], text):
+                or headed_unclued(listed[:m.start()], text) \
+                or FOLLOWING_LIGHTS.search(listed[:m.start()]) and not listed[m.end():].strip(" ."):
             return True
 
     if counted_in_parts(text) == len(blank) + len(runs):
@@ -10108,7 +10142,9 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
     lights = {held_copies.light_of(e) for e in puzzle["entries"]}
     bare = {held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()}
     bare -= set(typed) | set(own)
-    if bare and readers >= 2 and len(preambles) >= 2 and all(accounts_for(p, bare, lights, runs) for p in preambles):
+    shared = shared_with(typed, bare, lights)
+    if bare and readers >= 2 and len(preambles) >= 2 and all(accounts_for(p, bare, lights, runs) or bare - shared
+                                                             and accounts_for(p, bare - shared, lights, runs) for p in preambles):
         for e in puzzle["entries"]:
             if held_copies.light_of(e) in bare:
                 e["clue"] = {**{k: v for k, v in e["clue"].items() if k == "enumeration"}, "missing": True}
@@ -14109,7 +14145,7 @@ def main(argv=None):
         if told.get("clueNumber"):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))
-        seen = {"own": own_lights(pid, own) - read_misnumbered(own, typings), "preamble": preamble, "preambles": list(said.values()),
+        seen = {"own": own_lights(pid, own) - read_misnumbered(own, typings), "preamble": preamble, "preambles": list(without_layout(said).values()),
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
@@ -14255,7 +14291,7 @@ def main(argv=None):
             if sought and numbered:
                 sought = {to_usual[k] for k in sought if k in to_usual} | set(blank)
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
-                                                   list(said.values()), left, refused, seen["runs"], preamble, later, sought)
+                                                   seen["preambles"], left, refused, seen["runs"], preamble, later, sought)
             if not why and numbered:
                 links = [[to_usual[k] for k in g] for g in groups.values()]
                 if verdict.get("flipped") or verdict.get("cites") \
