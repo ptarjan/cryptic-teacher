@@ -40,6 +40,13 @@ next(e for e in shared["entries"] if entry_id(e) == "12-across")["alsoClued"] = 
 check("a light that holds the answers of two clues is not looked at",
       [entry_id(e) for e in S.definition_lights(shared)] == ["16-across"])
 
+# Listener 531's 36 across: "See 9D.", which prints "the s36As repair". Shown the pointer alone, the second solver said ALL.
+for said, want in (("See 9D.", ["16-across"]), ("See 2 (6)", ["16-across"]), ("See 5, perhaps, in church", ["12-across", "16-across"])):
+    points = copy.deepcopy(base)
+    next(e for e in points["entries"] if entry_id(e) == "12-across")["clue"]["text"] = said
+    check(f"a light is looked at unless its clue only points at another: {said}",
+          [entry_id(e) for e in S.definition_lights(points)] == want)
+
 # What the second solver is shown: the clue, its enumeration and crossing letters.
 text = S.prompt_text(base, S.definition_lights(base))
 lines = text.split("\n")
