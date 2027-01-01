@@ -1036,7 +1036,8 @@ def last_printed(series):
 #: 5105 was printed: by the run (5102 is 24 February 2003, 5106 the 28th) the pages of 26 and 27 February, printing
 #: 5103 and 5104, are 5104 and 5105, and are filed so.
 #: 978 was printed: the page of 28 November 1989 misprints it 979; 27 November is 977 and the 29th 979, so it is filed so.
-SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391}, "indysunday": {274, 1362}, "sundaytimes": {2536, 2820}}
+#: 6758 (13 June 2008) was printed only on the paper's website: Gale's list of that day's issue has no cryptic.
+SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391, 6758}, "indysunday": {274, 1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
