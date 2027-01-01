@@ -138,12 +138,19 @@ const listing = () => listed || (listed = T.FULL
       // The leader of such lines is withheld against the whole answer, theirs too (tools/groups.py _joined).
       const joined = (item) => !item.group ? item : { ...item,
         solution: item.group.map((id) => puz.offGrid[parseInt(id, 10) - 1].solution || "").join("") };
+      // A line with further answers (alsoAnswers) holds them end to end, all of one length, each with its own hint
+      // (tools/groups.py line_entry).
+      const answersOf = (item) => {
+        const all = [item, ...(item.alsoAnswers || [])], size = (item.solution || "").length / all.length;
+        return all.map((a, n) => ({ ...a, clue: item.clue, solution: (item.solution || "").slice(n * size, (n + 1) * size) }));
+      };
       // A clue entered off the grid is annotated too, and so is each further clue of a shared
       // head (alsoLeads): unannotated_clues counts both.
       assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))
         && puz.entries.flatMap((e) => e.alsoLeads || []).every((h) =>
           !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
-        && (puz.offGrid || []).every((item, i) => item.annotation || item.noAnswer || withheldStands(joined(item))
+        && (puz.offGrid || []).every((item, i) => item.noAnswer
+          || answersOf(joined(item)).every((a) => a.annotation || withheldStands(a))
           || carriedLines.has(`${i + 1}-offgrid`))),
         `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
     }
