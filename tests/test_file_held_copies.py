@@ -160,6 +160,16 @@ def test_a_words_note_keeps_its_words_and_its_figures_are_the_count():
             ("Another (two words \u2014 8, 3)", "7,4")]
 
 
+def test_a_dash_printed_after_a_comma_is_read_as_the_count_prints_it():
+    """nation-274's 1 across, a comma and a long dash with no space between."""
+    with tempfile.TemporaryDirectory() as tmp:
+        typed = Path(tmp) / "nation-274.txt"
+        for dash in ("\u2014", "-", " - "):
+            typed.write_text(f"A 1 Words of several lights (4, 3, 4, 3, 6,{dash}3, 5, 6, 6, 8, 5)\n")
+            clues, why = held.typed_clues([typed])
+            assert why is None and clues == {"1-across": ("Words of several lights", "4,3,4,3,6,-3,5,6,6,8,5")}, (dash, clues)
+
+
 def test_one_clue_of_a_paper_that_prints_no_counts():
     def typed(line, other):
         copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"missing": True}},

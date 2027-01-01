@@ -53,6 +53,10 @@ main(async () => {
   check(select.gridEntry() === linked && RUN.split(" ").every((s) => select.cellInEntry(...s.split(",").map(Number), linked)),
     "the linked clue takes every light of its run");
   check((patternHTML(linked).match(/data-i=/g) || []).length === 9, "the letter strip has all its squares");
+  const counted = linked.clue.enumeration, strip = (said) => { linked.clue.enumeration = said; return patternHTML(linked); };
+  check(strip("6,-3") === strip("6,3") && strip("6,-3").includes("brk-space"), "a dash after a comma, (6,-3), is one word break");
+  check(!strip("6--3").includes("brk-"), "any other doubled mark draws none");
+  linked.clue.enumeration = counted;
 
   type("SPA");
   check(isEntrySolved(plain) && noHintsSolve(plain), "its letters in, the plain clue is solved");

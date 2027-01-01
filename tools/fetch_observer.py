@@ -166,7 +166,7 @@ def clue_separators(fmt, length):
     separator at all: fed "1'5" it tries to int() that whole piece and dies."""
     out = []
     pos = 0
-    for piece in SEPARATOR_RE.split(fmt or ""):
+    for piece in SEPARATOR_RE.split((fmt or "").replace(",-", ",")):
         if piece in (",", "-", "'"):
             if 0 < pos < length:
                 out.append({"at": pos, "mark": piece})

@@ -33,8 +33,9 @@ _TAIL = re.compile(r"\s*\(\s*(?:(" + _PRINTED + r")[\s,]*)?\)(" + _JUNK + r")$")
 JUNK_LIMIT = 60
 
 #: The stored form (the schema's `enumeration` pattern): marks unspaced,
-#: dashes as "-", apostrophes as "'", a lone space or " and " between counts.
-FORM = re.compile(r"\d+(?:(?:[,\-.;:/']| | and )\d+)*")
+#: dashes as "-", apostrophes as "'", a lone space or " and " between counts. One mark stands between two counts, but
+#: for a dash printed directly after a comma, "(4, 3, 4, 3, 6,\u20143, 5)" (nation-274): "6,-3", whose comma is the word break.
+FORM = re.compile(r"\d+(?:(?:,-|[,\-.;:/']| | and )\d+)*")
 
 
 #: A count that says the answer breaks without saying where, after the
@@ -705,8 +706,9 @@ def show_brackets(text):
 
 
 #: The count a typed clue ends with: an apostrophe ("5'1,4") and a colon ("3,2,6:4,2,3") are marks a paper prints, and a
-#: stop or dots of omission the print sets inside the bracket, "(7.)", "(4,3,6 ...)", are no part of it.
-COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
+#: stop or dots of omission the print sets inside the bracket, "(7.)", "(4,3,6 ...)", are no part of it. A dash may
+#: follow a comma (FORM).
+COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*(?:,\s*-|[,\-:'\u2019])\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
 
 
 def unclosed_count(text):

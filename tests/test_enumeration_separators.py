@@ -108,6 +108,50 @@ except ValueError as e:
     refused = str(e)
 check("the write gate refuses it", "APOSTROPHE 10-across" in refused, True)
 
+# A dash printed directly after a comma, nation-274's "(4, 3, 4, 3, 6,\u20143, 5, 6, 6, 8, 5)", is stored "6,-3": the comma
+# is the word break, and no other doubled mark is a count.
+import re
+import annotation
+import cross_validate
+import puzzle_schema
+from fetch_observer import clue_separators
+
+NATION_274 = "4,3,4,3,6,-3,5,6,6,8,5"
+PATTERNS = [puzzle_schema.SCHEMA["$defs"]["clue"]["properties"]["enumeration"]["pattern"], enumeration.FORM.pattern]
+check("the long dash is read off the printed line",
+      enumeration.split("Words (4, 3, 4, 3, 6,\u20143, 5, 6, 6, 8, 5)"), ("Words", NATION_274))
+check("its counts add up", (enumeration.counts(NATION_274), sum(enumeration.counts(NATION_274))),
+      ([4, 3, 4, 3, 6, 3, 5, 6, 6, 8, 5], 53))
+check("the schema and the stored form take it", [bool(re.fullmatch(p, NATION_274)) for p in PATTERNS], [True, True])
+for doubled in ("6--3", "6-,3", "6,,3", "6,.3", "6,--3", "6.-3", "6;-3", "6'-3", ",-3", "6,-"):
+    check(f"{doubled} is still refused", [bool(re.fullmatch(p, doubled)) for p in PATTERNS], [False, False])
+    check(f"{doubled} is no typed clue's count", bool(enumeration.COUNT.fullmatch(f"({doubled})")), False)
+check("separators() takes the comma alone", separators(NATION_274, [14, 6, 3, 30]),
+      [[{"at": 4, "mark": ","}, {"at": 7, "mark": ","}, {"at": 11, "mark": ","}, {"at": 14, "mark": ","}],
+       [{"at": 6, "mark": ","}], [{"at": 3, "mark": ","}],
+       [{"at": 5, "mark": ","}, {"at": 11, "mark": ","}, {"at": 17, "mark": ","}, {"at": 25, "mark": ","}]])
+check("and so a light of its own", seps({"number": 1, "direction": "across", "length": 9, "clue": "Q (6,\u20143)"}),
+      [[{"at": 6, "mark": ","}]])
+check("the other readers of a count", (enumeration_parts("6,-3"), clue_separators("6,-3", 9), annotation._enum_marks("6,-3"),
+                                       cross_validate.norm_enum("6,-3")),
+      ([(6, ","), (3, "")], [{"at": 6, "mark": ","}], ({6: " "}, 9), "6,3"))
+
+
+def schema_refuses(mark):
+    """Whether the write gate refuses, for its form, a filed clue's count with `mark` in place of its comma."""
+    puzzle = json.load(open("puzzles/sundaytough/2024/sundaytough-107.json"))
+    clue = next(e["clue"] for e in puzzle["entries"] if re.fullmatch(r"\d+,\d+", e["clue"].get("enumeration") or ""))
+    clue["enumeration"] = clue["enumeration"].replace(",", mark)
+    try:
+        puzzle_integrity.refuse_bad_write(puzzle)
+    except ValueError as err:
+        return "SCHEMA" in str(err)
+    return False
+
+
+check("the write gate takes a dash after a comma and no other doubled mark",
+      [schema_refuses(mark) for mark in (",", ",-", "--", "-,")], [False, False, True, True])
+
 # A count of words in a figure, "(7, 2 words)", reads like the spelled-out one.
 check("worded reads a figure for the word count",
       (enumeration.worded("Beast (7, 2 words)"), enumeration.worded("Beast (6, 3 words)"),

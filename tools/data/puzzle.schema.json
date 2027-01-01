@@ -1016,7 +1016,7 @@
      "enumeration": {
       "description": "The letter counts of the answer's words, spelled as a clue's `enumeration`. Absent when the puzzle prints none.",
       "type": "string",
-      "pattern": "^\\d+(?:(?:[,\\-.;:/']| | and )\\d+)*$"
+      "pattern": "^\\d+(?:(?:,-|[,\\-.;:/']| | and )\\d+)*$"
      },
      "note": {
       "description": "What the puzzle says the light is, shown in its place in the clue list: \"Shaded quotation round the grid\".",
@@ -2528,9 +2528,9 @@
      }
     },
     "enumeration": {
-     "description": "The letter counts printed in brackets after the words, without the brackets: \"5,4\", \"2-3,4\", \"4'1\", \"6 and 5\". Marks are unspaced, dashes are \"-\" and apostrophes \"'\"; a lone space between counts is printed as one (\"1 4\"). On a linked answer the leader prints the whole answer's count and continuations usually print none (Private Eye counts each light). Stored, not derived from `separators`: a leader's count spans its group, and some prints (\"6 and 5\") say what separators cannot. Absent when the clue printed none. `text` then ` (enumeration)` is the printed line.",
+     "description": "The letter counts printed in brackets after the words, without the brackets: \"5,4\", \"2-3,4\", \"4'1\", \"6 and 5\". Marks are unspaced, dashes are \"-\" and apostrophes \"'\"; a lone space between counts is printed as one (\"1 4\"), and a dash directly after a comma is kept (\"6,-3\"), the one doubled mark allowed. On a linked answer the leader prints the whole answer's count and continuations usually print none (Private Eye counts each light). Stored, not derived from `separators`: a leader's count spans its group, and some prints (\"6 and 5\") say what separators cannot. Absent when the clue printed none. `text` then ` (enumeration)` is the printed line.",
      "type": "string",
-     "pattern": "^\\d+(?:(?:[,\\-.;:/']| | and )\\d+)*$"
+     "pattern": "^\\d+(?:(?:,-|[,\\-.;:/']| | and )\\d+)*$"
     },
     "separators": {
      "description": "The marks the enumeration prints inside this light's answer, in answer order: (5,4) is [{\"at\": 5, \"mark\": \",\"}]. `at` counts this entry's own answer letters before the mark (1 to `length`), not clue characters; on a linked answer each light carries the marks inside it, and a mark at `length` falls between this light and the next light of its group. Absent when the answer is one word.",

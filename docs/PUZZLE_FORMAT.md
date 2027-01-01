@@ -1719,7 +1719,10 @@ tree.
     `at`) count Unicode code points.
   - `enumeration`: the printed letter counts without the brackets, "4,9,6",
     "2-3", "1'5", "6 and 5"; absent when the clue prints none (about 9,500,
-    mostly "See 21" continuations). `text + " (" + enumeration + ")"` is the
+    mostly "See 21" continuations). One mark stands between two counts, with
+    one exception: a dash printed directly after a comma is kept, "6,-3" for
+    nation-274's "6,—3", and the comma is its word break. Any other doubled
+    mark ("6--3", "6-,3", "6,,3") is refused. `text + " (" + enumeration + ")"` is the
     printed line. It is stored rather than rebuilt from `separators`: a linked
     answer's leader prints the whole group's count, and some prints say what
     separators cannot. A count the paper itself printed wrong stays as

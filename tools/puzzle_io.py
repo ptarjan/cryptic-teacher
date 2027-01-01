@@ -229,11 +229,12 @@ def separators(fmt, lengths):
     re-based on each one, which is what the Guardian's own data does: "4,3,5,5"
     over TURNTHE + OTHERCHEEK puts marks at 4 and 7 on the first and at 5 on
     the second. An apostrophe is a mark of its own, not a word break: "6,1'8"
-    gives "," at 6 and "'" at 7 (puzzle_integrity.check_apostrophes).
+    gives "," at 6 and "'" at 7 (puzzle_integrity.check_apostrophes). A dash
+    directly after a comma ("6,-3") is the comma's one word break.
     """
     out = [[] for _ in lengths]
     pos = 0
-    for piece in re.split(r"([,\-'])", (fmt or "").replace("’", "'")):
+    for piece in re.split(r"([,\-'])", (fmt or "").replace("’", "'").replace(",-", ",")):
         if piece in (",", "-", "'"):
             if not pos:
                 continue  # a print's "(0,5,8)": a part of no letters breaks no word
@@ -263,8 +264,8 @@ CLUE_KEYS = ("text", "reads", "enumeration", "damagedCount", "separators", "ital
              "printedTwice", "printedRepeat",
              "printedReference", "typeMark", "coded")
 
-#: An enumeration separators() can read: counts joined by "," "-" or "'".
-CLUE_ENUMERATION = re.compile(r"\d+(?:[,\-']\d+)*")
+#: An enumeration separators() can read: counts joined by "," "-", "'" or ",-".
+CLUE_ENUMERATION = re.compile(r"\d+(?:(?:,-|[,\-'])\d+)*")
 
 
 def enumeration_separators(entries):

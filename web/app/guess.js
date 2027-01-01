@@ -323,13 +323,14 @@ import { refreshAll } from "./open.js";
   // draw }, or null. The grid cannot show this.
   // Trusted only when the digits add up to the squares THIS entry has: a linked clue prints the whole group's
   // enumeration on its first leg, and applying it to one leg would draw the breaks in the wrong places. Anything
-  // but digits and separators also means no breaks. "." is a separator because feeds do print (6.6) for (6,6).
-  const ENUM_SEPS = { ",": " ", " ": " ", "-": "-", "–": "-", "—": "-", "'": "’", "’": "’", ".": " " };
+  // but digits and separators also means no breaks. "." is a separator because feeds do print (6.6) for (6,6), and a dash
+  // directly after a comma, (6,-3), is the comma's one word break.
+  const ENUM_SEPS = { ",": " ", ",-": " ", " ": " ", "-": "-", "–": "-", "—": "-", "'": "’", "’": "’", ".": " " };
   function enumBreaks(enumeration, cells) {
     if (!enumeration) return null;
     const breaks = {};
     let n = 0;
-    for (const tok of enumeration.match(/\d+|\S/g) || []) {
+    for (const tok of enumeration.match(/\d+|,-|\S/g) || []) {
       if (/^\d+$/.test(tok)) { n += Number(tok); continue; }
       // A separator before any letters, or two in a row, is not an enumeration this code understands.
       if (!ENUM_SEPS[tok] || !n || breaks[n]) return null;

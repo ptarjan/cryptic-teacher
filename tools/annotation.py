@@ -358,8 +358,8 @@ def whole_answer(entry, puzzle=None):
 
 
 # An enumeration this code reads as word lengths and the marks between them:
-# "8", "3,5", "2-3,4", "4'1". Worded ones ("two words") say nothing reliable.
-ENUM_SHAPE = re.compile(r"\s*\d+(\s*[,.\-–'’\s]\s*\d+)*\s*")
+# "8", "3,5", "2-3,4", "4'1", "6,-3" (a word break). Worded ones ("two words") say nothing reliable.
+ENUM_SHAPE = re.compile(r"\s*\d+(\s*(?:,-|[,.\-–'’\s])\s*\d+)*\s*")
 ENUM_MARK = {"-": "-", "–": "-", "'": "'", "’": "'"}
 
 
@@ -370,7 +370,7 @@ def _enum_marks(enum):
     if not ENUM_SHAPE.fullmatch(enum):
         return None
     marks, n = {}, 0
-    for tok in re.findall(r"\d+|[^\d\s]|\s+", enum.strip()):
+    for tok in re.findall(r"\d+|[^\d\s]|\s+", enum.strip().replace(",-", ",")):
         if tok.isdigit():
             n += int(tok)
         elif n not in marks or ENUM_MARK.get(tok):

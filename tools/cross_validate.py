@@ -1309,7 +1309,7 @@ def norm_words(text):
 
 
 def norm_enum(enum):
-    return re.sub(r"\s+", "", (enum or "").replace(" and ", ",")).replace("-", ",") or None
+    return re.sub(r"\s+", "", (enum or "").replace(" and ", ",")).replace(",-", ",").replace("-", ",") or None
 
 
 def letters(puzzle):
