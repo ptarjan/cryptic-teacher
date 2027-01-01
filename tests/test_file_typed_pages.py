@@ -4214,6 +4214,65 @@ def test_two_readings_or_a_duplicate_at_a_light_still_hold_the_page():
         folders = two_lines_at_a_light(root, "A 1 (1,4) Shaped like a spade (5)")
         (folders["m1"] / "listener-9.txt").write_text("A 1 Site of a spring (3)\n")
         assert typed.split_shared(folders, "listener-9", root / "out") == (folders, {})
+        # two others typed the pair: the third only lacks the second line, unless what it typed is neither's first
+        folders["m2"] = root / "m2"
+        folders["m2"].mkdir()
+        (folders["m2"] / "listener-9.txt").write_text((folders["m0"] / "listener-9.txt").read_text())
+        new, taken = typed.split_shared(folders, "listener-9", root / "out")
+        assert taken["m0"] == taken["m2"] == {"1-across": ("(1,4) Shaped like a spade", "5")} and taken["m1"] == {}
+        assert (new["m1"] / "listener-9.txt").read_text() == "A 1 Site of a spring (3)\n"
+        (folders["m1"] / "listener-9.txt").write_text("A 1 Site of a string (3)\n")
+        assert typed.split_shared(folders, "listener-9", root / "out") == (folders, {})
+
+
+def test_a_line_one_reader_set_at_its_tail_goes_to_the_head_another_set_it_at():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        folders = two_lines_at_a_light(root, "D 5 (5, 14) Within a manuscript (11)", "D 5 (5, 11) Conspiring (11)")
+        late = folders["m1"] / "listener-9.txt"
+        late.write_text(late.read_text().replace("D 5 (5, 14)", "D 14 (5, 14)"))
+        new = typed.slash_heads(folders, "listener-9", root / "out")
+        assert (new["m1"] / "listener-9.txt").read_text() == (folders["m0"] / "listener-9.txt").read_text()
+        assert new["m0"] == folders["m0"]
+        alone = {"m1": folders["m1"]}  # no other reader has it at the head
+        assert typed.slash_heads(alone, "listener-9", root / "no") == alone
+
+
+def test_a_line_that_stands_for_several_is_typed_out():
+    assert typed.parted_lines("D 11 (11 and 14) See 5", ["D 11 (11 and 14) See 5"]) == ["D 11 See 5", "D 14 See 5"]
+    for line, lines in (("D 11 (11, 14) See 5", ["D 14 Its own (4)"]), ("D 11 (11, 14) See 5 stars (4)", []),
+                        ("A 27 (27, 28) Just so, but 27, 28 will do (5; 3)", [])):
+        assert typed.parted_lines(line, lines) == [line]
+    words = "Just so \u2013 but 27, 28, 7 will need to be remade"
+    both = [f"A 27 (27, 28, 9) {words} (5-3,5)", f"A 27 (27, 28, 7) {words} (5-3,3)"]
+    assert typed.parted_lines(f"A 27 (27, 28, 9) {words} (5-3,5; 5-3,3)", []) == both
+    assert typed.second_of("27-across", [line[5:line.rindex(" (")] for line in both]) == 1
+    assert typed.second_of("27-across", ["(27, 28, 9) Just so", "(27, 28, 7) Just so"]) is None
+
+
+def test_a_misnumbered_clue_is_found_beside_linked_lights_with_no_line():
+    lengths = {"1-down": 6, "2-down": 6, "15-down": 8, "14-across": 10, "18-across": 10, "22-across": 6}
+    clues = {"1-down": ("(1, 2) Feature", "6,6"), "15-down": ("Chase", "8"), "14-across": ("Unit", "6,4"),
+             "15-across": ("Principle", "10"), "22-across": ("Doctor", "6")}
+    assert typed.misnumbered_each_way(lengths, clues) == {"15-across": "18-across"}
+    assert typed.misnumbered_each_way(lengths, {**clues, "1-down": ("Feature", "6")}) == {}
+
+
+def test_a_shared_head_s_group_takes_a_tail_with_a_clue_of_its_own():
+    """ftcryptic-5715: "20, 22" (4,10) over 22 across's own clue (10), and "20, 26, 24D" (4,5,4)."""
+    def copy():
+        return {"entries": [{"number": n, "direction": way, "length": size} for n, way, size in (
+            (20, "across", 4), (22, "across", 10), (26, "across", 5), (24, "down", 4))]}
+    clues = {"20-across": ("(20, 22) Bit sheepish", "4,10"), "22-across": ("Plain", "10"),
+             "26-across": ("See 20", None), "24-down": ("See 20", None)}
+    further = [{"20-across": ("(20, 26, 24D) Dry pail", "4,5,4")}]
+    laid = copy()
+    typed.link_shared_heads(laid, clues, further)
+    assert laid["entries"][0]["group"] == ["20-across", "22-across"]
+    for count, own in (("14", "10"), ("4,10", "4,5")):  # a count not broken at the light, or a tail its own count does not fill
+        laid = copy()
+        typed.link_shared_heads(laid, {**clues, "20-across": (clues["20-across"][0], count), "22-across": ("Plain", own)}, further)
+        assert "group" not in laid["entries"][0]
 
 
 def test_a_numbered_grid_takes_a_linked_clue_s_count_over_all_its_lights_and_a_proven_count():

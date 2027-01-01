@@ -6851,6 +6851,9 @@ def misnumbered_each_way(lengths, clues):
     one light of that way has no clue: it stands in its list where the light's own number would (Times 278 heads 19 down
     "9", between 17 and 21), and its count fills that light, or the page prints no count at all. {} unless that leaves
     every light one clue (Sunday Times 2546 heads 5 across "2" and 19 down "18")."""
+    # a linked clue's further light with no line of its own is no light without a clue (ftcryptic-8928's "1, 2, 5")
+    linked = {k for light, (text, _) in clues.items() for k in head_label(light, text)[0]} - set(clues)
+    lengths = {k: n for k, n in lengths.items() if k not in linked}
     if one := misnumbered_across(lengths, clues):
         return dict([one])
     out, bare = {}, not any(n for _, n in clues.values())
@@ -8071,8 +8074,10 @@ def link_groups(copy_, clues, lineless=()):
 def link_shared_heads(copy_, clues, further):
     """Lay on `copy_` the group of the first clue at each light that heads more (`further`: [{light: (text, count)}]), where
     one of its lights has a clue of its own, which label_groups() takes for no tail: Guardian 20,514's 3 down ends on 10
-    across in all three of its clues, and 10 across is "10,23" too. Every one of the head's labels must name that light, and
+    across in all three of its clues, and 10 across is "10,23" too. Every one of the head's labels must name that light, or
+    its own count fill it and the head's count break at each light (ftcryptic-5715's "20, 22" (4,10) over 22's own (10)), and
     the printed count be the cells of the group. The light is its `selfClued`; a tail with no line reads "See 3"."""
+    import group_repair
     by_id = {held_copies.light_of(e): e for e in copy_["entries"]}
     cells = {k: e["length"] for k, e in by_id.items()}
     for head in {k for more in further for k in more} & set(clues) & set(by_id):
@@ -8082,7 +8087,9 @@ def link_shared_heads(copy_, clues, further):
             continue
         group = [head, *named[0]]
         own = [k for k in named[0] if k in clues and not only_pointer(clues[k][0].strip())]
-        if not own or any(k not in tails for k in own for tails in named) or by_id[head].get("group") \
+        breaks = group_repair._cuts_into([int(n) for n in re.findall(r"\d+", said[0][1])], [cells[k] for k in group])
+        if not own or by_id[head].get("group") \
+                or any(k not in tails and not (breaks and clues[k][1] == str(cells[k])) for k in own for tails in named) \
                 or sum(cells[k] for k in group) != sum(map(int, re.findall(r"\d+", said[0][1]))):
             continue
         by_id[head].update(group=group, selfClued=own)
@@ -8684,7 +8691,8 @@ def second_of(light, texts):
     labels = [head_label(light, t) for t in texts]
     named = [lights for lights, _ in labels]
     if len({held_copies.words(t[m.end():] if m else t) for t, (_, m) in zip(texts, labels)}) == 1:
-        return None
+        # one clue for two answers, whose own words name the second's lights (two_answers)
+        return 1 if all(named) and named[0] != named[1] and labels[1][1][1] in texts[1][labels[1][1].end():] else None
     if all(named):
         return 1 if named[0] != named[1] else None
     if any(named) and not any(p.match(texts[0 if named[1] else 1]) for p in (LABEL, CHAINED)):
@@ -8701,12 +8709,43 @@ def two_links(light, texts):
 #: 10-down): the head is the first number, across or down by its letter, else as the light the clue is typed at.
 SLASH_HEAD = re.compile(r"^([AD]) (\d{1,2})\.? \((\d{1,2})([ad]?)/(\d{1,2})\)\s*(.*)$")
 
+#: A line typed at the last light its own label names, "D 14 (5, 14) ...".
+TAIL_SET = re.compile(r"^([AD]) (\d{1,2}) \((\d{1,2})(?:, ?\d{1,2})*, ?(\d{1,2})\) ")
+
+#: The line of several lights that only points at their head, "D 11 (11 and 14) See 5".
+TAILS_POINT = re.compile(r"^([AD]) (\d{1,2}) \((\d{1,2}(?:\s*(?:,|&|and\b)\s*\d{1,2})+)\)\s+(See \d.*)$")
+#: One clue with two answers, whose words name the second's lights and whose counts a semicolon parts: "A 27 (27, 28, 9) Just so \u2013
+#: but 27, 28, 7 will need to be remade (5-3,5; 5-3,3)" (ftcryptic-10643).
+TWO_ANSWERS = re.compile(r"^(([AD]) (\d{1,2})) \((\d{1,2}(?:, \d{1,2})+)\) (.*\bbut (\d{1,2}(?:, \d{1,2})+) .*) \(([\d,-]+); ([\d,-]+)\)$")
+
+
+def parted_lines(line, lines):
+    """The lines `line` of a reader's `lines` stands for: each light's own "See 5" for a TAILS_POINT line, where no other line is
+    typed at the further lights; the two linked lines of a TWO_ANSWERS one, each with its own count, both heads the line's light
+    and the two lists of lights different; else the line itself."""
+    whole, line = line, line.strip()
+    if (m := TAILS_POINT.match(line)) and only_pointer(m[4]):
+        first, *more = re.findall(r"\d+", m[3])
+        if first == m[2] and not any(other.strip().startswith(f"{m[1]} {n} ") for n in more for other in lines):
+            return [f"{m[1]} {n} {m[4]}" for n in (first, *more)]
+    if (m := TWO_ANSWERS.match(line)) and m[4] != m[6] and m[3] == m[4].split(",")[0] == m[6].split(",")[0]:
+        return [f"{m[1]} ({m[4]}) {m[5]} ({m[7]})", f"{m[1]} ({m[6]}) {m[5]} ({m[8]})"]
+    return [whole]
+
 
 def slash_heads(folders, stem, into):
     """The folders with every SLASH_HEAD line of `stem` moved to its head light and relabelled "(head, tail)", the shared
     head's form split_shared() reads; a reader with such a line gets a copy under `into`. Only a label whose second number
-    is the line's own."""
+    is the line's own. So too a line one reader set at the tail its label ends on, where another set the same line at the
+    head the label opens on (ftcryptic-7043's "5, 14 .....within ...", typed by one as 14 down, between 5 and 6), and a line
+    that stands for several is typed out (parted_lines)."""
+    typed = {line.strip() for d in folders.values() if (path := d / f"{stem}.txt").exists()
+             for line in path.read_text(encoding="utf-8").splitlines()}
+
     def moved(line):
+        t = TAIL_SET.match(line.strip())
+        if t and t[3] != t[2] == t[4] and f"{t[1]} {t[3]} {line.strip().split(' ', 2)[2]}" in typed:
+            return f"{t[1]} {t[3]} {line.strip().split(' ', 2)[2]}"
         m = SLASH_HEAD.match(line.strip())
         if not m or int(m[5]) != int(m[2]):
             return line
@@ -8717,7 +8756,7 @@ def slash_heads(folders, stem, into):
     for n, d in folders.items():
         path = d / f"{stem}.txt"
         lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-        out = [moved(line) for line in lines]
+        out = [part for line in map(moved, lines) for part in parted_lines(line, lines)]
         if out == lines:
             new[n] = d
             continue
@@ -8737,8 +8776,10 @@ def split_shared(folders, stem, into):
     lights, and one line is labelled with the light while the other sets no label or names other lights. Else (the folders
     as they were, {}), and the two lines hold the page (held_copies.typed_twice). Of three or more lines that each open on
     links of their own ("3,4,16,10", "3,4,21,10" and "3,4,24,10": Guardian 20,514), beside the light's one plain clue or not
-    ("7.", "7 26." and "7 5.": canberra-830806), one call takes the last linked one, and leaves the rest for the next."""
-    taken, kept = {}, {}
+    ("7.", "7 26." and "7 5.": canberra-830806), one call takes the last linked one, and leaves the rest for the next. A
+    reader who skipped one line of a pair that two others typed (ftcryptic-5715's 20 across) only lacks that line, as one
+    who skipped any clue does."""
+    taken, kept, one_line, left = {}, {}, {}, {}
     for n, d in folders.items():
         path = d / f"{stem}.txt"
         if not path.exists():
@@ -8748,6 +8789,8 @@ def split_shared(folders, stem, into):
             if m := held_copies.TYPED.match(line.strip()):
                 at.setdefault(f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}", []).append(i)
         taken[n], out = {}, set()
+        one_line[n] = {light: (where[0], held_copies.TYPED.match(lines[where[0]].strip()).group(3))
+                       for light, where in at.items() if len(where) == 1}
         for light, where in at.items():
             if len(where) < 2:
                 continue
@@ -8768,11 +8811,17 @@ def split_shared(folders, stem, into):
             if out_ is None:
                 return folders, {}
             taken[n][light] = read[out_]
+            left.setdefault(light, {})[n] = [held_copies.TYPED.match(lines[k].strip()).group(3)
+                                             for i, k in enumerate(where) if i != out_]
             out.add(where[out_])
         kept[n] = [line for i, line in enumerate(lines) if i not in out]
-    said = list(taken.values())
-    if len(said) < 2 or not said[0] or any(v.keys() != said[0].keys() for v in said[1:]):
+    if not left or any(len(typed) < 2 for typed in left.values()):
         return folders, {}
+    for light, typed in left.items():
+        stays = {held_copies.words(t) for texts in typed.values() for t in texts}
+        if any(light not in one_line[n] or held_copies.words(one_line[n][light][1]) not in stays
+               for n in folders if n not in typed):
+            return folders, {}
     new = {}
     for n, d in folders.items():
         new[n] = into / str(n)
@@ -12478,7 +12527,11 @@ def main(argv=None):
         import ocr_clues
         joined = {name: {k: (line_ends_joined(t, ended_on(())), n)
                          for k, (t, n) in said.items()} for name, said in taken.items()}
-        second, _, _, differ_on = settled(joined)
+        second, differ_on = {}, []
+        for light in dict.fromkeys(k for said in joined.values() for k in said):  # of the readers who typed its pair: split_shared()
+            got, _, _, differs = settled({name: {light: said[light]} for name, said in joined.items() if light in said})
+            second.update(got)
+            differ_on += differs
         if differ_on:
             rows[pid]["result"] = f"held: the readers differ on {len(differ_on)} second clues"
             json_merge.write_atomic(differ / f"{pid}.txt", "\n".join(differ_on) + "\n")

@@ -665,8 +665,11 @@ def label_links(copy_, clues):
         if clued := [k for k in group if k != leader and k in clues and not SEE_LIST.fullmatch(clues[k][0])]:
             own[leader] = clued
     for tail in {k for g in groups.values() for k in g} - set(clues):  # no line of its own: it points at every head that takes it
-        if heads := [k.split("-")[0] for k, g in groups.items() if tail in g and tail != k]:
-            out[tail] = (f"See {' and '.join(dict.fromkeys(heads))}", None)
+        if leaders := [k for k, g in groups.items() if tail in g and tail != k]:
+            heads = [k.split("-")[0] for k in leaders]
+            if len(set(heads)) < len(heads):  # 1 across and 1 down both run on into it (ftcryptic-8928's 5 across)
+                heads = [k.replace("-", " ") for k in leaders]
+            out[tail] = (f"See {' and '.join(heads)}", None)
     for leader, tail in unlabelled_links(copy_, out, groups):
         out[tail] = (f"See {leader.split('-')[0]}", None)
         groups[leader] = [leader, tail]
@@ -883,6 +886,10 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
         number, way = leader.split("-")
         said.update({k: f"See {number} {way}" for k in group[1:]
                      if k not in typed_lights and said.get(k) == f"See {number}" and not k.endswith(way)})
+    for k in kept - set(typed_lights):  # a light two heads of one number run on into, with no line: ftcryptic-8928's 5 across
+        heads = [leader for leader, group in tails.items() if k in group[1:]]
+        if len({head.split("-")[0] for head in heads}) < len(heads):
+            said[k] = f"See {' and '.join(head.replace('-', ' ') for head in heads)}"
     if left := sorted(k for k, (text, _) in clues.items() if file_typed_pages.labelled(k, text)):
         return None, f"held: a head's label is not linked in {left}"
     lengths = {k: sum(cells[g] for g in tails[k]) if k in tails else v for k, v in lengths.items() if k not in kept}

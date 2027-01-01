@@ -475,5 +475,15 @@ def test_a_label_typed_at_no_light_of_the_grid_names_no_group():
     assert held.counted_label("10-down", {"10-down": ("(10, 2) Words", "8")}, {"2-down": 8}) is None
 
 
+def test_a_light_with_no_line_points_at_both_heads_of_one_number():
+    """ftcryptic-8928: "1, 5" across and "1, 2, 5" down, with no line for 5 across."""
+    copy_ = {"entries": [{"number": n, "direction": way, "length": size} for n, way, size in (
+        (1, "across", 8), (5, "across", 6), (1, "down", 6), (2, "down", 6))]}
+    clues = {"1-across": ("(1, 5) Seen in promotion", "4,4,6"), "1-down": ("(1, 2, 5) Of program", "6,6,6")}
+    out, got = held.label_links(copy_, clues)
+    assert out["5-across"] == ("See 1 across and 1 down", None) and out["2-down"] == ("See 1", None)
+    assert [e.get("group") for e in got["entries"]] == [["1-across", "5-across"], None, ["1-down", "2-down", "5-across"], None]
+
+
 if __name__ == "__main__":
     _calls.run(globals())
