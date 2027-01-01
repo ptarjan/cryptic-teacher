@@ -1083,6 +1083,7 @@ TYPED = {"preamble": FIT}
 
 class BarFgl(Fgl):
     unlit, stray_bar, order = staticmethod(lambda rows: []), staticmethod(lambda rows: None), staticmethod(str)
+    boxed_seen = staticmethod(lambda pid: frozenset())
 
 
 def formed(ours=((0, 0, 1), (1, 0, 2)), numbers=(FEW, FEW), notes=(TYPED, TYPED)):

@@ -2564,7 +2564,7 @@ def test_a_chain_fills_one_clockwise_spiral_and_other_lines_join_numbered_square
     assert "does not say" in open_grid.chain_faults(page(preamble="A chain."))[0]
     assert "no clockwise spiral" in open_grid.chain_faults(page(preamble="A chain beginning at square 1, proceeding clockwise, and "
                                                                           "culminating at square 5."))[0]
-    assert any("does not fill the spiral" in why for why in open_grid.chain_faults(page(chain=(("ABC", "0,0 1,0 2,0"), ("DEF", "2,1 2,2 1,2")))))
+    assert any("do not fill the spiral" in why for why in open_grid.chain_faults(page(chain=(("ABC", "0,0 1,0 2,0"), ("DEF", "2,1 2,2 1,2")))))
 
 
 def test_a_courses_line_is_two_lights_begun_beside_the_ends_of_the_last_two():

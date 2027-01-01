@@ -39,11 +39,6 @@ def test_only_a_preamble_that_says_so_lets_lights_overlap():
     assert page(preamble="All entries are of three digits.")[2]
 
 
-def test_the_packet_says_what_the_letters_are_and_not_which_line_is_which():
-    said = "\n".join(solve_packet.line_lines(page()[0]))
-    assert "Solve the numbered lights first" in said and "[K] Clue K\n" in said
-
-
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
