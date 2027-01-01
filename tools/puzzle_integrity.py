@@ -2387,13 +2387,10 @@ def loose_faults(puzzle):
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
                                                      if not item.get("noAnswer") and not item.get("solution")]):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
-    ladder = unclued_counts.RUNG_LADDER.search(" ".join((puzzle.get("preamble") or "").split()))
-    if ladder:
-        placed = {place[0] for item in items if (place := unclued_counts.rung_place(item))}
-        lights = {(e.get("number"), e.get("direction")) for e in puzzle.get("entries") or []}
-        if placed != lights:
-            wrong = sorted(placed ^ lights)[0]
-            out.append(f"the ladder's lines and the lights differ at {wrong[0]} {wrong[1]}")
+    ladder = unclued_counts.ladder_of(puzzle.get("preamble"))
+    if ladder and (why := unclued_counts.ladder_unplaced(
+            puzzle.get("preamble"), items, {(e.get("number"), e.get("direction")) for e in puzzle.get("entries") or []})):
+        out.append(why)
     if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or "") \
             and not ladder \
             and not (all(item.get("notEntered") for item in items)

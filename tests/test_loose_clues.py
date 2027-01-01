@@ -22,6 +22,7 @@ import puzzle_write
 import solve_packet
 import source_rows
 from groups import entry_id
+import unclued_counts
 from unclued_counts import as_said, loose_misfit, unentered, untallied
 
 HELD = json.loads((Path(__file__).parent / "fixtures" / "loose-clues.json").read_text(encoding="utf-8"))
@@ -657,6 +658,22 @@ def test_a_rung_ladder_places_every_light_once_and_keeps_the_other_rungs_out():
     assert "marked otherwise" in loose_misfit(said, [lines[0], {"clue": {"text": "Asthmatic."}}, lines[2]], [6, 6])
     twice = [lines[0], lines[2], {"clue": {"text": "1D."}, "noAnswer": True}]
     assert "names 2 in 3" in loose_misfit(said, twice, [6, 6])
+
+
+def test_a_ladder_series_places_only_its_odd_lines_and_its_first_word_once():
+    said = ("Of the series of 5 clues, the even-numbered lead to answers that are not to be entered in the diagram, but "
+            "the 2 answers that must be entered go at the places specified by the numbers following the odd "
+            "serial-numbers. The first and last words in the series of 5 are the same. All the words are four-lettered.")
+    lines = [{"label": str(k), "clue": {"text": t}} for k, t in enumerate(
+        ["13: Once wild swans.", "Fishy.", "1A.", "Ewe.", "13: Said again."], 1)]
+    marked = [{**line, **({"notEntered": True} if k % 2 == 0 else {"noAnswer": True} if k == 3 else {})}
+              for k, line in enumerate(lines, 1)]
+    lights = {(13, "down"), (1, "across"), (1, "down")} - {(1, "down")}
+    assert loose_misfit(said, marked, [4, 4]) is None
+    assert unclued_counts.ladder_unplaced(said, marked, lights) is None
+    assert "not one light" in unclued_counts.ladder_unplaced(said, marked, lights | {(13, "across")})
+    assert "differ" in unclued_counts.ladder_unplaced(said, marked, lights | {(2, "down")})
+    assert "marked otherwise" in loose_misfit(said, lines, [4, 4])
 
 
 def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():

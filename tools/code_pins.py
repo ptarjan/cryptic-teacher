@@ -1050,6 +1050,11 @@ STANDS = {
     # measured on kept results. The keys named are those of master before the edit.
     "91716f71dfed80d9": "8168dee22a89dede",  # the readKey: laptop_ocr.read_key, warm_first
     "3e943ba3ec249017": "de2f0e299553957f",  # file_gale_listener's join_key
+    # The same ladder, told two more ways (unclued_counts.ladder_of, Listeners 885 and 2212): again only typed Listener
+    # pages print either. So no kept read or join changes. Reasoned, not measured on kept results. The keys named are those
+    # of master before the edit.
+    "5289ec46bec7cbc6": "458d5193b73ecf97",  # the readKey: laptop_ocr.read_key, warm_first
+    "eda8c236cf27b9cb": "6fa907fc1f7b8fb7",  # file_gale_listener's join_key
 }
 
 
