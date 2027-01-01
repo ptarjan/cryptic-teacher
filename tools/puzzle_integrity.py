@@ -1312,7 +1312,11 @@ def page_numbers_fault(puzzle):
         return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
     bare = {(run["y"], run["x"]) for run in puzzle.get("unnumberedRuns") or ()}
-    if not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
+    if "numberedAlone" in puzzle:   # those lights alone are numbered, each as the grid's runs number it
+        runs = {f"{n}-{way}": (cells[0], str(n)) for (n, way), cells in light_cells(grid_of(puzzle)).items()}
+        if not all(k in runs for k in puzzle["numberedAlone"]) or at != dict(runs[k] for k in puzzle["numberedAlone"]):
+            return "numberedAlone, and squareLabels are not those lights' numbers in the grid"
+    elif not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):
         if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):

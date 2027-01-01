@@ -3641,6 +3641,28 @@ def overlapping_puzzle(fgl, laid, rows, lines, numbers, preamble):
     return puzzle, {}, None
 
 
+#: A preamble that names the only clues whose places are given (Listeners 1521, 1563): the page numbers those lights
+#: alone, each as the grid's runs would number it.
+PLACED_ALONE = re.compile(r"\bonly\s+clues\s+immediately\s+identifiable\s+as\s+being\s+in\s+their\s+correct\s+order\s+are\s+"
+                          r"(\d+)\s*([AD])\.?\s+and\s+(\d+)\s*([AD])\b", re.IGNORECASE)
+
+
+#: And that its bordering lights are clued in halves, among the blocks' fives, and not as themselves.
+BORDERED = re.compile(r"\bfour\s+eleven-letter\s+lights\s+bordering\s+the\s+puzzle\b.{0,80}?\bnot\s+separately\s+clued\b", re.IGNORECASE | re.DOTALL)
+
+
+def placed_alone(preamble, rows, numbers, clues):
+    """Whether the printed `numbers` of `rows` are those of the clues a PLACED_ALONE preamble names: one each, the
+    clues the page places, and each the number the grid's own runs give its square."""
+    import reconstruct_grid as rg
+    if not (said := PLACED_ALONE.search(preamble or "")):
+        return False
+    named = {f"{said[i]}-{'across' if said[i + 1].upper() == 'A' else 'down'}" for i in (1, 3)}
+    lights = rg.light_cells(rows)
+    return named == set(clues) and all(k in {f"{n}-{way}" for n, way in lights} for k in named) \
+        and numbers == {lights[int(k.split("-")[0]), k.split("-")[1]][0]: int(k.split("-")[0]) for k in named}
+
+
 def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, seen=None, edges=None):
     """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose clue `lines` go where
     they fit, among lights it prints no number for: its numbers run 1, 2, 3 ... on light starts, each a clued light's, and
@@ -3657,7 +3679,8 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     lights = rg.light_cells(rows)
     if OVERLAPPING.search(preamble or "") and set(numbers) - {cells[0] for cells in lights.values()}:
         return overlapping_puzzle(fgl, laid, rows, lines, numbers, preamble)
-    if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)) \
+    if ([numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1))
+            and not placed_alone(preamble, rows, numbers, clues)) \
             or set(numbers) - {cells[0] for cells in lights.values()}:
         return None, {}, "the printed numbers do not run 1, 2, 3 ... each on a light's start"
     for (n, way), cells in lights.items():
@@ -3683,7 +3706,16 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     headed = head_letters.told(preamble)
     if headed:      # each lettered line gives all the lights of the row or column its letter heads
         lines = [{**{k: v for k, v in line.items() if k != "clue"}, "answers": headed, "clue": line["clue"]} for line in lines]
-    if why := unclued_counts.loose_misfit(paper_notes.mended(proof, preamble), lines, [size for *_, size in rest]):
+    sizes, halves = [size for *_, size in rest], []
+    if placed_alone(preamble, rows, numbers, clues) and BORDERED.search(preamble):
+        # each bordering light is two of the clued fives and a square between them
+        # an across light's row, or a down one's column
+        border = [way for way, cell, _, size in rest if size == 11 and cell[way == "down"] in (0, len(rows) - 1)]
+        if len(rows) != 11 or len(border) != 4 or sizes.count(11) != 4:
+            return None, {}, "the four lights bordering the puzzle are not eleven letters each"
+        halves = [lid for way, cell, lid, size in rest if size == 11 and cell[way == "down"] in (0, len(rows) - 1)]
+        sizes = [part for size in sizes for part in ((5, 5) if size == 11 else (size,))]
+    if why := unclued_counts.loose_misfit(paper_notes.mended(proof, preamble), lines, sizes):
         return None, {}, why
     given.update({lid: {"text": "", "noCluePrinted": True} for lid in bare})
     usual.update(bare)
@@ -3700,6 +3732,10 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
     puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True,
                    "offGrid": [dict(line) for line in lines]})
+    if placed_alone(preamble, rows, numbers, clues):
+        puzzle["numberedAlone"] = sorted(clues)
+        if halves:
+            puzzle["halvedLights"] = sorted(f"{under[lid]}-{lid.split('-')[1]}" for lid in halves)
     if not headed and (why := lines_by_edge(puzzle, edges)):
         return None, {}, why
     if headed:
@@ -11541,6 +11577,8 @@ def main(argv=None):
         texts = [t for d in dirs if (t := note_of(d / f"{stem}.note.txt").get("preamble"))]
         grids = [g for d in dirs if (g := barred_rows(d / f"{stem}.grid"))]
         numbers = [v for d in dirs if (v := numbers_of(d / f"{stem}.numbers"))]
+        if any(map(PLACED_ALONE.search, texts)):  # the lights it cites are its two placed clues, printed apart
+            return None
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         over = counted_lights((shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares"))

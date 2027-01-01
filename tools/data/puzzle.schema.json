@@ -905,6 +905,18 @@
    "description": "The page names each light's first square by its row's letter (A, B, ... with no I) and its column's number, `G6`, and prints those names for numbers (Listener 3542): each entry's `label` and `squareLabels` give them, and the numbers are ours, in reading order (tools/lettered.py).",
    "const": true
   },
+  "numberedAlone": {
+   "description": "The page numbers these lights alone, each as the grid's runs number it: the only clues it puts in their places (Listeners 1521, 1563).",
+   "type": "array",
+   "minItems": 1,
+   "items": {"type": "string"}
+  },
+  "halvedLights": {
+   "description": "Unclued lights each of which two of the loose clue lines fill but for the square between them (Listeners 1521, 1563: the lights bordering the grid).",
+   "type": "array",
+   "minItems": 1,
+   "items": {"type": "string"}
+  },
   "squareLabels": {
    "description": "The squares' names as the paper gives them, a list per row with a string per column, \"\" for a square with none: shown in the grid instead of the numbers a grid's runs would give. On a plain grid that names lights by letters printed in their first squares, those letters: \"a\", or \"A a\" for an across light's and a down one's; a number with a half is printed so too, \"3½\" (tools/lettered.py).",
    "type": "array",

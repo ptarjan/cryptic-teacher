@@ -1037,6 +1037,14 @@ STANDS = {
     # puzzle with `barsToAdd` or an open grid, which only typed pages file. So no read or join changes. The keys named are those the results stand under.
     "aefb547c6449c0a8": "f981656b5c274eba",  # the readKey: laptop_ocr.read_key, warm_first
     "75a7e845c2f80709": "aef6d65f92e3f11c",  # file_gale_listener's join_key
+    # unnumbered_puzzle files a page whose preamble names its only placed clues (Listeners 1521, 1563) as `numberedAlone`,
+    # with `halvedLights`, which unclaimed_sizes counts as two lines each. Both keys are new and need that sentence, which
+    # no scan read or join holds. Reasoned, not measured on kept results.
+    # unnumbered_puzzle files a page whose preamble names its only placed clues (Listeners 1521, 1563) as `numberedAlone`,
+    # with `halvedLights`, which unclaimed_sizes counts as two lines each. Both keys are new and need that sentence, which
+    # no scan read or join holds. Reasoned, not measured on kept results.
+    "7907075ba70076c0": "f981656b5c274eba",  # the readKey: laptop_ocr.read_key, warm_first
+    "a2b62a6363af4e82": "aef6d65f92e3f11c",  # file_gale_listener's join_key
 }
 
 

@@ -126,10 +126,13 @@ def lines_said(text, headings):
 
 def unclaimed_sizes(puzzle):
     """The lengths of the lights a page of loose clue lines has no clue for at a number: each `unnumbered` one, and each
-    whose number is printed with no clue, but for a linked answer's further lights, which its leader's clue is for."""
+    whose number is printed with no clue, but for a linked answer's further lights, which its leader's clue is for. A
+    light of `halvedLights` is two lines' lights and a square between them."""
     tails = {k for e in puzzle["entries"] for k in e.get("group") or ()}
-    return [e["length"] for e in puzzle["entries"] if "unnumbered" in e or (e.get("clue") or {}).get("missing")
-            and f"{e['number']}-{e['direction']}" not in tails]
+    halves = set(puzzle.get("halvedLights") or ())
+    return [part for e in puzzle["entries"] if "unnumbered" in e or (e.get("clue") or {}).get("missing")
+            and f"{e['number']}-{e['direction']}" not in tails
+            for part in ([e["length"] // 2] * 2 if f"{e['number']}-{e['direction']}" in halves else [e["length"]])]
 
 
 def in_sections(text, sizes):
