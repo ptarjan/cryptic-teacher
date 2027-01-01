@@ -1733,6 +1733,62 @@ def check_gap_ending(puzzle, fill, rejects=None, skip=()):
     return problems
 
 
+def check_traded(puzzle, fill, froms=(), rejects=None):
+    """Pairs of answers of a `looseClues` puzzle that could trade lights, as problems: the page does not say which light a clue
+    is for, each answer fits the other's light at every letter a clued light crosses, and the two differ only where unclued
+    lights cross, each of which some listed word would still fill (listener-1190: BLOND in the light of BLUED, held there by
+    BLOOD, a guess, in BLOND's own, and by DON and HOO, which have no clue). Over the 245 answered Listeners with such
+    lines it fires on 2 pairs, both in listener-3731, of 9,810 answers, and on none of the 42 with a published key.
+    `rejects`, entry id -> the other light (the fill's "notTraded"), lets a pair stand. An altered answer is not asked."""
+    if not puzzle.get("looseClues"):
+        return []
+    entries = {entry_id(e): e for e in puzzle["entries"]}
+    words = {eid: held_letters(puzzle, fill.get(eid) or "", normalise) for eid in entries}
+    spots = {eid: groups.cells(e) for eid, e in entries.items()}
+    clued = {eid for eid, e in entries.items() if e["clue"].get("text") or e["clue"].get("lines")}
+    lines = puzzle.get("offGrid") or []
+    loose = [entry_id(at[0]) for k, at in groups.line_lights(puzzle).items()
+             if len(at) == 1 and k <= len(lines) and not {"lights", "among"} & lines[k - 1].keys()
+             and at[0]["clue"].get("lines") == [k]]
+    loose = [eid for eid in loose if eid not in froms and words[eid] and len(words[eid]) == len(spots[eid])]
+    crossing = defaultdict(dict)
+    for eid, squares in spots.items():
+        if len(words[eid]) == len(squares):
+            for i, square in enumerate(squares):
+                crossing[square][eid] = i
+
+    def pattern(eid, held):
+        """`eid`'s letters as the clued lights that cross it give them, `held` in place of the fill's; "?" where none does."""
+        out = ""
+        for square in spots[eid]:
+            by = [(o, i) for o, i in crossing[square].items() if o != eid and o in clued]
+            out += held.get(by[0][0], words[by[0][0]])[by[0][1]] if by else "?"
+        return out
+
+    problems = []
+    for a, b in itertools.combinations(loose, 2):
+        if (len(words[a]) != len(words[b]) or words[a] == words[b] or set(spots[a]) & set(spots[b])
+                or b in str((rejects or {}).get(a) or "") or a in str((rejects or {}).get(b) or "")):
+            continue
+        traded = {a: words[b], b: words[a]}
+        gaps = {eid: pattern(eid, {}) for eid in traded}
+        if any(c not in ("?", letter) for eid in traded for c, letter in zip(gaps[eid], traded[eid])):
+            continue
+        moved = sorted({o for eid in traded for i, square in enumerate(spots[eid]) if traded[eid][i] != words[eid][i]
+                        for o in crossing[square] if o != eid})
+        shapes = [pattern(o, traded).replace("?", ".") for o in moved]
+        if not moved or not all(any(len(w) == len(shape) and re.fullmatch(shape, w) for w in wordplay._lexicon_words())
+                                for shape in shapes):
+            continue
+        problems.append(
+            f"{a} {words[a]} and {b} {words[b]} could trade lights: each fits the other's at every clued crossing, and only "
+            f"{', '.join(moved)}, with no clue, would change. So no crossing proves which goes where. Take the one whose "
+            f"wordplay gives every letter, put it in the other light, and reparse the other's clue for the light that frees "
+            f"({a} is {gaps[a]}, {b} is {gaps[b]}): which word there means the definition? If both answers are fully "
+            f'parsed, keep the better placing and add "notTraded": "{b}" to {a}')
+    return problems
+
+
 def _anagram_fodder(answer, text):
     """The consecutive words of `text` that spell the letters of `answer` in another order, all of them or all but
     one or two that are initials of other words there ("first in pool, finishes" = SNIPEFISH), or None."""
@@ -3401,6 +3457,8 @@ def main():
     as_clued = {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")}
     rest += check_unaltered(judged, fill, froms, as_clued, {*aside, *unsolved})
     rest += check_promised(judged, froms, as_clued) if not unsolved else []
+    # asked of the puzzle itself: the copy judged has each line's words on its light, as if the page tied them
+    rest += check_traded(puzzle, fill, froms, {eid: v["notTraded"] for eid, v in raw.items() if isinstance(v, dict) and v.get("notTraded")})
     if squares and aside:
         rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
                     f"leaves {', '.join(sorted(aside))} blank")

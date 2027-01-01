@@ -174,6 +174,16 @@ check("notJoined lets the answer stand", not joins("PAUSE", rejects={"15-across"
 for kept, fires in ((None, True), ({"notJoined": {"15-across": "'d"}}, False)):
     check(f"a solve's checks ask it, notJoined given: {not fires}", fires == ("straight after its gap" in "".join(
         apply_solution.fill_problems(gap, {"15-across": "PAUSE"}, {"15-across": "close"}, kept=kept)[2])))
+# listener-1190 BLUED, answered BLOND: a guess, BLOOD, had BLOND's own light, and only unclued lights cross where the two differ.
+jig = puzzle_io.read_puzzle_file(fetch_puzzle.resolve_puzzle("listener-1190"))
+jig_key = {groups.entry_id(e): e["solution"] for e in jig["entries"]}
+jig_ours = {**jig_key, "27-down": "DON", "32-across": "HOI", "32-down": "HOO", "36-across": "BLOND", "40-across": "BLOOD"}
+trades = lambda fill, puzzle=jig, **kw: apply_solution.check_traded(puzzle, fill, **kw)
+check("two loose answers that only unclued lights keep apart are refused, each light's sure letters named",
+      len(got := trades(jig_ours)) == 1 and "36-across is BL??D, 40-across is ?LO?D" in got[0])
+check("the published answers do not fire", not trades(jig_key))
+check("notTraded lets the pair stand", not trades(jig_ours, rejects={"36-across": "40-across"}))
+check("nor does a page whose clues are tied to their lights", not trades(jig_ours, {**jig, "looseClues": False}))
 # timesjumbo-1228 SNIPEFISH, answered SPINEFISH: an unlisted compound whose anagram makes another in the unchecked cells.
 snipe = {**hw, "entries": [{**hw["entries"][0], "length": 9, "position": {"x": 0, "y": 0}, "direction": "across",
                             "clue": {"text": "Swimmer, first in pool, finishes exercises", "enumeration": "9"}}]}
