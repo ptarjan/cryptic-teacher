@@ -13,6 +13,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 from _check import detailed_below as check, fails
 
+import apply_solution
 import file_typed_pages as typed
 import puzzle_integrity as pi
 import puzzle_schema
@@ -247,6 +248,9 @@ check("thirty edges, each cell on one of them, and no two faces meet twice", len
       and len({frozenset(y for _, y in pair) for pair in met}) == 30)
 check("the checks of a tiled board, its edges and its lines pass it", faults({"id": "listener-9001", "title": "", **body}) == []
       and pi.grid_parts.faults(body, {}) == [] and pi.named_faults(body, body["offGrid"]) == [])
+apart = {**body, "edgesMatch": body["edgesMatch"][:1]}
+check("a word whose letters meet another's over an edge is crossed there, and one that meets none is not", apply_solution.check_geometry(body) == []
+      and sum("crossing nothing" in why for why in apply_solution.check_geometry(apart)) == 10)
 for what, wrong in {"is in two pairs": [*body["edgesMatch"], body["edgesMatch"][0]], "no cell of a light": [[[5, 0], [5, 1]]]}.items():
     check(f"edges that match wrongly are refused: {what}", what in str(pi.grid_parts.faults({**body, "edgesMatch": wrong}, {})))
 check("nor without the preamble's word", "does not say" in str(pi.grid_parts.faults({**body, "preamble": "Fold it."}, {})))
@@ -262,11 +266,16 @@ check("each word's start is found from the letters over the edges alone", pi.rin
 wrong = {**fill, "2-across": fill["2-across"][::-1]}
 check("a word read against its arrow does not fit", pi.ring_lights.turn(copy.deepcopy(body), wrong) != [])
 check("a word's way needs the page's arrows", "anticlockwise" in str(pi.ring_lights.spell_faults({**body, "preamble": "Words go round."})))
-white = {at for e in body["entries"] for at in pi.groups.cells(e)} | {(5, y) for y in range(12)}
-lines = lambda puzzle: pi.line_squares.faults(puzzle, puzzle["offGrid"], white, {})
+lines = pi.loose_faults
 astray = copy.deepcopy(body)
 astray["offGrid"][0]["cells"][0]["y"] = 1
 check("a numbered clue's squares are its face's", lines(body) == [] and "not one run" in str(lines(astray)))
+middled = copy.deepcopy(body)
+middled["unclued"][0]["solution"] = "ABCDEFGHIJKL"
+for e in middled["entries"]:
+    e["solution"] = "STONE"
+middled["offGrid"][0]["solution"] = "ZNOTES"
+check("its answer holds the middle letter", "squares hold" in str(lines(middled)) and "line 1 " in str(lines(middled)) and "clue line 2 " not in str(lines(middled)))
 check("and the preamble says they are mixed", "does not say so" in str(lines({**body, "preamble": "Jumbled."})))
 typo = {"shape": "tiles", "dodecahedron": {"ways": {**arrows, "3": "left"}}}
 check("a way that is none is held", "way of the arrow" in tiled_pages.tiled_puzzle({"a": page, "b": page}, typo)[1])

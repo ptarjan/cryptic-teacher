@@ -2374,7 +2374,12 @@ def loose_faults(puzzle):
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items) + spread_faults(puzzle, items)
     if any({"cells", "jumbled"} & set(item) for item in items):
         white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}
-        out += line_squares.faults(puzzle, items, white, numbered_places.lettered(puzzle, entry_letters(puzzle)))
+        held = entry_letters(puzzle)
+        for light in puzzle.get("unclued") or []:   # a square only an unclued light covers is one too (Listener 1757's middles)
+            run, letters = groups.cells(light), light.get("solution") or ""
+            white.update(run)
+            held.update({at: ch for at, ch in zip(run, letters) if not held.get(at)} if len(letters) == len(run) else {})
+        out += line_squares.faults(puzzle, items, white, numbered_places.lettered(puzzle, held))
     out += open_grid.faults(puzzle) + head_letters.faults(puzzle)
     if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
         out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)

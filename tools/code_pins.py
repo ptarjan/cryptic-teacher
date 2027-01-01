@@ -650,9 +650,11 @@ STANDS = {
     "791c33de77f7ae42": "4822eb505cc704b6",  # file_gale_listener's join_key
     # ring_lights, cube, grid_parts and line_squares hold the net of a dodecahedron (startHidden `anticlockwise`, edgesMatch as a
     # list of cells, a `jumbled` line with its number's own square): asked only of a puzzle with those keys, which only typed pages
-    # file. So no read or join changes. Reasoned, not measured on kept results. The keys named are those of master before the edit.
-    "0a91c201c529989d": "a6754745a1726a68",  # the readKey: laptop_ocr.read_key, warm_first
-    "cc1a0076efa926f6": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # file; and apply_solution takes a letter met over an edge as crossed, puzzle_integrity an unclued light's squares as white for a
+    # line with squares of its own. So no read or join changes. Reasoned, not measured on kept results. The keys named are those of
+    # master before the edit.
+    "c9fe9f0ae3f741a7": "a6754745a1726a68",  # the readKey: laptop_ocr.read_key, warm_first
+    "6b0c1792ef092ae6": "dc1ad6bb114312df",  # file_gale_listener's join_key
     # ring_lights goes round a thick line (round_line), and places letters by the alphabet (startHidden `beside`, `way` any): asked only
     # of a puzzle with startHidden, which only typed pages file. So no read or join changes. The keys named are those the results stand under.
     "f62d1ae333b2886e": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first

@@ -291,7 +291,8 @@ def check_geometry(puzzle):
     if square_values.KEY in puzzle and placed and all(e["length"] == 1 for e in placed):
         return problems  # the page names each of its squares, and has no lights (Listener 2341)
 
-    alone = groups.crossing_nothing(puzzle, placed)
+    met = cube.alike(puzzle)   # squares that hold the same as another check each other (`edgesMatch`)
+    alone = {entry_id(e) for e in placed if not any((y, x) in met for x, y in groups.cells(e))} & groups.crossing_nothing(puzzle, placed)
     # The radii of a dome are jumbles between a letter and a space, and cross only what the page does not clue (nets.named).
     figure = nets.named(puzzle.get("board") or {}, cols, rows) if (puzzle.get("board") or {}).get("net") == "dome" else {}
     for entry in placed:
@@ -320,7 +321,6 @@ def check_geometry(puzzle):
             lights_at.pop(at, None)
         for at in annex.squares(puzzle):    # its rows cross nothing: the rule is of the numbered grid
             lights_at.pop(at, None)
-        met = cube.alike(puzzle)   # squares that hold the same as another check each other (`edgesMatch`)
         checked = sum(1 for (x, y), n in lights_at.items() if n > 1 or (y, x) in met)
         ratio = checked / len(lights_at)
         # A round page of radii alone is checked by its circles, and it is the page that says how few of them hold words.
