@@ -35,8 +35,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "38 entries, 59 crossings, 0 conflicts",
+  "reopened": {
+   "19-across": "NETT",
+   "22-down": "READ",
+   "28-down": "ALONE"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "NETT",
+    "sure": 66,
+    "flag": true
+   },
+   "22-down": {
+    "answer": "READ",
+    "sure": 58,
+    "flag": true
+   },
+   "28-down": {
+    "answer": "SCONE",
+    "sure": 66,
+    "flag": true
+   },
+   "29-down": {
+    "answer": "DRESS",
+    "sure": 85,
+    "flag": false
+   },
+   "33-down": {
+    "answer": "LEG",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -451,6 +489,48 @@
    "clue": {
     "text": "Deprive of kingship by writing in a row",
     "enumeration": "8"
+   },
+   "solution": "DISCROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deprive of kingship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one piece within another, splitting the outer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a row",
+       "at": 34,
+       "gives": "DIN",
+       "note": "a din is a loud noise, a row in the noisy sense"
+      },
+      {
+       "words": "writing",
+       "at": 23,
+       "gives": "SCROW",
+       "note": "scrow is an old word for a scroll or piece of writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is toppled by someone who scribbles along a line.",
+     "walkthrough": "'Row' rhymes with cow: it is a racket, not a line of things.",
+     "definitionFit": "To take away a monarch's royal headgear is to remove them from the throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -464,6 +544,76 @@
    "clue": {
     "text": "Scotsman's lost one is returned inside bran",
     "enumeration": "6"
+   },
+   "solution": "CHESIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bran",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 32,
+       "note": "inside puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 11,
+         "note": "lost means something has gone missing, so a letter drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scotsman's",
+         "at": 0,
+         "gives": "CHIEL",
+         "note": "chiel is a Scots word for a man or lad"
+        },
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 23,
+         "note": "returned means sent back, so the letters read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A missing possession of a man from Scotland turns up in the cereal husks.",
+     "walkthrough": "'Lost one' is not a missing article: the Scots fellow himself has lost the numeral.",
+     "definitionFit": "This is an old alternative word for the husks of ground corn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {
@@ -477,6 +627,60 @@
    "clue": {
     "text": "He dumps most of the loaf in falling short",
     "enumeration": "8"
+   },
+   "solution": "UNLOADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He dumps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "falling short",
+       "at": 29,
+       "gives": "UNDER",
+       "note": "a total that falls short is under the target"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of the",
+         "at": 9,
+         "note": "most of something is nearly all of it, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "loaf",
+         "at": 21
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes up short and throws away the greater part of their bread.",
+     "definitionFit": "A person who dumps a cargo is taking the load off a ship or lorry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dumps"
+    }
    }
   },
   {
@@ -490,6 +694,47 @@
    "clue": {
     "text": "Rye-beer in a Turkish attendant",
     "enumeration": "6"
+   },
+   "solution": "KAVASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turkish attendant",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in is read loosely here: the drink has the short word in it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rye-beer",
+       "at": 0,
+       "gives": "KVASS",
+       "note": "kvass is a Russian beer made from rye"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant in Turkey has been at the beer.",
+     "walkthrough": "The 'in' has to be read as 'with, inside it', since the long word is the drink.",
+     "definitionFit": "This is an armed constable or consular servant in Turkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -503,6 +748,45 @@
    "clue": {
     "text": "It's included in the rent charge",
     "enumeration": "5"
+   },
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rent charge",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 5,
+       "note": "included in means contained by, so one word sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 17,
+       "gives": "THE"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant learns that some extra is covered by what the landlord asks.",
+     "definitionFit": "A tenth of the produce of land, paid to the church, was later commuted to a rent charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "It's"
+    }
    }
   },
   {
@@ -516,6 +800,41 @@
    "clue": {
     "text": "Curdle the blood with liberal punishment",
     "enumeration": "5"
+   },
+   "solution": "GRUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "punishment",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Curdle the blood",
+       "at": 0,
+       "gives": "GRUE",
+       "note": "to grue is a mainly Scots verb meaning to shudder or feel horror"
+      },
+      {
+       "words": "liberal",
+       "at": 22,
+       "gives": "L",
+       "note": "L is the abbreviation for Liberal, the political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous dose of discipline is horrifying to hear about.",
+     "walkthrough": "'Liberal' suggests generous, but it is the British political party.",
+     "definitionFit": "In old slang, to get or give this thin porridge was to be punished severely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liberal"
+    }
    }
   },
   {
@@ -529,6 +848,43 @@
    "clue": {
     "text": "Striped a little, partly like the Legs of Man?",
     "enumeration": "8"
+   },
+   "solution": "TRIPEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like the Legs of Man",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "partly",
+       "at": 18,
+       "note": "partly says that only some of the letters printed beside it are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Striped a little",
+       "at": 0,
+       "gives": "TRIPEDAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The stripy limbs of some fellow are being described.",
+     "walkthrough": "The Legs of Man are the emblem of the Isle of Man, in the Irish Sea: three armoured legs joined at the thigh.",
+     "definitionFit": "The Isle of Man emblem has three legs, so it is three-footed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -555,6 +911,70 @@
    "clue": {
     "text": "Snow softly — take in one pony",
     "enumeration": "11"
+   },
+   "solution": "PRECIPITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "softly",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, the musical direction to play softly"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in is read as 'with, inside it', so the word before it holds what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "take",
+         "at": 14,
+         "gives": "RECIPE",
+         "note": "recipe is Latin for take, the word that opened a doctor's prescription"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 22,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "pony",
+           "at": 26,
+           "gives": "TAT",
+           "note": "a tat is an Anglo-Indian word for a native-bred pony"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As the flakes fall gently, somebody shelters a single small horse.",
+     "walkthrough": "'Take' is the Latin imperative at the head of an old prescription.",
+     "definitionFit": "Snow is one of the forms in which atmospheric moisture falls to the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -568,6 +988,71 @@
    "clue": {
     "text": "Zander curtailed clue, in fine Latin, for fish",
     "enumeration": "7"
+   },
+   "solution": "SANDEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 7,
+         "note": "curtailed means cut short, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zander",
+         "at": 0,
+         "gives": "SANDER",
+         "note": "sander is another spelling of the name of this freshwater perch"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "in fine",
+         "at": 23,
+         "note": "in fine is a phrase meaning at the end, so take the closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "Latin",
+       "at": 31,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shortened hint in elegant classical prose points to something that swims.",
+     "walkthrough": "'In fine' is itself a Latin tag meaning 'at the end', so 'fine' has nothing to do with quality.",
+     "definitionFit": "This slender creature burrows in the seabed at low tide and is dug for bait."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -581,6 +1066,48 @@
    "clue": {
     "text": "Shoot a man in the street",
     "enumeration": "4"
+   },
+   "solution": "SHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the street",
+       "at": 15,
+       "gives": "ST",
+       "note": "St is the abbreviation for street"
+      },
+      {
+       "words": "a man",
+       "at": 6,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman is told to open fire on a passer-by.",
+     "walkthrough": "The answer is an obsolete and dialect spelling that only a large dictionary would give.",
+     "definitionFit": "This is an old dialect form of the verb for firing a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
    }
   },
   {
@@ -594,6 +1121,46 @@
    "clue": {
     "text": "Small monkey — it's found in a tree",
     "enumeration": "4"
+   },
+   "solution": "TITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 20,
+       "note": "found in means located within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 29,
+       "gives": "TI",
+       "note": "the ti is a small Pacific tree of the lily family"
+      },
+      {
+       "words": "it",
+       "at": 15,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little primate lives up among the branches.",
+     "definitionFit": "This is a little South American primate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
    }
   },
   {
@@ -607,6 +1174,60 @@
    "clue": {
     "text": "A password is cunning without being recalled",
     "enumeration": "7"
+   },
+   "solution": "TESSERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A password",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recalled",
+       "at": 36,
+       "note": "recalled means called back, so the letters read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 22,
+         "note": "without has its old sense of outside, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cunning",
+         "at": 14,
+         "gives": "ART",
+         "note": "art can mean cunning or skill"
+        },
+        {
+         "words": "being",
+         "at": 30,
+         "gives": "ESSE",
+         "note": "esse is Latin for to be, used in English for being or existence"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret word is clever even when nobody remembers it.",
+     "walkthrough": "'Without' means outside, as in 'a green hill far away, without a city wall'.",
+     "definitionFit": "In ancient Rome the watchword was passed round on a small tablet with this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -620,6 +1241,53 @@
    "clue": {
     "text": "Start grinning happily at the landing-stair",
     "enumeration": "4"
+   },
+   "solution": "GHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "landing-stair",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start",
+         "at": 0,
+         "note": "the start of a word is its opening letter, here taken from two words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grinning",
+         "at": 6
+        },
+        {
+         "words": "happily",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to begin smiling when they get to the top of the steps.",
+     "walkthrough": "'Start' has to serve both of the words that follow it.",
+     "definitionFit": "In India this is a flight of steps leading down to a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
    }
   },
   {
@@ -633,6 +1301,58 @@
    "clue": {
     "text": "Small flaws we half discovered in eggs",
     "enumeration": "5"
+   },
+   "solution": "TEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small flaws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 20,
+       "note": "discovered in means found within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eggs",
+       "at": 34,
+       "gives": "TARS",
+       "note": "to tar someone on is to egg or urge them on"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 15,
+         "note": "half of a word of two letters is a single letter, here the second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cooks had partly noticed tiny cracks at breakfast.",
+     "walkthrough": "'Eggs' is a verb here, as in egging somebody on.",
+     "definitionFit": "Little rips are minor faults in cloth or paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eggs"
+    }
    }
   },
   {
@@ -646,6 +1366,42 @@
    "clue": {
     "text": "Instrument having wooden ring?",
     "enumeration": "9"
+   },
+   "solution": "XYLOPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wooden",
+       "at": 18,
+       "gives": "XYLO",
+       "note": "xylo- is the Greek-derived combining form for wood"
+      },
+      {
+       "words": "ring",
+       "at": 25,
+       "gives": "PHONE",
+       "note": "to ring somebody is to phone them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some musical device seems to have a hoop made of timber.",
+     "walkthrough": "'Ring' is a telephone call, not a hoop.",
+     "definitionFit": "It is a percussion item with a row of bars struck by small hammers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -659,6 +1415,41 @@
    "clue": {
     "text": "Like a sword, with three points corroded",
     "enumeration": "6"
+   },
+   "solution": "ENSATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a sword",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "three points",
+       "at": 19,
+       "gives": "ENS",
+       "note": "E, N and S are three points of the compass"
+      },
+      {
+       "words": "corroded",
+       "at": 32,
+       "gives": "ATE",
+       "note": "acid that ate into metal corroded it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old blade has several tips and has gone rusty.",
+     "walkthrough": "The points are on a compass, not on the blade.",
+     "definitionFit": "This is a botanist's word for a leaf shaped like a blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -672,6 +1463,41 @@
    "clue": {
     "text": "Bears allow hog's entrails to be eaten",
     "enumeration": "6"
+   },
+   "solution": "HASLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hog's entrails to be eaten",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bears",
+       "at": 0,
+       "gives": "HAS",
+       "note": "a person who bears a name or a scar has it"
+      },
+      {
+       "words": "allow",
+       "at": 6,
+       "gives": "LET",
+       "note": "to let is to allow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Large furry animals permit the innards of a pig to be devoured.",
+     "walkthrough": "'Bears' is a verb, not the animals.",
+     "definitionFit": "This dish is the edible offal of a pig, often made into a loaf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bears"
+    }
    }
   },
   {
@@ -685,6 +1511,77 @@
    "clue": {
     "text": "They confessed Iago's middle name is almost Gaelic",
     "enumeration": "8"
+   },
+   "solution": "AGNISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They confessed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle",
+         "at": 22,
+         "note": "the middle of a word is what remains once the outer letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iago's",
+         "at": 15,
+         "gives": "IAGO",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 29,
+       "gives": "N"
+      },
+      {
+       "words": "is",
+       "at": 34,
+       "gives": "IS"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 37,
+         "note": "almost means not quite all, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gaelic",
+         "at": 44,
+         "gives": "ERSE",
+         "note": "Erse is a name for Gaelic"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people admitted that Othello's villain had a second forename that was practically Scottish.",
+     "definitionFit": "To agnise is an old verb, used in Othello, for acknowledging or owning up to something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -698,6 +1595,51 @@
    "clue": {
     "text": "Find at last a man in Italian cathedral",
     "enumeration": "5"
+   },
+   "solution": "DUOMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cathedral",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at last",
+         "at": 5,
+         "note": "at last points to the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Find",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a man in Italian",
+       "at": 13,
+       "gives": "UOMO",
+       "note": "uomo is the Italian word for man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is finally tracked down in a great church abroad.",
+     "walkthrough": "'Italian' belongs to the man rather than the building, though it suits both.",
+     "definitionFit": "This is the word Italians use for the chief church of a city such as Florence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -711,6 +1653,60 @@
    "clue": {
     "text": "Killer whale's heart is removed in more expert fashion",
     "enumeration": "5"
+   },
+   "solution": "SLYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in more expert fashion",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is removed",
+       "at": 21,
+       "note": "is removed means taken away, so a letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Killer",
+       "at": 0,
+       "gives": "SLAYER",
+       "note": "a slayer is a killer"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 15,
+         "note": "the heart of a word is its central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "whale's",
+         "at": 7,
+         "gives": "WHALE",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon takes an organ out of an orca with great skill.",
+     "walkthrough": "'Killer whale' is one animal on the surface; split it, and only the first word names a murderer.",
+     "definitionFit": "To be more sly is to be more skilful or cunning, an old sense of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whale's"
+    }
    }
   },
   {
@@ -724,6 +1720,50 @@
    "clue": {
     "text": "Language class starts with old microscope",
     "enumeration": "6"
+   },
+   "solution": "COPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 15,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "class",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "old microscope",
+       "at": 27,
+       "gives": "OPTIC",
+       "note": "optic was once used for a microscope or telescope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils begin a French lesson by getting out an antique lens.",
+     "definitionFit": "This tongue of Christian Egypt descends from that of the pharaohs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -737,6 +1777,47 @@
    "clue": {
     "text": "There are no ends to decent lyrics",
     "enumeration": "4"
+   },
+   "solution": "ODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lyrics",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "There are no ends to",
+       "at": 0,
+       "note": "a word with no ends has lost its first and last letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decent",
+       "at": 21,
+       "gives": "MODEST",
+       "note": "decent and modest both describe seemly dress or behaviour"
+      },
+      {
+       "gives": "M"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good words for songs will never run out.",
+     "definitionFit": "These are poems written to be sung, lyrics in the classical sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
    }
   },
   {
@@ -750,6 +1831,43 @@
    "clue": {
     "text": "Old English character suggests the time",
     "enumeration": "3"
+   },
+   "solution": "WEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old English character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WEN",
+     "indicators": [
+      {
+       "text": "suggests",
+       "at": 22,
+       "note": "suggests means it only calls something to mind, here by how it is spoken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the time",
+       "at": 31,
+       "gives": "WHEN",
+       "note": "when can be a noun for the time of something, as in the when and the how"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly eccentric from Kent hints at what the clock says.",
+     "walkthrough": "The character is a letter, not a person.",
+     "definitionFit": "This is a name for the runic letter that stood for W."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -763,6 +1881,62 @@
    "clue": {
     "text": "Takes in the decentralised bits of Scotland",
     "enumeration": "5"
+   },
+   "solution": "HATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bits of Scotland",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in is read as 'with, inside it', so the word before it holds what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Takes",
+       "at": 0,
+       "gives": "HAS",
+       "note": "has can mean takes, as in 'has sugar in tea'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "decentralised",
+         "at": 13,
+         "note": "decentralised means the centre has been taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 9
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tour visits remote regions beyond Edinburgh.",
+     "walkthrough": "The bits are tiny quantities in the Scots language, not places.",
+     "definitionFit": "A hate or haet is a Scots word for a whit, the smallest quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bits"
+    }
    }
   },
   {
@@ -776,6 +1950,64 @@
    "clue": {
     "text": "Firework lands on head; head is blown off. Illness results!",
     "enumeration": "8"
+   },
+   "solution": "EVILNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illness results",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lands on",
+       "at": 9,
+       "note": "in a down light, what lands on something else stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "head is blown off",
+         "at": 24,
+         "note": "a word whose head is blown off loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Firework",
+         "at": 0,
+         "gives": "DEVIL",
+         "note": "a devil is a kind of firework"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "head",
+       "at": 18,
+       "gives": "NESS",
+       "note": "a ness is a headland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stray rocket causes a grisly accident and a sick patient.",
+     "walkthrough": "'Ill' also means bad or wicked, so the 'illness' here is a moral one.",
+     "definitionFit": "Ill can mean bad or wicked, so being ill in that sense is wickedness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Illness"
+    }
    }
   },
   {
@@ -789,6 +2021,48 @@
    "clue": {
     "text": "Group of players is abroad in dance company",
     "enumeration": "6"
+   },
+   "solution": "SESTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group of players",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dance company",
+       "at": 30,
+       "gives": "SET",
+       "note": "a set is the group of couples needed for a square dance"
+      },
+      {
+       "words": "is abroad",
+       "at": 17,
+       "gives": "EST",
+       "note": "est is the French for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some actors are overseas with a ballet troupe.",
+     "walkthrough": "'Abroad' says the little word 'is' should be put into a foreign language.",
+     "definitionFit": "Six musicians performing together make up one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -802,6 +2076,46 @@
    "clue": {
     "text": "Speak when out of order, din results",
     "enumeration": "5"
+   },
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when out of",
+       "at": 6,
+       "note": "when out of means one run of letters has been taken from another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 18,
+       "gives": "ORDINATE",
+       "note": "ordinate is an old verb meaning to order or ordain"
+      },
+      {
+       "words": "din",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Interrupting a meeting causes uproar.",
+     "walkthrough": "Read it as a sum: take the answer out of an old word for 'order', and 'din' is what results.",
+     "definitionFit": "To make a formal speech is to talk in public."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -815,6 +2129,51 @@
    "clue": {
     "text": "It's level all the way to the heart of the fens",
     "enumeration": "10"
+   },
+   "solution": "STRAIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "level",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "all the way",
+       "at": 11,
+       "gives": "STRAIGHT",
+       "note": "straight can mean continuously, all the way without a break"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart of the",
+         "at": 30,
+         "note": "the heart of a word is its central letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fens",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The road is flat right into the middle of the marshy country.",
+     "walkthrough": "'Level' looks like an adjective about flat land, but it is a verb. The Fens are a low-lying marshy region of eastern England.",
+     "definitionFit": "To level a crooked picture is to set it true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "level"
+    }
    }
   },
   {
@@ -828,6 +2187,40 @@
    "clue": {
     "text": "An example for everybody",
     "enumeration": "6"
+   },
+   "solution": "APIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for everybody",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is replaced by a, the other form of the indefinite article"
+      },
+      {
+       "words": "example",
+       "at": 3,
+       "gives": "PIECE",
+       "note": "a piece can be an example, as in a piece of impudence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person's good conduct is a model to all.",
+     "definitionFit": "If sweets cost a penny each, that is the price per person or per item."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
    }
   },
   {
@@ -841,6 +2234,40 @@
    "clue": {
     "text": "Used when fighting people get odd letters",
     "enumeration": "4"
+   },
+   "solution": "EPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used when fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "odd letters",
+       "at": 30,
+       "note": "odd letters are those picked at every other place, here beginning with the second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people get",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strange mail arrives for folk in the middle of a quarrel.",
+     "walkthrough": "'Odd' means every other letter, and here the count starts from the second.",
+     "definitionFit": "A fencer fights with this slender sword."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
@@ -867,6 +2294,40 @@
    "clue": {
     "text": "Mantled in accordance with manner of doing",
     "enumeration": "6"
+   },
+   "solution": "TOGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mantled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in accordance with",
+       "at": 8,
+       "gives": "TO",
+       "note": "to can mean in accordance with, as in made to order"
+      },
+      {
+       "words": "manner of doing",
+       "at": 27,
+       "gives": "GATE",
+       "note": "gate is an old and Scots word for a way or manner of doing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is cloaked in the customary way.",
+     "definitionFit": "A Roman citizen in formal dress wore a loose cloak, so was robed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mantled"
+    }
    }
   },
   {
@@ -880,6 +2341,64 @@
    "clue": {
     "text": "Mac's bristly birds began yaws and died out",
     "enumeration": "5"
+   },
+   "solution": "BIRSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mac's bristly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 40,
+         "note": "out means removed, so a letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "birds",
+         "at": 14
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "began",
+         "at": 20,
+         "note": "what a word began with is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yaws",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman's spiky poultry caught a tropical disease and perished.",
+     "walkthrough": "'Mac' marks a Scots word, and 'out' belongs to the letter for 'died'.",
+     "definitionFit": "This is a Scots adjective from birse, a bristle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -906,6 +2425,34 @@
    "clue": {
     "text": "Prepare to thrash 14",
     "enumeration": "5"
+   },
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepare",
+      "at": 0,
+      "meaning": "to get food, a wound or a shop window ready"
+     },
+     {
+      "text": "to thrash",
+      "at": 8,
+      "meaning": "to beat or scold, usually with the word 'down'"
+     },
+     {
+      "text": "14",
+      "at": 18,
+      "meaning": "the number points to another light, whose answer is a verb about putting things in line"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "There are three definitions here; the third is the answer to 14 down, as when soldiers line up their ranks.",
+     "definitionFit": "To get food ready, to beat someone and to line up troops are all senses of one verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "14"
+    }
    }
   },
   {
@@ -919,6 +2466,57 @@
    "clue": {
     "text": "Sheepskin leather is rolled round one's head",
     "enumeration": "4"
+   },
+   "solution": "ROAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheepskin leather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 28,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rolled",
+       "at": 21,
+       "gives": "RAN",
+       "note": "a ball that rolled along ran along"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 40,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wraps a soft hide about their scalp.",
+     "definitionFit": "This is a soft material used by bookbinders as a substitute for morocco."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -932,6 +2530,29 @@
    "clue": {
     "text": "Stage prop",
     "enumeration": "3"
+   },
+   "solution": "LEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage",
+      "at": 0,
+      "meaning": "one section of a journey or a relay race"
+     },
+     {
+      "text": "prop",
+      "at": 6,
+      "meaning": "a support, such as one of those holding up a table"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The theatre suggested by the two words together has nothing to do with it.",
+     "definitionFit": "A section of a journey is a stage of it, and a table's support is a prop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stage"
+    }
    }
   }
  ]
