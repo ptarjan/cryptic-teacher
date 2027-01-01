@@ -965,6 +965,10 @@ each word is a move, starting on the last letter of the one before, to a square 
 top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states
 its `path`, which lies as its piece moves, and the lines fill the grid.
 
+`{"way": "rounds"}` (Listener 3086): each row and column of the diagram is three holes of golf in order, and each hole is
+clued four times, once a round. Each line states its `path`. Each row or column holds three lines end to end, for holes 1
+to 3, 4 to 6 and so on, and each three takes four of the rows and columns.
+
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

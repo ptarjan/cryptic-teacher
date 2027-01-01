@@ -42,14 +42,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3532,6 +3532,57 @@ def chessmen_faults(puzzle):
     return unproved(called, laid, sum(own) + 1, own)
 
 
+#: Listener 3086: each row and column of the diagram is three holes of one round of golf, each hole clued once a round.
+ROUNDS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\beach\s+line\s+of\s+the\s+diagram,\s*across\s+and\s+down,\s*represents\s+three\s+holes\s+in\s+correct\s+order\b",
+    r"\bfor\s+each\s+of\s+the\s+18\s+holes\s+there\s+are\s+four\s+normal\s+clues,\s*one\s+for\s+each\s+round\b"))
+
+
+def rounds_faults(puzzle):
+    """What is wrong with a `rounds` page, solved or not: its preamble says ROUNDS_WORDS, and it has four lines for each hole, in
+    hole order. Once solved, each row and column holds three lines end to end, reading right or down, for three holes in order:
+    1 to 3, 4 to 6 and so on, each three taking four of the rows and columns. The starts are the tiling's, so the proof
+    (unproved) pays for which rows and columns each three holes take and which round's line goes in each."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in ROUNDS_WORDS):
+        return ["openGrid rounds: the preamble does not say each row and column is three holes in order, each clued once a round"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid rounds: takes no `{odd[0]}`"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if (cols, rows, len(lines)) != (12, 12, 72):
+        return ["openGrid rounds: 18 holes played four times fill 12 rows and 12 columns with 72 lines"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    laid, called, strips = [], [], {}
+    for k, item in enumerate(lines):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            return [f"openGrid rounds: line {k + 1}: {word or 'no answer'} does not read along its `path`"]
+        x, y = run[0]
+        down = len(run) > 1 and run[1] == (x, y + 1)
+        if run != [(x, y + i) if down else (x + i, y) for i in range(len(run))]:
+            return [f"openGrid rounds: line {k + 1}: {word} does not read straight across or down"]
+        strips.setdefault((down, x if down else y), []).append((y if down else x, k // 4, len(run)))
+        laid.append(run)
+        called.append(f"line {k + 1} {word}")
+    threes = Counter()
+    for (down, at), held in strips.items():
+        held.sort()
+        starts = [start for start, _, _ in held]
+        holes = [hole for _, hole, _ in held]
+        if starts != [sum(length for _, _, length in held[:i]) for i in range(len(held))] or sum(n for _, _, n in held) != 12 \
+                or holes != list(range(holes[0], holes[0] + 3)) or holes[0] % 3:
+            return [f"openGrid rounds: {'column' if down else 'row'} {at + 1} is not three holes in order, end to end"]
+        threes[holes[0]] += 1
+    if len(strips) != 24 or set(threes.values()) != {4}:
+        return ["openGrid rounds: each three holes are not played in four of the rows and columns"]
+    choice = log2(factorial(24) // factorial(4) ** 6) + 18 * log2(factorial(4))
+    return unproved(called, laid, choice, [log2(24)] * len(laid))
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -4230,6 +4281,8 @@ def faults(puzzle):
         return out or maze_faults(puzzle)
     if way_of(puzzle) == "snakes":
         return out or snakes_faults(puzzle)
+    if way_of(puzzle) == "rounds":
+        return out or rounds_faults(puzzle)
     if way_of(puzzle) == "chessmen":
         return out or chessmen_faults(puzzle)
     if way_of(puzzle) == "bricks":

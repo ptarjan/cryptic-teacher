@@ -327,6 +327,8 @@ OPEN_WAYS = {
               "to the left. Each list is one player's throws from square 1: a word takes the squares after the word before. A Ladder-word "
               "starts on the last square of the word before and goes straight up; a Snake-word starts there and goes a row down at each "
               "step, one column to either side. State each line's squares.",
+    "rounds": "Each row and column is three holes in order, end to end. The lines stand four to a hole, in hole order. State "
+              "each line's squares.",
     "chessmen": "The top and bottom rows come first. Then each piece's words, in turn, each move starting on the last letter of "
                 "the one before, from its back-row square to a square of its kind in the bottom row. State each line's squares.",
     "bricks": "Each brick's line gives its word as `from` and states the squares of its brick left to right, top to bottom. The "

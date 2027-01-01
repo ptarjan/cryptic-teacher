@@ -2519,6 +2519,15 @@ def test_a_chessmans_word_lies_as_the_piece_moves():
 
 
 
+def test_rounds_need_the_preambles_three_holes_a_line():
+    """Listener 3086: the way is refused on a page that does not say so."""
+    page = {"preamble": "", "dimensions": {"cols": 12, "rows": 12}, "openGrid": {"way": "rounds"}, "entries": [], "offGrid": []}
+    assert any("three holes in order" in why for why in open_grid.rounds_faults(page))
+    said = {**page, "preamble": "Each line of the diagram, across and down, represents three holes in correct order. For each of "
+                                "the 18 holes there are four normal clues, one for each round."}
+    assert any("72 lines" in why for why in open_grid.rounds_faults(said))
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
