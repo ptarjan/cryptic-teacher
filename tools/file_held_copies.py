@@ -630,12 +630,14 @@ def label_links(copy_, clues):
     two labels, its line then pointing at both ("See 7 and 8", points_at); a label naming a light
     with a clue of its own is one only where the label says its direction (the print's "8 & 22 across" beside a "22 & 23"
     of its own): it keeps that clue and is named in the leader's `selfClued`. So does a bare number only one light has
-    ("3 & 8" with no 8 across), where the typed count fills the label's lights exactly and that light's own clue heads no
-    link of its own ("& 22" beside a "22 & 23" must say "22 across"). A label naming no such light stays as typed."""
+    ("3 & 8" with no 8 across), where the typed count fills the label's lights exactly, or the list prints no count at
+    all, and that light's own clue heads no link of its own ("& 22" beside a "22 & 23" must say "22 across"). A label
+    naming no such light stays as typed."""
     cells = {k: n or 0 for k, n in full_squares.room(copy_).items()}
     ids = {light_of(e) for e in copy_["entries"]}
     out, groups, own = dict(clues), {}, {}
     misprinted = {(tail, leader.split("-")[1]): leader for tail, leader in misprinted_tails(copy_, clues, cells).items()}
+    countless = not any(count for _, count in clues.values())  # no count to hold a bare number to (Times, 1920s-30s)
     for leader, (text, count) in clues.items():
         if not (label := label_of(leader, text)):
             continue
@@ -659,7 +661,8 @@ def label_links(copy_, clues):
                 unsaid = True
             group.append(next((k for k in free if k in clues), (free or named)[0]))
         else:
-            if unsaid and any(k not in cells for k in group) or unsaid and sum(map(int, re.findall(r"\d+", count or ""))) != sum(cells[k] for k in group):
+            if unsaid and (any(k not in cells for k in group)
+                           or not countless and sum(map(int, re.findall(r"\d+", count or ""))) != sum(cells[k] for k in group)):
                 continue
             out[leader] = (text[label[1]:], count)
             for tail in group[1:]:

@@ -354,6 +354,22 @@ def test_a_bare_number_of_one_light_with_its_own_clue_links_where_the_count_fill
     assert "group" not in got["entries"][0] and out["3-down"][0].startswith("(3, 8)")
 
 
+def test_a_list_with_no_counts_links_a_bare_number_only_one_light_has():
+    copy_ = {"entries": [{"number": n, "direction": "across", "length": 4} for n in (11, 20)]}
+    clues = {"11-across": ("(11, 20) Tennyson's Elaine.", None), "20-across": ("Merely a game when old.", None)}
+    out, got = held.label_links(copy_, clues)
+    assert got["entries"][0]["group"] == ["11-across", "20-across"] and got["entries"][0]["selfClued"] == ["20-across"]
+    assert out["11-across"][0].strip() == "Tennyson's Elaine." and out["20-across"] == clues["20-across"]
+    # a list that counts some clue holds the number to this one's count
+    assert "group" not in held.label_links(copy_, {**clues, "20-across": ("Merely a game when old.", "4")})[1]["entries"][0]
+    # two lights of the number, and neither is named
+    both = {"entries": [*copy_["entries"], {"number": 20, "direction": "down", "length": 4}]}
+    two = {**clues, "20-down": ("Another.", None)}
+    assert "group" not in held.label_links(both, two)[1]["entries"][0]
+    # a light that heads a label of its own
+    assert "group" not in held.label_links(copy_, {**clues, "20-across": ("(20, 11) Merely.", None)})[1]["entries"][0]
+
+
 def test_a_typed_clue_that_loses_a_number_or_word_is_named():
     typed = {"27-across": "Cheat to get double 7", "1-across": "(1, 5) The sun", "2-down": "Pot-herb of to-day"}
     filed = {"27-across": "Cheat to get double", "1-across": "The sun", "2-down": "Potherb of today"}
