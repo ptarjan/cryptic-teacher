@@ -2335,7 +2335,7 @@ def test_a_maze_line_goes_down_or_across_through_no_bar_to_a_dead_end():
 
     def page(laid=(("1", "CAT", "0,0 1,0 1,1"), ("2", "OT", "0,1 1,1")), **change):
         return {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "maze"},
-                "bars": ["r.", ".."], "squareLabels": [["1", ""], ["2", ""]],
+                "bars": ["..", ".."], "squareLabels": [["1", ""], ["2", ""]],
                 "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
                              "solution": row} for y, row in enumerate(("CA", "OT"))],
                 "offGrid": [{"label": k, "clue": {"text": "x"}, "solution": word, "path": path} for k, word, path in laid], **change}
