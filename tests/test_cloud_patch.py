@@ -8,8 +8,10 @@ The repositories are made here, and GitHub's answer about the private one.
 import base64
 import contextlib
 import io
+import itertools
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
@@ -332,6 +334,21 @@ def test_numbers_in_a_row():
         assert not picture_guard.NUMBERS.search(f"{n}, ".encode() * 1500), n
     for n in range(10, 20):
         assert not picture_guard.banned("a.json", (f"{n}, " * 1499 + "x").encode()), n
+
+
+def test_numbers_read_one_way_find_what_they_did_read_two():
+    """The list of numbers once took "10" as one number or as a 1 and a 0, which never ended on a long list. Cut down to a short list, the
+    whole expression finds the same spans in every string as it did then, numbers standing together with nothing between them included."""
+    now = picture_guard.NUMBERS.pattern
+    number = now[now.index(b"(?:25"):now.index(b"[\\s,]+")]
+    then = now.replace(number, rb"(?:25[0-5]|2[0-4]\d|[01]?\d?\d)")
+    assert then != now and b"{1500,}" in now
+    for least in (1, 2, 3):
+        new, old = (re.compile(p.replace(b"{1500,}", b"{%d,}" % least)) for p in (now, then))
+        for letters, longest in ((b"01259, ", 5), (b"15,", 9)):
+            for size in range(longest + 1):
+                for s in map(bytes, itertools.product(letters, repeat=size)):
+                    assert [m.span() for m in new.finditer(s)] == [m.span() for m in old.finditer(s)], (least, s)
 
 
 if __name__ == "__main__":
