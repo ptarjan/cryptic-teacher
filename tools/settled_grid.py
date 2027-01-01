@@ -223,7 +223,8 @@ def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=No
     The filer's word on the page: `tails_of(head, clues, cells)`, the further lights a clue's label names ("(17D, 19U)"),
     and `unsaid(lights, bare, agreed)`, those of the lights with no clue that its preamble does not account for.
     `over`: lights whose counts two readers typed as over their squares (a shape row's `fullSquares`), which hold no bar;
-    file_typed_pages.lay_counted holds the page to those lights and no others."""
+    file_typed_pages.lay_counted holds the page to those lights and no others; or that turn a corner past their run, which
+    file_typed_pages.cornered_lights holds to their counts."""
     off, agreed = off or {}, misprinted is not None
     for clues in lists:
         cells = {k: len(at) for k, at in lights.items()}
@@ -243,7 +244,7 @@ def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=No
             return f"no clue is typed for its lights {bare[:6]}"
         counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue) and k not in over
                    and not (agreed and k in lights and points_on(k, clue, lights))}
-        if not agreed and (short := sorted(set(clues) - set(counted) - tails)):
+        if not agreed and (short := sorted(set(clues) - set(counted) - tails - set(over))):
             return f"{short[:6]} print no count to hold it by"
         want = {k: sum(len(lights[t]) - off.get(t.split("-")[1], 0) for t in took[k]) for k in counted}
         wrong = sorted(k for k, n in counted.items() if n != want[k] and k not in runs_on)

@@ -1364,10 +1364,27 @@ def inside_fault(puzzle):
     return None
 
 
+def scattered_numbers(at, clueless):
+    """Whether the numbers a page prints, `at` ({cell: number}), are 1, 2, 3 ... once each, with only the numbers
+    `clueless`, whose lights it prints no clue for, out of their places: "the numbers of the other unclued solutions
+    apply to a set of seven objects" (Mephisto 2155). The rest must still rise in reading order."""
+    kept = [at[c] for c in sorted(at) if at[c] not in clueless]
+    return sorted(at.values()) == list(range(1, len(at) + 1)) and kept == sorted(kept)
+
+
+def clueless_numbers(puzzle):
+    """The numbers of `puzzle` whose every light has a clue the page does not print (`missing`)."""
+    missing = {True: set(), False: set()}
+    for e in puzzle["entries"]:
+        missing[(e.get("clue") or {}).get("missing") is True].add(e["number"])
+    return missing[True] - missing[False]
+
+
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
-    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
+    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order, or those of clueless lights
+    out of their places, scattered_numbers), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
     `label`. With `numbersInside` the preamble has answers start
     in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
     holds each entry to a light its number is in (numbers_inside). A page may print letters in place of numbers, or of some
@@ -1387,7 +1404,8 @@ def page_numbers_fault(puzzle):
         runs = {f"{n}-{way}": (cells[0], str(n)) for (n, way), cells in light_cells(grid_of(puzzle)).items()}
         if not all(k in runs for k in puzzle["numberedAlone"]) or at != dict(runs[k] for k in puzzle["numberedAlone"]):
             return "numberedAlone, and squareLabels are not those lights' numbers in the grid"
-    elif not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
+    elif not all(map(str.isdigit, at.values())) or not (in_order({c: int(n) for c, n in at.items()}, bare)
+                                                        or scattered_numbers({c: int(n) for c, n in at.items()}, clueless_numbers(puzzle))):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):
         return inside_fault(puzzle)

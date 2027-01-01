@@ -98,6 +98,29 @@ def test_an_altered_count_on_a_page_with_unnumbered_lights():
         typed.mephisto_built, typed.numbered_as_printed = built, renumbered
 
 
+def test_numbers_out_of_order_on_unclued_lights():
+    """The page numbers its one unclued numbered light out of its place: 3 above 1 and 2. A clued light's number may not move."""
+    rows, text = ["bbbb", "bbbb", "bbbb", "...."], "The unnumbered solution says how the other unclued solutions apply to a set of one."
+    at = {(0, 0): 3, (1, 0): 1, (3, 0): 2}
+    see = lambda clued, silent, text=text, at=at: typed.unnumbered_solutions(rows, [at, at], clued, text, silent)
+    assert see({"1-across", "2-across"}, {"3-across"}) == (
+        {"3-across": "1-across", "1-across": "2-across", "2-across": "4-across"}, ["3-across"], None)
+    assert "they do not run" in see({"1-across", "3-across"}, {"2-across"})[2]
+    assert "they do not run" in see({"1-across", "2-across"}, {"3-across"}, at={**at, (0, 0): 4})[2]
+    assert "not as many" in see({"1-across", "2-across"}, {"3-across"}, text.replace("one.", "two."))[2]
+
+
+def test_a_clued_light_that_turns_a_corner():
+    """1 across fills row 1 to its bar, goes down one and fills row 2: no number stands at the turn."""
+    rows, at = ["bbr+b", "rr..."], {(0, 0): 1}
+    turned = lambda count, seen=(at, at), rows=rows: typed.cornered_lights(rows, list(seen), {"1-across": ("One", count)})
+    whole = [(0, 0), (0, 1), (0, 2), (1, 2), (1, 3), (1, 4)]
+    assert turned("6") == ({"1-across": whole}, {"1-across": "1-across"})
+    assert typed.cornered_lights(rows, [at, at], {"1-across": ("One (6, two words)", None)})[0] == {"1-across": whole}
+    assert turned("7") is turned("3") is turned("6", [at]) is turned("6", [at, {(1, 2): 1}]) is None
+    assert turned("6", rows=["bbr.b", "rr..."]) is None  # a run with no number that the light does not take in
+
+
 def test_an_outline_seen_twice_is_laid_on_the_typed_grid():
     rows, blank = ["#..", "...", "..#"], ["o..", "...", "..o"]
     asked, typed.lay_shapes = typed.lay_shapes, lambda puzzle, values: puzzle.update(values)
@@ -109,6 +132,24 @@ def test_an_outline_seen_twice_is_laid_on_the_typed_grid():
         assert typed.lay_outline({}, {"a": rows, "b": ["...", "...", "..#"]}, blank)   # one reader typed a corner as a square
     finally:
         typed.lay_shapes = asked
+
+
+def test_only_a_clueless_lights_number_stands_out_of_order():
+    import puzzle_integrity as pi
+    at = {(0, 0): 3, (0, 2): 1, (0, 4): 2, (1, 0): 4}
+    assert pi.scattered_numbers(at, {3})
+    assert not pi.scattered_numbers(at, {4})
+    assert not pi.scattered_numbers({**at, (1, 0): 5}, {3})
+
+
+def test_a_page_the_archive_misdates_is_found_by_its_printed_date():
+    import datetime, types
+    import file_typed_pages as ftp
+    right = {"A": datetime.date(2001, 1, 7), "B": datetime.date(2001, 1, 14)}
+    gm = types.SimpleNamespace(printed_cite=lambda name, cited: (cited[0], right.get(name, cited[1])))
+    ledger = [ftp.redated(gm, r) for r in ({"file": "A", "number": 2, "date": "2001-01-14"}, {"file": "B", "number": 1, "date": "2001-01-07"})]
+    found = ftp.mephisto_dated(1, "2001-01-07", [r for r in ledger if r["number"] == 1], ledger)
+    assert [r["file"] for r in found] == ["A"]
 
 
 if __name__ == "__main__":
