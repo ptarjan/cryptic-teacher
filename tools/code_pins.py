@@ -1571,6 +1571,11 @@ STANDS = {
     # typed Mephistos writes that key, and a puzzle without it is judged as before. Reasoned, not measured on kept results.
     "641c96f4e63dfe07": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "24becba665be7dee": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # square_values.lay, which puzzle_write.prepared now reaches, makes a page of squares holding 0 to 11 only where its
+    # preamble says 10 and 11 are reckoned as digits in the duodecimal scale. It acts as such a puzzle is filed, after its
+    # page is read and joined, so no kept read or join changes. The keys named are those of master before the edit.
+    "50c255388d57db3e": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "8dd9674ab3da9e18": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 

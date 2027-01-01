@@ -21,17 +21,19 @@ import { S } from "./state.js";
 
   // Whether a number may be of one digit, entered with a 0 before it.
   const fromNought = () => squaresHold() === "00 to 99";
-  // The last number where they go from 1, each as it is ("1 to 22", "1 to 100"), else 0: 1 and 2 are whole and may yet have a second digit.
-  const last = () => Number((/^1 to (\d+)$/.exec(squaresHold()) || [])[1]) || 0;
+  // The first and last numbers where each is entered as it is ("0 to 11", "1 to 22", "1 to 100"), else nothing: 1 and 2 are whole and may yet have a second digit.
+  const range = () => /^([01]) to (\d+)$/.exec(squaresHold());
+  const last = () => Number((range() || [])[2]) || 0;
+  const hasNought = () => (range() || [])[1] === "0";
   // A term, or the start of one: a sign, a number of one digit or two, x and its power.
   const TERM = /^-?([1-9]\d?)?(X[2-9]?)?$/;
   // A whole number below a thousand, or one with a half, or a half alone.
   const HALVES_VALUE = /^(([1-9]\d{0,2})?\u00bd|[1-9]\d{0,2})$/;
   const cardRank = (value) => value.replace(/[CDHS]$/, "");
   // Whether a square's value is whole: until then the cursor stays in it, and a check calls it blank if what is there is right.
-  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsHalves() ? HALVES_VALUE.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? /^[1-9]\d*$/.test(value) && Number(value) <= last() : value.length > 1);
+  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsHalves() ? HALVES_VALUE.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? (/^[1-9]\d*$/.test(value) || (hasNought() && value === "0")) && Number(value) <= last() : value.length > 1);
   // Whether nothing more can be typed in it.
-  const fullValue = (value) => (holdsTerms() ? /X\d$/.test(value) : holdsHalves() ? /\u00bd$/.test(value) : wholeValue(value)) && !(last() && Number(value) * 10 <= last());
+  const fullValue = (value) => (holdsTerms() ? /X\d$/.test(value) : holdsHalves() ? /\u00bd$/.test(value) : wholeValue(value)) && !(last() && Number(value) && Number(value) * 10 <= last());
   // A number once `ch` is typed after it: a stop waits for its 5, and a fourth figure begins another number.
   function halfWith(was, ch) {
     const so = fullValue(was) ? "" : was, whole = so.replace(".", "");
@@ -46,7 +48,7 @@ import { S } from "./state.js";
     let letter = was;
     if (holdsTerms()) letter = !fullValue(was) && TERM.test(was + ch) ? was + ch : ch === "0" ? was : ch;
     else if (holdsHalves()) letter = halfWith(was, ch);
-    else if (last()) letter = !fullValue(was) && wholeValue(was + ch) ? was + ch : ch === "0" ? was : ch;
+    else if (last()) letter = !fullValue(was) && wholeValue(was + ch) ? was + ch : ch === "0" && !hasNought() ? was : ch;
     else if (!holdsCards()) letter = was.length === 1 ? was + ch : ch === "0" && !fromNought() ? was : ch;
     else if (SUITS[ch]) letter = (cardRank(was) === "1" ? "A" : cardRank(was)) + ch;
     else {
@@ -69,4 +71,4 @@ import { S } from "./state.js";
   export const valueNote = () => (holdsCards() ? ["Each square takes a playing card, its rank and its suit. The keys under the grid type both."]
     : holdsTerms() ? ["Each square takes one term with its sign, such as 13, \u22122x or 8x\u2074. Type a power after its x; the arrow keys, or a tap, go on from a term without one."]
     : holdsHalves() ? ["Each square takes a whole number or one with a half, such as 47 or 106\u00bd. Type the half with its key or as .5; the arrow keys, or a tap, go on from a whole number."]
-    : squaresHold() ? [fromNought() ? "Each square takes a number from 00 to 99: one of a single digit has a 0 before it." : last() ? `Each square takes a number from 1 to ${last()}.` : "Each square takes a number of two digits."] : []);
+    : squaresHold() ? [fromNought() ? "Each square takes a number from 00 to 99: one of a single digit has a 0 before it." : last() ? `Each square takes a number from ${range()[1]} to ${last()}.` : "Each square takes a number of two digits."] : []);

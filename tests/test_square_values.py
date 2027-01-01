@@ -132,6 +132,21 @@ for top in (70, 99, 100):
 TWENTY = solved({**SUMS, "squaresHold": "1 to 20"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "20"})
 check("a page of 1 to 20 takes its numbers alike", faults(TWENTY) == [] and "FROM 1 TO 20" in "\n".join(solve_packet.figure_board_lines(TWENTY)), faults(TWENTY))
 refuses("a number past 20", TWENTY, "21 is no number from 1 to 20", held(0, solution="21", split="21"))
+#: Listener 1580's words: squares of the duodecimal digits, ten and eleven a square each.
+SCALE = "10 and 11 are to be reckoned as digits in the duodecimal scale."
+TWELVE = solved({**SUMS, "squaresHold": "0 to 11", "preamble": SCALE}, {"1-across": "0", "2-across": "1", "3-across": "10", "4-across": "11"})
+check("a duodecimal page enters ten and eleven a square each", faults(TWELVE) == [] and [e["solution"] for e in TWELVE["entries"]] == ["0", "1", "10", "11"], faults(TWELVE))
+check("its solver is told so", "FROM 0 TO 11" in "\n".join(solve_packet.figure_board_lines(TWELVE)))
+check("its light of several is cut at the strokes", square_values.cut(TWELVE, "6/9/10/11") == ["6", "9", "10", "11"])
+refuses("a number past 11", TWELVE, "12 is no number from 0 to 11", held(0, solution="12", split="12"))
+laid = {"preamble": "Each light is a number. " + SCALE}
+square_values.lay(laid)
+check("the preamble's words make the page one", laid.get("squaresHold") == "0 to 11" and laid.get("numeric") is True, laid)
+for said in ("Numbers are in the duodecimal scale.", "10 and 11 are to be reckoned as one digit each.", "Each digit from 0 to 11 appears once."):
+    other = {"preamble": said}
+    square_values.lay(other)
+    check(f"no grant from {said!r}", "squaresHold" not in other and "numeric" not in other, other)
+    check(f"and it is refused on {said!r}", any("needs the preamble's words" in why for why in faults({**TWELVE, "preamble": said})))
 check("its columns may have names of their own", not any("beside openGrid" in why for why in faults({**TWENTY, "openGrid": {"ownNames": True}})))
 check("and its squares no other open way", any("beside openGrid" in why for why in faults({**TWENTY, "openGrid": {"way": "batches"}})))
 check("numbers to 22 stand on no such page", any("beside openGrid" in why for why in faults({**TWENTYTWO, "openGrid": {"ownNames": True}})))

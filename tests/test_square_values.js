@@ -39,6 +39,8 @@ const PUZZLES = {
   mixed: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 22", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "7/12/21")] },
   // The same up to 100, the one number of three digits.
   hundred: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 100", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "100/10/93")] },
+  // The digits of the duodecimal scale, 0 to 11 each as it is.
+  scale: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "0 to 11", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "0/10/11")] },
   // Terms of expressions in x, each with its sign.
   terms: { id: "test-1", dimensions: { cols: 4, rows: 1 }, numeric: true, squaresHold: "terms in x", entries: [light(1, "across", FOURTEEN.slice(0, 4), "8X4/-12X2/-2X/13")] },
   // Whole numbers and halves, which a page's clues name by their column and row.
@@ -147,6 +149,13 @@ const LOOKS = {
     assert(said[0].startsWith("All 4") && said[1].includes("1 square still blank") && said[2].startsWith("1 wrong"), says("a check asks for the half, and waits for one begun: " + said.join("|")));
     const got = await ev(`(["106½", "47", "½", "162½"].forEach((v, x) => { S.cells[0][x].letter = v; }), import("/web/app/grid.js").then((g) => { g.refreshGrid(); return { ...stray(), said: S.cells[0].map((c) => c.el.querySelector(".letter").textContent) }; }))`);
     assert(got.said.join() === "106½,47,½,162½" && got.out === 0 && got.least >= 8, says("each stands inside its cell: " + JSON.stringify(got)));
+  },
+  async scale(ev, says, width) {
+    await ev(READY);
+    const typed = await ev(`(S.cur = { x: 0, y: 0, dir: "across" }, ["0", "1", "0", "1", "1"].map((k) => { type(k); return S.cells[0].map((c) => c.letter || "").join("/"); }))`);
+    assert(typed.join(" ") === "0// 0/1/ 0/10/ 0/10/1 0/10/11", says("0 is done at once, and 1 waits for ten or eleven: " + typed.join(" ")));
+    const got = await ev(`(import("/web/app/grid.js").then((g) => { g.refreshGrid(); return stray(); }))`);
+    assert(got.out === 0 && got.least >= 8, says("each stands inside its cell: " + JSON.stringify(got)));
   },
   async sums(ev, says) {
     await ev(READY);
