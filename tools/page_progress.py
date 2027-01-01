@@ -168,12 +168,17 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
     def name(s):
         label = esc(series_name(s))
         return f'<a href="{site_url(series_path(s))}">{label}</a>' if s in pages else label
-    left = sorted((s for s, sp in papers.items() if sp.piles), key=lambda s: -sum(papers[s].piles.values()))
+    left = sorted((s for s, sp in papers.items() if sp.piles or sp.absent.get("cut-scan")),
+                  key=lambda s: -sum(papers[s].piles.values()))
+
+    def cut(s):
+        n = papers[s].absent.get("cut-scan")
+        return f'<p class="meta">{n:,} need{"s" if n == 1 else ""} a better scan</p>' if n else ""
     done = sorted((s for s in papers if s not in left), key=lambda s: -papers[s].hinted)
     rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>'
                    f'{kind_bar(papers[s].hinted, split_kinds(s, papers[s]))}'
                    f'<span class="hn">{sum(papers[s].piles.values()):,} left</span></summary>'
-                   f'{pile_list(s, papers[s], wait, today, (moved or {}).get(s), trends)}</details>' for s in left)
+                   f'{pile_list(s, papers[s], wait, today, (moved or {}).get(s), trends)}{cut(s)}</details>' for s in left)
     return (f'<div class="hbars papers">{rows}</div>'
             + (f'<p>Finished: {", ".join(map(name, done))}. Every puzzle of theirs with a known free copy is done.</p>'
                if done else ""))
@@ -181,12 +186,13 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
 
 def outside_section(splits):
     """The puzzles left out of the target, never dropped in silence: the total, each paper's, and the plan."""
-    out = {s: sp.outside for s, sp in splits.items() if sp.outside}
-    if not out:
-        return ""
     why = collections.Counter()
     for sp in splits.values():
         why.update(sp.absent)
+    cut = why.pop("cut-scan", 0)  # said once, under its own paper (paper_bars)
+    out = {s: n for s, sp in splits.items() if (n := sp.outside - sp.absent.get("cut-scan", 0))}
+    if not out:
+        return ""
     parked = why.pop("no-form", 0)  # said apart: a free copy of these may well be held
     reasons = "".join(f"<li><b>{n:,}</b> {esc(coverage_plans.PLANS[key].text)}</li>" for key, n in why.most_common())
     rows = "".join(f"<tr><td>{esc(series_name(s))}</td><td>{n:,}</td></tr>"
@@ -200,7 +206,7 @@ def outside_section(splits):
     if parked:
         said.append(f"<b>{parked:,}</b> {'more ' if said else ''}wait for a new puzzle form on this site "
                     "(number puzzles, round grids and so on).")
-    said.append(f"Counting them, {left + more:,} of all {target + more:,} puzzles we know of are still missing.")
+    said.append(f"Counting them, {left + more + cut:,} of all {target + more + cut:,} puzzles we know of are still missing.")
     if more > parked:
         said.append(coverage_plans.OUTSIDE_PLAN)
     return (f"<h2>Not in our target{'' if parked else ': no free source found'}</h2>"

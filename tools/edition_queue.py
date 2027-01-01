@@ -697,6 +697,7 @@ import unit_value
 import code_facts
 import code_reach
 import cryptic_epoch
+import better_scan
 import dir_cache
 import edition_commit
 import fetch_archive_org_editions as fetch_ao
@@ -1039,7 +1040,9 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
         with fa.held_once(), plan_fast.scope(fa):
             if own:
                 fa.vlm_seen()  # probed once here: each paper's child forks with the answer
-            return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
+            scans, reads, *rest = arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
+            # The pages of puzzles set aside for a better scan are not read again (tools/better_scan.py).
+            return (scans, better_scan.reads_wanted(reads), *rest)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.

@@ -193,6 +193,9 @@ def _causes():
     out[("none", "no-form")] = Cause(
         "tools/data/form_parked.json", "waiting for a new puzzle form: build the form, then file the puzzle",
         False, False)
+    out[("none", "cut-scan")] = Cause(
+        "tools/data/better_scan.tsv", "its only scan cannot be read whole: waiting for a better one (tools/better_scan.py)",
+        False, False)
     out[("gale", "by-hand-only")] = Cause(
         "tools/gale_fetch.py", "only on Gale, not downloaded: tools/gale_fetch.py downloads it "
         "and the full pass files it", True, False)
@@ -1336,6 +1339,7 @@ def collect(today=None):
     lap("books")
     claim_discovered(ledgers)
     claim_parked(ledgers)
+    claim_cut_scans(ledgers)
     drop_before_cryptics(ledgers)
     return ledgers
 
@@ -1368,6 +1372,22 @@ def claim_parked(ledgers):
         led = ledgers.get(series)
         if led is not None and n in led.exists and n not in led.filed:
             led.claims[n] = ("none", "no-form")
+
+
+def claim_cut_scans(ledgers, waiting=None):
+    """Claim each missing puzzle set aside for a better scan (tools/better_scan.py) as ("none", "cut-scan"), over any
+    claim but a source discovered since. One filed, or with a scan beyond those judged, keeps its own claim."""
+    import better_scan
+    if waiting is None:
+        entries = better_scan.load()
+        waiting = better_scan.waiting(entries, better_scan.held_scans(entries))
+    for e in waiting:
+        led = ledgers.get(e.series)
+        if led is None:
+            continue
+        key = better_scan.number(e) if led.unit == "numbers" else e.day
+        if key in led.exists - led.filed and led.claims.get(key, ("",))[0] != "discovered":
+            led.claims[key] = ("none", "cut-scan")
 
 
 def claim_discovered(ledgers):

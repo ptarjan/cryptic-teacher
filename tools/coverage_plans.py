@@ -93,6 +93,7 @@ PLANS = {
     "not-in-gale": Plan("known", None, "none", SITE, "The archive\u2019s copy of that day\u2019s paper lists no such "
                         "crossword."),
     "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
+    "cut-scan": Plan("known", None, "none", SITE, "The only scan cannot be read whole: waiting for a better one."),
     "no-form": Plan("known", None, "none", SITE, "Waiting for a new puzzle form: number puzzles, round grids and so on."),
     "no-clues": Plan("known", None, "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
     "unsorted": _plan("known", "new", "next", SITE),
@@ -124,6 +125,7 @@ BUCKETS = {
     **{("trove", c): "download" for c in ("zones-not-fetched", "zones-partial")},
     **{("trove", c): "clue-list" for c in ("clues-dont-parse", "no-clue-lists")},
     ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue", ("none", "no-form"): "no-form",
+    ("none", "cut-scan"): "cut-scan",
     ("none", "not-in-gale"): "not-in-gale", ("none", "reprint-page-missing"): "no-reprint-page",
     # A book whose text is not held and only a loan would show: lent books are not copied.
     **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
