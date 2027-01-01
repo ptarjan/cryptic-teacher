@@ -194,6 +194,64 @@ with tempfile.TemporaryDirectory() as tmp:
     reader("b", "claude-sonnet-5-6", flipped(0, 6))
     check("nor where one typed another grid", NO_TWO in bare(), True)
 
+# Listener 4101: clues that are lists of its lights name 45 of the 54, and the page says nothing of the rest. Its solution, printed on a later
+# page and typed there by two others, holds every bar; the twelve below each pass every other check.
+PRIMES = ["b.rbr.br.", "..+..r...", "rb.rbbrbb", "b.rbr.br.", "..+..+..b", "+b.+br.b.", ".r..r.br.", "..+..+..b", "r..r.r..."]
+NOT_NAMED = {(2, "down"), (10, "down"), (12, "across"), (20, "across"), (20, "down"), (21, "down"), (29, "down"), (32, "across"), (44, "across")}
+SLIPS = [(1, 4, "b"), (2, 2, "b"), (3, 3, "r"), (3, 4, "b"), (4, 6, "b"), (4, 7, "r"), (4, 8, "r"), (5, 8, "b"), (7, 1, "r"), (7, 6, "b"), (8, 6, "b"),
+         (9, 8, "r")]
+
+
+def turned(rows, row, col, side):
+    """`rows` with the bar on one side of a square, both counted from 1, put in or taken out."""
+    have = {".": "", "+": "rb"}.get(rows[row - 1][col - 1], rows[row - 1][col - 1])
+    now = {"": ".", "r": "r", "b": "b", "br": "+"}["".join(sorted(set(have) ^ {side}))]
+    return [r if y != row - 1 else r[:col - 1] + now + r[col:] for y, r in enumerate(rows)]
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    at = Path(tmp)
+    (at / "look.png").write_bytes(b"\x89PNG")
+
+    def typing(name, agent, rows, heading="Solution to Listener Crossword No 4101", said=None):
+        (at / name).mkdir(exist_ok=True)
+        (at / name / "listener-4101.grid").write_text("\n".join(rows) + "\n")
+        text = f"listener-4101\nheading: {heading}\n```\n" + "\n".join(said or rows) + "\n```"
+        (at / name / "listener-4101.answer.json").write_text(json.dumps({"model": f"model {name}", "agent": agent, "text": text}))
+        return f"{name}/listener-4101.grid"
+
+    named = [{"clue": {"text": f"{n}{way[0]}"}} for n, way in reconstruct_grid.light_cells(PRIMES) if (n, way) not in NOT_NAMED]
+    check("the lists name 45 lights", len(named), 45)
+
+    def primes(rows=PRIMES, look="look.png", files=("c", "d"), loose=named, printed=True):
+        mine = [typing("a", "one", rows), typing("b", "two", rows)]
+        line = {"id": "listener-4101", "rows": rows, "by": "opus", "evidence": ["seen"], "folder": at, "method": "readings", "files": mine}
+        if printed:
+            line["printed"] = {"files": [f"{f}/listener-4101.grid" for f in files], "look": look}
+        return sg.checked(line, [{}, {}], [at / f for f in mine], "", loose=loose)[1] or "taken"
+
+    def solution(**kw):
+        typing("c", "three", PRIMES)
+        typing("d", **{"agent": "four", "rows": PRIMES, **kw})
+
+    solution()
+    check("with no printed solution it is held", "these are in one alone" in primes(printed=False), True)
+    check("its printed solution, typed by two others, proves it", primes(), "taken")
+    for row, col, side in SLIPS:
+        check(f"a grid with the bar at {row}, {col}, {side} turned is refused by it",
+              f"it differs at row {row} column {col}" in primes(turned(PRIMES, row, col, side)), True)
+    check("a clue that names a light it has not is refused still", "these are in one alone" in primes(loose=[*named, {"clue": {"text": "50a"}}]), True)
+    check("one typing twice is not two", "it takes two typings" in primes(files=("c", "c")), True)
+    check("a page's own reader is no other", "apart from each other" in primes(files=("a", "c")), True)
+    check("the look is a picture", "no picture" in primes(look="c/listener-4101.grid"), True)
+    for what, want, kw in (("one agent twice", "apart from each other", {"agent": "three"}), ("one with no agent", "names its agent", {"agent": None}),
+                           ("a solution under another number", "puzzle's number", {"heading": "Solution to No 4100"}),
+                           ("rows its reader did not answer", "not what its reader answered", {"said": turned(PRIMES, 1, 4, "b")}),
+                           ("two typings that differ", "it differs at row 9 column 8", {"rows": turned(PRIMES, 9, 8, "r")}),
+                           ("a grid of another size", "another size", {"rows": PRIMES[:8]})):
+        solution(**kw)
+        check(f"{what} proves nothing", want in primes(), True)
+
 for pair, order in (("x\u03b2", "\u03b2 x"), ("aB", "B a"), ("Ab", "A b")):
     check(f"a square's two letters, {order}", " ".join(sorted(pair, key=sg.down_last)), order)
 

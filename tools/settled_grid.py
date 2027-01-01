@@ -28,6 +28,13 @@ A page that numbers none of its clues has nothing to try a grid by, light by lig
 both the rows, where two of the page's readers, different models (their answer.json), each typed those rows, and the page itself
 counts its lights and the grid has them (unclued_counts.untallied), or its clue lines name every light of the grid, and no
 other, as "13A" and "3D" (Listener 2186's sums). One reader's grid is refused, whoever else says it is so.
+Where its clue lines name some of the lights and nothing it says accounts for the rest (Listener 4101), the grid wants this too:
+
+    "printed": {"files": [two .grid files], "look": the picture of the later page that prints this puzzle's solution}
+
+each typed off that picture, bars and all, by a reader of its own (<id>.answer.json beside it, tools/reader_answer.py), who is neither
+the other nor one of the page's readers, and whose answer holds those rows and a line "heading: " with the puzzle's number as printed
+over the solution. Both are the rows, side for side, or the grid is held (by_printed).
 
 Two such readings that are both the rows (`files`, beside any method) hold the bars by themselves. A page may then print no
 counts, or a few that do not fill their lights (OFF_MOST): "off" in what `checked` gives, for the filer to file as printed.
@@ -357,6 +364,41 @@ def bent_lights(line, rows, lights, clued):
 NAMED_LIGHT = re.compile(r"\b(\d{1,2})([AD])\b", re.I)
 
 
+def by_printed(line, readers):
+    """Why the "printed" of a --grids `line`, this puzzle's solution as a later page prints it, does not prove its rows, or None."""
+    printed, rows = line["printed"], line["rows"]
+    files = [line["folder"] / str(p) for p in printed.get("files") or ()]
+    look = line["folder"] / str(printed.get("look") or "")
+    if len(files) != 2 or not all(p.is_file() for p in files) or files[0].samefile(files[1]):
+        return "it takes two typings of it"
+    if not look.is_file() or not picture(look):
+        return "its look is no picture"
+
+    def said(path):
+        answer = path.with_suffix(".answer.json")
+        got = json.loads(answer.read_text(encoding="utf-8")) if answer.is_file() else {}
+        return got if isinstance(got, dict) else {}
+    told, others = [said(p) for p in files], [said(p).get("agent") for p in readers]
+    agents = [t.get("agent") for t in told]
+    if not others or not all(agents + others):
+        return "not every reader of it and of the page has an answer that names its agent"
+    if agents[0] == agents[1] or set(agents) & set(others):
+        return "its readers are not two, apart from each other and from the page's"
+    number = re.escape(line["id"].rsplit("-", 1)[1])
+    for path, answer in zip(files, told):
+        text, typed = str(answer.get("text") or ""), rows_in(path)
+        if not re.search(rf"^\W*heading:.*(?<!\d){number}(?!\d)", text.replace(",", ""), re.I | re.M):
+            return "a reader of it does not give a heading with the puzzle's number"
+        if not typed or "\n".join(typed) not in "\n".join(row.strip() for row in text.splitlines()):
+            return "a typing of it is not what its reader answered"
+        if (len(typed), len(typed[0])) != (len(rows), len(rows[0])):
+            return "it is a grid of another size"
+        ours, theirs = sides(rows), sides(typed)
+        if odd := [k for k in ours if ours[k] != theirs[k]]:
+            return f"it differs at row {odd[0][0] + 1} column {odd[0][1] + 1}"
+    return None
+
+
 def unnumbered_clues(line, readers, preamble, loose):
     """Why the grid `line` of a page whose every clue is one of the `loose` lines is not settled, or None: two readers of
     different models each typed its rows, and what the page says of its lights is so of them. The rest of the line's
@@ -374,6 +416,11 @@ def unnumbered_clues(line, readers, preamble, loose):
     named = {(int(n), {"A": "across", "D": "down"}[way.upper()])
              for item in loose for n, way in NAMED_LIGHT.findall((item.get("clue") or {}).get("text") or "")}
     drawn = {(n, way) for n, way, _ in lights}
+    if line.get("printed"):
+        if why := by_printed(line, readers):
+            return f"held: the settled grid is not proved by the printed solution: {why}"
+        if named and named <= drawn:
+            return None
     if named != drawn and (why := unclued_counts.untallied(preamble, loose, lights)):
         # which lights the clues and the grid do not share, for who looks at the page again
         apart = ", ".join(f"{n}{way[0]}" for n, way in sorted(named ^ drawn))
@@ -470,6 +517,8 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         why = by_readings(rows, given[0], files[-1])
     if why:
         return None, f"gate: the settled grid ({method}): {why}"
+    if (printed := line.get("printed")) and not lists:      # by_printed has held them
+        files = files + [line["folder"] / str(p) for p in (*printed["files"], printed["look"])]
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
     words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
     row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
