@@ -64,8 +64,12 @@ def running_text_device(puzzle):
 
 
 #: "Half the remaining clues each contain a definition and a letter mixture" (Listeners 3146, 3322): the two sit
-#: in a sentence whose other words are surface. It says so of some clues, which their grant names.
-MIXTURE_CLUE = re.compile(r"(?i)\b(?:contains?|includes?)\s+a\s+definition\s+and\s+a\s+letter\s+mixture\b")
+#: in a sentence whose other words are surface. It says so of some clues, which their grant names. Listener 2002 says between
+#: the two how long a definition may be ("include a definition which consists mostly of one word, but may have up to six
+#: consecutive words, and a mixture of the letters of the light"), and 1644 in brackets ("include a definition (generally of
+#: two or more words) and a 'hidden mixture'").
+MIXTURE_CLUE = re.compile(r"(?i)\b(?:contains?|includes?)\s+a\s+definition\s+(?:(?:\([^()]{1,60}\)\s+)?and\s+a\s+(?:letter|['‘\"“]?hidden)\s+mixture\b"
+                          r"|which\b[^.;:]{1,120},\s+and\s+a\s+mixture\s+of\s+the\s+letters\s+of\s+the\s+(?:light|answer)\b)")
 
 
 def mixture_clue(puzzle, eid):

@@ -75,7 +75,7 @@ def _words(node):
     return None
 
 
-def _select(op, n, s, words, half=False):
+def _select(op, n, s, words, half=False, unsignalled=False):
     """Every string `op` can pick from `s`. Where the leaf's words are known the pick
     is also made from any run of them (the leaf may carry an indicator word, "strain
     of MRSA"), and a first/last/outer pick is a stretch of any length ("40% of Truro"
@@ -117,6 +117,9 @@ def _select(op, n, s, words, half=False):
             out |= {t[0::2][:-1], t[1::2][:-1]} if len(t) >= 9 else set()
         elif op == "regular":
             out |= {t[k::step] for step in (2, 3, 4) for k in range(step)}
+            # a step nothing in the clue signals (Listener 1644, every fifth letter), which the puzzle's grant of `regular`
+            # holds to its answers (preamble_grants.regular_faults)
+            out |= {t[::step] for step in range(5, 8)} if unsignalled else set()
             # every other pair (DEEP from deCRepIT's pairs) and the letters left once
             # every 2nd/3rd is discarded (LUBE from pLUMBER's P, M, R)
             for step in (2, 3):
@@ -388,10 +391,10 @@ def values(node):
             out = set()
             for drop in (False, True):
                 ws = [w for w in (letters(re.sub(r"['’]s$", "", w) if drop else w) for w in raw) if w]
-                out |= _select(op, node.get("n"), "".join(ws), ws, half)
+                out |= _select(op, node.get("n"), "".join(ws), ws, half, bool(node.get("device")))
             return out
         words = _words(leaf)
-        return set().union(*(_select(op, node.get("n"), v, words, half) for v in values(leaf)))
+        return set().union(*(_select(op, node.get("n"), v, words, half, bool(node.get("device"))) for v in values(leaf)))
     raise WordplayError(f"unknown op {op!r}")
 
 

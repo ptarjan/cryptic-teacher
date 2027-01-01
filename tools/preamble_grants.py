@@ -34,6 +34,8 @@ from unclued_counts import COUNT, NUMBER_WORDS
 #: What can be granted besides a wordplay op (tools/wordplay.py), whose name means "this op needs
 #: no indicator of its own".
 NO_DEFINITION, LETTER_STEP, BUILDS_ENTRY = "noDefinition", "letterStep", "buildsEntry"
+#: The one op whose grant is held to the answers (regular_faults), and the longest step such a clue may take.
+REGULAR, MOST_STEP = "regular", 7
 #: "Clues to the pairs of across answers have been run together": one entry's printed text holds its partner's clue too.
 PARTNER_CLUE = "partnerClue"
 #: "All clues to words of six and seven letters are wrongly numbered" (Listener 1470, 1591, 1694): the whole clue of a
@@ -276,7 +278,8 @@ def marked_number(puzzle):
 
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
 #: read again for `partnerClue` by tools/read_preamble.py --again, though an earlier reading granted nothing.
-TWO_CLUES = re.compile(r"\btwo\s+clues,?\s+side\s+by\s+side\b", re.I)
+#: "One kind consists of two clues joined together consecutively" (Listener 1644) says the same.
+TWO_CLUES = re.compile(r"\btwo\s+clues,?\s+(?:side\s+by\s+side|joined\s+together\s+consecutively)\b", re.I)
 #: "clues, the first line of which refers to the light to be inserted, the second line containing a clue to the next light"
 #: (Listener 1430): the first line of each clue is its own, the second the next answer's.
 NEXT_LINE = re.compile(r"\bfirst\s+(line|sentence|half)\b[^.;]*\bsecond\s+(?:\1\b)?[^.;]*\bclue\s+to\s+the\s+next\b", re.I)
@@ -497,6 +500,71 @@ def with_counted(puzzle, grants):
     return kept + grants if isinstance(grants, list) else grants
 
 
+#: "their clues (which are partial), grouped in chronological order, are:— 16ac(A), 17(B), 19(B), 6(B) 26(B)" (Guardian 20740): the
+#: clues with no definition, by the numbers printed in two diagrams. The page's own labels (an entry's `label`, "16A A") say which
+#: light each is; a reader matched sixteen of them to the lights that happen to be stored under those numbers. Labels with only a
+#: space between are one linked answer's ("15(B) 2(A)"), whose `group` tells 15 down from 15 across.
+PARTIAL_LIST = re.compile(r"(?i)\bclues\s*\(which\s+are\s+partial\)[^:.]*:[\s—–-]*(?P<list>[^.:]+)\.")
+PRINTED_LABEL = re.compile(r"(?<!\d)(\d+)\s*(ac|d)?\s*\(([A-Z])\)")
+
+
+def listed_partial(puzzle):
+    """The `noDefinition` grant of the clues PARTIAL_LIST prints by label, or None: where one of them is no light's label, or two
+    lights', the list is not understood and nothing is read."""
+    said = PARTIAL_LIST.search(stated(puzzle))
+    if not said:
+        return None
+    lights = {}
+    for e in puzzle.get("entries") or []:
+        if got := re.fullmatch(r"(\d+)([AD]) ([A-Z])", str(e.get("label") or "")):
+            lights.setdefault((got[1], got[3]), {})[got[2]] = entry_id(e)
+    groups_of = {entry_id(e): e.get("group") or [] for e in puzzle["entries"]} if lights else {}
+    clues = []
+    for answer in re.split(r"[,;]|\band\b", said["list"]):
+        found = []
+        for number, way, part in PRINTED_LABEL.findall(answer):
+            here = lights.get((number, part)) or {}
+            found.append([here[w] for w in here if w == (way[0].upper() if way else w)])
+        # of two lights of one number and diagram, the one linked to the answer's other lights
+        found = [[i for i in some if len(some) == 1 or any(set(groups_of[i]) & set(more) for more in found if more is not some)]
+                 for some in found]
+        if any(len(some) != 1 for some in found):
+            return None
+        clues += [some[0] for some in found]
+    return {"grants": [NO_DEFINITION], "clues": list(dict.fromkeys(clues)), "words": said[0][:-1]} if clues else None
+
+
+def _of_list(grant, listed):
+    """Whether `grant` is a reader's own `noDefinition` for the clues the preamble lists (`listed`)."""
+    words = " ".join(str(grant.get("words") or "").split())
+    return grant.get("grants") == [NO_DEFINITION] and bool(words) and (words in listed["words"] or listed["words"] in words)
+
+
+def regular_faults(puzzle, grant):
+    """What is wrong with a grant of `regular`: clues whose letters, taken at one step from the first, spell their lights with nothing
+    in the words to say so (Listener 1644's "entirely otiose" clues, every fifth letter). The preamble leaves the step to the solver,
+    so a person files it, naming each clue; every solved light of them has to be spelled so, at one step for all, and no other may be."""
+    import clue_reads
+    import wordplay
+    if not grant.get("clues") or set(grant["clues"]) & set(GROUPS):
+        return [f"preambleGrants: `{REGULAR}` names by id every clue it covers"]
+    steps, lights = [], {entry_id(e): e for e in puzzle.get("entries") or []}
+    for eid, e in lights.items():
+        if not e.get("solution"):
+            continue
+        word, text = wordplay.letters((e.get("alteration") or {}).get("from") or e["solution"]), wordplay.letters(clue_reads.text_of(e))
+        steps.append((eid, {n for n in range(2, MOST_STEP + 1) if text[::n] == word}))
+    out = []
+    shared = set.intersection(*(got for eid, got in steps if eid in grant["clues"])) if any(eid in grant["clues"] for eid, _ in steps) else set()
+    if any(eid in grant["clues"] for eid, _ in steps) and not shared:
+        bad = [eid for eid, got in steps if eid in grant["clues"] and not got]
+        out.append(f"preambleGrants: `{REGULAR}` covers clues whose letters at one step from the first do not spell the light"
+                   + (f": {', '.join(bad)}" if bad else ", at no step they share"))
+    if left := [eid for eid, got in steps if eid not in grant["clues"] and got & shared]:
+        out.append(f"preambleGrants: `{REGULAR}` leaves out {', '.join(left)}, whose letters at the same step spell the light")
+    return out
+
+
 def blank_clashes(puzzle):
     """The `fullSquares` grant the preamble's own words make by BLANK_CLASHES, DOTTED_CLASHES or NO_LETTERS, with the count they give, or None."""
     said = next(filter(None, (rule.search(stated(puzzle)) for rule in (BLANK_CLASHES, DOTTED_CLASHES, NO_LETTERS))), None)
@@ -597,6 +665,8 @@ def with_squares_read(puzzle, grants):
         grants.append(mixed)
     if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
         grants.append(none)
+    if listed := listed_partial(puzzle):
+        grants = [g for g in grants if not _of_list(g, listed)] + [listed]
     if not (said or entry_method.stated(puzzle)):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])
@@ -969,6 +1039,11 @@ def problems(puzzle):
             out.append("preambleGrants: a chain of three steps ends in `reversal`, where the preamble has entries run the other way")
         if "chains" in g and TWO_STEPS not in g["grants"]:
             out.append(f"preambleGrants: `chains` says how answers are altered twice, and this grants no `{TWO_STEPS}`")
+        if REGULAR in g["grants"]:
+            out += regular_faults(puzzle, g)
+        if (listed := listed_partial(puzzle)) and _of_list(g, listed) and g.get("clues") != listed["clues"]:
+            out.append("preambleGrants: the preamble lists its partial clues by the labels printed on the page, which are the lights "
+                       + ", ".join(listed["clues"]))
         if "letters" in g and LETTER_STEP not in g["grants"]:
             out.append("preambleGrants: `letters` says which letters a letterStep moves, and this grants none")
     out += [f"preambleGrants: the stored reading lacks `{g['grants'][0]}`, which the code reads in {g['words']!r}; write the file again "
