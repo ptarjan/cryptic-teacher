@@ -2194,6 +2194,96 @@ def track_faults(puzzle, links):
     return out
 
 
+#: "The letters of the alphabet have been divided into three categories", each with a diagram of its own, and "The normal order of the
+#: letters in the lights, apart from this division, is preserved" (Listener 2657).
+SORTED = re.compile(rf"\bletters\s+of\s+the\s+alphabet\s+have\s+been\s+divided\s+into\s+{COUNT}\s+categories\b.*?\border\s+of\s+the\s+"
+                    r"letters\s+in\s+the\s+lights,\s+apart\s+from\s+this\s+division,\s+is\s+preserved\b", re.I | re.S)
+#: The letters whose category it tells: "category I (which includes A)", "categories II and III (which include, respectively, B and C)".
+SORTED_TOLD = re.compile(r"\bcategor(?:y|ies)\s+([IVX]+(?:(?:,\s*|\s+and\s+)[IVX]+)*)\s+\(which\s+includes?,?\s+(?:respectively,?\s+)?"
+                         r"([A-Z](?:(?:,\s*|\s+and\s+)[A-Z])*)\)")
+ROMAN = ("I", "II", "III", "IV", "V", "VI")
+
+
+def sorted_count(puzzle):
+    """How many categories the preamble of a page that says no way sorts the letters into (SORTED), or None."""
+    found = way_of(puzzle) is None and SORTED.search(puzzle.get("preamble") or "")
+    return number(found[1]) if found else None
+
+
+def sorted_told(puzzle):
+    """{letter: which category, from 0} of the letters whose category the preamble tells (SORTED_TOLD)."""
+    out = {}
+    for kinds, named in SORTED_TOLD.findall(puzzle.get("preamble") or ""):
+        kinds, named = re.findall("[IVX]+", kinds), re.findall(r"\b[A-Z]\b", named)
+        if len(kinds) == 1:
+            kinds *= len(named)
+        if len(kinds) == len(named):
+            out.update((ch, ROMAN.index(kind)) for ch, kind in zip(named, kinds) if kind in ROMAN)
+    return out
+
+
+def sorted_lights(puzzle):
+    """[{(number, "across" or "down"): its squares}] of each diagram, left to right, of a page that sorts its letters: the diagrams
+    stand apart by columns with no square, and each light runs from its printed number (`marked`) to a bar,
+    a word of one letter to each diagram in a single square."""
+    white, size = {sq for e in puzzle["entries"] for sq in cells(e)}, (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    used = {x for x, _ in white}
+    side = {x: sum(k not in used for k in range(x)) for x in used}
+    sides = sorted(set(side.values()))
+    out, at = [{} for _ in sides], {(m["x"], m["y"]): m.get("text") for m in puzzle.get("marked") or []}
+    for down in (False, True):
+        for run in bar_runs(size, puzzle["bars"], down, 1):
+            for (inked, x), part in groupby(run, lambda sq: (sq in white, side.get(sq[0]))):
+                part = list(part)
+                if inked and at.get(part[0]):
+                    out[sides.index(x)][at[part[0]], "down" if down else "across"] = part
+    return out
+
+
+def sorted_faults(puzzle, names, lines, told):
+    """What is wrong with the solved `lines` (`told`: squares, letters) of a page that sorts the letters into diagrams. Each goes in the
+    light of its number in every diagram, as many letters to each, and each letter in the diagram of its category, in order. So a
+    line chooses no square: the fill chooses the category of each letter that the preamble does not tell, and pays for all of those,
+    used or not. Sorting makes letters agree more often by chance (of C, O and S, one time in three), so a crossing is worth only
+    what the letters of its own diagram make it."""
+    many, lights, known = sorted_count(puzzle), sorted_lights(puzzle) if puzzle.get("bars") else [], sorted_told(puzzle)
+    if len(lights) != many:
+        return [f"openGrid: the preamble sorts the letters into {many} categories, and the page has {len(lights)} barred diagrams"]
+    out, kind, lists, side = [], dict(known), {id(item): list_ for item, list_ in headings(puzzle)}, {}
+    for k, diagram in enumerate(lights):
+        side.update((sq, k) for run in diagram.values() for sq in run)
+    for name, (run, word, _) in zip(names, told):
+        for sq, ch in zip(run, word):
+            if sq in side and kind.setdefault(ch, side[sq]) != side[sq]:
+                out.append(f"openGrid: {name} puts {ch} in diagram {side[sq] + 1}, and it belongs in diagram {kind[ch] + 1}")
+    if out:
+        return out
+    for name, item, (run, word, _) in zip(names, lines, told):
+        mine = [diagram.get((item.get("label"), lists.get(id(item))), []) for diagram in lights]
+        rest = [iter(part) for part in mine]
+        if sorted(run) != sorted(sq for part in mine for sq in part) or len(set(map(len, mine))) != 1:
+            out.append(f"openGrid: {name} does not fill the light of its number in each diagram, as many letters to each")
+        elif run != [next(rest[kind[ch]], None) for ch in word]:
+            out.append(f"openGrid: {name} does not keep the order of its letters in each diagram")
+    if out:
+        return out
+    uses, held = Counter(sq for run, _, _ in told for sq in run), {sq: ch for run, word, _ in told for sq, ch in zip(run, word)}
+    worth = []
+    for k in range(many):
+        drawn = Counter(ch for sq, ch in held.items() if side[sq] == k)
+        worth.append(-log2(sum(n * n for n in drawn.values()) / drawn.total() ** 2) if drawn else 0.0)
+    within, each = Counter(ch for _, word, _ in told for ch in set(word)), log2(many)
+    for name, (run, word, _) in zip(names, told):
+        own = each * sum(within[ch] == 1 and ch not in known for ch in set(word))     # a letter that no other line has chose for this one
+        if sum(worth[side[sq]] for sq in run if uses[sq] > 1) <= own:
+            out.append(f"openGrid: {name} crosses other lines at too few squares to check it")
+    agreed, total = sum(worth[side[sq]] * (n - 1) for sq, n in uses.items()), each * (26 - len(known))
+    if agreed < total + SURE:
+        out.append(f"openGrid: the lines agree at {uses.total() - len(uses)} crossings, worth {agreed:.0f} bits, too few to prove a fill that "
+                   f"chose the categories of {26 - len(known)} letters, {total:.0f} bits")
+    return out
+
+
 def named_faults(puzzle):
     """What is wrong with the lines' `starts` and `ends`: squares of the grid that the line's `label` names by the names
     along its edges, on a way that goes on from a first square (NAMED)."""
@@ -3458,6 +3548,8 @@ def crossed_faults(puzzle, letters):
     if way == "snooker" and sorted(sq for one in laid for sq, ch in one.items() if len(ch) > 1) != sorted(holes):
         out.append(f"openGrid: {sum(len(ch) > 1 for one in laid for ch in one.values())} shots end in a pocket, and the page says six, "
                    "one in each")
+    if sorted_count(puzzle) and len(laid) == len(lines):       # the page lays every line, once the letters are sorted
+        return out + sorted_faults(puzzle, names, lines, told)
     beside = []
     if any(printed) and len(laid) == len(lines) and not clash:     # the page laid these: no choice to price
         beside = [one for one, page in zip(laid, printed) if page]
@@ -4068,8 +4160,8 @@ ELBOW = re.compile(r"\beach\s+answer\s+is\s+split\s+between\s+two\s+lights,\s+a\
                    r"upwards\s+and\s+end\s+horizontally,\s+right\s+to\s+left\b", re.I)
 
 
-def bar_runs(size, bars, down):
-    """The barred diagram's lights of two squares or more, across or (`down`) down."""
+def bar_runs(size, bars, down, least=2):
+    """The barred diagram's lights of `least` squares or more, across or (`down`) down."""
     (cols, rows), out = size, []
     for line in range(cols if down else rows):
         run = []
@@ -4080,7 +4172,7 @@ def bar_runs(size, bars, down):
                 run = []
             run.append(sq)
         out.append(run)
-    return [run for run in out if len(run) > 1]
+    return [run for run in out if len(run) >= least]
 
 
 def elbow_faults(puzzle):

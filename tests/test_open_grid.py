@@ -2897,6 +2897,55 @@ def test_an_interlock_line_is_an_across_light_and_a_down_one_that_crosses_it():
     assert "serves" not in why(laid=(("1", "CAAO", "0,0 1,0 1,0 1,1"), ("2", "TOCT", "0,1 1,1 0,0 0,1")))
 
 
+def test_letters_sorted_into_diagrams_are_paid_for_once_and_a_wrong_fill_still_fails():
+    """Listener 2657: three diagrams, a category of letters to each, and every light in all three."""
+    said = ("The letters of the alphabet have been divided into two categories, labelled I and II. Letters in category I (which includes A) "
+            "are to be entered in diagram I: similarly, those in category II (which includes B). The normal order of the letters in the "
+            "lights, apart from this division, is preserved.")
+    # vowels and consonants, two 2x2 diagrams a column apart
+    lines = [("Across", "1", "BACE", "0,0"), (None, "3", "DIFO", "0,1"), ("Down", "1", "BADI", "0,0"), (None, "2", "CEFO", "1,0")]
+    paths = ["3,0 0,0 4,0 1,0", "3,1 0,1 4,1 1,1", "3,0 0,0 3,1 0,1", "4,0 1,0 4,1 1,1"]
+
+    def page(change=None, preamble=said):
+        laid = [(head, label, *(change or {}).get(k, (word, path))) for k, ((head, label, word, _), path) in enumerate(zip(lines, paths))]
+        return {"preamble": preamble, "dimensions": {"cols": 5, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"ownNames": True}, "bars": [".....", "....."], "squareLabels": [[""] * 5] * 2,
+                "marked": [{"x": x + by, "y": y, "text": text} for by in (0, 3) for x, y, text in ((0, 0, "1"), (1, 0, "2"), (0, 1, "3"))],
+                "entries": [{"number": 2 * y + k + 1, "direction": "across", "position": {"x": 3 * k, "y": y}, "length": 2,
+                             "clue": {"lines": []}, "solution": word} for y, row in enumerate((("AE", "BC"), ("IO", "DF"))) for k, word in enumerate(row)],
+                "offGrid": [{**({"heading": head} if head else {}), "label": label, "clue": {"text": "x", "enumeration": "4"},
+                             "solution": word, "path": path} for head, label, word, path in laid]}
+
+    def why(sure=None, **change):
+        puzzle = page(**change)
+        was = open_grid.SURE
+        try:
+            open_grid.SURE = was if sure is None else sure
+            return " / ".join(open_grid.faults(puzzle))
+        finally:
+            open_grid.SURE = was
+
+    assert open_grid.sorted_count(page()) == 2 and open_grid.sorted_told(page()) == {"A": 0, "B": 1}
+    assert open_grid.sorted_count(page(preamble="")) is None
+    assert open_grid.sorted_told({"preamble": "category I (which includes A): those in categories II and III (which include, respectively, B and C)"}) == {
+        "A": 0, "B": 1, "C": 2}
+    # a light of one square in each diagram, shut in by a bar
+    assert [d["1", "across"] for d in open_grid.sorted_lights({**page(), "bars": ["r..r.", "....."]})] == [[(0, 0)], [(3, 0)]]
+    # eight crossings of two bits each do not pay for the 24 letters the preamble leaves
+    assert "worth 16 bits" in why() and "24 letters, 24 bits" in why()
+    assert not why(sure=-8.5)
+    # two letters of an answer swapped, in its word, or in its squares
+    assert why(sure=-99, change={0: ("CABE", paths[0])})
+    assert "does not keep the order" in why(sure=-99, change={0: ("CABE", "4,0 0,0 3,0 1,0")})
+    assert why(sure=-99, change={0: ("ABCE", paths[0])})
+    # another light's squares, and a letter in the diagram of the other category
+    assert "does not fill the light of its number" in why(sure=-99, change={0: ("DIFO", paths[1])})
+    wrong = page()
+    wrong["preamble"] = said.replace("includes A", "includes E").replace("includes B", "includes A")
+    assert "puts A in diagram 1, and it belongs in diagram 2" in " / ".join(open_grid.faults(wrong))
+    assert "3 categories, and the page has 2" in why(preamble=said.replace("two", "three"))
+
+
 def test_snakes_and_ladders_lines_follow_one_another_along_the_board():
     """Listener 2313: the board fixes where every throw lands; only a snake chooses a side."""
     assert open_grid.snakes_track((2, 2)) == [(0, 1), (1, 1), (1, 0), (0, 0)]

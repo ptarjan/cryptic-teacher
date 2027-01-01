@@ -934,6 +934,10 @@ others, so that they draw one closed track through the grid (the same puzzle, `o
 goes along the track, all one way, from the square its label names if it has one, and shares with the next as many squares as the preamble says
 (`open_grid.track_faults`). `hand_answers.py --lines` works the paths out from the printed solution (`open_grid.track_lines`). The bars lay every
 step, so the proof pays only for the one way round and for each start that no label names.
+Where the preamble says the letters of the alphabet "have been divided into three categories", each entered in its own diagram, and that their
+order is otherwise kept (Listener 2657), a line fills the light of its number in every diagram, as many letters to each. Its `path` must be
+those squares, each letter in the diagram of its category. The proof pays for the category of each letter the preamble does not tell, and
+counts a crossing for only as much as the letters of its diagram make it worth (`open_grid.sorted_faults`).
 
 unclued entries on such a page ("Four long unclued entries", Listener 3398), a solve gives each with its path ("1-unclued") and they are filed as
 `uncluedPaths`, apart from `unclued`, which the page places and the app shows. They cross the lines as any line does, but as no clue proves
