@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # A round grid whose preamble prints unmarked radials from the centre out lays them so (`cells`):
-# tools/hand_answers.py --turn lays a plain run that way without moving a letter.
+# validate_annotations refuses a plain run, and tools/hand_answers.py --turn lays it without moving a letter.
 #
 #     python3 tests/test_round_radials.py
 import os
@@ -9,6 +9,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import copy
 import _path  # puts tools/ on sys.path
 import hand_answers as H
+import validate_annotations as V
 from _check import indented as check, fails
 
 RULE = ("These letters are to be entered along a radius from centre to circumference; except when R follows "
@@ -31,6 +32,11 @@ def puzzle():
                         entry(2, 1, "ABCD", label="2R")]}
 
 
+refused = [eid for eid, _ in V.unturned_radials(puzzle())]
+check("an unmarked radial filed as a plain run is refused, an R one is not", refused == ["1-down"])
+check("nor is a grid whose preamble states no such rule", not V.unturned_radials({**puzzle(), "preamble": "Solve."}))
+check("nor a square grid", not V.unturned_radials({**puzzle(), "board": None}))
+
 turned, why = H.turn(puzzle(), [("listener-1", 1, "down", "HOOD")])
 light = turned["entries"][0]
 check("--turn lays it from the centre out", why is None and light["solution"] == "HOOD" and light["label"] == "1"
@@ -40,6 +46,7 @@ check("every square keeps its letter",
 check("the reversal leaves the alteration, hint and grant",
       [s["op"] for s in light["alteration"]["steps"]] == ["deletion"]
       and light["annotation"]["wordplay"]["op"] == "deletion" and turned["preambleGrants"] == [])
+check("and the validator takes it", not V.unturned_radials(turned))
 check("a word that is not the held one reversed is refused",
       "turned is not" in H.turn(copy.deepcopy(puzzle()), [("listener-1", 1, "down", "HOOP")])[1])
 check("as is an R light", "not an unmarked radial" in H.turn(puzzle(), [("listener-1", 2, "down", "DCBA")])[1])

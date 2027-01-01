@@ -278,6 +278,21 @@ from validate_shape_warn import (
 STALE_OFFSET = "a clue text change left its offset behind"
 
 
+#: A round grid's rule that a radial runs one way, and the other way where R follows its clue number (Listener 1131).
+R_RADIALS = re.compile(r"\bR\s+follows\s+the\s+number\s+of\s+the\s+clue\b[^.]{0,40}\bdirection\s+is\s+reversed")
+
+
+def unturned_radials(puzzle):
+    """[(entry id, why)] of the unmarked radials of such a grid filed as plain runs, which read from the rim inwards:
+    the way of the R lights, so the answer is stored backwards and a hint must invent a reversal."""
+    if (puzzle.get("board") or {}).get("shape") != "round" or not R_RADIALS.search(puzzle.get("preamble") or ""):
+        return []
+    return [(entry_id(e), "the preamble prints an unmarked radial from the centre out, so it takes `cells` in that "
+                          "order (tools/hand_answers.py --turn)")
+            for e in puzzle["entries"]
+            if e["direction"] == "down" and not e.get("cells") and "R" not in e.get("label", "")]
+
+
 def validate_puzzle(puzzle, corpus=False):
     """(annotated, errors, warnings). A light with more than one clue
     (groups.further) has each further one checked as if it were
@@ -296,7 +311,8 @@ def validate_puzzle(puzzle, corpus=False):
     # rule here, on the file as stored; every check below then reads each entry with the clue it is solved from.
     schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
                       for eid, why in preamble_grants.clue_source_problems(puzzle) + clue_reads.problems(puzzle)
-                      + [(i, f"{this_clue.KEY} is not proved: {why}") for i, why in this_clue.problems(puzzle)]]
+                      + [(i, f"{this_clue.KEY} is not proved: {why}") for i, why in this_clue.problems(puzzle)]
+                      + unturned_radials(puzzle)]
     puzzle = annotation.puzzle_as_read(puzzle)
     # Letters the clue prints and the preamble has struck out: every check below reads what is left.
     schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
