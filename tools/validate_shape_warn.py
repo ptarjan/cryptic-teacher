@@ -731,6 +731,12 @@ def stored_link_words(tree, ann, clue):
         # after this clue's own filed words. The other side's words, and any between, are still links.
         first, last = min(a for a, _ in spans), max(a + len(t) for a, t in spans)
         spans.append((0, clue[:first]) if first > len(clue) - last else (last, clue[last:]))
+    if clue and spans and (ann or {}).get("_partnerLine"):
+        # The clue's second line is the next answer's (Listener 1430). A line opens with a capital after a stop or comma: the
+        # first that does after this clue's own last filed word. Any word before it is still this clue's.
+        last = max(a + len(t) for a, t in spans)
+        if line := re.compile(r"(?<=[.,;:!?])\s+(?=['\"\u2018\u201c]?[A-Z])").search(clue, last):
+            spans.append((line.end(), clue[line.end():]))
     # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
     # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
     # them are nothing a link word can be said of.

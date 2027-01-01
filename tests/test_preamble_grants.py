@@ -313,6 +313,23 @@ own = {"definitions": [{"text": "Captain", "at": 22}], "wordplay": {"op": "chara
     {"words": "hello", "at": 8, "gives": "AH"}, {"words": "Sailor", "at": 14, "gives": "AB"}]}}
 same("only one side is the partner's", VW.stored_link_words(own["wordplay"], {**own, **marks}, lead), ["Perhaps"])
 
+# Listener 1430: each clue's second line is the next answer's, filed or not; the first line's own stray words stay links.
+NEXT = "There are clues, the first line of which refers to the light to be inserted, the second line containing a clue to the next light."
+NEXTCLUE = "Hawker found north of the border. A trail for the unwary in disorder."
+lined = {"id": "t-5", "preamble": NEXT, "preambleGrants": [{"grants": ["partnerClue"], "words": NEXT[10:-1]}], "entries": [
+    {"number": 2, "direction": "across", "clue": {"text": NEXTCLUE}}]}
+marks = G.partner_marks(lined, "2-across")
+same("the preamble gives each clue's second line to the next answer", marks, {"_partnerLine": True})
+same("no grant, no second line", G.partner_marks({**lined, "preambleGrants": []}, "2-across"), {})
+same("a preamble that only runs clues together says nothing of lines", G.partner_marks({**lined, "preamble": RT}, "2-across"), {})
+leaf = {"words": "Hawker", "at": 0, "gives": "YAGGER"}
+own = {"definitions": [{"text": "Hawker", "at": 0}], "wordplay": leaf}
+held = " ".join(VW.stored_link_words(leaf, {**own, **marks}, NEXTCLUE))
+same("the second line is no link word", "unwary" in held or "trail" in held, False)
+same("the rest of the first line still is", "border" in held, True)
+held = " ".join(VW.stored_link_words(leaf, {**own, **marks}, NEXTCLUE.replace(". A trail", " a trail")))
+same("with no line break to be seen nothing is excused", "unwary" in held, True)
+
 # Listener 1430: the clues take no light (offGrid), and each line's second sentence is the clue to the next one.
 import annotation
 import groups

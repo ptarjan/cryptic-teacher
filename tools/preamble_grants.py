@@ -269,6 +269,9 @@ def marked_number(puzzle):
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
 #: read again for `partnerClue` by tools/read_preamble.py --again, though an earlier reading granted nothing.
 TWO_CLUES = re.compile(r"\btwo\s+clues,?\s+side\s+by\s+side\b", re.I)
+#: "clues, the first line of which refers to the light to be inserted, the second line containing a clue to the next light"
+#: (Listener 1430): the first line of each clue is its own, the second the next answer's.
+NEXT_LINE = re.compile(r"\bfirst\s+(line|sentence|half)\b[^.;]*\bsecond\s+(?:\1\b)?[^.;]*\bclue\s+to\s+the\s+next\b", re.I)
 RUN_TOGETHER = re.compile(r"\brun[- ]together\b|\bruns? together\b|" + TWO_CLUES.pattern, re.I)
 
 
@@ -696,7 +699,11 @@ def partner_spans(puzzle, eid):
 def partner_marks(puzzle, eid):
     """What the link-word rule (validate_shape_warn.stored_link_words) is told of clue `eid`'s partner: {"_partnerSpans":
     partner_spans} where an entry files it, {"_partnerUnfiled": True} where none does and the preamble says each clue is
-    two clues side by side, only one of them for the grid (Listener 4081); {} for any other clue."""
+    two clues side by side, only one of them for the grid (Listener 4081); {"_partnerLine": True} beside either where it
+    says each clue's second line is the next answer's (NEXT_LINE); {} for any other clue."""
+    if allows(puzzle, PARTNER_CLUE, eid) and NEXT_LINE.search(stated(puzzle)):
+        spans = partner_spans(puzzle, eid)
+        return {"_partnerLine": True, **({"_partnerSpans": spans} if spans else {})}
     if spans := partner_spans(puzzle, eid):
         return {"_partnerSpans": spans}
     if allows(puzzle, PARTNER_CLUE, eid) and TWO_CLUES.search(stated(puzzle)) \
