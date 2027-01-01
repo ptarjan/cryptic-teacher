@@ -96,6 +96,7 @@ from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definit
 import provenance
 import head_letters
 import open_grid
+import paired_squares
 import lettered
 import nets
 import ring_lights
@@ -403,6 +404,22 @@ def with_split(puzzle, entry, raw):
     laid = full_squares.laid(puzzle, entry, raw, lambda a: as_held(puzzle, a))
     out = {**{k: v for k, v in entry.items() if k != "split"}, "solution": "".join(laid)}
     return {**out, "split": "/".join(laid)} if square_values.KEY in puzzle or any(len(p) != 1 for p in laid) else out
+
+
+def figures_throughout(puzzle, fill, froms=None):
+    """Whether the fill shows a Listener to be a numerical its clues and preamble do not (source_rows.number_clues):
+    every light has an answer, each is bare figures of its light's length, every crossing agrees, and none is made
+    from a word (`froms`) or a letter's number (`letterValue`). One slip among words leaves the rest in letters, so
+    it never looks like this (Listener 1023: bare letters of algebra beside seven sums)."""
+    import puzzle_integrity
+    entries = puzzle.get("entries") or []
+    if (puzzle_integrity.series_meta.of(puzzle) != "listener" or puzzle.get("numeric") is True or len(entries) < 8
+            or froms or puzzle.get("letterValue")):
+        return False
+    bare = {entry_id(e): str(fill.get(entry_id(e)) or "") for e in entries}
+    if not all(re.fullmatch("[0-9]+", a) for a in bare.values()):
+        return False
+    return not check_fill({**puzzle, "numeric": True}, bare)[2]
 
 
 def crossed_characters(puzzle, fill, froms=None):
@@ -1484,7 +1501,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                                                   preamble_grants.DEFINITION_ANYWHERE: mid_clue})
 
 
-def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
+def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=(), laid=None):
     """Answers that a word hidden in the clue would displace, as problems: the clue, outside the definition,
     hides across a word break a lexicon word of the answer's length that fits every crossing, so the two differ
     only in unchecked cells (SUIT for "Pursuit from which untold arguments spring", which is HUNT). Over a
@@ -1493,7 +1510,8 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
     SHMO): 6 firings on 87,680 correct answers of 3,000 puzzles. One that opens a word and stops inside another counts
     (SOUSE for "Not a purse from a sow's ear but pickled pork", which is SOWSE): 16 firings more on 69,531 correct answers of
     2,796 puzzles. `rejects`, entry id -> the hidden word
-    (the fill's "notHidden"), lets such an answer stand. `skip`: entry ids whose answer is already known."""
+    (the fill's "notHidden"), lets such an answer stand. `skip`: entry ids whose answer is already known. `laid`: `cells`
+    with the squares of several letters too, where the preamble's rule for them may turn a word away (paired_squares.turns_away)."""
     problems, lexicon = [], None
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
@@ -1515,6 +1533,7 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
                 # Across a word break, and one end mid-word: whole words are not hidden.
                 if (word == answer or k in starts and k + size in starts | {n} or not any(k < b < k + size for b in starts)
                         or any(c and a != b for a, b, c in zip(word, answer, checked))
+                        or paired_squares.turns_away(puzzle, eid, dict(zip(groups.cells(entry), word)), laid or {})
                         or word in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}):
                     continue
                 if lexicon is None:
@@ -2332,7 +2351,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     kept = kept or {}
     full = full_squares.unchecked(puzzle)   # no crossing agrees there, so none checks a letter
     agreed = {cell: at for cell, at in cells.items() if cell not in full}
-    rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known)
+    rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known, cells)
     rest += check_unchecked(puzzle, fill, cells, kept.get("notPhrase"), {
         *provenance.printed_answers(puzzle), *({entry_id(e) for e in puzzle["entries"]} - set(asked) if asked is not None else ())})
     rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
@@ -2638,11 +2657,11 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
         words = [frm, *via, entered]
         granted = preamble_grants.chain_of(puzzle, eid, [[op for op in allowed if x and y and ops[op](x, y)] for x, y in zip(words, words[1:])])
         for after in (*via, entered) if not granted else ():
-            fits = [op for op in ("reversal", "move", "anagram", "deletion", "insertion", "substitution")
+            fits = [op for op in ("halving", "reversal", "move", "anagram", "deletion", "insertion", "substitution")
                     if after and op in allowed and ops[op](before, after)]
             if not fits:
                 return None, f"{eid}: no one alteration turns {before} into {after or 'nothing'}, a step of its \"via\""
-            op = next((op for op in fits if step_stated(puzzle, op, before, after, split, eid)), None)
+            op = next((op for op in fits if op == "halving" or step_stated(puzzle, op, before, after, split, eid)), None)
             if not op:
                 return None, (f"{eid}: {before} to {after} is a step of its \"via\" ({' or '.join(fits)}) that the preamble does "
                               f"not state for an answer")
@@ -3088,6 +3107,8 @@ def main():
     # (the flag a run may not hand-edit), so the checks below read the grid with digits. So do crossings that
     # give every such character twice (crossed_characters), whatever the preamble's words.
     entered, _ = split_fill({eid: v for eid, v in fill.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
+    if figures_throughout(puzzle, entered, given_froms):
+        puzzle["numeric"] = True
     crossed = crossed_characters(puzzle, entered, given_froms)
     if (crossed & set("0123456789")
             or (digits_stated(puzzle) or heading_code.code(puzzle)) and any(re.search(r"[0-9]", str(v)) for v in entered.values())):

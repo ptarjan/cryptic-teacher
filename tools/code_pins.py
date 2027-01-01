@@ -1084,6 +1084,11 @@ STANDS = {
     # The keys named are those the results stand under.
     "11663440d14f9073": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
     "76c40ace9d6f6dcc": "4822eb505cc704b6",  # file_gale_listener's join_key
+    # paired_squares reads four Listener preambles' rules for full squares, and a fill of bare figures marks a numerical:
+    # neither is part of what these readers ask or keep. Reasoned, not measured on kept results. The keys named are those
+    # the results stand under.
+    "66bb7a4afddaeb6b": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "05f5443a6292ace2": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 

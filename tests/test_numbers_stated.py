@@ -11,6 +11,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 from _check import plain as check, fails
 
+import apply_solution
 import page_html
 import puzzle_integrity
 import puzzle_paths
@@ -128,4 +129,24 @@ check("the page names the words", page_html.clue_html_text(clue, True).endswith(
 check("and prints any other count alone", page_html.clue_html_text(clue).endswith(" (7)"))
 js = re.search(r"const WORDS_COUNTED = /(.+)/i;", (ROOT / "web" / "app" / "marks.js").read_text(encoding="utf-8"))
 check("the app asks the same words of the preamble", js and js[1] == source_rows.WORDS_COUNTED.pattern)
+
+# A complete fill of bare figures shows a numerical that neither its clues nor its preamble do (Listeners 1023, 2499).
+def box(number, direction, x, y):
+    return {"number": number, "direction": direction, "position": {"x": x, "y": y}, "length": 3, "clue": {"text": "a + b"}}
+
+
+BOXES = {"id": "listener-99999", "series": "listener", "dimensions": {"cols": 3, "rows": 5},
+         "entries": [box(1, "across", 0, 0), box(4, "across", 0, 1), box(5, "across", 0, 2), box(6, "across", 0, 3), box(7, "across", 0, 4),
+                     box(1, "down", 0, 0), box(2, "down", 1, 0), box(3, "down", 2, 0)]}
+FIGURES = {"1-across": "137", "4-across": "246", "5-across": "815", "6-across": "999", "7-across": "100",
+           "1-down": "128", "2-down": "341", "3-down": "765"}
+shown = apply_solution.figures_throughout
+check("figures in every light make a numerical", shown(BOXES, FIGURES))
+check("one word does not", not shown(BOXES, {**FIGURES, "6-across": "CAT"}))
+check("nor a light left open", not shown(BOXES, {k: v for k, v in FIGURES.items() if k != "6-across"}))
+check("nor figures made from a word", not shown(BOXES, FIGURES, {"6-across": "NINE"}))
+check("nor a letter's number", not shown({**BOXES, "letterValue": {"in": "order"}}, FIGURES))
+check("nor a crossing that disagrees", not shown(BOXES, {**FIGURES, "1-down": "928"}))
+check("nor a number too short", not shown(BOXES, {**FIGURES, "6-across": "99"}))
+check("nor another series", not shown({**BOXES, "id": "times-99999", "series": "times"}, FIGURES))
 sys.exit(1 if fails else 0)

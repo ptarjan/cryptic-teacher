@@ -22,6 +22,7 @@ from pathlib import Path
 import arrow_squares
 import element_symbols
 import enumeration
+import paired_squares
 import preamble_grants
 import provenance
 import square_values
@@ -205,7 +206,7 @@ def problems(puzzle):
     if (meant or not squares) and not fill_finds(puzzle):
         out.append(f"{KEY}: no words of the preamble say a square takes several letters (preambleGrants), and no slip of "
                    f"the paper's is given")
-    for want in {g["count"] for g in grants if "count" in g} if meant else ():
+    for want in counted(puzzle) if meant else ():
         if want != len(meant):
             out.append(f"{KEY}: {len(meant)} squares listed, the preamble says {want}")
     broken = isinstance(puzzle.get("openGrid"), dict) and "fault" in puzzle["openGrid"]     # its full squares are of the grid before the break
@@ -228,6 +229,10 @@ def problems(puzzle):
         out.append(f"{KEY}: {why}")
     if squares and entries and USED_TWICE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
             why := _used_twice_unproved(puzzle, held)):
+        out.append(f"{KEY}: {why}")
+    if squares and entries and all(e.get("solution") for e in entries) and (
+            why := paired_squares.unproved(puzzle, {entry_id(e): parts(e) for e in entries}) if paired_squares.rule(puzzle)
+            else paired_squares.halved_unproved(puzzle, held, {(s["x"], s["y"]) for s in squares}) if halved_page(puzzle) else None):
         out.append(f"{KEY}: {why}")
     if squares and entries and UNCHECKED_PHRASE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
             why := _phrase_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
@@ -260,6 +265,16 @@ def granted(puzzle):
     return [g for g in puzzle.get("preambleGrants") or [] if preamble_grants.FULL_SQUARES in g["grants"]]
 
 
+def counted(puzzle):
+    """The numbers of full squares that the preamble's reading and its words (paired_squares.TWO_EACH) give."""
+    return {g["count"] for g in granted(puzzle) if "count" in g} | ({paired_squares.count(puzzle)} - {None})
+
+
+def either_order(puzzle):
+    """Whether the two letters of a square on a halved page stand in either order: a grant files `halves`, or the preamble says so."""
+    return any(g.get("halves") for g in granted(puzzle)) or bool(paired_squares.EITHER_ORDER.search(preamble_grants.stated(puzzle)))
+
+
 def fill_finds(puzzle):
     """Whether a fill may say which squares hold no letter, or several: the preamble grants it, or the page's lines must
     prove their own paths, and the squares none runs through are then the empty ones (open_grid.crossed_faults), or the
@@ -288,8 +303,8 @@ def halved_page(puzzle):
 
 def halving(puzzle):
     """The alteration step `halving` as `puzzle` reads it: BASEBALL to BASLEL, B/A/SL/EL, BALL laid over BASE. The two letters of a
-    square stand in either order where `halves` is filed."""
-    either = any(g.get("halves") for g in granted(puzzle))
+    square stand in either order where either_order() says so."""
+    either = either_order(puzzle)
 
     def step(before, after):
         at, laid_ = 0, halves(before)
@@ -305,13 +320,19 @@ def _halved(puzzle, laid_in, wholes, counts):
     """Whether the page lays each answer's halves one over the other, and every light holds its own whole answer's so. The
     preamble says it (HALVED), or a person who worked it out filed `halves` on the grant (Listener 3354, "ALL answers share
     a peculiarity, and are to be entered economically"): the two letters of a square then stand in either order, and a
-    preamble that gives no count is met by any."""
-    filed = any(g.get("halves") for g in granted(puzzle))
-    if not (filed or counts and HALVED.search(preamble_grants.stated(puzzle))):
+    preamble that gives no count is met by any. One that turns a number of its answers about first (paired_squares.TURNED) has
+    just so many that are laid backwards."""
+    if not (any(g.get("halves") for g in granted(puzzle)) or counts and HALVED.search(preamble_grants.stated(puzzle))):
         return False
-    said = {eid: halves(whole) or [] for eid, whole in (wholes or {}).items()}
-    return all([*map(sorted, said.get(entry_id(e), []))] == [*map(sorted, laid_in[entry_id(e)])] if filed
-               else said.get(entry_id(e)) == laid_in[entry_id(e)] for e in puzzle["entries"])
+    put = (lambda got: [*map(sorted, got)]) if either_order(puzzle) else list
+    backwards, either_way, turned = 0, 0, paired_squares.turned(puzzle)
+    for e in puzzle["entries"]:
+        whole, got = (wholes or {}).get(entry_id(e)) or "", put(laid_in[entry_id(e)])
+        ahead, back = (bool(said) and put(said) == got for said in (halves(whole), halves(whole[::-1])))
+        if not ahead and not (back and turned):
+            return False
+        backwards, either_way = backwards + (not ahead), either_way + (ahead and back)
+    return turned is None or backwards <= turned <= backwards + either_way
 
 
 def _ignored_miscount(puzzle, laid_in, held, squares):
@@ -814,6 +835,9 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     A page whose answers lose a letter and go in with blank squares has a proof of its own (left_blank).
     A page whose bars the solver finds (`openGrid`) lists instead the squares its fill leaves empty (_left_empty).
 
+      * or it says how the two answers that cross in a square share its letters (paired_squares): they do, and no answer can be cut
+        another way.
+
     With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
     the setter's clash, and a person files the squares. So too where the two answers put different runs in a square
     (Listener 4291, LACK across B): the fill cuts an answer where it likes, and a wrong one that is too long
@@ -844,9 +868,10 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     squares = {c for c, at in held.items() if len(set(at.values())) > 1 or any(len(p) > 1 for p in at.values())}
     if not squares:
         return [], None
-    counts = {g["count"] for g in grants if "count" in g}
+    counts = counted(puzzle)
     # Two answers put the same letters in a square in either order (_halved) or agree to the letter.
-    filed = any(g.get("halves") for g in grants)
+    filed = halved_page(puzzle) and either_order(puzzle)
+    paired = paired_squares.rule(puzzle)
     if filed:
         held = {c: dict.fromkeys(at, next(iter(at.values()))) if len({"".join(sorted(p)) for p in at.values()}) == 1 else at
                 for c, at in held.items()}
@@ -862,13 +887,14 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
            else element_symbols.unproved(held) if element_symbols.stated(puzzle)
            else _die_unproved(held) if DIE.search(says)
            else _used_twice_unproved(puzzle, held) if used_twice
+           else paired_squares.unproved(puzzle, laid_in) if paired
            else _phrase_unproved(puzzle, laid_in, held) if not counts and UNCHECKED_PHRASE.search(says)
-           else "; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
+           else "; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else paired_squares.halved_unproved(puzzle, held, squares) if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
            else _haves_unproved(puzzle, {entry_id(e): laid_in[entry_id(e)] for e in entries}, held) if preamble_grants.haves(puzzle)
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
            else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)
            else _shown_unproved(puzzle, laid_in, held, squares) if not counts and preamble_grants.shown_by_entry(puzzle)
-           else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
+           else "the preamble says each answer's second half is laid over its first, and some answer is "
            "not laid so, crosses other letters, or makes another number of full squares" if filed
            else f"the answers clash at {sorted(squares - split)}, which the page does not print split" if split and squares - split
            else _unproved(set(), held, squares, lambda: None) if split
@@ -885,7 +911,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         why = f"no definition is given for {', '.join(bare)}"
     if why:
         return [], why
-    if used_twice:      # the two letters, in the order the answer that has both puts them
+    if used_twice or paired:      # the two letters, in the order the answer that has both puts them
         return [{"x": x, "y": y, "holds": max(held[x, y].values(), key=len)} for x, y in sorted(squares, key=lambda c: c[::-1])], None
     return [{"x": x, "y": y, "holds": "".join(dict.fromkeys(held[x, y][eid] for eid in sorted(held[x, y], key=lambda i: i.endswith("-down"))))}
             for x, y in sorted(squares, key=lambda c: (c[1], c[0]))], None
