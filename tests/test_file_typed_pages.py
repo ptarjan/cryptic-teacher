@@ -2709,6 +2709,27 @@ def test_the_leaf_is_the_one_the_typed_picture_was_cut_from():
         assert typed.cut_leaf(leaves, t / "gone.jpg") is None
 
 
+def test_a_daily_story_wants_two_readers_who_type_it_alike():
+    copy_ = {"id": "telegraph-9999999", "entries": [{"number": 1, "direction": "across", "length": 5, "clue": {"text": "misread"}},
+                                                    {"number": 2, "direction": "down", "length": 3, "clue": {"text": ""}}]}
+    with tempfile.TemporaryDirectory() as t:
+        folders = {name: Path(t) / name for name in ("opus", "sonnet")}
+
+        def told(*texts):
+            for folder, text in zip(folders.values(), texts, strict=True):
+                folder.mkdir(exist_ok=True)
+                (folder / "p.loose").write_text(text and f"= {text}\n")
+            return typed.daily_story(copy_, folders, "p")
+        said = "We 1 across (5) the 2 down (3)."
+        puzzle, why = told(said, said)
+        assert why is None and puzzle["runningClues"] and puzzle["offGrid"] == [{"noAnswer": True, "clue": {"text": said}}]
+        assert all(e["clue"] == {"lines": []} for e in puzzle["entries"])
+        assert "differ" in told(said, said.replace("We", "He"))[1]
+        assert "two readers" in told(said, "")[1]
+        assert "no cite of 2-down" in told("We 1 across (5).", "We 1 across (5).")[1]
+        assert told("A list line", "A list line") is None
+
+
 def test_a_count_inside_a_clue_the_page_ends_on_none_is_its_own_words():
     import interleaved
 

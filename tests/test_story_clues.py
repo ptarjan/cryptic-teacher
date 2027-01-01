@@ -29,6 +29,19 @@ def test_two_way_letters_and_a_count_for_each_word():
     assert "cites do not fit" in read(STORY.replace("1A (5)", "1A (2, 2)"))[1]
 
 
+def test_ways_spelled_out_are_held_to_the_grid():
+    """Daily Telegraph 3,151: "For 13 across (8) to-day ...", "6 down reversed (2, 3)"."""
+    lengths = {"1-across": 5, "6-down": 5, "26-across": 9}
+    said = "Who shall 1 across (5) us? Shall we 6 down reversed (2, 3)? The Genevan 26 across (9) of Nations."
+    assert story_clues.spelled_misfit(said, lengths) is None
+    assert "'1 across (4)' (5 squares)" in story_clues.spelled_misfit(said.replace("1 across (5)", "1 across (4)"), lengths)
+    assert "no such light" in story_clues.spelled_misfit(said.replace("6 down", "7 down"), lengths)
+    assert "no cite of 6-down" in story_clues.spelled_misfit(said.replace("6 down", "it"), lengths)
+    wrong = said.replace("26 across (9)", "26 across (8)")
+    assert "26 across (8)" in story_clues.spelled_misfit(wrong, lengths)
+    assert story_clues.spelled_misfit(wrong, lengths, "“26 across (8)” should read “26 across (9)”.") is None
+
+
 def test_a_light_cited_both_ways_goes_forwards():
     assert read(STORY + " And 3D (5) ran home.")[0]["turned"] == {"4-across"}
 

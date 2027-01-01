@@ -9451,6 +9451,29 @@ def story_typed(folder, stem):
     return m[1]
 
 
+def daily_story(copy_, folders, stem):
+    """(the puzzle of a daily page whose clues are one story that spells out the lights it cites (story_clues.SPELLED), on
+    the grid of `copy_`, None), or (None, why it is held); None where no reader of `folders` typed a story. Two readers
+    must type it alike, and its cites are held to the grid."""
+    import dashes
+    import quotes
+    import story_clues
+    typed = {name: story for name, d in folders.items() if (story := story_typed(d, stem))}
+    if not any(map(story_clues.SPELLED.search, typed.values())):
+        return None
+    if len(typed) < 2 or len(typed) != len(folders):
+        return None, "held: clues in running text want two readers, and each to type them"
+    texts = [" ".join(t.split()) for t in typed.values()]
+    if any(t != texts[0] for t in texts):
+        return None, "held: clues in running text: the readers' texts differ"
+    lengths = {held_copies.light_of(e): e["length"] for e in copy_["entries"]}
+    if why := story_clues.spelled_misfit(texts[0], lengths, paper_notes.of(copy_["id"])):
+        return None, why
+    line = {"noAnswer": True, "clue": {"text": dashes.normal(quotes.straight(texts[0]))}}
+    entries = [{**{k: v for k, v in e.items() if k not in ("group", "selfClued")}, "clue": {"lines": []}} for e in copy_["entries"]]
+    return {**copy_, "entries": entries, "looseClues": True, "runningClues": True, "offGrid": [line]}, None
+
+
 def lone_numbers(rows, numbers):
     """The `numbers` ({(y, x): number}) printed at no light's first square in the grid `rows`: each a light of that one square."""
     import reconstruct_grid as rg
@@ -10200,6 +10223,14 @@ def main(argv=None):
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
         if other := page and page[1].get("read_as"):
             windows += window_lines(fa, page[0], other)
+        if story := daily_story(copy_, pages[pid], stem_of[pid]):
+            puzzle, why = story
+            why = why or loose_suspect(fa, puzzle)
+            if why:
+                row["result"] = why
+            else:
+                gale_page(pid, fa.TOOL, puzzle, own, {})
+            return
         lengths = {held_copies.light_of(e): e["length"] for e in copy_["entries"]}
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return

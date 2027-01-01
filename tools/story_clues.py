@@ -15,6 +15,8 @@ FEW = {"two": 2, "three": 3, "four": 4}
 KEY = re.compile(r"(?<![\w.])[ABDRU]\s*=\s*(?:Across|Back|Down|Up|Revers\w*)\b[.;:,]?\s*")
 #: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands", "The twenty-five ...".
 UNCLUED = re.compile(r"\b[Tt]he (\d+|[a-z]+(?:-[a-z]+)?) unclued lights\b")
+#: A cite with its way spelled out, as the Telegraph's stories give it: "28 across (5)", "6 down reversed (2, 3)".
+SPELLED = re.compile(r"(?<![\d,.])(\d{1,2}) (across|down)\b(?: (?:reversed|beheaded))?(?:\s?\((\d+(?:, ?\d+)*)\))?", re.IGNORECASE)
 SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
 #: The paper's own wrong cite, as its row of paper_error_notes.json quotes it: "“25 Dn.” should read “26 Dn.”".
 MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
@@ -59,6 +61,27 @@ def mended(story, note, starts):
         if cites(wrong) and not fits(wrong) and fits(right):
             story = re.sub(rf"(?<![\d,.]){re.escape(wrong.rstrip('.'))}(?![\w])", lambda _: right.rstrip("."), story)
     return story
+
+
+def spelled_misfit(text, lengths, note=None):
+    """Why the cites of `text`, a story that spells each way out (SPELLED), are not the lights of `lengths` ({light:
+    squares}), or None: every cite names a light, its count fills it, and every light is cited. `note`: the page's row
+    of paper_error_notes.json, each cite it quotes as wrong (MENDS) read as it says."""
+    for wrong, right in MENDS.findall(note or ""):
+        text = re.sub(rf"(?<!\d){re.escape(wrong)}", lambda _, right=right: right, text)
+    bad, cited = [], set()
+    for m in SPELLED.finditer(text):
+        light = f"{int(m[1])}-{m[2].lower()}"
+        cited.add(light)
+        if light not in lengths:
+            bad.append(f"{m[0]!r} (no such light)")
+        elif m[3] and sum(map(int, re.findall(r"\d+", m[3]))) != lengths[light]:
+            bad.append(f"{m[0]!r} ({lengths[light]} squares)")
+    if bad:
+        return f"held: clues in running text: {len(bad)} cites do not fit the grid: {'; '.join(bad[:6])}"
+    if left := sorted(set(lengths) - cited):
+        return f"held: clues in running text: no cite of {', '.join(left[:8])}"
+    return None
 
 
 def joined(found, story, starts):
