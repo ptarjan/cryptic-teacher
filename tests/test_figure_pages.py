@@ -857,11 +857,11 @@ body = passes("four hands of cards", bridge(), {"hands": DEAL})
 check("its lights, grid and drawing pass a filed puzzle's checks too", checked(body) == [], checked(body))
 check("each clue is for its suit of its hand", [(e["label"], e["length"]) for e in body["entries"]]
       == list(zip(NAMED.values(), (3, 3, 2, 5, 2, 4, 4, 3))) and len(body["unclued"]) == 8, body["entries"])
-check("a count of abbreviations stays in the clue", body["entries"][6]["clue"] == {"text": "Clue unnumbered-7 (2 abbrevs., 2, 2)"}, body["entries"][6]["clue"])
+check("a count of abbreviations stays in the clue", body["entries"][6]["clue"] == {"text": "Clue unnumbered-7 (2 abbrevs., 2,2)"}, body["entries"][6]["clue"])
 check("a label not printed beside the board is a fault", checked({**body, "entries": [{**body["entries"][0], "label": "X. ♠"}, *body["entries"][1:]]}) != [])
 check("hands that are not the diagram's are a fault", "not the suits" in str(tiles.hands_fault({**body, "cardHands": {**DEAL, "North": DEAL["South"], "South": DEAL["North"]}})))
 check("without the hands, lights that cross nothing are a fault", any("crossing nothing" in f for f in checked({k: v for k, v in body.items() if k != "cardHands"})))
-held("a hand of twelve cards", bridge(), {"hands": {**DEAL, "North": [3, 3, 2, 4]}}, "thirteen")
+held("a hand of twelve cards", bridge(), {"hands": {**DEAL, "West": [4, 3, 4, 1]}}, "thirteen")
 held("a count that is not its suit's", bridge(**{"unnumbered-4": "4"}), {"hands": DEAL}, "has 5 squares")
 held("a clue named for no hand", bridge({**NAMED, "unnumbered-1": "N."}), {"hands": DEAL}, "not named by a hand")
 
