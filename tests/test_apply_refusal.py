@@ -146,6 +146,20 @@ check("notSwap lets the answer before a change of sides stand", not sided(
     "CEREBRATED", "Thought", rejects={"15-across": "CELEBRATED"}))
 check("a clue that changes no side does not fire", not sided("CEREBRATED", "Thought", puzzle={
     **side, "entries": [{**side["entries"][0], "clue": {"text": "Thought to be famous on one side"}}]}))
+# listener-2534 DELAWARE, answered DELAMARE: an M turned over is a W. Four lights share the clue line, so none carries its words.
+line = "Faults in red items uncommonly required/Walter wanting fifth part upset, it's clear — I go into sea near Dover"
+dela = {**priv, "looseClues": True, "offGrid": [{"clue": {"text": line, "enumeration": "8"}, "answers": 4}],
+        "entries": [{**priv["entries"][0], "clue": {"lines": [1]}}]}
+dela_cells = {(i, 0): {"a": 1} if i in (2, 4, 5) else {"a": 1, "b": 1} for i in range(8)}
+turned = lambda ans, cells=dela_cells, puzzle=dela, **kw: apply_solution.check_replaced(
+    puzzle, {"15-across": ans}, {"15-across": "I go into sea near Dover"}, cells, **kw)
+check("the word before a letter is turned over is refused, its rival named", "DELAWARE" in "".join(turned("DELAMARE")))
+check("so is it where the light has the clue to itself", "DELAWARE" in "".join(turned(
+    "DELAMARE", puzzle={**dela, "entries": [{**dela["entries"][0], "clue": {"text": line}}]})))
+check("a turn in a checked cell does not fire", not turned("DELAMARE", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
+check("notSwap lets the answer before the turn stand", not turned("DELAMARE", rejects={"15-across": "DELAWARE"}))
+check("a clue that turns nothing over does not fire", not turned("DELAMARE", puzzle={
+    **dela, "offGrid": [{"clue": {"text": "Walter wanting fifth part, I go into sea near Dover"}}]}))
 # listener-313 BLUSH, answered PAUSE: the ending printed after the gap joins no word in E.
 gap = {**hw, "entries": [{**{k: v for k, v in hw["entries"][0].items() if k != "solution"}, "length": 5, "position": {"x": 0, "y": 0},
                           "direction": "across", "clue": {"text": "'And at every close she ——'d to hear the one lov'd name'."}}]}
