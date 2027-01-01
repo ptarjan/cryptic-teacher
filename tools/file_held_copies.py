@@ -245,14 +245,31 @@ GLUED_SIDE = re.compile(r"^([AD] \d{1,2})(R(?=\.? )|[BU](?=\. ))\.?")
 DASHED_LINK = re.compile(r"^([AD]) (\d{1,2})([ADUBR]?)((?:-\d{1,2}[ADUBR]?)+)\.(?= )")
 
 
-def dashed(m):
+def dashed(m, back=frozenset()):
     """A DASHED_LINK set in brackets after the line's number, hyphens and letters as printed (file_typed_pages.CHAINED), or
     the line as typed where a letter cannot be placed: the line's own of the other list ("D 4B-3B.", Listener 1113), or a
-    "B" among the downs, which CHAINED would read as across."""
+    "B" among the downs, which CHAINED reads as across, unless the page says it is (`back`, the numbers of backward())."""
     way, number, letter, rest = m.groups()
-    if letter not in ("", "R", *{"A": "AB", "D": "DU"}[way]) or way == "D" and "B" in rest:
+    if letter not in ("", "R", *{"A": "AB", "D": "DU"}[way]) or way == "D" and set(re.findall(r"(\d+)B", rest)) - back:
         return m[0]
     return f"{way} {number} ({number}{letter}{rest})"
+
+
+#: A dashed label that says a list by its short form, whose stop may be the label's last: "41-58 Dn. Time", "22-19 Ac. R.
+#: Observe", "57 Dn.-16 Ac. Deserted" (Listener 1958).
+SHORT_WAY = re.compile(r" ?(Ac|Dn)\.")
+SHORT_LINK = re.compile(r"^([AD] \d{1,2})((?: ?(?:Ac|Dn)\.)?(?:-\d{1,2}(?:[ADUBR]| ?(?:Ac|Dn)\.)?)+)(\.?)(?= )")
+#: A line's own list said again before a pointer, "D 58 Dn. See 41 Ac." (Listener 1958).
+OWN_WAY = re.compile(r"^(?:(A \d{1,2}) Ac|(D \d{1,2}) Dn)\. (?=See \d)")
+
+
+def short_ways(m):
+    """A SHORT_LINK with its lists by letter, "41-58D.", as DASHED_LINK reads them; the line as typed where it says none so,
+    ends on no stop, or dashed() cannot place a letter."""
+    if not SHORT_WAY.search(m[2]) or not (m[3] or m[2].endswith(".")):
+        return m[0]
+    said = f"{m[1]}{SHORT_WAY.sub(lambda way: way[1][0], m[2])}."
+    return said if DASHED_LINK.sub(dashed, said + " ") != said + " " else m[0]
 
 
 #: A star the page prints after a clue's count, "Very expensive strike (4)*" (Listener 3240), where other pages print it before
@@ -262,8 +279,9 @@ STAR_AFTER = re.compile(r"^([AD] \d{1,2}\.? )(?![\s(,&*]|and\s+\d)(.*\(\s*\d{1,2
 
 
 #: A link's label whose first number has a side letter, as a page prints it with no bracket: "52R, 36A. Circular set" (Listener
-#: 1594) typed "A 52R, 36A. Circular set". The other readers type such a label in brackets after the line's number.
-SIDED_LINK = re.compile(r"^([AD]) (\d{1,2})([RUB](?:,\s*\d{1,2}[ADRUB]?)+)\.\s+(?=\S)")
+#: 1594) typed "A 52R, 36A. Circular set". The other readers type such a label in brackets after the line's number. So is one
+#: with no letter that a stop ends, "27, 30. You get" (Listener 1685).
+SIDED_LINK = re.compile(r"^([AD]) (\d{1,2})([RUB]?(?:,\s*\d{1,2}[ADRUB]?)+)\.\s+(?=\S)")
 
 
 #: A link's label whose comma a reader took for a stop, "D 18.6 God of ..." for "18, 6 God of ...".
@@ -275,13 +293,36 @@ STOPPED_LINK = re.compile(r"^([AD] \d{1,2})\.(?=\d{1,2} )")
 CHAINED_LINK = re.compile(r"^([AD]) (\d{1,2})((?:-\d{1,2}[AD])+)\.?(?= )")
 
 
-def apart(line):
+def apart(line, back=frozenset()):
     """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
     one set in brackets (SIDED_LINK), a link's comma typed as a stop set right (STOPPED_LINK) and a star printed after the
-    count set before the words (STAR_AFTER), and a label chained with hyphens set in brackets (CHAINED_LINK, DASHED_LINK)."""
+    count set before the words (STAR_AFTER), and a label chained with hyphens set in brackets (CHAINED_LINK, SHORT_LINK,
+    DASHED_LINK; `back` as dashed() takes it)."""
     line = CHAINED_LINK.sub(lambda m: f"{m[1]} {m[2]} ({m[2]}{m[3].replace('-', ', ')})", line.strip())
-    line = STOPPED_LINK.sub(r"\1, ", DASHED_LINK.sub(dashed, line))
+    line = SHORT_LINK.sub(short_ways, OWN_WAY.sub(lambda m: f"{m[1] or m[2]} ", line))
+    line = STOPPED_LINK.sub(r"\1, ", DASHED_LINK.sub(lambda m: dashed(m, back), line))
     return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 \2.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))
+
+
+#: An across line that only sends the solver to a down clue, "A 37 (See 22D)."
+TO_DOWN = re.compile(r"^A (\d{1,2})[BR]?\.? \(?See (\d{1,2})[DU]\)?\.?$")
+
+
+def backward(lines):
+    """The numbers the page's own list shows to be across where a down clue's dashed label says "B" (backwards): the across
+    list's line there is a pointer to a down clue whose label names it so, and the down list has no line for it ("22D-37B."
+    and "37. (See 22D).", Listener 1062). Any other "B" among the downs is left to hold its line."""
+    lines = [line.strip() for line in lines]
+    named = {(m[2], n) for line in lines if (m := DASHED_LINK.match(line)) and m[1] == "D" for n in re.findall(r"(\d+)B", m[4])}
+    downs = {m[1] for line in lines if (m := re.match(r"D (\d{1,2})(?!\d)", line))}
+    return frozenset(m[1] for line in lines if (m := TO_DOWN.match(line)) and (m[2], m[1]) in named and m[1] not in downs)
+
+
+def apart_all(lines):
+    """Each of a typed list's `lines` as apart() reads it beside the others (backward)."""
+    lines = list(lines)
+    back = backward(lines)
+    return [apart(line, back) for line in lines]
 
 
 #: A printed number typed alone, its line holding no words.
@@ -357,7 +398,9 @@ def typed_clues(paths, moved=None):
     import quotes
     out = {}
     for path in paths:
-        for line in path.read_text(encoding="utf-8").splitlines():
+        lines = path.read_text(encoding="utf-8").splitlines()
+        back = backward(lines)
+        for line in lines:
             if not line.strip():
                 continue
             if line.startswith("CUT"):
@@ -366,7 +409,7 @@ def typed_clues(paths, moved=None):
                 continue
             if BARE.match(line.strip()) and path.with_suffix(".numbers").exists():
                 continue  # a number the page prints with no words: no clue there, for printed_lights to hold to the page
-            m = TYPED.match(apart(line))
+            m = TYPED.match(apart(line, back))
             if not m:
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
@@ -402,8 +445,8 @@ def typed_twice(path, moved=None):
     """The lights a reader's file gives two clue lines in other words: typed_clues keeps the later, so one is left over.
     `moved` as typed_clues takes it: a line it sends to another light's number lies over no line of this one."""
     said = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if m := TYPED.match(apart(line)):
+    for line in apart_all(path.read_text(encoding="utf-8").splitlines()):
+        if m := TYPED.match(line):
             light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
             key = words(COUNT.sub("", m.group(3)))
             said.setdefault((moved or {}).get((light, key), light), set()).add(words(m.group(3)))
@@ -418,7 +461,7 @@ def vanishing(path, moved=None):
     """Why a clue typed in a reader's file would land nowhere unseen, or None: a numbered line that is no clue line
     ("A 18A-19B Pull by ..."), for which typed_clues sets the whole file aside and the other readers file the page without
     it, or two lines of one light in other words (typed_twice). A file that says it was CUT is no reading at all."""
-    lines = [apart(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    lines = apart_all(path.read_text(encoding="utf-8").splitlines())
     if any(line.startswith("CUT") for line in lines):
         return None
     bare = path.with_suffix(".numbers").exists()  # typed_clues': a printed number with no words is no lost clue

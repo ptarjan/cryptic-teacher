@@ -1349,6 +1349,24 @@ check("a linked clue counts all its lights, one of them one square long", lone a
 check("and is held by a count of its own light alone, unless the clue counts other words",
       linked_of(2)[1] and not linked_of("7,6", {"2-across"})[1])
 check("a link to a light with no line of its own holds the page", "no line" in str(linked_of(3, group=["2-across", "9-across"])[1]))
+
+
+def twice_of(first="4", second="5", own=None, label="(4-1D) f", typed_lines=True):
+    """EXACT with 1 down the last light of both 2 across and 4 across, and no line of its own but `own`."""
+    lines = {"1-across": ("a", "1"), "2-across": ("(2-1D) c", first), "2-down": ("d", "2"), "3-down": ("e", "2"), "4-across": (label, second)}
+    lines.update({"1-down": own} if own else {})
+    laid = {**clued(lines), "id": "listener-7"}
+    for head in ("2-across", "4-across"):
+        laid["clues"][head]["group"] = [head, "1-down"]
+    return file_typed_pages.one_square_puzzle(Fgl, laid, SHUT, AT, "listener-7", lines=lines if typed_lines else None)
+
+
+lone, why = twice_of()
+check("two linked clues may end in one light that has no line, where both labels name it and both counts fit",
+      lone and not why and [e["clue"] for e in lone["entries"] if (e["number"], e["direction"]) == (1, "down")] == [{"missing": True}], str(why))
+check("but not with a count that does not fit, a label that does not name it, a line that names one clue or is a clue, or unread labels",
+      all(twice_of(**bad)[1] for bad in ({"second": "6"}, {"first": "2"}, {"label": "f"}, {"own": ("See 2.", None)},
+                                         {"own": ("A clue", "2")}, {"typed_lines": False})))
 MARKED_AT = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (1, 1): 5}
 MARKED_CLUES = {"1-across": ("a", 3), "1-down": ("b", 2), "2-down": ("d", 2), "3-down": ("e", 2), "4-across": ("f", 3)}
 

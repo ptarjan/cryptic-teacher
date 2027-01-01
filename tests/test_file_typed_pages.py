@@ -6474,6 +6474,19 @@ def test_our_readings_head_clue_or_another_lights_at_a_further_light_is_none_of_
     assert laid["1-across"]["group"] == ["1-across", "4-across"] and laid["4-across"]["text"] == "See 1A."
     own = {"4-across": {"text": "Words of its own here"}}
     assert "group" not in typed.listener_reading({"clues": own}, clues, set(), cells)["clues"]["1-across"]
+def test_two_dashless_labels_with_a_side_letter_share_their_first_light():
+    """Listener 1174 prints "4U, 20." and "4U, 42." among the downs: one is taken out for alsoLeads."""
+    first, second = "D 4U, 20. Sent up (6)", "D 4U, 42. Going back (5)"
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = two_lines_at_a_light(Path(tmp), second, first)
+        new, taken = typed.split_shared(folders, "listener-9", Path(tmp) / "out")
+        assert taken["m0"] == taken["m1"] and list(taken["m0"]) == ["4-down"], taken
+        clues, why = held.typed_clues([new["m0"] / "listener-9.txt"])
+        assert why is None and {clues["4-down"][1], taken["m0"]["4-down"][1]} == {"5", "6"}
+        # the same lights named by both, or the same words, hold the page as ever
+        for line in ("D 4U, 20. Going back (5)", "D 4U, 42. Sent up (6)"):
+            folders = two_lines_at_a_light(Path(tmp), line, first)
+            assert typed.split_shared(folders, "listener-9", Path(tmp) / "no") == (folders, {}), line
 
 
 if __name__ == "__main__":
