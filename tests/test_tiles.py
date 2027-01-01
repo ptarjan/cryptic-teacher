@@ -99,6 +99,17 @@ refuses("a step between cells apart", BRICKS, "share no side", lambda p: p["entr
 refuses("a bar between cells apart", BRICKS, "is not between two cells", keys(bars=[[0, 0, 2, 1]]))
 refuses("a bar given twice", BRICKS, "given twice", keys(bars=[[0, 0, 1, 1], [1, 1, 0, 0]]))
 
+# What the numbered squares read is no path (the word square of Listener 1353): numbers 1 and 2 share no side.
+APART = board(3, 2, [light(1, (0, 0), (1, 0)), light(2, (0, 1), (1, 1), (2, 1))], net="bricks", offsets=[.5, 0])
+APART["squareLabels"] = [["1", "", ""], ["", "", "2"]]
+APART["unclued"] = [{"cells": [{"x": 0, "y": 0}, {"x": 2, "y": 1}]}]
+check("an unclued light over the numbered squares in order need not be a path", faults(APART) == [])
+refuses("the numbered squares out of order", APART, "share no side", lambda p: p["unclued"][0]["cells"].reverse())
+refuses("only some of the numbered squares", APART, "share no side",
+        lambda p: p["squareLabels"][0].__setitem__(1, "3"))
+refuses("a clued light over the numbered squares", APART, "share no side",
+        lambda p: p["entries"].append(light(3, (0, 0), (2, 1))))
+
 
 def cell(n, **new):
     return lambda p: p["board"]["cells"][n].update(new)

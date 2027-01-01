@@ -186,6 +186,13 @@ def _typed_faults(board, cols, rows):
                    if overlap(one, two)]
 
 
+def numbered(puzzle, run):
+    """Whether `run` is every square the page numbers, 1, 2, 3 ... in order. Letters read that way are no path over the
+    board: the word square in the thirty-six numbered squares of Listener 1353, no two of which share a side."""
+    labels = {(x, y): text for y, row in enumerate(puzzle["squareLabels"]) for x, text in enumerate(row) if text}
+    return [labels.get(at) for at in run] == [str(n) for n in range(1, len(labels) + 1)]
+
+
 def faults(puzzle):
     """What is wrong with a puzzle on a `tiles` board: keys that are not its net's, numbers that do not fit the grid, typed
     cells that are no cells, a light, letter, number or mark where there is no cell, and a step of a light or a bar
@@ -214,7 +221,9 @@ def faults(puzzle):
     used += [(what, (m["x"], m["y"])) for key, what in (("marked", "a mark"), ("printed", "a printed letter")) for m in puzzle.get(key) or []]
     used += [(f"label {text!r}", (x, y)) for y, row in enumerate(puzzle["squareLabels"]) for x, text in enumerate(row) if text]
     out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
-    for who, run in lights if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
+    paths = lights[:len(puzzle["entries"])] + [(who, run) for who, run in lights[len(puzzle["entries"]):]
+                                               if not numbered(puzzle, run)]
+    for who, run in paths if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
         out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
                 if a in has and b in has and not follows(board, has, a, b, bool(about))]
