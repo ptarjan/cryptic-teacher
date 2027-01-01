@@ -451,6 +451,9 @@ def open_way(puzzle):
         said += (" The grid is filled twice, with one pattern of blacks. Each square that is not black holds two letters, that of the first "
                  "solution and then that of the second, and a clue's answer is its two lights end to end, in that order. The clues follow the "
                  "lights in reading order, all those across and then all those down.")
+    if name := open_grid.apart_of(puzzle):
+        said += (f" {name} is not printed: the answers under {name} Across and {name} Down build a square grid of their own, with bars and no black, each "
+                 "list in the order of its lights. Give those answers with no path.")
     if at := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("starred"):
         said += f" Each line under {at['heading']} starts at a square that prints {at['mark']}, one line at each."
     if many := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("ignored"):

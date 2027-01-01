@@ -462,6 +462,30 @@ def cells_counted(puzzle):
     return bool(CELLS_COUNTED.search((puzzle or {}).get("preamble") or ""))
 
 
+#: A preamble whose altered clues count what goes in, some letters of the answer skipped (Listener 4230: "the other 20 appear in
+#: alphabetical order, with wordplay and length in brackets for the grid entry, which is the defined answer with one or two
+#: letters skipped").
+SKIPPED_COUNTED = re.compile(
+    r"(?i)\bthe\s+other\s+(?P<lines>\d+)\b[^.]*\blength\s+in\s+brackets\s+for\s+the\s+grid\s+entry,\s+which\s+is\s+the\s+"
+    r"(?:defined\s+)?answer\s+with\s+one\s+or\s+two\s+letters\s+skipped\b")
+
+
+def skipped_lines(puzzle):
+    """How many clues the preamble says count a grid entry that skips one or two letters of its answer, or None."""
+    said = SKIPPED_COUNTED.search((puzzle or {}).get("preamble") or "")
+    return int(said["lines"]) if said else None
+
+
+def misskipped(count, answer, whole):
+    """What is wrong with `answer` as `whole` with one or two letters skipped, in a clue that counts `count`, or None."""
+    rest = iter(whole)
+    if len(answer) != count:
+        return f"{answer} is {len(answer)} letters, and its clue counts {count}, which the preamble says is the grid entry"
+    if len(whole) - len(answer) not in (1, 2) or not all(c in rest for c in answer):
+        return f"{answer} is not {whole} with one or two letters skipped, as the preamble says it is entered"
+    return None
+
+
 #: How a preamble says the second of two numbers printed for a clue, "(8;5)", counts nothing: it names one letter of the
 #: answer (Listener 4243).
 LETTER_NUMBERED = re.compile(r"(?i)\bnumber\s+after\s+the\s+length\s+in\s+brackets\s+indicates\s+one\s+letter\s+of\s+the\s+answer\b")

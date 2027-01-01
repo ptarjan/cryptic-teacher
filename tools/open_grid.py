@@ -743,7 +743,8 @@ def plain_faults(puzzle):
     if option(puzzle, "barred"):
         # a count the paper printed wrong is held to the runs as its row reads it (source_rows.PRINTED_COUNT_WRONG)
         meant = source_rows.meant_lines(puzzle, [item for item, _ in lines])
-        out += barred_lights.faults(puzzle, letters, [(item, at) for item, (_, at) in zip(meant, lines, strict=True)])
+        out += barred_lights.faults(puzzle, letters, [(item, at) for item, (_, at) in zip(meant, lines, strict=True)
+                                                      if not (apart_of(puzzle) and item.get("notEntered"))])     # (those build a grid of their own)
     if not full:
         return out
     if takes_parts(puzzle):
@@ -3487,6 +3488,74 @@ def row_faults(puzzle):
     return []
 
 
+#: What a page says of a second grid it gives the clues of and does not print (`apart`, Listener 4230), {} its name.
+APART_WORDS = (r"\bonly\s+Grid\s+\w+\s+is\s+shown\b", r"\b{}\s+must\s+be\s+constructed\s+from\s+its\s+clues\s+\(normal\s+and\s+in\s+the\s+usual\s+order\)")
+
+
+def apart_of(puzzle):
+    """The name of the grid the page's preamble has the solver construct from its clues (`apart` of `openGrid`), or None."""
+    said = puzzle.get("openGrid")
+    return said.get("apart") if isinstance(said, dict) else None
+
+
+def apart_said(puzzle):
+    """Whether the page has an `apart` grid and its preamble says all of APART_WORDS of it."""
+    name = apart_of(puzzle)
+    return bool(name) and all(re.search(words.format(re.escape(name)), preamble_grants.stated(puzzle), re.IGNORECASE) for words in APART_WORDS)
+
+
+def apart_lines(puzzle):
+    """{"across", "down": the lines of the `apart` grid}: those of the lists headed by its name and the direction."""
+    lists, title = {"across": [], "down": []}, ""
+    for item in puzzle.get("offGrid") or []:
+        title = item.get("heading") or title
+        for way, lines in lists.items():
+            if title.lower() == f"{apart_of(puzzle)} {way}".lower():
+                lines.append(item)
+    return lists
+
+
+def built_grids(across, down, most=2):
+    """Up to `most` of the squares of letters, as wide as the longest answer, whose lights are the answers `across` and `down`, each list in
+    the order of its lights' first squares, row by row, with every square in a light and no black: a tuple of (rows, where each answer starts)."""
+    size, out = max(map(len, [*across, *down])), []
+
+    def lay(k, letters, used, starts):
+        if len(out) == most:
+            return
+        if k == len(across) + len(down):
+            if len(letters) == size * size:
+                out.append((tuple("".join(letters[x, y] for x in range(size)) for y in range(size)), tuple(starts)))
+            return
+        level = k < len(across)
+        word = across[k] if level else down[k - len(across)]
+        after = starts[-1][::-1] if starts and k != len(across) else (-1, -1)
+        for y, x in product(range(size if level else size - len(word) + 1), range(size - len(word) + 1 if level else size)):
+            run = [(x + i, y) if level else (x, y + i) for i in range(len(word))]
+            if (y, x) > after and not any((level, sq) in used for sq in run) and all(letters.get(sq, ch) == ch for sq, ch in zip(run, word)):
+                lay(k + 1, {**letters, **dict(zip(run, word))}, used | {(level, sq) for sq in run}, [*starts, (x, y)])
+
+    lay(0, {}, frozenset(), [])
+    return out
+
+
+def apart_faults(puzzle):
+    """What is wrong with a page's `apart` grid (Listener 4230), solved or not: its preamble says APART_WORDS, and its lists, headed by its name
+    with Across and Down, hold every `notEntered` line and no other line. Once solved, their answers build one grid and no second (built_grids)."""
+    if not (name := apart_of(puzzle)):
+        return []
+    if not apart_said(puzzle):
+        return [f"openGrid apart: the preamble does not say that {name} is not shown and is to be constructed from its clues in the usual order"]
+    lists = apart_lines(puzzle)
+    lines = [item for listed in lists.values() for item in listed]
+    if not all(lists.values()) or [item for item in puzzle["offGrid"] if item.get("notEntered")] != lines:
+        return [f"openGrid apart: the lines under {name} Across and {name} Down, and no others, are `notEntered`"]
+    if not all(item.get("solution") for item in lines):
+        return []
+    many = len(built_grids(*([item["solution"] for item in listed] for listed in lists.values())))
+    return [] if many == 1 else [f"openGrid apart: the answers of {name} build {'no grid' if not many else 'more than one grid'} with its clues in the usual order"]
+
+
 def faults(puzzle):
     """What is wrong with an `openGrid` puzzle: its entries are the runs of its rows and name no line, its numbered lines
     are printed in the grid, and a solved line reads from its number the `way` the page says."""
@@ -3517,7 +3586,7 @@ def faults(puzzle):
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
         out.append("openGrid: `elided` is of a `feet` page")
-    if why := part_page_faults(puzzle) + two_fill_page_faults(puzzle):
+    if why := part_page_faults(puzzle) + two_fill_page_faults(puzzle) + apart_faults(puzzle):
         return out + why
     if way_of(puzzle) == "cited":
         out += cited_page_faults(puzzle)

@@ -1227,6 +1227,28 @@ def test_each_answer_fills_a_row_in_the_one_order_that_reads_answers_down():
     assert open_grid.row_orders(["AAA", "AAA"], [(1, 1)]) == 0 and open_grid.row_orders(["AA", "AA"], [(1, 1)]) == 2
 
 
+def test_a_grid_that_is_not_shown_is_built_from_its_clues():
+    """Listener 4230: the page prints Grid A alone, and ten clues build Grid B."""
+    across, down = ["SAE", "ONS", "NATES", "IZARD", "CHEST"], ["TONIC", "INA", "AVERS", "EMS", "TAE"]
+    assert open_grid.built_grids(across, down) == [(("TISAE", "ONSVM", "NATES", "IZARD", "CHEST"), (
+        (2, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 0), (1, 0), (3, 0), (4, 0), (2, 2)))]
+    assert not open_grid.built_grids(["ONS", "SAE", *across[2:]], down) and not open_grid.built_grids([*across[:4], "CHEAT"], down)
+    assert len(open_grid.built_grids(["AA", "AA"], ["AA", "AA"])) == 1 and len(open_grid.built_grids(["AAA", "AA", "AA"], ["AAA", "AA", "AA"])) == 2
+
+    def page(said="Only Grid A is shown. Grid B must be constructed from its clues (normal and in the usual order).", answers=(across, down), **first):
+        lines = [{"heading": "Grid A", "clue": {"text": "x"}, **first}]
+        for title, words in zip(("Across", "Down"), answers):
+            lines += [{"clue": {"text": "x"}, "notEntered": True, "solution": word} for word in words]
+            lines[-len(words)]["heading"] = f"Grid B {title}"
+        return {"preamble": said, "openGrid": {"apart": "Grid B"}, "offGrid": lines}
+
+    assert open_grid.apart_faults(page()) == []
+    assert "does not say" in open_grid.apart_faults(page(said="Only Grid A is shown."))[0]
+    assert "and no others" in open_grid.apart_faults(page(notEntered=True))[0]
+    assert "build no grid" in open_grid.apart_faults(page(answers=(down, across)))[0]
+    assert open_grid.apart_faults({"preamble": "", "openGrid": True, "offGrid": []}) == []
+
+
 def test_each_light_bends_once_and_ends_where_the_next_begins():
     """Listener 1430: a chain of lights from number to number, each with one bend, in a list of no order."""
     said = ("Every light changes direction once and only once. The last letter of each light is the initial letter of the next one. Numbers in the "

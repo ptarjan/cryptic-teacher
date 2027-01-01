@@ -679,6 +679,11 @@
        "type": "string",
        "minLength": 1
       },
+      "apart": {
+       "description": "The name of a second grid that the page gives the clues of and does not print, which the preamble has the solver construct from them (Listener 4230's \"Grid B\"). Its lines are `notEntered`, and their answers have to build one grid and no second (tools/open_grid.py apart_faults).",
+       "type": "string",
+       "minLength": 1
+      },
       "twoFills": {
        "description": "`either` only: the preamble gives the grid two solutions of one design, each with a letter in every square (Listener 1486). A full square holds the first solution's letter and then the second's, and each line has `answers` 2 and one of `alsoAnswers`.",
        "const": true

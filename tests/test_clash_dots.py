@@ -59,6 +59,18 @@ same("a count of cells", [puzzle_integrity.line_miscount(PAGE, n, "CA.S", "CAROL
      [None, "CA.S takes 4 cells, and its clue counts 6, which the preamble says are cells"])
 plain = {**PAGE, "preamble": "Answers are altered before entry."}
 same("elsewhere a count is the answer's", [bool(puzzle_integrity.line_miscount(plain, n, "CA.S", "CAROLS")) for n in (4, 6)], [True, False])
+# A page whose altered clues count an entry that skips letters of its answer (Listener 4230).
+skips = {**PAGE, "preamble": "The other 2 appear in alphabetical order, with wordplay and length in brackets for the grid entry, which is the "
+         "defined answer with one or two letters skipped."}
+same("a count of the entry that skips letters", [puzzle_integrity.line_miscount(skips, *row) for row in (
+    (4, "PATE", "PATTE"), (4, "PATE", "PLANTED"), (4, "PATE", "TAPES"), (5, "PATE", "PATTE"), (4, "PATE", None), (5, "PATE", None))], [
+    None, "PATE is not PLANTED with one or two letters skipped, as the preamble says it is entered",
+    "PATE is not TAPES with one or two letters skipped, as the preamble says it is entered",
+    "PATE is 4 letters, and its clue counts 5, which the preamble says is the grid entry", None,
+    "PATE is 4 letters, its clue counts 5: give the answer the clue counts as `from`, beside the letters entered"])
+flags = []
+puzzle_integrity.check_alterations({**skips, "offGrid": [line(str(k), "PATE", "PATTE", heading="Across") for k in range(3)]}, flags)
+same("no more lines skip than it says", [why for _, _, why in flags if "skip letters" in why], ["3 lines skip letters, and the preamble says 2 do"])
 same("other words for it", [source_rows.cells_counted({"preamble": t}) for t in (
     "The numbers in brackets refer to the lengths of grid entries.", "Numbers in brackets give the lengths of answers.")], [True, False])
 same("the packet says how to give one", (len(clash_dots.told(PAGE)), clash_dots.told(plain)), (2, []))

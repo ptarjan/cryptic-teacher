@@ -164,6 +164,11 @@ def story_faults(puzzle, lights, letters):
     return []
 
 
+def length_of(clue):
+    """The letters a clue counts, its words' counts added or the total of a count that says how many words, "(9, two words)"; 0 for none."""
+    return sum(enumeration.counts(clue.get("enumeration") or "")) or (enumeration.worded(clue.get("text")) or (0,))[0]
+
+
 def list_faults(puzzle, lights, letters, listed):
     """What is wrong with a list of clues, `listed` [(line, "across", "down" or None)], for the runs between the bars: of each length, one
     line for each run, but for the runs of two squares that `spareTwos` says are not all clued: the preamble's words, or true where the page
@@ -176,7 +181,7 @@ def list_faults(puzzle, lights, letters, listed):
     for ways in (("across", "down"),) if either else (("across",), ("down",)):
         name = ways[0] if len(ways) == 1 else "either way"
         lines = [item for item, way in listed if either or way == ways[0]]
-        counts = [sum(enumeration.counts((item.get("clue") or {}).get("enumeration") or "")) for item in lines]
+        counts = [length_of(item.get("clue") or {}) for item in lines]
         if not all(counts):
             return [*out, f"openGrid: the bars mark every light, and {counts.count(0)} clues ({name}) have no count to hold to them"]
         have, want = Counter(len(run) for way in ways for run in lights[way]), Counter(counts)

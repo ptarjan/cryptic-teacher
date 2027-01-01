@@ -960,6 +960,11 @@ STANDS = {
     # page is read. So no kept read or join changes. Reasoned, not measured on kept results.
     "1fbcd88d32943010": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "af62c952922ee9d5": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's `apart` and the count of an entry that skips letters (open_grid, barred_lights.length_of, source_rows.SKIPPED_COUNTED,
+    # Listener 4230): asked only of a page with that key or those preamble words, or whose bars are marked and a count is in words, after its page
+    # is read. So no kept read or join changes. Reasoned, not measured on kept results.
+    "cde88613e12d05de": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "c3f78a6eb75cc871": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

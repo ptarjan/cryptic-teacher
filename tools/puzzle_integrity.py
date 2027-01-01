@@ -278,7 +278,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
+from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, misskipped, skipped_lines, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -2271,7 +2271,7 @@ def loose_faults(puzzle):
     if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or "") \
             and not (all(item.get("notEntered") for item in items)
                      and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])) \
-            and not grid_parts.outside(puzzle):
+            and not grid_parts.outside(puzzle) and not open_grid.apart_said(puzzle):
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     ways = [key and key[1] for key in grid_parts.line_keys(items)]
     joined = groups.joined_lines(puzzle, lambda e: held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
@@ -3241,7 +3241,8 @@ def line_miscount(puzzle, count, answer, whole):
     goes in the grid, `whole` the answer it was altered from, or None. Where the preamble lets the two differ the count is
     the clued answer's, so a line of another length has to say that one, and of that many letters. Where the preamble says
     which letters are entered, those are what goes in (kept_letters). Where it says the counts are of the cells an entry takes
-    (source_rows.CELLS_COUNTED), the count is held to what goes in and to nothing else."""
+    (source_rows.CELLS_COUNTED), the count is held to what goes in and to nothing else. Where it says they are of an entry
+    that skips letters of its answer (source_rows.SKIPPED_COUNTED), an altered line is held to that."""
     if "openGrid" not in puzzle or not (whole or len(answer) != count):
         return None
     if open_grid.counts_squares(puzzle):
@@ -3249,6 +3250,8 @@ def line_miscount(puzzle, count, answer, whole):
     if cells_counted(puzzle):
         return (f"{answer} takes {len(answer)} cells, and its clue counts {count}, which the preamble says are cells" if len(answer) != count
                 else kept_letters.misentered(puzzle, answer, whole) if whole else None)
+    if whole and skipped_lines(puzzle) is not None:
+        return misskipped(count, answer, whole)
     if not whole:
         return (f"{answer} is {len(answer)} letters, its clue counts {count}: give the answer the clue counts as `from`, "
                 "beside the letters entered")
@@ -3272,6 +3275,8 @@ def check_alterations(puzzle, flags):
     row = counts_altered(pid, counts_said(puzzle)) if lines and "openGrid" in puzzle else None
     if row and (most := row["most"] if row["changed"] is None else row["changed"]) is not None and len(lines) > most:
         flags.append(("ALTERED", pid, f"{len(lines)} lines are altered before entry, more than the {most} the page changes"))
+    if (skipped := skipped_lines(puzzle)) is not None and len(lines) > skipped:
+        flags.append(("ALTERED", pid, f"{len(lines)} lines skip letters, and the preamble says {skipped} do"))
     for e in [*(puzzle.get("entries") or []), *lines]:
         alt = e.get("alteration")
         if not isinstance(alt, dict):
