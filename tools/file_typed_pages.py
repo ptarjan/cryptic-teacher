@@ -173,6 +173,7 @@ import punctuation
 import puzzle_write
 import reader_env
 import renamed_ids
+import run_lights
 import saved_scans
 import settled_grid
 import source_rows
@@ -7593,7 +7594,8 @@ def unfiled_lines(puzzle, folders, stem, table=None):
         return m and f"{m[2]}-{'across' if m[1] == 'A' else 'down'}" in silent
     lost, filed = [], len(puzzle.get("offGrid") or ())
     # a `coordinateNames` page's lines are typed loose, each name its own light's (coordinate_puzzle)
-    if "numberedParts" in puzzle or puzzle.get("coordinateNames"):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
+    # so are a page's whose labels are its lights' squares (run_lights.puzzle_body)
+    if "numberedParts" in puzzle or puzzle.get("coordinateNames") or run_lights.laid(puzzle):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
         filed += sum(bool(e["clue"].get("text")) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")
@@ -12414,6 +12416,19 @@ def main(argv=None):
                     # no light has a clue of its own to name its readers by: TYPED_PAGES takes those who typed the list
                     gale_page(pid, fgl.TOOL, puzzle, own, by or {"offGrid": list(pages[pid])})
                     return
+            if run_lights.named_by_runs(loose) and not laid["clues"]:    # each label is its light's squares (Listener 1103)
+                seen, why = shape_values(cache["shapes"].get(pid) or {})
+                blank, why = (None, why) if why else blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, True)
+                if not why:
+                    body, why = run_lights.puzzle_body(loose, (seen or {}).get("edgeLabels"), blank, preamble)
+                if not why:
+                    puzzle = {**fgl.build(laid, blank), **body, **({"preamble": preamble} if preamble else {})}
+                    why = mark_page(pid, puzzle)
+                if why:
+                    row["result"] = why
+                    return
+                gale_page(pid, fgl.TOOL, puzzle, own, by or {"entries": list(pages[pid])})
+                return
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             rows_, why = loose_page_grid(fgl, told, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid,
                                          preamble, carried, groups, sourced=pid in grid_told)
