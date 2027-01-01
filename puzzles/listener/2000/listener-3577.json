@@ -6,6 +6,13 @@
  "date": "2000-08-05",
  "preamble": "Clues are in three groups. Group A clues lead to two answers, thematically linked. Group B are double clues, sometimes thematic. Group C clues are in pairs with one clue in each pair having a misprint in the definition; these misprints provide a hint to the theme. Solvers must discover to which side of the grid each Group B and C solution belongs.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "OVERLAPPED",
+   "kind": "misprint",
+   "order": "clues"
+  }
+ ],
  "looseClues": true,
  "dimensions": {
   "cols": 13,
@@ -701,7 +708,79 @@
     "text": "Clean round the bend, English soldiers (drunk by the sound of it) encircle compound with iron",
     "enumeration": "6,9"
    },
-   "solution": "ENLACEMENTITE"
+   "solution": "ENLACEMENTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encircle",
+      "at": 66
+     },
+     {
+      "text": "compound with iron",
+      "at": 75
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round the bend",
+         "at": 6,
+         "note": "round the bend is slang for crazy, so the letters go haywire"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clean",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 22,
+       "gives": "E"
+      },
+      {
+       "words": "soldiers",
+       "at": 30,
+       "gives": "MEN",
+       "note": "soldiers are the men of an army, as in officers and men"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TITE",
+       "indicators": [
+        {
+         "text": "by the sound of it",
+         "at": 46,
+         "note": "by the sound of it asks for a word as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drunk",
+         "at": 40,
+         "gives": "TIGHT",
+         "note": "tight is slang for drunk"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sober troops have driven past a corner and, tipsy, surround an enclosure that has iron in it.",
+     "walkthrough": "'Clean' looks like a description of the soldiers, and 'compound' like a fenced camp; here it is chemistry.",
+     "definitionFit": "To encircle is to entwine or wrap about, and the compound is iron carbide, a hard constituent of steel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compound"
+    }
+   }
   },
   {
    "label": "12",
@@ -710,7 +789,46 @@
     "text": "Goat to taunt the old cat with yesterday's bird?",
     "enumeration": "4,4"
    },
-   "solution": "GIBEX"
+   "solution": "GIBEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goat",
+      "at": 0
+     },
+     {
+      "text": "to taunt",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the old cat",
+       "at": 14,
+       "gives": "GIB",
+       "note": "a gib is an old word for a tomcat"
+      },
+      {
+       "words": "yesterday's bird",
+       "at": 31,
+       "gives": "EX",
+       "note": "bird is British slang for a girlfriend, so yesterday's is a former partner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goat is brought in to tease an elderly cat, using a bird left over from the day before.",
+     "walkthrough": "'Bird' sits among animals but is British slang for a girlfriend.",
+     "definitionFit": "One is a wild mountain animal with long curved horns, the other means to jeer at someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "label": "18",
@@ -719,7 +837,88 @@
     "text": "One who sets out network, adroit in changing uncapped boiler of a violet-grey colour",
     "enumeration": "8,10"
    },
-   "solution": "GRIDELINEATOR"
+   "solution": "GRIDELINEATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who sets out",
+      "at": 0
+     },
+     {
+      "text": "of a violet-grey colour",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "network",
+       "at": 17,
+       "gives": "GRID",
+       "note": "a grid is a network, as of power lines"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 33,
+         "note": "in means one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "changing",
+           "at": 36,
+           "note": "changing means the letters are altered in their order"
+          }
+         ],
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "uncapped",
+             "at": 45,
+             "note": "uncapped means the top is taken off, so the opening letter goes"
+            }
+           ],
+           "parts": [
+            {
+             "words": "boiler",
+             "at": 54
+            },
+            {
+             "gives": "B"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "adroit",
+         "at": 26,
+         "gives": "NEAT",
+         "note": "neat can mean adroit or deft, as in a neat trick"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled heating engineer plans a system of pipes while replacing a topless mauve boiler.",
+     "walkthrough": "'Sets out network' reads as one phrase; split it after 'out', since the network belongs to the wordplay.",
+     "definitionFit": "The person is someone who outlines or portrays, and the colour is an old name from the French for flax-grey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "network"
+    }
+   }
   },
   {
    "label": "20",
@@ -728,7 +927,76 @@
     "text": "Centre of excellence is a repository for a 100 yard of decorated fabric in carboxylic acid",
     "enumeration": "4,4"
    },
-   "solution": "LACYL"
+   "solution": "LACYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of decorated fabric",
+      "at": 52
+     },
+     {
+      "text": "in carboxylic acid",
+      "at": 72
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is a repository for",
+       "at": 21,
+       "note": "a repository stores things, so one piece holds the others within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Centre of",
+         "at": 0,
+         "note": "centre of means only the letters at the heart are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "excellence",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 41,
+         "gives": "A"
+        },
+        {
+         "words": "100",
+         "at": 43,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        },
+        {
+         "words": "yard",
+         "at": 47,
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top institution stores a long length of ornate cloth soaking in a chemical.",
+     "definitionFit": "The first describes something like delicate openwork, and the second is the radical left when such an acid loses its hydroxyl group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Centre"
+    }
+   }
   },
   {
    "label": "24",
@@ -737,7 +1005,45 @@
     "text": "Plans all at sea, I sailed towards the setting sun",
     "enumeration": "5,6"
    },
-   "solution": "IDEASIL"
+   "solution": "IDEASIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plans",
+      "at": 0
+     },
+     {
+      "text": "towards the setting sun",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all at sea",
+       "at": 6,
+       "note": "all at sea means confused, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I sailed",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's schemes are in confusion as they voyage west at dusk.",
+     "walkthrough": "'Towards the setting sun' seems to mean west; it is a Scottish Gaelic word for moving the way the sun goes, clockwise.",
+     "definitionFit": "Plans are notions in the mind, and sunwise motion follows the sun's path from east to west."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "label": "30",
@@ -746,7 +1052,83 @@
     "text": "Decide to prevent movement of remains holding last of useful ores",
     "enumeration": "9,8"
    },
-   "solution": "DETERMINERALS"
+   "solution": "DETERMINERALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decide",
+      "at": 0
+     },
+     {
+      "text": "ores",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to prevent",
+       "at": 7,
+       "gives": "DETER",
+       "note": "to deter is to prevent or discourage"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 38,
+         "note": "holding means one piece has another in its grip"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "movement of",
+           "at": 18,
+           "note": "movement of means the letters are shifted about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "remains",
+           "at": 30
+          }
+         ]
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last of",
+           "at": 46,
+           "note": "last of means only the closing letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "useful",
+           "at": 54
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resolves to stop the shifting of a deposit containing the final workable ore.",
+     "walkthrough": "'Decide to prevent' runs together, but the first word is one definition on its own.",
+     "definitionFit": "To decide is to settle or resolve something, and ores are natural substances dug from the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remains"
+    }
+   }
   },
   {
    "label": "32",
@@ -755,7 +1137,60 @@
     "text": "A particle, adjective and noun, somehow I coin a metrical foot",
     "enumeration": "5,5"
    },
-   "solution": "ANIONIC"
+   "solution": "ANIONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A particle",
+      "at": 0
+     },
+     {
+      "text": "a metrical foot",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "adjective",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "noun",
+       "at": 26,
+       "gives": "N"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 32,
+         "note": "somehow means in one way or another, so the letters may take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I coin",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammarian lists parts of speech and manages to invent a unit of verse.",
+     "walkthrough": "'Particle' beside 'adjective' and 'noun' sounds like grammar; it belongs to physics.",
+     "definitionFit": "The particle is a negatively charged one, and the foot is a unit of Greek or Latin verse of two long and two short syllables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "particle"
+    }
+   }
   },
   {
    "label": "36",
@@ -764,7 +1199,67 @@
     "text": "Good gin drunk while hot for snap engagement",
     "enumeration": "3,5"
    },
-   "solution": "GIGNASH"
+   "solution": "GIGNASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snap",
+      "at": 29
+     },
+     {
+      "text": "engagement",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "drunk",
+         "at": 9,
+         "note": "drunk means unsteady, so the letters stagger into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "while",
+       "at": 15,
+       "gives": "AS",
+       "note": "as can mean while, at the same time that"
+      },
+      {
+       "words": "hot",
+       "at": 21,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quality spirits, taken warm, lead to a hasty promise of marriage.",
+     "walkthrough": "'Snap engagement' looks like a rushed betrothal; it is two definitions side by side.",
+     "definitionFit": "To snap is to strike the teeth together, and an engagement can be a musician's booking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "heading": "ACROSS — GROUP B",
@@ -778,7 +1273,86 @@
     "text": "Old style series follows river policeman returning Chinese native's station",
     "enumeration": "6,6"
    },
-   "solution": "TANNAHROSSER"
+   "solution": "TANNAHROSSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "policeman",
+      "at": 31
+     },
+     {
+      "text": "station",
+      "at": 68
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 17,
+       "note": "follows means one thing comes later than another in the line"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 41,
+         "note": "returning means going back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Chinese",
+           "at": 51,
+           "gives": "HAN",
+           "note": "the Han are the majority ethnic group of China"
+          },
+          {
+           "words": "native's",
+           "at": 59,
+           "gives": "NAT",
+           "note": "nat. is a dictionary abbreviation for native"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "river",
+       "at": 25,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "Old style",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the abbreviation for Old Style, used of Julian calendar dates"
+      },
+      {
+       "words": "series",
+       "at": 10,
+       "gives": "SER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vintage television drama trails a river cop on the way back to a Chinese local's base.",
+     "walkthrough": "Two clues run together here, splitting after 'policeman'; the second clue's answer comes first.",
+     "definitionFit": "The policeman is an old slang spelling usually seen with a double Z, and the station is an Indian police post."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "series"
+    }
+   }
   },
   {
    "label": "11,13",
@@ -791,7 +1365,83 @@
     "text": "Strong smelling plants sure upset cooking oil with carbon in places",
     "enumeration": "4,4"
    },
-   "solution": "LOCIRUES"
+   "solution": "LOCIRUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong smelling plants",
+      "at": 0
+     },
+     {
+      "text": "places",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 58,
+         "note": "in means one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "cooking",
+           "at": 34,
+           "note": "cooking changes the ingredients, so the letters are transformed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "oil",
+           "at": 42
+          }
+         ]
+        },
+        {
+         "words": "carbon",
+         "at": 51,
+         "gives": "C",
+         "note": "C is the chemical symbol for carbon"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 28,
+         "note": "upset means disturbed, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sure",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pungent herbs have certainly spoilt the frying oil, leaving burnt patches.",
+     "walkthrough": "Two clues run together, splitting after 'upset'; the second clue's answer comes first.",
+     "definitionFit": "The plants are bitter evergreen herbs, and places is the plain sense of a Latin plural used in mathematics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooking"
+    }
+   }
   },
   {
    "label": "19,21",
@@ -804,7 +1454,76 @@
     "text": "A freezing stage finds rector, in middle of lesson, with excerpt from poem agitating priests",
     "enumeration": "4,4"
    },
-   "solution": "RISSMAGI"
+   "solution": "RISSMAGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A freezing stage",
+      "at": 0
+     },
+     {
+      "text": "priests",
+      "at": 85
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rector",
+       "at": 23,
+       "gives": "R"
+      },
+      {
+       "words": "in",
+       "at": 31,
+       "gives": "I",
+       "note": "i' is a clipped form of in, found in dialect and Shakespeare"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 34,
+         "note": "middle of means only the central letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lesson",
+         "at": 44
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "excerpt from",
+         "at": 57,
+         "note": "an excerpt is a passage taken out of a longer text, so a run of letters is lifted out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poem agitating",
+         "at": 70
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman, teaching in a bitterly cold theatre, reads verse that disturbs the clergy.",
+     "walkthrough": "Two clues run together, splitting after 'lesson'. The short i' for 'in' is an old poetic form.",
+     "definitionFit": "The stage is the third glaciation of the Alps, and the priests are those of ancient Persia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "label": "22,26",
@@ -817,7 +1536,52 @@
     "text": "Pat (Scottish) chasing Arab once round a circuit (part of a curve)",
     "enumeration": "3,3"
    },
-   "solution": "ARCLAP"
+   "solution": "ARCLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once round a circuit",
+      "at": 28
+     },
+     {
+      "text": "part of a curve",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "chasing",
+       "at": 15,
+       "note": "chasing means running behind, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arab",
+       "at": 23,
+       "gives": "AR",
+       "note": "Ar. is an abbreviation for Arab or Arabic"
+      },
+      {
+       "words": "Pat (Scottish)",
+       "at": 0,
+       "gives": "CLAP",
+       "note": "in Scots, to clap an animal is to pat or stroke it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot called Pat pursues an Arab horse one time around the bend of a racetrack.",
+     "walkthrough": "'Arab once' tempts as an old word for an Arab; 'once' starts one of the definitions.",
+     "definitionFit": "Once round is a single tour of a racetrack, and the other is a segment of a circle's edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pat"
+    }
+   }
   },
   {
    "label": "31,33",
@@ -830,7 +1594,44 @@
     "text": "Corrupt orator starts row",
     "enumeration": "3,3"
    },
-   "solution": "OARROT"
+   "solution": "OARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corrupt",
+      "at": 0
+     },
+     {
+      "text": "row",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "starts",
+       "at": 15,
+       "note": "to start can mean to jump or be displaced, so the letters shift from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "orator",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked public speaker sets off an argument.",
+     "walkthrough": "'Corrupt' wants to be the anagram signal, but it is a definition; 'starts', in the sense of jumps out of place, does that work.",
+     "definitionFit": "To corrupt is to decay or spoil, and to row is to propel a boat with a blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "label": "35,37",
@@ -843,7 +1644,44 @@
     "text": "Mark pities changing Greek character",
     "enumeration": "3,3"
    },
-   "solution": "PSITIE"
+   "solution": "PSITIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     },
+     {
+      "text": "Greek character",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 12,
+       "note": "changing means the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pities",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Mark feels sorry for a Greek man whose personality is altering.",
+     "walkthrough": "'Mark' looks like a man's name, and 'character' like a person.",
+     "definitionFit": "The mark is the curved line joining two notes in music, and the character is the last but one in the Greek alphabet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "label": "38,39",
@@ -856,7 +1694,90 @@
     "text": "DJ William leaves billet-doux badly written, something prickly to tantalise lover at first",
     "enumeration": "6,6"
    },
-   "solution": "TUXEDOTEASEL"
+   "solution": "TUXEDOTEASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "DJ",
+      "at": 0
+     },
+     {
+      "text": "something prickly",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly written",
+         "at": 30,
+         "note": "badly written means set down wrongly, so the letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leaves",
+           "at": 11,
+           "note": "leaves means goes away, so these letters depart"
+          }
+         ],
+         "parts": [
+          {
+           "words": "billet-doux",
+           "at": 18
+          },
+          {
+           "words": "William",
+           "at": 3,
+           "gives": "BILL",
+           "note": "Bill is a short form of William"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "tantalise",
+       "at": 66,
+       "gives": "TEASE",
+       "note": "to tease is to tantalise"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 82,
+         "note": "at first means only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lover",
+         "at": 76
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disc jockey leaves a clumsy love letter and a spiky gift to provoke his sweetheart.",
+     "walkthrough": "'DJ' looks like the man spinning records, but in Britain it also stands for dinner jacket.",
+     "definitionFit": "A dinner jacket is American formal evening wear, and the prickly thing is a plant whose heads were used to raise the nap on cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "DJ"
+    }
+   }
   },
   {
    "heading": "DOWN — GROUP C",
@@ -869,7 +1790,45 @@
     "text": "Ordinance once lacking positive reply from the Pope",
     "enumeration": "8"
    },
-   "solution": "RESCRIPT"
+   "solution": "RESCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reply from the Pope",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 15,
+       "note": "lacking means being without, so something is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ordinance once",
+       "at": 0,
+       "gives": "PRESCRIPT",
+       "note": "a prescript is an old word for an ordinance or direction"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church law once failed to win the Vatican's approval.",
+     "walkthrough": "'Positive reply' seems a unit, but 'positive' belongs to the wordplay.",
+     "definitionFit": "It is the official answer of a pope or emperor to a question of law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "positive"
+    }
+   }
   },
   {
    "among": [
@@ -880,7 +1839,75 @@
     "text": "Pointed message mate composed about legislative take",
     "enumeration": "8"
    },
-   "solution": "TELEGRAM"
+   "solution": "TELEGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pointed message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 21,
+         "note": "composed means put together, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mate",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "legislative",
+         "at": 36,
+         "gives": "LEG",
+         "note": "leg. is an abbreviation for legislative"
+        },
+        {
+         "words": "take",
+         "at": 48,
+         "gives": "R",
+         "note": "R stands for the Latin recipe, meaning take, on prescriptions"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend wrote a barbed note concerning a parliamentary rake-off.",
+     "walkthrough": "The definition has a misprint: 'Pointed' should be 'Printed'.",
+     "definitionFit": "With 'Printed' for 'Pointed', it is a wired communication delivered typed on a paper form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pointed"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "O",
+     "at": 1
+    }
+   }
   },
   {
    "label": "2,8",
@@ -892,7 +1919,62 @@
     "text": "Old-fashioned coving: a final piece of decoration agreed upon",
     "enumeration": "4"
    },
-   "solution": "ANON"
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned coving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22,
+       "gives": "A"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "final piece of",
+         "at": 24,
+         "note": "final piece of means only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decoration",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "agreed upon",
+       "at": 50,
+       "gives": "ON",
+       "note": "on can mean agreed, as when a bet or a deal is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traditional plaster moulding is the finishing touch that everyone wanted for the room.",
+     "walkthrough": "The definition has a misprint: 'coving' should be 'coming'.",
+     "definitionFit": "With 'coming' for 'coving', it is the reply of a servant or waiter in Shakespeare's day, on the way at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coving"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "M",
+     "printed": "V",
+     "at": 16
+    }
+   }
   },
   {
    "among": [
@@ -903,7 +1985,42 @@
     "text": "The highest string held up a giant",
     "enumeration": "4"
    },
-   "solution": "ETEN"
+   "solution": "ETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a giant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "held up",
+       "at": 19,
+       "note": "in a down entry, held up means the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The highest string",
+       "at": 0,
+       "gives": "NETE",
+       "note": "the nete was the highest string, or its note, on the ancient Greek lyre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The topmost cord was strong enough to support an enormous person.",
+     "walkthrough": "A violin's top string, E, is the tempting start; the string needed is on a Greek lyre.",
+     "definitionFit": "It is an old word for a monstrously large being, also spelt ettin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "string"
+    }
+   }
   },
   {
    "label": "3,7",
@@ -915,7 +2032,58 @@
     "text": "Nymphs dash in a spring, hard to be ignored",
     "enumeration": "6"
    },
-   "solution": "NAIADS"
+   "solution": "NAIADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nymphs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spring",
+       "at": 17,
+       "note": "spring means leap about, so the letters jump into new places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to be ignored",
+         "at": 30,
+         "note": "to be ignored means left out of account, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dash in a",
+         "at": 7
+        },
+        {
+         "words": "hard",
+         "at": 25,
+         "gives": "H",
+         "note": "H is the abbreviation for hard, as on pencils"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water maidens run about in a fountain that is difficult to overlook.",
+     "walkthrough": "'Spring' suits the watery scene, but it is a verb here.",
+     "definitionFit": "In Greek myth these are the female spirits of rivers and fountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "among": [
@@ -926,7 +2094,69 @@
     "text": "Smell flower stalk possessing last traces of summer aroma",
     "enumeration": "6"
    },
-   "solution": "STREAM"
+   "solution": "STREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smell flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "possessing",
+       "at": 19,
+       "note": "possessing means having within, so other letters are held inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stalk",
+       "at": 13,
+       "gives": "STEM",
+       "note": "a stem is the stalk of a plant"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last traces of",
+         "at": 30,
+         "note": "last traces of means only the closing letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "summer",
+         "at": 45
+        },
+        {
+         "words": "aroma",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sniff a bloom whose stalk still holds the final hint of warm-weather scent.",
+     "walkthrough": "The definition has a misprint: 'Smell' should be 'Small'. The two letters taken go into separate places in the stalk.",
+     "definitionFit": "With 'Small' for 'Smell', a flower is something that flows, here a brook."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "E",
+     "at": 2
+    }
+   }
   },
   {
    "label": "4,6",
@@ -938,7 +2168,62 @@
     "text": "Pollarded birch, for example, with fine bark",
     "enumeration": "4"
    },
-   "solution": "REEF"
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bark",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Pollarded",
+         "at": 0,
+         "note": "to pollard is to cut off the top, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "birch, for example",
+         "at": 10,
+         "gives": "TREE",
+         "note": "a birch is an example of a tree"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "fine",
+       "at": 35,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lopped tree, perhaps a silver one, has an attractive outer covering.",
+     "walkthrough": "The definition has a misprint: 'bark' should be 'bank'.",
+     "definitionFit": "With 'bank' for 'bark', it is a ridge of rock, sand or coral near the surface of the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "R",
+     "at": 42
+    }
+   }
   },
   {
    "among": [
@@ -949,7 +2234,53 @@
     "text": "Primarily, he enjoys inevitable responsibility",
     "enumeration": "4"
    },
-   "solution": "HEIR"
+   "solution": "HEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primarily, he enjoys inevitable responsibility",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Primarily",
+       "at": 0,
+       "note": "primarily can mean at the start, so only opening letters count"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he",
+       "at": 11
+      },
+      {
+       "words": "enjoys",
+       "at": 14
+      },
+      {
+       "words": "inevitable",
+       "at": 21
+      },
+      {
+       "words": "responsibility",
+       "at": 32
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man chiefly relishes duties that are bound to come his way.",
+     "walkthrough": "The whole clue is both the wordplay and the definition.",
+     "definitionFit": "Someone next in line to inherit will have the duties of an estate or throne fall to them in time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Primarily"
+    }
+   }
   },
   {
    "label": "14,17",
@@ -961,7 +2292,83 @@
     "text": "Resolute people almost obstruct contests about a bit of titillation",
     "enumeration": "9"
    },
-   "solution": "STALWARTS"
+   "solution": "STALWARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolute people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 16,
+         "note": "almost means not quite all, so the closing letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "obstruct",
+         "at": 23,
+         "gives": "STALL",
+         "note": "to stall someone is to obstruct or delay them"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 41,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "contests",
+         "at": 32,
+         "gives": "WARS",
+         "note": "wars are armed contests"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a bit of",
+           "at": 47,
+           "note": "a bit of means just a small part, here the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "titillation",
+           "at": 56
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Determined campaigners nearly block competitions over some mild sauciness.",
+     "definitionFit": "They are firm, loyal supporters who do not waver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contests"
+    }
+   }
   },
   {
    "among": [
@@ -972,7 +2379,65 @@
     "text": "Peter's life? Tribute to religious instruction in snapshots!",
     "enumeration": "9"
    },
-   "solution": "PISCATRIX"
+   "solution": "PISCATRIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peter's life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 47,
+       "note": "in means one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snapshots",
+       "at": 50,
+       "gives": "PIX",
+       "note": "pix is an informal spelling of pics, short for pictures"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Tribute",
+         "at": 14,
+         "gives": "SCAT",
+         "note": "scat is an old word for a tribute or tax, once paid in Orkney and Shetland"
+        },
+        {
+         "words": "religious instruction",
+         "at": 25,
+         "gives": "RI",
+         "note": "RI is the abbreviation for religious instruction, a school subject"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Photographs of the saint's career honour the teaching of scripture.",
+     "walkthrough": "The definition has a misprint: 'life' should be 'wife'.",
+     "definitionFit": "With 'wife' for 'life', Saint Peter was a fisherman, so his spouse might be called a fisherwoman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "life"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "W",
+     "printed": "L",
+     "at": 8
+    }
+   }
   },
   {
    "label": "15,16",
@@ -984,7 +2449,69 @@
     "text": "Joiner, not too hot, put up doorpost — nearly",
     "enumeration": "6"
    },
-   "solution": "WELDER"
+   "solution": "WELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joiner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 21,
+         "note": "in a down entry, put up means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not too hot",
+         "at": 8,
+         "gives": "LEW",
+         "note": "lew is a dialect word for tepid or lukewarm"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 39,
+         "note": "nearly means not quite all, so the closing letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doorpost",
+         "at": 28,
+         "gives": "DERN",
+         "note": "a dern is a dialect word for a doorpost"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter, working in mild weather, has almost finished installing a door frame.",
+     "walkthrough": "'Joiner' suggests a carpenter, but this one works with metal.",
+     "definitionFit": "This worker joins pieces of metal by fusing them with heat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joiner"
+    }
+   }
   },
   {
    "among": [
@@ -995,7 +2522,54 @@
     "text": "Mad rock from Prince leading a select group",
     "enumeration": "6"
    },
-   "solution": "PELITE"
+   "solution": "PELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 21,
+       "note": "leading means going in front, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prince",
+       "at": 14,
+       "gives": "P"
+      },
+      {
+       "words": "a select group",
+       "at": 29,
+       "gives": "ELITE",
+       "note": "an elite is a chosen or select group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pop star Prince fronts a hand-picked band playing wild music.",
+     "walkthrough": "The definition has a misprint: 'Mad' should be 'Mud'. The rock is geology, not music.",
+     "definitionFit": "With 'Mud' for 'Mad', it is a geologist's term for any rock formed from clay or fine silt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rock"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "U",
+     "printed": "A",
+     "at": 1
+    }
+   }
   },
   {
    "label": "23,27",
@@ -1007,7 +2581,39 @@
     "text": "Ancient recorders discovered in Château Loiret",
     "enumeration": "5"
    },
-   "solution": "AULOI"
+   "solution": "AULOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient recorders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 18,
+       "note": "discovered in means found within, so look along the letters of the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Château Loiret",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Very old instruments, or old scribes, have turned up in a French castle.",
+     "definitionFit": "These are the double-reed pipes played in classical Greece, loosely likened to the woodwind recorder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recorders"
+    }
+   }
   },
   {
    "among": [
@@ -1024,7 +2630,54 @@
      }
     ]
    },
-   "solution": "RHEAS"
+   "solution": "RHEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ramps",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered by",
+       "at": 8,
+       "note": "covered by means wrapped in, so one piece has another around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gardening club's",
+       "at": 19,
+       "gives": "RHS",
+       "note": "the RHS is the Royal Horticultural Society, Britain's leading gardening charity"
+      },
+      {
+       "words": "Channel",
+       "at": 0,
+       "gives": "EA",
+       "note": "an ea is a dialect word for a drainage channel in the Fens of eastern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ditch is hidden beneath the sloping boards of a horticultural society.",
+     "walkthrough": "The definition has a misprint: 'ramps' should be 'ramis'.",
+     "definitionFit": "With 'ramis' for 'ramps', these are Asian plants of the nettle family that yield a strong fibre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ramps"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "P",
+     "at": 43
+    }
+   }
   },
   {
    "label": "24,25",
@@ -1035,7 +2688,55 @@
    "clue": {
     "text": "I see a sudden rise in the tide, not entirely indicating a cold spell? (6, two words)"
    },
-   "solution": "ICEAGE"
+   "solution": "ICEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cold spell",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I see",
+       "at": 0,
+       "gives": "IC",
+       "note": "the two letters, said by name, are shorthand for I see"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not entirely",
+         "at": 33,
+         "note": "not entirely means cut short, so the closing letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a sudden rise in the tide",
+         "at": 6,
+         "gives": "EAGER",
+         "note": "an eager, usually spelt eagre, is a tidal wave running up a river"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on the shore notices the water surge and wonders whether chilly weather is coming.",
+     "definitionFit": "It is a very long cold spell indeed, when glaciers spread over much of the land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "among": [
@@ -1046,7 +2747,58 @@
     "text": "European punk? Look right Charlie with an expression of surprise",
     "enumeration": "6"
    },
-   "solution": "LORCHA"
+   "solution": "LORCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European punk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 15,
+       "gives": "LO",
+       "note": "lo is an old word meaning look"
+      },
+      {
+       "words": "right",
+       "at": 20,
+       "gives": "R"
+      },
+      {
+       "words": "Charlie",
+       "at": 26,
+       "gives": "C",
+       "note": "Charlie is C in the NATO phonetic alphabet"
+      },
+      {
+       "words": "an expression of surprise",
+       "at": 39,
+       "gives": "HA",
+       "note": "ha is an exclamation of surprise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a continental with a mohican to a startled friend called Charlie.",
+     "walkthrough": "The definition has a misprint: 'punk' should be 'junk', the Chinese sailing boat.",
+     "definitionFit": "With 'junk' for 'punk', it is a light vessel with a hull of European build but Chinese rigging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "punk"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "J",
+     "printed": "P",
+     "at": 9
+    }
+   }
   },
   {
    "label": "28,29",
@@ -1058,7 +2810,69 @@
     "text": "I'm one turning up to attend to a crone",
     "enumeration": "5"
    },
-   "solution": "AMIGO"
+   "solution": "AMIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crone",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 8,
+         "note": "in a down entry, turning up means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "I'm",
+           "at": 0,
+           "gives": "IM"
+          },
+          {
+           "words": "one",
+           "at": 4,
+           "gives": "A",
+           "note": "a can mean one, as in a pound"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "to attend",
+       "at": 19,
+       "gives": "GO",
+       "note": "to go to something, such as a school or church, is to attend it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carer says they are arriving to look after an old woman.",
+     "walkthrough": "The definition has a misprint: 'crone' should be 'crony'.",
+     "definitionFit": "With 'crony' for 'crone', it is the Spanish word for a friend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attend"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "Y",
+     "printed": "E",
+     "at": 38
+    }
+   }
   },
   {
    "among": [
@@ -1069,7 +2883,51 @@
     "text": "Widow's stipend in India money close to heart",
     "enumeration": "5"
    },
-   "solution": "ANNAT"
+   "solution": "ANNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Widow's stipend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in India money",
+       "at": 16,
+       "gives": "ANNA",
+       "note": "an anna was a coin in India, a sixteenth of a rupee"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close to",
+         "at": 31,
+         "note": "the close is the end, so only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heart",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bereaved woman's allowance, paid in rupees, is something she cherishes.",
+     "walkthrough": "'Close' is the noun, rhyming with 'rose', not the adjective.",
+     "definitionFit": "In Scots law it was the half-year's pay due to a parish minister's family after his death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "label": "31,34",
@@ -1081,7 +2939,46 @@
     "text": "Arabian dill: an ingredient of matelote",
     "enumeration": "3"
    },
-   "solution": "TEL"
+   "solution": "TEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arabian dill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "an ingredient of",
+       "at": 14,
+       "note": "an ingredient is a part of the mixture, so the letters are found within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "matelote",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Middle Eastern herb goes into a French fish stew.",
+     "walkthrough": "The definition has a misprint: 'dill' should be 'hill'.",
+     "definitionFit": "With 'hill' for 'dill', it is the Arabic word for a mound, as on many archaeological sites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dill"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "H",
+     "printed": "D",
+     "at": 8
+    }
+   }
   },
   {
    "among": [
@@ -1092,7 +2989,29 @@
     "text": "Choose very well indeed",
     "enumeration": "3"
    },
-   "solution": "OPT"
+   "solution": "OPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose",
+      "at": 0,
+      "meaning": "to make a decision in favour of something"
+     },
+     {
+      "text": "very well indeed",
+      "at": 7,
+      "meaning": "a dictionary abbreviation of the Latin optime, which means very well indeed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one piece of advice; cut it after the first word, and the rest translates a shortened Latin adverb.",
+     "definitionFit": "To choose is to pick one course over another, and the second is a short form of a Latin adverb of high praise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   }
  ]
 }

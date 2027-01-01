@@ -18,8 +18,108 @@
   "origin": "model",
   "model": "opus",
   "date": "2027-01-01",
-  "check": "32 entries, 56 crossings, 0 conflicts"
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "SOUNDS",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SWELL",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "GALUMPH",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SPOILS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "INACTION",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SPOTCASH",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LEGATO",
+    "sure": 92,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "MIDDLEMAN",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ATTIC",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "BELLOWS",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "PASSAGES",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FAREWELL",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "HIDE",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "HOLDALL",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ARMOUR",
+    "sure": 94,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BELLBIRDS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "GOESUP",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SPLITS",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "ALLSORTS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -33,7 +133,52 @@
     "text": "American motorways start to age from bad management",
     "enumeration": "8"
    },
-   "solution": "MISUSAGE"
+   "solution": "MISUSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad management",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "start to",
+       "at": 19,
+       "note": "start to means standing at the beginning, so what has come so far is placed ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motorways",
+       "at": 9,
+       "gives": "MIS",
+       "note": "the M1 is a British motorway, and its figure 1 is written as I; more than one adds an S"
+      },
+      {
+       "words": "American",
+       "at": 0,
+       "gives": "US"
+      },
+      {
+       "words": "age",
+       "at": 28,
+       "gives": "AGE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roads in the United States are growing old because nobody looks after them.",
+     "walkthrough": "The motorways are British, so 'American' is a separate piece and not a description of them.",
+     "definitionFit": "To handle something wrongly or improperly is to manage it badly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 1,
@@ -47,7 +192,60 @@
     "text": "Foreign lady, a mother takes me in — just the opposite",
     "enumeration": "6"
    },
-   "solution": "MADAME"
+   "solution": "MADAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 23,
+       "note": "one thing that takes another holds it, so one piece goes round another"
+      },
+      {
+       "text": "in — just the opposite",
+       "at": 32,
+       "note": "the last words turn the stated arrangement round: what seemed to be the holder is really the one held"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 29
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14
+        },
+        {
+         "words": "mother",
+         "at": 16,
+         "gives": "DAM",
+         "note": "a dam is a mother, especially of an animal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from abroad is taken into somebody's home, or perhaps does the taking.",
+     "walkthrough": "Read as far as 'in' and the containment is the wrong way round; the closing phrase corrects it.",
+     "definitionFit": "It is the French form of address for a married woman, so foreign to an English speaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 2,
@@ -61,7 +259,29 @@
     "text": "Noises from inlets",
     "enumeration": "6"
    },
-   "solution": "SOUNDS"
+   "solution": "SOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noises",
+      "at": 0,
+      "meaning": "things that are heard"
+     },
+     {
+      "text": "inlets",
+      "at": 12,
+      "meaning": "narrow stretches of sea reaching into the land, as at Plymouth"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Inlets' is the geographical sense, familiar from Plymouth's harbour in the south-west of England.",
+     "definitionFit": "One sense is what the ear picks up; the other is narrow sea passages on a map."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Noises"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,7 +295,29 @@
     "text": "The crescendo is just dandy!",
     "enumeration": "5"
    },
-   "solution": "SWELL"
+   "solution": "SWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The crescendo",
+      "at": 0,
+      "meaning": "a gradual growth in loudness, in music"
+     },
+     {
+      "text": "just dandy",
+      "at": 17,
+      "meaning": "fine, excellent, in informal American speech"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Dandy' also works as a noun, since a fashionable gentleman was once called by the same word.",
+     "definitionFit": "Music getting louder gives the noun; the old slang for splendid gives the adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dandy"
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +331,33 @@
     "text": "Bound along like the Jabberwock's slayer",
     "enumeration": "7"
    },
-   "solution": "GALUMPH"
+   "solution": "GALUMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound along like the Jabberwock's slayer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bound along like the Jabberwock's slayer",
+       "at": 0,
+       "note": "in Lewis Carroll's poem the boy who kills the monster comes back with its head, and Carroll coined a verb for the way he moves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bound' is the verb meaning leap, not tied up. The poem is in Through the Looking-Glass.",
+     "definitionFit": "Lewis Carroll invented the verb for his hero's triumphant prancing home, probably blending gallop and triumph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +371,29 @@
     "text": "Goes off with the booty",
     "enumeration": "6"
    },
-   "solution": "SPOILS"
+   "solution": "SPOILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes off",
+      "at": 0,
+      "meaning": "turns bad, as milk or meat does"
+     },
+     {
+      "text": "the booty",
+      "at": 14,
+      "meaning": "plunder taken by the winners or by thieves"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface has a thief leaving with the loot, but 'Goes off' is about food.",
+     "definitionFit": "Food that turns rotten gives the verb; plunder carried away by victors gives the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Goes"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,7 +407,58 @@
     "text": "Succeeded as before, getting a devil exorcised",
     "enumeration": "9"
    },
-   "solution": "PREVAILED"
+   "solution": "PREVAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Succeeded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 21,
+       "note": "getting means acquiring, so one piece has the next joined on to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as before",
+       "at": 10,
+       "gives": "PRE",
+       "note": "pre- is the prefix meaning before, as in prewar"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "exorcised",
+         "at": 37,
+         "note": "exorcised means driven out of its place, so the letters are forced into new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a devil",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest repeats an earlier triumph by driving out an evil spirit.",
+     "walkthrough": "'Succeeded' here means won, not came next.",
+     "definitionFit": "To win through in the end is to succeed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exorcised"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,7 +472,30 @@
     "text": "Doing nothing but fighting",
     "enumeration": "8"
    },
-   "solution": "INACTION"
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doing nothing",
+      "at": 0,
+      "meaning": "being idle, as a noun"
+     },
+     {
+      "text": "fighting",
+      "at": 18,
+      "meaning": "engaged in battle: split the letters after the second one to read it as two words"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves look like opposites, and a single space makes the difference between them.",
+     "definitionFit": "As one word it is idleness; with a space after the second letter it describes soldiers in combat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fighting"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +515,34 @@
      }
     ]
    },
-   "solution": "SPOTCASH"
+   "solution": "SPOTCASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What was paid for the place?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What was paid for the place",
+       "at": 0,
+       "note": "a word for a place also describes payment made there and then, in ready money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like the price of a house; the 'place' is really in the name of the payment.",
+     "definitionFit": "It is money handed over immediately, and the first half of the phrase is another word for a location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +556,12 @@
     "text": "Eddy: clue terribly!",
     "enumeration": "8"
    },
-   "solution": "DEUCEDLY"
+   "solution": "DEUCEDLY",
+   "annotationWithheld": {
+    "why": "Eddy: clue terribly! (8): DEUCEDLY is an anagram of EDDY CLUE, but 'terribly' is both the only anagram indicator and the only definition, so one word does two jobs",
+    "clue": "Eddy: clue terribly!",
+    "answer": "DEUCEDLY"
+   }
   },
   {
    "number": 10,
@@ -179,7 +575,34 @@
     "text": "Joined in song, perhaps",
     "enumeration": "6"
    },
-   "solution": "LEGATO"
+   "solution": "LEGATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined in song, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joined in song, perhaps",
+       "at": 0,
+       "note": "it is the notes that are connected, each flowing into the next, and not people adding their voices"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests someone singing along with others; the musical direction applies to instruments too, hence 'perhaps'.",
+     "definitionFit": "In music this Italian term tells the performer to play or sing smoothly, with no gaps between notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joined"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +616,40 @@
     "text": "Cut buns up",
     "enumeration": "4"
    },
-   "solution": "SNUB"
+   "solution": "SNUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 9,
+       "note": "up means rising, so in a down light the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "buns",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slicing cakes for tea.",
+     "walkthrough": "'Cut ... up' belongs together on the surface, but 'Cut' is the social kind: to ignore somebody pointedly.",
+     "definitionFit": "To cut an acquaintance is to ignore them deliberately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +663,34 @@
     "text": "He is never on edge when making a deal",
     "enumeration": "9"
    },
-   "solution": "MIDDLEMAN"
+   "solution": "MIDDLEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is never on edge when making a deal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is never on edge when making a deal",
+       "at": 0,
+       "note": "on edge suggests nerves, but take it as a position: this trader stands between the two sides"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "He sounds like a calm negotiator; what matters is where he stands.",
+     "definitionFit": "A go-between buys from one party and sells to another, so his place is the centre and not the edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +704,30 @@
     "text": "Greek story",
     "enumeration": "5"
    },
-   "solution": "ATTIC"
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek",
+      "at": 0,
+      "meaning": "of Athens and the region around it"
+     },
+     {
+      "text": "story",
+      "at": 6,
+      "meaning": "a floor of a building, here the one under the roof"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Greek story' suggests Homer; the 'story' is part of a house, a level more often spelt storey in Britain.",
+     "definitionFit": "One sense is the adjective for Athens and its dialect; the other is the top floor of a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "story"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,7 +741,45 @@
     "text": "Long to shorten the cricket playing area",
     "enumeration": "4"
    },
-   "solution": "ITCH"
+   "solution": "ITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to shorten",
+       "at": 5,
+       "note": "to shorten something is to make it less long, so a letter is taken off one end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cricket playing area",
+       "at": 16,
+       "gives": "PITCH",
+       "note": "a cricket pitch is the strip between the wickets, or loosely the whole field"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is eager to have a smaller cricket ground.",
+     "walkthrough": "'Long' looks like a measurement beside 'shorten', but it is the verb meaning yearn.",
+     "definitionFit": "To long to do something is to have a restless desire for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +799,42 @@
      }
     ]
    },
-   "solution": "TRACKSUIT"
+   "solution": "TRACKSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the sportswear department",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Follow",
+       "at": 0,
+       "gives": "TRACK",
+       "note": "to track someone is to follow them"
+      },
+      {
+       "words": "the Invisible Man",
+       "at": 7,
+       "gives": "SUIT",
+       "note": "H. G. Wells's unseen character shows only as the clothes he has on, so all there is to see is a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective tails the H. G. Wells character as he leaves a clothes shop.",
+     "walkthrough": "The Invisible Man, in Wells's novel, can be seen only by what he wears.",
+     "definitionFit": "Athletes wear this loose two-piece outfit to warm up, so a shop would stock it with sports clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Invisible"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +848,29 @@
     "text": "Bawls out that they can be used for the fire",
     "enumeration": "7"
    },
-   "solution": "BELLOWS"
+   "solution": "BELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bawls out",
+      "at": 0,
+      "meaning": "shouts very loudly"
+     },
+     {
+      "text": "they can be used for the fire",
+      "at": 15,
+      "meaning": "a device squeezed to blow air on to flames"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface has someone shouting permission to burn things; 'they' are really a tool kept by the hearth.",
+     "definitionFit": "Roaring gives the verb; the plural noun is the hand-pumped blower that makes coals burn brighter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "they"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +884,29 @@
     "text": "Extracts from journeys",
     "enumeration": "8"
    },
-   "solution": "PASSAGES"
+   "solution": "PASSAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extracts",
+      "at": 0,
+      "meaning": "short pieces taken from a book or a piece of music"
+     },
+     {
+      "text": "journeys",
+      "at": 14,
+      "meaning": "voyages, especially by sea"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Extracts' is a noun here, stressed on its first syllable.",
+     "definitionFit": "Excerpts from a text and voyages by ship share this one plural noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extracts"
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +920,34 @@
     "text": "The last word?",
     "enumeration": "8"
    },
-   "solution": "FAREWELL"
+   "solution": "FAREWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last word?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last word",
+       "at": 0,
+       "note": "not the winning remark in an argument, nor the final entry in a dictionary, but something said at the very end of a meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The last word' usually means the final say in a quarrel; take it literally, as what is said on parting.",
+     "definitionFit": "It is a goodbye, so it may be the final thing one person says to another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +961,41 @@
     "text": "First male worker is unyielding",
     "enumeration": "7"
    },
-   "solution": "ADAMANT"
+   "solution": "ADAMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unyielding",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First male",
+       "at": 0,
+       "gives": "ADAM",
+       "note": "Adam is the first man in the Bible"
+      },
+      {
+       "words": "worker",
+       "at": 11,
+       "gives": "ANT",
+       "note": "most ants in a colony are workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest man on the staff refuses to give way.",
+     "walkthrough": "'First male worker' reads as one person; the split comes after 'male'.",
+     "definitionFit": "Someone who will not budge or change their mind is unyielding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +1009,42 @@
     "text": "Lean upon upended brass instrument",
     "enumeration": "4"
    },
-   "solution": "TUBA"
+   "solution": "TUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brass instrument",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upended",
+       "at": 10,
+       "note": "upended means stood on its other end, so in a down light the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lean upon",
+       "at": 0,
+       "gives": "ABUT",
+       "note": "to abut is to touch or lean against something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rests against a big horn that is standing on its end.",
+     "walkthrough": "'Upended' seems to describe the instrument, but it acts on the words before it.",
+     "definitionFit": "It is the largest and lowest-pitched member of the orchestra's brass family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upended"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +1058,29 @@
     "text": "Screen not of man-made material",
     "enumeration": "4"
    },
-   "solution": "HIDE"
+   "solution": "HIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screen",
+      "at": 0,
+      "meaning": "to conceal from view"
+     },
+     {
+      "text": "not of man-made material",
+      "at": 7,
+      "meaning": "an animal's skin, a natural stuff and no synthetic one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Screen' is a verb here, and the rest points to leather, which comes from an animal and not a factory.",
+     "definitionFit": "To conceal is to screen; the noun is animal skin, a natural product used for leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Screen"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1100,30 @@
      }
     ]
    },
-   "solution": "HOLDALL"
+   "solution": "HOLDALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't let anything go",
+      "at": 0,
+      "meaning": "keep a grip on everything: read the two parts of the light as an instruction"
+     },
+     {
+      "text": "the bag",
+      "at": 25,
+      "meaning": "a large, roomy piece of soft luggage, in British use"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Britain this is the usual name for what Americans call a carryall.",
+     "definitionFit": "As a command it means keep your grip on everything; as a noun it is roomy soft luggage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1137,34 @@
     "text": "Old knight's scrap-metal?",
     "enumeration": "6"
    },
-   "solution": "ARMOUR"
+   "solution": "ARMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old knight's scrap-metal?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old knight's scrap-metal",
+       "at": 0,
+       "note": "a scrap is also a fight, so this is metal for a medieval fighter to go into battle with"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Scrap-metal' suggests junk for recycling, but 'scrap' is informal for a fight.",
+     "definitionFit": "Knights wore a protective steel suit in combat, so it was their metal for a scrap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scrap-metal"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1178,48 @@
     "text": "Idiot! Put in everything you own!",
     "enumeration": "6"
    },
-   "solution": "ASSETS"
+   "solution": "ASSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "everything you own",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Idiot",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a fool"
+      },
+      {
+       "words": "Put",
+       "at": 7,
+       "gives": "SET",
+       "note": "to set something down is to put it there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reckless gambler is urged to stake all their possessions.",
+     "walkthrough": "'Put in' sounds like one instruction to a gambler; take the two words separately.",
+     "definitionFit": "A person's property and money, taken together, are all that they own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,7 +1233,41 @@
     "text": "Snowcap, you say",
     "enumeration": "5"
    },
-   "solution": "SPEAK"
+   "solution": "SPEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you say",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snow",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for snow in the Beaufort letters used in weather records"
+      },
+      {
+       "words": "cap",
+       "at": 4,
+       "gives": "PEAK",
+       "note": "a peak is a kind of cap, or the brim at the front of one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to confirm a remark about a white mountain top.",
+     "walkthrough": "'Snowcap' is printed as one word but has to be cut in two. 'You say' hints at a word to be heard, yet nothing here depends on sound.",
+     "definitionFit": "To talk, or utter words, is to say something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Snowcap"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1287,34 @@
      }
     ]
    },
-   "solution": "BELLBIRDS"
+   "solution": "BELLBIRDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When singing do these flappers chime in?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When singing do these flappers chime in",
+       "at": 0,
+       "note": "flappers are creatures with wings, and chime hints at the ringing note of their call"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flappers' suggests the fashionable young women of the 1920s, but these ones have wings.",
+     "definitionFit": "These tropical American and Australasian species are named for calls that ring like metal being struck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flappers"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1328,45 @@
     "text": "Augurs the homes will first suffer a loss",
     "enumeration": "5"
    },
-   "solution": "BODES"
+   "solution": "BODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Augurs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will first suffer a loss",
+       "at": 17,
+       "note": "the loss comes first, so the letter at the front is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the homes",
+       "at": 7,
+       "gives": "ABODES",
+       "note": "abodes are homes"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fortune-tellers predict that house prices are about to fall.",
+     "walkthrough": "'Augurs' looks like the Roman fortune-tellers, but it is the verb meaning foretells.",
+     "definitionFit": "To be a sign of what is coming, good or ill, is to augur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Augurs"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1386,29 @@
      }
     ]
    },
-   "solution": "GOESUP"
+   "solution": "GOESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Increases",
+      "at": 0,
+      "meaning": "rises, as a price does"
+     },
+     {
+      "text": "it's erected",
+      "at": 13,
+      "meaning": "said of a building as it is put in place"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same two words serve for a price and for a block of flats.",
+     "definitionFit": "A price that rises does this, and so does a new building during construction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "erected"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1422,41 @@
     "text": "With assistance, not all are generous",
     "enumeration": "8"
    },
-   "solution": "HANDSOME"
+   "solution": "HANDSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "generous",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "assistance",
+       "at": 5,
+       "gives": "HAND",
+       "note": "to give someone a hand is to help them"
+      },
+      {
+       "words": "not all",
+       "at": 17,
+       "gives": "SOME",
+       "note": "some means a part and not the whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a few people are open-handed, even when they have help.",
+     "walkthrough": "'Generous' is the sense used of a sum of money or a gift, not of good looks.",
+     "definitionFit": "A large profit or a liberal gift can be described this way, with no reference to looks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "generous"
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1470,29 @@
     "text": "Shares the banana desserts",
     "enumeration": "6"
    },
-   "solution": "SPLITS"
+   "solution": "SPLITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shares",
+      "at": 0,
+      "meaning": "divides between people"
+     },
+     {
+      "text": "the banana desserts",
+      "at": 7,
+      "meaning": "fruit cut lengthwise and served with ice cream"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is one sentence about passing round a pudding, with 'Shares' as its verb.",
+     "definitionFit": "To divide something up gives the verb; the noun is the ice-cream dish made with a halved banana."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shares"
+    }
+   }
   },
   {
    "number": 30,
@@ -503,7 +1512,30 @@
      }
     ]
    },
-   "solution": "ALLSORTS"
+   "solution": "ALLSORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confectionery product",
+      "at": 0,
+      "meaning": "a mixture of liquorice sweets, popular in Britain"
+     },
+     {
+      "text": "aimed at everyone",
+      "at": 22,
+      "meaning": "meant for people of every kind"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Liquorice sweets of mixed shapes and colours are sold in Britain under this name, Bassett's being the best known.",
+     "definitionFit": "The name of the mixed liquorice sweets also says that people of every type are catered for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "aimed"
+    }
+   }
   }
  ]
 }
