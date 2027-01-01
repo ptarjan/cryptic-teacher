@@ -10860,6 +10860,24 @@ def main(argv=None):
             return [None] * len(pages[pid])
         return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in grid_folders(args.readings, pages[pid], stem_of[pid]).values()]
 
+    def running_text(pid, stem, line, lists):
+        """Whether page `pid` is one running text whose cites name its lights on the grid of its --grids `line`, and each
+        clue typed in `lists` is a quotation from it: story_page holds those cites to the grid, so the list is no clue list."""
+        import story_clues
+        dirs = list(typed[stem].values())
+        texts = [note_of(d / f"{stem}.note.txt").get("preamble") for d in dirs]
+        at = {(y, x): str(n) for n, y, x in line.get("numbers") or ()}
+        numbers = [numbers_of(d / f"{stem}.numbers") or {} for d in dirs]
+        if not all(texts) or any(settled_grid.rows_in(d / f"{stem}.grid") != line.get("rows") for d in dirs) or any(
+                {cell: str(n) for cell, n in v.items()} != at for v in numbers):
+            return False
+        said = [" ".join(story_clues.words(t)) for t in texts]
+        if len(lists) != len(said) or not all(" ".join(story_clues.words(clue)) in text
+                                              for clues, text in zip(lists, said) for clue, _ in clues.values()):
+            return False
+        found = story_clues.read(texts, [barred_rows(d / f"{stem}.grid") for d in dirs], numbers, note=paper_notes.of(pid))
+        return bool(found) and not found[1]
+
     def two_or_settled(pid):
         """Whether the page's readers are two (settled_grid.one_typing) and what a --grids line says of it holds; else its
         row says why not."""
@@ -10874,6 +10892,9 @@ def main(argv=None):
                 grid_told[pid], rows[pid]["grid"] = {**got, "numbers": numbers, "parts": set()}, " ".join(got["row"][1:])
         elif line and not why:
             lists, why = typed_lists(pages[pid], stem, moved_of(pid))
+        running = bool(line and not why and not diagrams) and running_text(pid, stem, line, lists)
+        if running:
+            lists = [{} for _ in lists]
         if line and not why and not diagrams:
             others = counting_others(told := next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), ""),
                                      forms_of.get(pid), lists)
@@ -10901,7 +10922,7 @@ def main(argv=None):
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
-                                            story=all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
+                                            story=running or all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
                                                       for d in pages[pid].values()),
                                             loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0],
                                             run=functools.partial(counted_alike, lists, typed_forms.names_typed(forms_of.get(pid)))

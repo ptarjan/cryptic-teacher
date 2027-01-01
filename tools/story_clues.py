@@ -68,8 +68,10 @@ def mended(story, note, starts):
     `starts` ({number: {way: length}}) reads as the note says, where that one does fit. The filed words stay as printed."""
     fits = lambda said: (found := cites(said)) and all(
         n in starts and (not way or way in starts[n]) for chain, *_ in found for n, way, _ in chain)
+    # a bare number where two lights start names neither
+    bare = lambda said: any(not way and len(starts.get(n, ())) > 1 for chain, *_ in cites(said) for n, way, _ in chain)
     for wrong, right in MENDS.findall(note or ""):
-        if cites(wrong) and not fits(wrong) and fits(right):
+        if cites(wrong) and (not fits(wrong) or bare(wrong)) and fits(right) and not bare(right):
             story = re.sub(rf"(?<![\d,.]){re.escape(wrong.rstrip('.'))}(?![\w])", lambda _: right.rstrip("."), story)
     return story
 

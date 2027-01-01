@@ -10,8 +10,8 @@ AT = {(0, 0): 1, (0, 2): 2, (0, 4): 3, (2, 0): 4, (4, 0): 5}
 STORY = "Six 1A (5) met a 1D (5) by the 2 (5), and 3U (5) ran. Then 4B (5) sang of 5 (5)."
 
 
-def read(text, other=None):
-    return story_clues.read([text, other or text], [ROWS, ROWS], [AT, AT])
+def read(text, other=None, note=None):
+    return story_clues.read([text, other or text], [ROWS, ROWS], [AT, AT], note=note)
 
 
 def test_way_letters_turn_the_light():
@@ -63,6 +63,12 @@ def test_a_bare_number_is_the_light_not_spelt_out_with_the_other_way():
     found, why = read(text)
     assert why is None, why
     assert "two lights at 1" in read(text.replace("1dn", "1D"))[1]
+
+
+def test_a_misprint_row_may_name_the_light_a_bare_number_leaves_open():
+    """The Listener No 836: "she 35 up" where two lights start at 35."""
+    note = "The paper left out a letter: “1 (5)” should read “1A (5)”."
+    assert read(STORY.replace("1A (5)", "1 (5)"), note=note)[1] is None
 
 
 def test_a_light_cited_both_ways_goes_forwards():
