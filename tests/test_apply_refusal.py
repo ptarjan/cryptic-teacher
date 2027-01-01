@@ -677,8 +677,20 @@ for what, text, ans, passes in (
         ("four letters", "Mail for a French runner, and anagrammatically too", "LIMA", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "French runner"}, answers={"15-across": ans}))
     check(f"a five-letter anagram beside a mid-clue definition: {what}", ("sits in the middle" in said) != passes)
+# listener-601 OTNI: four letters, or five in two words, pass only where they and the indicator are all the clue has beside the definition.
+lesson_checks._anagram_indicators = lambda: frozenset({"DISGUISE"})
+for what, text, ans, passes in (
+        ("its letters and their indicator", "No, it's not retreating in disguise", "OTNI", True),
+        ("the indicator first", "Disguise not retreating: no, it", "OTNI", True),
+        ("five letters in two words", "Her on not retreating in disguise", "RHONE", True),
+        ("a word over beside the letters", "No, it's hardly not retreating in disguise", "OTNI", False),
+        ("a word over beside the indicator", "No, it's not retreating in heavy disguise", "OTNI", False),
+        ("no indicator", "No, it's not retreating in Norfolk", "OTNI", False),
+        ("other letters", "No, it's not retreating in disguise", "OTNE", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "not retreating"}, answers={"15-across": ans}))
+    check(f"a short anagram round a mid-clue definition: {what}", ("sits in the middle" not in said) == passes)
 lesson_checks._anagram_indicators = real_indicators
-see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
+see ={**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 # An alphabetical jigsaw's clue opens with its answer's first letter for a number (book-9021): a label, only where every one does.
 abc = {"cluesUnplaced": True, "entries": [
     {"number": n, "direction": "across", "length": len(a), "clue": {"text": t}, "position": {"x": 0, "y": n}}

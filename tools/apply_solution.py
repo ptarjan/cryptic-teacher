@@ -892,6 +892,23 @@ def _anagram_beside(answer, before, after):
                for letters, said in ((before, after), (after, before)))
 
 
+def _whole_anagram_beside(answer, before, after):
+    """Whether the definition parts a four- or five-letter answer's anagram from its indicator with no word over: one side is
+    just the letters, in whole words (a 's aside), and the other just a known anagram indicator, links aside ("No, it's not
+    retreating in disguise" = OTNI, Listener 601). Letters so few come by chance in part of a side, so all of both must fit."""
+    want = answer.lower()
+    if len(want) not in (4, 5):
+        return False
+    for letters, said in ((before, after), (after, before)):
+        run = "".join(re.findall(r"[a-z]+", re.sub(r"'s\b", "", letters).replace("'", "")))
+        if run != want and sorted(run) == sorted(want):
+            import lesson_checks  # lazy: few clues get here
+            words, known = re.findall(r"[a-z]+", said.replace("'", "")), lesson_checks._anagram_indicators() or ()
+            if any(" ".join(w).upper() in known for w in (words, _less_links(words)) if w):
+                return True
+    return False
+
+
 #: A clue that ends by naming its own kind: "(anag.)", "(hidden)".
 KIND_SAID = re.compile(r"\(\s*(anag|anagram|hidden)\b\.?\s*\)\W*$")
 
@@ -1173,6 +1190,7 @@ def _at_an_end(text, d, spots, answer):
                or _spooner_after(text[:i], text[i + len(d):])
                or _hidden_beside(answer, text[:i], text[i + len(d):])
                or _anagram_beside(answer, text[:i], text[i + len(d):])
+               or _whole_anagram_beside(answer, text[:i], text[i + len(d):])
                or _cut_beside(answer, text[:i], text[i + len(d):])
                or _part_beside(answer, text[:i], text[i + len(d):])
                or _composite_beside(answer, text[:i], text[i + len(d):])
