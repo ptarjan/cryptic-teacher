@@ -347,7 +347,7 @@ def span_numbered(puzzle, bars, named, fits):
         sq, begins = squares[i], starts.get(squares[i], {})
         here = {way for way in ("across", "down") if (n, way) in named}
         single = here - set(begins)
-        if here and set(begins) <= here and single <= {way for way in alone[sq] if named[n, way]}:
+        if here and set(begins) <= here and single <= {way for way in alone[sq] if named.get((n, way))}:
             held = {**lights, **{(n, way): begins.get(way, [sq]) for way in here}}
             if n not in fits or fits[n](held):
                 if found := walk(i + 1, n + 1, held):

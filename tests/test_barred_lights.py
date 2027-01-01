@@ -155,5 +155,12 @@ def test_both_ends_of_a_row_agree_and_a_light_has_a_first_square():
     assert "no bar anywhere along row 1" in open_grid.faults(told(edged=["......"] * 6))[0]
 
 
+def test_a_square_alone_both_ways_is_a_light_only_the_way_a_label_names():
+    puzzle = {"dimensions": {"cols": 3, "rows": 1}, "openGrid": {"way": "spans"},
+              "entries": [{"position": {"x": 0, "y": 0}, "direction": "across", "length": 3}]}
+    assert barred_lights.span_numbered(puzzle, ["r.."], {(1, "across"): True, (2, "across"): False}, {}) == {
+        (1, "across"): [(0, 0)], (2, "across"): [(1, 0), (2, 0)]}
+
+
 if __name__ == "__main__":
     _calls.run(globals())
