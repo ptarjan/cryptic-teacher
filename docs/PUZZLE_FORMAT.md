@@ -2402,6 +2402,8 @@ tree.
     clues loose lines (`looseClues`) labelled by their sectors, so two rings may clue a word from one sector.
     Where a ring's words, bar to bar, are clued with no number under a heading of their own (Listener 3954, "ROTARY"), the
     seen row names the ring in `looseRings`: the words are `unnumbered` lights and the clues loose lines (`looseClues`).
+    `inserted` 26 beside it is a page whose clues 1 to 26 are for those words in no order, each clue a word one letter short of its light
+    (Listeners 1268 and 1732, whose `dots` stand where the letters go in): loose lines that keep their numbers, the radii in `lights`.
     An answer the solver may have to enter outwards or anticlockwise (Listeners 4126, 4188, 4218, 4221) needs no `openGrid`: its
     light is filed as any other, inwards or clockwise, which says nothing of the answer, and a solved one entered the other way
     has the `alteration` op `reversal`. A whole ring in `unclued` has its `solution` clockwise, whichever way it reads.

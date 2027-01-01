@@ -293,6 +293,17 @@ ROTARY_READ["one"]["clues"]["unnumbered-2"]["enum"] = ROTARY_READ["two"]["clues"
 check("and are held where they are not as long as the words between the bars",
       "letters long" in (made((ROTARY, ROTARY), ROTARY_READ)[1] or ""))
 
+INSERTED = {"rings": [6, 6], "bars": {"1": [1, 5]}, "looseRings": [1], "inserted": 2, "lights": {"3": [0, 0, "down", 2], "4": [2, 1, "down", -2]}, "dots": [[2.5, 1.5]]}
+INSERTED_READ = {name: {"clues": {"1": {"clue": "One", "enum": "1"}, "2": {"clue": "Three", "enum": "3"},
+                                  "3": {"clue": "In", "enum": "2"}, "4": {"clue": "Out", "enum": "2"}},
+                        "labels": {"2": "2*"}, "preamble": ""} for name in ("one", "two")}
+body, why = made((INSERTED, INSERTED), INSERTED_READ)
+check("clues each one letter short of the ring's words are loose lines with their numbers and stars, the radii lights",
+      why is None and faults({"id": "round-4", **body}) == [] and [o["label"] for o in body["offGrid"]] == ["1", "2*"]
+      and sorted(e["length"] for e in body["entries"] if e.get("unnumbered")) == [2, 4], why or body)
+INSERTED_READ["one"]["clues"]["2"]["enum"] = INSERTED_READ["two"]["clues"]["2"]["enum"] = "4"
+check("and are held where a word is as long as its light", "letters long" in (made((INSERTED, INSERTED), INSERTED_READ)[1] or ""))
+
 # ---- What a round page may print beside plain radii (the seen row's ringClues, names, groups, shaded and sectors).
 def round_page(row, **clues):
     """`row` filed from two readers' `clues` {key: (words, count)}, `label` theirs by key: (body, why)."""
