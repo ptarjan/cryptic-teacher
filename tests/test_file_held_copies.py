@@ -464,12 +464,12 @@ def test_typed_copy_unprinted_tail():
     assert puzzle["entries"][2]["clue"] == {"missing": True}
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_label_chained_with_hyphens_is_a_linked_label():
     line = held.apart("A 32-34D-36D Seminated in the refiner\u2019s fire.")
     assert line == "A 32 (32, 34D, 36D) Seminated in the refiner\u2019s fire."
     assert held.TYPED.match(line).group(2) == "32"
     assert held.apart("A 5 2-3 years (4)") == "A 5 2-3 years (4)"
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

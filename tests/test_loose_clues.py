@@ -704,10 +704,6 @@ def test_an_alphabetical_jigsaw_prints_its_letters_as_capitals():
     assert [line["label"] for line in lines] == ["a", "b"]
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_reader_shown_only_the_solution_types_a_grid(tmp_path):
     for name in "abc":
         (tmp_path / name).mkdir()
@@ -724,3 +720,7 @@ def test_a_solutions_bars_are_not_filed_where_the_solver_is_to_add_them():
     assert "barsToAdd" in typed.bars_given_away({}, {"b": ["r."], "c": ["r."]}, lost)
     assert typed.bars_given_away({"a": ["r."]}, {"b": ["r."]}, lost) is None
     assert typed.bars_given_away({}, {"b": ["r."], "c": ["r."]}, "Clues are in alphabetical order.") is None
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

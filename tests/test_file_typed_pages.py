@@ -5556,10 +5556,6 @@ def test_the_statistics_offer_is_no_part_of_a_preamble(tmp_path):
     assert typed.note_of(note) == {"preamble": "Put a slip on the grid."}
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_light_is_cited_only_where_one_clue_of_every_reading_names_it():
     both = [{"27-across": "No longer needed by a bride after 31."}] * 2
     assert typed.cited_by_all(both, "31-across")
@@ -5567,3 +5563,7 @@ def test_a_light_is_cited_only_where_one_clue_of_every_reading_names_it():
     assert not typed.cited_by_all(both[:1], "31-across")
     assert not typed.cited_by_all([both[0], {"27-across": "No longer needed by a bride."}], "31-across")
     assert not typed.cited_by_all([{**said, "5-down": "See 31."} for said in both], "31-across")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

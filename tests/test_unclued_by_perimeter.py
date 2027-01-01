@@ -58,13 +58,13 @@ def test_an_indexing_row_and_column_have_no_clue():
     assert unclued_counts.unclued_said(f"Four lights are unclued. {said}") == (4, None)
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_numberless_grid_is_borne_out_by_the_words_and_the_longer_ones_they_make():
     said = "Fifty different five-letter words are to be entered in such a way that eight of them form four ten-letter words."
     lights = [(n, "across", size) for n, size in enumerate([5] * 42 + [10] * 4)]
     assert unclued_counts.untallied(said, lines(*[0] * 50), lights) is None
     assert unclued_counts.untallied(said, lines(*[0] * 50), lights[1:])
     assert unclued_counts.untallied(said, lines(*[0] * 49), lights)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

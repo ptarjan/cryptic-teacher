@@ -396,7 +396,8 @@ body, why = by_name(named(**{"1- 2": ("Top", "3")}))
 check("a space inside a printed name is no part of it", why is None and body["entries"][3]["label"] == "1-2", why)
 # A letter beside a number is a mark of its square and names no light.
 marked = {**PLACES, (0, 0): "1 A", (1, 1): "B"}
-body, why = by_name(first=(None, marked, CHAIN))
+says = {**named(), "preamble": "The chain starts at A and ends at B."}
+body, why = by_name(says, first=(None, marked, CHAIN))
 check("a square may print a letter beside its number", why is None and body["squareLabels"] == [
     ["1 A", "", "2"], ["", "B", ""], ["3", "", "4"]] and paths({"id": "named-3", **body}) == [], (body, why))
 with tempfile.TemporaryDirectory() as folder:

@@ -6149,7 +6149,7 @@ def clueless(puzzle, seen):
 
 
 #: The arithmetic that may touch a light's name in a clue: brackets and a root before it, brackets, powers, primes and stops after.
-NAMED_LIGHT = re.compile(r"(?<!\S)([(\[{]*)(√?)([(\[{]*)(\w(?:['′])?)([)\]}]*[²³⁴]?[)\]}]*[.,;:!?]*)(?!\S)")
+LETTER_WORD = re.compile(r"(?<!\S)([(\[{]*)(√?)([(\[{]*)(\w(?:['′])?)([)\]}]*[²³⁴]?[)\]}]*[.,;:!?]*)(?!\S)")
 
 
 def figures_for_names(puzzle):
@@ -6162,7 +6162,7 @@ def figures_for_names(puzzle):
 
     def figure(m):
         return f"{m[1]}{m[3]}2{re.sub('[²³⁴]', '', m[5])}" if m[4] in names else m[0]
-    return {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": NAMED_LIGHT.sub(figure, e["clue"]["text"])}}
+    return {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": LETTER_WORD.sub(figure, e["clue"]["text"])}}
                                   if (e.get("clue") or {}).get("text") else e for e in puzzle["entries"]]}
 
 
