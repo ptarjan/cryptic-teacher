@@ -217,8 +217,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "35 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "3-across": {
+    "answer": "SELFLESS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "CHISEL",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "AUSTIN",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "TENNYSON",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -399,6 +427,7 @@
      "y": 1
     }
    ],
+   "solution": "OPEANFLAGNEVERCOMESTHETRADERNEVERFLOATSANEUR",
    "note": "The perimeter, clockwise from the top left: a quotation that may begin anywhere and run either way"
   }
  ],
@@ -417,11 +446,11 @@
      "y": 0
     },
     {
-     "x": 2,
+     "x": 0,
      "y": 0
     },
     {
-     "x": 2,
+     "x": 0,
      "y": 1
     },
     {
@@ -429,41 +458,71 @@
      "y": 1
     },
     {
-     "x": 0,
+     "x": 2,
      "y": 1
     },
     {
-     "x": 0,
+     "x": 2,
      "y": 0
     }
    ],
    "clue": {
     "text": "Claim about gold's not watertight",
     "enumeration": "6"
+   },
+   "solution": "POROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not watertight",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Claim",
+       "at": 0,
+       "gives": "POSE",
+       "note": "to pose something is to put it forward or assert it"
+      },
+      {
+       "words": "gold's",
+       "at": 12,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes an allegation concerning bullion, and it does not stand up.",
+     "walkthrough": "'Not watertight' looks like a verdict on a weak argument; take it literally, of something that lets water through.",
+     "definitionFit": "A rarer spelling of 'porous': full of tiny holes, so water seeps through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watertight"
+    }
    }
   },
   {
    "number": 2,
    "direction": "across",
    "position": {
-    "x": 3,
+    "x": 4,
     "y": 1
    },
    "length": 8,
    "cells": [
     {
-     "x": 3,
-     "y": 1
-    },
-    {
-     "x": 3,
-     "y": 0
-    },
-    {
-     "x": 4,
-     "y": 0
-    },
-    {
      "x": 4,
      "y": 1
     },
@@ -482,11 +541,70 @@
     {
      "x": 3,
      "y": 2
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
     }
    ],
    "clue": {
     "text": "Sinister deviant — gypsy woman born a male",
     "enumeration": "8"
+   },
+   "solution": "CHINAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sinister deviant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gypsy woman",
+       "at": 19,
+       "gives": "CHI",
+       "note": "chi is a Romany word for a woman or girl"
+      },
+      {
+       "words": "born",
+       "at": 31,
+       "gives": "N",
+       "note": "N is short for the Latin natus, born"
+      },
+      {
+       "words": "a",
+       "at": 36,
+       "gives": "A"
+      },
+      {
+       "words": "male",
+       "at": 38,
+       "gives": "MAN",
+       "note": "a male adult is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creepy pervert turns out to be a Romany woman who began life as a boy.",
+     "walkthrough": "'Sinister' is Latin for left and 'deviant' is something that deviates: this is a cricket ball from a left-arm bowler which turns off the pitch.",
+     "definitionFit": "In cricket it is a left-arm spinner's delivery that turns from the off, so it is left-handed and deviates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sinister"
+    }
    }
   },
   {
@@ -494,12 +612,20 @@
    "direction": "across",
    "position": {
     "x": 5,
-    "y": 1
+    "y": 3
    },
    "length": 8,
    "cells": [
     {
      "x": 5,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 5,
      "y": 1
     },
     {
@@ -521,105 +647,218 @@
     {
      "x": 6,
      "y": 3
-    },
-    {
-     "x": 5,
-     "y": 3
-    },
-    {
-     "x": 5,
-     "y": 2
     }
    ],
    "clue": {
     "text": "You can put me either way round — altruistic, that's me",
     "enumeration": "8"
+   },
+   "solution": "SELFLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can put me either way round",
+      "at": 0,
+      "meaning": "written in a ring, this word reads the same clockwise and anticlockwise"
+     },
+     {
+      "text": "altruistic, that's me",
+      "at": 34,
+      "meaning": "altruistic means thinking of others before oneself"
+     }
+    ],
+    "explanation": {
+     "surface": "An obliging person says they do not mind which way they are placed.",
+     "walkthrough": "The first half is about this diagram: join the word's last letter to its first and the circle spells the same in both directions.",
+     "definitionFit": "Someone altruistic puts others first, and the word set in a closed loop can be read in both directions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
    "number": 4,
    "direction": "across",
    "position": {
-    "x": 7,
-    "y": 1
+    "x": 8,
+    "y": 3
    },
    "length": 8,
    "cells": [
     {
+     "x": 8,
+     "y": 3
+    },
+    {
      "x": 7,
-     "y": 1
+     "y": 3
     },
     {
      "x": 7,
-     "y": 0
-    },
-    {
-     "x": 8,
-     "y": 0
-    },
-    {
-     "x": 8,
-     "y": 1
-    },
-    {
-     "x": 8,
      "y": 2
     },
     {
+     "x": 7,
+     "y": 1
+    },
+    {
+     "x": 7,
+     "y": 0
+    },
+    {
      "x": 8,
-     "y": 3
+     "y": 0
     },
     {
-     "x": 7,
-     "y": 3
+     "x": 8,
+     "y": 1
     },
     {
-     "x": 7,
+     "x": 8,
      "y": 2
     }
    ],
    "clue": {
     "text": "A gas mixed with malt gives rise to a growing cone",
     "enumeration": "8"
+   },
+   "solution": "STALAGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a growing cone",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed with",
+         "at": 6,
+         "note": "mixed means jumbled together, so the letters are blended into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gas",
+         "at": 2
+        },
+        {
+         "words": "malt",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "A",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewing experiment with some vapour produces an expanding cone.",
+     "definitionFit": "A formal word for a stalagmite, the tapering deposit that builds up from a cave floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cone"
+    }
    }
   },
   {
    "number": 5,
    "direction": "across",
    "position": {
-    "x": 10,
+    "x": 11,
     "y": 0
    },
    "length": 6,
    "cells": [
     {
-     "x": 10,
-     "y": 0
-    },
-    {
      "x": 11,
      "y": 0
     },
     {
-     "x": 11,
-     "y": 1
+     "x": 10,
+     "y": 0
     },
     {
-     "x": 10,
-     "y": 1
+     "x": 9,
+     "y": 0
     },
     {
      "x": 9,
      "y": 1
     },
     {
-     "x": 9,
-     "y": 0
+     "x": 10,
+     "y": 1
+    },
+    {
+     "x": 11,
+     "y": 1
     }
    ],
    "clue": {
     "text": "The 95th Psalm even indirectly includes it",
     "enumeration": "6"
+   },
+   "solution": "VENITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 95th Psalm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 31,
+       "note": "to include something is to contain it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "indirectly",
+         "at": 20,
+         "note": "indirectly means not in a straight line, so the letters do not run in their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "even",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A psalm manages to mention some unnamed thing in a roundabout way.",
+     "walkthrough": "The psalm takes its name from its opening word in Latin, 'O come'.",
+     "definitionFit": "Psalm 95, 'O come, let us sing unto the Lord', is sung at Anglican matins under this Latin title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -627,38 +866,71 @@
    "direction": "across",
    "position": {
     "x": 2,
-    "y": 1
+    "y": 2
    },
    "length": 6,
    "cells": [
     {
      "x": 2,
-     "y": 1
-    },
-    {
-     "x": 3,
-     "y": 1
+     "y": 2
     },
     {
      "x": 3,
      "y": 2
+    },
+    {
+     "x": 3,
+     "y": 1
     },
     {
      "x": 2,
-     "y": 2
-    },
-    {
-     "x": 1,
-     "y": 2
+     "y": 1
     },
     {
      "x": 1,
      "y": 1
+    },
+    {
+     "x": 1,
+     "y": 2
     }
    ],
    "clue": {
     "text": "Marjoram's only just disguising garlic",
     "enumeration": "6"
+   },
+   "solution": "RAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garlic",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "just disguising",
+       "at": 16,
+       "note": "disguising means concealing from view, so the answer lurks within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marjoram's only",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One herb is being used to mask the smell of a stronger one.",
+     "definitionFit": "It is the broad-leaved wild plant of woods, whose bulb was eaten as a relish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disguising"
+    }
    }
   },
   {
@@ -675,29 +947,53 @@
      "y": 1
     },
     {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
      "x": 5,
      "y": 1
-    },
-    {
-     "x": 5,
-     "y": 2
-    },
-    {
-     "x": 5,
-     "y": 3
-    },
-    {
-     "x": 4,
-     "y": 3
-    },
-    {
-     "x": 4,
-     "y": 2
     }
    ],
    "clue": {
     "text": "Carve round stones",
     "enumeration": "6"
+   },
+   "solution": "CHISEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carve",
+      "at": 0,
+      "meaning": "to cut or shape wood or stone with a sharp tool"
+     },
+     {
+      "text": "round stones",
+      "at": 6,
+      "meaning": "an old word for shingle or gravel, known from Chesil Beach in Dorset"
+     }
+    ],
+    "explanation": {
+     "surface": "A sculptor is told to work his way about some rocks.",
+     "walkthrough": "'Round' looks like a container signal, but it only describes the pebbles; the beach's name is the same old word in another spelling.",
+     "definitionFit": "One sense is the mason's act of cutting, the other a dialect term for beach pebbles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -705,17 +1001,17 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 1
+    "y": 3
    },
    "length": 6,
    "cells": [
     {
      "x": 6,
-     "y": 1
+     "y": 3
     },
     {
      "x": 7,
-     "y": 1
+     "y": 3
     },
     {
      "x": 7,
@@ -723,11 +1019,11 @@
     },
     {
      "x": 7,
-     "y": 3
+     "y": 1
     },
     {
      "x": 6,
-     "y": 3
+     "y": 1
     },
     {
      "x": 6,
@@ -737,6 +1033,41 @@
    "clue": {
     "text": "Lures holy man with drinks",
     "enumeration": "6"
+   },
+   "solution": "STALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "holy man",
+       "at": 6,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint"
+      },
+      {
+       "words": "drinks",
+       "at": 20,
+       "gives": "ALES",
+       "note": "ales are beers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tempts a priest off the path with alcohol.",
+     "walkthrough": "'Lures' reads as a verb; here it is a plural noun.",
+     "definitionFit": "An old noun for decoys, such as the birds used to entice a hawk or other prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lures"
+    }
    }
   },
   {
@@ -744,50 +1075,93 @@
    "direction": "across",
    "position": {
     "x": 9,
-    "y": 1
+    "y": 2
    },
    "length": 6,
    "cells": [
     {
      "x": 9,
-     "y": 1
-    },
-    {
-     "x": 10,
-     "y": 1
-    },
-    {
-     "x": 10,
      "y": 2
+    },
+    {
+     "x": 8,
+     "y": 2
+    },
+    {
+     "x": 8,
+     "y": 1
     },
     {
      "x": 9,
-     "y": 2
-    },
-    {
-     "x": 8,
-     "y": 2
-    },
-    {
-     "x": 8,
      "y": 1
+    },
+    {
+     "x": 10,
+     "y": 1
+    },
+    {
+     "x": 10,
+     "y": 2
     }
    ],
    "clue": {
     "text": "As time runs out it may hang heavily",
     "enumeration": "6"
+   },
+   "solution": "SAMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may hang heavily",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "runs out",
+       "at": 8,
+       "note": "to run is to flow freely, so the letters spill into another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As",
+       "at": 0
+      },
+      {
+       "words": "time",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With the deadline close, the last minutes drag.",
+     "walkthrough": "Time proverbially hangs heavy, but here what hangs is cloth.",
+     "definitionFit": "A rich silk fabric, often woven with gold thread, that would make weighty drapes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hang"
+    }
    }
   },
   {
    "number": 10,
    "direction": "across",
    "position": {
-    "x": 1,
+    "x": 0,
     "y": 2
    },
    "length": 6,
    "cells": [
     {
+     "x": 0,
+     "y": 2
+    },
+    {
      "x": 1,
      "y": 2
     },
@@ -806,35 +1180,73 @@
     {
      "x": 0,
      "y": 3
-    },
-    {
-     "x": 0,
-     "y": 2
     }
    ],
    "clue": {
     "text": "Dreadful prune I swallowed — not fit to eat",
     "enumeration": "6"
+   },
+   "solution": "UNRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not fit to eat",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed",
+       "at": 17,
+       "note": "something swallowed ends up inside, so one piece is taken into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Dreadful",
+         "at": 0,
+         "note": "dreadful means in a bad state, so the letters are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prune",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 15,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody regrets gulping down a nasty piece of dried fruit.",
+     "definitionFit": "Fruit that has not matured is too hard or sour to be eaten yet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallowed"
+    }
    }
   },
   {
    "number": 11,
    "direction": "across",
    "position": {
-    "x": 10,
-    "y": 2
+    "x": 11,
+    "y": 3
    },
    "length": 6,
    "cells": [
     {
-     "x": 10,
-     "y": 2
-    },
-    {
-     "x": 11,
-     "y": 2
-    },
-    {
      "x": 11,
      "y": 3
     },
@@ -848,12 +1260,62 @@
     },
     {
      "x": 9,
+     "y": 2
+    },
+    {
+     "x": 10,
+     "y": 2
+    },
+    {
+     "x": 11,
      "y": 2
     }
    ],
    "clue": {
     "text": "Talk that is lacking producer",
     "enumeration": "6"
+   },
+   "solution": "CAUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "producer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 13,
+       "note": "lacking means being without something, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk",
+       "at": 0,
+       "gives": "CAUSERIE",
+       "note": "a causerie is an informal talk or chatty article"
+      },
+      {
+       "words": "that is",
+       "at": 5,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chat show has nobody in charge of making it.",
+     "walkthrough": "'That is' looks like grammar holding the sentence together, but it is a piece in its own right.",
+     "definitionFit": "A person or thing that brings about an effect is what produces it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
    }
   },
   {
@@ -893,58 +1355,140 @@
    "clue": {
     "text": "One little drink — about a centilitre — and it's embrace once",
     "enumeration": "6"
+   },
+   "solution": "INCLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embrace once",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "little drink",
+         "at": 4,
+         "gives": "NIP",
+         "note": "a nip is a small measure of spirits"
+        },
+        {
+         "words": "a centilitre",
+         "at": 25,
+         "gives": "CL",
+         "note": "cl is the abbreviation for centilitre"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny tipple is all it takes before somebody gives a single hug.",
+     "walkthrough": "'Once' does not count the hugs: it says the word is an old one, used by Shakespeare in 'Antony and Cleopatra'.",
+     "definitionFit": "An archaic verb meaning to clasp or enfold, so 'once' marks it as a word of the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
    "number": 13,
    "direction": "across",
    "position": {
-    "x": 9,
+    "x": 10,
     "y": 3
    },
    "length": 6,
    "cells": [
     {
-     "x": 9,
-     "y": 3
-    },
-    {
      "x": 10,
      "y": 3
     },
     {
-     "x": 10,
-     "y": 4
+     "x": 9,
+     "y": 3
     },
     {
-     "x": 9,
-     "y": 4
+     "x": 8,
+     "y": 3
     },
     {
      "x": 8,
      "y": 4
     },
     {
-     "x": 8,
-     "y": 3
+     "x": 9,
+     "y": 4
+    },
+    {
+     "x": 10,
+     "y": 4
     }
    ],
    "clue": {
     "text": "Fourth order. Seven, perhaps?",
     "enumeration": "6"
+   },
+   "solution": "AUSTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fourth order",
+      "at": 0,
+      "meaning": "one of the four orders of mendicant friars, with the Franciscans, Dominicans and Carmelites"
+     },
+     {
+      "text": "Seven, perhaps",
+      "at": 14,
+      "meaning": "the Seven was a small British car of the 1920s and 1930s, a famous model of its make"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody runs through a list of numbered commands or items.",
+     "walkthrough": "The numbers suggest arithmetic, but the 'order' is a religious one and the 'Seven' is a car.",
+     "definitionFit": "It names an order of friars following St Augustine, and the British firm whose best-known small car was the Seven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Seven"
+    }
    }
   },
   {
    "number": 14,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 4
+    "x": 4,
+    "y": 5
    },
    "length": 10,
    "cells": [
     {
-     "x": 2,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "x": 4,
      "y": 4
     },
     {
@@ -952,15 +1496,23 @@
      "y": 4
     },
     {
-     "x": 4,
+     "x": 2,
      "y": 4
     },
     {
-     "x": 4,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 0,
      "y": 5
     },
     {
-     "x": 3,
+     "x": 1,
      "y": 5
     },
     {
@@ -968,25 +1520,84 @@
      "y": 5
     },
     {
-     "x": 1,
+     "x": 3,
      "y": 5
-    },
-    {
-     "x": 0,
-     "y": 5
-    },
-    {
-     "x": 0,
-     "y": 4
-    },
-    {
-     "x": 1,
-     "y": 4
     }
    ],
    "clue": {
     "text": "Astronomical instrument — put back zero and turn round after end of year",
     "enumeration": "10"
+   },
+   "solution": "DECLINATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Astronomical instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 55,
+       "note": "after says that the other pieces come later than this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end of year",
+       "at": 61,
+       "gives": "DEC",
+       "note": "Dec is short for December, the last month"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 26,
+         "note": "put back means returned the way it came, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "zero",
+         "at": 35,
+         "gives": "NIL",
+         "note": "nil is nothing, a score of zero"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 49,
+         "note": "turned round means facing the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "turn",
+         "at": 44,
+         "gives": "ROTA",
+         "note": "a rota is a list that sets out whose turn it is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An observer resets a telescope and swivels it once the new year has come.",
+     "definitionFit": "A device for measuring declination, the angular distance of a star from the celestial equator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -994,25 +1605,21 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 5
+    "y": 6
    },
    "length": 8,
    "cells": [
     {
      "x": 4,
-     "y": 5
+     "y": 6
     },
     {
      "x": 4,
-     "y": 4
+     "y": 7
     },
     {
      "x": 5,
-     "y": 4
-    },
-    {
-     "x": 5,
-     "y": 5
+     "y": 7
     },
     {
      "x": 5,
@@ -1020,20 +1627,66 @@
     },
     {
      "x": 5,
-     "y": 7
+     "y": 5
+    },
+    {
+     "x": 5,
+     "y": 4
     },
     {
      "x": 4,
-     "y": 7
+     "y": 4
     },
     {
      "x": 4,
-     "y": 6
+     "y": 5
     }
    ],
    "clue": {
     "text": "With hat crushed over eyes, stole without difficulty",
     "enumeration": "8"
+   },
+   "solution": "BONNETED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With hat crushed over eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 34,
+       "note": "without is used in its old sense of outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stole",
+       "at": 28,
+       "gives": "BONED",
+       "note": "to bone something is old slang for to steal it"
+      },
+      {
+       "words": "difficulty",
+       "at": 42,
+       "gives": "NET",
+       "note": "a net is a snare, a difficulty one is caught in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief with his headgear pulled low gets away with it easily.",
+     "walkthrough": "'Without' seems to say the theft was easy; read it as the opposite of 'within'.",
+     "definitionFit": "To bonnet a man was to knock his hat down over his eyes, a Victorian street prank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -1041,25 +1694,29 @@
    "direction": "across",
    "position": {
     "x": 5,
-    "y": 5
+    "y": 4
    },
    "length": 8,
    "cells": [
     {
      "x": 5,
+     "y": 4
+    },
+    {
+     "x": 5,
      "y": 5
     },
     {
      "x": 5,
-     "y": 4
+     "y": 6
+    },
+    {
+     "x": 5,
+     "y": 7
     },
     {
      "x": 6,
-     "y": 4
-    },
-    {
-     "x": 6,
-     "y": 5
+     "y": 7
     },
     {
      "x": 6,
@@ -1067,20 +1724,26 @@
     },
     {
      "x": 6,
-     "y": 7
+     "y": 5
     },
     {
-     "x": 5,
-     "y": 7
-    },
-    {
-     "x": 5,
-     "y": 6
+     "x": 6,
+     "y": 4
     }
    ],
    "clue": {
     "text": "See preamble",
     "enumeration": "8"
+   },
+   "solution": "TENNYSON",
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "The Victorian poet whose 'Locksley Hall' supplies the line round the perimeter, a dream of an island beyond the reach of trade and flags."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1088,12 +1751,16 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 5
+    "y": 6
    },
    "length": 8,
    "cells": [
     {
      "x": 6,
+     "y": 6
+    },
+    {
+     "x": 6,
      "y": 5
     },
     {
@@ -1119,28 +1786,68 @@
     {
      "x": 6,
      "y": 7
-    },
-    {
-     "x": 6,
-     "y": 6
     }
    ],
    "clue": {
     "text": "Destroyer of Sion, Troy and Jericho",
     "enumeration": "8"
+   },
+   "solution": "SONORITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroyer of Sion, Troy and Jericho",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Destroyer of",
+       "at": 0,
+       "note": "to destroy something is to wreck it, so the letters are broken up and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sion",
+       "at": 13
+      },
+      {
+       "words": "Troy",
+       "at": 19
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One conqueror has laid waste to three ancient cities.",
+     "walkthrough": "Only two of the cities are wrecked as letters. The third points to the meaning: in the Bible, Jericho's walls fell to trumpets and a great shout.",
+     "definitionFit": "It means fullness of sound, and loud resounding noise is what brought down Jericho's walls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Destroyer"
+    }
    }
   },
   {
    "number": 18,
    "direction": "across",
    "position": {
-    "x": 9,
-    "y": 4
+    "x": 11,
+    "y": 5
    },
    "length": 10,
    "cells": [
     {
-     "x": 9,
+     "x": 11,
+     "y": 5
+    },
+    {
+     "x": 11,
      "y": 4
     },
     {
@@ -1148,15 +1855,23 @@
      "y": 4
     },
     {
-     "x": 11,
+     "x": 9,
      "y": 4
     },
     {
-     "x": 11,
+     "x": 8,
+     "y": 4
+    },
+    {
+     "x": 7,
+     "y": 4
+    },
+    {
+     "x": 7,
      "y": 5
     },
     {
-     "x": 10,
+     "x": 8,
      "y": 5
     },
     {
@@ -1164,37 +1879,95 @@
      "y": 5
     },
     {
-     "x": 8,
+     "x": 10,
      "y": 5
-    },
-    {
-     "x": 7,
-     "y": 5
-    },
-    {
-     "x": 7,
-     "y": 4
-    },
-    {
-     "x": 8,
-     "y": 4
     }
    ],
    "clue": {
     "text": "Bent rail found following erratic motion of a detector",
     "enumeration": "10"
+   },
+   "solution": "MONITORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a detector",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found following",
+       "at": 10,
+       "note": "to follow is to come later, so this piece stands behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "erratic",
+         "at": 26,
+         "note": "erratic means wandering or irregular, so the letters stray from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "motion",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Bent",
+         "at": 0,
+         "note": "bent means twisted out of shape, so the letters are out of line"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rail",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investigators discover damaged track after a measuring device moved strangely.",
+     "walkthrough": "'Motion of a detector' wants to be one phrase; cut it after 'motion', and the last three words make an adjective.",
+     "definitionFit": "An adjective for what belongs to a monitor, a device that detects or keeps watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "motion"
+    }
    }
   },
   {
    "number": 19,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 5
+    "x": 1,
+    "y": 6
    },
    "length": 6,
    "cells": [
     {
+     "x": 1,
+     "y": 6
+    },
+    {
+     "x": 1,
+     "y": 5
+    },
+    {
      "x": 2,
      "y": 5
     },
@@ -1209,39 +1982,61 @@
     {
      "x": 2,
      "y": 6
-    },
-    {
-     "x": 1,
-     "y": 6
-    },
-    {
-     "x": 1,
-     "y": 5
     }
    ],
    "clue": {
     "text": "My sort is disposed to be boisterous",
     "enumeration": "6"
+   },
+   "solution": "STORMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boisterous",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is disposed to be",
+       "at": 8,
+       "note": "disposed means arranged or set out, so the letters are to be laid out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My",
+       "at": 0
+      },
+      {
+       "words": "sort",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People like me tend to be rowdy.",
+     "walkthrough": "'Disposed' seems to mean inclined; take it as 'arranged'.",
+     "definitionFit": "Wild and turbulent, said of weather or of a noisy meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
    }
   },
   {
    "number": 20,
    "direction": "across",
    "position": {
-    "x": 9,
-    "y": 5
+    "x": 10,
+    "y": 6
    },
    "length": 6,
    "cells": [
     {
-     "x": 9,
-     "y": 5
-    },
-    {
-     "x": 10,
-     "y": 5
-    },
-    {
      "x": 10,
      "y": 6
     },
@@ -1255,24 +2050,77 @@
     },
     {
      "x": 8,
+     "y": 5
+    },
+    {
+     "x": 9,
+     "y": 5
+    },
+    {
+     "x": 10,
      "y": 5
     }
    ],
    "clue": {
     "text": "Born alive? Possibly. Mortal? No",
     "enumeration": "6"
+   },
+   "solution": "VENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mortal? No",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 12,
+       "note": "possibly suggests one of several arrangements the letters might take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Born",
+       "at": 0,
+       "gives": "N",
+       "note": "N is short for the Latin natus, born"
+      },
+      {
+       "words": "alive",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Questions are asked about whether some being came into the world living, and whether it can die.",
+     "walkthrough": "'Mortal' seems to be about dying, but it is the theologian's word for the gravest kind of sin.",
+     "definitionFit": "In Catholic teaching a sin that is not mortal is a pardonable one, described by this word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mortal"
+    }
    }
   },
   {
    "number": 21,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 1,
     "y": 6
    },
    "length": 10,
    "cells": [
     {
+     "x": 1,
+     "y": 6
+    },
+    {
      "x": 2,
      "y": 6
     },
@@ -1306,32 +2154,64 @@
     },
     {
      "x": 0,
-     "y": 6
-    },
-    {
-     "x": 1,
      "y": 6
     }
    ],
    "clue": {
     "text": "Involved misty slobs",
     "enumeration": "10"
+   },
+   "solution": "SYMBOLISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involved misty slobs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Involved",
+       "at": 0,
+       "note": "involved means complicated or tangled, so the letters are in a tangle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "misty",
+       "at": 9
+      },
+      {
+       "words": "slobs",
+       "at": 15
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some vague, untidy people are caught up in something.",
+     "walkthrough": "The whole clue doubles as a rude description of a literary school that included Mallarmé and Verlaine.",
+     "definitionFit": "These French poets of the late 19th century wrote obscure, suggestive verse and led bohemian lives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Involved"
+    }
    }
   },
   {
    "number": 22,
    "direction": "across",
    "position": {
-    "x": 9,
+    "x": 10,
     "y": 6
    },
    "length": 10,
    "cells": [
     {
-     "x": 9,
-     "y": 6
-    },
-    {
      "x": 10,
      "y": 6
     },
@@ -1365,24 +2245,69 @@
     },
     {
      "x": 8,
+     "y": 6
+    },
+    {
+     "x": 9,
      "y": 6
     }
    ],
    "clue": {
     "text": "Variety of privet seen opening in the evening",
     "enumeration": "10"
+   },
+   "solution": "VESPERTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opening in the evening",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Variety of",
+       "at": 0,
+       "note": "a variety is a different form of something, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "privet",
+       "at": 11
+      },
+      {
+       "words": "seen",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind of hedge plant has been noticed coming into bloom at dusk.",
+     "definitionFit": "Botanists use it of flowers that open at dusk, from the Latin for evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Variety"
+    }
    }
   },
   {
    "number": 23,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 1,
     "y": 7
    },
    "length": 6,
    "cells": [
     {
+     "x": 1,
+     "y": 7
+    },
+    {
      "x": 2,
      "y": 7
     },
@@ -1401,45 +2326,77 @@
     {
      "x": 1,
      "y": 8
-    },
-    {
-     "x": 1,
-     "y": 7
     }
    ],
    "clue": {
     "text": "Get this in order to help you to listen",
     "enumeration": "6"
+   },
+   "solution": "SILENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get this in order to help you to listen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in order",
+       "at": 9,
+       "note": "putting things in order means arranging them, so the letters are to be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "listen",
+       "at": 33
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Advice on buying some aid for the hard of hearing.",
+     "walkthrough": "Rearrange the clue's last word; the whole clue is then sound advice as well, since one hears best by keeping quiet.",
+     "definitionFit": "Anyone who wants to hear properly should first stop talking and make no noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
    "number": 24,
    "direction": "across",
    "position": {
-    "x": 9,
-    "y": 7
+    "x": 8,
+    "y": 8
    },
    "length": 6,
    "cells": [
     {
-     "x": 9,
-     "y": 7
-    },
-    {
-     "x": 10,
-     "y": 7
-    },
-    {
-     "x": 10,
-     "y": 8
-    },
-    {
-     "x": 9,
-     "y": 8
-    },
-    {
      "x": 8,
      "y": 8
+    },
+    {
+     "x": 9,
+     "y": 8
+    },
+    {
+     "x": 10,
+     "y": 8
+    },
+    {
+     "x": 10,
+     "y": 7
+    },
+    {
+     "x": 9,
+     "y": 7
     },
     {
      "x": 8,
@@ -1449,36 +2406,83 @@
    "clue": {
     "text": "Salesman inexperienced? Quite the reverse, the twister",
     "enumeration": "6"
+   },
+   "solution": "WARPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the twister",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Quite the reverse",
+       "at": 24,
+       "note": "the reverse is the opposite direction, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Salesman",
+         "at": 0,
+         "gives": "REP",
+         "note": "a rep is a sales representative"
+        },
+        {
+         "words": "inexperienced",
+         "at": 9,
+         "gives": "RAW",
+         "note": "raw means new and untrained, as in a raw recruit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sales agent is no novice but an accomplished swindler.",
+     "walkthrough": "'Twister' suggests a crook; here it is anyone or anything that makes things twist.",
+     "definitionFit": "To warp wood is to bend it out of true, so this is a person or thing that twists."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twister"
+    }
    }
   },
   {
    "number": 25,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 8
+    "x": 0,
+    "y": 9
    },
    "length": 6,
    "cells": [
     {
-     "x": 1,
-     "y": 8
-    },
-    {
-     "x": 2,
-     "y": 8
-    },
-    {
-     "x": 2,
-     "y": 9
-    },
-    {
-     "x": 1,
-     "y": 9
-    },
-    {
      "x": 0,
      "y": 9
+    },
+    {
+     "x": 1,
+     "y": 9
+    },
+    {
+     "x": 2,
+     "y": 9
+    },
+    {
+     "x": 2,
+     "y": 8
+    },
+    {
+     "x": 1,
+     "y": 8
     },
     {
      "x": 0,
@@ -1488,30 +2492,55 @@
    "clue": {
     "text": "Folds in the abdomen — could be signs of no meat",
     "enumeration": "6"
+   },
+   "solution": "OMENTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folds in the abdomen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be signs of",
+       "at": 23,
+       "note": "signs are written characters, so these characters could be arranged as something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no",
+       "at": 41
+      },
+      {
+       "words": "meat",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sagging stomach hints at a vegetarian diet.",
+     "definitionFit": "The anatomical plural for the folds of peritoneum that link the stomach with other organs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "signs"
+    }
    }
   },
   {
    "number": 26,
    "direction": "across",
    "position": {
-    "x": 3,
+    "x": 4,
     "y": 9
    },
    "length": 8,
    "cells": [
     {
-     "x": 3,
-     "y": 9
-    },
-    {
-     "x": 3,
-     "y": 8
-    },
-    {
-     "x": 4,
-     "y": 8
-    },
-    {
      "x": 4,
      "y": 9
     },
@@ -1530,11 +2559,82 @@
     {
      "x": 3,
      "y": 10
+    },
+    {
+     "x": 3,
+     "y": 9
+    },
+    {
+     "x": 3,
+     "y": 8
+    },
+    {
+     "x": 4,
+     "y": 8
     }
    ],
    "clue": {
     "text": "Merry imbibing at the end of the day in old age",
     "enumeration": "8"
+   },
+   "solution": "ELEVATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old age",
+       "at": 40,
+       "gives": "ELD",
+       "note": "eld is an archaic word for old age"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "imbibing",
+         "at": 6,
+         "note": "imbibing is drinking in, so one piece takes another into itself"
+        }
+       ],
+       "parts": [
+        {
+         "words": "end of the day",
+         "at": 22,
+         "gives": "EVE",
+         "note": "eve is a poetic word for evening"
+        },
+        {
+         "words": "at",
+         "at": 15,
+         "gives": "AT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pensioner enjoys a few cheerful drinks each evening.",
+     "walkthrough": "'At' looks like part of the phrase about evening, but it is drunk in as a piece of its own.",
+     "definitionFit": "A humorous old term for slightly drunk, as 'merry' also is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imbibing"
+    }
    }
   },
   {
@@ -1551,53 +2651,83 @@
      "y": 8
     },
     {
+     "x": 4,
+     "y": 9
+    },
+    {
+     "x": 4,
+     "y": 10
+    },
+    {
+     "x": 5,
+     "y": 10
+    },
+    {
+     "x": 5,
+     "y": 9
+    },
+    {
      "x": 5,
      "y": 8
-    },
-    {
-     "x": 5,
-     "y": 9
-    },
-    {
-     "x": 5,
-     "y": 10
-    },
-    {
-     "x": 4,
-     "y": 10
-    },
-    {
-     "x": 4,
-     "y": 9
     }
    ],
    "clue": {
     "text": "Chop into cubes round wing — a dainty dish",
     "enumeration": "6"
+   },
+   "solution": "DELICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dainty dish",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chop into cubes",
+       "at": 0,
+       "gives": "DICE",
+       "note": "to dice food is to cut it into small cubes"
+      },
+      {
+       "words": "wing",
+       "at": 22,
+       "gives": "EL",
+       "note": "an el, or ell, is a wing built at right angles to a house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recipe has you cutting up poultry for a delicate meal.",
+     "walkthrough": "The 'wing' belongs to a building, not a chicken.",
+     "definitionFit": "An old word for a delicacy, something choice to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wing"
+    }
    }
   },
   {
    "number": 28,
    "direction": "across",
    "position": {
-    "x": 5,
+    "x": 6,
     "y": 9
    },
    "length": 8,
    "cells": [
     {
-     "x": 5,
-     "y": 9
-    },
-    {
-     "x": 5,
-     "y": 8
-    },
-    {
-     "x": 6,
-     "y": 8
-    },
-    {
      "x": 6,
      "y": 9
     },
@@ -1616,11 +2746,58 @@
     {
      "x": 5,
      "y": 10
+    },
+    {
+     "x": 5,
+     "y": 9
+    },
+    {
+     "x": 5,
+     "y": 8
+    },
+    {
+     "x": 6,
+     "y": 8
     }
    ],
    "clue": {
     "text": "Having decorated top, sprinkle with salt and spread with sugar",
     "enumeration": "8"
+   },
+   "solution": "CORNICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having decorated top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sprinkle with salt",
+       "at": 22,
+       "gives": "CORN",
+       "note": "to corn meat is to preserve it with grains of salt, as in corned beef"
+      },
+      {
+       "words": "spread with sugar",
+       "at": 45,
+       "gives": "ICED",
+       "note": "a cake that is iced is coated with sugar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook finishes a dish with fancy toppings, both savoury and sweet.",
+     "walkthrough": "'Decorated top' seems to belong to a cake, but it is the top of a wall or building.",
+     "definitionFit": "A cornice is an ornamental moulding along the top of a wall, so a room or building with one fits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -1628,17 +2805,21 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 8
+    "y": 9
    },
    "length": 6,
    "cells": [
     {
      "x": 6,
-     "y": 8
+     "y": 9
+    },
+    {
+     "x": 6,
+     "y": 10
     },
     {
      "x": 7,
-     "y": 8
+     "y": 10
     },
     {
      "x": 7,
@@ -1646,42 +2827,72 @@
     },
     {
      "x": 7,
-     "y": 10
+     "y": 8
     },
     {
      "x": 6,
-     "y": 10
-    },
-    {
-     "x": 6,
-     "y": 9
+     "y": 8
     }
    ],
    "clue": {
     "text": "Fastened up in a bag once dead and marked for classification on the outside",
     "enumeration": "6"
+   },
+   "solution": "CODDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fastened up in a bag once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 61,
+       "note": "on the outside says that one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marked for classification",
+       "at": 35,
+       "gives": "CODED",
+       "note": "coded means given a code for sorting"
+      },
+      {
+       "words": "dead",
+       "at": 26,
+       "gives": "D",
+       "note": "d. is the abbreviation for died or dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corpse is zipped up and labelled at the mortuary.",
+     "walkthrough": "'Once' goes with the bag, not with 'dead': it marks an old word.",
+     "definitionFit": "A cod was an old word for a bag, so this obsolete sense is put into one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
    "number": 30,
    "direction": "across",
    "position": {
-    "x": 7,
-    "y": 9
+    "x": 8,
+    "y": 10
    },
    "length": 8,
    "cells": [
     {
-     "x": 7,
-     "y": 9
-    },
-    {
-     "x": 7,
-     "y": 8
-    },
-    {
      "x": 8,
-     "y": 8
+     "y": 10
     },
     {
      "x": 8,
@@ -1689,40 +2900,135 @@
     },
     {
      "x": 8,
+     "y": 8
+    },
+    {
+     "x": 7,
+     "y": 8
+    },
+    {
+     "x": 7,
+     "y": 9
+    },
+    {
+     "x": 7,
      "y": 10
+    },
+    {
+     "x": 7,
+     "y": 11
     },
     {
      "x": 8,
      "y": 11
-    },
-    {
-     "x": 7,
-     "y": 11
-    },
-    {
-     "x": 7,
-     "y": 10
     }
    ],
    "clue": {
     "text": "Unmarried freshness returns in nude romping before start of dip",
     "enumeration": "8"
+   },
+   "solution": "UNWEDDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unmarried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 44,
+       "note": "before says that what comes first stands ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 28,
+         "note": "in says that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "romping",
+           "at": 36,
+           "note": "romping is playing about boisterously, so the letters are tumbled about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "nude",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returns",
+           "at": 20,
+           "note": "to return is to go back, so the letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "freshness",
+           "at": 10,
+           "gives": "DEW",
+           "note": "dew is a figurative word for freshness, as in the dew of youth"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 51,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dip",
+         "at": 60
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single person feels young again, frolicking naked ahead of a swim.",
+     "definitionFit": "Single, never having gone through a marriage ceremony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "freshness"
+    }
    }
   },
   {
    "number": 31,
    "direction": "across",
    "position": {
-    "x": 10,
+    "x": 11,
     "y": 8
    },
    "length": 6,
    "cells": [
     {
-     "x": 10,
-     "y": 8
-    },
-    {
      "x": 11,
      "y": 8
     },
@@ -1740,33 +3046,75 @@
     },
     {
      "x": 9,
+     "y": 8
+    },
+    {
+     "x": 10,
      "y": 8
     }
    ],
    "clue": {
     "text": "Palm reveals sailor embracing girl disrespectfully",
     "enumeration": "6"
+   },
+   "solution": "THENAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Palm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 20,
+       "note": "to embrace is to put one's arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 13,
+       "gives": "TAR",
+       "note": "a tar is an old word for a seaman"
+      },
+      {
+       "words": "girl disrespectfully",
+       "at": 30,
+       "gives": "HEN",
+       "note": "a hen is a slighting slang word for a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree gives away a seaman who is taking liberties with a young woman.",
+     "walkthrough": "'Disrespectfully' seems to describe the hug; it describes the word used for the girl.",
+     "definitionFit": "An anatomical word for the palm of the hand, or the ball of the thumb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disrespectfully"
+    }
    }
   },
   {
    "number": 32,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 1,
     "y": 9
    },
    "length": 6,
    "cells": [
     {
-     "x": 2,
+     "x": 1,
      "y": 9
     },
     {
-     "x": 3,
-     "y": 9
-    },
-    {
-     "x": 3,
+     "x": 1,
      "y": 10
     },
     {
@@ -1774,17 +3122,55 @@
      "y": 10
     },
     {
-     "x": 1,
+     "x": 3,
      "y": 10
     },
     {
-     "x": 1,
+     "x": 3,
+     "y": 9
+    },
+    {
+     "x": 2,
      "y": 9
     }
    ],
    "clue": {
     "text": "Change unit of length a small amount in Scotland",
     "enumeration": "6"
+   },
+   "solution": "MUTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unit of length",
+       "at": 7,
+       "gives": "MU",
+       "note": "mu, the Greek letter, is the symbol for the micron, a millionth of a metre"
+      },
+      {
+       "words": "a small amount in Scotland",
+       "at": 22,
+       "gives": "TATE",
+       "note": "a tate is a Scots word for a small tuft or portion, as of wool or hay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scotland is asked to adjust its measurements slightly.",
+     "definitionFit": "To alter in form, as a gene or virus does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "length"
+    }
    }
   },
   {
@@ -1792,50 +3178,111 @@
    "direction": "across",
    "position": {
     "x": 9,
-    "y": 9
+    "y": 10
    },
    "length": 6,
    "cells": [
     {
      "x": 9,
-     "y": 9
-    },
-    {
-     "x": 10,
-     "y": 9
-    },
-    {
-     "x": 10,
      "y": 10
+    },
+    {
+     "x": 8,
+     "y": 10
+    },
+    {
+     "x": 8,
+     "y": 9
     },
     {
      "x": 9,
-     "y": 10
-    },
-    {
-     "x": 8,
-     "y": 10
-    },
-    {
-     "x": 8,
      "y": 9
+    },
+    {
+     "x": 10,
+     "y": 9
+    },
+    {
+     "x": 10,
+     "y": 10
     }
    ],
    "clue": {
     "text": "Broken rung holding not long ago for a soldier",
     "enumeration": "6"
+   },
+   "solution": "GUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a soldier",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 12,
+       "note": "holding means having in its grasp, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in bits, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rung",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "not long ago",
+       "at": 20,
+       "gives": "NE",
+       "note": "ne is the word for 'not' that was used long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged ladder step recently bore the weight of a military man.",
+     "walkthrough": "'Not long ago' suggests 'recently'; take it as the word 'not' as it was long ago.",
+     "definitionFit": "A private in the Royal Artillery holds this rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
    }
   },
   {
    "number": 34,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 10
+    "x": 0,
+    "y": 11
    },
    "length": 6,
    "cells": [
     {
+     "x": 0,
+     "y": 11
+    },
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
      "x": 1,
      "y": 10
     },
@@ -1850,40 +3297,66 @@
     {
      "x": 1,
      "y": 11
-    },
-    {
-     "x": 0,
-     "y": 11
-    },
-    {
-     "x": 0,
-     "y": 10
     }
    ],
    "clue": {
     "text": "Heartlessly toss a coin for a piper",
     "enumeration": "6"
+   },
+   "solution": "FLUTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a piper",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Heartlessly",
+       "at": 0,
+       "note": "without its heart, so a letter is lost from the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toss a coin",
+       "at": 12,
+       "gives": "FLUTTER",
+       "note": "to flutter is an old slang word for tossing a coin in a bet"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody cruelly throws small change to a busking musician.",
+     "definitionFit": "Someone who plays a pipe with holes, held to the lips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heartlessly"
+    }
    }
   },
   {
    "number": 35,
    "direction": "across",
    "position": {
-    "x": 10,
+    "x": 9,
     "y": 10
    },
    "length": 6,
    "cells": [
     {
-     "x": 10,
+     "x": 9,
      "y": 10
     },
     {
-     "x": 11,
-     "y": 10
-    },
-    {
-     "x": 11,
+     "x": 9,
      "y": 11
     },
     {
@@ -1891,17 +3364,69 @@
      "y": 11
     },
     {
-     "x": 9,
+     "x": 11,
      "y": 11
     },
     {
-     "x": 9,
+     "x": 11,
+     "y": 10
+    },
+    {
+     "x": 10,
      "y": 10
     }
    ],
    "clue": {
     "text": "Soak cloth, put back for hose-fixing",
     "enumeration": "6"
+   },
+   "solution": "GARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hose-fixing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put back",
+       "at": 12,
+       "note": "put back means returned the way it came, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Soak",
+         "at": 0,
+         "gives": "RET",
+         "note": "to ret flax is to soak it so that the fibres loosen"
+        },
+        {
+         "words": "cloth",
+         "at": 5,
+         "gives": "RAG",
+         "note": "a rag is a scrap of cloth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plumber wraps a wet cloth round a leaking pipe.",
+     "walkthrough": "The 'hose' is not for watering the garden: it is the old word for stockings.",
+     "definitionFit": "A band worn round the leg to hold up a stocking, for which 'hose' is another word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hose-fixing"
+    }
    }
   }
  ]
