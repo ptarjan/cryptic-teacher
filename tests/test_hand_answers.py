@@ -363,8 +363,8 @@ filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
 check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
 # A grid filed whole through --grids where some clues hold no light, or some lights no clue.
-def through(of, lines=None, bars=None, write=False, rows=("CAT", "O#E", "W#A")):
-    """What apply_grids says of `of`, three readers alike, writing nothing unless told."""
+def through(of, lines=None, bars=None, write=False, rows=("CAT", "O#E", "W#A"), sources=None, put=None):
+    """What apply_grids says of `of`, three readers alike, writing nothing unless told; `put`, a dict, takes what it would write."""
     d = Path(tempfile.mkdtemp())
     for r in "abc":
         (d / "in" / r).mkdir(parents=True)
@@ -374,10 +374,14 @@ def through(of, lines=None, bars=None, write=False, rows=("CAT", "O#E", "W#A")):
         (d / "bars").mkdir()
         (d / "bars" / "1.json").write_text(json.dumps({"bars": bars}))
     find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
+    writer = H.write_puzzle_file
+    if put is not None:
+        H.write_puzzle_file = lambda path, puzzle: put.update(puzzle)
     try:
-        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], write, lines_of=lines and {"1": lines}, bars=bars and d / "bars")
+        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], write or put is not None,
+                            lines_of=lines and {"1": lines}, bars=bars and d / "bars", sources_of=sources and {"1": sources})
     finally:
-        H.puzzle_paths.find = find
+        H.puzzle_paths.find, H.write_puzzle_file = find, writer
     return got["refused"][0][1] if got["refused"] else "filed"
 
 
@@ -404,6 +408,40 @@ check("a line read both ways in its word square has an across and a down light (
 check("any other line has one", H.lines_fault(spare, {"1-across": 1, "1-down": 1, "2-down": 2}))
 check("and it has neither one alone nor two the same way", H.lines_fault(both, {"1-across": 1, "2-down": 2})
       and H.lines_fault(both, {"1-down": 1, "2-down": 1, "1-across": 2}))
+
+# One line clues several answers, each at a light of its own (Listener 2359's couplets of six)
+couplet = copy.deepcopy(spare)
+couplet["offGrid"] = [{"answers": 2, "clue": {"text": "pet and bovine"}}, {"clue": {"text": "drink"}}]
+pair, left = {"1-across": 1, "1-down": 1, "2-down": 2}, {}
+check("a line of two answers has two lights", H.lines_fault(couplet, pair) is None)
+check("not one, nor three", H.lines_fault(couplet, {"1-across": 1, "2-down": 2}) and H.lines_fault(couplet, dict.fromkeys(pair, 1)))
+check("and is filed", through(couplet, pair, put=left) == "filed")
+check("its answer being its lights' joined", [line["solution"] for line in left["offGrid"]] == ["CATCOW", "TEA"]
+      and [e["clue"]["lines"] for e in left["entries"]] == [[1], [1], [2]])
+
+# Lights that hold another clue's answer, unchanged, as the printed solution lists them (Listener 2644: "1 7D; 7 4D; ...")
+strayed = {**copy.deepcopy(blank), "preamble": "Some answers are not where they should be.",
+           "preambleGrants": [{"grants": ["clueElsewhere"], "clues": ["1-across", "1-down"], "words": "Some answers are not where they should be"}]}
+for e, text in zip(strayed["entries"], ("Bovine", "Pet", "Drink")):
+    e["clue"] = {"text": text, "enumeration": "3"}
+swap, left = {"1-across": "1-down", "1-down": "1-across"}, {}
+check("lights that hold each other's answers are filed", through(strayed, sources=swap, put=left) == "filed")
+check("each clue stays where it is printed", [e["clue"]["text"] for e in left["entries"]] == ["Bovine", "Pet", "Drink"])
+check("and has its own answer, not the one entered at its number",
+      {e["clue"]["text"]: e["solution"] for e in H.annotation.puzzle_as_read(left)["entries"]} == {"Pet": "CAT", "Bovine": "COW", "Drink": "TEA"})
+check("a light not listed keeps its own clue", "wordplaySource" not in left["entries"][2])
+for name, sources, why in (("a clue left without an answer", {"1-across": "1-down"}, "1-across, 1-down"),
+                           ("a clue given two", {"1-across": "1-down", "1-down": "1-across", "2-down": "1-across"}, "2-down"),
+                           ("a light of its own clue", {"1-across": "1-across"}, "the clue of its own number"),
+                           ("a light the page has not", {"1-across": "9-down", "9-down": "1-across"}, "no light of the puzzle: 9-down")):
+    check(f"{name} is refused", why in through(strayed, sources=sources))
+check("so is one where the preamble does not say so", "does not say" in through({**strayed, "preambleGrants": []}, sources=swap))
+longer = copy.deepcopy(strayed)
+longer["entries"][0]["clue"]["enumeration"] = "4"
+check("and a clue whose count is not its answer's", "whose clue is for (4)" in through(longer, sources=swap))
+hinted = {**strayed, "entries": [{**e, "annotation": {"definitions": []}} for e in strayed["entries"]]}
+H.source_clues(hinted, {"1-across": "1-down", "2-down": None})
+check("a hint made from another clue goes, and no other", ["annotation" in e for e in hinted["entries"]] == [False, True, True])
 
 # Words that step about an open grid by the increments at its edges have no bars to run between (Listener 1929)
 stepping = {**blank, "preamble": "The positions of subsequent letters are derived by the addition or subtraction of the "

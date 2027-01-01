@@ -116,6 +116,9 @@ Where the preamble has increments along the grid's edges lead from each letter t
 line, as the clue has it, and needs no --bars: each is read along the squares that its label, its list's heading (Addition or Subtraction) and
 the increments give, backwards where the label has R, and every square of the solution must be on a line (open_grid.stepped_lines).
 
+Where some lights hold another clue's answer, unchanged (Listener 2644: "1 across was clued by 7 down"), --sources gives each such light the
+clue it answers, as the printed solution lists them, each clue once. The preamble must grant `clueElsewhere`.
+
 Where each clue leads to a name and the grid holds a two-letter form of it (`openGrid` `labelled`, tools/index_marks.py), --lines gives the name of
 every line, and "by", the model that worked them out from the clues.
 
@@ -151,6 +154,7 @@ import sys
 from pathlib import Path
 
 import added_blocks
+import annotation
 import answer_typo
 import batched_rows
 import index_marks
@@ -1141,7 +1145,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     words = {**fill_, **{k: a["from"] for k, a in {**based_lights.words(puzzle, fill_), **(altered or {})}.items()}}
     words = {k: word for k, word in words.items() if k not in based_lights.lights(puzzle)[0]}    # a number is no word
     doubtful = [] if replace else [k for k in archive.flagged_lights(
-        words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]
+        words, archive.trove_solution_ocr.light_enums(annotation.puzzle_as_read(puzzle)["entries"]), puzzle["entries"]) if fill_[k] != own[k]
         and solved.get(k) != fill_[k]]    # its clue, solved by a person, has just the word printed
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
@@ -1176,16 +1180,44 @@ def alter(puzzle, was, altered):
     return "; ".join(why for _, _, why in flags) or None
 
 
+def source_clues(puzzle, sources):
+    """Put `sources` ({entry id: the entry its clue is printed at, None for its own}) on the lights as their whole clue's
+    (annotation.whole_source). A hint made from another clue goes."""
+    for e in puzzle["entries"]:
+        if (lid := entry_id(e)) not in sources:
+            continue
+        was = annotation.whole_source(e)
+        for key in ("wordplaySource", "definitionSource"):
+            e.update({key: sources[lid]}) if sources[lid] else e.pop(key, None)
+        if annotation.whole_source(e) != was:
+            e.pop("annotation", None)
+
+
+def sources_fault(puzzle, sources):
+    """Why `sources` ({entry id: the entry whose clue it answers}) is not a list of answers each entered at another clue's light
+    (Listener 2644: "Other lights were clued as follows: Across: 1 7D; 7 4D"), or None. The lights that hold another clue's answer are
+    the clues whose answers are elsewhere, one each, so no clue is left without its answer or given two."""
+    if odd := sorted({*sources, *sources.values()} - {entry_id(e) for e in puzzle["entries"]}):
+        return f"--sources names no light of the puzzle: {', '.join(odd)}"
+    if own := sorted(lid for lid, src in sources.items() if lid == src):
+        return f"--sources gives {', '.join(own)} the clue of its own number: leave it out"
+    if odd := sorted(set(sources) ^ set(sources.values())):     # a clue named twice leaves another unnamed
+        return f"--sources does not have each clue of the lights it names answered at one of them: {', '.join(odd)}"
+    return None
+
+
 def lines_fault(puzzle, told):
     """Why `told` ({entry id: clue line}) does not give the lights of a loose-clued `puzzle` their lines, or None: each light without a clue
     of its own names one line, and no two the same. Where every line has its light, the lights left over have no clue. A line whose word is
-    read both ways in its word square (`bothWays`, Listener 1068) has two lights, one across and one down."""
+    read both ways in its word square (`bothWays`, Listener 1068) has two lights, one across and one down; one that clues several answers
+    (`answers`, the couplets of Listener 2359) has as many lights, no more and no fewer."""
     lined = {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})}
     items = {int(cid.split("-")[0]): item for cid, item in groups.off_grid(puzzle)}
     of = {}
     for lid, line in told.items():
         of.setdefault(line, []).append(lid.split("-")[1])
-    alone = all(sorted(ways) == ["across", "down"] if (items.get(line) or {}).get("bothWays") else len(ways) == 1 for line, ways in of.items())
+    alone = all(sorted(ways) == ["across", "down"] if (items.get(line) or {}).get("bothWays")
+                else len(ways) == (items.get(line) or {}).get("answers", 1) for line, ways in of.items())
     whole = set(told) == lined and set(of) <= set(items) or set(told) < lined and set(of) == set(items)
     return None if puzzle.get("looseClues") and whole and alone else \
         "--lines does not name one clue line of its own for each light of a loose-clued puzzle"
@@ -1278,7 +1310,7 @@ def printed_list(path):
     return pages, typed, refused
 
 
-def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None, typed=None):
+def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None, typed=None, sources_of=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
@@ -1286,7 +1318,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     an open grid's are all the runs between the bars of its printed solution (lines_entered), or read along the squares the page's
     increments lead to (open_grid.stepped_lines).
     Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
-    `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}})."""
+    `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}}), `sources_of` --sources'
+    ({number: {entry id: the entry whose clue it answers}}), by which each light is judged against the clue it answers."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -1311,6 +1344,14 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if "bars" in puzzle and (why := adopt_bars(puzzle, thick, url)):
             out["refused"].append((pid, why))
             continue
+        if moved := (sources_of or {}).get(str(puzzle["number"])) or {}:
+            if why := sources_fault(puzzle, moved):
+                out["refused"].append((pid, why))
+                continue
+            source_clues(puzzle, {entry_id(e): moved.get(entry_id(e)) for e in puzzle["entries"]})
+            if off := preamble_grants.clue_source_problems(puzzle):
+                out["refused"].append((pid, f"{len(off)} lights cannot take another's clue, first: {off[0][0]}: {off[0][1]}"))
+                continue
         lay_radials(puzzle)
         square_sums.lay(puzzle)
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
@@ -1348,7 +1389,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
         words, placed, visits, visited, summed, shared = None, {}, None, {}, {}, {}
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
-        judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
+        judged, bad, told = annotation.puzzle_as_read(puzzle), [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_, whole, paths = dict(answers), {}, {}
         if "columnWords" in puzzle:
@@ -1504,10 +1545,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         for cid, item in groups.off_grid(puzzle):
             if cid in shared:
                 item["solution"] = shared[cid]
-        for lid, src in (paired_letters.sources(puzzle) if paired_letters.stated(puzzle) else {}).items():   # clues moved round
-            light = next(e for e in puzzle["entries"] if entry_id(e) == lid)
-            for key in ("wordplaySource", "definitionSource"):
-                light.update({key: src}) if src else light.pop(key, None)
+        source_clues(puzzle, paired_letters.sources(puzzle) if paired_letters.stated(puzzle) else {})     # clues moved round
         why = alter(puzzle, was, mine)
         if why:
             out["refused"].append((pid, why))
@@ -1589,6 +1627,9 @@ def main(argv=None):
                                     "{number: {entry id: line}}, where the clues themselves, or the note under the "
                                     "solution, prove it; of a `columnWords` or `openGrid` puzzle {number: {line id: ANSWER}}, "
                                     "an open grid's with the --bars of its solution; of a `labelled` one the names, and \"by\", who worked them out")
+    ap.add_argument("--sources", help="--grids: a JSON file of the lights that hold another clue's answer, unchanged, as the printed "
+                                      "solution lists them, {number: {entry id: the entry whose clue it answers}}; the preamble "
+                                      "must say that clues are misplaced (a clueElsewhere grant)")
     ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
                                      '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)
@@ -1608,7 +1649,8 @@ def main(argv=None):
                           args.apply, args.replace, args.bars,
                           json.loads(Path(args.altered).read_text()) if args.altered else None,
                           json.loads(Path(args.lines).read_text()) if args.lines else None,
-                          json.loads(Path(args.proofs).read_text()) if args.proofs else None)
+                          json.loads(Path(args.proofs).read_text()) if args.proofs else None,
+                          sources_of=json.loads(Path(args.sources).read_text()) if args.sources else None)
         return report(got, args.apply)
     text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text() if args.file else ""
     try:

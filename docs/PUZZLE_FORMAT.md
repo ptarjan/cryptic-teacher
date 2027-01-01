@@ -2025,6 +2025,8 @@ tree.
   altered before it goes in is that of the answer it was made from (Listener 2386, 2227). Where the preamble says the misplaced clues print
   the wrong length as well (Listener 4078: "at the wrong number, and with the wrong entry length"), the count has to differ from the answer's
   instead (`preamble_grants.lengths_wrong`); without such words it has to be the answer's.
+  Where the printed solution lists which clue each such light answers (Listener 2644: "Other lights were clued as follows: 1 7D; 7 4D"),
+  `hand_answers.py --grids --sources` files both fields with the answers, so each clue has its own answer and not the one entered at its number.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   (or the theme clue) defines and the clue does not. It is valid only where `preambleGrants` gives
   the clue `noDefinition`, and never beside `definitions`. One kind of clue needs no grant: one that gives no words to
