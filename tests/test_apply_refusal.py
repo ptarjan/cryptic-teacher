@@ -55,6 +55,19 @@ for count in ("(6,hyphen)", "(6, hyphened)", "(6, hyphenated)", "(6, two words)"
         sp(f"Upper-class in character, M first to undo dress. {count}"), {"15-across": "dress"}))
 check("a hyphen in the clue's own words is no count", "sits in the middle" in "".join(apply_solution.check_definitions(
     sp("Upper-class in character, M first to undo dress with six hyphen marks"), {"15-across": "dress"})))
+# listener-3402 OUTHERE, answered NOTHERE: its fellows are each a listed word and one letter more, and it is not.
+plus_one = {f"{n}-down": w for n, w in enumerate(
+    "GALHE RUGLE NOOSPE SADORE LIDR LKOURE LADYERS CAMELIS LAROMA PAUXA GQAIN".split(), 11)}
+extra = lambda ans, fellows=plus_one, **kw: apply_solution.check_extra_letter(
+    {}, {eid: "".join(sorted(w)) for eid, w in {**fellows, "10-down": ans}.items()}, {**fellows, "10-down": ans}, **kw)
+said = extra("NOTHERE")
+check("an answer that is no word and a letter, as its fellows are, is refused alone", len(said) == 1 and "10-down: NOTHERE" in said[0])
+check("a word and a letter passes", not extra("OUTHERE"))
+check("a listed word passes", not extra("DENTATE"))
+check("a few fellows make no rule", not extra("NOTHERE", dict(list(plus_one.items())[:8])))
+check("fellows that keep no such rule do not fire", not extra("NOTHERE", {**plus_one, "30-down": "QXZVK", "31-down": "ZZQXV"}))
+check("notListed lets the answer stand", not extra("NOTHERE", rejects={"10-down": "NOTHERE"}))
+check("an answer this run does not give is not asked", not extra("NOTHERE", skip={"10-down"}))
 # book-30031 ALSO: the definition stands between the hidden letters and their indicator.
 hid = sp("Cathedral songsters too taken in")
 check("a mid-clue definition beside its hidden answer passes", not apply_solution.check_definitions(

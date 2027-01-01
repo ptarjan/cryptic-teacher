@@ -2296,6 +2296,38 @@ def _few_unaltered(puzzle, fill, froms, stand, held, where):
             f"\"notAltered\": true to it"]
 
 
+#: check_extra_letter asks when at least this many of a direction's altered answers are in no word list, and this share of
+#: them are a listed word and one letter more.
+MANY_UNLISTED, MOSTLY_EXTRA = 10, 0.85
+
+
+def check_extra_letter(puzzle, fill, froms, rejects=None, skip=()):
+    """Answers that break the rule their fellows keep, as problems: on a page whose clues give the word defined and one letter
+    more, nearly every unlisted answer `froms` of a direction is a listed word once a letter is taken out, and each that is not
+    is asked (NOTHERE for "...not in this place either", which is OUTHERE: OUTHER, either, and an E).
+    Of 2,421 Listener and Genius puzzles three have such a page, and it fires on 3 of 30,166 correct altered answers, one on each.
+    `rejects`, entry id -> the answer itself (the fill's "notListed"), lets it stand."""
+    lexicon, problems = wordplay._lexicon_words(), []
+    for way in ("across", "down"):
+        odd = {}
+        for eid, given in dict(froms).items():
+            word = held_letters(puzzle, given or "", normalise)
+            if word and eid.endswith("-" + way) and word not in lexicon and word != held_letters(puzzle, fill.get(eid) or "", normalise):
+                odd[eid] = word
+        bare = {eid: word for eid, word in odd.items() if not any(word[:i] + word[i + 1:] in lexicon for i in range(len(word)))}
+        kept = len(odd) - len(bare)
+        if len(odd) < MANY_UNLISTED or kept < MOSTLY_EXTRA * len(odd):
+            continue
+        problems += [
+            f"{eid}: {word} is no listed word, nor is it one with any single letter taken out, as {kept} of the {len(odd)} unlisted "
+            f"{way} answers are. Reparse the clue: its wordplay should give the word defined, perhaps an old or dialect one, and one "
+            f"letter more, so which word is left, and does the definition mean it? Doubt the answers that cross it too. If {word} "
+            f'is right, keep it and add "notListed": "{word}" to the entry'
+            for eid, word in bare.items()
+            if eid not in skip and word not in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))]
+    return problems
+
+
 def check_method(froms, rejects=None):
     """Answers that may be no word, on a page that enters two letters alike (entry_method), as problems: the word lists have not
     the answer `froms` gives, and have one that goes in just as it does, so no crossing tells them apart. `rejects`: check_listed's."""
@@ -2342,6 +2374,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     if froms:
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
         rest += check_jumbled(puzzle, fill, froms, cells, (kept or {}).get("notListed"))
+        rest += check_extra_letter(puzzle, fill, froms, (kept or {}).get("notListed"),
+                                   () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
     # A wrongly numbered clue's answer is not tested against the words printed at its own number, nor is one whose clue
     # belongs as a whole to another entry.
     settled = {*provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle),
