@@ -4970,6 +4970,15 @@ def test_a_pointer_at_one_head_or_another_ends_both_only_where_both_take_it():
         assert not puzzle_io.names_leaders(line, leads), line
 
 
+def test_a_pointer_at_one_leader_or_another_may_leave_the_directions_off_where_the_leaders_run_one_way():
+    """Independent 6125, "See 17 or 22", and 8705, "See 5 Across, 16 Down or 18 Down"."""
+    assert puzzle_io.names_leaders("See 17 or 22", ["17-across", "22-across"])
+    assert puzzle_io.names_leaders("See 5 Across, 16 Down or 18 Down", ["5-across", "16-down", "18-down"])
+    for line in ("See 17 or 23", "See 17 or 22 down", "See 17 or 22 or 24", "See 17, 22 or", "See 17 and 22 or so"):
+        assert not puzzle_io.names_leaders(line, ["17-across", "22-across"]), line
+    assert not puzzle_io.names_leaders("See 5 Across, 16 Down or 18 Across", ["5-across", "16-down", "18-down"])
+
+
 def test_a_pointer_the_paper_misprinted_stands_as_printed_under_the_head_that_names_it():
     """The Nation, No 720: 9 across reads "See 9 down", which is no light; 29 down's label and count say it is its."""
     import paper_notes

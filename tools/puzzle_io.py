@@ -185,18 +185,26 @@ def leaders_named(clue):
     return len(re.findall(r"\d+", m.group(1))) if m else 0
 
 
-#: "See 25 across, or 14 down": a pointer at one leader or another, each with its direction.
-_EITHER_LEADER = re.compile(r"\s*See\s+(\d+\s+(?:across|down)(?:,?\s+or\s+\d+\s+(?:across|down))+)\.?\s*", re.IGNORECASE)
+#: "See 25 across, or 14 down", "See 17 or 22", "See 5 Across, 16 Down or 18 Down": a pointer at one leader or another, the
+#: last after "or".
+_EITHER_REF = r"\d+(?:\s+(?:across|down))?"
+_EITHER_LEADER = re.compile(rf"\s*See\s+((?:{_EITHER_REF}(?:,\s*|,?\s+or\s+))*{_EITHER_REF},?\s+or\s+{_EITHER_REF})\.?\s*", re.IGNORECASE)
 
 
 def names_leaders(clue, leads):
     """Whether a bare continuation says it ends every answer of `leads` (their entry ids): it names several (leaders_named),
-    or names just these by "or", each with its direction (The Nation, No 729's 18 across, "See 25 across, or 14 down")."""
+    or names just these by "or" (The Nation, No 729's 18 across, "See 25 across, or 14 down"; Independent 6125's 19 across,
+    "See 17 or 22"). A direction it prints must be the leader's, and it may leave them off only where the leaders all run one
+    way: bare numbers over an across and a down name neither."""
     if leaders_named(clue) >= 2:
         return True
     m = _EITHER_LEADER.fullmatch(clue or "")
-    return bool(m) and sorted(f"{int(n)}-{way.lower()}" for n, way in
-                              re.findall(r"(\d+)\s+(across|down)", m.group(1), re.IGNORECASE)) == sorted(leads)
+    if not m:
+        return False
+    named = sorted((int(n), way.lower()) for n, way in re.findall(r"(\d+)(?:\s+(across|down))?", m.group(1), re.IGNORECASE))
+    led = sorted((int(n), way) for n, way in (i.split("-", 1) for i in leads))
+    bare = len({d for _, d in led}) == 1
+    return len(named) == len(led) and all(n == k and (way == d or bare and not way) for (n, way), (k, d) in zip(named, led))
 
 
 def links_printed(tail, leaders):
