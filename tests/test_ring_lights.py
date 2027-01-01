@@ -235,4 +235,28 @@ back = reopen_answers.reopen(copy.deepcopy(unsolved), ["3-across"], solved, forc
 check("the lights that stay keep their squares", back["entries"][:2] == solved["entries"][:2], back["entries"][:2])
 check("the light sent back says nothing of its start", back["entries"][2] == unsolved["entries"][2], back["entries"][2])
 
+# Listener 2746: a list headed by its circles, whose answers go end to end round them from a square the solver finds.
+SUNNY = "Taken from the sun outwards, circles 1-3 are quotations; circle 2 has the words clued. Contents of circles never overlap."
+
+
+def circled(**changes):
+    rows = {0: "XXXXXX", 1: "EASTSE", 2: "XXX"}
+    return {"id": "listener-1", "preamble": SUNNY, "dimensions": {"cols": 6, "rows": 3}, "board": {"shape": "round", "rings": [6, 6, 3]},
+            "offGrid": [{"clue": {"text": "a"}, "solution": "AB"}, {"heading": "CIRCLES 2", "clue": {"text": "b"}, "solution": "EAST"},
+                        {"clue": {"text": "c"}, "solution": "SE"}],
+            "unclued": [{"cells": [{"x": x, "y": y} for x in range(0, 6, 6 // len(row))], "solution": row} for y, row in rows.items()],
+            **changes}
+
+
+turned = circled()
+turned["unclued"][1]["solution"] = "TSEEAS"
+check("the lines under the heading are the ring's", ring_lights.worded(turned)[0] == {2, 3}, ring_lights.worded(turned))
+check("they fill it from any square", not ring_lights.worded_faults(turned) and not ring_lights.worded_faults(circled()), turned)
+turned["unclued"][1]["solution"] = "SETSAE"
+check("not backwards, and not with a letter wrong", "end to end" in str(ring_lights.worded_faults(turned)), turned)
+check("not where the contents may overlap", ring_lights.worded(circled(preamble=SUNNY.replace("never", "may")))[0] == set(), SUNNY)
+check("not where a ring is no unclued light", ring_lights.worded(circled(unclued=[]))[0] == set(), "unclued")
+check("two rings share the words between them", ring_lights.go_round(["BCA", "FDE"], ["DEF", "ABC"])
+      and not ring_lights.go_round(["BCA", "FDE"], ["ABC"]) and not ring_lights.go_round(["BCA"], ["DEF", "ABC"]), "go_round")
+
 sys.exit(1 if fails else 0)

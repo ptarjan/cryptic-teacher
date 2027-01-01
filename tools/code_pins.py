@@ -1357,6 +1357,9 @@ STANDS = {
     # only of a page whose row of listener_open_eye says so, which no filed page has. Reasoned, not measured on kept results.
     "bc5e6fcfa474a891": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "5661ea0e21237b1b": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # a headed list's answers are held to go end to end round its circles; no scan reads that rule
+    "06a58af7f179e293": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "00bc99524310bf11": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

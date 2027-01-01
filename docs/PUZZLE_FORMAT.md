@@ -793,6 +793,10 @@ joined. No key says where one word ends. A fill gives a chain's lines their answ
 square, or start anywhere along it (Listener 1403). On a round `board` a whole ring may be one, as its plain run with no `cells`
 (Listener 3256: twelve clued words end to end round the second circle, their start for the solver to find). It names no line, and in a solved puzzle each line that no light names
 reads along its letters.
+A round board whose clues each name their own squares (`lightPaths: "listed"`) needs no chain for its worded rings: where one list is headed by the circles
+its answers go round ("CIRCLES 4/6"), and the preamble counts the circles outwards and says their contents never overlap (Listener 2746), each of those
+rings is an `unclued` light and its lines name none. The lines' answers, each used once, must stand end to end clockwise round those rings, from
+any square of each, and fill them (`ring_lights.worded`).
 
 A row of one figure says what is drawn and `figure_pages.py` lays the spaces and lights: `wheels` `{"rows": [[how far in, [numbers]], ...]}`, overlapping wheels of four
 quarters round a numbered centre (Listener 2439); `stars`, the same rows, six points round each number (2553); `clock` `{"rings", "lines"}`, rings cut by

@@ -740,3 +740,57 @@ def turn(puzzle, words, lines=None):
     for e in puzzle["entries"]:
         set_cells(e, found[0][entry_id(e)])
     return []
+
+
+#: A list headed by the circles its answers go round, and the words that say how circles are counted and that the answers meet end to end.
+CIRCLES_HEAD = re.compile(r"^(?:CIRCLES?|RINGS?) (\d+(?:/\d+)*)$", re.I)
+OUTWARDS = re.compile(r"\bfrom the (?:sun|centre|middle) outwards\b", re.I)
+NO_OVERLAP = re.compile(r"\bContents of (?:the )?(?:circles|rings) never overlap\b", re.I)
+
+
+def worded(puzzle):
+    """({clue line, from 1}, [its rings' squares]): the lines of a list headed by the circles that hold their answers ("CIRCLES
+    4/6"), on a round board whose preamble counts the circles outwards and says their contents never overlap (Listener 2746).
+    Each such ring is an unclued light; (set(), []) on any other page."""
+    board, said, lines, at = puzzle.get("board") or {}, puzzle.get("preamble") or "", {}, None
+    wide, cols = board.get("rings") or [], (puzzle.get("dimensions") or {}).get("cols") or 0
+    if board.get("shape") != "round" or not OUTWARDS.search(said) or not NO_OVERLAP.search(said):
+        return set(), []
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        at = item.get("heading") or at
+        if head := CIRCLES_HEAD.match(at or ""):
+            lines.setdefault(head[1], set()).add(k)
+    if len(lines) != 1:
+        return set(), []
+    (head, mine), = lines.items()
+    numbers = [int(n) for n in head.split("/")]
+    if not all(1 <= n <= len(wide) for n in numbers):
+        return set(), []
+    rings = [[(x, len(wide) - n) for x in range(0, cols, cols // wide[len(wide) - n])] for n in numbers]
+    unclued = [groups.cells(light) for light in puzzle.get("unclued") or []]
+    return (mine, rings) if all(ring in unclued for ring in rings) else (set(), [])
+
+
+def go_round(rings, words):
+    """Whether `words`, each used once, stand end to end clockwise round the closed `rings` of letters, from a square of
+    each that the page leaves to the solver, and fill every one."""
+    if not rings:
+        return not words
+    ring = rings[0]
+
+    def laid(rest, left):
+        if not rest:
+            return go_round(rings[1:], left)
+        return any(rest.startswith(w) and laid(rest[len(w):], left[:i] + left[i + 1:]) for i, w in enumerate(left) if w)
+    return any(laid(ring[at:] + ring[:at], words) for at in range(len(ring)))
+
+
+def worded_faults(puzzle):
+    """Why the answers of `worded` lines are not what their rings hold, once both are known."""
+    lines, rings = worded(puzzle)
+    held = {tuple(groups.cells(light)): light.get("solution") for light in puzzle.get("unclued") or []}
+    words = [puzzle["offGrid"][k - 1].get("solution") for k in sorted(lines)]
+    runs = [held.get(tuple(ring)) for ring in rings]
+    if not lines or not all(words) or not all(runs) or go_round(runs, words):
+        return []
+    return [f"lines {min(lines)} to {max(lines)}: their answers end to end do not go round the circles their heading names"]

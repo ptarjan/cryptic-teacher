@@ -2457,7 +2457,8 @@ def loose_faults(puzzle):
     out += [f"clue line {k}: printed after {item['after']}, which has no clue of its own"
             for k, item in enumerate(items, 1) if item.get("after", None) not in {None, *clued}]
     runs = [e["solution"] for e in lit if e.get("chain") == "open" and e.get("solution")]
-    solved = puzzle_is_solved(puzzle)
+    solved, circling = puzzle_is_solved(puzzle), ring_lights.worded(puzzle)[0]
+    out += ring_lights.worded_faults(puzzle)
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
                                                      if not item.get("noAnswer") and not item.get("solution")]):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
@@ -2507,7 +2508,7 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and lit and not lights and not item.get("notEntered") and "spread" not in item and not {"openGrid", "columnWords"} & set(puzzle) \
+        if solved and lit and not lights and k not in circling and not item.get("notEntered") and "spread" not in item and not {"openGrid", "columnWords"} & set(puzzle) \
                 and "cells" not in item and not {"placed", "visits"} & set(puzzle.get("solutions") or {}) and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
