@@ -262,7 +262,7 @@ def digits_stated(puzzle):
 NUMBER_WORDS = frozenset(
     "prime primes number numbers square squares cube cubes multiple multiples divisor divisors factor factors "
     "factorial product sum difference digits digit triangular fibonacci palindrome palindromic remainder division "
-    "plus minus power powers root even odd reverse reversed twice half times less more than one two three four the "
+    "plus minus power powers root even odd reverse reversed rev twice half times less more than one two three four the "
     "and see another answer consecutive perfect".split())
 
 #: A named relation between numbers, or an operator set between two terms, in a clue's text.

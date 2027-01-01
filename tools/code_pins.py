@@ -1079,6 +1079,11 @@ STANDS = {
     # results. The keys named are those the results stand under.
     "ebe981e2bbdaaf7c": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
     "b2e0fc716306d73e": "4822eb505cc704b6",  # file_gale_listener's join_key
+    # source_rows.NUMBER_WORDS gains "rev" ("= P (rev)²", Listener 1642): number_clues marks a Listener of sums numeric as
+    # it is written, which every write does again, so no kept read or join changes. Reasoned, not measured on kept results.
+    # The keys named are those the results stand under.
+    "11663440d14f9073": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
+    "76c40ace9d6f6dcc": "4822eb505cc704b6",  # file_gale_listener's join_key
 }
 
 

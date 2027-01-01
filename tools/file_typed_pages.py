@@ -6298,7 +6298,8 @@ def figures_for_names(puzzle):
     in a number puzzle whose lights go by letters, "b reversed" and "√(g reversed)" name lights. A letter that no light
     goes by stays as it is, and so does every clue of a puzzle of words."""
     names = {e["label"] for e in puzzle["entries"] if re.fullmatch(r"[^\W\d_]['′]?", e.get("label") or "")}
-    if puzzle.get("numeric") is not True or not names:
+    # puzzle_write marks a puzzle of sums `numeric` only as it files it, so the sums themselves are asked too
+    if not names or puzzle.get("numeric") is not True and not source_rows.number_clues(puzzle):
         return puzzle
 
     def figure(m):
