@@ -113,7 +113,7 @@ def _faults_of(puzzle, a):
 
 # ------------------------------------------------------------ as readers type it
 
-BESIDE = re.compile(r"beside: *(right|left|below|above) +(\d{1,2})", re.IGNORECASE)
+BESIDE = re.compile(r"beside: *(right|left|below|above) +(-?\d{1,2})", re.IGNORECASE)
 NAMED = re.compile(r"name: *(\S.*)", re.IGNORECASE)
 ROW = re.compile(r"[.#]{1,40}")
 

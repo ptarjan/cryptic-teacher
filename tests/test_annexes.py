@@ -47,6 +47,14 @@ def test_what_the_filer_holds(tmp_path, monkeypatch):
         assert filed(tmp_path, monkeypatch, **how)[0].startswith("held"), how
 
 
+def test_one_that_runs_out_beyond_both_sides(tmp_path, monkeypatch):
+    result, p = filed(tmp_path, monkeypatch, about="name: Letters left out\nbeside: below -2\n...........\n")
+    assert result.startswith("passes on Actions"), result
+    assert p["annex"] == {"name": "Letters left out", "x": 0, "y": 8, "cols": 11, "rows": 1}
+    assert p["dimensions"] == {"cols": 11, "rows": 9} and p["entries"][0]["position"] == {"x": 2, "y": 0}
+    assert p["drawn"] == [{"shapes": [DOT], "at": [2, 0]}]
+
+
 def test_the_kind_of_a_clue(tmp_path, monkeypatch):
     p = filed(tmp_path, monkeypatch)[1]
     assert {e["clue"]["typeMark"] for e in p["entries"]} == {"DLM", "PD"} and p["entries"][0]["clue"]["text"] == "The old road by clue 1a"

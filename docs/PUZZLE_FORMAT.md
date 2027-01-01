@@ -111,7 +111,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - A page with several (Listener 2592: a row above the diagram and one beneath) has a list of them, each with its own name, and none shares a square with another.
     In `<id>.annex` the next one begins at its own `name:` line, after the rows of the one before; `beside: above 1` is one over the grid, from that column.
   - Typed as `<id>.annex`, two readers alike: `name: Annex words` where the page heads it (else it is "Annex"), `beside: right 0` (`right` or `left` of the numbered grid, and the row of that, from 0,
-    that its first row is level with; or `below`, and the column), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
+    that its first row is level with; or `below`, and the column; negative where it starts
+    above or left of the grid's first, as a row that runs out beyond both sides does: `beside: below -2`), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
     The filer judges the page without it, by whatever route its clues take, and lays it on last.
 - `barsLeftOut`: `{"added": [[row, column, "r"|"b"]], "notAdopted": [...]}`, from 0: bars the printed diagram leaves out, which its
   printed solution shows (Listener 3100). `bars` has the added ones; the diagram as printed is `bars` without them. `notAdopted` records
