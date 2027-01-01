@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BERYL",
+    "sure": 97,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "HEROIC",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EMPEROR",
+    "sure": 82,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "FLAP",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ERRATA",
+    "sure": 75,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +62,8 @@
    "clue": {
     "text": "See 12 across, 5 down, and 13 down",
     "printedReference": true
-   }
+   },
+   "solution": "BRONTE"
   },
   {
    "number": 1,
@@ -42,6 +76,31 @@
    "clue": {
     "text": "She's a jewel",
     "enumeration": "5"
+   },
+   "solution": "BERYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "meaning": "the pronoun stands for a woman's first name"
+     },
+     {
+      "text": "a jewel",
+      "at": 6,
+      "meaning": "a gemstone, of which emerald and aquamarine are varieties"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman is praised as an absolute treasure.",
+     "walkthrough": "The compliment is meant literally: the woman shares her name with a gemstone, and ''s' joins the two meanings.",
+     "definitionFit": "Beryl is a female first name and also the mineral whose gem forms include emerald."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jewel"
+    }
    }
   },
   {
@@ -55,6 +114,51 @@
    "clue": {
     "text": "Love and caring, possibly, is one sort of farming",
     "enumeration": "7"
+   },
+   "solution": "ORGANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one sort of farming",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written as O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 17,
+         "note": "possibly suggests one of several ways things might be, so the letters can take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "caring",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Affection and tenderness might be a way of running a farm.",
+     "walkthrough": "'Love and caring' reads as a pair of feelings, but 'Love' is a tennis score.",
+     "definitionFit": "This kind of agriculture avoids artificial fertilisers and pesticides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -68,6 +172,50 @@
    "clue": {
     "text": "Literary quartet featuring a £1,000 lottery",
     "enumeration": "9"
+   },
+   "solution": "TETRALOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary quartet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "featuring",
+       "at": 17,
+       "note": "to feature can mean to shape or fashion, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 27
+      },
+      {
+       "words": "£1,000",
+       "at": 29,
+       "gives": "G",
+       "note": "G is short for grand, slang for a thousand pounds"
+      },
+      {
+       "words": "lottery",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four bookish people are appearing in a prize draw worth a thousand pounds.",
+     "walkthrough": "The 'quartet' is a set of books rather than people. 'Featuring' has its older sense of giving shape, a loose signal for rearranging.",
+     "definitionFit": "A tetralogy is a set of four related literary works, such as novels or plays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quartet"
+    }
    }
   },
   {
@@ -81,6 +229,30 @@
    "clue": {
     "text": "Brave sort of couplet",
     "enumeration": "6"
+   },
+   "solution": "HEROIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave",
+      "at": 0,
+      "meaning": "showing great courage, as a legendary warrior does"
+     },
+     {
+      "text": "sort of couplet",
+      "at": 6,
+      "meaning": "a rhymed pair of iambic pentameter lines, the form Pope and Dryden favoured"
+     }
+    ],
+    "explanation": {
+     "surface": "A daring kind of two-line verse is being described.",
+     "walkthrough": "'Brave' seems to describe the verse, but it is a separate definition; the other half needs the name English poetry gives to a particular rhyming pair.",
+     "definitionFit": "One word covers courageous behaviour and the rhyming pentameter pairs used by Pope and Dryden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brave"
+    }
    }
   },
   {
@@ -101,10 +273,80 @@
      }
     ]
    },
+   "solution": "EMILY",
    "group": [
     "5-down",
     "1-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary sister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 61,
+       "note": "after tells you that other pieces come later in the answer than this one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is returned",
+         "at": 73,
+         "note": "something returned is sent back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fruit",
+         "at": 67,
+         "gives": "LIME",
+         "note": "a lime is a small green citrus fruit"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 26,
+         "note": "perhaps suggests another possibility, so the letters may be put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Byron",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "one of the Lawrences",
+       "at": 40,
+       "gives": "TE",
+       "note": "T. E. Lawrence was Lawrence of Arabia, as distinct from the novelist D. H. Lawrence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Byron's bookish sister may be out with a Lawrence once some fruit has been taken back.",
+     "walkthrough": "Byron did have a half-sister, Augusta, but here the poet only supplies letters. Two Lawrences are well known by their initials: choose the soldier, not the novelist.",
+     "definitionFit": "She was one of the three novelist sisters from Haworth in Yorkshire, and wrote Wuthering Heights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Byron"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,6 +365,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alfresco",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Begin",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "to open a meeting or a story is to start it"
+      },
+      {
+       "words": "melody",
+       "at": 6,
+       "gives": "AIR",
+       "note": "an air is a tune or song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians strike up a tune out of doors.",
+     "definitionFit": "Alfresco, from Italian, describes something done outdoors, such as a meal or a concert."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -136,6 +411,40 @@
    "clue": {
     "text": "Tell niece — ugly customers",
     "enumeration": "9"
+   },
+   "solution": "CLIENTELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "customers",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ugly",
+       "at": 13,
+       "note": "ugly means unpleasantly misshapen, so the letters lose their proper form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tell niece",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warn a young relative about some unpleasant characters.",
+     "walkthrough": "'Ugly customers' is a set phrase for dangerous people, but the two words must be separated.",
+     "definitionFit": "It is a collective word for the people who use a shop or a professional's services."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "customers"
+    }
    }
   },
   {
@@ -149,6 +458,48 @@
    "clue": {
     "text": "Ship's sails, etc.: written in lot",
     "enumeration": "7"
+   },
+   "solution": "FRIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "written in",
+       "at": 20,
+       "note": "something written in is entered inside other text, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lot",
+       "at": 31,
+       "gives": "FATE",
+       "note": "a person's lot is their destiny"
+      },
+      {
+       "words": "sails, etc.",
+       "at": 7,
+       "gives": "RIG",
+       "note": "a vessel's rig is its arrangement of sails and masts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel's sails and other gear are catalogued in an auction lot.",
+     "walkthrough": "'Lot' suggests an auction or a large quantity, but it is the sense in 'one's lot in life'.",
+     "definitionFit": "A frigate is a type of naval vessel, historically a fast sailing warship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -162,6 +513,58 @@
    "clue": {
     "text": "Imitation: I miss wandering about myself",
     "enumeration": "7"
+   },
+   "solution": "MIMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imitation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 18,
+         "note": "wandering means straying from place to place, so the letters move out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I miss",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "myself",
+       "at": 34,
+       "gives": "ME",
+       "note": "me is the plain pronoun for the speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pining while roaming around alone.",
+     "walkthrough": "'About' reads as part of 'wandering about', but the two words do separate jobs.",
+     "definitionFit": "Mimesis is the term, from Greek, for copying or representing reality in art."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -181,6 +584,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLACKEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Susan",
+      "at": 0,
+      "note": "the name of a garden flower is completed by this woman's name, so it points to the words that come before it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 23
+      },
+      {
+       "words": "a servant",
+       "at": 10,
+       "gives": "LACKEY",
+       "note": "a lackey is a servant, especially a fawning one in livery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maid called Susan carried out her duties between the sheets.",
+     "walkthrough": "'Susan' is no person: the definition leans on the full name of a yellow, dark-centred daisy. It is an oblique one, since the answer is only the describing half.",
+     "definitionFit": "A black-eyed Susan is a yellow daisy-like flower with a dark centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Susan"
+    }
    }
   },
   {
@@ -200,6 +645,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLINDALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cul-de-sac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 35,
+       "note": "arranged means put into a particular order, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "badly",
+       "at": 12
+      },
+      {
+       "words": "North-East",
+       "at": 19,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "words": "ill",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead-end street in the north-east has been poorly laid out.",
+     "walkthrough": "'Badly' looks like the signal for a rearrangement, but it is part of the material and 'arranged' does the signalling.",
+     "definitionFit": "Both names describe a street closed at one end, with no way through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
    }
   },
   {
@@ -220,10 +709,79 @@
      }
     ]
    },
+   "solution": "ANNE",
    "group": [
     "12-across",
     "1-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary sister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on can mean next to, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 18,
+       "gives": "AN",
+       "note": "an is the indefinite article used before a vowel"
+      },
+      {
+       "words": "North",
+       "at": 29,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Spanish river",
+         "at": 35,
+         "gives": "EBRO",
+         "note": "the Ebro flows through north-eastern Spain to the Mediterranean"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "bends",
+           "at": 58,
+           "note": "something that bends is twisted out of its straight line, so the letters change order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ten",
+           "at": 54
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's sister has published a piece about a winding river in northern Spain.",
+     "walkthrough": "'North Spanish river' reads as one phrase, but 'North' is a separate piece; 'article' is grammatical, not journalistic.",
+     "definitionFit": "The youngest of the three novelist sisters from Haworth in Yorkshire, she wrote The Tenant of Wildfell Hall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,6 +794,48 @@
    "clue": {
     "text": "Tree, 900 subtracted from Portuguese enclave",
     "enumeration": "5"
+   },
+   "solution": "CACAO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "900 subtracted from",
+       "at": 6,
+       "note": "taking 900 from the Roman numeral for 1,000 leaves the numeral for 100, so one letter becomes another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Portuguese enclave",
+       "at": 26,
+       "gives": "MACAO",
+       "note": "Macao, on the south coast of China, was under Portuguese rule until 1999"
+      },
+      {
+       "gives": "M"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hundreds of trees have been taken away from a Portuguese territory.",
+     "walkthrough": "No letters for 900 are removed as such: it is a sum done on a Roman numeral, 1,000 less 900 being 100.",
+     "definitionFit": "Cacao is the tropical American evergreen whose seeds are made into cocoa and chocolate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subtracted"
+    }
    }
   },
   {
@@ -256,10 +856,16 @@
      }
     ]
    },
+   "solution": "CHARLOTTE",
    "group": [
     "13-down",
     "1-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Literary sister, sweet, Russian in French and Breton? (9,6): charlotte (russe) is the sweet and 'Breton' holds the letters of the surname, but no clue word signals that anagram",
+    "clue": "Literary sister, sweet, Russian in French and Breton?",
+    "answer": "CHARLOTTE"
+   }
   },
   {
    "number": 14,
@@ -278,6 +884,51 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COWORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "animal",
+       "at": 13,
+       "gives": "COW",
+       "note": "a cow is a farm animal"
+      },
+      {
+       "words": "or",
+       "at": 20
+      },
+      {
+       "words": "king",
+       "at": 23,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      },
+      {
+       "words": "queen",
+       "at": 32,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps company with a beast, or else with royalty.",
+     "walkthrough": "'Or' looks like a choice between companions, but it is used just as it stands.",
+     "definitionFit": "A colleague in the same job is an associate at work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -298,10 +949,90 @@
      }
     ]
    },
+   "solution": "WUTHERING",
    "group": [
     "15-down",
     "19-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary sister's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 47,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 23,
+         "note": "a word's start is its opening letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "with",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "posh",
+       "at": 35,
+       "gives": "U",
+       "note": "U stands for upper-class, as in 'U and non-U' speech"
+      },
+      {
+       "words": "operas",
+       "at": 40,
+       "gives": "THERING",
+       "note": "The Ring is Wagner's cycle of four operas"
+      },
+      {
+       "words": "man",
+       "at": 50,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 59,
+         "note": "poor means in a bad state, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sight",
+         "at": 64
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's sister opens her book with grand operas composed by someone who can hardly see.",
+     "walkthrough": "'Starts with' is split: 'starts' acts on the word 'with' itself. 'Operas' is plural because Wagner's cycle has four.",
+     "definitionFit": "It is the 1847 novel by Emily, one of the three famous novelist sisters from Haworth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,6 +1051,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JANEEYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary sister's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 56,
+       "note": "after tells you this part comes later in the answer than what the clue names next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 62,
+       "gives": "JAN",
+       "note": "Jan is the short form of January"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less than",
+         "at": 32,
+         "note": "less means minus, so something is taken away from a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pooh's friend",
+         "at": 42,
+         "gives": "EEYORE",
+         "note": "Eeyore is the gloomy donkey in A. A. Milne's Winnie-the-Pooh stories"
+        },
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "O",
+         "note": "nothing is zero, written as O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a month, a writer's sister has produced something every bit as good as Winnie-the-Pooh's companion.",
+     "walkthrough": "'Nothing less than' is a phrase of praise on the surface; taken literally it says that zero is to be removed.",
+     "definitionFit": "It is the 1847 novel by Charlotte, the eldest of the three famous novelist sisters from Haworth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -333,6 +1124,31 @@
    "clue": {
     "text": "Master of king's music?",
     "enumeration": "7"
+   },
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master of king",
+      "at": 0,
+      "meaning": "a ruler of the highest rank, set above monarchs"
+     },
+     {
+      "text": "music",
+      "at": 17,
+      "meaning": "the nickname of Beethoven's fifth piano concerto"
+     }
+    ],
+    "explanation": {
+     "surface": "The royal household's official composer is being described.",
+     "walkthrough": "Master of the King's Music is a real post in the British royal household, once held by Elgar; break the title up to find a ruler and a concerto.",
+     "definitionFit": "A sovereign of this rank may have lesser monarchs beneath him, and Beethoven's Piano Concerto No. 5 carries the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Master"
+    }
    }
   },
   {
@@ -346,6 +1162,41 @@
    "clue": {
     "text": "Lake in U.S.A., thanks to weeder",
     "enumeration": "5"
+   },
+   "solution": "TAHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake in U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thanks",
+       "at": 16,
+       "gives": "TA",
+       "note": "ta is an informal British way of saying thank you"
+      },
+      {
+       "words": "weeder",
+       "at": 26,
+       "gives": "HOE",
+       "note": "a hoe is a garden tool used for clearing weeds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American lake owes its existence to somebody who cleared the weeds.",
+     "walkthrough": "'Thanks to' reads as 'because of', but 'thanks' is a word of gratitude; the 'weeder' is a tool, not a person.",
+     "definitionFit": "Tahoe is a large mountain lake on the border of California and Nevada."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thanks"
+    }
    }
   },
   {
@@ -359,7 +1210,8 @@
    "clue": {
     "text": "See 15",
     "printedReference": true
-   }
+   },
+   "solution": "HEIGHTS"
   },
   {
    "number": 20,
@@ -372,6 +1224,30 @@
    "clue": {
     "text": "Try to fly in panic?",
     "enumeration": "4"
+   },
+   "solution": "FLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try to fly",
+      "at": 0,
+      "meaning": "to beat the wings up and down, as a fledgling does"
+     },
+     {
+      "text": "panic",
+      "at": 14,
+      "meaning": "an informal word for a state of agitation or fuss"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone terrified attempts to take to the air.",
+     "walkthrough": "The clue reads as one frightened escape, but 'in' only joins two separate meanings.",
+     "definitionFit": "Beating wings is how a bird attempts to take off, and the noun is informal for a state of agitation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    }
    }
   },
   {
@@ -385,6 +1261,58 @@
    "clue": {
     "text": "Anticipatory work of Pinter outside flat",
     "enumeration": "10"
+   },
+   "solution": "PREVENIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anticipatory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 28,
+       "note": "outside means surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "work of",
+         "at": 13,
+         "note": "to work something is to knead or shape it, so the letters are formed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pinter",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "flat",
+       "at": 36,
+       "gives": "EVEN",
+       "note": "a flat surface is level, with no bumps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forward-looking play by Harold Pinter is set outside an apartment.",
+     "walkthrough": "Harold Pinter was an English playwright, which makes 'work' look like a play and 'flat' like an apartment.",
+     "definitionFit": "Prevenient is a formal word for coming before or expecting what follows, as in 'prevenient grace'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -398,6 +1326,41 @@
    "clue": {
     "text": "Guide for a religious group?",
     "enumeration": "5"
+   },
+   "solution": "PILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "religious",
+       "at": 12,
+       "gives": "PI",
+       "note": "pi is short for pious, an old British slang word for devout"
+      },
+      {
+       "words": "group",
+       "at": 22,
+       "gives": "LOT",
+       "note": "a lot is a set of people or things, as in 'you lot'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Worshippers need a leader or a handbook.",
+     "walkthrough": "'Religious group' suggests a sect, but the two words are separate pieces.",
+     "definitionFit": "To steer a ship into harbour, or the person who does so, is to show the way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "religious"
+    }
    }
   },
   {
@@ -411,6 +1374,40 @@
    "clue": {
     "text": "Silky fabric from Hamilton in Ontario",
     "enumeration": "5"
+   },
+   "solution": "NINON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silky fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from says that the letters are taken out of the words as they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hamilton in Ontario",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smooth cloth is imported from a Canadian city.",
+     "walkthrough": "Hamilton is a real city in Ontario, so the place name looks like simple geography.",
+     "definitionFit": "Ninon is a sheer, lightweight material made of silk or a synthetic, used for curtains and dresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -424,6 +1421,51 @@
    "clue": {
     "text": "Shiner let off in alarm",
     "enumeration": "7"
+   },
+   "solution": "STARTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alarm",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shiner",
+       "at": 0,
+       "gives": "STAR",
+       "note": "a star is something that shines in the night sky"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 11,
+         "note": "off can mean gone bad or wrong, so the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with a black eye is released in a state of fright.",
+     "walkthrough": "'Shiner' suggests a black eye and 'let off' a pardon, but 'let' and 'off' do separate jobs.",
+     "definitionFit": "As a verb, to alarm someone suddenly is to make them jump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shiner"
+    }
    }
   },
   {
@@ -437,6 +1479,54 @@
    "clue": {
     "text": "Putting part of leg in fruit is a sport",
     "enumeration": "7"
+   },
+   "solution": "FISHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sport",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Putting",
+       "at": 0,
+       "note": "putting means placing, so one piece is to be positioned relative to another"
+      },
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 23,
+       "gives": "FIG",
+       "note": "a fig is a soft, seedy fruit"
+      },
+      {
+       "words": "part of leg",
+       "at": 8,
+       "gives": "SHIN",
+       "note": "the shin is the front of the leg below the knee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sticking a limb into fruit counts as an athletic pursuit.",
+     "walkthrough": "'Putting' beside 'a sport' hints at golf, but it has its everyday sense of placing.",
+     "definitionFit": "Angling is widely practised as a competitive or leisure pastime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Putting"
+    }
    }
   },
   {
@@ -450,6 +1540,34 @@
    "clue": {
     "text": "Slip listing slips?",
     "enumeration": "6"
+   },
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slip listing slips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Slip listing slips",
+       "at": 0,
+       "note": "the first slip is a small piece of paper put into a book, and the later slips are the mistakes it owns up to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two uses of 'slip' differ: one is a piece of paper, the other a mistake. The paper is known by the heading printed on it.",
+     "definitionFit": "Errata are printing mistakes, and the word heads the loose sheet in a book that sets out its corrections."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Slip"
+    }
    }
   },
   {
@@ -469,6 +1587,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EGGSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is provocative",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Breakfast",
+       "at": 1,
+       "gives": "EGGS",
+       "note": "eggs are a typical cooked morning meal"
+      },
+      {
+       "words": "cooking",
+       "at": 13,
+       "gives": "ON",
+       "note": "food that is cooking is on, as in 'the dinner is on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The morning meal being prepared is enough to tempt or annoy someone.",
+     "walkthrough": "Said as a sentence, the two pieces are what a cook might call from the kitchen.",
+     "definitionFit": "Someone who urges or goads another person into action is being provocative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cooking"
+    }
    }
   }
  ]
