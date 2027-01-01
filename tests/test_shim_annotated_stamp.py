@@ -8,8 +8,10 @@
 # again, so the two must come from the one rule, puzzle_io.puzzle_is_annotated.
 # Two slices (tests/_slices.py), each with every other puzzle of the sample.
 import _slices; _slices.start(__file__, globals(), slices=2)
+import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
@@ -24,7 +26,25 @@ STRIDE = 25
 view_puzzle = annotation.view_puzzle
 
 
+def loose_number_puzzle():
+    """A number puzzle with no clue at any light: no hint is waited for, and it is still not annotated. The stamp, the
+    count row and the index row must each say so (Listeners 2411 and 3169, which the sample may miss)."""
+    puzzle = {"id": "listener-1", "number": 1, "date": "1999-01-01", "numeric": True,
+              "dimensions": {"cols": 3, "rows": 1}, "solutions": {"origin": "official"},
+              "entries": [{"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0},
+                           "clue": {"lines": []}, "solution": "123"}]}
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "listener-1.json"
+        f.write_text(json.dumps(puzzle), encoding="utf-8")
+        said = {"shim": shims.browser_puzzle(puzzle)["annotated"], "count row": index_build.corpus_row(f)[1],
+                "index row": index_build.index_row(f)["annotated"]}
+    waiting = puzzle_io.unannotated_clues(puzzle)
+    if waiting or any(v is not False for v in said.values()):
+        sys.exit(f"a number puzzle with no clue to hint should be annotated nowhere: {said}, waiting on {len(waiting)}")
+
+
 def main():
+    loose_number_puzzle()
     # The re-annotation list stands still while this runs: its ~185 files are not statted again for every puzzle (16 s of 25).
     held = shape_queue.stamp()
     shape_queue.stamp = lambda: held

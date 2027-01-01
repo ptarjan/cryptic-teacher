@@ -43,10 +43,10 @@ def corpus_row(path):
     writes -- no shim, no hash, no difficulty -- so counting the corpus does not
     rebuild it."""
     p = read_puzzle_view(path)
-    missing = len(unannotated_clues(p))
-    blog = bool(missing) and has_blog_hints(with_blog_facts(p))
+    annotated = puzzle_is_annotated(p)
+    blog = not annotated and has_blog_hints(with_blog_facts(p))
     entries = p.get("entries", [])
-    return (p["series"], not missing, blog, len(entries),
+    return (p["series"], annotated, blog, len(entries),
             sum(1 for e in entries if e.get("annotation")))
 
 
