@@ -471,6 +471,23 @@ def test_a_side_letter_typed_against_its_number_opens_the_clue():
     assert held.apart("A 52, 36 Circular set (5)") == "A 52, 36 Circular set (5)"  # no stop: left for the typed tail
 
 
+def test_a_way_letter_typed_against_its_number_needs_no_stop():
+    assert held.apart("A 12B As hot as hell (3)") == "A 12 B. As hot as hell (3)"
+    assert held.apart("D 5U Not borne by Hecuba alone.") == "D 5 U. Not borne by Hecuba alone."
+
+
+def test_a_lettered_chain_typed_with_no_stop_is_a_linked_label():
+    assert held.apart("A 14-24U Foolish to treat") == "A 14 (14-24U) Foolish to treat"
+    assert held.apart("D 35U-44A Thin pole (6)") == "D 35 (35U-44A) Thin pole (6)"
+    assert held.apart("D 25-35 Intended for sale (4)") == "D 25-35 Intended for sale (4)"  # no letter: maybe a range
+
+
+def test_a_star_typed_before_or_against_its_number_opens_the_clue():
+    assert held.apart("A *11 MISS") == "A 11 * MISS"
+    assert held.apart("A 15* Hell or such atonement.") == "A 15 * Hell or such atonement."
+    assert held.apart("A 28B* Walls bright.") == "A 28 B. * Walls bright."
+
+
 def test_a_star_printed_after_the_count_opens_the_clue(tmp_path):
     assert held.apart("A 4 Very expensive strike (4)*") == "A 4 *Very expensive strike (4)"
     assert held.apart("A 4 _Very expensive strike_ (4, 2) *") == "A 4 *_Very expensive strike_ (4, 2)"

@@ -6553,5 +6553,9 @@ def test_two_dashless_labels_with_a_side_letter_share_their_first_light():
             assert typed.split_shared(folders, "listener-9", Path(tmp) / "no") == (folders, {}), line
 
 
+def test_a_way_letter_in_round_brackets_is_the_same_mark_as_the_bare_one():
+    assert typed.marks_said("(U) Retained by law") == typed.marks_said("U. Retained by law")
+
+
 if __name__ == "__main__":
     _calls.run(globals())

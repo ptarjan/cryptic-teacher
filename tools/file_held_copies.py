@@ -234,15 +234,26 @@ def right_edge(fa, edition, verdict, hit):
 TYPED = re.compile(r"^([AD]) (\d{1,2})(?:\.?(?: |(?<=\.)(?=\())|(?=[&,]))\s*(.*\S)\s*$")
 #: The full stop a typing sets after a clue's closing count.
 STOP_AFTER_COUNT = re.compile(r"(\(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\))\s*\.$")
+#: A star typed on the other side of the clue's number from where TYPED reads it: before it, "A *11 MISS", or against it,
+#: "A 15* Hell" (Listeners 2788, 435). Each is the star before the words, "A 11 * MISS".
+STAR_BEFORE = re.compile(r"^([AD]) ?(\*{1,4}) ?(\d{1,2})(?= )")
+STAR_GLUED = re.compile(r"^([AD] \d{1,2}[BRU]?)(\*{1,4})(?= )")
+
 #: A side letter printed against the number, "12R. Subversion" typed "A 12R Subversion": the number is 12 and the letter
-#: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters). "B" and "U" are set apart so
-#: only with the stop the page prints after them ("A 15B. Six-toed"), and stay in the clue's words as "R" does.
-GLUED_SIDE = re.compile(r"^([AD] \d{1,2})(R(?=\.? )|[BU](?=\. ))\.?")
+#: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters). "B" and "U" are read the
+#: same, with the stop ("A 15B. Six-toed") or without ("D 5U Not borne", Listener 515): a clue's number holds no letter.
+GLUED_SIDE = re.compile(r"^([AD] \d{1,2})([RBU](?=\.? ))\.?")
 
 
 #: A link's label dashing its numbers, glued to the line's own and stopped: "A 36-39. Quadruped" (Listener 1958),
 #: "A 13A-57U." (1062), "D 26-7." (1685).
 DASHED_LINK = re.compile(r"^([AD]) (\d{1,2})([ADUBR]?)((?:-\d{1,2}[ADUBR]?)+)\.(?= )")
+
+
+#: A DASHED_LINK typed with no stop, every further number saying its letter, so no range of figures that opens a clue is
+#: one: "A 14-24U Foolish", "D 35U-44A Thin pole" (Listeners 435, 1347). The line's own number has no letter or a
+#: way letter: "A 18A-19B Pull" is left for vanishing().
+UNSTOPPED_LINK = re.compile(r"^([AD]) (\d{1,2})([BU]?)((?:-\d{1,2}[ADUBR])+)(?= )")
 
 
 def dashed(m, back=frozenset()):
@@ -294,11 +305,13 @@ CHAINED_LINK = re.compile(r"^([AD]) (\d{1,2})((?:-\d{1,2}[AD])+)\.?(?= )")
 
 
 def apart(line, back=frozenset()):
-    """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
+    """`line` stripped, with a star typed before or against its number set after it (STAR_BEFORE, STAR_GLUED), a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
     one set in brackets (SIDED_LINK), a link's comma typed as a stop set right (STOPPED_LINK) and a star printed after the
     count set before the words (STAR_AFTER), and a label chained with hyphens set in brackets (CHAINED_LINK, SHORT_LINK,
-    DASHED_LINK; `back` as dashed() takes it)."""
-    line = CHAINED_LINK.sub(lambda m: f"{m[1]} {m[2]} ({m[2]}{m[3].replace('-', ', ')})", line.strip())
+    DASHED_LINK, UNSTOPPED_LINK; `back` as dashed() takes it)."""
+    line = STAR_GLUED.sub(r"\1 \2", STAR_BEFORE.sub(r"\1 \3 \2", line.strip()))
+    line = CHAINED_LINK.sub(lambda m: f"{m[1]} {m[2]} ({m[2]}{m[3].replace('-', ', ')})", line)
+    line = UNSTOPPED_LINK.sub(lambda m: dashed(m, back), line)
     line = SHORT_LINK.sub(short_ways, OWN_WAY.sub(lambda m: f"{m[1] or m[2]} ", line))
     line = STOPPED_LINK.sub(r"\1, ", DASHED_LINK.sub(lambda m: dashed(m, back), line))
     return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 \2.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))

@@ -8562,9 +8562,9 @@ def preamble_of(own, notes, looks=None):
 #: Print a clue carries beside its words: a star or dagger, "rev."/"anag"/"hid", and the B, U or R of a label (entered
 #: backwards, upwards, reversed; a side marker). None has a field of its own, so the filed text keeps it or nothing files.
 MARKS = re.compile(r"[*†‡§¶]|(?<![^\W\d_])(?i:rev|anag|hid)\b")  # "17rev." too (Listener 1904)
-#: A label's letter as readers set it: "(R)", "[R]", "[U-4]", "45R", or a lone "R." opening the clue. A capital O set for
+#: A label's letter as readers set it: "(R)", "(U)", "[R]", "[U-4]", "45R", or a lone "R." opening the clue. A capital O set for
 #: a nought, "4OU", is no mark less than "40U".
-SIDE_SAID = re.compile(r"\((R|B)\)|\[([BUR])(?:-\d+)?\]|(?:(?<=\d)|(?<=\dO))([BUR])\b|^\s*([BUR])\.(?=\s)")
+SIDE_SAID = re.compile(r"\(([BUR])\)|\[([BUR])(?:-\d+)?\]|(?:(?<=\d)|(?<=\dO))([BUR])\b|^\s*([BUR])\.(?=\s)")
 
 
 def marks_said(text):
