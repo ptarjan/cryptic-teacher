@@ -5195,6 +5195,59 @@ def test_lights_with_a_count_and_no_words_are_as_many_as_the_preamble_counts_unc
     assert typed.counted_unclued(puzzle, "Four unclued answers are things of Christmas.") is None
     assert typed.counted_unclued(puzzle, "Three unclued answers are things of Christmas.").startswith("held")
     assert typed.counted_unclued(puzzle, None).startswith("held")
+    # one count said twice is one count (Mephisto 1827); two counts, or "the other four", are not
+    assert typed.counted_unclued(puzzle, "The four unclued answers are definitions. Letters in the four unclued answers make WHS.") is None
+    assert typed.counted_unclued(puzzle, "The four unclued answers are kin, and three unclued answers are not.").startswith("held")
+    assert typed.counted_unclued(puzzle, "Four unclued answers, four unclued in turn, and the other four.").startswith("held")
+
+
+def test_a_light_printed_as_its_count_alone_is_filed_as_missing_with_its_row():
+    # Mephisto 1827: "1 (5,4)", "8 (11)"
+    lengths, clues, bare = {"1-across": 9, "8-down": 11, "10-across": 5}, \
+        {"1-across": ("", "5,4"), "8-down": ("", "11"), "10-across": ("Fallen angel", "5")}, {"1-across", "8-down"}
+    misfit = typed.held_copies.misfit
+    assert misfit(lengths, clues).startswith("held: unread")
+    assert misfit(lengths, typed.count_as_text(clues, bare)) is None
+    assert "8-down" in misfit(lengths, typed.count_as_text(clues, {"1-across"}))  # lost by a reader, not seen bare by both
+    assert "does not fit" in misfit({**lengths, "1-across": 8}, typed.count_as_text(clues, bare))
+    puzzle = {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": text, "enumeration": n}}
+                          for k, (text, n) in clues.items()]}
+    assert typed.bare_missing(puzzle, bare, {"1-across"}).startswith("held: ['8-down']")
+    assert typed.bare_missing(puzzle, bare, bare) is None
+    assert [e["clue"] for e in puzzle["entries"]] == [{"enumeration": "5,4", "missing": True}, {"enumeration": "11", "missing": True},
+                                                      {"text": "Fallen angel", "enumeration": "5"}]
+
+
+def unclued_by(rows, silent, preamble):
+    """unnumbered_solutions' refusal of a grid `rows` with every light numbered and a clue for each but `silent`."""
+    import reconstruct_grid as rg
+    lights = rg.light_cells(rows)
+    numbers = {cells[0]: n for (n, _), cells in lights.items()}
+    return typed.unnumbered_solutions(rows, [numbers, numbers], {f"{n}-{d}" for n, d in lights} - silent, preamble, silent)[2]
+
+
+#: Mephisto 1940's and 2021's grids as two readers typed them, and the lights they print no clue for.
+GRID_1940 = [".b.r....b...", ".b......+rr.", ".b...r..b...", "rrr+rrrrb..b", "...br..bb..b", "..bb.+b.bb..",
+             "b..bbr..b...", "b..b..r.b...", "...+rrrrrr+.", "...b.r....b.", "rrrb......b.", ".......r...."]
+GRID_2021 = ["...b.b......", "...brb......", "...+rb......", "rrrr.b..rrr.", "..b..+rr.bb.", "rrb.b.rb.b..",
+             ".bb.r.b..+r.", "...rrrb.....", "rrr...br+rr.", "......+rb...", "......+.b...", "............"]
+
+
+def test_a_count_of_unclued_lights_in_italics_is_a_count():
+    silent = {"8-down", "12-across", "16-across", "21-down", "23-down", "28-down"}
+    said = "One across's answer signifies six _unclued_, numerically appropriate theme words (accents and apostrophes should be ignored)."
+    assert unclued_by(GRID_1940, silent, said) is None
+    assert "not as many" in unclued_by(GRID_1940, silent - {"8-down"}, said)
+    assert "does not count" in unclued_by(GRID_1940, silent, said.replace("six ", ""))
+
+
+def test_the_unclued_perimeter_is_the_lights_wholly_on_the_edge_and_no_other():
+    edge = {"1-across", "1-down", "10-down", "37-across"}
+    said = "Part of Star Wars can be read from the unclued perimeter of the grid, in 12 words, starting at 1 and ending at 11."
+    assert unclued_by(GRID_2021, edge, said) is None
+    for silent in (edge - {"1-down"}, edge | {"11-across"}):  # a clue at an edge light, or a clue lost inside the grid
+        assert "does not count" in unclued_by(GRID_2021, silent, said)
+    assert "does not count" in unclued_by(GRID_2021, edge, said.replace("unclued ", ""))
 
 
 def test_a_curly_quote_is_no_difference_between_two_noted_preambles():

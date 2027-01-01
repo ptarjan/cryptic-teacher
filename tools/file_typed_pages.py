@@ -6172,9 +6172,29 @@ def counted_unclued(puzzle, preamble):
         return re.search(r"[^\W\d_]", re.sub(r"\([^()]*\)\s*$", "", (e.get("clue") or {}).get("text") or ""))
     blank = {held_copies.light_of(e): e for e in puzzle["entries"] if not worded(e)}
     lights = set(blank) | {k for e in blank.values() for k in e.get("group") or ()}
-    said = [unclued_counts.number(next(filter(None, m.groups()))) for m in UNCLUED_SOLUTIONS.finditer(preamble or "")]
+    text = unslanted(preamble)
+    said = [unclued_counts.number(next(filter(None, m.groups()))) for m in UNCLUED_SOLUTIONS.finditer(text)]
+    if len(said) > 1 and not THE_OTHERS.search(text):  # one count said again ("The four unclued answers ... in the four unclued answers")
+        said = sorted(set(said))
     if said != [len(lights)]:
         return f"held: {sorted(lights)} print a count and no words, and the preamble does not count so many unclued"
+    return None
+
+
+def count_as_text(clues, bare):
+    """`clues` ({light: (text, count)}) as a grid's gate reads them: a light of `bare` (count_alone), whose line is its
+    count and no word, has that count for its text, so that it is no clue whose letters were not read. The count must fill the light still."""
+    return {k: (f"({count})" if k in bare and count and not text else text, count) for k, (text, count) in clues.items()}
+
+
+def bare_missing(puzzle, bare, named):
+    """Lay each light of `bare` (count_alone) in `puzzle` as one the page prints no clue for, its printed count kept:
+    {"enumeration": "5,4", "missing": true}. Or why it is held: a light not `named` has no row of unprinted_clues.json."""
+    if unsaid := sorted(set(bare) - set(named)):
+        return f"held: {unsaid} print a count and no words, and no row says so (tools/data/unprinted_clues.json)"
+    for e in puzzle["entries"]:
+        if held_copies.light_of(e) in bare:
+            e["clue"] = {**{k: v for k, v in e["clue"].items() if k == "enumeration"}, "missing": True}
     return None
 
 
@@ -6216,11 +6236,26 @@ UNCLUED_SOLUTIONS = re.compile(
     rf"\b{unclued_counts.COUNT}\s+(?:(?:of|the|otherwise)\s+)*unclued\b|"
     rf"\b{unclued_counts.COUNT}\s+(?:solutions?\s+)?(?:are|is)\s+(?:otherwise\s+)?unclued\b", re.IGNORECASE)
 THE_OTHERS = re.compile(rf"\bthe\s+other\s+{unclued_counts.COUNT}\b", re.IGNORECASE)
+#: A preamble that says the whole edge of the grid has no clue ("the unclued perimeter of the grid", "The perimeter is unclued").
+UNCLUED_PERIMETER = re.compile(r"\b(?:the|an)\s+unclued\s+perimeter\b|\bthe\s+perimeter\s+(?:is|are)\s+unclued\b", re.IGNORECASE)
 #: The standing line under every Mephisto's clues, which one reader may type as the end of its preamble.
 REFERENCE_LINE = re.compile(r"\s*(?:The\s+)?Chambers\s+Dictionary(?:\s+\(?\d{4}\)?)?\s+is\s+the\s+(?:recommended\s+)?reference\s+for\s+all\s+"
                             r"solutions\s+except\s+proper\s+nouns\.?\s*$")
 #: An answer of the preamble's own that takes a whole row ("The notional two-word title ... entered in the top row").
 ROW_ENTERED = re.compile(r"\bentered\s+in\s+the\s+(top|bottom)\s+row\b", re.IGNORECASE)
+
+
+def unslanted(text):
+    """A typed `text` without the marks of its italics: "six _unclued_, ... words" counts its words as the same line upright does."""
+    return (text or "").replace("_", "")
+
+
+def perimeter_unclued(rows, lights, blank, text):
+    """Whether the preamble `text` says the perimeter is unclued and the lights with no clue, `blank`, are the ones of
+    `lights` ({light: cells}) that lie wholly on the edge of the grid `rows`: every one of them, and no other."""
+    last, end = len(rows) - 1, len(rows[0]) - 1
+    edge = {k for k, cells in lights.items() if all(y in (0, last) or x in (0, end) for y, x in cells)}
+    return bool(edge) and set(blank) == edge and bool(UNCLUED_PERIMETER.search(text))
 
 
 def noted_preamble(note):
@@ -6237,7 +6272,8 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     The page is taken only where all it prints says so: the numbers run 1, 2, 3 ... on light starts, every clue starts at its
     number, every numbered light has its clue but those of `silent` (rows of unprinted_clues.json: a clue the readers lost
     leaves its number behind), and the preamble speaks of unclued solutions, as many as there are lights with no clue where
-    it counts them. It must count them where a numbered light has none, or name those lights and no other (names_lights)."""
+    it counts them. It must count them where a numbered light has none, or name those lights and no other (names_lights),
+    or say that the perimeter is unclued where they are the perimeter's (perimeter_unclued)."""
     import reconstruct_grid as rg
     if len(numbers) < 2 or any(got != numbers[0] for got in numbers):
         return None, None, "held: printed numbers: two readers do not see them alike"
@@ -6251,7 +6287,7 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     if bare := sorted(set(to_usual) - set(clued) - set(silent)):
         return None, None, f"held: numbered lights with no clue, and no row that the page prints none: {bare}"
     blank = [k for k, cells in lights.items() if cells[0] not in at]
-    text = preamble or ""
+    text = unslanted(preamble)
     long_ = [k for k in blank if len(lights[k]) > 2]
     counted = [k for k in (*long_, *(to_usual[k] for k in silent))]
     if m := ROW_ENTERED.search(text):
@@ -6260,7 +6296,8 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     if long_ and not re.search(r"\bunclued\b", text, re.IGNORECASE):
         return None, None, f"held: printed numbers: {len(long_)} lights have no number, and the preamble speaks of none unclued"
     said = [unclued_counts.number(next(filter(None, m.groups()))) for m in UNCLUED_SOLUTIONS.finditer(text)]
-    if len(said) > 1 or silent and not said and (long_ or not names_lights(text, silent)):
+    if len(said) > 1 or silent and not said and (long_ or not names_lights(text, silent)) \
+            and not perimeter_unclued(rows, lights, [*blank, *(to_usual[k] for k in silent)], text):
         return None, None, "held: printed numbers: the preamble does not count the unclued solutions, or counts them twice"
     if said and said[0] + sum(unclued_counts.number(n) for n in THE_OTHERS.findall(text)) != len(counted):
         return None, None, f"held: printed numbers: {len(counted)} lights have no clue, not as many as the preamble counts"
@@ -6629,14 +6666,18 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
                               "misprinted number, or a bar misread; two readers must type the grid")
         whys.append(why if rows else f"grid unread: {why}")
     if typed:
-        checked = full_counts(lengths_of(agreed), clues, shortened)[0] if agreed else clues
-        if agreed and (slip := one_number_off(lengths_of(agreed), checked, pid, uncounted)):
+        checked = count_as_text(full_counts(lengths_of(agreed), clues, shortened)[0] if agreed else clues, bare)
+        if agreed and not bare and (slip := one_number_off(lengths_of(agreed), checked, pid, uncounted)):
             told = {"clueNumber": {"printed": slip[0], "light": slip[1]}}
             rows, why = typed_bars(typed, renumbered(told, checked), uncounted, pid, bool(sourced), silent)
             return moved(slip) if rows else (None, why)
         rows, why = typed_bars(typed, checked, uncounted, pid, bool(sourced), silent)
         # `and` in this order: a COUNTS_ALTERED row goes on as its rules, not as the bare True of "shortened"
-        return mephisto_built(gm, row, rows, clues, alike, bool(agreed) and shortened) if rows else (None, why)
+        if not rows:
+            return None, why
+        puzzle, why = mephisto_built(gm, row, rows, clues, alike, bool(agreed) and shortened)
+        why = why or bare and bare_missing(puzzle, bare, unprinted_table().get(pid) or ())
+        return (None, why) if why else (puzzle, None)
 
     def fitted(rows):
         return not held_copies.misfit({f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}, clues,
