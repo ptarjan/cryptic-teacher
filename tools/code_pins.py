@@ -1280,6 +1280,12 @@ STANDS = {
     # changes.
     "fd1ac8cc4b6890db": "ee3be92dd251424c",  # the readKey: laptop_ocr.read_key, warm_first
     "13d0fc6cd2624f97": "fa190ad2988ed38d",  # file_gale_listener's join_key
+    # listener-1068, -1119 and -1171, 2027-01-01: letter_sums knows one more wording of the total of a light's letters, and a
+    # clue that is a number with a full stop. It is asked only of a puzzle with `sums`, which a person files. So no read or join changes.
+    # listener-3487 and -1308: a missing letter of a numbered alphabet names no device of the clues, and a quotation quiz may show one
+    # gap as dots. Neither is asked of a page being read or joined.
+    "657d0f6753e879c0": "ee3be92dd251424c",  # the readKey: laptop_ocr.read_key, warm_first
+    "26b4e879114eb73d": "fa190ad2988ed38d",  # file_gale_listener's join_key
 }
 
 

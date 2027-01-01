@@ -3886,10 +3886,16 @@ def check_high_figures(puzzle, flags):
         flags.append(("SHAPE", pid, "highFigures: no answer holds a figure above nine: drop the flag"))
 
 
+#: Dots inside a quotation, a word before them and a word after.
+GAP_OF_DOTS = re.compile(r"\w[^\w.\N{HORIZONTAL ELLIPSIS}]*(?:\N{HORIZONTAL ELLIPSIS}|\.(?: ?\.){2,})\W*\w")
+
+
 def check_quotations(puzzle, flags):
     """`quotations` (a quotation quiz) marks a puzzle complete with no hint, so it must be one: no clue is annotated, and
     every clue shows the gap its answer left. The gap is a dash, or the numbers of the light's squares (Listener 1672):
-    in the quotation's words, or, where they head it, in the light's `route` alone."""
+    in the quotation's words, or, where they head it, in the light's `route` alone. One clue in ten at most may show it as
+    dots with words on both sides, where the page prints dashes in the rest (Listener 1308: "the lace of … On parties"):
+    dots that open or close a quotation only say that it runs on."""
     if "quotations" not in puzzle:
         return
     pid = puzzle.get("id")
@@ -3904,7 +3910,11 @@ def check_quotations(puzzle, flags):
     clued = [(cid, item, text) for cid, item, text in clued if text.strip()]
     if not clued:
         flags.append(("SHAPE", pid, "quotations: no clue has words"))
-    elif whole := [cid for cid, item, text in clued if "\N{EM DASH}" not in text and not item.get("route")]:
+        return
+    whole = [(cid, text) for cid, item, text in clued if "\N{EM DASH}" not in text and not item.get("route")]
+    if 10 * len(whole) <= len(clued):
+        whole = [(cid, text) for cid, text in whole if not GAP_OF_DOTS.search(text)]
+    if whole := [cid for cid, _ in whole]:
         flags.append(("SHAPE", pid, f"quotations: {', '.join(whole)} shows no gap, so it may be a clue with wordplay"))
 
 

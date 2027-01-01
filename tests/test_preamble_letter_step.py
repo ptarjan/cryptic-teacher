@@ -134,6 +134,17 @@ A2250 = ("Each clue requires the addition (at any point) of a single letter befo
          "solved. The added letters, in clue order, form a phrase.")
 same("2250 names an added-letter device", hidden_messages.device_kinds(A2250), ["added"])
 same("194's added letter is no read-together device", hidden_messages.device_kinds(G194), [])
+# Listener 3487: the missing letter is the alphabet's, when its letters are numbered.
+L3487 = ("The central squares each contain a different letter of the alphabet so that a magic square is formed by giving alphanumeric "
+         "values to the letters of the alphabet that are used in order. For example, if F were the missing letter A = 1, B = 2 etc "
+         "until G = 6 ... Z = 25.")
+same("3487 names no device", hidden_messages.device_kinds(L3487), [])
+same("a letter missing from clues beside such an example is one", hidden_messages.device_kinds(
+    L3487 + " The wordplay of each clue has a missing letter."), ["omitted"])
+same("so is one the example itself ties to a clue", hidden_messages.device_kinds(
+    "The letters are read in order. For example, if F were the missing letter A = 1 in the wordplay."), ["omitted"])
+same("and a missing letter with no numbered alphabet", hidden_messages.device_kinds(
+    "The letters are read in order. For example, if F were the missing letter, write F."), ["omitted"])
 same("an added letter is one letter", hidden_messages.letter_problems(
     {"hiddenLetter": {"kind": "added", "letter": "W"}}, {"clue": {"text": "Arm voice"}}), [])
 same("an added letter takes no offset", len(hidden_messages.letter_problems(

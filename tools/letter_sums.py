@@ -8,7 +8,8 @@ letters backwards. solve() tries every word of the lexicon for `@` and every who
 
 `sums.in` "product" (Listener 861): a clue is the product of the values of its answer's letters, A=1 ... Z=26.
 
-`sums.in` "total" (Listener 1207): the same, added up: the page prints each row's and column's totals at its end.
+`sums.in` "total" (Listeners 1207, 1068, 1119, 1171): the same, added up. 1207 prints each row's and column's totals at its end,
+the others a list of clues ("66." for UPON).
 
 `sums.in` "order" (Listener 660): a clue gives each letter of its answer its place among them all in the order of the alphabet,
 equal letters from left to right: NAPOLEON is 4-1-8-6-3-2-7-5.
@@ -32,7 +33,9 @@ SAID = {"letters": re.compile(r"(?i)\bA\s*=\s*1\b.*\bZ\s*=\s*0\b.*\bscale of (?:
         "squares": re.compile(r"(?i)\bclues give the product of the entries\b"),
         "product": re.compile(r"(?i)\bclue is the product of the (?:numerical )?values? of (?:its|the) letters\b.*\bA\s*=\s*1\b.*\bZ\s*=\s*26\b",
                               re.DOTALL),
-        "total": re.compile(r"(?i)\bare the numerical totals of the letters in each word\b.*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL),
+        "total": re.compile(r"(?i)(?:\bare the numerical totals of the letters in each word\b"
+                            r"|\beach word is clued by a number, which is the sum of the positional numbers of its letters in the alphabet\b)"
+                            r".*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL),
         "order": re.compile(r"(?i)\beach letter in a word is given a number representing its relative position in the alphabet\b"),
         "code": re.compile(r"(?i)\bnumbers, all in base 16, have been encoded, each letter always representing the same hexadecimal digit\b")}
 #: The kinds whose clue is made of the values of its answer's letters, A=1 ... Z=26: the sign between them, how it is said, the sum.
@@ -450,7 +453,7 @@ def _letters_faults(kind, sum_, clue, answer):
     parts, values = leaves(sum_[1]), [value(ch) or 26 for ch in answer]
     if [f[1] for f in parts if f[0] == "int"] != values or len(parts) != len(values) or made(values) != work(sum_[1], {}):
         return [f"sum: the left side is the values of the answer's letters {done}, in order: {f' {sign} '.join(map(str, values))}"]
-    number = clue.replace(",", "")
+    number = clue.replace(",", "").strip().removesuffix(".")    # "66.", as Listener 1119 ends its clues
     if not number.isdigit() or sum_[2] != ("int", int(number)):
         return ["sum: the right side is the number the clue prints"]
     return [] if made(values) == int(number) else [f"sum: not true: the letters of {answer} {comes} {made(values)}, never {clue}"]
@@ -472,7 +475,7 @@ def told(puzzle):
                 '345600"), the letters in order, and `def` is null: never cd(). The note says how the clue is read; the walkthrough, how the factors '
                 "of the number and the crossings settle the word")
     if puzzle[KEY]["in"] == "total":
-        return ('each clue is the total of the values of its answer\'s letters, A=1 to Z=26, printed at the end of its row or column. Its `wp` is '
+        return ('each clue is the total of the values of its answer\'s letters, A=1 to Z=26. Its `wp` is '
                 'sum([24], "3 + 1 + 20 = 24"), the letters in order, and `def` is null: never cd(). The note says how the clue is read; the '
                 "walkthrough, how the total and the crossings settle the word")
     if puzzle[KEY]["in"] == "order":

@@ -111,6 +111,16 @@ for name, puzzle, wrong, needle in (("order", ORDER, "NAPOLENO", "go 4-1-8-6-3-2
     check(f"{name}: a hint is the clue and the answer", "", said(puzzle, 0, sums.clue_reading(puzzle, puzzle["entries"][0]["clue"]["text"], puzzle["entries"][0]["solution"])))
     check(f"{name}: and nothing else", True, "the clue and the answer" in said(puzzle, 0, "1 = 1"))
     check(f"{name}: no cryptic definition", 1, len(sums.faults(puzzle, puzzle["entries"][0], {"op": "cryptic", "parts": [{"words": "x"}]})))
+POSITIONS = ("Each word is clued by a number, which is the sum of the positional numbers of its letters in the alphabet "
+             "(A = 1, . . . , Z = 26: ABBA would be 6, and YUNX 84)")
+LISTED = {"id": "listener-1119", "dimensions": {"cols": 4, "rows": 1}, "preamble": POSITIONS + ".", "sums": {"in": "total", "words": POSITIONS},
+          "solutions": {"origin": "published"}, "entries": [light(1, "across", 0, 0, "UPON", "66.")]}
+check("totals printed as a list of clues are the same form", [], sums.page_faults(LISTED))
+check("with the full stop each ends in", "", said(LISTED, 0, "21 + 16 + 15 + 14 = 66"))
+check("and are held as tightly", [True] * 3, [want in said(p, 0, text) for p, want, text in (
+    (LISTED, "right side", "21 + 16 + 15 + 14 = 67"), (LISTED, "in order", "16 + 21 + 15 + 14 = 66"),
+    (with_answer(LISTED, 0, "UPAN"), "add to 52", "21 + 16 + 1 + 14 = 66"))])
+check("a number that is not said to be such a sum is none", 1, len(sums.page_faults({**LISTED, "sums": {"in": "total", "words": "Each word is clued by a number"}})))
 check("a long dash is a minus", "O + ROSE - EBON = ENA", sums.clue_reading(CODE, CODE["entries"][2]["clue"]["text"], "ENA"))
 for what, more in (("a code with no key", {}), ("a key with a letter twice", {"key": "SOLVERMATCHDBUNS"})):
     check(f"refused: {what}", 1, len(sums.page_faults({**CODE, "sums": {"in": "code", "words": ENCODED, **more}})))

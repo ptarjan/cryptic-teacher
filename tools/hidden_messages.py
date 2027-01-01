@@ -701,6 +701,9 @@ READ_TOGETHER = re.compile(
 _UNCLUED_GAPS = re.compile(r"\bunclued\b[^.]*\b(missing\s+letters?|letters?\s+missing)\b"
                            r"|\b(missing\s+letters?|letters?\s+missing)\b[^.]*\bunclued\b", re.I)
 _OF_CLUES = re.compile(r"\b(clues?|wordplay|subsidiary)\b", re.I)
+#: A sentence whose missing letter is the one the alphabet lacks when its letters are numbered (Listener 3487: "if F were the
+#: missing letter A = 1, B = 2 etc until G = 6"), not one left out of a clue.
+_ALPHABET_GAP = re.compile(r"\b[Ii]f\s+[A-Z]\s+(?:were|was|is)\s+the\s+missing\s+letter\b[^.]*?\b[A-Z]\s*=\s*\d")
 
 
 #: Surplus words that are read as words: "The redundant words, in clue order, form ten definitions" (Listener 3340). No
@@ -720,7 +723,8 @@ def device_kinds(preamble):
         text = _SURPLUS_WORD.sub("words", text)
     if not READ_TOGETHER.search(text):
         return []
-    clues = ".".join(s for s in text.split(".") if not _UNCLUED_GAPS.search(s) or _OF_CLUES.search(s))
+    clues = ".".join(s for s in text.split(".") if not (_UNCLUED_GAPS.search(s) or _ALPHABET_GAP.search(s))
+                     or _OF_CLUES.search(s))
     return [k for k in KINDS if k in DEVICE_PATTERNS
             and re.search(DEVICE_PATTERNS[k], clues if k == "omitted" else text, re.I)]
 

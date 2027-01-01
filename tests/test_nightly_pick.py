@@ -92,6 +92,21 @@ def reclued(text, **more):
 
 check("a dash, or the light's squares at the head of the quotation, is its gap",
       not quotation_flags(quiz) and not quotation_flags(reclued("virumque cano.", route="13, 3, 41, 30")), quotation_flags(quiz))
+
+
+def one_of(count, text):
+    """The quiz with `count` clues, the last of them `text`."""
+    light = quiz["entries"][0]
+    return {**quiz, "entries": [{**light, "number": n, **({"clue": {"text": text}} if n == count else {})} for n in range(1, count + 1)]}
+
+
+DOTS = "'Only lightning beats it for the lace of \u2026 On parties'"
+check("so are dots inside one quotation where the rest print dashes", not quotation_flags(one_of(10, DOTS)) and not quotation_flags(
+    one_of(10, "the lace of . . . On parties")), quotation_flags(one_of(10, DOTS)))
+for what, wrong in (("dots that open the quotation", one_of(10, "\u2026 and the lace on parties")), ("dots that close it", one_of(10, "the lace of...")),
+                    ("dots in more than a tenth of the clues", one_of(9, DOTS))):
+    got = quotation_flags(wrong)
+    check(f"`quotations` finds no gap in {what}", len(got) == 1 and "shows no gap" in got[0], got)
 for what, wrong, said in (("a clue with no gap", reclued("Limb in a mob of people"), "2-across shows no gap"),
                           ("a hinted clue", reclued("\u2014 cano", annotation={"wp": "x"}), "2-across has an annotation"),
                           ("a numerical", {**quiz, "numeric": True}, "beside numeric"),
