@@ -767,6 +767,13 @@ def figure_board_lines(puzzle):
     if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("way") == "any" and "beside" not in puzzle["startHidden"]:
         out.append("LETTERS IN ANY ORDER: the letters of an answer go into its light's squares in any order that agrees with the lights that share them. Give the "
                    "answer as it is read, and each unclued light's letters too: where each letter goes is worked out from the whole fill.")
+    if (puzzle.get("startHidden") or True) is not True and "jumbled" in puzzle["startHidden"]:
+        out.append("SOME LIGHTS JUMBLED: the letters of " + ", ".join(puzzle["startHidden"]["jumbled"]) + " go into their squares in any order that agrees with the "
+                   "lights that share them, and each other light goes round its number, clockwise or anticlockwise, from a square the page does not tell. Give each "
+                   "as it is before it is jumbled or turned; where each letter goes is worked out from the whole fill.")
+    if any("joinLoses" in e for e in puzzle.get("entries") or ()):
+        out.append("TWO ANSWERS RUN TOGETHER: a light's answer is its first clue's answer without two or more of its last letters, and then its second clue's "
+                   "without two or more of its first, as the preamble says; the counts printed are of the clues' own answers. Give what is left, in that order.")
     if (puzzle.get("startHidden") or True) is not True and "pair" in puzzle["startHidden"]:
         out.append("TWO ANSWERS A LIGHT: a light of eight holds two answers of four letters, one read clockwise and the other anticlockwise. Give the "
                    "two run together as they are entered, read one way round: TAPE and CORD as TAPEDROC.")

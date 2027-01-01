@@ -131,7 +131,9 @@ FIGURE_WORDS = dict(zip("0123456789", ("NOUGHT", "ONE", "TWO", "THREE", "FOUR", 
 def shared_letters(entry):
     """The letters that the answers of a light's several clues have to use between them: its `alteration.from` where it
     says what goes in before the alteration, else what its squares hold, each figure as the word whose letters it stands
-    for (36HE, in Listener 3507, is THEIR and HEXES)."""
+    for (36HE, in Listener 3507, is THEIR and HEXES). "" where the light leaves letters of them out (`joinLoses`), so says nothing of one alone."""
+    if "joinLoses" in entry:
+        return ""
     held = (entry.get("alteration") or {}).get("from") or entry.get("solution") or ""
     return _letters("".join(FIGURE_WORDS.get(ch, ch) for ch in held))
 

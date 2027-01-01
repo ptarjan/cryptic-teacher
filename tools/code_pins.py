@@ -1403,6 +1403,9 @@ STANDS = {
     # whose clues have no numbers, never of a scan.
     "810066201028ea96": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "1fbdf7abf8ffdf8a": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Listener 3628 joined rings is a new form, tried before the layout
+    "3c60679fb25771ca": "55c48ec7c0fffcc9",  # the readKey: laptop_ocr.read_key, warm_first
+    "635f898f13a3d0b7": "9c64a043ecd0ef5d",  # file_gale_listener's join_key
 }
 
 

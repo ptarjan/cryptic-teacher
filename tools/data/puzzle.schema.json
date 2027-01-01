@@ -555,6 +555,12 @@
        "description": "\"alphabet\" where each letter is next in the alphabet, A and Z too, to every letter over a thick line from it, and of two of a light that could change places the earlier is nearer the middle of the grid (Listener 1329). Beside `way` any: the letters go in no order, and no light crosses another.",
        "const": "alphabet"
       },
+      "jumbled": {
+       "description": "Every even-numbered light of a page whose preamble jumbles them, the rest going round their numbers either way (Listener 3628).",
+       "type": "array",
+       "minItems": 1,
+       "items": {"type": "string", "pattern": "^[0-9]+-(across|down)$"}
+      },
       "anticlockwise": {
        "description": "Beside `way` \"clockwise\", the lights the page's arrows send the other way (Listener 1757). Their cells are listed as any unsolved light's.",
        "type": "array",
@@ -2749,6 +2755,10 @@
      "description": "How many squares this light's two answers share: one printed clue leads to two answers written on one light, the last this-many letters of the first being the first of the second (Azed 2196's 1 across, OVERSHOT and HOTCHPOT, is OVERSHOTCHPOT with 3). The clue's enumeration counts the two answers, and `solution` holds the light's letters once.",
      "type": "integer",
      "minimum": 1
+    },
+    "joinLoses": {
+     "description": "How many letters, at least, the preamble discards from the end of the answer of `clue` and again from the start of that of `alsoClued`, where the two run together in this light (Listener 3628). The counts printed are of the whole answers.",
+     "const": 2
     },
     "alsoClued": {
      "description": "Each further clue the paper prints for this light under the light's one number, where the preamble has two answers go into it together (Listener 3507: two answers jumbled in one light). `clue` is the first as printed, these the rest in order, each with the hint of its own answer. The entry's `annotation` is the first clue's, and every annotation of such a light says its answer in `spelling`, as `solution` is only what the squares hold (tools/puzzle_integrity.py also_clued_faults).",

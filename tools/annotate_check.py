@@ -423,8 +423,9 @@ def view_line(e, leaders, model=()):
     if e.get("solutionConfidence"):
         solution += f" ({e['solutionConfidence']})"
     if groups.shares_light(e):
-        solution += (f" (the letters of {1 + len(e['alsoClued'])} clues' answers together: hint each clue under its own "
-                     f"key, with that clue's answer as `answer`)")
+        solution += (f" (the letters of {1 + len(e['alsoClued'])} clues' answers together"
+                     + (", less those the preamble discards where they meet" if "joinLoses" in e else "")
+                     + ": hint each clue under its own key, with that clue's answer as `answer`)")
     if e.get("alteration"):
         solution += f" (alteration from {e['alteration']['from']})"
     if annotation.whole_source(e):

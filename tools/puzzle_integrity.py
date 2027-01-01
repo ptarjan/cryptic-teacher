@@ -830,7 +830,7 @@ def check_length(puzzle, checkable, flags):
                                           f"grid wants {e.get('length')}")))
             continue
 
-        if eid in misprints or "overlap" in e:    # (overlap_faults measures the second)
+        if eid in misprints or "overlap" in e or "joinLoses" in e:    # (overlap_faults measures the second, also_clued_faults the third)
             continue
 
         # A continuation leg ("See 23") carries no count of its own; its length
@@ -960,7 +960,7 @@ def check_unsolved_counts(puzzle, flags):
     misprints = jigsaw_misprints(puzzle)
     for e in entries:
         eid, length = entry_id(e), e.get("length")
-        if eid in misprints or "overlap" in e or e.get("solution") or not isinstance(length, int):
+        if eid in misprints or "overlap" in e or "joinLoses" in e or e.get("solution") or not isinstance(length, int):
             continue
         group = group_of.get(eid) or [eid]
         if (len(group) > 1 and not ruled) or e.get("alteration"):
@@ -1019,10 +1019,16 @@ def also_clued_faults(puzzle):
     preamble says two answers go into a light, and no key beside it speaks of one answer. Each hint says its own clue's
     answer (`spelling`, or `answer` in the view the audit reads), made of the light's letters; with every clue hinted, the
     answers use them all."""
-    out = []
+    out, loses = [], bool(ring_lights.JOIN_LOSES.search(puzzle.get("preamble") or ""))
     for e in puzzle.get("entries") or []:
+        if "joinLoses" in e and (e["joinLoses"] != 2 or not loses or len(e.get("alsoClued") or ()) != 1):
+            out.append(f"{entry_id(e)}: joinLoses is 2, on a light of two clues whose preamble discards two or more letters of each answer where they meet")
         if "alsoClued" not in e:
             continue
+        if "joinLoses" in e and sum(n for clue in (e.get("clue") or {}, *e["alsoClued"]) for n in enumeration.counts(clue.get("enumeration") or "")) < e["length"] + 4:
+            out.append(f"{entry_id(e)}: its two answers are too short to lose two letters each and leave {e['length']}")
+        if loses and "joinLoses" not in e:
+            out.append(f"{entry_id(e)}: the preamble discards letters where its two answers meet, and it has no joinLoses")
         eid = entry_id(e)
         out += [f"{eid}: alsoClued beside {key}" for key in ("group", "alsoLeads", "overlap", "chain") if key in e]
         if not all(clue.get("text") for clue in (e.get("clue") or {}, *e["alsoClued"])):
@@ -1032,6 +1038,10 @@ def also_clued_faults(puzzle):
         said = [az_letters.letters(h["annotation"].get("spelling") or h["annotation"].get("answer")) if h.get("annotation") else None for h in groups.clues_of(e)]
         out += [f"{groups.clue_id(e, k - 1) if k else eid}: a hint on a light of {len(said)} clues says its own answer "
                 f"(`spelling`)" for k, word in enumerate(said) if word == ""]
+        if "joinLoses" in e and all(said) and len(said) == 2 and e.get("solution") \
+                and e["solution"] not in ring_lights.joined(*said, len(e["solution"]), e["joinLoses"]) \
+                and not (eid in ring_lights.rule_of(puzzle).get("jumbled", ()) and sorted(e["solution"]) in map(sorted, ring_lights.joined(*said, len(e["solution"]), e["joinLoses"]))):
+            out.append(f"{eid}: its clues' answers ({', '.join(said)}) do not run together to {e['solution']}, {e['joinLoses']} letters or more lost of each")
         if not (light := annotation.shared_letters(e)):
             continue
         out += [f"{groups.clue_id(e, k - 1) if k else eid}: the answer {word} is not made of the light's letters {light}"

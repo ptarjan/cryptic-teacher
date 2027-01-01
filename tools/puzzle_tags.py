@@ -320,7 +320,7 @@ KEY_TAGS = {
         "uncrossed": NO_TAG + "how one light is barred; too few puzzles to browse",
         "label": "marked-numbers",
         **dict.fromkeys(("selfClued", "backwards", "alsoLeads"), NO_TAG + "a way of linking answers, as many puzzles do"),
-        "alsoClued": _PREAMBLE,
+        **dict.fromkeys(("alsoClued", "joinLoses"), _PREAMBLE),
         "block": NO_TAG + "how the page sets some clues; too few puzzles to browse",
         "cells": "winding",
         "chain": "winding",

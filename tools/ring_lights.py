@@ -166,10 +166,12 @@ def steps(squares):
 
 def rule_for(rule, eid):
     """`rule` for the one light `eid`: its way is the other where the page's arrow says so (`anticlockwise`), and its squares stand as
-    they are where the page shows where it starts (`told`); one that does not close on itself (`open`) is read from either end."""
+    they are where the page shows where it starts (`told`), or take its letters in any order (`jumbled`); one that does not close on itself (`open`) is read from either end."""
     for way in ("told", "open"):
         if eid in (rule or {}).get(way, ()):
             return {**rule, "way": way}
+    if eid in (rule or {}).get("jumbled", ()):
+        return {**rule, "way": "any"}
     return {**rule, "way": "anticlockwise"} if eid in (rule or {}).get("anticlockwise", ()) else rule
 
 
@@ -327,7 +329,7 @@ def light_faults(puzzle, e, name):
         return []
     if "centreIn" in rule and at[0] in squares:
         whole = [*whole, at[0]]
-    if not read_so(squares, whole, rule):
+    if not read_so(squares, whole, rule_for(rule, entry_id(e))):
         return [f"its cells do not go once round the square {name!r} is printed in"]
     if not e.get("solution"):
         return ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
@@ -530,6 +532,9 @@ def spell_faults(puzzle):
                                     or not set(rule["anticlockwise"]) <= {entry_id(e) for e in puzzle["entries"]}
                                     or not re.search(r"\barrows?\b", printed, re.I)):
         out.append("startHidden.anticlockwise lists the lights whose arrow goes the other way, of a page whose lights go `clockwise` round squares of their own")
+    even = [entry_id(e) for e in puzzle["entries"] if (e.get("number") or 1) % 2 == 0] if EVEN_JUMBLED.search(printed) else []
+    if rule.get("jumbled", []) != even or even and set(rule) != {"jumbled"}:
+        out.append("startHidden.jumbled lists the even-numbered lights, where the preamble says they are jumbled, and stands alone")
     out += drawn_start_faults(puzzle, rule, printed)
     if "pair" in rule and (set(rule) != {"pair"} or not re.search(r"\bfour-letter\b", printed, re.I)
                            or any(e["length"] != 8 for e in puzzle["entries"])):
@@ -769,6 +774,41 @@ def labelled(puzzle, rings, lines):
     return (out, []) if len(set(used)) == len(used) else ({}, ["startHidden.centreIs: one clue line is given for two lights"])
 
 
+#: "odd-numbered entries can be clockwise or anticlockwise around the number ...; even-numbered entries are jumbled" (Listener 3628).
+EVEN_JUMBLED = re.compile(r"\beven-numbered\s+entries\s+are\s+jumbled\b", re.I)
+#: The same page's two clues a number: "in each pair of clues, two or more letters from the end of the first answer, together with two
+#: or more letters from the beginning of the second, form an \"irrational woman\" to be discarded" (`joinLoses`).
+JOIN_LOSES = re.compile(r"\btwo\s+or\s+more\s+letters\s+from\s+the\s+end\s+of\s+the\s+first\s+answer,?\s+together\s+with\s+two\s+or\s+more\s+"
+                        r"letters\s+from\s+the\s+beginning\s+of\s+the\s+second\b[^.]*\bdiscarded\b", re.I)
+
+
+def joined(first, second, size, loses):
+    """Every word of `size` letters that `first` and `second` make run together, `loses` or more letters left off the end of the one
+    and as many or more, maybe not the same number, off the start of the other."""
+    return {first[:k] + second[len(second) - size + k:] for k in range(max(0, size - len(second) + loses), min(size, len(first) - loses) + 1)}
+
+
+def jumble(rings, words, laid, given):
+    """`laid` ({id: its squares in order}) with the lights of `rings` it lacks, whose letters stand in no order: each takes what `laid`
+    puts in its squares, what is `given` there, and the one letter left where no other light goes. None where the letters do not agree, or more than one
+    kind of letter is left for several squares, which nothing places."""
+    at = {**given, **{spot: ch for eid, squares in laid.items() for spot, ch in zip(squares, words[eid])}}
+    out = dict(laid)
+    for eid in rings:
+        if eid in laid:
+            continue
+        bare_squares = [spot for spot in rings[eid] if spot not in at]
+        left = Counter(words[eid]) - Counter(at[spot] for spot in rings[eid] if spot in at)
+        if sum(left.values()) != len(bare_squares) or len(left) > 1 < len(bare_squares):
+            return None
+        at.update(zip(bare_squares, left.elements()))
+        spare, out[eid] = list(rings[eid]), []
+        for ch in words[eid]:
+            out[eid].append(next(spot for spot in spare if at[spot] == ch))
+            spare.remove(out[eid][-1])
+    return out
+
+
 def turn(puzzle, words, lines=None):
     """Put each light's `cells` in the order its answer in `words` ({entry id: letters}) is read, and return []; or
     change nothing and return why they cannot be. The words may answer an unclued light too ("1-unclued": what the
@@ -788,7 +828,11 @@ def turn(puzzle, words, lines=None):
         for at, ch in zip(groups.cells(light), words.get(uid) or light.get("solution") or ""):
             if given.setdefault(at, ch) != ch:
                 return [f"{uid}: puts {ch} in square {at}, where another unclued light has {given[at]}"]
-    found = placings(rings, words, rule, given, [(squares, bare(text)) for _, squares, text in spelt(puzzle)], one_of(puzzle))
+    mixed = {eid: squares for eid, squares in rings.items() if eid in rule.get("jumbled", ())}
+    found = placings({eid: squares for eid, squares in rings.items() if eid not in mixed}, words, rule, given,
+                     [*((squares, bare(text)) for _, squares, text in spelt(puzzle)), *((squares, words[eid]) for eid, squares in mixed.items())],
+                     one_of(puzzle))
+    found = [whole for laid in found if (whole := jumble(rings, words, laid, given))] if mixed else found
     if len(found) != 1:
         return ["no way of turning the lights round their numbers agrees at every crossing" if not found
                 else "the answers fit round their numbers in more ways than one, and not with the same letters in every "

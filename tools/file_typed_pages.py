@@ -181,6 +181,7 @@ import punctuation
 import puzzle_write
 import reader_env
 import renamed_ids
+import ring_lights
 import run_lights
 import word_squares
 import chess_game
@@ -194,7 +195,7 @@ import typed_forms
 import unclued_counts
 import unclued_miscount
 from puzzle_io import clue_words
-from typed_boards import board_puzzle, ring_puzzle, ring_rule, seen_boards
+from typed_boards import board_puzzle, joined_rings, ring_puzzle, ring_rule, seen_boards
 from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counted_in_parts
 
 #: What a reader leaves for what it cannot make out. A closing brace alone between spaces is the print's own, set beside
@@ -4156,6 +4157,15 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
             and all(g == [*typed.values()][0] for g in typed.values()) \
             and (named := coordinate_puzzle(fgl, laid, [*typed.values()][0], carried[0], loose)) is not None:
         return named[0], {}, named[1]
+    if ring_lights.JOIN_LOSES.search(preamble or ""):
+        if len(typed) < 2 or len(carried) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or any(v != carried[0] for v in carried[1:]) \
+                or len(whole) < 2 or not all(map(ring_lights.JOIN_LOSES.search, whole)):
+            return None, {}, "held: two answers run together round a number want two readers who type the grid, the numbers and the preamble's rule alike"
+        if laid["clues"] or not loose:
+            return None, {}, "held: two answers run together round a number: every clue is a line of the .loose"
+        rows = [*typed.values()][0]
+        puzzle, why = joined_rings(rows, carried[0], loose, preamble)
+        return puzzle and {**fgl.build({**laid, "clues": {}}, ["." * len(rows[0])] * len(rows)), **puzzle}, {}, why
     columned = column_words.SAYS.search(preamble or "")
     if columned:  # a grid that prints no number, so no reader types one
         if len(typed) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or len(whole) < 2 or not all(map(column_words.SAYS.search, whole)):
@@ -8033,9 +8043,10 @@ def unfiled_lines(puzzle, folders, stem, table=None):
     # a `coordinateNames` page's lines are typed loose, each name its own light's (coordinate_puzzle)
     # so are a page's whose labels are its lights' squares (run_lights.puzzle_body), or say which way each goes (back_lights)
     if "numberedParts" in puzzle or puzzle.get("coordinateNames") or run_lights.laid(puzzle) \
-            or back_lights.said(puzzle.get("preamble")):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
+            or back_lights.said(puzzle.get("preamble")) or ring_lights.JOIN_LOSES.search(puzzle.get("preamble") or ""):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
         # a line that is a count alone is its light's count (parted_pages.lay_lettered)
         filed += sum(bool(e["clue"].get("text") or e["clue"].get("missing") and e["clue"].get("enumeration")) for e in puzzle["entries"])
+        filed += sum(len(e.get("alsoClued") or ()) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")
                  if not (held_copies.TYPED.match(held_copies.apart(line)) or FIGURES_ONLY.match(line) or LIST_HEAD.match(line)
@@ -13223,13 +13234,15 @@ def main(argv=None):
                     bare |= {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] in ({"missing": True}, {"lines": []})}
                 asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
                                                for e in puzzle["entries"]]}
+                joined = any("joinLoses" in e for e in puzzle["entries"])  # each light has its own two lines
                 # the clues under their printed numbers, which in a grid of parts are two lights' each
-                listed = {"entries": [{"number": int(k.split("-")[0]), "clue": c, "direction": k.split("-")[1]}
-                                      for k, c in laid["clues"].items()]}
+                listed = puzzle if joined else {"entries": [{"number": int(k.split("-")[0]), "clue": c, "direction": k.split("-")[1]}
+                                                            for k, c in laid["clues"].items()]}
                 # the squares that stand for the counts that are not their lights': all under a solution's note, else those
                 # of the clues that count other words, a linked one's of all its lights
                 long = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
-                waived = long if "solutionNote" in puzzle else {
+                # (and every one where a light's two answers lose letters, whose counts joined_rings has judged)
+                waived = long if "solutionNote" in puzzle or joined else {
                     k: sum(long[g] for g in laid["clues"][k].get("group") or [k]) for k in others if k in long} or None
                 why = mark_page(pid, puzzle) or lost_print(listed, typings, preamble)
                 if puzzle.get("numeric"):  # marked only now, after `asked` was made

@@ -114,6 +114,29 @@ def ring_rule(rows, numbers, preamble):
     return rule or True, None
 
 
+def joined_rings(rows, numbers, lines, preamble):
+    """(the keys of the puzzle, None) of a page with two clues to each printed number, whose answers run together round it less the
+    letters `ring_lights.JOIN_LOSES` leaves out (Listener 3628), or (None, why it is held). `lines`: its clue lines, a number's
+    first labelled by the number and its second by that and "-2"."""
+    import ring_lights
+    said = {line.get("label"): line["clue"] for line in lines}
+    names = [name for n in sorted(numbers.values()) for name in (str(n), f"{n}-2")]
+    if [line.get("label") for line in lines] != names or len(set(names)) < len(names):
+        return None, "held: the clues are not two for each printed number, in order"
+    if not all(len(enumeration.counts(c.get("enumeration") or "")) == 1 for c in said.values()):
+        return None, "held: a clue prints no count, or one of several words"
+    body, why = ring_puzzle(rows, numbers, {n: (said[str(n)]["text"], None) for n in numbers.values()}, {"jumbled": []}, preamble)
+    if why:
+        return None, why
+    for e in body["entries"]:
+        first, second = said[str(e["number"])], said[f"{e['number']}-2"]
+        if sum(enumeration.counts(first["enumeration"]) + enumeration.counts(second["enumeration"])) < e["length"] + 4:
+            return None, f"held: the answers at {e['number']} are too short to lose two letters each and leave {e['length']}"
+        e.update(clue=dict(first), alsoClued=[dict(second)], joinLoses=2)
+    even = [f"{e['number']}-across" for e in body["entries"] if e["number"] % 2 == 0] if ring_lights.EVEN_JUMBLED.search(preamble) else []
+    return {**body, "startHidden": {"jumbled": even} if even else True}, None
+
+
 def ring_puzzle(rows, numbers, clues, rule, preamble=None):
     """(the keys of a `startHidden` puzzle, None) of a page whose clues, {printed number: (text, count)}, are each
     answered round their number by `rule` (ring_rule), or (None, why it is held). No clue at all makes each light one
