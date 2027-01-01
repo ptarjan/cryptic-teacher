@@ -1108,7 +1108,7 @@ def test_full_squares_hold_a_list_where_the_clues_count_letters():
         return {"preamble": f"37 {words}.", "openGrid": {"way": "cardinal", "partSquares": words}, "dimensions": {"cols": 37, "rows": 1},
                 "preambleGrants": [{"words": words, "grants": ["fullSquares"]}], "squareLabels": [[str(k) for k in range(1, 38)]],
                 "offGrid": [{"label": str(k), "clue": {"text": "x", "enumeration": str(len(name))}, "solution": name}
-                            for k, name in enumerate(names, 1)], "entries": [], **change}
+                            for k, name in enumerate(names, 1)], "entries": [], "lightPaths": "line", "looseClues": True, **change}
     letters = {(x, 0): name for x, name in enumerate(names)}
     assert open_grid.part_page_faults(page()) == [] == open_grid.part_faults(page(), letters)
     assert "36 members of a list of 37" in open_grid.part_faults(page(), {**letters, (0, 0): "BUSH"})[0]
@@ -1134,9 +1134,10 @@ def test_two_lines_make_each_body_between_them():
     letters |= {(1, 11): "X", (0, 10): "Q"}
     for body, (x, y) in at.items():
         if body != "SUN":
-            cut = 1 if body == "VENUS" else 2
-            letters |= {(x - 1, y): "X", (x, y + 1): "Q"}
-            answers += ["X" + body[:cut], body[cut:] + "Q"]
+            cut = {"VENUS": 1, "URANUS": 3, "NEPTUNE": 3}.get(body, 2)     # XUR reads in SATURN too, and XNE at both ends of NEPTUNE
+            below = "Z" if body == "URANUS" else "Q"      # NUSQ reads in VENUS too
+            letters |= {(x - 1, y): "X", (x, y + 1): below}
+            answers += ["X" + body[:cut], body[cut:] + below]
 
     def page(answers=answers, **change):
         return {"preamble": f"Solvers finish by {words}.", "openGrid": {"way": "either", "partSquares": words}, "dimensions": {"cols": 12, "rows": 12},
