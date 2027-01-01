@@ -2065,6 +2065,35 @@ def check_listed(puzzle, fill, cells, rejects=None, skip=(), loose=None):
     return problems
 
 
+def check_one_word(puzzle, fill, rejects=None, skip=()):
+    """Answers that are no word to a clue of one word, as problems: such a clue is all definition, so with no preamble or label
+    to alter the light its answer has to be a word. Neither the word lists nor _known_words have it, and changing one letter, a
+    crossed one too, makes a listed word (ROAE for "Spendthrift", which is ROUE: the A was the wrong CADET's, and check_listed
+    asks only unchecked letters). Over all 3,098 Listeners on file it fires on 6 of 131,634 answers, and over 3,000
+    sampled puzzles of other series on 1 of 92,333, rare and foreign words all (NIDOS for "Nests").
+    `rejects`, entry id -> the listed words (the fill's "notListed"; any one of them will do), lets such an answer stand."""
+    if puzzle.get("preamble"):
+        return []
+    problems, lexicon = [], wordplay._lexicon_words()     # cached
+    for entry in puzzle["entries"]:
+        eid, text = entry_id(entry), entry["clue"].get("text") or ""
+        answer = held_letters(puzzle, fill.get(eid) or "", normalise)
+        if (eid in skip or len(answer) < 4 or len(answer) != entry["length"] or not answer.isalpha() or entry.get("group")
+                or entry.get("label") or re.search(r"\d", text) or len(re.findall(r"[^\W\d_]+", text)) != 1
+                or normalise(text) not in lexicon or answer in lexicon or answer in _known_words()):
+            continue
+        rivals = sorted({w for i, held in enumerate(answer) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                         if c != held and (w := answer[:i] + c + answer[i + 1:]) in lexicon})
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        if rivals and not kept & set(rivals):
+            problems.append(
+                f"{eid}: no word list here has {answer}, and a clue of one word is all definition, so its answer must be a word. "
+                f"One letter away: {', '.join(rivals)}. Reparse it: if one of these, or another word, means {text!r}, a crossing "
+                f"that refuses it is wrong too, so reparse that clue without the shared letter. If {answer} is a real word that "
+                f'means it, keep it and add "notListed": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 #: "(35, 40A) Verse with short measure": a clue that opens by listing the lights its one answer fills.
 LIGHTS_LISTED = re.compile(r"\(\s*(\d+\s*[a-z]*(?:\s*[,&]\s*\d+\s*[a-z]*)+)\s*\)\s*(?=\S)", re.IGNORECASE)
 
@@ -2862,6 +2891,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known, undefined_cells(puzzle, defs, agreed, settled))
+    rest += check_one_word(puzzle, fill, kept.get("notListed"), known)
     rest += check_joined(puzzle, fill, agreed, kept.get("notListed"), known)
     rest += check_spelt(puzzle, fill, defs, froms, agreed, kept.get("notListed"), settled)
     rest += check_turned(puzzle, fill, defs, froms, kept.get("notListed"), settled)

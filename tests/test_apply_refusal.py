@@ -268,6 +268,20 @@ check("notListed as that refusal gives it lets the answer stand", not held_up(
     "SNAR", growl, rejects={"15-across": said.split('"notListed": "')[1].split('"')[0]}))
 check("a solve's checks ask it", "but 37-down" in "".join(apply_solution.fill_problems(
     snar, {"15-across": "SNAR", "37-down": "SKRAIT"}, growl, froms={"37-down": "KRAITS"})[2]))
+# listener-57 ROUE, answered ROAE: its A was crossed by CADET, wrong too, and a clue of one word is all definition.
+waster = lambda **kw: {**bore, "entries": [{**bore["entries"][0], "length": 4, "clue": {"text": "Spendthrift."}, **kw}]}
+one_word = lambda ans, puzzle=waster(), **kw: apply_solution.check_one_word(puzzle, {"15-across": ans}, **kw)
+said = "".join(one_word("ROAE"))
+check("an answer to a one-word clue that is no word is refused, crossed letters doubted", "ROUE" in said and "reparse that clue" in said)
+check("the listed word there passes", not one_word("ROUE"))
+check("a clue of more words is not asked", not one_word("ROAE", waster(clue={"text": "Old spendthrift."})))
+check("nor is one that only points at another", not one_word("ROAE", waster(clue={"text": "See 12."})))
+check("nor is a light its label alters", not one_word("ROAE", waster(label="36 rev.")))
+check("nor is one in a puzzle whose preamble may alter it", not one_word("ROAE", {**waster(), "preamble": "One letter is changed."}))
+check("notListed as that refusal gives it lets the answer stand", not one_word(
+    "ROAE", rejects={"15-across": said.split('"notListed": "')[1].split('"')[0]}))
+check("a solve's checks ask it", "all definition" in "".join(
+    apply_solution.fill_problems(waster(), {"15-across": "ROAE"}, {"15-across": "Spendthrift"})[2]))
 # listener-477 MIU + RUS (MIURUS), answered MID and ODO: the clue lists the two lights, which the file does not link.
 mouse = {**bore, "entries": [
     {"number": 35, "direction": "down", "position": {"x": 1, "y": 0}, "length": 3,
