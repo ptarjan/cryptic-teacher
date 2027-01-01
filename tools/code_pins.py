@@ -1159,6 +1159,10 @@ STANDS = {
     # typed page whose grid reading has those keys, which no scan's has. Reasoned, not measured on kept results.
     "4ca5b6510c2d871b": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "88b239ada5a340cc": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # Listener 4114: a page whose clue lines are sums of lights named by letter and length is filed by a rule of its own,
+    # and only such a page's light may cross nothing. It reads no other page another way.
+    "65b4aabccd642d66": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "93a2c113e8c2b05d": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

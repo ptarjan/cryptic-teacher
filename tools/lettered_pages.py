@@ -174,8 +174,60 @@ def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None):
             if isinstance(numbers[0].get(cells[0]), int)}
         tails = typed.pointed_tails(clues, {k: (c.get("text"), c.get("enumeration")) for k, c in clues.items()}, size, {})
         laid = {**laid, "clues": {k: {**c, "group": [k, tails[k]]} if k in tails else c for k, c in clues.items()}}
+    if loose and not laid["clues"] and lettered.SAYS_LENGTH.search(preamble or ""):
+        puzzle, why = measured_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble)
+        return puzzle, {}, f"held: letters in squares: {why}" if why else None
     puzzle, why = lettered_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble, bare, seen)
     return puzzle, {k: k for k in laid["clues"]}, f"held: letters in squares: {why}" if why else None
+
+
+def measured_puzzle(fgl, laid, rows, numbers, loose, preamble):
+    """(the unsolved puzzle, None) of a page that names each light by the letter in its first square and its length (Listener
+    4114, lettered.measured), its clues sums of those names; or (None, why). A light is filed for each name the clue lines use.
+    Every letter names one, each fits the grid, and the squares in none are the shaded ones its solver fills by the preamble."""
+    at, labels = {}, lettered.print_labels(rows, numbers)
+    if any(ch not in ".#" for row in rows for ch in row):
+        return None, "bars, on a page whose clues say where its lights end"
+    for (y, x) in numbers:
+        for name in lettered.names(labels[y][x]):
+            if name in at:
+                return None, f"{name!r} is printed in two squares"
+            at[name] = (x, y)
+    used = sorted({m for line in loose for m in re.findall(r"(?<![A-Za-z0-9])[A-Za-z]\d{1,2}(?!\d)", line["clue"]["text"])})
+    if stray := [name for name in used if name[0] not in at]:
+        return None, f"a clue uses {stray[0]}, and no square prints {stray[0][0]!r}"
+    if idle := sorted(set(at) - {name[0] for name in used}):
+        return None, f"no clue uses the letter {idle[0]!r}"
+    entries, covered = [], set()
+    for k, name in enumerate(sorted(used, key=lambda n: (at[n[0]][::-1], n)), 1):
+        (x, y), long, across = at[name[0]], int(name[1:]), name[0].isupper()
+        cells = [(x + i, y) if across else (x, y + i) for i in range(long)]
+        if any(not (0 <= v < len(rows) and 0 <= u < len(rows[0])) or rows[v][u] == "#" for u, v in cells):
+            return None, f"{name} runs off the grid"
+        covered.update(cells)
+        entries.append({"number": k, "direction": "across" if across else "down", "position": {"x": x, "y": y}, "length": long,
+                        "label": name, "clue": {"missing": True}, "solution": None})
+    left = [(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#" and (x, y) not in covered]
+    if left and not re.search(r"\bshaded\s+(?:cells|squares)\b", preamble):
+        return None, f"no clue's light holds the square at row {left[0][1] + 1}, column {left[0][0] + 1}"
+    return {**fgl.build(laid, rows), "lightPaths": "line", "squareLabels": labels, "looseClues": True, "entries": entries,
+            "offGrid": [dict(line) for line in loose], "preamble": preamble,
+            **({"unclued": [{"cells": [{"x": x, "y": y} for x, y in part]} for part in touching(left)]} if left else {})}, None
+
+
+def touching(cells):
+    """`cells` in groups of squares that share a side, each group and the groups in reading order."""
+    left, out = set(cells), []
+    while left:
+        part, edge = set(), [min(left, key=lambda c: c[::-1])]
+        while edge:
+            x, y = edge.pop()
+            if (x, y) in left:
+                left.remove((x, y))
+                part.add((x, y))
+                edge += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        out.append(sorted(part, key=lambda c: c[::-1]))
+    return out
 
 
 def cited_names(texts, preamble):

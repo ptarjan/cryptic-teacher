@@ -91,6 +91,10 @@ def by_letter(rows):
 MEASURED = re.compile(r"([A-Za-z])(\d{1,2})")
 
 
+#: The preamble that says so.
+SAYS_LENGTH = re.compile(r"\bXn\b.{0,80}?\bdenotes\s+an\s+n-digit\s+number\b.{0,160}?\bxn\b", re.DOTALL)
+
+
 def measured(puzzle):
     """Whether the page names each light by the letter of its first square and its length (Listener 4114: "Xn ... denotes an n-digit number
     reading across starting in the cell labelled X, and xn ... downwards"). One letter then names lights of several lengths, one over

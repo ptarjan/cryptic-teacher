@@ -285,6 +285,8 @@ def check_geometry(puzzle):
         return problems  # its lights are its columns, which cross nothing (puzzle_integrity.columns_fault)
     if puzzle.get("noClueList"):
         return problems  # its lights are what the preamble says of the diagram, and need cross nothing
+    if lettered.measured(puzzle):
+        return problems  # only the lights its clues use are entries, and one may cross only shaded squares or rows no clue names (Listener 4114)
     if "columnWords" in puzzle:
         return problems  # each square is also in a word down its column or in the sentence left over, somewhere the page does not say: column_words.faults
 

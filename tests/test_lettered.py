@@ -285,5 +285,46 @@ def test_a_fill_is_held_to_the_crossings():
     assert apply_solution.check_fill(puzzle, {**fill, "1-down": "923456"})[2] != []
 
 
+#: Three rows of a page that names a light by letter and length: its clue lines are sums of those names.
+LONG = "Xn in this crossnumber denotes an n-digit number reading across starting in the cell labelled X, and xn an n-digit number downwards."
+SHADED = LONG + " The solver must complete the shaded cells."
+AT = {(0, 0): "A a", (0, 2): "b", (1, 1): "C"}
+
+
+def lengths(texts=("A3 + C2", "a3 - A2 = b3"), at=AT, rows=("...", "...", "..."), said=SHADED):
+    loose = [{"clue": {"text": text}} for text in texts]
+    return lettered_pages.measured_puzzle(fgl, frame({}), list(rows), at, loose, said)
+
+
+def test_a_light_named_by_letter_and_length():
+    assert lettered.SAYS_LENGTH.search(LONG) and not lettered.SAYS_LENGTH.search(SAID)
+    puzzle, why = lengths()
+    assert why is None and lettered.measured(puzzle) and lettered.length_faults(puzzle) == []
+    assert [(e["label"], e["direction"], e["length"], e["clue"]) for e in puzzle["entries"]] == [
+        ("A2", "across", 2, {"missing": True}), ("A3", "across", 3, {"missing": True}), ("a3", "down", 3, {"missing": True}),
+        ("b3", "down", 3, {"missing": True}), ("C2", "across", 2, {"missing": True})]
+    assert puzzle["unclued"] == [{"cells": [{"x": 1, "y": 2}]}]
+    assert [line["clue"]["text"] for line in puzzle["offGrid"]] == ["A3 + C2", "a3 - A2 = b3"]
+    assert lettered_pages.touching([(0, 1), (0, 0), (2, 0)]) == [[(0, 0), (0, 1)], [(2, 0)]]
+
+
+def test_a_wrong_page_of_measured_lights_is_refused():
+    for given, why in (({"texts": ("A3 + C2 + D2", "a3 = b3")}, "a clue uses D2, and no square prints 'D'"),
+                       ({"texts": ("A3 + C2", "a3 - A2")}, "no clue uses the letter 'b'"),
+                       ({"texts": ("A3 + C3", "a3 = b3")}, "C3 runs off the grid"),
+                       ({"at": {**AT, (2, 2): "C"}}, "'C' is printed in two squares"),
+                       ({"said": LONG}, "no clue's light holds the square at row 3, column 2"),
+                       ({"rows": ("r..", "...", "...")}, "bars, on a page whose clues say where its lights end")):
+        assert lengths(**given) == (None, why), given
+
+
+def test_only_a_measured_light_may_cross_nothing():
+    lone = lengths(("A3 + C2", "a2 - b2"), said=SHADED, rows=("...", "...", "..."))[0]
+    lone["entries"] = [e for e in lone["entries"] if e["label"] == "C2"]
+    assert not any("crossing nothing" in p for p in apply_solution.check_geometry(lone))
+    lone["entries"][0]["label"] = "C"
+    assert any("crossing nothing" in p for p in apply_solution.check_geometry(lone))
+
+
 if __name__ == "__main__":
     _calls.run(globals())
