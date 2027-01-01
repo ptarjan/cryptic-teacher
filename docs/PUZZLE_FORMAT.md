@@ -59,6 +59,8 @@ round Azed 2000), and never starts where an entry does (there it has that number
 is an entry). `puzzle_integrity.unnumbered_fault` refuses a listed run that is not whole there, is an entry's, breaks
 either rule for a long one, or is on a grid with neither bars nor black squares (a blocked grid with such a run lists it
 too, and has no `bars`).
+A quotation that the preamble puts round the outside of a `hex` board (Listener 3050) is one `unclued` light, the whole edge clockwise from the
+left end of the top row; its solution is written from there, wherever the quotation begins. `ring_lights.outside_faults` refuses a file without it.
 A clueless light that turns a corner (Listener 1712) is one `unclued` light, its `cells` from end to end, and each straight run of it is in
 `unnumberedRuns`. The settled line of `--grids` names it in `"bent"`, by the squares it starts, turns and ends at, rows and columns from 0:
 `"bent": [[[1, 0], [0, 0], [0, 3]]]` (`settled_grid.bent_lights`).

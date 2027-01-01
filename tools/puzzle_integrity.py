@@ -3119,6 +3119,7 @@ def check_extra_cells(puzzle, flags):
         if "text" in m and not str(m["text"] or "").strip():
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
     flags.extend(("CELLS", pid, why) for why in ring_lights.shaded_faults(puzzle))
+    flags.extend(("CELLS", pid, why) for why in ring_lights.outside_faults(puzzle))
     if "dashedBars" in puzzle:
         flags.extend(("CELLS", pid, why) for why in dashed_faults(puzzle))
     if "dotted" in puzzle:

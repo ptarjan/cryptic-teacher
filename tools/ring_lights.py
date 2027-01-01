@@ -243,6 +243,63 @@ def shaded_faults(puzzle):
             *(f"the preamble's words go round the shaded squares, and ({x}, {y}), which a light goes round, is not shaded" for x, y in sorted(inside - shaded))]
 
 
+#: A board of hexagons with a quotation round its edge: "an appropriate quotation plus its author's name will appear around the outside of the diagram".
+OUTSIDE = re.compile(r"\bquotation\b[^.]*\b(?:will\s+)?appears?\s+(?:a)?round\s+the\s+(?:outside|edge)\s+of\s+the\s+(?:diagram|grid)\b", re.I)
+
+
+def outline(board):
+    """The squares round the edge of a `board` of hexagons ({(x, y)}), clockwise from the left end of its top row; None where its edge
+    passes one square twice, or it has squares in more than one piece or none."""
+    board = set(board)
+    if len(board) < 3:
+        return None
+    start = min(board, key=lambda at: at[::-1])
+    at, way, out = start, 0, []
+    while True:
+        way = next((k % 6 for k in range(way, way + 6) if (at[0] + SIX[k % 6][0], at[1] + SIX[k % 6][1]) in board), None)
+        if way is None or at in out:
+            return None
+        out.append(at)
+        at, way = (at[0] + SIX[way][0], at[1] + SIX[way][1]), (way + 4) % 6   # the next after the way back, clockwise
+        if at == start:
+            break
+    return out if _joined(board) else None
+
+
+def _joined(board):
+    """Whether every square of `board` is reached from any other."""
+    seen, todo = set(), [min(board)]
+    while todo:
+        if (at := todo.pop()) in board and at not in seen:
+            seen.add(at)
+            todo += [(at[0] + u, at[1] + v) for u, v in SIX]
+    return len(seen) == len(board)
+
+
+def edge_of(puzzle):
+    """The `outline` of a puzzle's board, whose `blank` says where it has no square."""
+    size, blank = puzzle["dimensions"], puzzle.get("blank") or ()
+    return outline({(x, y) for y in range(size["rows"]) for x in range(size["cols"]) if not blank or blank[y][x] != "o"})
+
+
+def with_outside(puzzle, body):
+    """`body` with the edge of `puzzle`'s board among its unclued lights, which the preamble's quotation goes round (`outside_faults`)."""
+    light = {"cells": [{"x": x, "y": y} for x, y in edge_of(puzzle)],
+             "note": "Round the outside of the diagram, clockwise from the left end of the top row: a quotation and its author, which may begin anywhere"}
+    return {**body, "unclued": [light, *(body.get("unclued") or ())]}
+
+
+def outside_faults(puzzle):
+    """What is wrong where the preamble puts a quotation round the outside of a board of hexagons (Listener 3050): that edge is an unclued
+    light, whole and clockwise from the left end of the top row, and without it nothing holds the quotation to its squares."""
+    if (puzzle.get("board") or {}).get("shape") != "hex" or not OUTSIDE.search(puzzle.get("preamble") or ""):
+        return []
+    round_it = edge_of(puzzle)
+    if round_it is None or any(groups.cells(light) == round_it for light in puzzle.get("unclued") or []):
+        return []
+    return ["the preamble puts a quotation round the outside of the diagram, and no unclued light is that edge, clockwise from the left end of the top row"]
+
+
 def light_faults(puzzle, e, name):
     """What is wrong with the squares of light `e`, whose printed number is `name`."""
     rule = rule_of(puzzle)

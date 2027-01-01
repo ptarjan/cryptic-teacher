@@ -892,6 +892,8 @@ def board_puzzle(typed, readings, told=None, pid=None):
         body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
     if why:
         return None, why
+    if number_rings.outside_faults(page := {**body, "preamble": preamble or ""}):
+        body = number_rings.with_outside(page, body)
     if "shape" not in grid:
         keyed = next(iter(round_keys(typed, grid)[0].values()))
         marks = {light: mark for light, mark in keyed.values() if mark and light not in grid.get("starred", ())}

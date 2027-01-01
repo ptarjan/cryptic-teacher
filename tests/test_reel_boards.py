@@ -342,5 +342,28 @@ def test_shaded_hexagons_that_do_not_fit_their_clues_are_held():
         assert body is None and says in why, why
 
 
+QUOTED = "When completed, an appropriate quotation plus its author's name will appear around the outside of the diagram."
+
+
+def test_the_edge_of_a_board_of_hexagons_is_walked_clockwise():
+    seven = {(1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (0, 2), (1, 2)}
+    assert ring_lights.outline(seven) == [(1, 0), (2, 0), (2, 1), (1, 2), (0, 2), (0, 1)], ring_lights.outline(seven)
+    assert ring_lights.outline(seven - {(1, 1)}) == ring_lights.outline(seven)   # a hole is no part of the outside
+    for none in (set(), {(0, 0), (1, 0), (2, 0)}, seven | {(6, 6)}, seven | {(3, 1), (4, 1)}):
+        assert ring_lights.outline(none) is None, none
+
+
+def test_a_quotation_round_the_outside_is_an_unclued_light():
+    body = shaded_page()
+    page = {**body, "preamble": f"{START_SHOWN} {QUOTED}"}
+    assert ring_lights.outside_faults(body) == [] and "no unclued light is that edge" in str(ring_lights.outside_faults(page))
+    laid = {**page, **ring_lights.with_outside(page, body), "preamble": page["preamble"]}
+    edge = ring_lights.groups.cells(laid["unclued"][0])
+    assert len(edge) == 14 and edge[:3] == [(1, 0), (2, 0), (3, 0)] and ring_lights.outside_faults(laid) == [], edge
+    for wrong in (edge[1:], edge[::-1], edge[1:] + edge[:1]):
+        page["unclued"] = [{"cells": [{"x": x, "y": y} for x, y in wrong]}]
+        assert ring_lights.outside_faults(page), wrong
+
+
 if __name__ == "__main__":
     _calls.run(globals())
