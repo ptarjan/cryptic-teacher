@@ -407,6 +407,29 @@ pairs[7], pairs[9] = right
 check("a few fellows make no rule of doubles", not doubled(few=6))
 check("notCut lets the answer stand against its fellows", not doubled(rejects={"1-across": "PETFOGGERY"}))
 check("an answer this run does not give is not asked for its double", not doubled(skip={"1-across"}))
+# listener-3333 STNS, answered TTNS as a guess from TITANS: the page takes one letter out wherever it occurs, and that loses two.
+latent_words = dict(enumerate((w.split("-") for w in (
+    "TITANS-TTNS THECLA-THELA CAMBRIAN-CMBRIN MANIS-ANIS PILAU-ILAU SCIENTISM-SCENTSM MOROCCO-MRCC SCORED-SCRED KICKED-ICED "
+    "GIGGLINGS-ILINS RASHED-RTED").split()), 1))
+latent_page = {"preamble": "From the answer to each such clue one letter is to be removed, every time it occurs, before entry.", "entries": [
+    {"number": n, "direction": "across", "length": len(a), "position": {"x": 0, "y": n}, "clue": {"text": "Some clue"}}
+    for n, (_, a) in latent_words.items()]}
+latent = lambda first=("TITANS", "TTNS"), said=latent_page["preamble"], few=99, **kw: apply_solution.check_latent(
+    {"preamble": said, "entries": latent_page["entries"][:few]},
+    {**{f"{n}-across": a for n, (_, a) in latent_words.items()}, "1-across": first[1]},
+    {**{f"{n}-across": w for n, (w, _) in latent_words.items()}, "1-across": first[0]}, **kw)
+said = latent()
+check("the one answer that loses two letters where the page takes out one is refused, both named",
+      len(said) == 1 and "1-across" in said[0] and "TITANS entered as TTNS loses A and I." in said[0] and "9 of the 10" in said[0])
+check("one that loses a letter throughout passes", not latent(("TITANIST", "TTANST")))
+check("one that keeps an occurrence of it is refused", "and not every one" in "".join(latent(("TITANIST", "TTANIST"))))
+check("a page that does not say so is not asked", not latent(said="Two letters are to be removed before entry."))
+check("a few fellows make no rule of one letter", not latent(few=6))
+check("notCut lets the exception stand", not latent(rejects={"1-across": "TTNS"}))
+check("an answer this run does not give is not asked what it loses", not latent(skip={"1-across"}))
+check("a solve's checks ask it", "loses A and I" in "".join(apply_solution.fill_problems(
+    {**hw, **latent_page}, {f"{n}-across": a for n, (_, a) in latent_words.items()}, {},
+    froms={f"{n}-across": w for n, (w, _) in latent_words.items()})[2]))
 # listener-3402 DROZ (RZOD: ROD and an extra Z), answered DRZO: the page says the extra letter is never unchecked, and the third is.
 rod = {"preamble": "The subsidiary indications lead to the word defined plus an extra letter, never unchecked and always different.",
        "entries": [{**hunt["entries"][0], "length": 4, "clue": {"text": "Shoot right cow dead."}}]}

@@ -2401,6 +2401,46 @@ def check_doubled(puzzle, fill, froms, cells, rejects=None, skip=()):
     return problems
 
 
+#: A preamble that takes one letter out of an answer wherever it occurs ("Letters Latent").
+LETTER_LATENT = re.compile(
+    r"(?i)\bletters?[- ]latent\b|\b(?:one|a|single|same) letter\b[^.;]{0,90}\b(?:every time|each time|wherever|whenever|"
+    r"(?:all|each|every)(?: of)?(?: its| the)? (?:occurrences?|appearances?))"
+    r"|\b(?:all|each|every)(?: of)?(?: its| the)? (?:occurrences?|appearances?) of (?:one|a|a single|the same) letter\b")
+#: check_latent asks when at least this many answers lose letters, and this share of them one letter throughout.
+MANY_LATENT, MOSTLY_LATENT = 8, 0.9
+
+
+def check_latent(puzzle, fill, froms, rejects=None, skip=()):
+    """Answers that lose two different letters, or keep one of the letter they lose, as problems, where the preamble takes out
+    one letter wherever it occurs (LETTER_LATENT) and nearly every other answer that loses letters obeys it (TITANS entered
+    TTNS, a guess that loses I and A, for a light that is STNS). Over the 1,793 filed puzzles with altered answers, 61 of them
+    with such a preamble (1,877 altered answers), it fires on 1, in Listener 4257, whose preamble makes an exception of it. Pages
+    with a second rule of cutting (Listener 2975) fall short of the share and are not asked.
+    `froms`, entry id -> the answer as clued. `rejects`, entry id -> the answer itself (the fill's "notCut"), lets it stand."""
+    if not LETTER_LATENT.search(preamble_grants.stated(puzzle) or ""):
+        return []
+    cut, froms = {}, dict(froms)
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer, whole = (held_letters(puzzle, given.get(eid) or "", normalise) for given in (fill, froms))
+        left = iter(whole)
+        if answer and len(answer) < len(whole) and all(c in left for c in answer):
+            cut[eid] = answer, whole
+    odd = {eid: held for eid, held in cut.items() if not any(held[1].replace(c, "") == held[0] for c in set(held[1]))}
+    kept = len(cut) - len(odd)
+    if len(cut) < MANY_LATENT or kept < MOSTLY_LATENT * len(cut):
+        return []
+    return [
+        f"{eid}: the preamble takes one letter out of an answer wherever it occurs, as {kept} of the {len(cut)} answers that lose "
+        f"letters do, but {whole} entered as {answer} loses {' and '.join(sorted(Counter(whole) - Counter(answer)))}"
+        + (", and not every one" if len(Counter(whole) - Counter(answer)) == 1 else "") + f". So {whole} is the wrong word, or this "
+        f"light is not one of those: reparse the clue for a word that loses one letter, then as one the preamble treats in its other "
+        f"way, if it has one, and doubt each letter of {answer} that nothing crosses. If the preamble makes an exception of it, add "
+        f'"notCut": "{answer}" to the entry'
+        for eid, (answer, whole) in odd.items()
+        if eid not in skip and answer not in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}]
+
+
 #: A light's printed label that has its answer's letters jumbled: "30 (anag.)", "16 (mixed)".
 JUMBLED_LABEL = re.compile(r"(?i)\banag|\bjumbl|\bmixed\b")
 
@@ -2619,6 +2659,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
         rest += check_doubled(puzzle, fill, froms, cells, (kept or {}).get("notCut"),
                               () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
+        rest += check_latent(puzzle, fill, froms, (kept or {}).get("notCut"),
+                             () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
         rest += check_jumbled(puzzle, fill, froms, cells, (kept or {}).get("notListed"))
         rest += check_extra_letter(puzzle, fill, froms, (kept or {}).get("notListed"),
                                    () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
