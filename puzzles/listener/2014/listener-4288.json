@@ -39,6 +39,13 @@
    "words": "translate the answers into the corresponding grid entries"
   }
  ],
+ "messages": [
+  {
+   "text": "SQUARES",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -66,8 +73,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "40 entries, 100 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "marked": [
   {
    "x": 0,
@@ -118,6 +131,29 @@
    "clue": {
     "text": "A + B + C + D + E",
     "enumeration": "12"
+   },
+   "solution": "SCHOOLMASTER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "A plus B plus C plus D plus E",
+     "parts": [
+      {
+       "words": "A + B + C + D + E",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: 1 + 4 + 9 + 16 + 25 makes 55"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a line of algebra adding up five unknown numbers.",
+     "walkthrough": "The sum gives only a number, 55; the second series turns that number into the word for the grid.",
+     "definitionFit": "'The Schoolmaster' is the nickname of Haydn's Symphony No. 55, the number this sum makes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -131,6 +167,59 @@
    "clue": {
     "text": "Hive protector backing gloss, not hard",
     "enumeration": "8"
+   },
+   "solution": "PROPOLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hive protector",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "backing",
+       "at": 15,
+       "gives": "PRO",
+       "note": "pro means in favour of, so backing"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 30,
+         "note": "not says that something is absent, so it is to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gloss",
+         "at": 23,
+         "gives": "POLISH",
+         "note": "polish and gloss both mean a surface shine"
+        },
+        {
+         "words": "hard",
+         "at": 34,
+         "gives": "H",
+         "note": "H is the abbreviation for hard, as on pencils"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beekeeper's protective coat is endorsed, provided that it isn't too tough.",
+     "walkthrough": "'Hive' is a literal beehive here, and 'backing' is support and not a sign that letters turn round.",
+     "definitionFit": "Bees use this resinous glue to seal gaps and keep the colony safe from draughts and infection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -144,6 +233,47 @@
    "clue": {
     "text": "Cheap, shoddy look regularly displaying ring",
     "enumeration": "4"
+   },
+   "solution": "HALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ring",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "regularly displaying",
+       "at": 19,
+       "note": "only letters at regular intervals are shown, every second one in the run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheap, shoddy look",
+       "at": 0,
+       "gives": "CHEAPLOOK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something tacky keeps showing off its jewellery.",
+     "walkthrough": "'Shoddy' is the surplus word, so the letters come from 'Cheap look' alone. The ring is of light, not for a finger.",
+     "definitionFit": "A circle of light round the head of a saint, or round the sun or moon, is ring-shaped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    },
+    "removedWord": "shoddy",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 7
+    }
    }
   },
   {
@@ -157,6 +287,63 @@
    "clue": {
     "text": "Rock being interminable after seasons in Edinburgh",
     "enumeration": "6"
+   },
+   "solution": "SARSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after puts one part later in the word than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seasons in Edinburgh",
+       "at": 30,
+       "gives": "SARS",
+       "note": "sar is a Scots form of savour, so sars means gives flavour to"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "interminable",
+         "at": 11,
+         "note": "something interminable has no end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "being",
+         "at": 5,
+         "gives": "ENS",
+         "note": "ens is a philosopher's Latin word for being or existence"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music fan plays endlessly once the Scottish capital's festival seasons are over.",
+     "walkthrough": "'Seasons' suggests spring and autumn, but it is a verb, adding flavour, in its Scots form.",
+     "definitionFit": "These are the sandstone blocks found on the chalk downs of southern England and used at Stonehenge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seasons"
+    }
    }
   },
   {
@@ -170,6 +357,68 @@
    "clue": {
     "text": "Give a hint of Kindle being broken, losing end of download",
     "enumeration": "5"
+   },
+   "solution": "INKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give a hint of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being broken",
+       "at": 22,
+       "note": "a broken thing is in pieces, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 36,
+         "note": "losing something means it is dropped from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kindle",
+         "at": 15
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 43,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "download",
+           "at": 50
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An e-reader looks faulty when a book's transfer cuts out just before finishing.",
+     "walkthrough": "'Kindle' has a capital only for the e-reader picture; its letters are all that count.",
+     "definitionFit": "This old verb means to whisper or hint at something, and survives in 'inkling'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kindle"
+    }
    }
   },
   {
@@ -183,6 +432,28 @@
    "clue": {
     "text": "A + BE",
     "enumeration": "5"
+   },
+   "solution": "CLOCK",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "A plus B times E",
+     "parts": [
+      {
+       "words": "A + BE",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: 1 + 4 × 25 makes 101"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With A = 1, B = 4 and E = 25, the sum is 1 + 4 × 25 = 101.",
+     "definitionFit": "'The Clock' is the nickname of Haydn's Symphony No. 101, named for the ticking accompaniment in its slow movement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -196,6 +467,47 @@
    "clue": {
     "text": "Female on-screen dog, that is lost",
     "enumeration": "4"
+   },
+   "solution": "LASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is lost",
+       "at": 27,
+       "note": "what is lost goes missing from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on-screen dog",
+       "at": 7,
+       "gives": "LASSIE",
+       "note": "Lassie is the collie heroine of films and a long-running television series"
+      },
+      {
+       "words": "that",
+       "at": 22,
+       "gives": "IE",
+       "note": "ie, short for id est, is Latin for that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bitch who stars in films has gone missing.",
+     "definitionFit": "The word is used, especially in Scotland and northern England, for a girl or young woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Female"
+    }
    }
   },
   {
@@ -209,6 +521,54 @@
    "clue": {
     "text": "King in queen's cat litter",
     "enumeration": "7"
+   },
+   "solution": "CACOLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "litter",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cat",
+       "at": 16,
+       "gives": "CAT"
+      },
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry old soul of the nursery rhyme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch has ended up in the tray used by the royal pet.",
+     "walkthrough": "'Queen's' is the surplus word. 'Cat litter' reads as one thing, but the litter is a seat or bed for carrying people.",
+     "definitionFit": "This is a seat or stretcher carried by a mule, used for the sick and wounded, so it is a kind of litter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "litter"
+    },
+    "removedWord": "queen's",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "Q",
+     "at": 8
+    }
    }
   },
   {
@@ -222,6 +582,81 @@
    "clue": {
     "text": "Nothing inside stunted tree by lake — almost round?",
     "enumeration": "7"
+   },
+   "solution": "OVOIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "almost round?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 8,
+         "note": "inside puts one part within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "stunted",
+           "at": 15,
+           "note": "something stunted stops growing early, so it is cut short at its end"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tree",
+           "at": 23,
+           "gives": "OAK",
+           "note": "an oak is a familiar tree"
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "VOID",
+         "note": "a void is an emptiness, where there is nothing"
+        }
+       ]
+      },
+      {
+       "words": "lake",
+       "at": 31,
+       "gives": "L",
+       "note": "L is the abbreviation for lake, used on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dwarf tree at the water's edge turns out to be hollow and nearly circular.",
+     "walkthrough": "'Nothing' invites a letter O, but here it is a whole word for emptiness.",
+     "definitionFit": "An egg-shaped figure is not quite circular or spherical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -235,6 +670,60 @@
    "clue": {
     "text": "Beat gold with stick back at the beginning",
     "enumeration": "5"
+   },
+   "solution": "TABOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the beginning",
+       "at": 26,
+       "note": "this says which part comes first in the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 21,
+         "note": "back means the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick",
+         "at": 15,
+         "gives": "BAT",
+         "note": "a bat is a stick for hitting a ball"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 5,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hammers precious metal, having returned the tool where the job started.",
+     "walkthrough": "'Beat gold' sounds like a goldsmith's work, but 'Beat' stands alone as the definition.",
+     "definitionFit": "As a verb the word means to play or beat on a small drum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -248,6 +737,54 @@
    "clue": {
     "text": "Ancient crosses over without having one in the middle",
     "enumeration": "5"
+   },
+   "solution": "SAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient crosses over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 29,
+       "note": "having means containing, so one part holds another"
+      },
+      {
+       "text": "in the middle",
+       "at": 40,
+       "note": "this says a part goes at the centre of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without",
+       "at": 21,
+       "gives": "SANS",
+       "note": "sans is an old word for without, borrowed from French"
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old person gets across the road, though there is no traffic island.",
+     "walkthrough": "'Ancient' looks like an old person and 'crosses' like walking over; it marks an archaic verb for making a religious sign.",
+     "definitionFit": "The archaic verb means makes the sign of the cross over someone as a blessing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crosses"
+    }
    }
   },
   {
@@ -261,6 +798,28 @@
    "clue": {
     "text": "-C + D + F",
     "enumeration": "7"
+   },
+   "solution": "MERCURY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "minus C plus D plus F",
+     "parts": [
+      {
+       "words": "-C + D + F",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: -9 + 16 + 36 makes 43"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With C = 9, D = 16 and F = 36, the sum is -9 + 16 + 36 = 43.",
+     "definitionFit": "'Mercury' is the nickname of Haydn's Symphony No. 43, the number this sum makes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -274,6 +833,53 @@
    "clue": {
     "text": "Ruck with glancing blow over battleground",
     "enumeration": "7"
+   },
+   "solution": "COCKPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battleground",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ruck",
+       "at": 0,
+       "gives": "COCK",
+       "note": "a ruck is a heap or stack, and so is a cock, as of hay"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 24,
+         "note": "over means turned about, so the letters read from the other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glancing blow",
+         "at": 10,
+         "gives": "TIP",
+         "note": "a tip is a light or glancing stroke, as in cricket or baseball"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby scrap in which someone is clipped spreads across a field of war.",
+     "walkthrough": "'Ruck' suggests rugby, but here it is a heap.",
+     "definitionFit": "The arena where birds were set to fight also gave its name to any much-fought-over area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruck"
+    }
    }
   },
   {
@@ -287,6 +893,51 @@
    "clue": {
     "text": "Made-up stories? Seaman returns with manuscript",
     "enumeration": "4"
+   },
+   "solution": "BAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made-up stories?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 24,
+         "note": "returns means goes back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Seaman",
+         "at": 17,
+         "gives": "AB",
+         "note": "an AB is an able-bodied seaman"
+        }
+       ]
+      },
+      {
+       "words": "manuscript",
+       "at": 37,
+       "gives": "MS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor comes home from a voyage carrying the text of his tall tales.",
+     "definitionFit": "A bam is an old slang word for a hoax or false tale, and the plural gives several."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -300,6 +951,47 @@
    "clue": {
     "text": "Intermittently spray this urethane on garden feature",
     "enumeration": "5"
+   },
+   "solution": "PATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garden feature",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "Intermittently",
+       "at": 0,
+       "note": "intermittently means on and off, so every second letter is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spray this urethane on",
+       "at": 15,
+       "gives": "SPRAYTHISON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to treat the decking with a protective coating now and then.",
+     "walkthrough": "'Urethane' is the surplus word; the letters come from 'spray this on'.",
+     "definitionFit": "It is a paved area beside a house, used for sitting or eating outdoors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Intermittently"
+    },
+    "removedWord": "urethane",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 26
+    }
    }
   },
   {
@@ -313,6 +1005,66 @@
    "clue": {
     "text": "Leave halved, returned to military base",
     "enumeration": "5"
+   },
+   "solution": "DEPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "military base",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "halved",
+         "at": 6,
+         "note": "halved means cut into two equal parts, with one kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leave",
+         "at": 0,
+         "gives": "DEPART",
+         "note": "to depart is to leave"
+        },
+        {
+         "gives": "ART"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 14,
+         "note": "returned means sent back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier's holiday is cut short and it's back to barracks.",
+     "walkthrough": "'Leave' looks like a soldier's time off, but it is the verb meaning to go.",
+     "definitionFit": "It can be a regiment's headquarters or a place where military stores are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
    }
   },
   {
@@ -326,6 +1078,52 @@
    "clue": {
     "text": "Angled old one with odd poles",
     "enumeration": "6"
+   },
+   "solution": "ASLOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old one",
+       "at": 7,
+       "gives": "A",
+       "note": "a is listed in dictionaries as an old or dialect form of one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 20,
+         "note": "odd means strange or irregular, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poles",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man went fishing with some peculiar rods.",
+     "walkthrough": "'Angled' looks like 'fished', with the poles as rods; it means tilted.",
+     "definitionFit": "Something on the slant is set at an angle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Angled"
+    }
    }
   },
   {
@@ -339,6 +1137,68 @@
    "clue": {
     "text": "Beginning of eighth chapter about author over there",
     "enumeration": "4"
+   },
+   "solution": "ECCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Beginning of",
+         "at": 0,
+         "note": "the beginning of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eighth",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "chapter",
+       "at": 20,
+       "gives": "C"
+      },
+      {
+       "words": "about",
+       "at": 28,
+       "gives": "C",
+       "note": "c, short for circa, means about"
+      },
+      {
+       "words": "over",
+       "at": 41,
+       "gives": "O",
+       "note": "O is the cricket abbreviation for over, a set of six balls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book's later pages open by discussing the writer standing across the room.",
+     "walkthrough": "'Author' is the surplus word. 'Over there' looks like one phrase, but only its second word defines the answer.",
+     "definitionFit": "This Italian word, as in 'ecce' in Latin, means 'here is' or 'look there'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    },
+    "removedWord": "author",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 34
+    }
    }
   },
   {
@@ -355,6 +1215,29 @@
     "asPrinted": [
      "C(E"
     ]
+   },
+   "solution": "DRUMROLL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "B minus C times (E minus F)",
+     "parts": [
+      {
+       "words": "B — C(E — F)",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: 4 - 9 × (25 - 36) makes 103"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a line of algebra with a bracket to multiply out.",
+     "walkthrough": "With B = 4, C = 9, E = 25 and F = 36, the sum is 4 - 9 × (25 - 36) = 4 + 99 = 103.",
+     "definitionFit": "'Drum Roll' is the nickname of Haydn's Symphony No. 103, which opens with a long roll on the timpani."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -368,6 +1251,70 @@
    "clue": {
     "text": "Amusing record, well-balanced, covering half of extended play",
     "enumeration": "12"
+   },
+   "solution": "RECREATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amusing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 8,
+       "gives": "REC"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covering",
+         "at": 31,
+         "note": "covering means wrapped round something"
+        }
+       ],
+       "parts": [
+        {
+         "words": "well-balanced",
+         "at": 16,
+         "gives": "RATIONAL",
+         "note": "a rational person is sane and well-balanced"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half of",
+           "at": 40,
+           "note": "only one of two equal parts is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "extended play",
+           "at": 48,
+           "gives": "EP",
+           "note": "an EP is an extended-play record, longer than a single"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedy disc with a good mix takes up part of a longer vinyl release.",
+     "walkthrough": "'Record' and 'extended play' belong to the same musical picture, but only the second is vinyl in the wordplay.",
+     "definitionFit": "Something done for pleasure or diversion amuses the person doing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -381,6 +1328,60 @@
    "clue": {
     "text": "Tooth — Scot's one pushed up under crown",
     "enumeration": "5"
+   },
+   "solution": "CRENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tooth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 29,
+       "note": "in a down entry, under puts one part below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crown",
+       "at": 35,
+       "gives": "CR",
+       "note": "cr is the abbreviation for crown"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "pushed up",
+         "at": 19,
+         "note": "in a down entry, pushed up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scot's one",
+         "at": 8,
+         "gives": "ANE",
+         "note": "ane is the Scots word for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish patient's replacement gnasher is raised beneath a dental cap.",
+     "walkthrough": "'Crown' continues the dentistry, but it is the abbreviation that counts.",
+     "definitionFit": "In botany and zoology this is a notch or a rounded projection, like a tooth on a leaf's edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crown"
+    }
    }
   },
   {
@@ -394,6 +1395,63 @@
    "clue": {
     "text": "Sounds a warning — ancient army loses time surrounding natural killer",
     "enumeration": "5"
+   },
+   "solution": "HONKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds a warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 43,
+       "note": "surrounding means going round the outside of something"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses",
+         "at": 32,
+         "note": "loses means that something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ancient army",
+         "at": 19,
+         "gives": "HOST",
+         "note": "a host is an old word for an army"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "natural killer",
+       "at": 55,
+       "gives": "NK",
+       "note": "NK is the abbreviation for natural killer, a type of cell in the immune system"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alarm goes up as old troops waste precious minutes encircling a born assassin.",
+     "walkthrough": "A 'natural killer' sounds like an assassin, but it is a white blood cell.",
+     "definitionFit": "A driver uses a car horn in this way to alert others to danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "killer"
+    }
    }
   },
   {
@@ -407,6 +1465,55 @@
    "clue": {
     "text": "Nap, according to Rabbie, is essentially resting to relax",
     "enumeration": "4"
+   },
+   "solution": "OOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nap, according to Rabbie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "essentially",
+       "at": 29,
+       "note": "essentially points to the heart of a word, without its outside letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to relax",
+       "at": 49,
+       "gives": "LOOSEN",
+       "note": "to loosen is to relax, as with a grip"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Burns thinks that a snooze is basically a way to unwind.",
+     "walkthrough": "'Resting' is the surplus word. 'Nap' looks like a snooze but is the fluff on cloth; 'Rabbie' is Robert Burns, signalling Scots.",
+     "definitionFit": "It is a Scots word for fluff, or the nap on cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nap"
+    },
+    "removedWord": "resting",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 41
+    }
    }
   },
   {
@@ -420,6 +1527,41 @@
    "clue": {
     "text": "Wool on the rise in a lot of shops",
     "enumeration": "5"
+   },
+   "solution": "LLAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the rise",
+       "at": 5,
+       "note": "in a down entry, something rising is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lot of shops",
+       "at": 20,
+       "gives": "AMALL",
+       "note": "a mall is a shopping centre, a collection of shops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Knitting yarn is getting dearer in many stores.",
+     "definitionFit": "The animal's name is also used for its wool and for cloth made from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -433,6 +1575,28 @@
    "clue": {
     "text": "-B + CDE/F",
     "enumeration": "7"
+   },
+   "solution": "MIRACLE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "minus B plus C times D times E over F",
+     "parts": [
+      {
+       "words": "-B + CDE/F",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: -4 + 9 × 16 × 25 / 36 makes 96"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With B = 4, C = 9, D = 16, E = 25 and F = 36, the sum is -4 + (9 × 16 × 25) / 36 = -4 + 100 = 96.",
+     "definitionFit": "'The Miracle' is the nickname of Haydn's Symphony No. 96, from the tale of a chandelier that fell and hurt nobody."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -446,6 +1610,63 @@
    "clue": {
     "text": "Uproar in endless pillage — 78 for example?",
     "enumeration": "7"
+   },
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "78 for example?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 10,
+         "note": "endless means lacking the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pillage",
+         "at": 18,
+         "gives": "SACK",
+         "note": "to sack a town is to pillage it"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "Uproar",
+       "at": 0,
+       "gives": "HELL",
+       "note": "hell can mean commotion or uproar, as in all hell breaking loose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an outcry over looting that never stops, with 78 cases, say.",
+     "walkthrough": "'78' reads as a count, but it is the speed in revolutions per minute of an old gramophone record.",
+     "definitionFit": "Old gramophone discs that played at 78 revolutions per minute were made of this resin and called after it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "78"
+    }
    }
   },
   {
@@ -459,6 +1680,41 @@
    "clue": {
     "text": "English reader's one who may make his mark",
     "enumeration": "7"
+   },
+   "solution": "ELECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who may make his mark",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "reader's",
+       "at": 8,
+       "gives": "LECTOR",
+       "note": "a lector is a reader, especially in a church or university"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A literature student from England could well become famous.",
+     "walkthrough": "To 'make his mark' suggests winning fame, but this mark is a cross on a ballot paper.",
+     "definitionFit": "A voter marks a ballot paper with a cross to choose a candidate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -471,6 +1727,98 @@
    "length": 11,
    "clue": {
     "text": "Pointless garden feature includes coloured engraving on last broken stone (11, two words)"
+   },
+   "solution": "ROCKCRYSTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 68
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 53,
+       "note": "in a down entry, a part on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 25,
+         "note": "includes means takes something within itself"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Pointless",
+           "at": 0,
+           "note": "a point can be a compass point, so one of those letters is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "garden feature",
+           "at": 10,
+           "gives": "ROCKERY",
+           "note": "a rockery is a garden bed of stones and alpine plants"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "words": "coloured",
+         "at": 34,
+         "gives": "C",
+         "note": "C is taken as the abbreviation for coloured"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 61,
+         "note": "broken means in pieces, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last",
+         "at": 56,
+         "note": "these letters are used as they stand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A useless garden ornament has a tinted carving on its one remaining cracked slab.",
+     "walkthrough": "'Engraving' is the surplus word. 'Pointless' does not mean futile: the garden feature lacks a compass point.",
+     "definitionFit": "This is transparent quartz, a mineral cut for ornaments and jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pointless"
+    },
+    "removedWord": "engraving",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 43
+    }
    }
   },
   {
@@ -484,6 +1832,28 @@
    "clue": {
     "text": "A — B + E",
     "enumeration": "11"
+   },
+   "solution": "PHILOSOPHER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "A minus B plus E",
+     "parts": [
+      {
+       "words": "A — B + E",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: 1 - 4 + 25 makes 22"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With A = 1, B = 4 and E = 25, the sum is 1 - 4 + 25 = 22.",
+     "definitionFit": "'The Philosopher' is the nickname of Haydn's Symphony No. 22, known for its solemn opening movement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -497,6 +1867,42 @@
    "clue": {
     "text": "Upset when fishing is prohibited on the Dee for friends",
     "enumeration": "4"
+   },
+   "solution": "PALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "friends",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Upset",
+       "at": 0,
+       "note": "in a down entry, upset means turned the other way up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when fishing is prohibited on the Dee",
+       "at": 6,
+       "gives": "SLAP",
+       "note": "slap is a Scots word for the weekly close time for salmon fishing; the Dee is a Scottish river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler is unhappy that his companions can't cast a line in a Scottish river.",
+     "walkthrough": "'Upset' looks like an angler's mood, but it is an instruction; the Dee only says that the word is Scots.",
+     "definitionFit": "Both words mean people you like and spend time with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
@@ -510,6 +1916,47 @@
    "clue": {
     "text": "Watch closely losing universal old tax",
     "enumeration": "4"
+   },
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old tax",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 14,
+       "note": "losing means that something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Watch closely",
+       "at": 0,
+       "gives": "SCOUT",
+       "note": "to scout is to observe carefully, as a spy does"
+      },
+      {
+       "words": "universal",
+       "at": 21,
+       "gives": "U",
+       "note": "U is the abbreviation for universal, as in the film certificate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep an eye on things as a duty once paid by everybody is scrapped.",
+     "definitionFit": "It was a payment or contribution levied in former times, and survives in the phrase 'scot-free'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Watch"
+    }
    }
   },
   {
@@ -523,6 +1970,56 @@
    "clue": {
     "text": "Holiday in Edinburgh virtually free with church",
     "enumeration": "7"
+   },
+   "solution": "VACANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holiday in Edinburgh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "virtually",
+         "at": 21,
+         "note": "virtually means almost, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "free",
+         "at": 31,
+         "gives": "VACANT",
+         "note": "a vacant seat or room is free"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 41,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A break in Scotland's capital costs next to nothing on a parish trip.",
+     "walkthrough": "'Edinburgh' only says that the word for a holiday is Scots, and 'free' means unoccupied and not without charge.",
+     "definitionFit": "This is the Scots word for a vacation, borrowed from French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -536,6 +2033,84 @@
    "clue": {
     "text": "It cuts poor Rossini missing start of sonata with four beats in the bar",
     "enumeration": "7"
+   },
+   "solution": "INCISOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It cuts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cuts",
+       "note": "'cuts' puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 8,
+         "note": "poor means badly made, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "missing",
+           "at": 21,
+           "note": "missing means that something is absent from the letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Rossini",
+           "at": 13
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "start of",
+             "at": 29,
+             "note": "the start of a word is its initial letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "sonata",
+             "at": 38
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "four beats in the bar",
+       "at": 50,
+       "gives": "C",
+       "note": "C is the musical sign for common time, four crotchets to the bar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The unlucky composer turns up late for a piece in common time, and it hurts.",
+     "definitionFit": "It is a front tooth, whose job is to bite through food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -549,6 +2124,59 @@
    "clue": {
     "text": "Essential oil without carbon — one held in this?",
     "enumeration": "7"
+   },
+   "solution": "AMPHORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held in this?",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 14,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Essential oil",
+         "at": 0,
+         "gives": "CAMPHOR",
+         "note": "camphor is a solid essential oil with a strong smell"
+        },
+        {
+         "words": "carbon",
+         "at": 22,
+         "gives": "C",
+         "note": "C is the chemical symbol for carbon"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 31,
+       "gives": "A",
+       "note": "a means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carbon-free aromatic oil may be stored in some container or other.",
+     "walkthrough": "The whole clue hints at the answer, since oil was just what such vessels held.",
+     "definitionFit": "It is a two-handled jar in which the Greeks and Romans kept oil or wine, so oil was held in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Essential"
+    }
    }
   },
   {
@@ -562,6 +2190,64 @@
    "clue": {
     "text": "Hail old coin bearing Scottish king's head",
     "enumeration": "4"
+   },
+   "solution": "SKOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bearing",
+       "at": 14,
+       "note": "bearing means carrying something within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old coin",
+       "at": 5,
+       "gives": "SOL",
+       "note": "a sol is an old French coin, later the sou"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 38,
+         "note": "the head of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king's",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone salutes an antique piece of money showing a northern monarch's portrait.",
+     "walkthrough": "'Scottish' is the surplus word. 'King's head' looks like the portrait on a coin but needs only an initial.",
+     "definitionFit": "Said when raising a glass, it salutes someone's health, as 'hail' does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    },
+    "removedWord": "Scottish",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 22
+    }
    }
   },
   {
@@ -575,6 +2261,59 @@
    "clue": {
     "text": "Coded information one person with obsessive interests holds quietly",
     "enumeration": "5"
+   },
+   "solution": "INPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coded information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holds",
+         "at": 54,
+         "note": "holds means keeps something within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person with obsessive interests",
+         "at": 22,
+         "gives": "NUT",
+         "note": "a nut is an enthusiast, as in a football nut"
+        },
+        {
+         "words": "quietly",
+         "at": 60,
+         "gives": "P",
+         "note": "P stands for piano, the musical instruction to play quietly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secretive fanatic is keeping hold of an encrypted message.",
+     "walkthrough": "'Coded' suggests spies and ciphers, but it means put into a form a computer can read.",
+     "definitionFit": "Data fed into a computer has been put into code that the machine can process."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coded"
+    }
    }
   },
   {
@@ -591,6 +2330,29 @@
     "asPrinted": [
      "C(D"
     ]
+   },
+   "solution": "BEAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "A minus C times (D minus E)",
+     "parts": [
+      {
+       "words": "A — C(D — E)",
+       "at": 0,
+       "note": "each letter stands for a number in the first series: 1 - 9 × (16 - 25) makes 82"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a line of algebra with a bracket to multiply out.",
+     "walkthrough": "With A = 1, C = 9, D = 16 and E = 25, the sum is 1 - 9 × (16 - 25) = 1 + 81 = 82.",
+     "definitionFit": "'The Bear' is the nickname of Haydn's Symphony No. 82, whose finale recalls music for a dancing animal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -604,6 +2366,40 @@
    "clue": {
     "text": "Pan or broken plate",
     "enumeration": "5"
+   },
+   "solution": "APRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plate",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 7,
+       "note": "broken means in pieces, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pan or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some item of kitchenware has been smashed.",
+     "walkthrough": "'Pan or broken plate' sounds like a list of kitchenware, but the plate is a protective one on a machine.",
+     "definitionFit": "In engineering the word is used for a protective metal sheet or plate covering parts of a machine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -617,6 +2413,41 @@
    "clue": {
     "text": "Tough guy's bird, a fanatical preacher",
     "enumeration": "5"
+   },
+   "solution": "MOLLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fanatical preacher",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tough guy's bird",
+       "at": 0,
+       "gives": "MOLL",
+       "note": "a moll is a gangster's girlfriend, and bird is British slang for a young woman"
+      },
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard man's parrot rants from the pulpit.",
+     "walkthrough": "The 'bird' is not feathered: it is dated British slang for a girlfriend.",
+     "definitionFit": "This is a variant spelling of mullah, a Muslim teacher, which Chambers also defines as a fanatical preacher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -630,6 +2461,52 @@
    "clue": {
     "text": "Half-sized nuclei of leading planetary movement's eclipse",
     "enumeration": "4"
+   },
+   "solution": "DEMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half-sized",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "nuclei of",
+       "at": 11,
+       "note": "a nucleus is a central core, so each word gives its centre letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leading",
+       "at": 21
+      },
+      {
+       "words": "planetary",
+       "at": 29
+      },
+      {
+       "words": "movement's",
+       "at": 39
+      },
+      {
+       "words": "eclipse",
+       "at": 50
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small cores at the front of an orbiting body are briefly hidden from view.",
+     "walkthrough": "This is the answer that is a prefix, as the preamble warns.",
+     "definitionFit": "As a prefix it means half, and is used for something of half the usual size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nuclei"
+    }
    }
   }
  ]
