@@ -7,7 +7,7 @@ WAYS = {"a": "across", "b": "across", "r": "across", "ac": "across", "d": "down"
 ONE = r"\d{1,2}(?!\d)(?:\s?(?:[Aa]c|[Dd]n)s?\b(?:\.?\s+rev\b)?|(?:AR|DU)\b|\s+rev\b|[ABDRU](?:(?=s\b)|(?![A-Za-z])))?"
 #: Cites read on as one answer, "60A+28D (4)", with the count of them all, or of each word, "11U (2, 2, 3)"; and the two numbers a slanting light runs between,
 #: "11-59 diag", "'11-67' (3 words diagonal: 1, 4, 8)".
-CITE = re.compile(rf"(?<![\d,.])({ONE}(?:[-\u2013+.&]{ONE})*)(?!\d|[.,]\d)"
+CITE = re.compile(rf"(?<![\d,.])({ONE}(?:[-\u2013+.&]{ONE})*)(?!\d|[.,]\d|\.?\s+Q\.\s)"
                   r"(?:([\s'\u2019]*(?:\(\d words )?diag(?:onal)?\b(?:\s?: ?([\d, ]+)\))?)|\s?\((\d+(?:, ?\d+)*)\))?")
 PART = re.compile(r"(\d{1,2})\s?([Aa]c|[Dd]n|AR|DU|[ABDRU])?s?(\.?\s*rev)?")
 

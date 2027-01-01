@@ -11043,12 +11043,15 @@ def main(argv=None):
         # a story typed apart, for its line ends and italics (typed_forms, "## verse"), its cites "18 dn." read by none but story_clues
         apart = [story for d in dirs if (story := story_typed(d, stem))]
         head = None
+        notes = [note_of(d / f"{stem}.note.txt").get("preamble") or "" for d in dirs]
+        if apart and any(map(story_clues.HIDDEN.search, notes)):
+            return hidden_page(pid, reading, apart, notes, grids, numbers)
         if apart and "setting" in (forms_of.get(pid) or {}):
             # lettered cites are the other forms' to hold, but for a page with a light of one square, whose number they have no
             # light at, and a page that counts the lights it gives no clue to, which they hold for want of one
             if len(apart) != len(dirs) or any(map(typed_forms.cited, apart)) and not (
                     grids and any(lone_numbers(grids[0], v) for v in numbers)
-                    or any(story_clues.UNCLUED.search(note_of(d / f"{stem}.note.txt").get("preamble") or "") for d in dirs)):
+                    or any(map(story_clues.UNCLUED.search, notes)) or any(map(story_clues.CONTAINED.search, notes))):
                 return None
             said = {n: t for n, d in pages[pid].items() if (t := note_of(d / f"{stem}.note.txt").get("preamble"))}
             head, texts = preamble_of(None, said)[0] or "", apart
@@ -11073,6 +11076,40 @@ def main(argv=None):
             return None, why
         if story["aslant"]:
             add_slants(puzzle, story["aslant"])
+        return puzzle, None
+
+    def hidden_page(pid, reading, apart, notes, grids, numbers):
+        """(the puzzle, None) of a page with no ordinary clues, its answers' letters hidden in the text typed apart
+        (story_clues.HIDDEN), or (None, why it is held). The diagonals the instructions name by two numbers are lights."""
+        import file_gale_listener as fgl
+        import dashes
+        import quotes
+        import story_clues
+        dirs = pages[pid]
+        head = preamble_of(None, {n: note for n, note in zip(dirs, notes) if note})[0]
+        if len(apart) != len(dirs) or len(apart) < 2 or not head:
+            return None, "held: hidden letters want two readers who type the instructions alike and the text"
+        if any(story_clues.words(t) != story_clues.words(apart[0]) for t in apart[1:]):
+            return None, "held: clues in running text: the readers' texts differ in their words"
+        if len(grids) < 2 or len(numbers) < 2 or any(g != grids[0] for g in grids) or any(n != numbers[0] for n in numbers):
+            return None, "held: clues in running text want two readers who type the grid and the numbers alike"
+        if told_of.get(pid):
+            return None, "held: a fault is told of a page whose clues are running text"
+        aslant = {}
+        for pair in re.findall(r"(?<![\d-])(\d{1,2})-(\d{1,2})(?![\d-])", head) if "diagonal" in head else []:
+            ends = [int(n) for n in pair]
+            if not (cells := story_clues.diagonal(grids[0], numbers[0], ends)):
+                return None, f"held: no diagonal runs from {ends[0]} to {ends[1]}"
+            aslant["-".join(pair)] = cells
+        line = {"noAnswer": True, "clue": {"text": dashes.normal(quotes.straight(" ".join(apart[0].split())))}}
+        frame = {**reading, "preamble": head}
+        puzzle, why = running_puzzle(fgl, frame, grids[0], numbers[0], [line], set(),
+                                     {int(n) for name in aslant for n in name.split("-")})
+        if why:
+            return None, why
+        puzzle["preamble"] = head
+        if aslant:
+            add_slants(puzzle, aslant)
         return puzzle, None
 
     def listener_page(pid):

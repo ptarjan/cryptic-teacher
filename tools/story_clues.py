@@ -21,6 +21,10 @@ SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
 #: The paper's own wrong cite, as its row of paper_error_notes.json quotes it: "“25 Dn.” should read “26 Dn.”".
 MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
 #: The least share of a page's numbers its text cites before the page is taken for a story.
+#: A page with no ordinary clues, whose text hides each answer's letters, mixed, in groups: it cites no light.
+HIDDEN = re.compile(r"\bletters of (?:the )?successive answers\b[^:]{0,100}?\bmixed, in groups embedded\b")
+#: A page whose lights are words of quoted verse, each replaced by its light's number, lettered or not.
+CONTAINED = re.compile(r"\bThe lights are contained in the following\b")
 SHARE = 0.6
 
 
