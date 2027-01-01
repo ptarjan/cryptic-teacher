@@ -49,6 +49,8 @@ same("5x5 Playfair does not", source_rows.digits_stated({"preamble": "Encoded by
 same("a digit for each letter states digits", [source_rows.digits_stated({"preamble": t}) for t in (
     "The contents of every cell must be encoded to a digit.", "Each letter is to be encoded as a single digit before entry.")], [True, True])
 same("a code of letters does not", source_rows.digits_stated({"preamble": "Each answer is encoded to a word of digit names."}), False)
+same("a letter entered by its equivalent digit states digits", source_rows.digits_stated(
+    {"preamble": "The third letter of each light is to be entered by its equivalent digit in the code."}), True)
 same("a preamble alone waives nothing", source_rows.digits_waived(six), False)
 
 # The alteration check keeps the figures of both the answer and the entry.

@@ -243,6 +243,8 @@ DIGITS_STATED = re.compile(
     r"(?i)\b(?:entered|entering|enter|written|put|filled|inserted)\s+(?:figuratively|as\s+(?:figures|digits|numerals))\b"
     r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b"
     r"|\bfigures\s+must\s+be\s+substituted\s+for\b"
+    # "to be entered by its equivalent digit in the code" (Listener 1356).
+    r"|\b(?:entered|written)\s+(?:by|as)\s+(?:its|their|the)\s+(?:equivalent|corresponding)\s+(?:digit|figure|numeral)s?\b"
     r"|\bencoded\s+(?:to|into|as)\s+a\s+(?:single\s+)?digit\b"
     r"|\bvalues\s+of\s+the\s+answers\s+are\s+entered\s+in\s+the\s+grid\s+in\s+the\s+appropriate\s+number\s+base\b"
     r"|\b(?:numerical|numeric)\s+equivalents?\s+of\s+(?:the|their|its|all)\s+letters\b"
