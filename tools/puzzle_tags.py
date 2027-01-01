@@ -252,7 +252,7 @@ KEY_TAGS = {
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
         **dict.fromkeys(("noNumbers", "numbersInside", "repeatedLetters", "numberedParts", "oneSquareLights", "lightsCrossBars", "squareLabels",
                          "unnumberedRuns", "solid", "headLetters", "coordinateNames",
-                         "numberedAlone", "halvedLights", "columnsOnly", "squareNames", "cardHands"), _NUMBERING),
+                         "numberedAlone", "idleNumbers", "halvedLights", "columnsOnly", "squareNames", "cardHands"), _NUMBERING),
         **dict.fromkeys(("marked", "dotted", "dashedBars", "unruled", "blank", "drawn"), _DECORATION),
         "finish": NO_TAG + "an answer: a tag would tell the solver that the grid ends as a picture",
         "clueGroups": "grouped-clues",

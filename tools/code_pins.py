@@ -1562,6 +1562,10 @@ STANDS = {
     # refuses one left unnamed. No read differs: the item gains a key on the filed puzzle only. Reasoned, not measured on kept results.
     "48103b6116a7a259": "b9d7ca3078b0766b",  # the readKey: laptop_ocr.read_key, warm_first
     "6b4088e7421dfb1b": "b3c31e5c8b74d0b0",  # file_gale_listener's join_key
+    # puzzle_integrity passes a number on no light's start that `idleNumbers` names (idle_fault, Mephisto 1815). Only the filer of
+    # typed Mephistos writes that key, and a puzzle without it is judged as before. Reasoned, not measured on kept results.
+    "641c96f4e63dfe07": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "24becba665be7dee": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 

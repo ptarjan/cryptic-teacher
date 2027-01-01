@@ -6774,13 +6774,14 @@ def typist(reader):
     return m and m.group(1)
 
 
-def printed_twice(puzzle, typings):
+def printed_twice(puzzle, typings, one_reader=True):
     """Mark `printedTwice` on lights of one list filed with the same words where the typing itself prints them twice: a
     reader typed those words on each of the lights, each with a count of its own (Listener 1309 clues foods by their
     region alone, "China" (8) and "China" (5)). `typings`: {reader: {light: (text, count)}}. One line read onto two lights
     carries one count with it, so like counts, or none, mark nothing by one reader alone. Two readers of different models
     (typist) who each typed the words on every one of the lights, with the same count at each, or none, saw the page
-    print them there ("Title (12)" at 19 and 54). Without the mark the write is refused as one line read twice."""
+    print them there ("Title (12)" at 19 and 54). Without the mark the write is refused as one line read twice. Not
+    `one_reader`: only two such readers mark it (Mephisto 1815 prints "Film (12, two words)" at 1 and at 36)."""
     by = {held_copies.light_of(e): e for e in puzzle["entries"]}
     for ids in source_rows.duplicated_clues(puzzle["entries"], one_list=True, counts=False):
         words = clue_words(by[ids[0]]["clue"]["text"])
@@ -6789,7 +6790,7 @@ def printed_twice(puzzle, typings):
             said = [typing[i] for i in ids if i in typing and clue_words(typing[i][0]) == words]
             if len(said) == len(ids):
                 whole[reader] = tuple(count or None for _, count in said)
-        apart = any(None not in counts and len(set(counts)) == len(ids) for counts in whole.values())
+        apart = one_reader and any(None not in counts and len(set(counts)) == len(ids) for counts in whole.values())
         if apart or any(whole[a] == whole[b] and typist(a) and typist(b) and typist(a) != typist(b)
                         for a, b in itertools.combinations(whole, 2)):
             for i in ids:
@@ -7443,7 +7444,7 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     print them, without its clues; two must see the same. `clued`: the lights of the clue lists.
 
     The page is taken only where all it prints says so: the numbers run 1, 2, 3 ... on light starts (scattered_numbers: or
-    those of its unclued lights stand out of their order), every clue starts at its number, every numbered light has its clue but those of `silent` (rows of unprinted_clues.json: a clue the readers lost
+    those of its unclued lights stand out of their order; or a number printed for nothing stands inside clued lights, idle_numbers), every clue starts at its number, every numbered light has its clue but those of `silent` (rows of unprinted_clues.json: a clue the readers lost
     leaves its number behind), and the preamble speaks of unclued solutions, as many as there are lights with no clue where
     it counts them. It must count them where a numbered light has none, or name those lights and no other (names_lights),
     or say that the perimeter is unclued where they are the perimeter's (perimeter_unclued)."""
@@ -7453,9 +7454,9 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     lights = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(rows).items()}
     at = edge_numbers(rows, numbers[0], {int(k.split("-")[0]) for k in clued})
     inorder = [at[c] for c in sorted(at)] == list(range(1, len(at) + 1)) or scattered_numbers(at, clued, silent)
-    if not inorder or set(at) - {c[0] for c in lights.values()}:
-        return None, None, "held: printed numbers: they do not run 1, 2, 3 ... each on a light's start"
     to_usual = {f"{at[cells[0]]}-{k.split('-')[1]}": k for k, cells in lights.items() if cells[0] in at}
+    if not inorder or not idle_numbers(at, lights, to_usual, clued, silent):
+        return None, None, "held: printed numbers: they do not run 1, 2, 3 ... each on a light's start"
     if off := sorted(set(clued) - set(to_usual)):
         return None, None, f"held: printed numbers: clues whose light does not start at their printed number: {off}"
     if bare := sorted(set(to_usual) - set(clued) - set(silent)):
@@ -7478,6 +7479,36 @@ def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     if said and said[0] + sum(unclued_counts.number(n) for n in THE_OTHERS.findall(text)) + told_behind(text, said[0], silent) != len(counted):
         return None, None, f"held: printed numbers: {len(counted)} lights have no clue, not as many as the preamble counts"
     return to_usual, blank, None
+
+
+def idle_numbers(at, lights, to_usual, clued, silent):
+    """Whether each printed number of `at` ({cell: number}) that no light starts at is one the page prints for nothing
+    (Mephisto 1815): no clue and no `silent` light has it, and every light through its square is a clued one (`to_usual`,
+    {printed light: light_cells' own}), whose count then says that no bar was missed there. True where there is no such number."""
+    used = {int(k.split("-")[0]) for k in (*clued, *silent)}
+    has_clue = {to_usual[k] for k in clued if k in to_usual}
+    for cell in set(at) - {cells[0] for cells in lights.values()}:
+        through = {k for k, cells in lights.items() if cell in cells}
+        if at[cell] in used or not through or through - has_clue:
+            return False
+    return True
+
+
+def idle_numbers_typed(puzzle, typed):
+    """Put as `idleNumbers` on `puzzle` the numbers of its `squareLabels` in squares where no light starts (the page
+    prints them for nothing, Mephisto 1815), where two readers of different models (typist) each typed that number in
+    that square of the grid. `typed`: {reader: {cell: number}}, each reader's own. One they do not both have is left
+    out, and the write refused (puzzle_integrity.page_numbers_fault), as is one of a light with an entry or a clue."""
+    import puzzle_integrity
+    if "squareLabels" not in puzzle or "lightPaths" in puzzle or not puzzle_integrity.page_numbers_fault(puzzle):
+        return  # nothing to settle: the preamble names every such number, or there is none
+    idle = []
+    for (y, x), name in puzzle_integrity.startless_labels(puzzle).items():
+        models = {typist(r) for r, at in typed.items() if at and str(at.get((y, x))) == name} - {None}
+        if len(models) > 1:
+            idle.append({"number": int(name), "x": x, "y": y})
+    if idle:
+        puzzle["idleNumbers"] = idle
 
 
 def scattered_numbers(at, clued, silent):
@@ -13353,6 +13384,10 @@ def main(argv=None):
         for printed, light in slips:
             by = renumbered({"clueNumber": {"printed": printed, "light": light}}, by)
         puzzle = paired_pages.crossed(puzzle)
+        printed_twice(puzzle, {name: typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for name, d in pages[pid].items()},
+                      one_reader=False)
+        idle_numbers_typed(puzzle, {name: numbers_of(d / f"{stem_of[pid]}.numbers")
+                                    for name, d in grid_folders(args.readings, pages[pid], stem_of[pid]).items()})
         gale_page(pid, gm.TOOL, puzzle, {}, by)
         if args.file and rows[pid].get("result") == "filed":
             for printed, light in slips:

@@ -164,5 +164,67 @@ def test_a_page_the_archive_misdates_is_found_by_its_printed_date():
     assert [r["file"] for r in found] == ["A"]
 
 
+def test_a_number_on_no_lights_start_stands_where_two_models_typed_it_there():
+    """Mephisto 1815 prints 22 and 23 in squares that start no light, with a clue for neither."""
+    import copy
+    import puzzle_integrity as pi
+    clue = lambda text, n: {"text": text, "enumeration": str(n)}
+    entry = lambda n, way, x, y, size: {"number": n, "direction": way, "position": {"x": x, "y": y}, "length": size,
+                                        "clue": clue(f"Clue {n} {way}", size)}
+    puzzle = {"id": "mephisto-1", "dimensions": {"cols": 3, "rows": 3}, "preamble": "",
+              "squareLabels": [["1", "", "2"], ["", "", "3"], ["4", "", ""]],
+              "entries": [entry(1, "across", 0, 0, 3), entry(1, "down", 0, 0, 3), entry(2, "down", 2, 0, 3),
+                          entry(4, "across", 0, 2, 3)]}
+    lost = "numbers on no light's start that the preamble does not name: ['3']"
+    at = {(0, 0): 1, (0, 2): 2, (1, 2): 3, (2, 0): 4}
+
+    def marked(typings, **changed):
+        p = {**copy.deepcopy(puzzle), **changed}
+        typed.idle_numbers_typed(p, typings)
+        return p
+    assert lost in pi.page_numbers_fault(puzzle)
+    good = marked({"opus": at, "sonnet_b": at})
+    assert good["idleNumbers"] == [{"number": 3, "x": 2, "y": 1}]
+    assert pi.idle_fault(good) is None and pi.page_numbers_fault(good) is None
+    elsewhere = {k: v for k, v in at.items() if v != 3}
+    for typings in ({"opus": at}, {"opus": at, "opus_b": at}, {"opus": at, "sonnet": {**elsewhere, (1, 0): 3}},
+                    {"opus": at, "sonnet": elsewhere}, {"opus": at, "sonnet": None}):
+        p = marked(typings)
+        assert "idleNumbers" not in p and lost in pi.page_numbers_fault(p)
+    assert "idleNumbers" not in marked({"opus": at, "sonnet": at}, preamble="3 is a theme number.")
+    # a wrong square, a light's own number, a number with an entry, and a light through the square whose count leaves room for a bar
+    assert "starts no light" in pi.idle_fault({**good, "idleNumbers": [{"number": 3, "x": 0, "y": 1}]})
+    assert "starts no light" in pi.idle_fault({**good, "idleNumbers": [{"number": 2, "x": 2, "y": 0}]})
+    used = copy.deepcopy(good)
+    used["entries"][3]["number"] = 3
+    assert "an entry's number" in pi.idle_fault(used)
+    for clue_ in ({"missing": True}, clue("Short", 2)):
+        short = copy.deepcopy(good)
+        short["entries"][2]["clue"] = clue_
+        assert "no clue whose count fills it" in pi.idle_fault(short)
+    worded = copy.deepcopy(good)
+    worded["entries"][2]["clue"] = {"text": "Film (3, two words)"}
+    assert pi.idle_fault(worded) is None
+    assert pi.idle_fault({k: v for k, v in good.items() if k != "squareLabels"})
+
+
+def test_one_clue_at_two_lights_of_a_mephisto_stands_where_two_models_typed_it_at_each():
+    """Mephisto 1815 prints "Film (12, two words)" at 1 and at 36 across."""
+    import source_rows
+    film = lambda n: {"number": n, "direction": "across", "length": 12, "clue": {"text": "Film", "enumeration": "12"}}
+    both = {"1-across": ("Film", "12"), "36-across": ("Film", "12")}
+
+    def left(typings):
+        puzzle = {"entries": [film(1), film(36)]}
+        typed.printed_twice(puzzle, typings, one_reader=False)
+        return source_rows.duplicated_clues(puzzle["entries"], one_list=True)
+    assert left({"opus": both, "sonnet": both}) == []
+    one = {"1-across": ("Film", "12")}
+    for typings in ({"opus": both}, {"opus": both, "opus_b": both}, {"opus": both, "sonnet": one},
+                    {"opus": {**both, "36-across": ("Film", "9")}},   # one reader alone, though the counts differ
+                    {"opus": both, "sonnet": {**both, "36-across": ("Another", "12")}}):
+        assert left(typings) == [["1-across", "36-across"]], typings
+
+
 if __name__ == "__main__":
     _calls.run(globals())

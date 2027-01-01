@@ -1101,6 +1101,21 @@
    "minItems": 1,
    "items": {"type": "string"}
   },
+  "idleNumbers": {
+   "description": "Numbers the page prints in squares where no light starts, and gives no clue (Mephisto 1815), as two blind readers each typed them.",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["number", "x", "y"],
+    "additionalProperties": false,
+    "properties": {
+     "number": {"type": "integer", "minimum": 1},
+     "x": {"type": "integer", "minimum": 0},
+     "y": {"type": "integer", "minimum": 0}
+    }
+   }
+  },
   "passage": {
    "description": "The passage the page prints under its preamble, line by line, `underlined` the spans of its `text` that the page underlines, in code points: portion 1 is light 1's clue, and so on (Listener 1485; tools/passage_lights.py).",
    "type": "array",

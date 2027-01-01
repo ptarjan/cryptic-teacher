@@ -1397,6 +1397,37 @@ def clueless_numbers(puzzle):
     return missing[True] - missing[False]
 
 
+def startless_labels(puzzle):
+    """{(y, x): number} of the `squareLabels` in squares where no light starts, in reading order."""
+    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()} | {cell for _, cell in lone_lights(puzzle)}
+    return {(y, x): name for y, row in enumerate(puzzle["squareLabels"]) for x, name in enumerate(row) if name and (y, x) not in starts}
+
+
+def idle_fault(puzzle):
+    """What is wrong with `idleNumbers`, the numbers that two blind readers of the page each typed in a square where no
+    light starts (Mephisto 1815 prints 22 and 23 so, and a clue for neither), or None: each is the label of its square,
+    no light starts there, no entry has the number, and every light through the square has a clue with a count that fills
+    it, so that no bar was missed there. A page that prints other kinds of numbers has none."""
+    idle = puzzle["idleNumbers"]
+    if "squareLabels" not in puzzle or {"lightPaths", "numbersInside", "numberedAlone", "numberedParts"} & set(puzzle):
+        return "idleNumbers is for a page's own squareLabels, one light to a number"
+    stray, used = startless_labels(puzzle), {str(e.get("number")) for e in puzzle["entries"]}
+    for at in idle:
+        cell, name = (at["y"], at["x"]), str(at["number"])
+        if stray.get(cell) != name:
+            return f"idleNumbers: {name} is not the number printed in a square at {cell} that starts no light"
+        if name in used:
+            return f"idleNumbers: {name} is an entry's number"
+        through = [e for e in puzzle["entries"] if cell in {
+            (e["position"]["y"] + i * (e["direction"] == "down"), e["position"]["x"] + i * (e["direction"] != "down")) for i in range(e["length"])}]
+        runs = [cells for cells in light_cells(grid_of(puzzle)).values() if cell in cells]
+        clues = [e.get("clue") or {} for e in through]
+        counted = [sum(enumeration.counts(c.get("enumeration"))) or (enumeration.worded(c.get("text")) or (0,))[0] for c in clues]
+        if not through or len(through) != len(runs) or counted != [e["length"] for e in through]:
+            return f"idleNumbers: a light through the square of {name} has no clue whose count fills it"
+    return None
+
+
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
@@ -1435,7 +1466,8 @@ def page_numbers_fault(puzzle):
         said |= {far} if far and e.get("label") == f"{e['number']}-{far}" else set()
     if numbered_squares.said(puzzle.get("preamble")):   # a line whose letters go in the squares of the numbers before it (Listener 1007)
         said |= {at.get((c["y"], c["x"])) for line in puzzle.get("offGrid") or () for c in line.get("cells") or ()}
-    if lost := [at[c] for c in sorted(at) if c not in starts and at[c] not in said]:
+    idle = {(c["y"], c["x"]) for c in puzzle.get("idleNumbers") or ()}   # each held to the page by idle_fault
+    if lost := [at[c] for c in sorted(at) if c not in starts and c not in idle and at[c] not in said]:
         return f"squareLabels without lightPaths: numbers on no light's start that the preamble does not name: {lost}"
     return None
 
@@ -1929,6 +1961,8 @@ def check_paths(puzzle, flags):
     if "openGrid" in puzzle and way != "line":
         bad("openGrid goes with lightPaths line")
     if not way:
+        if "idleNumbers" in puzzle and (why := idle_fault(puzzle)):
+            bad(why)
         if "squareLabels" in puzzle and (why := page_numbers_fault(puzzle)):
             bad(why)
         for e in entries:

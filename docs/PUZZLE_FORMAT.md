@@ -97,6 +97,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   printed name as `label`; `squareLabels` has the numbers. The puzzle is `sharedLights`. The grid's other runs are `unnumbered`, with `looseClues`. Two readers type the grid, the numbers and
   those words of the preamble alike; `tools/back_lights.py` works the lights out and holds the count and lengths the preamble gives.
 - `numberedAlone`: the lights whose numbers alone the page prints, each the number the grid's runs give it, where its preamble says only those clues are in their places (Listeners 1521, 1563). `squareLabels` holds just those numbers, and the other lights are `unnumbered`.
+- `idleNumbers`: numbers the page prints in squares where no light starts, with no clue (Mephisto 1815 prints 22 and 23 so), each `{number, x, y}`. Two readers of different models typed each there; the numbers are in `squareLabels`, and no entry has one.
 - `halvedLights`: with `looseClues`, unclued lights each of which two clue lines fill but for the square between them (Listeners 1521, 1563, whose eleven-letter border lights are two blocks' five-letter words and a letter). The count of lines against lights reads each as two.
     beside a `number` of ours after the last whole one, which nobody is shown. Every other light keeps its printed number and has no `label`. The lists go in the printed order,
     3, 3½, 4 (`lettered.place`, `placeOf` in the app), and the light is called "3½ across", "3½A". `group` lists it by our number, `"11-across"`, and the light it runs on in says
