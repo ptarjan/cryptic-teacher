@@ -202,16 +202,22 @@ from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counte
 UNREAD = re.compile(r"\{|\S\}|^\}|\}$|\[\?\]")
 #: A pair of curly brackets that the page prints: a reader's own mark always holds a question mark.
 OWN_CURLY = re.compile(r"\{[^{}?]*[^{}?\s][^{}?]*\}")
+#: One opening bracket alone between spaces, set beside the lines it joins, and the words after it (Listener 1537's worked sums).
+LONE_CURLY = re.compile(r"(?<=\s)\{(?=(\s[^{}?]{20}))[^{}]*$")
 
 
 def unread(text, beside=()):
     """Whether `text` holds what its reader could not make out (UNREAD). A pair of curly brackets is the page's (OWN_CURLY) where
-    each typing of the same print in `beside` has it too, round the same."""
+    each typing of the same print in `beside` has it too, round the same; and so is a lone opening one (LONE_CURLY) that two typings
+    or more all have, before the same words."""
     def pairs(said):
         out = []
         while m := OWN_CURLY.search(said):
             out.append(lettered_pages.signs(m[0]))
             said = f"{said[:m.start()]}0{said[m.end():]}"
+        if len(beside) > 1 and (m := LONE_CURLY.search(said)):
+            out.append("{" + lettered_pages.signs(m[1]))
+            said = f"{said[:m.start()]}{said[m.start() + 1:]}"
         return out, said
     own, left = pairs(text)
     return bool(UNREAD.search(left) or own and any(pairs(t)[0] != own for t in beside))
@@ -4101,7 +4107,8 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     ones of any page; `others` the lights whose clues count other words (counting_others)."""
     import reconstruct_grid as rg
     if by_letter:
-        return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid), fgl.boxed_seen(pid))
+        return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid), fgl.boxed_seen(pid),
+                                   ((shape_values(seen_shapes().get(pid) or {})[0] or {}).get("repeatedLetters") or ()))
     texts = [t for n in notes.values() if (t := n.get("preamble"))]
     whole = [t for t in texts if not unread(t, texts)]
     # beside a grid with no numbers typed the note only explains the counts of a page like any other (later_note)
@@ -7728,7 +7735,8 @@ def preamble_of(own, notes, looks=None):
                     and any(squashed(v) == squashed(t) for m, t in said.items() if not m.startswith("look "))
                     and not loose_notice(v)), None)
     if got:  # in the quote marks of the reading that has it whole
-        return next((t for t in (own, *notes.values()) if t and underscores_in(quotes.straight(t)) == underscores_in(quotes.straight(got))), got), None
+        whole = next((t for t in (own, *notes.values()) if t and underscores_in(quotes.straight(t)) == underscores_in(quotes.straight(got))), got)
+        return lowered_as_typed(whole, [t for t in notes.values() if t]), None
     return own, "the preamble is not filed: its readings differ, one alone, or it holds the prize notice" if not own else None
 
 
@@ -7754,9 +7762,50 @@ def degrees(text):
     return re.sub("(?<=\\d)\u00ba", "\u00b0", text)
 
 
+#: A figure printed under the line, and the one a typist puts on it: "F₁" and "F1" (Listener 1345).
+LOWERED = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
 def squashed(text):
-    """The letters and digits of `text` alone, so line breaks, quote marks and stops are no difference."""
-    return re.sub(r"[\W_]+", "", degrees(text or "").lower())
+    """The letters and digits of `text` alone, so line breaks, quote marks and stops are no difference, nor a figure under the line
+    typed on it."""
+    return re.sub(r"[\W_]+", "", degrees(text or "").lower().translate(LOWERED))
+
+
+def names_squares(row):
+    """Whether a page's row of listener_open_eye.tsv (seen_open's (words, way), or None) says its clues name squares by what the diagram
+    prints in them (`own-names`), so that no letter or number printed there names a light."""
+    return bool(row) and row[1] == "own-names"
+
+
+def clues_name_squares(row, loose, clues):
+    """Whether a page is filed by the squares its clue lines name: its `row` says so (names_squares), and it has such lines (`loose`)
+    and no clue of a light (`clues`)."""
+    return bool(loose) and not clues and names_squares(row)
+
+
+def bars_printed(way, squares_named, barred):
+    """Whether the bars typed of a page with no light's clue are its print and stay on it: its `way` is one that prints them, or its
+    clues name squares and nothing says its bars are the solver's (`barred`)."""
+    import open_grid
+    return way in open_grid.PRINTED_BARS or squares_named and not barred
+
+
+def lowered_as_typed(preamble, said):
+    """`preamble` with its figures under the line, where the reader who typed them so (one of `said`, texts) has the same letters and
+    figures all through: of two typings of one print, "F1 (n)" and "F₁ (n)", the one that shows where the figure stands."""
+    if not preamble or preamble != preamble.translate(LOWERED):
+        return preamble
+    spots = [i for i, c in enumerate(preamble) if re.match(r"[^\W_]", c)]
+    for text in said:
+        typed = [c for c in text if re.match(r"[^\W_]", c) or c in "₀₁₂₃₄₅₆₇₈₉"]
+        if text != text.translate(LOWERED) and squashed(text) == squashed(preamble) and len(typed) == len(spots):
+            out = list(preamble)
+            for i, c in zip(spots, typed):
+                if c != c.translate(LOWERED):
+                    out[i] = c
+            return "".join(out)
+    return preamble
 
 
 def longest_rise(numbers):
@@ -9720,7 +9769,7 @@ def seen_shapes(path=SHAPES_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
         if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "boldClues", "clueLabels", "damagedClues", "dashedBars", "digits", "drawn", "edgeLabels", "finish", "frameBars", "fullSquares", "italicClues", "noNumbers", "numeric",
-                             "preambleTable", "printed", "squaresHold", "steps", "unruled"):
+                             "preambleTable", "printed", "repeatedLetters", "squaresHold", "steps", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
@@ -11874,7 +11923,7 @@ def main(argv=None):
             if got:
                 numbers = parted_pages.numbers_in(diagrams[0], diagrams[2])
                 grid_told[pid], rows[pid]["grid"] = {**got, "numbers": numbers, "parts": set()}, " ".join(got["row"][1:])
-        elif named := bool(line and not why) and (seen_open().get(pid) or ("", ""))[1] == "own-names":
+        elif named := bool(line and not why) and names_squares(seen_open().get(pid)):
             grids, numbers = ([read(d / f"{stem}.{ext}") for d in dirs.values()] for read, ext in (
                 (lambda p: p.is_file() and settled_grid.rows_in(p), "grid"), (functools.partial(numbers_of, pairs=True), "numbers")))
             got, why = settled_grid.own_names(line, grids[0], numbers[0], [d / f"{stem}.grid" for d in dirs.values()],
@@ -12670,6 +12719,8 @@ def main(argv=None):
         import dashes
         import quotes
         import story_clues
+        if names_squares(seen_open().get(pid)):  # the numbers in its squares are no light's, and its sums cite none (Listener 1537)
+            return None
         dirs, stem = pages[pid].values(), stem_of[pid]
         texts = [t for d in dirs if (t := note_of(d / f"{stem}.note.txt").get("preamble"))]
         grids = [g for d in dirs if (g := barred_rows(d / f"{stem}.grid"))]
@@ -12858,7 +12909,7 @@ def main(argv=None):
             row["result"] = "held: no saved page is on record for the number: nothing to check the typed grid against"
             return
         # letters that name squares, as an `own-names` page's preamble says ("AH" runs from A to H), name no light
-        by_letter = (seen_open().get(pid) or ("", ""))[1] != "own-names" and lettered_pages.is_lettered(
+        by_letter = not names_squares(seen_open().get(pid)) and lettered_pages.is_lettered(
             pages[pid].values(), stem_of[pid], forms_of.get(pid), grid_told.get(pid, {}).get("numbers"))
         if by_letter or in_lists(pid):  # our reader knows a clue by its number alone
             reading = {**reading, "clues": {}}
@@ -13111,7 +13162,7 @@ def main(argv=None):
         by_way = bar_paths.RUN_AS_INDICATED.search(preamble or "")  # its lights are laid by their names and counts, below
         # a diagram whose bars are the solver's, its clues all loose, is the open grid below: what it prints numbers no light
         # so are the squares of a page whose clues have names of their own, whose bars and blocks stand as printed
-        squares_named = bool(loose) and not laid["clues"] and (seen_open().get(pid) or ("", ""))[1] == "own-names"
+        squares_named = clues_name_squares(seen_open().get(pid), loose, laid["clues"])
         unbarred = squares_named or pid in (ways := seen_open()) and bars_are_solvers(
             loose, laid["clues"], cache["shapes"].get(pid), ways[pid])
         if not by_way and not unbarred and (formed := printed_form(
@@ -13156,7 +13207,7 @@ def main(argv=None):
             # a blank diagram whose bars are the solver's: no bar of it is typed, and none is taken from the solution
             if pid in (opened := seen_open()) and not laid["clues"]:
                 barred, edges = bars_are_solvers(loose, {}, cache["shapes"].get(pid), opened[pid]), None
-                if opened[pid][1] in open_grid.PRINTED_BARS or squares_named and not barred:
+                if bars_printed(opened[pid][1], squares_named, barred):
                     printed, why = shape_values(cache["shapes"].get(pid) or {})
                     edges = (printed or {}).get("edgeLabels")
                     blank, why = (None, why) if why else printed_rows(typed, drawn)
