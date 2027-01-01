@@ -88,10 +88,12 @@ try:
     with tempfile.TemporaryDirectory() as tmp:
         puzzle_paths.PUZZLE_DIR = Path(tmp) / "puzzles"
 
-        def written(preamble, pid="listener-99999"):
+        def written(preamble, pid="listener-99999", first=None):
             p = {**copy.deepcopy(fixture), "id": pid, "number": int(pid.split("-")[1]), "preamble": preamble}
             p["entries"] = [{k: v for k, v in e.items() if k not in ("solution", "annotation")} for e in p["entries"]]
             p["solutions"] = {"origin": "unsolved"}
+            if first:
+                p["entries"][0]["clue"] = {**p["entries"][0]["clue"], "text": first}
             if pid.startswith("listener"):
                 p["source"] = {"publisher": "Listener", "url": "https://go.gale.com/ps/retrieve.do", "retrievedFrom": "newspaper",
                                "acquiredBy": "tools/file_gale_listener.py", "acquiredOn": "2026-12-29", "gridOrigin": "published"}
@@ -100,6 +102,9 @@ try:
         check("the writer files the flag from the preamble", written(YES[0]).get("numeric") is True)
         check("and none on a doubtful one", "numeric" not in written(NO["words coded into digits"]))
         check("nor in another series", "numeric" not in written(YES[0], "cryptic-24104"))
+        # The signs are spelt after the flag is set, in the same write, so no puzzle is filed marked with a dash for a minus.
+        check("the write that marks a number puzzle stores its minus",
+              written(YES[0], first="Cube \u2014 D")["entries"][0]["clue"]["text"] == "Cube \u2212 D")
 finally:
     puzzle_integrity.refuse_bad_write = real
 
