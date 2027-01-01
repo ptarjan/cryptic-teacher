@@ -7439,11 +7439,13 @@ def mephisto_dated(number, day, numbered, ledger, told=None):
     """The ledger rows that can be the page of Mephisto `number` typed as dated `day`: the number's own rows of that day,
     else that day's rows under whatever number the ledger gives them (its count runs a week out for years), under
     `number` for headed_as to bear out. Without a `day`, the number's rows (`numbered`). `told`, the PDF --editions
-    names for a dated page, is the page whether or not the ledger has read it, its heading likewise to bear out."""
+    names, is the page typed: a dated one is it whether or not the ledger has read it, its heading likewise to bear out;
+    an undated one is only its own row of the number, never another page the ledger gives the number (1107 took 1108's
+    date and link)."""
     if told and day:
         return [{"file": told, "number": number, "date": day, "ledgered": None}]
     if not day:
-        return numbered
+        return [r for r in numbered if not str(told).endswith(".pdf") or r["file"] == told]
     own = [r for r in numbered if r.get("date") == day]
     return own or [{**r, "number": number, "ledgered": r.get("number")} for r in ledger if r.get("date") == day]
 
