@@ -5160,11 +5160,13 @@ def isosceles_faults(puzzle):
     return unproved(names, chosen, sum(own), own)
 
 
-#: Listener 2015: a back row of chessmen crosses an elongated board, one word a move, to the like squares at the other end.
+#: Listeners 2015, 2039: a back row of chessmen crosses an elongated board, one word a move, to the like squares at the other end.
 CHESSMEN_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
     r"\bback\s+row\s+of\s+a\s+set\s+of\s+white\s+chessmen\b", r"\bmoves\s+in\s+the\s+orthodox\s+fashion\b",
     r"\blast\s+letter\s+of\s+one\s+word\s+being\s+the\s+first\s+of\s+the\s+next\b",
-    r"\bcorresponding\s+position\s+in\s+the\s+bottom\s+row\b", r"\bKnights\W\s*moves\s+are\s+all\s+of\s+four\s+letters\b"))
+    r"\bcorresponding\s+position\s+[io]n\s+the\s+bottom\s+row\b", r"\bKnights\W\s*moves\s+are\s+all\s+of\s+four\s+letters\b"))
+#: "The King's journey, which follows the numbered squares in sequence"
+KING_NUMBERED = re.compile(r"\bKing\W?s\s+journey,\s+which\s+follows\s+the\s+numbered\s+squares\s+in\s+sequence\b", re.I)
 #: The pieces of a back row, from one side, as the lines' headings name them.
 CHESSMEN = ("KR", "KKt", "KB", "K", "Q", "QB", "QKt", "QR")
 STRAIGHT, SLANT = ((1, 0), (-1, 0), (0, 1), (0, -1)), ((1, 1), (-1, 1), (1, -1), (-1, -1))
@@ -5195,8 +5197,9 @@ def chessmen_faults(puzzle):
     """What is wrong with a `chessmen` page, solved or not: its preamble says CHESSMEN_WORDS, and two lines for the top and bottom
     rows come before those headed by CHESSMEN. Once solved, the two read along their rows, and each piece's words follow one
     another from its own square of the top row to a square of its kind in the bottom one, each starting on the square the last
-    ended on and lying as the piece moves (man_moves); together the lines fill the grid. So the proof (unproved) pays for
-    which side the King's Rook stands and which way each word went."""
+    ended on and lying as the piece moves (man_moves); together the lines fill the grid. Where the page numbers the King's journey
+    (KING_NUMBERED) his path is the numbers in order, from his square in the top row to the bottom one. So the proof (unproved)
+    pays for which side the King's Rook stands, unless the King's number tells it, and which way each word went."""
     preamble = preamble_grants.stated(puzzle)
     if not all(words.search(preamble) for words in CHESSMEN_WORDS):
         return ["openGrid chessmen: the preamble does not give the chessmen's back row and how their words follow one another"]
@@ -5210,10 +5213,17 @@ def chessmen_faults(puzzle):
         men.append((k, piece, item))
     if cols != 8 or [piece for _, piece, _ in men].count(None) != 2 or sorted({p for _, p, _ in men if p}) != sorted(CHESSMEN):
         return ["openGrid chessmen: the lines are not two for the rows and then some for each of " + ", ".join(CHESSMEN)]
+    journey = []
+    if KING_NUMBERED.search(preamble):
+        marks = sorted((int(m["text"]), (m["x"], m["y"])) for m in puzzle.get("marked") or [] if str(m.get("text")).isdigit())
+        journey = [sq for _, sq in marks]
+        if [n for n, _ in marks] != list(range(1, len(marks) + 1)) or len(marks) < 2 or man_moves("K", journey, (cols, rows)) is None \
+                or [journey[0][1], journey[-1][1]] != [0, rows - 1] or journey[0][0] not in (3, 4):
+            return ["openGrid chessmen: the numbered squares are not a King's journey from his square in the top row to the bottom one"]
     if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
         return []
     letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
-    laid, own, called, walks = [], [], [], {}
+    laid, own, called, walks, walked = [], [], [], {}, []
     for k, piece, item in men:
         word = item.get("solution") or ""
         run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
@@ -5226,6 +5236,9 @@ def chessmen_faults(puzzle):
             if piece in walks and walks[piece][1] != run[0]:
                 return [f"openGrid chessmen: line {k}: {word} does not start where the last word of {piece} ended"]
             walks[piece] = walks.get(piece, (run[0],))[0], run[-1]
+            if piece == "K":
+                walked = walked[:-1] + run
+                bits = 0 if journey and bits is not None else bits
         if bits is None:
             return [f"openGrid chessmen: line {k}: {word} does not go as {piece or 'a row'} goes"]
         laid.append(run)
@@ -5238,9 +5251,11 @@ def chessmen_faults(puzzle):
     if side not in (list(range(8)), list(range(7, -1, -1))) or any(walks[piece][0] != (x, 0) for x, piece in zip(side, CHESSMEN)) \
             or len(set(ends)) != 8 or any(y != rows - 1 or kind.get(x) != kind[at] for at, (x, y) in zip(side, ends)):
         return ["openGrid chessmen: the pieces do not go from their back row to the squares of their kind in the bottom row"]
+    if journey and walked != journey:
+        return ["openGrid chessmen: the King does not follow the numbered squares in sequence"]
     if len({sq for run in laid for sq in run}) != cols * rows:
         return ["openGrid chessmen: the lines leave squares empty"]
-    return unproved(called, laid, sum(own) + 1, own)
+    return unproved(called, laid, sum(own) + (not journey), own)
 
 
 def doublemoves_faults(puzzle):

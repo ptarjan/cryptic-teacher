@@ -10978,6 +10978,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         lines, why = own_ways(lines, {two[1].strip().casefold(): "up", two[2].strip().casefold(): "down"})
         if why:
             return None, why
+    if way == "chessmen":    # the lists are headed by the two rows and the pieces, each name over its first clue (open_grid.CHESSMEN)
+        lines = [{"heading": item["label"], **{k: v for k, v in item.items() if k != "label"}} if "label" in item else item for item in lines]
     if way in ("folds", "chequers"):    # the figures after a clue count colours (open_grid.FOLD_WORDS), or its letters' sum, as the preamble says, so they are its words
         lines = [{**item, "clue": {**{k: v for k, v in item["clue"].items() if k != "enumeration"},
                                    "text": f"{item['clue']['text']} ({item['clue']['enumeration']})"}}
@@ -11016,7 +11018,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     # a `doublemoves` page's lines name pieces and squares, and chess_lights.double_lines holds them to the 16 pieces on their squares
     if own and way != "doublemoves" and (not (printed or edges) or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
         return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
-    unplaced = own or way in ("plain", "either", "edge", "sum", "interlock") and not counted
+    unplaced = own or way in ("plain", "either", "edge", "sum", "interlock", "chessmen") and not counted
     bare = by_edge or unplaced or way in ("cyclic", "dial", "cited") and not printed or named == {None} and (way == "string" or not printed)
     if way == "coordinates":    # its other labels are two letters of the answers of these (label_squares.page_faults)
         named &= {*printed}

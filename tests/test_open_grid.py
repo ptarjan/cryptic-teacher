@@ -3034,6 +3034,25 @@ def test_a_chessmans_word_lies_as_the_piece_moves():
     assert moves("K", (0, 0), (1, 0), (0, 0)) is None and round(moves("K", (3, 0), (3, 1)), 2) == 2.32
 
 
+def test_the_numbered_squares_of_a_chessmens_page_are_the_kings_journey():
+    """Listener 2039: its numbers walk from the King's square in the top row to the bottom row, a King's move at a time."""
+    said = ("The top row is occupied by the back row of a set of white chessmen. Each of these pieces moves in the orthodox fashion, each "
+            "move being one word, the last letter of one word being the first of the next, until it reaches a corresponding position on "
+            "the bottom row. Knights’ moves are all of four letters. The King’s journey, which follows the numbered squares in sequence, "
+            "spells out a quotation.")
+
+    def page(*walk, **change):
+        heads = ("Top row", "Bottom row", *open_grid.CHESSMEN)
+        return {"preamble": said, "dimensions": {"cols": 8, "rows": 3}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "chessmen"}, "marked": [{"x": x, "y": y, "text": str(n)} for n, (x, y) in enumerate(walk, 1)],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 8, "clue": {"lines": []}}
+                            for y in range(3)], "offGrid": [{"heading": head, "clue": {"text": "x"}} for head in heads], **change}
+    assert open_grid.chessmen_faults(page((3, 0), (2, 1), (3, 2))) == []
+    for walk in (((3, 0), (3, 2)), ((2, 0), (2, 1), (3, 2)), ((3, 0), (2, 1)), ()):
+        assert "King's journey" in " ".join(open_grid.chessmen_faults(page(*walk))), walk
+    assert "back row" in " ".join(open_grid.chessmen_faults(page(preamble="")))
+
+
 
 def test_rounds_need_the_preambles_three_holes_a_line():
     """Listener 3086: the way is refused on a page that does not say so."""

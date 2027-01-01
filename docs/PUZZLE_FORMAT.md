@@ -1278,10 +1278,11 @@ the numbers, and the page does not say where the other triangles go or which way
 line has `answers: 3`, and its `solution` is the base and then the left and the right side, each side read from the apex. Solved, every line
 reads round such a triangle and the triangles use every square (`open_grid.isosceles_faults`).
 
-`{"way": "chessmen"}` (Listener 2015): the preamble stands a back row of chessmen on the top row of an elongated board, and
+`{"way": "chessmen"}` (Listeners 2015, 2039): the preamble stands a back row of chessmen on the top row of an elongated board, and
 each word is a move, starting on the last letter of the one before, to a square of its kind in the bottom row. The lines for the
 top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states
-its `path`, which lies as its piece moves, and the lines fill the grid.
+its `path`, which lies as its piece moves, and the lines fill the grid. The `marked` numbers of the King's journey are a walk of
+his from the top row to the bottom one, and his `path` follows them.
 
 `{"way": "tours"}` (Listeners 2407, 2428, 2512, 2579, 2868; `knight_tours`): two knights each make a closed tour of the grid, and the answers of one
 list, one after another, are the letters of one tour. The numbers are `marked`, each knight's his own ("1" and "1̲", "1-" and "-1", "1·" and "·1"),
