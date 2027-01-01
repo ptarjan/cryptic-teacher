@@ -48,5 +48,17 @@ def test_a_typing_that_read_the_clue_whole_and_otherwise_keeps_the_refusal():
     assert refused([TYPED, WHOLE], [WHOLE, WHOLE])[0] == [False, False]
 
 
+def test_a_clue_called_cut_by_a_dropped_reader_wants_two_others_who_read_it():
+    read, other = {"2-down": ("Eat up, girl", "4")}, {"2-down": ("Eat up, girls", "4")}
+    cut = {"sonnet": {"2-down"}}
+    held = lambda *args: bool(ft.cut_unseen(*args))
+    assert held(cut, {"opus": read}, {})  # one reader alone, who may have filled it in
+    assert held(cut, {"opus": read}, {"look": other}) and held(cut, {"opus": read}, {"look": {"2-down": ("Eat up, {?}", "4")}})
+    assert not held(cut, {"opus": read}, {"look": read}) and not held(cut, {"opus": read, "fable": read}, {})
+    assert not held(cut, {"opus": read}, {}, {"2-down"})  # its damage is told
+    assert held({"sonnet": None}, {"opus": read}, {"look": read}) and not held({"sonnet": None}, {"opus": read, "fable": read}, {})
+    assert not held({}, {"opus": read}, {})
+
+
 if __name__ == "__main__":
     _calls.run(globals())

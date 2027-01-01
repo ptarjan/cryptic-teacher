@@ -56,6 +56,20 @@ check("a restored letter goes only with where it comes from, and has as many let
         ("go together", {"restored": "o"}), ("go together", {"from": "the proverb"}),
         ("is not 1 letters", {"restored": "oo", "from": "the proverb"}))))
 
+# --- what the others read ---
+NOT = [{"lost": 3, "restored": "not", "from": "the answer"}]
+filed = "They do \u25af\u25af\u25af permit one"
+for name, text, places, said, held in (
+        ("a word on the page that the damaged clue lacks", "They do \u25af\u25af\u25af one", NOT, "They do {?} permit one", True),
+        ("a word in it that a reader does not see", filed, NOT, "They do {?} one", True),
+        ("other letters read where it says they are lost", filed, NOT, "They do now permit one", True),
+        ("letters read where nothing is restored", "d\u25afg", [{"lost": 1}], "dog", True),
+        ("the same words", filed, NOT, "they do {?} permit one!", False),
+        ("the letters restored, read by another", filed, NOT, "They do not permit one", False),
+        ("a reader who sees less", filed, NOT, "They {?} per{?} one", False),
+        ("the same marks", filed, NOT, filed, False)):
+    check(f"{name}: {'held' if held else 'no difference'}", bool(dp.read_otherwise(text, places, {"look": said})) == held)
+
 # --- the typing ---
 rows = {"1-across": [{"lost": 1}, {"lost": 2}]}
 typed = "Every d{?}g has his d[?], it's said"

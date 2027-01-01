@@ -94,6 +94,20 @@ def remarked(text, places):
     return out + text[at:]
 
 
+def read_otherwise(text, places, others):
+    """The names of `others` ({name: text}, every typing of and look at the clue) that cannot be the damaged clue `text` with its
+    `places`: one has a word the other lacks, or reads letters at a place said to be lost that are not those restored there. What
+    a reader left as {?} may be anything. Without this a word that stands on the page beside a lost one went unfiled, unsaid."""
+    def letters(said):
+        said = "".join(ch for ch in unicodedata.normalize("NFKD", said.lower()) if not unicodedata.combining(ch))
+        return "".join(ch for ch in said if ch.isalnum() or ch == MARK)
+    whole = iter(places)
+    filled = RUN.sub(lambda run: next(whole, {}).get("restored", run[0]), text)
+    shown = letters(text), letters(filled)
+    return [name for name, said in others.items()
+            if not any(re.fullmatch(".+".join(map(re.escape, map(letters, UNREAD.split(said)))), one) for one in shown)]
+
+
 def lay(puzzle, places):
     """Put `places` ({"3-down": [{"lost": 1}]}) on the clues they name as `damaged`; why the page is held, or None."""
     clues = {entry_id(e): e.get("clue") or {} for e in puzzle["entries"]}

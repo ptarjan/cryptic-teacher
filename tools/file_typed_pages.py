@@ -640,6 +640,20 @@ def looked_whole(light, looks, typings):
             and all(alike(v) for t in typings if whole(v := t.get(light))))
 
 
+def cut_unseen(cut, readings, looks, damage=()):
+    """Why a page is held that a dropped file calls cut, or None. `cut` is {name: cut_lights() of a reader or look that typed_clues
+    refused}, `readings` and `looks` the clues of the rest. Each clue called cut wants two of the rest who read it whole and
+    alike, or its `damage` told; and where the file names no clue, two whole readings. Else one reader who filled in a cut
+    line from its sense would stand alone once the one who said CUT was dropped (--one-reader, Telegraph 7558)."""
+    rest = [*readings.values(), *looks.values()]
+    for name, lights in cut.items():
+        if lights is None and len(readings) < 2:
+            return f"held: {name} calls the picture cut, and one reader alone says what it prints"
+        if unseen := sorted(light for light in set(lights or ()) - set(damage) if not looked_whole(light, rest, [])):
+            return f"held: {name} calls {', '.join(unseen)} cut, and no two others read it whole and alike"[:300]
+    return None
+
+
 def slip_of(typed, looked):
     """The word of `looked` that `typed` has a slip of, or None: the two texts are the same words but for one, which in `typed`
     is a word no list knows (ocr_clues.suspect) and in `looked` is not, or is that word typed letter by letter."""
@@ -12454,7 +12468,7 @@ def main(argv=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
         import ocr_clues
-        row, readings, looks = rows[pid], {}, {}
+        row, readings, looks, cut = rows[pid], {}, {}, {}
         misprinted = misprints_said(pid)
         damage = damage_of(pid)
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
@@ -12477,6 +12491,8 @@ def main(argv=None):
                 clues = silent_labels_off(clues, told.get("groups") or (), told["silent"])
             if why:
                 row.setdefault("readers", {})[name] = why
+                if (lights := cut_lights(folder / f"{stem_of[pid]}.txt")) != set():
+                    cut[name if into is readings else f"the look {name}"] = lights
             elif clues:  # an empty file is a reader who typed the grid alone: its grid counts, its clues are no reading
                 into[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
         for said in (*readings.values(), *looks.values()):
@@ -12517,6 +12533,9 @@ def main(argv=None):
         if not readings:
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
+        if why := cut_unseen(cut, readings, looks, damage):
+            row["result"] = why
+            return None
         readings, looks = ({name: closed_commas(number_slips(pid, said)) for name, said in read.items()} for read in (readings, looks))
         if row["series"] == "listener":
             readings = {name: closed_marks(said) for name, said in readings.items()}
@@ -12538,6 +12557,12 @@ def main(argv=None):
         # a count two readers type with no word is the light's whole line on every path, a row to say why or none
         alone = alone_lines(alone, [d / f"{stem_of[pid]}.txt" for d in pages[pid].values()], own or {})
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted, witness)
+        for light in damage.keys() & (clues or {}).keys() if not lines else ():
+            said = {name: of[light][0] for name, of in readings.items() if light in of}
+            said |= {f"the look {name}": of[light][0] for name, of in looks.items() if light in of}
+            if others := damaged_print.read_otherwise(clues[light][0], damage[light], said):
+                row["result"] = f"held: the damaged clue of {light} is read otherwise by {', '.join(others)}: {said[others[0]]}"[:300]
+                return None
         for light in cited & {*(clues or ())} if not lines else ():  # the bracket stays on the words whatever writes them
             text, why = clues[light][0], "a figure that names another light, typed alike on a page that prints no counts"
             source_rows.see_print(pid, light, text, why)
