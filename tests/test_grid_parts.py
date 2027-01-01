@@ -331,6 +331,55 @@ def test_a_list_for_each_diagram_puts_each_clue_on_its_own_light():
     assert any("starts in another part" in why for why in faults(moved))
 
 
+def test_a_lettered_list_of_a_numbered_diagram_is_for_its_lights_that_way():
+    lettered = LISTS
+    for g, names in (("A", "ABC"), ("B", "NOP")):
+        for n, name in zip("145", names):
+            lettered = lettered.replace(f"- [{n}] clue {g}{n} across (3)", f"- [{name}] is clue {name} (3)")
+    p, why = page(BARRED, TOUCHING, TWO_PARTS, loose=lettered)
+    assert not why and faults(p) == [], (why, p and faults(p))
+    assert p["looseClues"] and [item["label"] for item in p["offGrid"]] == list("ABCNOP")
+    assert by_label(p)["4A B"]["clue"] == {"lines": []} and by_label(p)["3D A"]["clue"]["text"] == "clue A3 down"
+    assert [(g["heading"], len(g["lights"])) for g in p["clueGroups"]] == [
+        ("GRID A: ACROSS", 3), ("GRID A: DOWN", 3), ("GRID B: ACROSS", 3), ("GRID B: DOWN", 3)]
+    # the lines are counted as printed, the lettered lists among the numbered ones
+    assert typed_forms.lay(p, {("italics", 2): [(2, 4)], ("italics", 4): [(0, 4)], "words": {}}) is None
+    assert p["offGrid"][1]["clue"]["italics"] and by_label(p)["1D A"]["clue"]["italics"]
+    for old, new, why in (("clue C (3)", "clue C (4)", "are not the lengths"), ("- [C] is clue C (3)\n", "", "are not the lengths"),
+                          ("[C]", "[B]", "printed twice"), ("[C]", "[5]", "no light with a clue"),
+                          # a second list under a lettered one's heading is no part of it
+                          ("# GRID A: DOWN", "# GRID A: ACROSS\n- [1] another (3)\n# GRID A: DOWN", "has a clue of its own")):
+        said = page(BARRED, TOUCHING, TWO_PARTS, loose=lettered.replace(old, new))[1]
+        assert why in (said or ""), (why, said)
+
+
+def test_a_lettered_line_is_answered_at_one_light_of_its_list():
+    lettered = LISTS
+    for g in "AB":  # both diagrams' lists run A to C
+        for n, name in zip("145", "ABC"):
+            lettered = lettered.replace(f"- [{n}] clue {g}{n} across (3)", f"- [{name}] is clue {name} (3)")
+    p, why = page(BARRED, TOUCHING, TWO_PARTS, loose=lettered)
+    assert not why and faults(p) == [], (why, p and faults(p))
+    lights = puzzle_integrity.light_cells(puzzle_integrity.grid_of(p))
+    a, b = ([by_label(p)[f"{n}A {g}"] for n in "145"] for g in "AB")
+    assert {k: [e["label"] for e in es] for k, es in grid_parts.choices(p, lights).items()} == {
+        k: [e["label"] for e in (a if k < 4 else b)] for k in range(1, 7)}
+
+    def said(named):
+        return " ".join(grid_parts.line_faults(p, lights, named))
+    assert not said({k: [e] for k, e in enumerate([a[2], a[0], a[1], *b], 1)}), "in any order"
+    assert "does not name" in said({1: [b[0]]})
+    assert "is for one light" in said({1: a[:2]})
+    assert "2 lettered clue lines are answered at" in said({1: [a[0]], 2: [a[0]]})
+    # a letter that a square prints is its light's name, and a line no light holds is for none
+    items = p["offGrid"]
+    assert len(grid_parts.unplaced_lists(p, items)) == 2
+    assert len(grid_parts.unplaced_lists(p, [{**items[0], "notEntered": True}, *items[1:]])) == 1
+    y, x = a[0]["position"]["y"], a[0]["position"]["x"]
+    p["squareLabels"][y][x] += " B"
+    assert len(grid_parts.unplaced_lists(p, items)) == 1
+
+
 def test_a_list_that_does_not_fit_its_diagram_is_held():
     for loose, why in ((LISTS.replace("- [5] clue B5 across (3)\n", ""), "not told unclued"),
                        (LISTS.replace("GRID B", "GRID C"), "names no one diagram"),

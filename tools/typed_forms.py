@@ -921,10 +921,18 @@ def placed_italics(text, spans):
 
 def loose_items(puzzle):
     """What each line of a page's <id>.loose is on `puzzle`, in order: its `offGrid` lines, after the lights of a grid in parts
-    whose lists were typed there (parted_pages.lay_listed)."""
+    whose lists were typed there (parted_pages.lay_listed). A list of lines for no one light (lay_unplaced) stands where its
+    heading does among those."""
     entries = {entry_id(e): e for e in puzzle["entries"]} if "numberedParts" in puzzle else {}
-    listed = [entries[light] for group in puzzle.get("clueGroups") or () for light in group.get("lights") or () if light in entries]
-    return [e for e in listed if (e.get("clue") or {}).get("text")] + (puzzle.get("offGrid") or [])
+    heading, under = None, {}
+    for item in puzzle.get("offGrid") or ():
+        heading = item.get("heading") or heading
+        under.setdefault(heading, []).append(item)
+    out = []
+    for group in puzzle.get("clueGroups") or () if entries else ():
+        lit = [entries[light] for light in group.get("lights") or () if light in entries]
+        out += [e for e in lit if (e.get("clue") or {}).get("text")] or under.pop(group.get("heading"), [])
+    return out + [item for items in under.values() for item in items]
 
 
 def lay(puzzle, forms):

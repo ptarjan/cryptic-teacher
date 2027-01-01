@@ -9886,16 +9886,16 @@ def listed_light(clue, label):
     return said and said[1], text[headed.end():] if headed else text[:last.start()] if last else text, clue.get("enum")
 
 
-def lays_italics(series, forms, routes):
+def lays_italics(series, forms, routes, parted=False):
     """Whether the typed `forms` of a page are a clue's italics alone, and its filer lays those: a page of no route of its
-    own, a Mephisto or a Jumbo."""
-    return (series not in routes or series in ("mephisto", "timesjumbo")) and italics_alone(forms)
+    own, a Mephisto or a Jumbo. `parted`: the page is in parts, and no route's, so parted_daily lays its loose lines' too."""
+    return (series not in routes or series in ("mephisto", "timesjumbo")) and italics_alone(forms, parted and series not in routes)
 
 
-def italics_alone(forms):
+def italics_alone(forms, loose=False):
     """Whether what the readers typed of a page's form (typed_forms.taken) is words in italics within its clues, and no
     name, heading, setting or figure: all that a page of clues at numbered lights may have and be filed as one."""
-    return all(what == "words" or isinstance(what, tuple) and what[0] == "italics" and isinstance(what[1], str) for what in forms)
+    return all(what == "words" or isinstance(what, tuple) and what[0] == "italics" and isinstance(what[1], (str, int) if loose else str) for what in forms)
 
 
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
@@ -12631,7 +12631,8 @@ def main(argv=None):
         # "words" is what every light was typed to say, for lay() to find another form's clue by: it lays nothing itself
         laying = {what for what in forms_of[pid] if what != "words"} if not why else set()
         if (laying and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
-                and not lays_italics(series_meta.parse_id(pid)[0], forms_of[pid], routes)):
+                and not lays_italics(series_meta.parse_id(pid)[0], forms_of[pid], routes,
+                                     any((d / f"{stem_of[pid]}.parts").exists() for d in pages[pid].values()))):
             named = ", ".join(sorted({what[0] if isinstance(what, tuple) else what for what in laying}))
             why = f"held: a name, heading, setting or figure is typed of a page whose filer lays none ({named})"
         if why:

@@ -1425,6 +1425,11 @@ STANDS = {
     # other edits moved stays moved. Reasoned, not measured on kept results.
     "8817fc2270f81ee4": "bb9f7c0263c1c1f4",  # the readKey: laptop_ocr.read_key, warm_first
     "ae1e4c3744d0daf3": "01d9ee6afe46b46e",  # file_gale_listener's join_key
+    # grid_parts.unplaced_lists: a list of a diagram of printed numbers whose lines have letters alone (sundaytel-410) is for that
+    # diagram's lights, and a page in parts of no route lays its loose lines' italics. Measured: none of the 33 filed puzzles in
+    # parts that the code, docs and tests name has such a list, and one typed so was held before.
+    "a48572cbd3602ee0": "cb13732f8c15c206",  # the readKey: laptop_ocr.read_key, warm_first
+    "4a5be8bb057dc253": "1e4a0e80f10b8759",  # file_gale_listener's join_key
 }
 
 

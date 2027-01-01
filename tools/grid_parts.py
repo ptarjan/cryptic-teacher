@@ -19,6 +19,7 @@ import re
 from collections import Counter, defaultdict
 
 import cube
+import enumeration
 import football
 import ring_lights
 
@@ -322,10 +323,31 @@ def order_faults(puzzle, named):
     return out
 
 
+def unplaced_lists(puzzle, items):
+    """[(part, way, [k of its lines, from 1])] of the lists of clue lines `items` whose heading names a part that prints
+    numbers, and a way, and whose lines have a capital each and no number: each is for a light of that part and way. A letter
+    that a square of the part prints is that light's name, and a list with one is none of these."""
+    parts, lists = puzzle["numberedParts"], []
+
+    def lettered(part, item):
+        name = item.get("label") or ""
+        return (re.fullmatch("[A-Z]", name) and not item.get("noAnswer") and not item.get("notEntered")
+                and not any(name in (said or "").split() for y, row in enumerate(puzzle["squareLabels"])
+                            for x, said in enumerate(row) if holds(part, y, x)))
+    for k, item in enumerate(items, 1):
+        if "heading" in item:
+            lists.append((heading_part(item["heading"], parts), heading_way(item["heading"]), []))
+        if lists:
+            lists[-1][2].append(k)
+    return [(part, way, ks) for part, way, ks in lists if part and way and not {"prints", "clued"} & set(part)
+            and all(lettered(part, items[k - 1]) for k in ks)]
+
+
 def choices(puzzle, lights):
     """{k: [entry]} of each clue line k (`offGrid`, from 1) named as some light is: the lights it may be for, one in each part
     that has the name. Which, or which of its answers is whose, is the solver's to find. The nth line of an ordered list
-    (ordered_lists) may be for any light that leaves enough before it and after it for the rest."""
+    (ordered_lists) may be for any light that leaves enough before it and after it for the rest, and a lettered line of a part
+    that prints numbers (unplaced_lists) for any of its length that way."""
     at = {(e["direction"], (e["position"]["y"], e["position"]["x"])): e for e in puzzle.get("entries") or []}
     named = named_lights(puzzle, lights)
     out = {}
@@ -334,6 +356,10 @@ def choices(puzzle, lights):
             out[k] = found
     for _, _, lines, lit in ordered_lists(puzzle):
         out.update({k: lit[n:n + len(lit) - len(lines) + 1] for n, k in enumerate(lines)})
+    items = puzzle.get("offGrid") or []
+    for part, way, lines in unplaced_lists(puzzle, items):
+        lit = [e for (to, start), e in sorted(at.items()) if to == way and holds(part, *start) and "lines" in (e.get("clue") or {})]
+        out.update({k: [e for e in lit if e["length"] == sum(enumeration.counts(items[k - 1]["clue"].get("enumeration") or ""))] for k in lines})
     return out
 
 
@@ -348,9 +374,15 @@ def along_open(puzzle, answer, way=None):
 def line_faults(puzzle, lights, named):
     """What is wrong with the clue lines of a grid in parts: a line is answered at lights that have its name (`named`, {line:
     [entry]}, groups.line_lights), and the lines of one name give no more answers than there are lights of it, with one more
-    for each part whose bars are left out."""
+    for each part whose bars are left out. A line of a lettered list (unplaced_lists) is for one light, and no other is for it."""
     may, items, out = choices(puzzle, lights), puzzle.get("offGrid") or [], []
     keys, spare, total, listed = line_keys(items), len(open_parts(puzzle)), Counter(), {k for *_, ks, _ in ordered_lists(puzzle) for k in ks}
+    unplaced = [k for *_, ks in unplaced_lists(puzzle, items) for k in ks]
+    listed.update(unplaced)
+    out += [f"clue line {k} is answered at {' and '.join(e['label'] for e in named[k])}, and is for one light"
+            for k in unplaced if len(named.get(k, ())) > 1]
+    at = Counter(e["label"] for k in unplaced for e in named.get(k, ()))
+    out += [f"{n} lettered clue lines are answered at {label}" for label, n in at.items() if n > 1]
     for k, item in enumerate(items, 1):
         if k not in may or item.get("noAnswer") or item.get("notEntered"):
             continue

@@ -26,7 +26,9 @@ Every reader types the page's files alike:
                   light's. All of them are typed in the .loose, each list under one heading that has the diagram's name
                   ("# GRID A: ACROSS", "# CLUES-LEFT"), a number as printed: "[3]"; "[12A]" where the list says the way;
                   "[3R]", "[12AR]" where the page's key says R is reversed. A list whose heading names no diagram comes after
-                  them, its answers in no light ("# WORDS", "- [A] the clue").
+                  them, its answers in no light ("# WORDS", "- [A] the clue"). One whose heading names a diagram of printed
+                  numbers and a way, and whose lines have letters alone ("# ACROSS (A)", "- [B] is the birthplace (9)"), is
+                  for all its lights that way, and the solver finds which (lay_unplaced).
                   "clues lettered": it prints one list for all its diagrams, all typed in the .loose, and a clue says its
                   diagram: "- [10(A)] the clue (5)", "- [11(A), 17(A), 24(B)] the clue (5,3,4)" for a linked one, "- [17(A)]
                   See 11(A)"; "- [9] the clue (9; 9)", a number alone, is a clue for each of them run together (lay_lettered).
@@ -281,6 +283,21 @@ def listed_keys(lines, parts):
     return out
 
 
+def lay_unplaced(lines, puzzle, may, size):
+    """({k of a list's first line, from 1: ([k of its lines], [light's start])} of the lists of `lines` that grid_parts.unplaced_lists finds, None), or (None, why): such a list
+    has one line for each light its diagram has that way, and the counts it prints are those lights' lengths."""
+    out = {}
+    for part, way, under in grid_parts.unplaced_lists(puzzle, lines):
+        heading, lines_ = lines[under[0] - 1]["heading"], [lines[k - 1] for k in under]
+        lit = sorted({at for (_, to), starts in may.items() if to == way for at in starts if grid_parts.holds(part, *at[1])}, key=lambda at: at[1])
+        if sorted(length_of(line["clue"]) for line in lines_) != sorted(size[at] for at in lit):
+            return None, f"the counts of the {len(lines_)} lettered clues of {heading!r} are not the lengths of its {len(lit)} lights"
+        if len({line["label"] for line in lines_}) < len(lines_) or any(set(lit) & set(had) for _, had in out.values()):
+            return None, f"a letter of {heading!r} is printed twice, or its lights have two lists"
+        out[under[0]] = under, lit
+    return out, None
+
+
 def lay_listed(lines, puzzle, may, size):
     """({light's start: its clue}, the `offGrid` items, the lists as [(heading, [light's start])], {the lights entered
     backwards}, None) of a page with a list for each part, or (None, None, None, None, why). `may`: {(name, direction):
@@ -292,7 +309,11 @@ def lay_listed(lines, puzzle, may, size):
 
     def held(why):
         return None, None, None, None, why
-    for line, (part, name, way, backwards) in zip(lines, listed_keys(lines, puzzle["numberedParts"]), strict=True):
+    unplaced, why = lay_unplaced(lines, puzzle, may, size)
+    if why:
+        return held(why)
+    lettered = {k for under, _ in unplaced.values() for k in under}
+    for k, (line, (part, name, way, backwards)) in enumerate(zip(lines, listed_keys(lines, puzzle["numberedParts"]), strict=True), 1):
         heading = line.get("heading") or heading
         if not heading:
             return held("a clue under no heading, where each list names its diagram")
@@ -301,7 +322,12 @@ def lay_listed(lines, puzzle, may, size):
                 return held(f"the heading {heading!r} names no one diagram, and its lines have numbers")
             items.append({**line, "notEntered": True})
             continue
-        if items:
+        if k in lettered:
+            if k in unplaced:
+                lists.append((heading, list(unplaced[k][1])))
+            items.append(line)
+            continue
+        if any(item.get("notEntered") for item in items):
             return held(f"the list {heading!r} of a diagram is typed after one that names none")
         said = f"[{line.get('label')}] of {heading!r}"
         found = [at for to in ("across", "down") if way in (None, to) for at in may.get((name, to), ()) if grid_parts.holds(part, *at[1])]
@@ -344,9 +370,12 @@ def lay_listed(lines, puzzle, may, size):
         if count and count != (held_by := sum(size[at] for at in group)):
             return held(f"the clue {said} counts {count} letters, its lights have {held_by}")
         own[head] = {**own[head], "group": group}
-    if lost := [" ".join(key) for key, lights in may.items() if set(lights) - set(own) - silent]:
+    free = {at for _, lit in unplaced.values() for at in lit}
+    if twice := sorted(free & (set(own) | silent)):
+        return held(f"a light of a lettered list has a clue of its own: {twice[0]}")
+    if lost := [" ".join(key) for key, lights in may.items() if set(lights) - set(own) - silent - free]:
         return held(f"lights with no clue that are not told unclued: {', '.join(lost[:5])}")
-    if lost := [p["name"] for p in puzzle["numberedParts"] if not any(grid_parts.holds(p, *at) for _, at in own)]:
+    if lost := [p["name"] for p in puzzle["numberedParts"] if not any(grid_parts.holds(p, *at) for _, at in {*own, *free})]:
         return held(f"no list names the diagram {lost[0]!r}")
     return own, items, lists, back, None
 
@@ -738,7 +767,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
         if lid not in given or lid in plain and items:
             e["clue"] = {"lines": []}
     if lists:   # a light with no clue stands last in a list of its part, of its own way where one is
-        for way, square in sorted(set(ids) - set(own)):
+        for way, square in sorted(set(ids) - set(own) - {at for _, under in lists for at in under}):
             theirs = [(grid_parts.heading_way(heading) == way, k) for k, (heading, _) in enumerate(lists)
                       if grid_parts.holds(grid_parts.heading_part(heading, told["parts"]), *square)]
             lists[max(theirs)[1]][1].append((way, square))

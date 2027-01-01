@@ -6061,6 +6061,9 @@ def test_a_jumbo_lays_italics_and_no_other_form():
     assert typed.lays_italics("timesjumbo", italics, routes)
     assert not typed.lays_italics("listener", italics, routes)
     assert not typed.lays_italics("timesjumbo", {"setting": []}, routes)
+    in_a_list = {("italics", 3): [(4, 7)], "words": {}}     # a clue line of no light: laid on a page in parts alone
+    assert typed.lays_italics("sundaytel", in_a_list, routes, True) and not typed.lays_italics("sundaytel", in_a_list, routes)
+    assert not typed.lays_italics("timesjumbo", in_a_list, routes, True)
 
 
 def test_three_who_type_one_setter_outrank_the_index():
