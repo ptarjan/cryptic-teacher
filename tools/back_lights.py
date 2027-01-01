@@ -8,8 +8,8 @@ once, for tools/file_typed_pages.py to file and tools/puzzle_integrity.py to hol
 import re
 from collections import Counter
 
-import reconstruct_grid
 from column_words import number_said
+from grid_lights import light_cells
 
 QUOTED = r"['\"\u2018\u2019\u201c\u201d]?"
 #: The preamble's key to the letters after a number.
@@ -34,7 +34,7 @@ def walk(rows, at, label):
     if int(n) not in at:
         return []
     y, x = at[int(n)]
-    run = next((cells for (_, d), cells in reconstruct_grid.light_cells(rows).items() if d == direction and (y, x) in cells), [])
+    run = next((cells for (_, d), cells in light_cells(rows).items() if d == direction and (y, x) in cells), [])
     out = []
     while (y, x) in run:
         out.append((y, x))
@@ -63,7 +63,7 @@ def laid(rows, numbers, labels, loose, preamble):
     if len(walks) != count or {len(cells) for cells in walks.values()} != {size}:
         return None, f"the numbered lights have {[len(c) for c in walks.values()]} squares, where the preamble has {count} of {size}"
     rest = []
-    for (_, way), cells in sorted(reconstruct_grid.light_cells(rows).items(), key=lambda kv: (kv[0][1], kv[1][0])):
+    for (_, way), cells in sorted(light_cells(rows).items(), key=lambda kv: (kv[0][1], kv[1][0])):
         filled = {c for lab, walked in walks.items() if WAYS[LABEL.fullmatch(lab)[2]][0] == way for c in walked}
         if not filled & set(cells):
             rest.append((way, cells))

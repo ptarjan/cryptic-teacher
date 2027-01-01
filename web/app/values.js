@@ -6,7 +6,7 @@ import { S } from "./state.js";
   export const squaresHold = () => (S.P && S.P.squaresHold) || "";
   const holdsCards = () => squaresHold() === "card";
   // Whether each square takes a term of an expression in x: 13, -2x, 8x\u2074, held "13", "-2X", "8X4".
-  export const holdsTerms = () => squaresHold() === "terms in x";
+  const holdsTerms = () => squaresHold() === "terms in x";
   // Whether each square takes a whole number or one with a half: 47, 106½. A half is typed by its key or as ".5".
   export const holdsHalves = () => squaresHold() === "halves";
   // Whether the values are typed with keys under the grid, as a phone's keyboard has their characters on two sheets.
@@ -26,10 +26,10 @@ import { S } from "./state.js";
   // A term, or the start of one: a sign, a number of one digit or two, x and its power.
   const TERM = /^-?([1-9]\d?)?(X[2-9]?)?$/;
   // A whole number below a thousand, or one with a half, or a half alone.
-  const HALF = /^(([1-9]\d{0,2})?\u00bd|[1-9]\d{0,2})$/;
+  const HALVES_VALUE = /^(([1-9]\d{0,2})?\u00bd|[1-9]\d{0,2})$/;
   const cardRank = (value) => value.replace(/[CDHS]$/, "");
   // Whether a square's value is whole: until then the cursor stays in it, and a check calls it blank if what is there is right.
-  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsHalves() ? HALF.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? /^[1-9]\d?$/.test(value) && Number(value) <= last() : value.length > 1);
+  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsHalves() ? HALVES_VALUE.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? /^[1-9]\d?$/.test(value) && Number(value) <= last() : value.length > 1);
   // Whether nothing more can be typed in it.
   const fullValue = (value) => (holdsTerms() ? /X\d$/.test(value) : holdsHalves() ? /\u00bd$/.test(value) : wholeValue(value)) && !(last() && Number(value) * 10 <= last());
   // A number once `ch` is typed after it: a stop waits for its 5, and a fourth figure begins another number.
@@ -37,7 +37,7 @@ import { S } from "./state.js";
     const so = fullValue(was) ? "" : was, whole = so.replace(".", "");
     if (ch === "\u00bd" || ch === ".") return whole + ch;
     if (so.endsWith(".")) return ch === "5" ? whole + "\u00bd" : was;
-    return HALF.test(so + ch) ? so + ch : ch === "0" ? was : ch;
+    return HALVES_VALUE.test(so + ch) ? so + ch : ch === "0" ? was : ch;
   }
   // What a square that holds `was` holds once `ch` is typed, and whether that is all of it, and whether the square was full `over` which it goes; null where a square takes one letter. A
   // rank and a suit go in either order. A rank typed over a whole card begins a new one, a suit changes it. A 1 waits for its 0, and is an ace before a suit.
