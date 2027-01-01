@@ -94,12 +94,51 @@ def room(puzzle):
             for e in puzzle.get("entries") or []}
 
 
+def bare(entry, empty=frozenset()):
+    """Whether `entry` is held as a row left wholly empty, the one form every writer and reader takes: no `solution` (a file
+    holds no "", puzzle_schema.prune) and the strokes with nothing between them ("//" over three). A row of one square has
+    no stroke to keep, so a file says it only by listing the square `empty` (`empty`: empty_squares). A row with neither
+    has no answer."""
+    n = entry.get("length")
+    if not n or entry.get("solution"):
+        return False
+    if n > 1:
+        return entry.get("split") == "/" * (n - 1)
+    return entry.get("split") == "" or bool(empty) and set(cells(entry)) <= empty
+
+
+def empty_squares(puzzle):
+    """{(x, y)} of the squares the puzzle lists as holding no letter."""
+    return {at for at, square in listed(puzzle).items() if square.get("empty")}
+
+
 def parts(entry):
-    """The letters `entry`'s answer puts in each of its squares."""
+    """The letters `entry`'s answer puts in each of its squares. Of a file's rows of one square left empty it says nothing:
+    rows() does."""
+    if bare(entry):
+        return [""] * entry["length"]
     answer = entry.get("solution")
-    if answer == "" and "split" in entry:      # a row left wholly empty: nothing in each square (left_bare)
-        return entry["split"].split("/")
     return entry["split"].split("/") if answer and entry.get("split") else list(answer or "")
+
+
+def rows(puzzle):
+    """{entry id: parts} of every entry, a row of one square left empty included."""
+    empty = empty_squares(puzzle)
+    return {entry_id(e): [""] if e.get("length") == 1 and bare(e, empty) else parts(e) for e in puzzle.get("entries") or []}
+
+
+def answered(puzzle):
+    """Whether every entry has its answer, a row left wholly empty included."""
+    empty = empty_squares(puzzle)
+    return all(e.get("solution") or bare(e, empty) for e in puzzle["entries"])
+
+
+def as_filled(puzzle, entry):
+    """`entry`'s held answer as a fill gives it: a row left wholly empty is its strokes ("/" for one square, left_bare).
+    None when it has none."""
+    if bare(entry, empty_squares(puzzle)):
+        return "/" * max(entry["length"] - 1, 1)
+    return entry.get("solution")
 
 
 def left_bare(entry, raw):
@@ -151,9 +190,9 @@ def faults(puzzle, laid_in):
 
 def _lights(puzzle):
     """{square: {light: its letters there, or None while it has no answer}}, the unclued lights included."""
-    out = {}
+    out, laid_in = {}, rows(puzzle)
     for e in puzzle.get("entries") or []:
-        got = parts(e)
+        got = laid_in[entry_id(e)]
         for i, c in enumerate(cells(e)):
             out.setdefault(c, {})[entry_id(e)] = got[i] if i < len(got) else None
     for n, light in enumerate(puzzle.get("unclued") or [], 1):
@@ -227,37 +266,38 @@ def problems(puzzle):
         if want != len(meant):
             out.append(f"{KEY}: {len(meant)} squares listed, the preamble says {want}")
     broken = isinstance(puzzle.get("openGrid"), dict) and "fault" in puzzle["openGrid"]     # its full squares are of the grid before the break
-    if not squares and entries and all(e.get("solution") for e in entries) and not broken:
+    done = answered({**puzzle, "entries": entries})
+    if not squares and entries and done and not broken:
         out.append(f"{KEY}: [] is for a puzzle not solved yet; list the squares, or, if every answer is sure and none clash, the preamble "
                    f"does not say that squares take several letters: a person takes that grant off preambleGrants")
     if len(listed(puzzle)) != len(squares):
         out.append(f"{KEY}: a square is listed twice")
-    held = _lights(puzzle)
-    if meant and entries and all(e.get("solution") for e in entries) and (
+    held, laid_in = _lights(puzzle), rows(puzzle)
+    if meant and entries and done and (
             why := shapes_unproved(puzzle, {(s["x"], s["y"]): s.get("holds", "") for s in meant})):
         out.append(f"{KEY}: {why}")
-    if squares and entries and preamble_grants.haves(puzzle) and all(e.get("solution") for e in entries) and (
-            why := _haves_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
+    if squares and entries and preamble_grants.haves(puzzle) and done and (
+            why := _haves_unproved(puzzle, laid_in, held)):
         out.append(f"{KEY}: {why}")
-    if squares and entries and arrow_squares.stated(puzzle) and all(e.get("solution") for e in entries) and (
-            why := arrow_squares.unproved(puzzle, {entry_id(e): parts(e) for e in entries})):
+    if squares and entries and arrow_squares.stated(puzzle) and done and (
+            why := arrow_squares.unproved(puzzle, laid_in)):
         out.append(f"{KEY}: {why}")
-    if squares and entries and element_symbols.stated(puzzle) and all(e.get("solution") for e in entries) and (why := element_symbols.unproved(held)):
+    if squares and entries and element_symbols.stated(puzzle) and done and (why := element_symbols.unproved(held)):
         out.append(f"{KEY}: {why}")
-    if squares and entries and USED_TWICE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
+    if squares and entries and USED_TWICE.search(preamble_grants.stated(puzzle)) and done and (
             why := _used_twice_unproved(puzzle, held)):
         out.append(f"{KEY}: {why}")
-    if squares and entries and by_coordinates(puzzle) and all(e.get("solution") for e in entries) and (
+    if squares and entries and by_coordinates(puzzle) and done and (
             why := _coordinates_unproved(puzzle, held, {c for c, at in held.items() if len(set(at.values())) > 1 or any(len(p) > 1 for p in at.values())})):
         out.append(f"{KEY}: {why}")
-    if squares and entries and all(e.get("solution") for e in entries) and (
-            why := paired_squares.unproved(puzzle, {entry_id(e): parts(e) for e in entries}) if paired_squares.rule(puzzle)
+    if squares and entries and done and (
+            why := paired_squares.unproved(puzzle, laid_in) if paired_squares.rule(puzzle)
             else paired_squares.halved_unproved(puzzle, held, {(s["x"], s["y"]) for s in squares}) if halved_page(puzzle) else None):
         out.append(f"{KEY}: {why}")
-    if squares and entries and UNCHECKED_PHRASE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
-            why := _phrase_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
+    if squares and entries and UNCHECKED_PHRASE.search(preamble_grants.stated(puzzle)) and done and (
+            why := _phrase_unproved(puzzle, laid_in, held)):
         out.append(f"{KEY}: {why}")
-    if squares and entries and DIE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (why := _die_unproved(held)):
+    if squares and entries and DIE.search(preamble_grants.stated(puzzle)) and done and (why := _die_unproved(held)):
         out.append(f"{KEY}: {why}")
     for cell, square in listed(puzzle).items():
         lights = held.get(cell)
@@ -980,7 +1020,7 @@ def filed_by_fill(was, now):
     """Whether the squares `now` lists are the ones its own answers prove, on a puzzle `was` that listed none: a solve
     filed them (apply_solution). Anything else is a list somebody wrote."""
     return (not was.get(KEY) and bool(now.get(KEY)) and was.get("preambleGrants") == now.get("preambleGrants")
-            and worked_out({**now, KEY: []}, {entry_id(e): parts(e) for e in now["entries"]},
+            and worked_out({**now, KEY: []}, rows(now),
                            wholes={entry_id(e): (e.get("alteration") or {}).get("from") for e in now["entries"]})[0] == now[KEY])
 
 
@@ -1000,7 +1040,7 @@ def carry(old, puzzle):
             if (o := was.get(entry_id(e))) and o.get("solution") == e.get("solution"):
                 e.setdefault("split", o["split"])
     grants = granted(puzzle)
-    if grants and KEY not in puzzle and not all(e.get("solution") for e in puzzle["entries"]):
+    if grants and KEY not in puzzle and not answered(puzzle):
         puzzle[KEY] = []
     elif not grants and puzzle.get(KEY) == []:
         del puzzle[KEY]

@@ -323,8 +323,8 @@ def model_corrections(puzzle, annotations):
     answer is altered before entry, or shares its light with another clue's
     (its `answer` is not the grid's word)."""
     import apply_solution
-    if provenance.solution_origin_from_file(puzzle) != "model" or not all(
-            e.get("solution") for e in puzzle["entries"]):
+    import full_squares
+    if provenance.solution_origin_from_file(puzzle) != "model" or not full_squares.answered(puzzle):
         return {}, []
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     fixes = {}
@@ -334,18 +334,18 @@ def model_corrections(puzzle, annotations):
         lights = [by_id.get(i) for i in by_id[eid].get("group") or [eid]]
         if not all(lights) or any(l.get("alteration") for l in lights):
             continue
-        want, have = held_letters(puzzle, ann.get("answer"), letters), "".join(l["solution"] for l in lights)
+        want, have = held_letters(puzzle, ann.get("answer"), letters), "".join(l.get("solution", "") for l in lights)
         if not want or want == have or len(want) != len(have):
             continue                     # a wrong length is the validator's to name
         at = 0
         for light in lights:
             new = want[at:at + light["length"]]
             at += light["length"]
-            if new != light["solution"]:
+            if new != light.get("solution", ""):
                 fixes[entry_id(light)] = new
     if not fixes:
         return {}, []
-    fill = {eid: fixes.get(eid, e["solution"]) for eid, e in by_id.items()}
+    fill = {eid: fixes.get(eid, full_squares.as_filled(puzzle, e)) for eid, e in by_id.items()}
     _, _, problems = apply_solution.check_fill(puzzle, fill)
     problems += apply_solution.check_printed(puzzle, fill)
     if not problems:

@@ -2631,7 +2631,7 @@ def file_reopened(puzzle, hints, again=()):
                      for d in (raw if isinstance(raw, list) else [raw]) if d]
         if any(hint.get(k) for k in ("alteration", "wordplaySource", "definitionSource")):
             return [], [f"{eid}: a light sent back is answered here only from its own clue, unaltered"]
-    fill = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
+    fill = {entry_id(e): full_squares.as_filled(puzzle, e) for e in puzzle["entries"]}
     fill.update({cid: item.get("solution") for cid, item in groups.off_grid(puzzle)})
     fill.update({eid: as_held(puzzle, hint.get("answer") or "") for eid, hint in given.items()})
     _, _, rest, refused, _, _ = fill_problems(puzzle, fill, {eid: d[0] for eid, d in said.items() if d}, asked=lights)

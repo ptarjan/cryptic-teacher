@@ -14,6 +14,8 @@ import full_squares
 import hidden_messages
 import open_grid
 import preamble_grants
+import puzzle_io
+import puzzle_schema
 import solve_packet
 from _check import want_got_args as check, fails
 
@@ -119,6 +121,45 @@ bare = {**page(), "fullSquares": [{"x": x, "y": 0, "empty": True} for x in range
 bare["entries"] = [{**bare["entries"][0], "split": "///"}]
 check("a row left wholly empty is filed with its strokes and no solution", [], [why for why in full_squares.problems(bare) if "split" in why])
 check("and not with a letter in them", 1, len([why for why in full_squares.problems({**bare, "entries": [{**bare["entries"][0], "split": "/A//"}]}) if "split" in why]))
+
+
+# A row left wholly empty, filed as a writer files it: its strokes and no `solution`, which no file holds as "". Every
+# reader takes that form (full_squares.bare): the put-back of a solve's squares (filed_by_fill, Listener 2761's 29
+# across), the checks of a complete grid, and the fill read back off the file. An entry with neither has no answer.
+def filed(grid, count, **fill):
+    """The page with `grid` solved as apply_solution files it, beside the page as it was."""
+    was = page(preambleGrants=[{**GRANT[0], "count": count}], squareLabels=[[""] * 4] * len(grid), entries=open_grid.row_entries(grid),
+               dimensions={"cols": 4, "rows": len(grid)})
+    now = {**was, "entries": [apply_solution.with_split(was, e, fill[f"r{e['number']}"]) for e in was["entries"]]}
+    laid = {f"{e['number']}-across": full_squares.laid(was, e, fill[f"r{e['number']}"], str) for e in was["entries"]}
+    squares, why = full_squares.worked_out(was, laid)
+    check(f"the fill proves {count} empty squares", None, why or None)
+    return was, puzzle_schema.prune({**now, "fullSquares": squares})
+
+
+was, now = filed(["...."] * 4, 6, r1="C/A//T", r2="O/R//E", r3="WEWD", r4="///")
+bare_row = now["entries"][3]
+check("the empty row's form on file", (False, "///"), ("solution" in bare_row, bare_row["split"]))
+check("it holds nothing in each square", ["", "", "", ""], full_squares.parts(bare_row))
+check("the squares are the solve's own, so they are not put back", True, full_squares.filed_by_fill(was, now))
+check("the file is sound", [], full_squares.problems(now))
+check("it is answered", (True, True), (full_squares.answered(now), puzzle_io.puzzle_is_solved({**now, "offGrid": []})))
+check("and is read back as the fill gave it", "///", full_squares.as_filled(now, bare_row))
+unanswered = {**now, "entries": [*now["entries"][:3], {k: v for k, v in bare_row.items() if k != "split"}]}
+check("refused: with no strokes the row has no answer", (False, False, None),
+      (full_squares.answered(unanswered), full_squares.filed_by_fill(was, unanswered), full_squares.as_filled(unanswered, unanswered["entries"][3])))
+check("refused: a fill that leaves the row out", True, "4-across: no answer given" in apply_solution.check_fill(
+    was, {f"{n}-across": w for n, w in enumerate(("C/A//T", "O/R//E", "WEWD"), 1)})[2])
+
+# A row of one square has no stroke to keep: a file says it is empty only by listing its square (Listener 3674).
+one = {"number": 4, "direction": "across", "position": {"x": 0, "y": 3}, "length": 1, "clue": {"lines": []}}
+others = now["fullSquares"][:2]
+single_row = {**now, "entries": [*now["entries"][:3], one], "fullSquares": [*others, {"x": 0, "y": 3, "empty": True}]}
+unlisted = {**single_row, "fullSquares": others}
+check("a listed row of one square is answered", (True, [""], "/"),
+      (full_squares.answered(single_row), full_squares.rows(single_row)["4-across"], full_squares.as_filled(single_row, one)))
+check("refused: an unlisted one has no answer", (False, [], None), (
+    full_squares.answered(unlisted), full_squares.rows(unlisted)["4-across"], full_squares.as_filled(unlisted, one)))
 
 if fails:
     raise SystemExit(len(fails))
