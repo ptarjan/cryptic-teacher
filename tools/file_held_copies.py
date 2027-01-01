@@ -330,6 +330,18 @@ BARE = re.compile(r"^[AD] \d{1,2}$")
 #: An ellipsis the page prints after a clue's count, "in combat (7) . . .": it runs on into the next clue, so it is the
 #: words' and the count goes last, as filed clues keep it. Some readers type the count again after the dots.
 RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s?\.|\u2026)(?:\s*\1)?\s*$")
+#: The same with the dash of a linked pair: "dead at heart (3) \u2014\u2014" over a next clue "\u2014\u2014 as it is not ..." (Listener
+#: 1798). Read so only where that next clue opens on its dash (runs_on_dash): a dash alone may be a lost line's first mark.
+DASH_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*([\u2013\u2014]{1,3}|-{2,3})\s*$")
+DASH_IN = re.compile(r"^(?:[\u2013\u2014]|--)[\s\u2013\u2014-]*[^\W\d_]")
+
+
+def runs_on_dash(line, after):
+    """Whether the typed clue line `line` closes on a count and a dash that the next typed line, `after`, opens on, a
+    later clue of the same list."""
+    here, then = TYPED.match(apart(line)), TYPED.match(apart(after or ""))
+    return bool(here and then and here.group(1) == then.group(1) and int(here.group(2)) < int(then.group(2))
+                and DASH_ON.search(here.group(3)) and DASH_IN.match(then.group(3)))
 
 
 #: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", ",4,16,10 ",
@@ -398,11 +410,9 @@ def typed_clues(paths, moved=None):
     import quotes
     out = {}
     for path in paths:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         back = backward(lines)
-        for line in lines:
-            if not line.strip():
-                continue
+        for line, after in itertools.zip_longest(lines, lines[1:]):
             if line.startswith("CUT"):
                 return None, "reader: " + line[:100]
             if HEADING.match(line):
@@ -420,6 +430,8 @@ def typed_clues(paths, moved=None):
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
                 said = f"{bracketed_tail(m.group(2), tail.group(0))} {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)
+            if runs_on_dash(line, after):
+                said = DASH_ON.sub(r" \2 \1", said)
             if each := EACH_BRACKETED.match(said):      # the label "(35, 29)"
                 said = f"({', '.join(re.findall(r'[0-9]+[ADUBR]?', each[0]))}){said[each.end():]}"
             text, count = said, None if BRACKET_POINTER.match(said) else COUNT.search(said)

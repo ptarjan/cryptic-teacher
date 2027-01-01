@@ -19,6 +19,33 @@ def test_runs_already_named_stay_named_beside_a_longer_one():
     assert puzzle["unclued"] == [{"cells": [{"x": x, "y": 1} for x in range(3)]}]
 
 
+def test_an_unclued_light_from_a_numbered_square_is_no_unnumbered_run():
+    """Listener 1326: only the down lights are clued and numbered, and two squares between them are no light."""
+    import puzzle_integrity
+    rows = ["...", "..b", "..."]
+    two = {"x": 2, "y": 0, "direction": "down"}
+    entries = [{"number": n, "direction": "down", "length": 3, "position": {"x": x, "y": 0}, "clue": {"text": "c"}, "solution": None}
+               for n, x in ((1, 0), (2, 1))]
+    def filed(numbers):
+        puzzle = {"id": "listener-1", "dimensions": {"cols": 3, "rows": 3}, "bars": rows, "entries": [dict(e) for e in entries],
+                  "unnumberedRuns": [two]}
+        typed.numbered_as_printed(puzzle, rows, {"1-down": "1-down", "2-down": "2-down"}, ["1-across", "4-across", "5-across"], numbers)
+        flags = []
+        puzzle_integrity.check_numbering(puzzle, flags)
+        return puzzle, flags
+    puzzle, flags = filed({(0, 0): 1, (0, 1): 2})
+    assert not flags, flags
+    assert puzzle["unnumberedRuns"] == [two, *({"x": 0, "y": y, "direction": "across", "length": 3} for y in (1, 2))], puzzle
+    assert [light["cells"][0]["y"] for light in puzzle["unclued"]] == [0, 1, 2]
+    assert puzzle["squareLabels"] == [["1", "2", ""], ["", "", ""], ["", "", ""]]
+    assert filed(None)[1]                           # no printed numbers known: the grid's own are not the file's
+    for wrong in ({"unnumberedRuns": [two, two]}, {"unnumberedRuns": [{**two, "y": 1}]},
+                  {"squareLabels": [["1", "", "2"], ["", "", ""], ["", "", ""]]}):
+        flags = []
+        puzzle_integrity.check_numbering({**puzzle, **wrong}, flags)
+        assert flags, wrong
+
+
 def test_an_unprinted_number_the_preamble_names_stands_where_the_count_gives_it():
     printed = {(0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}
     def held(number, way, preamble, x=0, y=0, numbers=printed):

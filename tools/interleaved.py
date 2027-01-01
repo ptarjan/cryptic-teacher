@@ -188,7 +188,8 @@ def interleaved_clues(texts, pid=None, repeats=()):
             if m:
                 out[k] = f"holds a clue number after a line-end hyphen: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
                 continue
-            for m in _EMBEDDED_NUMBER.finditer(text or ""):
+            # a number the page is seen to print among the clue's words is the clue's ("it's 7D too", listener-1861)
+            for m in () if text and source_rows.seen_print(text) else _EMBEDDED_NUMBER.finditer(text or ""):
                 if m.start() and not _REFERS.search(text[:m.start()]) and not (text[:m.start()].strip() == ""):
                     out[k] = f"holds a clue number inside its text: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
                     break

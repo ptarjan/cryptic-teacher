@@ -50,5 +50,34 @@ def test_a_link_that_is_not_printed_shares_nothing():
         assert said == {} and typed.overlinked(groups, {**clues, **more}, printed=said) == ["3-down"], more
 
 
+def test_a_light_marked_r_or_with_no_line_ends_two_printed_links():
+    groups = {"1-across": ["1-across", "3-down"], "7-across": ["7-across", "3-down"]}
+    cells = {"1-across": 6, "7-across": 6, "3-down": 6}
+    marked = {"1-across": ("(1-3R) River", "12"), "7-across": ("(7-3R) Stone", "12"), "3-down": ("R. See 1.", None)}
+    assert typed.shared_by_print(groups, marked, cells) == {"1-across": "1-3R", "7-across": "7-3R"}
+    for more in ({"3-down": ("R. See 9.", None)}, {"3-down": ("R. Mill", None)}, {"7-across": ("(7-3R) Stone", "11")}, {"7-across": ("Stone", "12")}):
+        assert typed.shared_by_print(groups, {**marked, **more}, cells) == {}, more
+    silent = {"1-across": ("(1-3) River", "12"), "7-across": ("(7-3) Stone", "12")}
+    assert typed.shared_by_print(groups, silent, cells) == {"1-across": "1-3", "7-across": "7-3"}
+    for more in ({"7-across": ("(7-3) Stone", "11")}, {"7-across": ("(7-3) Stone", None)}, {"7-across": ("Stone", "12")}):
+        assert typed.shared_by_print(groups, {**silent, **more}, cells) == {}, more
+
+
+def test_an_unprinted_line_names_neither_of_two_answers():
+    clues = {"1-across": ("(1-3) River", "12"), "7-across": ("(7-3) Stone", "12"), "9-across": ("(9-5) Mill", "12")}
+    cells = {f"{n}-across": 6 for n in (1, 3, 5, 7, 9)}
+    laid = typed.listener_reading({"clues": {}}, clues, (), cells)["clues"]
+    assert laid["3-across"] == {"text": "", "noCluePrinted": True} and laid["5-across"]["text"] == "See 9", laid
+
+
+def test_the_page_line_of_a_shared_light_may_carry_its_r():
+    import puzzle_io
+    light = lambda n, way, text, **more: {"number": n, "direction": way, "clue": {"text": text}, **more}
+    heads = [light(1, "across", "River", label="1-3R"), light(7, "across", "(7-3R) Stone")]
+    assert puzzle_io.links_printed(light(3, "down", "R. See 1."), heads)
+    assert not puzzle_io.links_printed(light(3, "down", "R. See 9."), heads)
+    assert not puzzle_io.links_printed(light(3, "down", "R. See 1."), [heads[0], light(7, "across", "Stone")])
+
+
 if __name__ == "__main__":
     _calls.run(globals())

@@ -2301,7 +2301,10 @@ def check_numbering(puzzle, flags):
         # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
         # number printed in its first square, and those whose clue has none (`unnumbered`) the numbers after the last
         # printed one, the across lights in reading order and then the down ones.
-        # A light a letter names has a number of ours (lettered.numbers).
+        # A light a letter names has a number of ours (lettered.numbers). Its unnumbered runs are held to the grid as below.
+        if why := unnumbered_fault(puzzle):
+            flags.append(("NUMBER", pid, why))
+            return
         names = puzzle["squareLabels"]
         number_at = lettered.numbers(names)
         listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}

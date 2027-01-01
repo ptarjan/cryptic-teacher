@@ -11,9 +11,17 @@ from _check import indented as check, fails
 
 NAMES = "The across lights are names of persons (living and dead) well known in their spheres. Two are fictional. Down clues are normal."
 PHRASE = "Across is a continuous substantival phrase—grammatical—of 26 words. The numbered Down clues are a series of clues."
+SUCH = "Many science fiction characters might be invented by modifying the name of their star. The across lights are such characters; down clues are normal."
 for text, way in (
         (NAMES, "across"), (PHRASE, "across"),
         ("The across lights are the names of plant forms. They were made by modifying (but retaining letters) names.", "across"),
+        (SUCH, "across"),
+        ("The across lights are such characters; down clues are normal.", None),
+        ("Some of the words are jumbled. The across lights are such words; down clues are normal.", None),
+        (SUCH.replace("such characters", "such characters, except 7"), None),
+        (SUCH.replace("The across", "Nine of the across"), None),
+        (SUCH.replace("; down clues", "; across clues"), None),
+        ("Many characters are hidden. The across lights are such that each has one.", None),
         ("All the down answers are titles of novels.", "down"),
         ("Six of the across lights are names of rivers.", None),
         ("The across lights are names of rivers, except one.", None),
@@ -41,6 +49,16 @@ check("none where most across lights share a down light's number", lay(
     rows=["....", "####", "....", "...."], numbers={**DOWNS, **{(2, x): x + 5 for x in range(4)}},
     clued={f"{n}-down" for n in range(1, 9)}, typed=()) == set())
 
+# Two squares between bars of a column that crosses described lights alone: no light, where the page numbers each down light (1326).
+import file_typed_pages as ft
+rows = ["...b", "....", "...b", "...."]
+numbers, clued = {(0, 0): 1, (0, 1): 2, (0, 2): 3}, {"1-down", "2-down", "3-down"}
+idle = lambda said=(SUCH,) * 3, numbers=numbers, clued=clued: {c for way, c in ft.idle_twos(rows, numbers, clued, list(said)) if way == "down"}
+check("the run of two is no light", idle() == {((1, 3), (2, 3))})
+check("not on one reader's word, nor where a preamble does not say so", not idle((SUCH,) * 2) and not idle((SUCH, SUCH, "Down clues are normal.")))
+shut = d.reconstruct_grid.shut(rows, {("down", c) for c in idle()})
+check("all the across lights are then described", len(d.laid(shut, numbers, clued, (SUCH,) * 3, clued)) == 4)
+check("none with the run of two a light, as where its clue and number were lost", d.laid(rows, numbers, clued, (SUCH,) * 3, clued) == set())
 check("one continuous text over full columns, each clued, has no bar", d.unbarred(ROWS, CLUED, PHRASE))
 check("names parted by bars are not one text", not d.unbarred(ROWS, CLUED, NAMES))
 check("a column without its clue", not d.unbarred(ROWS, CLUED - {"4-down"}, PHRASE))

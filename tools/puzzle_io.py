@@ -213,6 +213,7 @@ def links_printed(tail, leaders):
     links name this light's number after their own (Listener 946). "See above" points at no one of them: the printed links
     alone say whose it is (FT 8150's 27 down ends six answers)."""
     said = re.sub(r"\((\d+)\)", r"\1", tail["clue"].get("text") or "")  # "See (20)." (Listener 244)
+    said = re.sub(r"^\W*R\W+(?=see\b)", "", said, flags=re.IGNORECASE)  # "R. See 32 Dn.": the light's mark, no word of the pointer
     pointed = {int(n) for n in re.findall(r"\d+", said)} if leaders_named(said) else set()
 
     def names(e):

@@ -593,5 +593,17 @@ def test_a_typed_page_is_judged_by_the_row_its_own_preamble_earns(monkeypatch):
     puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("One", "3")}, preamble="As printed.")
     assert puzzle is None and "does not fit" in why and asked == [("listener-1", "As printed.")]
 
+
+def test_a_dash_after_the_count_runs_on_only_into_a_clue_that_opens_on_it(tmp_path):
+    def read(*lines):
+        (page := tmp_path / "p.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return held.typed_clues([page])[0]["22-down"]
+
+    first = "D 22 Fish that is dead at heart (3) \u2014\u2014"
+    assert read(first, "D 23 \u2014\u2014 as it is not in life (4)") == ("Fish that is dead at heart \u2014\u2014", "3")
+    for after in ("D 23 As it is not in life (4)", "A 23 \u2014\u2014 as it is not in life (4)"):
+        assert read(first, after)[1] is None
+
+
 if __name__ == "__main__":
     _calls.run(globals())

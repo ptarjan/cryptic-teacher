@@ -130,5 +130,9 @@ check("a row does not clear a stray mark", {"19-across"}, gate(marked))
 rows()
 remark = {"9-across": "Servant (that's an old word) in send", "10-across": "Servant (one of the four words) in send"}
 check("a remark on a clue's own word is no count", {"10-across"}, gate(remark))
+seen, source_rows.seen_print = source_rows.seen_print, lambda text: text == "The tailor's perquisite; it's 7D too"
+numbered = {"3d": "The tailor's perquisite; it's 7D too", "4d": "The tailor's pay; it's 7D too"}
+check("a number seen printed in the clue is the clue's", {"4d"}, set(fa.interleaved_clues(numbered)))
+source_rows.seen_print = seen
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

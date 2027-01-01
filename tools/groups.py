@@ -912,9 +912,26 @@ _NAME_AHEAD = re.compile(r"^\(\s*(\d{1,2}(?:\s?[ADBUR](?![A-Za-z])|\s?\([BUR]\))
                          r"(?:\s*(?:,|&|and\b|-)\s*\d{1,2}(?:\s?[ADBUR](?![A-Za-z])|\s?\([BUR]\))?)+)\s*\.?\s*\)")
 
 
+#: The opening of a clue whose answer follows another light's: "(After 40U) Over there ...", "Coming after 62 Dn. they have
+#: a row ...". The light's way is said, by a letter set close or a short name; a capital O set for a nought is one.
+_FOLLOWS = re.compile(r"\(?(?:(?:[Cc]oming|[Rr]ead) )?[Aa]fter ([1-9][\dO]?)(?:([ADUB])\b| ?(Ac|Dn|[Aa]cross|[Dd]own)\b)\.?\)?")
+
+
+def follows(text):
+    """(light id, its letter or "") of the light the clue `text` opens by saying its answer comes after, or None."""
+    m = _FOLLOWS.match(text or "")
+    if not m:
+        return None
+    way = "across" if (m.group(2) or m.group(3)).upper()[0] in "AB" else "down"
+    return f"{m.group(1).replace('O', '0')}-{way}", m.group(2) or ""
+
+
 def marked_in(holder, marks="BUR"):
     """The lights of holder's group that its printed name (its `label`, else a bracket its words open on) marks as read
-    backwards with one of `marks`; None where it prints no name that numbers just those lights in their order."""
+    backwards with one of `marks`; None where it prints no name that numbers just those lights in their order. A clue of
+    two lights that opens on "After 40U" names the first of them so."""
+    if (said := follows((holder.get("clue") or {}).get("text"))) and len(holder.get("group") or []) == 2 and holder["group"][0] == said[0]:
+        return {said[0]} if said[1] and said[1] in marks else set()
     ahead = _NAME_AHEAD.match((holder.get("clue") or {}).get("text") or "")
     said = [_NAMED.findall(name) for name in (holder.get("label"), ahead and ahead.group(1)) if name]
     group = holder.get("group") or []

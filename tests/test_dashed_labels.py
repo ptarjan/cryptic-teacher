@@ -94,4 +94,40 @@ for back, want in (("A 50R. See 62 Dn.", ["50-across", "18-down"]), ("A 50R. See
     got = typed.resolved_tails("62-down", clues, cells)
     check(why is None and got == want, f"{back}: {why}, {got}")
 
+# nor does the line point back where it names the other of two clues whose labels and counts both end in the light
+cells = {"32-down": 2, "56-down": 3, "65-across": 3}
+for lines, want in ((("A 65 See 32 Dn.", "D 32-65R. Sweet (5)", "D 56-65R. Sixpence (6)"), ["65-across"]),
+                    (("A 65 See 32 Dn.", "D 32-65R. Sweet (5)", "D 56-65R. Sixpence (7)"), None),
+                    (("A 65 See 32 Dn.", "D 32-65R. Sweet (4)", "D 56-65R. Sixpence (6)"), None),
+                    (("A 65 See 32 Dn.", "D 32 Sweet (2)", "D 56-65R. Sixpence (6)"), None),
+                    (("A 65 See 31 Dn.", "D 32-65R. Sweet (5)", "D 56-65R. Sixpence (6)"), None),
+                    (("A 65 A clue (3)", "D 32-65R. Sweet (5)", "D 56-65R. Sixpence (6)"), None)):
+    clues, why = page_of(*lines)
+    got = typed.resolved_tails("56-down", clues, cells)
+    check(why is None and got == want, f"{lines}: {why}, {got}")
+
+# a clue that opens by saying it comes after another light's answer takes that light first, where its count is the two
+import groups
+for line, count, first in (("(After 40U) Over there (6)", 3, "40-down"), ("(After 4OU) Over there (6)", 3, "40-down"),
+                           ("Coming after 40 Dn. a row (6)", 3, "40-down"), ("After 40U a row (3)", 3, None),
+                           ("(After 40U) Over there (7)", 3, None), ("After 40D, less pungent", 3, None),
+                           ("After 40 years a row (6)", 3, None), ("(After 41U) Over there (6)", 3, None),
+                           ("Run after 40U a row (6)", 3, None), ("(After 40U) Over there (6)", 6, None)):
+    clues, why = page_of(f"A 57 {line}", "D 40 Trouble (3)")
+    cells = {"57-across": count, "40-down": 3}
+    got = typed.followed_light("57-across", clues, cells)
+    laid = {light: {"text": text} for light, (text, _) in clues.items()}
+    typed.label_tails(laid, {}, clues, cells)
+    check(why is None and got == first and laid["57-across"].get("group") == (first and ["57-across", first]), f"{line}: {why}, {got}, {laid}")
+clues, why = page_of("A 57 (After 40U) Over there (6)", "D 40 See 57 Ac.")
+check(typed.followed_light("57-across", clues, {"57-across": 3, "40-down": 3}) is None, "a pointer is followed")
+for text, marked in (("(After 40U) Over there", {"40-down"}), ("After 40 Dn. a row", set()), ("After 40 years", None)):
+    got = groups.marked_in({"group": ["40-down", "57-across"], "clue": {"text": text}})
+    check(got == marked, f"{text} marks {got}")
+check(groups.marked_in({"group": ["41-down", "57-across"], "clue": {"text": "(After 40U) Over there"}}) is None, "40U marks 41 down")
+
+# an O set for a nought loses no mark of the label, and a label without its letter does
+check(typed.marks_said("(After 4OU) Over") == typed.marks_said("(After 40U) Over") != typed.marks_said("(After 40) Over"), "4OU")
+check(not typed.marks_said("(After 4O) Over"), "4O is a mark")
+
 sys.exit(1 if fails else 0)

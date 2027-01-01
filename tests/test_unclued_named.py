@@ -38,6 +38,21 @@ def test_a_list_under_a_title_the_preamble_calls_unclued():
     assert not typed.accounts_for(said.replace("Pseudonyms:", "Contestants:"), blank, grid)
 
 
+def test_lights_named_beside_the_count():
+    said = "Nineteen unclued lights are all of a kind, each of which might be described as the 39 27."
+    blank, grid = lights("39D 27A 1A 4D"), lights("39D 27A 1A 4D 5A")
+    looked = {"a": ({}, lights("39A 39D 27A 27D")), "b": ({}, True)}
+    assert typed.named_apart([said] * 3, blank, grid, looked) == lights("39D 27A")
+    quoted = 'Six unclued words require "11" treatment.'
+    both = {"a": ({}, True), "b": ({}, True)}
+    assert typed.named_apart([quoted] * 3, lights("11D 2A"), lights("11D 2A"), both) == lights("11D")
+    assert not typed.named_apart([said] * 3, blank, grid, {**looked, "b": ({}, None)})  # one reader did not look
+    assert not typed.named_apart([said] * 2 + [said.replace("39 27", "39 28")], blank, grid, looked)
+    assert not typed.named_apart([said] * 3, blank, grid | lights("27D"), looked)  # which of the two is not said
+    assert not typed.named_apart([said] * 3, blank - lights("27A"), grid, looked)  # it has a clue
+    assert not typed.named_apart(["Nineteen unclued lights are all of a kind."] * 3, blank, grid, looked)
+
+
 def test_count_with_words():
     assert typed.WORDS_COUNT.search("Rode about informally returning (5, two words)")[1] == "5"
     assert typed.WORDS_COUNT.search("Cover front and rear of naked one in this? (8,2 words)")[1] == "8"

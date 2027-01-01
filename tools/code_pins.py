@@ -1593,6 +1593,11 @@ STANDS = {
     # answers differently only for a preamble with those words. Reasoned, not measured on kept results.
     "22edffaa67985128": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "9d10c7f1e03bb8bf": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # groups.marked_in answers for a clue that opens "(After 40U)" in a group of two, and puzzle_io.links_printed passes over the "R."
+    # before "See 32 Dn.": a group of two so marked was refused before, and a line without either reads as it did. Reasoned, not
+    # measured on kept results: seven stored Listener clues open so, none in a group.
+    "da24d49b57c6fd82": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "469757e09384d2a5": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 
