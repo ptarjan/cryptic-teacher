@@ -10304,6 +10304,8 @@ def main(argv=None):
             told_all = pid.startswith("mephisto-") and all(lists) and all(
                 unnumbered_solutions(line["rows"], [n for d in dirs.values() if (n := numbers_of(d / f"{stem}.numbers"))], set(clues), told,
                                      set(unprinted_table().get(pid) or ()) - set(clues))[2] is None for clues in lists)
+            if "shapes" not in cache:
+                cache["shapes"] = seen_shapes()
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
@@ -10311,7 +10313,8 @@ def main(argv=None):
                                                       for d in pages[pid].values()),
                                             loose=loose_lines(pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem)[0],
                                             run=functools.partial(counted_alike, lists, typed_forms.names_typed(forms_of.get(pid)))
-                                            if bar_paths.RUN_AS_INDICATED.search(told) else None)
+                                            if bar_paths.RUN_AS_INDICATED.search(told) else None,
+                                            over=counted_lights((shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares")))
             if got:
                 grid_told[pid], rows[pid]["grid"] = {**got, "parts": parted.get("at") or set()}, " ".join(got["row"][1:])
         if why:

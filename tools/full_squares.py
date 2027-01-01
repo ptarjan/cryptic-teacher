@@ -34,7 +34,7 @@ SAME_STEP = 6
 
 #: A page where each answer's two halves are laid one over the other (Listener 1704: PITPAT is P/IA/T; 1047, after "the number
 #: of letters in the word": "only half of that number of squares is to be used in writing the answer").
-HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have) letters\b"
+HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have|the (?:word|answer) (?:has|contains)) letters\b"
                     r"|\bnumber of letters\b[^.]{0,60}\.\s+But only half of that number of squares (?:is|are) to be used\b", re.I)
 
 #: A page that counts the clashes light by light, by the letters of each clue that no answer uses (Listener 3305: "each

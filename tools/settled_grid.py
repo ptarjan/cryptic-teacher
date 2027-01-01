@@ -201,13 +201,15 @@ def drawn_clueless(light, lights, clued):
     return (light[0] == "r" or len(lights[light]) == 2) and crossed(light, lights, clued)
 
 
-def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=None):
+def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=None, over=()):
     """Why the `lights` are not what the counts of the typed `lists` hold them to, or None. `off`: {way: squares a light
     has more than its count}, where the page's preamble says so (steady_shift). `misprinted`: a dict, given where two
     readers drew the grid alike, for {light: the count its squares want} of the few counts, typed alike, that are off. Such a
     grid is proved by the two readings: drawn_clueless and points_on then say what its lists need not hold.
     The filer's word on the page: `tails_of(head, clues, cells)`, the further lights a clue's label names ("(17D, 19U)"),
-    and `unsaid(lights, bare, agreed)`, those of the lights with no clue that its preamble does not account for."""
+    and `unsaid(lights, bare, agreed)`, those of the lights with no clue that its preamble does not account for.
+    `over`: lights whose counts two readers typed as over their squares (a shape row's `fullSquares`), which hold no bar;
+    file_typed_pages.lay_counted holds the page to those lights and no others."""
     off, agreed = off or {}, misprinted is not None
     for clues in lists:
         cells = {k: len(at) for k, at in lights.items()}
@@ -225,7 +227,7 @@ def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=No
             bare = [k for k in bare if not drawn_clueless(k, lights, {t for group in took.values() for t in group})]
         if bare:
             return f"no clue is typed for its lights {bare[:6]}"
-        counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue)
+        counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue) and k not in over
                    and not (agreed and k in lights and points_on(k, clue, lights))}
         if not agreed and (short := sorted(set(clues) - set(counted) - tails)):
             return f"{short[:6]} print no count to hold it by"
@@ -362,7 +364,7 @@ def unnumbered_clues(line, readers, preamble, loose):
     return None
 
 
-def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None, run=None):
+def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None, run=None, over=()):
     """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
@@ -429,7 +431,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
             lists = [{k: (NOTED.sub("", text or ""), None) for k, (text, _) in clues.items()} for clues in lists]  # the filer's to judge
         if paired_pages.SAYS.search(preamble or ""):    # each clue is two, for two lights
             lists = [paired_pages.unfolded(clues, lights) for clues in lists]
-        why = by_counts(lights, lists, shift, off if alike else None, tails_of, unsaid)
+        why = by_counts(lights, lists, shift, off if alike else None, tails_of, unsaid, over)
     if why or method == "counts" or alike and method == "readings":
         pass
     elif method == "picture":
