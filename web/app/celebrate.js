@@ -1,7 +1,7 @@
 // The finished grid: the recap and the burst.
 import { S } from "./state.js";
 import { $ } from "./dom.js";
-import { esc, LIST_SEP } from "./text.js";
+import { esc, LIST_SEP, signHTML } from "./text.js";
 import { beacon } from "./count.js";
 import { annOf, entryId, entryKey } from "./entry.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
@@ -117,6 +117,7 @@ import { refreshFinish } from "./finish.js";
     if (mins) bits.push(`<strong>${mins}</strong> minute${mins === 1 ? "" : "s"} at it`);
     parts.line.innerHTML = `<p class="shout">Finished — you completed the whole grid.</p>`
       + `<p class="tally">${bits.join(LIST_SEP)}</p>`
+      + signHTML()
       + recapHTML()
       + voteRowHTML(voteTarget(null), "How was the puzzle?", "Enjoyed it", "Not really");
     wireVotes(parts.line, () => celebrate(true, false));

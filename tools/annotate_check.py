@@ -678,6 +678,10 @@ def write_view(path):
         view["sharedSigns"] = ("a square with a printed sign stands for the letters each of its two answers has there, which together "
                                "spell the sign's name (ASTE and RISK, *): `wp` builds the word itself, the `alteration.from`, and the "
                                "walkthrough says which letters of it the sign stands for")
+    if puzzle.get("unannouncedSigns"):
+        view["unannouncedSigns"] = (f"a square with {puzzle['unannouncedSigns']['sign']} stands for a whole word in each answer there, not always the "
+                                    "same one (LION in LIONHEART, LEO in LEOTARD): `wp` builds the word itself, the `alteration.from`. The "
+                                    "preamble does not say so, and the walkthrough does")
     if hurt := {entry_id(e): said for e in puzzle["entries"] if (said := damaged_print.told(e.get("clue") or {}))}:
         view["damagedPrint"] = hurt
     # A run that started on the whole puzzle stays on it; one that started on

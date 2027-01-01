@@ -265,6 +265,7 @@ import clash_dots  # a dot where two entries clash
 import paired_letters  # letters entered as those a hidden phrase puts above them
 import shared_signs  # sharedSigns
 import square_sums
+import unannounced_signs  # unannouncedSigns
 import square_values  # squaresHold
 import clash_symbols  # squares with a sign for the word two clashing answers make
 import numbered_places  # a magic square whose numbers place a second grid's answers
@@ -3921,6 +3922,7 @@ def check_symbols(puzzle, flags):
     if clash_numbers.stated(puzzle) and all(e.get("solution") for e in puzzle.get("entries") or []):
         flags += [("CELLS", pid, why) for why in clash_numbers.faults(puzzle)]
     flags += [("CELLS", pid, why) for why in clash_dots.faults(puzzle)]
+    flags += [("SHAPE", pid, why) for why in unannounced_signs.faults(puzzle)]
     if "sharedSigns" in puzzle:
         flags += [("SHAPE", pid, why) for why in shared_signs.faults(puzzle)]
         if puzzle.get("symbols") is not True:

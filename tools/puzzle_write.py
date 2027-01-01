@@ -610,7 +610,7 @@ def merge_annotations(new_puzzle, old_puzzle):
 
     # A waiver a solve filed (`digits`, `symbols`, `figuresAsLetters`, `alphabet`, `respelt`) and the preamble it stands on: no fetch states the flag,
     # and the kept fill is refused without it.
-    for key in ("digits", "symbols", "sharedSigns", "figuresAsLetters", "alphabet", "respelt"):
+    for key in ("digits", "symbols", "sharedSigns", "unannouncedSigns", "figuresAsLetters", "alphabet", "respelt"):
         if old_puzzle.get(key) and not puzzle_is_solved(new_puzzle):
             new_puzzle[key] = old_puzzle[key]
             new_puzzle["preamble"] = new_puzzle.get("preamble") or old_puzzle.get("preamble")

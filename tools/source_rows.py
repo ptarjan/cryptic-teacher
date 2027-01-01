@@ -414,7 +414,7 @@ SYMBOL_NAMES = {
     "+": ("PLUS",), "%": ("PERCENT",), "*": ("STAR", "ASTERISK"), "=": ("EQUALS", "EQUAL"),
     "\u266d": ("FLAT",), "\u00b6": ("PARAGRAPH", "PILCROW"), "\u00b8": ("CEDILLA",),
     "\u2021": ("DIESIS", "DOUBLEDAGGER"), "\u00f7": ("OBELUS",),
-    "\u25cb": ("CIRCLE", "RING"),
+    "\u25cb": ("CIRCLE", "RING"), "\u264c": ("LEO", "LION"),
 }
 
 #: A preamble that puts a sharp or flat sign, in a square of its own, before one letter of each answer (Listener 2672).

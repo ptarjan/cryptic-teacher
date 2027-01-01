@@ -1982,6 +1982,17 @@
    "description": "Beside `symbols`: a square's sign stands for part of its name in each of the two answers that cross there (Listener 3556: RASTER as R*R across FRISKY as F*Y). No preamble says so; one that leaves how answers are entered to the solver, and the whole solve, prove it (tools/shared_signs.py). tools/apply_solution.py sets it.",
    "const": true
   },
+  "unannouncedSigns": {
+   "description": "Beside `symbols`: squares hold a sign for a whole word and the preamble does not say so; the printed solution shows it (Listener 2849: LIONHEART as \u264cHEART). `sign` is the sign, `note` the printed solution's own words for it, `readers` how many independent readings of that solution are alike square for square (tools/hand_answers.py sets it). Put on a puzzle by hand; tools/unannounced_signs.py says what bears it out. The app shows it once the grid is finished.",
+   "type": "object",
+   "required": ["sign", "note"],
+   "additionalProperties": false,
+   "properties": {
+    "sign": {"type": "string", "pattern": "^.$"},
+    "note": {"type": "string", "minLength": 20},
+    "readers": {"type": "integer", "minimum": 3}
+   }
+  },
   "alphabet": {
    "description": "The alphabet the answers are written in where it is not A-Z: Listener 508 ('Greek') is solved in Greek capitals, without accents. Solutions then hold that alphabet's letters only (source_rows.ALPHABETS, grid_alphabet), and app.js takes them from a keyboard set to it, or from Latin letters as it maps them. Not beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (puzzle_integrity.check_alphabet). `{\"some\": \"russian\", \"words\": ...}` is a puzzle some of whose answers are entered in translation (Listener 3126), `words` the title's or the preamble's own that say so: squares hold A-Z and the letters of that alphabet that look like none of them (az_letters.MIXED), and each such entry has an `alteration` with the step `translation`.",
    "anyOf": [

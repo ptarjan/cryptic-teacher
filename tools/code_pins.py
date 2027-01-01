@@ -1262,6 +1262,11 @@ STANDS = {
     # those words. Reasoned, not measured on kept results.
     "0d747f0718e1f9d6": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "ca5dbe5ab5ec9b90": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # A sign only the printed solution shows (unannounced_signs, Listener 2849), and the sign of Leo among those a square may
+    # hold: asked only of a puzzle with the mark put on it by hand, or with `symbols`. No scan read or join changes. Reasoned, not
+    # measured on kept results.
+    "eea09d74306bf7c4": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "2f9a3eb98aacf14e": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

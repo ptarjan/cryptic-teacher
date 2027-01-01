@@ -329,6 +329,14 @@ twice, there are at least four, and every other letter goes in plainly. `apply_s
 answer as entered and its word as `from`. The walkthrough says which letters the sign stands for, and the app has a key for each
 sign no keyboard has.
 
+`unannouncedSigns: {"sign", "note", "readers"}` beside `symbols` is the mark of a puzzle whose squares hold a sign for a whole word though its
+preamble does not announce it: only the printed solution shows it (Listener 2849: LIONHEART as `♌HEART`; `tools/unannounced_signs.py`). It is put on
+by hand, `note` being the printed solution's own words (with its list of the signed answers, so each word is the print's and not worked out), and without it such a square stays refused. `hand_answers --grids` files the page when three
+readings or more are alike in every square, two of them have the note, and each reader's `multi` names the sign; it counts them in `readers`. Every light
+through a sign is a listed word, its `alteration.from`, with one name of the sign read there by one `symbol` step. The sign may read LEO one way and LION the
+other. Where one light alone meets the square, only one name may make a listed word. The app gives every sign no keyboard has a key, without singling
+one out, and says what the sign was once the grid is finished.
+
 A page may put a dot where an across and a down entry clash and count them (Listener 4071: "Five dots must appear in the completed grid.
 Four of these result from clashing across and down entries"; `tools/clash_dots.py`). Those words file `symbols`. The dot stands for a run of letters in each of the
 two answers, so an entry is `TZI.` with an `alteration` from TZIGANY by one `symbol` step, and its row holds the dot too. The solved page must hold just as

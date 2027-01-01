@@ -79,6 +79,7 @@ from urllib.parse import urlparse
 
 import puzzle_schema
 import groups
+import unannounced_signs
 from groups import cells, clue_holders, entry_id
 import series as series_table
 
@@ -727,11 +728,12 @@ def on_grid(puzzle, item):
     """Whether the answer of an offGrid line can be read in the puzzle's own grid: a line of an `openGrid` or `columnWords` page,
     whose lights are its rows and name no clue, which the check of its form finds there (open_grid.faults, column_words.faults).
     Not one the page keeps out of the grid (`notEntered`), nor one entered altered, but for a word only turned round: where the clue
-    `builds` the letters entered, in an order of their own (Listener 2140), the grid does not tell the word."""
+    `builds` the letters entered, in an order of their own (Listener 2140), the grid does not tell the word.
+    A word entered with a sign is told where the printed solution lists it beside the grid (unannounced_signs.printed)."""
     change = item.get("alteration") or {}
     steps = change.get("steps") or []
     return bool("openGrid" in puzzle or "columnWords" in puzzle) and not item.get("notEntered") \
-        and (not change or "builds" not in change and [s.get("op") for s in steps] == ["reversal"])
+        and (not change or "builds" not in change and [s.get("op") for s in steps] == ["reversal"] or unannounced_signs.printed(puzzle, item))
 
 
 def unprinted_lines(puzzle, shown=()):

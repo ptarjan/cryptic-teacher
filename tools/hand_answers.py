@@ -174,6 +174,7 @@ import source_rows
 import square_sums
 import square_values
 import squares_in_turn
+import unannounced_signs
 import unclued_counts
 import web_clue_proof
 from puzzle_write import write_puzzle_file
@@ -848,6 +849,8 @@ def typed_squares(puzzle, grid):
             return None, why
     if not multi:
         return rows, None
+    if unannounced_signs.KEY in puzzle:
+        return unannounced_signs.typed(puzzle, rows, multi)
     if not full_squares.granted(puzzle) and square_values.KEY not in puzzle:
         return None, "a square typed with several characters, and the preamble is not read to say so (preambleGrants, `fullSquares`)"
     rows = [list(r) for r in rows]
@@ -882,6 +885,7 @@ def typed_grid(puzzle, grids):
     own += "½" if puzzle.get(square_values.KEY) == square_sums.KIND else ""
     minus = "-" if source_rows.symbols_waived(puzzle) else ""
     sign = clash_symbols.SIGN if clash_symbols.stated(puzzle) else ""
+    sign += unannounced_signs.sign(puzzle)
     own += source_rows.RESPELT_MARKS.replace("-", r"\-") if source_rows.respelt(puzzle) else ""
     if any(re.search(f"[^{own}{'0-9' if figures else ''}#?{sign}{minus}]", ch) for r in rows for ch in r):
         return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
@@ -1197,7 +1201,8 @@ def lines_entered(puzzle, answers, told, thick):
     left, entered = [run for run in runs if len(run) > 1], {}
     turned = REVERSED.search(puzzle.get("preamble") or "")
     for cid, word in told.items():
-        if (run := next((r for r in (word, *([word[::-1]] if turned else [])) if r in left), None)) is None:
+        if (run := next((r for r in (word, *([word[::-1]] if turned else [])) if r in left), None) or next(
+                (r for r in left if unannounced_signs.reading(puzzle, word, r)), None)) is None:
             return None, f"{cid}: {word} is no run left between the bars of the printed solution"
         left.remove(run)
         entered[cid] = run
@@ -1307,6 +1312,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if puzzle is not plain_file and not apply_solution.figures_throughout(plain_file, answers):
             out["refused"].append((pid, "its print is all figures, and the answers do not make a numerical of it (figures_throughout)"))
             continue
+        if unannounced_signs.KEY in puzzle:     # the mark put there by hand holds if every reader saw the same signs
+            if why := unannounced_signs.settled(puzzle, {r: typed_grid(puzzle, g)[0] or [r] for r, g in readings.items()},
+                                                {r: " ".join(g.get("note") or "" for g in grids) for r, grids in readings.items()}):
+                out["refused"].append((pid, why))
+                continue
+            puzzle["symbols"], puzzle[unannounced_signs.KEY]["readers"] = True, len(readings)
         if based_lights.stated(puzzle):
             puzzle["digits"], mine = True, {**based_lights.words(puzzle, answers), **mine}
         if square_values.KEY not in puzzle and (many := {c: part for e in puzzle["entries"] if "/" in answers[entry_id(e)]
@@ -1459,7 +1470,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if told and "openGrid" in puzzle:
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:
-                    item["alteration"] = {"from": fill_[cid]["from"], "steps": [{"op": "reversal"}]}
+                    item["alteration"] = {"from": fill_[cid]["from"], "steps": [
+                        {"op": "symbol" if unannounced_signs.sign(puzzle) in fill_[cid]["answer"] and unannounced_signs.KEY in puzzle else "reversal"}]}
         for cid, item in groups.off_grid(puzzle):
             if cid in shared:
                 item["solution"] = shared[cid]

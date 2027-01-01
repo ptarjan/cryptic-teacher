@@ -124,7 +124,7 @@ def with_runs_answers(puzzle, ran):
         elif e.get("solution") and provenance.set_aside(ran).get(entry_id(e)) == e["solution"]:
             # The run found the scan's word misread and left the light blank (solutions.setAside).
             del e["solution"]
-    marked = ("digits", "symbols", "sharedSigns", "figuresAsLetters", "alphabet", "respelt", "punctuationSquares")
+    marked = ("digits", "symbols", "sharedSigns", "unannouncedSigns", "figuresAsLetters", "alphabet", "respelt", "punctuationSquares")
     marks = {key: ran[key] for key in marked if key in ran}
     return puzzle_schema.order({**puzzle, **marks, "solutions": ran["solutions"]})
 
