@@ -445,6 +445,18 @@ def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():
     assert loose_misfit(said, lines(0, 0, 0), [5] * 5) is None and loose_misfit(said, lines(0, 0, 0), [5] * 7)
 
 
+def test_an_unread_mark_in_a_clue_label_is_refused(tmp_path):
+    path = tmp_path / "p.loose"
+    # the mark's own "]" once ended the label, and ".R] Scan (4)" went in as the clue (Listener 1533)
+    for line in ("- [[?].R] Scan (4)", "- [[?]] Scan (4)", "- [?] Scan (4)", "- [1[?]] Scan (4)"):
+        path.write_text(line + "\n", encoding="utf-8")
+        items, why = typed.loose_of(path)
+        assert items is None and "no whole clue line" in why, (line, items)
+        assert typed.loose_of(path, part=True)[0] == [{"unread": True, "clue": {"text": ""}}], line
+    path.write_text("- [1.R] Scan (4)\n", encoding="utf-8")
+    assert typed.loose_of(path)[0][0]["label"] == "1.R"
+
+
 def test_titled_lists_with_no_numbers_build(tmp_path):
     import file_gale_listener as fgl
     rows = [".....", ".#.#.", ".....", ".#.#.", "....."]

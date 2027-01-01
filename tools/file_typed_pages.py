@@ -4062,11 +4062,13 @@ def loose_of(path, part=False):
     plain, forms = typed_forms.read_loose(path.read_text(encoding="utf-8"))
     for line in filter(None, plain):
         m = LOOSE.match(line)
-        if part and m and m.group(1) != "#" and unread(line.replace(f"[{m.group(3)}]", "", 1)):
+        # a mark inside the label's own brackets ("[[?].R]") ends LOOSE's label at its first "]", so the label is read too
+        marked = bool(m and m.group(3)) and unread(f"[{m.group(3)}]")
+        if part and m and m.group(1) != "#" and (marked or unread(line.replace(f"[{m.group(3)}]", "", 1))):
             out.append({"unread": True, "clue": {"text": ""}})
             at, heading = at + 1, None
             continue
-        if not m or unread(line.replace(f"[{m.group(3)}]", "", 1)):
+        if not m or marked or unread(line.replace(f"[{m.group(3)}]", "", 1)):
             return None, f"no whole clue line: {line[:80]!r}"
         kind, after, label, text = m.groups()
         text = dashes.normal(quotes.straight(" ".join(text.split())))
