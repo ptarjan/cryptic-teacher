@@ -583,11 +583,42 @@ def counts_others(preamble, text, italics):
     return bool(italics) and not any(ch.isalnum() and i not in slanted for i, ch in enumerate(text or ""))
 
 
+#: A light's number named bare in a clue's words ("Following 9 ...", "This 9 is novel", "9 Butt").
+CITED_NUMBER = re.compile(r"(?<![\w,.&\-/])\d{1,2}(?![\w\-/])")
+
+
+def cited_word(text, light, totals, cells):
+    """(N, total) where the clue `text` of `light` names light N and one of the count `totals` is its own squares and N's
+    together: a themed page whose count takes in N's answer, which the grid leaves out (canberra-830329's "Following 9
+    mental resources" (5-2-5) over the seven squares of IN-TRADE, 9-across being STOCK). Else None. `cells` is
+    {light: squares}. One clue alone proves nothing: a caller asks two naming the same N."""
+    if light not in cells:
+        return None
+    for number in CITED_NUMBER.findall(text or ""):
+        named = {cells[i] for i in (f"{int(number)}-across", f"{int(number)}-down") if i in cells and i != light}
+        if len(named) == 1 and (total := cells[light] + named.pop()) in totals:
+            return int(number), total
+    return None
+
+
+def cited_word_lights(puzzle):
+    """The lights of `puzzle` whose printed count takes in another light's answer (cited_word), two or more naming it."""
+    entries = puzzle.get("entries") or ()
+    cells = {f"{e['number']}-{e['direction']}": e.get("length") for e in entries if isinstance(e.get("length"), int)}
+    named = {}
+    for e in entries:
+        light, clue = f"{e['number']}-{e['direction']}", e.get("clue") or {}
+        counts = enumeration.counts(clue.get("enumeration") or "")
+        if counts and (found := cited_word(clue.get("text"), light, [sum(counts)], cells)):
+            named.setdefault(found[0], set()).add(light)
+    return {light for lights in named.values() if len(lights) > 1 for light in lights}
+
+
 def count_waived(puzzle, light, counts, *cells):
     """Whether the preamble lets the `counts` of `light` differ from `cells`: as its COUNTS_ALTERED row says where it has
     one, else for every light of a page whose words match COUNTS_STATED, for a clue whose count is of other words
     (counts_others), and for a clue line whose answer the card it is alters (bridge_tricks)
-    or that loses a letter of it (arrowed_starts, cuboid)."""
+    or that loses a letter of it (arrowed_starts, cuboid), and for a count that takes in another light's answer (cited_word_lights)."""
     if ITALICS_COUNT_OTHERS.search((puzzle or {}).get("preamble") or ""):
         clue = next((e["clue"] for e in puzzle.get("entries") or () if f"{e['number']}-{e['direction']}" == light), {})
         if counts_others(puzzle["preamble"], clue.get("text"), clue.get("italics") or []):
@@ -596,6 +627,10 @@ def count_waived(puzzle, light, counts, *cells):
         return True     # line_miscount holds the answer the line is altered from to the count
     if counts_altered((puzzle or {}).get("id"), counts_said(puzzle)):
         return count_altered(puzzle, light, counts, *cells)
+    if light in cited_word_lights(puzzle):
+        own = next(e["length"] for e in puzzle["entries"] if f"{e['number']}-{e['direction']}" == light)
+        if sum(counts) != own:
+            return True
     return counts_waived(puzzle)
 
 

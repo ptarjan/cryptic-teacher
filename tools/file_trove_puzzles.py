@@ -111,6 +111,7 @@ import puzzle_io
 import reconstruct_grid as rg
 import scan_queue
 import series as series_meta
+import source_rows
 import trove_grid
 import trove_solution_ocr
 import vlm_reader as vlm
@@ -1464,7 +1465,7 @@ def match(parsed, grid):
     parsed = split_shared(parsed)
     lights = rg.light_cells(grid)
     length = {f"{n}-{d}": len(c) for (n, d), c in lights.items()}
-    out, slipped = {}, []
+    out, slipped, cited = {}, [], {}
     pointers = pointer_lights(parsed)
     for direction in ("across", "down"):
         expected = [n for (n, d) in lights if d == direction]
@@ -1519,6 +1520,11 @@ def match(parsed, grid):
                 group = [lid]  # the head's second number is a misread: its count is its own light's, or fits none
             total = sum(length[g] for g in group)
             fits = sorted(e for e in clue["enums"] if count(e) == total)
+            # A count that takes in another light's answer (cited_word): held to the end, where two must name it.
+            if clue["enums"] and not fits and len(group) == 1 and (
+                    found := source_rows.cited_word(clue["text"], lid, {count(e) for e in clue["enums"]}, length)):
+                fits = sorted(e for e in clue["enums"] if count(e) == found[1])
+                cited.setdefault(found[0], []).append((lid, fits))
             if clue["enums"] and not fits:
                 # A 7 printed thin reads as 1, a 5 as 3: only the light decides.
                 fits = sorted({s for e in clue["enums"] for s in digit_slips(e)
@@ -1529,6 +1535,8 @@ def match(parsed, grid):
                               f"the grid holds {total} letters")
             enum = fits[0] if fits else None
             out[lid] = (clue["text"], enum, group if len(group) > 1 else None)
+    for lid, fits in (found[0] for found in cited.values() if len(found) == 1):
+        return None, f"{lid}: the enumeration reads as {fits}, the grid holds {length[lid]} letters"
     if len(slipped) > MOST_DIGIT_SLIPS:
         return None, f"the counts of {', '.join(slipped)} fit the grid only read as other digits"
     return out, None
@@ -2247,8 +2255,12 @@ def build(aid, meta, ocr, grid, how, laid, day, typed=False, number=None):
             try:
                 seps.update(separators(group or [lid], by_id, enum))
             except SystemExit:
-                laid[lid] = (text, None, None)
-                continue
+                # A count that takes in another light's answer (match, cited_word) stays: where its word
+                # breaks fall in the light the answer says, so none are set.
+                cells = {i: x["length"] for i, x in by_id.items()}
+                if not source_rows.cited_word(text, lid, [sum(enumeration.counts(enum))], cells):
+                    laid[lid] = (text, None, None)
+                    continue
             if group:
                 groups[lid] = group
     numbers = {e["number"] for e in entries}
@@ -2958,6 +2970,11 @@ def consider(d, taken, typed=None, drawn=None, unprinted=(), told_day=None):
     # The page prints a rule the scan garbled: no hints until it is filed off the picture (preambles.json).
     if "preamble" not in puzzle and unfiled_note(head_note(ocr)[1]):
         puzzle["awaitsPreamble"] = True
+    # "9 Butt" opens on the light it names (cited_word_lights), which the write gate else takes for a number bled in.
+    for e in puzzle["entries"]:
+        opens = re.match(r"(\d{1,2}) ", (e.get("clue") or {}).get("text") or "")
+        if opens and f"{e['number']}-{e['direction']}" in source_rows.cited_word_lights(puzzle):
+            e["clue"]["asPrinted"] = [opens[1]]
     if typed is not None:
         for e in puzzle["entries"]:
             clue = e.get("clue") or {}

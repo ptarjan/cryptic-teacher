@@ -305,7 +305,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import HIGH_FIGURES, PRINTED_COUNT_WRONG, high_figures, high_figures_stated, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
+from source_rows import HIGH_FIGURES, PRINTED_COUNT_WRONG, high_figures, high_figures_stated, cells_counted, count_altered, cited_word_lights, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, blocks_stated, counts_said, figure_clue, figure_list, number_clues, numbers_stated, misskipped, skipped_lines, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from source_rows import PUNCTUATION_MARKS, punctuation_squares
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
@@ -974,9 +974,10 @@ def check_unsolved_counts(puzzle, flags):
     group_of = groups.group_of(entries)
     lengths = {entry_id(e): e.get("length") for e in entries}
     misprints = jigsaw_misprints(puzzle)
+    cited = cited_word_lights(puzzle)
     for e in entries:
         eid, length = entry_id(e), e.get("length")
-        if eid in misprints or "overlap" in e or "joinLoses" in e or e.get("solution") or not isinstance(length, int):
+        if eid in cited or eid in misprints or "overlap" in e or "joinLoses" in e or e.get("solution") or not isinstance(length, int):
             continue
         group = group_of.get(eid) or [eid]
         if (len(group) > 1 and not ruled) or e.get("alteration"):
