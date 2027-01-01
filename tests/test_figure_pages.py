@@ -4,7 +4,9 @@
 #
 #     python3 tests/test_figure_pages.py
 import copy
+import json
 import math
+import pathlib
 import re
 import sys
 
@@ -240,7 +242,7 @@ for name, change, why in [
         ("two pairs crossed", swapped, "edgesMatch"),
         ("no list of what meets", lambda p: p.pop("edgesMatch"), "is for the faces of a football"),
         ("a preamble that is silent", lambda p: p.update(preamble="Two entries go round."), "the preamble does not say"),
-        ("a light with its answer", lambda p: p["entries"][0].update(solution="ABCDEFGHIJKL"), "leave it unsolved"),
+        ("a light with its answer", lambda p: p["entries"][0].update(solution="ABCDEFGHIJKL"), "names the two clue lines"),
         ("a ring a cell short", lambda p: p["entries"][0].update(length=11), "twenty rings"),
         ("a clue for a hexagon left out", lambda p: p["offGrid"].pop(), "not 2 for each of 1"),
         ("one word said for each light", lambda p: p["startHidden"].pop("words"), "answers")]:
@@ -377,5 +379,32 @@ svg = draw_art.drawing({"id": "listener-9001", "dimensions": {"cols": 2, "rows":
                         "drawn": [{"points": [[0, 1], [2, 1]], "dashed": True, "width": 0.1}]})
 found = re.search(r"stroke-width:([\d.]+);stroke-dasharray:([\d.]+) ([\d.]+)", svg)
 check("a dashed line of a width in squares shows its gaps", found and all(0 < float(n) < 0.5 for n in found.groups()), svg[-400:])
+
+# The ball solved: each light is its two answers end to end, each either way, and a hexagon's is short of a letter of one of them.
+SOLVED = json.loads((pathlib.Path(__file__).parent.parent / "puzzles/listener/2001/listener-3617.json").read_text(encoding="utf-8"))
+
+
+def solved_faults(change=lambda puzzle: None):
+    puzzle = copy.deepcopy(SOLVED)
+    change(puzzle)
+    return " ".join(grid_parts.faults(puzzle, {}))
+
+
+def turned(puzzle):
+    light = puzzle["entries"][0]
+    light["cells"] = light["cells"][1:] + light["cells"][:1]
+
+
+check("the solved ball has no fault", solved_faults() == "", solved_faults())
+for name, change, why in [
+        ("a letter omitted in one of its two places", lambda p: p["entries"][16].update(solution="CROSOTETSUBO"), "omitted wherever it occurs"),
+        ("no letter omitted", lambda p: p["offGrid"][25].update(solution="MOLEULE"), "omitted wherever it occurs"),
+        ("another word's letters", lambda p: p["entries"][14].update(solution="MENDERAERBUM"), "is not MENDER and UMBRELLA"),
+        ("a pentagon's letter omitted", lambda p: p["offGrid"][1].update(solution="LEUCOMAS"), "LEUCOMASEM is not LEUCOMAS and MES"),
+        ("a light whose line has no answer", lambda p: p["offGrid"][0].pop("solution"), "both answered"),
+        ("a light of two faces' lines", lambda p: p["entries"][20]["clue"].update(lines=[2, 3]), "is not LEUCOMA and MARIE"),
+        ("a light begun a cell on", turned, "are one place on the ball, and hold"),
+        ("no word of an omitted letter", lambda p: p.update(preamble=p["preamble"].replace("omitted wherever", "gone wherever")), "1-across: ")]:
+    check(f"a solved ball with {name} is refused", why in solved_faults(change), solved_faults(change)[:300])
 
 sys.exit(1 if fails else 0)

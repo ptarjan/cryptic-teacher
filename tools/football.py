@@ -21,6 +21,11 @@ ROUND = re.compile(rf"\b({'|'.join(COUNT)})\s+(?:entries|answers|words)\s+runnin
 EITHER = re.compile(r"\bnot\s+necessarily\s+in\s+the\s+same\s+direction\b|\bin\s+either\s+direction\b", re.IGNORECASE)
 
 
+#: What a hexagon's clues do to one answer of the two (Listener 3617).
+OMITTED = re.compile(r"\bone\s+of\s+each\s+pair\s+of\s+hexagon\s+clues\s+must\s+be\s+entered\s+with\s+a\s+letter\s+omitted\s+wherever\s+it\s+occurs\b",
+                     re.IGNORECASE)
+
+
 def words_said(preamble):
     """How many words the preamble has run round each face, each either way, or None."""
     said = ROUND.search(preamble or "")
@@ -121,16 +126,46 @@ def board(pentagons):
     return cells, hubs, sorted(sorted(pair) for pair in met)
 
 
+def omitted(word):
+    """{what is left of a word with one of its letters omitted wherever it occurs: that letter}."""
+    return {word.replace(letter, ""): letter for letter in word}
+
+
+def _word_faults(puzzle):
+    """What is wrong with the words of the solved lights: the light's letters are those of the two answers its lines clue, one after the
+    other and each either way, whole but for one round each
+    hexagon that is short of a letter wherever it occurs, where the preamble says so (OMITTED). And cells that are one on the ball
+    hold one letter."""
+    lines, out, short_one = puzzle.get("offGrid") or [], [], OMITTED.search(puzzle.get("preamble") or "")
+    for e in puzzle["entries"]:
+        if not (entered := e.get("solution")):
+            continue
+        name, mine = f"{e['number']}-{e['direction']}", (e.get("clue") or {}).get("lines") or []
+        words = [re.sub("[^A-Z]", "", (lines[k - 1].get("solution") or "").upper()) for k in mine if 0 < k <= len(lines)]
+        if len(mine) != 2 or len(set(mine)) != 2 or len(words) != 2 or not all(words):
+            out.append(f"{name}: a solved light round a face names the two clue lines whose answers run round it, both answered")
+            continue
+        one, two = words
+        ways = [(one, two)] if not short_one or len(entered) == 10 else [(short, two) for short in omitted(one)] + [(one, short) for short in omitted(two)]
+        if not any(entered == a + b for first, last in ways for a in (first, first[::-1]) for b in (last, last[::-1])):
+            out.append(f"{name}: {entered} is not {one} and {two} one after the other, each either way"
+                       + (", with a letter of one of them omitted wherever it occurs" if short_one and len(entered) != 10 else ""))
+    held = {at: letter for e in puzzle["entries"] if e.get("solution") for at, letter in zip(groups.cells(e), e["solution"], strict=True)}
+    for a, b in puzzle["edgesMatch"]:
+        a, b = tuple(a), tuple(b)
+        if a in held and b in held and held[a] != held[b]:
+            out.append(f"{a} and {b} are one place on the ball, and hold {held[a]} and {held[b]}")
+    return out
+
+
 def faults(puzzle):
-    """What is wrong with the lights and the `edgesMatch` of a ball (`startHidden` `words`): every pair is checked against the ball
+    """What is wrong with the lights, their words and the `edgesMatch` of a ball (`startHidden` `words`): every pair is checked against the ball
     itself, as the cells of a side and of a corner are two and three that hold the same and not of one shape."""
     rule, said = ring_lights.rule_of(puzzle), puzzle.get("preamble") or ""
     if not BALL.search(said) or words_said(said) != rule.get("words"):
         return [f"startHidden has {rule.get('words')} words round each light, and the preamble does not say that of the surface of a football"]
     if {k for k in rule if k != ring_lights.LAID} != {"squares", "words"} or rule["squares"] != "light":
         return ["startHidden `words` goes with `squares` light alone: each word goes either way"]
-    if any(e.get("solution") for e in puzzle["entries"]):
-        return ["a light round a face of the ball holds two words, and no check reads them yet: leave it unsolved"]
     lights = {n: ring_lights.clockwise(groups.cells(e), rule) for n, e in enumerate(puzzle["entries"])}
     of = {at: (n, k) for n, run in lights.items() for k, at in enumerate(run)}
     if Counter(map(len, lights.values())) != Counter({12: 20, 10: 12}) or len(of) != 360:
@@ -161,4 +196,4 @@ def faults(puzzle):
             want = {over[(of[meets[k]][1] - 1) % len(over)], next_[(of[meets[j]][1] + 1) % len(next_)]}
             if same[at] != want:
                 return [f"edgesMatch: the corner {at} is not beside {sorted(same[at])} on the ball"]
-    return []
+    return _word_faults(puzzle)

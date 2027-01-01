@@ -821,7 +821,7 @@ base and the four faces unfolded round it (1602); `patches` `{"thick", "thin", "
 into spaces, how many clues stand under each heading, and the clues marked `*` (1794); `football` `[[1, 2, 9, 13, 14], ...]`, the hexagons round each of
 a ball's twelve pentagons, clockwise from the lowest number, the pentagons in order (3617, "two entries running round each shape"). Its net is ours: face n is row n, a cell at each
 side and each corner, the pentagons after the twenty numbered hexagons; every light is `unnumbered`, the printed numbers standing inside the hexagons; `edgesMatch` lists the two cells of each side and the three of each corner, the one board where a cell is in
-two pairs, and is checked against the ball itself (`tools/football.py`); `startHidden` has `"words": 2`, so the lines that share its lights have two answers for each. `globe`
+two pairs, and is checked against the ball itself (`tools/football.py`); a solved light is its two lines' answers end to end, each either way, a hexagon's short of a letter of one of them wherever it occurs; `startHidden` has `"words": 2`, so the lines that share its lights have two answers for each. `globe`
 `{"left": {...}, "right": {...}}`, a globe as two round maps (1444): of each its `rings`, the cells of each from the rim in, its thick lines (`bars` before a cell
 clockwise, `inner` its side to the pole, `outer` on the rim, the same on both maps), its `marks`, `hub` and `shaded` by ring and cell, and its `turn`, how many sixths
 of a cell past the top cell 1 begins. Two paragraphs hide the anagrams of the lights from pole to pole, so those are `unnumbered` and share two `offGrid` lines. Lights the page does not number take ours after its last, in reading order, and an `offGrid` clue line names its light
