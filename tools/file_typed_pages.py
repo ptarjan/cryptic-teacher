@@ -11016,7 +11016,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     # a `doublemoves` page's lines name pieces and squares, and chess_lights.double_lines holds them to the 16 pieces on their squares
     if own and way != "doublemoves" and (not (printed or edges) or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
         return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
-    unplaced = own or way in ("plain", "either", "edge", "sum") and not counted
+    unplaced = own or way in ("plain", "either", "edge", "sum", "interlock") and not counted
     bare = by_edge or unplaced or way in ("cyclic", "dial", "cited") and not printed or named == {None} and (way == "string" or not printed)
     if way == "coordinates":    # its other labels are two letters of the answers of these (label_squares.page_faults)
         named &= {*printed}

@@ -33,8 +33,15 @@ NOT_WITH = ("fullSquares", "digits", "symbols", "alphabet", "lettersAsNumbers", 
 NUMBER_WAY = {"way": "batches"}
 NAMED_SQUARES = {"ownNames": True}
 NAMED_KINDS = ("halves", "1 to 20")
+#: A page of cards whose clues are to words, a letter for each rank (Listeners 3014, 3075).
+RANKS_AS_LETTERS = r"\beach\s+rank\s+is\s+represented\s+by\s+a\s+different\s+letter\b"
 _SUITS = str.maketrans("\u2663\u2667\u2666\u2662\u2665\u2661\u2660\u2664", "CCDDHHSS")
 _TERMS = str.maketrans("\u2010\u2011\u2012\u2013\u2014\u2212\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "------23456789")
+
+
+def ranks_as_letters(puzzle):
+    """Whether the lights' answers are words whose letters stand for the ranks of their cards."""
+    return puzzle.get(KEY) == "card" and bool(re.search(RANKS_AS_LETTERS, puzzle.get("preamble") or "", re.IGNORECASE))
 
 
 def held(puzzle, answer):

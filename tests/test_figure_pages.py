@@ -21,6 +21,7 @@ import groups
 import open_grid
 import puzzle_integrity as pi
 import ring_lights
+import square_values
 import tiled_pages
 import tiles
 import two_routes
@@ -738,5 +739,23 @@ check("a letter or number is in the square that prints it", [(t, x, y) for y, r 
       == [("C", 8, 0), ("B", 17, 0), ("A", 0, 6), ("1", 0, 7)], body["squareLabels"])
 held("a ring whose count is not its squares", petals({**counts, "B": "23"}, said), row, "its ring 24 squares")
 held("a page that does not say petals start at the centre", petals(counts, said.replace("radiate from", "run to")), row, "petals are read from the centre")
+
+# A pack dealt round, in rings (Listener 3075) or down one winding path (Listener 3014): words whose letters stand for the ranks.
+said = ("Each rank is represented by a different letter. Radial lights read inwards, and only the asterisked clues give the exact order.\n"
+        "Solvers should insert the rank and suit of each card.")
+row = {"carousel": {"sectors": 4, "rings": 2, "from": 270, "rim": "ABCD", "starts": {"a": [1, 1], "b": [3, 1], "c": [1, 2], "d": [3, 2]}, "long": 2, "arrows": [1]}}
+dealt = {**page([*"ABCD", *"abcd"], said), "labels": {"b": "*b"}}
+body = passes("a pack dealt in rings", dealt, row)
+by = {e["label"]: e for e in body["entries"]}
+check("a light to the middle is a sector", cells(by["B"]) == [(1, 0), (1, 1)], cells(by["B"]))
+check("a light round runs clockwise from its letter", cells(by["d"]) == [(2, 1), (3, 1)] and body["squareLabels"][1][2] == "d", cells(by["d"]))
+check("an asterisk beside a letter goes before the clue", by["b"]["clue"]["text"].startswith("* ") and not by["a"]["clue"]["text"].startswith("*"), by["b"]["clue"])
+check("the letters stand for the ranks", body["squaresHold"] == "card" and square_values.ranks_as_letters(body))
+held("a preamble that gives no letter to a rank", page([*"ABCD", *"abcd"], said.replace("letter", "number")), row, "a letter stands for each rank")
+held("lights that leave a card out", dealt, {"carousel": {**row["carousel"], "starts": {"a": [1, 1], "b": [3, 1], "c": [1, 2], "d": [2, 2]}}}, "do not have every card once")
+wound = {"carousel": {"sectors": 5, "rings": 2, "from": 0, "spiral": True, "top": True, "rim": "ABCDE", "starts": {"F": [1, 1], "G": [3, 1], "H": [5, 1], "I": [2, 2], "J": [4, 2]}, "long": 2}}
+body = passes("a pack dealt down a winding path", page("ABCDEFGHIJ", said), wound)
+by = {e["label"]: e for e in body["entries"]}
+check("a light round runs on into the next turn", cells(by["H"]) == [(4, 0), (0, 1)], cells(by["H"]))
 
 sys.exit(1 if fails else 0)

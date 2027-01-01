@@ -416,8 +416,8 @@ Where every square takes one value of several characters, the puzzle has `square
 and its suit, C, D, H or S ("Solvers should insert the rank and suit of each card", Listeners 2052, 2374, 2813), or `"two digits"`, a number (Listener 2341), or `"00 to 99"`, one
 that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 20"`, which may stand on an `ownNames` page (Listener 1537), or `"1 to 36"` (Listener 1219), or `"1 to 70"`, `"1 to 99"` or `"1 to 100"` (Listeners 1905, 2444, 2084), or `"terms in x"`, a term of an algebraic
 expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822), or `"halves"`, a whole number below a thousand or one with a half, `"106½"`, `"47"`, `"½"` (Listener 2023). A fill always cuts these
-last eight with strokes. Its clues are sums, so
-it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
+last eight with strokes. Its clues are sums, or, where the preamble says each rank is represented by a different letter (`square_values.ranks_as_letters`, Listeners 3014, 3075), words whose letters
+stand for the ranks of a light's cards, so it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
 and lights that cross give the whole value alike; a fill gives the strokes, or none. The app takes the rank and the suit in either order, by keys of its
 own under the grid, and a check asks for both; a half has a key too, and may be typed ".5". Nothing works the sums out but those of `"halves"`.
 - Each card is a cell of a `tiles` board, typed as the part of it that shows: rectangles by their corners, or, where cards lie over one another, by the lines the page
@@ -885,6 +885,11 @@ the letters that have one (Listener 2651's diagonals). Cards side by side, each 
 the letter of its row and those of the two columns it starts and ends in, or the other way round, each printed once beside the board (`label` `"Aa-Af"`, `"bA-bD"`, Listener 2095):
 its `cells` are those squares in that order, and it may lie along the row's own light (`tiles.span_fault`). Each square is what shows of a card (`squaresHold: "card"`) and the clues are sums of ranks and suits; a page's second list is `alsoClued`, and a sum of several lines
 under no letter is `offGrid`.
+
+`carousel` `{"sectors": 10, "rings": 5, "from": 270, "rim": "ABCDEFGHIJ", "starts": {"a": [1, 1], ...}, "long": 5}`, a pack dealt round: the sectors clockwise from the line `from`
+degrees past the top, a letter outside each for the cards from there to the middle, and a letter in the first card, `[sector, ring]`, of each light of `long` cards round (Listener 3075). `arrows` are
+the sectors an arrow stands before. With `spiral` the rings are the turns of one path in to the middle and a light round may run on into the next turn, and `top` prints "Top" where the path begins
+(Listener 3014). A clue typed with an asterisk beside its letter has it before its words.
 
 `openGrid` is for a page that prints where an answer starts, or less, and leaves the way it runs to the solver (Listener
 2055's lines run left, right, up or down and on at the opposite edge), so that no light can be filed. It goes with

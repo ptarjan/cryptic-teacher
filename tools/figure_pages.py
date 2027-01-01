@@ -1455,6 +1455,71 @@ def flower(clues, preamble, spec, board, size, made):
     return {"startHidden": rule, "entries": entries, "squareLabels": labels, "drawn": made["drawn"]}
 
 
+# --- cards in rings or in a spiral ----------------------------------------------------------------------------------------
+
+#: From the middle to the first ring of cards, where they lie in rings; how many straight pieces a card's outer edge is drawn in, in a spiral.
+CORE, BENDS = 1.7, 6
+
+
+def carousel_board(spec):
+    """`sectors` of cards clockwise from the line at `from` degrees past the top, `rings` of them from the rim in, or with `spiral` the
+    turns of one winding path: a card is [sector, ring], from 1. `rim`: a letter outside each sector, in order; `starts` {"a": [1, 1],
+    ...}: the letter in the first card of each light round, `long` cards clockwise; `arrows`: the sectors an arrow stands before."""
+    count, rings, first, wound = spec["sectors"], spec["rings"], spec["from"], spec.get("spiral")
+    bearing = lambda k: first + k * 360 / count
+    on = lambda far, k: [round(far * math.sin(math.radians(bearing(k))), 3), round(-far * math.cos(math.radians(bearing(k))), 3)]
+    if wound:    # the path comes in by one card's depth a turn, and its last cards reach the middle where it has closed on itself
+        rim = lambda k: rings + 1.2 - k / count
+        ends = [0 if k == 0 or bearing(k) - first >= 270 - 1e-6 else rim(k + rings * count) for k in range(count)]
+        coil = [on(rim(k / BENDS), k / BENDS) for k in range(BENDS * (count * rings + next(k for k in range(1, count) if not ends[k])) + 1)]
+        curves = [{"points": coil}]
+        core = {"path": "M0,0 L" + " ".join(f"{x:g},{y:g}" for x, y in coil[BENDS * count * rings:]) + " Z", "fill": "black"}
+    else:
+        rim = lambda k: CORE + rings
+        ends = [CORE] * count
+        curves = [{"circle": [0, 0, round(CORE + k, 3)]} for k in range(rings + 1)]
+        core = {"circle": [0, 0, CORE], "fill": "black"}
+    curves += [{"points": [on(ends[k], k), on(rim(k), k)]} for k in range(count)]
+    lights = {}
+    for name, (sector, ring) in spec["starts"].items():
+        run = [(sector - 1 + n, ring - 1) for n in range(spec["long"])]
+        lights[name] = [(x % count, y + x // count if wound else y) for x, y in run]
+    cells = [(k, ring) for ring in range(rings) for k in range(count)]
+    if sorted(c for run in lights.values() for c in run) != sorted(cells):
+        raise Held("the lights round do not have every card once")
+    if len(spec["rim"]) != count or len({*spec["rim"], *lights}) != count + len(lights):
+        raise Held("the letters are not one to a sector and one to a light round, each its own")
+    drawn = [core, *({"words": name, "at": on(rim(k + .5) + .4, k + .5), "size": 0.42} for k, name in enumerate(spec["rim"]))]
+    for sector in spec.get("arrows") or ():
+        (x, y), (a, b) = on(rim(0) + .4, sector - 1), on(1, sector - 1 + count / 4)
+        drawn.append({"points": [[x, y], [round(x + .7 * a, 3), round(y + .7 * b, 3)]], "arrow": True})
+    if spec.get("top"):
+        drawn.append({"words": "Top \u2192", "at": [-.5, round(-rim(0) + .5, 3)], "size": 0.25})
+    board = {"curves": curves, "cells": [{"at": [k, ring], "in": on(rim(k + .5 + (ring * count if wound else 0)) - (.5 if wound else ring + .5), k + .5)} for k, ring in cells]}
+    return board, [count, rings], {"around": lights, "drawn": drawn}
+
+
+def carousel(clues, preamble, spec, board, size, made):
+    """A pack dealt round: each letter at the rim has the cards from there to the middle, and each letter in a card those of its light
+    round. The clues are to words, whose letters stand for the ranks (`square_values.ranks_as_letters`)."""
+    says(preamble, {"that a card's rank and suit go in its cell": r"\binsert\s+the\s+rank\s+and\s+suit\s+of\s+each\s+card\b",
+                    "that a letter stands for each rank": square_values.RANKS_AS_LETTERS})
+    lights = {name: ("down", [(k, y) for y in range(size[1])]) for k, name in enumerate(spec["rim"])}
+    lights.update({name: ("across", run) for name, run in made["around"].items()})
+    fold = len({name.casefold() for name in lights}) == len(lights)   # a typing may have the letters small
+    plain = {name.casefold() if fold else name: name for name in lights}
+    keys = {plain.get(k.casefold() if fold else k, k): k for k in clues}
+    same_names(keys, list(lights))
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for name, run in made["around"].items():
+        labels[run[0][1]][run[0][0]] = name
+    marked = {name: "* " if "*" in (made["labels"].get(keys[name]) or "") else "" for name in lights}   # the preamble's "asterisked clues"
+    entries = [light(0, way, run, worded(clues[keys[name]]), label=name) for name, (way, run) in lights.items()]
+    for e, name in zip(entries, lights):
+        e["clue"]["text"] = marked[name] + e["clue"]["text"]
+    return {"numeric": True, "squaresHold": "card", "squareLabels": labels, "drawn": made["drawn"], "entries": in_reading_order(entries, 0)}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
@@ -1462,7 +1527,7 @@ FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clo
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
            "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered), "flower": (flower_board, flower),
-           "cards": (cards_board, cards)}
+           "cards": (cards_board, cards), "carousel": (carousel_board, carousel)}
 
 
 def board_of(grid):
