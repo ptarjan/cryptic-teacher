@@ -75,5 +75,14 @@ def test_a_first_answers_count_stays_before_its_light():
     assert count_leak.inside("Wooded hill (3,4). area", "3,4") == "Wooded hill area"
 
 
+def test_a_rev_one_reader_typed_against_the_number_is_not_lost():
+    puzzle = {"entries": [{"number": 17, "direction": "across", "clue": {"text": "The poet's black!"}}]}
+    typings = {"opus": {"17-across": ("rev. The poet's black!", "4")}, "sonnet": {"17-across": ("The poet's black!", "4")}}
+    assert typed.marks_said("17rev. The poet's black!")["rev"] == 1
+    assert "17-across" in typed.lost_print(puzzle, typings, "")
+    puzzle["entries"][0]["label"] = "17rev."
+    assert typed.lost_print(puzzle, typings, "") is None
+
+
 if __name__ == "__main__":
     _calls.run(globals())
