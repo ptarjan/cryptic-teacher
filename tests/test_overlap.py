@@ -47,8 +47,7 @@ def test_it_stands_alone():
     assert "overlap beside group" in lengths(light(overlap=3, group=["1-across"]))[0]
 
 
-if __name__ == "__main__":
-    def loose(answers=2, lights=1, **keys):
+def loose(answers=2, lights=1, **keys):
     """A page of clues with no lights of their own, the one line here named by `lights` of them."""
     e = {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 13, "clue": {"lines": [1]}, "solution": "OVERSHOTCHPOT", **keys}
     return {"id": "listener-9999", "dimensions": {"rows": 2, "cols": 13}, "looseClues": True,
@@ -80,4 +79,5 @@ def test_a_line_of_one_answer_or_two_lights_shares_none():
     assert ALONE in puzzle_integrity.overlap_faults(loose(lights=2, overlap=3))
 
 
-_calls.run(globals())
+if __name__ == "__main__":
+    _calls.run(globals())
