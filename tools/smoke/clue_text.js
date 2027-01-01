@@ -121,47 +121,17 @@ const listing = () => listed || (listed = T.FULL
       assert(!(e.clue.missingNote && !e.clue.missing),
         `${puz.id} ${entryId(e)}: clue.missingNote on a clue that has words — it renders nowhere`);
     });
-    // A puzzle whose only gaps are blank clues has to count as done, or it sits in the
-    // backlog forever.
-    if (annotatedInIndex.has(puz.id)) {
-      // A light named in `selfClued` is an answer of its own, so it counts (tools/groups.py leader_of).
-      const continuations = new Set(puz.entries.flatMap((e) => [e, ...(e.alsoLeads || [])].flatMap((h) =>
-        (h.group || []).filter((id) => id !== entryId(e) && !(h.selfClued || []).includes(id)))));
-      const answerable = puz.entries.filter((e) => hasWords(clueText(e)) && !continuations.has(entryId(e)));
-      // A clue withheld for the text it still has is done too (puzzle_io.withheld_stands).
-      const withheldStands = (e) => !e.annotation && e.annotationWithheld && !e.annotationWithheld.recheck
-        && e.annotationWithheld.clue === (e.clue.text || "")
-        && (e.annotationWithheld.answer === undefined || e.annotationWithheld.answer === e.solution);
-      // A clue line that carries on another line's answer ("See 10") owes no hint (tools/groups.py line_leader_of).
-      const carriedLines = new Set((puz.offGrid || []).flatMap((item, i) =>
-        (item.group || []).filter((id) => id !== `${i + 1}-offgrid`)));
-      // The leader of such lines is withheld against the whole answer, theirs too (tools/groups.py _joined).
-      const joined = (item) => !item.group ? item : { ...item,
-        solution: item.group.map((id) => puz.offGrid[parseInt(id, 10) - 1].solution || "").join("") };
-      // A torn line, a scrap of two clues, owes no hint: each light's `reads` is what is hinted (tools/clue_reads.py
-      // torn_lines, asked only where a line has none).
-      let torn;
-      const isTorn = (k) => puz.entries.some((e) => e.clue.lines) && (torn = torn || new Set(JSON.parse(
-        require("child_process").execFileSync("python3", ["-c", "import json, sys; sys.path.insert(0, 'tools'); "
-          + "import clue_reads; print(json.dumps(sorted(clue_reads.torn_lines(json.load(sys.stdin)))))"],
-        { cwd: ROOT, input: JSON.stringify(puz), encoding: "utf8" })))).has(k);
-      // A line with further answers (alsoAnswers) holds them end to end, all of one length, each with its own hint
-      // (tools/groups.py line_entry).
-      const answersOf = (item) => {
-        const all = [item, ...(item.alsoAnswers || [])], size = (item.solution || "").length / all.length;
-        return all.map((a, n) => ({ ...a, clue: item.clue, solution: (item.solution || "").slice(n * size, (n + 1) * size) }));
-      };
-      // A clue entered off the grid is annotated too, and so is each further clue of a shared
-      // head (alsoLeads): unannotated_clues counts both.
-      assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))
-        && puz.entries.flatMap((e) => e.alsoLeads || []).every((h) =>
-          !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
-        && (puz.offGrid || []).every((item, i) => item.noAnswer
-          || answersOf(joined(item)).every((a) => a.annotation || withheldStands(a))
-          || carriedLines.has(`${i + 1}-offgrid`) || isTorn(i + 1))),
-        `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
-    }
   });
+  // Which clues count is puzzle_io.puzzle_is_annotated's rule, the one index_build files `annotated` by: asked of it,
+  // once for all the files, never written out again here. Only the disagreements come back.
+  const claimed = listing().map((f) => [f, readPuzzle(f).id]).filter(([, id]) => annotatedInIndex.has(id))
+    .map(([f, id]) => [f, id, annotatedInIndex.get(id)]);
+  const stale = JSON.parse(require("child_process").execFileSync("python3", ["-c",
+    "import json, sys; sys.path.insert(0, 'tools'); import pathlib, puzzle_io; print(json.dumps([i for f, i, a in json.load(sys.stdin) "
+    + "if puzzle_io.puzzle_is_annotated(puzzle_io.read_puzzle_view(pathlib.Path(f))) != a]))"],
+  { cwd: ROOT, input: JSON.stringify(claimed), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+  assert(!stale.length,
+    `index 'annotated' should count only the clues that can be annotated: ${stale.slice(0, 20).join(", ")} (${stale.length})`);
 }
 
 // --- the letter strip shows where the words break ---

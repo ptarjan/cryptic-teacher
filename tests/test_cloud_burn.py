@@ -1407,10 +1407,10 @@ class Poll(Origin):
         with mock.patch.object(failed_inputs, "input_hash", lambda pid, held=None: "as it is"):
             self.assertEqual(self.home(ids)[2], {"times-1": cb.WITHDREW})
             self.assertEqual(cb.KINDS[cb.WITHDREW], "resting")   # so it leaves the burn's queue
-            self.assertEqual(self.pick("batch-a", 3, ids), ["times-2", "times-3"])
+            self.assertEqual(self.pick("batch-a", 2, ids), ["times-2", "times-3"])
             del rows["times-1"]
             failed_inputs.LEDGER.write_text(json.dumps({"annotate": rows}))
-            self.assertEqual(self.pick("batch-b", 3, ids), ["times-1"])
+            self.assertEqual(self.pick("batch-b", 1, ids), ["times-1"])
 
     def test_what_a_limit_left_undone_is_the_clouds_again(self):
         for n in range(cb.TRIES + 1):
