@@ -48,6 +48,12 @@ def test_the_printed_references_are_the_squares_and_the_page_may_leave_others_em
     assert open_grid.printed_refs({"clue": {"text": "An OK word, TV set"}}) == []
 
 
+def test_a_list_parted_by_full_stops_may_stand_in_brackets():
+    for text in ("AY. FN. FP.", "Pipe. (AY. FN. FP.)"):     # Listener 1410
+        assert open_grid.printed_refs({"clue": {"text": text}}) == ["AY", "FN", "FP"]
+    assert open_grid.CITES_SAID.search("(Each word is clued by its individual letters, e.g., GT would mean the centre square.)")
+
+
 def test_a_letter_must_stand_where_its_reference_says():
     assert "not in the squares its clue prints" in faults(lambda p: p["offGrid"][0].update(path="0,0 1,0 2,0"))
     assert "does not hold letters [3]" in faults(lambda p: p["offGrid"][0].update(solution="CAB"))
