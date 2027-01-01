@@ -692,16 +692,25 @@ def _git(*args):
                           capture_output=True, text=True, timeout=120).stdout
 
 
+#: The pauses, in seconds, before each further try of a fetch the network failed.
+FETCH_PAUSES = (2, 5, 10)
+
+
 def _deployed_index():
     """The live site's index, or None with the reason printed."""
     url = deployed_index_url()
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "cryptic-teacher-reindex"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.loads(r.read())
-    except (OSError, ValueError) as err:
-        print(f"deployed index: could not fetch {url}: {err}")
-        return None
+    req = urllib.request.Request(url, headers={"User-Agent": "cryptic-teacher-reindex"})
+    for pause in (*FETCH_PAUSES, None):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read())
+        except (OSError, ValueError) as err:
+            # a network failure (a name not resolved, a reset, a 5xx) may pass; a 404 or a bad body is the site's answer
+            passing = isinstance(err, OSError) and not (isinstance(err, urllib.error.HTTPError) and err.code < 500)
+            if pause is None or not passing:
+                print(f"deployed index: could not fetch {url}: {err}")
+                return None
+            time.sleep(pause)
 
 
 def _deployed_usable(index):
