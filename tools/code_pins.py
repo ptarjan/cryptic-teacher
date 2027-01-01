@@ -1340,6 +1340,10 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "78732eef3998b150": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "99d6282e0107b519": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Clue lines that are triads of the lights' numbers (root_triads) are held on a page whose preamble says so, which no filed
+    # page's does, and a preamble that calls the lights' letters numbers files numeric: no scan is read or joined otherwise.
+    "926e48ad94175b79": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "cbe53fdc70d079c9": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

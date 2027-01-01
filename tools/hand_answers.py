@@ -122,7 +122,7 @@ letters' values typed in the grid's `note`, to its sum.
 An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). Radials a preamble has read in and out
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
 (tools/lettered_sums.py); so is a clue line that is a sum on the squares of a magic square of whole numbers and halves, whose halves are
-typed `h` in `multi` ("106h", tools/square_sums.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
+typed `h` in `multi` ("106h", tools/square_sums.py). So is the number that ends a page's triads (tools/root_triads.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
 `solutions.workedOut`. A misprint of the solution itself is put right by its rows in source_answer_wrong, one for each light through the
 square, and by nothing else (put_right). Where squares hold several letters the row's two answers are given cut, a part a square
 ("AN/NE//CC").
@@ -170,6 +170,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import puzzle_write
+import root_triads
 import source_rows
 import square_sums
 import square_values
@@ -1443,6 +1444,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if why:
                 out["refused"].append((pid, why))
                 continue
+            # triads of the lights' numbers, the last of them with a number in no light
+            joined, why = root_triads.answers(puzzle, held)
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            summed |= joined
             # lines that are sums on the squares of a magic square, or that relate them
             squared, why = square_sums.answers(puzzle, held)
             if why:

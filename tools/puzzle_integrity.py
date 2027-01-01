@@ -272,6 +272,7 @@ import square_values  # squaresHold
 import clash_symbols  # squares with a sign for the word two clashing answers make
 import numbered_places  # a magic square whose numbers place a second grid's answers
 import lettered_sums  # numbers in no light, each a sum on the lights'
+import root_triads  # clue lines that are triads of the lights' numbers, the last with one in no light
 import numbered_visits  # answers along a path whose squares, numbered as visited, make a magic square
 import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
 import step_lists  # steps
@@ -2260,7 +2261,7 @@ def check_puzzle_text(puzzle, flags):
 LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled", "bothWays", "spare")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
-#: letters that "do not appear in the diagram").
+#: letters that "do not appear in the diagram", 3303's "number X in the last clue").
 #: A preamble whose every clue is for a word no light holds: each splits a word into two, the one an unclued light and the
 #: other clued (Listener 3454: "the longer word appears as an unclued light while a clue is given to the shorter word").
 #: Or the lights hold a synonym and an antonym of each word clued: "At the first of the two numbers a synonym, at the second
@@ -2268,6 +2269,7 @@ LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "he
 CLUED_UNENTERED = re.compile(r"\bunclued\s+lights?\s+while\s+(?:a\s+)?clues?\s+(?:is|are)\s+given\s+to\s+the\s+shorter\s+words?\b"
                              r"|\ba\s+synonym\b[^.;]{0,40}\ban\s+antonym,?\s+of\s+the\s+word\s+must\s+be\s+entered\b", re.I)
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|(?:required|appear)\s+in\s+the\s+(?:diagram|grid))\b"
+                         r"|\bnumber\s+[A-Z]\s+in\s+the\s+last\s+clue\s+is\s+not\s+in\s+the\s+(?:diagram|grid)\b"
                          r"|\banswers,[^.;]{0,30}?\bprovide\s+locations\s+for\s+their\s+clues\b"
                          r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
                          r"|\blights\b[^.]*\bmerely\s+indicate\b[^.]*\bnot\s+their\s+exact\s+location\b"
@@ -3501,7 +3503,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
               + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)
-              + numbered_visits.faults(puzzle) + lettered_sums.faults(puzzle) + square_sums.faults(puzzle) + clash_symbols.faults(puzzle)]
+              + numbered_visits.faults(puzzle) + lettered_sums.faults(puzzle) + root_triads.faults(puzzle) + square_sums.faults(puzzle) + clash_symbols.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds
