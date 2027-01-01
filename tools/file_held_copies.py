@@ -554,7 +554,7 @@ def counted_label(light, clues, cells):
     direction; where that leaves two choices, None."""
     text, count = clues[light]
     parts = [int(n) for n in re.findall(r"\d+", count or "")]
-    if not parts or not (m := BRACKET_LABEL.match(text)):
+    if light not in cells or not parts or not (m := BRACKET_LABEL.match(text)):
         return None
     number, direction = light.split("-")
     choices = []
@@ -634,7 +634,7 @@ def label_links(copy_, clues):
                 unsaid = True
             group.append(next((k for k in free if k in clues), (free or named)[0]))
         else:
-            if unsaid and sum(map(int, re.findall(r"\d+", count or ""))) != sum(cells[k] for k in group):
+            if unsaid and any(k not in cells for k in group) or unsaid and sum(map(int, re.findall(r"\d+", count or ""))) != sum(cells[k] for k in group):
                 continue
             out[leader] = (text[label[1]:], count)
             for tail in group[1:]:
