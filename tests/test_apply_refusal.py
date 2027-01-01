@@ -397,6 +397,24 @@ pairs[7], pairs[9] = right
 check("a few fellows make no rule of doubles", not doubled(few=6))
 check("notCut lets the answer stand against its fellows", not doubled(rejects={"1-across": "PETFOGGERY"}))
 check("an answer this run does not give is not asked for its double", not doubled(skip={"1-across"}))
+# listener-3402 DROZ (RZOD: ROD and an extra Z), answered DRZO: the page says the extra letter is never unchecked, and the third is.
+rod = {"preamble": "The subsidiary indications lead to the word defined plus an extra letter, never unchecked and always different.",
+       "entries": [{**hunt["entries"][0], "length": 4, "clue": {"text": "Shoot right cow dead."}}]}
+rod_cells = {(i, 0): {"a": 1} if i == 2 else {"a": 1, "b": 1} for i in range(4)}
+lone = lambda ans, whole="RZOD", puzzle=rod, **kw: apply_solution.check_letter_checked(
+    puzzle, {"15-across": ans}, {"15-across": whole}, rod_cells, **kw)
+said = "".join(lone("DRZO"))
+check("an extra letter in an unchecked square is refused, the letter named", "it is Z" in said and "from RZOD" in said)
+check("one in a checked square passes", not lone("DROZ"))
+check("a jumble of a listed word, which has no extra letter, is not asked", not lone("DRAO", "ROAD"))
+misprint = {**rod, "preamble": "Each light is entered with a misprint of a single letter (never unchecked): see below."}
+check("a misprint in an unchecked square is refused, one in a checked square passes",
+      lone("RODE", "ROSE", misprint) and not lone("RISE", "ROSE", misprint))
+check("a page that does not say so is not asked", not lone("DRZO", puzzle={**rod, "preamble": "There is an extra letter."}))
+check("notListed lets the answer stand where its extra letter is", not lone("DRZO", rejects={"15-across": "DRZO"}))
+check("an answer this run does not give is not asked", not lone("DRZO", skip={"15-across"}))
+check("a solve's checks ask it", "never unchecked, but in DRZO" in "".join(apply_solution.fill_problems(
+    {**hunt, **rod}, {"15-across": "DRZO"}, {"15-across": "Shoot"}, froms={"15-across": "RZOD"})[2]))
 # listener-114 LAIRS (LIARS jumbled), answered LAERS (EARLS jumbled): the label mixes the letters, and the third is unchecked.
 lair = {**hw, "entries": [{**hunt["entries"][0], "length": 5, "label": "30 (anag.)",
                            "clue": {"text": "These never without listeners are."}}]}

@@ -2434,6 +2434,49 @@ def check_extra_letter(puzzle, fill, froms, rejects=None, skip=()):
     return problems
 
 
+#: A sentence of a preamble on the one letter it adds or changes in an answer, and its saying that this letter is checked.
+ONE_LETTER = re.compile(r"(?i)\bmisprint|\b(?:extra|added|superfluous) letter|\bletter\b[^.;]{0,30}\b(?:added|encoded|changed|altered)\b")
+NEVER_UNCHECKED = re.compile(r"(?i)\b(?:never|not)\b[^.;]{0,25}\bunchecked\b|\b(?:always|all|each|every)\b[^.;]{0,40}\bchecked\b")
+
+
+def check_letter_checked(puzzle, fill, froms, cells, rejects=None, skip=()):
+    """Altered answers whose added or changed letter no other answer crosses, as problems, where the preamble says it is never
+    unchecked (DRZO, a jumble of RZOD, which is ROD and an extra Z, for "Shoot right cow dead": it is DROZ, and the O that
+    crossed it was a wrong answer's). The letter is the one misprinted, the one put in, or in a jumble the one whose loss
+    leaves a listed word; where it may be any of several, all have to be unchecked.
+    `froms`, entry id -> the answer as clued. `rejects`, entry id -> the answer itself (the fill's "notListed"), lets it stand."""
+    said = re.split(r"[.;](?:\s|$)", puzzle.get("preamble") or "")
+    if not any(ONE_LETTER.search(s) and NEVER_UNCHECKED.search(s) for s in said):
+        return []
+    problems, lexicon, froms = [], wordplay._lexicon_words(), dict(froms)
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer, whole = (held_letters(puzzle, given.get(eid) or "", normalise) for given in (fill, froms))
+        if eid in skip or not whole or whole == answer or len(answer) != entry["length"]:
+            continue
+        less = lambda word, i: word[:i] + word[i + 1:]
+        if len(answer) == len(whole) + 1:
+            at = [i for i in range(len(answer)) if less(answer, i) == whole]
+        elif len(answer) == len(whole) and sum(a != b for a, b in zip(answer, whole)) == 1:
+            at = [i for i, (a, b) in enumerate(zip(answer, whole)) if a != b]
+        elif sorted(answer) == sorted(whole) and whole not in lexicon:
+            extra = {c for i, c in enumerate(whole) if less(whole, i) in lexicon}
+            at = [i for i, c in enumerate(answer) if c in extra]
+        else:
+            continue
+        spots = groups.cells(entry)
+        if (not at or any(len(cells.get(spots[i], ())) > 1 for i in at)
+                or answer in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))):
+            continue
+        named = "/".join(sorted({answer[i] for i in at}))
+        problems.append(
+            f"{eid}: the preamble says the letter added or changed is never unchecked, but in {answer}, from {whole}, it is {named}, "
+            f"in a square nothing crosses. If the wordplay gives all of {whole}, enter it with {named} where another answer "
+            f"crosses, and reparse the answer that will not take it there, as that one is wrong; if not, reparse this clue. If "
+            f'{answer} is right, keep it and add "notListed": "{answer}" to the entry')
+    return problems
+
+
 def check_method(froms, rejects=None):
     """Answers that may be no word, on a page that enters two letters alike (entry_method), as problems: the word lists have not
     the answer `froms` gives, and have one that goes in just as it does, so no crossing tells them apart. `rejects`: check_listed's."""
@@ -2484,6 +2527,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_jumbled(puzzle, fill, froms, cells, (kept or {}).get("notListed"))
         rest += check_extra_letter(puzzle, fill, froms, (kept or {}).get("notListed"),
                                    () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
+        rest += check_letter_checked(puzzle, fill, froms, cells, (kept or {}).get("notListed"),
+                                     () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
     # A wrongly numbered clue's answer is not tested against the words printed at its own number, nor is one whose clue
     # belongs as a whole to another entry.
     settled = {*provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle),
