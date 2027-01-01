@@ -1,4 +1,4 @@
-"""Loose clue pages whose preamble, and no count, says how the clue lines make the lights (Listeners 1612, 3535, 3615, 3655)."""
+"""Loose clue pages whose preamble, and no count, says how the clue lines make the lights (Listeners 1612, 1753, 3535, 3615, 3655)."""
 
 import _calls
 import _path  # puts tools/ on sys.path
@@ -38,6 +38,18 @@ def test_torn_clues_print_each_length_twice():
     some = lines("5   6", "8   5, 1", "8 5")
     assert unclued_counts.loose_misfit(torn, some, [5, 6, 8]) is None
     assert unclued_counts.loose_misfit(torn, some, [5, 7, 8])
+
+def test_words_run_together_into_the_longer_ones_named():
+    joined = ("The following clues to the forty-six five-letter words necessary to complete the diagram are not in order. "
+              "Of the two fifteen-letter and four ten-letter words in the solution, half are hyphenated.")
+    some = lines(*[0] * 46)
+    sizes = [5] * 32 + [10] * 4 + [15] * 2
+    assert unclued_counts.loose_misfit(joined, some, sizes) is None
+    assert unclued_counts.loose_misfit(joined, some, sizes[1:])
+    assert unclued_counts.loose_misfit(joined, some, [5] * 34 + [10] * 3 + [15] * 2)  # not the words it names
+    shared = ("Fifty different five-letter words form two ten-letter, two nine-letter and one (urbanised Italianate) "
+              "thirteen-letter words.")
+    assert unclued_counts.loose_misfit(shared, lines(*[0] * 50), [5] * 39 + [10] * 2 + [9] * 2 + [13]) is None
 
 
 if __name__ == "__main__":

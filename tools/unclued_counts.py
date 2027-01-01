@@ -224,6 +224,36 @@ def untallied(preamble, lines, lights):
     return "no clue has a light's number, and nothing the page says counts its lights"
 
 
+#: "forty-six five-letter words": the words a page's clue lines answer, each of one length.
+WORDS_OF = re.compile(rf"\b{COUNT}\s+(?:different\s+)?{COUNT}-letter\s+words\b", re.I)
+#: "two ten-letter, two nine-letter and one (urbanised Italianate) thirteen-letter words": the longer words those make.
+LONGER = re.compile(rf"\b{COUNT}\s+(?:\([^)]*\)\s+)?{COUNT}-letter\b", re.I)
+
+
+def words_make_longer(text, clued, sizes):
+    """The lights are those of `clued` words of one length the preamble counts, some run together into the longer words it
+    names, end to end or sharing a letter: a light of two or three words has one number and two or three clues (Listeners
+    1753, 1763 and 1803)."""
+    if not (said := WORDS_OF.search(text)) or number(said[1]) != clued:
+        return False
+    short = number(said[2])
+    longer = Counter()
+    for m in LONGER.finditer(text, said.end()):
+        if number(m[2]) > short:
+            longer[number(m[2])] += number(m[1])
+    if not longer or Counter(size for size in sizes if size != short) != longer:
+        return False
+    total = 0
+    for size in sizes:
+        if size % short == 0:
+            total += size // short
+        elif (size - 1) % (short - 1) == 0:
+            total += (size - 1) // (short - 1)
+        else:
+            return False
+    return total == clued
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -263,6 +293,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
                 for part in re.split(r"(?<![,\s])\s+", ((line.get("clue") or {}).get("enumeration") or "").strip())]
         return None if len(answers) == len(sizes) == number(torn[1]) and Counter(said) == Counter([*sizes, *sizes]) else \
             "the two lengths each torn clue prints are not those of every light twice"
+    if not unclued and not any(printed) and words_make_longer(text, len(answers), sizes):
+        return None
     if TWO_BUT_ROUND.search(text) and (at := PHRASE_AT.search(text)) and not any(printed):
         want = 2 * len(answers) - 4 + len(re.findall(r"\d+", at[1]))
         return None if len(sizes) == want else f"{len(sizes)} lights with no clue, where the double clues, the perimeter and the phrase make {want}"
