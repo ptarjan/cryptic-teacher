@@ -1264,8 +1264,9 @@ def check_group_order(puzzle, flags):
 
 def route_names(route):
     """The square names a `route` lists, in order: "27-49-47-10" is 27, 49, 47, 10, and the "and" a paper prints
-    between two runs of one light names none."""
-    return [w for w in re.findall(r"[^\W_]+", route or "") if w != "and"]
+    between two runs of one light names none. A mesh named by a figure each side of a sign is one name: "45±0", "15−11"
+    (Listener 1671's latitude and time zone; its minus is U+2212, so a hyphen still parts two names)."""
+    return [w for w in re.findall(r"\d+[+±\u2212]\d+|[^\W_]+", route or "") if w != "and"]
 
 
 #: The page's own word that an answer starts at the number, wherever in its light that stands ("Seventeen answers
