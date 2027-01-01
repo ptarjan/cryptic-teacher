@@ -1015,8 +1015,9 @@ def last_printed(series):
 #: Numbers a paper went past with no puzzle, on paper or web. The Independent on Sunday's 1361 was in its last issue
 #: (20 March 2016); its website, a week behind, ran 1361 on 27 March and 1363 on 3 April. The Sunday Times printed
 #: 2535 on 30 September 1973 and 2537 on 7 October; 2819 on 30 March 1980 and 2821 on 6 April.
-#: indysunday 171, 172, 274: read off the Prize Crossword pages of consecutive Sundays: 25 April 1993 prints No 170,
-#: 2 May No 173, 9 May No 174; 30 April 1995 prints No 273, 7 May No 275.
+#: indysunday 274: read off the Prize Crossword pages of consecutive Sundays: 30 April 1995 prints No 273, 7 May No 275.
+#: 171 and 172 were printed: the pages of 2, 9 and 16 May 1993 misprint 173, 174 and 175. By the run (25 April is 170,
+#: 23 May 174, 30 May 175) they are 171, 172 and 173, and are filed so.
 #: 297 was printed: the page of 15 October 1995 misprints it "No. 295" (294 is 24 September, 295 is 1 October,
 #: 296 is 8 October, 298 is 22 October), so the puzzle of the 15th is filed as indysunday-297.
 #: independent 2522: 17 November 1994 prints No 2521 and 18 November No 2523. 3574: 31 March 1998 prints No 3572, the
@@ -1028,7 +1029,7 @@ def last_printed(series):
 #: run (687 is the 22nd, 691 the 28th) they are 688, 689 and 690, and are filed so.
 #: 5105 was printed: by the run (5102 is 24 February 2003, 5106 the 28th) the pages of 26 and 27 February, printing
 #: 5103 and 5104, are 5104 and 5105, and are filed so.
-SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391}, "indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
+SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391}, "indysunday": {274, 1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
