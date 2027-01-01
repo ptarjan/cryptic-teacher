@@ -1620,7 +1620,7 @@ tree.
   the word between as `via`. `words` may quote the preamble, where it states the two steps in words no single step is read from
   (Listener 2801: "must be reduced in a logical way to fit a radial of four spaces"). A chain takes a third step only as a final
   `reversal`, where the preamble has entries run the other way (Listener 3007: "the other ten vice versa"). It is refused unless one word of each clue gives its letter of the messages (`hidden_messages.quoted_word_problems`),
-  just `count` answers go by a chain, and the letters lost by some are those gained by others (`preamble_grants.two_step_faults`).
+  just `count` answers go by a chain, and the letters lost by some are those gained by others (`preamble_grants.two_step_faults`). The answers counted are those of every clue line, off the grid or in it (Listener 3086). Where a chain both loses and gains (`deletion` and `insertion`), each answer's letters are replaced within it and no balance across answers is asked (Listener 3017).
   `words` may instead quote the rule of entry from the puzzle's `solutionNote`, where the paper printed it only with the solution (Listener
   3769: "entered using only their odd letters and their final letter", so ONYCHIA loses letters to OYHA and gains its A again). Then every
   answer of the puzzle, altered once or twice, has to be the odd letters and the last one of its `from` (`preamble_grants.odd_then_last_faults`).

@@ -101,4 +101,17 @@ check("two steps and a turn", [], preamble_grants.problems(run_back(TURNED)))
 check("no turn where no entry runs the other way", 1, len(preamble_grants.problems(run_back(TURNED, said="Done after some hanky-panky."))))
 check("a third step that is no turn", 1, len(preamble_grants.problems(run_back(light(1), chains=[["deletion", "reversal", "anagram"]]))))
 
+# Each answer's letters replaced within it (Listener 3017), on clue lines entered off the lights
+REPLACED = {"grants": ["twoSteps"], "count": 1, "words": "the curtains are pulled back", "chains": [["deletion", "insertion"]]}
+LINE = {"clue": {"text": "Coach"}, "solution": "BRIETOAD", **turned("BERLINE", "BRIE", REPLACED["chains"][0])}
+
+
+def lines(*off, **grant):
+    return {"id": "x-1", "preamble": "Before entry the curtains are pulled back.", "preambleGrants": [{**REPLACED, **grant}],
+            "entries": [light(1, "BRIE")], "offGrid": list(off)}
+
+
+check("a clue line's answer is counted, and gains other letters than it loses", [], preamble_grants.problems(lines(LINE)))
+check("the count holds for clue lines", 1, len(preamble_grants.problems(lines(LINE, count=2))))
+
 raise SystemExit(1 if fails else 0)

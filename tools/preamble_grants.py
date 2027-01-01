@@ -221,20 +221,22 @@ def odd_then_last_faults(puzzle):
 def two_step_faults(puzzle):
     """What is wrong with the answers of a solved puzzle that a `twoSteps` grant covers: as many are altered by its chains as it counts,
     and where some lose letters and some gain them, those that one loses are those that another gains ("What you lose on the swings
-    you gain on the roundabouts": MASSEUR less USE, CAROLS with USE). By a rule of the paper's own `solutionNote` (quoted_note) every
-    answer of the puzzle has to follow that rule instead."""
+    you gain on the roundabouts": MASSEUR less USE, CAROLS with USE). A grant with a chain that both loses and gains trades no letters
+    between answers, each one's letters being replaced within it (Listener 3017: BERLINE, drawn to BRIE, and two more words). By a
+    rule of the paper's own `solutionNote` (quoted_note) every answer of the puzzle has to follow that rule instead. The answers are
+    those of the lights and of the clue lines entered off them (offGrid) that hold a clue's words."""
     grants = [g for g in (puzzle or {}).get("preambleGrants") or [] if TWO_STEPS in g["grants"]]
-    entries = puzzle.get("entries") or [] if grants else []
-    if not entries or not all(e.get("solution") for e in entries):
+    clued = [(cid, x) for cid, x in groups.clue_holders(puzzle) if (x.get("clue") or {}).get("text") or x.get("alteration")] if grants else []
+    if not clued or not all(x.get("solution") for _, x in clued):
         return []
     out = []
     for g in grants:
         lost, gained, made = [], [], []
-        for e in entries:
+        for cid, e in clued:
             steps = (e.get("alteration") or {}).get("steps") or []
             if [s["op"] for s in steps] not in g["chains"]:
                 continue
-            made.append(entry_id(e))
+            made.append(cid)
             before = e["alteration"]["from"]
             for s in steps:
                 after = s.get("gives") or e["solution"]
@@ -246,7 +248,8 @@ def two_step_faults(puzzle):
             out.append(f"{len(made)} answers are altered by the two steps of {g['words']!r}, not {g['count']}: {', '.join(made)}")
         if quoted_note(puzzle, g):
             out += odd_then_last_faults(puzzle)
-        elif lost and gained and sorted(lost) != sorted(gained):
+        elif (lost and gained and sorted(lost) != sorted(gained)
+              and not any({"deletion", "insertion"} <= set(chain) for chain in g["chains"])):
             out.append(f"the letters lost ({', '.join(sorted(lost))}) are not those gained ({', '.join(sorted(gained))}), by {g['words']!r}")
     return out
 

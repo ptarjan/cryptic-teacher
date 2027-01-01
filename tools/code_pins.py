@@ -981,6 +981,11 @@ STANDS = {
     # puzzle had and no reading writes. So no kept read or join changes. Reasoned, not measured on kept results.
     "608adbc49cecc999": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "f9ba1b4b1f4659c8": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # preamble_grants.two_step_faults counts the answers of clue lines too (Listener 3086) and asks no balance of letters of a chain
+    # that both loses and gains (Listener 3017): asked only of a puzzle with a `twoSteps` grant, which a person files after its page is
+    # read and joined, so no kept read or join comes out otherwise. The keys named are those of master before the edit.
+    "41073168a258286e": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "15838c4266e52da3": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 
