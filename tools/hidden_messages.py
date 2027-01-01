@@ -676,8 +676,10 @@ DEVICE_PATTERNS = {
 }
 #: "read in order", "in clue order"; not the purpose clause of "In order to prevent solvers completing the
 #: puzzle" (listener-2467), unless a verb of reading comes before it ("taken in order to form a phrase").
-#: Nor "the rest of the alphabet in order", which says how a cipher runs on (listener-2749).
+#: Nor "the rest of the alphabet in order", which says how a cipher runs on (listener-2749), nor "entered in order
+#: from their numbers", which says which way answers go into the grid (listener-2528).
 IN_ORDER = (r"(?:\bin\s+clue\s+order\b|(?<!\balphabet )\bin\s+order\b(?!\s+(?:to|that)\b)"
+            r"(?!\s+from\s+(?:their|the)\s+numbers\b)"
             r"|\b(?:read|taken|written|arranged|listed|placed)\s+in\s+order\b)")
 #: Letters that spell something; not an answer entered "correctly spelt" (listener-2051).
 SPELLS = r"(?<!\bcorrectly )\b(spell|spells|spelt|spelled)\b"

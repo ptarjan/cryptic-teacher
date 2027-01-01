@@ -197,6 +197,8 @@ for owed, text in [(False, "Each clue contains 2 unwanted consecutive letters, t
                    (True, "Each clue contains two extra letters. In clue order these letters spell a phrase.")]:
     check(f"messages owed is {owed}: {text!r}", not owed, hm.names_no_message(puzzle(entries(hidden=False), preamble=text)) or [])
 for text in ["Seven solutions, not defined, are linked.",
+             # listener-2528: "in order from their numbers" says which way answers are entered
+             "Italicised answers are to be Playfair-coded and then entered in order from their numbers towards the centre.",
              "Answers lose a letter before entry.",
              # listener-3340: the words are read as words
              "Each down clue contains one redundant word. The redundant words, in clue order, form ten definitions "
