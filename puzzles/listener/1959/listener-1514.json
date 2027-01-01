@@ -58,8 +58,121 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "52 entries, 126 crossings, 0 conflicts",
+  "looked": {
+   "7-across": {
+    "answer": "GRIPPE",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LENO",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "VAC",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "REV",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "HEMP",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "OCCAM",
+    "sure": 98,
+    "flag": false
+   },
+   "43-across": {
+    "answer": "KAIE",
+    "sure": 85,
+    "flag": false
+   },
+   "44-across": {
+    "answer": "ELMO",
+    "sure": 92,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "ALF",
+    "sure": 90,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HOKUM",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "GORES",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "RIT",
+    "sure": 92,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "IDAHO",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "ECU",
+    "sure": 82,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SOB",
+    "sure": 94,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "GOWPEN",
+    "sure": 98,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "ESCROL",
+    "sure": 90,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "HARPO",
+    "sure": 98,
+    "flag": false
+   },
+   "34-down": {
+    "answer": "HELLO",
+    "sure": 85,
+    "flag": false
+   },
+   "39-down": {
+    "answer": "EAT",
+    "sure": 93,
+    "flag": false
+   },
+   "40-down": {
+    "answer": "TEG",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +185,8 @@
    "clue": {
     "enumeration": "6",
     "missing": true
-   }
+   },
+   "solution": "APACHE"
   },
   {
    "number": 7,
@@ -85,6 +199,35 @@
    "clue": {
     "text": "'Flu, neither Spanish nor Asian",
     "enumeration": "6"
+   },
+   "solution": "GRIPPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Flu, neither Spanish nor Asian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'Flu, neither Spanish nor Asian",
+       "at": 0,
+       "note": "Spanish and Asian flu were famous epidemics of 1918 and 1957; here the wanted nationality is a third one, and it is the language of the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has influenza, but not either of the two famous epidemic strains.",
+     "walkthrough": "Spanish and Asian look like strains of the illness; the clue is ruling out nationalities, leaving the French word for influenza, which English borrowed.",
+     "definitionFit": "The French name for influenza, also used in English, is neither Spanish nor Asian."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -98,6 +241,31 @@
    "clue": {
     "text": "Thin stuff, but comic to an older generation",
     "enumeration": "4"
+   },
+   "solution": "LENO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin stuff",
+      "at": 0,
+      "meaning": "stuff here is cloth: a light, open-weave gauzy fabric"
+     },
+     {
+      "text": "comic to an older generation",
+      "at": 16,
+      "meaning": "Dan, a star comedian of the Victorian music hall, whom only older solvers would have seen or heard of"
+     }
+    ],
+    "explanation": {
+     "surface": "The material is feeble, though older audiences still find it funny.",
+     "walkthrough": "'Thin stuff' sounds like weak comic material, but stuff is an old word for cloth. Dan Leno was a British music-hall comedian who died in 1904.",
+     "definitionFit": "It is a gauzy open-weave cloth, and also the surname of Dan, the Victorian music-hall comedian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -111,6 +279,49 @@
    "clue": {
     "text": "There's nothing in the poet, like the curate's egg",
     "enumeration": "5"
+   },
+   "solution": "OVOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like the curate's egg",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 23,
+       "gives": "OVID",
+       "note": "Ovid was the Roman poet of the Metamorphoses"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet has little merit, being, like the curate's egg, good only in parts.",
+     "walkthrough": "The curate's egg comes from a Punch cartoon and usually means 'good in parts'; here only its shape matters.",
+     "definitionFit": "Any egg, the curate's included, has this rounded, slightly elongated shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "curate's"
+    }
    }
   },
   {
@@ -124,6 +335,31 @@
    "clue": {
     "text": "There's little leisure for a little sucker",
     "enumeration": "3"
+   },
+   "solution": "VAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little leisure",
+      "at": 8,
+      "meaning": "a shortened word for a university or law-court holiday"
+     },
+     {
+      "text": "a little sucker",
+      "at": 27,
+      "meaning": "a shortened name for the household machine that sucks up dust"
+     }
+    ],
+    "explanation": {
+     "surface": "A small gullible person, or perhaps a suckling infant, gets hardly any free time.",
+     "walkthrough": "'Little' signals a shortened word both times: one is a British student's word for the holidays, the other a cleaning machine.",
+     "definitionFit": "Cut short, both vacation and vacuum cleaner come down to the same three letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sucker"
+    }
    }
   },
   {
@@ -137,7 +373,8 @@
    "clue": {
     "enumeration": "11",
     "missing": true
-   }
+   },
+   "solution": "FLICKERTAIL"
   },
   {
    "number": 16,
@@ -150,6 +387,40 @@
    "clue": {
     "text": "Store food made from oils",
     "enumeration": "4"
+   },
+   "solution": "SILO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Store food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made from",
+       "at": 11,
+       "note": "made from tells you that the letters given are raw material to be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oils",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grocers stock an edible product manufactured out of vegetable oils.",
+     "walkthrough": "'Store food' looks like something bought in a shop; 'store' is a verb here, since the answer can be one too.",
+     "definitionFit": "As a verb it means to put fodder into an airtight tower or pit to keep it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Store"
+    }
    }
   },
   {
@@ -163,6 +434,29 @@
    "clue": {
     "text": "Once round the parson",
     "enumeration": "3"
+   },
+   "solution": "REV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once round",
+      "at": 0,
+      "meaning": "a single turn of an engine, in the short form drivers use"
+     },
+     {
+      "text": "the parson",
+      "at": 11,
+      "meaning": "the short title written before a clergyman's name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes a single stroll around the local clergyman.",
+     "definitionFit": "A single revolution of an engine and the title Reverend are both cut to these three letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -176,6 +470,31 @@
    "clue": {
     "text": "Here's a threat of drugging or hanging. It's a plant!",
     "enumeration": "4"
+   },
+   "solution": "HEMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a threat of drugging or hanging",
+      "at": 7,
+      "meaning": "the same source yields both a narcotic and the fibre for a hangman's rope"
+     },
+     {
+      "text": "It's a plant!",
+      "at": 40,
+      "meaning": "a tall Asian species grown for its fibre"
+     }
+    ],
+    "explanation": {
+     "surface": "A victim faces being doped or strung up, and cries that the evidence was put there to frame them.",
+     "walkthrough": "'It's a plant!' sounds like a cry that evidence has been faked, but it is meant botanically.",
+     "definitionFit": "Cannabis comes from this botanical species, and so does the fibre used for the hangman's rope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -189,6 +508,35 @@
    "clue": {
     "text": "His razor trimmed the entities",
     "enumeration": "5"
+   },
+   "solution": "OCCAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His razor trimmed the entities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His razor trimmed the entities",
+       "at": 0,
+       "note": "the razor is a philosopher's principle: entities should not be multiplied beyond what is necessary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barber gives some strange beings a shave.",
+     "walkthrough": "No barber is involved: the razor is a rule of logic that cuts away needless assumptions, named after a medieval English friar.",
+     "definitionFit": "William, the medieval philosopher, gave his name to the razor that says not to multiply entities needlessly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "razor"
+    }
    }
   },
   {
@@ -202,7 +550,8 @@
    "clue": {
     "enumeration": "6",
     "missing": true
-   }
+   },
+   "solution": "SOONER"
   },
   {
    "number": 23,
@@ -215,7 +564,8 @@
    "clue": {
     "enumeration": "6",
     "missing": true
-   }
+   },
+   "solution": "BADGER"
   },
   {
    "number": 25,
@@ -228,6 +578,42 @@
    "clue": {
     "text": "The sole, the only answer. It's a plant!",
     "enumeration": "6"
+   },
+   "solution": "PLANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's a plant!",
+       "at": 27,
+       "gives": "PLANT",
+       "note": "the clue states outright that this piece is the word plant"
+      },
+      {
+       "words": "the only answer",
+       "at": 10,
+       "gives": "A",
+       "note": "A is the abbreviation for answer, as in Q and A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is just one solution to the mystery: the evidence was put there on purpose.",
+     "walkthrough": "'The sole' reads as 'the only one', but the anatomical sense is wanted, in its Latin and medical name.",
+     "definitionFit": "Anatomists use this Latin word for the underside of the foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sole"
+    }
    }
   },
   {
@@ -241,6 +627,58 @@
    "clue": {
     "text": "There is nothing in a sort of green wound",
     "enumeration": "6"
+   },
+   "solution": "ENGORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wound",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 20,
+         "note": "a sort of suggests a variation on something, so the letters are sorted differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 9,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injury has an odd greenish look but is otherwise empty.",
+     "walkthrough": "'Green wound' is an old phrase for a fresh injury, which tempts you to keep the two words together; they have separate jobs.",
+     "definitionFit": "To pierce or gash someone, as a bull does with its horns, is an old sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -254,6 +692,43 @@
    "clue": {
     "text": "' But lo, the cry is Astur '. A mangled cry! Coarse stuff!",
     "enumeration": "5"
+   },
+   "solution": "SURAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coarse stuff!",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A mangled cry!",
+       "at": 30,
+       "note": "mangled means crushed out of shape, so the letters of the cry are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "But lo, the cry is Astur",
+       "at": 2,
+       "gives": "ASTUR",
+       "note": "the quotation tells us what is shouted: the word Astur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman battle shout is garbled, and the language is vulgar.",
+     "walkthrough": "The line comes from Macaulay's 'Horatius', where the crowd calls the name of an enemy lord. 'Coarse stuff' sounds like bad language, but stuff here is cloth.",
+     "definitionFit": "It is a rough, uncoloured cotton cloth, named after the Indian port it came from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -267,7 +742,8 @@
    "clue": {
     "enumeration": "4,2",
     "missing": true
-   }
+   },
+   "solution": "SHOWME"
   },
   {
    "number": 33,
@@ -280,6 +756,46 @@
    "clue": {
     "text": "Burly fellow at a rope's end; a bit of a recluse",
     "enumeration": "6"
+   },
+   "solution": "ANCHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burly fellow at a rope's end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a bit of",
+       "at": 30,
+       "note": "a bit of something is only part of it, so the word is cut short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a recluse",
+       "at": 39,
+       "gives": "ANCHORITE",
+       "note": "an anchorite is a religious hermit who has withdrawn from the world"
+      },
+      {
+       "gives": "ITE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hefty man dangles from a rope, and he keeps rather to himself.",
+     "walkthrough": "'At a rope's end' hints at a hanging, but this is a tug-of-war team, whose heaviest member stands last on the rope.",
+     "definitionFit": "The heavy member at the back of a tug-of-war team, who holds the line firm, has this title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -293,6 +809,41 @@
    "clue": {
     "text": "In astronomical parlance 4,320,000,000 years",
     "enumeration": "5"
+   },
+   "solution": "CALPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "4,320,000,000 years",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you to look inside the printed words, where a run of letters is to be found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "astronomical parlance",
+       "at": 3,
+       "gives": "CALPA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist quotes a vast span of time.",
+     "walkthrough": "The phrase about astronomers looks like a dictionary label for the definition, but it is there for its letters. The more usual spelling begins with K.",
+     "definitionFit": "Hindu chronology uses this word for a day of Brahma, reckoned at 4,320 million years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parlance"
+    }
    }
   },
   {
@@ -306,7 +857,8 @@
    "clue": {
     "enumeration": "6",
     "missing": true
-   }
+   },
+   "solution": "NUTMEG"
   },
   {
    "number": 38,
@@ -319,7 +871,8 @@
    "clue": {
     "enumeration": "7",
     "missing": true
-   }
+   },
+   "solution": "DESERET"
   },
   {
    "number": 41,
@@ -332,6 +885,42 @@
    "clue": {
     "text": "Slippery customer doubles back for shelter",
     "enumeration": "3"
+   },
+   "solution": "LEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shelter",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "doubles back",
+       "at": 18,
+       "note": "to double back is to turn round and go the other way, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slippery customer",
+       "at": 0,
+       "gives": "EEL",
+       "note": "an eel is a proverbially slippery creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty character retraces his steps to find refuge.",
+     "definitionFit": "On the side away from the wind you are protected, which is the sailor's sense of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "customer"
+    }
    }
   },
   {
@@ -345,6 +934,41 @@
    "clue": {
     "text": "Frank appeal to a writer",
     "enumeration": "4"
+   },
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "appeal",
+       "at": 6,
+       "gives": "O",
+       "note": "O is the word used in addressing or calling on someone, as in 'O Lord'"
+      },
+      {
+       "words": "a writer",
+       "at": 16,
+       "gives": "PEN",
+       "note": "a pen is an instrument that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Frank makes a plea to an author.",
+     "walkthrough": "'Frank' looks like a man's name or a candid request; on its own it is the adjective.",
+     "definitionFit": "Candid people hide nothing, so the two adjectives are interchangeable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
    }
   },
   {
@@ -358,6 +982,35 @@
    "clue": {
     "text": "Just the key to open an obsolete lock",
     "enumeration": "4"
+   },
+   "solution": "KAIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the key to open an obsolete lock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the key to open an obsolete lock",
+       "at": 0,
+       "note": "an out-of-date lock would want an equally out-of-date key, so an old spelling of that word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found the perfect tool for a lock no longer made.",
+     "walkthrough": "The thing that is obsolete is the spelling: dictionaries of older English record this form of 'key'.",
+     "definitionFit": "An obsolete spelling of 'key' is the fitting thing for an obsolete lock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "obsolete"
+    }
    }
   },
   {
@@ -374,6 +1027,35 @@
     "asPrinted": [
      "corposaint,"
     ]
+   },
+   "solution": "ELMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The corposaint, to coin a word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The corposaint, to coin a word",
+       "at": 0,
+       "note": "a corposant is the electrical glow seen on ships' masts, named from the Portuguese for holy body; the extra I turns its ending into saint and asks whose fire it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue-writer apologises for inventing a word.",
+     "walkthrough": "The coined word is the setter's respelling of 'corposant', a sailors' name for St Elmo's fire.",
+     "definitionFit": "The corposant is the fire of this saint, patron of Mediterranean sailors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coin"
+    }
    }
   },
   {
@@ -387,7 +1069,8 @@
    "clue": {
     "enumeration": "4,4",
     "missing": true
-   }
+   },
+   "solution": "LONESTAR"
   },
   {
    "number": 46,
@@ -400,6 +1083,35 @@
    "clue": {
     "text": "Ruminant makes attack if cut in two",
     "enumeration": "4"
+   },
+   "solution": "GOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruminant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO AT",
+     "parts": [
+      {
+       "words": "makes attack if cut in two",
+       "at": 9,
+       "note": "cut into two words of two letters each, it is a phrase meaning to attack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cud-chewing beast turns violent when sliced in half.",
+     "definitionFit": "This horned farm animal chews the cud, as cattle and sheep do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -413,6 +1125,35 @@
    "clue": {
     "text": "Sailor king, diminutive and forgetful",
     "enumeration": "3"
+   },
+   "solution": "ALF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor king, diminutive and forgetful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sailor king, diminutive and forgetful",
+       "at": 0,
+       "note": "the king is the one credited with founding the English navy, who forgot to watch the cakes; diminutive asks for the short form of his name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny monarch of the seas has a poor memory.",
+     "walkthrough": "'Sailor king' is the usual nickname of William IV, which is the false trail; 'forgetful' points to the Saxon king of legend who let the cakes burn.",
+     "definitionFit": "It is the pet form of Alfred, the ship-building Saxon king who forgot the cakes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "diminutive"
+    }
    }
   },
   {
@@ -426,7 +1167,8 @@
    "clue": {
     "enumeration": "7",
     "missing": true
-   }
+   },
+   "solution": "PELICAN"
   },
   {
    "number": 3,
@@ -439,6 +1181,40 @@
    "clue": {
     "text": "A duck for the ' blue '",
     "enumeration": "4"
+   },
+   "solution": "ANIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blue",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "duck",
+       "at": 2,
+       "gives": "NIL",
+       "note": "a duck is a batsman's score of nothing in cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Oxford or Cambridge cricketer, a 'blue', is out without scoring.",
+     "walkthrough": "In Britain a 'blue' is someone who has played sport for Oxford or Cambridge, which suits the cricketing duck; the quotation marks hide a colour.",
+     "definitionFit": "Indigo, the dye and the plant it comes from, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -452,6 +1228,44 @@
    "clue": {
     "text": "Sounds just the drink for an executioner",
     "enumeration": "5"
+   },
+   "solution": "COCOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COCOA",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an executioner",
+       "at": 26,
+       "gives": "KOKO",
+       "note": "Ko-Ko is the Lord High Executioner in Gilbert and Sullivan's comic opera The Mikado"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The beverage seems ideal for a hangman.",
+     "walkthrough": "The executioner is a comic one, the former tailor of Gilbert and Sullivan's Mikado.",
+     "definitionFit": "It is a hot chocolate beverage, commonly taken at bedtime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "executioner"
+    }
    }
   },
   {
@@ -465,6 +1279,32 @@
    "clue": {
     "text": "Claptrap",
     "enumeration": "5"
+   },
+   "solution": "HOKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claptrap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Claptrap",
+       "at": 0,
+       "note": "originally a showy device to catch applause in the theatre, now any pretentious nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, though both words began in the theatre.",
+     "definitionFit": "Both words mean nonsense, and both were used of stage material meant to win easy applause."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -478,7 +1318,8 @@
    "clue": {
     "enumeration": "9",
     "missing": true
-   }
+   },
+   "solution": "EVERGREEN"
   },
   {
    "number": 7,
@@ -491,6 +1332,34 @@
    "clue": {
     "text": "Triangles of widening stuff",
     "enumeration": "5"
+   },
+   "solution": "GORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Triangles of widening stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Triangles of widening stuff",
+       "at": 0,
+       "note": "stuff is cloth, and these three-cornered pieces are let into a garment to make it wider"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Geometric figures are made of some substance that keeps growing.",
+     "walkthrough": "'Stuff' is the old word for cloth, so this is dressmaking and not geometry.",
+     "definitionFit": "Dressmakers sew these triangular pieces of cloth into a skirt to widen it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -504,6 +1373,31 @@
    "clue": {
     "text": "Score a little slower",
     "enumeration": "3"
+   },
+   "solution": "RIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Score",
+      "at": 0,
+      "meaning": "a Scots verb meaning to scratch or cut a line in something"
+     },
+     {
+      "text": "a little slower",
+      "at": 6,
+      "meaning": "a shortened Italian direction in music telling the player to slacken the pace"
+     }
+    ],
+    "explanation": {
+     "surface": "The team's run-getting has lost some of its pace.",
+     "walkthrough": "'Score' might be a sporting total or a sheet of music; it is the verb for cutting a groove.",
+     "definitionFit": "One is a dialect verb for scratching a line, the other the musician's abbreviation of ritardando."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Score"
+    }
    }
   },
   {
@@ -517,6 +1411,32 @@
    "clue": {
     "text": "The 37D State",
     "enumeration": "5"
+   },
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 37D State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The 37D State",
+       "at": 0,
+       "note": "put the unclued light at 37 down in front of 'State' and you have the nickname of one of the American States"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital S matters: this is one of the United States, and the clue shows what the unclued lights are for.",
+     "definitionFit": "This north-western member of the Union, with Boise as its capital, is known by that nickname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -530,7 +1450,8 @@
    "clue": {
     "enumeration": "8",
     "missing": true
-   }
+   },
+   "solution": "PALMETTO"
   },
   {
    "number": 11,
@@ -543,6 +1464,35 @@
    "clue": {
     "text": "Its English equivalent is sometimes on board with 33A",
     "enumeration": "3"
+   },
+   "solution": "ECU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its English equivalent is sometimes on board with 33A",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its English equivalent is sometimes on board with 33A",
+       "at": 0,
+       "note": "the board is that of a dice game named after two of its symbols, a crown and the word at 33 across; the crown was also an English coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English counterpart sometimes goes to sea along with something else.",
+     "walkthrough": "'On board' suggests a ship, but it is the gaming board of Crown and Anchor, a sailors' dice game. The crown was a five-shilling coin.",
+     "definitionFit": "This old French silver coin corresponded to the English crown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -556,6 +1506,40 @@
    "clue": {
     "text": "Anne IV is back where Maria Theresa came from",
     "enumeration": "6"
+   },
+   "solution": "VIENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where Maria Theresa came from",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is back",
+       "at": 8,
+       "note": "is back means it has turned round, so the letters run from last to first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anne IV",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fourth Queen Anne has returned to the birthplace of an empress.",
+     "walkthrough": "There has never been an Anne IV; the Roman numeral supplies two ordinary letters.",
+     "definitionFit": "The Habsburg empress was born in this Austrian capital in 1717."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "IV"
+    }
    }
   },
   {
@@ -569,6 +1553,34 @@
    "clue": {
     "text": "This stuff is maudlin",
     "enumeration": "3"
+   },
+   "solution": "SOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This stuff is maudlin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This stuff is maudlin",
+       "at": 0,
+       "note": "put the wanted word in front of 'stuff' and you have the slang term for tear-jerking sentimental writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody dismisses a piece of writing as mawkish.",
+     "walkthrough": "'Stuff' is part of the phrase to be completed.",
+     "definitionFit": "Sentimental writing meant to draw tears is called by this word followed by 'stuff'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -582,7 +1594,8 @@
    "clue": {
     "enumeration": "9",
     "missing": true
-   }
+   },
+   "solution": "VOLUNTEER"
   },
   {
    "number": 20,
@@ -595,7 +1608,8 @@
    "clue": {
     "enumeration": "7",
     "missing": true
-   }
+   },
+   "solution": "PRAIRIE"
   },
   {
    "number": 24,
@@ -608,6 +1622,34 @@
    "clue": {
     "text": "As much as two Scotch hands can hold",
     "enumeration": "6"
+   },
+   "solution": "GOWPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As much as two Scotch hands can hold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As much as two Scotch hands can hold",
+       "at": 0,
+       "note": "Scotch marks a Scots dialect word, for the amount held in both palms cupped together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of whisky drinkers' hands are as full as they can be.",
+     "walkthrough": "'Scotch' labels the word as dialect; it has nothing to do with whisky.",
+     "definitionFit": "Scots speakers use this word for a double handful, the fill of both palms cupped together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scotch"
+    }
    }
   },
   {
@@ -621,6 +1663,39 @@
    "clue": {
     "text": "A Roman Catholic a bit round the bend",
     "enumeration": "3"
+   },
+   "solution": "ARC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit round the bend",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Roman Catholic",
+       "at": 2,
+       "gives": "RC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the Church of Rome is slightly mad.",
+     "walkthrough": "'Round the bend' is British slang for mad; take it literally, as geometry.",
+     "definitionFit": "A section of a circle's circumference is literally a piece of a curve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -634,6 +1709,35 @@
    "clue": {
     "text": "The deed of A and B; but C is looking after it",
     "enumeration": "6"
+   },
+   "solution": "ESCROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The deed of A and B; but C is looking after it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The deed of A and B; but C is looking after it",
+       "at": 0,
+       "note": "the deed is a legal document between two parties, kept by a third until some condition is met"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people have done something, and a third is left to deal with it.",
+     "walkthrough": "'Deed' looks like an act, but it is a legal document; the more familiar spelling of the word ends in W.",
+     "definitionFit": "It is a contract between two parties that a third person holds until its terms are met."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deed"
+    }
    }
   },
   {
@@ -647,7 +1751,8 @@
    "clue": {
     "enumeration": "6",
     "missing": true
-   }
+   },
+   "solution": "GOLDEN"
   },
   {
    "number": 29,
@@ -660,6 +1765,45 @@
    "clue": {
     "text": "Ur, in Asia, roughly, produces these creepers",
     "enumeration": "6"
+   },
+   "solution": "SAURIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these creepers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roughly, produces",
+       "at": 13,
+       "note": "something done roughly is not done in proper order, so the letters come out rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ur",
+       "at": 0
+      },
+      {
+       "words": "Asia",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient city yields a crop of climbing plants.",
+     "walkthrough": "Ur was an ancient city of Mesopotamia. The creepers sound like plants, but they are animals.",
+     "definitionFit": "Lizards and their kin, once classed together under this name, are reptiles, which means creeping things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creepers"
+    }
    }
   },
   {
@@ -673,6 +1817,35 @@
    "clue": {
     "text": "The pluckiest of a crazy family",
     "enumeration": "5"
+   },
+   "solution": "HARPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pluckiest of a crazy family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pluckiest of a crazy family",
+       "at": 0,
+       "note": "the family is a troupe of film comedians, and the pluckiest of them is the one who plucks the strings of an instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One member of an eccentric family is braver than all the rest.",
+     "walkthrough": "'Pluckiest' has nothing to do with courage: one of the Marx Brothers was famous for playing the harp.",
+     "definitionFit": "The silent Marx Brother played the harp, so he did more plucking than the others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pluckiest"
+    }
    }
   },
   {
@@ -686,6 +1859,45 @@
    "clue": {
     "text": "Ask in writing for masquerades",
     "enumeration": "5"
+   },
+   "solution": "MASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "masquerades",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writing",
+       "at": 7,
+       "gives": "MS",
+       "note": "MSS is the abbreviation for manuscripts"
+      },
+      {
+       "words": "Ask",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You must apply by letter if you want to attend fancy-dress parties.",
+     "definitionFit": "An old word for masked balls and the entertainments given at them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writing"
+    }
    }
   },
   {
@@ -699,6 +1911,35 @@
    "clue": {
     "text": "Not a word to establish identity",
     "enumeration": "5"
+   },
+   "solution": "HELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a word to establish identity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a word to establish identity",
+       "at": 0,
+       "note": "what many people say on picking up the telephone, which does not tell the caller who is speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to say anything that would prove who they are.",
+     "walkthrough": "'Not a word' sounds like silence, but something is said: a telephone greeting that leaves the caller none the wiser.",
+     "definitionFit": "People answer the telephone with this greeting, and it does not tell the caller who they are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "word"
+    }
    }
   },
   {
@@ -712,7 +1953,8 @@
    "clue": {
     "enumeration": "3",
     "missing": true
-   }
+   },
+   "solution": "GEM"
   },
   {
    "number": 39,
@@ -725,6 +1967,32 @@
    "clue": {
     "text": "Corrode",
     "enumeration": "3"
+   },
+   "solution": "EAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corrode",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Corrode",
+       "at": 0,
+       "note": "to wear a metal away little by little, as acid or rust does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay.",
+     "definitionFit": "Acid that wears metal away is said to do this to it, or to do it into it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -738,6 +2006,35 @@
    "clue": {
     "text": "Ruminant between one and two",
     "enumeration": "3"
+   },
+   "solution": "TEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruminant between one and two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ruminant between one and two",
+       "at": 0,
+       "note": "the numbers are its age in years: a sheep in its second year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast chews the cud just after lunch.",
+     "walkthrough": "'Between one and two' looks like a time of day, but it is an age in years.",
+     "definitionFit": "Farmers use this word for a sheep in its second year, aged between one and two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "between"
+    }
    }
   }
  ]
