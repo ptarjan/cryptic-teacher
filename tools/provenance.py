@@ -79,7 +79,6 @@ from urllib.parse import urlparse
 
 import puzzle_schema
 import groups
-import unannounced_signs
 from groups import cells, clue_holders, entry_id
 import series as series_table
 
@@ -730,6 +729,7 @@ def on_grid(puzzle, item):
     Not one the page keeps out of the grid (`notEntered`), nor one entered altered, but for a word only turned round: where the clue
     `builds` the letters entered, in an order of their own (Listener 2140), the grid does not tell the word.
     A word entered with a sign is told where the printed solution lists it beside the grid (unannounced_signs.printed)."""
+    import unannounced_signs   # here, for it reads source_rows, which imports puzzle_io, which imports this
     change = item.get("alteration") or {}
     steps = change.get("steps") or []
     return bool("openGrid" in puzzle or "columnWords" in puzzle) and not item.get("notEntered") \
