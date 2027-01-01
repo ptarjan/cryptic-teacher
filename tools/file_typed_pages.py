@@ -247,6 +247,10 @@ UNCLOSED_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)$")
 COUNT_STOP = re.compile(r"(?<=\d)\.(?=\d)")
 
 
+#: A count the page follows with more than one full stop, "(7)..": ink or a doubled stop after the clue's count.
+DOTTED_COUNT = re.compile(r"\s*\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)\s*(?:\.\s*){2,}$")
+
+
 def typed_clues(paths, moved=None):
     """held_copies.typed_clues, with a count the paper opens on "two word" for "two words" (SINGULAR_WORDS) read as it reads
     "(two words\u20143, 4)": the figures are the count and the bracket stays on the words as printed, "(two word)"."""
@@ -258,6 +262,8 @@ def typed_clues(paths, moved=None):
                 len(re.findall(r"\d+", m[2])) == enumeration.NUMBER_WORDS[m[1].lower()]:
             clues[light] = f"{text[:m.start()]}({m[1]} word)", re.sub(r"\s", "", m[2])
         elif not count and (m := UNCLOSED_COUNT.search(text or "")):
+            clues[light] = text[:m.start()], re.sub(r"\s", "", m[1])
+        elif not count and (m := DOTTED_COUNT.search(text or "")):
             clues[light] = text[:m.start()], re.sub(r"\s", "", m[1])
         elif count and (m := BRACKETED_COUNTS.search(text)):
             each = [re.sub(r"\s", "", part) for part in re.findall(r"\(([^)]*)\)", m[1])]

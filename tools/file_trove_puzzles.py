@@ -2672,6 +2672,16 @@ def solution_rung(parsed, d, day):
 UNCLUED = re.compile(r"(?i)^see (?:the )?preamble\s*(?:\(\s*(?:one|two|three|four|five|six) words?\s*\))?\s*\.?$")
 
 
+#: A whole typed clue that only points at other lights, "See 11 and 24.", with no count: clues() takes the numbers after
+#: the first only where a count follows them.
+SEE_OTHERS = re.compile(r"(?i)^(see \d{1,2}(?:\s*(?:across|down|ac|dn)\b)?)"
+                        r"(?:\s*(?:,|;|&|\band\b|\bor\b)\s*\d{1,2}(?:\s*(?:across|down|ac|dn)\b)?)+\s*\.?$")
+
+#: A typed clue that opens on a pointer's words and goes on as a clue of its own, "See 21. So here's a division (4)":
+#: clues() ends the clue at the pointer.
+SEE_OPENS = re.compile(r"(?i)^see \d{1,2}(?:\s*(?:across|down)\b)?\. +(?=[a-z])")
+
+
 def typed_lists(typed):
     """(parsed, None) of the clues readers typed off the article's pictures ({light id: (text, count or None)}), each put
     through clues() as a list of its own, else (None, why)."""
@@ -2689,6 +2699,14 @@ def typed_lists(typed):
         got, why = clues(f"{number} {text}{count_}")
         if not count_ and UNCLUED.match(text):  # parsed round a stand-in, its words the light's own as printed
             got, why = clues(f"{number} Unclued")
+            if one(got, why):
+                got[0]["text"] = text
+        if not count_ and (see := SEE_OTHERS.match(text)):  # parsed as its first pointer, its words as printed
+            got, why = clues(f"{number} {see.group(1)}.")
+            if one(got, why):
+                got[0]["text"] = text
+        if not one(got, why) and count_ and SEE_OPENS.match(text):  # parsed without those words, which stay its own
+            got, why = clues(f"{number} {SEE_OPENS.sub('', text)}{count_}")
             if one(got, why):
                 got[0]["text"] = text
         if not one(got, why):  # a bracket the setter prints inside the clue ("Union basher (18) ...") is not its count
