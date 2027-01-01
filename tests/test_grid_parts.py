@@ -307,6 +307,27 @@ def test_a_list_that_does_not_fit_its_diagram_is_held():
     assert "in the .loose" in page(BARRED, TOUCHING, TWO_PARTS, loose=LISTS, clues=SHARED)[1]
 
 
+def test_a_linked_clue_has_the_further_lights_of_its_diagram_as_its_group():
+    loose = (LISTS.replace("- [1] clue A1 across (3)", "- [1] & 3 down. joined A (6)")
+             .replace("- [3] clue A3 down (3)", "- [3] See A1 across")
+             .replace("- [1] clue B1 down (3)", "- [1] and 2. joined B.")
+             .replace("- [2] clue B2 down (3)\n", ""))
+    p, why = page(BARRED, TOUCHING, TWO_PARTS, loose=loose)
+    assert not why and faults(p) == [], (why, p and faults(p))
+    lit = by_label(p)
+    entry = {label: f"{e['number']}-{e['direction']}" for label, e in lit.items()}
+    assert lit["1A A"]["group"] == [entry["1A A"], entry["3D A"]] and lit["1A A"]["clue"] == {"text": "joined A", "enumeration": "6"}
+    assert lit["3D A"]["clue"]["text"] == "See A1 across" and "group" not in lit["3D A"]
+    assert lit["1D B"]["group"] == [entry["1D B"], entry["2D B"]] and lit["1D B"]["clue"] == {"text": "joined B."}
+    assert lit["2D B"]["clue"] == {"missing": True}
+    assert sum(entry["2D B"] in g["lights"] for g in p["clueGroups"]) == 1
+    for bad, why in ((loose.replace("(6)", "(7)"), "counts 7 letters, its lights have 6"),
+                     (loose.replace("See A1 across", "a clue of its own (3)"), "has a clue of its own"),
+                     (loose.replace("& 3 down", "& 9 down"), "no one light of its own")):
+        said = page(BARRED, TOUCHING, TWO_PARTS, loose=bad)[1]
+        assert why in (said or ""), (why, said)
+
+
 SPARSE = "1 0 0\n2 0 1\n3 1 0\n1 0 3\n2 0 5\n"
 SIDES = "part 0 0 3 3 left\npart 3 0 3 3 right\nclues listed\nunclued unnumbered\n"
 WORDS = ("# CLUES-LEFT\n- [1A] a clue (3)\n- [1DR] b clue (3)\n- [2] c clue (3)\n- [3R] d clue (3)\n"

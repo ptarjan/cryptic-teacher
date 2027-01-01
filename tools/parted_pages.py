@@ -62,6 +62,10 @@ CLUES = ("shared", "split", "each", "listed", "in order", "loose", "not entered"
 LISTED = re.compile(r"(\d+)([AD]?)(R?)")
 #: Between two clues of a "clues split" line.
 BETWEEN = re.compile(r"\s+:\s+")
+#: The further lights of a linked clue, set between its number and its words and closed by a stop: "2 and 3. See heading.",
+#: "9 & 15 down. Liner ...".
+LINKED = re.compile(r"(?:(?:&|and\b|,)\s*\d+(?:\s+(?:across|down)\b)?\s*)+\.(?=\s|$)\s*")
+LINK = re.compile(r"(\d+)(?:\s+(across|down))?")
 
 
 def read_parts(path):
@@ -239,8 +243,11 @@ def listed_keys(lines, parts):
 def lay_listed(lines, puzzle, may, size):
     """({light's start: its clue}, the `offGrid` items, the lists as [(heading, [light's start])], {the lights entered
     backwards}, None) of a page with a list for each part, or (None, None, None, None, why). `may`: {(name, direction):
-    [(direction, first square)]}, the lights of each name; `size`: {light: length}."""
-    own, items, lists, back, heading = {}, [], [], set(), None
+    [(direction, first square)]}, the lights of each name; `size`: {light: length}.
+
+    A clue that names further lights of its part (LINKED) has them as its "group", after its own light, and they are
+    cut from its words; its count is the group's. Such a light has no line of its own, or only a pointer ("See ...")."""
+    own, items, lists, back, heading, links = {}, [], [], set(), None, []
 
     def held(why):
         return None, None, None, None, why
@@ -257,23 +264,46 @@ def lay_listed(lines, puzzle, may, size):
             return held(f"the list {heading!r} of a diagram is typed after one that names none")
         said = f"[{line.get('label')}] of {heading!r}"
         found = [at for to in ("across", "down") if way in (None, to) for at in may.get((name, to), ()) if grid_parts.holds(part, *at[1])]
-        count = counted(line["clue"])
-        if len(found) > 1:      # the page's count tells which way, where the lights differ
+        clue, count, tails = line["clue"], counted(line["clue"]), []
+        if linked := LINKED.match(clue.get("text") or ""):
+            tails = LINK.findall(linked[0])
+            clue = {**clue, "text": clue["text"][linked.end():]}
+        if len(found) > 1 and not tails:      # the page's count tells which way, where the lights differ
             found = [at for at in found if size[at] == count] or found
         if len(found) != 1 or line.get("noAnswer"):
             return held(f"the clue {said} is of {'no light with a clue' if not found else 'a number that starts a light each way'}")
         at = found[0]
         if at in own:
             return held(f"two clues {said} for one light")
-        if count and count != size[at]:
+        if tails:
+            links.append((said, at, count, part, tails))
+        elif count and count != size[at]:
             return held(f"the clue {said} counts {count} letters, its light has {size[at]}")
-        own[at] = line["clue"]
+        own[at] = clue
         if backwards:
             back.add(at)
         if "heading" in line:
             lists.append((heading, []))
         lists[-1][1].append(at)
-    if lost := [" ".join(key) for key, lights in may.items() if set(lights) - set(own)]:
+    silent, taken = set(), set()
+    for said, head, count, part, tails in links:
+        group = [head]
+        for name, way in tails:
+            way = way or head[0]
+            lights = [at for at in may.get((name, way), ()) if grid_parts.holds(part, *at[1])]
+            if len(lights) != 1 or lights[0] in taken or lights[0] in group:
+                return held(f"the clue {said} links {name} {way}, which is no one light of its own")
+            tail = lights[0]
+            if tail not in own:
+                silent.add(tail)
+            elif "group" in own[tail] or not (own[tail].get("text") or "").startswith("See "):
+                return held(f"the clue {said} links {name} {way}, which has a clue of its own")
+            group.append(tail)
+        taken.update(group)
+        if count and count != (held_by := sum(size[at] for at in group)):
+            return held(f"the clue {said} counts {count} letters, its lights have {held_by}")
+        own[head] = {**own[head], "group": group}
+    if lost := [" ".join(key) for key, lights in may.items() if set(lights) - set(own) - silent]:
         return held(f"lights with no clue that are not told unclued: {', '.join(lost[:5])}")
     if lost := [p["name"] for p in puzzle["numberedParts"] if not any(grid_parts.holds(p, *at) for _, at in own)]:
         return held(f"no list names the diagram {lost[0]!r}")
@@ -464,7 +494,10 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
         own, items, why = lay(lines, may, told, size)
     if why:
         return None, (), why
-    given = {ids[at]: clue for at, clue in own.items()} | {lid: {"text": "", "noCluePrinted": True} for lid in bare}
+    # a linked clue's further light with no line of its own is printed with no clue (lay_listed)
+    bare |= {ids[at] for clue in own.values() for at in clue.get("group", ()) if at not in own}
+    given = {ids[at]: {**clue, "group": [ids[a] for a in clue["group"]]} if "group" in clue else clue
+             for at, clue in own.items()} | {lid: {"text": "", "noCluePrinted": True} for lid in bare}
     puzzle = fgl.build({**laid, "clues": given}, rg.shut(rows, runs), rows, runs)
     for e in puzzle["entries"]:
         at, lid = (e["direction"], (e["position"]["y"], e["position"]["x"])), f"{e['number']}-{e['direction']}"
