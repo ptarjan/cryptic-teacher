@@ -135,6 +135,9 @@ Where the page has the solver add the blocks of an empty grid (tools/added_block
 prints, held to all the preamble says of them, and each clue has the light its list gives it between them, held to its count and, with the
 letters' values typed in the grid's `note`, to its sum.
 
+Where the solver blacks out a fleet of ships and a clue leads "either to the light or to the name of the ship" (tools/fleet.py, Listener
+1919), the blocks are those the solution prints, and --lines gives the answer of every line and "by", the model that worked the names out.
+
 An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). Radials a preamble has read in and out
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
 (tools/lettered_sums.py); so is a clue line that is a sum on the squares of a magic square of whole numbers and halves, whose halves are
@@ -172,6 +175,7 @@ import clash_symbols
 import column_words
 import enumeration
 import file_blog_puzzles
+import fleet
 import full_squares
 import page_rules
 import paired_letters
@@ -951,7 +955,7 @@ def typed_grid(puzzle, grids):
     else:
         want = archive.trove_solution_ocr.puzzle_grid(puzzle)
     # drawn blank, and printed black in the solution
-    if black := left_empty(puzzle) if added_blocks.stated(puzzle) else open_grid.blacked(puzzle):
+    if black := left_empty(puzzle) if added_blocks.printed(puzzle) else open_grid.blacked(puzzle):
         want = ["".join("#" if (x, y) in black else ch for x, ch in enumerate(row)) for y, row in enumerate(want)]
     if ["".join("#" if ch == "#" else "." for ch in r) for r in rows] != want:
         off = [f"row {i + 1}" for i, w in enumerate(want)
@@ -1424,7 +1428,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if open_grid.two_fills(puzzle) and not puzzle.get(full_squares.KEY):    # the solver fills in the blacks its solution prints
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in open_grid.two_fill_blacks(
                 puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
-        if added_blocks.stated(puzzle) and not puzzle.get(full_squares.KEY):    # the solver's blocks are those its solution prints
+        if added_blocks.printed(puzzle) and not puzzle.get(full_squares.KEY):    # the solver's blocks are those its solution prints
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in added_blocks.blacks(
                 puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
@@ -1456,6 +1460,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         judged, bad, told = annotation.puzzle_as_read(puzzle), [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_, whole, paths = dict(answers), {}, {}
+        ships = set()       # the lines whose answers are names the print does not show
         if "columnWords" in puzzle:
             laid, bad = column_words.answered(puzzle, puzzle_integrity.grid_of(puzzle), answers, told)
             if bad:
@@ -1513,6 +1518,19 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 out["refused"].append((pid, why))
                 continue
             fill_ = whole | fill_
+        elif told and fleet.stated(puzzle):      # a clue whose square is in a ship leads to its name, and any other to its light
+            solver = told.pop("by", None) or solver
+            asked = {cid for cid, _ in groups.off_grid(puzzle)}
+            ships, why = fleet.lay(puzzle, left_empty(puzzle), {at: ch for e in puzzle["entries"] for at, ch in zip(
+                [sq for sq in squares(e) if sq not in left_empty(puzzle)], answers[entry_id(e)].replace("/", ""))}, told) if set(told) == asked else (
+                None, f"--lines gives {len(told)} answers, and the page has {len(asked)} clues")
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            for cid, item in groups.off_grid(puzzle):
+                if cid in ships:
+                    item["notEntered"] = True
+            fill_ = {lid: {"answer": word} for lid, word in (answers | told).items()}
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
             told = {**page_rules.leaders(puzzle, told), **told} if page_rules.stated(puzzle) else told
@@ -1648,7 +1666,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if visited:
             puzzle["solutions"]["visits"] = {"rows": visits}
         # what the print does not show: a model's answers from the clues, and sums
-        unshown = provenance.unprinted_lines(puzzle, {*told, *whole} - {*summed})
+        unshown = provenance.unprinted_lines(puzzle, {*told, *whole} - {*summed} - ships)
         marked = puzzle["solutions"].pop("workedOut", {})
         by = {cid: "sum" if cid in summed else solver or marked.get(cid) for cid in unshown}
         if by := {cid: who for cid, who in by.items() if who}:      # one nobody is known to have worked out is refused below

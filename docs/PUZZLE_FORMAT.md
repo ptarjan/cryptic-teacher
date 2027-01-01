@@ -2715,6 +2715,9 @@ tree.
   (`source_rows.blocks_stated`), and such a page without it is refused. A page may have `barsToAdd` too (Listener 4145).
   A `plain` page with no bars whose clues are numbered, or "clued in numerical order", is filed from its printed solution by `hand_answers.py --grids`
   (`tools/added_blocks.py`, Listeners 2997 and 3710): the blocks printed there are its `fullSquares`, and its lines are answered by the runs between them.
+  Where the blocks are a fleet of ships and a clue leads "either to the light or to the name of the ship" (`tools/fleet.py`, Listener 1919), an
+  `either` page is filed so too. A solved one has the ships its preamble counts, none touching, and one clue for each ship and each light, its label a
+  square of it. A clue that leads to a ship is `notEntered`, never before the page is solved, and its name is in `solutions.workedOut`.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights

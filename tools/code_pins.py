@@ -1446,6 +1446,11 @@ STANDS = {
     # only of a puzzle whose openGrid way is `tours`, 5 filed, and only once its letters are in: no kept read or join comes out otherwise
     "4251b800ec8228ed": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
     "4c13d1167f761897": "41cec7d05018196a",  # file_gale_listener's join_key
+    # A fleet of ships to black out (tools/fleet.py, Listener 1919): added_blocks_faults and loose_faults, checks of a whole puzzle. Reasoned,
+    # not measured: both edits act only where fleet.stated() finds an `either` page with `blocksToAdd` and its three sentences, and there only
+    # once a clue line is `notEntered` or the page is solved, which a read or a join writes on no page.
+    "968e3b7404121148": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
+    "4b4efafeb2f1032e": "41cec7d05018196a",  # file_gale_listener's join_key
 }
 
 

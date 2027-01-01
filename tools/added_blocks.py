@@ -18,6 +18,7 @@ A page that says none of this of its lights' order is refused: nothing tells whi
 import re
 from itertools import groupby
 
+import fleet
 import lettered_sums
 
 AXES = re.compile(r"\bblocked (?:cells|squares) lie symmetrically about the vertical and horizontal axes\b", re.I)
@@ -41,10 +42,15 @@ def stated(puzzle):
     return (puzzle.get("openGrid") or {}) == {"way": "plain"} and puzzle.get("blocksToAdd") is True and "bars" not in puzzle
 
 
+def printed(puzzle):
+    """Whether the blocks of `puzzle` are those its printed solution shows: a stated() page, or one of a fleet of ships."""
+    return stated(puzzle) or fleet.stated(puzzle)
+
+
 def blacks(puzzle, grids):
     """The (x, y) of the squares black in every one of `grids` (each a reader's rows, "#" a black), or an empty set where two differ."""
     dark = {frozenset((x, y) for y, row in enumerate(grid) for x, ch in enumerate(row) if ch == "#") for grid in grids}
-    return set(dark.pop()) if stated(puzzle) and len(dark) == 1 else set()
+    return set(dark.pop()) if printed(puzzle) and len(dark) == 1 else set()
 
 
 def values(notes):

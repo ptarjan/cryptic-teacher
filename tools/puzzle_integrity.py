@@ -233,6 +233,7 @@ import drawn_art
 import entry_method
 import enumeration
 import errata
+import fleet  # ships to black out, whose names some clues lead to
 import full_squares
 import grid_halfturn
 import cube  # solid
@@ -2619,6 +2620,7 @@ def loose_faults(puzzle):
             and not (all(item.get("notEntered") for item in items)
                      and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])) \
             and not grid_parts.outside(puzzle) and not grid_parts.keywords_apart(puzzle) and not open_grid.apart_said(puzzle) \
+            and not fleet.stated(puzzle) \
             and puzzle.get(square_values.KEY) != square_sums.KIND:    # each such line is a sum, worked out (square_sums.faults)
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     ways = [key and key[1] for key in grid_parts.line_keys(items)]
@@ -3173,7 +3175,7 @@ def added_blocks_faults(puzzle):
     if "blocksToAdd" not in puzzle:
         return ["no `blocksToAdd`, and the preamble says the solver blacks out squares"] if blocks_stated(puzzle) else []
     return ([] if blocks_stated(puzzle) or ADDS_BLOCKS.search(puzzle.get("preamble") or "") else ["`blocksToAdd`, and the preamble speaks of no squares to black out"]) \
-        + (["`blocksToAdd` on a `board`"] if "board" in puzzle else [])
+        + (["`blocksToAdd` on a `board`"] if "board" in puzzle else []) + fleet.faults(puzzle)
 
 
 def check_extra_cells(puzzle, flags):
