@@ -2621,6 +2621,15 @@ def test_a_turning_answer_goes_by_its_own_points_of_the_compass():
     assert len(open_grid.turns_faults(page())) == 1
 
 
+def test_a_hexagon_side_bar_stands_between_two_neighbours():
+    """The Listener No 2917 prints its bars on single sides: [line, place, line, place]."""
+    grid = {"shape": "hex", "lines": [[0, "1 . 2"]], "bars": [[0, 0, 0, 1]]}
+    puzzle, why = typed_boards.six_sided_puzzle({"1-2": ("Clue", "2")}, grid)
+    assert why is None, why
+    assert puzzle["board"]["bars"] == [[0, 0, 1, 0]], puzzle["board"]
+    assert "do not touch" in typed_boards.six_sided_puzzle({"1-2": ("Clue", "2")}, {**grid, "bars": [[0, 0, 0, 2]]})[1]
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

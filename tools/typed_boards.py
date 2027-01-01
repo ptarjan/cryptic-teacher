@@ -158,7 +158,8 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: numbers no clue leads to, and `italic` the clues printed in italics.
 #: Where the clues of a grid of hexagons are named by two numbers ("3-14"), each light runs straight from the one to the
 #: other and none goes round a number; "1-35 and 2-36" is one answer over two lights. `cuts` lists the pairs of numbers
-#: with a thick side between them.
+#: with a thick side between them; `bars` lists any two
+#: neighbouring hexagons with one, [line, place, line, place] from 0.
 #:
 #: Cells of any other shape are {"shape": "tiles", ...}, the `board` just as the puzzle file holds it (docs/PUZZLE_FORMAT.md);
 #: the page's clues and lights are typed as those of a grid of squares (--readings, --lists), and seen_shapes() lays it on them;
@@ -269,19 +270,19 @@ def board_words(typed, grid):
         if not eye.get(k) and all(k in t["clues"] and not t["clues"][k].get("clue") for t in typed.values())}
     for name, t in sorted(typed.items()):
         labels = {k: re.sub(r"\s*[-\u2010-\u2015]\s*", "-", v).strip(" .") for k, v in (t.get("labels") or {}).items() if v}
-        names = {k: v for k, v in labels.items() if "shape" in grid and BETWEEN.fullmatch(v)}
+        names = {k: v.rstrip("*") for k, v in labels.items() if "shape" in grid and BETWEEN.fullmatch(v.rstrip("*"))}
         if said := {k: v for k, v in labels.items() if k not in names and re.sub(r"[\s.]", "", v) != k
                     and not ("shape" in grid and v == starred(k))}:   # a star beside the number goes with the clue's words
             return None, None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
         for k, clue in t["clues"].items():
             if k in blank:
                 continue
-            k = names.get(k, k)
+            said_as, k = k, names.get(k, k)
             light = numbers.setdefault(k, f"{len(numbers) + 1}-down")  # settled() keys a light by number and direction
             words, count = seen if isinstance(seen := eye.get(k), list) else (seen or clue.get("clue") or "", clue.get("enum"))
             count = count and re.sub(r"^\d+ words:\s*(?=\d+,)", "", count)  # "5 words: 4, 5, 3, 3, 9"
             count = count and re.sub(r",\s+(?=\d)", ",", count)
-            if "shape" in grid and labels.get(k) == starred(k) and not words.startswith("*"):
+            if "shape" in grid and labels.get(said_as) in (starred(k), f"{k}*") and not words.startswith("*"):
                 words = f"*{words}"
             read.setdefault(name, {})[light] = file_typed_pages.in_the_words((words, count))
     if stray := sorted(set(eye) - set(numbers)):
@@ -400,6 +401,11 @@ def six_sided_puzzle(clues, grid):
     bars = {tuple(sorted((at, (at[0] + dx, at[1] + dy)))) for at in (placed[i, k] for i, k in grid.get("thick") or ())
             for dx, dy in number_rings.SIX if (at[0] + dx, at[1] + dy) in squares}
     bars |= {tuple(sorted(numbers[str(k)] for k in pair)) for pair in grid.get("cuts") or ()}
+    for a, b, c, d in grid.get("bars") or ():
+        (x, y), (u, v) = placed[a, b], placed[c, d]
+        if (u - x, v - y) not in number_rings.SIX:
+            return None, f"held: a bar stands between two squares that do not touch: {[a, b, c, d]}"
+        bars.add(tuple(sorted(((x, y), (u, v)))))
     for e in entries:
         (first, second), across = e["cells"][:2], e["direction"] == "across"
         if straight and second == {"x": first["x"] + across, "y": first["y"] + (not across)}:
