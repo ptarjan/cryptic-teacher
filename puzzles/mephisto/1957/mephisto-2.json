@@ -29,8 +29,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "52 entries, 130 crossings, 0 conflicts",
+  "looked": {
+   "7-down": {
+    "answer": "KERRY",
+    "sure": 96,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "AGONIST",
+    "sure": 96,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "MYRRH",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "LYRA",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "LEA",
+    "sure": 88,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "OCTOBER",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "RUNG",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CODLING",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "IAN",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "TOSTI",
+    "sure": 97,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "BALLADS",
+    "sure": 94,
+    "flag": false
+   },
+   "40-across": {
+    "answer": "IONIA",
+    "sure": 97,
+    "flag": false
+   },
+   "41-down": {
+    "answer": "ODE",
+    "sure": 88,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "ANTEPRANDIAL",
+    "sure": 96,
+    "flag": false
+   },
+   "45-across": {
+    "answer": "SERGEANT",
+    "sure": 91,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +126,60 @@
    "clue": {
     "text": "A disorderly fellow has cut up the bird; it's the same bird, however.",
     "enumeration": "8"
+   },
+   "solution": "LAVEROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's the same bird, however",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has cut up",
+       "at": 20,
+       "note": "something cut up is in bits, so the letters are mixed in with one another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A disorderly",
+         "at": 0,
+         "note": "disorderly means out of order, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellow",
+         "at": 13,
+         "gives": "COVE",
+         "note": "cove is old British slang for a chap"
+        }
+       ]
+      },
+      {
+       "words": "the bird",
+       "at": 31,
+       "gives": "LARK",
+       "note": "a lark is a small songbird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rowdy has butchered a bird that turns out to be unharmed.",
+     "walkthrough": "The bird is cut in two places: its own letters stay in order, and the rearranged fellow goes in as two pairs. The definition then says the long word names the same species.",
+     "definitionFit": "This is the old and Scottish name of the skylark, so the bird has only changed its spelling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -56,6 +193,58 @@
    "clue": {
     "text": "Pig or hog astray; take it to the pound; but that's a puzzle.",
     "enumeration": "9"
+   },
+   "solution": "LOGOGRIPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a puzzle",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take it to the",
+       "at": 19,
+       "note": "taking one thing to another brings the two side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pound",
+       "at": 34,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound sterling, from the Latin libra"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 11,
+         "note": "astray means wandering from the proper place, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pig or hog",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal has got loose and should be handed in at the enclosure for strays.",
+     "walkthrough": "The 'pound' looks like the pen for lost animals, but it is the money.",
+     "definitionFit": "It is a riddle in verse, in which a word is guessed from clues to other words made of its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -69,6 +258,12 @@
    "clue": {
     "text": "One era seems to envelop another; it's a heresy, and completely elementary.",
     "enumeration": "11"
+   },
+   "solution": "ABECEDARIAN",
+   "annotationWithheld": {
+    "why": "One era seems to envelop another; it's a heresy, and completely elementary: ABECEDARIAN fits the definition and could be AD round another era plus ARIAN, but that leaves BECE, which is no era (BCE has one E fewer), so the wordplay is not accounted for",
+    "clue": "One era seems to envelop another; it's a heresy, and completely elementary.",
+    "answer": "ABECEDARIAN"
    }
   },
   {
@@ -82,6 +277,48 @@
    "clue": {
     "text": "Openings; study them for women.",
     "enumeration": "5"
+   },
+   "solution": "VENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Openings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "them",
+       "at": 16,
+       "note": "them stands for the word wanted, so the other piece has to come off a longer word to leave it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for women",
+       "at": 21,
+       "gives": "CONVENTS",
+       "note": "convents are religious houses for women"
+      },
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women are advised to look closely at job vacancies.",
+     "walkthrough": "Read it as an instruction: put 'study' in front of the word wanted and you have places for women.",
+     "definitionFit": "These are holes or slits that let air or smoke through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Openings"
+    }
    }
   },
   {
@@ -95,6 +332,49 @@
    "clue": {
     "text": "The heart of 7.",
     "enumeration": "3"
+   },
+   "solution": "ERR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The heart of 7",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The heart of",
+       "at": 0,
+       "note": "the heart of something is its centre, so only the middle letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7",
+       "at": 13,
+       "gives": "KERRY",
+       "note": "7 is the answer to 7 down"
+      },
+      {
+       "gives": "K"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody points to the core of a number.",
+     "walkthrough": "There is no separate definition: the clue simply says which letters of another answer fill this light.",
+     "definitionFit": "The clue describes the light itself: these three letters are exactly the centre of another answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -108,6 +388,53 @@
    "clue": {
     "text": "Painter has to carry up the vessel.",
     "enumeration": "7"
+   },
+   "solution": "RAEBURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "up in a down clue means the letters climb the column, so they read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "carry",
+         "at": 15,
+         "gives": "BEAR",
+         "note": "to bear something is to carry it"
+        }
+       ]
+      },
+      {
+       "words": "the vessel",
+       "at": 24,
+       "gives": "URN",
+       "note": "an urn is a vase or vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is made to lug a boat or a pot upstairs.",
+     "walkthrough": "'Painter' can also be a boat's rope, which goes with 'vessel', but here it is an artist.",
+     "definitionFit": "Sir Henry, a Scottish portraitist who lived from 1756 to 1823, is the artist meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -121,6 +448,40 @@
    "clue": {
     "text": "Mysterious as it may be, it's more apparent in comedy than tragedy.",
     "enumeration": "2"
+   },
+   "solution": "OM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mysterious as it may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it's more apparent in",
+       "at": 25,
+       "note": "something apparent in the words can be seen there, so look along their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comedy than tragedy",
+       "at": 47
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic finds that some puzzling quality shows itself better in funny plays than in sad ones.",
+     "walkthrough": "The comparison is literally true of the spelling: one word has the two letters together and the other does not.",
+     "definitionFit": "It is the sacred syllable chanted in Hindu and Buddhist prayer, held to have a mystical meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apparent"
+    }
    }
   },
   {
@@ -134,6 +495,34 @@
    "clue": {
     "text": "It gave us the Blues.",
     "enumeration": "5"
+   },
+   "solution": "KERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gave us the Blues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gave us the Blues",
+       "at": 0,
+       "note": "the Blues here are dogs, a breed of terrier with a bluish coat named after its home county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Blues' suggests music or low spirits, and so the American South; the place is an Irish county.",
+     "definitionFit": "This county in south-west Ireland is the home of a blue-coated terrier that carries its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blues"
+    }
    }
   },
   {
@@ -147,6 +536,41 @@
    "clue": {
     "text": "Local colour in the Forest of Arden.",
     "enumeration": "4"
+   },
+   "solution": "FARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 13,
+       "note": "in the words that follow, the letters wanted stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Forest of Arden",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's woodland in 'As You Like It' has plenty of regional character.",
+     "walkthrough": "'Local colour' suggests regional atmosphere; here it is colour put on one place, the face.",
+     "definitionFit": "It is an old word for face paint, which is colour applied to one spot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Local"
+    }
    }
   },
   {
@@ -160,6 +584,48 @@
    "clue": {
     "text": "She might get a penny, but not honestly.",
     "enumeration": "4"
+   },
+   "solution": "FRAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "might get",
+       "at": 4,
+       "note": "what she might get is not hers yet, so it has to come off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not honestly",
+       "at": 27,
+       "gives": "FRAUD",
+       "note": "fraud is the way of getting something that is not honest"
+      },
+      {
+       "words": "a penny",
+       "at": 14,
+       "gives": "D",
+       "note": "d was the abbreviation for a penny in Britain's old money, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman could pick up a small coin by crooked means.",
+     "walkthrough": "The clue runs forwards from the answer: give her the old penny and you have a dishonest business.",
+     "definitionFit": "It is the German word for a married woman, so 'she' covers it loosely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penny"
+    }
    }
   },
   {
@@ -173,6 +639,33 @@
    "clue": {
     "text": "A competitor in the Olympic Games.",
     "enumeration": "7"
+   },
+   "solution": "AGONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A competitor in the Olympic Games",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A competitor in the Olympic Games",
+       "at": 0,
+       "note": "think of the original contests at Olympia in ancient Greece, not the modern event"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The modern Games are the false trail; the word belongs to the ancient Greek ones.",
+     "definitionFit": "The Greek word for one who contended for a prize at the ancient public contests, such as an athlete."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Olympic"
+    }
    }
   },
   {
@@ -186,6 +679,12 @@
    "clue": {
     "text": "Where's 33? She's left the dragon disguised.",
     "enumeration": "3"
+   },
+   "solution": "DUE",
+   "annotationWithheld": {
+    "why": "Where's 33? She's left the dragon disguised: DUE is DUENNA (the dragon) less a disguised NAN (33), but no word of the clue defines DUE",
+    "clue": "Where's 33? She's left the dragon disguised.",
+    "answer": "DUE"
    }
   },
   {
@@ -199,6 +698,64 @@
    "clue": {
     "text": "It's over in Germany by morning; it's a rum age, too, in a way, for going to the play.",
     "enumeration": "12"
+   },
+   "solution": "OBERAMMERGAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for going to the play",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means beside, so the next piece stands alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "over in Germany",
+       "at": 5,
+       "gives": "OBER",
+       "note": "ober is a German word for over or upper"
+      },
+      {
+       "words": "morning",
+       "at": 24,
+       "gives": "AM",
+       "note": "am is the abbreviation for the hours before noon"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "too, in a way",
+         "at": 49,
+         "note": "in a way means after a fashion, so the letters take a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rum age",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange period in German history finishes before noon, and people set off for the theatre.",
+     "walkthrough": "The play is the Passion Play, staged by the people of a Bavarian village every ten years.",
+     "definitionFit": "This Bavarian village is where audiences travel to see its famous Passion Play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -212,6 +769,30 @@
    "clue": {
     "text": "Alias a sweet girl, and fragrant.",
     "enumeration": "5"
+   },
+   "solution": "MYRRH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alias a sweet girl",
+      "at": 0,
+      "meaning": "sweet cicely is a white-flowered plant, and this is another name for it"
+     },
+     {
+      "text": "fragrant",
+      "at": 24,
+      "meaning": "the scented resin that the Wise Men brought along with gold and frankincense"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'sweet girl' is a plant with a girl's name, sweet cicely. 'Fragrant' is an adjective where the answer is a noun, so it only describes the thing.",
+     "definitionFit": "It is another name of the plant sweet cicely, and also an aromatic resin used in perfume and incense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
    }
   },
   {
@@ -225,6 +806,42 @@
    "clue": {
     "text": "What is Alan doing in here?",
     "enumeration": "11"
+   },
+   "solution": "ANGLOINDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is Alan doing in here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What is",
+       "at": 0,
+       "note": "the question asks what the next words amount to, so their letters are to be worked into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alan doing in",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody wants to know why Alan has walked into the room.",
+     "walkthrough": "There is no separate definition: 'here' is the light itself, and the clue asks what the three words before it make.",
+     "definitionFit": "The light holds precisely the letters of the three words, so it shows what becomes of him there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "doing"
+    }
    }
   },
   {
@@ -238,6 +855,35 @@
    "clue": {
     "text": "A high engineering officer of a sort.",
     "enumeration": "5"
+   },
+   "solution": "GENRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GEN RE",
+     "parts": [
+      {
+       "words": "A high engineering officer",
+       "at": 0,
+       "note": "a general is a high officer, shortened to Gen, and RE stands for the Royal Engineers, a British Army corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior army engineer is not quite the real thing.",
+     "walkthrough": "'Of a sort' sounds like a sneer at the officer, but 'a sort' is the definition.",
+     "definitionFit": "It is a kind or category, especially of art, film or writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -251,6 +897,34 @@
    "clue": {
     "text": "Essential, no doubt, to the music of the spheres.",
     "enumeration": "4"
+   },
+   "solution": "LYRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential, no doubt, to the music of the spheres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Essential, no doubt, to the music of the spheres",
+       "at": 0,
+       "note": "the spheres are the heavens, so think of a musical instrument seen among the stars"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The music of the spheres was the harmony that the ancients thought the moving heavens made.",
+     "definitionFit": "It is the constellation of the harp, containing the star Vega, so the sky's own musical instrument."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spheres"
+    }
    }
   },
   {
@@ -264,6 +938,33 @@
    "clue": {
     "text": "London river (unofficial).",
     "enumeration": "3"
+   },
+   "solution": "LEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London river (unofficial)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "London river (unofficial)",
+       "at": 0,
+       "note": "the river joins the Thames in east London and its name has two spellings, of which this is the less official"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Official bodies have long spelt the name with a double E, which is why the clue adds its bracket.",
+     "definitionFit": "A tributary of the Thames in east London, in the spelling that the official navigation does not use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unofficial"
+    }
    }
   },
   {
@@ -277,6 +978,49 @@
    "clue": {
     "text": "So 24's no levy on it",
     "enumeration": "3"
+   },
+   "solution": "ONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So 24's no levy on it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 8,
+       "note": "no means without, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24's",
+       "at": 3,
+       "gives": "ONERATE",
+       "note": "24 is the answer to 24 down"
+      },
+      {
+       "words": "levy",
+       "at": 11,
+       "gives": "RATE",
+       "note": "a rate is a tax, such as the old British property tax paid to the local council"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An item turns out to be free of duty.",
+     "walkthrough": "There is no separate definition: 'it' is the light itself, what is left of 24 down when the tax has gone.",
+     "definitionFit": "The clue describes the light itself, the part of 24 down that remains once the tax is lifted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "levy"
+    }
    }
   },
   {
@@ -290,6 +1034,30 @@
    "clue": {
     "text": "Certainly not a short drink; it lasts for weeks.",
     "enumeration": "7"
+   },
+   "solution": "OCTOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not a short drink",
+      "at": 0,
+      "meaning": "a strong ale was traditionally brewed in autumn and named after the time of its brewing; beer is a long drink, not a short"
+     },
+     {
+      "text": "it lasts for weeks",
+      "at": 29,
+      "meaning": "a stretch of thirty-one days, which is more than four weeks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Britain a 'short' is a small glass of spirits. Both halves seem to describe one very slow drink.",
+     "definitionFit": "It is both a strong ale brewed in autumn and the month that gives the ale its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -303,6 +1071,58 @@
    "clue": {
     "text": "The poet isn't mannerless but turns to first.",
     "enumeration": "5"
+   },
+   "solution": "OTWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 39,
+       "note": "first means this piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 30,
+         "note": "turns means goes round the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "isn't mannerless",
+       "at": 9,
+       "gives": "WAY",
+       "note": "a way is a manner, so somebody with one is not mannerless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse is polite enough, but always wants to go at the head of the queue.",
+     "walkthrough": "'To' looks like a joining word, but it is the piece that turns.",
+     "definitionFit": "Thomas, the Restoration writer of verse and of the tragedy 'Venice Preserv'd', is the one meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -316,6 +1136,29 @@
    "clue": {
     "text": "Sounded out of step.",
     "enumeration": "4"
+   },
+   "solution": "RUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounded",
+      "at": 0,
+      "meaning": "what a bell has done when it has been heard"
+     },
+     {
+      "text": "step",
+      "at": 15,
+      "meaning": "one of the crosspieces you climb on a ladder"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Out of step' is a marching phrase to be broken up: only 'step' counts.",
+     "definitionFit": "A bell that has sounded has been this, and it is also a bar of a ladder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    }
    }
   },
   {
@@ -329,6 +1172,59 @@
    "clue": {
     "text": "The making of a battle about a woman on the board.",
     "enumeration": "9"
+   },
+   "solution": "TABLESALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the board",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "The making of a",
+         "at": 0,
+         "note": "making means constructing, so the letters are material to be built into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "battle",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "a woman",
+       "at": 29,
+       "gives": "SAL",
+       "note": "Sal is a short form of the name Sally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two chess players are about to go to war over the queen.",
+     "walkthrough": "The board is not for chess: it is the old word for a dining surface, as in 'bed and board'.",
+     "definitionFit": "A board is an old word for a dining table, where this seasoning stands ready for use."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -342,6 +1238,76 @@
    "clue": {
     "text": "An English dynasty ends prematurely, and you seem upset about it, hence, no doubt, the open mouth.",
     "enumeration": "7"
+   },
+   "solution": "ESTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the open mouth",
+      "at": 83
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 56,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "seem upset",
+         "at": 45,
+         "note": "upset means overturned, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 41,
+         "gives": "YE",
+         "note": "ye is an old word for you"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ends prematurely",
+         "at": 19,
+         "note": "something that ends prematurely stops before its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An English dynasty",
+         "at": 0,
+         "gives": "STUART",
+         "note": "the Stuarts ruled England from 1603 to 1714"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal line dies out early, and you gape in dismay.",
+     "walkthrough": "The mouth is a river's, not that of somebody gaping at the news.",
+     "definitionFit": "It is the wide tidal part of a river where it meets the sea, which is called its mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mouth"
+    }
    }
   },
   {
@@ -355,6 +1321,50 @@
    "clue": {
     "text": "Girl likely to flourish to a hundred?",
     "enumeration": "4"
+   },
+   "solution": "LILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 24,
+       "pick": 2,
+       "note": "going on to something means it is still to be added, so here it must come off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "likely to flourish",
+       "at": 5,
+       "gives": "LILAC",
+       "note": "a lilac is a shrub that is likely to flourish, in the sense of to blossom"
+      },
+      {
+       "words": "a hundred",
+       "at": 27,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman looks set to thrive until she is a centenarian.",
+     "walkthrough": "The clue runs forwards from the answer: add a hundred to the girl and she blossoms.",
+     "definitionFit": "It is a female first name, as in the title of a Robert Louis Stevenson ballad set to music or a modern novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flourish"
+    }
    }
   },
   {
@@ -368,6 +1378,35 @@
    "clue": {
     "text": "Is the profligate a pound worse off?",
     "enumeration": "5"
+   },
+   "solution": "LOSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the profligate",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LOSE L",
+     "parts": [
+      {
+       "words": "a pound worse off",
+       "at": 18,
+       "note": "to be a pound worse off is to have parted with one, and L is the abbreviation for a pound sterling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has the spendthrift lost only twenty shillings?",
+     "walkthrough": "The answer is an archaic word, found in Shakespeare and Spenser.",
+     "definitionFit": "It is an old word for a worthless, dissolute person, a good-for-nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -381,6 +1420,42 @@
    "clue": {
     "text": "Such a legal provision might be verbose.",
     "enumeration": "5"
+   },
+   "solution": "DOWRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a legal provision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 23,
+       "note": "might be suggests another possible form, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "verbose",
+       "at": 32,
+       "gives": "WORDY",
+       "note": "wordy means verbose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clauses written by lawyers tend to go on too long.",
+     "walkthrough": "The letters to rearrange are those of a synonym of 'verbose', not of the word printed.",
+     "definitionFit": "It is the property a bride brings to her marriage, or the share of an estate the law gives a widow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provision"
+    }
    }
   },
   {
@@ -394,6 +1469,41 @@
    "clue": {
     "text": "A single tax? What an old-fashioned burdensome suggestion!",
     "enumeration": "7"
+   },
+   "solution": "ONERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old-fashioned burdensome suggestion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A single",
+       "at": 0,
+       "gives": "ONE",
+       "note": "a single is one"
+      },
+      {
+       "words": "tax",
+       "at": 9,
+       "gives": "RATE",
+       "note": "a rate is a tax, such as the old British property tax paid to the local council"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is appalled by a stale proposal for replacing every duty with one.",
+     "walkthrough": "The definition is loose: it points to an obsolete verb about burdens, and does not itself read as a verb.",
+     "definitionFit": "It is an obsolete verb meaning to load or oppress, related to the word 'onerous'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suggestion"
+    }
    }
   },
   {
@@ -414,10 +1524,52 @@
      }
     ]
    },
+   "solution": "CO",
    "group": [
     "25-across",
     "26-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In these a nut's so enclosed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enclosed",
+       "at": 20,
+       "note": "enclosed means shut in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nut",
+       "at": 9,
+       "gives": "COB",
+       "note": "a cob is a large hazelnut"
+      },
+      {
+       "words": "so",
+       "at": 17,
+       "gives": "SO"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody describes how a kernel sits snugly in its shells.",
+     "walkthrough": "There is no separate definition: 'these' are the two lights, and the clue says what is to be seen in them.",
+     "definitionFit": "The clue describes the two lights themselves, which together show a hazelnut with the little word shut in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,6 +1582,34 @@
    "clue": {
     "text": "Fish, no doubt, that one pays for at the door.",
     "enumeration": "7"
+   },
+   "solution": "CODLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish, no doubt, that one pays for at the door",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fish, no doubt, that one pays for at the door",
+       "at": 0,
+       "note": "goods paid for when they arrive at the door are marked with three letters, and those letters begin the name of a fish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The three letters stand for 'cash on delivery', as if this young fish were sold that way.",
+     "definitionFit": "It is a young cod, whose name opens with the initials used for cash on delivery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "door"
+    }
    }
   },
   {
@@ -442,7 +1622,8 @@
    "length": 3,
    "clue": {
     "text": "See 25"
-   }
+   },
+   "solution": "SOB"
   },
   {
    "number": 27,
@@ -455,6 +1636,34 @@
    "clue": {
     "text": "Put him on the hay, that raises novel thoughts.",
     "enumeration": "3"
+   },
+   "solution": "IAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put him on the hay, that raises novel thoughts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put him on the hay, that raises novel thoughts",
+       "at": 0,
+       "note": "in a down column or a name, he would come before Hay, and the pair make a writer of novels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hay is a surname: the Scottish novelist, who wrote 'The First Hundred Thousand', needs his first name put before it.",
+     "definitionFit": "It is the first name of the novelist called Hay, so putting him before 'Hay' brings novels to mind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hay"
+    }
    }
   },
   {
@@ -468,6 +1677,49 @@
    "clue": {
     "text": "One leaves 27 here",
     "enumeration": "2"
+   },
+   "solution": "AN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One leaves 27 here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 4,
+       "note": "leaves means goes away, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "27",
+       "at": 11,
+       "gives": "IAN",
+       "note": "27 is the answer to 27 across"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A single person walks out on a party of twenty-seven.",
+     "walkthrough": "There is no separate definition: 'here' is the light itself, showing what is left of 27 across.",
+     "definitionFit": "The clue describes the light itself, which shows 27 across after its numeral has departed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -481,6 +1733,12 @@
    "clue": {
     "text": "The balloon barrage's no longer 38a.",
     "enumeration": "5"
+   },
+   "solution": "LOBAR",
+   "annotationWithheld": {
+    "why": "The balloon barrage's no longer 38a: LOBAR is what remains of the letters of 'balloon barrage' when those of 'longer' and BAA (38 across) are taken out, but no word of the clue defines LOBAR",
+    "clue": "The balloon barrage's no longer 38a.",
+    "answer": "LOBAR"
    }
   },
   {
@@ -494,6 +1752,33 @@
    "clue": {
     "text": "He taught our royalty to sing",
     "enumeration": "5"
+   },
+   "solution": "TOSTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He taught our royalty to sing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He taught our royalty to sing",
+       "at": 0,
+       "note": "the teacher was an Italian composer of songs who gave lessons to Queen Victoria's family"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks for a piece of knowledge: this composer of 'Goodbye' was singing master to the British royal family.",
+     "definitionFit": "Sir Paolo, the Italian composer of drawing-room songs, was singing master to Queen Victoria's children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sing"
+    }
    }
   },
   {
@@ -507,6 +1792,49 @@
    "clue": {
     "text": "Thus the bird's taken off to get what it wants.",
     "enumeration": "4"
+   },
+   "solution": "PREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what it wants",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "taken off",
+       "at": 16,
+       "note": "taken means removed, and off can mean out of order, so some letters leave though not in the order given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bird",
+       "at": 5,
+       "gives": "OSPREY",
+       "note": "an osprey is a bird that lives on fish"
+      },
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "so means thus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird flies away to look for its dinner.",
+     "walkthrough": "'Taken off' looks like a flight, but it is a removal, and the letters that go stand the other way about in the bird.",
+     "definitionFit": "'It' is the bird of the clue, a hunter, and what a hunter wants is a creature to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -520,6 +1848,12 @@
    "clue": {
     "text": "Tricksters in short, though disturbed in the end, have got a penny",
     "enumeration": "7"
+   },
+   "solution": "CONDEMN",
+   "annotationWithheld": {
+    "why": "Tricksters in short, though disturbed in the end, have got a penny: CONDEMN is CONMEN with its end disturbed and D (a penny) inside, but no word of the clue is left to define CONDEMN",
+    "clue": "Tricksters in short, though disturbed in the end, have got a penny",
+    "answer": "CONDEMN"
    }
   },
   {
@@ -533,6 +1867,36 @@
    "clue": {
     "text": "One of the motorised police in a critical state.",
     "enumeration": "5"
+   },
+   "solution": "CARPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a critical state",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR PS",
+     "parts": [
+      {
+       "words": "One of the motorised police",
+       "at": 0,
+       "note": "a police sergeant is a PS, and a motorised one goes about in a car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traffic policeman is dangerously ill in hospital.",
+     "walkthrough": "'Critical' is not about health here: it means finding fault.",
+     "definitionFit": "Somebody who is always finding fault is in a critical frame of mind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "critical"
+    }
    }
   },
   {
@@ -546,6 +1910,12 @@
    "clue": {
     "text": "See 10 or 38a.",
     "enumeration": "3"
+   },
+   "solution": "NAN",
+   "annotationWithheld": {
+    "why": "See 10 or 38a: the clue is only a pointer, with no definition or wordplay of its own; NAN comes from 38 across (BAA with NAN in it is BANANA) and 10 down (DUENNA less NAN)",
+    "clue": "See 10 or 38a.",
+    "answer": "NAN"
    }
   },
   {
@@ -559,6 +1929,55 @@
    "clue": {
     "text": "40's classic heifer changes to a degree here.",
     "enumeration": "5"
+   },
+   "solution": "MANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "40's classic heifer changes to a degree here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "changes to",
+       "at": 20,
+       "note": "changes to means one thing is replaced by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "40's",
+       "at": 0,
+       "gives": "IONIA",
+       "note": "40 is the answer to 40 across"
+      },
+      {
+       "words": "classic heifer",
+       "at": 5,
+       "gives": "IO",
+       "note": "Io was the girl in Greek myth whom Zeus turned into a heifer"
+      },
+      {
+       "words": "a degree",
+       "at": 31,
+       "gives": "MA",
+       "note": "MA is the degree of Master of Arts"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A prize cow from long ago is slightly altered.",
+     "walkthrough": "There is no separate definition: 'here' is the light itself, showing 40 across after the change.",
+     "definitionFit": "The clue describes the light itself, which shows 40 across with a university award in the heifer's place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -572,6 +1991,40 @@
    "clue": {
     "text": "A character in \"The Fair Maid of Perth.\"",
     "enumeration": "4"
+   },
+   "solution": "IRMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in the title that follows, the letters wanted stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "\"The Fair Maid of Perth.\"",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is a member of the cast of Walter Scott's novel.",
+     "walkthrough": "You need not know Scott's novel: the title supplies the letters, and nobody of this name need appear in it.",
+     "definitionFit": "It is a woman's first name, so it could belong to a person in a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -585,6 +2038,43 @@
    "clue": {
     "text": "Air of average sound.",
     "enumeration": "4"
+   },
+   "solution": "MIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MIEN",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 15,
+       "note": "sound tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "average",
+       "at": 7,
+       "gives": "MEAN",
+       "note": "the mean is the average"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune is played with no special quality.",
+     "walkthrough": "'Air' and 'sound' suggest music, but this air is the way a person looks.",
+     "definitionFit": "It is a person's look or bearing, as when somebody has an air of confidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Air"
+    }
    }
   },
   {
@@ -598,6 +2088,33 @@
    "clue": {
     "text": "But 38 d's were not meant seriously.",
     "enumeration": "7"
+   },
+   "solution": "BALLADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But 38 d's were not meant seriously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But 38 d's were not meant seriously",
+       "at": 0,
+       "note": "put the answer to 38 down in front and you have the comic verses that W. S. Gilbert wrote before his operas with Sullivan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "W. S. Gilbert, later of Gilbert and Sullivan, published his comic poems under a childhood nickname, which is 38 down.",
+     "definitionFit": "They are poems that tell a story, and Gilbert's collection under that nickname was written for fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meant"
+    }
    }
   },
   {
@@ -611,6 +2128,53 @@
    "clue": {
     "text": "What a noise to bear fruit when 33 comes in.",
     "enumeration": "3"
+   },
+   "solution": "BAA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a noise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 27,
+       "note": "when sets a condition: the longer word exists only once the extra piece is there, so here that piece is missing"
+      },
+      {
+       "text": "comes in",
+       "at": 35,
+       "note": "what comes in later is not there yet, so it is to be taken out of the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to bear fruit",
+       "at": 13,
+       "gives": "BANANA",
+       "note": "a banana is a fruit"
+      },
+      {
+       "words": "33",
+       "at": 32,
+       "gives": "NAN",
+       "note": "33 is the answer to 33 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hears a terrible din as the harvest begins.",
+     "walkthrough": "The clue runs forwards from the answer: let 33 down into the noise and you have a fruit.",
+     "definitionFit": "It is the cry of a sheep or a lamb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -624,6 +2188,13 @@
    "clue": {
     "text": "Falstaff did, and bled too.",
     "enumeration": "3"
+   },
+   "solution": "BAB",
+   "annotationWithheld": {
+    "why": "Falstaff did, and bled too: BAB is what goes before BLED to make BABBLED (Falstaff 'babbled of green fields'), but no word of the clue defines BAB",
+    "clue": "Falstaff did, and bled too.",
+    "answer": "BAB",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -637,6 +2208,41 @@
    "clue": {
     "text": "In the rain it would seem someone made for shelter.",
     "enumeration": "4"
+   },
+   "solution": "IRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "someone made for shelter",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it would seem",
+       "at": 12,
+       "note": "it would seem suggests a false appearance, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rain",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passer-by dashes for cover in a shower.",
+     "walkthrough": "The definition is a pun on the letters cut after the first: the someone is speaking, and says they bolted.",
+     "definitionFit": "Divide the country's name after its first letter and a person is telling you that they dashed off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -650,6 +2256,33 @@
    "clue": {
     "text": "Land of Creusa's offspring.",
     "enumeration": "5"
+   },
+   "solution": "IONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land of Creusa's offspring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land of Creusa's offspring",
+       "at": 0,
+       "note": "Creusa was a princess of Athens in Greek myth, and a land was named after her son by Apollo"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Creusa's son by Apollo was Ion, the subject of a play by Euripides.",
+     "definitionFit": "This Greek region on the coast of Asia Minor was named after Ion, the son of Creusa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offspring"
+    }
    }
   },
   {
@@ -663,6 +2296,33 @@
    "clue": {
     "text": "A famous one concerns the end of 5.",
     "enumeration": "3"
+   },
+   "solution": "ODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous one concerns the end of 5",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous one concerns the end of 5",
+       "at": 0,
+       "note": "the end of the answer to 5 down is a vessel, and Keats wrote a famous poem about a Grecian one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The last three letters of 5 down name what Keats addressed: 'Thou still unravish'd bride of quietness'.",
+     "definitionFit": "It is a lyric poem addressed to its subject, and Keats wrote a celebrated one on a Grecian urn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -676,6 +2336,34 @@
    "clue": {
     "text": "At such a time the author of \"The Critic\" is often seen in familiar guise.",
     "enumeration": "12"
+   },
+   "solution": "ANTEPRANDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At such a time the author of \"The Critic\" is often seen in familiar guise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At such a time the author of \"The Critic\" is often seen in familiar guise",
+       "at": 0,
+       "note": "the author is Sheridan, whose friends called him Sherry, and that is also a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Richard Brinsley Sheridan wrote 'The Critic' in 1779. His nickname, Sherry, is the drink offered to guests as they wait to eat.",
+     "definitionFit": "It means before dinner, the hour when a glass of sherry is traditionally served."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "familiar"
+    }
    }
   },
   {
@@ -689,6 +2377,12 @@
    "clue": {
     "text": "(Rev) Divine aspect of 15a.",
     "enumeration": "2"
+   },
+   "solution": "AR",
+   "annotationWithheld": {
+    "why": "(Rev) Divine aspect of 15a: AR is RA, the Egyptian god and the last two letters of LYRA (15 across), reversed, but no word of the clue defines AR",
+    "clue": "(Rev) Divine aspect of 15a.",
+    "answer": "AR"
    }
   },
   {
@@ -702,6 +2396,54 @@
    "clue": {
     "text": "It may go off, and on an old railway from London makes a pass.",
     "enumeration": "4"
+   },
+   "solution": "BREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may go off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "and on",
+       "at": 15,
+       "note": "on means attached, so the piece belongs to a longer word and has to come off it"
+      },
+      {
+       "text": "makes",
+       "at": 49,
+       "note": "what the addition makes is the longer word, so the added piece must be taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pass",
+       "at": 55,
+       "gives": "BRENNER",
+       "note": "the Brenner is a pass through the Alps between Austria and Italy"
+      },
+      {
+       "words": "an old railway from London",
+       "at": 22,
+       "gives": "NER",
+       "note": "NER is the abbreviation for the North Eastern Railway, part of the old main line from London to Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bomb might explode, and a man on a steam train flirts with a passenger.",
+     "walkthrough": "The clue runs forwards from the answer: put the railway on the end and you have an Alpine pass.",
+     "definitionFit": "It is a light machine gun used by the British Army in the Second World War, and a gun goes off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -715,6 +2457,34 @@
    "clue": {
     "text": "The uncommon judge is here literally mistaken.",
     "enumeration": "8"
+   },
+   "solution": "SERGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The uncommon judge is here literally mistaken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The uncommon judge is here literally mistaken",
+       "at": 0,
+       "note": "a judge of the City of London has the word Common in the title, and the other word of that title is here one letter different"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Common Serjeant is a judge at the Old Bailey, London's criminal court. 'Literally' means by a letter: the title has J where this has G.",
+     "definitionFit": "It is the army or police rank, a letter away from the judge's title of Common Serjeant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
    }
   }
  ]
