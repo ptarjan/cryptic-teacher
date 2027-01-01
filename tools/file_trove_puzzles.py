@@ -798,10 +798,18 @@ def speck_dropped(text):
 
 
 def wrapped_direction(lines, i, m):
-    """Whether HEADING_RE's match `m` on lines[i] is a cross-reference's direction wrapped onto its own line
-    ("for a 21" / "down square (3, 4)."), not a list's heading: lower case, the line above ending on a number."""
-    return bool(i and not m.group(1) and m.group(2).islower()
-                and re.search(r"(?:^|\s)\d{1,2}$", lines[i - 1].rstrip()))
+    """Whether HEADING_RE's match `m` on lines[i] is prose opening on "down" or "across", not a list's heading:
+    lower case under a line ending on a number ("for a 21" / "down square (3, 4)."), or not in capitals, words
+    following it, with a heading of capitals alone for the same list further down ("down but get no more" ...
+    "DOWN"; a preamble's "Down clues consist of ..." above "ACROSS")."""
+    if m.group(1) or m.group(2).isupper():
+        return False
+    if i and m.group(2).islower() and re.search(r"(?:^|\s)\d{1,2}$", lines[i - 1].rstrip()):
+        return True
+    way, rest = clue_text.direction(m.group(2)), lines[i][m.end():].strip()
+    return bool(rest) and not rest[0].isdigit() and any(
+        (h := HEADING_RE.match(x)) and h.group(2).isupper() and not x[h.end():].strip()
+        and clue_text.direction(h.group(2)) == way for x in lines[i + 1:])
 
 
 def sections(ocr):
@@ -885,7 +893,7 @@ def enum_readings(raw):
 
 #: What OCR reads before a list's first clue number: specks, rules, a
 #: bracket, a repeated heading ("DOWN 1 City").
-SPECKS = r".,:;'’\"`<>«»■_|*•~^#=+\-—/\\\[\]()"
+SPECKS = r"?.,:;'’\"`<>«»■_|*•~^#=+\-—/\\\[\]()"
 LIST_JUNK = r"(?:\s|(?i:across|down)\b|[{}])*"
 
 
@@ -893,15 +901,19 @@ def list_start(text, start):
     """A list's text from its first clue number (`start` matches one): the
     junk OCR read before it dropped (". 1 Old", "■ 2 Inform", "DOWN 1
     City", ": I Virgil's"), a number glued to its clue parted ("1.Religion",
-    "1-Chinese"), and a list led by words, its first number lost ("Tend to
+    "1-Chinese"), a 1 read as a capital I or l and glued to its clue's first
+    word read as the 1 ("I.Drunk", "ITie"), and a list led by words, its first number lost ("Tend to
     turn", "') Seeing"), led by "#" for the grid to place."""
     m = re.match(LIST_JUNK.format(SPECKS) + r"(?=\d|[IlJjt|!]\s+[\"']?[A-Z])", text)
     if m:
         return clue_text.mend_list_start(text[m.end():])
     if start.match(text):
         return text
+    m = re.match(LIST_JUNK.format(SPECKS) + r"[Il](?:[.,\-]\s?)?(?=[\"']?[A-Z][a-z])", text)
+    if m:
+        return "1 " + text[m.end():]
     # The least junk: a quote may open the first clue.
-    m = re.match(LIST_JUNK.format(SPECKS) + r"?(?=[\"']?[A-Z][a-z])", text)
+    m = re.match(LIST_JUNK.format(SPECKS) + r"?(?=[\"']?(?:[A-Z][a-z]|A [A-Za-z]))", text)
     return "# " + text[m.end():] if m else text
 
 
@@ -2418,7 +2430,9 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                  **{cause: "2026-10-12T05:58:49+00:00"
                     for cause in ("no-grid", "rebuilt-grid-disagrees", "lights-without-clue")},
                  # The held-grid rung (held_rung) and the list's footer and inner heading (sections).
-                 **{cause: "2026-12-27T12:15:00+00:00" for cause in ("no-grid", "clues-dont-parse")}}
+                 **{cause: "2026-12-27T12:15:00+00:00" for cause in ("no-grid", "clues-dont-parse")},
+                 # A list's first 1 glued as I (list_start), a wrapped "down" above the DOWN heading (sections).
+                 "clues-dont-parse": "2027-01-01T14:50:00+00:00"}
 
 
 #: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's

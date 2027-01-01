@@ -585,6 +585,27 @@ print(s['across']); print(s['down'])")
 check "a wrapped down and an inner solution heading" "11 Pub for a 21 down square (3, 4). 12 Road (7).
 1 Bribe (10)." "$got"
 
+# A clue's "down" opening a line above the DOWN heading itself is no heading,
+# and a list's first 1 read as a capital I glued to its clue is the 1
+# (Canberra 1985, 1995).
+got=$(cd "$REPO/tools" && python3 -c "
+import re
+import file_trove_puzzles as F
+s = F.sections('ACROSS\\n25 Stop work at sun\\ndown but get no more (5, 4).\\nDOWN\\n1 Asked (9).')
+print(s['across']); print(s['down'])
+start = re.compile(r'\\s*\\d{1,2}\\s')
+for text in ('I.Drunk takes (7).', 'ITie up (5).', 'I-Far off (4).', 'It is (3).', 'ICI plant (3).', '?9 A car (9).', ') A lizard (7)'):
+    print(F.list_start(text, start))")
+check "a wrapped down above the heading and a glued first 1" "25 Stop work at sun down but get no more (5, 4).
+1 Asked (9).
+1 Drunk takes (7).
+1 Tie up (5).
+1 Far off (4).
+# It is (3).
+ICI plant (3).
+9 A car (9).
+# A lizard (7)" "$got"
+
 # A wrapped clue line opening "solution" or "yesterday" in lower case, under a
 # clue with no count yet, is that clue's (Gale Times 2009-05-09: "solution in
 # Cluedo mystery" cut 3-22 down); after a count it still ends the list.
