@@ -8353,6 +8353,18 @@ def second_parts(preamble, clues, lights, bare):
     return left if min(over) >= 0 and over[1] == 0 and free[2] <= over[2] and all(over[n] == free[n] for n in long) else set()
 
 
+#: Every clue two, the number it has being the light of one answer, and the other's left to the solver to find (Listener 3746).
+ONE_ACROSS_ONE_DOWN = re.compile(r"\beach\s+clue\s+is\s+(?:actually\s+|really\s+)?two\s+clues\b.*\bone\s+answer\s+is\s+to\s+be\s+entered\s+at\s+"
+                                 r"the\s+across\s+number\s+given\s+and\s+the\s+other\s+as\s+an\s+intersecting\s+down\b", re.IGNORECASE)
+
+
+def second_answers(preamble, lights, blank):
+    """Whether the lights `blank` are those of the second answers of a page that gives each clue the number of its first
+    (ONE_ACROSS_ONE_DOWN): all the down lights and no other, and as many as the across lights, each of which has a clue."""
+    down = {k for k in lights if k.endswith("-down")}
+    return bool(ONE_ACROSS_ONE_DOWN.search(" ".join(str(preamble or "").split()))) and set(blank) == down and 2 * len(down) == len(lights)
+
+
 def unsaid(preamble, lights, bare, agreed):
     """Those of the lights `bare`, which no clue is typed for, that the `preamble` does not account for: it says what one
     of them is (told_of_light), or names or counts them (accounts_for), or, over a grid two readers drew alike
@@ -8377,7 +8389,7 @@ def accounts_for(preamble, blank, lights, runs=()):
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
     listed = plain_lights(text)
-    if blank and clued_above(listed, lights) == set(blank):
+    if blank and (clued_above(listed, lights) == set(blank) or second_answers(text, lights, blank)):
         return True
     for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)
@@ -8464,6 +8476,21 @@ def read_misnumbered(own, typings):
         if len(at) > 1 and words(clue) and not any(light in t for t in typings.values()) and len(at[0]) == 1 and all(a == at[0] for a in at):
             out.add(light)
     return out
+
+
+#: How many lights our reading and the typed page must both have words on before the two can be told for different puzzles.
+ANOTHERS_SHARED = 5
+
+
+def anothers_reading(own, typings):
+    """Whether our reading (`own`, {light: (text, count)}) is of another crossword on the page than two readers or more typed
+    (`typings`): ANOTHERS_SHARED lights or more have words in it and in every typing, and not one of its clues, at any light,
+    has half its words of four letters or more in a clue any reader typed (Listener 3746: ours is the concise beside it)."""
+    far = lambda clue: set(re.findall(r"[^\W\d_]{4,}", ((clue or ("",))[0] or "").lower()))
+    ours = {k: far(c) for k, c in own.items() if far(c)}
+    theirs = [{k: far(c) for k, c in t.items() if far(c)} for t in typings.values()]
+    return len(theirs) > 1 and len(set(ours).intersection(*theirs)) >= ANOTHERS_SHARED \
+        and not any(2 * len(a & b) >= min(len(a), len(b)) for a in ours.values() for t in theirs for b in t.values())
 
 
 def blanks_of(path):
@@ -11947,6 +11974,8 @@ def main(argv=None):
         if by_letter or in_lists(pid):  # our reader knows a clue by its number alone
             reading = {**reading, "clues": {}}
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
+        if anothers_reading(own, {n: typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}):
+            own, reading = {}, {**reading, "clues": {}}
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
 
         @functools.cache

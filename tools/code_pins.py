@@ -1110,6 +1110,10 @@ STANDS = {
     # those the results stand under.
     "fd2167eac1969e30": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "8418f278a36e082a": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # The crossword beside the page told from ours, the down lights of second answers and the count of one word of two
+    # (Listener 3746): the filer's reading of typed pages, no scan key's.
+    "585ce1169acec99d": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "5bf65ae76b1c810c": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 
