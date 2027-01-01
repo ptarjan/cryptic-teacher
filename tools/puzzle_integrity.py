@@ -342,6 +342,9 @@ PUBLISHED_WRONG = {
     ("ftcryptic-8738", "dated 1995-04-16, a Sunday: ftcryptic is never printed on one"):
         "archive.org's scan of the paper is dated Easter Sunday; No 8,737 is Saturday the 15th's and No 8,739 Wednesday "
         "the 19th's, and no other copy of the page says which day between it is",
+    ("mephisto-2", "dated 1957-01-20, skipping or doubling a week from mephisto-3's 1957-02-10"):
+        "the page is headed January 20 1957, closes on January 26 and promises the solution on February 3; the series was "
+        "not yet weekly (No 4 is March 10's, No 5 March 24's)",
     ("everyman-3072", "14-across: clue says (4,2,6) = 12, answer holds 13"):
         "ROAD TO NOWHERE fills the thirteen cells the grid gives it, and the "
         "Guardian's own separator positions (4 and 6) spell 4,2,7 under a count "
