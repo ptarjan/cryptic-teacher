@@ -88,6 +88,7 @@ import re
 import damaged_print
 import dashes
 import drawn_art
+import edge_rows
 import enumeration
 import file_held_copies as held_copies
 import grid_lights
@@ -125,6 +126,7 @@ BLOCK = re.compile(r"^([AD]) (\d{1,2}(?:/\d{1,2})+) (.*\S)\s*\((\d{1,2}(?:\s*,\s
 MARKED = re.compile(rf"^([AD] (?:\d{{1,2}} )?\s*(?:\[{BRACKETED}\]\s*)?)<([A-Z]{{1,4}})>\s*(\S.*)$")
 #: A line of a closer look's <id>.marks.
 SEEN = re.compile(rf"^([AD]) (\d{{1,2}}) (?:\[({BRACKETED})\]|_([^_]+)_)$")
+SEEN_BESIDE = re.compile(rf"^([AD]) \[({BRACKETED})\]$")
 #: A clue of a Through list, which goes under a number of ours after the last the page prints.
 THROUGH = re.compile(r"^T (\d{1,2}) (\S.*)$")
 LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
@@ -348,14 +350,14 @@ def plain_lists(groups):
         (way, sorted(ids, key=lambda k: int(k.split("-")[0]))) for way, ids in lists if ids]
 
 
-def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None, in_lists=False):
+def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None, in_lists=False, beside=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
     page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'; `last` the last number the page prints;
     `moved` {(printed light, the clue's words): its own light} for a clue told to stand under another's number (Listener 3570);
     `linked` (light, its two lines' words): whether two clues at one light are two linked answers the caller keeps apart (Listener 2136's
     "16-29" and "16R-57"); any other two hold the page. `in_lists`: each clue's name is its number in
-    a list of its own, "[3 England 1st innings]", or "[17]" (tools/numbered_lists.py)."""
+    a list of its own, "[3 England 1st innings]", or "[17]" (tools/numbered_lists.py). `beside`: edge_rows.typed_ids'."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     at_light = collections.defaultdict(list)
     raws = []
@@ -435,6 +437,10 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 line = f"{way} {at[0]} {said}"
                 found["name", f"{at[0]}-{WAYS[way]}"] = name
                 found["lettered"] = True
+            elif not number and (at := (beside or {}).get((name, WAYS[way]))):
+                line = f"{way} {at.split('-')[0]} {said}"
+                found["name", at] = name
+                found["beside"] = True
             elif not number:
                 if not (rows and edges):
                     return None, None, (f"a light named {name}, and no grid typed or no two alike `edgeLabels` rows of "
@@ -771,14 +777,17 @@ def words_off(name, light, texts):
     return m[1] if m and len(typed) == len(texts) > 0 and all(t.startswith(m[2].rstrip(".")) for t in typed) else name
 
 
-def seen_marks(looks, stem, texts=()):
-    """`texts`: words_off's. ({("name" or "italics", light): what is printed} that every <stem>.marks of `looks` ({name: folder}) holds alike, None);
+def seen_marks(looks, stem, texts=(), beside=None):
+    """`texts`: words_off's; `beside`: edge_rows.typed_ids', whose names, "A [a]", are the lights'
+    own, as a number is, and no marks: a look may leave them out. ({("name" or "italics", light): what is printed} that every <stem>.marks of `looks` ({name: folder}) holds alike, None);
     (None, None) with fewer than two of them, (None, why) where they differ or a line is no mark."""
     seen = []
     for name, folder in sorted((looks or {}).items()):
         if (path := folder / f"{stem}.marks").exists():
             seen.append({})
             for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
+                if (b := SEEN_BESIDE.match(line)) and (b[2], WAYS[b[1]]) in (beside or {}):
+                    continue
                 m = SEEN.match(line)
                 if not m or m[3] and not puzzle_integrity.number_label(int(m[2]), m[3]):
                     return None, f"look {name}: no mark of a clue: {line[:60]!r}"
@@ -794,15 +803,18 @@ def seen_marks(looks, stem, texts=()):
     return seen[0], None
 
 
-def as_seen(clues, texts, seen):
+def as_seen(clues, texts, seen, beside=None):
     """Put the marks `seen` (seen_marks) on `clues`, each reader's typed forms, in place of the readers' own; `texts` is each
-    reader's <id>.txt. A reader's italics stand for all where they are the words seen. Why the page is held, or None."""
+    reader's <id>.txt. A reader's italics stand for all where they are the words seen.
+    `beside`: seen_marks'. Why the page is held, or None."""
     names = {k: v for k, v in seen.items() if k[0] == "name"}
 
     def bare(name):
         return re.sub(r"[\s.]", "", name or "").lower()
     for typed in clues:
         for key in [k for k in typed if k[0] == "name"]:
+            if (beside or {}).get((typed[key], key[1].split("-")[1])) == key[1]:
+                continue
             if bare(typed[key]) != bare(names.get(key)):
                 return f"a reader types the name of {key[1]} {typed[key]!r}, and the closer looks see {names.get(key)!r}"
     slanted = {}
@@ -851,6 +863,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
     Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
     `edgeLabels`; `moved`, `linked`: read_clues'."""
     sources, plain, clues, loose, figures, words, texts, art = {}, {}, [], [], [], collections.defaultdict(set), [], []
+    at_edge = None
     letters = {line.split()[0] for d in folders.values() for path in d.glob(f"{stem}.numbers")
                for line in path.read_text(encoding="utf-8").splitlines() if LETTER.fullmatch(line[:line.find(" ")].strip())}
     # a page in lists to one reader is in lists to both, so a reader who leaves the .lists out is held for that (numbered_lists.layout)
@@ -862,8 +875,9 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
             lit = lettered_lights(rows, numbers_of(files[".numbers"]), lone=True) if rows and ".numbers" in files else None
             printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
+            at_edge = edge_rows.typed_ids(rows, edges, numbers_of(files[".numbers"]) if ".numbers" in files else None)
             lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved, linked,
-                                           in_lists)
+                                           in_lists, at_edge)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)
@@ -882,8 +896,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
             beside = [f for f in found if "said" not in f]
             figures.append({"figures": beside} if beside else {})
             art += [f["said"] for f in found if f["kind"] == "art"]
-    seen, why = seen_marks(looks, stem, texts)
-    if why := why or seen and as_seen(clues, texts, seen):
+    seen, why = seen_marks(looks, stem, texts, at_edge)
+    if why := why or seen and as_seen(clues, texts, seen, at_edge):
         return folders, None, f"held: {why}"
     for key, lines in plain.items() if seen else ():  # what the looks saw in a label comes off the clue it heads
         if key[1] == ".txt":

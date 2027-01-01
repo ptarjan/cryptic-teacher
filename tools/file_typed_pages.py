@@ -160,6 +160,8 @@ import cuboid
 import damaged_print
 import downloads
 import drawn_art
+import edge_rows
+import theme_heads
 import end_letters
 import enumeration
 import errata
@@ -11941,23 +11943,8 @@ def margin_puzzle(fgl, reading, typed, margin, looks):
     puzzle, why = grid_puzzle(fgl, reading, typed, dict.fromkeys(typed, (rows, None, {})))
     if why:
         return None, why
-    last = max(numbers.values())
-    for e in sorted(puzzle["entries"], key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"])):
-        if e["direction"] == "across":   # a down clue's name is its number
-            e["label"] = label[held_copies.light_of(e)]
-        here = (e["position"]["y"], e["position"]["x"])
-        if here in numbers:
-            e["number"] = numbers[here]
-        else:
-            last += 1
-            e["number"], e["unnumbered"] = last, True
-        if "id" in e:
-            e["id"] = f"{e['number']}-{e['direction']}"
-    order = lambda e: (e["position"]["y"], e["position"]["x"]) if e["direction"] == "across" else (e["number"], 0)
-    listed = [{"heading": way.title(), "lights": [f"{e['number']}-{way}" for e in
-               sorted((e for e in puzzle["entries"] if e["direction"] == way), key=order)]} for way in ("across", "down")]
-    printed = [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
-    return {**puzzle, "edgeLabels": edges, "squareLabels": printed, "clueGroups": listed}, None
+    across = {k: name for k, name in label.items() if k.endswith("across")}  # a down clue's name is its number
+    return {**edge_rows.renumbered(puzzle, rows, numbers, across), "edgeLabels": edges}, None
 
 
 def columns_of(folder, number):
@@ -14238,12 +14225,31 @@ def main(argv=None):
             joined, inside = cited_unclued(typings, typed_cells([*typed.values()], carried), own_lights(pid, own))
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
+        if len(carried) > 1 and not inside and (groups := (forms_of.get(pid) or {}).get("groups")):
+            heads = theme_heads.named(groups, typed_cells([*typed.values()], carried), {*laid["clues"], *second})
+            inside, forms_of[pid]["groups"] = [*heads], theme_heads.listed(groups, heads)
         if "totals" in (forms_of.get(pid) or {}):
             if parted or second or told or loose or any(carried):
                 puzzle, why = None, ("held: totals in place of clues: a grid in parts, printed numbers, a second clue at a light,"
                                      " a loose one or a fault told of the page would be lost")
             else:
                 puzzle, why = totals_puzzle(fgl, laid, typed, preamble, fgl.boxed_seen(pid))
+            if not why and preamble:
+                puzzle["preamble"] = preamble
+            why = why or mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, puzzle, {})
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, own, by)
+            return
+        if "beside" in (forms_of.get(pid) or {}):
+            if parted or second or told or loose or joined:
+                puzzle, why = None, ("held: clues named at the grid's edge: a grid in parts, a second clue at a light, a loose or"
+                                     " linked one or a fault told of the page would be lost")
+            else:
+                puzzle, why = edge_rows.puzzle_of(
+                    fgl, laid, typed, carried, (shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("edgeLabels"),
+                    typed_forms.names_typed(forms_of[pid]), lambda rows, said: typed_fit(fgl, rows, said, preamble, fgl.boxed_seen(pid)))
             if not why and preamble:
                 puzzle["preamble"] = preamble
             why = why or mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, puzzle, {})
