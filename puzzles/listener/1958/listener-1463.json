@@ -392,8 +392,69 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "29 entries, 21 crossings, 0 conflicts",
+  "reopened": {
+   "2-across": "EE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "TUMBLE",
+    "sure": 77,
+    "flag": false
+   },
+   "2-across": {
+    "answer": "EE",
+    "sure": 66,
+    "flag": true
+   },
+   "6-across": {
+    "answer": "SUM",
+    "sure": 92,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "OPT",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BRAD",
+    "sure": 93,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HIT",
+    "sure": 87,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "WICK",
+    "sure": 92,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MIRTH",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "FAT",
+    "sure": 85,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "JAR",
+    "sure": 91,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -909,6 +970,29 @@
    "clue": {
     "text": "Come by chance in disorder",
     "enumeration": "6"
+   },
+   "solution": "TUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come by chance",
+      "at": 0,
+      "meaning": "to happen on something by accident, as you might stumble across it"
+     },
+     {
+      "text": "in disorder",
+      "at": 15,
+      "meaning": "a confused, untidy state, as when clothes lie all in a heap"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, something turning up by accident in a muddle; cut it after 'chance' and each half stands alone.",
+     "definitionFit": "One sense is stumbling upon something by accident, the other a state of untidy confusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
    }
   },
   {
@@ -951,6 +1035,45 @@
    "clue": {
     "text": "Death used to be started by this form of poisoning",
     "enumeration": "3"
+   },
+   "solution": "OBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this form of poisoning",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "started by",
+       "at": 17,
+       "note": "what starts a word is its opening stretch, so the end is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Death used to be",
+       "at": 0,
+       "gives": "OBIT",
+       "note": "obit is an old word for a death, hence 'used to be'"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poisoning of this kind was once what set off a fatality.",
+     "walkthrough": "'Used to be' marks the word for death as an obsolete one; it survives in 'obituary'.",
+     "definitionFit": "Also called obeah, a West Indian witchcraft that older dictionaries describe as involving poisoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -979,6 +1102,40 @@
    "clue": {
     "text": "Once over given by Doctor Edith",
     "enumeration": "3"
+   },
+   "solution": "ORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "given by",
+       "at": 10,
+       "note": "what the words give is found by looking inside them, in a run of their own letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor Edith",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady physician gives a patient a quick examination.",
+     "walkthrough": "'Once-over' looks like a quick inspection. 'Once' really means 'in former times', so an old spelling of 'over' is wanted.",
+     "definitionFit": "An obsolete form of the preposition now written o'er, so it is how the word was once spelt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Once"
+    }
    }
   },
   {
@@ -993,6 +1150,40 @@
    "clue": {
     "text": "Possesses ' Life of Bliss '",
     "enumeration": "2"
+   },
+   "solution": "IS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possesses ' Life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 17,
+       "note": "of can mean belonging to, so the letters are a run taken from inside the next word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bliss",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody owns a copy of 'Life of Bliss'.",
+     "walkthrough": "'A Life of Bliss' was a BBC radio comedy of the 1950s. The quotation marks are there to confuse: break the title after 'Life'.",
+     "definitionFit": "To possess life is to exist, and this is the verb for existing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bliss"
+    }
    }
   },
   {
@@ -1007,6 +1198,39 @@
    "clue": {
     "text": "The chief points add substance to amount",
     "enumeration": "3"
+   },
+   "solution": "SUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The chief points",
+      "at": 0,
+      "meaning": "the gist of a matter, its main points put briefly"
+     },
+     {
+      "text": "add",
+      "at": 17,
+      "meaning": "to work out a total"
+     },
+     {
+      "text": "substance",
+      "at": 21,
+      "meaning": "the essence of something, as in the gist of an argument"
+     },
+     {
+      "text": "amount",
+      "at": 34,
+      "meaning": "a quantity, especially of money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a sentence about a fuller argument, but it is four separate definitions, with only 'to' joining the last two.",
+     "definitionFit": "A gist, totting up, the essence of a thing and a quantity of money are all senses of one short word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -1035,6 +1259,34 @@
    "clue": {
     "text": "Choice exercise? No, just the opposite",
     "enumeration": "3"
+   },
+   "solution": "OPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice exercise? No, just the opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Choice exercise? No, just the opposite",
+       "at": 0,
+       "note": "the opposite means the first two words the other way about, 'exercise choice', with 'exercise' now a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Choice exercise' sounds like a fine workout. 'The opposite' asks you to swap the two words, which turns 'exercise' into a verb.",
+     "definitionFit": "To exercise choice is to decide in favour of one thing rather than another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -1067,6 +1319,60 @@
    "clue": {
     "text": "That's odd, the old star losing his B—— head!",
     "enumeration": "4"
+   },
+   "solution": "EERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's odd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 25,
+       "note": "losing something means it is no longer there, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old star",
+       "at": 12,
+       "gives": "BEERY",
+       "note": "Wallace Beery was an American film star of the 1930s"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 40,
+         "note": "the head of a word is the letter that stands at the front of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his B——",
+         "at": 32,
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing celebrity is going out of his blasted mind.",
+     "walkthrough": "The dash makes 'B——' look like a censored swear word, but the letter means only itself. Wallace Beery won an Oscar for 'The Champ'.",
+     "definitionFit": "Something odd is strange or uncanny; this is a variant spelling of the word with an I in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -1099,6 +1405,47 @@
    "clue": {
     "text": "Look, do bow. Aren't you awkward?",
     "enumeration": "4"
+   },
+   "solution": "LOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bow",
+      "at": 9,
+      "meaning": "an old verb meaning to bend or stoop"
+     },
+     {
+      "text": "Aren't you awkward?",
+      "at": 14,
+      "meaning": "said to a clumsy, ill-mannered fellow"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old exclamation telling someone to look"
+      },
+      {
+       "words": "do",
+       "at": 6,
+       "gives": "UT",
+       "note": "ut is the old name of the musical note now called do, or doh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to bow and then scolded for doing it clumsily.",
+     "walkthrough": "'Do' looks like a plain verb, but it is the first note of the scale. The clue then defines the answer twice.",
+     "definitionFit": "As an old verb it means to stoop or bow; as a noun it is a clumsy, awkward fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -1131,6 +1478,34 @@
    "clue": {
     "text": "I'm small and sharp and my head grows out at the side!",
     "enumeration": "4"
+   },
+   "solution": "BRAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm small and sharp and my head grows out at the side!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I'm small and sharp and my head grows out at the side!",
+       "at": 0,
+       "note": "the speaker is a piece of ironmongery, whose head is a lip sticking out on one side of the shank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a clever little creature with a deformity, but the head belongs to something you hit with a hammer.",
+     "definitionFit": "A small tapering nail which has a projection at one side of the top instead of a full head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -1159,6 +1534,29 @@
    "clue": {
     "text": "To strike a happy expression",
     "enumeration": "3"
+   },
+   "solution": "HIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To strike",
+      "at": 0,
+      "meaning": "to give a blow to something"
+     },
+     {
+      "text": "a happy expression",
+      "at": 10,
+      "meaning": "a remark or phrase that is well chosen and effective"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like someone putting on a smile. Cut it after 'strike': 'expression' is then something said, and 'happy' means apt.",
+     "definitionFit": "One sense is to deal a blow; the other, in older use, is a felicitous, effective remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -1195,6 +1593,49 @@
    "clue": {
     "text": "There's some writing on the tree. Obviously more than one partnership here",
     "enumeration": "5"
+   },
+   "solution": "FIRMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously more than one partnership here",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on can mean attached to the end, so one piece is added after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tree",
+       "at": 24,
+       "gives": "FIR",
+       "note": "a fir is an evergreen tree"
+      },
+      {
+       "words": "There's some writing",
+       "at": 0,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, something written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several pairs of sweethearts have carved their names on a trunk.",
+     "walkthrough": "The partnerships look like courting couples with their initials cut in bark, but they are in business.",
+     "definitionFit": "Each business partnership is a company, and 'more than one' makes the word plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "partnership"
+    }
    }
   },
   {
@@ -1227,6 +1668,45 @@
    "clue": {
     "text": "Wild friend of Philip of Orleans opens up a French city",
     "enumeration": "4"
+   },
+   "solution": "ROUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild friend of Philip of Orleans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "opens up",
+       "at": 33,
+       "note": "what opens a word is its beginning, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French city",
+       "at": 42,
+       "gives": "ROUEN",
+       "note": "Rouen is the cathedral city on the Seine in Normandy"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A duke's unruly companion makes a French town accessible.",
+     "walkthrough": "Orleans is the French city you notice first, but it is only part of a title. Philip, Duke of Orleans, was Regent of France from 1715.",
+     "definitionFit": "The Regent's dissolute companions were given this name, which came to mean any debauched man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opens"
+    }
    }
   },
   {
@@ -1255,6 +1735,49 @@
    "clue": {
     "text": "The Navy's left to get some information. That's some yarn!",
     "enumeration": "3"
+   },
+   "solution": "LEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's some yarn!",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 11,
+       "note": "left means departed, so those letters have gone"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to get some information",
+       "at": 16,
+       "gives": "LEARN",
+       "note": "to learn is to gain knowledge"
+      },
+      {
+       "words": "The Navy's",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors have set off to find out something, and it makes quite a story.",
+     "walkthrough": "The 'yarn' seems to be a sailor's tall story, but it is thread, and the answer is a quantity of it.",
+     "definitionFit": "A measure of yarn, varying with the material: 120 yards for cotton."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yarn"
+    }
    }
   },
   {
@@ -1269,6 +1792,33 @@
    "clue": {
     "text": "Strike on the slant in curling",
     "enumeration": "4"
+   },
+   "solution": "WICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike on the slant in curling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strike on the slant in curling",
+       "at": 0,
+       "note": "curling is the Scottish game of sliding heavy stones over ice, and this is a shot that hits one of them at an angle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Curling' might suggest hair or a bending path. It is the ice sport, and the clue is a plain description of one of its shots.",
+     "definitionFit": "In curling this verb means to hit another stone obliquely, glancing off it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curling"
+    }
    }
   },
   {
@@ -1297,6 +1847,40 @@
    "clue": {
     "text": "Animal always detected in big numbers",
     "enumeration": "3"
+   },
+   "solution": "GNU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "always detected in",
+       "at": 7,
+       "note": "what can be detected in the words is there to be found among their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "big numbers",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast that is only ever seen in large herds.",
+     "walkthrough": "The big numbers look like the size of the herd, which suits this beast of the African plains.",
+     "definitionFit": "A large African antelope, also called a wildebeest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
    }
   },
   {
@@ -1325,6 +1909,43 @@
    "clue": {
     "text": "Sound unwell but a drink is indicated!",
     "enumeration": "3"
+   },
+   "solution": "ALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink is indicated!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ALE",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound tells you to go by how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unwell",
+       "at": 6,
+       "gives": "AIL",
+       "note": "to ail is to be unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You seem poorly, but a stiff drink would put you right.",
+     "walkthrough": "'Sound unwell' looks like seeming ill, with a drink prescribed as the cure.",
+     "definitionFit": "Beer of this kind is an alcoholic drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -1353,6 +1974,48 @@
    "clue": {
     "text": "Thanks to adults, only the old make a charge",
     "enumeration": "3"
+   },
+   "solution": "TAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a charge",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 7,
+       "note": "to can mean up against, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thanks",
+       "at": 0,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      },
+      {
+       "words": "adults, only the old",
+       "at": 10,
+       "gives": "X",
+       "note": "X was the British film certificate for adults only, which kept out anyone under sixteen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grown-ups are to blame for it being just the elderly who have to pay.",
+     "walkthrough": "The comma is there to mislead: 'adults only' belongs together, and it was the rule for a film with this certificate.",
+     "definitionFit": "To impose a levy on people or goods is to make a charge on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -1381,6 +2044,48 @@
    "clue": {
     "text": "Bear lamb, without fish",
     "enumeration": "3"
+   },
+   "solution": "EAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without means lacking, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lamb",
+       "at": 5,
+       "gives": "EANLING",
+       "note": "an eanling is an old word, used by Shakespeare, for a young lamb"
+      },
+      {
+       "words": "fish",
+       "at": 19,
+       "gives": "LING",
+       "note": "ling is a long, slender fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A menu, or a zoo, has one animal and another but nothing from the sea.",
+     "walkthrough": "'Bear' looks like an animal beside the lamb, but it is a verb: what a ewe does in spring.",
+     "definitionFit": "An old verb, also spelt yean, for a ewe giving birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bear"
+    }
    }
   },
   {
@@ -1395,6 +2100,39 @@
    "clue": {
     "text": "Prince who came from a Russian village",
     "enumeration": "4"
+   },
+   "solution": "AMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prince",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "Russian village",
+       "at": 23,
+       "gives": "MIR",
+       "note": "a mir was a peasant village community in Tsarist Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman had humble beginnings in the Russian countryside.",
+     "walkthrough": "The clue suggests a Russian nobleman, but the prince is a Muslim one.",
+     "definitionFit": "A title of Muslim rulers and chieftains, more often spelt with an E at the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Russian"
+    }
    }
   },
   {
@@ -1409,6 +2147,33 @@
    "clue": {
     "text": "What Miss Hussey had much of without madness",
     "enumeration": "5"
+   },
+   "solution": "MIRTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Miss Hussey had much of without madness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Miss Hussey had much of without madness",
+       "at": 0,
+       "note": "the lady is Margaret Hussey, praised in a poem by John Skelton for 'solace and gladness' and for not being mad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This needs a Tudor poem: Skelton's 'To Mistress Margaret Hussey', which begins 'Merry Margaret, as midsummer flower'.",
+     "definitionFit": "Skelton says Margaret has much merriment 'and no madness', so the word is one for gaiety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hussey"
+    }
    }
   },
   {
@@ -1437,6 +2202,40 @@
    "clue": {
     "text": "The set course of Brutus",
     "enumeration": "3"
+   },
+   "solution": "RUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The set course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 15,
+       "note": "of can mean belonging to, so the letters are a run taken from inside the next word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brutus",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The path that Caesar's assassin was resolved to follow.",
+     "walkthrough": "It sounds like the fate of Caesar's killer, but his name matters only for its letters.",
+     "definitionFit": "A fixed, habitual way of doing things, which is hard to leave, like a wheel track."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -1465,6 +2264,30 @@
    "clue": {
     "text": "This offers an unusual amount of profit, gross, of course",
     "enumeration": "3"
+   },
+   "solution": "FAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This offers an unusual amount of profit",
+      "at": 0,
+      "meaning": "describes something rich in gain, such as a plum job or a large cheque"
+     },
+     {
+      "text": "gross, of course",
+      "at": 41,
+      "meaning": "overweight, in the bodily sense of gross"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "After 'profit', 'gross' sounds like the sum before tax. It is really about somebody's figure.",
+     "definitionFit": "Said of a contract it means lucrative; said of a person it means obese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gross"
+    }
    }
   },
   {
@@ -1493,6 +2316,49 @@
    "clue": {
     "text": "The captain slipped from rank",
     "enumeration": "3"
+   },
+   "solution": "CID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The captain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 20,
+       "note": "from can mean out of, so those letters come out of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rank",
+       "at": 25,
+       "gives": "RANCID",
+       "note": "rancid and rank both mean smelling foul"
+      },
+      {
+       "words": "slipped",
+       "at": 12,
+       "gives": "RAN",
+       "note": "ran can mean slipped away, as a dropped stitch or a fugitive does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer has been demoted.",
+     "walkthrough": "'Rank' looks like an officer's grade, but it is the smell of bad butter.",
+     "definitionFit": "The title of Spain's hero Rodrigo Diaz, from the Arabic for lord; it means a chief or commander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rank"
+    }
    }
   },
   {
@@ -1507,6 +2373,36 @@
    "clue": {
     "text": "Abadge?",
     "enumeration": "5"
+   },
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abadge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "BAD in AGE",
+     "parts": [
+      {
+       "words": "Abadge",
+       "at": 0,
+       "note": "the three letters of BAD stand inside AGE, and the description of that, run together, is badinage"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "'Abadge' is no misprint for 'a badge'. Describe how its letters are arranged, then find another word for what you have said.",
+     "definitionFit": "Badinage is light teasing talk, or banter, which is another name for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Abadge"
+    }
    }
   },
   {
@@ -1521,6 +2417,40 @@
    "clue": {
     "text": "Study of genetic ontology",
     "enumeration": "3"
+   },
+   "solution": "CON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of can mean belonging to, so the letters are a run taken from inside the next words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "genetic ontology",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar looks into the nature of being and heredity.",
+     "walkthrough": "The learned subject has nothing to do with it: only its letters matter, across the gap between the words.",
+     "definitionFit": "An old verb meaning to pore over something or learn it by heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ontology"
+    }
    }
   },
   {
@@ -1549,6 +2479,29 @@
    "clue": {
     "text": "This rather unusual turn is an unpleasant shock",
     "enumeration": "3"
+   },
+   "solution": "JAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This rather unusual turn",
+      "at": 0,
+      "meaning": "an uncommon old noun for a turning, as of a door standing partly open"
+     },
+     {
+      "text": "an unpleasant shock",
+      "at": 28,
+      "meaning": "a jolt to the body or the nerves"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Turn' and 'shock' seem to be about one nasty surprise, but the turn is the kind a door makes.",
+     "definitionFit": "An old noun for a turn survives in describing a door as slightly open; the everyday sense is a jolt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -1577,6 +2530,48 @@
    "clue": {
     "text": "The female bird has left the demon behind",
     "enumeration": "3"
+   },
+   "solution": "AFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "behind",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has left",
+       "at": 16,
+       "note": "having left means being gone, so those letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the demon",
+       "at": 25,
+       "gives": "AFREET",
+       "note": "an afreet is an evil demon of Arabian stories"
+      },
+      {
+       "words": "The female bird",
+       "at": 0,
+       "gives": "REE",
+       "note": "a ree, or reeve, is the female of the ruff, a wading bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hen has abandoned a devil and gone on ahead.",
+     "walkthrough": "'Left behind' wants to be read as one phrase; split it, and 'behind' is a sailor's word.",
+     "definitionFit": "On a ship, towards the stern, so behind the person speaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -1605,6 +2600,42 @@
    "clue": {
     "text": "Chariot in poetry — formed from a discharge of electricity!",
     "enumeration": "3"
+   },
+   "solution": "CAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chariot in poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "formed from",
+       "at": 20,
+       "note": "formed from means made out of, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a discharge of electricity",
+       "at": 32,
+       "gives": "ARC",
+       "note": "an arc is a luminous electric discharge across a gap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verse describes a god's vehicle made of lightning.",
+     "walkthrough": "'In poetry' matters: the word is an everyday one now, but poets used it for the vehicle of the sun god or a hero.",
+     "definitionFit": "Poets use it for a wheeled vehicle of war, triumph or the gods, as in Phoebus' fiery one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "formed"
+    }
    }
   }
  ]
