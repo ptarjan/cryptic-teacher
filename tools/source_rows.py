@@ -745,6 +745,20 @@ ALPHABET_TITLED = re.compile(r"(?:A\s+)?(Greek)(?:\s+Crossword)?(?:\.\s+[A-Z][a-
 IN_OUR_LETTERS = re.compile(r"(?i)\btransliterat|\b(?:Latin|Roman|English)\s+(?:characters?|letters?|alphabet|capitals)\b")
 
 
+#: A preamble that says outright that squares of its `openGrid` are black: "Blocks as well as bars are used in this puzzle" (Listener
+#: 3502), "shade in or blacken all unfilled cells" (3922).
+BLOCKS_STATED = re.compile(r"\bblocks\s+as\s+well\s+as\s+bars\s+are\s+used\b|"
+                           r"\bblack(?:en)?(?:\s+(?:in|out))?\s+(?:(?:all|any|the)\s+)*(?:unfilled|unused|empty|blank)\s+(?:cells|squares)\b", re.I)
+
+
+def blocks_stated(puzzle):
+    """Whether the solver has to black out squares, by the preamble's own words (BLOCKS_STATED): on an `openGrid` whose lines are read
+    along its rows and columns, no one else shows which."""
+    grid = puzzle.get("openGrid")
+    return isinstance(grid, dict) and grid.get("way") in ("plain", "either") and "board" not in puzzle \
+        and bool(BLOCKS_STATED.search(puzzle.get("preamble") or ""))
+
+
 def alphabet_titled(puzzle):
     """The `alphabet` that a Listener's title says it is answered in (ALPHABET_TITLED), or None: where the preamble has the
     answers in our letters, another flag says what a square holds, or an answer is filed in A-Z. A view has the title in `name`."""

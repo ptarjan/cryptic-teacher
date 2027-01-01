@@ -2286,7 +2286,10 @@ tree.
   Listener 856). The app has a "draw blocks" key: a tap blacks out a square or makes it white again, saved with the grid and checked
   by nothing. In an `openGrid` they are the squares a solve leaves empty (`fullSquares`, which then needs no grant), and no solved
   line runs over one. Where the preamble has the "unused" squares blacked out (Listener 4278), a solved `plain` or `either` page holds no
-  letter that no line reads through (`open_grid.unread_letters`). A page may have `barsToAdd` too (Listener 4145).
+  letter that no line reads through (`open_grid.unread_letters`), and where its diagram "appears the same when rotated through 180
+  degrees" (Listener 3502) each empty square faces an empty one (`open_grid.unpaired`). The writer sets the key itself on a `plain` or
+  `either` page whose preamble says it outright, "Blocks as well as bars are used", "blacken all unfilled cells"
+  (`source_rows.blocks_stated`), and such a page without it is refused. A page may have `barsToAdd` too (Listener 4145).
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights

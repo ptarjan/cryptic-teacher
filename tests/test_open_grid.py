@@ -752,6 +752,31 @@ def test_a_square_the_solver_blacks_out_stops_an_answer():
     assert "no answer runs over it" in "\n".join(solve_packet.line_lines(p))
 
 
+def test_the_preamble_says_by_itself_that_squares_are_blacked_out():
+    import puzzle_integrity
+    import source_rows
+    page = named(["..."] * 3, {}, {"1-across": "2", "2-down": "3"}, "either")
+    for said, want in (("Blocks as well as bars are used in this puzzle.", True), ("Solvers must draw bars, shade in or blacken all unfilled cells.", True),
+                       ("Blocks and bars are printed.", False), ("Shade the cells of the name.", False), ("Black out the name in the finished grid.", False)):
+        p = {**page, "preamble": said}
+        assert source_rows.blocks_stated(p) is want, said
+        assert bool(puzzle_integrity.added_blocks_faults(p)) is want and not (want and puzzle_integrity.added_blocks_faults({**p, "blocksToAdd": True}))
+    plain = {k: v for k, v in page.items() if k != "openGrid"}
+    assert not source_rows.blocks_stated({**plain, "preamble": "Blocks as well as bars are used in this puzzle."})     # its lights are printed
+    letters = {(0, 0): "A", (1, 0): "T", (2, 0): "", (0, 1): "S"}
+    said = "Draw bars, shade in or blacken all unfilled cells."
+    assert open_grid.UNUSED.search(said) and open_grid.unread_letters({**page, "blocksToAdd": True}, letters, [({"solution": "AT"}, "across")]) == [(0, 1)]
+
+
+def test_a_diagram_that_is_the_same_upside_down_pairs_its_black_squares():
+    said = "Blocks as well as bars are used, but the final diagram is symmetrical, appearing the same when rotated through 180 degrees."
+    p = {**named(["..."] * 3, {}, {"1-across": "2", "2-down": "3"}, "either"), "blocksToAdd": True, "fullSquares": [], "preamble": said}
+    assert open_grid.faults(filled(p, [["", "A", "T"], "SOE", ["R", "P", ""]], ["AT", "AOP"])) == []
+    odd = filled(p, [["", "A", "T"], "SOE", ["", "P", "R"]], ["AT", "AOP"])
+    assert open_grid.faults(odd) == ["openGrid: the page's diagram is the same upside down, and the squares left empty at [(0, 0), (0, 2)] face a letter"]
+    assert open_grid.faults({**odd, "preamble": "Blocks as well as bars are used."}) == []
+
+
 def test_the_letters_of_a_word_add_up_to_the_cards_its_label_names():
     lines = [{"label": "2S-D", "clue": {"text": "He"}}, {"label": "H1-2", "clue": {"text": "said"}}]
     clues = {"unnumbered-1": ("He", None), "unnumbered-2": ("said", None)}

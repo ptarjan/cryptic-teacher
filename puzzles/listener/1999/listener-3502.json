@@ -160,6 +160,38 @@
   "cols": 11,
   "rows": 11
  },
+ "fullSquares": [
+  {
+   "x": 0,
+   "y": 0,
+   "empty": true
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "empty": true
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "empty": true
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "empty": true
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "empty": true
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "empty": true
+  }
+ ],
  "source": {
   "publisher": "Listener",
   "url": "https://go.gale.com/ps/retrieve.do?docId=GALE%7CIF0501292124&prodId=TTDA&userGroupName=alberta_portal",
@@ -169,8 +201,12 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-31",
+  "check": "11 entries, 0 crossings, 0 conflicts"
  },
+ "blocksToAdd": true,
  "entries": [
   {
    "number": 1,
@@ -182,7 +218,9 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "BUSTERWIG",
+   "split": "/B/U/S/T/E/R/W/I/G/"
   },
   {
    "number": 2,
@@ -194,7 +232,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "ARGYGYHAPRY"
   },
   {
    "number": 3,
@@ -206,7 +245,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "DAPICTUSGIC"
   },
   {
    "number": 4,
@@ -218,7 +258,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "EKATIOBPALY"
   },
   {
    "number": 5,
@@ -230,7 +271,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "REJINNDEILL"
   },
   {
    "number": 6,
@@ -242,7 +284,9 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "UACNESUNI",
+   "split": "U//A/C/N/E/S/U/N//I"
   },
   {
    "number": 7,
@@ -254,7 +298,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "NYERACKLOBN"
   },
   {
    "number": 8,
@@ -266,7 +311,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "NALDEANECOD"
   },
   {
    "number": 9,
@@ -278,7 +324,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "EMKEDPAMHAE"
   },
   {
    "number": 10,
@@ -290,7 +337,8 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "RAFLYYIGERR"
   },
   {
    "number": 11,
@@ -302,273 +350,600 @@
    "length": 11,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "HEADAROAD",
+   "split": "/H/E/A/D/A/R/O/A/D/"
   }
  ],
  "offGrid": [
   {
    "clue": {
     "text": "Left out in storm and Gone with the Wind?"
+   },
+   "solution": "BUSTER",
+   "alteration": {
+    "from": "BLOCKBUSTER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Rate place to keep your hair on (two words)"
+   },
+   "solution": "WIG",
+   "alteration": {
+    "from": "WIGBLOCK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Prolonged disagreement with two heartless chaps after war fails to start"
+   },
+   "solution": "ARGYGY",
+   "alteration": {
+    "from": "ARGYBARGY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "One introduced to paying slowly for accident"
-   }
+   },
+   "solution": "HAP"
   },
   {
    "clue": {
     "text": "Knotted pile rug without a name — fair head, perhaps, in Irish"
+   },
+   "solution": "RY",
+   "alteration": {
+    "from": "BARRY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Outer layer gone, change plimsoll"
-   }
+   },
+   "solution": "DAP"
   },
   {
    "clue": {
     "text": "Stress produced by sudden attack"
-   }
+   },
+   "solution": "ICTUS"
   },
   {
    "clue": {
     "text": "I can't start having to do with a certain element"
+   },
+   "solution": "IC",
+   "alteration": {
+    "from": "BARIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "A kit making a bit more than a pound"
-   }
+   },
+   "solution": "KATI"
   },
   {
    "clue": {
     "text": "Bee sting"
+   },
+   "solution": "B",
+   "alteration": {
+    "from": "BARB",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Rather dim are in good condition"
-   }
+   },
+   "solution": "PALY"
   },
   {
    "clue": {
     "text": "Strengthening rod — lie about it getting bream"
+   },
+   "solution": "RE",
+   "alteration": {
+    "from": "REBAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Said to be found in bottles"
-   }
+   },
+   "solution": "JINN"
   },
   {
    "clue": {
     "text": "Ban absolutely without notice"
+   },
+   "solution": "DE",
+   "alteration": {
+    "from": "DEBAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Practice where doctor deserts sick"
-   }
+   },
+   "solution": "ILL"
   },
   {
    "clue": {
     "text": "Spots a number in church"
-   }
+   },
+   "solution": "ACNE"
   },
   {
    "clue": {
     "text": "Paper screen that protects you completely"
+   },
+   "solution": "SUN",
+   "alteration": {
+    "from": "SUNBLOCK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Incomplete answers used to be at hand"
-   }
+   },
+   "solution": "NYE"
   },
   {
    "clue": {
     "text": "Shout insults at drivers kick starting"
+   },
+   "solution": "RACK",
+   "alteration": {
+    "from": "BARRACK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Of little value, according to report relating to a broad projection"
+   },
+   "solution": "LO",
+   "alteration": {
+    "from": "LOBAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Star embraced by Chaldeans"
+   },
+   "solution": "ALDEAN",
+   "alteration": {
+    "from": "ALDEBARAN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Early blast from east — you pay when it comes"
-   }
+   },
+   "solution": "ECOD"
   },
   {
    "clue": {
     "text": "Measure parasite of sheep put on board ship"
+   },
+   "solution": "EMKED",
+   "alteration": {
+    "from": "EMBARKED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Plan to return knave of clubs"
-   }
+   },
+   "solution": "PAM"
   },
   {
    "clue": {
     "text": "Man keeping a bear at Dunsinane?"
-   }
+   },
+   "solution": "HAE"
   },
   {
    "clue": {
     "text": "To escape drinking in company was his custom"
+   },
+   "solution": "FLY",
+   "alteration": {
+    "from": "BARFLY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Lighter, let's say. the other way round"
+   },
+   "solution": "GE",
+   "alteration": {
+    "from": "BARGE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Chump in the advert"
+   },
+   "solution": "HEAD",
+   "alteration": {
+    "from": "BLOCKHEAD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Stick around a barrier to prevent escape"
+   },
+   "solution": "ROAD",
+   "alteration": {
+    "from": "ROADBLOCK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "One who ges through, near and under rocks"
+   },
+   "solution": "ADERUNNER",
+   "alteration": {
+    "from": "BLOCKADERUNNER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Rubber stopper taken from top of bottle before journey"
+   },
+   "solution": "BRAKE",
+   "alteration": {
+    "from": "BRAKEBLOCK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "City is corrupt and luxurious"
+   },
+   "solution": "SYITIC",
+   "alteration": {
+    "from": "SYBARITIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Take centre and dock relative"
+   },
+   "solution": "RHUB",
+   "alteration": {
+    "from": "RHUBARB",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Petulant person used to be platitudinous, not broadly interpreted"
-   }
+   },
+   "solution": "WASP"
   },
   {
    "clue": {
     "text": "Quantity is about right for grating"
-   }
+   },
+   "solution": "GRILL"
   },
   {
    "clue": {
     "text": "Having substantial parts in Journey's End"
+   },
+   "solution": "Y",
+   "alteration": {
+    "from": "BLOCKY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "That old single stringed instrument"
+   },
+   "solution": "YTONE",
+   "alteration": {
+    "from": "BARYTONE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Mound of small change"
+   },
+   "solution": "P",
+   "alteration": {
+    "from": "BARP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Getting first ace in deal"
+   },
+   "solution": "GAIN",
+   "alteration": {
+    "from": "BARGAIN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Scarlet and yellowish brown family crest being dropped"
+   },
+   "solution": "CINNA",
+   "alteration": {
+    "from": "CINNABAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Bonnet conceals this — it's incredibly untidy, but not in the same place (two words)"
+   },
+   "solution": "CYLINDER",
+   "alteration": {
+    "from": "CYLINDERBLOCK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Protective covering for a warhorse's extremities displayed by dragoons"
+   },
+   "solution": "DS",
+   "alteration": {
+    "from": "BARDS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Open country judge gets back for aggressive tent-pegger"
-   }
+   },
+   "solution": "JAEL"
   },
   {
    "clue": {
     "text": "Building material for table"
+   },
+   "solution": "BOARD",
+   "alteration": {
+    "from": "BLOCKBOARD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "A month set up for Hindu's first mortal"
-   }
+   },
+   "solution": "YAMA"
   },
   {
    "clue": {
     "text": "Outdo one who votes in favour, backing a toothy native of South America"
+   },
+   "solution": "CAPYA",
+   "alteration": {
+    "from": "CAPYBARA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Line of cocaine, man"
-   }
+   },
+   "solution": "OCHE"
   },
   {
    "clue": {
     "text": "People of Kerala rain dancing"
-   }
+   },
+   "solution": "NAIR"
   },
   {
    "clue": {
     "text": "Leave after trouble-free e-mail delivers a temporary order from the Admiralty"
+   },
+   "solution": "EMGO",
+   "alteration": {
+    "from": "EMBARGO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Impudent, ignoring church and state in Kirkcaldy"
+   },
+   "solution": "DY",
+   "alteration": {
+    "from": "BARDY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Wait in the middle for top pitch"
-   }
+   },
+   "solution": "ELA"
   },
   {
    "clue": {
     "text": "Chunder loudly"
+   },
+   "solution": "F",
+   "alteration": {
+    "from": "BARF",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
    "clue": {
     "text": "Stark end to romance"
+   },
+   "solution": "E",
+   "alteration": {
+    "from": "BARE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   }
  ]

@@ -646,8 +646,20 @@ def pairs_unread(puzzle, letters, lines):
     return sorted(out)
 
 
-#: A page that has every square no answer uses blacked out: "unused cells must be blacked out" (Listener 4278).
-UNUSED = re.compile(r"\bunused\s+(?:cells?|squares?)\b[^.;]{0,40}\b(?:black|shad|fill|block)", re.I)
+#: A page that has every square no answer uses blacked out: "unused cells must be blacked out" (Listener 4278), "blacken all unfilled
+#: cells" (3922).
+UNUSED = re.compile(r"\bunused\s+(?:cells?|squares?)\b[^.;]{0,40}\b(?:black|shad|fill|block)|"
+                    r"\bblacken\s+(?:all\s+)?(?:the\s+)?(?:unfilled|unused)\s+(?:cells|squares)\b", re.I)
+
+#: A page whose finished diagram looks the same upside down: "the final diagram is symmetrical, appearing the same when rotated through
+#: 180 degrees" (Listener 3502).
+HALF_TURN = re.compile(r"\b(?:diagram|grid|pattern)\b[^.;]{0,60}\bsymmetrical\b[^.;]{0,60}\brotated\s+through\s+180\b", re.I)
+
+
+def unpaired(puzzle, letters):
+    """The squares left empty of a solved page whose diagram looks the same upside down (HALF_TURN) that face a letter across its centre."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    return sorted((sq for sq, part in letters.items() if not part and letters.get((cols - 1 - sq[0], rows - 1 - sq[1]))), key=lambda c: c[::-1])
 
 
 def unread_letters(puzzle, letters, lines):
@@ -765,6 +777,9 @@ def plain_faults(puzzle):
             and all(item.get("solution") for item, _ in lines) \
             and (bare := unread_letters(puzzle, letters, [(item, at) for item, at in lines if not unlaid(item)])):
         out.append(f"openGrid: the page has every unused square blacked out, and no line reads through {bare[:5]}")
+    if way in ("plain", "either") and "blocksToAdd" in puzzle and HALF_TURN.search(puzzle.get("preamble") or "") \
+            and (odd := unpaired(puzzle, letters)):
+        out.append(f"openGrid: the page's diagram is the same upside down, and the squares left empty at {odd[:5]} face a letter")
     if way in ("plain", "either") and kept_letters.stated(puzzle) and "bars" not in puzzle and all(item.get("solution") for item, _ in lines):
         cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         out += kept_letters.cut_faults(puzzle, ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],

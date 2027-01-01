@@ -42,7 +42,7 @@ from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
     clue_rivals, corrected_clue, high_figures_stated, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
-    alphabet_clued, alphabet_titled, numbers_stated, put_back, refresh_rows, set_back_lights, source_clue, source_row)
+    alphabet_clued, alphabet_titled, blocks_stated, numbers_stated, put_back, refresh_rows, set_back_lights, source_clue, source_row)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -255,6 +255,9 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # So with one whose title is the language it is answered in ("Greek"), or one of whose clues proves it.
     if series_meta.of(puzzle) == "listener" and "alphabet" not in puzzle and (named := alphabet_titled(puzzle) or alphabet_clued(puzzle)):
         puzzle["alphabet"] = named
+    # And one whose preamble says squares of its open grid are black.
+    if series_meta.of(puzzle) == "listener" and blocks_stated(puzzle):
+        puzzle["blocksToAdd"] = True
     # The reading of a preamble stays with that preamble, whatever writer rewrites the file; a
     # changed one is read again (tools/read_preamble.py).
     keep_reading(old, puzzle)

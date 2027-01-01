@@ -278,7 +278,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import HIGH_FIGURES, PRINTED_COUNT_WRONG, high_figures, high_figures_stated, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, misskipped, skipped_lines, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
+from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, blocks_stated, counts_said, figure_clue, figure_list, number_clues, numbers_stated, misskipped, skipped_lines, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from source_rows import PUNCTUATION_MARKS, punctuation_squares
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -2920,10 +2920,11 @@ def added_bars_faults(puzzle):
 
 
 def added_blocks_faults(puzzle):
-    """What is wrong with `blocksToAdd`: a preamble that speaks of no squares to black out, or a `board`."""
+    """What is wrong with `blocksToAdd`: a preamble that speaks of no squares to black out, or a `board`; or its absence, where the
+    preamble says outright that squares are black (source_rows.blocks_stated)."""
     if "blocksToAdd" not in puzzle:
-        return []
-    return ([] if ADDS_BLOCKS.search(puzzle.get("preamble") or "") else ["`blocksToAdd`, and the preamble speaks of no squares to black out"]) \
+        return ["no `blocksToAdd`, and the preamble says the solver blacks out squares"] if blocks_stated(puzzle) else []
+    return ([] if blocks_stated(puzzle) or ADDS_BLOCKS.search(puzzle.get("preamble") or "") else ["`blocksToAdd`, and the preamble speaks of no squares to black out"]) \
         + (["`blocksToAdd` on a `board`"] if "board" in puzzle else [])
 
 

@@ -1065,6 +1065,11 @@ STANDS = {
     # kept results. The keys stood as are those computed on master before the edit, themselves unpinned.
     "7e109bf750e80e17": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
     "0de78b907bafe2b0": "4822eb505cc704b6",  # file_gale_listener's join_key
+    # The preamble says by itself that squares are blacked out (source_rows.blocks_stated, open_grid.UNUSED and
+    # HALF_TURN): asked only of an openGrid page, which only typed pages file, so no read or join changes. Reasoned, not
+    # measured on kept results. The keys named are those the results stand under.
+    "17368cc63e4f95d2": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
+    "51fb8ddf4b97333d": "4822eb505cc704b6",  # file_gale_listener's join_key
 }
 
 
