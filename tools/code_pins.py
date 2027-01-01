@@ -1434,6 +1434,14 @@ STANDS = {
     # 3897 with a preamble, has words or squares these read, and every filed page with an empty way has its openGrid.
     "0a7c1d758daa76c2": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
     "356f41d875d07b8c": "41cec7d05018196a",  # file_gale_listener's join_key
+    # Lights listed on a board of cells its words name, `squareNames` (Listener 1610), and the four hands of a deal, `cardHands` (Listener 1262):
+    # checks of a whole puzzle, and nothing a read or a join reaches writes either key. Measured from f5375ac286a to d72c7592afb with this
+    # edit: 136586 filed puzzles get the same answers of check_geometry, check_paths, check_grid and board_faults, and 2958 kept Listener
+    # readings join the same with the same grids. To f8a554c228b loose_faults differs on three, filed since by the edits that let them
+    # pass (Listeners 2657, 2834, 2877). Reasoned, not measured: the rest of d72c7592afb to f8a554c228b (grid_parts, groups, the chessmen, puzzle_io.unannotated,
+    # validate_shape_ops), whole-puzzle and hint checks, and the edits the pin above names, which landed beside others and so moved on.
+    "8433535d4bac2e65": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
+    "5dbd37def12cf940": "41cec7d05018196a",  # file_gale_listener's join_key
 }
 
 
