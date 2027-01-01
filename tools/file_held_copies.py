@@ -979,7 +979,8 @@ def count_of(text, copy_, length):
     printed = sum(bool(c.get("enumeration")) and c.get("countFrom") != "grid" for c in others)
     if printed * 2 >= len(others):
         return None
-    if any(c.get("countFrom") == "grid" for c in others):
+    # half or more: a count the grid gave one garbled clue of the copy says nothing of the rest (Times 602)
+    if sum(c.get("countFrom") == "grid" for c in others) * 2 >= max(len(others), 1):
         return {"enumeration": str(length), "countFrom": "grid"}
     return {}
 

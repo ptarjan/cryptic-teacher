@@ -196,6 +196,17 @@ def test_one_clue_of_a_paper_that_prints_no_counts():
     assert "no printed count" in typed("A 1 ?", {})
 
 
+def test_one_grid_count_in_a_copy_of_none_does_not_give_every_clue_one():
+    """times-602: a count the grid gave one garbled clue of the copy was filed on all 32."""
+    def count(*others):
+        copy_ = {"entries": [{"clue": {"text": "Kept", **o}} for o in others]}
+        return held.count_of("Odd one", copy_, 9)
+    grid = {"enumeration": "4", "countFrom": "grid"}
+    assert count(grid, {}, {}) == {}
+    assert count(grid, grid, {}) == {"enumeration": "9", "countFrom": "grid"}
+    assert count(grid, {"enumeration": "4"}, {"enumeration": "4"}) is None  # a paper that prints counts: still refused
+
+
 def test_a_whole_typed_list_of_a_paper_that_prints_no_counts():
     """telegraph-2037: every light was refused for its count, which the 1930s Telegraph never printed."""
     import file_archive_org_puzzles as fa
