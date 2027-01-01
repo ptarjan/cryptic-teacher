@@ -243,6 +243,10 @@ def test_a_typed_grid_is_ours_or_two_readers():
     assert typed.typed_grid(None, {"a": ROWS, "b": ROWS}) == (ROWS, None)
     for grids in ({}, {"a": ROWS}, {"a": ROWS, "b": off}, {"a": off, "b": off}, {"a": ROWS[:8], "b": ROWS[:8]}):
         assert typed.typed_grid(None, grids)[0] is None, grids
+    for side, known in ((18, False), (24, False), (25, True), (27, False)):  # the Sunday Times's of Christmas 1937 is 25x25
+        lattice = ["".join("#" if r % 2 and c % 2 else "." for c in range(side)) for r in range(side)]
+        assert (typed.typed_grid(None, {"a": lattice, "b": lattice}) == (lattice, None)) is known, side
+        assert typed.typed_grid(None, {"a": lattice})[0] is None, side  # one reader never sets a size
 
 
 def test_a_walled_grid_stands_on_two_typings_and_a_clue_and_count_for_every_light():

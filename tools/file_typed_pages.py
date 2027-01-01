@@ -2121,8 +2121,9 @@ def outvoted(ours, typed, clues):
 
 
 #: Sides no picture is measured to (an even one is far oftener a line lost than printed) that two readers may type alike:
-#: the Sunday Telegraph's Christmas Crossword was 18x18 every year from 1961 to 1965 (Nos 47, 99, 151, 203, 255).
-TYPED_SIZES = (18,)
+#: the Sunday Telegraph's Christmas Crossword was 18x18 every year from 1961 to 1965 (Nos 47, 99, 151, 203, 255), and
+#: the Sunday Times's of 1937 (No 678) 25x25.
+TYPED_SIZES = (18, 25)
 
 
 def typed_grid(ours, typed, clues=None, facts=None):
