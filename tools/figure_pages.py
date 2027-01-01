@@ -1039,7 +1039,7 @@ def cards(clues, preamble, spec, board, size, made):
                 raise Held(f"two clues are named {name}")
     if sorted(lists) not in ([1], [1, 2]):
         raise Held(f"the page has {len(lists)} lists of clues, not one or two")
-    some = re.search(r"\bnot\s+every\s+row\s+and\s+column\s+is\s+clued\b", preamble or "")
+    some = re.search(r"\bnot\s+every\s+row\s+and\s+column\s+is\s+clued\b", preamble or "", re.I)
     for of in [{name for of in lists.values() for name in of}] if some else lists.values():
         same_names(of, [plain(name) for name in spec["names"]])
     shaded, entries, drawn = [at[c] for c in spec.get("shaded") or ()], [], []
