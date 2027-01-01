@@ -389,6 +389,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     cells}, why) of a page whose words say its lights run from their numbers by the way and count typed, whatever bars they cross
     (bar_paths.RUN_AS_INDICATED). Its counts lay the lights, so they prove no bar: the two readings must."""
     import source_rows
+    import story_clues
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
         return None, f"held: the settled grid names no method of {', '.join(METHODS)}: one look with nothing beside it settles nothing"
@@ -416,7 +417,11 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     lone = {at for at, n in numbers.items() if n in (line.get("lone") or ())}
     if len(lone) != len(line.get("lone") or ()) or any(k.split("-")[0] in map(str, line["lone"]) for k in {k for c in lists for k in c} if lone):
         return None, "gate: a number the settled grid calls lone is not in it, or has a clue"
-    if lights is None or numbers and not letters and set(numbers) - lone != {c[0] for k, c in lights.items() if not k.startswith("r")}:
+    starts = {c[0] for k, c in (lights or {}).items() if not k.startswith("r")}
+    # a number printed only to end a slanting light the page lists starts none
+    slanted = {str(n) for pair in story_clues.headed_slants(preamble) for n in pair}
+    lone |= {at for at, n in numbers.items() if str(n) in slanted and at not in starts}
+    if lights is None or numbers and not letters and set(numbers) - lone != starts:
         return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
     lights, beyond, why = (lights, {}, None) if run else past_last(lights, numbers, lists)
     if why:

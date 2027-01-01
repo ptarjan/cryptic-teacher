@@ -135,6 +135,23 @@ def test_one_count_may_stand_after_two_lights():
     assert "cites do not fit" in read(text.replace("1A (5) met a 1D (5)", "1A and 1D (10)"))[1]
 
 
+def test_a_way_letter_takes_the_ending_of_its_word():
+    """The Listener No 865: "she 41Dd him"."""
+    assert story_clues.cites("she 41Dd him")[0][0] == [(41, "down", False)]
+    assert story_clues.cites("two 9Ds.")[0][0] == [(9, "down", False)]
+
+
+def test_a_key_may_shorten_the_anagram():
+    """The Listener No 865: "(A = Across: U = Up: X = anag. of)"."""
+    assert story_clues.split("(A = Across: U = Up: X = anag. of) The 1A sat.")[1] == "The 1A sat."
+
+
+def test_diagonals_may_be_listed_under_their_own_heading():
+    """The Listener No 865: "DIAGONALS ... ‘1-60 12-56’"."""
+    assert story_clues.headed_slants("DIAGONALS He would have done it, and ‘ 1-60 12-56 ’ (2 words).") == [(1, 60), (12, 56)]
+    assert story_clues.headed_slants("He read ‘1-60’.") == []
+
+
 def test_a_page_that_cites_few_lights_is_no_story():
     assert read("See 1A and nothing else.") is None
 

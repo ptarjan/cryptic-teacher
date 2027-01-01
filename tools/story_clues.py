@@ -12,9 +12,9 @@ from light_cites import cites
 LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecutive )?letters\b")
 FEW = {"two": 2, "three": 3, "four": 4}
 #: The page's own key to its way letters, "B = Back : D = Down : U = Up." The story starts after it.
-KEY = re.compile(r"(?<![\w.])[ABDRUX]\s*=\s*(?:Across|Back|Down|Up|Revers\w*|anagram)\b[.;:,]?\s*")
+KEY = re.compile(r"(?<![\w.])[ABDRUX]\s*=\s*(?:(?:Across|Back|Down|Up|Revers\w*|anagram)\b|anag\.(?: of\b)?)\)?[.;:,]?\s*")
 #: A page's key to a letter after a cite that is no way of a light: "X = anagram.", "15X", "29AX".
-ANAGRAM_KEY = re.compile(r"(?<![\w.])X\s*=\s*anagram")
+ANAGRAM_KEY = re.compile(r"(?<![\w.])X\s*=\s*anag(?:ram\b|\.)")
 ANAGRAM_MARK = re.compile(r"(?<![\d,.])(\d{1,2}[ADUBR]?)X(?=s?(?![A-Za-z]))")
 #: The page's own word that its lights of two squares have no clue.
 NO_PAIRS = re.compile(r"\bNo clues? (?:are|is) given (?:for|to) (?:the )?(?:2|two)[- ]letter\b")
@@ -25,6 +25,8 @@ UNCLUED = re.compile(r"\b[Tt]he (\d+|[a-z]+(?:-[a-z]+)?) unclued lights\b")
 #: A cite with its way spelled out, as the Telegraph's stories give it: "28 across (5)", "6 down reversed (2, 3)".
 SPELLED = re.compile(r"(?<![\d,.])(\d{1,2}) (across|down)\b(?: (?:reversed|beheaded))?(?:\s?\((\d+(?:, ?\d+)*)\))?", re.IGNORECASE)
 SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
+#: Slanting lights listed under their own heading, by the numbers at their ends: "DIAGONALS ... ‘1-60 12-56’".
+HEADED_SLANTS = re.compile(r"\bDIAGONALS\b[^‘“'\"]{0,300}[‘“'\"]\s?(\d{1,2}-\d{1,2}(?:\s+\d{1,2}-\d{1,2})*)\s?[’”'\"]")
 #: The paper's own wrong cite, as its row of paper_error_notes.json quotes it: "“25 Dn.” should read “26 Dn.”".
 MENDS = re.compile("\u201c([^\u201d]+)\u201d should read \u201c([^\u201d]+)\u201d")
 #: The least share of a page's numbers its text cites before the page is taken for a story.
@@ -61,6 +63,11 @@ def diagonal(rows, at, ends):
         return None
     cells = [(y + (v - y) // far * i, x + (u - x) // far * i) for i in range(far + 1)]
     return None if any(rows[r][c] == "#" for r, c in cells) else cells
+
+
+def headed_slants(text):
+    """[(from, to)]: the numbers at the ends of the slanting lights `text` lists under a DIAGONALS heading."""
+    return [tuple(map(int, pair.split("-"))) for m in HEADED_SLANTS.finditer(text or "") for pair in m[1].split()]
 
 
 def mended(story, note, starts):
@@ -158,6 +165,10 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
             if not cells or count not in (None, len(cells)):
                 return None, f"held: clues in running text: no diagonal of the grid is {texts[0][where:where + 24]!r}"
             sloping["-".join(str(n) for n, *_ in chain)] = cells
+    for pair in headed_slants(said_text):
+        if not (cells := diagonal(rows, at, [*pair])):
+            return None, f"held: clues in running text: no diagonal of the grid runs {pair[0]}-{pair[1]}"
+        sloping[f"{pair[0]}-{pair[1]}"] = cells
     for chain, count, aslant, where in found:
         said = story[where:where + 24].split("\n")[0]
         if aslant:
@@ -178,6 +189,9 @@ def read(texts, grids, numbers, over=(), head=None, note=None):
             if len(have) > 1:
                 spelt = {w for w in have if re.search(rf"(?<![\d,.]){n}\s?{SPELT[w]}", said_text)}
                 have = [w for w in have if w not in spelt] if len(spelt) == 1 else have
+            # the down letter set small, "them of 25d", where two lights start: elsewhere a "d" is the word's ending, "X49d"
+            if len(have) > 1 and re.match(rf"{n}d(?![A-Za-z])", story[where:]):
+                have = ["down"]
             # where the page gives no clue to a light of two squares, the clue is the longer light's
             if len(have) > 1 and NO_PAIRS.search(f"{preamble} {said_text}"):
                 have = [w for w in have if starts[n][w] > 2] or have
