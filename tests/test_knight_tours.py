@@ -158,10 +158,14 @@ TWIN_SAID = {
           "once only, progressively spelling out the answers to their respective clues.",
     2868: "Two knights, 1- & -1, make identical but diagonally opposite closed tours of the grid, each tour spelling out the answers to their respective "
           "clues, starting where indicated at 1- & -1 and finishing, in each case, one knight move away from each individual start. The symmetry of each "
-          "tour is such as to give 180 degree identity to its halves."}
+          "tour is such as to give 180 degree identity to its halves.",
+    2776: "Two Knights, 1- and -1, make identical but diagonally opposite closed tours of the grid, each tour spelling out the answers to their "
+          "respective clues, starting where indicated at 1- and -1 and finishing in each case, one move from their starts. The symmetry of each tour "
+          "is such as to give 180 deg identify to its halves."}
 for n, words in TWIN_SAID.items():
     check(f"the words of Listener {n}", [], open_grid.faults(page(words)))
     refused(f"{n}: two tours that are not one pattern", refusals(page(words)), "not one pattern")
+refused("degrees said in words that are not known, short or long", open_grid.faults(page(TWIN_SAID[2776].replace("identify to its halves", "of turn"))), "half-turn symmetry")
 check("turning over and back", [(1, 2)] * 8, [knight_tours.turned(knight_tours.turned((1, 2), way, 6, 6), way if way < 4 else (4, 6, 5, 7)[way - 4], 6, 6)
                                              for way in range(8)])
 check("a raised dot parts one knight's number from the other's", [(0, 9), (1, 2)], knight_tours.names("9\u00b72", True))

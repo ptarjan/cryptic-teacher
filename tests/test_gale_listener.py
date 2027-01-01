@@ -1393,6 +1393,13 @@ with tempfile.TemporaryDirectory() as tmp:
     for asked in ({1}, {2, 3}, {4}):
         check(f"the ledger of {asked} is that part of it all",
               {sha: e for sha, e in every.items() if e["number"] in asked}, g.load_ledger(store, asked))
+    # A Christmas page of two puzzles: asked for by either, and still the first one's.
+    page = "GALE_GM2500170901.pdf"
+    (store / g.LEDGER).write_text(json.dumps({"sha": "x", "file": page, "number": 2723}) + "\n"
+                                  + json.dumps({"sha": "y", "file": "other.pdf", "number": 2723}) + "\n")
+    check("a page of two puzzles is loaded for its second too, under its first", {"x": 2723},
+          {sha: e["number"] for sha, e in g.load_ledger(store, {2724}).items()})
+    check("and for its first", {"x", "y"}, set(g.load_ledger(store, {2723})))
 
 # Report lookups: a saved puzzle's and an upcoming one's; not one whose
 # report a saved page holds.

@@ -79,6 +79,7 @@ import gale_read
 import json_merge
 import listener_puzzles as lp
 import media_manifest as mm
+import shared_pages
 import clue_text
 import downloads
 import ocr_clues
@@ -3268,20 +3269,20 @@ LEGACY = "ledger.json"
 
 
 def load_ledger(store, numbers=None):
-    """{file sha256: its last entry}; `numbers`: of the pages last read as one of these alone."""
+    """{file sha256: its last entry}; `numbers`: of the pages last read as one of these alone, or that print one as their second puzzle (shared_pages)."""
     import scan_queue
     path = store / LEGACY
     out = json.loads(path.read_text()) if path.exists() else {}
     moved = set()  # legacy pages whose last row is another number's
 
     def keep(row):
-        if row.get("number") in numbers:
+        if not numbers.isdisjoint(shared_pages.numbers(row)):
             return True
         moved.add(row["sha"])
         return False
     rows = scan_queue.ledger_rows(store / LEDGER, "sha", keep=None if numbers is None else keep)
     if numbers is not None:
-        out = {sha: e for sha, e in out.items() if e.get("number") in numbers and sha not in moved}
+        out = {sha: e for sha, e in out.items() if not numbers.isdisjoint(shared_pages.numbers(e)) and sha not in moved}
     for sha, row in rows.items():
         out[sha] = {k: v for k, v in row.items() if k != "sha"}
     return out

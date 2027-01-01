@@ -2725,7 +2725,7 @@ tree.
   and quotes it ("for 9, “5);”,"). Readers type it in `listener-<n>.<reader>.passage`, each portion in `<u>` marks, two of them alike.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
-  for each column or row (three characters at most, or a Roman numeral of four, "VIII") and `""` for none, and its `caption`, printed outside them:
+  for each column or row (three characters at most, or a Roman numeral of four, "VIII", or a musical key, "G♯ mi", which the site sets on two lines) and `""` for none, and its `caption`, printed outside them:
   `{"top": {"labels": ["1", "2", ...], "caption": "NORTH"}, "left": {"labels": ["A", ...]}}`.
   A clue that names squares by them keeps the name as its entry's `label` (`edge_faults`).
   Where the grid has holes at its edge (`blank`) and the page prints each label on the first square of its column or row, past the

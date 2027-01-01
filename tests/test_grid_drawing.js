@@ -15,6 +15,7 @@ const ROOT = path.join(__dirname, "..");
 const row = (y, x, length) => ({ number: y + 1, direction: "across", position: { x, y }, length, solution: null, clue: { text: "A clue" } });
 const SIZE = { cols: 4, rows: 4 };
 const LABELS = ["1", "2", "3", "4"];
+const KEYS = ["G♯ mi", "B♭ mi", "C mi", "C ma", "A♭ ma", "E ma", "D ma", "F♯ ma", "D mi", "F♯ mi", "C♯ mi", "E mi"];
 const PUZZLES = {
   // The top left four squares are blank; a line runs corner to corner; one square is shaded, and is in the first light.
   plain: { id: "test-1", dimensions: SIZE, bars: ["....", "....", "....", "...."], blank: ["oo..", "oo..", "....", "...."],
@@ -27,6 +28,9 @@ const PUZZLES = {
   edged: { id: "test-2", dimensions: SIZE, bars: ["....", "....", "....", "...."],
     edgeLabels: { top: { labels: LABELS, caption: "NORTH" }, left: { labels: LABELS }, bottom: { labels: LABELS } },
     entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
+  // Musical keys along two sides of a grid as wide as Listener 3543's, with a caption past them.
+  keyed: { id: "test-7", dimensions: { cols: 12, rows: 12 }, bars: Array(12).fill("............"),
+    edgeLabels: { top: { labels: KEYS, caption: "KEYS" }, left: { labels: KEYS } }, entries: Array.from({ length: 12 }, (_, y) => row(y, 0, 12)) },
   // Crosses at the corners of the squares, and words along two lines of them: M down the left edge, O across the middle.
   crossed: { id: "test-6", dimensions: { cols: 3, rows: 2 }, lightPaths: "line", openGrid: { way: "plain", morse: true }, looseClues: true, unruled: "crosses",
     squareLabels: [["", "", ""], ["", "", ""]], entries: [row(0, 0, 3), row(1, 0, 3)], words: { 1: "M", 6: "O", 7: "S" },
@@ -135,6 +139,19 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
           const [before, behind] = [edged.grid[0] - edged.wrap[0], edged.wrap[2] - edged.grid[2]];
           assert(Math.abs(before - behind) < 2, says(`a grid with names round it stands in the middle: ${before} and ${behind}`));
         }
+
+        await open("keyed");
+        const keyed = await ev(`(() => {
+          const words = (span) => { const r = document.createRange(); r.selectNodeContents(span); return box(r); };
+          const side = (s) => [...document.querySelectorAll("#grid .edge-" + s + ":not(.caption) span")].map(words);
+          return { grid: box(document.getElementById("grid")), wrap: box(document.getElementById("grid-wrap")), top: side("top"), left: side("left"),
+            caption: box(document.querySelector("#grid .edge-top.caption")), page: document.documentElement.scrollWidth };
+        })()`);
+        assert(keyed.top.length === 12 && keyed.top.every((b, i, all) => !i || b[0] >= all[i - 1][2]), says(`no musical key runs into the next along the top: ${JSON.stringify(keyed.top)}`));
+        assert(keyed.left.every((b, i, all) => !i || b[1] >= all[i - 1][3] - 1), says(`nor down the side: ${JSON.stringify(keyed.left)}`));
+        assert(keyed.top.every((b) => b[3] <= keyed.grid[1] && b[1] >= keyed.caption[3] - 1) && keyed.caption[1] >= keyed.wrap[1] - 1,
+          says(`they stand clear of the squares and of the caption: ${JSON.stringify([keyed.grid, keyed.caption, keyed.wrap, keyed.top[0]])}`));
+        assert(keyed.left.every((b) => b[2] <= keyed.grid[0] && b[0] >= 0) && keyed.page <= width, says(`and on the page: ${JSON.stringify(keyed.left[1])}`));
 
         await open("framed");
         const framed = await ev(`({ wrap: box(document.getElementById("grid-wrap")), after: box(document.getElementById("after")), names: box(document.querySelector("#grid .edge")),

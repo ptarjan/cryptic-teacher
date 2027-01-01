@@ -206,6 +206,15 @@ check("nor a jumbo and the puzzle before it", ft_day((17505, FRI, 23), [(17504, 
 check("nor a jumbo and one two numbers on", ft_day((17505, SAT, 23), [(17507, SAT, 15)]) == (True, True))
 check("and a jumbo is never dated after it", ft_day((17505, "2023-08-28", 23), [(17506, SAT, 15)]) == (True, True))
 
+# Listeners 2723 and 2724 stand on one page of a Christmas double issue (shared_pages); 2724 and 2725 do not.
+DOUBLE = "1983-12-22"
+check("the second puzzle of a page has its first one's date", integrity_dates.day_refusal("listener-2724", DOUBLE, "listener-2723") is None)
+check("...and no other puzzle has", integrity_dates.day_refusal("listener-2725", DOUBLE, "listener-2724") == "date already filed as listener-2724")
+for last, found in ((2724, []), (2725, [("DATE", "listener-2725")])):
+    flags = []
+    integrity_dates.check_dates([("listener", n, D(1983, 12, 22), f"listener-{n}") for n in (last - 1, last)], flags)
+    check(f"the corpus check of {last - 1} and {last} on one day", [f[:2] for f in flags] == found)
+
 sys.exit(1 if fails else 0)
 
 

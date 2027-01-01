@@ -534,6 +534,14 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .edge-bottom.outer { top: calc(100% + 18px); }
 .edge-left.outer { right: calc(100% + 18px); }
 .edge-right.outer { left: calc(100% + 18px); }
+/* A musical key ("G♯ mi", Listener 3543) stands on two lines, the key over its mode, on every side; a caption goes one line out. */
+.edge.two:not(.outer) span { white-space: pre-line; text-align: center; }
+.edge.two:is(.edge-top, .edge-bottom):not(.outer) { height: 30px; align-items: center; }
+.edge.two:is(.edge-left, .edge-right):not(.outer) { width: 30px; }
+.edge-top.outer.two { bottom: calc(100% + 34px); }
+.edge-bottom.outer.two { top: calc(100% + 34px); }
+.edge-left.outer.two { right: calc(100% + 34px); }
+.edge-right.outer.two { left: calc(100% + 34px); }
 /* `atSquares`: a label moved in over the holes to its first square, on the paper of a blank area. */
 .edge span.deep { color: var(--cellfg); }
 .edge-top span.deep { translate: 0 calc(var(--deep) * var(--unit-out)); }

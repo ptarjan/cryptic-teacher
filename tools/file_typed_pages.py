@@ -196,6 +196,7 @@ import jumping_lights
 import saved_scans
 import series as series_table
 import settled_grid
+import shared_pages
 import source_rows
 import tiled_pages
 import typed_forms
@@ -3436,6 +3437,16 @@ def unheaded(words, label):
     mark = re.sub(r"^\(?\d+\)?\.?\s*", "", label)  # "11 rev.*" typed as "D 11 rev.* Hephæstus ..." (Listener 137)
     return without_copy(words, label) or (words.removeprefix(f"{mark} ") if words.startswith(f"{mark} ") and re.search(r"\brev\b", mark)
                                           and not re.search(r"\d", mark) else None)
+
+
+def seen_labels_off(clues, labels):
+    """`clues` ({light: (text, count)}) without the printed label a reader typed in square brackets before a light's words,
+    "[P1. 1] Soak ..." (Listener 2325), where the closer looks' agreed `labels` (a shape row's `clueLabels`) give that light those very
+    words: label_clues files them. Any other bracket stays, and holds the page as before."""
+    def own(light, text):
+        head = re.match(r"\[([^\]]+)\]\s*(?=\S)", text or "")
+        return text[head.end():] if head and " ".join(head[1].split()) == labels.get(light) else text
+    return {light: (own(light, text), count) for light, (text, count) in clues.items()}
 
 
 def counted_lights(value):
@@ -8389,6 +8400,27 @@ def printed_title(titles, series_name=""):
     return own[0] if len(own) >= 2 and len({squashed(t) for t in own}) == 1 else None
 
 
+#: A title a look types with the heading the page prints before it, "Crossword 2,325: Miss Play the fool": its number, and the title.
+NUMBERED_TITLE = re.compile(r"(?:(?:Listener )?Crossword )?(?:No\.? ?)?(\d{1,2},\d{3}|\d{1,4})\s*[:.\u2014]\s*(.+)", re.IGNORECASE)
+
+
+def titled_by_page(puzzle, typed, seen):
+    """Gives a Listener `puzzle` the title its page prints, in place of the year's index's in its `name`, and returns it, where every one of two
+    readers or more (`typed`, {reader: title or None}) and a look (`seen`, {name: title or None}) typed it alike and every look that
+    typed one typed the puzzle's own number before it. The index has 2325 as "Pentomino jigsaw", the page's other, unnumbered puzzle;
+    a page that heads the title with no number, or another, may not be this puzzle's, and the name stays."""
+    import listener_puzzles
+    number, heads = puzzle.get("number"), [NUMBERED_TITLE.fullmatch(t) for t in seen.values() if t]
+    if puzzle.get("series") != "listener" or len(typed) < 2 or not all(typed.values()) or not heads or not all(heads) \
+            or {int(m[1].replace(",", "")) for m in heads} != {number} \
+            or len({squashed(t) for t in (*typed.values(), *(m[2] for m in heads))}) != 1:
+        return None
+    title, stands = heads[0][2], listener_puzzles.name(number, "")
+    if puzzle.get("name", "").startswith(stands) and squashed(puzzle["name"][len(stands):]) != squashed(title):
+        puzzle["name"] = listener_puzzles.name(number, title)
+    return title
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the title two readings type alike (printed_title) where it has none, and the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
@@ -8411,6 +8443,8 @@ def typed_heading(puzzle, dirs, stem, looks=None):
         titles.append(seen.get("title"))
         if setter := seen.get("setter"):
             setters[f"look {name}"], thanks[f"look {name}"] = split_byline(setter)
+    if title := titled_by_page(puzzle, {n: note.get("title") for n, note in notes.items()}, dict(zip(sorted(looks or {}), titles))):
+        puzzle["title"] = title
     titles += [note.get("title") for note in notes.values()]
     if not puzzle.get("title") and (title := printed_title(titles, series_table.SERIES.get(stem.split("-")[0], {}).get("publisher", ""))):
         puzzle["title"] = title
@@ -8934,8 +8968,7 @@ def unread_reading(gl, number, idx, saved, where):
     another of that day's (Listener 3583). None where the index or no saved page knows the number."""
     row = next((r for r in idx if r["number"] == number and gl.printed(r)), None)
     mine = sorted(((e.get("why") or "").startswith(("no clue list", "no Listener clue list")), e.get("how") == "Times citation date", e["file"])
-                  for e in saved.values()
-                  if e.get("number") == number and e["file"] in where)
+                  for e in shared_pages.of_number(saved, number).values() if e["file"] in where)
     if not row or not mine:
         return None
     name = mine[0][2]
@@ -13061,6 +13094,12 @@ def main(argv=None):
             for said in (*readings.values(), *looks.values()):
                 said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})
             typed_by[pid] = {name: dict(said) for name, said in readings.items()}
+        if row["series"] == "listener":
+            if "shapes" not in cache:
+                cache["shapes"] = seen_shapes()
+            if labels := (shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("clueLabels"):
+                for said in (*readings.values(), *looks.values()):
+                    said.update(seen_labels_off(said, labels))
         renumbered_twice(told_of.get(pid) or {}, readings)
         if shape := lengths or drawn_alike(blocks_of(pid)):
             for said in (readings, looks):
@@ -14250,7 +14289,7 @@ def main(argv=None):
             ledger = gl.load_ledger(gl.STORE, {n for s, n in map(series_meta.parse_id, pages) if s == "listener"})
             cache["listener"] = ledger, gl.pages_named(gl.SAVED, {e["file"] for e in ledger.values()})
         ledger, where = cache["listener"]
-        named = {e["file"]: sha for sha, e in ledger.items() if e.get("number") == number}
+        named = {e["file"]: sha for sha, e in shared_pages.of_number(ledger, number).items()}
         unreached = {}
         if not away:  # an --away run has no scan by design, and files nothing
             here, unreached = saved_files.named(gl.SAVED, named, ("", gl.FETCHED, gl.TIMES))
@@ -14279,7 +14318,7 @@ def main(argv=None):
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
         if anothers_reading(own, {n: typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}):
             own, reading = {}, {**reading, "clues": {}}
-        mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
+        mine = [(sha, where[e["file"]]) for sha, e in shared_pages.of_number(ledger, number).items() if e["file"] in where]
 
         @functools.cache
         def saved():

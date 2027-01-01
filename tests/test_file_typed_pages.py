@@ -614,6 +614,29 @@ def test_a_listener_page_our_reader_stored_no_reading_of_takes_the_index_and_led
     assert typed.unread_reading(gl, 11, idx, saved, {}) is None  # no saved page
 
 
+def test_a_page_of_two_numbered_puzzles_is_found_by_its_second_and_stays_its_firsts(tmp_path):
+    """The Christmas page of 22-29 December 1983 heads 2,723 and 2,724; the ledger has it under 2723 alone."""
+    import gale_listener as gl
+    import shared_pages
+    idx = [{"number": n, "title": f"Title {n}", "setter": "S", "date": datetime.date(1983, 12, 22)} for n in (2723, 2724)]
+    saved = {"a": {"number": 2723, "file": "GALE_GM2500170901.pdf", "why": "no reading parses"}}
+    where = {e["file"]: Path(e["file"]) for e in saved.values()}
+    for number in (2723, 2724):
+        got = typed.unread_reading(gl, number, idx, saved, where)
+        assert got["id"] == f"listener-{number}" and got["source"]["file"] == "GALE_GM2500170901.pdf"
+    moved = {"a": {**saved["a"], "number": 2722}}  # the ledger no longer has it under the first number the table names
+    assert shared_pages.of_number(moved, 2724) == {} and list(shared_pages.of_number(moved, 2722)) == ["a"]
+    table = tmp_path / "shared.tsv"
+    for heading, good in (("2,724: A Party", True), ("Crossword 2724", True), ("2,723: A Party", False), ("12,724: A Party", False), ("2,7245", False)):
+        table.write_text(f"file\tfirst\tsecond\theading\tlooked\na.pdf\t2723\t2724\t{heading}\tthe page enlarged\n")
+        shared_pages.rows.cache_clear()
+        if good:
+            assert shared_pages.rows(table) == {"a.pdf": (2723, 2724)}
+        else:
+            with pytest.raises(ValueError, match="not shown to print 2724"):
+                shared_pages.rows(table)
+
+
 def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert listener(Fgl())[2] is None
     assert "no clue for 3-down" in listener(Fgl(lacks="grid: no clue for 3-down"))[2]
@@ -6500,6 +6523,39 @@ def test_three_who_type_one_setter_outrank_the_index():
     assert typed.printed_setter({"sonnet": "AFRIT", "opus": "Afrit"}, readers) is None, "no look saw it"
     assert typed.printed_setter({**typed_by, "opus": "Janus"}, readers) is None
     assert typed.printed_setter({"opus": "Afrit", "look third": "AFRIT"}, readers) is None
+
+
+def test_three_who_type_one_title_under_the_number_outrank_the_index():
+    """The index has Listener 2325 as "Pentomino jigsaw", the unnumbered puzzle lower on its page."""
+    def name(seen, second="Miss Play the Fool", number=2325):
+        puzzle = {"series": "listener", "number": number, "name": f"Listener crossword No {number:,}: Pentomino jigsaw"}
+        typed.titled_by_page(puzzle, {"opus": "Miss Play the fool", "sonnet": second}, seen)
+        return puzzle["name"].split(": ", 1)[1]
+    assert name({"eye": "Crossword 2,325: Miss Play the fool"}) == "Miss Play the fool"
+    assert name({"eye": "No. 2325: Miss Play the fool", "other": None}) == "Miss Play the fool"
+    for held_back in (name({}), name({"eye": "Miss Play the fool"}), name({"eye": "Crossword 2,326: Miss Play the fool"}),
+                      name({"eye": "Crossword 2,325: Miss Play the fool"}, second=None),
+                      name({"eye": "Crossword 2,325: Miss Play the fool"}, second="Pentomino jigsaw"),
+                      name({"eye": "Crossword 2,325: Miss Play the fool", "other": "Pentomino jigsaw"})):
+        assert held_back == "Pentomino jigsaw"
+    with tempfile.TemporaryDirectory() as tmp:
+        dirs = {n: Path(tmp, n) for n in ("opus", "sonnet", "eye")}
+        for n, d in dirs.items():
+            d.mkdir()
+            d.joinpath("x.note.txt").write_text(f"title: {'Crossword 2,325: ' * (n == 'eye')}Miss Play the fool\n", encoding="utf-8")
+        puzzle = {"series": "listener", "number": 2325, "name": "Listener crossword No 2,325: Pentomino jigsaw"}
+        assert typed.typed_heading(puzzle, {n: dirs[n] for n in ("opus", "sonnet")}, "x", {"eye": dirs["eye"]}) is None
+        assert puzzle == {"series": "listener", "number": 2325, "name": "Listener crossword No 2,325: Miss Play the fool",
+                          "title": "Miss Play the fool"}
+
+
+def test_a_printed_label_typed_in_brackets_comes_off_only_where_the_looks_read_it():
+    """Listener 2325 prints "P1. 1. Soak" and "TV. 18. Ring": the label is filed beside its light, not in its clue."""
+    said = {"1-across": ("[P1. 1] Soak up", "4"), "18-across": ("[TV. 18] Ring", "3"), "5-down": ("[TV. 6] Row", "3"),
+            "7-down": ("[P1. 7] Sun", None), "9-down": ("Plain", "5"), "10-down": (None, None)}
+    labels = {"1-across": "P1. 1", "18-across": "TV. 18", "5-down": "TV. 5"}
+    assert typed.seen_labels_off(said, labels) == {**said, "1-across": ("Soak up", "4"), "18-across": ("Ring", "3")}
+    assert typed.seen_labels_off(said, {}) == said
 
 
 def test_a_count_two_readers_type_with_no_word_is_their_line_on_every_path():

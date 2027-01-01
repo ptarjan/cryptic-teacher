@@ -27,11 +27,12 @@ SAYS = {name: re.compile(said, re.I) for name, said in {
         r"\b(?:consecutively|progressively)\s+spell(?:ing|\s+out)\b|\beach\s+(?:tour\s+)?spell(?:s|ing)\s+out\s+the\s+answers\s+to\s+(?:its|their)\s+respective\s+clues\b",
     # 2579 says no more than that its tours are closed, which is the same
     "that each ends one move from its start": r"\b(?:finishing|stopping)\s+one\s+move\s+(?:from\s+the\s+start|away\s+from\s+the\s+starting\s+square)\b"
-        r"|\bfinishing,\s+in\s+each\s+case,\s+one\s+knight\s+move\s+away\s+from\s+each\s+individual\s+start\b|\bopposite\s+diagonal\s+closed\s+tours\b",
+        r"|\bfinishing,\s+in\s+each\s+case,\s+one\s+knight\s+move\s+away\s+from\s+each\s+individual\s+start\b|\bfinishing,?\s+in\s+each\s+case,\s+one\s+move\s+from\s+their\s+starts\b|\bopposite\s+diagonal\s+closed\s+tours\b",
 }.items()}
-#: The moves of each knight have half-turn symmetry. A page may say nothing of it (2579); one that speaks of degrees has to say this.
+#: The moves of each knight have half-turn symmetry. A page may say nothing of it (2579); one that speaks of degrees has to say this
+#: (2776: "180 deg identify", its misprint).
 TURNS = re.compile(r"\bmoves\s+of\s+each\s+(?:tour|knight)\s+give\s+180\s+degree\s+symmetry\s+to\s+the\s+halves\s+of\s+(?:the\s+grid|each\s+side\s+of\s+the\s+cube)\b"
-                   r"|\bsymmetry\s+of\s+each\s+tour\s+is\s+such\s+as\s+(?:to\s+give\s+180\s+degree\s+identity\s+to\s+its\s+halves"
+                   r"|\bsymmetry\s+of\s+each\s+tour\s+is\s+such\s+as\s+(?:to\s+give\s+180\s+deg(?:ree)?\s+identi(?:ty|fy)\s+to\s+its\s+halves"
                    r"|would\s+give\s+complete\s+identity\s+to\s+the\s+halves\s+of\s+the\s+design\s+if\s+one\s+half\s+was\s+turned\s+through\s+180\s+degrees)\b", re.I)
 #: The two tours are one pattern, one of them turned, turned over or gone round the other way.
 TWINS = re.compile(r"\bmake\s+identical\s+but\s|\bthe\s+tours\s+are\s+identical\b", re.I)
@@ -140,7 +141,7 @@ def page_faults(puzzle, cube_laid):
     said = preamble_grants.stated(puzzle)
     if missing := [name for name, words in SAYS.items() if not words.search(said)]:
         return [f"openGrid {WAY}: the preamble does not say {missing[0]}"]
-    if not TURNS.search(said) and re.search(r"\bdegrees?\b|\bcube\b", said, re.I):
+    if not TURNS.search(said) and re.search(r"\bdeg(?:rees?)?\b|\bcube\b", said, re.I):
         return [f"openGrid {WAY}: the preamble does not say that the moves of each have half-turn symmetry"]
     if CUBE.search(said) and not CUBE_SAYS.search(said):
         return [f"openGrid {WAY}: the preamble does not say that opposite sides of the cube have one pattern"]

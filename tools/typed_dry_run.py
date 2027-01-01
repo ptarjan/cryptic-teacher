@@ -161,10 +161,11 @@ def listener_facts(number, gl, idx):
     """(the plain facts of Listener `number` its join needs, [the checks only home can make]), or (None, why)."""
     import file_typed_pages as typed
     import saved_scans
+    import shared_pages
     path, ledger = gl.STORE / f"listener-{number}.json", gl.load_ledger(gl.STORE, {number})
     scans = saved_scans.Scans()  # as the filer reaches them: a scan this machine lacks is on the desktop's copy
     try:
-        named = {e["file"]: sha for sha, e in ledger.items() if e.get("number") == number}
+        named = {e["file"]: sha for sha, e in shared_pages.of_number(ledger, number).items()}
         where, unreached = scans.named(gl.SAVED, named, ("", gl.FETCHED, gl.TIMES))
         if unreached and not where:
             return None, saved_scans.unreached(unreached)

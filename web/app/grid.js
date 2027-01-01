@@ -22,6 +22,9 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption,
   // or a caption for each of the equal parts it is divided in (`captions`). With `atSquares` a label stands `--deep` squares in,
   // on the first square of its column or row past the holes ("o" of `blank`).
+  // A side with a musical key among its labels ("G♯ mi") sets each on two lines, the key over its mode (class "two").
+  const twoLines = ({ labels }) => (labels || []).some((text) => text.includes(" "));
+
   function edgeHtml(edges, blank) {
     const deep = (side, i) => {
       if (!edges[side].atSquares || !blank) return 0;
@@ -29,14 +32,16 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       if (side === "bottom" || side === "right") line.reverse();
       return Math.max(0, line.findIndex((ch) => ch !== "o"));
     };
+    const two = (side) => twoLines(edges[side]);
     const label = (side, text, i) => {
-      const n = deep(side, i), cls = [text.length > 4 && "long", n && "deep"].filter(Boolean).join(" ");
+      const n = deep(side, i), cls = [text.length > 4 && !two(side) && "long", n && "deep"].filter(Boolean).join(" ");
+      if (two(side)) text = text.replace(" ", "\n");
       return `<span${cls ? ` class="${cls}"` : ""}${n ? ` style="--deep:${n}"` : ""}>${esc(text)}</span>`;
     };
     return SIDES.filter((side) => edges[side]).map((side) => {
       const { labels, caption, captions } = edges[side];
-      const named = (text, cls) => (text ? `<div class="edge edge-${side} ${cls}${labels ? " outer" : ""}">${text}</div>` : "");
-      return (labels ? `<div class="edge edge-${side}">${labels.map((l, i) => label(side, l, i)).join("")}</div>` : "") +
+      const named = (text, cls) => (text ? `<div class="edge edge-${side} ${cls}${labels ? " outer" : ""}${two(side) ? " two" : ""}">${text}</div>` : "");
+      return (labels ? `<div class="edge edge-${side}${two(side) ? " two" : ""}">${labels.map((l, i) => label(side, l, i)).join("")}</div>` : "") +
         named(esc(caption || ""), "caption") + named((captions || []).map((c) => `<span>${esc(c)}</span>`).join(""), "captions");
     }).join("");
   }
@@ -112,7 +117,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     grid.style.setProperty("--rows", high);
     // How many lines of labels and captions stand beside the grid, and above and below it together.
     const edges = S.P.edgeLabels || {};
-    const lines = (...sides) => sides.reduce((n, side) => n + Object.keys(edges[side] || {}).length, 0);
+    const lines = (...sides) => sides.reduce((n, side) => n + Object.keys(edges[side] || {}).length + twoLines(edges[side] || {}), 0);
     const art = makeRoom(S.P);
     grid.style.setProperty("--edge-x", lines("left", "right"));
     for (const side of SIDES) grid.style.setProperty("--edge-" + side, lines(side));

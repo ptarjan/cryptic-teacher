@@ -17,6 +17,7 @@ import gitio
 import provenance
 import puzzle_paths
 import series as series_meta
+import shared_pages
 
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -40,8 +41,9 @@ def is_out_of_order(pid, day):
 def day_refusal(pid, day, first):
     """Why `pid` may not be filed on `day` (YYYY-MM-DD): "date already filed as <first>", when another puzzle of its
     series, `first`, holds that day. None when it may: a paper prints one puzzle a day, so a second
-    number is a misread one, but for a puzzle whose own paper says it printed it out of order on that very day."""
-    if first == pid or is_out_of_order(pid, Day.fromisoformat(day)):
+    number is a misread one, but for a puzzle whose own paper says it printed it out of order on that very day,
+    and one printed on `first`'s own page (shared_pages.together)."""
+    if first == pid or shared_pages.together(first, pid) or is_out_of_order(pid, Day.fromisoformat(day)):
         return None
     return f"date already filed as {first}"
 
@@ -93,8 +95,10 @@ def filed_jumbo(pid, day):
 
 def shares_day(below, above, jumbo):
     """May `below` and `above`, each (number, day, id), have one date? Only a jumbo and the ordinary puzzle numbered
-    next after it. `jumbo(id, day)` says whether a puzzle is one, asked only of a pair that could."""
+    next after it, or the two numbered puzzles of one page (shared_pages.together). `jumbo(id, day)` says whether a puzzle is one, asked only of a pair that could."""
     (a, da, first), (b, db, second) = below, above
+    if da == db and b == a + 1 and shared_pages.together(first, second):
+        return True
     if da != db or b != a + 1 or series_meta.parse_id(first)[0] not in ORDINARY_ROWS:
         return False
     return jumbo(first, da) and not jumbo(second, db)
