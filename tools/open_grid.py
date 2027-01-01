@@ -72,7 +72,9 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
-           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,)}
+           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",)}
+#: `northing`: a reference of four figures counts its rows from the foot of the grid, as a map's does (Listener 1539, whose solution says
+#: "numbered by the co-ordinates of their south-west corners, easting being taken before northing").
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
 #: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
 #: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
@@ -147,7 +149,8 @@ def ref_parts(puzzle, ref):
     """(the column, the row) that the reference `ref` names, each None where it names none of the grid's."""
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     if ref.isdigit():
-        return tuple(v if v < n else None for v, n in zip((int(ref[:2]), int(ref[2:])), size))
+        x, y = (v if v < n else None for v, n in zip((int(ref[:2]), int(ref[2:])), size))
+        return x, size[1] - 1 - y if y is not None and option(puzzle, "northing") else y
     edges = puzzle.get("edgeLabels") or {}
     found = []
     for name, sides, n in zip(ref, (("top", "bottom"), ("left", "right")), size):
@@ -162,6 +165,44 @@ def cited_path(puzzle, item):
     return " ".join(f"{x},{y}" for x, y in squares) if squares and not any(None in sq for sq in squares) else None
 
 
+def blacked(puzzle):
+    """The squares a `cited` page has the solver black in, those no clue lists (UNLISTED_BLACK), or an empty set; the grid is printed blank."""
+    if not ("openGrid" in puzzle and way_of(puzzle) == "cited" and UNLISTED_BLACK.search(puzzle.get("preamble") or "")):
+        return set()
+    named = [ref_parts(puzzle, ref) for _, item in off_grid(puzzle) for ref in printed_refs(item)]
+    return set() if any(None in sq for sq in named) else {
+        (x, y) for x in range(puzzle["dimensions"]["cols"]) for y in range(puzzle["dimensions"]["rows"])} - set(named)
+
+
+def cited_answers(puzzle, held, said=None):
+    """({line id: (its answer, its path)}, why not) of a `cited` page's printed solution, `held` its letters {square: what it holds}:
+    each answer is read at the squares its clue lists. A reference that names no square, a misprint, leaves its letter unread:
+    `said` {line id: ANSWER} is that line's word, taken where the grid has its other letters and one square alone of the half
+    the reference does name holds the letter."""
+    out, said = {}, dict(said or {})
+    for cid, item in off_grid(puzzle):
+        refs, squares = printed_refs(item), []
+        parts, word = [ref_parts(puzzle, ref) for ref in refs], said.pop(cid, None)
+        if not any(None in sq for sq in parts):
+            if word:
+                return {}, f"{cid}: its clue names every square, so the grid alone says its answer"
+            squares = parts
+        elif not word or len(word) != len(refs):
+            return {}, f"{cid}: its clue lists {', '.join(refs)}, and not each is a square: --lines must give its answer, {len(refs)} letters"
+        else:
+            for ref, (x, y), letter in zip(refs, parts, word):
+                could = [(x, y)] if None not in (x, y) else [] if x is None and y is None else [
+                    at for at, ch in held.items() if ch == letter and (at[0] == x or at[1] == y)]
+                if len(could) != 1:
+                    return {}, f"{cid}: {len(could)} squares hold the {letter} of {word} where its clue has {ref}"
+                squares += could
+        read = [held.get(sq) or "" for sq in squares]
+        if not squares or any(len(ch) != 1 for ch in read) or word and "".join(read) != word:
+            return {}, f"{cid}: its squares read {'/'.join(read)}" + (f", not {word}" if word else ", not one letter each")
+        out[cid] = "".join(read), " ".join(f"{x},{y}" for x, y in squares)
+    return ({}, f"--lines names no clue line of the page: {sorted(said)}") if said else (out, None)
+
+
 def says_cites(puzzle):
     """Whether the page says its clues name their squares, and every line of it prints such a list."""
     lines = [item for _, item in off_grid(puzzle)]
@@ -170,6 +211,8 @@ def says_cites(puzzle):
 
 def cited_page_faults(puzzle):
     """What keeps a page from being `cited`: its preamble must say so, and each line must print one reference a letter."""
+    if option(puzzle, "northing") and not all(ref.isdigit() for _, item in off_grid(puzzle) for ref in printed_refs(item)):
+        return ["openGrid cited: `northing` is of references in figures"]
     out = [] if CITES_SAID.search(puzzle.get("preamble") or "") else [
         "openGrid cited: the preamble does not say that the clues name the squares of their answers"]
     for name, item in off_grid(puzzle):

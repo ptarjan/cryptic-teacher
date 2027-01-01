@@ -93,7 +93,8 @@ light, lights left over are the ones the page does not clue.
 
 Where the preamble has the squares hold 1, 2, 3 ... in turn, a print whose figure 1 looks like an I is read by that, and the file lists the
 square in `solutions.figures` (tools/squares_in_turn.py). Where it says each clue yields a whole row or column (open_grid.whole_lines),
-the answer of each clue of an `openGrid` is its line as the grid has it.
+the answer of each clue of an `openGrid` is its line as the grid has it. Where each clue prints the squares of its answer's letters
+(open_grid.cited_answers), the answers are read there, and --lines gives one only where a reference is a misprint.
 
 Where the preamble has clashes "resolved symbolically" (tools/clash_symbols.py, Listener 3300), a square that shows a sign is `*` with no
 `multi`, the printed list of the words the signs stand for goes in the grid's `note`, and --altered gives, without steps, each answer
@@ -672,8 +673,9 @@ def lit_squares(puzzle):
 
 
 def left_empty(puzzle):
-    """The (x, y) of each square of `puzzle` listed as holding no letter (`fullSquares`, "empty")."""
-    return {c for c, square in full_squares.listed(puzzle).items() if square.get("empty")}
+    """The (x, y) of each square of `puzzle` listed as holding no letter (`fullSquares`, "empty"), or that the solver blacks in because
+    no clue of a page that prints each answer's squares names it (open_grid.blacked)."""
+    return {c for c, square in full_squares.listed(puzzle).items() if square.get("empty")} | open_grid.blacked(puzzle)
 
 
 #: A preamble by which one of the empty squares holds the solver's cross (Listener 3129: "The solver should place the cross in the
@@ -739,6 +741,8 @@ def typed_grid(puzzle, grids):
                 for y in range(puzzle["dimensions"]["rows"])]
     else:
         want = archive.trove_solution_ocr.puzzle_grid(puzzle)
+    if black := open_grid.blacked(puzzle):      # drawn blank, and printed black in the solution
+        want = ["".join("#" if (x, y) in black else ch for x, ch in enumerate(row)) for y, row in enumerate(want)]
     if ["".join("#" if ch == "#" else "." for ch in r) for r in rows] != want:
         off = [f"row {i + 1}" for i, w in enumerate(want)
                if i >= len(rows) or "".join("#" if ch == "#" else "." for ch in rows[i]) != w]
@@ -1112,13 +1116,25 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
-        fill_, whole = dict(answers), {}
+        fill_, whole, paths = dict(answers), {}, {}
         if "columnWords" in puzzle:
             laid, bad = column_words.answered(puzzle, puzzle_integrity.grid_of(puzzle), answers, told)
             if bad:
                 out["refused"].append((pid, bad[0]))
                 continue
             fill_ = {entry_id(e): e["solution"] for e in laid["entries"]} | {cid: {"answer": item["solution"]} for cid, item in groups.off_grid(laid)}
+        elif "openGrid" in puzzle and open_grid.way_of(puzzle) == "cited":    # each clue prints the squares of its answer's letters
+            held = {at: part for e in puzzle["entries"] for at, part in zip(
+                squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}
+            cited, why = open_grid.cited_answers(puzzle, held, told)
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            if black := open_grid.blacked(puzzle):
+                puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in black)]
+            told, whole = {}, {cid: word for cid, (word, _) in cited.items()}
+            paths = {cid: path for cid, (_, path) in cited.items()}
+            fill_ = whole | fill_
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
             if set(told) != asked:
@@ -1181,6 +1197,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             light["solution"] = loose[uid]
         for cid, item in groups.off_grid(puzzle) if told or whole else ():    # what its light gives it, or its whole row
             item["solution"] = fill_[cid]["answer"] if told else fill_[cid]
+            if cid in paths:
+                item["path"] = paths[cid]
             if told and "openGrid" in puzzle:
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:

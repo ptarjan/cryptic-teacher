@@ -91,6 +91,38 @@ def test_a_misprinted_reference_leaves_one_square_to_the_path_which_keeps_the_ha
     assert "not in the squares" in " | ".join(misprint(solved(), "0,0 1,0 2,0"))
 
 
+def test_a_printed_solution_gives_each_line_the_letters_of_its_squares():
+    """Listeners 1495, 1522, 1653: the grid alone, with no list of answers."""
+    held = {(0, 0): "C", (1, 0): "A", (2, 0): "", (3, 0): "T", (0, 1): "", (1, 1): "W", (2, 1): "", (3, 1): ""}
+    p = page()
+    assert open_grid.cited_answers(p, held) == ({"1-offgrid": ("CAT", "0,0 1,0 3,0"), "2-offgrid": ("CW", "0,0 1,1")}, None)
+    assert "names every square" in open_grid.cited_answers(p, held, {"1-offgrid": "CAT"})[1]
+    assert "not one letter each" in open_grid.cited_answers(p, {**held, (1, 1): ""})[1]
+    assert "names no clue line" in open_grid.cited_answers(p, held, {"9-offgrid": "CAT"})[1]
+    p["offGrid"][0]["clue"]["text"] = "Pet. AX, BX, DA"     # column D, no row A
+    assert "--lines must give its answer" in open_grid.cited_answers(p, held)[1]
+    assert open_grid.cited_answers(p, held, {"1-offgrid": "CAT"})[0]["1-offgrid"] == ("CAT", "0,0 1,0 3,0")
+    assert "0 squares hold the B" in open_grid.cited_answers(p, held, {"1-offgrid": "CAB"})[1]
+    assert "2 squares hold the T" in open_grid.cited_answers(p, {**held, (3, 1): "T"}, {"1-offgrid": "CAT"})[1]
+    assert "not COT" in open_grid.cited_answers(p, held, {"1-offgrid": "COT"})[1]
+
+
+def test_figures_may_count_the_rows_from_the_foot_and_the_unlisted_squares_are_black():
+    """Listener 1539, a map of a made-up suburb."""
+    p = page()
+    p["preamble"] = "Answers to clues are to be entered in squares listed; squares not listed are to be blacked in."
+    p["openGrid"]["northing"] = True
+    for item, text in zip(p["offGrid"], ("0002, 0102, 0302 Pet", "0002, 0101 Farm animal")):
+        item["clue"]["text"] = text
+    assert open_grid.cited_page_faults(p) == [] and open_grid.faults(p | {"offGrid": [
+        {**item, "path": open_grid.cited_path(p, item)} for item in p["offGrid"]]}) == []
+    assert open_grid.cited_path(p, p["offGrid"][0]) == "0,0 1,0 3,0"
+    assert open_grid.blacked(p) == {(x, y) for x in range(4) for y in range(3)} - {(0, 0), (1, 0), (3, 0), (1, 1)}
+    assert open_grid.blacked({**p, "preamble": SAID}) == set()
+    p["offGrid"][0]["clue"]["text"] = "AX, BX, DX Pet"
+    assert "of references in figures" in open_grid.cited_page_faults(p)[0]
+
+
 def test_the_page_must_say_so_and_one_that_does_must_be_filed_so():
     assert "does not say that the clues name the squares" in faults(lambda p: p.update(preamble="Answers go in any way."))
     assert "lists 3 squares and counts 4" in faults(lambda p: p["offGrid"][0]["clue"].update(enumeration="4"))

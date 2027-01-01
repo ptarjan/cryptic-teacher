@@ -393,6 +393,17 @@ opened = {**copy.deepcopy(blank), "openGrid": {"way": "either"}, "offGrid": [{"c
 check("an open grid's lines are answered all or none", "--lines does not give an answer for each clue line" in through(opened, {"1-offgrid": "CAT"}, ["..."] * 3))
 check("and by the runs there are", "2-offgrid: DOG is no run" in through(opened, {"1-offgrid": "CAT", "2-offgrid": "DOG"}, ["..."] * 3))
 
+# Each clue of a `cited` page prints the squares of its answer's letters, so the grid says every answer (Listeners 1495, 1522, 1539, 1653)
+told_squares = {**{k: v for k, v in blank.items() if k != "entries"}, "openGrid": {"way": "cited"}, "dimensions": {"cols": 3, "rows": 3},
+                "preamble": "Answers to clues are to be entered in squares listed; squares not listed are to be blacked in.",
+                "entries": [{"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 3, "clue": {"lines": []}} for n in (1, 2, 3)],
+                "offGrid": [{"clue": {"text": "0000, 0100, 0200 Pet", "enumeration": "3"}}, {"clue": {"text": "0001, 0002, 0201, 0202 In disorder", "enumeration": "4"}}]}
+check("answers are read at the squares their clues print", through(told_squares) == "filed")
+check("none is given for a clue that prints them all", "names every square" in through(told_squares, {"1-offgrid": "CAT"}))
+wider = copy.deepcopy(told_squares)
+wider["offGrid"][0]["clue"] = {"text": "0000, 0100, 0200, 0101 Pet", "enumeration": "4"}
+check("the unlisted squares are the black ones of the print", "its blocks are not" in through(wider))
+
 # A barred grid has no blocks: the thick lines read off the print must be its own, every one.
 own = ["r..", "..b", "..."]
 barred = {**copy.deepcopy(blank), "bars": own, "dimensions": {"cols": 3, "rows": 3}}
