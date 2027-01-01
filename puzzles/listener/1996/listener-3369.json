@@ -25,6 +25,13 @@
    "words": "unclued lights"
   }
  ],
+ "messages": [
+  {
+   "text": "FIBONACCI",
+   "kind": "alteration",
+   "order": "unordered"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -52,8 +59,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "40 entries, 86 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,6 +79,77 @@
    "clue": {
     "text": "Bee, perhaps that devours bits of acacia, cedar and ule",
     "enumeration": "9"
+   },
+   "solution": "LEACUTTER",
+   "alteration": {
+    "from": "LEAFCUTTER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bee, perhaps that devours bits of acacia, cedar and ule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that devours",
+       "at": 13,
+       "note": "devouring means swallowing, so one piece takes others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bee, perhaps",
+       "at": 0,
+       "gives": "LETTER",
+       "note": "bee is the name of a character of the alphabet, B"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bits of",
+         "at": 26,
+         "note": "only a small bit of each word is wanted, here its opening character"
+        }
+       ],
+       "parts": [
+        {
+         "words": "acacia",
+         "at": 34
+        },
+        {
+         "words": "cedar",
+         "at": 42
+        },
+        {
+         "words": "ule",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A hungry insect is munching its way through the foliage of several trees.",
+     "walkthrough": "'Bee' wants to be only the insect, but in the wordplay it is the spelt-out name of B. An ule is a Central American rubber tree.",
+     "definitionFit": "A leafcutter bee snips pieces of foliage to line its nest, and the whole clue describes that insect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bee"
+    }
    }
   },
   {
@@ -78,7 +162,8 @@
    "length": 3,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "EWE"
   },
   {
    "number": 10,
@@ -91,6 +176,76 @@
    "clue": {
     "text": "Frivolous English doctor ingests proprietary pushed by druggie with Ecstasy",
     "enumeration": "11"
+   },
+   "solution": "EMPTYHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frivolous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 10,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "ingests",
+         "at": 25,
+         "note": "ingesting is swallowing, so one piece takes others inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 18,
+         "gives": "MD",
+         "note": "MD is a Doctor of Medicine"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "proprietary",
+           "at": 33,
+           "gives": "PTY",
+           "note": "Pty is the abbreviation for proprietary, used in Australian and South African company names"
+          },
+          {
+           "words": "druggie",
+           "at": 55,
+           "gives": "HEAD",
+           "note": "head is slang for a habitual drug user"
+          },
+          {
+           "words": "Ecstasy",
+           "at": 68,
+           "gives": "E",
+           "note": "E is slang for the drug ecstasy"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly medic from England samples a branded drug supplied by an addict.",
+     "walkthrough": "The word to discard is 'pushed', well disguised because it fits the drug-dealing story.",
+     "definitionFit": "Someone frivolous is scatterbrained, with no serious thoughts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proprietary"
+    },
+    "removedWord": "pushed"
    }
   },
   {
@@ -103,7 +258,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SCOT"
   },
   {
    "number": 13,
@@ -116,6 +272,59 @@
    "clue": {
     "text": "South American faded badly, looking sorrowful",
     "enumeration": "7"
+   },
+   "solution": "SADFAED",
+   "alteration": {
+    "from": "SADFACED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking sorrowful",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South American",
+       "at": 0,
+       "gives": "SA"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 21,
+         "note": "badly suggests things done wrongly, so the letters fall in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "faded",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Brazil or Peru has lost their bloom and appears miserable.",
+     "walkthrough": "The wordplay gives the seven letters of the grid entry; the full word, which the definition describes, has one more.",
+     "definitionFit": "A sad-faced person wears a mournful expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faded"
+    }
    }
   },
   {
@@ -129,6 +338,58 @@
    "clue": {
     "text": "A Northern Territory ringer enters secluded shebeen",
     "enumeration": "6"
+   },
+   "solution": "SHANTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shebeen",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 28,
+       "note": "entering is going in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secluded",
+       "at": 35,
+       "gives": "SHY",
+       "note": "shy can mean secluded or hidden away"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "Northern Territory",
+         "at": 2,
+         "gives": "NT",
+         "note": "NT is the abbreviation for the Australian Northern Territory"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian sheep-shearer slips into a hidden illegal drinking den.",
+     "walkthrough": "The word to discard is 'ringer', Australian slang for a stockman or the fastest shearer. A shebeen is an illicit drinking house.",
+     "definitionFit": "In Australia this word for a rough hut also names a sly-grog shop, a place selling illegal drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ringer"
+    },
+    "removedWord": "ringer"
    }
   },
   {
@@ -142,6 +403,42 @@
    "clue": {
     "text": "Set-aside antipathists purposefully till village's common land",
     "enumeration": "7"
+   },
+   "solution": "EARMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set-aside antipathists purposefully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "till",
+       "at": 36,
+       "gives": "EAR",
+       "note": "to ear is an old verb meaning to plough or cultivate"
+      },
+      {
+       "words": "village's common land",
+       "at": 41,
+       "gives": "MARK",
+       "note": "a mark was the common land of an old Germanic village community"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opponents of a farm subsidy scheme deliberately plough up the village green.",
+     "walkthrough": "The word to discard is 'antipathists'. The preamble warns about hyphens: 'Set-aside' is the verb 'set aside', not the farming scheme.",
+     "definitionFit": "To reserve something for a particular purpose is to put it by deliberately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set-aside"
+    },
+    "removedWord": "antipathists"
    }
   },
   {
@@ -154,7 +451,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BLISS"
   },
   {
    "number": 19,
@@ -167,6 +465,44 @@
    "clue": {
     "text": "Greek character in a delirious state, reportedly, in bar incident",
     "enumeration": "5"
+   },
+   "solution": "ZYGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ZYGON",
+     "indicators": [
+      {
+       "text": "reportedly",
+       "at": 38,
+       "note": "reportedly means as people say it, so go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek character in a delirious state",
+       "at": 0,
+       "gives": "XIGONE",
+       "note": "xi is a Greek letter, and someone gone is in a delirious or ecstatic state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raving Athenian is said to have caused trouble in a pub.",
+     "walkthrough": "The word to discard is 'incident'. What is left is an anatomical bar, not a pub.",
+     "definitionFit": "In anatomy this is the connecting stroke of an H-shaped fissure of the brain; the Greek word means a yoke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    },
+    "removedWord": "incident"
    }
   },
   {
@@ -184,6 +520,48 @@
      "■■",
      "■"
     ]
+   },
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "■■",
+       "at": 6,
+       "gives": "EM",
+       "note": "the em is the printer's wide space, twice the width of the smaller one"
+      },
+      {
+       "words": "■",
+       "at": 12,
+       "gives": "EN",
+       "note": "the en is the printer's narrow space, half the width of the larger one"
+      },
+      {
+       "words": "delete",
+       "at": 16,
+       "gives": "D",
+       "note": "d is the abbreviation for delete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor leaves instructions for changing blocks and cutting part of a text.",
+     "walkthrough": "The black squares are printers' spaces, one twice the width of the other. The word to discard is 'subsection'.",
+     "definitionFit": "To correct a text is to change it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "■■"
+    },
+    "removedWord": "subsection"
    }
   },
   {
@@ -197,6 +575,12 @@
    "clue": {
     "text": "Enraged fox is mad, half crazed — not half!",
     "enumeration": "5"
+   },
+   "solution": "ZERDA",
+   "annotationWithheld": {
+    "why": "Enraged fox is mad, half crazed — not half!: ZERDA is a fox and an anagram ('mad') of CRAZED less its C, but no reading of 'half ... not half' was found that says to drop just that one letter of six",
+    "clue": "Enraged fox is mad, half crazed — not half!",
+    "answer": "ZERDA"
    }
   },
   {
@@ -210,6 +594,59 @@
    "clue": {
     "text": "Newspaper, perhaps at the risk of overspending, swallows dreadful rag",
     "enumeration": "5"
+   },
+   "solution": "ORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newspaper, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 48,
+       "note": "swallowing is taking in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at the risk of",
+       "at": 19,
+       "gives": "ON",
+       "note": "on can mean at the risk of, as in 'on pain of death'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dreadful",
+         "at": 57,
+         "note": "dreadful suggests something in a bad state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rag",
+         "at": 66
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling publisher buys up a terrible tabloid it cannot afford.",
+     "walkthrough": "The word to discard is 'overspending'. 'Rag' looks like a second newspaper but is only letters.",
+     "definitionFit": "A newspaper is a medium for communicating opinion, as in a party's official publication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rag"
+    },
+    "removedWord": "overspending"
    }
   },
   {
@@ -222,7 +659,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BUNNY"
   },
   {
    "number": 29,
@@ -238,6 +676,12 @@
     "asPrinted": [
      "11"
     ]
+   },
+   "solution": "SHOWERS",
+   "annotationWithheld": {
+    "why": "Washes 11 American suits following lieutenant's shipping order: SHOWERS fits 'Washes' and the crossings, but no parse of '11 American suits following shipping order' was found, and 11 across is itself unconfirmed",
+    "clue": "Washes 11 American suits following lieutenant's shipping order",
+    "answer": "SHOWERS"
    }
   },
   {
@@ -251,6 +695,58 @@
    "clue": {
     "text": "Remove divisions; support peacekeepers for initial period",
     "enumeration": "6"
+   },
+   "solution": "UNPROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove divisions; support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "peacekeepers",
+       "at": 26,
+       "gives": "UN",
+       "note": "the UN, the United Nations, sends peacekeeping forces"
+      },
+      {
+       "words": "for",
+       "at": 39,
+       "gives": "PRO",
+       "note": "pro means for or in favour of"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 43,
+         "note": "initial means at the beginning, so only the opening character is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "period",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appeal to heal rifts and back an international force at the start.",
+     "walkthrough": "The word to discard is 'divisions', which leaves two words that run together as one instruction.",
+     "definitionFit": "To take away whatever is holding a thing up is to remove its support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    },
+    "removedWord": "divisions"
    }
   },
   {
@@ -264,6 +760,50 @@
    "clue": {
     "text": "Research followed and published again",
     "enumeration": "7"
+   },
+   "solution": "RESSUED",
+   "alteration": {
+    "from": "REISSUED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "published again",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Research",
+       "at": 0,
+       "gives": "RES",
+       "note": "res is the abbreviation for research"
+      },
+      {
+       "words": "followed",
+       "at": 9,
+       "gives": "SUED",
+       "note": "to sue is an old verb meaning to follow or pursue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic's studies were pursued and then brought out in print a second time.",
+     "walkthrough": "The wordplay gives the seven letters of the grid entry; the full word has one more. The sense of 'followed' is archaic.",
+     "definitionFit": "A book that is reissued comes out in a new printing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
    }
   },
   {
@@ -277,6 +817,42 @@
    "clue": {
     "text": "Farming people of Japan inhabit mountain uplands",
     "enumeration": "4"
+   },
+   "solution": "AINU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "people of Japan",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "inhabit",
+       "at": 24,
+       "note": "to inhabit is to live in, so the answer lives inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mountain uplands",
+       "at": 32,
+       "note": "the letters run across the join of these two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rural Japanese folk live high in the hills.",
+     "walkthrough": "The word to discard is 'Farming'.",
+     "definitionFit": "They are an indigenous ethnic group, now living mainly on Hokkaido."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inhabit"
+    },
+    "removedWord": "Farming"
    }
   },
   {
@@ -290,6 +866,49 @@
    "clue": {
     "text": "Bony fish on eels innards taste awful",
     "enumeration": "11"
+   },
+   "solution": "TELEOSTEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bony fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awful",
+       "at": 32,
+       "note": "awful suggests something in a bad state, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on",
+       "at": 10
+      },
+      {
+       "words": "eels",
+       "at": 13
+      },
+      {
+       "words": "taste",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skeletal sea creature served over offal makes an unpleasant meal.",
+     "walkthrough": "The word to discard is 'innards', which looks like an instruction to use only the middle of 'eels'.",
+     "definitionFit": "Teleosts are the large group with well-developed skeletons, as opposed to sharks and rays; 'fish' is plural here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "innards"
+    },
+    "removedWord": "innards"
    }
   },
   {
@@ -303,6 +922,46 @@
    "clue": {
     "text": "Channel's letters from obscenity lawyers — two-thirds are regularly ignored",
     "enumeration": "3"
+   },
+   "solution": "SNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Channel's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "regular",
+     "indicators": [
+      {
+       "text": "letters from",
+       "at": 10,
+       "note": "this says that only some of the letters are to be taken"
+      },
+      {
+       "text": "two-thirds are regularly ignored",
+       "at": 43,
+       "note": "two characters in every three are skipped, leaving each third one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "obscenity",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television station keeps disregarding most of its correspondence from legal experts on indecency.",
+     "walkthrough": "The word to discard is 'lawyers'. 'Channel' suggests television, but it is a watercourse.",
+     "definitionFit": "This is a North American word for a side stream of a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Channel's"
+    },
+    "removedWord": "lawyers"
    }
   },
   {
@@ -316,6 +975,53 @@
    "clue": {
     "text": "Sort of miniature ungulate (and it's no variety of eland)",
     "enumeration": "9"
+   },
+   "solution": "SITUTUNGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of miniature ungulate (and it's no variety of eland)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "sorting is rearranging, so the letters are put in a new order"
+      },
+      {
+       "text": "no variety of",
+       "at": 37,
+       "note": "no says some letters are absent, and variety says they are not in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ungulate (and it's",
+       "at": 18,
+       "note": "these three words together supply the full pool of letters"
+      },
+      {
+       "words": "eland",
+       "at": 51,
+       "note": "these are the letters to be taken away from the pool"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A small hoofed animal should not be mistaken for a large African antelope.",
+     "walkthrough": "The word to discard is 'miniature'. The whole clue serves as both definition and wordplay.",
+     "definitionFit": "It is a hoofed animal, a swamp-dwelling African antelope related to the eland but a separate species."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    },
+    "removedWord": "miniature"
    }
   },
   {
@@ -329,6 +1035,57 @@
    "clue": {
     "text": "Ordinary girl from Perth produces jacquard fabric without equal",
     "enumeration": "5"
+   },
+   "solution": "LASSE",
+   "alteration": {
+    "from": "LASSIE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordinary girl from Perth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 50,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jacquard fabric",
+       "at": 34,
+       "gives": "MATELASSE",
+       "note": "matelasse is a jacquard fabric with a raised, quilted-looking pattern"
+      },
+      {
+       "words": "equal",
+       "at": 58,
+       "gives": "MATE",
+       "note": "a mate is an equal or fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish weaver makes patterned cloth that nobody can match.",
+     "walkthrough": "The wordplay gives the five letters of the grid entry; the full word has one more. Perth is the Scottish city, signalling a Scots word.",
+     "definitionFit": "A lassie is a young woman in Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -342,6 +1099,39 @@
    "clue": {
     "text": "I love Virgil's desk",
     "enumeration": "3"
+   },
+   "solution": "AMO",
+   "alteration": {
+    "from": "AMBO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I love Virgil's",
+      "at": 0,
+      "meaning": "Virgil wrote in Latin, so this asks for the Latin for 'I love', the verb of school grammar books"
+     },
+     {
+      "text": "desk",
+      "at": 16,
+      "meaning": "the desk is a raised reading stand in an early Christian church; its full name has one more letter than the grid holds"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is very fond of the furniture where a Roman poet wrote.",
+     "walkthrough": "'Virgil's' signals Latin. The wordplay gives the three letters of the grid entry; the full word has one more.",
+     "definitionFit": "The Latin verb fills the grid's three squares, while the full word names an early church's reading stand, or pulpit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Virgil's"
+    }
    }
   },
   {
@@ -355,6 +1145,50 @@
    "clue": {
     "text": "Remain as partnership",
     "enumeration": "7"
+   },
+   "solution": "UTSTAND",
+   "alteration": {
+    "from": "OUTSTAND",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 7,
+       "gives": "UT",
+       "note": "ut is a Latin word meaning as"
+      },
+      {
+       "words": "partnership",
+       "at": 10,
+       "gives": "STAND",
+       "note": "in cricket a stand is a long partnership between two batters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are urged to stay together in business.",
+     "walkthrough": "The wordplay gives the seven letters of the grid entry; the full word has one more.",
+     "definitionFit": "To be outstanding is to be still unsettled, and this rare verb can mean to stay on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partnership"
+    }
    }
   },
   {
@@ -368,6 +1202,49 @@
    "clue": {
     "text": "One small boy caught fighting, another held responsible",
     "enumeration": "7"
+   },
+   "solution": "THANKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held responsible",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught",
+       "at": 14,
+       "note": "to catch something is to get hold of it, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One small boy",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a short form of a boy's name such as Edward"
+      },
+      {
+       "words": "another",
+       "at": 31,
+       "gives": "HANK",
+       "note": "Hank is another short boy's name, a form of Henry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lads are in trouble over a scrap, and the wrong one may be blamed.",
+     "walkthrough": "The word to discard is 'fighting'. The comma misleads, because 'held' belongs with 'responsible'.",
+     "definitionFit": "As in 'you have only yourself to thank', the verb can mean to blame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    },
+    "removedWord": "fighting"
    }
   },
   {
@@ -381,6 +1258,54 @@
    "clue": {
     "text": "Poor Will's appeared second to last",
     "enumeration": "4"
+   },
+   "solution": "EEDY",
+   "alteration": {
+    "from": "NEEDY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "second to last",
+       "at": 21,
+       "note": "what stands second is taken to the last place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Will's appeared",
+       "at": 5,
+       "gives": "EYED",
+       "note": "Will is Shakespeare, who used the verb eye to mean appear"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlucky William has turned up just before the final arrival.",
+     "walkthrough": "'Will' signals a Shakespearean usage. The wordplay gives the four letters of the grid entry; the full word has one more.",
+     "definitionFit": "Needy people lack the means to live comfortably."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Will's"
+    }
    }
   },
   {
@@ -394,6 +1319,42 @@
    "clue": {
     "text": "Mob runs official ticket-seller",
     "enumeration": "7"
+   },
+   "solution": "RAFFLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ticket-seller",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mob",
+       "at": 0,
+       "gives": "RAFFLE",
+       "note": "raffle is an old word for a rabble or riff-raff"
+      },
+      {
+       "words": "runs",
+       "at": 4,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gangsters are in charge of an authorised box-office clerk.",
+     "walkthrough": "The word to discard is 'official'.",
+     "definitionFit": "Someone running a prize draw sells numbered tickets for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    },
+    "removedWord": "official"
    }
   },
   {
@@ -407,6 +1368,39 @@
    "clue": {
     "text": "Wick's whirlpool and well",
     "enumeration": "4"
+   },
+   "solution": "WEEL",
+   "alteration": {
+    "from": "AWEEL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wick's whirlpool",
+      "at": 0,
+      "meaning": "Wick is a town in the north of Scotland, signalling the Scots word for an eddy"
+     },
+     {
+      "text": "well",
+      "at": 21,
+      "meaning": "this is the interjection, as in 'well then'; its full Scots form has one more letter than the grid holds"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scottish town boasts two watery attractions.",
+     "walkthrough": "'Well' looks like a water source but is the interjection. The wordplay gives the four letters of the grid entry; the full word has one more.",
+     "definitionFit": "The Scots word for an eddy fills the grid's four squares, while the longer full word is a Scots interjection meaning 'well then'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -420,6 +1414,41 @@
    "clue": {
     "text": "Editor to distribute grass roll-ups",
     "enumeration": "6"
+   },
+   "solution": "EDDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grass",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Editor",
+       "at": 0,
+       "gives": "ED"
+      },
+      {
+       "words": "to distribute",
+       "at": 7,
+       "gives": "DISH",
+       "note": "to dish, or dish out, is to serve or hand round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper boss is about to hand round joints of cannabis.",
+     "walkthrough": "The word to discard is 'roll-ups'. The grass is growing in a field.",
+     "definitionFit": "This is the aftermath, the growth that comes up after mowing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    },
+    "removedWord": "roll-ups"
    }
   },
   {
@@ -433,6 +1462,49 @@
    "clue": {
     "text": "Fastidious travellers take out open carriage commonly",
     "enumeration": "4"
+   },
+   "solution": "CHAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open carriage commonly",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 27,
+       "note": "out means removed, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fastidious",
+       "at": 0,
+       "gives": "CHARY",
+       "note": "chary can mean fastidious as well as cautious"
+      },
+      {
+       "words": "take",
+       "at": 22,
+       "gives": "R",
+       "note": "R is the abbreviation for the Latin recipe, meaning take, on prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fussy tourists usually go for a ride in a landau.",
+     "walkthrough": "The word to discard is 'travellers'. 'Commonly' belongs to the definition, marking a colloquial form of a grander word.",
+     "definitionFit": "It is an informal form of chaise, a light horse-drawn vehicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    },
+    "removedWord": "travellers"
    }
   },
   {
@@ -446,6 +1518,49 @@
    "clue": {
     "text": "White hunter provides evidence without hesitation",
     "enumeration": "6"
+   },
+   "solution": "ARGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 31,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evidence",
+       "at": 22,
+       "gives": "ARGUMENT",
+       "note": "argument can mean evidence or proof, an older sense"
+      },
+      {
+       "words": "hesitation",
+       "at": 39,
+       "gives": "UM",
+       "note": "um is a sound made while hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A European big-game stalker testifies readily in court.",
+     "walkthrough": "The word to discard is 'hunter', which disguises the definition as part of a phrase.",
+     "definitionFit": "In heraldry this is silver, usually shown as white."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "White"
+    },
+    "removedWord": "hunter"
    }
   },
   {
@@ -459,6 +1574,46 @@
    "clue": {
     "text": "Top US golfer explains his quip",
     "enumeration": "6"
+   },
+   "solution": "ZINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his quip",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Top",
+       "at": 0,
+       "note": "to top something is to cut off its head, so the opening character goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US golfer",
+       "at": 4,
+       "gives": "AZINGER",
+       "note": "Paul Azinger is an American golfer, winner of the 1993 US PGA Championship"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading American sportsman has to spell out the joke he made.",
+     "walkthrough": "'Top' looks like an adjective but is a verb. The word to discard is 'explains'.",
+     "definitionFit": "It is slang, mainly American, for a sharp witty remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Top"
+    },
+    "removedWord": "explains"
    }
   },
   {
@@ -472,6 +1627,54 @@
    "clue": {
     "text": "Avifaunas Linnaeus sorts out in Georgia. Quite the opposite!",
     "enumeration": "7"
+   },
+   "solution": "ORNISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avifaunas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says where something stands, before the clue turns that round"
+      },
+      {
+       "text": "Quite the opposite",
+       "at": 41,
+       "note": "the opposite of being in is being out, so something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sorts out",
+       "at": 19,
+       "gives": "ORGANISES",
+       "note": "organises means sorts out or arranges"
+      },
+      {
+       "words": "Georgia",
+       "at": 32,
+       "gives": "GA",
+       "note": "GA is the abbreviation for the US state of Georgia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great naturalist classifies the birds of an American state, or perhaps does not.",
+     "walkthrough": "The word to discard is 'Linnaeus', the Swedish naturalist. 'Quite the opposite' applies to 'in'.",
+     "definitionFit": "Each is the whole bird population of a region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    },
+    "removedWord": "Linnaeus"
    }
   },
   {
@@ -485,6 +1688,71 @@
    "clue": {
     "text": "Most boorish fools appear in Art & Culture centres",
     "enumeration": "7"
+   },
+   "solution": "RASSEST",
+   "alteration": {
+    "from": "CRASSEST",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most boorish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appear in",
+       "at": 19,
+       "note": "appearing in something means being inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centres",
+         "at": 43,
+         "note": "centres means that only the central character is used each time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Art",
+         "at": 29
+        },
+        {
+         "words": "Culture",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "fools",
+       "at": 13,
+       "gives": "ASSES",
+       "note": "asses are fools"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rudest idiots turn up at galleries and theatres.",
+     "walkthrough": "The wordplay gives the seven letters of the grid entry; the full word has one more.",
+     "definitionFit": "The crassest behaviour is the coarsest and least sensitive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "centres"
+    }
    }
   },
   {
@@ -498,6 +1766,62 @@
    "clue": {
     "text": "When satellite goes down, after midday there's nothing interesting on TV",
     "enumeration": "7"
+   },
+   "solution": "MOONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When satellite goes down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after says that what is named comes first and the rest follow it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "midday",
+       "at": 32,
+       "gives": "M",
+       "note": "m is the abbreviation for meridiem, Latin for midday"
+      },
+      {
+       "words": "nothing",
+       "at": 47,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      },
+      {
+       "words": "on",
+       "at": 67,
+       "gives": "ON",
+       "note": "the word is used exactly as it stands"
+      },
+      {
+       "words": "TV",
+       "at": 70,
+       "gives": "SET",
+       "note": "a set is a television receiver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With the dish broken, afternoon viewing is dull.",
+     "walkthrough": "The word to discard is 'interesting'. The satellite is the Earth's natural one, not a broadcasting one.",
+     "definitionFit": "The Earth's natural satellite sinks below the horizon at this time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "satellite"
+    },
+    "removedWord": "interesting"
    }
   },
   {
@@ -511,6 +1835,70 @@
    "clue": {
     "text": "A supernatural light rises, losing energy, and comes to nothing",
     "enumeration": "6"
+   },
+   "solution": "ABORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comes to nothing",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 21,
+         "note": "in a down entry, rising means running upwards, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "losing",
+           "at": 28,
+           "note": "losing says that something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "light",
+           "at": 15,
+           "gives": "STROBE",
+           "note": "a strobe is a flashing light"
+          },
+          {
+           "words": "energy",
+           "at": 35,
+           "gives": "E",
+           "note": "E is the symbol for energy"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghostly glow climbs into the sky, fades and disappears.",
+     "walkthrough": "The word to discard is 'supernatural'.",
+     "definitionFit": "A mission that is called off early fails to reach completion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rises"
+    },
+    "removedWord": "supernatural"
    }
   },
   {
@@ -524,6 +1912,12 @@
    "clue": {
     "text": "They remove her text, 'From Here to Eternity'",
     "enumeration": "4"
+   },
+   "solution": "ARON",
+   "annotationWithheld": {
+    "why": "They remove her text, 'From Here to Eternity': the word is a guess from the crossing letters (A?ON with the second letter from the unconfirmed 29 across); no wordplay was found for it",
+    "clue": "They remove her text, 'From Here to Eternity'",
+    "answer": "ARON"
    }
   },
   {
@@ -537,6 +1931,61 @@
    "clue": {
     "text": "Has a sheep ever thrown up these?",
     "enumeration": "5"
+   },
+   "solution": "SPUTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a sheep ever thrown up these?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Has",
+       "at": 0,
+       "gives": "S",
+       "note": "'s is the short form of has"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "thrown up",
+         "at": 17,
+         "note": "in a down entry, thrown up means sent upwards, so the run is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sheep",
+         "at": 6,
+         "gives": "TUP",
+         "note": "a tup is a ram"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 4,
+       "gives": "A"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody wonders whether farm animals are ever sick.",
+     "walkthrough": "The word to discard is 'ever'. The question 'Has a sheep' is put in the order of a statement, 'a sheep has', before it is turned.",
+     "definitionFit": "These are gobs of matter coughed up from the throat and lungs, the things the question asks about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "thrown"
+    },
+    "removedWord": "ever"
    }
   },
   {
@@ -550,6 +1999,50 @@
    "clue": {
     "text": "Need sex endlessly in local ditch!",
     "enumeration": "4"
+   },
+   "solution": "REEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "local ditch",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 9,
+       "note": "endlessly means without ends, so the outermost characters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sex",
+       "at": 5,
+       "gives": "GREENS",
+       "note": "greens is slang for sexual intercourse"
+      },
+      {
+       "gives": "G"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has unflagging desires and an unromantic choice of venue.",
+     "walkthrough": "The word to discard is 'Need'. 'Local' marks a dialect word.",
+     "definitionFit": "This is a dialect word of south-west England for a watercourse, also spelt rhine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "endlessly"
+    },
+    "removedWord": "Need"
    }
   },
   {
@@ -563,6 +2056,48 @@
    "clue": {
     "text": "Three ear-piercing elements in drunken cry",
     "enumeration": "4"
+   },
+   "solution": "EUOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunken cry",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Three ear-piercing elements",
+       "at": 0,
+       "gives": "EU",
+       "note": "the first of three chemical elements is europium, symbol Eu"
+      },
+      {
+       "words": "Three ear-piercing elements",
+       "at": 0,
+       "gives": "O",
+       "note": "the second element is oxygen, symbol O"
+      },
+      {
+       "words": "Three ear-piercing elements",
+       "at": 0,
+       "gives": "I",
+       "note": "the third element is iodine, symbol I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild shriek is made up of several painfully shrill sounds.",
+     "walkthrough": "The word to discard is 'ear-piercing'. The elements are chemical ones.",
+     "definitionFit": "It is a shout of Bacchic frenzy, uttered by the followers of the wine god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elements"
+    },
+    "removedWord": "ear-piercing"
    }
   },
   {
@@ -576,6 +2111,12 @@
    "clue": {
     "text": "Hotel located in religious place of rest? It would be thrown out!",
     "enumeration": "3"
+   },
+   "solution": "INN",
+   "annotationWithheld": {
+    "why": "Hotel located in religious place of rest? It would be thrown out!: INN fits 'Hotel' and every crossing, but no parse accounts for 'located in place of rest? It would be thrown out'",
+    "clue": "Hotel located in religious place of rest? It would be thrown out!",
+    "answer": "INN"
    }
   }
  ]
