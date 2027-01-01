@@ -2694,6 +2694,20 @@ def at_cells(lights, lid):
     return next(tuple(cells[0]) for (m, d), cells in lights.items() if str(m) == n and d == way), way
 
 
+def cited_by_all(texts, light):
+    """Whether one same clue of each of two or more readings (`texts`, {light: clue} each) names `light` ("31-across") by
+    its number, as the ordinary join's lights "printed with no clue: other clues cite it" are named (Listener 246's "after
+    31."). A "See 31" anywhere says 31 has a clue of its own, which was lost: it is not cited only."""
+    number, way = light.split("-")
+    other, letters = ("down", "D|dn|down") if way == "across" else ("across", "A|ac|across")
+    if len(texts) < 2 or any((m := POINTER.fullmatch(text or "")) and m.group(1) == number
+                             for said in texts for text in said.values()):
+        return False
+    cite = re.compile(rf"(?<![\w,.\u00a3$]){number}(?:\s?(?:{letters}))?(?![\w]|[,.]\d|\s*{other})")
+    return bool(set.intersection(*({head for head, text in said.items() if head != light and cite.search(text or "")}
+                                   for said in texts)))
+
+
 def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=()):
     """({printed light id: light_cells' id}, [light_cells' ids of the lights with no clue], None) of the typed grid `rows`
     numbered as `numbers` prints it, or (None, None, why not). The numbers run 1, 2, 3 ... in reading order, each stands
@@ -2769,6 +2783,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     edge = edge | strip_light(rows, lights, blank, [preamble, *preambles])
     inside = {k: printed[k] for k in page.get("inside") or () if k in printed}
     edge = edge | {*inside.values()}
+    cited = {k: lid for k, lid in printed.items() if k in bare and cited_by_all(page.get("texts") or (), k)}
+    edge = edge | {*cited.values()}
     edge = edge | {lid for lid in blank if at_cells(lights, lid) in (page.get("parts") or ()) and lid not in {*printed.values()}}
     edge = edge | {lid for lid in blank if at_cells(lights, lid) in (page.get("bent") or ())}
     unsaid = [lid for lid in blank if lid not in edge]  # the lights still to be accounted for
@@ -2785,7 +2801,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
             return None, None, (f"printed numbers no clue starts at: {lost}, with no row of the whole page, and the "
                                 f"preambles neither name nor count the lights with no clue")
         if not named and set(blank) != {*printed.values()} and not printed.keys() - set(seen):
-            return ({**to_usual, **printed} if seen else to_usual), blank, None
+            return ({**to_usual, **printed} if seen else {**to_usual, **cited}), blank, None
         twos = [k for k, cells in ((f"{n}-{d}", c) for (n, d), c in lights.items())
                 if k in unsaid and len(cells) == 2 and cells[0] not in numbers]
         if not named and twos:  # nothing printed says such a run is a light and not two squares between bars
@@ -2794,7 +2810,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
         if not named and (not preamble or len(preambles) < 2
                           or not all(SAYS_UNCLUED.search(p) for p in (preamble, *preambles))):
             return None, None, f"{len(unsaid)} lights have no clue and the preambles do not all say unclued"
-    return ({**to_usual, **printed} if seen or bare else {**to_usual, **inside}), blank, None
+    return ({**to_usual, **printed} if seen or bare else {**to_usual, **inside, **cited}), blank, None
 
 
 def as_printed(lit, numbers):
@@ -11628,7 +11644,8 @@ def main(argv=None):
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
-                            for n, d in pages[pid].items()}, "inside": inside, "last": last}
+                            for n, d in pages[pid].items()}, "inside": inside, "last": last,
+                "texts": [{k: v[0] for k, v in t.items()} for t in typings.values()]}
         left = refused = None
         # The unclued lights told as unnumbered runs (told_grids): they are no light of the join, but the preamble's
         # count of unclued lights takes them in.
