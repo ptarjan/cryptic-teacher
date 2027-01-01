@@ -8141,12 +8141,31 @@ def without_box_print(texts, figures):
     return texts
 
 
+#: The heading over the clue lists, in the capitals the paper sets it in, where a typist ran it into the preamble: after a stop
+#: and before a sentence or the text's end, "... 31, 32. OTHER CLUES" (Listener 115). In a sentence of its own it is a word.
+LIST_HEADING = re.compile(r"""(?:^|(?<=[.!?:;)'"\u2019\u201d]))\s*\b(?:OTHER )?CLUES\b(?=\s+['"\u2018\u201c]?[A-Z]|\s*$)""")
+#: The paper's word of its next puzzle, under this one's preamble: "The next Crossword will be a ... one." (Listener 108).
+NEXT_PUZZLE = re.compile(r"""(?:(?<=[.!?])|(?<=[.!?]['"\u2019\u201d]))\s+The next [Cc]rossword will be [^.!?]+\.\s*$""")
+
+
+def without_layout(texts):
+    """`texts` ({reader: preamble}) with the clue lists' heading (LIST_HEADING) and the word of the next puzzle (NEXT_PUZZLE)
+    cut from a reading that runs them in: only where another reader's whole text is what is left, letter for letter."""
+    out = dict(texts)
+    for name, text in texts.items():
+        for bare in (LIST_HEADING.sub("", text), NEXT_PUZZLE.sub("", text), NEXT_PUZZLE.sub("", LIST_HEADING.sub("", text))):
+            if bare != text and any(other != text and squashed(other) == squashed(bare) for other in texts.values()):
+                out[name] = bare.strip()
+                break
+    return out
+
+
 def without_notice(texts):
     """`texts` ({reader: preamble}) with the prize notice one reader typed ahead of the preamble cut off: only where another
     reader's whole text is how the longer one ends, word for word, and what stands before it is the notice. The lines of
-    without_pointers() are out too."""
+    without_pointers() and without_layout() are out too."""
     import gale_preamble
-    texts = without_pointers(texts)
+    texts = without_layout(without_pointers(texts))
     out = dict(texts)
     for name, text in texts.items():
         words = text.split()

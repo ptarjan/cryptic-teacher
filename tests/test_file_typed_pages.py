@@ -863,6 +863,21 @@ def test_notes_and_the_preamble_two_readings_agree_on():
         assert typed.preamble_of(None, {"a": loose, "b": loose})[0] is None, loose
 
 
+def test_a_list_heading_or_the_next_puzzles_notice_run_into_a_preamble_is_layout():
+    text = "Empire Builders famous in history are in the following clues: Across 1, 9, 26. Down 1, 21."
+    notice = "The next Crossword will be a Miscellaneous Greek one."
+    for more in (f"{text} OTHER CLUES", f"{text} CLUES", f"{text} {notice}", f"{text} {notice} CLUES", f"CLUES {text}"):
+        assert typed.preamble_of(None, {"a": text, "b": more}) == (text, None), more
+        assert typed.preamble_of(None, {"a": more, "b": text}) == (text, None), more
+    # words of a sentence are no heading, and a reading that differs besides is another reading
+    for other in (f"{text} CLUES in capitals lack a letter.", f"{text} All CLUES", f"{text} The next clue will be longer.",
+                  f"{text.replace('26', '28')} OTHER CLUES", f"{text.replace('21', '22')} {notice}"):
+        got, remark = typed.preamble_of(None, {"a": text, "b": other})
+        assert got is None and remark, other
+    both = f"{text} {notice}"
+    assert typed.without_layout({"a": both, "b": both}) == {"a": both, "b": both}
+
+
 def test_a_preamble_cut_through_is_not_filed_and_a_look_is_one_reading_more():
     cut = "{?} surname of a literary figure."
     got, remark = typed.preamble_of(None, {"a": cut, "b": cut})
