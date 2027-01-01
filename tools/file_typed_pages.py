@@ -2881,14 +2881,17 @@ MAY_BE_BARE = re.compile(r"\bun-?(?:clued|numbered)\b|\b(?:no|not|without)\s+(?:
                          re.IGNORECASE)
 
 
-def idle_twos(rows, numbers, clued, preambles, none=False, rowed=()):
+def idle_twos(rows, numbers, clued, preambles, none=False, rowed=(), texts=()):
     """The runs of two squares of the typed grid `rows` that the page makes no light of, [(direction, cells)]: no clue
     (`clued`: the ids typed, by the printed `numbers`) is for it, both its squares are in longer lights the page numbers,
     or that the preambles describe (described_way.agreed: they need no number, Listener 1326), or in lights that have a
     clue, and it stands among runs of two that no number is printed at. Only where the preambles are there and none says a
     light has no clue or no number (MAY_BE_BARE), or the page prints none (`none`): the page numbers its lights. A run of `rowed`,
-    the lights a person saw with no clue (seen_rows), is a light. Nor is one where the preambles count a chain of longer
-    words the grid has (described_way.chained, Listener 857): "unclued" is then said of those."""
+    the lights a person saw with no clue (seen_rows), is a light, and so is one the page numbers, for which alone the
+    number is there, and another clue of every reading (`texts`) cites (cited_by_all: Listener 184's "With 14, reaping-month");
+    where another light starts there too, the clue must say which way it means (No 118's "Mixed with 19 Down").
+    Nor is one where the preambles count a chain of longer words the grid has (described_way.chained, Listener 857):
+    "unclued" is then said of those."""
     import reconstruct_grid as rg
     chain = described_way.chained(rows, numbers, preambles)[0]
     # A rung ladder's preamble gives every light the letters of a rung, so no run of two is one, whatever else it says.
@@ -2899,8 +2902,12 @@ def idle_twos(rows, numbers, clued, preambles, none=False, rowed=()):
     has = {k: f"{numbers.get(c[0])}-{k[1]}" in clued for k, c in lights.items()}
     way = chain or described_way.agreed(preambles)
     crossed = {x for k, c in lights.items() if has[k] or len(c) > 2 and (c[0] in numbers or k[1] == way) for x in c}
+    used = {int(k.split("-")[0]) for k in clued if k[0].isdigit()}
+    longer = {c[0] for c in lights.values() if len(c) > 2}
     idle = [(k[1], tuple(c)) for k, c in lights.items()
-            if len(c) == 2 and not has[k] and set(c) <= crossed and f"{numbers.get(c[0])}-{k[1]}" not in rowed]
+            if len(c) == 2 and not has[k] and set(c) <= crossed and f"{numbers.get(c[0])}-{k[1]}" not in rowed
+            and not (c[0] in numbers and cited_by_all(texts, f"{numbers[c[0]]}-{k[1]}",
+                                                      c[0] in longer or numbers[c[0]] in used))]
     return idle if any(cells[0] not in numbers for _, cells in idle) else []
 
 
@@ -3090,18 +3097,51 @@ def at_cells(lights, lid):
     return next(tuple(cells[0]) for (m, d), cells in lights.items() if str(m) == n and d == way), way
 
 
-def cited_by_all(texts, light):
+def cited_by_all(texts, light, way_said=False):
     """Whether one same clue of each of two or more readings (`texts`, {light: clue} each) names `light` ("31-across") by
     its number, as the ordinary join's lights "printed with no clue: other clues cite it" are named (Listener 246's "after
-    31."). A "See 31" anywhere says 31 has a clue of its own, which was lost: it is not cited only."""
+    31."). A "See 31" anywhere says 31 has a clue of its own, which was lost: it is not cited only.
+    `way_said`: the clue must say "across" or "down" with the number, as another light has the number too."""
     number, way = light.split("-")
-    other, letters = ("down", "D|dn|down") if way == "across" else ("across", "A|ac|across")
+    own, other = (r"A|\s?(?i:ac|across)", "(?i:dn|down)") if way == "across" else (r"D|\s?(?i:dn|down)", "(?i:ac|across)")
     if len(texts) < 2 or any((m := POINTER.fullmatch(text or "")) and m.group(1) == number
                              for said in texts for text in said.values()):
         return False
-    cite = re.compile(rf"(?<![\w,.\u00a3$]){number}(?:\s?(?:{letters}))?(?![\w]|[,.]\d|\s*{other})")
+    cite = re.compile(rf"(?<![\w,.\u00a3$]){number}(?:{own}){'' if way_said else '?'}(?![\w]|[,.]\d|\s*{other}\b)")
     return bool(set.intersection(*({head for head, text in said.items() if head != light and cite.search(text or "")}
                                    for said in texts)))
+
+
+#: A light a preamble's own prose names, by its number and way or its number alone ("11 wrote a letter to 13", "the 17-11U").
+_NAMED = re.compile(r"(?<![\w\u00a3$.,/])(\d{1,2})(?:(ac|dn|[adubr])(?![a-z0-9])|\s+(across|down|ac|dn)\b|\s+((?-i:[AD]))(?![\w'\u2019]))?"
+                    r"(?![\w%\u00b0\u00bd/]|[.,:]\d)", re.IGNORECASE)
+
+
+def told_in_prose(preamble, blank):
+    """The lights of `blank` (ids by the printed numbers, every numbered light that has no clue) that `preamble` names one
+    by one, wherever in its words, where it names them all and no light besides: Listener 4220's "11 wrote a letter to 13
+    including a verse about 24 and 31". Else, and for fewer than three, none.
+    Most preambles that name lights name clued ones, so each number in it, but a year, a sum of money or what stands in
+    brackets, must be one of these lights; a bare number, where both lights at it have no clue, could be either. Words of
+    a clue ("The clues to 3, 17 and 40 are printed apart", "Each clue to these contains the letter") may tell of clues that
+    are lost, so none stands in it but to say a light has none: No 2570's chain of twelve lights goes on "Clues (A-L) are
+    given for the 'middle' member of each triplet", and no reader had typed those twelve."""
+    import quotes
+    text = re.sub(r"\([^()]*\)|[\u00a3$]\s?[\d.,]+|\b[\d,]*\d{3,}\b|\b\d+(?:st|nd|rd|th|s|p)\b", " ",
+                  quotes.straight(" ".join(str(preamble or "").split())))
+    if {*re.findall(r"\d+", _NAMED.sub(" ", text))}:    # a number that is no light's
+        return set()
+    of_clues = re.compile(r"\bclu(?:e|es|ed|ing)\b", re.IGNORECASE)
+    if of_clues.search(NO_CLUE.sub(" ", text)):
+        return set()
+    named = set()
+    for m in _NAMED.finditer(text):
+        way = (m[2] or m[3] or m[4] or "").lower()[:1]
+        at = [k for d in ("across", "down") if (k := f"{int(m[1])}-{d}") in blank and way in ("", *{"across": "abr", "down": "dur"}[d])]
+        if len(at) != 1:
+            return set()
+        named.add(at[0])
+    return named if len(named) >= 3 and named == set(blank) else set()
 
 
 def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=()):
@@ -3117,7 +3157,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     in (cited_unclued), which need no other word. A number no clue starts at is taken for an unclued light only
     where the page's rows of what was seen on the whole of it (data/listener_unclued_eye.tsv) are exactly the numbered
     lights with no clue, or the preamble to file and each reader's name or count exactly the lights with none
-    (accounts_for): "unclued" alone would pass a clue that both readers lost. A light with no clue that shares a clued
+    (accounts_for, told_in_prose): "unclued" alone would pass a clue that both readers lost. A light with no clue that shares a clued
     light's number, beside no such row, is left where the preambles account so, or all say "unclued". A light that starts
     at no number needs no word of the preamble: the numbers run without a gap, so no clue can be printed for it. The
     first answer holds the lights with no clue too where the page numbers them (rows, or a number of their own); every
@@ -3182,7 +3222,10 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     edge = edge | strip_light(rows, lights, blank, [preamble, *preambles])
     inside = {k: printed[k] for k in page.get("inside") or () if k in printed}
     edge = edge | {*inside.values()}
-    cited = {k: lid for k, lid in printed.items() if k in bare and cited_by_all(page.get("texts") or (), k)}
+    size = {f"{n}-{d}": len(cells) for (n, d), cells in lights.items()}
+    # a run of two that shares a clued light's number is no light but for the clue that says its way (idle_twos)
+    cited = {k: lid for k, lid in printed.items()
+             if (k in bare or size[lid] == 2) and cited_by_all(page.get("texts") or (), k, k not in bare)}
     unseen = half_lights(lights, blank, [preamble, *preambles])     # the lists print their numbers, with no clue after
     cited.update((k, lid) for k, lid in printed.items() if lid in unseen)
     edge = edge | {*cited.values()}
@@ -3201,6 +3244,11 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
         edge = edge | {printed[k] for k in apart}
         unsaid = [lid for lid in unsaid if lid not in edge]
         bare -= apart
+    if preamble and len(preambles) >= 2 and all(told_in_prose(p, {*printed}) for p in (preamble, *preambles)):
+        cited.update(printed)
+        edge = edge | {*printed.values()}
+        unsaid = [lid for lid in unsaid if lid not in edge]
+        bare = set()
     if unsaid and len(seen) < len(unsaid):  # a light no row speaks for: only the preamble can
         spot = {**{usual: key for key, usual in to_usual.items()}, **{lid: key for key, lid in printed.items()}}
         named = bool(preamble) and len(preambles) >= 2 and all(accounts_for(
@@ -7608,6 +7656,25 @@ def perimeter_unclued(rows, lights, blank, text):
     last, end = len(rows) - 1, len(rows[0]) - 1
     edge = {k for k, cells in lights.items() if all(y in (0, last) or x in (0, end) for y, x in cells)}
     return bool(edge) and set(blank) == edge and bool(UNCLUED_PERIMETER.search(text) or PERIMETER_WRITTEN.search(text))
+
+
+#: Words written round the grid's edge, in the page's other ways of saying it.
+PERIMETER_ROUND = re.compile(r"\bappears?\s+(?:anti-?)?clockwise\s+(?:in|round|around)\s+the\s+perimeter\b"
+                             r"|\binscribed\s+(?:anti-?)?clockwise\s+(?:round|around)\s+the\s+(?:grid|diagram|perimeter)\b", re.IGNORECASE)
+
+
+def perimeter_whole(rows, lights, blank, texts, lists):
+    """Whether the lights with no clue, `blank`, are the perimeter's by every reader's preamble `texts`, each of them is a whole side
+    of the grid `rows`, barred nowhere, and every other light has a clue in each of the typed `lists`. So much holds on a grid one
+    reader drew, which the counts must prove: a bar wrongly laid on the edge leaves a side in two, or short, and one laid anywhere
+    else, or left out, stands in a light whose count it breaks (settled_grid.by_counts), or makes a light with no clue. That
+    last is why no light may go without: by_counts takes two runs that fill one count for an answer with a bar in it."""
+    last, end = len(rows) - 1, len(rows[0]) - 1
+    open_ = {(y, x) for y, row in enumerate(rows) for x, c in enumerate(row) if c != "#"}
+    sides = [{c for c in open_ if c[i] == at} for i, at in ((0, 0), (0, last), (1, 0), (1, end))]
+    return (bool(texts) and sorted(map(sorted, sides)) == sorted(sorted(map(tuple, lights[k])) for k in blank)
+            and all(set(lights) - set(blank) <= set(clues) for clues in lists)
+            and all((PERIMETER_ROUND.search(unslanted(text)) or perimeter_unclued(rows, lights, blank, unslanted(text))) for text in texts))
 
 
 def told_behind(text, said, silent):
@@ -13156,7 +13223,8 @@ def main(argv=None):
                 cache["shapes"] = seen_shapes()
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: [] if told_all or turned or agreed and perimeter_unclued(
-                                                line["rows"], lights, bare, unslanted(told)) else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
+                                                line["rows"], lights, bare, unslanted(told)) or perimeter_whole(line["rows"], lights, bare, [
+                                                    note_of(d / f"{stem}.note.txt").get("preamble") or "" for d in dirs.values()], lists) else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
                                             story=running or all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
                                                       for d in pages[pid].values()),
@@ -14673,7 +14741,8 @@ def main(argv=None):
             named = {(d, tuple(c)) for (_, d), c in __import__("reconstruct_grid").light_cells(rows_typed).items()
                      if len(c) == 2 and (*c[0], d) in grid_told.get(pid, {}).get("unnumbered", ()) and c[0] not in carried[0]}
             seen["bare"], seen["parts"] = {c[0] for _, c in named}, grid_told.get(pid, {}).get("parts")
-            idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none, seen["seen"])}
+            idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none, seen["seen"],
+                                 seen["texts"])}
             seen["lone"] = grid_told.get(pid, {}).get("lone")
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]

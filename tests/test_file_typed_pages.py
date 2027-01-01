@@ -1645,6 +1645,70 @@ def test_a_run_of_two_a_person_saw_with_no_clue_is_a_light():
     assert typed.idle_twos(grid, at, keys, ["Solve."], rowed={"5-across": (4, 6)}) == [unnumbered]
 
 
+def test_a_numbered_run_of_two_that_another_clue_cites_is_a_light():
+    # the grid of the test above: 5's run of two has no clue, and No 184 prints "With 14, reaping-month" of such a one
+    grid = ["...", ".r.", "...", ".r.", "..."]
+    at = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (2, 0): 4, (3, 0): 5, (4, 0): 6}
+    keys = ["1-across", "4-across", "6-across", "1-down", "2-down", "3-down"]
+    unnumbered, numbered = ("across", ((1, 0), (1, 1))), ("across", ((3, 0), (3, 1)))
+    cites = {"6-across": "With 5, reaping-month."}
+    assert typed.idle_twos(grid, at, keys, ["Solve."], texts=[cites, cites]) == [unnumbered]
+    readers = {"readers": {n: (set(keys), {}) for n in "ab"}, "texts": [cites, cites]}
+    shut = __import__("reconstruct_grid").shut(grid, {unnumbered})
+    to_usual, blank, why = typed.printed_lights(shut, at, keys, "Solve.", ["Solve."] * 2, readers)
+    assert why is None and to_usual["5-across"] in blank
+    # cited by one reader's clue, by none, or said to have a clue of its own ("See 5"): refused, as a clue may be lost
+    for texts in ([cites], [cites, {"6-across": "With S, reaping-month."}], [{}, {}], [{**cites, "3-down": "See 5."}] * 2):
+        assert typed.idle_twos(grid, at, keys, ["Solve."], texts=texts) == [unnumbered, numbered], texts
+    # where a clue is typed at the number, "5" may be that light: here 5 down
+    barred = ["...", ".r.", "b..", ".r.", "..."]
+    both = [*keys, "5-down"]
+    assert typed.idle_twos(barred, at, both, ["Solve."], texts=[cites, cites]) == [unnumbered, numbered]
+    # but not where every reading's clue says which it means (No 118's "Mixed with 19 Down", where 19 across has a clue)
+    told = {"6-across": "Mixed with 5 Across, similar to 3."}
+    assert typed.idle_twos(barred, at, both, ["Solve."], texts=[told, told]) == [unnumbered]
+    shut = __import__("reconstruct_grid").shut(barred, {unnumbered})
+    readers = {"readers": {n: (set(both), {}) for n in "ab"}, "texts": [told, told]}
+    to_usual, blank, why = typed.printed_lights(shut, at, both, "Solve.", ["Solve."] * 2, readers)
+    assert why is None and to_usual["5-across"] in blank
+    # a longer light so named beside a clued one is a clue both readers lost, for all the page says: 1 across here
+    lost = [k for k in [*both, "5-across"] if k != "1-across"]
+    told_1 = {"6-across": "Mixed with 1 Across, similar to 3."}
+    readers = {"readers": {n: (set(lost), {}) for n in "ab"}, "texts": [told_1, told_1]}
+    assert typed.printed_lights(shut, at, lost, "Solve.", ["Solve."] * 2, readers)[2]
+    for other in ("Mixed with 5 Down, similar to 3.", "Mixed with 5 a month."):
+        said = {"6-across": other}
+        assert typed.idle_twos(barred, at, both, ["Solve."], texts=[said, said]) == [unnumbered, numbered], other
+    assert typed.idle_twos(barred, at, both, ["Solve."], texts=[told, cites]) == [unnumbered, numbered]
+
+
+def test_lights_a_preamble_names_one_by_one_in_its_prose_have_no_clue():
+    grid = ["....", "....", "....", "...."]
+    at = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (0, 3): 4, (1, 0): 5, (2, 0): 6, (3, 0): 7}
+    keys = ["1-across", "1-down", "2-down", "6-across", "7-across"]     # 3 down, 4 down and 5 across are left
+
+    def why(said, clued=keys, readers=None):
+        return typed.printed_lights(grid, at, clued, said, readers or [said, said])[2]
+
+    for said in ("4 wrote a letter to 3 about 5. The Chambers Dictionary (2011) is the primary reference.",
+                 "PROEM. The 3D and the 5, the 4U.", "The unclued lights form a chain: 3, 5, 4."):
+        assert why(said) is None, said
+    for said in ("4 wrote a letter to 3.",                                  # 5 across is not named: its clue may be lost
+                 "4 wrote a letter to 3 about 5 and 6.",                    # 6 has a clue: lights are not named for having none
+                 "4 wrote a letter to 3 about 5A, 3 and 9.",                # no light of the grid
+                 "4 wrote a letter to 3 about 5 down.",                     # not the light that is left
+                 "The clues to 3, 4 and 5 are printed apart.",
+                 "The chain runs 3, A, 5, B, 4, C. Clues (A-C) are given for the words between.",   # typed by nobody: lost
+                 "4, 3 and 5 are all of a kind. Each clue to these contains a misprint.",
+                 "Solvers should look for 3, then 4; some lights are unclued. 5 is a clue to them."):
+        assert "no clue starts at" in why(said), said
+    told = "4 wrote a letter to 3 about 5."
+    assert why(told, readers=[told, "4 wrote a letter to 3 about S."])      # every reading names them
+    assert why(told, readers=[told])
+    assert why("4 wrote a letter to 3.", [*keys, "5-across"])               # two are too few
+    assert typed.told_in_prose("The 1 and the 2 and 3.", {"1-across", "1-down", "2-down", "3-down"}) == set()  # which 1?
+
+
 def test_a_number_the_settled_grid_calls_lone_starts_no_light():
     grid = ["...", ".r.", "..."]
     at = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 2): 4, (2, 0): 5}  # 4 stands in a square where no light starts
