@@ -552,9 +552,16 @@ def line_entry(puzzle, cid):
     n, size = int(nth or 1) - 1, e["length"] // (1 + len(e["alsoAnswers"]))
     out = {k: v for k, v in e.items() if k != "alsoAnswers" and (not n or k not in HINT_KEYS)}
     out.update(e["alsoAnswers"][n - 1] if n else {}, length=size)
+    if n:
+        out[LINE_ID] = cid    # entry_id gives its line alone (answer_id)
     if e.get("solution"):
         out["solution"] = e["solution"][n * size:(n + 1) * size]
     return out
+
+
+def answer_id(e):
+    """entry_id, but "3-offgrid/2" of a line_entry that is its line's second answer: which of a line's answers it is."""
+    return e.get(LINE_ID) or entry_id(e)
 
 
 def line_leader_of(puzzle):

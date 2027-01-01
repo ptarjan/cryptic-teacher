@@ -511,7 +511,7 @@ def tree_view(puzzle):
             # The definition is another clue's words: this clue holds the wordplay, and the definitions of the
             # entries that took theirs from it (their own offsets, in this clue).
             shape_ann = {**shape_ann, "definitions": [{"text": t, "at": at} for at, t in annotation.held_definitions(held, puzzle)]}
-        if marks := preamble_grants.partner_marks(puzzle, entry_id(held)):
+        if marks := preamble_grants.partner_marks(puzzle, groups.answer_id(held)):
             shape_ann = {**shape_ann, **marks}   # the run-together partner's words are no link words here
         if "removedWord" not in ann and definitions.removed_word_device(puzzle, entry_id(held)):
             shape_ann = {**shape_ann, "_mayRemoveWord": True}   # a word left over may be the one the preamble takes out

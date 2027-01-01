@@ -52,7 +52,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
-from groups import entry_id
+from groups import answer_id, entry_id
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -803,7 +803,7 @@ def _partner(entry, pid):
                                                 for g in puzzle.get("preambleGrants") or []) else None)
         _partner_cache[pid] = hit
     puzzle = hit[1]
-    return preamble_grants.partner_marks(puzzle, entry_id(entry)) if puzzle else {}
+    return preamble_grants.partner_marks(puzzle, answer_id(entry)) if puzzle else {}
 
 
 _partner_cache = {}

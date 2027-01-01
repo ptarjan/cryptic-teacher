@@ -360,6 +360,10 @@ same("its words are no link words of this one, and any past them still are",
      VW.stored_link_words(twin_ann["wordplay"], {**twin_ann, "_partnerSpans": halves[1:]}, TWINS), ["of speech"])
 ungranted = {**twin, "preambleGrants": []}
 same("no grant, no twin's words", G.partner_spans(groups.alone(ungranted, "1-offgrid"), "1-across"), [])
+# Listener 1530: off the light too, the second answer is named whole, or it is given its own words for the partner's.
+same("the second answer of a line is the first's partner on the whole puzzle",
+     [G.partner_marks(twin, groups.answer_id(groups.line_entry(twin, cid))) for cid in ("1-offgrid", "1-offgrid/2")],
+     [{"_partnerSpans": halves[1:]}, {"_partnerSpans": halves[:1]}])
 
 # definitionAnywhere (Listener 1246): a flagged entry's definition may sit in the middle of its clue, no other's.
 ANY = ("Every numbered clue contains a clue to the light itself and clues to each of two different anagrams or "

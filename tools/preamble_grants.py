@@ -784,7 +784,9 @@ def partner_spans(puzzle, eid):
     for `eid`, the definitions, indicators and leaves of every entry whose `wordplaySource` is `eid`, and of the other answers
     of the same clue line (`alsoAnswers`), each kept only
     where the clue prints those very letters there. These words are the partner's, so they are no link words of
-    this clue; any other stray word of it stays a link word."""
+    this clue; any other stray word of it stays a link word. `eid` of a line's second answer is "3-offgrid/2"
+    (groups.answer_id)."""
+    answer, eid = eid, eid.partition("/")[0]
     if not allows(puzzle, PARTNER_CLUE, eid):
         return []
     entries, lines = puzzle.get("entries") or [], groups.source_lines(puzzle)
@@ -801,7 +803,7 @@ def partner_spans(puzzle, eid):
     out = []
     partners = [e for e in [*entries, *lines.values()] if e.get("wordplaySource") in names and entry_id(e) not in names]
     # A clue line that leads to several answers (`alsoAnswers`, Listener 1486) is each one's partner clue: no source is named.
-    line, _, nth = str(puzzle.get(groups.LINE_ID) or eid).partition("/")
+    line, _, nth = str(puzzle.get(groups.LINE_ID) or answer).partition("/")
     if also := (lines.get(line) or {}).get("alsoAnswers"):
         partners += [x for n, x in enumerate([lines[line], *also], 1) if n != int(nth or 1)]
     for e in partners:
@@ -826,11 +828,12 @@ def partner_marks(puzzle, eid):
     """What the link-word rule (validate_shape_warn.stored_link_words) is told of clue `eid`'s partner: {"_partnerSpans":
     partner_spans} where an entry files it, {"_partnerUnfiled": True} where none does and the preamble says each clue is
     two clues side by side, only one of them for the grid (Listener 4081); {"_partnerLine": True} beside either where it
-    says each clue's second line is the next answer's (NEXT_LINE); {} for any other clue."""
+    says each clue's second line is the next answer's (NEXT_LINE); {} for any other clue. `eid`: see partner_spans."""
+    answer, eid = eid, eid.partition("/")[0]
     if allows(puzzle, PARTNER_CLUE, eid) and NEXT_LINE.search(stated(puzzle)):
-        spans = partner_spans(puzzle, eid)
+        spans = partner_spans(puzzle, answer)
         return {"_partnerLine": True, **({"_partnerSpans": spans} if spans else {})}
-    if spans := partner_spans(puzzle, eid):
+    if spans := partner_spans(puzzle, answer):
         return {"_partnerSpans": spans}
     if allows(puzzle, PARTNER_CLUE, eid) and TWO_CLUES.search(stated(puzzle)) \
             and not any(e.get("wordplaySource") == eid for e in puzzle.get("entries") or []):
