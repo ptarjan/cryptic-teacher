@@ -11930,7 +11930,9 @@ def main(argv=None):
         clues, by, alike, readers = got
         told = [{n: p for n, d in folders.items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
                 for folders in (pages[pid], seen_notes)]
-        if len(told[0]) + len(told[1]) >= 2 and (preamble := preamble_of(None, *told)[0]) and anywhere(preamble):
+        # beside numbered clues, only the loose lines go where they will (ftcryptic-6655): lay_loose's page, not a jigsaw
+        beside = any((d / f"{stem_of[pid]}.loose").exists() for d in pages[pid].values())
+        if not beside and len(told[0]) + len(told[1]) >= 2 and (preamble := preamble_of(None, *told)[0]) and anywhere(preamble):
             import clues_only
             import puzzle_schema
             record, why = jigsaw_record(copy_, clues, preamble, fa.TOOL)
@@ -12045,7 +12047,8 @@ def main(argv=None):
             why = lay_loose(puzzle, loose, unnumbered)
         why = why or slope_clues(puzzle, seen_of(pid, "italicClues") or ())
         why = why or typed_heading(puzzle, pages[pid], stem_of[pid], seen_notes)
-        if not why and (forms_of.get(pid) or marks_of(pid)):  # words in italics, and what the page prints in its squares
+        # words in italics, what the page prints in its squares, and what two looks saw of its form (seen_shapes)
+        if not why and (forms_of.get(pid) or marks_of(pid) or cache["shapes"].get(pid)):
             why = mark_page(pid, puzzle)
         if (unprinted or misprinted or uncounted or pdf or seconds) and not why:
             # decide() files only a puzzle whole of clues and counts that fit: one the paper left a clue or a count out

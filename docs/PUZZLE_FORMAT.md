@@ -643,6 +643,9 @@ digit in a square that no other light crosses is not seen there, so the solver w
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
 jigsaw's (`cluesUnplaced`).
 
+Where the preamble says that answers go "some into one space and some into two" (`unclued_counts.ONE_OR_TWO`, ftcryptic-6655), each
+line prints its count, and the lights with no clue are those counts, each whole in one light or split over two.
+
 A ladder whose preamble says each rung has letters "in common with the next" (`unclued_counts.RUNG_LADDER`, Listeners 529,
 551) is a `looseClues` page whose lines are its rungs in order, their text as printed. A line that starts with a light's
 name ("1d.", "26A.") places its word there; one that says no more is `noAnswer`, and one that names no light is a rung the

@@ -1306,6 +1306,10 @@ STANDS = {
     # scan read or join changes. Reasoned, not measured on kept results.
     "e818b56b7fa7b53b": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "9671b09ea95b7af9": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Loose answers that go "some into one space and some into two" (unclued_counts.ONE_OR_TWO, ftcryptic-6655): asked only of a
+    # preamble with those words on a page of loose lines, which only the typed-page filer makes. Reasoned, not measured on kept results.
+    "63a3cd2b80d1a6d3": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "214cdd703a44e27c": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

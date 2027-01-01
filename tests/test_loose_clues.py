@@ -845,6 +845,21 @@ def test_a_solutions_bars_are_not_filed_where_the_solver_is_to_add_them():
     assert typed.bars_given_away({}, {"b": ["r."], "c": ["r."]}, "Clues are in alphabetical order.") is None
 
 
+def test_lines_that_go_some_into_one_light_and_some_into_two():
+    """ftcryptic-6655: "some into one space and some into two"."""
+    from unclued_counts import loose_misfit
+    said = "The answers are fitted in jigsaw-wise, wherever they will go, some into one space and some into two."
+
+    def lines(*counts):
+        return [{"clue": {"text": "Alliteration", **({"enumeration": c} if c else {})}} for c in counts]
+    assert loose_misfit(said, lines("5,6", "8", "4,3"), [5, 6, 8, 7]) is None
+    assert loose_misfit(said, lines("5,6", "8", "4,3"), [5, 6, 4, 4, 7]) is None
+    assert "not the counts" in loose_misfit(said, lines("5,6", "8", "4,3"), [5, 6, 8, 6])
+    assert "prints no count" in loose_misfit(said, lines("5,6", None, "4,3"), [5, 6, 8, 7])
+    assert "3 lights" in loose_misfit(said, lines("5,6", "8", "4,3"), [11, 8, 7]), "none goes into two"
+    assert loose_misfit("The answers go wherever they will.", lines("5,6", "8", "4,3"), [5, 6, 8, 7]), "only where the page says so"
+
+
 def test_lines_that_name_some_of_the_lights():
     # Listener 3496: couplets headed "12ac 35dn:", a sonnet whose lights are to be found, and limericks whose blanks are lights
     assert typed.way_lights({"label": "12ac 35dn:"}) == ["12-across", "35-down"] and typed.way_lights({"label": "2dn"}) == ["2-down"]

@@ -526,6 +526,30 @@ def inwards_misfit(lines, rows, cols):
     return None if got == want else f"{got} answers that read inwards, where {rows} rows and {cols} columns have {want} ends"
 
 
+#: A preamble whose loose answers go in whole or in halves, which is which not said: "fitted into the diagram jigsaw-wise,
+#: wherever they will go, some into one space and some into two" (ftcryptic-6655).
+ONE_OR_TWO = re.compile(r"\bsome in(?:to)? one (?:space|light|slot)s?,? and some in(?:to)? two\b", re.I)
+
+
+def one_or_two_misfit(lines, sizes):
+    """Why the lights with no clue (`sizes`) are not the clue `lines`' answers, each in one light or run on over two
+    (ONE_OR_TWO), or None: every line prints its count, every light is taken once, and some lines take one and some two."""
+    counts = [sum(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) for line in lines]
+    if not all(counts):
+        return "some answers go into one light and some into two, and a clue line prints no count"
+    if not len(lines) < len(sizes) < 2 * len(lines):
+        return f"{len(sizes)} lights with no clue, for {len(lines)} clue lines some of one light and some of two"
+
+    def fits(wanted, left):
+        if not wanted:
+            return not left
+        size, rest = wanted[0], wanted[1:]
+        ways = [(size,), *((a, size - a) for a in sorted(left) if 2 * a <= size)]
+        return any(not (need := Counter(way)) - left and fits(rest, left - need) for way in ways)
+    return None if fits(sorted(counts, reverse=True), Counter(sizes)) else \
+        "the lights with no clue are not the counts of the clue lines, some in one light and some in two"
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -541,6 +565,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     text = " ".join(str(preamble or "").split())
     if ladder_of(text):
         return ladder_misfit(text, lines, sizes)
+    if ONE_OR_TWO.search(text) and lines:
+        return one_or_two_misfit(lines, sizes)
     if by_routes(text, lines, sizes):
         return None
     if (told := [line for line in lines if "lights" in line]) and len(told) < len(lines):
