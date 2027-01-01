@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3448,6 +3448,89 @@ def brick_faults(puzzle):
     return unproved(called, laid, sum(own), own)
 
 
+#: Listener 2015: a back row of chessmen crosses an elongated board, one word a move, to the like squares at the other end.
+CHESSMEN_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bback\s+row\s+of\s+a\s+set\s+of\s+white\s+chessmen\b", r"\bmoves\s+in\s+the\s+orthodox\s+fashion\b",
+    r"\blast\s+letter\s+of\s+one\s+word\s+being\s+the\s+first\s+of\s+the\s+next\b",
+    r"\bcorresponding\s+position\s+in\s+the\s+bottom\s+row\b", r"\bKnights\W\s*moves\s+are\s+all\s+of\s+four\s+letters\b"))
+#: The pieces of a back row, from one side, as the lines' headings name them.
+CHESSMEN = ("KR", "KKt", "KB", "K", "Q", "QB", "QKt", "QR")
+STRAIGHT, SLANT = ((1, 0), (-1, 0), (0, 1), (0, -1)), ((1, 1), (-1, 1), (1, -1), (-1, -1))
+
+
+def man_moves(piece, run, size):
+    """The bits of choice the word of `piece` along `run` took from its first square, or None where the piece cannot go so. The
+    King's journey takes no square of `size` twice, so each step chooses among the squares about him still untrodden."""
+    steps = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(run, run[1:])]
+    if piece == "K":
+        bits = 0.0
+        for i, (a, b) in enumerate(zip(run, run[1:])):
+            free = [sq for dx, dy in STRAIGHT + SLANT if 0 <= (sq := (a[0] + dx, a[1] + dy))[0] < size[0]
+                    and 0 <= sq[1] < size[1] and sq not in run[:i + 1]]
+            if b not in free:
+                return None
+            bits += log2(len(free))
+        return bits if steps else None
+    if piece.endswith("Kt"):
+        turned = len(steps) == 3 and set(steps) <= set(STRAIGHT) and sorted(Counter(steps).values()) == [1, 2]
+        a, b = sorted(Counter(steps), key=steps.count) if turned else (None, None)
+        return 4 if turned and steps[1] == b and a[0] * b[0] + a[1] * b[1] == 0 else None
+    ways = {"R": STRAIGHT, "B": SLANT, "Q": STRAIGHT + SLANT}[piece[-1]]
+    return log2(len(ways)) if len(set(steps)) == 1 and steps[0] in ways else None
+
+
+def chessmen_faults(puzzle):
+    """What is wrong with a `chessmen` page, solved or not: its preamble says CHESSMEN_WORDS, and two lines for the top and bottom
+    rows come before those headed by CHESSMEN. Once solved, the two read along their rows, and each piece's words follow one
+    another from its own square of the top row to a square of its kind in the bottom one, each starting on the square the last
+    ended on and lying as the piece moves (man_moves); together the lines fill the grid. So the proof (unproved) pays for
+    which side the King's Rook stands and which way each word went."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in CHESSMEN_WORDS):
+        return ["openGrid chessmen: the preamble does not give the chessmen's back row and how their words follow one another"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid chessmen: takes no `{odd[0]}`"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    lines = [item for _, item in off_grid(puzzle)]
+    men, piece = [], None
+    for k, item in enumerate(lines, 1):
+        piece = item["heading"] if item.get("heading") in CHESSMEN else piece
+        men.append((k, piece, item))
+    if cols != 8 or [piece for _, piece, _ in men].count(None) != 2 or sorted({p for _, p, _ in men if p}) != sorted(CHESSMEN):
+        return ["openGrid chessmen: the lines are not two for the rows and then some for each of " + ", ".join(CHESSMEN)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    laid, own, called, walks = [], [], [], {}
+    for k, piece, item in men:
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            return [f"openGrid chessmen: line {k}: {word or 'no answer'} does not read along its `path`"]
+        if piece is None:
+            bits = 0 if run == [(x, (rows - 1) * (k - 1)) for x in range(cols)] else None
+        else:
+            bits = man_moves(piece, run, (cols, rows))
+            if piece in walks and walks[piece][1] != run[0]:
+                return [f"openGrid chessmen: line {k}: {word} does not start where the last word of {piece} ended"]
+            walks[piece] = walks.get(piece, (run[0],))[0], run[-1]
+        if bits is None:
+            return [f"openGrid chessmen: line {k}: {word} does not go as {piece or 'a row'} goes"]
+        laid.append(run)
+        own.append(bits)
+        called.append(f"line {k} {word}")
+    side = [walks[piece][0][0] for piece in CHESSMEN]
+    # "a corresponding position": a square where a man of its kind stands, for a bishop keeps to its colour.
+    kind = {x: piece.lstrip("KQ") or piece for x, piece in zip(side, CHESSMEN)}
+    ends = [walks[piece][1] for piece in CHESSMEN]
+    if side not in (list(range(8)), list(range(7, -1, -1))) or any(walks[piece][0] != (x, 0) for x, piece in zip(side, CHESSMEN)) \
+            or len(set(ends)) != 8 or any(y != rows - 1 or kind.get(x) != kind[at] for at, (x, y) in zip(side, ends)):
+        return ["openGrid chessmen: the pieces do not go from their back row to the squares of their kind in the bottom row"]
+    if len({sq for run in laid for sq in run}) != cols * rows:
+        return ["openGrid chessmen: the lines leave squares empty"]
+    return unproved(called, laid, sum(own) + 1, own)
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -4144,6 +4227,8 @@ def faults(puzzle):
         return out or maze_faults(puzzle)
     if way_of(puzzle) == "snakes":
         return out or snakes_faults(puzzle)
+    if way_of(puzzle) == "chessmen":
+        return out or chessmen_faults(puzzle)
     if way_of(puzzle) == "bricks":
         return out or brick_faults(puzzle)
     if way_of(puzzle) == "series":

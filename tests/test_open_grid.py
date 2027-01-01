@@ -2484,6 +2484,18 @@ def test_bricks_are_named_by_the_lost_letter():
     assert any("does not say what the bricks are" in why for why in open_grid.brick_faults(page))
 
 
+def test_a_chessmans_word_lies_as_the_piece_moves():
+    """Listener 2015: a knight's four letters turn a corner, two spaces one way and one the other."""
+    def moves(piece, *run):
+        return open_grid.man_moves(piece, list(run), (8, 12))
+    assert moves("KKt", (1, 0), (1, 1), (1, 2), (2, 2)) == 4
+    assert moves("QKt", (0, 0), (1, 0), (1, 1), (2, 1)) is None
+    assert moves("KR", (0, 0), (0, 1), (0, 2)) == 2 and moves("KR", (0, 0), (1, 1)) is None
+    assert moves("QB", (0, 0), (1, 1), (2, 2)) == 2 and moves("K", (0, 0), (2, 0)) is None
+    assert moves("K", (0, 0), (1, 0), (0, 0)) is None and round(moves("K", (3, 0), (3, 1)), 2) == 2.32
+
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

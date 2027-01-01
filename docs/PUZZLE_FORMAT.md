@@ -959,6 +959,11 @@ after another. The squares on no chain are as many as the preamble says. Each li
 its answer loses, and row clues in order from the bottom. Each brick's line states its `path`, left to right and top to
 bottom, and keeps its word as `alteration.from`. The brick rests on the floor or on an earlier one, and the bricks fill the grid.
 
+`{"way": "chessmen"}` (Listener 2015): the preamble stands a back row of chessmen on the top row of an elongated board, and
+each word is a move, starting on the last letter of the one before, to a square of its kind in the bottom row. The lines for the
+top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states
+its `path`, which lies as its piece moves, and the lines fill the grid.
+
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has
