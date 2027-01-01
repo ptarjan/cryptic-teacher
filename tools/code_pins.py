@@ -1483,6 +1483,11 @@ STANDS = {
     # of its sentences, which no other page does, and that page's read and join were filed before. Reasoned, not measured.
     "57a93b5001efe676": "9ba6207795d4beb2",  # the readKey: laptop_ocr.read_key, warm_first
     "8782dce63308c955": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # Lights displaced at bars, circled, cycled or on a folded cube (page_rules.laid_bits; Listeners 1981, 2154, 3313, 2305): open_grid and loose_faults
+    # ask only of an `openGrid` page whose preamble has those sentences, and only once its lines are solved, which a read or a join writes on no
+    # page. Reasoned, not measured: the keys at the right are what the commit before stands as.
+    "83ae0f89eb5cb5a3": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "0ba14e79695823ee": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 
