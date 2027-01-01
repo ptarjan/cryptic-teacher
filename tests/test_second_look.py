@@ -34,6 +34,12 @@ check("a dd and a cryptic definition are looked at", ids == ["12-across", "16-ac
 check("not a charade, not a reopened light, not a printed one, not a linked answer",
       not {"19-across", "10-across", "1-across", "22-down"} & set(ids))
 
+# Listener 3507's 24 down: SWEAT and NORSE jumbled in one light, each with its own clue.
+shared = copy.deepcopy(base)
+next(e for e in shared["entries"] if entry_id(e) == "12-across")["alsoClued"] = [{"text": "Another clue"}]
+check("a light that holds the answers of two clues is not looked at",
+      [entry_id(e) for e in S.definition_lights(shared)] == ["16-across"])
+
 # What the second solver is shown: the clue, its enumeration and crossing letters.
 text = S.prompt_text(base, S.definition_lights(base))
 lines = text.split("\n")
