@@ -213,7 +213,7 @@ def the_piles_fall_by_what_is_set_aside():
     check(before == [3, 1, 0] and after == [3, 1, 0, 1, 0], f"only the unsolved one is set aside: {after}")
     was, now = (progress.split([10, 10, *c[:3], None, None, None, *c[3:]], {}) for c in (before, after))
     check(now.target == was.target - 1 and now.piles["answers"] == was.piles["answers"] - 1, "left falls by one")
-    check(now.absent["by-hand"] == was.absent["by-hand"] + 1 and now.hinted == was.hinted, "and set aside rises by one")
+    check(now.absent["by-hand"] == was.absent.get("by-hand", 0) + 1 and now.hinted == was.hinted, "and set aside rises by one")
 
 
 counted_apart()

@@ -28,7 +28,7 @@ HOLDS = {"tls-4": (DAY, "blank clue", True)}
 
 
 def hints(state, now=T, queue=frozenset({"tls-1", "tls-5"}), failed=FAILED, holds=HOLDS, made=T, paused=None):
-    return pr.of_hints(state, now, (made, FACTS, {"genius-7": "notready", "genius-8": "short"}), queue, failed, holds,
+    return pr.of_hints(state, now, (made, FACTS, {"genius-9": "notready", "genius-8": "short"}), queue, failed, holds,
                        lambda pid: False, {}, paused)
 
 
@@ -36,7 +36,7 @@ state = {}
 found, at = hints(state)
 assert at == T and found == {
     "tls/answers": {"tls-1": "queue", "tls-2": "tried", "tls-3": "blank", "tls-4": "held", "tls-6": "join"},
-    "tls/hints": {"tls-5": "queue"}, "genius/answers": {"genius-7": "notready", "genius-8": "short"}}, found
+    "tls/hints": {"tls-5": "queue"}, "genius/answers": {"genius-9": "notready", "genius-8": "short"}}, found
 # To join the queue "soon" is a reason for a time only, and a lost reason or an ended hold is none.
 later = T + pr.JOIN_MAX
 assert hints(state, later, made=later)[0]["tls/answers"]["tls-6"] is None
