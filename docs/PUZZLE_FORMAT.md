@@ -742,7 +742,11 @@ over just as many squares as its clue counts, and each letter of a full square i
 words have to say that the full squares hold a list, and a `fullSquares` grant goes with them: all its members, each in one square
 (`open_grid.LISTED_SQUARES`, `member_faults`). Listener 3638 (`cardinal`) has "squares need to accommodate several letters, comprising all members (no duplicates) of
 a famous list"; 3634 (`either`) has "drawing the various bodies, the relative positions of which can be confirmed with compasses", where a line
-across and a line down make each name between them and the bodies stand further from the Sun in their order (`split_faults`). `"starred":
+across and a line down make each name between them and the bodies stand further from the Sun in their order (`split_faults`). `"twoFills":
+true` (`either`, Listener 1486: "There are two solutions; the 'design' is the same for each solution") is of a grid filled twice: each square that is not
+black holds two letters, the first solution's and then the second's, and each line has `answers: 2` and one of `alsoAnswers`, its `solution` the two end to
+end. The preamble has to say four things (`open_grid.TWO_FILLS`), and a solved grid is held to them: blacks symmetrical about the centre, and the lights
+they leave, those across and then those down, are the clues' answers in their order, in both fills (`two_fill_faults`). `"starred":
 {"heading": "Thematic clues: Set 1", "mark": "*", "words": "Asterisks indicate the starting points for the Set 1 answers"}` beside `heading`
 (Listener 4059) has each line of that list, which have no number, start at a square of its own that prints that mark (`marked`), so its proof pays for which mark and
 not for any square; and where the preamble has its "sets with different methods of entry", the paths of each list are priced apart

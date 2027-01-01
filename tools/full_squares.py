@@ -701,13 +701,13 @@ def _left_empty(puzzle, laid_in):
     read square by square (open_grid.LINED), where one has to run through it (laid_faults), on a page with a
     clash in each row, which one line runs through each way (open_grid.row_clash_faults), on one that counts its clashes, held
     the same (open_grid.clash_faults), on one whose stated paths conflict in a counted number (open_grid.conflicts),
-    on one whose lines take parts of them (open_grid.split_faults), or on a `string` page, where lines have to both ways (pairs_unread); else no crossing would show it."""
+    on one whose lines take parts of them (open_grid.split_faults), on one filled twice (open_grid.two_fill_faults), or on a `string` page, where lines have to both ways (pairs_unread); else no crossing would show it."""
     import open_grid    # it imports this module
     laid = [(c, part) for e in puzzle["entries"] for c, part in zip(cells(e), laid_in.get(entry_id(e)) or [])]
     if len(laid) != sum(e["length"] for e in puzzle["entries"]) or not any(part for _, part in laid):
         return [], None     # not complete: that is said of the row itself
     shown = (open_grid.way_of(puzzle) in (*open_grid.LINED, "string") or open_grid.clashes_shown(puzzle) or open_grid.conflicts(puzzle)
-             or open_grid.takes_parts(puzzle)) and granted(puzzle)
+             or open_grid.takes_parts(puzzle) or open_grid.two_fills(puzzle)) and granted(puzzle)
     if full := sorted(c for c, part in laid if not shown and len(part) > 1 and not (len(part) == 3 and c in open_grid.pockets(puzzle))
                       and not (open_grid.way_of(puzzle) == "sum" and part in open_grid.CARDS)):
         return [], f"cell {full[0]} takes several letters, and no light crosses a row of this page to show it"

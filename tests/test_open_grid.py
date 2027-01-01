@@ -1168,6 +1168,35 @@ def test_a_label_that_prints_each_square_of_a_line_leaves_nothing_to_choose():
     assert any("squares its label prints" in why for why in open_grid.faults(page(label="B 1.2.3")))
 
 
+def test_two_fills_of_one_grid_put_a_letter_each_in_every_square():
+    """Listener 1486: two solutions of one design, each clue's answers its light in the one and in the other."""
+    said = ("The puzzle, when the 'blacks' have been filled in, is symmetrical about the centre. There are two solutions; the 'design' is the same for "
+            "each solution, and the letters of the lights of each solution are to be entered respectively on the bottom right and top left of the "
+            "diagonals of the squares. The clues are in sequence, starting with those across and finishing with those down.")
+    answers = ["CATDOG", "TENGUN", "COTDIG", "TINGIN"]
+    rows = ["CD/AO/TG", "OI//II", "TG/EU/NN"]
+
+    def page(answers=answers, rows=rows, **change):
+        lines = [{"label": "abcdef"[k], "answers": 2, "clue": {"text": "x"}, "solution": word, "alsoAnswers": [{}]} for k, word in enumerate(answers)]
+        return {"preamble": said, "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "either", "twoFills": True},
+                "preambleGrants": [{"words": "There are two solutions", "grants": ["fullSquares"]}], "fullSquares": [], "squareLabels": [[""] * 3] * 3,
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []},
+                             **({"solution": row.replace("/", ""), "split": row} if rows else {})} for y, row in enumerate(rows or [""] * 3)],
+                "offGrid": lines, **change}
+    assert open_grid.faults(page()) == [] == open_grid.faults(page(rows=None))
+    assert "line 2: GUNTEN is not the two letters" in open_grid.faults(page(["CATDOG", "GUNTEN", *answers[2:]]))[0]     # the fills changed over
+    assert "line 1: COTDIG is not" in open_grid.faults(page([answers[2], answers[1], answers[0], answers[3]]))[0]
+    assert "leave 4 lights for 3 clues" in open_grid.faults(page(answers[:3]))[0]
+    assert "hold one letter" in open_grid.faults(page(rows=["CD/AO/TG", "OI//I", "TG/EU/NN"]))[0]
+    assert "not symmetrical" in open_grid.faults(page(rows=["CD/AO/TG", "//II", "TG/EU/NN"]))[0]
+    for wrong in (page(preamble="There are two solutions."), page(openGrid={"way": "plain", "twoFills": True})):
+        assert any("`twoFills` is of an `either` page" in why for why in open_grid.faults(wrong))
+    assert any("goes with a `fullSquares` grant" in why for why in open_grid.faults(page(preambleGrants=[])))
+    once = page()
+    del once["offGrid"][1]["alsoAnswers"]
+    assert any("lines [2]" in why for why in open_grid.faults(once))
+
+
 def test_each_light_bends_once_and_ends_where_the_next_begins():
     """Listener 1430: a chain of lights from number to number, each with one bend, in a list of no order."""
     said = ("Every light changes direction once and only once. The last letter of each light is the initial letter of the next one. Numbers in the "

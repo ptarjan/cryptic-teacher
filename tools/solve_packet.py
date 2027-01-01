@@ -442,6 +442,10 @@ def open_way(puzzle):
                  "RAWHEAD, both (4), meet at HOLYHEAD.") if open_grid.counts_squares(puzzle) else (
                  " A clue's count is of letters. The squares the preamble speaks of each hold a whole name of one list, every member once, and a "
                  "line through one may take only part of it, in a row: HOLY WAR and RAWHEAD would meet at HOLYHEAD.")
+    if open_grid.two_fills(puzzle):
+        said += (" The grid is filled twice, with one pattern of blacks. Each square that is not black holds two letters, that of the first "
+                 "solution and then that of the second, and a clue's answer is its two lights end to end, in that order. The clues follow the "
+                 "lights in reading order, all those across and then all those down.")
     if at := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("starred"):
         said += f" Each line under {at['heading']} starts at a square that prints {at['mark']}, one line at each."
     if many := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("ignored"):

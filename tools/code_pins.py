@@ -952,6 +952,10 @@ STANDS = {
     # way, which a typed page alone files, after its page is read. So no kept read or join changes. Reasoned, not measured on kept results.
     "e45da5250090315f": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "46d420ab0eceac94": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's `twoFills` (open_grid, full_squares, Listener 1486): asked only of a puzzle that has the key, which no reading writes, so
+    # no kept read or join changes. Reasoned, not measured on kept results.
+    "55c536e2452e648c": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "57c53a3564422ecc": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

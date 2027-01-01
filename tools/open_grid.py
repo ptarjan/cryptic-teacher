@@ -17,7 +17,7 @@ fill states square by square (`path`), so agreeing with the grid proves nothing 
 that two lines share against the choices made."""
 import re
 from collections import Counter
-from itertools import permutations, product
+from itertools import groupby, permutations, product
 from math import comb, factorial, gcd, log2
 from operator import add, mul
 
@@ -748,6 +748,8 @@ def plain_faults(puzzle):
         return out
     if takes_parts(puzzle):
         return out + split_faults(puzzle, letters)
+    if two_fills(puzzle):
+        return out + two_fill_faults(puzzle, letters)
     runs = lines_of(puzzle, letters)
     laid = [item.get("solution") for item, _ in lines if not unlaid(item)]     # what is in the grid to run through it
     if way == "string" and all(item.get("solution") for item, _ in lines) and (
@@ -2744,6 +2746,67 @@ def split_faults(puzzle, letters):
                 for one in taken.get(((x, y), 0), ()) for other in taken.get(((x, y), 1), ()))]
 
 
+#: What a page with two fills of one grid says of them (Listener 1486), each of which the check of its fill rests on.
+TWO_FILLS = {
+    "there are two solutions, of one design": re.compile(
+        r"\bthere\s+are\s+two\s+solutions;\s+the\s+\W*design\W*\s+is\s+the\s+same\s+for\s+each\s+solution\b", re.I),
+    "the letters of each solution go in a half of their own in every square": re.compile(
+        r"\bthe\s+letters\s+of\s+the\s+lights\s+of\s+each\s+solution\s+are\s+to\s+be\s+entered\s+respectively\s+on\s+the\s+bottom\s+right\s+"
+        r"and\s+top\s+left\s+of\s+the\s+diagonals\s+of\s+the\s+squares\b", re.I),
+    "the clues follow the lights, those across first": re.compile(
+        r"\bthe\s+clues\s+are\s+in\s+sequence,\s+starting\s+with\s+those\s+across\s+and\s+finishing\s+with\s+those\s+down\b", re.I),
+    "the blacks are symmetrical": re.compile(r"\bis\s+symmetrical\s+about\s+the\s+centre\b", re.I)}
+
+
+def two_fills(puzzle):
+    """Whether the page's grid is filled twice, a letter of each fill in every square (`twoFills` of `openGrid`)."""
+    said = puzzle.get("openGrid")
+    return isinstance(said, dict) and "twoFills" in said
+
+
+def two_fill_page_faults(puzzle):
+    """What is wrong with a page's `twoFills`, solved or not: its preamble says all of TWO_FILLS, a `fullSquares` grant lets a square hold
+    both letters, and each clue leads to an answer in each fill (`alsoAnswers`)."""
+    if not two_fills(puzzle):
+        return []
+    preamble = puzzle.get("preamble") or ""
+    if way_of(puzzle) != "either" or takes_parts(puzzle) or not all(words.search(preamble) for words in TWO_FILLS.values()):
+        return ["openGrid: `twoFills` is of an `either` page whose preamble says that " + "; ".join(TWO_FILLS)]
+    if not full_squares.granted(puzzle):
+        return ["openGrid: `twoFills` goes with a `fullSquares` grant in `preambleGrants`"]
+    if odd := [k for k, (item, _) in enumerate(headings(puzzle), 1) if item.get("answers") != 2 or len(item.get("alsoAnswers") or ()) != 1]:
+        return [f"openGrid: of two fills each clue has an answer in each, so `answers` 2 and one of `alsoAnswers`: lines {odd[:5]}"]
+    return []
+
+
+def lights_in_sequence(size, black):
+    """The lights that the squares `black` leave in a grid of `size`, each two squares or more: those across in reading order, then those down."""
+    cols, rows = size
+    out = []
+    for run in [[(x, y) for x in range(cols)] for y in range(rows)], [[(x, y) for y in range(rows)] for x in range(cols)]:
+        found = [list(part) for line in run for dark, part in groupby(line, key=black.__contains__) if not dark]
+        out += sorted((part for part in found if len(part) > 1), key=lambda part: part[0][::-1])
+    return out
+
+
+def two_fill_faults(puzzle, letters):
+    """What is wrong with the two fills of one grid (Listener 1486): each square is black or holds a letter of each, the blacks are
+    symmetrical, and as the clues follow the lights, the first answer of each clue is its light in the first fill, the second in the
+    second. So the blacks place every answer, and a letter no line takes, or a line in another's place, is seen."""
+    size = cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if odd := [(x, y) for (x, y), part in sorted(letters.items()) if len(part) not in (0, 2)]:
+        return [f"openGrid: squares that hold one letter, or more than two, where each of two fills has one: {odd[:5]}"]
+    black = {sq for sq, part in letters.items() if not part}
+    if odd := sorted((x, y) for x, y in black if (cols - 1 - x, rows - 1 - y) not in black):
+        return [f"openGrid: the blacks are not symmetrical about the centre, as the preamble has them: {odd[:5]}"]
+    lights, lines = lights_in_sequence(size, black), [item for item, _ in headings(puzzle)]
+    if len(lights) != len(lines):
+        return [f"openGrid: the blacks leave {len(lights)} lights for {len(lines)} clues"]
+    return [f"openGrid: line {k}: {item['solution']} is not the two letters a square of its light, {both[0]} and {both[1]}"
+            for k, (item, light) in enumerate(zip(lines, lights), 1)
+            if item.get("solution") and item["solution"] != "".join(both := ["".join(letters[sq][n] for sq in light) for n in (0, 1)])]
+
+
 #: What a `bends` page says of its lights (Listener 1430), each of which the proof of its fill rests on.
 BEND_WORDS = {
     "each light bends once": re.compile(r"\bevery\s+light\s+changes\s+direction\s+once\s+and\s+only\s+once\b", re.I),
@@ -3322,7 +3385,7 @@ def faults(puzzle):
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
         out.append("openGrid: `elided` is of a `feet` page")
-    if why := part_page_faults(puzzle):
+    if why := part_page_faults(puzzle) + two_fill_page_faults(puzzle):
         return out + why
     if way_of(puzzle) == "cited":
         out += cited_page_faults(puzzle)
