@@ -26,7 +26,8 @@
     <id>.annex     Listener: a second grid printed beside the numbered one, empty and with no number (annex.py): "name: Annex words" where
                    the page heads it, "beside: right 0" (right, left or below it; the row, or for one below the column, of the numbered
                    grid that it starts level with, from 0), then its rows, "." a square and "#" none. The page's .grid is the numbered one alone
-    <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
+    <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid, or one that two blind readers read there (a folder with it and no .txt
+                   is a reader shown a grid and no clue). Refused where the preamble leaves the bars to the solver (bars_given_away)
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end); for a
                    page the paper explains later, "solution note: [listener-1271] ..." (later_note, one_square_puzzle)
 
@@ -599,6 +600,22 @@ def uncut(folders, looks, stem, into):
                 (out[name] / path.name).write_bytes(path.read_bytes())
             (out[name] / f"{stem}.txt").write_text("\n".join(typed[name]) + "\n", encoding="utf-8")
     return out
+
+
+def solution_typed(readers, folder, stem):
+    """{reader: the rows of its <stem>.solution.grid}: of the page's `readers` ({name: folder}), and of each folder of --readings
+    `folder` with no <stem>.txt, whose reader was shown the printed solution and no clue. loose_grid wants two, all alike."""
+    alone = {d.name: d for d in sorted(folder.iterdir()) if d.is_dir() and not (d / f"{stem}.txt").exists()}
+    return {name: rows for name, d in {**alone, **readers}.items() if (rows := barred_rows(d / f"{stem}.solution.grid"))}
+
+
+def bars_given_away(typed, solution, preamble):
+    """Why the bars of the `solution` grids may not be filed, or None: no grid is `typed` off the page, and its `preamble` says the
+    bars are the solver's to add (Listener 2714's "light numbers and bars have been lost"), so they are part of the answer."""
+    from puzzle_integrity import ADDS_BARS
+    if solution and not typed and ADDS_BARS.search(preamble or ""):
+        return "held: the preamble leaves the bars to the solver, and the only grid typed is the solution's: it wants `barsToAdd`"
+    return None
 
 
 def unread_beside(folder, stem=None):
@@ -11482,10 +11499,11 @@ def main(argv=None):
             gale_page(pid, fgl.TOOL, puzzle, *({k: said[v] for k, v in under.items() if v in said} for said in (own, by)))
             return
         if loose and not by_way:
-            drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
+            drawn = solution_typed(pages[pid], args.readings, stem_of[pid])
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             rows_, why = loose_page_grid(fgl, told, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid,
                                          preamble, carried, groups, sourced=pid in grid_told)
+            why = why or bars_given_away(typed, drawn, preamble)
             if not why:
                 numbering, why = loose_numbering(rows_, carried, {*clues, *(k for g in groups.values() for k in g)}, preamble)
             if not why:

@@ -706,3 +706,21 @@ def test_an_alphabetical_jigsaw_prints_its_letters_as_capitals():
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_reader_shown_only_the_solution_types_a_grid(tmp_path):
+    for name in "abc":
+        (tmp_path / name).mkdir()
+    (tmp_path / "a" / "listener-9.txt").write_text("", encoding="utf-8")
+    for name in "bc":
+        (tmp_path / name / "listener-9.solution.grid").write_text("r.\n..\n", encoding="utf-8")
+    readers = {"a": tmp_path / "a"}
+    assert typed.solution_typed(readers, tmp_path, "listener-9") == {"b": ["r.", ".."], "c": ["r.", ".."]}
+    assert typed.solution_typed(readers, tmp_path, "listener-8") == {}
+
+
+def test_a_solutions_bars_are_not_filed_where_the_solver_is_to_add_them():
+    lost = "In the fracture both light numbers and bars have been lost, and one fragment is missing."
+    assert "barsToAdd" in typed.bars_given_away({}, {"b": ["r."], "c": ["r."]}, lost)
+    assert typed.bars_given_away({"a": ["r."]}, {"b": ["r."]}, lost) is None
+    assert typed.bars_given_away({}, {"b": ["r."], "c": ["r."]}, "Clues are in alphabetical order.") is None
