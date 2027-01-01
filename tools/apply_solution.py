@@ -2281,11 +2281,19 @@ def check_doubled(puzzle, fill, froms, cells, rejects=None, skip=()):
             against = {w: list(dict.fromkeys(o for at, a, b in zip(groups.cells(entry), w, answer) if a != b
                                              for o in cells.get(at, ()) if o != eid)) for w in sorted(doubles)}
             near = min(against, key=lambda w: len(against[w]), default=None)
+            # RAGGEDY entered RAGEY: a crossing light that is a jumble (DENTATE entered NDEEATT) has the right word in the wrong order.
+            redo = {}
+            for at, a, b in zip(groups.cells(entry), near or "", answer):
+                for o in (o for o in cells.get(at, ()) if a != b and o != eid):
+                    source, held = (held_letters(puzzle, dict(given).get(o) or "", normalise) for given in (froms, fill))
+                    jumble = a in source and source != held and sorted(source) == sorted(held)
+                    redo[o] = (f"jumble {source} another way at {o}, with {a} where they cross" if jumble
+                               else f"reparse {o} for another answer")
             problems.append(
                 f"{eid}: {answer} does not lose a doubled letter of {whole}, as {kept} of the {len(cut)} {way} answers that lose two "
                 f"letters do. " + (f"{', '.join(rivals)} does, and fits every crossing: reparse the alteration so. " if rivals else
                                    f"{near} does, but {' and '.join(against[near])} will not cross it. If the wordplay gives all of "
-                                   f"{whole}, reparse {' and '.join(against[near])} for another answer; if not, reparse the clue. " if near else
+                                   f"{whole}, {' and '.join(redo.values())}; if not, reparse the clue. " if near else
                                    f"{whole} has no doubled letter, so reparse the clue for another word, and doubt the answers that cross it. ")
                 + f'If {answer} is right, keep it and add "notCut": "{answer}" to the entry')
     return problems

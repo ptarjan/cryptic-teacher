@@ -384,6 +384,15 @@ pairs[7], pairs[9] = ["RAGGEDY", "RAGEY"], ["NODDY", "NOD"]
 said = doubled(cells={(i, 9): {"9-across": 1, f"{i}-down": 1} for i in range(3)})
 check("three wrong answers of eleven do not hide the rule, and the light crossing one is named",
       len(said) == 3 and any("9-across: NOD does not" in s and "reparse 2-down" in s for s in said))
+# listener-3402 NTDEATE (DENTATE jumbled), answered NDEEATT to fit RAGEY: the word was right, so only its order is to be redone.
+ragged = lambda source: "".join(apply_solution.check_doubled(
+    {"entries": pair_lights}, {**{f"{n}-across": a for n, (_, a) in pairs.items()}, "3-down": "NDEEATT"},
+    {**{f"{n}-across": w for n, (w, _) in pairs.items()}, "3-down": source},
+    {(i, 7): {"7-across": 1, f"{i}-down": 1} for i in range(5)}, rejects={"1-across": "PETFOGGERY", "9-across": "NOD"}))
+said = ragged("DENTATE")
+check("a crossing light that is a jumble is told to jumble again, one that is not to reparse",
+      "jumble DENTATE another way at 3-down, with D where they cross" in said and "reparse 2-down for another answer" in said)
+check("a crossing light given as clued is told to reparse", "reparse 3-down for another answer" in ragged("NDEEATT"))
 pairs[7], pairs[9] = right
 check("a few fellows make no rule of doubles", not doubled(few=6))
 check("notCut lets the answer stand against its fellows", not doubled(rejects={"1-across": "PETFOGGERY"}))
