@@ -712,6 +712,25 @@ def said_letters(text):
     return re.sub("[^A-Z" + re.escape(RESPELT_MARKS) + "]", "", bare_letters(held))
 
 
+#: The marks a square holds beside A-Z where a space, an apostrophe, a hyphen or an exclamation mark of an answer takes a
+#: square of its own (`punctuationSquares`): the space is held as "_", so nothing that trims a string loses the square.
+#: web/app/text.js PUNCTUATION_CLASS is the same characters (tests/test_punctuation_squares.py).
+PUNCTUATION_MARKS = "_'!-"
+
+
+def punctuation_squares(puzzle):
+    """Whether every space, apostrophe, hyphen and exclamation mark of `puzzle`'s answers takes a square
+    (`punctuationSquares`, Listener 2858: JUDGES' RULES in thirteen)."""
+    return bool((puzzle or {}).get("punctuationSquares"))
+
+
+def punctuated(text):
+    """An answer as the squares of a `punctuationSquares` puzzle hold it: capitals without accents, each space "_",
+    a curly apostrophe or a dash as the keyboard's."""
+    held = re.sub(r"\s", "_", _HYPHEN.sub("-", _STRESS.sub("'", str(text or ""))).replace("\u2014", "-"))
+    return re.sub("[^A-Z" + re.escape(PUNCTUATION_MARKS) + "]", "", bare_letters(held))
+
+
 def own_alphabet(puzzle):
     """The regex class of the letters `puzzle` is answered in where they are not A-Z (`alphabet`: Listener 508 is
     solved in Greek), or None."""
@@ -788,6 +807,8 @@ def grid_alphabet(puzzle=None):
         return re.compile(f"[^A-Z{mixed_alphabet(puzzle)}]")
     if respelt(puzzle):
         return re.compile("[^A-Z" + re.escape(RESPELT_MARKS) + "]")
+    if punctuation_squares(puzzle):
+        return re.compile("[^A-Z" + re.escape(PUNCTUATION_MARKS) + "]")
     if symbols_waived(puzzle):
         return re.compile("[^A-Z" + ("0-9" if digits_waived(puzzle) else "")
                           + re.escape("".join(SYMBOL_NAMES)) + "]")
@@ -807,6 +828,8 @@ def held_letters(puzzle, text, plain):
     """An answer's characters as `puzzle` compares them: `plain(text)`, the caller's own letters-only
     reading, except in a puzzle that waives digits, whose figures are kept beside the letters (127HOURS), or is
     answered in another alphabet, whose letters are kept and their accents dropped."""
+    if punctuation_squares(puzzle):
+        return punctuated(text)
     if not digits_waived(puzzle) and not own_alphabet(puzzle):
         return plain(text)
     return grid_alphabet(puzzle).sub("", bare_letters(str(text or "")))

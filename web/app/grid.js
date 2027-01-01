@@ -8,7 +8,7 @@ import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellCl
 import { twinsOf } from "./cube.js";
 import { letterSign, turnedAlphabet } from "./turned.js";
 import { hasOwnKeys, holdsTerms, squaresHold, valueHtml } from "./values.js";
-import { esc } from "./text.js";
+import { esc, squareSign } from "./text.js";
 import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
   // ---------- grid rendering ----------
@@ -299,7 +299,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       if (halved) span.innerHTML = [...c.letter].map((l) => `<b>${esc(l)}</b>`).join("");
       else if (squaresHold()) span.innerHTML = valueHtml(c.letter);
       else if (turnedAlphabet() && c.letter) span.innerHTML = letterSign(c.letter);
-      else span.textContent = c.letter;
+      else span.textContent = squareSign(c.letter);
       span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? " value" + (holdsTerms() ? " term" + (c.letter.length > 4 ? " long" : "") : "") : "");
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";

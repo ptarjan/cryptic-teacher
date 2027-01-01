@@ -279,6 +279,7 @@ from apply_solution import (
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import HIGH_FIGURES, PRINTED_COUNT_WRONG, high_figures, high_figures_stated, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, misskipped, skipped_lines, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
+from source_rows import PUNCTUATION_MARKS, punctuation_squares
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -750,6 +751,7 @@ def check_shape(puzzle, today, flags):
                              else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)
                              else f"letters, A-Z or {puzzle['alphabet']['some']} capitals" if mixed_alphabet(puzzle)
                              else "letters, stress marks or hyphens" if respelt(puzzle)
+                             else "letters or the marks that take a square (a space is _)" if punctuation_squares(puzzle)
                              else "letters (a puzzle whose grid holds digits files "
                                   "`digits: true`, a themed one with symbols `symbols: true`)")))
             continue
@@ -3438,7 +3440,8 @@ def check_alterations(puzzle, flags):
                               f"`gives`")))
                 break
             after = e["solution"] if last else step["gives"]
-            keep = symbols_waived(puzzle) or respelt(puzzle) or mixed_alphabet(puzzle) or step.get("op") in DIGIT_OPS
+            keep = (symbols_waived(puzzle) or respelt(puzzle) or mixed_alphabet(puzzle) or punctuation_squares(puzzle)
+                    or step.get("op") in DIGIT_OPS)
             after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after, _alpha)
             op = ops.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle, where):
@@ -3850,6 +3853,21 @@ def check_respelt(puzzle, flags):
         flags.append(("SHAPE", pid, "respelt: no answer is entered as it is said: drop the key"))
 
 
+def check_punctuation_squares(puzzle, flags):
+    """`punctuationSquares`: every space, apostrophe, hyphen and exclamation mark of an answer takes a square, as `seen`
+    says the page or its printed solution shows. No other flag says what else a square holds, and a solved puzzle has a
+    mark in some square."""
+    if not punctuation_squares(puzzle):
+        return
+    pid = puzzle.get("id")
+    for key in ("numeric", "digits", "symbols", "lettersAsNumbers", "alphabet", "respelt"):
+        if key in puzzle:
+            flags.append(("SHAPE", pid, f"punctuationSquares beside {key}: its squares hold letters and {PUNCTUATION_MARKS!r}"))
+    entries = puzzle.get("entries") or []
+    if entries and all(e.get("solution") for e in entries) and not any(set(PUNCTUATION_MARKS) & set(e["solution"]) for e in entries):
+        flags.append(("SHAPE", pid, "punctuationSquares: no square holds a mark: drop the key"))
+
+
 def check_alphabet(puzzle, flags):
     """`alphabet` names one source_rows.ALPHABETS has, whose letters are then all a square holds: never beside a flag
     that puts figures or symbols there. A Listener whose title is that language has the key (source_rows.alphabet_titled), before
@@ -3971,6 +3989,7 @@ def check_puzzle(puzzle, today, flags):
     check_symbols(puzzle, flags)
     check_alphabet(puzzle, flags)
     check_respelt(puzzle, flags)
+    check_punctuation_squares(puzzle, flags)
     check_past_answers(puzzle, flags)
     check_asymmetric(puzzle, flags)
     check_theme_clue(puzzle, flags)

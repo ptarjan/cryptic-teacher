@@ -52,7 +52,8 @@ import { figureKeys } from "./figures.js";
     writeState();
   }
   // savedSquare (entry.js) reads it back.
-  const savedAs = (c) => (c.letter.length > 1 ? { l: c.letter, r: !!c.revealed } : c.letter + (c.revealed ? "!" : ""));
+  // A square holding "!" (`punctuationSquares`) is written out too, its mark being the one that says revealed.
+  const savedAs = (c) => (c.letter.length > 1 || c.letter === "!" ? { l: c.letter, r: !!c.revealed } : c.letter + (c.revealed ? "!" : ""));
   export function writeState() {
     S.saveTimer = null;
     const now = Date.now();

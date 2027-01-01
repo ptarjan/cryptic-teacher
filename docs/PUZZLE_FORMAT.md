@@ -391,6 +391,14 @@ itself, not its pronunciation.
 Where the letters of one sound share a square (Listener 2333: COUGH as K/O/F, SOUND as S/OW/N/D), that square is in `fullSquares`
 under a `preambleGrants` row that quotes the preamble, beside `respelt`. The page speaks of stress marks unless every light is
 solved and none holds one.
+A puzzle whose answers put every space, apostrophe, hyphen and exclamation mark in a square of its own (Listener 2858,
+"All-Inclusive": JUDGES' RULES in thirteen) files `punctuationSquares`: `{"seen": "The Listener, 7 August 1986, p38, the printed
+solution"}`, `seen` where the print shows it, the preamble or the printed solution. A person files it; no run or fill can. A
+space is held as `_` (JUDGES'_RULES), since a fill or a file that trims a string would lose a blank one, and the app draws it as
+the visible space; typing a space there writes it, and Enter still turns the cursor. The mark counts in its clue's number and
+in the crossing like a letter, the hints build the letters alone, and the key never stands beside `numeric`, `digits`,
+`symbols`, `lettersAsNumbers`, `alphabet` or `respelt` (`puzzle_integrity.check_punctuation_squares`). The page says nothing
+of it under the preamble, where the setter did not.
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
 Listener 4184 says nothing of figures and has `digits` by hand: with NINEPINS as 9PINS and three more so, 1992 stands down a column
 and, with ELECTION, MAJOR and KINNOCK, each in a straight line, makes the 24 cells its preamble asks solvers to highlight.

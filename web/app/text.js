@@ -58,6 +58,13 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
   // RESPELT_MARKS in tools/source_rows.py. An accent typed over a letter goes, and a schwa is E.
   export const hasMarks = () => !!(S.P && S.P.respelt);
   const MARK_CLASS = "'\\-";
+  // `punctuationSquares`: a space, an apostrophe, a hyphen or "!" of an answer takes a square: PUNCTUATION_MARKS in
+  // tools/source_rows.py. The space is held as "_" and drawn as the visible space.
+  export const hasPunctuation = () => !!(S.P && S.P.punctuationSquares);
+  const PUNCTUATION_CLASS = "_'!\\-";
+  const asPunctuated = (s) => (s || "").replace(/\s/g, "_").replace(/[\u2018\u2019\u2032\u00b4]/g, "'")
+    .replace(/[\u2010\u2011\u2013\u2014\u2212]/g, "-").normalize("NFD").replace(/\p{M}/gu, "");
+  export const squareSign = (letter) => (hasPunctuation() && letter === "_" ? "\u2423" : letter);
   const asSaid = (s) => (s || "").replace(/[\u2018\u2019\u02c8\u2032\u00b4]/g, "'").replace(/[\u2010\u2011\u2013\u2014\u2212]/g, "-")
     .replace(/[\u0259\u018f]/g, "E").normalize("NFD").replace(/\p{M}/gu, "");
   // `alphabet`: the letters of a puzzle answered in another alphabet, as source_rows.ALPHABETS has them. `keys` is
@@ -93,10 +100,10 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
   }
   // A typed or pasted text as the open puzzle's letters: unchanged but in one with an `alphabet`, where accents go
   // and a Latin letter becomes its key's.
-  const inAlphabet = (s) => (hasOwnKeys() ? asKeyed(s) : hasMarks() ? asSaid(s) : mixed() ? asPrinted(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
+  const inAlphabet = (s) => (hasOwnKeys() ? asKeyed(s) : hasMarks() ? asSaid(s) : hasPunctuation() ? asPunctuated(s) : mixed() ? asPrinted(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
     .replace(/[A-Z]/g, (c) => ownAlphabet().keys[c] || ""));
   const squareClass = () => (hasOwnKeys() ? keyClass() : isNumeric() ? "0-9" + highFigures() : ownAlphabet() ? ownAlphabet().letters
-    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : "") + alphabetKeys().join(""));
+    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : "") + (hasPunctuation() ? PUNCTUATION_CLASS : "") + alphabetKeys().join(""));
   export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(inAlphabet(k));
   // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the
   // sharp, held as "#".

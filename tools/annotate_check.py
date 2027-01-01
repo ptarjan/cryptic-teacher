@@ -666,6 +666,9 @@ def write_view(path):
     elif own:
         view["alphabet"] = (f"{own}: the letters a piece gives, in `wp`, are that alphabet's capitals without accents, as the answers "
                             f"are; write notes and explanation in English")
+    if puzzle.get("punctuationSquares"):
+        view["punctuationSquares"] = ("every space, apostrophe, hyphen and exclamation mark of an answer takes a square, a space "
+                                      'written "_" (JUDGES\'_RULES): `wp` builds the letters')
     if puzzle.get("respelt"):
         view["respelt"] = ("some answers are entered as the dictionary's pronunciation of them, a stress mark (') in a square of its "
                            "own: `wp` builds the word itself, the `alteration.from`, never the pronunciation")

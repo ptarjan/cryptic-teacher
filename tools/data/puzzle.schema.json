@@ -1827,6 +1827,13 @@
     "words": {"type": "string", "minLength": 8}
    }
   },
+  "punctuationSquares": {
+   "description": "Every space, apostrophe, hyphen and exclamation mark of an answer takes a square of its own, and counts in its clue's number (Listener 2858, \"All-Inclusive\": JUDGES' RULES in thirteen, held as JUDGES'_RULES, a space written \"_\"). `seen` says where the print shows it, the preamble or the printed solution; a person files the key, no run.",
+   "type": "object",
+   "properties": {"seen": {"type": "string", "minLength": 1}},
+   "required": ["seen"],
+   "additionalProperties": false
+  },
   "respelt": {
    "description": "Answers go into the grid as the dictionary's pronunciation of them, which gives a stress mark a square of its own (Listener 3429: MISHIT as MIS'HIT): `words` are the preamble's own for it, `length` the letters of the answers it covers, where it says so. Solutions then hold an apostrophe (the stress mark) and a hyphen beside A-Z; an accent over a letter is not held, and a schwa is held as E. Each such entry has an `alteration` with the step `respelling` (puzzle_integrity.check_respelt).",
    "type": "object",

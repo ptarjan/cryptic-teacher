@@ -295,7 +295,7 @@ def puzzle_inputs(pid, held=None):
     if puzzle.get("preambleReport"):
         inputs["preambleReport"] = puzzle["preambleReport"]
     # So is what a person files of the letters its squares take (docs/PUZZLE_FORMAT.md), which no fill passes without.
-    for key in ("alphabet", "respelt"):
+    for key in ("alphabet", "respelt", "punctuationSquares"):
         if puzzle.get(key):
             inputs[key] = puzzle[key]
     # Likewise a themeClue filed since (nation-3337's 30-across states the

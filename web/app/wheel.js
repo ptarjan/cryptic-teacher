@@ -76,7 +76,7 @@ import { renderHintPanel } from "./panel.js";
     const pins = {};
     const e = currentEntry();
     // An altered entry's letter i is not its answer's letter i, and pins would show where a hidden start is.
-    if (!e || !e.solution || S.jigsaw || e.alteration || sharesLight(e) || e.split || S.P.startHidden) return pins;
+    if (!e || !e.solution || S.jigsaw || e.alteration || sharesLight(e) || e.split || S.P.startHidden || S.P.punctuationSquares) return pins;
     if (key !== entryKey(e)) return pins;
     const sol = wpLetters(e.solution);
     if (sol.split("").sort().join("") !== letters.slice().sort().join("")) return pins;

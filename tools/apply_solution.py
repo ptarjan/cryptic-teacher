@@ -69,8 +69,8 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, high_figures, mixed_alphabet, mixed_letters, own_alphabet, respelt, said_letters,
-                         symbols_stated, symbols_waived)
+from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, high_figures, mixed_alphabet, mixed_letters, own_alphabet, punctuated,
+                         punctuation_squares, respelt, said_letters, symbols_stated, symbols_waived)
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
@@ -136,6 +136,8 @@ def as_held(puzzle, answer):
         return mixed_letters(puzzle, answer)
     if respelt(puzzle):
         return said_letters(answer)
+    if punctuation_squares(puzzle):
+        return punctuated(answer)
     if digits_waived(puzzle) and symbols_waived(puzzle) and clash_numbers.stated(puzzle):
         answer = str(answer).replace("/", "")    # between squares, never a sign, on a page of numbers of two digits
     if high_figures(puzzle):
@@ -413,7 +415,7 @@ def crossed_characters(puzzle, fill, froms=None):
     UNDERW8). No clue proves it, so a figure it shares must stand for a number word in the clued answer (`froms`, entry id -> the
     whole answer: FOURFLUSH)."""
     import puzzle_integrity
-    if puzzle.get("numeric") is True:
+    if puzzle.get("numeric") is True or punctuation_squares(puzzle):    # whose marks are no symbols: as_held keeps them
         return set()
     held, lights = {}, dict(groups.unclued(puzzle))
     for eid, entry in [*((entry_id(e), e) for e in puzzle["entries"]), *lights.items()]:
