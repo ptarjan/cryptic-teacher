@@ -13,6 +13,8 @@ def test_instructions_are_not_errata():
                  "clue have been replaced by underscores ( _ ).",
                  "Each of the 13 items of food or drink is clued (in italics) simply by the name of the area in which it is "
                  "normally found.",
+                 'Churchill said in 1940: "the _Battle of France_ is over". The words in italics, divided as above, are to be '
+                 "fitted into the solution square.",
                  "Round the edge is a stage direction, in which three consecutive words have been replaced by an x."):
         puzzle = {"preamble": text, "entries": []}
         assert errata.find(text) == [] and errata.apply(puzzle) == set() and puzzle["preamble"] == text

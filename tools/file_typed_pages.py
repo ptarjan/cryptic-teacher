@@ -155,6 +155,7 @@ import damaged_print
 import downloads
 import drawn_art
 import enumeration
+import errata
 import fa_papers
 import file_held_copies as held_copies
 import head_letters
@@ -9537,6 +9538,38 @@ def daily_story(copy_, folders, stem):
     return {**copy_, "entries": entries, "looseClues": True, "runningClues": True, "offGrid": [line]}, None
 
 
+def fitted_lengths(preamble):
+    """The letters of each answer a preamble gives in its own italics (`_..._`) to be entered, or none."""
+    if not errata.ITALICS_FITTED.search(preamble or ""):
+        return []
+    return [sum(map(str.isalpha, part)) for run in re.findall(r"_([^_]+)_", preamble) for part in run.split("/")]
+
+
+def daily_loose(copy_, folders, looks, stem):
+    """(the puzzle of a daily page that numbers none of its clues, each one a loose line, on the grid of `copy_`, None), or
+    (None, why it is held); None where no reader typed a loose line, or one typed a clue by number. Two readers must type
+    the lines and the preamble alike, and the lines' own counts, with the words the preamble itself gives to be entered
+    (fitted_lengths), must be the lengths of the grid's lights, each light once."""
+    if not any((d / f"{stem}.loose").exists() for d in folders.values()) \
+            or any(any(map(str.strip, typed_lines(d / f"{stem}.txt"))) for d in folders.values()):
+        return None
+    lines, why = loose_lines(folders, looks, stem)
+    if why or not lines:
+        return (None, why) if why else None
+    notes = [{n: p for n, d in dirs.items() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))} for dirs in (folders, looks)]
+    preamble = preamble_of(None, *notes)[0] if sum(map(len, notes)) >= 2 else None
+    if not preamble:
+        return None, "held: a page that numbers no clue wants its preamble typed alike by two"
+    counts = [sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines]
+    given = fitted_lengths(preamble)
+    lights = collections.Counter(e["length"] for e in copy_["entries"])
+    if not all(counts) or collections.Counter(counts + given) != lights:
+        return None, (f"held: loose clues: the {len(counts)} lines' counts and the {len(given)} words the preamble enters are "
+                      f"not the {sum(lights.values())} lights' lengths")
+    entries = [{**{k: v for k, v in e.items() if k not in ("group", "selfClued")}, "clue": {"lines": []}} for e in copy_["entries"]]
+    return {**copy_, "entries": entries, "preamble": preamble, "looseClues": True, "offGrid": lines}, None
+
+
 def lone_numbers(rows, numbers):
     """The `numbers` ({(y, x): number}) printed at no light's first square in the grid `rows`: each a light of that one square."""
     import reconstruct_grid as rg
@@ -10294,6 +10327,15 @@ def main(argv=None):
             else:
                 gale_page(pid, fa.TOOL, puzzle, own, {})
             return
+        seen_notes = looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid])  # a look may hold the note alone
+        if unnumbered_page := daily_loose(copy_, pages[pid], seen_notes, stem_of[pid]):
+            puzzle, why = unnumbered_page
+            why = why or typed_heading(puzzle, pages[pid], stem_of[pid], seen_notes) or loose_suspect(fa, puzzle)
+            if why:
+                row["result"] = why
+            else:
+                gale_page(pid, fa.TOOL, puzzle, own, {})
+            return
         lengths = {held_copies.light_of(e): e["length"] for e in copy_["entries"]}
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return
@@ -10381,7 +10423,6 @@ def main(argv=None):
         if not why:
             printed_repeats(puzzle, by, pages[pid])
         said = {n: p for n, d in pages[pid].items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
-        seen_notes = looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid])  # a look may hold the note alone
         looked = {n: p for n, d in seen_notes.items()
                   if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         # one reader's preamble stands on a closer look's that says the same

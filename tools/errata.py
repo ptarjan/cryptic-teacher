@@ -70,8 +70,11 @@ ITALIC = re.compile(r"[^.]*\b" + ITALIC_WORD + r"\b[^.]*(?:\.|$)", re.I)
 #: A sentence naming clues as a set ("the first 12 italicised clues", Genius 219; "clued in italics", bracketed too (Listener 2368),
 #: and "the other italicized clues", Azed 2376), or the letter each of them holds (Listener 1479), is the setter's instruction, no correction to the clue
 #: a number in it names.
+#: A preamble that has its words in italics entered, cut where it prints a slash (Telegraph 17629: "The words in italics,
+#: divided as above, are to be fitted into the solution square"): no clue's words are fixed by it.
+ITALICS_FITTED = re.compile(r"\bwords\s+in\s+italics\b[^.]*\bare\s+to\s+be\s+(?:fitted|entered)\b", re.I)
 ITALIC_COUNT = re.compile(r"\b(?:italicised|italicized)\s+clues\b|\b\d+\s+clues\s+in\s+italics\b"
-                          r"|\bclued \(?in italics\b|\ba letter of the alphabet \(in italics\)", re.I)
+                          r"|\bclued \(?in italics\b|\ba letter of the alphabet \(in italics\)|" + ITALICS_FITTED.pattern, re.I)
 
 # A dated note in front: "Note added 7 November 2018:", "15/9/2021", "April 20 2023".
 DATE = (r"(?:\w+day )?(?:\d{1,2}\s*[A-Z][a-z]+(?: \d{4})?|[A-Z][a-z]+ \d{1,2}(?: \d{4})?"
