@@ -1,0 +1,29 @@
+# List the machine-read printed answers that cross a light with no printed answer and hold an unknown word
+# (tools/unproved_answers.py): read-only, prints the list and uploads it. Weekly, and when the tool changes.
+name: Unproved answers
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/unproved_answers.py
+      - .github/workflows/unproved-answers.yml
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: List
+        run: python3 tools/unproved_answers.py --out unproved_answers.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unproved-answers
+          path: unproved_answers.tsv
