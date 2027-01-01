@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # puzzle_integrity leaves the shut-in test out for a page whose clues list their own squares (lightPaths "listed"), and
+    # takes a one-square light where the puzzle says oneSquareLights and a later clue group that says `renumbered`. No scan
+    # read or join makes a puzzle with any of the three. Reasoned, not measured on kept results.
+    "c96248cf507be559": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "7d1f5e6b5dfaef59": "a49103fcb0d52d51",  # file_gale_listener's join_key
     # mend_run_on_clues.closed_range leaves a clue whole where a stroke and a capitalised word follow its count at once
     # ("Swimming aid (3)/Attack"), and mephisto_built is handed a counts_altered row as its rules: the second acts only as a
     # typed page is filed. No line of the gale_mephisto or gale_jumbo ledgers holds that shape; for the archive.org and
