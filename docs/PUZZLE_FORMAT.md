@@ -2589,7 +2589,8 @@ tree.
   count and no letter places, and none is stored; `at` is only where the middle of the print stands on the paper, in squares of
   the grid from the box's left end, so that the app draws it there. A frame of separate squares is a `code`.
   `{"kind": "lines", "name": "Complete key-words", "rows": [["A", ""], ["B", ""]]}` is a box of its own with lines to write on, a row a
-  line: what is printed at its start (`""` for nothing), then `""`, the line, of no set length (Listener 3206).
+  line: what is printed at its start (`""` for nothing), then `""`, the line, of no set length (Listener 3206), then what is
+  printed at its end, where anything is: `[["TITLE:", "", "BACK"]]` (Listener 3563).
   `{"kind": "stave", "clef": "treble", "notes": ["A3", "G#4", "Eb4"]}` is a line of music in notes of one length (Listener
   4267), each with the sharp (`#`), flat (`b`) or natural (`n`) printed before it and its octave (middle C is `C4`).
   `{"kind": "diagram", "name": "EXAMPLE", "rows": [["C", "A", "#"], ["", "", "-"]], "numbers": [["1", "", ""], ["", "", ""]], "bars":

@@ -117,6 +117,9 @@ main(async () => {
   refreshClues();
   check(figureKeys().join() === "figure1.1.0-offgrid,figure1.1.1-offgrid,coded1-across-offgrid", "what is written in them is kept: " + figureKeys());
   check(/<b>A<\/b><input/.test(element("figures").innerHTML), "a box has its lines, with what is printed at their starts");
+  open({ ...PUZZLE, figures: [{ kind: "lines", rows: [["TITLE:", "", "<BACK>"]] }] });
+  check(/<b>TITLE:<\/b><input[^>]*><b>&lt;BACK&gt;<\/b><\/label>/.test(element("figures").innerHTML), "and what is printed at their ends");
+  check(figureKeys().join() === "figure1.1.0-offgrid", "only the line between them is written on: " + figureKeys());
   open(PUZZLE);
 
   const drawn = element("figures").innerHTML;

@@ -2907,8 +2907,8 @@ def figure_faults(puzzle):
             continue
         squares = {(x, y) for y, row in enumerate(rows) for x, text in enumerate(row) if text != "-"}
         if figure["kind"] == "lines":
-            if any(len(row) != 2 or row[1] for row in rows) or "edges" in figure:
-                out.append(f"{name}: each of its lines is what is printed at its start and then \"\"")
+            if any(len(row) not in (2, 3) or row[1] or row[2:] == [""] for row in rows) or "edges" in figure:
+                out.append(f"{name}: each of its lines is what is printed at its start, then \"\", then what is printed at its end if anything is")
             continue
         if long := sorted({text for row in rows for text in row if len(text) > 3}):
             out.append(f"{name}: more than a square holds: {', '.join(long)}")

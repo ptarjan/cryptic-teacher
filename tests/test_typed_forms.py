@@ -276,6 +276,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check("a page with no table is left alone", typed_forms.untabled(typed, "listener-0", Path(tmp, "out"), None) == typed)
 _, forms, why = page(*[{".txt": PLAIN, ".figures": "# lines KEY WORDS\nA .\n. .\n"}] * 2)
 check("a box of lines is lines to write on", not why and forms["figures"] == [{"kind": "lines", "name": "KEY WORDS", "rows": [["A", ""], ["", ""]]}])
+_, forms, why = page(*[{".txt": PLAIN, ".figures": "# lines\nTITLE: . BACK\n"}] * 2)
+check("a line may have print at its end too", not why and forms["figures"] == [{"kind": "lines", "rows": [["TITLE:", "", "BACK"]]}])
+check("but print with no line to write on is none", typed_forms.read_figures("# lines\nTITLE: BACK\n")[1])
 # a second diagram to fill, an example inside the preamble with circles, a small drawing
 DRAWN = """# diagram [to fill] SECOND DIAGRAM
 1:. . #

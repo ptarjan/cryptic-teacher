@@ -162,9 +162,9 @@ import { refreshGrid } from "./grid.js";
   }
 
   const writingLinesHTML = (fig, f) => `<figure class="fig lines">` + (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "")
-    + fig.rows.map(([text], y) => `<label>${text ? `<b>${esc(text)}</b>` : ""}<input data-square="${squareId(f, 1, y)}" data-line="1" `
+    + fig.rows.map(([text, , end], y) => `<label>${text ? `<b>${esc(text)}</b>` : ""}<input data-square="${squareId(f, 1, y)}" data-line="1" `
       + `maxlength="${LINE_MAX}" autocomplete="off" autocapitalize="characters" spellcheck="false" `
-      + `aria-label="${esc([fig.name, text || `line ${y + 1}`].filter(Boolean).join(", "))}"></label>`).join("") + `</figure>`;
+      + `aria-label="${esc([fig.name, [text, end].filter(Boolean).join(" ... ") || `line ${y + 1}`].filter(Boolean).join(", "))}">${end ? `<b>${esc(end)}</b>` : ""}</label>`).join("") + `</figure>`;
 
   function figureHTML(fig, f) {
     if (fig.kind === "stave") return staveHTML(fig);

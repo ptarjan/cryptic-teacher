@@ -3452,6 +3452,13 @@ def slope_clues(puzzle, lights):
     return None
 
 
+def lay_on_listed(puzzle, values):
+    """Put the attributes `values` (shape_values) of a page typed as lists on `puzzle`, its `italicClues` on their clues (Listener
+    3563); why the page is held, or None."""
+    puzzle.update({attribute: value for attribute, value in values.items() if attribute != "italicClues"})
+    return slope_clues(puzzle, values.get("italicClues", []))
+
+
 def bold_clues(puzzle, lights):
     """Mark the clue of each of `lights` (["15-across"], a shape row's `boldClues`) as printed in bold; why the page is
     held, or None."""
@@ -11642,10 +11649,10 @@ def file_lists(args):
             keys, why = parts_listed([args.lists / f"listener-{number}.{name}" for name in sorted(typed)], puzzle)
             puzzle = {**puzzle, **keys} if keys is not None else None
         printed, unread = figures_beside(args.lists, number, typed)
-        edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k in ("edgeLabels", "printed")})
+        edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k in ("edgeLabels", "printed", "italicClues")})
         unread = unread or bad
         if puzzle and edges:
-            puzzle.update(edges)
+            unread = unread or lay_on_listed(puzzle, edges)
         if puzzle and printed:
             puzzle["figures"] = [typed_forms.as_printed(f, puzzle.get("preamble") or "") for f in printed]
         return (None, unread) if unread else (puzzle, why)

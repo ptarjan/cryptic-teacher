@@ -1413,6 +1413,9 @@ STANDS = {
     # only reads pages whose preamble names a function or lights by their end letters
     "9d2a0a6224f54855": "2bf7a348bf25580e",  # the readKey: laptop_ocr.read_key, warm_first
     "390a3664a8c4bd12": "4e0dffff793807eb",  # file_gale_listener's join_key
+    # italics laid on a page typed as lists, and a printed line with words after its blank: no scan is read otherwise
+    "4be5247900120234": "62d3c9a3fa8f2047",  # the readKey: laptop_ocr.read_key, warm_first
+    "b3442fda2267f761": "654cb5974e3f3b4f",  # file_gale_listener's join_key
 }
 
 
