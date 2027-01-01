@@ -664,8 +664,10 @@ A line whose whole clue leads to each of its answers ("Every clue yields two ans
 length", Listener 3510) has `alsoAnswers` beside `answers`, one object for each answer after the first:
 `{"label": "1", "answers": 2, "clue": {…}, "solution": "COATCOAX", "annotation": {…}, "alsoAnswers": [{"annotation": {…}}]}`,
 and `[{}]` before it is hinted. The answers are all of the printed count's length, `solution` is them end to end in the
-order of the hints, and the ids are "1-offgrid" and "1-offgrid/2" (`1~2-offgrid` in the app). A clue that is two clues run
-together keeps one `annotation` for the whole of its `solution`, and no `alsoAnswers`.
+order of the hints, and the ids are "1-offgrid" and "1-offgrid/2" (`1~2-offgrid` in the app). A line that is a pair of clues, each with two
+solutions ("each pair of clues yields four answers", Listener 2534), has `answers: 4` and three of `alsoAnswers`, each answer given by
+the whole of its own clue of the pair: "1-offgrid", "1-offgrid/2", "/3" and "/4". A clue that is two clues run together, one answer to each,
+keeps one `annotation` for the whole of its `solution`, and no `alsoAnswers`.
 Where the line's own printed label says which lights its answers go in ("11 and 70, 43R", Listener 1429's DOUBLE LIGHTS), the item has
 `lights`, a list of lights for each of its `answers`: `"answers": 2, "lights": [["11-across"], ["70-across", "43-down"]]`, the second in two
 pieces. Its `solution` is their letters in that order. A light with no clue of its own names the line in `clue.lines` as ever, and one the

@@ -78,6 +78,36 @@ def test_a_line_of_two_answers_keeps_both_hints():
     assert [h["annotation"]["answer"] for h in (line, *line["alsoAnswers"])] == ["COAT", "COAX"]
 
 
+def four():
+    """A line that is a pair of clues, each with two solutions (Listener 2534), and the four lights it fills."""
+    words = ["LONG", "UIST", "ORRA", "RITT"]
+    return {"id": "listener-2534", "looseClues": True, "solutions": {"origin": "model"}, "dimensions": {"cols": 4, "rows": 4},
+            "preamble": "Each clue has two possible solutions, thus each pair of clues yields four answers.",
+            "entries": [{"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4, "clue": {"lines": [1]}, "solution": w}
+                        for n, w in enumerate(words, 1)],
+            "offGrid": [{"label": "6", "answers": 4, "clue": {"text": "Sort of suit/Do some scratching", "enumeration": "4"},
+                         "solution": "".join(words), "alsoAnswers": [{}, {}, {}]}]}
+
+
+def test_a_pair_of_clues_has_four_answers():
+    page = four()
+    assert puzzle_integrity.loose_faults(page) == []
+    assert [(cid, groups.line_entry(page, cid)["solution"]) for cid, _ in groups.line_clues(page)] == [
+        ("1-offgrid", "LONG"), ("1-offgrid/2", "UIST"), ("1-offgrid/3", "ORRA"), ("1-offgrid/4", "RITT")]
+
+
+def test_a_wrong_fill_of_the_four_is_refused():
+    wrong, few, unsaid, missing = four(), four(), four(), four()
+    wrong["entries"][2]["solution"] = "ORRE"
+    few["offGrid"][0]["alsoAnswers"].pop()
+    unsaid["preamble"] = "Solvers must work out where these go."
+    missing["entries"].pop()
+    for page, why in ((wrong, "but its lights"), (few, "alsoAnswers with `answers` 4, not 3"),
+                      (unsaid, "does not say a clue gives two answers"), (missing, "4 answers, but 3 lights name it")):
+        found = puzzle_integrity.loose_faults(page)
+        assert any(why in one for one in found), (why, found)
+
+
 def test_a_missing_hint_is_a_blank():
     for kind, there, gone, tag in (("shared", "1-across", "1-across/2", "1A/2"), ("shared", "1-across/2", "1-across", "1A"),
                                    ("line", "1-offgrid", "1-offgrid/2", "1-offgrid/2"),

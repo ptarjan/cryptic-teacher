@@ -626,7 +626,7 @@ def line_lines(puzzle):
                    + (f" -- starts at {item['starts']['x']},{item['starts']['y']}" if "starts" in item else "")
                    + (f", ends at {item['ends']['x']},{item['ends']['y']}" if "ends" in item else "")
                    + (" -- no answer of its own" if item.get("noAnswer") else "")
-                   + (f" -- leads to {1 + len(item['alsoAnswers'])} answers, each by the whole of its words and of that length, "
+                   + (f" -- leads to {1 + len(item['alsoAnswers'])} answers, each by the whole of its words (of a pair of clues, its own clue's) and of that length, "
                       f"each in a light of its own" if item.get("alsoAnswers") else "")
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
