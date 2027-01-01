@@ -1,4 +1,5 @@
 """A label naming two linked answers with "to" between them, "3, 4 to 3, 22, 15." (Canberra Times 1986-10-17)."""
+import _calls
 import _path  # puts tools/ on sys.path
 
 import file_held_copies
@@ -35,3 +36,7 @@ def test_a_light_read_twice_has_each_break_once():
     by_id = {"3-down": {"length": 6}, "4-down": {"length": 4}}
     out = file_penguin_puzzle.separators(["3-down", "4-down", "3-down"], by_id, "3,3,4,3,3")
     assert out["3-down"] == [{"at": 3, "mark": ","}, {"at": 6, "mark": ","}]
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

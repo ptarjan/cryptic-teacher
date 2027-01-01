@@ -5,6 +5,7 @@
 # takeaways follow the counts under them.
 #
 #     python3 tests/test_enjoyment_page.py
+import json
 import re
 import sys
 from collections import Counter
@@ -14,6 +15,7 @@ import _path  # puts tools/ on sys.path
 import build_seo_pages as B
 import enjoyment_stats as S
 import nice_clue
+import site_words
 import solver_pick
 
 got = {}
@@ -60,8 +62,10 @@ got["SAME_PEOPLE"] = said == ("People who comment on both praise the Aa and the 
                               "often than the Ee and show no clear preference between the Cc and the Ee.")
 marks = [{"marks": {"clues": 30, "nice": 3}}, {"marks": {"clues": 10, "nice": 1}}, {}]
 got["NICE_SHARE"] = S.nice_takeaway(S.nice_counts(marks)) == "10% of the 40 clues we have explained carry the mark."
-got["JOY_WORDS"] = all(f'{w}: "{m}"' in (Path(__file__).resolve().parent.parent / "web/app/badges.js").read_text(encoding="utf-8")
-                       for w, m in S.JOY_MEANING.items())
+# The label pages' words say what the badge says, which the app and the pages both read from site_words.json.
+got["JOY_WORDS"] = all(site_words.joy(w) == f"Solvers enjoyed this {m}." for w, m in S.JOY_MEANING.items())
+badges_js = (Path(__file__).resolve().parent.parent / "web/app/badges.js").read_text(encoding="utf-8")
+got["JOY_LABELS"] = f"const JOY = {json.dumps(list(S.JOY_MEANING))};" in badges_js
 got["NAMED"] = "times as often" in S.named_takeaway((200, 100, 1000, 100)) and S.named_takeaway((10, 5, 1000, 100)) == ""
 
 bad = [k for k, v in got.items() if v is not True]
