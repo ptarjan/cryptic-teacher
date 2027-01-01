@@ -3866,6 +3866,10 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     alphabet = letters and inserts.SAYS.search(preamble or "")
     lone = not (parted or counted or note or opposite or paired or loose) and len(typed) > 1 and len(carried) > 1 \
         and lone_clues([*typed.values()][0], carried[0], laid["clues"])
+    if loose and len(typed) > 1 and len(carried) > 1 and all(v == carried[0] for v in carried[1:]) and not laid["clues"] \
+            and all(g == [*typed.values()][0] for g in typed.values()) \
+            and (named := coordinate_puzzle(fgl, laid, [*typed.values()][0], carried[0], loose)) is not None:
+        return named[0], {}, named[1]
     columned = column_words.SAYS.search(preamble or "")
     if columned:  # a grid that prints no number, so no reader types one
         if len(typed) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or len(whole) < 2 or not all(map(column_words.SAYS.search, whole)):
@@ -6177,8 +6181,9 @@ def clueless(puzzle, seen):
     """The lights of `puzzle`, in a form of its own (printed_form), with no clue to be whole by: those with lines, and
     those filed as printed with none ({"missing": true}; a clue lost keeps its empty text) that the page's rows of what
     was `seen` on the whole of it (seen_rows) name."""
+    # on a `coordinateNames` page coordinate_puzzle leaves {"missing": true} only on a light another clue names
     return {lid for e in puzzle["entries"] if (lid := held_copies.light_of(e))
-            and ("lines" in e["clue"] or e["clue"] == {"missing": True} and lid in seen)}
+            and ("lines" in e["clue"] or e["clue"] == {"missing": True} and (lid in seen or puzzle.get("coordinateNames")))}
 
 
 #: The arithmetic that may touch a light's name in a clue: brackets and a root before it, brackets, powers, primes and stops after.
@@ -7379,7 +7384,8 @@ def unfiled_lines(puzzle, folders, stem, table=None):
         m = NUMBER_ALONE.match(line)
         return m and f"{m[2]}-{'across' if m[1] == 'A' else 'down'}" in silent
     lost, filed = [], len(puzzle.get("offGrid") or ())
-    if "numberedParts" in puzzle:  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
+    # a `coordinateNames` page's lines are typed loose, each name its own light's (coordinate_puzzle)
+    if "numberedParts" in puzzle or puzzle.get("coordinateNames"):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
         filed += sum(bool(e["clue"].get("text")) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")
@@ -9998,6 +10004,52 @@ def running_puzzle(fgl, reading, rows, numbers, lines, named=None, ends=()):
     puzzle["entries"] = sorted([*entries, *bare], key=lambda e: (e["direction"], e["number"]))
     puzzle = {k: v for k, v in puzzle.items() if k not in ("unnumberedRuns", "unclued")}
     return {**puzzle, "squareLabels": print_labels(rows, numbers), **({"oneSquareLights": True} if alone else {})}, None
+
+
+def coordinate_puzzle(fgl, reading, rows, numbers, lines):
+    """(the unsolved `coordinateNames` puzzle, None) of a page that names each light's first square by its row's letter and
+    its column's number (Listener 3542), so that a typed number is the column's own; or (None, why it is held); or None
+    for any other page. Its `lines` are the across list and then the down list, each by name in reading order. A light with
+    neither line is taken for one with no clue only where another clue names it."""
+    import reconstruct_grid as rg
+    # "A1-2" is a reader's second line named A1
+    named = [re.fullmatch(r"([A-HJ-Z])(\d{1,2})(?:-2)?", line.get("label") or "") for line in lines]
+    if not numbers or not all(named) or any(n != x + 1 for (_, x), n in numbers.items()):
+        return None
+    lights = rg.light_cells(rows)
+    if set(numbers) != {cells[0] for cells in lights.values()}:
+        return None, "held: the named squares are not the squares lights start at"
+    if any(line.keys() - {"label", "clue"} for line in lines):
+        return None, "held: a page of named squares heads no list and answers every line"
+    at = [(lettered.ROW_LETTERS.index(m[1]), int(m[2]) - 1) for m in named]
+    turns = [i for i in range(1, len(at)) if at[i] <= at[i - 1]]
+    if len(turns) != 1:
+        return None, "held: the clue lines are not two lists, each in reading order"
+    ids = {(way, cells[0]): f"{n}-{way}" for (n, way), cells in lights.items()}
+    laid = {}
+    for i, (cell, line) in enumerate(zip(at, lines)):
+        way = "across" if i < turns[0] else "down"
+        if (lid := ids.get((way, cell))) is None:
+            return None, f"held: clue {line['label']} has no {way} light"
+        laid[lid] = dict(line["clue"])
+    said = " ".join(line["clue"]["text"] for line in lines)
+    for (way, cell), lid in ids.items():
+        if lid not in laid:
+            name = lettered.coordinate(*cell)
+            if not re.search(rf"\b{name}{way[0]}?\b", said):
+                return None, f"held: {name} {way} has no clue and no clue names it"
+            laid[lid] = {"text": "", "noCluePrinted": True}
+    puzzle = fgl.build({**reading, "clues": laid, "preamble": reading.get("preamble")}, rows)
+    names = [["" for _ in row] for row in rows]
+    for y, x in numbers:
+        names[y][x] = lettered.coordinate(y, x)
+    for e in puzzle["entries"]:
+        e["label"] = names[e["position"]["y"]][e["position"]["x"]]
+        # a clue cites a square by its name and the way, "A1d": print, and no misread word
+        if cited := [t for t in (e["clue"].get("text") or "").split()
+                     if any(re.search(rf"(?<![A-Za-z0-9]){name}[ad]?(?![A-Za-z0-9])", t) for row in names for name in row if name)]:
+            e["clue"]["asPrinted"] = cited
+    return {**puzzle, "squareLabels": names, "coordinateNames": True}, None
 
 
 def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edges=None):

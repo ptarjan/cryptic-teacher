@@ -16,9 +16,21 @@ import re
 
 #: A printed number with a half.
 HALF = re.compile(r"\d{1,2}½")
+#: A square named by where it stands, "A1": a letter for its row, A on the top one and no I, and its column's number (Listener
+#: 3542). A name only on a puzzle that says `coordinateNames`.
+COORDINATE = re.compile(r"[A-HJ-Z]\d{1,2}")
+#: The letters of the rows of such a grid.
+ROW_LETTERS = "ABCDEFGHJKLMNOPQRSTUVWXYZ"
+
+
+def coordinate(y, x):
+    """The name of the square (y, x) on a page that names each by where it stands."""
+    return f"{ROW_LETTERS[y]}{x + 1}"
+
+
 #: One name. A doubled letter goes on from z ("aa"); two that differ are no name. So does a letter with a figure under it, "A₁"
 #: (Listener 1010), one with a line under it, "a\u0332" (Listener 2181), and a Greek one (Listener 1248).
-NAME = re.compile(r"([A-Za-z])\1?|[A-Za-z][\u2080-\u2089\u0332]|[\u0391-\u03a9\u03b1-\u03c9]|\d{1,2}½")
+NAME = re.compile(r"([A-Za-z])\1?|[A-Za-z][\u2080-\u2089\u0332]|[\u0391-\u03a9\u03b1-\u03c9]|\d{1,2}½|" + COORDINATE.pattern)
 #: I to XXXIX.
 ROMANS = [t + u for t in ("", "X", "XX", "XXX") for u in ("", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")][1:]
 #: A Greek letter, one that names a light.
@@ -150,6 +162,11 @@ def faults(puzzle, lights):
     rows, out = puzzle["squareLabels"], []
     if odd := [text for row in rows for text in row if text and not text.isdigit() and not names(text)]:
         return [f"squareLabels has {odd[0]!r}, which is neither a number nor the letters of a light"]
+    stray = [(y, x, text) for y, row in enumerate(rows) for x, text in enumerate(row)
+             if text and (text != coordinate(y, x) if puzzle.get("coordinateNames") else COORDINATE.fullmatch(text))]
+    if stray:
+        y, x, text = stray[0]
+        return [f"squareLabels has {text!r} at {coordinate(y, x)}: a square is named by where it stands only on a `coordinateNames` page"]
     if other := [key for key in ("numberedParts", "numbersInside") if key in puzzle]:
         return [f"letters in squareLabels go with no {other[0]}"]
     said = [int(text) for row in rows for text in row if text.isdigit()]

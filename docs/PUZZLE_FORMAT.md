@@ -83,6 +83,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     its name as `label`, "B2", "B3", "u4", a `number` of ours and no `cells`. Lights of one letter then lie along each other (`lettered.measured`). An entry is filed for each name
     that a clue has or uses; squares in none of them are an `unclued` light.
   - A number printed with a half, "3½" (Listener 2478), is such a name too: `squareLabels` has it in its square and each light that starts there has it as its `label`,
+- `coordinateNames`: `true` where the page names each light's first square by its row's letter (A, B, ... with no I) and its column's number, `G6`, and prints those names for numbers (tag `lettered`'s numbering group; Listener 3542). Each entry's `label` is its first square's name and `squareLabels` has each name in its square; the numbers are ours, in reading order (`tools/lettered.py`). A light another clue names and no line clues is `{"missing": true}`.
     beside a `number` of ours after the last whole one, which nobody is shown. Every other light keeps its printed number and has no `label`. The lists go in the printed order,
     3, 3½, 4 (`lettered.place`, `placeOf` in the app), and the light is called "3½ across", "3½A". `group` lists it by our number, `"11-across"`, and the light it runs on in says
     "See 3½" as printed, which is a pointer (`groups.pointer_target` gives 3.5). A reader types `3½ 0 3` in `<id>.numbers`, and in `<id>.txt` `A [3½] the clue (5)`; a link as printed,

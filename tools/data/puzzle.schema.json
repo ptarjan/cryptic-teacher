@@ -893,6 +893,10 @@
     }
    }
   },
+  "coordinateNames": {
+   "description": "The page names each light's first square by its row's letter (A, B, ... with no I) and its column's number, `G6`, and prints those names for numbers (Listener 3542): each entry's `label` and `squareLabels` give them, and the numbers are ours, in reading order (tools/lettered.py).",
+   "const": true
+  },
   "squareLabels": {
    "description": "The squares' names as the paper gives them, a list per row with a string per column, \"\" for a square with none: shown in the grid instead of the numbers a grid's runs would give. On a plain grid that names lights by letters printed in their first squares, those letters: \"a\", or \"A a\" for an across light's and a down one's; a number with a half is printed so too, \"3½\" (tools/lettered.py).",
    "type": "array",
@@ -2392,7 +2396,7 @@
      "const": true
     },
     "label": {
-     "description": "A `lightPaths` or `numberedParts` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction. On any other light, its number with what its clue prints about it (`22B`, `B22`, `36B, 51B`, `3-7`, `12 back`, `**4U`), or, on a grid with `edgeLabels`, the name of its first square by them (`B3`: puzzle_integrity.own_label), or the letter its first square prints in place of a number, or a number there with a half (`a`, `3½`: tools/lettered.py).",
+     "description": "A `lightPaths` or `numberedParts` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction. On any other light, its number with what its clue prints about it (`22B`, `B22`, `36B, 51B`, `3-7`, `12 back`, `**4U`), or, on a grid with `edgeLabels`, the name of its first square by them (`B3`: puzzle_integrity.own_label), or the letter its first square prints in place of a number, or a number there with a half (`a`, `3½`: tools/lettered.py), or on a `coordinateNames` grid the name of where its first square stands (`G6`).",
      "type": "string",
      "minLength": 1
     },
