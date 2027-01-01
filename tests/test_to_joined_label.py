@@ -1,5 +1,5 @@
 """A label naming two linked answers with "to" between them, "3, 4 to 3, 22, 15." (Canberra Times 1986-10-17)."""
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 
 import file_held_copies
 import file_penguin_puzzle

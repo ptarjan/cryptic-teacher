@@ -88,7 +88,7 @@ main(async () => {
   };
   const held = await said("CAT"), blank = await said();
   check(/check your letters and reveal the answer/.test(held), "with answers it can be checked: " + held);
-  check(/>no answers yet</.test(blank) && /don’t have this puzzle’s answers yet/.test(blank) && !/You can still/.test(blank), "without, nothing is offered: " + blank);
+  check(/We do not have this puzzle’s answers yet, so your letters cannot be checked/.test(blank) && !/You can check|reveal the answer/.test(blank), "without, nothing is offered: " + blank);
   const badge = (row) => hintsBadge(puzzleHas(row.annotated, row.blog, rowCheckable(row)), row.blog);
   check(/>answers only</.test(badge({ hasSolutions: true })) && />answers only</.test(badge({ hasSolutions: false, unsourced: 1 })),
     "a row that can be checked says answers only, one short of clues we lack too");

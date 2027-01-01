@@ -346,7 +346,7 @@ clue = "Teacher expresses disapproval holding minerals (8)"
 html = sp.clue_html({"number": 1, "direction": "across", "solution": "TUTORESS",
                      "clue": {"text": clue}, "blog": bf.fact_json(f, clue)})
 print("holding</mark> <i>worked out from the letters</i>" in html,
-      "Indicators worked out from the letters" in html)')"
+      "We worked out the indicators from the letters." in html)')"
 check "the site and the validator take an inferred definition as ours, not the blogger's" \
   'True True 0 1' \
   "$(REPO="$REPO" python3 -c '
@@ -365,7 +365,7 @@ def warned(fact):
     return len(w)
 stated = {k: v for k, v in f.items() if k != "inferred"}
 print("Teacher</dfn> <i>worked out from the letters</i>" in html,
-      "Definition worked out from the letters" in html, warned(f), warned(stated))')"
+      "We worked out the definition from the letters." in html, warned(f), warned(stated))')"
 
 # The files hold each clue's facts in the annotation's shapes: block objects,
 # definitions placed by tools/definitions.py, `inferred` naming the file's keys.

@@ -55,7 +55,7 @@ got["PAGE_NEWEST_FIRST"] = days == [B.row_date(p) for p in B.newest_first(rows[:
 # Label and setter pages are for readers: their rows open the app.
 for _rel, _text in (("setters/arachne", page), ("enjoyment/loved", B.label_page("joy", "loved", {"puzzles": rows}))):
     B.assert_no_answer_links(B.ROOT / _rel / "index.html", _text)
-got["ROWS_HAVE_PLAIN_BADGES"] = "<span class=\"badge joy joy-loved\">" in page and "<a class=\"badge diff" not in \
+got["ROWS_HAVE_PLAIN_BADGES"] = "<span class=\"badge joy joy-loved\"" in page and "<a class=\"badge diff" not in \
     "".join(re.findall(r"<li>.*?</li>", page))
 got["LINKED_ONLY_WITH_PAGE"] = B.setter_link("ARACHNE ").startswith("<a ") and B.setter_link("Paul") == "Paul" \
     and B.setter_link("Anonymous") == "Anonymous"
