@@ -191,7 +191,8 @@ check "whose run was shown the batch's own copy, not the clone" 1 "$(git show re
 
 # --- a puzzle another source answered since the clone was made ---
 git reset -q --hard && git clean -fdq
-( git clone -q "$d/origin" "$d/other" && cd "$d/other" && echo '{"preamble": "Read me", "entries": [1]}' >puzzles/times/2000/times-24.json &&
+# Its clone is not beside this one: the guard takes one there for the sources', whose files no result may hold.
+( git clone -q "$d/origin" "$d/away/other" && cd "$d/away/other" && echo '{"preamble": "Read me", "entries": [1]}' >puzzles/times/2000/times-24.json &&
   git -c user.name=t -c user.email=t@example.com commit -qam "the answers" && git push -q origin HEAD:master ) 2>/dev/null
 tools/cloud_run.sh start b-old cw-5 opus medium times-24 times-1 >/dev/null
 out=$(tools/cloud_run.sh wait b-old)
