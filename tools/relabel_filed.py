@@ -4,12 +4,14 @@
     python3 tools/relabel_filed.py ID [ID ...]
 
 The labels take the place of their copy at the head of a clue's words, so the source_clue_wrong rows that
-hold those words follow in the same run. A puzzle that carries the labels already has only its rows followed.
+hold those words follow in the same run. A puzzle that carries the labels already, its marked lights turned, has
+only its rows followed.
 """
 import json
 import sys
 
 import file_typed_pages as typed
+import groups
 import puzzle_paths
 import puzzle_write
 import sharded_table
@@ -18,9 +20,24 @@ import sharded_table
 def relabelled(puzzle, labels):
     """Put `labels` on the filed `puzzle`; why it is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
-    if all(entries.get(light, {}).get("label") == label for light, label in labels.items()):
+    if all(entries.get(light, {}).get("label") == label for light, label in labels.items()) and not left_forward(puzzle, labels):
         return None
     return typed.label_clues(puzzle, labels)
+
+
+def left_forward(puzzle, labels):
+    """Whether an unsolved `puzzle` stores forward a light that `labels` mark as entered backwards: the filer set the
+    labels off the heads the page prints, and had no row to turn the lights by (Listener 805). A solved one holds such a
+    light as its letters stand in the grid, the reversal an `alteration`, and is not turned again."""
+    if (puzzle.get("solutions") or {}).get("origin") != "unsolved":
+        return False
+    entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    numbers = {(e["position"]["y"], e["position"]["x"]): e["number"] for e in entries.values() if e.get("position")}
+    turned, why = typed.turned_lights(labels, entries, puzzle.get("preamble"), typed.square_letters(puzzle.get("marked"), numbers))
+    if why:
+        return False
+    turned = set(turned) & set(entries)
+    return any(not groups.runs_back(entries[light]) for light in turned - typed.read_both_ways(puzzle, turned))
 
 
 def rows_followed(puzzle, rows):

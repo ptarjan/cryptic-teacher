@@ -5648,6 +5648,27 @@ def test_labels_put_on_a_filed_puzzle_take_its_links_and_clue_rows_with_them():
     assert relabel_filed.relabelled(puzzle, labels) is None and relabel_filed.rows_followed(puzzle, {**rows, **changed}) == {}
 
 
+def test_labels_a_filed_puzzle_carries_already_still_turn_its_unsolved_lights():
+    """Listener 805 was filed with "1U" and "16B" as labels and every light forward."""
+    import groups
+    import relabel_filed
+
+    def page(origin):
+        entries = [{"number": n, "direction": "down", "position": {"x": x, "y": 0}, "length": 3, "label": label,
+                    "clue": {"text": "Goes"}, "solution": None} for n, x, label in ((1, 0, "1U"), (2, 1, "2D"))]
+        return {"id": "listener-1", "dimensions": {"cols": 2, "rows": 3}, "bars": [".."] * 3,
+                "solutions": {"origin": origin}, "entries": entries}
+
+    labels = {"1-down": "1U"}
+    puzzle = page("unsolved")
+    assert relabel_filed.relabelled(puzzle, labels) is None
+    assert [groups.runs_back(e) for e in puzzle["entries"]] == [True, False]
+    assert relabel_filed.relabelled(puzzle, labels) is None and puzzle["entries"][0]["position"] == {"x": 0, "y": 2}
+    # a solved grid holds the letters as they stand, and is not turned again
+    puzzle = page("model")
+    assert relabel_filed.relabelled(puzzle, labels) is None and puzzle == page("model")
+
+
 def test_a_printed_label_takes_the_place_of_its_copy_in_the_words():
     """Listener 938 prints "(14, 44U)" and "12-5..." at linked clues, and a plain number at the rest."""
     import puzzle_integrity
