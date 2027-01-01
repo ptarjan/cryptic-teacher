@@ -9142,6 +9142,10 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
 #: "12b": to the next bar, block or edge). Groups: the first number, the second or the way.
 ENDS = re.compile(r"(\d+)\s*[-\u2013\u2014]\s*(\d+)")
 HEADING_WAY = re.compile(r"(\d+)[\s\-\u2013\u2014]*(NE|NW|SE|SW|[NSEWabud])\.?")
+#: One answer written through several such lights, one after another: "13-14 and 32-33" (Listener 1258), "23-22, 9-6, 34-35" (1101).
+ENDS_JOINED = re.compile(r"(\d+\s*[-\u2013\u2014]\s*\d+)((?:\s*(?:,|&|\band\b)\s*\d+\s*[-\u2013\u2014]\s*\d+)+)")
+#: A count's note of its words, which are no letters: "(4 words, 12)" (Listener 1258).
+WORDS_TOLD = re.compile(r"\b\d+\s+words?\b", re.IGNORECASE)
 #: The step (down, across) of each way a label or a .lights run names.
 WAYS = {"N": (-1, 0), "S": (1, 0), "E": (0, 1), "W": (0, -1), "NE": (-1, 1), "NW": (-1, -1), "SE": (1, 1), "SW": (1, -1),
         "a": (0, 1), "b": (0, -1), "d": (1, 0), "u": (-1, 0)}
@@ -9249,10 +9253,19 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     elif numbers is None and highest == height * width:
         numbers = {(r, c): r * width + c + 1 for r in range(height) for c in range(width)}
     white = {(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch != "#"}
-    if numbers is None or sorted(numbers.values()) != list(range(1, highest + 1)) or not set(numbers) <= white:
+    # a letter in a square, alone or beside its number ("1 A"), is a mark the preamble speaks of and names no light
+    names = {cell: str(said) for cell, said in (numbers or {}).items()}
+    marks = {word for said in names.values() for word in said.split() if not word.isdigit()}
+    if numbers and marks:
+        numbers = {cell: int(n[0]) for cell, said in names.items() if (n := re.findall(r"\d+", said))}
+    # every square counted along the rows, a black one too, which prints no number (Listener 1071's 36)
+    counted = numbers == {(r, c): r * width + c + 1 for r, c in white} and highest == height * width
+    if numbers is None or not (counted or sorted(numbers.values()) == list(range(1, highest + 1))) or not set(numbers) <= white:
         return None, f"held: the typed numbers are not 1 to {highest}, each once in an open square"
     at = {n: cell for cell, n in numbers.items()}
     read, keys = {}, {}
+    # a typing's keys are lower case; a reader that gives the letters as printed says they are capitals
+    capitals = any(re.match(r"[A-Z]\b", label or "") for t in typed.values() for label in (t.get("labels") or {}).values())
     for name, t in sorted(typed.items()):
         labels = t.get("labels") or {}
         for k, clue in t["clues"].items():
@@ -9260,6 +9273,12 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
             if not label or label.isdigit():
                 # a bare number runs the way of the list its clue is in: "12-back" is 12b
                 label = re.sub(r"^(\d+)-(a|b|d|u)[a-z]+$", r"\1\2", k)
+            if capitals and re.fullmatch(r"([a-z])\1?", label):  # past Z a list goes on with AA (Listener 1625)
+                label = label.upper()
+            if ENDS.fullmatch(label):  # "1- 8", one figure set under two (Listener 1832)
+                label = "-".join(ENDS.fullmatch(label).groups())
+            if ENDS_JOINED.fullmatch(label):
+                label = ",".join("-".join(m) for m in ENDS.findall(label))
             light = keys.setdefault(label, f"{len(keys) + 1}-across")
             if light in read.setdefault(name, {}):
                 return None, f"held: {name}: two clues are named {label}"
@@ -9269,33 +9288,42 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     clues, _, _, lines = settled(read)
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
-    if stray := sorted(set(paths) - set(keys) - {"-"}):
+    legs = {label: label.split(",") for label in keys if ENDS_JOINED.fullmatch(label)}
+    if stray := sorted(set(paths) - set(keys) - {"-"} - {leg for those in legs.values() for leg in those}):
         return None, f"held: a typed path names {stray[0]}, which has no clue"
     entries, covered, chains = [], set(), paths.get("-", [])
     said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
     preamble, _ = preamble_of(None, said)
     if said and not preamble:
         return None, "held: the typed preambles do not agree"
+    if unsaid := sorted(mark for mark in marks if not re.search(rf"\b{mark}\b", preamble or "")):
+        return None, f"held: a square prints {unsaid[0]}, which the preamble does not name"
     if unprinted and (why := unprinted_path(keys, preamble, edges)):
         return None, why
-    lines = [label for label in keys if label not in paths and not ENDS.fullmatch(label)
+    lines = [label for label in keys if label not in paths and label not in legs and not ENDS.fullmatch(label)
              and not HEADING_WAY.fullmatch(label)] if chains and SAYS_CHAIN.search(preamble or "") else []
     placed = [k for k in keys if k not in lines]
     plain = not paths.keys() - {"-"} and {k for t in typed.values() for k in t["clues"]} >= {
         f"{k[:-1]}-{'across' if k[-1] == 'a' else 'down'}" for k in placed} and all(
         re.fullmatch(r"\d+[ad]", k) for k in placed)
     for i, (label, light) in enumerate(((k, keys[k]) for k in placed), 1):
-        cells, why = (paths[label][0], None) if label in paths else path_between(label, at, rows)
-        if why:
-            return None, f"held: light {label}: {why}"
+        runs = []
+        for leg in legs.get(label, [label]):
+            cells, why = (paths[leg][0], None) if leg in paths else path_between(leg, at, rows)
+            if why:
+                return None, f"held: light {leg}: {why}"
+            runs.append(cells)
+        cells = runs[0]
         if not set(cells) <= white:
             return None, f"held: light {label} leaves the open squares"
         text, count = clues[light]
-        parts = paths[label] if label in paths else [cells]
+        parts = paths[label] if label in paths else runs
         if len(parts) != label.count(",") + 1:
             return None, f"held: clue {label} names {label.count(',') + 1} lights, and {len(parts)} are typed"
         filled = [len(part) for part in parts]
-        if count and (list if len(parts) > 1 else sum)(map(int, re.findall(r"\d+", count))) != (filled if len(parts) > 1 else filled[0]):
+        said_of = list(map(int, re.findall(r"\d+", WORDS_TOLD.sub("", count or ""))))
+        # one answer through several legs has one count, two lights of one clue a count each
+        if count and (sum(said_of) != sum(filled) if label in legs or len(parts) == 1 else said_of != filled):
             return None, f"held: light {label} has {' and '.join(map(str, filled))} squares, its count is ({count})"
         for part in parts:
             if not set(part) <= white:
@@ -9315,8 +9343,9 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
             entry["group"] = [f"{i}-across"]
             for part, name in zip(parts[1:], label.split(",")[1:]):
                 n = len(keys) + 1 + sum(1 for e in entries if e["number"] > len(keys))
+                run = groups.straight([(c, r) for r, c in part]) == "across" and part[0] == min(part)
                 entries.append({"number": n, "direction": "across", "label": name, "position": {"x": part[0][1], "y": part[0][0]},
-                                "length": len(part), "cells": [{"x": c, "y": r} for r, c in part],
+                                "length": len(part), **({} if run else {"cells": [{"x": c, "y": r} for r, c in part]}),
                                 "clue": {"text": f"See {entry['label']}"}, "solution": None})
                 entry["group"].append(f"{n}-across")
     named = {}
@@ -9359,7 +9388,9 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
         offgrid = [{**({} if label.startswith("unnumbered") else {"label": label.upper() if capital else label}),
                     "clue": {"text": text, **({"enumeration": count} if count else {})}}
                    for label in lines for text, count in [clues[keys[label]]]]
-        for n, cells in enumerate(sorted(chains, key=lambda c: c[0]), highest + 1):
+        said = [[names.get((r, c), "") for c in range(width)] for r in range(height)]
+        last = max(lettered.numbers(said).values(), default=highest) if lettered.by_letter(said) else highest
+        for n, cells in enumerate(sorted(chains, key=lambda c: c[0]), last + 1):
             entries.append({"number": n, "direction": "across", "unnumbered": True, "chain": "open",
                             "position": {"x": cells[0][1], "y": cells[0][0]}, "length": len(cells),
                             "cells": [{"x": c, "y": r} for r, c in cells], "clue": {"lines": []}, "solution": None})
@@ -9367,7 +9398,8 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     unclued = [{"cells": [{"x": c, "y": r} for r, c in cells],
                 **({"solution": "".join(grid[r][c] for r, c in cells).upper()} if solutions else {})} for cells in chains]
     bars = [row.replace("#", ".") for row in rows]
-    squares = [[str(numbers.get((r, c), "")) for c in range(width)] for r in range(height)]
+    names = names or {cell: str(n) for cell, n in numbers.items()}
+    squares = [[names.get((r, c), "") for c in range(width)] for r in range(height)]
     return {"dimensions": {"cols": width, "rows": height}, "lightPaths": "listed" if named else "line",
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
             **({"noNumbers": True} if named else {"squareLabels": squares}),

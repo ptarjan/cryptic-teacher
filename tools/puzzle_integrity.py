@@ -499,6 +499,11 @@ UNLINKED_IN_SOURCE = dict([
 # those are.
 
 
+def lettered_number(said):
+    """What a square prints, `said`, less the letter that stands beside its number: "1" of "1 A" (Listener 1258)."""
+    return re.sub(r"^(\d+) [A-Z]$", r"\1", said)
+
+
 def content_hash(puzzle):
     """A puzzle's identity as a solver would judge it: the same clues, in the same
     cells, with the same answers, in a grid of the same size. Entries are sorted so
@@ -1407,7 +1412,7 @@ def no_number_faults(puzzle):
             meant_lines(puzzle, lines), unclued_counts.unclaimed_sizes(puzzle), counts_altered(puzzle.get("id"), counts_said(puzzle))):
         out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
-    last = max(lettered.numbers(names).values() if by_letter else (int(n) for row in names for n in row if n.isdigit()),
+    last = max(lettered.numbers(names).values() if by_letter else (int(n) for row in names for n in map(lettered_number, row) if n.isdigit()),
                default=max((e["number"] for e in puzzle["entries"] if e not in flagged), default=0))
     # A ring's solved cells start where its answer does, so it is numbered by where it stands unsolved.
     ringed = ring_lights.rule_of(puzzle).get("squares") == "light"
@@ -1800,10 +1805,12 @@ def check_paths(puzzle, flags):
                 name = str(e["number"])
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
-                held = tuple(names[y][x] for x, y in (squares[0], squares[-1]))
+                # a square may print a letter beside its number, "1 A" (Listener 1258)
+                named_at = lambda x, y: lettered_number(names[y][x])
+                held = tuple(named_at(x, y) for x, y in (squares[0], squares[-1]))
                 # or, on a light that bends, the number it starts at and that of its next square (Listener 1429's 67-66)
                 if held != between.groups() and (groups.straight(squares) or tuple(
-                        names[y][x] for x, y in squares[:2]) != between.groups()):
+                        named_at(x, y) for x, y in squares[:2]) != between.groups()):
                     bad(f"{eid}: its label {name!r} is not the numbers at its two ends, {'-'.join(held)}")
                 continue
             board = puzzle.get("board") or {}

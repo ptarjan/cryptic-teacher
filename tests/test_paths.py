@@ -385,6 +385,20 @@ body, why = by_name(named(**{"1 3": ("Two", "3,3"), "3 4": ("More", "3,3")}), fi
 check("a number may be one clue's second light and head another", why is None and [
     f for f in paths({"id": "named-2", **body}) if "one label" in str(f)] == [], (body, why))
 check("its counts are its two lights'", "3 and 3 squares" in by_name(named(**{"1 3": ("Two", "3,4")}), first=(None, PLACES, PAIR))[1])
+# One answer written through two lights, one after another, has one count, which may tell its words too (Listener 1258).
+body, why = by_name(named(**{"1-2 and 3-4": ("Long", "2 words, 6")}))
+legs = body["entries"][3:] if why is None else []
+check("an answer through two lights files as two linked lights", [
+    (e["label"], e.get("group"), groups.cells(e)) for e in legs] == [
+        ("1-2", ["4-across", "5-across"], [(0, 0), (1, 0), (2, 0)]), ("3-4", None, [(0, 2), (1, 2), (2, 2)])], (body, why))
+check("and its one count is both lights' letters", "its count is (7)" in str(by_name(named(**{"1-2 and 3-4": ("Long", "7")}))[1]))
+body, why = by_name(named(**{"1- 2": ("Top", "3")}))
+check("a space inside a printed name is no part of it", why is None and body["entries"][3]["label"] == "1-2", why)
+# A letter beside a number is a mark of its square and names no light.
+marked = {**PLACES, (0, 0): "1 A", (1, 1): "B"}
+body, why = by_name(first=(None, marked, CHAIN))
+check("a square may print a letter beside its number", why is None and body["squareLabels"] == [
+    ["1 A", "", "2"], ["", "B", ""], ["3", "", "4"]] and paths({"id": "named-3", **body}) == [], (body, why))
 with tempfile.TemporaryDirectory() as folder:
     lights = pathlib.Path(folder) / "listener-1.one.lights"
     lights.write_text("- 1,0 UR1\n1-4 0,0 D1 R1 DR1\n", encoding="utf-8")
