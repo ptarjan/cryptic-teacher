@@ -643,7 +643,8 @@ def fit_owed(puzzle, eids):
 
 def partner_spans(puzzle, eid):
     """[(at, text)] in clue `eid`'s printed text that a run-together partner files: when the puzzle grants `partnerClue`
-    for `eid`, the definitions, indicators and leaves of every entry whose `wordplaySource` is `eid`, each kept only
+    for `eid`, the definitions, indicators and leaves of every entry whose `wordplaySource` is `eid`, and of the other answers
+    of the same clue line (`alsoAnswers`), each kept only
     where the clue prints those very letters there. These words are the partner's, so they are no link words of
     this clue; any other stray word of it stays a link word."""
     if not allows(puzzle, PARTNER_CLUE, eid):
@@ -660,10 +661,13 @@ def partner_spans(puzzle, eid):
     def key(s):
         return "".join(ch for ch in str(s).lower() if ch.isalnum())
     out = []
-    for e in [*entries, *lines.values()]:
+    partners = [e for e in [*entries, *lines.values()] if e.get("wordplaySource") in names and entry_id(e) not in names]
+    # A clue line that leads to several answers (`alsoAnswers`, Listener 1486) is each one's partner clue: no source is named.
+    line, _, nth = str(puzzle.get(groups.LINE_ID) or eid).partition("/")
+    if also := (lines.get(line) or {}).get("alsoAnswers"):
+        partners += [x for n, x in enumerate([lines[line], *also], 1) if n != int(nth or 1)]
+    for e in partners:
         ann = e.get("annotation") or {}
-        if e.get("wordplaySource") not in names or entry_id(e) in names:
-            continue
         found = [(d.get("at"), d.get("text")) for d in ann.get("definitions") or [] if isinstance(d, dict)]
         stack = [ann.get("wordplay")]
         while stack:

@@ -329,6 +329,21 @@ same("the same on the line's own light", G.partner_spans(view, "1-across"), file
 same("and the next line finds its source there", annotation.wordplay_clue(groups.alone(chain, "2-offgrid")["entries"][0],
                                                                        groups.alone(chain, "2-offgrid"))[0], CHAINED)
 
+# Listener 1486: a clue line leads to two answers, one for each solution, each from its own half (`alsoAnswers`).
+TWINS = "Some wine on a boat and hearing the value of speech"
+twin = {"id": "t-5", "preamble": RT, "preambleGrants": [{"grants": ["partnerClue"], "words": RTG["words"]}], "entries": [], "offGrid": [
+    {"label": "a", "answers": 2, "clue": {"text": TWINS}, "solution": "PORTTALK",
+     "annotation": {"definitions": [], "wordplay": {"words": "Some wine", "at": 0, "gives": "PORT"}},
+     "alsoAnswers": [{"annotation": {"definitions": [], "wordplay": {"words": "the value", "at": TWINS.index("the value"), "gives": "TALK"}}}]}]}
+halves = [(0, "Some wine"), (TWINS.index("the value"), "the value")]
+same("each answer of a clue line is the other's partner",
+     [G.partner_spans(groups.alone(twin, cid), "1-across") for cid in ("1-offgrid", "1-offgrid/2")], [halves[1:], halves[:1]])
+twin_ann = groups.alone(twin, "1-offgrid")["entries"][0]["annotation"]
+same("its words are no link words of this one, and any past them still are",
+     VW.stored_link_words(twin_ann["wordplay"], {**twin_ann, "_partnerSpans": halves[1:]}, TWINS), ["of speech"])
+ungranted = {**twin, "preambleGrants": []}
+same("no grant, no twin's words", G.partner_spans(groups.alone(ungranted, "1-offgrid"), "1-across"), [])
+
 # definitionAnywhere (Listener 1246): a flagged entry's definition may sit in the middle of its clue, no other's.
 ANY = ("Every numbered clue contains a clue to the light itself and clues to each of two different anagrams or "
        "pseudo-anagrams of the light, though not necessarily in this order.")
