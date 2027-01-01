@@ -237,6 +237,13 @@ main(async () => {
     "a clue's type mark shows before its words: " + words("5-across"));
   check(/^<b class="type-mark">RL<\/b> /.test(words("1-offgrid")), "and a line's: " + words("1-offgrid"));
 
+  // A note the page prints after a clue's count (`countNote`): in the list and the panel, after the count.
+  open({ ...FIXTURE, entries: FIXTURE.entries.map((e) => (e.number === 5
+    ? { ...e, clue: { text: "Bare rigid strengthener", enumeration: "5", countNote: "[Shortest spelling.]" } } : e)) });
+  check(/\(5\).*\[Shortest spelling\.\]/.test(words("5-across")) && /\[Shortest spelling\.\]/.test(named("5-across")),
+    "a clue's note shows after its count: " + words("5-across"));
+  check(!/clue-note/.test(words("4-across")), "and a clue with none shows none");
+
   // A clue printed in bold keeps it in the list and the panel, its count apart; the others stay plain.
   open({ ...FIXTURE, entries: FIXTURE.entries.map((e) => (e.number === 5
     ? { ...e, clue: { text: "Bare rigid strengthener", enumeration: "5", bold: true } } : e)) });

@@ -656,9 +656,9 @@ def carry_recovered_clues(new_puzzle, old_puzzle):
         if not was or has_words(e["clue"].get("text", "")):
             continue
         clue = {**{k: v for k, v in e["clue"].items()
-                   if k not in ("text", "enumeration", "damagedCount", "italics", "bold", "breaks", "damaged", "missing",
+                   if k not in ("text", "enumeration", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged", "missing",
                                 "unsourced")},
-                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "damagedCount", "italics", "bold", "breaks", "damaged")}}
+                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged")}}
         e["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
         e.pop("group", None)
         if was.get("group"):

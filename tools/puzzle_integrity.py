@@ -214,6 +214,7 @@ import clue_text
 import bar_paths
 import column_words
 import count_leak
+import count_notes
 import cryptic_epoch
 import damaged_print
 import dashes
@@ -1173,7 +1174,7 @@ def misnumbered_faults(puzzle):
 
 def check_type_marks(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in (
-        *type_mark_faults(puzzle), *block_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle), *bold_faults(puzzle),
+        *type_mark_faults(puzzle), *block_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle), *bold_faults(puzzle), *count_notes.faults(puzzle),
         *misnumbered_faults(puzzle)))
 
 
@@ -1767,6 +1768,9 @@ def check_paths(puzzle, flags):
             key = "route" if "route" in e else "label"
             said = e.get(key) or ""
             named = squares_named(edges, said) if key == "route" else runs_named(edges, said) or squares_named(edges, said)
+            rows_by = (edges.get("left") or {}).get("labels") or []
+            if not named and e["clue"].get("missing") and said in rows_by:  # a whole row, by its letter: Listener 1103's "Lines A, C, E, G and I"
+                named = [(x, rows_by.index(said)) for x in range(cols)]
             if not e.get("cells") or groups.cells(e) != named:
                 bad(f"{entry_id(e)}: its {key} {e.get(key)!r} is not its cells by the names along the grid's edges")
     elif unprinted:
@@ -2366,7 +2370,9 @@ def loose_faults(puzzle):
     # Listener 509's names: each line is for the letters of the squares that print its own letter, "(a)", not for a light.
     marks = {m.get("text") for m in puzzle.get("marked") or []}
     keyed = all((item.get("label") or "").strip("()") in marks for item in items)
-    if not lit and not items[0].get("heading") and not keyed and not bar_paths.chained(puzzle):  # Listener 1688's chain
+    # Listener 1103: each clue names its light's squares, and one line is a statement about squares, "C2=D1=E2".
+    stated = puzzle.get("lightPaths") == "listed" and "edgeLabels" in puzzle and all(item.get("noAnswer") and "=" in item["clue"]["text"] for item in items)
+    if not lit and not items[0].get("heading") and not keyed and not stated and not bar_paths.chained(puzzle):  # Listener 1688's chain
         return ["looseClues, but every light has a clue of its own: drop the flag"]
     # Listener 2636's code-words: a list the page prints under a title of its own beside a clue for every light. It is
     # no second copy of those clues.

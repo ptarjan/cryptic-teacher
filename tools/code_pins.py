@@ -1143,6 +1143,10 @@ STANDS = {
     # whose preamble says so, which no scan's reading is.
     "5f6dc2cf6a2e3f4b": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "dd2dcb20a4d88f35": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # The note printed after a clue's count (clue.countNote, count_notes): no clue of the scanned papers' results holds the
+    # field, and a clue without it is read, joined and checked as before.
+    "f581a10491baec55": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "c60b4970f7e426c9": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

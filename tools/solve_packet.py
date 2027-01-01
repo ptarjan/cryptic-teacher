@@ -989,6 +989,8 @@ def packet(puzzle):
             lines.append(f"    goes in these squares, in order, as printed: {e['route']}")
         if e["clue"].get("bold"):
             lines.append("    printed in bold type")
+        if e["clue"].get("countNote"):
+            lines.append(f"    printed after its count, a note of the editor's on the answer: {e['clue']['countNote']}")
         if "block" in e:
             lines.append(f"    printed in one block with {', '.join(e['block'][1:])}, a line for each light")
         if "printedNumber" in e:

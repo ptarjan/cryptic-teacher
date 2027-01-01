@@ -1973,6 +1973,10 @@ tree.
   - `italics`: spans of `text` printed in italics, `{"at", "length"}`.
   - `bold: true`: the page prints the whole clue in bold type, which the preamble may give a meaning to (Listener 1504's
     sixteen are "hints rather than definitions"). The app and the page show it bold, and the solver's packet says so.
+  - `countNote`: a note of the editor's that the page prints in square brackets after the clue's count, brackets and all
+    (Listener 1103's "It is twice ——. (5) [Shortest spelling.]": `"countNote": "[Shortest spelling.]"`). It is no word of
+    the clue (`tools/count_notes.py`); the app and the page show it after the count, and the solver's packet tells it. A
+    bracket on a clue that prints no count, or before the count, is the clue's own words.
   - `breaks`: where the lines of a clue set as verse end, offsets into `text`: `[16, 42]` is one line end at the space at
     16 and, in a text 42 long, one after the whole clue and its count. The same offset twice is an empty line after it.
   - `printedRepeat: true`: the words this clue shares with another light's are

@@ -106,6 +106,8 @@ def clue_html_text(clue, words=False):
         out = ["<b>", *out, "</b>"]
     if count := clue.get("damagedCount") or clue.get("enumeration"):
         out.append(f"{' ' if text else ''}({'clued words: ' if words else ''}{esc(count)})")
+    if clue.get("countNote"):
+        out.append(f" {esc(quotes.curl(clue['countNote']))}")
     if clue.get("damaged"):
         out.append(f" <small>[print damaged: each {damaged_print.MARK} is a lost letter]</small>")
     if clue.get("damagedCount"):

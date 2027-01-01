@@ -3,6 +3,7 @@ edges: "(A1-E1)", or "(A3-C1)+(G1-I3)" for an answer over two runs (Listener 110
 The diagram prints no number and no bar, so the labels alone say the lights, and each printed count proves its own."""
 import re
 
+import count_notes
 import enumeration
 import puzzle_integrity
 
@@ -10,14 +11,6 @@ RUN = r"\([A-Za-z]?\d{1,2}[A-Za-z]?-[A-Za-z]?\d{1,2}[A-Za-z]?\)"
 RUNS = re.compile(rf"{RUN}(?:\+{RUN})*")
 #: Whole rows the preamble calls one quotation, which no clue leads to.
 QUOTED = re.compile(r"\bLines ([A-Z](?:, [A-Z])*,? and [A-Z]), reading from left to right, are an? [^.]*\bquotation\b")
-#: A count with a note of the setter's printed after it: "It is twice \u2014\u2014. (5) [Shortest spelling.]"
-NOTED = re.compile(r"(.*\S) \((\d{1,2})\) (\[[^\[\]]+\])")
-
-
-def counted(clue):
-    """`clue` with its count taken from before a NOTED note, which stays in its words; any other clue as it is."""
-    m = None if clue.get("enumeration") else NOTED.fullmatch(clue["text"])
-    return {**clue, "text": f"{m[1]} {m[3]}", "enumeration": m[2]} if m else clue
 
 
 def run_label(line):
@@ -51,7 +44,7 @@ def puzzle_body(lines, edges, rows, preamble):
         if line.get("noAnswer"):
             apart.append({"clue": line["clue"], "noAnswer": True})
             continue
-        label, clue = run_label(line), counted(line["clue"])
+        label, clue = run_label(line), count_notes.parted(line["clue"])
         cells = puzzle_integrity.runs_named(edges, label)
         if not cells or any(y >= len(rows) or x >= len(rows[0]) for x, y in cells):
             return None, f"held: {line['label']} names no straight runs of the grid"
@@ -68,7 +61,8 @@ def puzzle_body(lines, edges, rows, preamble):
                 return None, f"held: the preamble's line {name} is no row of the grid"
             cells = [(x, names.index(name)) for x in range(len(rows[0]))]
             entries.append(light(len(entries) + 1, cells, name, {"text": "", "missing": True}))
-    return {"lightPaths": "listed", "edgeLabels": edges, "entries": entries, **({"offGrid": apart} if apart else {})}, None
+    return {"lightPaths": "listed", "noNumbers": True, "edgeLabels": edges, "entries": entries,
+            **({"looseClues": True, "offGrid": apart} if apart else {})}, None
 
 
 def light(number, cells, label, clue):

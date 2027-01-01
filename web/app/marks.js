@@ -73,7 +73,7 @@ import { blockPieces } from "./pieces.js";
   export const wordsCounted = () => !!(S.P && S.P.numeric && WORDS_COUNTED.test(S.P.preamble || ""));
   // A count the print damaged (schema clue.damagedCount) shows as printed, never the light's length it stands for.
   export const enumHTML = (e) => (e.clue.enumeration
-    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${wordsCounted() ? "clued words: " : ""}${esc(e.clue.damagedCount || e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
+    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${wordsCounted() ? "clued words: " : ""}${esc(e.clue.damagedCount || e.clue.enumeration)})</span>` : "") + (e.clue.countNote ? ` <span class="clue-note">${esc(e.clue.countNote)}</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
   // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
   // A clue the page prints in bold keeps it, whatever marks or buttons its words hold.

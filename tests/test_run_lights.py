@@ -3,6 +3,7 @@
 import sys
 
 import _path  # puts tools/ on sys.path
+import puzzle_integrity
 import run_lights
 from _check import detailed_got as check, fails
 
@@ -36,9 +37,19 @@ check("the preamble's lines are unclued lights", [(e["label"], e["direction"], e
 check("a line with no answer stays beside the grid", body["offGrid"] == [{"clue": {"text": "A2=B1"}, "noAnswer": True}], body["offGrid"])
 check("the form is known by every label", run_lights.named_by_runs(LINES) and not run_lights.named_by_runs([*LINES, line("7")])
       and not run_lights.named_by_runs(LINES[3:]))
+
+
+def paths(puzzle):
+    flags = []
+    puzzle_integrity.check_paths({"id": "listener-1", "dimensions": {"cols": 4, "rows": 3}, "edgeLabels": EDGES, **puzzle}, flags)
+    return [why for _, _, why in flags if "along the grid's edges" in why]
+
+
+other = {**body, "entries": [{**e, "label": "B"} if e["label"] == "A" else e for e in body["entries"]]}
+check("a quoted row is its letter's squares, and not another row's", not paths(body) and "its label 'B'" in " ".join(paths(other)), (paths(body), paths(other)))
 noted = run_lights.puzzle_body([line("(A1\u2013C1)", "", "It is twice \u2014\u2014. (3) [Shortest spelling.]")], EDGES, ROWS, "")[0]
 check("a count before the setter's note is the count", noted and noted["entries"][0]["clue"] == {
-    "text": "It is twice \u2014\u2014. [Shortest spelling.]", "enumeration": "3"}, noted)
+    "text": "It is twice \u2014\u2014.", "enumeration": "3", "countNote": "[Shortest spelling.]"}, noted)
 for what, got, said in (
         ("edges nobody has seen", held(edges=None), "no edgeLabels"),
         ("a bar in the grid", held(rows=["..r.", "....", "...."]), "bars or blocks"),

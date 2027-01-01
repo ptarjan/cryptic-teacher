@@ -151,6 +151,7 @@ import bar_paths
 import barred_lights
 import byline
 import column_words
+import count_notes
 import cube
 import damaged_print
 import downloads
@@ -4204,6 +4205,7 @@ def loose_of(path, part=False):
         text = re.sub(r"^\[(\(\d+\) [^\]\s]+)\]$", r"\1", text) if not label else text
         words, count = enumeration.split(text)
         clue = {"text": words, "enumeration": count} if kind == "-" and count and words else {"text": text}
+        clue = count_notes.parted(clue) if kind == "-" else clue
         at += 1
         if ends := forms.get(("ends", at)):  # the line ends of verse, typed " / "
             clue["breaks"] = typed_forms.placed_ends(clue["text"], ends)
@@ -12043,6 +12045,9 @@ def main(argv=None):
             if why:
                 return why
             puzzle.update({"clueGroups": listed} if listed else {"preamble": agreed})
+        for e in puzzle["entries"]:
+            if "clue" in e:
+                e["clue"] = count_notes.parted(e["clue"])
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         if why := lay_counted(puzzle, (shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares")) \

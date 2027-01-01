@@ -327,7 +327,7 @@ KEY_TAGS = {
     },
     "clue": {
         **dict.fromkeys(("text", "enumeration", "separators"), _PLAIN),
-        **dict.fromkeys(("italics", "bold", "damaged", "damagedCount", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
+        **dict.fromkeys(("italics", "bold", "damaged", "damagedCount", "countNote", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
                          "missingNote", "pairedCount", "printedTwice", "printedRepeat",
                          "printedReference", "reconstructed"), _WORDING),
         "reads": "coded-clues",
