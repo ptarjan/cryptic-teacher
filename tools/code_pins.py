@@ -1135,6 +1135,10 @@ STANDS = {
     # page's words or key, which no scan's page has. Reasoned, not measured on kept results. The keys named are those the results stand under.
     "c85468b334a80736": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "425e3a1642a1a8cd": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # Lines that name some of a page's lights, beside verses whose blanks are its unclued ones (Listener 3496): only the typed-
+    # page filer asks; no scan's. Reasoned, not measured on kept results. The keys named are those master answers before it.
+    "dfafbea8e981e0db": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "ce0f7a8ae9f0c7ba": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 

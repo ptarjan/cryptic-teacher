@@ -791,5 +791,37 @@ def test_a_solutions_bars_are_not_filed_where_the_solver_is_to_add_them():
     assert typed.bars_given_away({}, {"b": ["r."], "c": ["r."]}, "Clues are in alphabetical order.") is None
 
 
+def test_lines_that_name_some_of_the_lights():
+    # Listener 3496: couplets headed "12ac 35dn:", a sonnet whose lights are to be found, and limericks whose blanks are lights
+    assert typed.way_lights({"label": "12ac 35dn:"}) == ["12-across", "35-down"] and typed.way_lights({"label": "2dn"}) == ["2-down"]
+    assert [typed.way_lights({"label": label}) for label in ("12", "4. 10ac", "ac", "b", None)] == [None] * 5
+    said = "The unclued lights are the blanks in limericks 1, 2 and 3. Solvers have to determine the locations of their answers."
+    verse = {"label": "1", "noAnswer": True, "clue": {"text": "In a pulpit one Sunday in _____ stood a maiden entirely _____"}}
+    named = {"label": "1ac 2dn", "clue": {"text": "Two words", "enumeration": "5:4"}}
+    lines = [verse, {**named, "answers": 2, "lights": [["1-across"], ["2-down"]]}, {"clue": {"text": "Rank fish rejected by bird"}}]
+    assert unclued_counts.blanks_said(said, lines) == 2 and unclued_counts.blanks_said("Two lights are unclued.", lines) == 0
+    assert loose_misfit(said, lines, [5, 4, 6, 7, 8]) is None
+    assert loose_misfit(said, lines, [5, 4, 6, 7]) and "named" not in loose_misfit(said, lines, [5, 4, 6, 7])
+    assert "name their lights" in loose_misfit(said, lines, [5, 5, 6, 7, 8])
+    entry = lambda n, way, size: {"number": n, "direction": way, "length": size, "clue": {"lines": []}}
+    page = {"entries": [entry(1, "across", 5), entry(2, "down", 4), entry(3, "down", 6)], "offGrid": [dict(named), {"clue": {"text": "Fish"}}]}
+    assert typed.name_lines(page) is None
+    assert page["offGrid"][0] == lines[1] and [e["clue"]["lines"] for e in page["entries"]] == [[1], [1], []]
+    page = {"entries": [entry(1, "across", 5), entry(2, "down", 5)], "offGrid": [dict(named)]}
+    assert "counts [5, 4] letters" in typed.name_lines(page)
+    assert "names 9-down" in typed.name_lines({**page, "offGrid": [{**named, "label": "1ac 9dn"}]})
+    # the blanks the page gives no number are lights too: as many as it has, and no page without such verses
+    rows, at = ["...", "#.#", "..."], {(0, 0): 1, (0, 1): 2}
+    blank = [{"label": "1", "noAnswer": True, "clue": {"text": "There was an old man of _____"}}]
+    assert typed.loose_numbering(rows, [at, at], [], said, blank) == (({"1-across": "1-across", "2-down": "2-down"}, ["3-across"]), None)
+    assert "1 lights have no number" in typed.loose_numbering(rows, [at, at], [], said)[1]
+    assert "1 lights have no number" in typed.loose_numbering(rows, [at, at], [], "Solve.", blank)[1]
+    page = {"id": "listener-0", "preamble": said, "offGrid": [verse, {"clue": {"text": "Rank fish rejected by bird"}}],
+            "entries": [entry(1, "across", 5), entry(2, "down", 4)], "unclued": [{"cells": [{"x": x, "y": 0} for x in range(3)]}]}
+    for e in page["entries"]:
+        e["clue"] = {"lines": []}
+    assert typed.loose_uncounted(page) is None and typed.loose_uncounted({**page, "unclued": []})
+
+
 if __name__ == "__main__":
     _calls.run(globals())

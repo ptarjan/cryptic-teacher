@@ -435,6 +435,19 @@ def ladder_unplaced(preamble, lines, lights):
     return None
 
 
+#: A preamble whose unclued lights are the words left out of verses it prints: "The unclued lights are the blanks in
+#: limericks 1, 2 and 3" (Listener 3496).
+ARE_BLANKS = re.compile(r"\bun-?clued\s+(?:lights|entries|answers)\s+are\s+the\s+(?:blanks|gaps)\s+in\b", re.IGNORECASE)
+
+
+def blanks_said(preamble, lines):
+    """How many lights are the blanks ("_____") of the clue `lines` with no answer of their own, where `preamble` says its
+    unclued lights are those (ARE_BLANKS); else 0."""
+    if not ARE_BLANKS.search(" ".join(str(preamble or "").split())):
+        return 0
+    return sum(len(re.findall(r"_{2,}", (line.get("clue") or {}).get("text") or "")) for line in lines if line.get("noAnswer"))
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -452,6 +465,12 @@ def loose_misfit(preamble, lines, sizes, altered=None):
         return ladder_misfit(text, lines, sizes)
     if by_routes(text, lines, sizes):
         return None
+    if (told := [line for line in lines if "lights" in line]) and len(told) < len(lines):
+        # lines whose labels name their lights, beside others that leave theirs to be found (Listener 3496)
+        taken = Counter(n for line in told for n in enumeration.counts((line.get("clue") or {}).get("enumeration") or ""))
+        if taken - Counter(sizes) or sum(taken.values()) != sum(line.get("answers", 1) for line in told):
+            return "the lines whose labels name their lights do not print the lengths of as many lights"
+        lines, sizes = [line for line in lines if "lights" not in line], [*(Counter(sizes) - taken).elements()]
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
     if not answers and any(line.get("notEntered") for line in lines) and any(line.get("noAnswer") for line in lines):
         # a ladder: its words between are not entered, and a line that is a light's name alone stands for that light
@@ -465,6 +484,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
         unclued, sizes = 0, [size for size in sizes if size not in long]
     elif (unclued := in_sections(text, sizes)) is None:
         unclued, why = unclued_said(text)
+        if why == UNCOUNTED and (blanks := blanks_said(text, lines)):
+            unclued, why = blanks, None
         if why == UNCOUNTED and answers and all(enumeration.counts((line.get("clue") or {}).get("enumeration") or "") for line in answers):
             unclued = len(sizes) - len(answers)
             why = why if unclued <= 0 else None
