@@ -660,6 +660,7 @@ typed = {**page("abc", said), "clues": {k: {"clue": "14", "enum": "1,2"} for k i
 row = {"hexagons": {"columns": [2, 3, 2], "tops": [1, 0, 1], "grey": [[2, 1], [1, 2], [3, 2]], "examples": [["X", ["SE", "8"], ["S", "3"]]]}}
 body = passes("numbers out from grey hexagons", typed, row)
 check("the example is drawn where the page works it out", [(f["kind"], len(f["lines"]), [w["text"] for w in f["words"]]) for f in body["figures"]] == [("sketch", 3, ["X", "8", "3"])])
+check("and its letter's cell alone is shaded", [[line.get("shaded") for line in f["lines"]] for f in body["figures"]] == [[True, None, None]])
 check("only the board's cells are squares", [e["length"] for e in body["entries"]] == [2, 3, 2])
 
 

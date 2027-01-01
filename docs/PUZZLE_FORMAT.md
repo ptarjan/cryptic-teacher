@@ -2623,7 +2623,7 @@ tree.
   A second diagram that the page's own numbered clues fill is no figure: both are one grid of `numberedParts`.
   `{"kind": "sketch", "size": [4, 3], "lines": [{"points": [[0, 0], [4, 3]], "dashed": true, "arrow": true}], "circles": [[2, 1.5, 0.5]],
   "words": [{"at": [2, 1.5], "text": "A"}]}` is a small drawing that is no grid of squares, its places `[x, y]` from the top left in the units
-  of `size`, a circle's last figure its radius.
+  of `size`, a circle's last figure its radius. A line that ends where it begins may have `"shaded": true`, its inside printed grey (Listener 3529's examples).
   A figure printed inside the preamble (Listeners 1635, 2899) has `after`, the words of the preamble it stands after, found there once: a
   `diagram`, `sketch`, `piece` or `stave` that takes no writing (`placed_faults`). A table of words there is `preambleTable`.
 - `finish` is the picture the solver ends with, by shading, colouring or drawing, off the printed solution. **It is an answer**: the app has

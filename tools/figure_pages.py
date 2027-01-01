@@ -1353,7 +1353,7 @@ def hexagons_board(spec):
 
 
 def chain_sketch(example, after):
-    """The `sketch` of a worked example: the letter in its grey cell, and the digits of each arm outwards from it."""
+    """The `sketch` of a worked example: the letter in its grey cell, printed shaded as the board's are, and the digits of each arm outwards from it."""
     letter, *arms = example
     held = {(0, 0): letter}
     for way, digits in arms:
@@ -1363,7 +1363,7 @@ def chain_sketch(example, after):
     left, top = (min(q[k] for q in points) for k in (0, 1))
     put = lambda x, y: [round(x - left, 3), round(y - top, 3)]
     return {"kind": "sketch", "after": after, "size": [round(max(q[0] for q in points) - left, 3), round(max(q[1] for q in points) - top, 3)],
-            "lines": [{"points": [put(*q) for q in (*hexagon(*at), hexagon(*at)[0])]} for at in held],
+            "lines": [{"points": [put(*q) for q in (*hexagon(*at), hexagon(*at)[0])], **({"shaded": True} if at == (0, 0) else {})} for at in held],
             "words": [{"at": put(at[0] * math.sqrt(3) / 2, at[1] / 2), "text": text} for at, text in held.items()]}
 
 

@@ -113,7 +113,7 @@ def sketch_rows(figure):
     def at(place):
         return ",".join(f"{v:g}" for v in place)
     return [f"{at(figure['size']).replace(',', ' wide, ')} high"] + [
-        f"a {'dashed ' if 'dashed' in line else ''}{'arrow' if 'arrow' in line else 'line'} {' to '.join(map(at, line['points']))}"
+        f"a {'dashed ' if 'dashed' in line else ''}{'arrow' if 'arrow' in line else 'line'} {' to '.join(map(at, line['points']))}{', shaded inside' if 'shaded' in line else ''}"
         for line in figure.get("lines") or ()] + [
         f"a circle round {at((x, y))}, radius {r:g}" for x, y, r in figure.get("circles") or ()] + [
         f"{word['text']!r} at {at(word['at'])}" for word in figure.get("words") or ()]

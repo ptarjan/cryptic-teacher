@@ -77,7 +77,9 @@ DIAGRAM = {"kind": "diagram", "name": "EXAMPLE", "rows": [["C", "A", "#"], ["", 
            "bars": [".r.", "b.."], "circled": [[1, 0]], "shaded": [[0, 1]]}
 SKETCH = {"kind": "sketch", "size": [4, 3], "lines": [{"points": [[0, 0], [4, 3]], "dashed": True, "arrow": True}],
           "circles": [[2, 1.5, 1]], "words": [{"at": [2, 1.5], "text": "FOLD"}]}
+CLOSED = {"points": [[0, 0], [4, 0], [4, 3], [0, 0]], "shaded": True}
 check("a diagram, one to fill and a sketch pass", figure_faults(DIAGRAM, {**DIAGRAM, "fill": True}, SKETCH) == [])
+check("and a sketch with a shape shaded", figure_faults({**SKETCH, "lines": [CLOSED]}) == [])
 for name, bad in (("a circle in a black square", {**DIAGRAM, "circled": [[2, 0]]}), ("a square shaded twice", {**DIAGRAM, "shaded": [[0, 0], [0, 0]]}),
                   ("bars of another shape", {**DIAGRAM, "bars": [".r."]}), ("bars that are none", {**DIAGRAM, "bars": ["...", "..."]}),
                   ("numbers of another shape", {**DIAGRAM, "numbers": [["1"]]}), ("a number in a black square", {**DIAGRAM, "numbers": [["", "", "1"], [""] * 3]}),

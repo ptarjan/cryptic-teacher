@@ -141,7 +141,7 @@ import { refreshGrid } from "./grid.js";
       return `<path d="${path([barb(back - 0.5), [x, y], barb(back + 0.5)])}"/>`;
     };
     return `<figure class="fig sketch"><svg viewBox="${-em / 2} ${-em / 2} ${wide + em} ${high + em}"${label(fig, "A small drawing")}>`
-      + (fig.lines || []).map((l) => `<path${l.dashed ? ' class="dashed"' : ""} d="${path(l.points)}"/>` + (l.arrow ? head(l.points) : "")).join("")
+      + (fig.lines || []).map((l) => `<path${l.dashed ? ' class="dashed"' : l.shaded ? ' class="shaded"' : ""} d="${path(l.points)}"/>` + (l.arrow ? head(l.points) : "")).join("")
       + (fig.circles || []).map(([x, y, r]) => `<circle cx="${+x}" cy="${+y}" r="${+r}"/>`).join("")
       + (fig.words || []).map((w) => `<text x="${+w.at[0]}" y="${+w.at[1]}" font-size="${+em.toFixed(3)}">${esc(w.text)}</text>`).join("")
       + `</svg>${caption(fig)}</figure>`;

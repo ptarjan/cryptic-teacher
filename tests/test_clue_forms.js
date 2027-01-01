@@ -136,7 +136,7 @@ main(async () => {
   check(/cy="64"/.test(music) && /cy="40"/.test(music) && /cy="48"/.test(music), "each note stands at its own height");
   // Small grids and drawings, beside the grid or inside the preamble.
   const small = { kind: "diagram", rows: [["C", "A"], ["", "#"]], numbers: [["1", ""], ["", ""]], circled: [[1, 0]], bars: ["r.", ".."] };
-  const sketch = { kind: "sketch", after: "thus:", size: [4, 3], lines: [{ points: [[0, 0], [4, 3]], dashed: true, arrow: true }],
+  const sketch = { kind: "sketch", after: "thus:", size: [4, 3], lines: [{ points: [[0, 0], [4, 3]], dashed: true, arrow: true }, { points: [[0, 0], [1, 0], [1, 1], [0, 0]], shaded: true }],
     circles: [[2, 1, 1]], words: [{ at: [2, 1], text: "<FOLD>" }] };
   open({ ...PUZZLE, preamble: "As here: or thus: go", figures: [{ ...small, name: "SECOND", fill: true }, { ...small, after: "here:" }, sketch] });
   const beside = element("figures").innerHTML;
@@ -150,6 +150,7 @@ main(async () => {
   const within = preambleHTML(S.P, preambleFigures());
   check(/^As here:<div class="fig-row"><figure class="fig diagram">.*<\/figure><\/div>or thus:<div class="fig-row"><figure class="fig sketch">.*<\/figure><\/div>go$/.test(within) && !/<input/.test(within),
     "examples stand after their words of the preamble, with nothing to fill: " + within);
+  check((within.match(/<path class="shaded"/g) || []).length === 1, "a sketch's shaded shape is filled, and its other lines are not");
   check(/class="dashed"/.test(within) && /<circle cx="2"/.test(within) && /&lt;FOLD&gt;/.test(within), "a sketch has its lines, circles and words");
   check(!/<figure/.test(preambleHTML({ preamble: "As here: or thus: go" })), "and a preamble alone none");
   element("grid").innerHTML = "";
