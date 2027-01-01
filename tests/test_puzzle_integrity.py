@@ -423,7 +423,14 @@ def block_combo():
     cache = []
     for pid in named:
         puzzle = pi.read_puzzle_file(pi.puzzle_paths.find(pid))
-        cache.append((puzzle, pi.check_shape(puzzle, today, [])))
+        # A weekly date is judged by its neighbours': the ones its key names, read by name, as the fast tier lists no folder.
+        said = " ".join(f for p, f in [*pi.PUBLISHED_WRONG, *pi.UNLINKED_IN_SOURCE] if p == pid)
+        beside = [None, None]
+        for other in re.findall(r"([a-z]+-\d+)'s \d{4}-\d\d-\d\d", said):
+            number = series_meta.parse_id(other)[1]
+            beside[number > series_meta.parse_id(pid)[1]] = (
+                number, integrity_dates.date_of(pi.read_puzzle_file(pi.puzzle_paths.find(other))), other)
+        cache.append((puzzle, pi.check_shape(puzzle, today, []), beside))
 
     def length_count():
         # Every check that consults the tables, so a dropped key shows up in this
@@ -431,7 +438,7 @@ def block_combo():
         # are read off len(table), so a check left out here reads as keys that
         # forgive nothing and fails the run.
         flags = []
-        for puzzle, checkable in cache:
+        for puzzle, checkable, beside in cache:
             pi.check_length(puzzle, checkable, flags)
             pi.check_grid(puzzle, flags)
             pi.check_numbering(puzzle, flags)
@@ -439,6 +446,7 @@ def block_combo():
             day = integrity_dates.date_of(puzzle)
             if day:
                 flags += integrity_dates.weekday_flags(*series_meta.parse_id(puzzle["id"]), day, puzzle["id"])
+                flags += integrity_dates.prize_flags(puzzle, day, *beside)
         return len(flags)
 
     orig_pw = dict(pi.PUBLISHED_WRONG)

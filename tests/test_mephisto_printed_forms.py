@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import _calls
 import enumeration
 import file_held_copies as held
 import file_typed_pages as ft
@@ -122,3 +123,7 @@ def test_a_page_held_as_an_edition_picture_is_found():
         assert ft.edition_picture(tmp, "Item/1981-02-01") is None  # two pages, and no leaf told
         assert ft.edition_picture(tmp, "Item/1981-02-01", 1) == ("GALE_FP2.pdf", folder / "leaf_0001.jpg")
         assert ft.edition_picture(tmp, "GALE_FP1.pdf") is None and ft.edition_picture(tmp, None) is None
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
