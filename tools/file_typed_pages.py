@@ -2418,6 +2418,18 @@ def outline_unheld(rows, blank=None):
     return None
 
 
+def lay_outline(puzzle, typed, blank):
+    """Put the squares two readers saw outside a page's outline (`blank`, SHAPES_SEEN) on `puzzle`, whose grid is `typed`
+    ({reader: rows}); why it is held, or None. Every square typed "#" out to the edge (outside) is to be among them, and each
+    of them typed "#"."""
+    for rows in typed.values():
+        if [*map(len, rows)] != [*map(len, blank)] or any(
+                x == "o" and b not in "os" or b in "os" and c != "#"
+                for row, out, seen in zip(rows, outside(rows), blank) for c, x, b in zip(row, out, seen)):
+            return "held: outline: the squares seen outside it are not those of the typed grid"
+    return lay_shapes(puzzle, {"blank": blank})
+
+
 def drawn_alike(typed):
     """{light id: squares} of the barred grid of `typed` ({reader: rows}) that two readers or more drew, all alike, which
     gives a count none of them could read (rebuilt_counts); None where fewer drew it or one drew it otherwise."""
@@ -7301,20 +7313,24 @@ def edge_numbers(rows, at, clued):
     return out
 
 
-def mephisto_unnumbered(gm, row, rows, clues, alike, numbers, preamble, silent, uncounted=()):
+def mephisto_unnumbered(gm, row, rows, clues, alike, numbers, preamble, silent, uncounted=(), shortened=False):
     """(puzzle, None) of a page whose unclued solutions have no number (unnumbered_solutions), under the numbers it prints,
-    with those lights "unclued"; or (None, why)."""
+    with those lights "unclued"; or (None, why). `shortened`: full_counts', by the printed numbers; a COUNTS_ALTERED row's
+    rules are asked of every light (altered_off)."""
     pid = f"mephisto-{row['number']}"
     to_usual, blank, why = unnumbered_solutions(rows, numbers, clues, preamble, silent)
     if why:
         return None, why
     lengths = lengths_of(rows)
     printed = {k: lengths[usual] for k, usual in to_usual.items() if k in clues}
-    if why := held_copies.misfit(printed, clues, pid=pid, uncounted=uncounted):
+    if isinstance(shortened, dict) and (why := altered_off(printed, clues, shortened)):
+        return None, f"held: {why}"
+    if why := held_copies.misfit(printed, full_counts(printed, clues, shortened)[0], pid=pid, uncounted=uncounted):
         return None, why
     if meant_typed(pid, clues)[1] or any(held_copies.label_of(k, text) for k, (text, _) in clues.items()):
         return None, "held: a linked clue or a misprinted count on a page with unnumbered lights"
-    puzzle, why = mephisto_built(gm, row, rows, {to_usual[k]: c for k, c in clues.items()}, {to_usual[k] for k in alike if k in clues})
+    puzzle, why = mephisto_built(gm, row, rows, {to_usual[k]: c for k, c in clues.items()}, {to_usual[k] for k in alike if k in clues},
+                                 shortened)
     if not why:
         numbered_as_printed(puzzle, rows, to_usual, blank)
     return puzzle, why
@@ -7601,18 +7617,21 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
         return None, "held: a diagram_bar_wrong row is not what the grid prints"
     agreed = agreed and source_rows.mended_bars(pid, agreed)
     typed = {reader: source_rows.mended_bars(pid, g) or g for reader, g in (typed or {}).items()}
-    if isinstance(shortened, dict):
+    lettered_ = any(isinstance(n, str) for got in numbers for n in got.values())
+    own = {cells[0]: n for (n, _), cells in rg.light_cells(agreed).items()} if agreed else {}
+    # lights left unnumbered: the clues' numbers are not the grid's own, and mephisto_unnumbered asks the row of the printed ones
+    renumbers = bool(agreed and numbers) and not lettered_ and not (silent and preamble == "") \
+        and (bool(silent) or any(got != own for got in numbers))
+    if isinstance(shortened, dict) and not renumbers:
         if why := altered_off(lengths_of(agreed), meant, shortened) if agreed else \
                 "two readers must type the grid of a page that alters its counts":
             return None, f"held: {why}"
-    if agreed and any(isinstance(n, str) for got in numbers for n in got.values()):
+    if agreed and lettered_:
         return mephisto_lettered(gm, row, agreed, clues, alike, numbers, preamble, silent, unnumbered)
     if silent and agreed and preamble == "":
         return mephisto_left_out(gm, row, agreed, clues, alike, silent, uncounted)
-    if numbers and agreed:
-        own = {cells[0]: n for (n, _), cells in rg.light_cells(agreed).items()}
-        if silent or any(got != own for got in numbers):
-            return mephisto_unnumbered(gm, row, agreed, clues, alike, numbers, preamble, silent, uncounted)
+    if renumbers:
+        return mephisto_unnumbered(gm, row, agreed, clues, alike, numbers, preamble, silent, uncounted, shortened)
     if agreed:
         linked, groups, why = mephisto_linked(lengths_of(agreed), clues, told, silent)
         if why:
@@ -12859,6 +12878,8 @@ def main(argv=None):
                     puzzle["preamble"] = said
                 why = counted_unclued(puzzle, puzzle.get("preamble")) if bare else None
                 waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]} if shortened else None
+        if not why and (off := seen_of(pid, "blank")):
+            why = lay_outline(puzzle, typed, off)
         # the letters a blot took are laid with their rows, as a Listener's are, before the words are judged
         why = why or damaged_print.lay(puzzle, damage_of(pid))
         why = why or slope_clues(puzzle, seen_of(pid, "italicClues") or ()) or typed_forms.lay(puzzle, forms_of.get(pid))

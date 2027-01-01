@@ -77,5 +77,39 @@ def test_a_number_the_cut_edge_takes():
     assert typed.edge_numbers(ROWS, {(2, 0): 3, (0, 0): 1}, {1, 2, 3}) == {(2, 0): 3, (0, 0): 1, (1, 0): 2}
 
 
+def test_an_altered_count_on_a_page_with_unnumbered_lights():
+    """Each light goes by the page's COUNTS_ALTERED row under its printed number: 2 across is the grid's own 3 across."""
+    rules = {"across": {-1, 0}, "down": {0}, "changed": 1}
+    gm = types.SimpleNamespace(wanted_of=lambda laid: None)
+    built, renumbered = typed.mephisto_built, typed.numbered_as_printed
+    typed.mephisto_built = lambda gm, row, rows, clues, alike, shortened=False, groups=None: ((clues, shortened), None)
+    typed.numbered_as_printed = lambda *a: None
+    try:
+        def page(count, rules):
+            return typed.mephisto_puzzle(gm, {"number": 0}, {"1-across": ("One", "4"), "2-across": ("Two", count)}, (),
+                                         typed={"a": ROWS, "b": ROWS}, numbers=[AT, AT], shortened=rules,
+                                         preamble="One unclued solution is the theme.",
+                                         read_barred=lambda wanted: (None, None, "unread"))
+        assert page("5", rules) == (({"1-across": ("One", "4"), "3-across": ("Two", "5")}, rules), None)
+        assert "not off its light" in page("6", rules)[1]      # one square too many for the rule
+        assert "not the 1 the page has" in page("4", rules)[1]  # the page alters one count, and none is
+        assert page("5", False)[0] is None                     # no row: a count off its light holds the page
+    finally:
+        typed.mephisto_built, typed.numbered_as_printed = built, renumbered
+
+
+def test_an_outline_seen_twice_is_laid_on_the_typed_grid():
+    rows, blank = ["#..", "...", "..#"], ["o..", "...", "..o"]
+    asked, typed.lay_shapes = typed.lay_shapes, lambda puzzle, values: puzzle.update(values)
+    try:
+        puzzle = {}
+        assert typed.lay_outline(puzzle, {"a": rows, "b": rows}, blank) is None and puzzle == {"blank": blank}
+        for seen in (["...", "...", "..o"], ["o..", ".o.", "..o"], blank[:2], ["o.", "..", ".o"]):
+            assert "not those of the typed grid" in typed.lay_outline({}, {"a": rows, "b": rows}, seen)
+        assert typed.lay_outline({}, {"a": rows, "b": ["...", "...", "..#"]}, blank)   # one reader typed a corner as a square
+    finally:
+        typed.lay_shapes = asked
+
+
 if __name__ == "__main__":
     _calls.run(globals())

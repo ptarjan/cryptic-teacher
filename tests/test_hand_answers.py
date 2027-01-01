@@ -977,6 +977,12 @@ solved_tea["entries"][2]["solution"] = "TEA"
 check("a typed solution of the day after files the puzzle of the day before", printed() == "filed")
 check("a later day's is not its solution", "solution of the day before" in printed(day="000103"))
 check("nor one under another heading", "heading" in printed(heading="Yesterday's cryptic"))
+check("the heading may say puzzle or crossword", [printed(heading=h) for h in
+      ("Solution of yesterday's puzzle", "SOLUTION TO YESTERDAY'S CROSSWORD.")] == ["filed"] * 2)
+check("but another day's solution is not it", "heading" in printed(heading="Solution of Saturday's puzzle"))
+check("a two-digit year that would be after today is the century before's", printed(day="300102", of={**solved_tea, "date": "1930-01-01"}) == "filed")
+check("a number typed as its caption prints it is that number, and any other stays as typed",
+      [g["number"] for g in H.plain_numbers([{"number": n} for n in ("1,993", 1993, "1993", "19,93", "1,2")])] == ["1993", 1993, "1993", "19,93", "1,2"])
 check("nor one the two readers typed apart", "do not agree" in printed(agree="no"))
 bare_tea = copy.deepcopy(solved_tea)
 bare_tea["solutions"] = {"origin": "unsolved"}
