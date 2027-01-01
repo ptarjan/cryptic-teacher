@@ -50,6 +50,21 @@ try:
 except ValueError:
     check("parse refuses a bad line", True)
 
+# A light with no clue: its letters are held to every light that crosses it.
+across = lambda y: [{"x": x, "y": y} for x in range(3)]
+bare = {**puzzle(), "unclued": [{"cells": across(2)}, {"cells": [{"x": 2, "y": y} for y in range(3)]}]}
+loose_light = lambda n, word, p=bare, **kw: H.fill(copy.deepcopy(p), n, "unclued", word, **kw)
+check("parse reads an unclued light", H.parse("times-1 2-unclued Tea") == [("times-1", 2, "unclued", "TEA")])
+check("an unclued light takes the letters its crossings hold", loose_light(1, "WAG") is None)
+check("and no others", "a crossing holds W (letter 1)" in loose_light(1, "BAG"))
+check("nor another length, nor a light that is not there", "is 3 long" in loose_light(1, "WAGE") and "no unclued light 3" in loose_light(3, "WAG"))
+both = copy.deepcopy(bare)
+check("two go in, and agree with each other", H.fill(both, 1, "unclued", "WAG") is None and [u.get("solution") for u in both["unclued"]] == ["WAG", None]
+      and "holds G" in loose_light(2, "TEA", both) and H.fill(both, 2, "unclued", "TAG") is None and "hand" not in both["solutions"])
+check("a held one is replaced only when asked", "already holds WAG" in loose_light(1, "WIG", {**both, "unclued": both["unclued"][:1]})
+      and loose_light(1, "WIG", {**both, "unclued": both["unclued"][:1]}, replace=True) is None)
+check("two lines that disagree at a square clash", "puts" in (H.clashing(bare, [("times-1", 1, "unclued", "WAG"), ("times-1", 2, "down", "TEA")]) or ""))
+
 # A clue answered in no light: the word the paper prints for it is held to the count alone.
 check("parse reads an off-grid line and a hyphened light", H.parse("times-1 2-offgrid Pest\ntimes-1 2-down TEA")
       == [("times-1", 2, "offgrid", "PEST"), ("times-1", 2, "down", "TEA")])

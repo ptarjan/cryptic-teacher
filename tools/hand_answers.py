@@ -7,7 +7,8 @@
 
 Each line is "<puzzle id> <light> <ANSWER>", e.g. "times-1234 14A MARSHALL". The light is the clue
 number and A (across) or D (down), or "3-offgrid", the third clue of those answered in no light (`offGrid`), whose
-answer must have the count its clue prints, or the length the preamble says every word has (stated_length); blank lines and "#" comments are skipped. A line is refused,
+answer must have the count its clue prints, or the length the preamble says every word has (stated_length), or "2-unclued", the
+second of the lights the setter left without a clue (`unclued`); blank lines and "#" comments are skipped. A line is refused,
 and nothing of it written, unless the answer is letters only, as long as the light, agrees with
 every letter its crossings already hold, and the light is blank (a held answer is replaced only
 with --replace). With --replace a puzzle's lines are judged together as one final state: a new word
@@ -223,7 +224,9 @@ from groups import cells, entry_id, unaltered_answer
 
 #: Every letter a puzzle of some alphabet is answered in, A-Z and the others'; `fill` holds each puzzle to its own.
 LETTERS = "A-Z" + "".join(source_rows.ALPHABETS.values())
-LINE = re.compile(rf"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid)\s+(?P<word>[{LETTERS}][{LETTERS} '/>\-]*)$", re.I)
+#: The direction of a light the setter left without a clue, its number its place in `unclued` from 1 (groups.unclued).
+UNCLUED = "unclued"
+LINE = re.compile(rf"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid|unclued)\s+(?P<word>[{LETTERS}][{LETTERS} '/>\-]*)$", re.I)
 
 
 def parse(text):
@@ -375,6 +378,39 @@ def fill_off_grid(puzzle, number, word, replace=False, today=None):
     return None
 
 
+def fill_unclued(puzzle, number, word, replace=False, together=()):
+    """Put `word` in light `number` of `unclued`, which the printed solution's grid fills as any other; the refusal as a string,
+    else None. It agrees with every light that holds a letter of it, clued or not, but another unclued one of the same run
+    (`together`, as fill's), which goes in after. Its letters are the published grid's: no light's mark (solutions.hand) is for it."""
+    lights = dict(groups.unclued(puzzle))
+    light = lights.get(f"{number}-{UNCLUED}")
+    if light is None:
+        return f"no unclued light {number} in {puzzle['id']}"
+    if full_squares.KEY in puzzle or "/" in word or ">" in word:
+        return f"unclued light {number} takes one letter a square here"
+    if "model" in provenance.solution_detail(puzzle):
+        return f"{puzzle['id']} holds a model's solve: an unclued light goes in by hand only on a file without one"
+    if len(word) != len(cells(light)):
+        return f"unclued light {number} is {len(cells(light))} long, {word} is {len(word)}"
+    held = {}
+    for e in puzzle["entries"]:
+        if e.get("solution") and len(full_squares.parts(e)) == e["length"]:
+            held.update(full_squares.single(puzzle, e))
+    for k, other in enumerate(lights.values(), 1):
+        if other is not light and other.get("solution") and (k, UNCLUED) not in together:
+            held.update(zip(cells(other), other["solution"]))
+    clash = [(i, held[rc], ch) for i, (rc, ch) in enumerate(zip(cells(light), word), 1) if held.get(rc, ch) != ch]
+    if clash:
+        i, was, ch = clash[0]
+        return f"{word} puts {ch} where a crossing holds {was} (letter {i})"
+    was = light.get("solution") or ""
+    if was and was != word and not replace:
+        return f"unclued light {number} already holds {was} (--replace to take {word})"
+    light.pop("split", None)
+    light["solution"] = word
+    return None
+
+
 def fill(puzzle, number, direction, word, replace=False, today=None, together=(), blog=None):
     """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None.
     `together` is the (number, direction) lights replaced in the same run: their held answers are not
@@ -387,6 +423,9 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     if direction == groups.OFF_GRID:
         return "a write-up's answer to a clue that goes in no light is not filed here" if blog else \
             fill_off_grid(puzzle, number, word, replace, today)
+    if direction == UNCLUED:
+        return "a write-up's answer to a light with no clue is not filed here" if blog else \
+            fill_unclued(puzzle, number, word, replace, together)
     light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
     if light is None:
         return f"no {number} {direction} in {puzzle['id']}"
@@ -458,8 +497,9 @@ def clashing(puzzle, items):
             if (number, direction) in seen:
                 return f"{number}-{direction} is given twice"
             seen[(number, direction)] = None
-        light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
-        if light is None or len(squared(word)) != light["length"]:
+        light = dict(groups.unclued(puzzle)).get(f"{number}-{UNCLUED}") if direction == UNCLUED else \
+            next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
+        if light is None or len(squared(word)) != len(cells(light)):
             continue  # fill words that refusal
         if (number, direction) in seen:
             return f"{number} {direction} is given twice"
@@ -707,7 +747,8 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         if why or stirred and (model or turned):
             out["refused"] += [(r, why or "ANSWER>ENTRY is for answers read in print") for r in items]
             continue
-        lines = [r for r in items if r[1:3] != SQUARES]
+        # the clued lights first: an unclued one is held to the letters they end on
+        lines = sorted((r for r in items if r[1:3] != SQUARES), key=lambda r: r[2] == UNCLUED)
         if pid in squares:
             puzzle[full_squares.KEY] = squares[pid]
         before = set(provenance.check(puzzle, apply_solution.hint_proves))
