@@ -54,6 +54,10 @@ assert {k for k, *_ in ac.CLASSES} - {"no-scan"} <= causes
 assert set(filer.REFUSALS) <= set(ac.CLASS), set(filer.REFUSALS) - set(ac.CLASS)
 v = filer.refuse({"number": 1}, "not-a-grid", "1x2")
 assert ac.verdict_class({"verdicts": [v]}, {}) == "not-a-grid"
+# A scan named by the wrong date counts under the date its own page prints, unless that date has its own scan.
+wrong = "TheGuardian1998UKEnglish/1998-12-26_762"
+assert ac.true_dated({"1998-12-26": wrong, "1998-12-24": "x/y"}) == {"1998-11-26": wrong, "1998-12-24": "x/y"}
+assert ac.true_dated({"1998-12-26": wrong, "1998-11-26": "x/z"}) == {"1998-11-26": "x/z"}
 try:
     filer.refuse({}, "made-up", "x")
     raise AssertionError("refuse took a cause REFUSALS lacks")

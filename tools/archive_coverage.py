@@ -182,6 +182,25 @@ def _item_off_media(item):
     return fetcher.item_row(item, json.loads(path.read_text()))
 
 
+@functools.cache
+def _true_dates():
+    """{"<item>/<slug>": ISO date} of the editions archive.org names by a date their own page contradicts
+    (tools/data/edition_dates.json)."""
+    path = Path(__file__).resolve().parent / "data" / "edition_dates.json"
+    return {ed: row["date"] for ed, row in json.loads(path.read_text(encoding="utf-8")).items()}
+
+
+def true_dated(editions):
+    """`editions` ({date: "<item>/<slug>"}) with each misnamed one moved to the date its page prints: the date in
+    its name then has no scan, and a date with a scan of its own keeps that."""
+    true = _true_dates()
+    out = {date: ed for date, ed in editions.items() if true.get(ed, date) == date}
+    for ed in editions.values():
+        if ed in true:
+            out.setdefault(true[ed], ed)
+    return out
+
+
 def scans(paper):
     """({date: "<item>/<slug>"} of every edition archive.org lists for
     `paper`, {year: listing cached}) from the cached item metadata: off the
@@ -211,7 +230,7 @@ def scans(paper):
         for i in issues:
             if any(p.item.match(i["identifier"]) for p in paper.also) and i.get("date"):
                 out.setdefault(i["date"][:10], f"{i['identifier']}/{i['identifier']}")
-    return out, listed
+    return true_dated(out), listed
 
 
 def failed_fetches():
