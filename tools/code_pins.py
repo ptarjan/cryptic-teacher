@@ -1488,6 +1488,10 @@ STANDS = {
     # page. Reasoned, not measured: the keys at the right are what the commit before stands as.
     "83ae0f89eb5cb5a3": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "0ba14e79695823ee": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # provenance.check takes two letters for a square of `solutions.proved` where its answers clash (Listener 4294). It asks only of a file with
+    # that key, which hand_answers writes and no read or join does, and says what it said where the answers agree. Reasoned, not measured.
+    "7d236646390f8661": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "8eba46324ec598d0": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

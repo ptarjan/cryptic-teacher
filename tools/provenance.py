@@ -1298,8 +1298,10 @@ def check(puzzle):
             findings.append(f"solutions.namedByLetters is {named!r}: it holds the counts agreed, solved and lights, "
                             f"on a published answer key")
     if "proved" in solutions:
-        held = {(x, y): ch for e in puzzle.get("entries") or [] if len(e.get("solution") or "") == e.get("length")
-                for (x, y), ch in zip(cells(e), e["solution"])}
+        held = {}       # where two answers clash, the across letter and then the down one
+        for e in sorted(puzzle.get("entries") or [], key=lambda e: str(e.get("direction"))):
+            for at, ch in zip(cells(e), e["solution"]) if len(e.get("solution") or "") == e.get("length") else ():
+                held[at] = ch if held.get(at, ch) == ch else held[at] + ch
         squares = (solutions["proved"] or {}).get("squares") or []
         if origin != "published" or not squares or any(held.get((s.get("x"), s.get("y"))) != s.get("letter") for s in squares):
             findings.append("solutions.proved lists squares of a published answer key, each with the letter the answers have there")

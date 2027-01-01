@@ -36,6 +36,8 @@ any of 68 pairs like (THESE - RUE) / 26 passed it together, and gave wrong lette
 in tools/data/lexicon.tsv's words 1 in 695,000 fits its light; of 8,631,840 like BASE + HENRY / 3 one does, itself.
 
 What it cannot judge is whether the clue says the sum: `why` says how it does, for the reviewer and the file.
+
+The squares that the print covers because two words clash there have a proof of their own: clashes().
 """
 import ast
 import collections
@@ -196,3 +198,41 @@ def proved(puzzle, letters, unread, proofs):
         if 26 ** max(checks, 0) * math.prod(shown[lid] for lid in group) < need:
             return None, f"the proofs of {', '.join(sorted(group))} could fit by luck: {checks} letters check them together"
     return out, None
+
+
+def clashing(puzzle):
+    """How many squares the preamble says take the clashing letters of two words (its `fullSquares` grant counts them), or None."""
+    counts = {g["count"] for g in puzzle.get("preambleGrants") or () if "fullSquares" in g["grants"] and "count" in g
+              and re.search(r"\bclash", g.get("words") or "", re.I)}
+    return counts.pop() if len(counts) == 1 and "sums" not in puzzle else None
+
+
+def clashes(puzzle, letters, unread, proofs):
+    """({(x, y): the across letter and the down one}, {entry id: its answer}, None) of the squares of `unread` that the print covers
+    where answers clash (Listener 4294 prints the first and last letters of a town on each, over each other), or ({}, {}, why).
+    `proofs` gives, of each light through such a square and no other, the letters entered (`is`) and how its clue leads to them (`why`).
+    They agree with every letter read, two answers differ in every covered square, and the squares are as many as the preamble says.
+    An answer wrong only in a covered square passes: `why` is for the reviewer, as in proved()."""
+    lights = {entry_id(e): (list(cells(e)), e["direction"]) for e in puzzle["entries"]}
+    if read := [at for at, said in sorted(unread.items()) if set(said) != {"?"}]:
+        return {}, {}, f"row {read[0][1] + 1} column {read[0][0] + 1} is read by one reader and not by another"
+    if len(unread) != clashing(puzzle):
+        return {}, {}, f"{len(unread)} squares are covered, and the preamble has answers clash in {clashing(puzzle)}"
+    if odd := sorted(set(proofs) ^ {lid for lid, (at, _) in lights.items() if set(at) & set(unread)}):
+        return {}, {}, f"the proofs are of the lights through a covered square, and of no other: {', '.join(odd)}"
+    held = {at: {} for at in unread}
+    for lid, proof in proofs.items():
+        if set(proof) != {"is", "why"} or not re.fullmatch("[A-Z]+", str(proof["is"])) or not str(proof["why"]).strip():
+            return {}, {}, f"the proof of {lid} needs `is`, its letters, and `why`"
+        path, way = lights[lid]
+        if len(path) != len(proof["is"]):
+            return {}, {}, f"{lid} is {proof['is']} by its proof, and the light has {len(path)} squares"
+        for at, ch in zip(path, proof["is"]):
+            if at in unread:
+                held[at][way] = ch
+            elif letters.get(at) != ch:
+                return {}, {}, f"{lid} is {proof['is']} by its proof, and row {at[1] + 1} column {at[0] + 1} is read {letters.get(at)}"
+    for (x, y), two in sorted(held.items()):
+        if set(two) != {"across", "down"} or two["across"] == two["down"]:
+            return {}, {}, f"no two answers clash at row {y + 1} column {x + 1}"
+    return {at: two["across"] + two["down"] for at, two in held.items()}, {lid: proof["is"] for lid, proof in proofs.items()}, None

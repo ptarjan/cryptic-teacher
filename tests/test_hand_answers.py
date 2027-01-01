@@ -838,6 +838,18 @@ check("an answer of other letters vouches for nothing",
       "not settled" in two({**jumbles, "2-down": {"from": "ATM", "steps": [{"op": "anagram"}]}})[2])
 check("nor does one whose change may put any letter there",
       "not settled" in two({**jumbles, "2-down": {"from": "TEN", "steps": [{"op": "substitution"}]}})[2])
+# A clue's word that only tools/data/lexicon_extra.tsv holds, with its dictionary, is a word; its near miss is none (Listener 4294).
+colleges = {"id": "times-1", "number": 1, "date": "2000-01-01", "dimensions": {"cols": 6, "rows": 1},
+            "entries": [entry(1, "across", 0, 0, "YEASTY", "")], "solutions": {"origin": "unsolved"}}
+
+
+def agreed(word):
+    return H.typed_answers(colleges, {r: sheet(["YEASTY"]) for r in "abc"}, "2000-01-02",
+                           altered={"1-across": {"from": word, "steps": [{"op": "substitution"}]}})
+
+
+check("a word a dictionary attests in the list of extra words passes", agreed("YEASAY")[2] is None and agreed("YEASAY")[0]["1-across"] == "YEASTY")
+check("one letter off a word, in no list, is still refused", "no word, and one letter off one: 1-across" in (agreed("YEASPY")[2] or ""))
 check("an answer with no steps files no alteration", altered({"1-down": {"from": "COW"}})[0] is None
       and "alteration" not in altered({"1-down": {"from": "COW"}})[1][1])
 check("and is refused where the print enters another", "enters otherwise" in altered({"1-down": {"from": "OWC"}})[0])
@@ -1017,6 +1029,51 @@ check("nor do answers of some of the lights", "does not show where an answer sta
 check("answers that do not fit together are refused", "no way of turning" in rings({**ROUND_THEM, "2-across": "EDXPQRST"}))
 check("so is one the print reads otherwise", "2-across EDCPQRSZ, given as EDCPQRST" in rings(
     ROUND_THEM, rows=("ABCPQ", "H#D#R", "GFEZS", "Y#U##", "XWV##")))
+
+# Squares the print covers because two answers clash there (Listener 4294): CAT across and SON down meet in one
+covered = {"id": "times-1", "number": 1, "title": "Towns", "date": "2000-01-01", "dimensions": {"cols": 3, "rows": 3}, "preamble": "Answers clash in the one cell.",
+           "preambleGrants": [{"grants": ["fullSquares"], "count": 1, "words": "the one cell where answers clash"}],
+           "entries": [{**entry(1, "across", 0, 0, "CAT", ""), "clue": {"text": "A pet"}}, {**entry(2, "down", 2, 0, "SON", ""), "clue": {"text": "A boy"}}],
+           "solutions": {"origin": "unsolved"}}
+CLASHING = {"1-across": {"is": "CAT", "why": "a pet"}, "2-down": {"is": "SON", "why": "a boy"}}
+
+
+def clash(proofs=(), said="???", of=covered, drop=()):
+    return proved_squares.clashes(of, {(0, 0): "C", (1, 0): "A", (2, 1): "O", (2, 2): "N"}, {(2, 0): list(said)},
+                                  {k: v for k, v in {**CLASHING, **dict(proofs)}.items() if k not in drop})
+
+
+check("a covered square takes the letters of its two answers, across first", clash() == ({(2, 0): "TS"}, {"1-across": "CAT", "2-down": "SON"}, None))
+check("a square one reader read is not covered", "read by one reader" in clash(said="??T")[2])
+check("as many squares are covered as the preamble says", "1 squares are covered" in clash(of={**covered, "preambleGrants": [{**covered["preambleGrants"][0], "count": 2}]})[2])
+check("a grant that says nothing of a clash is none", proved_squares.clashing({"preambleGrants": [{"grants": ["fullSquares"], "count": 1, "words": "one full cell"}]}) is None)
+check("each light through it needs a proof", "of no other: 2-down" in clash(drop=("2-down",))[2])
+check("a proof says why", "and `why`" in clash({"2-down": {"is": "SON", "why": " "}})[2])
+check("a proof fills its light", "has 3 squares" in clash({"2-down": {"is": "SONS", "why": "x"}})[2])
+check("a proof keeps to the letters read", "is read N" in clash({"2-down": {"is": "SOB", "why": "x"}})[2])
+check("answers that agree do not clash", "no two answers clash at row 1 column 3" in clash({"2-down": {"is": "TON", "why": "x"}})[2])
+
+
+def clash_filed(rows, put):
+    """What apply_grids says of `covered`'s printed solution `rows`, the filed puzzle in `put`."""
+    d = Path(tempfile.mkdtemp())
+    (d / "times-1.json").write_text(json.dumps(covered))
+    find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
+    writer, H.write_puzzle_file = H.write_puzzle_file, lambda path, puzzle: put.update(puzzle)
+    try:
+        got = H.apply_grids(None, [("times-1", "2000-01-02", "https://x.org/")], True, proofs_of={"1": CLASHING},
+                            typed={"times-1": {r: [{**sheet(rows)[0]}] for r in "abc"}})
+    finally:
+        H.puzzle_paths.find, H.write_puzzle_file = find, writer
+    return got["refused"][0][1] if got["refused"] else "filed"
+
+
+towns = {}
+check("answers that clash in a covered square are filed", clash_filed(("CA?", "##O", "##N"), towns) == "filed")
+check("both letters are in the square", towns.get("fullSquares") == [{"x": 2, "y": 0, "holds": "TS"}])
+check("each answer keeps its own", [e["solution"] for e in towns.get("entries", [])] == ["CAT", "SON"])
+check("the file says the print does not show them", (towns.get("solutions", {}).get("proved") or {}).get("squares") == [{"x": 2, "y": 0, "letter": "TS"}])
+check("and nothing in its evidence is at odds", not any("proved" in f for f in provenance.check(towns)))
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

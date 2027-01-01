@@ -149,7 +149,8 @@ square, and by nothing else (put_right). Where squares hold several letters the 
 
 A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
 lights (tools/proved_squares.py, which works them out and refuses any that leaves a choice or could fit by luck). It is never counted as
-read: the file lists it in `solutions.proved`.
+read: the file lists it in `solutions.proved`. So with the squares a print covers because two answers clash there, where the preamble
+counts them (Listener 4294): the proofs then give every answer through one, and the file has them in `fullSquares` too.
 
 A caption that misprints the number names a barred puzzle all the same where it gives the puzzle's title and its setter, and a number
 one figure or one swap of neighbours off (misnumbered: Listener 3492's solution is headed "4392: Crewel by Kea"). A grid is typed in the
@@ -1132,8 +1133,12 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
                 letters[x, y] = votes[0][0]
     if len(crossed) > 1:
         return None, sorted(typed), f"{len(crossed)} of the empty squares hold a cross, and the solver places one"
+    covered = {}    # the answers through squares the print covers where they clash
     if proofs:
-        by_sum, why = proved_squares.proved(puzzle, letters, unread, proofs)
+        if proved_squares.clashing(puzzle):
+            by_sum, covered, why = proved_squares.clashes(puzzle, letters, unread, proofs)
+        else:
+            by_sum, why = proved_squares.proved(puzzle, letters, unread, proofs)
         if why:
             return None, sorted(typed), why
         letters.update(by_sum)
@@ -1160,7 +1165,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if why:
         return None, sorted(typed), why
     fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
-    fill_.update({lid: cut.replace("/", "") for lid, cut in clashed.items()})
+    fill_.update({lid: cut.replace("/", "") for lid, cut in clashed.items()} | covered)
     if off := based_lights.faults(puzzle, fill_):
         return None, sorted(typed), "; ".join(off[:3])
     for e in puzzle["entries"]:
@@ -1175,7 +1180,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if why:
         return None, sorted(typed), why
     cut = {entry_id(e): "/".join(letters[c] for c in squares(e)) for e in puzzle["entries"]
-           if square_values.KEY in puzzle or bare & set(squares(e)) or any(len(letters[c]) > 1 for c in squares(e))} | clashed
+           if square_values.KEY in puzzle or bare & set(squares(e)) or any(len(letters[c]) > 1 for c in squares(e))} | clashed | covered
     if square_values.KEY in puzzle:     # an unclued light is cut a value a square too
         loose = {uid: "/".join(letters[c] for c in squares(light)) for uid, light in groups.unclued(puzzle)}
     if puzzle.get("numeric"):       # no word to be a letter off
@@ -1185,6 +1190,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     words = {k: word for k, word in words.items() if k not in based_lights.lights(puzzle)[0]}    # a number is no word
     doubtful = [] if replace else [k for k in archive.flagged_lights(
         words, archive.trove_solution_ocr.light_enums(annotation.puzzle_as_read(puzzle)["entries"]), puzzle["entries"]) if fill_[k] != own[k]
+        and words[k] not in clash_symbols.lexicon()    # a word a dictionary attests in lexicon_extra.tsv, which misread_word does not read
         and solved.get(k) != fill_[k]]    # its clue, solved by a person, has just the word printed
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
@@ -1488,6 +1494,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
         if clash_symbols.stated(puzzle):    # each square holds the whole word, a part of it in each answer
             puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
+        if clashing := {c: two for c, two in proved.items() if len(two) > 1}:
+            puzzle[full_squares.KEY] = [{"x": x, "y": y, "holds": two} for (x, y), two in sorted(clashing.items(), key=lambda kv: kv[0][::-1])]
         words, placed, visits, visited, summed, shared = None, {}, None, {}, {}, {}
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
         judged, bad, told = annotation.puzzle_as_read(puzzle), [], {} if rings else dict((lines_of or {}).get(str(puzzle["number"])) or {})
@@ -1741,7 +1749,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         out["done"].append((pid, f"{len(puzzle['entries'])} entries, {crossings} crossings; the grid printed on {day}, {url}, "
                                  f"typed alike by {', '.join(readers)}{', on the bars of the puzzle' if thick and 'bars' in puzzle and not bars_fault(puzzle, thick) else ''}"
                                  + ("; its number is blurred, and it is named by its letters" if named else "")
-                                 + (f"; {len(proved)} squares unread there and proved from their sums" if proved else "")
+                                 + (f"; {len(proved)} squares unread there and proved from their {'clashing answers' if clashing else 'sums'}" if proved else "")
                                  + ("; the square of the 1 reads I there, and the preamble has the numbers in turn" if figures else "")
                                  + (f"; {len(puzzle[full_squares.KEY])} squares show a sign there, for the words its note lists" if clash_symbols.stated(puzzle) else "")
                                  + ("; it shows each diagram's letters, as the kept fill lays them in every square, and the order they mix in "
@@ -1786,7 +1794,7 @@ def main(argv=None):
                                       "solution lists them, {number: {entry id: the entry whose clue it answers}}; the preamble "
                                       "must say that clues are misplaced (a clueElsewhere grant)")
     ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
-                                     '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
+                                     '{number: {entry id: {"is": sum, or the letters entered, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)
     if args.solutions:
         if args.grids or args.pages or args.file or args.squares or args.model or args.blog_post or args.replace or args.turn:
