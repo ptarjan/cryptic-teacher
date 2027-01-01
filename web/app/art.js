@@ -131,8 +131,9 @@ import { esc } from "./text.js";
 
   const CAPITAL = 0.72;    // a capital's height to its font's
   const LETTER_WIDE = 0.68;  // a letter's width to its font's, about
+  const NARROW = { I: 0.4 };  // and the letters much narrower: tools/drawn_art.py says the same
   const wordsBox = ({ shape, at: [x, y], turn, high }) => {
-    const w = shape.words.length * LETTER_WIDE * high / CAPITAL / 2, h = high / 2;
+    const w = [...shape.words].reduce((sum, c) => sum + (NARROW[c] || LETTER_WIDE), 0) * high / CAPITAL / 2, h = high / 2;
     return [[-w, -h], [w, -h], [w, h], [-w, h]].map((p) => put(times([1, 0, 0, 1, x, y], turned(turn)), p));
   };
   // [left, top, right, bottom] of what `shapes` draw.

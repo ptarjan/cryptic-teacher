@@ -26,6 +26,8 @@ KINDS = {"points": LINE | {"closed", "arrow"}, "path": LINE, "circle": LINE, "el
 NUMBER = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)", re.ASCII)
 TAKES = {"M": 2, "L": 2, "C": 6, "Q": 4, "A": 7, "Z": 0}
 CAPITAL, LETTER_WIDE = 0.72, 0.68
+#: The letters much narrower than that, which a numeral is made of (Listener 1508): at most this in any face the site is shown in.
+NARROW = {"I": 0.4}
 SAME = (1, 0, 0, 1, 0, 0)
 
 
@@ -157,7 +159,7 @@ def laid(shape, m=SAME):
     if "shapes" in shape:
         return [one for c in copies(shape) for inner in shape["shapes"] for one in laid(inner, times(times(m, c), placed(shape)))]
     if "words" in shape or "sign" in shape:
-        wide, high = (len(shape["words"]) * LETTER_WIDE * shape["size"] / CAPITAL / 2, shape["size"] / 2) if "words" in shape else (0.5, 0.5)
+        wide, high = (sum(NARROW.get(c, LETTER_WIDE) for c in shape["words"]) * shape["size"] / CAPITAL / 2, shape["size"] / 2) if "words" in shape else (0.5, 0.5)
         return [(shape, [([put(times(times(m, c), placed(shape, 1 if "words" in shape else None)), p)
                            for p in ((-wide, -high), (wide, -high), (wide, high), (-wide, high))], True)], 1) for c in copies(shape)]
     own = lines_of(shape)
