@@ -779,8 +779,7 @@
        "description": "`cited` only, its grid sheets of a map (Listener 1621, \"U83, V97\"): {sheet letter: \"x,y,cols,rows,EN\"}, its first column and row in the grid, its columns and rows, and the figures east and north of its top left square. A reference is the letter and those two figures, which rise to the right and up the page.",
        "type": "object",
        "minProperties": 1,
-       "additionalProperties": false,
-       "patternProperties": {"^[A-Z]$": {"type": "string", "pattern": "^\\d+,\\d+,[1-9]\\d?,[1-9]\\d?,\\d\\d$"}}
+       "additionalProperties": {"type": "string", "pattern": "^\\d+,\\d+,[1-9]\\d?,[1-9]\\d?,\\d\\d$"}
       },
       "labelled": {
        "description": "`cited` only: each line's `label` is the printed numbers of its two squares, in order, and what goes there is a form of the name its clue leads to, which the preamble says the puzzle explains (Listener 2100). The count is of the name, which a solved line has as `alteration.from`.",

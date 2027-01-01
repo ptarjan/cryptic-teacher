@@ -8,6 +8,7 @@ import file_typed_pages as typed
 import full_squares
 import groups
 import open_grid
+import puzzle_schema
 import solve_packet
 
 SAID = "In the clues, a square is denoted by two letters: its column's, then its row's."
@@ -193,6 +194,22 @@ def test_a_reference_may_be_a_sheet_of_a_map_with_a_figure_east_and_one_north():
     assert "M02 is the square 1,0" in solve_packet.open_way(p)
     # a page not filed as sheets reads no such reference
     assert open_grid.printed_refs(p["offGrid"][0]) == []
+
+
+def test_the_schema_takes_the_sheets_and_refuses_one_that_is_no_sheet():
+    """The write check reads the schema, which `faults` does not."""
+    def said(**sheets):
+        rule = puzzle_schema.SCHEMA["properties"]["openGrid"]
+        out = []
+        puzzle_schema._check({"way": "cited", "sheets": sheets}, rule, "$.openGrid", out)
+        return out
+    assert said(K="0,0,1,3,92", M="1,0,3,3,02") == []
+    assert said(K="0,0,1,3")
+    assert said()
+    # a sheet's name is open_grid's to check
+    p = sheet_page()
+    p["openGrid"]["sheets"]["KK"] = p["openGrid"]["sheets"].pop("K")
+    assert "cover each square of the grid once" in " | ".join(open_grid.faults(p))
 
 
 def test_the_sheets_cover_the_grid_and_the_clues_name_each_square_once():
