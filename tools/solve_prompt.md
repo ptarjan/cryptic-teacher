@@ -53,8 +53,8 @@ end with the confidence line, no summary.
 2. **Crossing pass.** Work the most-crossed entries.
 3. **Last few.** When the crossings refuse a parse, the parse is wrong.
 
-The check misses two wrong answers sharing a crossing letter, and an answer
-fitting letters without wordplay: an unparsed answer is suspect. A half-parse is unparsed: each half of a double
+The check misses two wrong answers sharing a crossing letter, and any
+unparsed answer: suspect it and, if no word, its crossings. A half-parse is unparsed: each half of a double
 definition must define the answer alone; a homophone needs a second, differently spelled word;
 a clue with missing letters restored must make sense throughout.
 Before settling for a half-parse, cryptic or double definition, or unclued light off the shared theme, try other fitting words and spellings for letter wordplay.
