@@ -592,6 +592,13 @@ digit in a square that no other light crosses is not seen there, so the solver w
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
 jigsaw's (`cluesUnplaced`).
 
+A ladder whose preamble says each rung has letters "in common with the next" (`unclued_counts.RUNG_LADDER`, Listeners 529,
+551) is a `looseClues` page whose lines are its rungs in order, their text as printed. A line that starts with a light's
+name ("1d.", "26A.") places its word there; one that says no more is `noAnswer`, and one that names no light is a rung the
+diagram does not hold, `notEntered`. `ladder_misfit` and `loose_faults` hold the names to the lights one for one, each of the
+rung's length, and to the numbers of rungs placed and clued where the preamble gives them. A run of two squares between two
+rungs is no light (`unnumberedRuns`).
+
 Where the preamble says some answers are not for entry (Listener 1146's word ladder, whose verbal clues are bridges between
 the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light
 names it. The key is refused where the printed preamble does not say so. Where the preamble says those answers, split in twos, give the

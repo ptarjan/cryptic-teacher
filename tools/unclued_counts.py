@@ -321,6 +321,46 @@ def words_make_longer(text, clued, sizes):
     return total == clued
 
 
+#: A word ladder whose rungs are told apart by the words' letters (Listeners 529, 551): every light is a rung, a line that
+#: starts with a light's name places its word there, and a line with none is a rung the diagram does not hold.
+RUNG_LADDER = re.compile(r"\brungs?\b.{0,60}?\b(?:\w+)\s+of\s+its\s+(\w+)\s+letters\s+in\s+common\s+with\s+the\s+next\b", re.I)
+#: How many rungs the diagram holds and how many of those are clued, where the preamble says.
+RUNGS_HELD = re.compile(r"\bof\s+the\s+([\w-]+)\s+in\s+the\s+diagram,\s+clues\s+are\s+given\s+for\s+the\s+([\w-]+)\b", re.I)
+#: The light a ladder's line names first: "1d.", "26A."
+RUNG_PLACE = re.compile(r"^\s*(\d{1,2})\s*([AaDd])\b\.?")
+
+
+def rung_place(line):
+    """(number, "across" or "down") of the light a ladder's `line` starts by naming, and whether that name is all it
+    says; None where it names none."""
+    text = (line.get("clue") or {}).get("text") or ""
+    if not (m := RUNG_PLACE.match(text)):
+        return None
+    return (int(m[1]), "across" if m[2].lower() == "a" else "down"), not text[m.end():].strip()
+
+
+def ladder_misfit(text, lines, sizes):
+    """Why `lines` and the lights (`sizes`) are not the RUNG_LADDER the preamble `text` tells, or None: every line is a
+    rung; each light is named by one line, and has the letters the preamble gives a rung; a line that only names its
+    light has no answer of its own, and one that names none is not entered."""
+    letters = number(RUNG_LADDER.search(text)[1])
+    if odd := sorted({size for size in sizes if size != letters}):
+        return f"a light of {odd[0]} letters, where a rung has {letters}"
+    at = [rung_place(line) for line in lines]
+    for line, place in zip(lines, at):
+        want = (False, True) if place is None else (place[1], False)
+        if (bool(line.get("noAnswer")), bool(line.get("notEntered"))) != want:
+            return f"the ladder's line {line['clue']['text']!r} is marked otherwise than its words say"
+    named = [place[0] for place in at if place]
+    if len(named) != len(sizes) or len(set(named)) != len(named):
+        return f"{len(sizes)} lights, where the ladder names {len(set(named))} in {len(named)} lines"
+    if said := RUNGS_HELD.search(text):
+        clued = sum(1 for place in at if place and not place[1])
+        if (number(said[1]), number(said[2])) != (len(named), clued):
+            return f"{len(named)} rungs placed, {clued} of them clued, where the preamble says {said[1]} and {said[2]}"
+    return None
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -334,6 +374,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     if lines and all(line.get("noAnswer") for line in lines):
         return None  # the paragraphs of a running text, which does not say how many clues it holds
     text = " ".join(str(preamble or "").split())
+    if RUNG_LADDER.search(text):
+        return ladder_misfit(text, lines, sizes)
     if by_routes(text, lines, sizes):
         return None
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]

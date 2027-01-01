@@ -1045,6 +1045,11 @@ STANDS = {
     # no scan read or join holds. Reasoned, not measured on kept results.
     "7907075ba70076c0": "f981656b5c274eba",  # the readKey: laptop_ocr.read_key, warm_first
     "a2b62a6363af4e82": "aef6d65f92e3f11c",  # file_gale_listener's join_key
+    # A rung ladder (unclued_counts.RUNG_LADDER): loose_misfit, loose_faults and idle_twos act another way only on a
+    # preamble that tells one, which only a typed Listener page prints. So no kept read or join changes. Reasoned, not
+    # measured on kept results. The keys named are those of master before the edit.
+    "91716f71dfed80d9": "8168dee22a89dede",  # the readKey: laptop_ocr.read_key, warm_first
+    "3e943ba3ec249017": "de2f0e299553957f",  # file_gale_listener's join_key
 }
 
 

@@ -2556,7 +2556,10 @@ def idle_twos(rows, numbers, clued, preambles, none=False, rowed=()):
     no clue or no number (MAY_BE_BARE), or the page prints none (`none`): the page numbers its lights. A run of `rowed`,
     the lights a person saw with no clue (seen_rows), is a light."""
     import reconstruct_grid as rg
-    if not none and (not preambles or any(not p or MAY_BE_BARE.search(p) for p in preambles)):
+    # A rung ladder's preamble gives every light the letters of a rung, so no run of two is one, whatever else it says.
+    rungs = [p and unclued_counts.RUNG_LADDER.search(" ".join(p.split())) for p in preambles or ()]
+    ladder = bool(rungs) and all(m and (unclued_counts.number(m[1]) or 0) > 2 for m in rungs)
+    if not none and not ladder and (not preambles or any(not p or MAY_BE_BARE.search(p) for p in preambles)):
         return []
     lights = rg.light_cells(rows)
     has = {k: f"{numbers.get(c[0])}-{k[1]}" in clued for k, c in lights.items()}
@@ -4413,6 +4416,10 @@ def ladder_lines(lines, preamble):
     out names one of the page's own titles ("The H.C.F. clues are ... not required in the diagram", Listener 492), they are
     the answers of the lines under it. Any other page's are returned as they are."""
     import puzzle_integrity
+    if unclued_counts.RUNG_LADDER.search(" ".join((preamble or "").split())):
+        at = [unclued_counts.rung_place(line) for line in lines]
+        return [{**line, **({"notEntered": True} if place is None else {"noAnswer": True} if place[1] else {})}
+                for line, place in zip(lines, at)]
     if not puzzle_integrity.NOT_ENTERED.search(preamble or ""):
         return lines
     if puzzle_integrity.CLUED_UNENTERED.search(preamble):

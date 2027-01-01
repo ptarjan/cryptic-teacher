@@ -645,6 +645,20 @@ def test_a_word_ladders_lines_are_marked_by_the_places_they_print():
     assert typed.ladder_lines(lines[:2], "Each clue is a synonym of the word, which must be entered.") == lines[:2]
 
 
+def test_a_rung_ladder_places_every_light_once_and_keeps_the_other_rungs_out():
+    said = ("Each rung has five of its six letters in common with the next. Of the two in the diagram, clues are given "
+            "for the one which is only half-checked.")
+    lines = typed.ladder_lines([{"clue": {"text": t}} for t in ["1d. Authorised trade.", "Asthmatic.", "26A."]], said)
+    assert [(x.get("noAnswer"), x.get("notEntered")) for x in lines] == [(None, None), (None, True), (True, None)]
+    assert loose_misfit(said, lines, [6, 6]) is None
+    assert "5 letters" in loose_misfit(said, lines, [6, 5])
+    assert "3 lights" in loose_misfit(said, lines, [6, 6, 6])
+    assert "preamble says" in loose_misfit(said.replace("for the one", "for the two"), lines, [6, 6])
+    assert "marked otherwise" in loose_misfit(said, [lines[0], {"clue": {"text": "Asthmatic."}}, lines[2]], [6, 6])
+    twice = [lines[0], lines[2], {"clue": {"text": "1D."}, "noAnswer": True}]
+    assert "names 2 in 3" in loose_misfit(said, twice, [6, 6])
+
+
 def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():
     view = annotation.view_puzzle(made())
     lines = "".join(page_puzzle.line_list(view, True))
