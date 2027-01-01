@@ -411,6 +411,8 @@ itself, not its pronunciation.
 Where the letters of one sound share a square (Listener 2333: COUGH as K/O/F, SOUND as S/OW/N/D), that square is in `fullSquares`
 under a `preambleGrants` row that quotes the preamble, beside `respelt`. The page speaks of stress marks unless every light is
 solved and none holds one.
+A printed solution of such a page is typed as it is drawn, accents, schwas and joined letters (œ, two letters of one square) and all,
+and `hand_answers.py --grids` reads it so (`as_said`, Listener 2300).
 A puzzle whose answers put every space, apostrophe, hyphen and exclamation mark in a square of its own (Listener 2858,
 "All-Inclusive": JUDGES' RULES in thirteen) files `punctuationSquares`: `{"seen": "The Listener, 7 August 1986, p38, the printed
 solution"}`, `seen` where the print shows it, the preamble or the printed solution. A person files it; no run or fill can. A

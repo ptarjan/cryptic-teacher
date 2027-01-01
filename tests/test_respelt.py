@@ -12,6 +12,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import apply_solution
+import hand_answers
 import puzzle_integrity
 import puzzle_schema
 import source_rows
@@ -63,6 +64,15 @@ same("the key with no such answer", ["drop the key" in w for w in flags(SAID, li
 for key in ("numeric", "digits", "symbols", "lettersAsNumbers", "alphabet"):
     same(f"never beside {key}", ["beside" in w for w in flags({**SAID, key: True}, {**light("ABC"), "solution": None})], [True])
 same("the schema has the step", "respelling" in puzzle_schema.SCHEMA["$defs"]["alterationOp"]["enum"], True)
+
+# Listener 2300: the printed grid's sounds, typed as they are drawn
+GRANTED = {**SAID, "preambleGrants": [{"grants": ["fullSquares"], "words": WORDS}]}
+same("a typed grid of sounds is read as its file holds them",
+     hand_answers.typed_squares(GRANTED, {"grid": ["\u0259\u0101*\u2019", "\u0153b#?"], "multi": [[1, 3, "sh"]]}),
+     ([["E", "A", "SH", "'"], ["OE", "B", "#", "?"]], None))
+same("two letters in a square want the grant", hand_answers.typed_squares(SAID, {"grid": ["\u0153b"]})[0], None)
+same("a figure is no sound", hand_answers.typed_squares(GRANTED, {"grid": ["a1"]}), (None, "row 1 column 2 is typed '1', no letter, stress mark or hyphen"))
+same("a plain puzzle's grid is taken as typed", hand_answers.typed_squares(PLAIN, {"grid": ["\u0259"]}), (["\u018f"], None))
 
 APP = """
 import { S } from "./web/app/state.js";

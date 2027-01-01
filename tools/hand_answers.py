@@ -765,10 +765,35 @@ CROSS_PLACED = re.compile(r"\bplace (?:the|a) cross in the (?:\w+ )?square\b", r
 SEVERAL = re.compile(r"[A-Z]{2,4}|-?\d{1,3}")
 
 
+#: The joined letters a dictionary writes one sound with: two letters in one square.
+JOINED = str.maketrans({"\u0152": "OE", "\u00c6": "AE"})
+
+
+def as_said(puzzle, rows, multi):
+    """(rows, multi, None) of a grid of sounds (`respelt`, Listener 2300) as its file holds them: no accent over a letter, a schwa
+    as E (source_rows.said_letters), a joined letter as the two it is, which only a page granted `fullSquares` may hold; else
+    (None, None, why), which names a square whose print is no letter, stress mark or hyphen."""
+    out, held = [], [[y, x, source_rows.said_letters(str(said).upper().translate(JOINED))] for y, x, said in multi]
+    for y, row in enumerate(rows, 1):
+        out.append("")
+        for x, ch in enumerate(row, 1):
+            said = ch if ch in "#?*" else source_rows.said_letters(ch.translate(JOINED))
+            if not said:
+                return None, None, f"row {y} column {x} is typed {ch!r}, no letter, stress mark or hyphen"
+            if len(said) > 1:
+                held.append([y, x, said])
+            out[-1] += "*" if len(said) > 1 else said
+    return out, held, None
+
+
 def typed_squares(puzzle, grid):
     """(the rows of a reader's `grid`, each square's print, None), or (None, why). A square of several characters is typed `*` and
     said in `multi` ([[row, column, "10"], ...], from 1); only a puzzle whose preamble grants `fullSquares` may have one."""
     rows, multi = [str(r).upper() for r in grid.get("grid") or ()], grid.get("multi") or []
+    if source_rows.respelt(puzzle):
+        rows, multi, why = as_said(puzzle, rows, multi)
+        if why:
+            return None, why
     if not multi:
         return rows, None
     if not full_squares.granted(puzzle):
@@ -803,6 +828,7 @@ def typed_grid(puzzle, grids):
     own = source_rows.high_figures(puzzle) if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
     minus = "-" if source_rows.symbols_waived(puzzle) else ""
     sign = clash_symbols.SIGN if clash_symbols.stated(puzzle) else ""
+    own += source_rows.RESPELT_MARKS.replace("-", r"\-") if source_rows.respelt(puzzle) else ""
     if any(re.search(f"[^{own}{'0-9' if figures else ''}#?{sign}{minus}]", ch) for r in rows for ch in r):
         return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
     if "bars" in puzzle:
