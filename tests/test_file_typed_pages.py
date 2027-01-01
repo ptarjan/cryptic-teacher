@@ -6109,5 +6109,16 @@ def test_three_who_type_one_setter_outrank_the_index():
     assert typed.printed_setter({"opus": "Afrit", "look third": "AFRIT"}, readers) is None
 
 
+def test_a_count_two_readers_type_with_no_word_is_their_line_on_every_path():
+    read = {"1-across": ("", "8"), "13-across": ("Snakes seen beside dead aquatic plant", "5")}
+    readings = {"opus": read, "sonnet": dict(read)}
+    alone = typed.count_alone(readings, {})
+    assert alone == {"1-across"}
+    clues, _, _, lines = typed.settled(readings, alone=alone)
+    assert not lines and clues["1-across"] == ("", "8")
+    settle = Path(typed.__file__).read_text(encoding="utf-8").split("    def settle(pid,")[1]
+    assert "alone = alone_lines(alone, " in settle.split("settled(readings, own, prints")[0]
+
+
 if __name__ == "__main__":
     _calls.run(globals())

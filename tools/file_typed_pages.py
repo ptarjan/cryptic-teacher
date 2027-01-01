@@ -12297,6 +12297,8 @@ def main(argv=None):
         for light, (text, _, why) in weighed_of.get(pid, {}).items():
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
+        # a count two readers type with no word is the light's whole line on every path, a row to say why or none
+        alone = alone_lines(alone, [d / f"{stem_of[pid]}.txt" for d in pages[pid].values()], own or {})
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted, witness)
         for light in cited & {*(clues or ())} if not lines else ():  # the bracket stays on the words whatever writes them
             text, why = clues[light][0], "a figure that names another light, typed alike on a page that prints no counts"
