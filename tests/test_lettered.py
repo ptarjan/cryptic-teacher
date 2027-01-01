@@ -94,6 +94,18 @@ def test_one_run_of_letters_leaves_runs_of_two_out():
     assert "neither a number nor a letter" in page(longer, {k: "A clue" for k in lit if k[0] != "f"})[1]
 
 
+def test_runs_of_two_that_the_preamble_counts_are_lights():
+    lit = typed_forms.lettered_lights(ROWS, ONE_RUN)
+    clues = {k: f"A clue to {k[0]} {k[1]}" for k in lit}
+    puzzle, why = page(ONE_RUN, clues, preamble="There are two unclued lights of 2 digits.")
+    assert why is None and faults(puzzle) == [], (why, faults(puzzle))
+    pairs = [e for e in puzzle["entries"] if e["length"] == 2]
+    assert [(e["position"], e["direction"], e["clue"]) for e in pairs] == [
+        ({"x": 4, "y": 0}, "down", {"missing": True}), ({"x": 1, "y": 4}, "down", {"missing": True})]
+    assert not puzzle.get("unnumberedRuns")
+    assert "counts 3 unclued lights" in page(ONE_RUN, clues, preamble="There are three unclued lights of 2 digits.")[1]
+
+
 def test_letters_beside_numbers():
     mixed = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (0, 3): 4, (0, 5): "x", (1, 0): 5, (2, 0): 6, (2, 4): 7, (3, 0): 8, (4, 0): "y",
              (5, 0): 9, (5, 3): 10}

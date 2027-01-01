@@ -2272,6 +2272,11 @@ def lengths_of(rows):
 ISOLATED = re.compile(r"\bisolated\s+(?:cells?|squares?)\b", re.IGNORECASE)
 
 
+#: A preamble that leaves one square for the solver to fill though no light enters it (Listener 2309, "Solvers may complete the
+#: diagram by putting in the unchecked square the square root of (G - N)").
+ONE_LEFT = re.compile(r"\bcomplete\s+the\s+(?:diagram|grid)\s+by\s+putting\s+in\s+the\s+unchecked\s+square\b", re.IGNORECASE)
+
+
 #: A preamble that says the lights run no usual way, so the finished diagram has nothing to bar: knight's moves (Listener
 #: 1590), the code square (3473), directions the solver must work out (3196), circles and the like. A preamble that only
 #: leaves the bars to the solver ("enter bars", "bars need not be added") does not count: its solution has bars, so a
@@ -2291,7 +2296,7 @@ def next_to_unmarked(rows, preamble=None):
 
 def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     """Why a typed barred grid does not fit the typed `clues` ({light: (text, count)}), or None: each on a light, each
-    count filling it, no open cell in no light (but where the `preamble` says there are such, ISOLATED, or they are exactly the `boxed`; two of
+    count filling it, no open cell in no light (but where the `preamble` says there are such, ISOLATED, or that there is one, ONE_LEFT, or they are exactly the `boxed`; two of
     those that adjoin are a run of the grid no clue is for), no stray bar."""
     import reconstruct_grid as rg
     lengths = lengths_of(rows)
@@ -2305,7 +2310,8 @@ def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     if clued := sorted(set(pairs) & set(clues), key=fgl.order):
         return f"squares seen boxed in are a clue's light: {clued}"
     lone = set(boxed) - {c for cells in pairs.values() for c in cells}
-    if {tuple(c) for c in fgl.unlit(rows)} != lone and not ISOLATED.search(preamble or ""):
+    dark = {tuple(c) for c in fgl.unlit(rows)}
+    if dark != lone and not ISOLATED.search(preamble or "") and not (len(dark) == 1 and not lone and ONE_LEFT.search(preamble or "")):
         return "the open cells of the typed grid in no light are not the squares seen boxed in"
     if next_to_unmarked(rows, preamble):
         return "the typed grid has next to no bar or block and the preamble does not say the page leaves them out"

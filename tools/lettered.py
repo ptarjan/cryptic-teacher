@@ -14,6 +14,8 @@ file_typed_pages.py files by it.
 """
 import re
 
+import enumeration
+
 #: A printed number with a half.
 HALF = re.compile(r"\d{1,2}½")
 #: A square named by where it stands, "A1": a letter for its row, A on the top one and no I, and its column's number (Listener
@@ -142,6 +144,18 @@ def cased(rows):
         name.swapcase() != name and name.swapcase() in every and not GREEK.fullmatch(name) for name in every)
 
 
+#: A preamble that counts the lights of two squares the page prints no letter or clue for (Listener 1982, "There are eight unclued
+#: lights of 2 digits").
+TOLD_PAIRS = re.compile(r"\b(\d{1,2}|%s)\s+unclued\s+lights\s+of\s+(?:2|two)\s+(?:digits|figures|letters)\b"
+                        % "|".join(enumeration.NUMBER_WORDS), re.IGNORECASE)
+
+
+def told_pairs(preamble):
+    """How many lights of two squares with no clue the `preamble` counts (TOLD_PAIRS), 0 where it counts none."""
+    m = TOLD_PAIRS.search(preamble or "")
+    return 0 if m is None else int(m[1]) if m[1].isdigit() else enumeration.NUMBER_WORDS[m[1].lower()]
+
+
 def name_of(rows, y, x, way):
     """The name `rows` prints for the light that runs `way` from the square (y, x), or None."""
     said = names(rows[y][x])
@@ -192,9 +206,12 @@ def faults(puzzle, lights):
     if idle := [name for name in every if name not in used]:
         out.append(f"no light starts at the letter {idle[0]!r}")
     nameless = {(e["direction"], e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"] if "unnumbered" in e}
+    pairs, told = sum(len(cells) == 2 and (way, *cells[0]) in nameless for way, cells in lights), told_pairs(puzzle.get("preamble"))
+    if pairs and told and pairs != told:
+        out.append(f"the preamble counts {told} unclued lights of two squares, and {pairs} are `unnumbered`")
     for way, cells in lights:
         if (way, *cells[0]) in nameless:
-            if name_of(rows, *cells[0], way) or rows[cells[0][0]][cells[0][1]].isdigit() or len(cells) < 3:
+            if name_of(rows, *cells[0], way) or rows[cells[0][0]][cells[0][1]].isdigit() or len(cells) < (2 if told else 3):
                 out.append(f"the {way} light at row {cells[0][0] + 1}, column {cells[0][1] + 1} is `unnumbered`, and has a name or is a run of two")
         elif not rows[cells[0][0]][cells[0][1]].isdigit() and not name_of(rows, *cells[0], way):
             out.append(f"the {way} light at row {cells[0][0] + 1}, column {cells[0][1] + 1} has neither a number nor a letter")

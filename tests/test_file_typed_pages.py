@@ -3859,6 +3859,13 @@ def test_a_square_in_no_light_is_let_stand_only_where_the_preamble_says_so():
     assert boxed == {(0, 0)}, boxed
     assert "in no light" in typed.typed_fit(fgl, rows, clues, "Solve.")
     assert typed.typed_fit(fgl, rows, clues, "The initial goes in one of the isolated cells.") is None
+    # one square left to the solver is carried as one, and never as two
+    said = "Solvers may complete the diagram by putting in the unchecked square the square root of (G - N)."
+    assert typed.typed_fit(fgl, rows, clues, said) is None
+    two = ["+..", "..b", ".r."]
+    assert set(fgl.unlit(two)) == {(0, 0), (2, 2)}
+    assert "in no light" in typed.typed_fit(fgl, two, {}, said)
+    assert "in no light" in typed.typed_fit(fgl, rows, clues, "Each unchecked square holds a prime.")
 
 
 def test_a_numbered_light_with_no_clue_needs_a_row_or_a_preamble_that_counts_it():

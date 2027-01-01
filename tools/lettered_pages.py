@@ -204,7 +204,7 @@ def joined_letters(preamble, printed):
 def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=None):
     """(the unsolved puzzle, None) of a page that prints letters in squares in place of numbers, or of some of them
     (tools/lettered.py), each clue of `laid` under our number for its light; or (None, why). A run of two squares with no
-    letter is no light, and a longer one is a light only where the settled line names it, `bare` ((row, col, way)): it is `unnumbered`.
+    letter is no light, but where the preamble counts such lights (lettered.told_pairs) and there are that many, and a longer one is a light only where the settled line names it, `bare` ((row, col, way)): it is `unnumbered`.
     A light with a letter and no clue is one the page prints none for only where a clue or the preamble uses its letter, or a row
     of what was `seen` on the whole page ({light: (the name before it in its list, the one after)}, seen_rows) says so. A square its bars shut on
     both sides is a light of one square where a clue is under its letter, or its letter is used and names no other.
@@ -214,10 +214,13 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     import reconstruct_grid as rg
     names, clues, runs, unnamed = lettered.print_labels(rows, numbers), laid["clues"], [], {}
     at = lettered.numbers(names)
-    for (_, way), cells in rg.light_cells(rows).items():
-        if cells[0] in numbers and (names[cells[0][0]][cells[0][1]].isdigit() or lettered.name_of(names, *cells[0], way)):
-            continue
-        if (*cells[0], way) in bare and len(cells) > 2:
+    nameless = [(way, cells) for (_, way), cells in rg.light_cells(rows).items() if not (
+        cells[0] in numbers and (names[cells[0][0]][cells[0][1]].isdigit() or lettered.name_of(names, *cells[0], way)))]
+    told = lettered.told_pairs(preamble)
+    if told and told != (found := sum(len(cells) == 2 for _, cells in nameless)):
+        return None, f"the preamble counts {told} unclued lights of two squares, and the typed grid has {found} with no letter"
+    for way, cells in nameless:
+        if (told and len(cells) == 2) or ((*cells[0], way) in bare and len(cells) > 2):
             unnamed[cells[0], way] = None
             continue
         if len(cells) > 2:
