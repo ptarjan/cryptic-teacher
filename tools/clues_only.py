@@ -1297,6 +1297,20 @@ def _own_slots(record):
     return numbered_slots(_drawn(record), _bare_runs(record))
 
 
+def _in_full(word, answers):
+    """A jigsaw answer's letters: "&" counts as "and", a mark as the letters its one square holds."""
+    return "".join((answers.get("squares") or {}).get(ch, ch) for ch in word.replace("&", "AND"))
+
+
+def _counted_over(puzzle, parts, answers):
+    """A jigsaw's `preambleGrants` where its counts alone say that squares take several letters
+    (preamble_grants.BY_COUNTS): the lights whose count is over their squares."""
+    from groups import entry_id
+    lights = {entry_id(e): len(_in_full(parts[entry_id(e)][1], answers)) for e in puzzle["entries"]
+              if set(parts[entry_id(e)][1]) & set(answers.get("squares") or ())}
+    return [{"grants": ["fullSquares"], "why": "counts", "lights": lights}] if lights else None
+
+
 def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
@@ -1307,7 +1321,8 @@ def fit_jigsaw(record, answers):
     answer's leader carries the clue and the whole count; its continuation
     reads "See N", the shape every book's linked lights take. The part map is
     {entry id: (clue index, letters in that light)}, how apply_solution hands
-    each light its share of the answer."""
+    each light its share of the answer. `answers["squares"]` are the letters a
+    mark in an answer stands for, one square's (apply_solution.squares_marked)."""
     import enumeration
     import jigsaw_fit
     from groups import entry_id
@@ -1315,7 +1330,7 @@ def fit_jigsaw(record, answers):
     if len(given) != len(lights):
         return None, None, [f"{len(given)} answers for {len(lights)} jigsaw clues"]
     off = [(n, light, word) for n, (light, word) in enumerate(zip(lights, given), 1)
-           if light.get("length") and light["length"] != len(word.replace("&", "AND"))]
+           if light.get("length") and light["length"] != len(_in_full(word, answers))]
     # A misprinted count is excused only where the grid's lights prove there is one, and no more often.
     if off and len(off) != misprinted_counts(record):
         n, light, word = off[0]
@@ -1404,7 +1419,9 @@ def _jigsaw_build(record, answers):
                       if b["book_index"] == index)
     dims = record["dimensions"]
     # An "&" square counts as "and", so that light's count is not its squares: build cuts no words from it.
-    signs = {(e["number"], e["direction"]): e["enumeration"] for e in entries if "&" in parts[entry_id(e)][1]}
+    # So is a light's with a square of several letters.
+    signs = {(e["number"], e["direction"]): e["enumeration"] for e in entries
+             if {"&", *(answers.get("squares") or ())} & set(parts[entry_id(e)][1])}
     for e in entries:
         if (e["number"], e["direction"]) in signs:
             e["enumeration"] = None
@@ -1420,6 +1437,8 @@ def _jigsaw_build(record, answers):
         puzzle["preamble"] = record["preamble"]
     if record.get("bars"):
         puzzle["bars"] = list(record["bars"])
+    if full := _counted_over(puzzle, parts, answers):
+        puzzle["preambleGrants"] = full
     puzzle["_parts"] = parts
     _mark_mirror(puzzle, record)
     return puzzle, []

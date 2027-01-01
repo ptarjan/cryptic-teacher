@@ -3179,6 +3179,17 @@ def promote_clues_only(record, fill):
     return puzzle, by_id, []
 
 
+def squares_marked(words):
+    """(words, {mark: letters}): answers cut at their squares ("DASH/B/O/A/R/D"), each square of several letters one
+    mark, a Greek capital, so that a jigsaw is fitted a mark a square. An answer given whole stays as it is."""
+    marks, out = {}, []
+    for word in words:
+        cut = [normalise(part) for part in word.split("/")]
+        out.append("".join(part if len(part) == 1 else marks.setdefault(part, chr(0x391 + len(marks))) for part in cut)
+                   if len(cut) > 1 else None)
+    return out, {mark: letters for letters, mark in marks.items()}
+
+
 def promote_jigsaw(record, fill):
     """promote_clues_only for a jigsaw (`cluesUnplaced`): the fill is
     {"unplaced": [...]}, one answer per clue in the printed order; the answers
@@ -3191,7 +3202,8 @@ def promote_jigsaw(record, fill):
                              "the file lists them, and \"perimeter\" beside it, the words a perimetrical "
                              "jigsaw's edge reads")]
     given = fill["unplaced"]
-    answers = {"unplaced": [entered_letters(record, v) for v in given]}
+    marked, squares = squares_marked([str(v.get("answer") if isinstance(v, dict) else v) for v in given])
+    answers = {"unplaced": [mark or entered_letters(record, v) for mark, v in zip(marked, given)], "squares": squares}
     if fill.get("perimeter"):
         answers["perimeter"] = fill["perimeter"]
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)

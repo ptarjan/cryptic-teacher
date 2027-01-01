@@ -174,6 +174,19 @@ if problems or sorted(w for n, w in parts.values() if BOOK[n] == "PROPHETPROFIT"
         or len(entries) != len(BOOK) + 1:
     fails.append(f"a clue's two answers did not take two lights: {problems or parts}")
 
+# A square that holds several letters is marked by the slashes of the fill, and the counts over their squares prove it
+# (Chambers Araucaria 2, 83: BALDERDASH in seven squares).
+CUT = ["A/DASH/C/D/E/F/G", "H/DASH/J/K/L/M/N", *ANSWERS[2:]]
+record, problems = held(GRID, [w.replace("/", "") for w in CUT], LABELS)
+puzzle, by_id, more = apply_solution.promote_clues_only(record, {"unplaced": [{"answer": a} for a in CUT]})
+if problems or more or puzzle["preambleGrants"] != [
+        {"grants": ["fullSquares"], "why": "counts", "lights": {"1-across": 10, "5-across": 10}}] \
+        or by_id["1-across"]["answer"] != CUT[0] or puzzle["entries"][0]["clue"].get("enumeration") != "10":
+    fails.append(f"squares of several letters in a jigsaw: {problems or more or puzzle.get('preambleGrants')}")
+CUT[0] = "AB/DASH/C/D/E/F/G"
+if not apply_solution.promote_clues_only(record, {"unplaced": [{"answer": a} for a in CUT]})[2]:
+    fails.append("a cut answer longer than its count was taken")
+
 if fails:
     print("FAIL test_printed_jigsaw:\n  " + "\n  ".join(fails))
     sys.exit(1)

@@ -2828,6 +2828,7 @@ tree.
   place of `words` (`preamble_grants.counted_problems`). `preambleUnread` on it says the preamble is still to be read. A complete fill,
   its long answers cut at their squares, files the squares where every crossing agrees and no other cut does with as few
   (`full_squares._counted_unproved`).
+  A book's jigsaw solved with such answers ("B/A/L/D/E/R/DASH") has the grant filed from its counts (`clues_only._counted_over`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 
