@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -2916,6 +2916,62 @@ def maze_walks(run, n, size, bars):
     return [walk for to in onward for walk in maze_walks([*run, to], n, size, bars)]
 
 
+#: A `boustrophedon` page (Listener 4021): "Clues to the maze are given in order, starting at 1 down, and entries continue in
+#: boustrophedon style, later switching to across."
+BOUSTROPHEDON = re.compile(r"\bclues\b[^.]*\bgiven\s+in\s+order,\s+starting\s+at\s+1\s+down,\s+and\s+entries\s+continue\s+in\s+boustrophedon\s+"
+                           r"style\b[^.]{0,30}?\bswitching\s+to\s+across\b", re.I)
+
+
+def boustrophedon_track(size):
+    """The squares a `boustrophedon` page's entries fill, in turn: the columns from the left, the first downwards and each the
+    other way from the one before, then the rows from the corner the last column ends in, the first leftwards."""
+    cols, rows = size
+    down = [(x, y) for x in range(cols) for y in (range(rows) if x % 2 == 0 else range(rows - 1, -1, -1))]
+    ys = range(rows) if cols % 2 == 0 else range(rows - 1, -1, -1)
+    return down + [(x, y) for k, y in enumerate(ys) for x in (range(cols - 1, -1, -1) if k % 2 == 0 else range(cols))]
+
+
+def boustrophedon_faults(puzzle):
+    """What is wrong with a `boustrophedon` page, solved or not: its preamble says BOUSTROPHEDON. Once solved, each line's `path`
+    is a stretch of boustrophedon_track that begins after the line before it ends, and reads its answer. So the proof (unproved)
+    pays only for the squares skipped between lines: the ways to lay lines of these lengths in this order, and for a line the
+    places it could start between its neighbours."""
+    if not BOUSTROPHEDON.search(preamble_grants.stated(puzzle)):
+        return ["openGrid boustrophedon: the preamble does not say that the entries go in order from 1 down, in boustrophedon style, "
+                "later switching to across"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid boustrophedon: takes no `{odd[0]}`"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    track = boustrophedon_track((puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]))
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, starts_at, laid, called, end = [], [], [], [], 0
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        at = next((i for i in range(end, len(track)) if track[i:i + len(run)] == run), None) if word and len(run) == len(word) else None
+        if at is None:
+            out.append(f"openGrid boustrophedon: line {k}: {word or 'no answer'} does not go by its `path` along the track, after the "
+                       "line before it")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid boustrophedon: line {k}: {word} does not read along its `path`")
+        else:
+            starts_at.append(at)
+            laid.append(run)
+            called.append(f"line {k} {word}")
+            end = at + len(run)
+    if bare := sorted(set(letters) - {sq for run in laid for sq in run}):
+        out.append(f"openGrid boustrophedon: letters on no line: {bare[:5]}")
+    if out:
+        return out
+    ends = [0] + [at + len(run) for at, run in zip(starts_at, laid)]
+    later = starts_at[1:] + [None]
+    own = [log2((then if then is not None else len(track)) - len(run) - before + 1) for before, run, then in zip(ends, laid, later)]
+    total = log2(comb(len(track) - sum(map(len, laid)) + len(laid), len(laid)))
+    return unproved(called, laid, total, own)
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -3603,6 +3659,8 @@ def faults(puzzle):
         return out or bend_faults(puzzle)
     if way_of(puzzle) == "maze":
         return out or maze_faults(puzzle)
+    if way_of(puzzle) == "boustrophedon":
+        return out or boustrophedon_faults(puzzle)
     if way_of(puzzle) == "walk":
         return out or walk_faults(puzzle)
     if way_of(puzzle) == "rows":

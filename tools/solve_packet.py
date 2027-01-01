@@ -315,6 +315,9 @@ OPEN_WAYS = {
     "maze": "The diagram's bars are the walls of a maze. Each answer starts in the square of its number and goes left, right or down from "
             "square to square, never up, through no bar and over no square twice, and finishes at a dead end; one answer, the way out, "
             "finishes instead at the bottom right square.",
+    "boustrophedon": "The answers go in the clues' order along one track: down the first column, up the next and so on to the last, then "
+            "along the rows from where the columns end, first leftwards, then rightwards. Each answer starts after the one before ends, "
+            "with at most a few squares skipped. State each line's squares.",
     "walk": "The list is four paths, each from a corner. The answers of a path, end to end, are one walk, a letter to a square, across or down from "
             "square to touching square and back over squares where it likes: each answer starts in its numbered square, which touches the last "
             "square of the one before. One path alone ends on the central square, whose letter is X. In all four walks together two steps "

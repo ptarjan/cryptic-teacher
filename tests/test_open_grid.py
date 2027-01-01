@@ -2350,3 +2350,22 @@ def test_a_maze_line_goes_down_or_across_through_no_bar_to_a_dead_end():
     assert not [why for why in open_grid.maze_faults(page()) if "openGrid maze" in why]
     barred = open_grid.maze_faults(page(bars=["r.", ".."]))
     assert any("line 1: CAT does not go by its `path`" in why for why in barred)
+
+
+def test_a_boustrophedon_line_follows_the_line_before_along_one_track():
+    """Listener 4021: the order of the list fixes where every line starts, but for the few squares skipped."""
+    said = ("Clues to the maze are given in order, starting at 1 down, and entries continue in boustrophedon style, later switching "
+            "to across.")
+    assert open_grid.boustrophedon_track((2, 2)) == [(0, 0), (0, 1), (1, 1), (1, 0), (1, 0), (0, 0), (0, 1), (1, 1)]
+
+    def page(laid=(("CO", "0,0 0,1"), ("TA", "1,1 1,0")), **change):
+        return {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "boustrophedon"},
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("CA", "OT"))],
+                "offGrid": [{"clue": {"text": "x"}, "solution": word, "path": path} for word, path in laid], **change}
+
+    assert any("does not say that the entries go in order" in why for why in open_grid.boustrophedon_faults(page(preamble="")))
+    wrong = open_grid.boustrophedon_faults(page(laid=(("CT", "0,0 1,1"), ("TA", "1,1 1,0"))))
+    assert any("does not go by its `path` along the track" in why for why in wrong), wrong
+    assert not [why for why in open_grid.boustrophedon_faults(page()) if "openGrid boustrophedon" in why]
