@@ -723,13 +723,28 @@ def hand_lights(puzzle):
     return listed if isinstance(listed, dict) else {}
 
 
+def on_grid(puzzle, item):
+    """Whether the answer of an offGrid line can be read in the puzzle's own grid: a line of an `openGrid` or `columnWords` page,
+    whose lights are its rows and name no clue, which the check of its form finds there (open_grid.faults, column_words.faults).
+    Not one the page keeps out of the grid (`notEntered`), nor one entered altered, but for a word only turned round: where the clue
+    `builds` the letters entered, in an order of their own (Listener 2140), the grid does not tell the word."""
+    change = item.get("alteration") or {}
+    steps = change.get("steps") or []
+    return bool("openGrid" in puzzle or "columnWords" in puzzle) and not item.get("notEntered") \
+        and (not change or "builds" not in change and [s.get("op") for s in steps] == ["reversal"])
+
+
 def unprinted_lines(puzzle, shown=()):
     """The ids of the answered offGrid lines whose answer a printed solution does not show: no light holds it, its squares
-    (`path`, `cells`) do not spell it, no person read it beside the grid (solutions.hand), and it is not in `shown`. Of a line
+    (`path`, `cells`) do not spell it, the grid does not (on_grid), the page's own numbers do not prove it (solutions.visits,
+    solutions.placed), no person read it beside the grid (solutions.hand), and it is not in `shown`. Of a line
     entered altered its squares do not show it: they hold what was entered, not the word the clue leads to."""
-    lit = groups.line_lights(puzzle)
+    lit, detail = groups.line_lights(puzzle), puzzle.get("solutions") or {}
+    if "visits" in detail or "placed" in detail:
+        return []
     return [cid for cid, item in groups.off_grid(puzzle)
             if item.get("solution") and cid not in hand_lights(puzzle) and not lit.get(int(cid.split("-")[0]))
+            and not on_grid(puzzle, item)
             and (item.get("alteration") or not (cid in shown or item.get("path") or item.get("cells")))]
 
 
@@ -1286,11 +1301,14 @@ def check(puzzle):
         findings.append("solutions.visits copies the numbers of a printed answer key, and these answers are not one's")
     if "notes" in solutions and origin != "published":
         findings.append("solutions.notes quotes what is printed with an answer key, and these answers are not one's")
+    if origin == "published" and (left := [cid for cid in unprinted_lines(puzzle) if cid not in (solutions.get("workedOut") or {})]):
+        findings.append(f"{len(left)} offGrid answers the printed solution does not show ({', '.join(left[:3])}) are filed as its own: "
+                        f"solutions.workedOut names who worked each out, or solutions.hand says it was read in print")
     if "workedOut" in solutions:
         unshown, listed = unprinted_lines(puzzle), solutions["workedOut"]
         if origin != "published" or not isinstance(listed, dict) or not listed or not set(listed) <= set(unshown):
             findings.append(f"solutions.workedOut is {listed!r}: it lists answered offGrid lines of a published answer key whose "
-                            f"answer no light, path or `hand` mark shows, each with who worked it out")
+                            f"answer neither the grid, a path nor a `hand` mark shows, each with who worked it out")
     if "figures" in solutions and origin != "published":
         findings.append("solutions.figures lists what a printed answer key shows, and these answers are not one's")
     if "restored" in solutions:

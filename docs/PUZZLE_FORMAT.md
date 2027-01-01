@@ -2533,10 +2533,11 @@ Other fields:
   (Listeners 885, 967, 2033). The names of prizewinners and the standing rules are left out. An equals sign with a 2 over it, equal both as
   sums and as sums of squares, is written `=²`. An answer named there is also filed as the line's `solution`, with its `hand` mark.
 - `solutions.workedOut` ({line id: who}) lists the `offGrid` lines of a `published` answer key whose answer the print does not show, as no
-  light holds it: each was worked out, by the model named from its clue (Listener 529's rungs that are not entered) or as the `sum` its
+  light, no square of an `openGrid` or `columnWords` page and no number of the solution gives it: each was worked out, by the model named from its clue (Listener 529's rungs that are not entered) or as the `sum` its
   clue gives on the printed lights (Listener 1825's X, Y and Z, `tools/lettered_sums.py`, worked out again on every check). Of a line
   entered altered it is the word altered `from`; the letters entered are the print's (Listener 2140). `tools/hand_answers.py --grids`
-  writes it over a model's solve, from `provenance.unprinted_lines`. Keys filed before it was kept have none.
+  writes it over a model's solve, from `provenance.unprinted_lines`, and `provenance.check` refuses a key with such a line unmarked. `unknown` is a model whose name
+  was not kept (Listeners 2140, 2361, 3367).
 - A puzzle whose preamble has clashes "resolved symbolically within the squares" prints a sign in each such square (Listener 3300's crossed
   swords, for battles). Its `fullSquares` item `holds` the word the sign stands for, and the two answers' `split` parts there, put one
   after the other, spell it (IVRY: MAR/RY across, MISL/IV/E down). No two squares hold the same word (`tools/clash_symbols.py`).

@@ -1304,7 +1304,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             puzzle["solutions"]["visits"] = {"rows": visits}
         # what the print does not show: a model's answers from the clues, and sums
         unshown = provenance.unprinted_lines(puzzle, {*told, *whole} - {*summed})
-        if by := {cid: "sum" if cid in summed else solver for cid in unshown if cid in summed or solver}:
+        marked = puzzle["solutions"].pop("workedOut", {})
+        by = {cid: "sum" if cid in summed else solver or marked.get(cid) for cid in unshown}
+        if by := {cid: who for cid, who in by.items() if who}:      # one nobody is known to have worked out is refused below
             puzzle["solutions"]["workedOut"] = by
         if figures:
             puzzle["solutions"]["figures"] = [{"x": x, "y": y, "read": "I"} for x, y in figures]

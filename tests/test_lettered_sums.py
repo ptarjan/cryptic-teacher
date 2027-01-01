@@ -107,6 +107,20 @@ def test_worked_out():
     check("a line with no answer cannot be marked", said(filed))
     filed["offGrid"][0]["solution"] = "34"
     check("an answer the grid does not show can", provenance.unprinted_lines(filed) == ["1-offgrid"] and not said(filed))
+    check("and must be", said({**filed, "solutions": {"origin": "published"}}))
+    check("a model's own answer needs no mark", not said({**filed, "solutions": {"origin": "model", "model": "opus"}}))
+    for form in ("openGrid", "columnWords"):
+        page = {**copy.deepcopy(filed), form: True}
+        shown = lambda **line: provenance.unprinted_lines({**page, "offGrid": [{**page["offGrid"][0], **line}]}) == []
+        turned = {"from": "43", "steps": [{"op": "reversal"}]}
+        check(f"the grid of an {form} page shows its lines", shown())
+        check("and a word turned round in it", shown(alteration=turned))
+        check("not a line kept out of the grid", not shown(notEntered=True))
+        check("nor a word altered", not shown(alteration={"from": "35", "steps": [{"op": "substitution"}]}))
+        check("nor one whose clue builds the letters entered", not shown(alteration={**turned, "builds": "entered"}))
+    for key in ("visits", "placed"):
+        check(f"the numbers in solutions.{key} show it", provenance.unprinted_lines(
+            {**filed, "solutions": {"origin": "published", key: {}}}) == [])
     check("not where a person read it in print", said({**filed, "solutions": {**filed["solutions"], "hand": {"1-offgrid": "2026-11-06"}}}))
     check("nor on a model's own solve", said({**filed, "solutions": {**filed["solutions"], "origin": "model"}}))
     lit = copy.deepcopy(filed)
