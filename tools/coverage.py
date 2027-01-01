@@ -1045,13 +1045,12 @@ def last_printed(series):
 #: (27 October 1937) to "No. 433" (30 June 1938); the one grid on each page is the solution of the puzzle two numbers
 #: back. 306 is "Secret Codes", two sentences in cipher with no grid and no clues.
 SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391, 6758}, "indysunday": {274, 1362}, "sundaytimes": {2536, 2820},
-                   "listener": {306, 398, 402, 406, 411, 420, 424, 428, 433},
+                   # The Listener printed writing competitions under these numbers, and under No 306 two sentences in cipher.
+                   "listener": {306, 398, 402, 406, 411, 415, 420, 424, 428, 433},
                    # The Times Jumbo became weekly on Saturday 6 September 1997, printed as No 126 with Brian Greer's
                    # column announcing it (Gale IF0501241285, p28). The holiday Jumbos of 1997 before it print no
                    # number, so no page gives an unfiled number below 126 its date. One filed or read still counts.
-                   "timesjumbo": set(range(1, 126)),
-                   # The Listener of 23 February 1938 printed a writing competition under No 415, not a crossword.
-                   "listener": {415}}
+                   "timesjumbo": set(range(1, 126))}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only

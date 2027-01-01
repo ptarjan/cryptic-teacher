@@ -16,6 +16,7 @@ import gale_listener
 import page_progress
 import progress
 import scan_queue
+import set_aside
 
 
 
@@ -24,10 +25,11 @@ def check(ok, said):
 
 
 ITEM = "TheGuardian1985UKEnglish"
-old = S.Entry("cryptic-17232", "cryptic", "print hidden by show-through", "1985-05-10", frozenset({f"{ITEM}/1985-05-10_594"}))
-gale = S.Entry("telegraph-5137", "telegraph", "print cut off the scan", "1942-04-11", frozenset({"IO1"}))
+old = set_aside.Entry("cryptic-17232", "cryptic", "print hidden by show-through", "1985-05-10",
+                      frozenset({f"{ITEM}/1985-05-10_594"}))
+gale = set_aside.Entry("telegraph-5137", "telegraph", "print cut off the scan", "1942-04-11", frozenset({"IO1"}))
 
-hand = S.Entry("listener-933", "listener", S.BY_HAND, "1948-01-01", frozenset())
+hand = set_aside.Entry("listener-933", "listener", S.BY_HAND, "1948-01-01", frozenset())
 
 
 def listed(*entries):
@@ -104,7 +106,7 @@ def by_hand_is_counted_apart_until_filed():
 
 def a_books_puzzle_is_counted_by_its_position():
     ledgers = {"book": led("book", "book positions", ["9:8", "9:9"])}
-    coverage.claim_cut_scans(ledgers, [S.Entry("book-9008", "book", S.BY_HAND, "-", frozenset())])
+    coverage.claim_cut_scans(ledgers, [set_aside.Entry("book-9008", "book", S.BY_HAND, "-", frozenset())])
     check(ledgers["book"].claims == {"9:8": ("none", "by-hand"), "9:9": ("gale", "page-held")}, "its position alone")
 
 
@@ -125,16 +127,17 @@ def by_hand_with_a_scan_ends_on_a_new_one():
 
 def the_reasons_are_in_one_fold():
     sp = progress.split([10, 0, 2, 2, 2], {"gale/page-held": 5, "none/cut-scan": 3})
-    why = S.WHY["grid"]
+    why = set_aside.WHY["grid"]
     rows = listed(gale, old._replace(series="telegraph", id="telegraph-1", why=why),
                   old._replace(series="telegraph", id="telegraph-2", why=why), hand)
     html = page_progress.aside_fold({"telegraph": sp}, set(), rows)
     check(html.count("<details") == 1 and "<details open" not in html, f"one closed fold: {html}")
-    check(f"<b>2</b> {why}" in html and S.WHY["cut"] in html, f"each reason with its count: {html}")
-    check(S.WHY["by-hand"] not in html, "a paper with none counted says nothing")
+    check(f"<b>2</b> {why}" in html and set_aside.WHY["cut"] in html, f"each reason with its count: {html}")
+    check(set_aside.WHY["by-hand"] not in html, "a paper with none counted says nothing")
     check("<b>1</b> " + why in page_progress.aside_fold({"telegraph": sp}, {"telegraph-1"}, rows), "not a filed one")
     check(page_progress.aside_fold({}, set(), rows) == "", "no fold with none set aside")
-    check(S.said(hand) == S.WHY["by-hand"] and S.said(gale) == S.WHY["cut"], "a row with no why says its reason")
+    check(set_aside.said(hand) == set_aside.WHY["by-hand"]
+          and set_aside.said(gale) == set_aside.WHY["cut"], "a row with no why says its reason")
 
 
 def by_hand_is_not_read_again_but_still_filed():
@@ -162,13 +165,15 @@ def by_hand_is_not_read_again_but_still_filed():
 
 def the_list_loads():
     entries = S.load()
-    check(entries and all(e.day and e.reason and (e.scans or e.reason == S.BY_HAND or e.reason.endswith(S.ELSEWHERE))
+    check(entries and all(e.day and e.reason and (e.scans or e.reason == S.BY_HAND
+                                                          or e.reason.endswith(set_aside.ELSEWHERE))
                           for e in entries.values()),
           "every row names its scan, or needs work by hand or another source")
-    check(all(len(s.split()) <= 12 for s in S.WHY.values()), "each fixed sentence short")
+    check(all(len(s.split()) <= 12 for s in set_aside.WHY.values()), "each fixed sentence short")
     check(not [e.why for e in entries.values() if len(e.why.split()) > 20 or ".py" in e.why or ".pdf" in e.why],
           "every why is a short plain sentence")
-    raw = [s.split("\t") for s in S.LIST.read_text(encoding="utf-8").splitlines() if s and not s.startswith("#")]
+    raw = [s.split("\t") for s in set_aside.LIST.read_text(encoding="utf-8").splitlines()
+           if s and not s.startswith("#")]
     check(all(r[3] for r in raw if r[1] == S.BY_HAND), "a by-hand row names its scans, or says it has none")
     check(S.by_hand("listener", listed(old, hand)) == {933}, "its numbers")
     parked = set(json.loads(scan_queue.FORM_PARKED.read_text(encoding="utf-8")))

@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 import series as series_meta
-from set_aside import BY_HAND, ELSEWHERE, LIST, NO_SCANS, ROOT, SAID, WHY, Entry, load, number, said  # noqa: F401
+from set_aside import BY_HAND, load, number
 
 
 def waiting(entries, held):
