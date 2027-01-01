@@ -14,6 +14,7 @@ from _check import detailed_below as check, fails
 import curves
 import draw_art
 import figure_pages
+import grid_parts
 import puzzle_integrity as pi
 import ring_lights
 import tiled_pages
@@ -204,6 +205,50 @@ for what, more in {"with no label": {"label": ""}, "labelled by other numbers": 
 
 check("a row that lacks part of its figure is held", "does not say all" in str(lay(page("1", "Lights go clockwise."), {"blocks": {"first": [0, 0]}})[1]))
 check("every figure has its key among the rows' keys", set(figure_pages.FIGURES) == set(tiled_pages.FIGURES))
+
+# A football: two words round each face, the cells of a side and of a corner in the two and three faces that meet there.
+BALL = [[1, 2, 9, 13, 14], [1, 14, 15, 16, 17], [1, 17, 18, 3, 2], [2, 3, 4, 10, 9], [3, 18, 19, 5, 4], [4, 5, 6, 11, 10], [5, 19, 20, 7, 6],
+        [6, 7, 8, 12, 11], [7, 20, 16, 15, 8], [8, 15, 14, 13, 12], [9, 10, 11, 12, 13], [16, 20, 19, 18, 17]]
+FACES = [*"i ii iii iv v vi vii viii ix x xi xii".split(), *map(str, range(1, 21))]
+said = ("The diagram represents the complete surface of a football, with two entries running round each shape, not necessarily in the same "
+        "direction.")
+names = [key for n in FACES for key in (n, n + "-2")]
+typed, row = page(names, said), {"football": BALL}
+body = passes("a football", typed, row)
+whole = {"id": "listener-9001", "title": "", **body}
+check("a football has a ring of twelve for each hexagon and of ten for each pentagon, every number ours",
+      [(e["length"], e["number"], e.get("unnumbered", False)) for e in body["entries"]]
+      == [(12, n, True) for n in range(1, 21)] + [(10, n, True) for n in range(21, 33)])
+check("a side's two cells and a corner's three are listed", len(body["edgesMatch"]) == 90 + 3 * 60)
+check("a hexagon's clues are for its own ring, and a pentagon's for any of the twelve",
+      {len(c["among"]) for c in body["offGrid"][:24]} == {12} and [c["among"] for c in body["offGrid"][24:26]] == [["1-across"]] * 2)
+
+
+def ball_faults(change=lambda puzzle: None):
+    puzzle = copy.deepcopy(whole)
+    change(puzzle)
+    return " ".join([*grid_parts.faults(puzzle, {}), *pi.among_faults(puzzle, puzzle["offGrid"])])
+
+
+def swapped(puzzle):
+    puzzle["edgesMatch"][0][1], puzzle["edgesMatch"][-1][1] = puzzle["edgesMatch"][-1][1], puzzle["edgesMatch"][0][1]
+
+
+check("the ball as laid has no fault", ball_faults() == "", ball_faults())
+for name, change, why in [
+        ("a pair left out", lambda p: p["edgesMatch"].pop(), "90 sides"),
+        ("two pairs crossed", swapped, "edgesMatch"),
+        ("no list of what meets", lambda p: p.pop("edgesMatch"), "is for the faces of a football"),
+        ("a preamble that is silent", lambda p: p.update(preamble="Two entries go round."), "the preamble does not say"),
+        ("a light with its answer", lambda p: p["entries"][0].update(solution="ABCDEFGHIJKL"), "leave it unsolved"),
+        ("a ring a cell short", lambda p: p["entries"][0].update(length=11), "twenty rings"),
+        ("a clue for a hexagon left out", lambda p: p["offGrid"].pop(), "not 2 for each of 1"),
+        ("one word said for each light", lambda p: p["startHidden"].pop("words"), "answers")]:
+    check(f"a football with {name} is refused", why in ball_faults(change), ball_faults(change))
+held("a football a clue short", page(names[:-1], said), row, "are not two for each")
+held("a page that is no football", page(names, said.replace("football", "box")), row, "surface of a football")
+held("faces that close into no ball", typed, {"football": [*BALL[:-1], [16, 17, 18, 19, 20]]}, "football")
+held("a pentagon left out", typed, {"football": BALL[:-1]}, "twelve pentagons")
 
 # ---- what is drawn beside the cells lies over the cells it belongs to, as the app places the two (tools/draw_art.js)
 NUMBER = r"-?\d+(?:\.\d+)?"

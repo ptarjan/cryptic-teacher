@@ -3,7 +3,8 @@
 A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says what a page of that kind may have otherwise:
 `wheels`, circles that overlap in a square lattice; `stars`, six points round each number; `clock`, a ring of rings; `lattice`,
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
-four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
+pentagons and hexagons (tools/football.py). Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -11,6 +12,7 @@ import re
 from collections import Counter
 
 import enumeration
+import football
 import groups
 import ring_lights
 import tiles
@@ -638,10 +640,43 @@ def patches(clues, preamble, spec, board, size, made):
     return body
 
 
+# --- a football, its faces laid out flat -------------------------------------------------------------------------------
+
+def football_board(spec):
+    cells, hubs, met = football.board(spec)
+    made = polygons(cells)
+    left, top = (min(q[k] for q in made["points"]) for k in (0, 1))
+    made["points"] = [[round(x - left, 3), round(y - top, 3)] for x, y in made["points"]]
+    return made, [12, 32], {"cells": cells, "met": met, "hubs": {n: (x - left, y - top) for n, (x, y) in hubs.items()}}
+
+
+def soccer(clues, preamble, spec, board, size, made):
+    """Two words round each face, end to end, neither where it starts nor its way told. The page numbers the hexagons, and each has the two
+    clues of its number; a pair of clues in Roman numerals is for a pentagon, and nothing says which. The numbers stand inside the hexagons,
+    in no square of a light, so each light's own number is ours."""
+    words = football.words_said(preamble)
+    if not football.BALL.search(preamble) or words != 2:
+        raise Held("the preamble does not say that two entries run round each shape of the surface of a football, each either way")
+    roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"]
+    names = [*roman, *(str(n) for n in range(1, 21))]
+    if list(clues) != [key for name in names for key in (name, f"{name}-2")]:
+        raise Held("the page's clues are not two for each of i to xii and then two for each of 1 to 20")
+    rule, rings = {"squares": "light", "words": words}, {n: [at for at in made["cells"] if at[1] == n - 1] for n in sorted(made["hubs"])}
+    entries = [round_light(n, ring, {"lines": []}, rule, board, unnumbered=True) for n, ring in rings.items()]
+    lines, pentagons = [], [f"{n}-across" for n in rings if n > 20]
+    for key, clue in clues.items():
+        name = key.removesuffix("-2")
+        lines.append({**({"heading": {"i": "Pentagons", "1": "Hexagons"}[key]} if key in ("i", "1") else {}), "label": name, "clue": worded(clue),
+                      "among": pentagons if name in roman else [f"{name}-across"]})
+    u, v = middle_of(board, *size)
+    return {"startHidden": rule, "looseClues": True, "entries": entries, "offGrid": lines, "edgesMatch": [[list(a), list(b)] for a, b in made["met"]],
+            "drawn": [{"words": str(n), "at": [round(x - u, 3), round(y - v, 3)], "size": 1} for n, (x, y) in made["hubs"].items() if n <= 20]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
-           "patches": (patches_board, patches)}
+           "patches": (patches_board, patches), "football": (football_board, soccer)}
 
 
 def board_of(grid):

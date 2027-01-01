@@ -19,6 +19,8 @@ import re
 from collections import Counter, defaultdict
 
 import cube
+import football
+import ring_lights
 
 
 #: What a part prints that names none of its lights.
@@ -158,7 +160,9 @@ def faults(puzzle, lights, rows=()):
     that runs on (cube.layer_faults, of the grid's `rows`), or clues that list squares of one layer each (cube.list_faults)."""
     if "numberedParts" not in puzzle:
         if isinstance(puzzle.get("edgesMatch"), list):
-            return cube.board_faults(puzzle)
+            return football.faults(puzzle) if "words" in ring_lights.rule_of(puzzle) else cube.board_faults(puzzle)
+        if "words" in ring_lights.rule_of(puzzle):
+            return ["startHidden `words` is for the faces of a football, whose meeting cells `edgesMatch` lists"]
         return [f"{key} without numberedParts" for key in ("solid", cube.SHUT, "edgesMatch") if key in puzzle]
     if isinstance(puzzle.get("edgesMatch"), list):
         return ["edgesMatch lists pairs of cells on a board, and a net of parts says none"]

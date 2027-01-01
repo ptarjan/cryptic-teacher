@@ -1298,6 +1298,10 @@ STANDS = {
     # squares (ring_lights): asked only of a page whose preamble has those words. Reasoned, not measured on kept results.
     "dd8fd795ac055dc6": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
     "3eda1f5edadb37c5": "b0a92e553130a531",  # file_gale_listener's join_key
+    # The surface of a ball as a board (football, Listener 3617), and a hidden start with more than one answer round one light
+    # (`startHidden.words`): asked only of a typed page whose row names the figure. So no read or join changes.
+    "d68d7c0352b03770": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
+    "3330f779ef9e3bc7": "b0a92e553130a531",  # file_gale_listener's join_key
 }
 
 

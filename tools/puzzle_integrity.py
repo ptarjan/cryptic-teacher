@@ -2355,6 +2355,7 @@ def among_faults(puzzle, items):
     light the puzzle has not, or with a clue of its own; not as many such lines as lights; or a light that names another line."""
     out, by_id = [], {entry_id(e): e for e in puzzle.get("entries") or []}
     sets = {k: item["among"] for k, item in enumerate(items, 1) if "among" in item}
+    words = ring_lights.rule_of(puzzle).get("words", 1)   # a light round a face of a ball holds two (tools/football.py)
     for k, lights in sets.items():
         name, sharing = groups.line_name(puzzle, k), [n for n, other in sets.items() if set(other) & set(lights)]
         if gone := [lid for lid in lights if "lines" not in ((by_id.get(lid) or {}).get("clue") or {})]:
@@ -2366,8 +2367,8 @@ def among_faults(puzzle, items):
             near |= more
             held.update(*(sets[n] for n in more))
         answers = sum(items[n - 1].get("answers", 1) + items[n - 1].get("spare", 0) for n in near)
-        if any(set(sets[n]) != set(lights) for n in near) and (puzzle.get("board") or {}).get("net") != "isometric" or answers != len(held):
-            out.append(f"{name}: the lines that share its lights {', '.join(lights)} have {answers} answers, not one for each of {len(held)}")
+        if any(set(sets[n]) != set(lights) for n in near) and (puzzle.get("board") or {}).get("net") != "isometric" or answers != len(held) * words:
+            out.append(f"{name}: the lines that share its lights {', '.join(lights)} have {answers} answers, not {'one' if words == 1 else words} for each of {len(held)}")
         if {"lights", "noAnswer", "notEntered"} & set(items[k - 1]) or items[k - 1].get("answers", 1) > len(lights):
             out.append(f"{name}: a line `among` lights has its answers in those lights, one in each")
         out += [f"{lid}: names line {n}, and not one of those the page gives it" for lid in lights
