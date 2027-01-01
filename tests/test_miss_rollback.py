@@ -16,11 +16,14 @@ import tempfile
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
+import answer_typo
 import apply_blog_answers
 import carry_reprint_answers
 import provenance
 import puzzle_integrity
 import puzzle_write
+import sharded_table
+import source_rows
 from _check import got_want_line as same, fails
 
 ROOT = Path(tempfile.mkdtemp())
@@ -174,6 +177,49 @@ ours = {**grid("COT"), "number": 1, "date": "2026-10-07", "setter": "Elgar"}    
 same("a write-up's grade the gate refuses",
      apply_blog_answers.grade_post(FILE, copy.deepcopy(ours), [post], False, lambda line: None), "write refused")
 same("leaves the row the puzzle had", misses(), FORMER)
+
+# A miss whose hint proves the key's misprint is a row of source_answer_wrong: it goes and comes back like the misses.
+sharded_table.DATA = ROOT / "typos"
+builds, problems = answer_typo.exact_wordplay_builds, answer_typo.answer_typo_problems
+answer_typo.exact_wordplay_builds = lambda *a: True
+answer_typo.answer_typo_problems = lambda *a: []
+KEY, OTHER = "toughie-1/1-across", "toughie-1/1-down"
+
+
+def typos():
+    return {k: row[:2] for k, row in sharded_table.of_puzzle("source_answer_wrong", "toughie-1").items()}
+
+
+def misprinted(rows):
+    """A grade that files 1 across as the key's misprint, over the table's `rows`."""
+    start()
+    sharded_table.update("source_answer_wrong", {k: rows.get(k) for k in (KEY, OTHER) if k in rows or k in typos()})
+    source_rows.SOURCE_ANSWER_WRONG.pop(("toughie-1", "1-across"), None)
+    held, new = grid("COT"), grid("CAT", "published")
+    held["entries"][0]["annotation"] = {"wordplay": {"op": "anagram"}}
+    puzzle_write.grade_model_fill(new, {"1-across": "COT"}, held=held)
+    return new
+
+
+FILED, KEPT = {KEY: ["CAT", "COT"]}, {OTHER: ["CUB", "CAB", "kept"]}
+new = misprinted(KEPT)
+same("a grade files the key's misprint", typos(), {**FILED, OTHER: ["CUB", "CAB"]})
+same("a write that is refused", write(new, refuse=True), "refused")
+same("leaves the misprint rows that were there", typos(), {OTHER: ["CUB", "CAB"]})
+same("in this process too", ("toughie-1", "1-across") in source_rows.SOURCE_ANSWER_WRONG, False)
+same("tried again, it is written with the row", (write(new), typos()), ("written", {**FILED, OTHER: ["CUB", "CAB"]}))
+puzzle_write.ungrade("toughie-1")
+same("which then stands", typos(), {**FILED, OTHER: ["CUB", "CAB"]})
+
+new = misprinted({KEY: ["CAT", "CUT", "an older row"]})
+write(new, refuse=True)
+same("a row that was there before comes back", typos(), {KEY: ["CAT", "CUT"]})
+
+new = misprinted({})
+sharded_table.update("source_answer_wrong", {KEY: ["CAT", "CUT", "another process"]})
+puzzle_write.ungrade("toughie-1")
+same("a misprint row another process changed since is left", typos(), {KEY: ["CAT", "CUT"]})
+answer_typo.exact_wordplay_builds, answer_typo.answer_typo_problems = builds, problems
 
 puzzle_write.write_shim = write_shim
 puzzle_write._GRADES.clear()

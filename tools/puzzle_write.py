@@ -710,7 +710,9 @@ def grade_model_fill(puzzle, guessed, held=None):
     wrong = [(eid, mine, have[eid]) for eid, mine in guessed.items()
              if eid in have and mine != have[eid]]
     import answer_typo
-    _, wrong = answer_typo.blind_typos(puzzle, wrong, held)
+    import sharded_table
+    former = sharded_table.of_puzzle(TYPOS, puzzle["id"]) if wrong else {}
+    typos, wrong = answer_typo.blind_typos(puzzle, wrong, held)
     # An annotation explains how the clue yields the answer, so an annotation
     # written off a wrong answer is wrong all the way through — definition,
     # blocks, walkthrough. Drop it and let the queue write it again against
@@ -721,7 +723,42 @@ def grade_model_fill(puzzle, guessed, held=None):
         if entry_id(e) in missed:
             e.pop("annotation", None)
     record_misses(puzzle["id"], wrong, guessed)
+    _GRADES[puzzle["id"]]["typos"].update(_typo_rows(puzzle["id"], typos, former))
     return wrong
+
+
+#: The table of misprinted answers, where answer_typo.blind_typos files the ones a grade finds.
+TYPOS = "source_answer_wrong"
+
+
+def _typo_rows(pid, typos, former):
+    """{light: (its row in TYPOS before this grade or None, the row the grade filed)} of blind_typos' `typos`. A light an
+    earlier grade of the same unwritten puzzle filed keeps the row from before that one."""
+    import source_rows
+    earlier = _GRADES[pid]["typos"]
+    return {eid: (earlier[eid][0] if eid in earlier else former.get(f"{pid}/{eid}"),
+                  list(source_rows.SOURCE_ANSWER_WRONG[(pid, eid)])) for eid, _mine, _theirs in typos}
+
+
+def _lay_typos(pid, grade, puzzle=None):
+    """Put the grade's misprint rows in TYPOS for `puzzle`, about to be written with the corrected answers, or with none
+    given take them back out. A row another process has since changed is left."""
+    import sharded_table
+    import source_rows
+    if not grade["typos"]:
+        return
+    now = sharded_table.of_puzzle(TYPOS, pid)
+    have = {entry_id(e): e.get("solution") for e in (puzzle or {}).get("entries", ())}
+    changed = {}
+    for eid, (former, filed) in grade["typos"].items():
+        want = filed if have.get(eid) == filed[1] else former
+        if now.get(f"{pid}/{eid}") in (former, filed) and now.get(f"{pid}/{eid}") != want:
+            changed[f"{pid}/{eid}"] = want
+            if want is None:
+                source_rows.SOURCE_ANSWER_WRONG.pop((pid, eid), None)
+            else:
+                source_rows.SOURCE_ANSWER_WRONG[(pid, eid)] = tuple(want)
+    sharded_table.update(TYPOS, changed)
 
 
 def record_misses(pid, wrong, marked=None):
@@ -753,7 +790,8 @@ def record_misses(pid, wrong, marked=None):
         return {**kept, **mine}
     path = _misses_path()
     if grade is None or grade["path"] != path:
-        grade = _GRADES[pid] = {"path": path, "process": os.getpid(), "former": None, "marked": set(), "misses": {}, "laid": None}
+        grade = _GRADES[pid] = {"path": path, "process": os.getpid(), "former": None, "marked": set(), "misses": {}, "laid": None,
+                                "typos": {}}
     before, after = _edit_misses(path, pid, graded)
     if grade["laid"] is None:
         grade["former"] = before
@@ -765,7 +803,7 @@ def record_misses(pid, wrong, marked=None):
 
 #: {puzzle id: its grade} for each puzzle graded in this process whose file is not written yet: the ledger's `path`, the
 #: `process` that graded it, the puzzle's `former` row, the lights `marked` (None: all), the `misses` {light: our answer},
-#: and the row `laid` in the ledger (None: taken back out by ungrade).
+#: the row `laid` in the ledger (None: taken back out by ungrade), and the `typos` it filed (_typo_rows).
 _GRADES = {}
 
 
@@ -805,6 +843,7 @@ def _lay_grade(pid, puzzle):
     grade = _GRADES.get(pid)
     if grade is None or grade["path"] != _misses_path():
         return
+    _lay_typos(pid, grade, puzzle)
     have = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     stand = {eid: ours for eid, ours in grade["misses"].items() if have.get(eid) not in (None, "", ours)}
     given_up = grade["misses"].keys() - stand.keys()
@@ -824,7 +863,10 @@ def ungrade(pid):
     leaves the puzzle as it was. Nothing for a puzzle with no such grade, or whose row another process has since changed.
     The grade is remembered, for a second try at the write (_lay_grade)."""
     grade = _GRADES.get(pid)
-    if grade is None or grade["laid"] is None or not grade["path"].exists():
+    if grade is None:
+        return
+    _lay_typos(pid, grade)
+    if grade["laid"] is None or not grade["path"].exists():
         return
     laid, former = grade["laid"], grade["former"]
     _edit_misses(grade["path"], pid, lambda row: dict(former) if row == laid else row)

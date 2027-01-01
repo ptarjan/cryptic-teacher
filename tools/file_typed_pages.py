@@ -6469,8 +6469,26 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
     return ("filed" if file else "files"), seen[0]
 
 
-def blank_line(puzzle):
-    """Why `puzzle`'s grid has a row or column no light crosses, or None."""
+#: {puzzle id: {"column 8": what the page was seen to print there}}: a line a page prints solid black across its diagram.
+SOLID_LINES = Path(__file__).parent / "data" / "solid_lines.json"
+
+
+def solid_lines(pid, grids, table=None):
+    """{"column 8"} the lines of page `pid` that may stand with no white square: each has the page's own row in SOLID_LINES,
+    the grid is walled(), and two models or more typed it, all alike (`grids` {reader: rows}), black on that whole line
+    with print on either side. Any less, and none."""
+    if table is None:
+        table = json.loads(SOLID_LINES.read_text(encoding="utf-8")) if SOLID_LINES.exists() else {}
+    said, typed = table.get(pid) or {}, [*grids.values()]
+    if not said or len({reader_of(n) for n in grids}) < 2 or any(g != typed[0] for g in typed) or not walled(typed[0]):
+        return set()
+    rows = typed[0]
+    return {line for what, lines in (("row", rows), ("column", ["".join(c) for c in zip(*rows, strict=True)]))
+            for n, cells in enumerate(lines[1:-1], 2) if not set(cells) - {"#"} and (line := f"{what} {n}") in said}
+
+
+def blank_line(puzzle, solid=()):
+    """Why `puzzle`'s grid has a row or column no light crosses, or None. `solid`: the page's solid_lines."""
     size = puzzle.get("dimensions")
     if not size or not all(e.get("position") and e.get("length") for e in puzzle["entries"]):
         return None
@@ -6490,7 +6508,7 @@ def blank_line(puzzle):
         off = set(range(n)) if "numberedParts" in puzzle else annex.beyond(puzzle, axis)
         for p in puzzle.get("numberedParts") or ():
             off -= set(range(p[axis], p[axis] + p["rows" if axis == "y" else "cols"]))
-        if bare := sorted(set(range(n)) - lit - off):
+        if bare := [k for k in sorted(set(range(n)) - lit - off) if f"{what} {k + 1}" not in solid]:
             return f"held: no white cell in {what} {bare[0] + 1} of the grid"
     return None
 
@@ -6528,10 +6546,10 @@ def figures_for_names(puzzle):
                                   for e in puzzle["entries"]]}
 
 
-def unwhole(fa, puzzle, unclued=(), waived=None):
+def unwhole(fa, puzzle, unclued=(), waived=None, solid=()):
     """Why `puzzle` is not whole by the test every filer files on (fa.complete) or has a blank_line, or None. `waived`:
-    meant_counts'."""
-    if why := blank_line(puzzle):
+    meant_counts'. `solid`: blank_line's."""
+    if why := blank_line(puzzle, solid):
         return why
     # a count the paper printed wrong, with its row, is judged as the light reads it: the count meant, or on a page that
     # alters its answers the length its rule makes of that count
@@ -11887,7 +11905,8 @@ def main(argv=None):
             # decide() files only a puzzle whole of clues and counts that fit: one the paper left a clue or a count out
             # of, or miscounted, or that gives a light two linked clues, goes through the write gates
             import quick_set_held
-            why = quick_set_held.held(puzzle) or unwhole(fa, unlined(puzzle), unprinted) or loose_suspect(fa, puzzle)
+            solid = solid_lines(pid, typed_grids(args.readings, stem_of[pid]))
+            why = quick_set_held.held(puzzle) or unwhole(fa, unlined(puzzle), unprinted, solid=solid) or loose_suspect(fa, puzzle)
             if not why:
                 printed_back(puzzle, misprinted)
                 gale_page(pid, gts.TOOL if pdf else fa.TOOL, puzzle, {} if pdf else own, by)

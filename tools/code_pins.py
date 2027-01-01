@@ -1225,6 +1225,10 @@ STANDS = {
     # alone files, after its page is read. So no kept read or join changes. Reasoned, not measured on kept results.
     "632b05b532e4351c": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "9f19d0ba0aaeebfb": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # A grade's rows of source_answer_wrong go back with its blind_misses row when the write it was made for is refused
+    # (puzzle_write._lay_typos): what is noted of a solve, asked of no page's reading or join. Reasoned, not measured.
+    "a91ea7e4318ed7d3": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "41ce51a40bf64716": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

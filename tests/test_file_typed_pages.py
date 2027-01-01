@@ -2672,6 +2672,22 @@ def test_a_grid_with_a_blank_row_or_column_is_not_filed():
     assert typed.blank_line({**full, "dimensions": {"rows": 3, "cols": 4}}) == "held: no white cell in column 4 of the grid"
 
 
+def test_a_solid_line_stands_only_on_its_row_a_wall_and_two_typings_alike():
+    wall = [r[:4] + "#" + r[5:] for r in ROWS]  # the middle column solid: two halves
+    row, two = {"telegraph-0": {"column 5": "seen"}}, {"opus": wall, "sonnet": wall}
+    assert typed.solid_lines("telegraph-0", two, row) == {"column 5"}
+    assert typed.solid_lines("telegraph-1", two, row) == set()  # another page's row
+    assert typed.solid_lines("telegraph-0", two, {"telegraph-0": {"column 4": "seen"}}) == set()  # another line's
+    assert typed.solid_lines("telegraph-0", two, {}) == set()
+    for grids in ({"opus": wall}, {"opus": wall, "opus-2": wall}, {"opus": wall, "sonnet": ROWS}, {"opus": ROWS, "sonnet": ROWS}):
+        assert typed.solid_lines("telegraph-0", grids, row) == set(), sorted(grids)
+    puzzle = {"dimensions": {"rows": 1, "cols": 9},
+              "entries": [{"direction": "across", "position": {"x": x, "y": 0}, "length": 4} for x in (0, 5)]}
+    assert typed.blank_line(puzzle) == "held: no white cell in column 5 of the grid"
+    assert typed.blank_line(puzzle, {"column 4"}) == "held: no white cell in column 5 of the grid"
+    assert typed.blank_line(puzzle, {"column 5"}) is None
+
+
 def test_a_folder_holding_a_grid_alone_is_a_reading_of_the_grid():
     with tempfile.TemporaryDirectory() as d:
         for name, ext in (("sonnet", "txt"), ("sonnet", "grid"), ("solution", "grid")):
