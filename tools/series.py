@@ -280,6 +280,8 @@ SERIES = {
         "kind": "Beelzebub",
         "publisher": "Independent",
         "bylined": True,
+        # Filed from fifteensquared's posts, none of which names a setter; no page held is one of these.
+        "unbylined": dict.fromkeys((1106, 1110, 1124, 1148, 1331), "no name in fifteensquared's post, and no page of it is held"),
         "badge": "beelzebub",
     },
     # The Independent on Sunday's Concise, a straight (not cryptic) puzzle the

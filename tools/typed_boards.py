@@ -1249,9 +1249,9 @@ def round_puzzle(clues, grid):
         for label, at, said in grouped:
             ids = [f"{last + i}-down" for i in range(1, len(at) + 1)]
             for i, (x, y, _, length) in enumerate(at.values(), last + 1):
-                squares = [{"x": number_rings.held(shape, cols, x, y + j), "y": y + j} for j in range(length)]
+                cells = [{"x": number_rings.held(shape, cols, x, y + j), "y": y + j} for j in range(length)]
                 entries.append({"number": i, "direction": "down", "unnumbered": True, "position": {"x": x, "y": y}, "length": length,
-                                **({} if all(c["x"] == x for c in squares) else {"cells": squares}), "clue": {"lines": []}, "solution": None})
+                                **({} if all(c["x"] == x for c in cells) else {"cells": cells}), "clue": {"lines": []}, "solution": None})
             last += len(at)
             lines += [{"label": label, **({"among": ids} if len(said) == len(at) else {}),
                        "clue": {"text": text, **({"enumeration": count} if count else {})}} for text, count in said]
