@@ -119,11 +119,11 @@ land() {   # the id the result came under
   worker_in_turn() { "$@"; }
   for id in "${KEEP[@]}"; do specs+=("$(puzzle_spec "$id")" "$(clues_spec "$id")"); done
   changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}") || leave "the commit its run read is not to be had"
-  # A reading alone (read_first's, or another's) moves no clue, as at home (cloud_lane.sh cloud_land).
+  # A reading alone (read_first's, or another's) or another's hints move no clue, as at home (cloud_lane.sh cloud_land).
   for id in "${KEEP[@]}"; do
     case "$changed" in
       *"/$id.json"*)
-        [ -e "$in/grants/$id.json" ] && python3 tools/cloud_burn.py read-since "$(<"$in/base")" "$id" ||
+        python3 tools/cloud_burn.py still-about "$in" "$id" ||
           leave "changed while the cloud had it" ;;
     esac
   done

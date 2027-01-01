@@ -162,6 +162,18 @@ count_cut_off() {
   fi
 }
 
+# Whether master has changed every puzzle of a job since this clone was made, by more than hints: another source answered it
+# or mended its clues, and home would throw the run's work away. Asked before a model is paid for: of a batch that runs for
+# an hour, 19 solves were thrown away so in a night (2026-12-31). A fetch that fails says no: home judges the result as ever.
+outdated() {   # solve|hint id...
+  (
+    flock 8
+    [ -z "$(find "$WORK/fetched" -newermt "-60 seconds" 2>/dev/null)" ] || exit 0
+    timeout 60 git fetch -q --no-tags origin "+refs/heads/master:refs/master-now" && : >"$WORK/fetched"
+  ) 8>>"$WORK/fetch-lock" 2>/dev/null || return 1
+  python3 tools/cloud_burn.py outdated "$1" "$(<"$WORK/base")" refs/master-now "${@:2}"
+}
+
 # One job: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
 # result pushed. The apply here only decides on that resume; home applies the fill again and judges.
 one() {
@@ -177,6 +189,11 @@ one() {
       return
     fi
   done
+  if outdated "$([ ${#ids[@]} -gt 0 ] && echo hint || echo solve)" "${ids[@]:-$id}"; then
+    echo "$id is left for home, master has changed it since"
+    echo "$id" >>"$WORK/finished"
+    return
+  fi
   if ! read_first "${ids[@]:-$id}" >"$rec.log" 2>&1; then
     echo "$id is left for home, its preamble could not be read: $(tail -n 1 "$rec.log" | cut -c1-200)"
     count_cut_off "$id" 1

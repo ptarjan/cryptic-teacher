@@ -186,6 +186,15 @@ git fetch -q origin '+refs/heads/claude/burn-b-pic:refs/p'
 check "the branch has the one good result" "times-31" "$(git ls-tree --name-only refs/p results/ | cut -d/ -f2 | xargs)"
 check "whose run was shown the batch's own copy, not the clone" 1 "$(git show refs/p:results/times-31/log | grep -c 'pictures: .*/ct-cloud-b-pic/pictures$')"
 
+# --- a puzzle another source answered since the clone was made ---
+git reset -q --hard && git clean -fdq
+( git clone -q "$d/origin" "$d/other" && cd "$d/other" && echo '{"preamble": "Read me", "entries": [1]}' >puzzles/times/2000/times-24.json &&
+  git -c user.name=t -c user.email=t@example.com commit -qam "the answers" && git push -q origin HEAD:master ) 2>/dev/null
+tools/cloud_run.sh start b-old cw-5 opus medium times-24 times-1 >/dev/null
+out=$(tools/cloud_run.sh wait b-old)
+check "one master changed since is not run, the next is" "1 1" \
+  "$(grep -c '^times-24 is left for home, master has changed it since$' <<<"$out") $(grep -c '^times-1 finished' <<<"$out")"
+
 # Anything else in the clone that pushes meets the hook.
 leak() {   # name, from file: a commit on master's with that file, pushed
   { cp "$2" "$1" && git add -f "$1" && git commit -qm leak; } || { echo "$1 was not committed"; return; }

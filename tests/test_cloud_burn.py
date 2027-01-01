@@ -1233,8 +1233,47 @@ class Readings(Files):
         self.commit()
         self.assertEqual([cb.main(["read-since", base, p]) for p in ("times-1", "times-2", "times-3", "times-9")], [0, 1, 1, 1])
 
+    def result_on(self, base, kind, pid):
+        folder = self.dir / "in" / f"{kind}-{pid}"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "base").write_text(base + "\n")
+        (folder / "kind").write_text(kind + "\n")
+        return folder
+
+    def test_another_s_hints_leave_hints_standing_and_nothing_else_does(self):
+        for pid in ("times-1", "times-2", "times-3"):
+            self.file(pid)
+        base = self.commit()
+        # A script writes one hint on times-1; times-2 has its clue mended too; times-3 is as it was read.
+        self.file("times-1", annotation={"definition": "x"}, annotationWithheld=None)
+        self.put("times-1", annotatedBy=[{"model": "script"}])
+        self.file("times-2", clue={"text": "Mended"}, annotation={"definition": "x"})
+        now = self.commit()
+        fits = {(kind, p): cb.main(["still-about", str(self.result_on(base, kind, p)), p])
+                for kind in ("hint", "bag", "solve") for p in ("times-1", "times-2")}
+        self.assertEqual(fits, {("hint", "times-1"): 0, ("bag", "times-1"): 0, ("solve", "times-1"): 1,
+                                ("hint", "times-2"): 1, ("bag", "times-2"): 1, ("solve", "times-2"): 1})
+        # The same, asked in the cloud before a model is paid for: a job goes on while one of its puzzles still fits.
+        self.assertEqual([cb.main(["outdated", kind, base, now, *ids]) for kind, *ids in (
+            ("solve", "times-1"), ("hint", "times-2"), ("hint", "times-2", "times-3"), ("solve", "times-3"), ("solve", "times-9"))],
+            [0, 0, 1, 1, 1])
+
 
 class Unpushed(Origin):
+    def test_what_waits_in_the_batched_push_is_not_on_master(self):
+        # The tree that made it was reset to master meanwhile, so the waiting push alone knows of it (2026-12-31).
+        path = self.repo / "puzzles" / "times" / "times-1.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("1")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "times-1")
+        self.git("update-ref", "refs/push-batch/tip", "HEAD")
+        self.git("reset", "-q", "--hard", "origin/master")
+        self.assertEqual(cb.unpushed(), {"times-1"})
+        self.git("push", "-q", "origin", "refs/push-batch/tip:refs/heads/master")
+        self.git("fetch", "-q", "origin")
+        self.assertEqual(cb.unpushed(), set())
+
     def test_only_what_master_does_not_hold_yet(self):
         def commit(name, text):
             path = self.repo / "puzzles" / "times" / f"{name}.json"

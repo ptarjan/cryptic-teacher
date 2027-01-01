@@ -415,12 +415,11 @@ cloud_land() {   # the id the result came under
     keep=("${ids[@]}")
   elif changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}" 2>/dev/null); then
     for id in "${ids[@]}"; do
-      # A reading of its preamble alone, this result's own (a landing that was stopped after it) or another's, moves no clue.
+      # A reading of its preamble alone, this result's own (a landing that was stopped after it) or another's, moves no
+      # clue, and another's hints move none that hints here are about.
       case "$changed" in
         *"/$id.json"*)
-          if [ -e "$in/grants/$id.json" ] && python3 tools/cloud_burn.py read-since "$(<"$in/base")" "$id"; then
-            keep+=("$id")
-          else moved+=("$id"); fi ;;
+          if python3 tools/cloud_burn.py still-about "$in" "$id"; then keep+=("$id"); else moved+=("$id"); fi ;;
         *) keep+=("$id") ;;
       esac
     done

@@ -64,6 +64,8 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py hints DIR ID...         # put the hints of the result in DIR on the committed puzzles (apply_hints)
     cloud_burn.py readings DIR ID...      # file the preamble readings of the result in DIR (file_readings); print the ids
     cloud_burn.py read-since BASE ID      # exit 0 when a preamble reading is all that changed on ID since BASE
+    cloud_burn.py outdated KIND BASE NOW ID...   # exit 0 when master changed a job's every puzzle since BASE
+    cloud_burn.py still-about DIR ID      # exit 0 when the result in DIR still fits ID, whose file changed meanwhile
     cloud_burn.py there KIND BASE ID...   # of a result's puzzles, settle and print those master has already (there)
     ids | cloud_burn.py home              # of a queue, what is home's: "all WHY", or "own UNREAD" and the ids (KINDS)
     ids | cloud_burn.py posts             # of a queue, file the answers cached blog posts give (file_posts); print the ids
@@ -581,16 +583,25 @@ def cold_held(ids):
     return set(prereset_plan.cold_held_many([i for i in ids if puzzle_paths.find_listed(i) or clues_only.find(i)]))
 
 
+#: The commits that wait for the next push of this machine (tools/push_puzzle_commit.sh BATCH_REF).
+PUSH_BATCH = "refs/push-batch/tip"
+
+
 def unpushed():
     """The ids whose file is committed here and not on master yet. A session reads master's: an answer sent back
     for a second solve, still in the burn's waiting push (up to half an hour), had its whole puzzle solved again
-    off the old file, and that result was dropped here because the puzzle had changed (12-24: 16 of 19 dropped)."""
+    off the old file, and that result was dropped here because the puzzle had changed (12-24: 16 of 19 dropped).
+    The waiting push is asked too (push_puzzle_commit.sh's batch): a tree reset while it waits no longer has its
+    commits, and hints landed at 22:38 were lent again at 22:43 and written twice (2026-12-31)."""
     def names(*args):
         return {Path(line).stem for line in git(*args, "--name-only", "--no-renames", "--", "puzzles", "clues_only").split()}
     try:   # a commit the push has replayed onto master stays in the range until the tree moves: its files are the same
-        return names("log", "--format=", "origin/master..HEAD") & names("diff", "origin/master", "HEAD")
+        out = names("log", "--format=", "origin/master..HEAD") & names("diff", "origin/master", "HEAD")
     except subprocess.CalledProcessError:
         return set()   # a tree with no origin/master has nothing waiting to be pushed there
+    with contextlib.suppress(subprocess.CalledProcessError):   # no batch waits
+        out |= names("log", "--format=", f"origin/master..{PUSH_BATCH}") & names("diff", "origin/master", PUSH_BATCH)
+    return out
 
 
 def refused_at_home(ids):
@@ -2117,6 +2128,63 @@ def read_since_many(pairs):
     return [bool(rel) and _read_alone(next(data), next(data)) for rel in rels]
 
 
+#: What a hint is on a clue, wherever its file keeps it: written, or withheld with why.
+HINT_KEYS = ("annotation", "annotationWithheld")
+
+
+def _unhinted(data):
+    """The puzzle file's bytes `data` with no hint on any clue and no word of who wrote them; None when it does not read."""
+    def bare(x):
+        if isinstance(x, dict):
+            return {k: bare(v) for k, v in x.items() if k not in HINT_KEYS}
+        return [bare(v) for v in x] if isinstance(x, list) else x
+    try:
+        puzzle = json.loads(data)
+    except (TypeError, ValueError):
+        return None
+    puzzle.pop("annotatedBy", None)
+    return bare(puzzle)
+
+
+def still_about(folder, pid):
+    """Whether the result `folder` is still about `pid`, whose file changed since the commit its run read: nothing but
+    its preamble's reading is new, which the result brings too, or, for hints on held answers, nothing but other hints.
+    A script that wrote one hint on each of 4,974 puzzles had 47 of these runs thrown away whole (2026-12-31). What they
+    wrote is judged on the file as it is now, and a clue hinted meanwhile keeps that hint (_put_hints)."""
+    folder = Path(folder)
+    base, read = (folder / "base").read_text().strip(), (folder / "grants" / f"{pid}.json").exists()
+    if read and read_since(base, pid):
+        return True
+    try:
+        if (folder / "kind").read_text().strip() == "solve":
+            return False
+        was, now = (_unhinted(git("show", f"{rev}:{_rel(pid, 'HEAD')}")) for rev in (base, "HEAD"))
+    except UNREAD:
+        return False
+    if was is None or now is None:
+        return False
+    return was == now or read and _read_alone(json.dumps(was), json.dumps(now))
+
+
+def outdated(kind, base, now, pids):
+    """Whether master, at commit `now`, has changed every one of a job's puzzles since `base`, the commit its run would
+    read, by more than what still_about lets stand: what the run wrote would be thrown away at home."""
+    def gone(pid):
+        try:
+            rel = _rel(pid, now)
+            new = git("show", f"{now}:{rel}")
+        except UNREAD:   # held as its clues alone: nothing was filed for it
+            return False
+        try:
+            old = git("show", f"{base}:{rel}")
+        except subprocess.CalledProcessError:
+            return True   # filed since
+        if old == new or _read_alone(old, new):
+            return False
+        return kind == "solve" or _unhinted(old) != _unhinted(new)
+    return all(gone(pid) for pid in pids)
+
+
 def _read_alone(was, now):
     """Whether a puzzle file's bytes `now` are `was`, None for no file, with nothing more than its preamble read."""
     try:
@@ -2156,6 +2224,20 @@ def filed_there(pid, folder):
     return out
 
 
+def hinted_since(pid, folder, puzzle, ann):
+    """The clues of `ann`, the hints of the result `folder`, that had none when its run read the file and have one on
+    `puzzle` now with nothing due on them: another's hint, which stands."""
+    import annotate_check
+    import puzzle_io
+    try:
+        read = json.loads(git("show", f"{(folder / 'base').read_text().strip()}:{_rel(pid, 'HEAD')}"))
+    except UNREAD:
+        return set()
+    due = annotate_check.to_write(puzzle, None)
+    had, has = ({cid for cid, e in puzzle_io.clues_by_id(p) if e.get("annotation")} for p in (read, puzzle))
+    return {cid for cid in ann if cid in has - had and due is not None and cid not in due}
+
+
 def put_hints(pid, folder, by, partial):
     """_put_hints, with no page picture cut for the views its checks write: the run is over and no model reads them."""
     import annotate_check
@@ -2179,7 +2261,8 @@ def _put_hints(pid, folder, by, partial):
     pending, ann = annotate_check.default_input(path), folder / "ann" / f"{pid}.json"
     if not ann.exists():
         return "the run wrote none"
-    if annotate_check.nothing_due(read_puzzle_file(path)):
+    puzzle = read_puzzle_file(path)
+    if annotate_check.nothing_due(puzzle):
         return "nothing is due on it any more"
     pending.unlink(missing_ok=True)
     apply_annotations.view_path(path).unlink(missing_ok=True)
@@ -2198,6 +2281,10 @@ def _put_hints(pid, folder, by, partial):
         if wrong:
             return f"a correction it filed is refused: {wrong}"
     shutil.copyfile(ann, pending)
+    with contextlib.suppress(ValueError, AttributeError):   # one that does not parse is annotate_check's to refuse
+        wrote = json.loads(ann.read_text())
+        if stands := hinted_since(pid, folder, puzzle, wrote):
+            pending.write_text(json.dumps({k: v for k, v in wrote.items() if k not in stands}, ensure_ascii=False))
     said = io.StringIO()
     with contextlib.redirect_stdout(said):
         rc = annotate_check.main([pid, *(["--partial"] if partial else []), "--by", by])
@@ -2363,6 +2450,10 @@ def main(argv):
         keep_readings(args[0], args[1], args[2:])
     elif cmd == "read-since" and len(args) == 2:
         return 0 if read_since(*args) else 1
+    elif cmd == "outdated" and len(args) > 3:
+        return 0 if outdated(*args[:3], args[3:]) else 1
+    elif cmd == "still-about" and len(args) == 2:
+        return 0 if still_about(*args) else 1
     elif cmd == "there" and len(args) >= 3:
         for pid, outcome in there(args[0], args[1], args[2:]).items():
             folder = root() / "in" / lead_of(pid)

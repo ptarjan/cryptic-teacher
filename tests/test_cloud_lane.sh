@@ -48,7 +48,7 @@ if sys.argv[1:2] == ["readings"]:   # the real one is in tests/test_cloud_hints.
             open(f"$d/repo/puzzles/$P/2000/{p}.json", "w").write('{"preambleGrants": []}\\n')
         return good, len(good) == len(got)
     cloud_burn.file_readings = file_readings
-if sys.argv[1:2] == ["read-since"]:
+if sys.argv[1:2] == ["still-about"]:
     cloud_burn.REPO = __import__("pathlib").Path("$d/repo")
 if sys.argv[1:2] == ["there"]:
     cloud_burn.REPO = __import__("pathlib").Path("$d/repo")

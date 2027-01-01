@@ -66,7 +66,7 @@ case "\$1" in
       done
       exit 0
     fi
-    [ "\$2" != read-since ] || { grep -q '^read' "\$(file "\$4")"; exit; }
+    [ "\$2" != still-about ] || { [ -e "\$3/grants/\$4.json" ] && grep -q '^read' "\$(file "\$4")"; exit; }
     for id in "\${@:4}"; do cat "\$3/ann/\$id.json" >>"\$(file "\$id")"; done ;;
   tools/apply_solution.py)
     fill=\$(<"\$4")
