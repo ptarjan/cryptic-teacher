@@ -1040,7 +1040,8 @@ def split_word(split, whole):
 
 def on_heads(looks, readings):
     """`looks` ({name: {light: (text, count)}}) with a line read under the tail of a linked clue ("(26, 29) Words" under 29
-    across) moved to its head: the one light of the label's first number whose words a reader typed as these. A line with
+    across) moved to its head: the one light of the label's first number whose words a reader typed as these, under no label or one
+    that names this tail ("(27, 31) P.M." is no second look at 27's own "(27, 17) P.M.": Times 2,482). A line with
     no label typed again under a light no reader types, in the words and counts of a clue whose label names that light
     ("28 and 29 ... (4) and (7)", Times 1,847), is dropped."""
     out = {name: {} for name in looks}
@@ -1061,7 +1062,8 @@ def on_heads(looks, readings):
             if (m := LABEL.match(text or "")) and not labelled(light, text):
                 numbers = [int(n) for n in re.findall(r"\d+", m.group(1))]
                 heads = [k for way in ("across", "down") if (k := f"{numbers[0]}-{way}") != light
-                         and any(same_words(unlabelled(k, r[k][0])[0], text[m.end():]) for r in readings.values() if k in r)]
+                         and any(same_words(unlabelled(k, r[k][0])[0], text[m.end():]) and light in (labelled(k, r[k][0]) or [light])
+                                 for r in readings.values() if k in r)]
                 if int(light.split("-")[0]) in numbers[1:] and len(heads) == 1:
                     out[name][heads[0]] = text, count
                     continue
@@ -6563,13 +6565,14 @@ def alternative_counts(clues):
 BRACKETS_TELL = re.compile(r"\b(?:numbers|figures) in brackets (?:indicate|show|tell) which clues are which\b", re.I)
 
 
-def two_answer_counts(clues, lengths, files):
+def two_answer_counts(clues, lengths, files, linked=None):
     """{light: (line, cells)} of the clues ({light: (text, count)}) of a page that prints to a clue the counts of two
     answers, "(7:6)", "(10; 10)", "(7, 6)", of which its light (`lengths`: {light: cells}) takes one
     (enumeration.one_of_two): `line` is the clue with the bracket as the first of the readers' `files` to type it has
     it. The form is the page's: five clues or more of a direction and over half those that print a count, so a lone
     count that does not fill its light stays the fault it is. Over half is not asked where a reader's typed preamble (the
-    <id>.note.txt beside a file) says the figures in brackets tell which clues are to two answers (BRACKETS_TELL)."""
+    <id>.note.txt beside a file) says the figures in brackets tell which clues are to two answers (BRACKETS_TELL). The head of a `linked` group ({head: its lights})
+    whose count is their cells together is one answer's: "1, 3 P.M. (5, 8)" over five squares and eight (Times 2,482)."""
     notes = [path.with_name(f"{path.stem}.note.txt") for path in files]
     told = any(BRACKETS_TELL.search(" ".join(note.read_text(encoding="utf-8").split())) for note in notes if note.exists())
     typed = {}  # {light: [bracket as typed]}
@@ -6580,7 +6583,9 @@ def two_answer_counts(clues, lengths, files):
                 typed.setdefault(f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}", []).append(b[0])
     out = {}
     for way in ("across", "down"):
-        counted = {k: said for k, said in clues.items() if said[1] and k.endswith(way)}
+        counted = {k: said for k, said in clues.items() if said[1] and k.endswith(way) and not (
+            len(group := (linked or {}).get(k) or ()) > 1
+            and sum(lengths.get(g) or 0 for g in group) == sum(map(int, re.findall(r"\d+", said[1]))))}
         two = {}
         for light, (text, count) in counted.items():
             if cells := enumeration.one_of_two(f"({count})", [lengths.get(light)]):
@@ -6615,6 +6620,15 @@ def paired_brackets(puzzle, by):
         named = [int(n) for n in re.findall(r"\d+", last.group(1))] if last else []
         if (said and last and len(by.get(light) or ()) >= 2 and sum(enumeration.counts(said)) == cells
                 and sum(named) != cells and set(named) <= numbers - {e["number"]}):
+            clue["pairedCount"] = True
+
+
+def seen_brackets(puzzle):
+    """Mark `pairedCount` on each clue with a count whose words end in a bracketed count of their own, seen printed so letter for
+    letter (a printed_letters row): the page prints both (Sunday Times 2,857's "Left section indeed (8) (6)")."""
+    for e in puzzle["entries"]:
+        clue = e.get("clue") or {}
+        if clue.get("enumeration") and re.search(r"\(\d{1,2}(?:\s*,\s*\d{1,2})*\)$", clue.get("text") or "") and source_rows.seen_print(clue["text"]):
             clue["pairedCount"] = True
 
 
@@ -6870,6 +6884,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False, bare=False):
     if not replace and dated.get(day, puzzle["number"]) != puzzle["number"]:
         return f"date already filed as {series}-{dated[day]}", None
     join_semicolons(puzzle)
+    seen_brackets(puzzle)
     if series == "listener":
         wall_off(puzzle)
     if why := worded_misfit(puzzle) or unintroduced(puzzle, bare):
@@ -8817,7 +8832,7 @@ def pointer_labels(clues, cells):
     return out
 
 
-def label_groups(clues, cells, links=None, lineless=()):
+def label_groups(clues, cells, links=None, lineless=(), shared=None):
     """(`clues` {light: (text, count)} with each linked clue's LABEL off its words, {leader: its group}) of the labels a
     page's list bears out: each number one light of `cells` ({light: length}), the printed count the cells of them all,
     every tail typed no clue or a pointer to the leader, and no tail two labels name. A head may have no count ("(1, 5)
@@ -8825,7 +8840,8 @@ def label_groups(clues, cells, links=None, lineless=()):
     "See 9A.", the leader's. `links` ({light: group}) is what our reading already holds: a label naming the leader's own
     group says it twice and comes off, and one that crosses another group is left in the words. `lineless`: the lights
     seen to have no line on the page (unprinted_clues.json), which two answers may both run on into ("15, 20" and
-    "21, 20", HORS and CHEF D'OEUVRE: FT 9334) and which are given no pointer."""
+    "21, 20", HORS and CHEF D'OEUVRE: FT 9334) and which are given no pointer. `shared(group)`: the squares its lights
+    have twice (groups.shared_squares), which the printed count may count once."""
     links = links or {}
     clues = pointer_labels(clues, cells)
     found, twice, cited = {}, [], set()
@@ -8840,7 +8856,7 @@ def label_groups(clues, cells, links=None, lineless=()):
             twice.append(head)
         elif any(links.get(k) for k in group):
             continue
-        if count and sum(cells[k] for k in group) != sum(map(int, re.findall(r"\d+", count))):
+        if count and sum(map(int, re.findall(r"\d+", count))) not in held_copies.group_counts(group, cells, shared):
             continue
         found[head] = tails
     # A tail two answers both run on into ("5, 12A" and "7, 12A") may print "See 7 down", naming one of them: it is
@@ -8942,7 +8958,7 @@ def link_groups(copy_, clues, lineless=()):
     leader, "See 9" on its tails."""
     by_id = {held_copies.light_of(e): e for e in copy_["entries"]}
     links = {k: e["group"] for k, e in by_id.items() if e.get("group")}
-    laid, groups = label_groups(clues, full_squares.room(copy_), links, lineless)
+    laid, groups = label_groups(clues, full_squares.room(copy_), links, lineless, held_copies.shared_in(by_id))
     for head, group in groups.items():
         if links.get(head) == group:
             continue
@@ -12726,7 +12742,7 @@ def main(argv=None):
         ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
         # a clue printed with the counts of two answers, its light taking one, passes the gates with that one (two_answer_counts)
         two = two_answer_counts(meant, lengths, [folder / f"{stem_of[pid]}.txt" for folder in
-                                (*looks_of.get(stem_of[pid], {}).values(), *pages[pid].values())])
+                                (*looks_of.get(stem_of[pid], {}).values(), *pages[pid].values())], firsts)
         meant = {**meant, **{light: (meant[light][0], str(cells)) for light, (_, cells) in two.items()}}
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, {*unprinted, *ends}, groups, {*uncounted, *given},
                                               lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())),

@@ -715,7 +715,8 @@ def mend_steps(text, enum=None, is_word=None, uses=None, words=True, lights=None
     import punctuation
     import source_rows
     # a clue seen printed letter for letter keeps its words: a misprint there ("anknown") is no slip of the scan
-    words = words and not source_rows.seen_print(text or "")
+    seen = source_rows.seen_print(text or "")
+    words = words and not seen
     if words and is_word is None:
         is_word, uses = lexicon()
     rules = [
@@ -730,7 +731,8 @@ def mend_steps(text, enum=None, is_word=None, uses=None, words=True, lights=None
         ("bled_count", lambda t: bled_count(t, enum)),
         # the light's own count left in the text, a neighbour's scraps after it
         # ("experience (5). code."; tools/audit_updates.py's i:count-in-text)
-        ("count_in_text", lambda t: clue_text.count_in_text(t, enum)),
+        # (not one seen printed there: the Sunday Times's "Left section indeed (8) (6)" has two)
+        ("count_in_text", lambda t: t if seen else clue_text.count_in_text(t, enum)),
         ("trailing_count", lambda t: trailing_count(t, enum, lights)),
         # "£" read as "E" before a sum ("with E25 left"; audit_updates' d:pound-as-E)
         ("pound_sign", clue_text.pound_sign),

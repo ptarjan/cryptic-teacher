@@ -334,6 +334,14 @@ def cells(e):
     return [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
 
 
+def shared_squares(entries):
+    """How many squares the lights `entries` of one linked answer have twice: an answer that turns from one light into the
+    other where they cross has one letter there, and the print may count it once ("19 and 20 An embarrassing dependent (11)"
+    over an across light that ends where the down one starts: Times 3,491)."""
+    squares = [at for e in entries for at in cells(e)]
+    return len(squares) - len(set(squares))
+
+
 #: Words a preamble or a cell of its table prints in italics, "_A_", kept as typed.
 PREAMBLE_ITALIC = re.compile(r"(?<!\w)_(?=[^\s_])([^_]*[^\s_])_(?!\w)")
 #: Single letters a preamble joins by underscores it prints, a number's digits in groups: "X_Y_Z" (Listener 4088).

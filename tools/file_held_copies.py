@@ -786,6 +786,18 @@ def unlabelled_links(copy_, clues, grouped):
     return out if len(out) == 1 else []
 
 
+def shared_in(by_id):
+    """{group: its squares counted twice}, as a function, of the lights `by_id` ({light: entry}) of one copy."""
+    return lambda group: groups.shared_squares([by_id[k] for k in group if k in by_id])
+
+
+def group_counts(group, lengths, shared=None):
+    """The counts a print may give a linked answer over the lights `group`: its squares light by light, or with those its
+    lights cross in (`shared(group)`) counted once."""
+    total = sum(lengths[k] for k in group)
+    return (total, total - shared(group)) if shared else (total,)
+
+
 def linked_tails(copy_, clues, lengths):
     """{leader: its group} of the linked lights the typed `clues` bear out. A list prints "13 & 14" before one clue and
     readers type it under 13 alone, so the count typed for the leader is the whole group's cells, not its own. The group is
@@ -798,7 +810,7 @@ def linked_tails(copy_, clues, lengths):
     out = {}
     claimed = {k for e in copy_["entries"] for k in (e.get("group") or [])[1:]}  # another leader's tails
     links = {k: e["group"] for k, e in by_id.items() if e.get("group")}
-    _, printed = file_typed_pages.label_groups(clues, lengths, links)
+    _, printed = file_typed_pages.label_groups(clues, lengths, links, shared=shared_in(by_id))
     for leader, e in by_id.items():
         text, count = clues.get(leader) or ("", None)
         group = e.get("group") or []
@@ -830,7 +842,7 @@ def linked_tails(copy_, clues, lengths):
                 group = orders[0] if len(orders) == 1 else []
             if len(group) < 2 or len(group) > 2 and not count:
                 continue
-        if not count or sum(map(int, re.findall(r"\d+", count))) == sum(lengths[k] for k in group):
+        if not count or sum(map(int, re.findall(r"\d+", count))) in group_counts(group, lengths, shared_in(by_id)):
             out[leader] = group
     return out
 
@@ -940,7 +952,12 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
             said[k] = f"See {' and '.join(head.replace('-', ' ') for head in heads)}"
     if left := sorted(k for k, (text, _) in clues.items() if file_typed_pages.labelled(k, text)):
         return None, f"held: a head's label is not linked in {left}"
-    lengths = {k: sum(cells[g] for g in tails[k]) if k in tails else v for k, v in lengths.items() if k not in kept}
+    crossed = shared_in({light_of(e): e for e in copy_["entries"]})
+
+    def room(leader):  # the squares of the whole answer, as its print counts them
+        sizes, count = group_counts(tails[leader], cells, crossed), clues[leader][1] if leader in clues else None
+        return next((n for n in sizes if count and n == sum(map(int, re.findall(r"\d+", count)))), sizes[0])
+    lengths = {k: room(k) if k in tails else v for k, v in lengths.items() if k not in kept}
     for k in drawn & set(tails):  # a linked leader's runs over its whole group
         bare[k] = {**bare[k], "enumeration": str(lengths[k])}
         clues[k] = (clues[k][0], str(lengths[k]))

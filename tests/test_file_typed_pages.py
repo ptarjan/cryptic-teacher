@@ -6074,6 +6074,33 @@ def test_a_look_that_types_a_linked_clue_again_under_its_tail_is_no_clue_of_the_
     assert typed.on_heads({"b": {"29-across": twice}}, both) == {"b": {"29-across": twice}}
 
 
+def test_a_look_at_another_clue_of_the_head_in_the_same_words_stays_where_it_was_typed():
+    """Times 2,482's 27 across heads three clues, two of them "P.M."."""
+    readings = {"opus": {"27-across": ("(27, 17) P.M.", "4,6"), "31-across": ("(27, 31) P.M.", "4,8")}}
+    look = {"eye": {"31-across": ("(27, 31) P.M.", "4,8")}}
+    assert typed.on_heads(look, readings) == look
+    assert typed.on_heads({"eye": {"17-across": ("(27, 17) P.M.", "4,6")}}, readings) == {"eye": {"27-across": ("(27, 17) P.M.", "4,6")}}
+
+
+def test_a_count_seen_printed_in_the_words_is_marked_as_their_own():
+    """Sunday Times 2,857 prints "Left section indeed (8) (6)"."""
+    import clue_repair
+    import source_rows
+    words = "A made-up section indeed (8)"
+    puzzle = lambda: {"entries": [{"number": 9, "direction": "across", "clue": {"text": words, "enumeration": "6"}}]}
+    plain = puzzle()
+    typed.seen_brackets(plain)
+    assert "pairedCount" not in plain["entries"][0]["clue"]
+    cut = lambda text: dict(clue_repair.mend_steps(text, "6", words=False))["count_in_text"]
+    assert cut("Another made-up section (6)") == "Another made-up section"
+    source_rows.see_print("sundaytimes-99999", "9-across", words, "test")
+    seen = puzzle()
+    typed.seen_brackets(seen)
+    assert seen["entries"][0]["clue"]["pairedCount"] is True
+    source_rows.see_print("sundaytimes-99999", "10-across", "Another made-up part (6)", "test")
+    assert cut("Another made-up part (6)") == "Another made-up part (6)"
+
+
 def test_a_word_unread_in_its_middle_agrees_with_the_word_another_typed_in_full():
     whole, blotted = "Vanity will sicken soon (Milton)", "Vanity will si{?}en soon (Milton)"
     looks = {"opus": {"16-down": (whole, "8")}, "sonnet": {"16-down": (blotted, "8")}}

@@ -357,6 +357,9 @@ PUBLISHED_WRONG = {
     ("mephisto-2", "dated 1957-01-20, skipping or doubling a week from mephisto-3's 1957-02-10"):
         "the page is headed January 20 1957, closes on January 26 and promises the solution on February 3; the series was "
         "not yet weekly (No 4 is March 10's, No 5 March 24's)",
+    ("sundaytimes-2857", "dated 1980-12-28, skipping or doubling a week from sundaytimes-2856's 1980-12-14"):
+        "the page is headed 28 December 1980 and prints \"The solution to last week's Bumper Crossword will be published "
+        "next Sunday\": December 21 had that one in place of the numbered puzzle",
     ("everyman-3072", "14-across: clue says (4,2,6) = 12, answer holds 13"):
         "ROAD TO NOWHERE fills the thirteen cells the grid gives it, and the "
         "Guardian's own separator positions (4 and 6) spell 4,2,7 under a count "
@@ -810,6 +813,12 @@ def leads_by_pointers(group, by_id, lead=None):
         for g in legs)
 
 
+def once_over(group, by_id):
+    """The squares of a linked answer's lights `group`, one they cross in counted once (groups.shared_squares)."""
+    lights = [by_id[g] for g in group if g in by_id and by_id[g].get("position")]
+    return sum(e.get("length") or 0 for e in lights) - groups.shared_squares(lights)
+
+
 def check_length(puzzle, checkable, flags):
     """The two length statements the data makes about an answer, against the answer.
 
@@ -828,7 +837,7 @@ def check_length(puzzle, checkable, flags):
     whole count, in the same paper, so it is not even a rule per publisher.
 
     So a linked clue's enumeration is required to equal its own light or the whole
-    group, and anything else is the defect. That is weaker than the unlinked check
+    group (a square its lights cross in counted twice or once), and anything else is the defect. That is weaker than the unlinked check
     deliberately: the alternative is 1,538 Cyclops clues reported for obeying their
     own paper's convention, and a check nobody can read is a check nobody reads.
     The grid-length test above is untouched and still holds every light to its own
@@ -907,6 +916,8 @@ def check_length(puzzle, checkable, flags):
         if sum(counts) == held or (len(group) > 1 and per_light
                                    and sum(counts) == len(solution)):
             continue
+        if len(group) > 1 and group[0] == eid and sum(counts) == once_over(group, by_id) < held:
+            continue    # the square its lights cross in is one letter, counted once
         # Where a square takes several letters, the count may be the squares' (listener-3531's (5) over H/E/CACTUS/O/R).
         if any("split" in by_id[gid] for gid in group) and sum(counts) == sum(len(full_squares.parts(by_id[gid]))
                                                                               for gid in group):
@@ -973,6 +984,7 @@ def check_unsolved_counts(puzzle, flags):
     entries = puzzle.get("entries") or []
     group_of = groups.group_of(entries)
     lengths = {entry_id(e): e.get("length") for e in entries}
+    by_id = {entry_id(e): e for e in entries}
     misprints = jigsaw_misprints(puzzle)
     cited = cited_word_lights(puzzle)
     for e in entries:
@@ -989,9 +1001,9 @@ def check_unsolved_counts(puzzle, flags):
         enum = printed_count_wrong(pid, eid, printed) or printed or ""
         if not enumeration.counts(enum):
             continue
-        cells = length, sum(lengths.get(g) or 0 for g in group)
+        cells = length, sum(lengths.get(g) or 0 for g in group), once_over(group, by_id)
         if any(sum(enumeration.counts(side)) in cells for side in enum.split(";")) \
-                or count_altered(puzzle, eid, enumeration.counts(enum), *cells):
+                or count_altered(puzzle, eid, enumeration.counts(enum), *cells[:2]):
             continue
         if full_squares.KEY in puzzle and sum(enumeration.counts(enum)) > length:
             continue    # the letters over its cells share squares

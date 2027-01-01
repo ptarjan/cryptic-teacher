@@ -52,6 +52,15 @@ def test_a_preamble_that_says_the_brackets_tell_needs_no_majority():
     assert laid(two[:4] + one, said) == {}
 
 
+def test_a_linked_answer_counted_in_its_two_lights_has_one_answer():
+    """Times 2,482: "1, 3 P.M. (two words) (5, 8)", over five squares and eight, on a page mostly of such clues."""
+    clues = {f"{n}-across": ("P.M.", "5,8") for n in range(1, 7)}
+    lengths = {**{k: 5 for k in clues}, **{f"{n}-across": 8 for n in range(11, 17)}}
+    linked = {f"{n}-across": [f"{n}-across", f"{n + 10}-across"] for n in range(1, 7)}
+    assert len(ft.two_answer_counts(clues, lengths, [])) == 6
+    assert ft.two_answer_counts(clues, lengths, [], linked) == {}
+
+
 def test_a_count_printed_before_a_pointer_is_no_column_line():
     assert puzzle_integrity.counted_pointer("(4, 7) see introduction")
     assert not puzzle_integrity.counted_pointer("(4) and see the rest of the next column")
