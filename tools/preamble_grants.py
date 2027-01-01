@@ -660,13 +660,25 @@ def moved_after(puzzle, grant):
     return grant.get("grants") == [FULL_SQUARES] and bool(words) and any(words in m[0] for m in MOVED_AFTER.finditer(stated(puzzle)))
 
 
+#: "There are two solutions; the 'design' is the same for each solution" (Listener 1486, 1530, 1571).
+TWO_SOLUTIONS = re.compile(r"\bthere\s+are\s+two\s+solutions\b", re.I)
+
+
+def two_solutions(puzzle):
+    """The `partnerClue` grant that a preamble of two solutions makes (TWO_SOLUTIONS), for the clue lines where each prints
+    the clues of two answers, one of each solution (`offGrid` with `answers` 2), or None."""
+    said = TWO_SOLUTIONS.search(stated(puzzle))
+    ids = [cid for cid, item in groups.off_grid(puzzle) if item.get("answers") == 2]
+    return {"grants": [PARTNER_CLUE], "clues": ids, "words": said[0]} if said and ids else None
+
+
 def with_squares_read(puzzle, grants):
     """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry, empty_squares or HAVES, in place of any `fullSquares` of the reader's own;
     and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash)
     or a move made in the completed grid (moved_after).
     A `definitionAnywhere` of clues told apart by their place in the list is counted (by_place).
     Beside them, `definitionAnywhere` for the clues of mixed_clues where the reader granted it to none, `spareLetters` where the preamble says it of every clue (SPARE_STATED), and `noDefinition` where it counts the
-    clues with none (counted_undefined) and the reader granted that to no clue."""
+    clues with none (counted_undefined) and the reader granted that to no clue; and `partnerClue` for the lines of two_solutions."""
     import entry_method    # both import this module
     import left_blank
     said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle) or coordinates(puzzle) \
@@ -680,6 +692,8 @@ def with_squares_read(puzzle, grants):
         grants.append(mixed)
     if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
         grants.append(none)
+    if (pairs := two_solutions(puzzle)) and not any(PARTNER_CLUE in (g.get("grants") or ()) for g in grants):
+        grants.append(pairs)
     if listed := listed_partial(puzzle):
         grants = [g for g in grants if not _of_list(g, listed)] + [listed]
     if not (said or entry_method.stated(puzzle)):

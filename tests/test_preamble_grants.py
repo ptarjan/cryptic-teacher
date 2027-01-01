@@ -533,4 +533,13 @@ SHARE = {"grants": ["fullSquares"], "words": "to share a cell with another lette
 for said, want in ((MOVED, []), (ENTERED, [SHARE])):
     same(f"the grant on {said!r}", G.with_squares_read({"preamble": said, "entries": []}, [SHARE]), want)
 
+# Two solutions of one design, each clue line printing a clue of both: a partner's words are no link words (Listener 1571).
+TWO = "There are two solutions; the design is the same for each solution."
+pair = {"preamble": TWO, "entries": [], "offGrid": [{"label": "a", "answers": 2, "clue": {"text": "x"}},
+                                                    {"label": "b", "clue": {"text": "y"}}]}
+same("partnerClue for the lines of two answers", G.with_squares_read(pair, []),
+     [{"grants": ["partnerClue"], "clues": ["1-offgrid"], "words": "There are two solutions"}])
+same("no line of two answers, no grant", G.with_squares_read({**pair, "offGrid": pair["offGrid"][1:]}, []), [])
+same("the preamble says nothing of two, no grant", G.with_squares_read({**pair, "preamble": "Punctuation is to be ignored."}, []), [])
+
 sys.exit(1 if fails else 0)
