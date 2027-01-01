@@ -112,6 +112,26 @@ refuses("only some of the numbered squares", APART, "share no side",
 refuses("a clued light over the numbered squares", APART, "share no side",
         lambda p: p["entries"].append(light(3, (0, 0), (2, 1))))
 
+# Shaded areas the preamble has read downwards, clockwise round the grid (Listener 2766), lie apart.
+AREAS = [(2, 3), (2, 4), (0, 3), (0, 4), (0, 0), (0, 1), (2, 0), (2, 1)]
+SHADED = board(3, 5, [light(1, (0, 2), (1, 2), (2, 2))], net="bricks", offsets=[0, 0, 0, 0, 0])
+SHADED.update(preamble="The shaded areas in the grid, read downwards, taking them in clockwise order round the grid, reveal the title.",
+              marked=[{"x": x, "y": y, "shaded": True} for x, y in AREAS], unclued=[{"cells": [{"x": x, "y": y} for x, y in AREAS]}])
+
+
+def reads(*order):
+    return lambda p: p["unclued"][0].update(cells=[{"x": AREAS[n][0], "y": AREAS[n][1]} for n in order])
+
+
+check("shaded areas read down and clockwise need not be a path", faults(SHADED) == [])
+refuses("shaded areas taken anticlockwise", SHADED, "share no side", reads(6, 7, 4, 5, 2, 3, 0, 1))
+refuses("two shaded areas out of turn", SHADED, "share no side", reads(2, 3, 0, 1, 4, 5, 6, 7))
+refuses("a shaded area read upwards", SHADED, "share no side", reads(1, 0, 2, 3, 4, 5, 6, 7))
+refuses("a shaded area in two parts", SHADED, "share no side", reads(0, 2, 3, 1, 4, 5, 6, 7))
+refuses("a shaded square left out", SHADED, "share no side", reads(0, 1, 2, 3, 4, 5, 6))
+refuses("areas apart on a page that does not say so", SHADED, "share no side", lambda p: p.update(preamble="Two squares are shaded."))
+refuses("areas apart that are not shaded", SHADED, "share no side", lambda p: p["marked"].pop())
+
 
 def cell(n, **new):
     return lambda p: p["board"]["cells"][n].update(new)

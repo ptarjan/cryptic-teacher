@@ -5,6 +5,7 @@ squares, x to the right and y down.
 """
 import itertools
 import math
+import re
 
 import curves
 import groups
@@ -201,6 +202,35 @@ def numbered(puzzle, run):
     return [labels.get(at) for at in run] == [str(n) for n in range(1, len(labels) + 1)]
 
 
+#: "The shaded areas in the grid, read downwards, taking them in clockwise order round the grid, reveal ..." (Listener 2766).
+SHADED_ROUND = re.compile(r"\bshaded\s+(?:areas|groups|regions)\b[^.;]*\bread\s+downwards\b[^.;]*\bin\s+clockwise\s+order\s+round\s+the\s+grid\b", re.I)
+
+
+def shaded_round(puzzle, has, run):
+    """Whether `run` is the page's shaded areas as its preamble has them read (SHADED_ROUND): every shaded square once, each area
+    whole before the next and from its top down, and the areas once clockwise round the grid. Two areas share no side, so the step
+    from one to the next is no path over the board; a step inside one is, and faults() holds it to be."""
+    shaded = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("shaded")}
+    if not SHADED_ROUND.search(" ".join((puzzle.get("preamble") or "").split())) or len(run) != len(shaded) or set(run) != shaded or not shaded <= set(has):
+        return False
+    def middle(points):
+        return [sum(p[k] for p in points) / len(points) for k in (0, 1)]
+    at, areas = {cell: middle(has[cell]) for cell in run}, [[run[0]]]
+    for a, b in itertools.pairwise(run):
+        if follows(puzzle["board"], has, a, b, False):
+            areas[-1].append(b)
+        else:
+            areas.append([b])
+    if len(areas) < 3 or any(follows(puzzle["board"], has, a, b, False) for one, two in itertools.combinations(areas, 2) for a in one for b in two):
+        return False   # two areas have no way round, and one area read in two parts is not whole
+    if any(at[a][1] >= at[b][1] for area_ in areas for a, b in itertools.pairwise(area_)):
+        return False
+    cx, cy = middle([p for points in has.values() for p in points])
+    turns = [math.atan2(y - cy, x - cx) for x, y in (middle([at[c] for c in area_]) for area_ in areas)]   # y runs down: clockwise grows
+    steps = [(b - a) % math.tau for a, b in itertools.pairwise([*turns, turns[0]])]
+    return all(steps) and abs(sum(steps) - math.tau) < 1e-6
+
+
 def between_numbers(puzzle, e):
     """Whether light `e` is labelled by the two numbers printed at its ends ("27-29") and runs straight between them: along a row, a
     column or, as the preamble of Listener 1602 has it, a diagonal, whose squares touch only at a corner."""
@@ -242,8 +272,11 @@ def faults(puzzle):
     out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
     paths = lights[:len(puzzle["entries"])] + [(who, run) for who, run in lights[len(puzzle["entries"]):]
                                                if not numbered(puzzle, run)]
+    apart = {who for who, run in paths[len(puzzle["entries"]):] if all(at in has for at in run) and shaded_round(puzzle, has, run)}
     diagonal = {entry_id(e) for e in puzzle["entries"] if between_numbers(puzzle, e)}
     for who, run in paths if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
+        if who in apart:
+            continue   # its squares go on side by side within each shaded area, which shaded_round asks
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
         out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
                 if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal)]
