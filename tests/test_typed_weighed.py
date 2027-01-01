@@ -42,6 +42,29 @@ def test_the_printed_solution_settles_a_count_or_a_cut_end_one_look_agrees_with(
         assert weighed(typing, looks, said)[2], (looks, said)
 
 
+def test_a_blotted_count_stands_on_the_light_and_the_printed_solution():
+    words = "D 21 A bit of a tremor seldom shows in this."
+    line = f"{words} (6)\tone blot, 6 or 8\tMORSEL\t20 January 1952\n"
+    out, so, why, _ = weighed(f"{words} ({{?}})\n", [f"{words} (8)\n"], line)
+    assert why is None and out == {"look0": "", "the printed solution": f"{words} (6)"}
+    assert so["21-down"][2].startswith(ft.BLOTTED) and "MORSEL" in so["21-down"][2] and "look0 read" in so["21-down"][2]
+    # a count every typing read, one the digits seen do not allow, an answer of another length, other words: none stands
+    for typed, said in ((f"{words} (8)", line), (f"{words} (1#)", line), (f"{words} ({{?}})", line.replace("MORSEL", "MORSELS")),
+                        (f"{words.replace('bit', 'bite')} ({{?}})", line)):
+        assert weighed(typed + "\n", [f"{words} (8)\n"], said)[2], (typed, said)
+    assert ft.count_allowed(("Words (3, 1#)", None), "3,12") and not ft.count_allowed(("Words (3, 1#)", None), "4,12")
+
+
+def test_the_note_of_a_blotted_count_is_written_once():
+    puzzle = {"source": {}, "entries": [{"number": 21, "direction": "down", "clue": {"text": "Words", "enumeration": "6"}}]}
+    row = {"rebuiltCounts": {"21-down": "6"}, "blottedCounts": {"21-down": "6"}}
+    ft.mark_rebuilt(puzzle, row)
+    ft.mark_rebuilt(puzzle, row)
+    assert puzzle["source"]["readNote"] == ("The count of 21 down is blotted in the print and could not be read for sure; it is given "
+                                            "as (6), which fits the grid and the paper's own solution.")
+    assert puzzle["entries"][0]["clue"]["countFrom"] == "grid"
+
+
 def test_three_looks_to_one_settle_a_cut_line_and_no_fewer():
     cut, one, other = "D 2 Finished i{?} charge (9)\nCUT D 2\n", "D 2 Finished in charge (9)\n", "D 2 Finished by charge (9)\n"
     line = one.strip() + "\tan n's two feet\n"

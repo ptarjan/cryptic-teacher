@@ -848,6 +848,13 @@ def test_the_row_names_its_readers():
     assert row == ["Machine", "Typed words", "Scan reads: Typed words (5); typed off the page by opus and sonnet"]
 
 
+def test_a_count_the_light_gave_is_not_said_to_be_read():
+    filed = {"entries": [{"number": 1, "direction": "down", "clue": {"text": "Typed words", "enumeration": "6", "countFrom": "grid"}}]}
+    copy_ = {"entries": [{"number": 1, "direction": "down", "clue": {"text": ""}}]}
+    row = held.scan_rows("telegraph-1", copy_, filed, {"1-down": ["opus", "the printed solution"]})["telegraph-1/1-down"]
+    assert row[2] == "Scan reads: Typed words; typed off the page by opus; its count is not read off the page: (6) is its light's"
+
+
 def test_a_pointer_no_reader_typed_is_not_said_to_be_read():
     def light(n, text, **more):
         return {"number": n, "direction": "down", "clue": {"text": text}, **more}

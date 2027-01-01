@@ -507,12 +507,28 @@ def gap_filled(text, want):
     return " ".join(words) if words != text.split() else text
 
 
+#: How weighed() opens its reason for a count that no one read for sure.
+BLOTTED = "the printed count is blotted: "
+
+
+def count_allowed(said, count):
+    """Whether `said`, a typed (text, count), has its count in part unread (PART_UNREAD) and the rest of it is `count`'s."""
+    text, typed = said
+    if not (m := PART_UNREAD.search(f"{text} ({typed})" if typed else text)):
+        return False
+    seen = "".join(r"\d+" if bit == "{?}" else r"\d" if bit == "#" else re.escape(bit)
+                   for bit in re.split(r"(\{\?\}|#)", re.sub(r"\s", "", m[1])))
+    return bool(re.fullmatch(seen, count or ""))
+
+
 def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=None):
     """(the names of `looks` that read `light` as `want`, a (text, count), why it stands), or (None, why it does not).
     With the `answer` the paper's own solution on `page` prints, one look is enough, where the count is the answer's own; an
     end it left unread ("root{?}") is no other reading. With none, three looks alike and one at most that is not, of a clue
     a typing calls cut (`cut`). `ink`, what the crop shows, is asked for always. Every other look and typing may differ in
     the count, and in one word of a cut clue, and in nothing more. Where the page prints no count at all, misread() instead.
+    A count no look read so stands on the `answer` too where a typing has it unread and what it did see allows it
+    (count_allowed): `why` then opens with BLOTTED, and settle() holds the page unless the light gives the same count.
     `typings`: {reader: {light: (text, count)}}."""
     import quotes
     from puzzle_io import clue_words
@@ -525,19 +541,25 @@ def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=No
         return misread(light, want, said, typings, ink, models)
     agree = sorted(n for n, v in said.items() if v[1] == want[1] and same_words(v[0], want[0]))
     apart = sorted(set(said) - set(agree))
-    for text in [v[0] for v in said.values()] + [gap_filled(t[light][0], want[0]) for t in typings.values() if light in t]:
+    unsure = sorted(n for n, t in typings.items() if light in t and count_allowed(t[light], want[1])) if answer else []
+    for text in [v[0] for v in said.values()] + [gap_filled(PART_UNREAD.sub("", t[light][0]), want[0]) for t in typings.values() if light in t]:
         off = [a != b for a, b in zip(split(text), split(want[0]))]
         if len(split(text)) != len(split(want[0])) or sum(off) > (light in cut):
             return None, f"another reading has other words: {text}"
     if not ink.strip() or not want[1] or unread("".join(want)):
         return None, "the line lacks its count or what the ink shows"
-    if not any(quotes.straight(ended(looks[n][light][0])) == quotes.straight(want[0]) for n in agree):
+    blotted = bool(unsure) and not agree
+    if not blotted and not any(quotes.straight(ended(looks[n][light][0])) == quotes.straight(want[0]) for n in agree):
         return None, "no look reads it so"
     if answer:
         if not page.strip() or [len(re.sub(r"[^A-Z]", "", w)) for w in re.split(r"[ -]+", answer.strip())] != [
                 int(n) for n in re.findall(r"\d+", want[1])]:
             return None, f"the count is not that of the answer {answer} on a page named"
         why = f"the paper's own solution ({page}) prints {answer}, and a closer look ({', '.join(agree)}) reads the clue so"
+        if blotted:
+            said.update({n: t[light] for n, t in typings.items() if n not in unsure and light in t})
+            apart = [n for n in said if said[n][1] != want[1]]
+            why = f"{BLOTTED}{', '.join(unsure)} could not read it, its light gives {want[1]}, and the paper's own solution ({page}) prints {answer}"
     elif light not in cut or len(agree) < 3 or len(apart) > 1:
         return None, f"{len(agree)} looks to {len(apart)} are no clear majority on a cut clue"
     else:
@@ -7329,7 +7351,12 @@ def closed_counts(readings, lengths):
 
 def mark_rebuilt(puzzle, row):
     """Say on each clue of `puzzle` whose count is one rebuilt_counts() gave (`row`'s "rebuiltCounts") that the grid gave it,
-    with the count as the damaged print has it."""
+    with the count as the damaged print has it; and in the source's readNote, which counts are blotted ("blottedCounts")."""
+    if puzzle and (blotted := row.get("blottedCounts")):
+        note = " ".join(f"The count of {light.replace('-', ' ')} is blotted in the print and could not be read for sure; it is given as "
+                        f"({count}), which fits the grid and the paper's own solution." for light, count in blotted.items())
+        if note not in (was := puzzle["source"].get("readNote", "")):
+            puzzle["source"]["readNote"] = f"{was} {note}".strip()
     for e in (puzzle or {}).get("entries") or ():
         if row.get("rebuiltCounts", {}).get(held_copies.light_of(e)) == e["clue"].get("enumeration") is not None:
             e["clue"]["countFrom"] = "grid"
@@ -11884,6 +11911,13 @@ def main(argv=None):
             row["rebuiltCounts"] = rebuilt_counts({**{("typed", n): c for n, c in readings.items()},
                                                    **{("look", n): c for n, c in looks.items()}},
                                                   lengths, row["damagedCounts"])
+        row.pop("blottedCounts", None)
+        for light, (_, count, why) in weighed_of.get(pid, {}).items():
+            if why.startswith(BLOTTED):
+                if (row.get("rebuiltCounts") or {}).get(light) != count:
+                    row["result"] = f"held: the count of {light} is blotted, and its light does not give {count}"
+                    return None
+                row.setdefault("blottedCounts", {})[light] = count
         for light in told_of.get(pid, {}).get("nocount") or ():
             for said in (*readings.values(), *looks.values()):
                 if light in said:

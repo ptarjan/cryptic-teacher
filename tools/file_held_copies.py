@@ -1256,8 +1256,8 @@ def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, fi
 def scan_rows(pid, copy_, filed, by=None):
     """{"<id>/<light>": [the machine's text, the filed text, evidence]}: the source_clue_wrong rows of the clues `filed` (the
     written puzzle) holds in other words than the machine's copy, which keep a reread from undoing them. `by` ({light:
-    readers' names}) is named in the evidence; a pointer at a light it does not name was typed by no reader, and its row
-    says so (supplied)."""
+    readers' names}) is named in the evidence, and a count the light gave (countFrom) is not said to be read; a pointer at a
+    light `by` does not name was typed by no reader, and its row says so (supplied)."""
     machine = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
     out = {}
     for e in filed["entries"]:
@@ -1268,7 +1268,11 @@ def scan_rows(pid, copy_, filed, by=None):
             if by and not names and groups.is_pointer(clue["text"], counted=True):
                 why = supplied(light, filed["entries"])
             else:
-                why = f"Scan reads: {clue['text']}{count}" + (f"; typed off the page by {' and '.join(names)}" if names else "")
+                ours = bool(count) and clue.get("countFrom") == "grid"  # no reader's count, and a solution types no clue
+                names = [n for n in names or () if not (ours and n == "the printed solution")]
+                why = (f"Scan reads: {clue['text']}{'' if ours else count}"
+                       + (f"; typed off the page by {' and '.join(names)}" if names else "")
+                       + (f"; its count is not read off the page:{count} is its light's" if ours else ""))
             out[f"{pid}/{light}"] = [machine.get(light, ""), clue["text"], why]
     return out
 
