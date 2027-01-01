@@ -103,6 +103,38 @@ def corners(board, cols, rows):
     return {at: points for at, points in cells.items() if points}
 
 
+def span_fault(puzzle, squares, label):
+    """A light named "Aa-Af" by the line it is in and the two lines across it where it starts and ends, each letter printed
+    beside the board (Listener 2095): "" where those are its squares, else what is wrong. None for any other label: three
+    letters, each printed once outside the squares, the first of them twice in the label."""
+    m = re.fullmatch(r"([A-Za-z])([A-Za-z])[-\u2013\u2014]\1([A-Za-z])", label or "")
+    if not m:
+        return None
+    size = puzzle["dimensions"]
+    has = corners(puzzle["board"], size["cols"], size["rows"])
+    points = [q for cell in has.values() for q in cell]
+    low, high = ([pick(q[k] for q in points) for k in (0, 1)] for pick in (min, max))
+    beside = {}
+    for shape in puzzle.get("drawn") or ():
+        if shape.get("words") in m.groups() and "at" in shape:   # art is measured from the board's middle
+            at = [shape["at"][k] + (low[k] + high[k]) / 2 for k in (0, 1)]
+            beside.setdefault(shape["words"], []).append([None if low[k] <= at[k] <= high[k] else k for k in (0, 1)] + at)
+    if set(beside) != set(m.groups()) or any(len(found) != 1 for found in beside.values()):
+        return None
+    middle = {at: [sum(q[k] for q in cell) / len(cell) for k in (0, 1)] for at, cell in has.items()}
+    near = lambda a, b: abs(a - b) < 0.05
+    along, (first, last) = beside[m[1]][0], (beside[m[n]][0] for n in (2, 3))
+    k = 1 if along[0] == 0 and along[1] is None else 0 if along[1] == 1 and along[0] is None else None   # a row's letter is level with it
+    if k is None or any(end[k] != k or end[1 - k] is not None for end in (first, last)):
+        return f"{label!r} is not a row by its letter and two columns by theirs, or the other way"
+    line = sorted((mid[1 - k], at) for at, mid in middle.items() if near(mid[k], along[2 + k]))
+    ends = first[3 - k], last[3 - k]
+    meant = [at for far, at in line if min(ends) - 0.05 < far < max(ends) + 0.05]
+    if ends[0] > ends[1]:
+        meant.reverse()
+    return "" if list(squares) == meant else f"its squares are not those {label!r} names by the letters beside the board"
+
+
 def shared(one, two):
     """The length of the longest piece of side two cells have in common, 0 for none."""
     best = 0

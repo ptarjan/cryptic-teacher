@@ -21,6 +21,7 @@ import puzzle_integrity as pi
 import ring_lights
 import tiled_pages
 import tiles
+from apply_solution import check_geometry
 
 BOTH = " They are read clockwise or anticlockwise."
 
@@ -490,5 +491,41 @@ held("a card twice in a line", sums("ABC"), dealt({"A": ["W", "1.1", "1.1", "1.2
 held("a card that is not laid", sums("ABC"), dealt({"A": ["W", "1.1", "1.3"]}), "does not say all")
 held("more cards than a pack", sums("ABC"), dealt(rows=[*TABLE["cards"]["rows"], [0, 3, 1, 0, 50]]), "more than a pack")
 held("a card wholly under another", sums("ABC"), dealt(rows=[[0, 0, 1, 0, 2], [0, 0, 1, 0, 1]]), "wholly under")
+
+# A stretch of a line named by the letters beside the board, "Aa-Ac": its row, and the columns it starts and ends in.
+spans = {"cards": {"card": [1, 1], "rows": [[0, y, 1, 0, 3] for y in range(3)], "names": {
+    "Aa": ["", "1.1", "1.2", "1.3"], "Bb": ["", "2.2", "2.3"], "Ca": ["", "3.1", "3.2", "3.3"], "aA": ["", "1.1", "2.1"], "cC": ["", "3.3", "2.3"]},
+    "letters": [*([n, "W", f"{k}.1"] for k, n in enumerate("ABC", 1)), *([n, "N", f"1.{k}"] for k, n in enumerate("abc", 1))]}}
+SPANS = {"Aa-across": "Aa-Ac", "Bb-across": "Bb-Bc", "Ca-across": "Ca-Cc", "aA-down": "aA-aB", "cC-down": "cC-cB"}
+
+
+def spanned(**labels):
+    """What the board's checks say of the page with these labels in place of its own."""
+    typed = sums(SPANS)
+    typed["labels"] = {**SPANS, **labels}
+    body, why = lay(typed, spans)
+    assert why is None, why
+    found = []
+    pi.check_paths({"id": "listener-9001", "title": "", **body}, found)
+    return [why for _, _, why in found]
+
+
+check("a light named by a row and two columns beside the board is taken, and one by a column and two rows", spanned() == [], spanned())
+check("one that names a square too many is not", len(spanned(**{"Bb-across": "Ba-Bc"})) == 1, spanned(**{"Bb-across": "Ba-Bc"}))
+check("nor one read the other way", len(spanned(**{"cC-down": "cB-cC"})) == 1)
+check("nor one of another row", len(spanned(**{"Bb-across": "Cb-Cc"})) == 1)
+check("nor one of two rows and a row", len(spanned(**{"Bb-across": "BA-BC"})) == 1)
+check("a letter the page does not print beside the board names nothing", any("not printed" in str(f) for f in spanned(**{"Bb-across": "Bb-Bd"})))
+
+# Such a stretch may lie along the row's own light; two lights on one row the page does not name so may not.
+both = {"cards": {**spans["cards"], "names": {**spans["cards"]["names"], "A": ["", "1.1", "1.2", "1.3"], "Ab": ["", "1.2", "1.3"]}}}
+both["cards"]["names"].pop("Aa")
+ALONG = {**{k: v for k, v in SPANS.items() if k != "Aa-across"}, "A-across": "A", "Ab-across": "Ab-Ac"}
+for name, doubled in (("Ab-Ac", 0), ("Ab", 2)):
+    typed = sums(ALONG)
+    typed["labels"] = {**ALONG, "Ab-across": name}
+    body, why = lay(typed, both)
+    told = [f for f in check_geometry({"id": "listener-9001", "title": "", **body}) if "share it" in f] if body else [why]
+    check(f"a light named {name!r} along its row's own", len(told) == doubled, told)
 
 sys.exit(1 if fails else 0)

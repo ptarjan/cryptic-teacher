@@ -112,6 +112,7 @@ import listed_routes
 import entry_marks
 import entry_instructions
 import entry_method
+import tiles
 import wordplay
 from groups import entry_id
 
@@ -186,7 +187,8 @@ def check_geometry(puzzle):
       * no two lights in the same direction share a cell — two acrosses on one
         row means a template with the wrong blocks or a light split in two —
         unless the puzzle is `sharedLights` (answers running into each other,
-        neither inside the other)
+        neither inside the other), or the page names one of them by the
+        letters beside the board where it starts and ends (tiles.span_fault)
       * lights starting in the same square carry the same clue number, because
         they are the same numbered square
       * every light longer than one cell is crossed by a light in the other
@@ -214,6 +216,10 @@ def check_geometry(puzzle):
 
     # Where each vertical light begins, and whether it is read up the grid: two such may start in one square.
     heads = {}
+    # Lights the page names by the letters beside the board where they start and end (Listener 2095's "Aa-Af"): such a
+    # stretch of a row may lie along the row's own light.
+    spans = {e["label"] for e in puzzle.get("entries") or [] if e.get("label")
+             and tiles.span_fault(puzzle, groups.cells(e), e["label"]) == ""} if (puzzle.get("board") or {}).get("shape") == "tiles" else set()
     measured = lettered.measured(puzzle)   # each light says its own length, so one may lie along another
     if groups.has_paths(puzzle):
         # An openGrid entry is a row of squares that crosses nothing (open_grid.faults).
@@ -267,7 +273,7 @@ def check_geometry(puzzle):
             if (direction == "down" and len(same) == 2 and all(heads.get(i, (None,))[0] == cell for i in same)
                     and heads[same[0]][1] != heads[same[1]][1]):
                 continue
-            if len(same) > 1 and not measured:
+            if sum(e.get("label") not in spans for e in here) > 1 and not measured:
                 problems.append(f"cell {cell}: {len(same)} {direction} lights "
                                 f"share it — " + ", ".join(same))
     if shared and not overlapped and placed:
