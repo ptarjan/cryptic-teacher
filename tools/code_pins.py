@@ -1275,6 +1275,11 @@ STANDS = {
     # (Listener 3746): only the typed-page filer makes one, and no scan read or join does. Reasoned, not measured on kept results.
     "a969bcc9a814237c": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "27a54613cd35dbca": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # Head lights typed among the loose lines (head_letters.placed), and a letter printed in an annex's square (annex): asked
+    # only of a page whose preamble says headLetters or that has an <id>.annex, which only typed pages file. So no read or join
+    # changes.
+    "fd1ac8cc4b6890db": "ee3be92dd251424c",  # the readKey: laptop_ocr.read_key, warm_first
+    "13d0fc6cd2624f97": "fa190ad2988ed38d",  # file_gale_listener's join_key
 }
 
 

@@ -21,6 +21,34 @@ def told(preamble):
     return said.pop() if len(said) == 1 else None
 
 
+def placed(lights, numbers, lines, preamble):
+    """({light: its clue}, the other lines, None) of a page whose reader typed the clues of its head lights among the `lines` that
+    name no light, each under its printed number (Listener 2162's "Head-Lights"); ({}, `lines`, None) of any other page, and
+    (None, None, why) where such lines are not the head lights', one each. `lights`: {(number, way): squares (row, column)} of the
+    grid, `numbers`: {square: printed number}. A head light lies in the first row or column, so its number says its way."""
+    named = [line for line in lines if re.fullmatch(r"\d+", line.get("label") or "")]
+    if not told(preamble) or not named:
+        return {}, lines, None
+    way_of = {}
+    for (_, way), cells in lights.items():
+        if cells[0] in numbers and all(cell[way == "down"] == 0 for cell in cells):
+            way_of.setdefault(numbers[cells[0]], []).append((way, len(cells)))
+    if sorted(int(line["label"]) for line in named) != sorted(numbers.values()) or any(len(way_of.get(n, ())) != 1 for n in numbers.values()):
+        return None, None, "head lights: each printed number wants one clue and one light, in the first row or column"
+    clues = {}
+    for line in named:
+        (way, size), = way_of[int(line["label"])]
+        if set(line) - {"label", "clue", "heading"} or parted(line["clue"].get("enumeration")) != size:
+            return None, None, f"head lights: the clue {line['label']} does not count its light's {size} squares"
+        clues[f"{line['label']}-{way}"] = line["clue"]
+    return clues, [line for line in lines if line not in named], None
+
+
+def parted(count):
+    """How many letters a printed `count` ("6", "3,3") comes to, or None."""
+    return sum(map(int, re.findall(r"\d+", count))) if count else None
+
+
 def head_square(puzzle, e):
     """The square (x, y) that heads the row or column of the light `e`; None where `e` lies in the head row or column itself."""
     at, start = puzzle["headLetters"], (e["position"]["x"], e["position"]["y"])

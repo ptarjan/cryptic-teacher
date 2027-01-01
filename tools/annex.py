@@ -1,5 +1,6 @@
 """A second grid the page prints beside its numbered one, empty, with no number in it and no clue to its rows (`annex`,
-docs/PUZZLE_FORMAT.md), for words the solver works out: Listener 2283's "annex words".
+docs/PUZZLE_FORMAT.md), for words the solver works out: Listener 2283's "annex words". A letter the page
+prints in one of its squares (Listener 2162: "the line starting 'Q'") is one of the puzzle's `printed` letters.
 
 `annex` is its rectangle in the puzzle's grid and the name the page gives it, or a list of them where the page prints several
 (Listener 2592: a row above the diagram and one beneath), each with a name of its own. Art (`drawn`) may stand on the numbered grid, and
@@ -13,7 +14,7 @@ import groups
 
 KEY = "annex"
 #: What a page called "annex" is not: a grid with lights, squares or drawing of another kind, or one told by its parts.
-NOT_WITH = ("board", "openGrid", "numberedParts", "solid", "headLetters", "startHidden", "noClueList", "edgeLabels", "finish")
+NOT_WITH = ("board", "openGrid", "numberedParts", "solid", "startHidden", "noClueList", "edgeLabels", "finish")
 #: The keys that hold a string or a list a row, a sign a square, with what stands for nothing in each.
 ROW_KEYS = {"bars": ".", "blank": ".", "dotted": ".", "dashedBars": ".", "unruled": ".", "squareLabels": ""}
 #: The keys that hold squares {x, y}.
@@ -115,7 +116,8 @@ def _faults_of(puzzle, a):
 
 BESIDE = re.compile(r"beside: *(right|left|below|above) +(-?\d{1,2})", re.IGNORECASE)
 NAMED = re.compile(r"name: *(\S.*)", re.IGNORECASE)
-ROW = re.compile(r"[.#]{1,40}")
+#: A row of squares: "." empty, "#" none, a capital the letter printed in it. One with no empty square has nothing for the solver.
+ROW = re.compile(r"(?=.*\.|#+$)[.#A-Z]{1,40}")
 
 
 def read(text):
@@ -140,7 +142,7 @@ def read(text):
             return None, "it does not say where the grid stands (\"beside: right 0\")"
         if not one["rows"] or len(set(map(len, one["rows"]))) != 1:
             return None, "its rows are not all of one length"
-        if odd := [k for k, row in enumerate(one["rows"], 1) if not re.fullmatch(r"#*\.+#*", row)]:
+        if odd := [k for k, row in enumerate(one["rows"], 1) if not re.fullmatch(r"#*[.A-Z]+#*", row)]:
             return None, f"its row {odd[0]} is not one run of squares"
     return out, None
 
@@ -184,7 +186,7 @@ def _beside(puzzle, said, at, main_size):
         return {**at, "x": at["x"] + right, "y": at["y"] + down}
     out = {**puzzle, "dimensions": {"cols": cols, "rows": tall}}
     main = {(u + right, v + down) for u in range(size["cols"]) for v in range(size["rows"])}
-    lit = [[(x + u, y + v) for u, ch in enumerate(row) if ch == "."] for v, row in enumerate(rows)]
+    lit = [[(x + u, y + v) for u, ch in enumerate(row) if ch != "#"] for v, row in enumerate(rows)]
     for key, nothing in {**ROW_KEYS, "blank": "."}.items():
         if key != "blank" and not isinstance(puzzle.get(key), list):
             continue
@@ -197,6 +199,10 @@ def _beside(puzzle, said, at, main_size):
     for key in SQUARE_KEYS:
         if key in puzzle:
             out[key] = [moved(square) for square in puzzle[key]]
+    if given := [{"x": x + u, "y": y + v, "letter": ch} for v, row in enumerate(rows) for u, ch in enumerate(row) if ch not in ".#"]:
+        out["printed"] = [*out.get("printed", ()), *given]
+    if "headLetters" in puzzle:
+        out["headLetters"] = moved(puzzle["headLetters"])
     if "drawn" in puzzle and (right or down):   # its places are in squares from the corner of the whole grid
         out["drawn"] = [{"shapes": [{k: v for k, v in shape.items() if k != "layer"}], "at": [right, down], **({"layer": shape["layer"]} if "layer" in shape else {})}
                         for shape in puzzle["drawn"]]

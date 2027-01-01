@@ -127,7 +127,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     In `<id>.annex` the next one begins at its own `name:` line, after the rows of the one before; `beside: above 1` is one over the grid, from that column.
   - Typed as `<id>.annex`, two readers alike: `name: Annex words` where the page heads it (else it is "Annex"), `beside: right 0` (`right` or `left` of the numbered grid, and the row of that, from 0,
     that its first row is level with; or `below`, and the column; negative where it starts
-    above or left of the grid's first, as a row that runs out beyond both sides does: `beside: below -2`), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
+    above or left of the grid's first, as a row that runs out beyond both sides does: `beside: below -2`), then its rows, `.` a square, `#` none and a capital the letter printed in that square
+    (Listener 2162's "line starting 'Q'"), which is one of the puzzle's `printed` letters. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
     The filer judges the page without it, by whatever route its clues take, and lays it on last.
 - `barsLeftOut`: `{"added": [[row, column, "r"|"b"]], "notAdopted": [...]}` (the second where there are any), from 0: bars the printed diagram leaves out, which its
   printed solution shows (Listener 3100). `bars` has the added ones; the diagram as printed is `bars` without them. `notAdopted` records
@@ -715,7 +716,7 @@ in each; the file never says which answer goes left until it is solved (`tools/a
 Where the page has each row and column headed by a different letter, those of its first row and first column (Listener 2028), and each lettered
 clue gives all the lights of the row or column its letter heads, the puzzle has `"headLetters": {"x": 0, "y": 0}`, the head column and head row:
 their lights have the numbered clues, every other light is `unnumbered`, and the lines are `label` "K" with `answers: 3`
-(`tools/head_letters.py`). Which line of the grid a clue is for is said by no file before it is solved: the app lights it once
+(`tools/head_letters.py`). The numbered clues may be typed in the `<id>.loose` too, each `[1]` under its number (Listener 2162). Which line of the grid a clue is for is said by no file before it is solved: the app lights it once
 the solver has its letter at the head of one, right or wrong, and says at a light what its head letter's clue is.
 A line whose whole clue leads to each of its answers ("Every clue yields two answers, each given by the whole of its
 length", Listener 3510) has `alsoAnswers` beside `answers`, one object for each answer after the first:

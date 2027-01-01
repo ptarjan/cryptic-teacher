@@ -4,11 +4,13 @@ typing, held to its rules, and solved."""
 import copy
 
 import _path  # puts tools/ on sys.path
+import annex
 import apply_solution
 import file_gale_listener as fgl
 import file_typed_pages as typed
 import head_letters
 import puzzle_integrity
+import reconstruct_grid
 import solve_packet
 
 ROWS = ["#bb+bbb", "r..r...", "r..r...", "+bb+bbb", "r..r...", "r..r...", "r..r..."]
@@ -82,6 +84,44 @@ def test_a_fill_answers_each_line_in_the_row_or_column_its_letter_heads():
     assert any("answers the line K, and B is at the head of its row" in why for why in crossed), crossed
     same = [SOLVED[0], "K" + SOLVED[1][1:], *SOLVED[2:]]
     assert any("K heads two" in why for why in apply_solution.loose_fill(copy.deepcopy(p), filled(p, same))[1])
+
+
+def head_lines(**counts):
+    """The .loose lines of the head lights, each under its printed number, as a reader types them (Listener 2162)."""
+    size = {"1": "3", "2": "3", "3": "3", "4": "3", **counts}
+    return [{"label": n, "clue": {"text": CLUES[k], "enumeration": size[n]}} for n, k in zip("1234", CLUES)]
+
+
+def test_head_lights_typed_among_the_loose_lines_are_their_own_lights():
+    lights, rest = reconstruct_grid.light_cells(ROWS), [{"label": "A", "clue": {"text": "Clue A"}}]
+    clues, lines, why = head_letters.placed(lights, NUMBERS, head_lines() + rest, SAID)
+    assert why is None and lines == rest and {k: c["text"] for k, c in clues.items()} == CLUES
+    assert head_letters.placed(lights, NUMBERS, rest, SAID) == ({}, rest, None)
+    assert head_letters.placed(lights, NUMBERS, head_lines(), "Made up.") == ({}, head_lines(), None)
+    for wrong, needle in ((head_lines()[1:], "wants one clue"), (head_lines() + head_lines()[:1], "wants one clue"), (head_lines(**{"2": "5"}), "does not count")):
+        assert needle in head_letters.placed(lights, NUMBERS, wrong, SAID)[2], needle
+    assert "wants one clue" in head_letters.placed(lights, {**NUMBERS, (1, 1): 5}, head_lines(), SAID)[2]
+
+
+def test_a_line_typed_and_not_filed_is_still_told(tmp_path):
+    p = page()[0]
+    for more, lost in (("", False), ("- [5] Five (3)\n", True), ("- [1] One (3)\n", True), ("- [M] Clue M\n", True)):
+        (tmp_path / "x.loose").write_text("".join(f"- [{n}] {text} (3)\n" for n, text in zip("1234", CLUES.values()))
+                                          + "".join(f"- [{ch}] Clue {ch}\n" for ch in NAMES) + more)
+        assert bool(typed.unfiled_lines(p, {"one": tmp_path}, "x", {})) is lost, more
+
+
+def test_the_row_printed_under_the_grid_keeps_its_first_letter():
+    p = page()[0]
+    for where, head in (("below 0", (0, 0)), ("above 0", (0, 2)), ("left 0", (8, 0))):
+        said, why = annex.read(f"beside: {where}\nK......\n")
+        both, why = annex.laid(copy.deepcopy(p), said)
+        assert why is None and faults(both) == [], (where, why, faults(both))
+        a = both["annex"]
+        assert both["printed"] == [{"x": a["x"], "y": a["y"], "letter": "K"}] and len(both["unclued"][0]["cells"]) == 7
+        assert (both["headLetters"]["x"], both["headLetters"]["y"]) == head
+    assert annex.read("beside: below 0\nKATE\n")[1] and annex.read("beside: below 0\nK.#.\n")[1]
+    assert "1-unclued pos1 is K" in "\n".join(solve_packet.unclued_lines(both))
 
 
 def test_the_packet_says_what_the_letters_are_and_not_which_line_is_which():

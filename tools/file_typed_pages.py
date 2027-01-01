@@ -4124,6 +4124,11 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
             if why:
                 return None, {}, why
             edges = said["edgeLabels"]
+        if loose and not laid["clues"]:
+            heads, loose, why = head_letters.placed(rg.light_cells(rows), carried[0], loose, preamble)
+            if why:
+                return None, {}, f"held: {why}"
+            laid = {**laid, "clues": heads}
         loose = counting_answers(loose, preamble)
         puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble, proof, seen_rows().get(pid), edges)
         if not why:
@@ -4131,7 +4136,7 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
                         if c[0] in carried[0]}
             sizes = unclued_counts.unclaimed_sizes(puzzle)
             told = [paper_notes.mended(proof, t) for t in whole]
-            why = (next(filter(None, (unclued_counts.loose_misfit(t, loose, sizes) for t in told)), None)
+            why = (next(filter(None, (unclued_counts.loose_misfit(t, puzzle["offGrid"], sizes) for t in told)), None)
                    or numbered_fit(fgl, rows, {k: (c.get("text"), c.get("enumeration")) for k, c in laid["clues"].items()},
                                    to_usual, preamble,
                                    groups={k: c["group"] for k, c in laid["clues"].items() if c.get("group")},
@@ -7800,7 +7805,12 @@ def unfiled_lines(puzzle, folders, stem, table=None):
         head = itertools.takewhile(lambda line: not NOTE.match(line), typed_lines(folder / f"{stem}.note.txt"))
         lines += [line for line in head if not NO_NOTE.match(line)]
         lost += [f"{name}: {line[:80]!r}" for line in lines if nowhere(line)]
-        loose = sum(bool((m := LOOSE.match(line)) and m.group(1) != "#") for line in typed_lines(folder / f"{stem}.loose"))
+        typed = [m for line in typed_lines(folder / f"{stem}.loose") if (m := LOOSE.match(line)) and m.group(1) != "#"]
+        if "headLetters" in puzzle:  # a head light's clue typed among them, under its number, is that light's own (head_letters.placed)
+            own = {str(e["number"]) for e in puzzle["entries"] if e["clue"].get("text")}
+            loose = len(typed) - len(own & {m.group(3) for m in typed})
+        else:
+            loose = len(typed)
         if loose > filed:
             lost.append(f"{name}: {loose} loose clues typed, {filed} filed")
     return "held: typed lines are in no field: " + "; ".join(lost[:3]) if lost else None

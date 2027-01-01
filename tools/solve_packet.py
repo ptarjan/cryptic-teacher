@@ -900,10 +900,13 @@ def unclued_lines(puzzle):
     if not lights:
         return []
     beside = [(a["name"], annex.lights(puzzle, a)) for a in annex.each(puzzle)]
+    given = {(p["x"], p["y"]): p["letter"] for p in puzzle.get("printed") or ()}
+    letters = {name: [f"{uid} pos{i} is {given[at]}" for uid, light in own for i, at in enumerate(groups.cells(light), 1) if at in given]
+               for name, own in beside}
     for e in puzzle["entries"]:
         for i, cell in enumerate(groups.cells(e)):
             cross_of.setdefault(cell, []).append((entry_id(e), i))
-    out = [f"A SECOND GRID, {name!r}: the page prints it empty beside the numbered one, {len(own)} rows with no number and "
+    out = [f"A SECOND GRID, {name!r}: the page prints it beside the numbered one, {'with ' + ', '.join(letters[name]) + ' and every other square empty' if letters[name] else 'empty'}, {len(own)} rows with no number and "
            f"no clue. Its words are part of the solve: work them out from the preamble and the solved clues, and give each as an answer, "
            f"{own[0][0]} for the first row to {own[-1][0]} for the last. A row crosses nothing, and its columns need make no words." for name, own in beside]
     out += [] if sum(len(own) for _, own in beside) == len(lights) else ["UNCLUED LIGHTS (no clue; the preamble says what they are). Give the letters of one you have worked out as an "
