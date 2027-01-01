@@ -1386,6 +1386,11 @@ STANDS = {
     # edge labels. Reasoned, not measured on kept results.
     "9274b12411f44f34": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "d4d53b3d538947fc": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # bridge_tricks.ADDED: a hand of bridge whose answers gain their cards' letters (Listener 3376), on loose clue lines under that
+    # page's own sentence, which no other kept page has. Also nets.ICOSAHEDRON and a grid spec's `icosahedron` (Listener 2443), new
+    # words read only there, landed before this without a pin. Reasoned, not measured on kept results.
+    "363850982cbbcffb": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "e0a8d9f72a9aff12": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
