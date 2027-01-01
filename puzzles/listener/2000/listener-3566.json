@@ -60,8 +60,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "46 entries, 94 crossings, 0 conflicts",
+  "looked": {
+   "39-across": {
+    "answer": "TINCTURE",
+    "sure": 96,
+    "flag": false
+   },
+   "41-across": {
+    "answer": "SALVO",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "STYLE",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "PROPS",
+    "sure": 80,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BOORD",
+    "sure": 90,
+    "flag": false
+   },
+   "40-down": {
+    "answer": "COL",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +111,8 @@
    "length": 12,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "OUTONYOUOWLS"
   },
   {
    "number": 10,
@@ -86,6 +125,49 @@
    "clue": {
     "text": "What's that left in lower parts of the grate? (It comes from Burns, say?)",
     "enumeration": "5"
+   },
+   "solution": "EASLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's that left in lower parts of the grate? (It comes from Burns, say?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lower",
+       "at": 20,
+       "gives": "EASE",
+       "note": "to lower something gently is to let it down with care"
+      },
+      {
+       "words": "left",
+       "at": 12,
+       "gives": "L"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone peers at the burnt remains at the bottom of a fireplace.",
+     "walkthrough": "The whole clue also describes the answer: a Scots word used by the poet Robert Burns, so 'Burns' is a person as well as a hint of fire.",
+     "definitionFit": "These are hot ashes, as Scots poetry calls the embers that drop beneath a fire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Burns"
+    }
    }
   },
   {
@@ -99,6 +181,55 @@
    "clue": {
     "text": "Frightful foes are seen swarming over mountain's summit",
     "enumeration": "8"
+   },
+   "solution": "FEARSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "swarming",
+       "at": 24,
+       "note": "swarming suggests a mass in restless motion, so letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foes are",
+       "at": 10
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "summit",
+         "at": 49,
+         "note": "a summit is the top, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mountain's",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A terrifying enemy horde pours across a mountain peak.",
+     "definitionFit": "Both describe something that inspires terror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frightful"
+    }
    }
   },
   {
@@ -112,6 +243,62 @@
    "clue": {
     "text": "Colourful old fantasy world lets one escape",
     "enumeration": "4"
+   },
+   "solution": "FERY",
+   "alteration": {
+    "from": "FLOWERY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lets",
+       "at": 28,
+       "note": "lets goes with the verb at the end: something is allowed to go free"
+      },
+      {
+       "text": "escape",
+       "at": 37,
+       "note": "escape means to get away, so something departs from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old fantasy world",
+       "at": 10,
+       "gives": "FAERY",
+       "note": "an archaic spelling, used by Spenser, for the land of magical little people"
+      },
+      {
+       "words": "one",
+       "at": 33,
+       "gives": "A",
+       "note": "A, the indefinite article, stands for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person slips out of a vividly coloured make-believe realm.",
+     "walkthrough": "The wordplay gives the grid entry. The full word defined has three more letters, lost through the preamble's treatment.",
+     "definitionFit": "Before it loses letters for the grid, the word is FLOWERY, said of ornate and richly decorated language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -124,6 +311,16 @@
    "length": 4,
    "clue": {
     "missing": true
+   },
+   "solution": "AVIN",
+   "alteration": {
+    "from": "GAVIN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -137,6 +334,74 @@
    "clue": {
     "text": "Rounded sweet, left out, trails unknown benzene",
     "enumeration": "5"
+   },
+   "solution": "XYLOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "benzene",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "trails",
+       "at": 25,
+       "note": "trails means follows behind, so this part comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unknown",
+       "at": 32,
+       "gives": "X",
+       "note": "X is the algebraic symbol for an unknown quantity"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 20,
+         "note": "out tells you that something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Rounded",
+           "at": 0,
+           "note": "rounded means turned about, so the letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sweet",
+           "at": 8,
+           "gives": "LOLLY",
+           "note": "a lolly is a British word for a sweet on a stick"
+          }
+         ]
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A discarded round sweet leaves a mysterious chemical in its wake.",
+     "definitionFit": "This is a dimethyl derivative of that hydrocarbon, used as a solvent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trails"
+    }
    }
   },
   {
@@ -149,6 +414,16 @@
    "length": 4,
    "clue": {
     "missing": true
+   },
+   "solution": "ILES",
+   "alteration": {
+    "from": "GILES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -161,6 +436,16 @@
    "length": 7,
    "clue": {
     "missing": true
+   },
+   "solution": "IUSEPPE",
+   "alteration": {
+    "from": "GIUSEPPE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -173,6 +458,67 @@
    "length": 4,
    "clue": {
     "text": "You probably can't set sail during this to start catching fish (4, two words)"
+   },
+   "solution": "TIDE",
+   "alteration": {
+    "from": "LOWTIDE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You probably can't set sail during this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "catching",
+       "at": 49,
+       "note": "catching means taking hold of, so one part picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 43,
+         "note": "start points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 58,
+       "gives": "IDE",
+       "note": "an ide is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor stuck in harbour passes the time with a fishing rod.",
+     "walkthrough": "The wordplay gives the grid entry; the phrase defined has an extra three-letter first word, which accounts for the 'two words'.",
+     "definitionFit": "In full it is LOW TIDE, when the water may be too shallow for a boat to leave harbour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catching"
+    }
    }
   },
   {
@@ -186,6 +532,52 @@
    "clue": {
     "text": "The Bard's bits of fluff aren't half uncultivated!",
     "enumeration": "3"
+   },
+   "solution": "DES",
+   "alteration": {
+    "from": "DOWLES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bard's bits of fluff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "aren't half",
+       "at": 25,
+       "note": "aren't half is read literally: only fifty per cent of the word is there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uncultivated",
+       "at": 37,
+       "gives": "DESERT",
+       "note": "desert as an adjective describes barren, untilled land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's girlfriends are remarkably lacking in refinement.",
+     "walkthrough": "'Bits of fluff' suggests British slang for attractive women, but it is literal: Shakespeare has the full word in The Tempest. The wordplay gives the shorter entry.",
+     "definitionFit": "In full it is DOWLES, Shakespeare's word for downy feathers or filaments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fluff"
+    }
    }
   },
   {
@@ -199,6 +591,44 @@
    "clue": {
     "text": "The origin of wines? Press, for the most part?",
     "enumeration": "4"
+   },
+   "solution": "CRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The origin of wines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "for the most part",
+       "at": 28,
+       "note": "for the most part means nearly all of it, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Press",
+       "at": 21,
+       "gives": "CRUSH",
+       "note": "to press something hard is to squash it"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did newspapers, by and large, invent wine?",
+     "definitionFit": "These are French vineyards, or groups of them, where the grapes are grown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
    }
   },
   {
@@ -212,6 +642,69 @@
    "clue": {
     "text": "Part of rigging, top of it lost in sea",
     "enumeration": "4"
+   },
+   "solution": "BINE",
+   "alteration": {
+    "from": "BOWLINE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of rigging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost in",
+       "at": 27,
+       "note": "lost in means gone missing, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea",
+       "at": 35,
+       "gives": "BRINE",
+       "note": "brine is salt water, used poetically for the ocean"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 17,
+         "note": "top of points to the initial letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 24,
+         "gives": "RIGGING",
+         "note": "it refers back to the word rigging earlier in the clue"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of a ship's ropework has its upper end swept away by the waves.",
+     "walkthrough": "'It' stands for 'rigging', so the letter lost comes from that word. The wordplay gives the grid entry, not the full nautical term.",
+     "definitionFit": "In full it is BOWLINE, a rope that keeps the edge of a sail taut against the wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -224,6 +717,16 @@
    "length": 3,
    "clue": {
     "missing": true
+   },
+   "solution": "ENE",
+   "alteration": {
+    "from": "GENE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -237,6 +740,45 @@
    "clue": {
     "text": "Independent male religious fighting force?",
     "enumeration": "4"
+   },
+   "solution": "IMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fighting force",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Independent",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the abbreviation for Independent, as in politics"
+      },
+      {
+       "words": "male",
+       "at": 12,
+       "gives": "M"
+      },
+      {
+       "words": "religious",
+       "at": 17,
+       "gives": "PI",
+       "note": "pi is short for pious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An autonomous army of devout men goes to war.",
+     "definitionFit": "This is a body of Zulu warriors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Independent"
+    }
    }
   },
   {
@@ -249,6 +791,16 @@
    "length": 7,
    "clue": {
     "missing": true
+   },
+   "solution": "EOFFREY",
+   "alteration": {
+    "from": "GEOFFREY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -261,6 +813,16 @@
    "length": 4,
    "clue": {
     "missing": true
+   },
+   "solution": "AIUS",
+   "alteration": {
+    "from": "GAIUS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -274,6 +836,48 @@
    "clue": {
     "text": "Regular, lacking in marching orders …",
     "enumeration": "5"
+   },
+   "solution": "ROUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marching orders",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 9,
+       "note": "lacking means being without, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Regular",
+       "at": 0,
+       "gives": "ROUTINE",
+       "note": "routine as an adjective means normal or habitual"
+      },
+      {
+       "words": "in",
+       "at": 17,
+       "gives": "IN",
+       "note": "the word itself supplies the letters to be taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional soldier has not been told to move out.",
+     "walkthrough": "'In' looks like a harmless preposition after 'lacking', but it is what goes missing.",
+     "definitionFit": "In the army this can mean the instructions to march, as well as the way taken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regular"
+    }
    }
   },
   {
@@ -287,6 +891,41 @@
    "clue": {
     "text": "… requiring some colonel's edicts besides those mentioned",
     "enumeration": "4"
+   },
+   "solution": "ELSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "besides those mentioned",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "requiring some",
+       "at": 2,
+       "note": "requiring some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colonel's edicts",
+       "at": 17,
+       "gives": "ELSE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer's further commands are wanted in addition to the earlier ones.",
+     "definitionFit": "Both mean in addition to, or other than, what has been named already."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "requiring"
+    }
    }
   },
   {
@@ -299,6 +938,16 @@
    "length": 4,
    "clue": {
     "missing": true
+   },
+   "solution": "ARRY",
+   "alteration": {
+    "from": "GARRY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -312,6 +961,29 @@
    "clue": {
     "text": "Short fur?",
     "enumeration": "8"
+   },
+   "solution": "TINCTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short",
+      "at": 0,
+      "meaning": "a short is a British term for a small drink of spirits"
+     },
+     {
+      "text": "fur",
+      "at": 6,
+      "meaning": "in heraldry, ermine and vair belong to the same group as the colours and metals"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Short' looks like an adjective, but it is a noun here: a tot of spirits.",
+     "definitionFit": "Informally it is an alcoholic drink, and in heraldry it covers the furs as well as colours and metals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -325,6 +997,29 @@
    "clue": {
     "text": "Old pretext for a sudden noisy round?",
     "enumeration": "5"
+   },
+   "solution": "SALVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old pretext",
+      "at": 0,
+      "meaning": "an obsolete sense: an excuse or evasion"
+     },
+     {
+      "text": "a sudden noisy round",
+      "at": 16,
+      "meaning": "a burst of gunfire or applause"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are separate words in origin: one comes from a Latin legal phrase, the other from a greeting.",
+     "definitionFit": "It was once an excuse or reservation, and is also a simultaneous discharge of guns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -338,6 +1033,64 @@
    "clue": {
     "text": "This dewy-eyed Reseda'll grow wild (but not in rocky dale)",
     "enumeration": "12"
+   },
+   "solution": "DYERSYELWEED",
+   "alteration": {
+    "from": "DYERSYELLOWWEED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dewy-eyed Reseda'll grow wild (but not in rocky dale)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "grow wild",
+       "at": 25,
+       "note": "grow wild suggests running riot, so letters are out of order"
+      },
+      {
+       "text": "but not in",
+       "at": 36,
+       "note": "but not in tells you that some letters are left out"
+      },
+      {
+       "text": "rocky",
+       "at": 47,
+       "note": "rocky means unsteady, so these letters need not be in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dewy-eyed Reseda'll",
+       "at": 5
+      },
+      {
+       "words": "dale",
+       "at": 53
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sentimental plant flourishes everywhere except in a stony valley.",
+     "walkthrough": "The whole clue also describes the answer, since Reseda is the plant's genus. The wordplay gives the grid entry, three letters short of the full name.",
+     "definitionFit": "In full it is DYER'S-YELLOWWEED, a wild species of Reseda that yields a dye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dewy-eyed"
+    }
    }
   },
   {
@@ -350,7 +1103,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "OFFWITH"
   },
   {
    "number": 2,
@@ -363,6 +1117,43 @@
    "clue": {
     "text": "Primitive running water",
     "enumeration": "4"
+   },
+   "solution": "UREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primitive running water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Primitive",
+       "at": 0,
+       "gives": "UR",
+       "note": "ur- is a prefix meaning original or earliest"
+      },
+      {
+       "words": "running water",
+       "at": 10,
+       "gives": "EA",
+       "note": "ea is a dialect word for a river or stream"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stream flows through an unspoilt ancient landscape.",
+     "walkthrough": "The whole clue doubles as the definition, with 'running water' as a coy term for what the body passes.",
+     "definitionFit": "The body passes this simple compound out in urine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -376,6 +1167,57 @@
    "clue": {
     "text": "Like a folded pamphlet that displays religious statement in spread?",
     "enumeration": "6"
+   },
+   "solution": "TEAVED",
+   "alteration": {
+    "from": "TWOLEAVED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a folded pamphlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 57,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spread",
+       "at": 60,
+       "gives": "TED",
+       "note": "to ted is to spread out new-mown grass for drying"
+      },
+      {
+       "words": "religious statement",
+       "at": 37,
+       "gives": "AVE",
+       "note": "an ave is a prayer, the Hail Mary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church leaflet opens out to show a declaration of faith.",
+     "walkthrough": "The wordplay gives the grid entry, which is three letters shorter than the word defined.",
+     "definitionFit": "In full it is TWO-LEAVED, as a single sheet becomes when doubled over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spread"
+    }
    }
   },
   {
@@ -389,6 +1231,52 @@
    "clue": {
     "text": "The Bard's simpletons without uptake?",
     "enumeration": "3"
+   },
+   "solution": "NES",
+   "alteration": {
+    "from": "LOWNES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bard's simpletons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "uptake",
+       "at": 30,
+       "note": "uptake suggests taking upwards, so in a down clue the letters climb"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without",
+       "at": 22,
+       "gives": "SEN",
+       "note": "sen. is short for senza, the Italian for without, seen in music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's fools are slow to understand anything.",
+     "walkthrough": "'Uptake' hints at being slow on the uptake, but it is an instruction. The wordplay gives the grid entry, not the full word.",
+     "definitionFit": "In full it is LOWNES, an old spelling of Shakespeare's word for loons or stupid fellows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "uptake"
+    }
    }
   },
   {
@@ -402,6 +1290,56 @@
    "clue": {
     "text": "Large weight (mostly found in windows) containing heavy metal",
     "enumeration": "6"
+   },
+   "solution": "OSMOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "containing heavy metal",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Large",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is short for outsize, a label for very big clothes"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 14,
+         "note": "mostly means not quite all, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weight",
+         "at": 6,
+         "gives": "MOUSE",
+         "note": "a mouse is a small lead weight used to run a cord in a sash window"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A massive lump hanging in window frames has lead inside it.",
+     "walkthrough": "'Found in windows' belongs to the weight: it is a plummet used by joiners when cording a sash.",
+     "definitionFit": "It describes compounds of osmium, among the densest of elements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heavy"
+    }
    }
   },
   {
@@ -415,6 +1353,48 @@
    "clue": {
     "text": "Unknown root of rubber plant?",
     "enumeration": "4"
+   },
+   "solution": "ULEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "root of",
+       "at": 8,
+       "note": "a root is at the bottom, so in a down clue this part goes lowest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rubber",
+       "at": 16,
+       "gives": "ULE",
+       "note": "ule is a Central American tree, and the crude latex it gives"
+      },
+      {
+       "words": "Unknown",
+       "at": 0,
+       "gives": "X",
+       "note": "X is the algebraic symbol for an unknown quantity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody has identified what lies beneath a houseplant.",
+     "walkthrough": "'Rubber plant' is a familiar houseplant, but the two words need separating.",
+     "definitionFit": "This is the botanical genus of gorse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "root"
+    }
    }
   },
   {
@@ -428,6 +1408,46 @@
    "clue": {
     "text": "Produce with assistance of sprocket",
     "enumeration": "5"
+   },
+   "solution": "WHELP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produce",
+      "at": 0,
+      "meaning": "to give birth to young, as a bitch does"
+     },
+     {
+      "text": "sprocket",
+      "at": 27,
+      "meaning": "one of the ridges or teeth on a capstan or windlass"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 8,
+       "gives": "W"
+      },
+      {
+       "words": "assistance",
+       "at": 13,
+       "gives": "HELP",
+       "note": "assistance means aid or support"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is manufactured with the aid of a toothed wheel.",
+     "walkthrough": "There are two definitions here, one at each end, with the wordplay between them.",
+     "definitionFit": "As a verb it is to bring forth young, and as a noun a tooth on a ship's windlass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Produce"
+    }
    }
   },
   {
@@ -441,6 +1461,39 @@
    "clue": {
     "text": "Fashion slender structure in air with hand?",
     "enumeration": "5"
+   },
+   "solution": "STYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fashion",
+      "at": 0,
+      "meaning": "the current mode, or a manner of doing something"
+     },
+     {
+      "text": "slender structure",
+      "at": 8,
+      "meaning": "the thin stalk in a flower's pistil that bears the stigma"
+     },
+     {
+      "text": "air",
+      "at": 29,
+      "meaning": "a person's manner or bearing"
+     },
+     {
+      "text": "hand",
+      "at": 38,
+      "meaning": "an old sense: a pointer, like the one on a dial"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Four separate definitions are strung together, so nothing needs to be built.",
+     "definitionFit": "One word covers a mode, the thin part of a flower's pistil, a person's manner and a pointer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -454,6 +1507,58 @@
    "clue": {
     "text": "A gentleman ascending, nut having come into view?",
     "enumeration": "6"
+   },
+   "solution": "ARISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having come into view",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "ascending",
+         "at": 12,
+         "note": "ascending means climbing, so in a down clue the letters go upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gentleman",
+         "at": 2,
+         "gives": "SIR",
+         "note": "sir is a polite form of address for a man"
+        }
+       ]
+      },
+      {
+       "words": "nut",
+       "at": 23,
+       "gives": "EN",
+       "note": "an en is a printer's measure, called a nut to tell it from the wider em"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man climbs a hill and an eccentric appears before him.",
+     "walkthrough": "'Nut' is printers' slang, used so that two similar-sounding units are not confused.",
+     "definitionFit": "Something that has emerged or come up has appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nut"
+    }
    }
   },
   {
@@ -467,6 +1572,34 @@
    "clue": {
     "text": "Stage hand having long arms and legs?",
     "enumeration": "5"
+   },
+   "solution": "PROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage hand",
+      "at": 0,
+      "meaning": "a theatre worker who looks after the objects used by the actors"
+     },
+     {
+      "text": "long arms",
+      "at": 18,
+      "meaning": "an old slang sense: arms held out at full stretch"
+     },
+     {
+      "text": "legs",
+      "at": 32,
+      "meaning": "a slang sense: the limbs that hold you up"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions are strung together, two of them slang for limbs.",
+     "definitionFit": "It names the theatre worker in charge of movable objects, and in slang both extended arms and legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -480,6 +1613,53 @@
    "clue": {
     "text": "Showing sign of cold one's turned up wearing even less clothes than another?",
     "enumeration": "5"
+   },
+   "solution": "NUDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wearing even less clothes than another",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 27,
+       "note": "turned up means upended, so in a down clue the letters climb"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Showing sign of cold",
+         "at": 0,
+         "gives": "RED",
+         "note": "someone with a cold may have a nose of this colour"
+        },
+        {
+         "words": "one's",
+         "at": 21,
+         "gives": "UN",
+         "note": "'un is a dialect form of one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shivering has arrived in a skimpier outfit than anybody else.",
+     "definitionFit": "Someone with fewer garments on is closer to being naked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cold"
+    }
    }
   },
   {
@@ -493,6 +1673,54 @@
    "clue": {
     "text": "Reynard's northern cousin, badger leaving dead?",
     "enumeration": "3"
+   },
+   "solution": "RIE",
+   "alteration": {
+    "from": "LOWRIE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reynard's northern cousin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 34,
+       "note": "leaving means going away, so something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "badger",
+       "at": 27,
+       "gives": "RIDE",
+       "note": "to ride someone is to nag or harass them"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish fox abandons the corpse of another animal.",
+     "walkthrough": "'Badger' looks like an animal beside the fox Reynard, but it is a verb. The wordplay gives the grid entry, not the full word.",
+     "definitionFit": "In full it is LOWRIE, a Scots name for a fox, as Reynard is in the old fables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badger"
+    }
    }
   },
   {
@@ -506,6 +1734,64 @@
    "clue": {
     "text": "To wit directions are preceding first of each? (The first one here's England)",
     "enumeration": "5"
+   },
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first one here's England",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "are preceding",
+       "at": 18,
+       "note": "preceding means going before, so this join puts one part ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To wit",
+       "at": 0,
+       "gives": "SC",
+       "note": "sc. is short for scilicet, Latin for namely"
+      },
+      {
+       "words": "directions",
+       "at": 7,
+       "gives": "EN",
+       "note": "E and N are the compass abbreviations for east and north"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 32,
+         "note": "first of points to the initial letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "each",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions come before each item, beginning with one about England.",
+     "walkthrough": "'Here' means in the play this puzzle is about, Richard III, which opens in London.",
+     "definitionFit": "Plays are divided into these, and the opening one of Richard III is set in London."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "directions"
+    }
    }
   },
   {
@@ -519,6 +1805,41 @@
    "clue": {
     "text": "Where you'll find canal that's famous and traditionally royal in addition",
     "enumeration": "6"
+   },
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where you'll find canal that's famous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "traditionally royal",
+       "at": 42,
+       "gives": "RIAL",
+       "note": "rial is an old form of the word royal"
+      },
+      {
+       "words": "in addition",
+       "at": 62,
+       "gives": "TO",
+       "note": "to can mean besides or as well as"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated waterway also has historic links with the monarchy.",
+     "walkthrough": "Britain's Regent's Canal may come to mind, but the waterway is the Grand Canal in Venice.",
+     "definitionFit": "This is the Venetian district and bridge on the Grand Canal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "royal"
+    }
    }
   },
   {
@@ -531,7 +1852,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "HISHEAD"
   },
   {
    "number": 26,
@@ -544,6 +1866,29 @@
    "clue": {
     "text": "The poet's conversation with the governors?",
     "enumeration": "5"
+   },
+   "solution": "BOORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poet's conversation",
+      "at": 0,
+      "meaning": "the poet is Edmund Spenser, whose old spellings crosswords often borrow"
+     },
+     {
+      "text": "the governors",
+      "at": 29,
+      "meaning": "the body of people who run a school or company, again in the poet's spelling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The poet's' signals an old spelling, as used by Spenser, and it applies to both halves.",
+     "definitionFit": "It is Spenser's spelling of board, which serves for a body of governors and for his talk or address."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "governors"
+    }
    }
   },
   {
@@ -557,6 +1902,45 @@
    "clue": {
     "text": "Lyre that's being played in a spooky way …",
     "enumeration": "6"
+   },
+   "solution": "EERILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a spooky way",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being played",
+       "at": 12,
+       "note": "being played suggests being toyed with, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lyre",
+       "at": 0
+      },
+      {
+       "words": "that's",
+       "at": 5,
+       "gives": "IE",
+       "note": "i.e. is short for id est, Latin for that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ghostly music comes from a stringed instrument.",
+     "definitionFit": "Something done so as to cause an uncanny shiver is done spookily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
    }
   },
   {
@@ -570,6 +1954,42 @@
    "clue": {
     "text": "… is not the poet's pick of many subjects!",
     "enumeration": "3"
+   },
+   "solution": "NYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is not the poet's",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "pick of",
+       "at": 20,
+       "note": "pick of means a selection from, so a run of letters is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many subjects",
+       "at": 28,
+       "gives": "NYS",
+       "note": "the letters run across the join of the two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of topics fail to appeal to a writer of verse.",
+     "walkthrough": "'The poet's' belongs with 'is not': it signals an old form used by Spenser.",
+     "definitionFit": "This is an obsolete contraction of 'ne is', found in Spenser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pick"
+    }
    }
   },
   {
@@ -583,6 +2003,54 @@
    "clue": {
     "text": "The Bard's wicked behaviour to deceive me royally in outlay",
     "enumeration": "6"
+   },
+   "solution": "MISUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bard's wicked behaviour",
+      "at": 0,
+      "meaning": "a Shakespearean noun for evil conduct"
+     },
+     {
+      "text": "to deceive",
+      "at": 28,
+      "meaning": "a Shakespearean verb sense: to mislead someone"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 50,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outlay",
+       "at": 53,
+       "gives": "MISE",
+       "note": "mise is an old word for expenditure"
+      },
+      {
+       "words": "me royally",
+       "at": 39,
+       "gives": "US",
+       "note": "a monarch uses the plural, so me becomes us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare cheats the speaker splendidly out of some money.",
+     "walkthrough": "'Royally' looks like 'thoroughly', but it is the royal 'we'. Both definitions are Shakespearean senses.",
+     "definitionFit": "In Shakespeare it can be evil conduct as a noun, and to mislead as a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "royally"
+    }
    }
   },
   {
@@ -595,6 +2063,16 @@
    "length": 5,
    "clue": {
     "missing": true
+   },
+   "solution": "ERALD",
+   "alteration": {
+    "from": "GERALD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
    }
   },
   {
@@ -608,6 +2086,65 @@
    "clue": {
     "text": "Decorative border on old dress coat's underside mostly",
     "enumeration": "5"
+   },
+   "solution": "FURBE",
+   "alteration": {
+    "from": "FURBELOW",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative border on old dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "coat's",
+       "at": 31,
+       "gives": "FUR",
+       "note": "the coat here is an animal's hair"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 48,
+         "note": "mostly means not quite all, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "underside",
+         "at": 38,
+         "gives": "BED",
+         "note": "a bed is the bottom or lowest layer of something"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique garment has fancy trimming beneath most of its hem.",
+     "walkthrough": "'Dress coat' wants to be read together, but the words divide. The wordplay gives the grid entry, not the full word.",
+     "definitionFit": "In full it is FURBELOW, a flounce or ruffle that trimmed gowns and petticoats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat's"
+    }
    }
   },
   {
@@ -621,6 +2158,42 @@
    "clue": {
     "text": "These labourers once rested up",
     "enumeration": "4"
+   },
+   "solution": "ETAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These labourers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 28,
+       "note": "up in a down clue tells you the letters climb"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once rested",
+       "at": 16,
+       "gives": "SATE",
+       "note": "sate is an archaic past tense of sit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tired workmen used to put their feet up.",
+     "walkthrough": "'Once' signals an archaic past tense.",
+     "definitionFit": "They were members of Japan's lowest class, who did menial work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -634,6 +2207,47 @@
    "clue": {
     "text": "Desire old note in till",
     "enumeration": "4"
+   },
+   "solution": "ERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desire old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "till",
+       "at": 19,
+       "gives": "ERE",
+       "note": "ere is an old word for before or until"
+      },
+      {
+       "words": "note",
+       "at": 11,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector longs for an antique banknote from a cash register.",
+     "walkthrough": "'Old' goes with 'Desire', not with the note: the verb is obsolete.",
+     "definitionFit": "This is an obsolete form of a verb meaning to yearn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "till"
+    }
    }
   },
   {
@@ -647,6 +2261,35 @@
    "clue": {
     "text": "Biblical letter, a password, say, in computer language",
     "enumeration": "3"
+   },
+   "solution": "COL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical letter",
+      "at": 0,
+      "meaning": "a short form for one of St Paul's epistles, to a church in Asia Minor"
+     },
+     {
+      "text": "a password",
+      "at": 17,
+      "meaning": "split it as pass word: a term for a gap between mountains"
+     },
+     {
+      "text": "computer language",
+      "at": 37,
+      "meaning": "an abbreviation from programming, where the language is called computer-oriented"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Password' needs to be split in two: it is a word for a mountain pass.",
+     "definitionFit": "It is short for Colossians, a word for a mountain pass, and an abbreviation for computer-oriented language."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "password"
+    }
    }
   }
  ]

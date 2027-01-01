@@ -29,6 +29,13 @@
    "words": "yield answers which are not to be entered in the diagram: solvers must deduce their substitutes"
   }
  ],
+ "messages": [
+  {
+   "text": "BIBLE VOLTAIRE B RUSSELL",
+   "kind": "spare",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -56,8 +63,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "42 entries, 96 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +82,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "CANDIDE"
   },
   {
    "number": 6,
@@ -82,6 +96,53 @@
    "clue": {
     "text": "Five beats, vivace, in bar",
     "enumeration": "5"
+   },
+   "solution": "STAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vivace",
+       "at": 12,
+       "note": "vivace is a musical direction meaning in a lively way, so the letters are to jump about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "beats",
+       "at": 5,
+       "gives": "EATS",
+       "note": "the spare letter here is the opening B, which leaves eats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively piece of music has five beats to the bar.",
+     "walkthrough": "The musical picture is a blind: the bar is a strip of wood, as in a barrel or a ladder.",
+     "definitionFit": "Both can be a strip of wood, such as a rung of a ladder or a plank of a cask."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vivace"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "B",
+     "at": 5
+    }
    }
   },
   {
@@ -95,6 +156,67 @@
    "clue": {
     "text": "Who is pointlessly involved with bizarre rites? Not us!",
     "enumeration": "6"
+   },
+   "solution": "OTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not us",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with bizarre",
+       "at": 19,
+       "note": "involved means tangled and bizarre means strangely formed, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "pointlessly",
+         "at": 7,
+         "note": "a point can be one on the compass, so a compass letter is to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Who",
+         "at": 0
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "rites",
+       "at": 41,
+       "gives": "RTES",
+       "note": "the spare letter here is the I, which leaves rtes, the usual short form of routes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies having any part in strange ceremonies.",
+     "walkthrough": "'Pointlessly' looks like 'for no good reason', but the point that goes is west.",
+     "definitionFit": "If it was not us who did it, it was some different people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pointlessly"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "I",
+     "at": 42
+    }
    }
   },
   {
@@ -107,7 +229,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "MICAH"
   },
   {
    "number": 13,
@@ -120,6 +243,56 @@
    "clue": {
     "text": "Dark hour when 1 dn is suppressed by force",
     "enumeration": "4"
+   },
+   "solution": "NOON",
+   "alteration": {
+    "from": "MIDNIGHT",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dark hour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is suppressed by",
+       "at": 20,
+       "note": "something suppressed is held in, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 37,
+       "gives": "MIGHT",
+       "note": "force is might, as in strength or power"
+      },
+      {
+       "words": "1 dn",
+       "at": 15,
+       "gives": "IDN",
+       "note": "the figure 1 looks like a capital I, and the two letters of dn follow it as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dark time comes when another entry in the puzzle is put down by force.",
+     "walkthrough": "'1 dn' is not a pointer to another clue: take it exactly as printed, with the figure read as a letter. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Twelve at night is an hour when it is dark outside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1"
+    }
    }
   },
   {
@@ -133,6 +306,74 @@
    "clue": {
     "text": "Support a nark's head before 'e gabs",
     "enumeration": "7"
+   },
+   "solution": "PROPANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gabs",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before tells you that what has been built so far comes ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "PROP",
+       "note": "to support something is to prop it up"
+      },
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 17,
+         "note": "the head of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nark's",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "'e",
+       "at": 29,
+       "gives": "E",
+       "note": "'e is the letter e, written here as a Cockney he with its h dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You should back an informer before he talks.",
+     "walkthrough": "'Gabs' is the word with the spare letter: take out the B and the clue is asking for a gas.",
+     "definitionFit": "With the spare letter gone the clue asks for a gas, and this is one bottled as fuel for heaters and barbecues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gabs"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "B",
+     "at": 34
+    }
    }
   },
   {
@@ -146,6 +387,80 @@
    "clue": {
     "text": "Let's return to the beer then run after thief",
     "enumeration": "7"
+   },
+   "solution": "STEALER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thief",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to shows that the next piece is joined on to what came before"
+      },
+      {
+       "text": "then",
+       "at": 25,
+       "note": "then means next, so another piece follows in order"
+      },
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after puts the piece it governs later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 6,
+         "note": "to return is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let's",
+         "at": 0,
+         "gives": "ETS",
+         "note": "the spare letter here is the L, which leaves ets"
+        }
+       ]
+      },
+      {
+       "words": "the beer",
+       "at": 16,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "run",
+       "at": 30,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two drinkers plan to finish their pints before chasing a crook.",
+     "definitionFit": "A thief is a person who takes what belongs to someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "L",
+     "at": 0
+    }
    }
   },
   {
@@ -159,6 +474,56 @@
    "clue": {
     "text": "Vehicle is trailed by unknown detective",
     "enumeration": "4"
+   },
+   "solution": "IDLE",
+   "alteration": {
+    "from": "BUSY",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detective",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is trailed by",
+       "at": 8,
+       "note": "what trails something comes behind it, so the next piece goes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "BUS",
+       "note": "a bus is a vehicle that carries passengers"
+      },
+      {
+       "words": "unknown",
+       "at": 22,
+       "gives": "Y",
+       "note": "Y is one of the letters that stand for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mystery sleuth is tailing a car.",
+     "walkthrough": "The clued word is old slang for a police detective. The word that goes in the grid is the opposite of its everyday sense.",
+     "definitionFit": "Busy is old British slang for a police detective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unknown"
+    }
    }
   },
   {
@@ -172,6 +537,73 @@
    "clue": {
     "text": "Having one gin in exam is novel!",
     "enumeration": "5"
+   },
+   "solution": "TRITE",
+   "alteration": {
+    "from": "ORIGINAL",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Having",
+       "at": 0,
+       "note": "having can mean holding, so one piece holds others"
+      },
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that some letters sit inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exam",
+       "at": 18,
+       "gives": "ORAL",
+       "note": "an oral is a spoken exam"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 7,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        },
+        {
+         "words": "gin",
+         "at": 11,
+         "gives": "GIN",
+         "note": "gin is used as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate takes a fresh approach by drinking during a test.",
+     "walkthrough": "'Novel' is an adjective, not a book. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Novel here means new, not done by anyone before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -185,6 +617,73 @@
    "clue": {
     "text": "Back of cave still harbours eel in small hole",
     "enumeration": "6"
+   },
+   "solution": "EYELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small hole",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Back of",
+         "at": 0,
+         "note": "the back of a word is the letter at its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cave",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "harbours",
+         "at": 19,
+         "note": "to harbour something is to shelter it, so one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "still",
+         "at": 13,
+         "gives": "YET",
+         "note": "still can mean yet, as in 'not finished yet'"
+        },
+        {
+         "words": "eel",
+         "at": 28,
+         "gives": "EL",
+         "note": "the spare letter here is an E, which leaves el"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slippery fish is hiding in a tiny gap at the rear of a cavern.",
+     "definitionFit": "It is the little ringed gap that a shoelace goes through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 28
+    }
    }
   },
   {
@@ -197,7 +696,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ZADIG"
   },
   {
    "number": 23,
@@ -210,6 +710,49 @@
    "clue": {
     "text": "Dead hand was troubling",
     "enumeration": "5"
+   },
+   "solution": "EARLY",
+   "alteration": {
+    "from": "LATE",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hand",
+       "at": 5,
+       "gives": "L",
+       "note": "L stands for left, one of the two hands"
+      },
+      {
+       "words": "was troubling",
+       "at": 10,
+       "gives": "ATE",
+       "note": "if something ate at you, it was troubling you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lifeless hand was causing worry.",
+     "walkthrough": "'Dead hand' tempts you to keep the two words together; they do separate jobs. The word that goes in the grid is the opposite of the one clued, in its sense of time.",
+     "definitionFit": "Late is used of someone who has died, as in 'her late husband'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -223,6 +766,68 @@
    "clue": {
     "text": "Gravity finally changed to energy in scramble for wartime selection",
     "enumeration": "6"
+   },
+   "solution": "TRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wartime selection",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in scramble",
+       "at": 34,
+       "note": "in a scramble things are jumbled up, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "finally changed to",
+         "at": 8,
+         "note": "the letter at the end is exchanged for a different one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gravity",
+         "at": 0,
+         "gives": "GRAITY",
+         "note": "the spare letter here is the V, which leaves graity"
+        },
+        {
+         "gives": "Y"
+        },
+        {
+         "words": "energy",
+         "at": 27,
+         "gives": "E",
+         "note": "E is the symbol for energy in physics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solemn mood turned into frantic activity as people were picked for war service.",
+     "walkthrough": "'Selection' suggests call-up papers, but the people being sorted are the wounded.",
+     "definitionFit": "It is the sorting of battle casualties by how urgently they need treatment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "selection"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "V",
+     "at": 3
+    }
    }
   },
   {
@@ -236,6 +841,52 @@
    "clue": {
     "text": "Island is altogether too oppressed",
     "enumeration": "5"
+   },
+   "solution": "ATOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "oppressed",
+       "at": 25,
+       "note": "oppressed means pressed in on or weighed down, so one piece is squeezed by another on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "altogether",
+       "at": 10,
+       "gives": "ALL",
+       "note": "altogether can mean all, as in 'all wet'"
+      },
+      {
+       "words": "too",
+       "at": 21,
+       "gives": "TO",
+       "note": "the spare letter here is an O, which leaves to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of an island suffer under a cruel regime.",
+     "definitionFit": "It is a ring-shaped coral island with a lagoon in the middle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oppressed"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 22
+    }
    }
   },
   {
@@ -249,6 +900,67 @@
    "clue": {
     "text": "Old queen going round country and displaying lack of taste",
     "enumeration": "4"
+   },
+   "solution": "ZEST",
+   "alteration": {
+    "from": "BLANDNESS",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of taste",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 10,
+       "note": "to go round something is to surround it, so one piece has others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old queen",
+       "at": 0,
+       "gives": "BESS",
+       "note": "Good Queen Bess is a nickname of Elizabeth I of England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "country",
+         "at": 22,
+         "gives": "LAND",
+         "note": "a land is a country"
+        },
+        {
+         "words": "and",
+         "at": 30,
+         "gives": "N",
+         "note": "N is a clipped form of and, as in rock 'n' roll"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch tours her realm in vulgar outfits.",
+     "walkthrough": "The 'taste' is flavour, not style. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Food without flavour is insipid, so this is the quality of tasting of nothing much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -262,6 +974,70 @@
    "clue": {
     "text": "Sweetmeat is treat endlessly consumed in hall? On the contrary!",
     "enumeration": "7"
+   },
+   "solution": "TREHALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweetmeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed in",
+       "at": 29,
+       "note": "what is consumed ends up inside something else"
+      },
+      {
+       "text": "On the contrary",
+       "at": 47,
+       "note": "on the contrary swaps the two parts over, so the holder and the held change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 19,
+         "note": "endlessly means without its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "treat",
+         "at": 13
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "hall",
+       "at": 41,
+       "gives": "HAL",
+       "note": "the spare letter here is an L, which leaves hal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sugary snack is eaten without pause in the lobby.",
+     "definitionFit": "This is Turkish manna, a sugary substance taken from the cocoons of a beetle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "L",
+     "at": 44
+    }
    }
   },
   {
@@ -275,6 +1051,85 @@
    "clue": {
     "text": "I start to nitrogenise argon (difficult!), iodine and carbon — without the carbon!",
     "enumeration": "7"
+   },
+   "solution": "ORGANIC",
+   "alteration": {
+    "from": "INORGANIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without the carbon",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 2,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nitrogenise",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficult",
+         "at": 30,
+         "note": "difficult can mean awkward or unruly, so the letters refuse to stay in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "argon",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "iodine",
+       "at": 43,
+       "gives": "I",
+       "note": "I is the chemical symbol for iodine"
+      },
+      {
+       "words": "carbon",
+       "at": 54,
+       "gives": "C",
+       "note": "C is the chemical symbol for carbon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist describes a tricky experiment on a noble gas.",
+     "walkthrough": "'Without the carbon' looks like an order to remove a C, but nothing goes: it is the definition. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "In chemistry these are the compounds that are not based on carbon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -288,6 +1143,54 @@
    "clue": {
     "text": "Rabid teetotalism restricts thought",
     "enumeration": "4"
+   },
+   "solution": "IDEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "restricts",
+       "at": 18,
+       "note": "to restrict something is to keep it within bounds, so the letters lie within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rabid teetotalism",
+       "at": 0,
+       "gives": "RABIDEETOTALISM",
+       "note": "the spare letter here is the T that starts the second word, which leaves rabid eetotalism"
+      },
+      {
+       "gives": "RAB"
+      },
+      {
+       "gives": "TOTALISM"
+      }
+     ]
+    },
+    "spelling": "IDÉE",
+    "explanation": {
+     "surface": "Fanatical avoidance of drink narrows the mind.",
+     "walkthrough": "The answer is the French word, familiar in English from 'idée fixe'.",
+     "definitionFit": "This is French for a notion, and Chambers lists it as an English word too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restricts"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 6
+    }
    }
   },
   {
@@ -301,6 +1204,61 @@
    "clue": {
     "text": "Particular rector keeps sixth sense hidden",
     "enumeration": "5"
+   },
+   "solution": "SAUCE",
+   "alteration": {
+    "from": "RESPECT",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 18,
+       "note": "to keep something is to hold it, so one piece holds another"
+      },
+      {
+       "text": "hidden",
+       "at": 36,
+       "note": "what is hidden is tucked away inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rector",
+       "at": 11,
+       "gives": "RECT",
+       "note": "Rect is an abbreviation for rector"
+      },
+      {
+       "words": "sixth sense",
+       "at": 24,
+       "gives": "ESP",
+       "note": "ESP is extrasensory perception, often called a sixth sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain clergyman does not let on that he is psychic.",
+     "walkthrough": "'Particular' is a noun in the definition. The word that goes in the grid is the opposite of the clued word in its commoner sense, regard for others.",
+     "definitionFit": "A particular is a detail or point, as in 'correct in every respect'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Particular"
+    }
    }
   },
   {
@@ -314,6 +1272,68 @@
    "clue": {
     "text": "Roam around middle of Kelso to find mushrooms",
     "enumeration": "6"
+   },
+   "solution": "MORELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mushrooms",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 5,
+         "note": "to turn around is to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roam",
+         "at": 0,
+         "gives": "ROM",
+         "note": "the spare letter here is the A, which leaves rom"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 12,
+         "note": "the middle of a word is what remains when its outer letters are left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kelso",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foragers wander through the centre of a Scottish town looking for fungi.",
+     "walkthrough": "Kelso is a town in the Scottish Borders, but only its letters matter.",
+     "definitionFit": "They are edible fungi with honeycombed caps, prized by cooks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "A",
+     "at": 2
+    }
    }
   },
   {
@@ -327,6 +1347,62 @@
    "clue": {
     "text": "The Northern lass confronts society: here are the facts",
     "enumeration": "5"
+   },
+   "solution": "MYTHS",
+   "alteration": {
+    "from": "TRUTHS",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the facts",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "confronts",
+       "at": 18,
+       "note": "to confront something is to come face to face with it, so one piece meets the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Northern",
+       "at": 0,
+       "gives": "T",
+       "note": "in northern English dialect 'the' is clipped to t'"
+      },
+      {
+       "words": "lass",
+       "at": 13,
+       "gives": "RUTH",
+       "note": "Ruth is a girl's name"
+      },
+      {
+       "words": "society",
+       "at": 28,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman from Yorkshire or Lancashire takes on the establishment.",
+     "walkthrough": "'The Northern lass' looks like one person, but 'The Northern' is how a northerner says 'the'. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Facts are things that are so, as in 'a few home truths'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Northern"
+    }
    }
   },
   {
@@ -339,7 +1415,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "GENESIS"
   },
   {
    "number": 1,
@@ -352,6 +1429,60 @@
    "clue": {
     "text": "Bold female continually comes over",
     "enumeration": "7"
+   },
+   "solution": "CONFINE",
+   "alteration": {
+    "from": "FREE",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "female",
+       "at": 5,
+       "gives": "F"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes over",
+         "at": 24,
+         "note": "to come over can be to turn over, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "continually",
+         "at": 12,
+         "gives": "EER",
+         "note": "e'er is the poetic short form of ever, meaning always"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brazen woman keeps dropping in.",
+     "walkthrough": "The clued word, an adjective in this clue, is also a verb. The word that goes in the grid is the opposite of that verb.",
+     "definitionFit": "Bold and free can both describe manners that are forward or too familiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -365,6 +1496,64 @@
    "clue": {
     "text": "Academy Award? Hide it — it's tiny!",
     "enumeration": "4"
+   },
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's tiny",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Hide",
+       "at": 15,
+       "note": "to hide something is to put it out of sight, so a piece is tucked inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Academy",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "Award",
+         "at": 8,
+         "gives": "OM",
+         "note": "OM is the Order of Merit, a British honour"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 20,
+       "gives": "T",
+       "note": "the spare letter here is the I, which leaves t"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Oscar winner is embarrassed by how small the statuette is.",
+     "walkthrough": "'Academy Award' looks like an Oscar, but the two words are treated separately, and the award is a British honour.",
+     "definitionFit": "It is the smallest part of a chemical element, far too little to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Award"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "I",
+     "at": 20
+    }
    }
   },
   {
@@ -378,6 +1567,64 @@
    "clue": {
     "text": "Quick witted royal Anne changes her home in the end",
     "enumeration": "5"
+   },
+   "solution": "DENSE",
+   "alteration": {
+    "from": "CLEVER",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick witted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Anne changes",
+       "at": 19,
+       "note": "the queen is said to change something, so one letter is exchanged for another"
+      },
+      {
+       "text": "in the end",
+       "at": 41,
+       "note": "the end of a word is its final letter, which is where the exchange happens"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her home",
+       "at": 32,
+       "gives": "CLEVES",
+       "note": "Cleves was the German home of Anne, the fourth wife of Henry VIII"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "words": "royal",
+       "at": 13,
+       "gives": "R",
+       "note": "R stands for royal, as in RN for Royal Navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sharp-minded Princess Royal finally moves house.",
+     "walkthrough": "The royal Anne is not the present princess but Henry VIII's fourth wife. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Someone quick witted is bright and fast to understand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anne"
+    }
    }
   },
   {
@@ -391,6 +1638,48 @@
    "clue": {
     "text": "Call my bluff with sang froid",
     "enumeration": "7"
+   },
+   "solution": "IRATELY",
+   "alteration": {
+    "from": "CALMLY",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with sang froid",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bluff",
+       "at": 8,
+       "note": "to bluff is to mislead, so the letters give a false impression of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Call my",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player coolly invites others to challenge them.",
+     "walkthrough": "'Call My Bluff' was a long-running BBC panel game about word meanings. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Sang-froid is composure, so someone acting with it stays cool and collected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bluff"
+    }
    }
   },
   {
@@ -404,6 +1693,73 @@
    "clue": {
     "text": "Lose one's way, rant, then sheer lunacy finally brings one to rambling state",
     "enumeration": "8"
+   },
+   "solution": "ERRANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rambling state",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 22,
+       "note": "then means next, so more letters follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lose one's way",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to stray or go wrong"
+      },
+      {
+       "words": "rant",
+       "at": 16,
+       "gives": "ANT",
+       "note": "the spare letter here is the R, which leaves ant"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 40,
+         "note": "finally points to the letters at the ends of words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sheer",
+         "at": 27
+        },
+        {
+         "words": "lunacy",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets lost, shouts and goes mad until they make no sense.",
+     "walkthrough": "'Rambling' suggests confused talk, but it means roaming from place to place.",
+     "definitionFit": "This is the wandering life of a knight who roams in search of adventure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "rambling"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "R",
+     "at": 16
+    }
    }
   },
   {
@@ -417,6 +1773,54 @@
    "clue": {
     "text": "Holy man swallows mole and little fish",
     "enumeration": "5"
+   },
+   "solution": "SMOLT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little fish",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 9,
+       "note": "to swallow something is to take it in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Holy man",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint"
+      },
+      {
+       "words": "mole",
+       "at": 18,
+       "gives": "MOL",
+       "note": "the spare letter here is the E, which leaves mol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest eats a burrowing animal and a small sea creature.",
+     "walkthrough": "'And' only joins the two halves of the clue; the saint does not eat the fish.",
+     "definitionFit": "It is a young salmon at the stage when it first goes to sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallows"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 21
+    }
    }
   },
   {
@@ -430,6 +1834,48 @@
    "clue": {
     "text": "Bacardi befuddled a mite",
     "enumeration": "6"
+   },
+   "solution": "ACARID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mite",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "befuddled",
+       "at": 8,
+       "note": "befuddled means confused, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bacardi",
+       "at": 0,
+       "gives": "ACARDI",
+       "note": "the spare letter here is the B, which leaves acardi"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drop of rum left someone a little confused.",
+     "walkthrough": "'A mite' looks like 'slightly', but it is the tiny creature.",
+     "definitionFit": "It belongs to the order of tiny eight-legged creatures that includes ticks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mite"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "B",
+     "at": 0
+    }
    }
   },
   {
@@ -443,6 +1889,64 @@
    "clue": {
     "text": "Tries to put an end to ridiculously vain follies",
     "enumeration": "8"
+   },
+   "solution": "VANITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "follies",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to put an end to",
+       "at": 6,
+       "note": "to put an end to something is, taken literally, to add a piece at its finish"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ridiculously",
+         "at": 23,
+         "note": "ridiculously means absurdly, so the letters are in a silly order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vain",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "Tries",
+       "at": 0,
+       "gives": "TIES",
+       "note": "the spare letter here is the R, which leaves ties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attempts to stop absurdly conceited behaviour.",
+     "walkthrough": "'Put an end to' looks like 'stop', but it means add an ending.",
+     "definitionFit": "These are empty and foolish pursuits, things of no real worth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "R",
+     "at": 1
+    }
    }
   },
   {
@@ -456,6 +1960,77 @@
    "clue": {
     "text": "With lack of feeling confederacy extremists imprison elderly liberal",
     "enumeration": "5"
+   },
+   "solution": "HOTLY",
+   "alteration": {
+    "from": "COLDLY",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With lack of feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprison",
+       "at": 44,
+       "note": "to imprison is to shut in, so one piece has others locked inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremists",
+         "at": 33,
+         "note": "the extremists are the letters at the extremes, the first and the last"
+        }
+       ],
+       "parts": [
+        {
+         "words": "confederacy",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "elderly",
+         "at": 53,
+         "gives": "OLD",
+         "note": "elderly means old"
+        },
+        {
+         "words": "liberal",
+         "at": 61,
+         "gives": "L",
+         "note": "L is the abbreviation for Liberal, the political party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Radicals from the American South heartlessly jail an aged progressive.",
+     "walkthrough": "The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Someone who acts without emotion or warmth does so in this manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremists"
+    }
    }
   },
   {
@@ -469,6 +2044,51 @@
    "clue": {
     "text": "At that point belonging to them it's said",
     "enumeration": "4"
+   },
+   "solution": "HERE",
+   "alteration": {
+    "from": "THERE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At that point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THERE",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 32,
+       "note": "it's said means spoken, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "belonging to them",
+       "at": 14,
+       "gives": "THEIR",
+       "note": "something belonging to them is their thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "According to rumour, something was their property at that moment.",
+     "walkthrough": "The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "To stop at that point is to stop in that place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -482,6 +2102,65 @@
    "clue": {
     "text": "Reincarnated, not born, hard beauty is sci-fi killer",
     "enumeration": "8"
+   },
+   "solution": "DEATHRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sci-fi killer",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Reincarnated",
+       "at": 0,
+       "note": "to be reincarnated is to come back in a new form, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 14,
+         "note": "not tells you that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hard beauty",
+         "at": 24,
+         "gives": "HARDBEATY",
+         "note": "the spare letter here is the U, which leaves hard beaty"
+        },
+        {
+         "words": "born",
+         "at": 18,
+         "gives": "B",
+         "note": "b is the abbreviation for born, as in dates of birth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough and lovely woman comes back from the dead as a film murderer.",
+     "walkthrough": "The killer is a weapon, not a character.",
+     "definitionFit": "It is a beam weapon that destroys people in science fiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "killer"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "U",
+     "at": 32
+    }
    }
   },
   {
@@ -495,6 +2174,67 @@
    "clue": {
     "text": "Lying on the ground shovelling in limitless jelly is disgusting",
     "enumeration": "8"
+   },
+   "solution": "FETCHING",
+   "alteration": {
+    "from": "REPELLENT",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disgusting",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shovelling in",
+       "at": 20,
+       "note": "to shovel in food is to take it inside, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lying on the ground",
+       "at": 0,
+       "gives": "REPENT",
+       "note": "repent is a botanical word for a plant lying on the ground and rooting"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "limitless",
+         "at": 34,
+         "note": "the limits of a word are its first and last letters, and here it goes without them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jelly",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A messy eater on the floor gorges on endless pudding.",
+     "walkthrough": "The word for lying on the ground is an adjective from botany, not the verb about being sorry. The word that goes in the grid is the opposite of the one clued.",
+     "definitionFit": "Something disgusting drives people away from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "limitless"
+    }
    }
   },
   {
@@ -508,6 +2248,53 @@
    "clue": {
     "text": "Vast numbers are sick in Jerusalem",
     "enumeration": "7"
+   },
+   "solution": "ZILLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vast numbers",
+      "at": 0,
+      "note": "the spare letter here is the S, which leaves vast number, so the answer is singular"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jerusalem",
+       "at": 25,
+       "gives": "ZION",
+       "note": "Zion is a hill in Jerusalem, and a name for the city itself"
+      },
+      {
+       "words": "sick",
+       "at": 17,
+       "gives": "ILL",
+       "note": "sick means ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great many people have fallen unwell in a holy city.",
+     "definitionFit": "It is an informal word for a huge but unspecified quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "S",
+     "at": 11
+    }
    }
   },
   {
@@ -521,6 +2308,59 @@
    "clue": {
     "text": "Brahmin leaders hail Indian",
     "enumeration": "7"
+   },
+   "solution": "GUTLESS",
+   "alteration": {
+    "from": "BRAVE",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 8,
+         "note": "the leaders of a word are the letters at its front, and the plural asks for more than one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brahmin",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "hail",
+       "at": 16,
+       "gives": "AVE",
+       "note": "ave is Latin for hail, as in Ave Maria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High-caste chiefs greet a fellow countryman.",
+     "walkthrough": "'Indian' suggests the subcontinent because of 'Brahmin', but this one is Native American. The word that goes in the grid is the opposite of the clued word as an adjective.",
+     "definitionFit": "Brave is an old word for a Native American warrior."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    }
    }
   },
   {
@@ -534,6 +2374,70 @@
    "clue": {
     "text": "Sot, by force stuck in routine, brings out bad liquor",
     "enumeration": "6"
+   },
+   "solution": "ROTGUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad liquor",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuck in",
+       "at": 14,
+       "note": "what is stuck in something is inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "routine",
+       "at": 23,
+       "gives": "RUT",
+       "note": "a rut is a dull routine"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 5,
+         "note": "by means next to, so one piece stands beside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sot",
+         "at": 0,
+         "gives": "OT",
+         "note": "the spare letter here is the S, which leaves ot"
+        },
+        {
+         "words": "force",
+         "at": 8,
+         "gives": "G",
+         "note": "G is the symbol for the force of gravity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunkard trapped by habit serves nasty booze.",
+     "definitionFit": "It is slang for cheap, harsh alcohol that is hard on the stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "S",
+     "at": 0
+    }
    }
   },
   {
@@ -547,6 +2451,75 @@
    "clue": {
     "text": "Edge backwards, concealing Ecstasy pill in cavity",
     "enumeration": "5"
+   },
+   "solution": "GEODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cavity",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealing",
+       "at": 16,
+       "note": "to conceal something is to keep it out of sight within"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 5,
+         "note": "backwards means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edge",
+         "at": 0,
+         "gives": "EDG",
+         "note": "the spare letter here is the final E, which leaves edg"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ecstasy",
+         "at": 27,
+         "gives": "E",
+         "note": "E is the slang abbreviation for the drug ecstasy"
+        },
+        {
+         "words": "pill",
+         "at": 35,
+         "gives": "O",
+         "note": "a pill is round, so it is drawn as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with drugs hidden in a gap shuffles away in reverse.",
+     "definitionFit": "It is a hollow in a rock, often lined with crystals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edge"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 3
+    }
    }
   },
   {
@@ -559,7 +2532,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "AMOS"
   },
   {
    "number": 28,
@@ -572,6 +2546,50 @@
    "clue": {
     "text": "The French note les soft consonants",
     "enumeration": "5"
+   },
+   "solution": "LENES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soft consonants",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "note",
+       "at": 11,
+       "gives": "N"
+      },
+      {
+       "words": "les",
+       "at": 16,
+       "gives": "ES",
+       "note": "the spare letter here is the L, which leaves es"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher points out how gently French speakers pronounce certain sounds.",
+     "definitionFit": "In phonetics these are the gently articulated sounds such as b, d and g."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "L",
+     "at": 16
+    }
    }
   },
   {
@@ -584,7 +2602,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ZAIRE"
   },
   {
    "number": 31,
@@ -597,6 +2616,48 @@
    "clue": {
     "text": "Place in India, we hear, where one buys plates, etc",
     "enumeration": "4"
+   },
+   "solution": "DELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where one buys plates, etc",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DELI",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 16,
+       "note": "we hear tells you to go by sound and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Place in India",
+       "at": 0,
+       "gives": "DELHI",
+       "note": "Delhi is a city in India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People say there is an Indian town that is good for crockery.",
+     "walkthrough": "'Plates' is the word with the spare letter: take out the L and the shop sells pates, the meat pastes.",
+     "definitionFit": "Once the spare letter goes, the goods are pâtés, sold in a shop for cold meats and cheeses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plates"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "L",
+     "at": 41
+    }
    }
   }
  ]
