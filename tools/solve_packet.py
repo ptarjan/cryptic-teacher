@@ -609,6 +609,10 @@ def open_way(puzzle):
         said += f" The answers of {many} of the clues are not in the grid; which, is for you to find. Give those answers too."
     if open_grid.option(puzzle, "wraps") and open_grid.way_of(puzzle) != "edge":
         said += " One that goes over the right or the bottom edge goes on at the start of the same row or column."
+    if open_grid.option(puzzle, "built"):
+        said += (" The page prints no grid: you build it, as the preamble says. These squares are only a sheet to build it on, sized by the number of "
+                 "clues and saying nothing of the grid's own size or shape. Build from the sheet's top left corner, leave every square outside your "
+                 "grid empty, and where the preamble has an answer run over the edge, that is your grid's edge.")
     if open_grid.option(puzzle, "barred"):
         said += " The bars are all printed: each run of two squares or more between them is one light"
         said += (", going on over any edge with no bar." if open_grid.option(puzzle, "wraps") else ".")

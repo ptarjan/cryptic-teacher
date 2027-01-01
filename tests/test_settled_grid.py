@@ -178,6 +178,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check("or whose loose lines name every light", bare(loose=sums), "taken")
     check("not where they leave one out", "nothing the page says counts its lights" in bare(loose=sums[1:]), True)
     check("nor where they name one the grid has not", "nothing the page says counts its lights" in bare(loose=[*sums, {"clue": {"text": "99A SUM"}}]), True)
+    small = [{"clue": {"text": item["clue"]["text"].replace("A SUM", "a sum").replace("D SUM", "d sum")}} for item in sums]
+    check("lights named in small letters (Listener 4101's \"13a\") count the same", bare(loose=small), "taken")
+    check("one left out is said", "these are in one alone: " + small[0]["clue"]["text"].split()[0] in bare(loose=small[1:]), True)
+    other = ["".join("." if ch in "rb+" else ch for ch in row) for row in ROWS]
+    check("and a grid with its bars altered is refused", "nothing the page says counts its lights" in bare(
+        {**line, "rows": other}, [reader("c", "claude-opus-5-6", other), reader("d", "claude-sonnet-5-6", other)], loose=small), True)
     each = "Each of the 18 clues below is two clues run together, one to an across light and a down light."
     check("nor where the page has other lights than its preamble counts", "18 across lights and 20 down" in bare(preamble=each), True)
     NO_TWO = "no two readers of different models typed it"

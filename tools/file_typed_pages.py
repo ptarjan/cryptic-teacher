@@ -10920,6 +10920,22 @@ def blank_rows(ours, typed, solution, barred):
     return rows, None
 
 
+def built_rows(ours, typed, lines):
+    """(the blank rows of the sheet of a page that prints no grid and has the solver build one (its row of OPEN_SEEN, `built`), None), or
+    (None, why it is held). The sheet's size is of the clue `lines` alone (built_grid.sheet), so the solution's grid is never asked: what it
+    shows is the answer. A grid `typed` off the page, or one that our reader fits (`ours`), says the page prints one after all, but for a
+    blocked one with numbers in it, such as the day's Times Crossword on the same page of the paper: these clues have none."""
+    import built_grid
+    import open_grid
+    ours = [g for g in ours if not (g["fit"].get("printed") and any("#" in row for row in g["fit"].get("rows") or ()))]
+    if typed or ours:
+        return None, f"held: the row says the page prints no grid, and {'a reader typed one' if typed else 'our reader finds one'} on it"
+    size = built_grid.sheet([way for _, way in open_grid.headings({"offGrid": lines})])
+    if not size:
+        return None, "held: the solver builds the grid, and its clues are not all in an Across and a Down list"
+    return ["." * size[1]] * size[0], None
+
+
 def printed_rows(typed, solution):
     """(the rows two readers typed alike (`typed`, {reader: rows}) of a page whose printed bars stand, open_grid.PRINTED_BARS, None), or
     (None, why it is held). The `solution` grids give a size to hold it to and never a bar."""
@@ -13523,12 +13539,15 @@ def main(argv=None):
             # a blank diagram whose bars are the solver's: no bar of it is typed, and none is taken from the solution
             if pid in (opened := seen_open()) and not laid["clues"]:
                 barred, edges = bars_are_solvers(loose, {}, cache["shapes"].get(pid), opened[pid]), None
+                found = [g for gs in grids for g in gs if g["fit"]]
                 if bars_printed(opened[pid][1], squares_named, barred):
                     printed, why = shape_values(cache["shapes"].get(pid) or {})
                     edges = (printed or {}).get("edgeLabels")
                     blank, why = (None, why) if why else printed_rows(typed, drawn)
+                elif "built" in opened[pid][1].split():
+                    blank, why = built_rows(found, typed, loose)
                 else:
-                    blank, why = blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, barred)
+                    blank, why = blank_rows(found, typed, drawn, barred)
                 if blank and not why and carried and (len(carried) < 2 or any(v != carried[0] for v in carried)):
                     why = "held: printed numbers: two readers do not type them alike"
                 if blank or why:

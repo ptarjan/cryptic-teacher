@@ -24,6 +24,7 @@ from operator import add, mul
 
 import barred_lights
 import batched_rows
+import built_grid
 import entry_instructions
 import enumeration
 import full_squares
@@ -148,7 +149,7 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `barred`: the page prints every bar, so each run between them is a light (tools/barred_lights.py).
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
-           "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"), "inwards": ("either",),
+           "morse": ("plain",), "built": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"), "inwards": ("either",),
            "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",),
            "labelled": ("cited",), "pairs": ("heading",), "moved": ("heading",)}
 #: `inwards`: an answer begins in an end square of its row or column and reads away from that edge, so leftwards from the right one and
@@ -160,6 +161,7 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
 #: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
 #: So too the names along the edges of a page that turns or mirrors each entry after its clue names a square (Listeners 2097, 2232).
+#: `built`: the page prints no grid at all and has the solver build one, so what is filed is a sheet to build on (tools/built_grid.py).
 #: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
 #: two going to each (Listener 3841: a country with one choice of letter, its capital with the other). `aslant` (a count, not
 #: one of these): how many of a `heading` page's lines run diagonally from their numbers, each stating its `path`.
@@ -1132,7 +1134,7 @@ def plain_faults(puzzle):
         return hexameters.faults(puzzle)
     if way == "games":
         return tennis_points.faults(puzzle)
-    if odd := [name for name in ("wraps", "barred", "inwards") if option(puzzle, name) and way not in OPTIONS[name]]:
+    if odd := [name for name in ("wraps", "barred", "inwards", "built") if option(puzzle, name) and way not in OPTIONS[name]]:
         return [f"openGrid {way}: takes no `{odd[0]}`"]
     if "drift" in puzzle["openGrid"] and (why := drift_page_faults(puzzle)):
         return why
@@ -1159,6 +1161,15 @@ def plain_faults(puzzle):
             out.append("openGrid either: a list headed Across or Down says which way its answers run")
     elif way in ("plain", "cyclic") and (lost := [k for k, (_, at) in enumerate(lines, 1) if not at]):
         out.append(f"openGrid {way}: lines in neither an Across nor a Down list: {lost[:5]}")
+    if option(puzzle, "built"):
+        if more := sorted(set(puzzle["openGrid"]) - {"way", "built"}):
+            return [*out, f"openGrid: a grid the solver builds takes no `{more[0]}`"]
+        # a row of the sheet left wholly empty has no solution, only its squares listed as empty (puzzle_io.puzzle_is_solved)
+        done = {(s["x"], s["y"]): "" for s in puzzle.get("fullSquares") or [] if s.get("empty")}
+        done |= {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
+        whole = any(e.get("solution") for e in entries) and all(sq in done for e in entries for sq in cells(e))
+        return out + built_grid.faults(puzzle, [at for _, at in lines], done if whole else None,
+                                       [(item["solution"], at) for item, at in lines if item.get("solution") and not unlaid(item)])
     if "fault" in puzzle["openGrid"] and not out:
         return fault_faults(puzzle, not all(one.get("solution") for one in (*entries, *(item for item, _ in lines)))) if way == "either" else [
             f"openGrid {way}: takes no `fault`"]

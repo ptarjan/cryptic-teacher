@@ -1015,7 +1015,12 @@ the diagram prints (`marked`) is a letter of the grid. `{"way": "plain"}` is a p
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
 and a solved line reads along a row or down a column; with `"wraps": true` one that goes over the right or the bottom edge goes on at
-the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. `{"way": "either", "inwards": true}`
+the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. `{"way": "plain", "built": true}`
+is a page that prints no grid at all and has the solver build one (Listener 3713, "Solvers will need to construct the grid, which is composed of
+squares touching along common sides"). Its squares are a sheet to build on, a row for each across line and a column for each down one, and any
+other size is refused: the size, outline and bars of the grid are the answer's, and are never filed before it. It has no
+`bars`, black square or printed mark, and `barsToAdd` only where the preamble asks for bars (3713's are "not required"). A solved fill leaves the rest of the sheet empty, its squares touch in one piece with none empty inside, and a down
+answer goes on over the built grid's own edge, with no `wraps` (`tools/built_grid.py`). In `tools/data/listener_open_eye.tsv` it is `plain built`. `{"way": "either", "inwards": true}`
 is a page whose answers each begin at an edge and read away from it, leftwards from the right edge and upwards from the bottom one, each from an end
 of its own (Listener 3185, a bridge table with a hand at each side). Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay

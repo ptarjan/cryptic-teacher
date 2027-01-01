@@ -251,6 +251,41 @@ def test_a_plain_page_prints_nothing_in_its_grid_and_a_line_reads_the_way_of_its
     assert "neither an Across nor a Down" in open_grid.faults(p)[0]
 
 
+def test_a_grid_the_page_does_not_print_is_built_on_a_sheet_sized_by_its_clues():
+    said = "Solvers will need to construct the grid, which is composed of squares touching along common sides."
+
+    def told(page):
+        return " ".join(open_grid.faults(page))
+
+    def built(rows, answers):
+        return filled(p, [["" if ch == " " else ch for ch in row] for row in rows], answers)
+    lines = [{"clue": {"text": f"Clue {k}"}, **({"heading": "Across"} if k == 0 else {"heading": "Down"} if k == 4 else {})} for k in range(8)]
+    sheet, why = typed.built_rows([], {}, lines)
+    assert why is None and sheet == ["...."] * 4
+    body, why = typed.open_puzzle(sheet, {}, {}, said, ("Solvers will need to construct the grid", "plain built"), settled=lines)
+    assert why is None, why
+    p = {"dimensions": {"cols": 4, "rows": 4}, "preamble": said, **body}
+    assert p["openGrid"] == {"way": "plain", "built": True} and "bars" not in p and open_grid.faults(p) == []
+    # nothing of the grid the solution shows can be filed: not its size, nor its bars, nor a black square
+    small, _ = typed.open_puzzle(["..."] * 3, {}, {}, said, ("Solvers will need to construct the grid", "plain built"), settled=lines)
+    assert "is not its own" in told({**p, **small, "dimensions": {"cols": 3, "rows": 3}})
+    assert "so it has no bars" in told({**p, "bars": ["r..."] + ["...."] * 3})
+    assert "has the solver construct the grid" in told({**p, "preamble": "Solvers should complete the grid."})
+    assert "takes no `wraps`" in told({**p, "openGrid": {**p["openGrid"], "wraps": True}})
+    assert open_grid.faults({**p, "openGrid": {"way": "either", "built": True}}) == ["openGrid either: takes no `built`"]
+    assert "a reader typed one" in typed.built_rows([], {"a": sheet}, lines)[1] and "our reader finds one" in typed.built_rows([{"fit": {"rows": ["...", ".r."]}}], {}, lines)[1]
+    times = {"fit": {"rows": ["..#", "..."], "printed": [[0, 0, 1]]}}      # the blocked crossword beside it on the paper's page
+    assert typed.built_rows([times], {}, lines) == (sheet, None) and typed.built_rows([{"fit": {"rows": ["..#", "..."]}}], {}, lines)[0] is None
+    assert "not all in an Across and a Down list" in typed.built_rows([], {}, lines[:4])[1]
+    # a built grid of three rows and three columns, whose downs go on over its own edge and not the sheet's
+    answers = ["TAR", "OPE", "DIN", "TA", "ODT", "NRE", "PI", "NR"]
+    assert open_grid.faults(built(["TAR ", "OPE ", "DIN ", "    "], answers)) == []
+    assert "NRE does not read down" in told(built(["TAR ", "OPE ", "DIM ", "    "], ["TAR", "OPE", "DIM", *answers[3:]]))
+    assert "RTA does not read across" in told(built(["TAR ", "OPE ", "DIN ", "    "], ["RTA", *answers[1:]]))
+    assert "do not all touch" in told(built(["TAR ", "OPE ", "DIN ", "   S"], answers))
+    assert "empty squares inside it: [(1, 1)]" in told(built(["TAR ", "O E ", "DIN ", "    "], ["TAR", "DIN", "DIN", "TA", "ODT", "NRE", "RE", "NR"]))
+
+
 def test_an_answer_of_a_plain_page_that_wraps_goes_on_at_the_start_of_its_row_or_column():
     p = named(["....", "....", "...."], {}, {"1-across": None, "2-across": None, "1-down": None}, "plain wraps")
     assert p["openGrid"] == {"way": "plain", "wraps": True} and open_grid.faults(p) == []

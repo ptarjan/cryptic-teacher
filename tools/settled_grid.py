@@ -353,8 +353,8 @@ def bent_lights(line, rows, lights, clued):
     return paths, None
 
 
-#: "13A", "3D": a light a clue line names by its number and way.
-NAMED_LIGHT = re.compile(r"\b(\d{1,2})([AD])\b")
+#: "13A", "3D", or as Listener 4101 prints them "13a", "3d": a light a clue line names by its number and way.
+NAMED_LIGHT = re.compile(r"\b(\d{1,2})([AD])\b", re.I)
 
 
 def unnumbered_clues(line, readers, preamble, loose):
@@ -371,10 +371,14 @@ def unnumbered_clues(line, readers, preamble, loose):
     if line.get("numbers") or line.get("unnumbered"):
         return "held: the settled grid has no typed clues to be tried by, and numbers of its own"
     lights = [(n, way, len(cells)) for (n, way), cells in rg.light_cells(line["rows"]).items()]
-    named = {(int(n), {"A": "across", "D": "down"}[way])
+    named = {(int(n), {"A": "across", "D": "down"}[way.upper()])
              for item in loose for n, way in NAMED_LIGHT.findall((item.get("clue") or {}).get("text") or "")}
-    if named != {(n, way) for n, way, _ in lights} and (why := unclued_counts.untallied(preamble, loose, lights)):
-        return f"held: the settled grid has no typed clues to be tried by: {why}"
+    drawn = {(n, way) for n, way, _ in lights}
+    if named != drawn and (why := unclued_counts.untallied(preamble, loose, lights)):
+        # which lights the clues and the grid do not share, for who looks at the page again
+        apart = ", ".join(f"{n}{way[0]}" for n, way in sorted(named ^ drawn))
+        return (f"held: the settled grid has no typed clues to be tried by: {why}"
+                + (f"; the clues name {len(named & drawn)} of its {len(drawn)} lights, and these are in one alone: {apart}" if named else ""))
     return None
 
 
