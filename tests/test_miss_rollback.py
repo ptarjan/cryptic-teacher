@@ -154,7 +154,10 @@ for what, kw, faults, refuse, want in (
         ("a carry that is written", {}, (), False, BOTH)):
     start()
     gate(refuse)
-    FILE.write_text(json.dumps(grid("COT")))
+    # An earlier copy graded 1 down, so its miss is not this carry's to clear (provenance.model_answers).
+    held = grid("COT")
+    held["solutions"]["graded"] = {"1-down": "blog"}
+    FILE.write_text(json.dumps(held))
     provenance.check = lambda p: list(faults) if p["solutions"]["origin"] == "published" else []
     try:
         done = carry_reprint_answers.write_carried("toughie-1", "toughie-9", grid("CAT", "published"), FILE,
@@ -167,7 +170,7 @@ for what, kw, faults, refuse, want in (
 start()
 gate(True)
 post = {"link": "https://x/1", "date": "2026-10-08", "readings": [[["across", 1, "CAT"], ["down", 1, "CAB"]]]}
-ours = {**grid("COT"), "number": 1, "date": "2026-10-07"}
+ours = {**grid("COT"), "number": 1, "date": "2026-10-07", "setter": "Elgar"}    # a Toughie prints its byline
 same("a write-up's grade the gate refuses",
      apply_blog_answers.grade_post(FILE, copy.deepcopy(ours), [post], False, lambda line: None), "write refused")
 same("leaves the row the puzzle had", misses(), FORMER)

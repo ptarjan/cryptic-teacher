@@ -108,9 +108,10 @@ check("the triangles on the edge go round from the one numbered 1", sum(len(u["c
       and body["unclued"][0]["cells"][0] == {"x": 4, "y": 1} and body["squareLabels"][1][4] == "1")
 held("an edge of another count than the page's", {**typed, "preamble": said.replace("Thirty-two", "Thirty-one")}, {"blocks": BLOCKS}, "32 triangles")
 seven = next(e for e in body["entries"] if pi.entry_id(e) in told)
+six = next(e for e in body["entries"] if pi.entry_id(e) not in told)    # a seven lies in one row, which tells its start by itself
 check("a light whose start is told is read one way, and one whose start is not any way round",
       len(list(ring_lights.ways(cells(seven), ring_lights.rule_for(body["startHidden"], pi.entry_id(seven))))) == 1
-      and len(list(ring_lights.ways(cells(seven), {"squares": "light", "way": "clockwise"}))) > 1)
+      and len(list(ring_lights.ways(cells(six), ring_lights.rule_for(body["startHidden"], pi.entry_id(six))))) > 1)
 check("`told` passes the page that speaks of its thick radii", ring_lights.spell_faults(body) == [], ring_lights.spell_faults(body))
 for what, wrong in {"a page that does not": {**body, "preamble": "The lights go clockwise."},
                     "a light the puzzle has not": {**body, "startHidden": {**body["startHidden"], "told": ["99-across"]}},
