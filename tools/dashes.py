@@ -149,6 +149,23 @@ def normal(text):
     return mapped(text)[0]
 
 
+#: A dash before a letter or digit standing alone that no word follows ("Cube \u2014 D", not "Square \u2014 a multiple of D").
+#: In a number puzzle that is a number taken away, so the dash is a minus.
+_TAKES_AWAY = re.compile(f" \u2014 (?=\\w(?!\\w|[{_SP}]+[^\\W\\d_]{{2}}))")
+
+
+def mapping(puzzle):
+    """The mapped() for `puzzle`'s clue text: in a number puzzle ("numeric") a dash before a letter standing alone is
+    a minus ("Cube \u2212 D", Listener 1472), which the text alone does not tell from a dash."""
+    if puzzle.get("numeric") is not True:
+        return mapped
+
+    def in_numbers(text):
+        out, at = mapped(text)
+        return (_TAKES_AWAY.sub(" \u2212 ", out) if isinstance(out, str) else out), at
+    return in_numbers
+
+
 def quote(phrase, clue):
     """`phrase`, which an annotation quotes from `clue`, with its dashes and
     ellipses spelt as `clue` spells them: itself when it stands in `clue` as
@@ -231,9 +248,10 @@ def _requote(entry):
 
 
 def unnormal(puzzle):
-    """[(entry, text)] of each clue whose text normal() would change."""
+    """[(entry, text)] of each clue whose text normalise() would change."""
+    spell = mapping(puzzle)
     return [(e, t) for e in puzzle.get("entries") or ()
-            if isinstance(t := (e.get("clue") or {}).get("text"), str) and normal(t) != t]
+            if isinstance(t := (e.get("clue") or {}).get("text"), str) and spell(t)[0] != t]
 
 
 def normalise(puzzle):
@@ -243,8 +261,9 @@ def normalise(puzzle):
     if not unnormal(puzzle) and not any(stale(e) for e in puzzle.get("entries") or ()):
         return puzzle
     puzzle = copy.deepcopy(puzzle)
+    spell = mapping(puzzle)
     for e in puzzle.get("entries") or ():
-        enumeration.rewrite_entry(e, mapped)
+        enumeration.rewrite_entry(e, spell)
         _requote(e)
     return puzzle
 

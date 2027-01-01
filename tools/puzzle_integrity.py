@@ -4012,7 +4012,7 @@ def check_dashes(puzzle, flags):
     with them spelt other than the clue does (tools/dashes.py)."""
     for e, text in dashes.unnormal(puzzle):
         flags.append(("DASH", puzzle.get("id"), f"{entry_id(e)}: {text!r} spells a dash or ellipsis "
-                      f"other ways; clue text is stored {dashes.normal(text)!r} (dashes.normal)"))
+                      f"other ways; clue text is stored {dashes.mapping(puzzle)(text)[0]!r} (dashes.normalise)"))
     for e in puzzle.get("entries") or []:
         clue = (e.get("clue") or {}).get("text", "")
         for holder, key in dashes.stale(e):

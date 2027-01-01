@@ -250,5 +250,13 @@ for text in ("= (r \u2212 3)\u2075 \u2212 (r \u2212 4)\u2075", "A \u2212 B", "9 
              "abcd = (d \u2212 c + b \u2212 a)\u00b3", "c \u2212 c reversed = 2628"):
     check(f"a minus in a sum: {text}", text if text != "A \u2212 B" else "A \u2014 B", dashes.mapped(text)[0])
 check("a minus typed for a dash in words", "Took 9 \u2014 perhaps", dashes.mapped("Took 9 \u2212 perhaps")[0])
+for text, want in (("Cube \u2014 D", "Cube \u2212 D"), ("Cube \u2013 D", "Cube \u2212 D"),
+                   ("Square \u2014 a multiple of D", "Square \u2014 a multiple of D"),
+                   ("Multiple of D \u2014 reversed", "Multiple of D \u2014 reversed")):
+    numbers = {"numeric": True, "entries": [{"clue": {"text": text}}]}
+    check(f"a number puzzle's dash: {text}", want, dashes.normalise(numbers)["entries"][0]["clue"]["text"])
+    check(f"a number puzzle's dash, stored: {text}", [], dashes.unnormal(dashes.normalise(numbers)))
+words = {"entries": [{"clue": {"text": "Cube \u2014 D"}}]}
+check("a word puzzle keeps its dash before a letter", True, dashes.normalise(words) is words)
 
 raise SystemExit(1 if fails else 0)
