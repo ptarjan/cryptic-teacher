@@ -765,7 +765,7 @@ def formula(text):
 #: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
 #: A number may carry the letter of its list or of the way it is entered ("(9U, 57A)"), and the page may set a stop
 #: after the last ("(40 and 38U.)", No 945).
-LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?(?:\s*\(R\))?)+)\s*\.?\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
+LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|/|&|and\b)\s*\d{1,2}[ADUBR]?(?:\s*\(R\))?)+)\s*\.?\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
 #: A label whose first number is the clue's own on the page, the rest left before its words, and dropped from them once
 #: the group is laid: "(R) and 36 (R). He had" (No
 #: 616's "40 (R) and 36 (R)."). Its light's count must bear it out (label_tails). The number may say its light's direction,
@@ -1236,7 +1236,7 @@ def undecided_hyphens(clues, open_, looks):
     """["3-down Anglo - Saxon"]: the settled `clues` with a dash that stands on a spaced hyphen nothing decides (`open_`,
     spaced_hyphens). A closer look that types the dash as one settles it. `looks`: the looks' files."""
     def dashed(a, b, text):
-        return re.search(rf"(?<![\w-]){re.escape(a)}\s*\u2014\s*{re.escape(b)}(?![\w-])", text, re.IGNORECASE)
+        return re.search(rf"(?<![\w-]){re.escape(a)}\s*[\u2013\u2014]\s*{re.escape(b)}(?![\w-])", text, re.IGNORECASE)
     seen = [path.read_text(encoding="utf-8") for path in looks if path.exists()]
     return [f"{light} {a} - {b}" for light, (text, _) in clues.items() for a, b in sorted(open_)
             if dashed(a, b, text) and not any(dashed(a, b, look) for look in seen)]
@@ -4786,7 +4786,7 @@ def silent_labels_off(clues, groups, silent):
     out = dict(clues)
     for head, *tails in groups:
         if head in out and tails and set(tails) <= set(silent):
-            numbers = r"\s*[,&]\s*".join(k.split("-")[0] for k in (head, *tails))
+            numbers = r"\s*[,/&]\s*".join(k.split("-")[0] for k in (head, *tails))
             text, *rest = out[head]
             out[head] = (re.sub(rf"^\({numbers}\)\s+(?=\S)", "", text), *rest)
             # the head's own line typed again under its silent partner, label and all (Listener 154's "4 rev. & 3."), is no line
@@ -5467,7 +5467,10 @@ def typed_bars(typed, clues, uncounted=(), pid=None, sourced=False, silent=()):
     lengths = lengths_of(rows)
     if off := sorted(set(silent) - set(lengths) | set(silent) & set(clues)):
         return None, f"held: rows of a clue the page leaves out, at no light of the grid or at one with a clue: {off}"
-    if why := held_copies.misfit({k: n for k, n in lengths.items() if k not in silent}, clues, pid=pid, uncounted=uncounted):
+    # a linked answer's count is its lights' together, and label_groups() takes only a group its count fills
+    linked = {k for head, group in label_groups(clues, lengths)[1].items() if clues[head][1] for k in group}
+    if why := held_copies.misfit({k: n for k, n in lengths.items() if k not in silent and k not in linked},
+                                 {k: v for k, v in clues.items() if k not in linked}, pid=pid, uncounted=uncounted):
         return None, f"gate: the typed grid: {why}"
     if not half_turn_printed(pid, rows):
         return None, "held: the typed grid is not half-turn symmetric"
@@ -6011,9 +6014,10 @@ def paired_brackets(puzzle, by):
     numbers = {e["number"] for e in puzzle["entries"]}
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
-        said, last = clue.get("enumeration"), re.search(r"\((\d{1,2}(?:\s*,\s*\d{1,2})*)\)\.?$", clue.get("text") or "")
+        said, last = clue.get("enumeration"), re.search(r"\((\d{1,2}(?:\s*,\s*\d{1,2})*)\)[.;]?$", clue.get("text") or "")
         cells = sum(length.get(g, 0) for g in e.get("group") or [light])
         named = [int(n) for n in re.findall(r"\d+", last.group(1))] if last else []
+        if last: print("DBG", light, said, cells, named, by.get(light), e.get("group"), file=sys.stderr)
         if (said and last and len(by.get(light) or ()) >= 2 and sum(enumeration.counts(said)) == cells
                 and sum(named) != cells and set(named) <= numbers - {e["number"]}):
             clue["pairedCount"] = True

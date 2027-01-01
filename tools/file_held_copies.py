@@ -491,7 +491,7 @@ LINK_ITEM = r"(\d{1,2})(?:\s+(across|down|ac|dn)\b\.?)?"
 LINK_LABEL = re.compile(rf"^((?:,\s*{LINK_ITEM}\s*)*&\s*{LINK_ITEM}|,\s*{LINK_ITEM}(?:\s*,\s*{LINK_ITEM})*)\s+(?![&,\s])", re.IGNORECASE)
 #: What a reader writes for the print's "10, 12, 24 Stage direction": its own light first, in brackets, "(10, 12D, 24D)".
 BRACKET_ITEM = r"\d{1,2}(?:[ADad]\b|\s+(?:across|down|ac|dn)\b\.?)?"
-BRACKET_LABEL = re.compile(rf"^\(\s*({BRACKET_ITEM}(?:\s*(?:,|&|and\b)\s*{BRACKET_ITEM})+)\s*\)\s*")
+BRACKET_LABEL = re.compile(rf"^\(\s*({BRACKET_ITEM}(?:\s*(?:,|/|&|and\b)\s*{BRACKET_ITEM})+)\s*\)\s*")
 WAYS = {"a": "across", "across": "across", "ac": "across", "d": "down", "down": "down", "dn": "down"}
 
 
@@ -763,6 +763,8 @@ def linked_tails(copy_, clues, lengths):
             if leader not in group or set(group) - set(by_id) or not all(
                     points_at(clues[k][0] if k in clues else (by_id[k].get("clue") or {}).get("text") or "",
                               e["number"], e["direction"]) or k in clues and points_nowhere(copy_, k, clues[k][0], clues)
+                    # a tail the page was seen to print no line for (link_groups of unprinted_clues.json)
+                    or k not in clues and (by_id[k].get("clue") or {}).get("missing")
                     for k in group if k != leader and k not in (e.get("selfClued") or ())):
                 continue
         elif file_typed_pages.labelled(leader, text):

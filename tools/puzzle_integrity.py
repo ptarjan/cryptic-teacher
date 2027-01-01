@@ -1943,8 +1943,7 @@ def unnumbered_fault(puzzle):
                for e in puzzle["entries"] for i in range(e["length"])}
     if not puzzle.get("bars") and len({(y, x) for _, y, x in covered}) == puzzle["dimensions"]["cols"] * puzzle["dimensions"]["rows"]:
         return "unnumberedRuns on a grid with no bars and no blocks"
-    prints = {(d, tuple(cells)) for (_, d), cells in light_cells(
-        grid_of({k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).items()}
+    prints = {(d, tuple(cells)) for (_, d), cells in light_cells(grid_of(puzzle, shut_runs=False)).items()}
     seen = set()
     starts = {(e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"]}
     def closed(light):
