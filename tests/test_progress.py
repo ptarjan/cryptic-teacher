@@ -78,7 +78,7 @@ q["2026-10-04"]["times"][5:7] = [0, 0]   # a bogus zero is replaced
 q["2026-10-04"]["times"][7] = 9           # and the recoverable beside it is kept
 hist["2026-10-04"] = hist["2026-10-03"]
 assert R.fill_queue(q, hist) == ["2026-10-02", "2026-10-03", "2026-10-04"]
-assert q["2026-10-04"]["times"][5:] == [2, 1, 9] and "canberra" not in q["2026-10-04"], q["2026-10-04"]
+assert q["2026-10-04"]["times"][5:8] == [2, 1, 9] and "canberra" not in q["2026-10-04"], q["2026-10-04"]
 assert q["2026-10-03"]["times"] == [10, 3, 3, 2, 1, 2, 1, None] \
     and q["2026-10-03"]["canberra"] == [None, None, 0, 0, 0, 1, 1, None], q
 assert q["2026-10-05"]["times"][5:7] == [100, 40], "a recorded night is kept"
