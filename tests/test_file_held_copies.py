@@ -156,10 +156,13 @@ def test_a_direction_may_stand_before_more_of_the_label_and_after_and():
             ("1", ", 5 across, 13 and 30 down The demand", "(1, 5A, 13, 30D) The demand"),
             ("23", ", 21 across, 5 down, 4 down, and 31 down Therefore", "(23, 21A, 5D, 4D, 31D) Therefore"),
             ("10", "and 14 down A clarinetist", "(10, 14D) A clarinetist"),
-            ("19", "and 16. Your standing", "(19, 16) Your standing")]:
+            ("19", "and 16. Your standing", "(19, 16) Your standing"),
+            ("14", "/20D Hymn one", "(14, 20D) Hymn one"),
+            ("16", "/2/3D/18 Reaction", "(16, 2, 3D, 18) Reaction")]:
         tail = held.LINKED_TAIL.match(line)
         assert f"{held.bracketed_tail(number, tail[0])} {line[tail.end():]}" == want
     assert not held.LINKED_TAIL.match("and 3 down to earth") and not held.LINKED_TAIL.match("and 8 legs")
+    assert not held.LINKED_TAIL.match("1/2 a pound") and not held.LINKED_TAIL.match("/20th century")
 
 
 def test_a_words_note_keeps_its_words_and_its_figures_are_the_count():

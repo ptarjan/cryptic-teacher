@@ -261,10 +261,11 @@ RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s
 #: letters is the label's only with its stop or before that capital ("2 & 3 down to earth" keeps its words).
 #: A direction is also the label's before another number of it ("1, 5 across, 13 and 30 down The demand"), and "and" takes
 #: one in small letters before the capital ("10 and 14 down A clarinetist", The Nation).
+#: The Independent on Sunday joins the label by strokes, "14 /20D Hymn" and "16 /2D/3D/18 Reaction" (indysunday-1156).
 MORE_LINK = r"(?=(?:,\s*(?:and\s+)?|&\s*|and\s+)[0-9])"
 SMALL_WAY = rf"\s+(?:across|down)(?:\.\s+|\s+(?=[\"'(\u2018\u201c]*[A-Z])|\s*{MORE_LINK})"
 LINKED_TAIL = re.compile(
-    rf"^(?:(?:,\s*and\s+|[,&]\s*)[0-9]{{1,2}}(?:{SMALL_WAY}|[ADUBR]?(?:\s+|(?=[,&])))"
+    rf"^(?:(?:,\s*and\s+|[,&/]\s*)[0-9]{{1,2}}(?:{SMALL_WAY}|[ADUBR]?(?:\s+|(?=[,&/])))"
     rf"|and\s+[0-9]{{1,2}}(?:\s+(?:Across|Down)\s+|{SMALL_WAY}|\.?\s+(?=[A-Z])|\s*{MORE_LINK}))+")
 
 

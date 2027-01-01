@@ -2917,6 +2917,21 @@ def test_a_count_inside_a_clue_the_page_ends_on_none_is_its_own_words():
     assert not marked("telegraph-4286", "if this colour (3) Found in Yorkshire")  # a second clue run in
 
 
+def test_a_lights_number_inside_a_clue_stands_where_every_reader_and_the_look_saw_it():
+    def marked(text, names):
+        p = {"id": "indysunday-1", "entries": [
+            {"number": 20, "direction": "across", "length": 3, "clue": {"text": "Vehicle", "enumeration": "3"}},
+            {"number": 14, "direction": "down", "length": 3, "clue": {"text": text, "enumeration": "3"}}]}
+        typed.printed_repeats(p, {"14-down": names}, {"opus": None, "sonnet": None})
+        return p["entries"][1]["clue"].get("printedReference")
+    every = ["opus", "sonnet", "look"]
+    assert marked("Hymn for struggling 20A writer", every)
+    assert not marked("Hymn for struggling 20A writer", ["opus", "sonnet"])  # no look at the page
+    assert not marked("Hymn for struggling 20A writer", ["sonnet", "look"])  # one reader has it otherwise
+    assert not marked("Hymn for struggling 21A writer", every)  # no such light: a neighbour's number leaked in
+    assert not marked("Hymn for struggling 20 Vehicle", every)  # a neighbour's clue run in, its number bare
+
+
 def test_a_count_opening_on_two_word_in_the_singular_is_read(tmp_path):
     def read(line):
         (tmp_path / "a.txt").write_text(f"A 20 {line}\n", encoding="utf-8")
