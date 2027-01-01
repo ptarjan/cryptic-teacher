@@ -373,9 +373,11 @@ def rewrite_entry(entry, mapper):
     if clue.get("breaks"):
         clue["breaks"] = [to(b) for b in clue["breaks"]]
     if clue.get("asPrinted"):
-        tokens = set(new.split())
+        # A listed mark ("{", "−") stays while it still stands; one a rewrite split out of a word ("settled—stamp" to
+        # "settled — stamp") was never listed for itself.
+        tokens, before = set(new.split()), set(text.split())
         printed = [t for p in clue["asPrinted"] for t in mapper(p)[0].split()
-                   if t in tokens and any(c.isalnum() for c in t)]
+                   if t in tokens and (t in before or any(c.isalnum() for c in t))]
         clue["asPrinted"] = list(dict.fromkeys(printed))
         if not clue["asPrinted"]:
             del clue["asPrinted"]

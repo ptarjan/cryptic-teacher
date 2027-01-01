@@ -120,10 +120,25 @@ record = {"clues": {"across": [{"clue": {"text": "Beer - or punch..."}}], "down"
 check("clues-only records are normalised too", "Beer — or punch…",
       dashes.normalise_clues_only(record)["clues"]["across"][0]["clue"]["text"])
 
+import enumeration
+
+# A number puzzle's minus, closed up or in a loose clue (Listener 1377); a loose clue's other dashes stay.
+got = dashes.normalise({"id": "t-6", "numeric": True, "entries": [],
+                        "offGrid": [{"clue": {"text": "H+D\u2014K"}}, {"clue": {"text": "From P/3 To A \u2014 b Fare - 2."}}]})
+check("numeric offGrid: minus signs", ["H+D \u2212 K", "From P/3 To A \u2212 b Fare - 2."],
+      [l["clue"]["text"] for l in got["offGrid"]])
+flags = []
+puzzle_integrity.check_dashes({"id": "t-6", "numeric": True, "offGrid": [{"clue": {"text": "D\u2014K"}}]}, flags)
+check("DASH flags a loose clue's dash for a minus", ["DASH"], [f[0] for f in flags])
+
+# A mark the print has as a word of its own stays in asPrinted through a rewrite (Listener 1555's braces).
+e = {"clue": {"text": "f { a.g − 3 } + g  say", "asPrinted": ["{", "}", "−", "g"]}}
+enumeration.collapse_entry_spaces(e)
+check("asPrinted keeps the marks still in the clue", ["{", "}", "−", "g"], e["clue"]["asPrinted"])
+
 # Annotation fields quote the clue, and spell its dashes and ellipses as it does.
 import apply_annotations
 import definitions
-import enumeration
 
 def fresh(text, ann):
     return {"id": "t-2", "entries": [{"number": 4, "direction": "down", "clue": {"text": text}, "annotation": ann}]}

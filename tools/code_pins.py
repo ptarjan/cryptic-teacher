@@ -1018,6 +1018,11 @@ STANDS = {
     # keeps those folders itself, never what is in it. Reasoned: with no page_folders every path is what it was. The
     # join_key does not move.
     "266ac67f189d336c": "e7b6b0b09aecc584",  # the readKey: laptop_ocr.read_key, warm_first
+    # dashes.normalise reaches a number puzzle's loose clues and closed-up minus, and enumeration.rewrite_entry keeps a
+    # listed mark in asPrinted. Both act as a puzzle is written, which every write does again, and change no word read off a
+    # page; no kept read or join changes. Reasoned, not measured on kept results.
+    "44c8f50bea6642e6": "a058c00078e4fd4e",  # the readKey: laptop_ocr.read_key, warm_first
+    "d544a6a131f5cf45": "5ff3a4f462d883e4",  # file_gale_listener's join_key
 }
 
 

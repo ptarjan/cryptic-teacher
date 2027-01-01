@@ -149,9 +149,15 @@ def normal(text):
     return mapped(text)[0]
 
 
-#: A dash before a letter or digit standing alone that no word follows ("Cube \u2014 D", not "Square \u2014 a multiple of D").
-#: In a number puzzle that is a number taken away, so the dash is a minus.
-_TAKES_AWAY = re.compile(f" \u2014 (?=\\w(?!\\w|[{_SP}]+[^\\W\\d_]{{2}}))")
+#: A dash before a letter or digit standing alone that no word follows ("Cube \u2014 D", not "Square \u2014 a multiple of D"),
+#: spaced or closed up on both sides ("D\u2014K"). In a number puzzle that is a number taken away, so the dash is a minus.
+_TAKES_AWAY = re.compile(f"(?: \u2014 |(?<=[\\w)\\]\u2032\u2033])\u2014)(?=\\w(?!\\w|[{_SP}]+[^\\W\\d_]{{2}}))")
+MINUS = " \u2212 "
+
+
+def _minused(text):
+    """(`text` with each dash that takes away (_TAKES_AWAY) a MINUS, its offset map)."""
+    return _at_map(text, [(m.start(), m.end(), MINUS) for m in _TAKES_AWAY.finditer(text)])
 
 
 def mapping(puzzle):
@@ -162,8 +168,21 @@ def mapping(puzzle):
 
     def in_numbers(text):
         out, at = mapped(text)
-        return (_TAKES_AWAY.sub(" \u2212 ", out) if isinstance(out, str) else out), at
+        if not isinstance(out, str):
+            return out, at
+        out, then = _minused(out)
+        return out, [then[i] for i in at]
     return in_numbers
+
+
+def _spellings(puzzle):
+    """[(entry, the mapper for its clue text)]: every entry's, and in a number puzzle each loose clue's (`offGrid`),
+    where only a dash that takes away is touched."""
+    spell = mapping(puzzle)
+    out = [(e, spell) for e in puzzle.get("entries") or ()]
+    if puzzle.get("numeric") is True:
+        out += [(e, _minused) for e in puzzle.get("offGrid") or ()]
+    return out
 
 
 def quote(phrase, clue):
@@ -248,21 +267,19 @@ def _requote(entry):
 
 
 def unnormal(puzzle):
-    """[(entry, text)] of each clue whose text normalise() would change."""
-    spell = mapping(puzzle)
-    return [(e, t) for e in puzzle.get("entries") or ()
-            if isinstance(t := (e.get("clue") or {}).get("text"), str) and spell(t)[0] != t]
+    """[(entry, text, the text normalise() stores)] of each clue it would change."""
+    return [(e, t, new) for e, spell in _spellings(puzzle)
+            if isinstance(t := (e.get("clue") or {}).get("text"), str) and (new := spell(t)[0]) != t]
 
 
 def normalise(puzzle):
     """`puzzle` with its clue text's dashes and ellipses in the house spelling
     and every offset into it moved: itself when it already is, else a copy,
     so the caller's puzzle is left as it was."""
-    if not unnormal(puzzle) and not any(stale(e) for e in puzzle.get("entries") or ()):
+    if not unnormal(puzzle) and not any(stale(e) for e, _ in _spellings(puzzle)):
         return puzzle
     puzzle = copy.deepcopy(puzzle)
-    spell = mapping(puzzle)
-    for e in puzzle.get("entries") or ():
+    for e, spell in _spellings(puzzle):
         enumeration.rewrite_entry(e, spell)
         _requote(e)
     return puzzle
@@ -306,7 +323,7 @@ def main(argv=None):
             continue
         if "entries" in record:
             n, out = len(unnormal(record)), normalise(record)
-            quoted += sum(len(stale(e)) for e in record.get("entries") or ())
+            quoted += sum(len(stale(e)) for e, _ in _spellings(record))
         else:
             out = normalise_clues_only(record)
             n = sum(a["clue"]["text"] != b["clue"]["text"]

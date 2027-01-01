@@ -4032,13 +4032,16 @@ def check_dashes(puzzle, flags):
     """DASH: clue text spelling a dash between words or an ellipsis other
     than the house " \u2014 " and "\u2026", or an annotation quoting the clue
     with them spelt other than the clue does (tools/dashes.py)."""
-    for e, text in dashes.unnormal(puzzle):
-        flags.append(("DASH", puzzle.get("id"), f"{entry_id(e)}: {text!r} spells a dash or ellipsis "
-                      f"other ways; clue text is stored {dashes.mapping(puzzle)(text)[0]!r} (dashes.normalise)"))
-    for e in puzzle.get("entries") or []:
+    named = [(e, entry_id(e)) for e in puzzle.get("entries") or []]
+    named += [(e, f"clue line {k}") for k, e in enumerate(puzzle.get("offGrid") or [], 1)]
+    for e, text, want in dashes.unnormal(puzzle):
+        eid = next(n for x, n in named if x is e)
+        flags.append(("DASH", puzzle.get("id"), f"{eid}: {text!r} spells a dash or ellipsis "
+                      f"other ways; clue text is stored {want!r} (dashes.normalise)"))
+    for e, eid in named:
         clue = (e.get("clue") or {}).get("text", "")
         for holder, key in dashes.stale(e):
-            flags.append(("DASH", puzzle.get("id"), f"{entry_id(e)}: annotation quotes {holder[key]!r} "
+            flags.append(("DASH", puzzle.get("id"), f"{eid}: annotation quotes {holder[key]!r} "
                           f"for the clue's {dashes.quote(holder[key], clue)!r}; quoted clue words "
                           "spell a dash or ellipsis as the clue does (dashes.quote)"))
 
