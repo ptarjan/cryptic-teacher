@@ -12449,6 +12449,8 @@ def main(argv=None):
         """A Jumbo's one-page Gale PDF, which no edition ledger names: the page our Jumbo reader read the number off
         (--editions "id", "page" = the PDF's name, where there are two). Or the page of a saved newspaper edition that
         prints it (--editions "page" = the edition folder, "item/edition", and "leaf"), dated by the edition."""
+        import io
+        from PIL import Image
         import gale_jumbo_read as gjr
         import gale_listener as gl
         import ocr_clues
@@ -12460,7 +12462,8 @@ def main(argv=None):
             if why:
                 row["result"] = why
                 return
-            img = gjr.gi.images(downloads.local_copy(picture))[0][0]
+            # The bytes, not local_copy: that refuses a page on a disk with no room for a copy.
+            img = Image.open(io.BytesIO(downloads.read_bytes(picture))).convert("RGB")
             cited, name, leaf = (None, day), told, int(picture.stem.split("_")[1])
         else:
             if "jumbo" not in cache:

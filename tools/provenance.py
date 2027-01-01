@@ -443,6 +443,8 @@ ACQUISITION_BY_SOURCE = {
     # The Times Jumbo pages tools/gale_jumbo_read.py files (its link.gale.com row is below).
     ("timesjumbo", "go.gale.com"): ("tools/gale_jumbo_read.py",),
     ("timesjumbo", "abresearchportal.ca"): ("tools/gale_jumbo_read.py",),
+    # A Jumbo held only in a newspaper edition's scan (file_typed_pages --editions).
+    ("timesjumbo", "archive.org"): ("tools/gale_jumbo_read.py",),
     ("cyclops", "www.private-eye.co.uk"): ("tools/fetch_privateeye.py", "tools/file_cyclops_christmas.py"),
     ("telegraph", "www.telegraph.co.uk"): ("tools/fetch_telegraph.py",),
     ("toughie", "www.telegraph.co.uk"): ("tools/fetch_telegraph.py",),
