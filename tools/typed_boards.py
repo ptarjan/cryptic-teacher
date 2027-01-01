@@ -3,9 +3,11 @@ of such a page, as the keys of its puzzle (docs/PUZZLE_FORMAT.md `board`, `start
 files them."""
 import collections
 import json
+import math
 import re
 from pathlib import Path
 
+import drawn_art
 import enumeration
 import ring_lights as number_rings
 import tiled_pages
@@ -164,7 +166,7 @@ def ring_puzzle(rows, numbers, clues, rule):
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
               "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings",
-              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked"}
+              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -557,10 +559,73 @@ def loose_radii(clues, entries, pairs):
     return [{**e, **({} if pairs else {"unnumbered": True}), "clue": {"lines": []}} for e in entries], lines, None
 
 
+#: The radii a clue's word is spread over, printed after it: "(11, 8, 19, 4, 11)".
+SPREAD = re.compile(r"\(\s*(\d+(?:\s*,\s*\d+)+)\s*\)\s*$")
+
+
+def spread_round(clues, grid):
+    """A round grid whose radii are given no clue, each printed clue's word being spread over the radii listed after it, a
+    letter to each (`offGrid` `spread`, Listener 1536). The counts of each radius's number in the lists must be its
+    squares."""
+    radii, body_grid = [str(x + 1) for x in range(grid["rings"][0])], {k: v for k, v in grid.items() if k != "spread"}
+    body, why = round_puzzle(dict.fromkeys(radii, ("?", None)), body_grid)
+    if why:
+        return None, why
+    lines = []
+    for name, (text, count) in clues.items():
+        if not (listed := SPREAD.search(text or "")):
+            return None, f"held: clue {name} lists no radii after its words"
+        lines.append({"label": name, "spread": [f"{int(n)}-down" for n in listed[1].split(",")],
+                      "clue": {"text": text, **({"enumeration": count} if count else {})}})
+    given = collections.Counter(lid for line in lines for lid in line["spread"])
+    held = {f"{e['number']}-{e['direction']}": e["length"] for e in body["entries"]}
+    if given != held:
+        off = sorted(k for k in set(given) | set(held) if given[k] != held.get(k))
+        return None, f"held: the clues give {[given[k] for k in off]} letters to {off}, which have {[held.get(k) for k in off]} squares"
+    entries = [{**e, "clue": {"lines": []}} for e in body["entries"]]
+    return {**body, "looseClues": True, "entries": entries, "offGrid": lines}, None
+
+
+#: A clue for the square a light of the rings, "A", and a radius, "3", share: "A3".
+CROSSING = re.compile(r"([A-Z])(\d+)")
+
+
+def crossing_round(clues, grid):
+    """A round number puzzle whose lights are given no clue, each printed clue being of a light round a ring and a radius
+    that cross, named together (`offGrid` `noAnswer`, Listener 4010). Every radius is a light, the lights round the rings
+    are the reading's `lights`, and each clue's two must cross."""
+    rings = [str(x + 1) for x in range(grid["rings"][0])] + list(grid.get("lights") or ())
+    body, why = round_puzzle(dict.fromkeys(rings, ("?", None)), {k: v for k, v in grid.items() if k != "crossings"})
+    if why:
+        return None, why
+    squares = {e.get("label") or str(e["number"]): {(c["x"], c["y"]) for c in
+               e.get("cells") or ({"x": e["position"]["x"] + (i if e["direction"] == "across" else 0),
+                                   "y": e["position"]["y"] + (i if e["direction"] == "down" else 0)} for i in range(e["length"]))}
+               for e in body["entries"]}
+    for name, (text, _) in clues.items():
+        if not (pair := CROSSING.fullmatch(name)) or not squares.get(pair[1], set()) & squares.get(pair[2], set()) or not text:
+            return None, f"held: clue {name} is of no two lights that cross"
+    # The radii's numbers are printed outside the rim, over their own segments, and in no square.
+    entries = [{**e, **({"label": str(e["number"])} if e["direction"] == "down" else {}), "clue": {"lines": []}} for e in body["entries"]]
+    labels = [["" if name.isdigit() else name for name in row] for row in body["squareLabels"]]
+    cols = body["dimensions"]["cols"]
+    rim = drawn_art.Grid(body, ()).hole + body["dimensions"]["rows"] + 0.45
+    turns = [(n + 0.5) * 2 * math.pi / cols for n in range(cols)]
+    drawn = [{"words": str(n + 1), "at": [round(rim * math.sin(a), 2), round(-rim * math.cos(a), 2)], "size": 0.5}
+             for n, a in enumerate(turns)]
+    lines = [{"label": name, "noAnswer": True, "clue": {"text": text}} for name, (text, _) in clues.items()]
+    return {**body, "numeric": True, "looseClues": True, "squareLabels": labels, "drawn": drawn, "entries": entries,
+            "offGrid": lines}, None
+
+
 def round_puzzle(clues, grid):
     """(the attributes and entries of a page with a round grid, None), or (None, why it is held). The segments are
     numbered clockwise from the top, and a clue is the radius from the segment of its number unless the reading places
     it."""
+    if grid.get("spread"):
+        return spread_round(clues, grid)
+    if grid.get("crossings"):
+        return crossing_round(clues, grid)
     numbered_ring = grid.get("numberRing")
     if numbered_ring:
         if {"pairs", "lights", "black", "numbers", "inner"} & set(grid) or grid["rings"][:1] != grid["rings"][1:2] \

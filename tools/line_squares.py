@@ -13,7 +13,7 @@ import enumeration
 #: The preamble's words for an answer whose letters are not in their order in the squares.
 JUMBLED = re.compile(r"\bjumbled\b", re.IGNORECASE)
 #: What a line that has squares of its own cannot say too: each is another place for its answer, or none.
-APART = ("lights", "among", "answers", "notEntered", "noAnswer", "after", "backwards")
+APART = ("lights", "among", "spread", "answers", "notEntered", "noAnswer", "after", "backwards")
 
 
 def points(cells):

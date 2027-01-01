@@ -54,7 +54,7 @@ ids in word order, and line_entry reads it as the one answer (_joined). puzzle_w
 
 import itertools
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 # What a continuation leg's clue is made of once its enumeration is off: the
 # word "see", the numbers it points at, the directions they name ("across",
@@ -353,9 +353,12 @@ def ways_through(puzzle, entries):
 
 
 def crossing_nothing(puzzle, entries):
-    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses."""
+    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses.
+    A light that the `spread` lines give a letter for each square is checked by their answers, and is none of them."""
     ways = ways_through(puzzle, entries)
-    return {entry_id(e) for e in entries if e["length"] > 1 and all(ways[at] == {e["direction"]} for at in cells(e))}
+    spread = Counter(lid for item in puzzle.get("offGrid") or () for lid in item.get("spread") or ())
+    return {entry_id(e) for e in entries if e["length"] > 1 and spread[entry_id(e)] != e["length"]
+            and all(ways[at] == {e["direction"]} for at in cells(e))}
 
 
 def straight(squares):

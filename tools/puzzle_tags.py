@@ -333,7 +333,7 @@ KEY_TAGS = {
         "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
     },
     "offGrid": {
-        **dict.fromkeys(("after", "lights", "backwards", "among", "cells", "jumbled"), NO_TAG + "how a loose clue list is laid out"),
+        **dict.fromkeys(("after", "lights", "backwards", "among", "spread", "cells", "jumbled"), NO_TAG + "how a loose clue list is laid out"),
         "way": NO_TAG + "how one line runs where a page has two ways; its puzzle is `winding` by its openGrid",
         **dict.fromkeys(("starts", "ends"), NO_TAG + "a square a line's label names; its puzzle is `winding` by its openGrid"),
         **dict.fromkeys(("answers", "alsoAnswers"), "several-answers"),

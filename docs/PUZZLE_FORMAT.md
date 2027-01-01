@@ -601,6 +601,17 @@ lights and not others (Listener 1789, each clue for one of two sides of a solid)
 of its row (Listener 3203, `file_typed_pages.lines_by_edge`; there the number in brackets is how many answers run together in the row, so it stays in `clue.text`). With `answers: 4` one goes in each of four, in no told order. The app has a button at the line
 for each light, and at a light shows the clues it may answer, but not which.
 
+Where the page gives the radii of a round grid no clue and spreads each clued word over them, a letter to each of the radii
+listed after its clue ("(11, 8, 19, 4, 11)", Listener 1536), the item has `"spread": ["11-down", "8-down", ...]`, one id
+for each letter. Each light is listed as often as it has squares, and in a solved puzzle the lines' letters are the
+lights' (`puzzle_integrity.spread_faults`). The radii cross nothing, and a light the lines give a letter for each
+square counts as checked (`groups.crossing_nothing`). The reading of the grid says `"spread": true`.
+
+Where a round number puzzle prints its clues for the squares two lights share, and none for a light ("A3 k", Listener
+4010), each is a `noAnswer` line labelled as printed. The reading of the grid says `"crossings": true`, and each line's
+two lights must cross. The radii's numbers are printed outside the rim: each radius has its number as its `label`, and the numbers
+are `drawn` words there, not `squareLabels`.
+
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
 is clue to, each in a light of its own (Nation 3460's to-do list, which prints no enumeration; an Azed "Right and
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many

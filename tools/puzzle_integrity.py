@@ -2118,7 +2118,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "alteration", "among", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled")
+LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram").
@@ -2224,6 +2224,26 @@ def among_faults(puzzle, items):
                   for lid, e in by_id.items() if lid not in lights and k in ((e.get("clue") or {}).get("lines") or ())]
 
 
+def spread_faults(puzzle, items):
+    """What is wrong with the lines whose answer goes a letter to each of the lights they list (`spread`, Listener 1536): a
+    light the puzzle has not or has not as many letters for as squares, an answer that is not a letter for each, or answers
+    whose letters are not those the lights hold."""
+    sets = {k: item["spread"] for k, item in enumerate(items, 1) if "spread" in item}
+    if not sets:
+        return []
+    by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
+    given = Counter(lid for lights in sets.values() for lid in lights)
+    out = [f"{lid}: {n} letters are spread to it, and it has {(by_id.get(lid) or {}).get('length')} squares"
+           for lid, n in sorted(given.items()) if (by_id.get(lid) or {}).get("length") != n]
+    answers = [items[k - 1].get("solution") for k in sets]
+    out += [f"{groups.line_name(puzzle, k)}: solution {items[k - 1]['solution']} is not a letter for each of the {len(lights)} it lists"
+            for k, lights in sets.items() if items[k - 1].get("solution") and len(_alpha(items[k - 1]["solution"])) != len(lights)]
+    words = [(by_id.get(lid) or {}).get("solution") for lid in given]
+    if not out and all(answers) and all(words) and sorted(_alpha("".join(answers))) != sorted(_alpha("".join(words))):
+        out.append("the answers of the lines that are spread over lights are not the letters those lights hold")
+    return out
+
+
 def loose_faults(puzzle):
     """What is wrong with a `looseClues` puzzle's clue lines and the lights that name them (`clue.lines`), or with
     those keys on a puzzle without the flag. The grid is judged by the checks of any puzzle's."""
@@ -2253,7 +2273,7 @@ def loose_faults(puzzle):
     beside = [(e, set(e["clue"]) - {"lines"} - ({clue_reads.KEY} if clue_reads.is_torn(puzzle, e) else set()))
               for e in lit]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(more))}" for e, more in beside if more]
-    out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
+    out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items) + spread_faults(puzzle, items)
     if any({"cells", "jumbled"} & set(item) for item in items):
         white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}
         out += line_squares.faults(puzzle, items, white, numbered_places.lettered(puzzle, entry_letters(puzzle)))
@@ -2305,7 +2325,7 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and lit and not lights and not item.get("notEntered") and not {"openGrid", "columnWords"} & set(puzzle) \
+        if solved and lit and not lights and not item.get("notEntered") and "spread" not in item and not {"openGrid", "columnWords"} & set(puzzle) \
                 and "cells" not in item and not {"placed", "visits"} & set(puzzle.get("solutions") or {}) and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
