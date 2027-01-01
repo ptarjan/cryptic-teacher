@@ -36,7 +36,8 @@ that withdrew asks for, is made at home.
 **What a batch pushes.** One commit a job, on a branch that shares no history with `master`: `results/<id>/`,
 a bag's under its first id, with the run's exit status, log, fill, annotations, the replies to its second look's calls (`asked`, which home
 judges) and its rows of the shared tables. The last
-commit is the report, with the trailers `Cloud-Usage`, `Cloud-Run` and `Cloud-Report`.
+commit is the report, with the trailers `Cloud-Usage`, `Cloud-Run` and `Cloud-Report`. A batch whose last runs were cut
+off (a used-up quota) is reported by the script itself, without usage, since its session may be cut off as well.
 
 **What happens to it.** The branch is data, never merged. `tools/cloud_burn.py` checks that each result
 holds only the files such a run leaves, and the burn applies it to the committed puzzle with the checks a local
@@ -44,7 +45,7 @@ run gets, so a batch cannot publish anything by itself: a fill and its annotatio
 (`tools/puzzle_worker.sh`); hints on held answers through `cloud_burn.py hints`, which runs
 `annotate_check.py` as the session did, on the file and the list of due clues as home has them. A hint with nothing
 wrong on record is therefore never replaced, and one that does not spell the published answer is never written.
-A bag's puzzles are judged one by one, and one that `master` changed since is dropped and queued again. A solve whose
+A bag's puzzles are judged one by one, and one that `master` changed since, by more than other hints, is dropped and queued again. A solve whose
 puzzle was answered from another source while it was out is not dropped: its hints whose clue is unchanged and whose
 answer agrees are landed as a bag's (`cloud_burn.mend`), once the burn's tree has those answers. The
 leases that keep two machines off one puzzle are described in `tools/cloud_burn.py`. The branch is

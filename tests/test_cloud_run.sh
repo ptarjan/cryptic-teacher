@@ -108,6 +108,9 @@ check "a second start starts nothing" 1 "$(tools/cloud_run.sh start b-test cw-1 
 out=$(tools/cloud_run.sh wait b-test)
 check "the wait says when all are done" "all done" "$(tail -n 1 <<<"$out")"
 check "four runs cut off in a row end the batch" "7 of 9 finished" "$(tail -n 2 <<<"$out" | head -n 1)"
+git fetch -q origin '+refs/heads/claude/burn-b-test:refs/x'
+check "and the script reports it itself, for the session may be cut off too" "Cloud-Run: cw-1 Cloud-Report: cw-1" \
+  "$(git log -1 --format=%B refs/x | tail -n 2 | xargs)"
 printf 'Cloud-Usage: m input=1\nnoise\n' >"$d/usage"
 check "the report goes out" reported "$(tools/cloud_run.sh report b-test "$d/usage" | tail -n 1)"
 git fetch -q origin '+refs/heads/claude/burn-b-test:refs/x'

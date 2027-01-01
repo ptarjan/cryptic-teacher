@@ -1384,6 +1384,20 @@ class Poll(Origin):
         self.assertEqual(self.freed(), ["times-2"])
         self.assertTrue(cb.batches()["batch-a"]["closed"])
 
+    def test_a_cut_off_batch_is_closed_by_its_script_and_its_usage_still_counts(self):
+        ok = result(base=self.base, ann__json=b'{"1-across": {}}')
+        self.lend("batch-a", "times-1", "times-2")
+        self.push("batch-a", {"times-1": ok}, "1 of 2\n\nCloud-Run: cw-1\nCloud-Report: cw-1")
+        cb.poll()
+        self.assertEqual(self.freed(), ["times-2"])
+        said = lambda: [r["usage"][0]["output"] for r in cb.log_rows() if r["event"] == "usage"]
+        self.assertEqual(said(), [])
+        self.push("batch-a", {"times-1": ok}, "1 of 2\n\nCloud-Usage: m input=1 cache_read=2 cache_5m=3 cache_1h=4 output=5\n"
+                                              "Cloud-Run: cw-1\nCloud-Report: cw-1")
+        cb.poll()
+        cb.poll()
+        self.assertEqual(said(), [5])
+
     def test_a_withdrawn_puzzle_is_not_sent_again_until_it_changes_or_is_cleared(self):
         ids = ["times-1", "times-2", "times-3"]
         rows = {"times-1": {"reason": failed_inputs.WITHDRAWN + " no clean parse", "puzzle": "as it is"},

@@ -65,6 +65,20 @@ publish() (
   return 1
 ) 7>>"$WORK/lock"
 
+# The commit that ends the batch for home, which then has the puzzles back that did not come. $1 is the file with the
+# session's Cloud-Usage lines, if there is one.
+send_report() {
+  local run
+  read -r run _ <"$WORK/args" || return 1
+  publish "Hint batch $batch: $(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") runs ended
+
+$(tail -n 5 "$WORK/log")
+
+$(grep '^Cloud-Usage: ' "${1:-/dev/null}" 2>/dev/null)
+Cloud-Run: $run
+Cloud-Report: $run"
+}
+
 # What run $1 (exit status $2) left, into $WORK/out/$1: a solve's read before anything applies it here. $3... are
 # the puzzles of a hint job.
 take_down() {
@@ -297,6 +311,9 @@ drive() {
     one "$id" &
   done <"$WORK/ids"
   wait
+  # What cut the last runs off, a used-up quota above all, ends the session over this shell too: it never comes to step
+  # "report", and home would wait an hour before it took the batch for silent. A session that lives on reports again.
+  [ ! -s "$WORK/cut-off" ] || send_report
   : >"$WORK/done"
 }
 
@@ -331,13 +348,6 @@ case "$cmd" in
     echo "$(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") finished"
     if [ -e "$WORK/done" ] || ! kill -0 "$(<"$WORK/pid")" 2>/dev/null; then echo "all done"; else echo "still running: wait again"; fi ;;
   report)
-    read -r run _ <"$WORK/args" || exit 1
-    publish "Hint batch $batch: $(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") runs ended
-
-$(tail -n 5 "$WORK/log")
-
-$(grep '^Cloud-Usage: ' "${1:-/dev/null}" 2>/dev/null)
-Cloud-Run: $run
-Cloud-Report: $run" && echo "reported" ;;
+    send_report "${1:-}" && echo "reported" ;;
   *) usage ;;
 esac

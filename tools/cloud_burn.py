@@ -1680,10 +1680,13 @@ def batch_report(ref):
     return {"at": int(at), "usage": usage, "clues": clues, "withheld": withheld}
 
 
-def record_usage(batch):
+def record_usage(batch, last=False):
     """The report of `batch` into the log, which outlives its branch (tools/burn_cloud.py reads it). True when
-    there was one."""
+    there was one. One without usage is not taken before `last`: the script sends it when its runs are cut off
+    (tools/cloud_run.sh), and the session's own, with the usage, may follow."""
     report = batch_report(REF + batch)
+    if report and not report["usage"] and not last:
+        return False
     if report:
         log("usage", batch, **report)
     return bool(report)
@@ -1918,12 +1921,20 @@ def _poll(now, read):
     for batch, rec in recs.items():
         sha, ref = heads.get(batch), REF + batch
         if rec.get("closed") and not rec.get("again"):   # again: some of it is the runner's once more (cloud_landings.offer_again)
+            if sha and sha != rec.get("sha") and not rec.get("usage"):   # the session's own report, after the script's
+                fetched(batch)
+                said = record_usage(batch)
+                with locked():
+                    if (rec := batches().get(batch)) is None:
+                        continue
+                    rec.update(sha=sha, **({"usage": True} if said else {}))
+                    _save(batch, rec)
             if now - rec["closed"] > KEEP_BRANCH_S:
                 if not rec.get("usage"):   # a report that came after the batch was closed
                     with contextlib.suppress(subprocess.CalledProcessError):
                         if sha:
                             fetched(batch)
-                        record_usage(batch)
+                        record_usage(batch, last=True)
                 if sha:
                     try:
                         fetched(batch)
