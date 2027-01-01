@@ -116,5 +116,39 @@ def test_the_second_answer_is_one_down_that_crosses_its_across():
     assert len(paired_pages.crossing_faults(puzzle)) == 2
 
 
+SIDES = ("Group A clues lead to two answers, linked. Group B are double clues. Group C clues are in pairs. Solvers must discover to which side "
+         "of the grid each Group B and C solution belongs.")
+SIDE_ROWS = ["..rr...", "..rr...", "......."]
+SIDE_NUMBERS = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (0, 3): 4, (0, 4): 5, (0, 5): 6, (0, 6): 7, (1, 0): 8, (1, 4): 9, (2, 0): 10}
+SIDE_LINES = [("ACROSS \u2014 GROUP A", "10", "3,4"), ("ACROSS \u2014 GROUP B", "1,5", "3,3"), (None, "8,9", "3,3"), ("DOWN \u2014 GROUP C", "1,7", "3"),
+              (None, None, "3"), (None, "2,6", "3"), (None, None, "3"), (None, "3,5", "3"), (None, None, "3")]
+
+
+def sides(lines=SIDE_LINES, preamble=SIDES, name="Listener crossword No 9,998: 4d"):
+    loose = [{**({"heading": head} if head else {}), **({"label": label} if label else {}), "clue": {"text": f"Thing {k}", "enumeration": size}}
+             for k, (head, label, size) in enumerate(lines)]
+    laid = {"id": "listener-9998", "number": 9998, "name": name, "date": "2000-01-01", "source": {"url": "u"}, "clues": {}}
+    return paired_pages.sides_puzzle({**fgl.build(laid, SIDE_ROWS), "name": name}, SIDE_ROWS, loose, SIDE_NUMBERS, preamble)
+
+
+def test_clues_in_groups_for_either_side_of_the_grid():
+    puzzle, why = sides()
+    assert why is None and puzzle["looseClues"]
+    assert [(line.get("label"), line.get("answers"), line.get("among")) for line in puzzle["offGrid"]][:5] == [
+        ("10", 2, None), ("1,5", 2, ["1-across", "5-across"]), ("8,9", 2, ["8-across", "9-across"]), ("1,7", None, ["1-down", "7-down"]),
+        (None, None, ["1-down", "7-down"])]
+    clue = {f"{e['number']}-{e['direction']}": e["clue"] for e in puzzle["entries"]}
+    assert clue["10-across"] == {"lines": [1]} and clue["4-down"] == {"missing": True}
+    assert all(c == {"lines": []} for lid, c in clue.items() if lid not in ("10-across", "4-down"))
+
+
+def test_groups_that_do_not_fit_the_grid_are_held():
+    assert "lights no clue names" in sides(name="Sides")[1]                                       # the title names no light
+    assert "does not say" in sides(preamble=SIDES.replace("are in pairs", "are hard"))[1]
+    assert "mirror" in sides([(h, "2,7" if l == "1,7" else l, c) for h, l, c in SIDE_LINES])[1]
+    assert "counts [4]" in sides([(h, l, "4" if l == "2,6" else c) for h, l, c in SIDE_LINES])[1]
+    assert "one clue" in sides(SIDE_LINES[:-1])[1]
+
+
 if __name__ == "__main__":
     _calls.run(globals())

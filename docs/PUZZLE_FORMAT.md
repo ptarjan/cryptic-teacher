@@ -803,6 +803,11 @@ the two parts of the count are their squares in some order. The other clues are 
 Where every numbered clue is two, for two lights a half-turn apart in either order (Listener 3197, `tools/paired_pages.py`), each is such a
 line: `{"label": "1, 42", "clue": {"text": "...", "enumeration": "4;4"}, "answers": 2, "among": ["1-across", "42-across"]}`, typed
 `A 1 (1, 42) the two clues (4;4)` in `<id>.txt`. Its lettered clues, in `<id>.loose`, are for squares that make no light.
+Where the clues are in three groups and the preamble has the solver "discover to which side of the grid" the answers of two of them go
+(Listener 3577, `paired_pages.sides_puzzle`), every clue is typed in `<id>.loose` under its printed heading ("ACROSS — GROUP B"). A double clue
+is a line with `answers: 2` and its label's two lights, which mirror each other left and right, as its `among`; of a pair printed under one
+label each clue is a line with both lights as its `among`, the second with no `label`; a clue that leads to two answers is its one light's
+line, with `answers: 2`. The light the title names ("5d") has no clue: `{"missing": true}`.
 Where the preamble says every line is several clues, one for each light its label names in turn (Listener 1036, 2144, 2610;
 `unclued_counts.several`), the line has those `lights`: `{"label": "12 1", "clue": {"text": "...", "enumeration": "7; 8"}, "answers": 2,
 "lights": [["12-across"], ["1-down"]]}`; where it says the order of the clues need not be the lights' (Listener 1063), they are its

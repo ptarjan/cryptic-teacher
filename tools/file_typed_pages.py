@@ -4215,6 +4215,15 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     alphabet = letters and inserts.SAYS.search(preamble or "")
     lone = not (parted or counted or note or opposite or paired or loose) and len(typed) > 1 and len(carried) > 1 \
         and lone_clues([*typed.values()][0], carried[0], laid["clues"])
+    if paired_pages.sides_said(preamble):
+        if len(typed) < 2 or len(carried) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or any(v != carried[0] for v in carried[1:]) \
+                or len(whole) < 2 or not all(paired_pages.sides_said(t) == paired_pages.sides_said(preamble) for t in whole):
+            return None, {}, "held: pairs of clues for either side of the grid want two readers who type the grid, the numbers and the preamble's rule alike"
+        if laid["clues"] or not loose:
+            return None, {}, "held: pairs of clues for either side of the grid: every clue is a line of the .loose"
+        rows = [*typed.values()][0]
+        puzzle, why = paired_pages.sides_puzzle(fgl.build({**laid, "clues": {}}, rows), rows, loose, carried[0], preamble)
+        return puzzle, {}, f"held: pairs of clues for either side of the grid: {why}" if why else None
     if loose and len(typed) > 1 and len(carried) > 1 and all(v == carried[0] for v in carried[1:]) and not laid["clues"] \
             and all(g == [*typed.values()][0] for g in typed.values()) \
             and (named := coordinate_puzzle(fgl, laid, [*typed.values()][0], carried[0], loose)) is not None:
@@ -8286,7 +8295,7 @@ def unread_reading(gl, number, idx, saved, where):
     (`saved`, gale_listener.load_ledger; `where`: {name: path} of the saved pages). Among the pages ledgered as the number,
     one a list was found on comes first. None where the index or no saved page knows the number."""
     row = next((r for r in idx if r["number"] == number and gl.printed(r)), None)
-    mine = sorted(((e.get("why") or "").startswith("no clue list"), e["file"]) for e in saved.values()
+    mine = sorted(((e.get("why") or "").startswith(("no clue list", "no Listener clue list")), e["file"]) for e in saved.values()
                   if e.get("number") == number and e["file"] in where)
     if not row or not mine:
         return None
