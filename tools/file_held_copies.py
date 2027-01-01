@@ -250,7 +250,13 @@ RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s
 #: "and 11 Across ", "and 9 " before the clue's capital (FT 9334's "1 and 9 Sound of clean hair"), "& 21 across. "
 #: (sundaytel-255), "& 13 down " before the clue's capital (Listener 88's "1 & 13 down Her image."): a direction in small
 #: letters is the label's only with its stop or before that capital ("2 & 3 down to earth" keeps its words).
-LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}(?:\s+(?:across|down)(?:\.\s+|\s+(?=[\"'(\u2018\u201c]*[A-Z]))|[ADUBR]?(?:\s+|(?=[,&])))|and\s+[0-9]{1,2}\s+(?:(?:Across|Down)\s+|(?=[A-Z])))+")
+#: A direction is also the label's before another number of it ("1, 5 across, 13 and 30 down The demand"), and "and" takes
+#: one in small letters before the capital ("10 and 14 down A clarinetist", The Nation).
+MORE_LINK = r"(?=(?:,\s*(?:and\s+)?|&\s*|and\s+)[0-9])"
+SMALL_WAY = rf"\s+(?:across|down)(?:\.\s+|\s+(?=[\"'(\u2018\u201c]*[A-Z])|\s*{MORE_LINK})"
+LINKED_TAIL = re.compile(
+    rf"^(?:(?:,\s*and\s+|[,&]\s*)[0-9]{{1,2}}(?:{SMALL_WAY}|[ADUBR]?(?:\s+|(?=[,&])))"
+    rf"|and\s+[0-9]{{1,2}}(?:\s+(?:Across|Down)\s+|{SMALL_WAY}|\.?\s+(?=[A-Z])|\s*{MORE_LINK}))+")
 
 
 #: A pointer whose number the page sets in brackets, "See (29)", which is no count.
