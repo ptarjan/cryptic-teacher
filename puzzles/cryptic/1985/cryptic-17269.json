@@ -15,6 +15,15 @@
    "words": "Each clue consists of two definitions, one for the unmutilated answer, the other for the mutilated answer entered in the diagram"
   }
  ],
+ "messages": [
+  {
+   "text": "SIR LEONARD HUTTON",
+   "kind": "alteration",
+   "direction": "across",
+   "order": "clues",
+   "placement": "belowGrid"
+  }
+ ],
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -28,8 +37,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "32 entries, 60 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +57,39 @@
    "clue": {
     "text": "An orderly cricketer (6, 7)",
     "pairedCount": true
+   },
+   "solution": "BATMAN",
+   "alteration": {
+    "from": "BATSMAN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An orderly",
+      "at": 0,
+      "meaning": "an officer's personal servant in the British army"
+     },
+     {
+      "text": "cricketer",
+      "at": 11,
+      "meaning": "a player whose job is to score runs; this is the longer word, before a letter is left out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Orderly' looks like an adjective for a tidy player; here it is a noun, a soldier who looks after an officer.",
+     "definitionFit": "An officer's servant is the shorter word; a player at the crease with a letter more is the longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "orderly"
+    }
    }
   },
   {
@@ -61,6 +109,60 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BYELAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local regulations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amended",
+       "at": 39,
+       "note": "amended means altered, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "say",
+       "at": 18
+      },
+      {
+       "words": "LBW",
+       "at": 22
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 31,
+         "note": "finally means at the end, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cricket authorities have at last changed the rule on leg before wicket.",
+     "walkthrough": "LBW is leg before wicket, one of the ways to be out in cricket, and here it is simply three letters to use.",
+     "definitionFit": "These are rules made by a council or company for its own area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "LBW"
+    }
    }
   },
   {
@@ -74,6 +176,74 @@
    "clue": {
     "text": "Contemptible cad cutting end of cable from poor Peter West?",
     "enumeration": "5"
+   },
+   "solution": "TWERP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemptible cad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "poor",
+       "at": 43,
+       "note": "poor means in a bad state, so the letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cutting",
+         "at": 17,
+         "note": "cutting means removing, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peter",
+         "at": 48
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 25,
+           "note": "the end of a word is its closing letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cable",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "West",
+       "at": 54,
+       "gives": "W",
+       "note": "W is the abbreviation for west, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel snips the cable and takes poor Peter West off the air.",
+     "walkthrough": "Peter West was a BBC television cricket presenter, which is why the cable matters to the story.",
+     "definitionFit": "It is an insult for a stupid or obnoxious person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "West"
+    }
    }
   },
   {
@@ -87,6 +257,46 @@
    "clue": {
     "text": "Alertly, I run out the big guns",
     "enumeration": "9"
+   },
+   "solution": "ARTILLERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the big guns",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 15,
+       "note": "out can mean not in the proper place, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alertly, I",
+       "at": 0
+      },
+      {
+       "words": "run",
+       "at": 11,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A watchful soldier wheels the heavy weapons into the open.",
+     "walkthrough": "'Run out' is a way of being dismissed in cricket, but the two words do separate jobs here.",
+     "definitionFit": "Heavy cannon are known collectively by this military word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -100,6 +310,38 @@
    "clue": {
     "text": "Having no match uncut (8, 7)",
     "pairedCount": true
+   },
+   "solution": "UNPARED",
+   "alteration": {
+    "from": "UNPAIRED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having no match",
+      "at": 0,
+      "meaning": "left without a partner, like an odd sock; this is the longer word"
+     },
+     {
+      "text": "uncut",
+      "at": 16,
+      "meaning": "not trimmed, as of fingernails or cheese rind"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Match' suggests a fixture or a light; it is the other half of a couple.",
+     "definitionFit": "Something without a partner is the longer word; nails or fruit left untrimmed are the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -113,6 +355,40 @@
    "clue": {
     "text": "Pat runs all over the place to loosen up",
     "enumeration": "7"
+   },
+   "solution": "UNSTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loosen up",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all over the place",
+       "at": 9,
+       "note": "all over the place means in a mess, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pat runs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pat jogs here, there and everywhere as a warm-up before exercise.",
+     "walkthrough": "'Loosen up' suggests an athlete's warm-up; it is meant literally, of something fastened.",
+     "definitionFit": "To undo a buckled band is to slacken what it holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loosen"
+    }
    }
   },
   {
@@ -126,6 +402,64 @@
    "clue": {
     "text": "Wild slam after quiet start — it's in the blood",
     "enumeration": "5"
+   },
+   "solution": "PLASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's in the blood",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after means coming later, so the other part follows this one"
+      },
+      {
+       "text": "start",
+       "at": 22,
+       "note": "the start is the opening position, so this part stands first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 16,
+       "gives": "P",
+       "note": "P stands for piano, the musical direction to play softly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wild",
+         "at": 0,
+         "note": "wild means out of control, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slam",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hereditary card player bids recklessly following a cautious opening.",
+     "walkthrough": "'In the blood' usually means inherited; here it is literal, the liquid part that carries the cells.",
+     "definitionFit": "It is a variant name for the fluid in which blood cells float."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blood"
+    }
    }
   },
   {
@@ -139,6 +473,64 @@
    "clue": {
     "text": "Bouquet one leader would give one for 100?",
     "enumeration": "9"
+   },
+   "solution": "REDOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bouquet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would give",
+       "at": 19,
+       "note": "would give means could be made to yield, so the letters are reworked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "for",
+         "at": 34,
+         "note": "for means in exchange for, so one thing is swapped for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one leader",
+         "at": 8
+        },
+        {
+         "words": "one",
+         "at": 30,
+         "gives": "A",
+         "note": "one is A, as in 'a pound' for 'one pound'"
+        },
+        {
+         "words": "100",
+         "at": 38,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One leader offers flowers, a single bunch in return for a hundred.",
+     "walkthrough": "'Bouquet' is the scent of a wine rather than flowers. The 'one' that is exchanged is the article, not the Roman numeral.",
+     "definitionFit": "A bouquet can be a fragrance, and this is a formal noun for a sweet smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bouquet"
+    }
    }
   },
   {
@@ -152,6 +544,39 @@
    "clue": {
     "text": "Endures successfully showing constraint",
     "enumeration": "6"
+   },
+   "solution": "DURESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "constraint",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "showing",
+       "at": 21,
+       "note": "showing means putting on view, so the letters can be seen within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Endures successfully",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bears hardship well while keeping their feelings in check.",
+     "definitionFit": "It means compulsion by threats or force, as when a confession is made under pressure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "showing"
+    }
    }
   },
   {
@@ -165,6 +590,59 @@
    "clue": {
     "text": "100 in front and the sun breaks through",
     "enumeration": "6"
+   },
+   "solution": "FORCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breaks through",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in means inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "front",
+         "at": 7,
+         "gives": "FORE",
+         "note": "the front part of a ship or an animal is the fore"
+        },
+        {
+         "words": "100",
+         "at": 0,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        }
+       ]
+      },
+      {
+       "words": "the sun",
+       "at": 17,
+       "gives": "S",
+       "note": "S is an abbreviation for sun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a century lead on the board, the clouds part over the cricket ground.",
+     "walkthrough": "'100 in front' sounds like a lead of a hundred runs; take 'in' literally instead.",
+     "definitionFit": "To break through a locked door is to open it by strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -178,6 +656,38 @@
    "clue": {
     "text": "Seconds dismissals? (10, 9)",
     "pairedCount": true
+   },
+   "solution": "EJECTIONS",
+   "alteration": {
+    "from": "REJECTIONS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seconds",
+      "at": 0,
+      "meaning": "faulty goods sold off cheaply; this is the longer word"
+     },
+     {
+      "text": "dismissals?",
+      "at": 8,
+      "meaning": "acts of throwing people out, as from a pub or an aircraft"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Seconds' is a plural noun from the shops, imperfect stock, and has nothing to do with time.",
+     "definitionFit": "Substandard goods turned down by inspectors are the longer word; throwings-out are the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seconds"
+    }
    }
   },
   {
@@ -191,6 +701,39 @@
    "clue": {
     "text": "One who scores a run (5, 6)",
     "pairedCount": true
+   },
+   "solution": "ADDER",
+   "alteration": {
+    "from": "LADDER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who scores",
+      "at": 0,
+      "meaning": "a person who totals up the points"
+     },
+     {
+      "text": "a run",
+      "at": 15,
+      "meaning": "a line of unravelled stitches in a stocking or tights; this is the longer word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue looks like cricket, but the 'run' is damage to hosiery, which the British name after something you climb.",
+     "definitionFit": "Someone totting up the points is the shorter word; a flaw in a pair of tights is the longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -204,6 +747,38 @@
    "clue": {
     "text": "To shout 'How's that?' to terrify (6, 5)",
     "pairedCount": true
+   },
+   "solution": "APPAL",
+   "alteration": {
+    "from": "APPEAL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To shout 'How's that?'",
+      "at": 0,
+      "meaning": "what fielders do in cricket when they ask the umpire to give a batter out; this is the longer word"
+     },
+     {
+      "text": "to terrify",
+      "at": 23,
+      "meaning": "to fill with horror or dismay"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'How's that?' is the traditional cry of cricket's fielders to the umpire, who cannot give a batter out unless asked.",
+     "definitionFit": "Cricketers asking the umpire for a decision do the longer word; to horrify someone is the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -217,6 +792,39 @@
    "clue": {
     "text": "Shots on the green? — coach wanders around (10; 3, 6)",
     "pairedCount": true
+   },
+   "solution": "CARAMBLES",
+   "alteration": {
+    "from": "CARAMBOLES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shots on the green?",
+      "at": 0,
+      "meaning": "strokes in billiards, played on a green cloth, where the cue ball hits both others; this is the longer word"
+     },
+     {
+      "text": "coach wanders around",
+      "at": 22,
+      "meaning": "a vehicle strolls about: a two-word phrase, entered without its gap"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Green' suggests golf, with a coach pacing about; it is the baize of a billiard table, and the coach is a vehicle.",
+     "definitionFit": "Cannons at billiards are the longer word; a motor vehicle out for a stroll gives the shorter phrase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -230,6 +838,38 @@
    "clue": {
     "text": "Those who photograph the regulars (8, 7)",
     "pairedCount": true
+   },
+   "solution": "SAPPERS",
+   "alteration": {
+    "from": "SNAPPERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who photograph",
+      "at": 0,
+      "meaning": "people with cameras, informally; this is the longer word"
+     },
+     {
+      "text": "the regulars",
+      "at": 21,
+      "meaning": "soldiers of the standing army, here its engineers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Regulars' sounds like a pub's usual customers; they are professional soldiers, and the answer is one kind of them, the Royal Engineers.",
+     "definitionFit": "Informal camera users are the longer word; military engineers in a standing army are the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regulars"
+    }
    }
   },
   {
@@ -243,6 +883,40 @@
    "clue": {
     "text": "Allowances made for new cap in Test",
     "enumeration": "9"
+   },
+   "solution": "PITTANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 20,
+       "note": "new means changed from before, so the letters take on a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cap in Test",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are lenient with a player making an international debut.",
+     "walkthrough": "A 'new cap' is a player chosen for the national side for the first time, and a Test is an international cricket match.",
+     "definitionFit": "These are small sums of money paid out regularly, usually too little to live on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Allowances"
+    }
    }
   },
   {
@@ -256,6 +930,36 @@
    "clue": {
     "text": "Tormenting wasting away (7, 6)",
     "pairedCount": true
+   },
+   "solution": "PINING",
+   "alteration": {
+    "from": "PAINING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tormenting",
+      "at": 0,
+      "meaning": "causing hurt or distress to; this is the longer word"
+     },
+     {
+      "text": "wasting away",
+      "at": 11,
+      "meaning": "growing thin and weak through grief or longing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To distress or hurt someone is the longer verb; to languish from grief is the shorter."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -275,6 +979,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NIGHTFOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bat, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disconcerted by",
+       "at": 14,
+       "note": "disconcerted means thrown into confusion, so the letters are upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flight now",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is troubled by the path of the ball through the air.",
+     "walkthrough": "'Flight' is how a slow bowler deceives the batter, so 'bat' seems to be the player; it is the winged animal.",
+     "definitionFit": "A bat flies after dark, so 'perhaps' offers it loosely as an example of a winged creature of those hours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bat"
+    }
    }
   },
   {
@@ -288,6 +1027,38 @@
    "clue": {
     "text": "Stopped wandering (6, 7)",
     "pairedCount": true
+   },
+   "solution": "STAYED",
+   "alteration": {
+    "from": "STRAYED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped",
+      "at": 0,
+      "meaning": "remained in a place, as at a hotel"
+     },
+     {
+      "text": "wandering",
+      "at": 8,
+      "meaning": "lost or roaming, like a dog without an owner; this is the longer word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stopped' here is the British sense of remaining somewhere ('we stopped at my aunt's'), not coming to a halt.",
+     "definitionFit": "To have remained somewhere is the shorter word; having roamed off course is the longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stopped"
+    }
    }
   },
   {
@@ -301,6 +1072,40 @@
    "clue": {
     "text": "Recklessly getting out — used to be obedient",
     "enumeration": "7"
+   },
+   "solution": "DUTEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obedient",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Recklessly getting",
+       "at": 0,
+       "note": "recklessly means without care or control, so the letters are flung into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out — used",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batter who once followed orders now throws the wicket away.",
+     "walkthrough": "'Used to be' reads as one phrase about the past, but the clue divides after 'used'.",
+     "definitionFit": "It describes someone who does what is expected of them, as a good child or servant would."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -314,6 +1119,39 @@
    "clue": {
     "text": "Those trying to catch the swingers? (7, 8)",
     "pairedCount": true
+   },
+   "solution": "ANGLERS",
+   "alteration": {
+    "from": "DANGLERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those trying to catch",
+      "at": 0,
+      "meaning": "people hoping for a bite at the end of a line"
+     },
+     {
+      "text": "the swingers?",
+      "at": 22,
+      "meaning": "things or people hanging loosely to and fro; this is the longer word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as fielders chasing balls that swing; the catch is fish, and the swingers merely hang.",
+     "definitionFit": "People with a rod and line are the shorter word; those that hang and sway are the longer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -327,6 +1165,40 @@
    "clue": {
     "text": "No particular player as many on edge will show",
     "enumeration": "6"
+   },
+   "solution": "ANYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No particular player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "will show",
+       "at": 37,
+       "note": "will show means will put on view, so the letters can be seen within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as many on edge",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With so many nervous, no single member of the team stands out.",
+     "walkthrough": "'Player' is only there for the cricketing story: the answer means a person of no specified kind.",
+     "definitionFit": "If no person in particular is wanted, whoever you like will do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -340,6 +1212,72 @@
    "clue": {
     "text": "'Complaints' producer to write in the Sundays about upset",
     "enumeration": "7"
+   },
+   "solution": "SPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Complaints' producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 31,
+         "note": "in means inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Sundays",
+         "at": 34,
+         "gives": "SS",
+         "note": "S is the abbreviation for Sunday, so more than one gives SS"
+        },
+        {
+         "words": "to write",
+         "at": 22,
+         "gives": "PEN",
+         "note": "to pen is to write"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 52,
+         "note": "upset means turned over, so in a down clue the piece is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 46,
+         "gives": "RE",
+         "note": "re means about or concerning, as at the head of a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A habitual grumbler plans to air grievances in the weekend newspapers.",
+     "walkthrough": "The quotation marks matter: 'Complaints' is the title of a book of poems published in 1591.",
+     "definitionFit": "The Elizabethan poet of The Faerie Queene also published a volume called Complaints."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Complaints"
+    }
    }
   },
   {
@@ -353,6 +1291,56 @@
    "clue": {
     "text": "A light shower — I run inside for grit",
     "enumeration": "6"
+   },
+   "solution": "SPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grit",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 23,
+       "note": "inside means within, so some letters go into the middle of another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A light shower",
+       "at": 0,
+       "gives": "SPIT",
+       "note": "spit is a word for very light rain"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 17
+        },
+        {
+         "words": "run",
+         "at": 19,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for run"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Caught in drizzle, someone dashes indoors to fetch grit.",
+     "definitionFit": "Both mean courage and determination in the face of difficulty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grit"
+    }
    }
   },
   {
@@ -366,6 +1354,38 @@
    "clue": {
     "text": "The state of a rustic enclosure? (9, 10)",
     "pairedCount": true
+   },
+   "solution": "PEASANTRY",
+   "alteration": {
+    "from": "PHEASANTRY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The state of a rustic",
+      "at": 0,
+      "meaning": "the condition or rank of a country labourer"
+     },
+     {
+      "text": "enclosure?",
+      "at": 22,
+      "meaning": "a place where game birds are reared; this is the longer word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rustic' seems to describe the enclosure, but it is a noun, a country person, and the break falls after it.",
+     "definitionFit": "The rank of a farm labourer is the shorter word; a pen for rearing game birds is the longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rustic"
+    }
    }
   },
   {
@@ -379,6 +1399,41 @@
    "clue": {
     "text": "Way to get a Man out in the deep?",
     "enumeration": "5"
+   },
+   "solution": "AISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "words": "Man out in the deep",
+       "at": 13,
+       "gives": "ISLE",
+       "note": "Man is an isle out in the Irish Sea, between Britain and Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captain wonders how to dismiss a batter caught near the boundary.",
+     "walkthrough": "'The deep' is cricket's outfield near the boundary; here it is the sea. The capital M points to the Isle of Man.",
+     "definitionFit": "It is a passage between rows of seats or shelves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -392,6 +1447,38 @@
    "clue": {
     "text": "Company irony (6, 5)",
     "pairedCount": true
+   },
+   "solution": "TROPE",
+   "alteration": {
+    "from": "TROUPE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company",
+      "at": 0,
+      "meaning": "a group of touring actors; this is the longer word"
+     },
+     {
+      "text": "irony",
+      "at": 8,
+      "meaning": "an example of a figure of speech"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The company is theatrical, not commercial.",
+     "definitionFit": "A band of actors is the longer word; saying the opposite of what is meant is one rhetorical device, the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Company"
+    }
    }
   },
   {
@@ -405,6 +1492,61 @@
    "clue": {
     "text": "Opening presents on Sunday — English leader of Tykes?",
     "enumeration": "5"
+   },
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 17,
+       "gives": "ON",
+       "note": "on is used just as it stands"
+      },
+      {
+       "words": "Sunday",
+       "at": 20,
+       "gives": "S"
+      },
+      {
+       "words": "English",
+       "at": 29,
+       "gives": "E"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 37,
+         "note": "the leader of a word is the letter at its head"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tykes",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Yorkshire captain hands out gifts at a weekend ceremony.",
+     "walkthrough": "'Tykes' is a nickname for people from Yorkshire, a county in northern England. 'Presents' is a verb here, meaning offers.",
+     "definitionFit": "Both mean the beginning of something, such as winter or an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "presents"
+    }
    }
   },
   {
@@ -418,6 +1560,38 @@
    "clue": {
     "text": "Succeeds in looking for runs (6, 5)",
     "pairedCount": true
+   },
+   "solution": "RACES",
+   "alteration": {
+    "from": "TRACES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Succeeds in looking for",
+      "at": 0,
+      "meaning": "finds after a search; this is the longer word"
+     },
+     {
+      "text": "runs",
+      "at": 24,
+      "meaning": "goes at speed, perhaps in competition"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Runs' looks like the cricket score being sought; it is a verb on its own.",
+     "definitionFit": "To hunt down and find is the longer verb; to go at full speed is the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -431,6 +1605,39 @@
    "clue": {
     "text": "Parts of the terrace have groups watching the play (4, 6; 3, 6)",
     "pairedCount": true
+   },
+   "solution": "OWNHOUSES",
+   "alteration": {
+    "from": "TOWNHOUSES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts of the terrace",
+      "at": 0,
+      "meaning": "homes joined in a row; this is the longer phrase"
+     },
+     {
+      "text": "have groups watching the play",
+      "at": 21,
+      "meaning": "possess theatre audiences: a two-word phrase, entered without its gap"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Terrace' suggests spectators at a football ground. It is a row of joined homes, and an audience in a theatre is called a 'house'.",
+     "definitionFit": "Urban homes built in a row are the longer phrase; to possess theatre audiences is the shorter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "terrace"
+    }
    }
   },
   {
@@ -444,6 +1651,38 @@
    "clue": {
     "text": "Those who drink to the triers (8, 7)",
     "pairedCount": true
+   },
+   "solution": "TASTERS",
+   "alteration": {
+    "from": "TOASTERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who drink to",
+      "at": 0,
+      "meaning": "people raising a glass in someone's honour; this is the longer word"
+     },
+     {
+      "text": "the triers",
+      "at": 19,
+      "meaning": "people who sample food or wine"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Triers' suggests people making an effort; here they try food or drink by sampling it.",
+     "definitionFit": "People raising a glass to somebody are the longer word; those who sample are the shorter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "triers"
+    }
    }
   },
   {
@@ -457,6 +1696,39 @@
    "clue": {
     "text": "A moderate colt could scatter the field (6, 7)",
     "pairedCount": true
+   },
+   "solution": "PLATER",
+   "alteration": {
+    "from": "PLANTER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A moderate colt",
+      "at": 0,
+      "meaning": "a second-rate racehorse, one that runs in cheap selling races"
+     },
+     {
+      "text": "could scatter the field",
+      "at": 16,
+      "meaning": "a person or machine that might sow seed over farmland; this is the longer word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "On the racecourse the 'field' is the other runners, scattered by a horse; here it is farmland, scattered with seed.",
+     "definitionFit": "A horse of selling-race class is the shorter word; a sower of seed on farmland is the longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "field"
+    }
    }
   }
  ]
