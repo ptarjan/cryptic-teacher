@@ -21,6 +21,7 @@ from datetime import timedelta
 from itertools import combinations
 from pathlib import Path
 
+import disputed_square
 import parallel
 import puzzle_paths
 import reprints
@@ -113,15 +114,24 @@ def _findings(path, puzzle):
 
 
 def _file_row(path):
-    """_one_file(path) plus the first day the file's findings no longer
-    depend on: check_shape's future-date finding is the only one that reads
-    today, and fires while today < date - the series' cover-date lead. None
-    for a file with no calendar date."""
+    """_one_file(path), the first day the file's findings no longer depend on
+    (check_shape's future-date finding is the only one that reads today, and
+    fires while today < date - the series' cover-date lead; None for a file
+    with no calendar date), and whether it has a square its print's readers
+    dispute, whose proof check_provenance asks of the hints' rules."""
     puzzle = read_puzzle_view(path)
     d = date_of(puzzle)
     horizon = None if d is None else d - timedelta(
         days=series_meta.cover_date_lead(series_meta.of(puzzle) or "cryptic"))
-    return (*_findings(path, puzzle), horizon)
+    return (*_findings(path, puzzle), horizon, bool((puzzle.get("solutions") or {}).get(disputed_square.KEY)))
+
+
+def _proof_deps(row):
+    """The code of the disputed square's proof (row_cache.disputed_code), for a row whose puzzle has one: that code, the
+    whole hint evaluator, is not in the rows' key (row_cache.VERDICTS), so an edit to it has these few proofs asked again
+    and leaves every other row as it was."""
+    import row_cache
+    return row_cache.disputed_code() if row[3] else None
 
 
 def _today_deps(path, row):
@@ -164,9 +174,10 @@ def _judge(paths, files=None):
     # A store of CI's own (row_cache.STORE_ENV) keeps no row older code made: with no deadline none is ever used there,
     # and three days of them were 1.9 GB for each job to restore.
     rows = row_cache.cached_map("puzzle_integrity", _file_row, paths, listed=files,
-                                deps=lambda path, row: (_today_deps(path, row), own.get(row[1][0])),
+                                deps=lambda path, row: (_today_deps(path, row), own.get(row[1][0]), _proof_deps(row)),
                                 stale_ok=not os.environ.get(row_cache.STORE_ENV))
-    return [([f for f in flags if not _forgiven(f)], row) for flags, row, _ in rows]
+    # A row older code made may hold fewer things after its first two.
+    return [([f for f in flags if not _forgiven(f)], row) for flags, row, *_ in rows]
 
 
 def judge_listed(files):

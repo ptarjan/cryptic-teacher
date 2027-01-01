@@ -1531,7 +1531,12 @@ STANDS = {
     # crossed squares where two readers' typings of its grid are on record and alike. settled_grid takes its record's path
     # from there, the same file. Reasoned: only a page whose preamble says half-column is asked, and none has been filed.
     "65f1e1618570bc94": "b43115edca77cfd8",  # the readKey: laptop_ocr.read_key, warm_first
-    "354dee3384b079a1": "fbe86225abc1efbc",  # file_gale_listener's join_key
+    "354dee3384b079a1": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # The disputed square's proof is in the deps of the integrity rows that have one, not in their key (row_cache.DISPUTED_PROOF): which rows
+    # are made again, never what one says. Since the drawn words' pins a read or a join reaches one change but that and the half-columns':
+    # page_numbers_fault's numbers out of their places (scattered_numbers, Mephisto 2155), asked of `squareLabels` alone, which neither
+    # writes. So what was read before stands, under the key it was read with, and the join's pin above says that one too. Reasoned, not measured.
+    "0a64e087b9f3e1ea": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
 }
 
 

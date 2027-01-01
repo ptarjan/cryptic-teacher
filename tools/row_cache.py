@@ -469,11 +469,15 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 #: shim_record.md5, sidecar_blob and answer_rows are asked by the deps alone, which hold their answers: code that gives
 #: another answer has the row made again, and code that gives the same one has not moved it.
 #: puzzle_tags.blogged_ninas reads one table of every puzzle's ninas: plan_row_deps says whether the row's own is in it.
+#: DISPUTED_PROOF is what provenance.check asks of a puzzle with a square its print's readers dispute (solutions.disputed), and of
+#: no other: a row of such a puzzle has disputed_code() in its deps (integrity_audit._proof_deps).
+DISPUTED_PROOF = ("disputed_square.fault", "apply_solution.hint_proves")
 VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load",
                                             "shape_queue._listed_by_puzzle",
                                             "shape_queue._kept_by_puzzle", "shim_record.md5",
                                             "index_build.sidecar_blob", "index_build.answer_rows"),
-            ("plan_rows", "plan_row"): ("puzzle_tags.blogged_ninas",)}
+            ("plan_rows", "plan_row"): ("puzzle_tags.blogged_ninas",),
+            ("puzzle_integrity", "_file_row"): DISPUTED_PROOF}
 
 
 #: Maps whose rows carry style_profile.series_hash(id) in their deps, so style_profile.bands
@@ -525,6 +529,17 @@ def verdict_code():
 
 #: verdict_code()'s answer for this process (the code does not move under a run).
 _verdict_code = [None]
+
+
+def disputed_code():
+    """The code key of the disputed square's proof (DISPUTED_PROOF): its code and the data files it reads."""
+    if _disputed_code[0] is None:
+        _disputed_code[0] = "+".join(code_for(*name.split(".")) for name in DISPUTED_PROOF)
+    return _disputed_code[0]
+
+
+#: disputed_code()'s answer for this process, as verdict_code()'s.
+_disputed_code = [None]
 
 
 def reach_past_derived(name, roots):

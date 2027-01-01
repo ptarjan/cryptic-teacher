@@ -23,6 +23,7 @@ os.environ["CT_JOBS"] = "1"
 os.chdir(Path(__file__).resolve().parent.parent)
 import _path  # puts tools/ on sys.path
 import code_reach
+import integrity_audit
 import puzzle_io
 import puzzle_paths
 import row_cache
@@ -100,6 +101,44 @@ for module, fn in sorted(row_cache.VIEWED - {("row_cache", "parse")}):
     check(f"{module}.{fn}: no wordplay definition but those it calls itself in the key",
           sorted(n for m, n in reach if m in WORDPLAY), direct)
     check(f"{module}.{fn}: annotation.view is not in the key", ("annotation", "view") in reach, False)
+
+# The disputed square's proof (row_cache.DISPUTED_PROOF) runs the evaluator: its code is out of the integrity rows' key, and in the
+# deps of the rows of the puzzles that have one, so an edit to a hint rule has those proofs asked again and no other row made.
+FILE_ROW = ("puzzle_integrity", {"_file_row"})
+opaque = row_cache.opaque_for(*FILE_ROW)
+PROOF = {tuple(name.split(".")) for name in row_cache.DISPUTED_PROOF}
+check("the proof is out of the integrity rows' key", sorted(PROOF & set(code_reach.reach(*FILE_ROW, opaque=opaque))), [])
+without = [d for d in opaque if d not in row_cache.DISPUTED_PROOF]
+check("(it is reached, but for that)", PROOF <= set(code_reach.reach(*FILE_ROW, opaque=without)), True)
+check("and by check_provenance alone, which asks it of a disputed square and nothing else",
+      sorted(PROOF & set(code_reach.reach(*FILE_ROW, opaque=[*without, "puzzle_integrity.check_provenance"]))), [])
+check("the evaluator is in the proof's own key", ("annotation", "view") in code_reach.reach("apply_solution", {"hint_proves"}), True)
+plain = {"id": "times-1", "number": 1, "entries": [], "solutions": {"origin": "published"}}
+real_view, real_findings, real_code = integrity_audit.read_puzzle_view, integrity_audit._findings, row_cache.code_for
+real_map, real_min = row_cache.cached_map, integrity_audit.ROW_CACHE_MIN
+try:
+    integrity_audit._findings = lambda path, puzzle: ([], (puzzle["id"],))
+    row_of = {}
+    for what, solutions in (("plain", {}), ("disputed", {"disputed": {"x": 0, "y": 0}})):
+        integrity_audit.read_puzzle_view = lambda path, more=solutions: {**plain, "solutions": {**plain["solutions"], **more}}
+        row_of[what] = integrity_audit._file_row(Path("times-1.json"))
+    rule = ["v1"]
+    row_cache.code_for = lambda module, fn: f"{module}.{fn} {rule[0]}"
+    asked = []
+    row_cache.cached_map = lambda name, fn, paths, deps=None, **k: asked.append(deps) or []
+    integrity_audit.ROW_CACHE_MIN = 0
+    integrity_audit._judge(["p"])
+    deps_at = {}
+    for rule[0] in ("v1", "v2"):
+        row_cache._disputed_code[0] = None
+        deps_at[rule[0]] = {what: asked[0](None, row) for what, row in row_of.items()}
+    check("an edit to the proof's code remakes the row of a puzzle with a disputed square",
+          deps_at["v1"]["disputed"] != deps_at["v2"]["disputed"], True)
+    check("and no other", deps_at["v1"]["plain"], deps_at["v2"]["plain"])
+finally:
+    integrity_audit.read_puzzle_view, integrity_audit._findings, row_cache.code_for = real_view, real_findings, real_code
+    row_cache.cached_map, integrity_audit.ROW_CACHE_MIN = real_map, real_min
+    row_cache._disputed_code[0] = None
 
 # The digest of a real puzzle is the same in processes of different hash seeds (sets, dicts of sets).
 real = sorted(Path("puzzles").resolve().glob("*/*/*-[0-9]*.json"))
