@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import groups
 import puzzle_io
+from validate_answers import check_every_clue_is_annotated
 from validate_committed import check_line_groups
 from _check import indented as check, fails
 
@@ -72,9 +73,45 @@ check("a line that only points at a hinted line is not counted as missing a hint
       puzzle_io.unannotated(twice) == [] and puzzle_io.puzzle_is_annotated(twice))
 check("but is listed for a reader that sorts them itself", [c for c, _ in puzzle_io.unannotated(twice, every=True)] == ["2-offgrid"])
 del twice["offGrid"][0]["annotation"]
-check("the line it points at is still owed its hint", [c for c, _ in puzzle_io.unannotated(twice)] == ["1-offgrid"])
+check("with no hint on the line it points at, both are still waiting",
+      [c for c, _ in puzzle_io.unannotated(twice)] == ["1-offgrid", "2-offgrid"])
 twice["offGrid"][1]["clue"]["text"] = "See 22 if confused"
 check("a clue that goes on after the pointer is owed one too", len(puzzle_io.unannotated(twice)) == 2)
+
+
+# The same for a light's own clue (Listener 3213's 15-across "See 11ac"), in any paper.
+def paper(text, hinted=("11-across",), **leader):
+    def light(number, direction, words, **more):
+        eid = f"{number}-{direction}"
+        return {"number": number, "direction": direction, "length": 3, "position": {"x": 0, "y": number}, "clue": {"text": words},
+                **({"annotation": {"definition": "x"}} if eid in hinted else {}), **more}
+    lights = [light(11, "across", "Some clue", **leader), light(11, "down", "Another clue"), light(12, "down", "A third"),
+              light(15, "across", text)]
+    return {"id": "cryptic-1", "entries": lights}
+
+
+def waiting(text, hinted=("11-across",), **leader):
+    return "15-across" in [c for c, _ in puzzle_io.unannotated(paper(text, hinted, **leader))]
+
+
+check("a light that only points at a hinted one is not missing a hint",
+      not any(waiting(t) for t in ("See 11ac", "See 11 Across.", "See 11", "See 11 (3)", "(See 11 across)")))
+check("... but waits while the one it names has none, or is not there",
+      all(waiting(t) for t in ("See 11 down", "See 12", "See 40", "See 11 and 12")) and waiting("See 11ac", hinted=()))
+check("one that names two hinted clues does not wait", not waiting("See 11 and 12 down", hinted=("11-across", "12-down")))
+check("a part of a linked answer has its leader's hint", not waiting("See 12", group=["11-across", "12-down"]))
+check("a light's clue that goes on after the pointer is owed a hint", waiting("See 11 if confused"))
+
+
+def blanks(text, hinted):
+    errors = []
+    check_every_clue_is_annotated(paper(text, hinted)["entries"], errors, [])
+    return errors[0].split(":")[0] if errors else ""
+
+
+others = ("11-across", "11-down", "12-down")
+check("the validator asks no hint of it either", blanks("See 11ac", others) == "" and blanks("Some fourth", others) == "15A"
+      and blanks("See 11ac", others[1:]) == "11A,15A")
 for text, points in (("See 7.", True), ("See 76u", True), ("See 8d and 30b", True), ("See 2 (6)", True), ("See 7up", False),
                      ("Sea 7", False), ("See", False), (None, False)):
     check(f"{text!r} {'only points' if points else 'does not only point'}", groups.points_on(text) is points)

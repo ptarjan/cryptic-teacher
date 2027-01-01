@@ -482,15 +482,16 @@ def unannotated(puzzle, every=False):
     be asked to write: a clue the paper printed no words for is not owed one, and a clue
     withheld on purpose (withheld_stands) is not waiting, since the run that met it shipped
     the rest of the puzzle round it and a nightly retry of the same text would meet the same
-    wall. Nor is a clue line that only points at another ("See 7.", groups.points_on): that line has the hint.
+    wall. Nor is a clue that only points at others, on the grid or off it ("See 7."), once they have their
+    hints (groups.points_at_hint).
     `every` lists the wordless, the withheld and the pointing lines too, for a reader that sorts them itself."""
     pairs = clues_by_id(puzzle)
     on_grid = [e for _, e in pairs if e.get("direction") != groups.OFF_GRID]
     # In a numerical a bare "(13)" is the clue, not a count that lost its words (Listener 1916).
     readable = {id(e) for e in ([e for e in on_grid if (e["clue"].get("text") or "").strip()] if takes_no_hints(puzzle) else clued(on_grid))}
     return [(cid, e) for cid, e in pairs if not e.get("annotation")
-            and (every or ((not groups.points_on(e["clue"].get("text")) if e.get("direction") == groups.OFF_GRID
-                            else id(e) in readable) and not withheld_stands(e)))]
+            and (every or ((e.get("direction") == groups.OFF_GRID or id(e) in readable) and not withheld_stands(e)
+                           and not groups.points_at_hint(puzzle, e["clue"].get("text"))))]
 
 
 def unannotated_clues(puzzle):

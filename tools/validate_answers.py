@@ -135,6 +135,8 @@ def check_every_clue_is_annotated(entries, errors, warnings, misses=(), corpus=F
     grid entry with no clue text, as in cryptic-30098 12A). That is detectable
     from the clue itself rather than from an allowlist: it has no text.
 
+    Nor is a clue that only points at hinted ones ("See 11ac", groups.points_at_hint) a hole.
+
     The other is a cold solve's miss, in `misses`. A puzzle solved before its
     key was published is graded when the key arrives, and the grader drops the
     explanation of every clue the model got wrong, because an explanation built on a wrong answer is wrong from its
@@ -201,6 +203,8 @@ def check_every_clue_is_annotated(entries, errors, warnings, misses=(), corpus=F
             continue
         if entry_id(e) in continuations:
             continue                      # annotated on its group's leader
+        if groups.points_at_hint({"entries": entries}, e["clue"].get("text")):
+            continue                      # "See 11ac": the clue it names has the hint
         if corpus:
             warnings.append(f"{tag}: no annotation — queued to be annotated again")
             continue

@@ -95,7 +95,7 @@ _WAY_LETTER = re.compile(r"(?<=\d)[A-Za-z](?![A-Za-z])")
 
 def points_on(text):
     """Is this clue line nothing but "See N", N as the paper names its lines ("See 22R.", "See 76u")? Its answer is line
-    N's or a part of it, so there is nothing in it to hint (puzzle_io.unannotated)."""
+    N's or a part of it, so there is nothing in it to hint (points_at_hint)."""
     return is_pointer(_WAY_LETTER.sub("", text or ""), counted=True)
 
 
@@ -580,6 +580,45 @@ def line_leader_of(puzzle):
     """{line id: its leader's} of the clue lines that carry on another line's answer ("See 10"): the leader's `group`
     names its own line and theirs, in word order, as a linked entry's names lights."""
     return {other: cid for cid, item in off_grid(puzzle) for other in item.get("group") or () if other != cid}
+
+
+#: One number a pointer or a line's label names, with the direction or way letter that follows it, if any.
+_PLACE = re.compile(r"(?i)(\d+)\s*(across|down|ac|dn|[a-z])?(?![a-z])")
+_WAY = {"across": "a", "ac": "a", "down": "d", "dn": "d"}
+
+
+def _places(text):
+    """[(number, way)] that `text` names: "a", "d", a way letter of the paper's own ("22R", "76u"), or "" for none."""
+    return [(int(n), _WAY.get(way.lower(), way.lower())) for n, way in _PLACE.findall(text)]
+
+
+def _hinted_places(puzzle):
+    """_places of each light and clue line that has its hint, a part of a linked answer by its leader's. A line with no
+    label is named by the lights its words open with ("[17a-41u-18a]")."""
+    entries, out, heading = puzzle["entries"], [], ""
+    by_id, lights = {entry_id(e): e for e in entries}, leader_of(entries)
+    for eid, e in by_id.items():
+        if any(x.get("annotation") for x in (*clues_of(e), *clues_of(by_id.get(lights.get(eid), e)))):
+            out.append((e["number"], _WAY.get(e["direction"], "")))
+    items, carried = dict(off_grid(puzzle)), line_leader_of(puzzle)
+    for k, line in enumerate(puzzle.get("offGrid") or [], 1):
+        heading = line.get("heading", heading)
+        if (items.get(carried.get(f"{k}-{OFF_GRID}")) or line).get("annotation"):
+            listed = _WAY.get((heading or "").split(" ")[0].lower(), "")
+            label = line.get("label") or "".join(re.findall(r"^\[([^\]]*)\]", line["clue"].get("text") or ""))
+            out += [(n, way or listed) for n, way in _places(label)]
+    return out
+
+
+def points_at_hint(puzzle, text):
+    """Whether `text` only points (points_on) and every clue it names has its hint. A number printed with no way is met
+    by any clue of that number."""
+    if not points_on(text):
+        return False
+    hinted = _hinted_places(puzzle)
+    named = _places(_POINTER_COUNT.sub("", _WRAPPED.sub(r"\1", text.strip(" .…"))))
+    return bool(named) and all(any(n == m and (way == other or not way or not other) for m, other in hinted)
+                               for n, way in named)
 
 
 def _joined(puzzle, leader):
