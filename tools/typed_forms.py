@@ -101,6 +101,8 @@ from groups import entry_id, is_pointer, preamble_tables
 
 SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
+#: The title a page sets over all its clues, above the lists' own headings (Listeners 285, 298).
+LIST_TITLE = re.compile(r"clues", re.IGNORECASE)
 #: A heading printed across both clue columns.
 ACROSS_BOTH = re.compile(r"^(.*\S)\s*\[both columns\]$", re.IGNORECASE)
 #: What a reader types for a heading where the page sets the next clues apart by a space and prints none.
@@ -386,6 +388,9 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 found["wide"] = len(groups)
             if m[1] == GAP and not groups[-1][1]:
                 return None, None, "a gap with no clue before it"
+            # "CLUES" over a second heading names the whole list: the page's title for it, not a heading of any clue
+            if len(groups) > 1 and not groups[-1][1] and LIST_TITLE.fullmatch(groups[-1][0] or ""):
+                groups.pop()
             groups.append([wide[1] if wide else m[1], []])
             continue
         if m := THROUGH.match(line):
@@ -771,10 +776,11 @@ def seen_marks(looks, stem, texts=()):
                 m = SEEN.match(line)
                 if not m or m[3] and not puzzle_integrity.number_label(int(m[2]), m[3]):
                     return None, f"look {name}: no mark of a clue: {line[:60]!r}"
-                seen[-1]["name" if m[3] else "italics", f"{int(m[2])}-{WAYS[m[1]]}"] = " ".join((m[3] or m[4]).split())
+                light = f"{int(m[2])}-{WAYS[m[1]]}"
                 if m[3]:
-                    light = f"{int(m[2])}-{WAYS[m[1]]}"
-                    seen[-1]["name", light] = words_off(seen[-1]["name", light], light, texts)
+                    seen[-1]["name", light] = words_off(" ".join(m[3].split()), light, texts)
+                else:   # a clue may print several words in italics, a line for each, in print order (Listener 285)
+                    seen[-1].setdefault(("italics", light), []).append(" ".join(m[4].split()))
     if len(seen) < 2:
         return None, None
     if differ := sorted({k for a in seen for k in a if any(b.get(k) != a[k] for b in seen)}):
@@ -800,10 +806,10 @@ def as_seen(clues, texts, seen):
         for typed, text in zip(clues, texts):
             said = next((m[3] for line in text.splitlines() if (m := LINE.match(line.strip()))
                          and f"{int(m[2])}-{WAYS[m[1]]}" == light), "")
-            if ITALIC.findall(said) == [words]:
+            if ITALIC.findall(said) == words:
                 slanted[what, light] = typed[what, light]
         if (what, light) not in slanted:
-            return f"no reader types the italics of {light} as the closer looks see them: {words!r}"
+            return f"no reader types the italics of {light} as the closer looks see them: {', '.join(map(repr, words))}"
     for typed in clues:
         typed.update({**names, **slanted})
     return None

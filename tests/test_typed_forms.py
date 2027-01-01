@@ -363,4 +363,32 @@ check("no preamble that says so holds them", "no preamble" in str(typed_forms.la
 check("a total more than the row has lights is refused", "2 totals at row 1" in str(
     typed_forms.read_clues(ENDS.replace("[row 1] 11", "[row 1] 11 5"), ["..."] * 3)[2]))
 
+titled = typed_forms.read_clues("# CLUES\n# OTHER CLUES\nA 1 Word", ["..."] * 3)
+check("a list's title over its first heading is no heading", titled[:2] == typed_forms.read_clues("# OTHER CLUES\nA 1 Word", ["..."] * 3)[:2])
+for bare in ("# CLUES ACROSS\n# OTHER CLUES\nA 1 Word", "# OTHER CLUES\nA 1 Word\n# CLUES", "# Words\n# CLUES\nA 1 Word"):
+    check(f"any other heading over no clue line is refused: {bare!r}", "a heading over no clue line" == typed_forms.read_clues(bare, ["..."] * 3)[2])
+moved_row = {("listener-298", "40-across"): ("30 See Proem.", "40 See Proem.", "printed 30")}
+held, source_rows.CLUE_NUMBER_WRONG = source_rows.CLUE_NUMBER_WRONG, moved_row
+plain = typed_forms.read_clues("# CLUES\n# OTHER\nA 30 Stream frozen\nA 30 See Proem.", ["..."] * 3,
+                               moved=file_typed_pages.moved_lines("listener-298"))[0]
+check("a clue its row moves is read under its own number", ["A 30 Stream frozen", "A 40 See Proem."] == plain)
+source_rows.CLUE_NUMBER_WRONG = held
+check("with no row the two clues at one light are refused", "two clues at 30-across" in str(
+    typed_forms.read_clues("# OTHER\nA 30 Stream frozen\nA 30 See Proem.", ["..."] * 3)[2]))
+
+with tempfile.TemporaryDirectory() as tmp:
+    looks = {name: Path(tmp) / name for name in ("a", "b")}
+    for folder in looks.values():
+        folder.mkdir()
+        (folder / "x.marks").write_text("D 33 _Fructidor_\nD 33 _Fervidor_\n", encoding="utf-8")
+    seen, why = typed_forms.seen_marks(looks, "x")
+    key = ("italics", "33-down")
+    check("two words in italics in one clue are both seen", why is None and seen == {key: ["Fructidor", "Fervidor"]})
+    said = "D 33 Of _Fructidor_ more than _Fervidor_."
+    check("and a reader who types both stands", typed_forms.as_seen([{key: ["Fructidor", "Fervidor"]}], [said], seen) is None)
+    check("and one who types one of them is refused",
+          "no reader types the italics" in str(typed_forms.as_seen([{key: ["Fructidor"]}], ["D 33 Of _Fructidor_ more than Fervidor."], seen)))
+    (looks["b"] / "x.marks").write_text("D 33 _Fervidor_\n", encoding="utf-8")
+    check("and looks that see different words are refused", "do not see" in str(typed_forms.seen_marks(looks, "x")[1]))
+
 sys.exit(1 if fails else 0)

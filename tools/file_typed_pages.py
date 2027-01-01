@@ -13329,7 +13329,8 @@ def main(argv=None):
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
-            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]), told_lines(told_of.get(pid) or {}), two_links)
+            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]),
+            {**moved_lines(pid), **told_lines(told_of.get(pid) or {})}, two_links)
         if not why and "lettered" in forms_of[pid] and stem_of[pid] in looks_of:
             looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
