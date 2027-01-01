@@ -156,9 +156,53 @@ _TAKES_AWAY = re.compile(f"(?: \u2014 |(?<=[\\w)\\]\u2032\u2033])\u2014)(?=(?![a
 MINUS = " \u2212 "
 
 
+# Wider than _TAKES_AWAY: a dash with a term on both sides ("C\u00b2 \u2014 D\u00b2", "100 \u2014 23", "(h\u00b2 \u2014 d\u00b2)").
+_LETTER = r"[^\W\d_]"
+_POWER = "(?:[\u00b2\u00b3\u2074-\u2079\u2080-\u2089\u2032\u2033'*]|\\^\\w)"
+_DASHED = re.compile("(?<!\u2014)(?: \u2014 |(?<=[^\\s\u2014])\u2014(?=[^\\s\u2014]))(?!\u2014)")
+#: What may end the term before a dash, and start the one after it: "strong" shows algebra by itself, "plain" is a
+#: number or one letter with a coefficient, "product" is a few letters multiplied together ("DE", "qsz").
+_BEFORE = {
+    "strong": re.compile(f"(?:[)\\]}}]{_POWER}*|(?<!{_LETTER}){_LETTER}{_POWER}+|\\d[\u00b2\u00b3\u2074-\u2079]+)$"),
+    "plain": re.compile(f"(?:(?<!\\w)\\d+(?:[.,]\\d+)*|\\d (?:across|down)|(?<!{_LETTER}){_LETTER})$"),
+    "product": re.compile(f"(?<!{_LETTER})(?!\\d+(?:ac|dn)$)(?:\\d*\\.?){_LETTER}{{2,3}}{_POWER}*$"),
+}
+_AFTER = {
+    "strong": re.compile(f"[(\\[{{\u221a\u00bc\u00bd\u00be]|SQRT\\(|\\d*{_LETTER}{_POWER}|\\d+[\u00b2\u00b3\u2074-\u2079]"),
+    "plain": re.compile(f"(?:\\d+(?:[.,]\\d+)*(?![.,]?\\w)|(?:\\d+\\.?)?{_LETTER}(?!\\w))"
+                        f"(?![{_SP}]+{_LETTER}{{2}})|\\d+\\.?{_LETTER}(?!\\w)"),
+    "product": re.compile(f"(?!\\d+(?:ac|dn)\\b)\\d*{_LETTER}{{2,3}}{_POWER}*(?!\\w)(?![{_SP}]+{_LETTER}{{2}})"),
+}
+#: A sum of words, each letter a number ("PEP + CAB \u2014 COB + BEE"): capitals and signs alone, one of them a "+".
+_WORD_SUM = re.compile("(?=.*\\+)[A-Z0-9?+\u00d7/().*\\[\\] \u2014-]+")
+
+
+def _term(shapes, find):
+    return next((kind for kind, shape in shapes.items() if find(shape)), None)
+
+
+def _between_terms(m, text):
+    """Whether dash match `m` of a number puzzle's `text` stands between two terms of a sum."""
+    before, after = text[:m.start()], m.end()
+    left = _term(_BEFORE, lambda shape: shape.search(before))
+    right = _term(_AFTER, lambda shape: shape.match(text, after))
+    if not left or not right:
+        return False
+    if "product" not in (left, right):
+        return True
+    # Letters run together are a word unless the rest says algebra.
+    if "strong" in (left, right):
+        return not re.search(f"{_LETTER}{{4}}", re.sub("SQRT|across|down", "", text))
+    return not re.search(f"{_LETTER}{{3}}", text)
+
+
 def _minused(text):
-    """(`text` with each dash that takes away (_TAKES_AWAY) a MINUS, its offset map)."""
-    return _at_map(text, [(m.start(), m.end(), MINUS) for m in _TAKES_AWAY.finditer(text)])
+    """(`text` with each dash that takes away (_TAKES_AWAY, _between_terms, or any in a _WORD_SUM) a MINUS, its
+    offset map)."""
+    words = _WORD_SUM.fullmatch(text)
+    taken = {m.start(): m.end() for m in _TAKES_AWAY.finditer(text)}
+    taken.update((m.start(), m.end()) for m in _DASHED.finditer(text) if words or _between_terms(m, text))
+    return _at_map(text, [(a, b, MINUS) for a, b in sorted(taken.items())])
 
 
 def mapping(puzzle):

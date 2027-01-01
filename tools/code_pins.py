@@ -1608,6 +1608,10 @@ STANDS = {
     # as are those computed on master before the edit.
     "ed078e7c2ec88ca4": "4aa815694daac8dc",  # the readKey: laptop_ocr.read_key, warm_first
     "c0881e893fc767bc": "29c689b67bc33172",  # file_gale_listener's join_key
+    # dashes._minused takes a number puzzle's dash between two terms for a minus (Listeners only are marked numeric): no scan of a
+    # newspaper page changes, and the filed puzzles it moves were rewritten with the edit. Reasoned, not measured on kept results.
+    "a879ad98d20062dc": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "382b5388becbad1c": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

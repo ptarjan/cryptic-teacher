@@ -122,6 +122,17 @@ check("clues-only records are normalised too", "Beer — or punch…",
 
 import enumeration
 
+# A number puzzle's dash between two terms is a minus; between words it stays.
+for text in ("C\u00b2 \u2014 D\u00b2", "E \u2014 \u221a(F + 1)", "(h\u00b2 \u2014 d\u00b2) + 1", "100 \u2014 23 (3)", "15A \u2014 40A",
+             "(D+400)\u00b2\u2014U\u00b2=U\u00b2 \u2014 D\u00b2", "H\u00b2 \u2014 DE", "q\u00b3 \u2014 gi", "SS \u2014 GS", "PEP + CAB \u2014 COB + BEE"):
+    want = text.replace(" \u2014 ", "\u2014").replace("\u2014", " \u2212 ")
+    got = dashes.normalise({"id": "t-7", "numeric": True, "entries": [{"clue": {"text": text}}]})
+    check(f"between terms, a minus: {text}", want, got["entries"][0]["clue"]["text"])
+for text in ("2D \u2014 a square", "Square \u2014 a multiple of D", "Deadly sins \u2014 how many? Think;", "H \u2014 BOMB",
+             "DEAD \u2014 LEVEL", "8ac \u2014 8dn", "Numbers (4) \u2014 5 of them", "Take these marbles \u2014 DN"):
+    got = dashes.normalise({"id": "t-8", "numeric": True, "entries": [{"clue": {"text": text}}]})
+    check(f"between words, a dash: {text}", text, got["entries"][0]["clue"]["text"])
+
 # A number puzzle's minus, closed up or in a loose clue (Listener 1377); a loose clue's other dashes stay.
 got = dashes.normalise({"id": "t-6", "numeric": True, "entries": [],
                         "offGrid": [{"clue": {"text": "H+D\u2014K"}}, {"clue": {"text": "From P/3 To A \u2014 b Fare - 2."}}]})
