@@ -4361,6 +4361,8 @@ PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"
                  # unclued lights, each printed "Themeword" (48) or "See across clues" (734): seen on the pages
                  "beelzebub-48": ({"8-across", "26-across", "29-across", "35-across", "38-across"},),
                  "beelzebub-734": ({"10-down", "11-down", "26-down"},),
+                 # "2 and 3. See heading.", "5 See heading", "21 (43 on the joined grid) See heading": seen on the page of 1980-05-24
+                 "telegraph-16914": ({"2-down", "5-down", "43-down"},),
                  # "You should listen to that chat...I call it" (3) twice, for two animals: seen on the page of 1954-05-27
                  "listener-1256": ({"14-down", "17-down"},),
                  # "Themeword", as is its 7 across: seen on the page of 1993-12-19

@@ -986,6 +986,11 @@ STANDS = {
     # read and joined, so no kept read or join comes out otherwise. The keys named are those of master before the edit.
     "41073168a258286e": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "15838c4266e52da3": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # "See heading" is a pointer at the preamble (preamble_grants.POINTER, telegraph-16914): asked as hints are checked and filed,
+    # and by source_rows.duplicated_clues, which no longer refuses a page printing it on two lights. Refused numbers are not
+    # rejoined by themselves. The keys named are those the results stand under.
+    "55e908b8442362fa": "e2ea77ff7b60150d",  # the readKey: laptop_ocr.read_key, warm_first
+    "db28e01ddfb319ef": "8b2375b8c300641a",  # file_gale_listener's join_key
 }
 
 

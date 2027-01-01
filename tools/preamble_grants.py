@@ -281,9 +281,9 @@ def stated(puzzle):
 #: How a pointer may print the answer's length: "(7)", "(two words)", "(12, three words)", "(11, hyphenated)".
 _SHAPE = r"(?:\d+(?:[,-]\d+)*|(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+words|hyphenated)"
 #: A clue that, whole, only sends the solver to the preamble: "See preamble", "[See special instructions]",
-#: "Unclued — see preamble", or "Unclued" alone. A thematic puzzle prints it on each light it leaves unclued (Listener No 3144's 1, 5 and
+#: "See heading" (telegraph-16914), "Unclued — see preamble", or "Unclued" alone. A thematic puzzle prints it on each light it leaves unclued (Listener No 3144's 1, 5 and
 #: 10 Down), so it holds no definition and no wordplay, and the same words on two lights lose no clue.
-POINTER = re.compile(r"[\s\[(*]*(?:(?:unclued\W+)?see\s+(?:the\s+)?(?:special\s+)?(?:preamble|introduction|instructions|rubric)\b|unclued\b)"
+POINTER = re.compile(r"[\s\[(*]*(?:(?:unclued\W+)?see\s+(?:the\s+)?(?:special\s+)?(?:preamble|introduction|instructions|rubric|heading)\b|unclued\b)"
                      rf"[\s.,;:]*(?:\({_SHAPE}(?:,\s*{_SHAPE})?\))?[\s.…\])]*", re.IGNORECASE)
 
 

@@ -24,12 +24,14 @@ from _check import indented as check, fails
 for text in ("See preamble", "See preamble.", "see the preamble", "[See special instructions]", "(see preamble)", "*See preamble",
              "See introduction", "see rubric", "See preamble (two words)", "See preamble (4 words)", "See preamble (12, three words)",
              "See preamble (11, hyphenated)", "See preamble (4,5)", "Unclued — see preamble",
-             "Unclued", "[Unclued]", "Unclued (5)"):
+             "Unclued", "[Unclued]", "Unclued (5)",
+             "See heading", "See heading.", "See the heading"):
     check(f"only points: {text}", G.only_points(text))
 for text in ('[see preamble] "In Trump I reside"', "(& 37.) [see preamble] That is covered by Private Eye lark?",
              "(See preamble, but there's nothing there!)", "Brainy investigators see instructions sent out",
              "Drunkard to see about introduction to sobriety", "Competition clue phrase (see preamble) (12, four words)",
-             "See preamble (anag.)", "See 10", "See above", "Preamble", "Unclued lights", "Unclued bird", "", None):
+             "See preamble (anag.)", "See 10", "See above", "Preamble", "Unclued lights", "Unclued bird",
+             "See heading off", "A heading", "", None):
     check(f"is a clue: {text}", not G.only_points(text))
 
 PREAMBLE = "The actions of 48 in 49 the 16 by 52 9 provided the idea."
