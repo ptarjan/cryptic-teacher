@@ -302,6 +302,8 @@ def unhinted(puzzle):
                     if validate_annotations.is_blank_clue(e["clue"].get("text", ""))
                     # `lines` is a light with no clue of its own, never a lost one.
                     and "lines" not in e["clue"]
+                    # `unprinted`: the page was looked at, and has no clue there to find.
+                    and not e["clue"].get("unprinted")
                     and not puzzle_io.withheld_stands(e)}
     return missing
 

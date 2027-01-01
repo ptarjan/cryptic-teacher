@@ -675,6 +675,9 @@ def check_shape(puzzle, today, flags):
             # Strict: a printed clue we do not hold has no words here, and no answer of ours in their place.
             flags.append(("SHAPE", pid, f"{eid}: clue.unsourced goes with clue.missing, no text, no clue.redacted "
                                        f"and no solution"))
+        if e["clue"].get("unprinted") and (not missing or any(e["clue"].get(k) for k in ("text", "redacted", "unsourced"))):
+            flags.append(("SHAPE", pid, f"{eid}: clue.unprinted goes with clue.missing, no text, no clue.redacted "
+                                       f"and no clue.unsourced"))
         group_total = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
         # one bracketed figure seen printed as this light's whole clue, or a list of nothing else: words, and no count
         bare = figures or figure_clue(pid, eid, clue, {e.get("length"), group_total})

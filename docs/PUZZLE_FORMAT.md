@@ -2190,6 +2190,12 @@ tree.
     refused. The site says we do not have the clue, the puzzle counts as not
     fully answered, and it is hinted round the light. Typing the words in later
     drops the mark.
+  - `unprinted: true`, beside `missing`: a person has looked at the page and it
+    prints no clue for this light (Listener 381's 30 and 40 across and 21 down,
+    which other clues use). On a scanned puzzle a plain `missing` may be a clue
+    the OCR lost, so a hint run is asked to find it; a light marked `unprinted`
+    is never asked for. It takes no `text`, `redacted` or `unsourced`, and
+    typing words in drops the mark.
 - **An absent key means empty.** An un-annotated entry has no `annotation` key
   at all. The app then badges the puzzle `hints via <blog>` and builds a short
   ladder from what a solving blog's write-up marks on that clue

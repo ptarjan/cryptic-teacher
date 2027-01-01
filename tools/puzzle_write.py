@@ -580,8 +580,8 @@ def merge_annotations(new_puzzle, old_puzzle):
         if notes.get(entry_id(e)):
             e["clue"]["missingNote"] = notes[entry_id(e)]
     # A clue the puzzle's own device redacted stays redacted (its words are not in any copy), and one marked as
-    # printed but not held stays so until a copy with its words comes.
-    for mark in ("redacted", "unsourced"):
+    # printed but not held, or as printed without a clue, stays so until a copy with its words comes.
+    for mark in ("redacted", "unsourced", "unprinted"):
         marked = {entry_id(e) for e in old_puzzle.get("entries", []) if e["clue"].get(mark)}
         for e in new_puzzle["entries"]:
             if entry_id(e) in marked and not has_words(e["clue"].get("text") or ""):
@@ -686,7 +686,7 @@ def carry_recovered_clues(new_puzzle, old_puzzle):
             continue
         clue = {**{k: v for k, v in e["clue"].items()
                    if k not in ("text", "enumeration", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged", "missing",
-                                "unsourced")},
+                                "unsourced", "unprinted")},
                 **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged")}}
         e["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
         e.pop("group", None)

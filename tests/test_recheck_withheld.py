@@ -269,6 +269,10 @@ by_id(bare)["1-across"]["clue"] = {"lines": []}
 by_id(bare)["2-down"]["clue"] = {"text": ""}
 real_ocr, AC.from_ocr = AC.from_ocr, lambda p: True
 check("only the lost clue is the run's", AC.unhinted(bare) == {"2-down"})
+by_id(bare)["2-down"]["clue"] = {"missing": True}
+check("a wordless light nobody looked at is still the run's", AC.unhinted(bare) == {"2-down"})
+by_id(bare)["2-down"]["clue"] = {"missing": True, "unprinted": True}
+check("one seen printed without a clue is not", AC.unhinted(bare) == set())
 AC.from_ocr = real_ocr
 
 sys.exit(1 if fails else 0)

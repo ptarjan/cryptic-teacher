@@ -1495,7 +1495,7 @@ def mend_found_words(puzzle):
     words in later need not know the marks (tools/smoke/clue_text.js refuses the two together)."""
     if not puzzle.get("entries"):
         return puzzle
-    marks = ("missing", "missingNote", "unsourced")
+    marks = ("missing", "missingNote", "unsourced", "unprinted")
     return {**puzzle, "entries": [
         {**e, "clue": {k: v for k, v in e["clue"].items() if k not in marks}}
         if isinstance(e.get("clue"), dict) and e["clue"].get("missing") and has_words(e["clue"].get("text") or "") else e

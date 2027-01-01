@@ -2989,6 +2989,10 @@
      "description": "Beside `missing` only: the paper printed a clue here, but no copy we hold has its words (a blogger skipped it), so `text` is absent and so is the entry's `solution`: nothing is guessed. Set by hand only, through tools/data/blog_answers.json's `_unsourced`; a light with no words that nobody marked is refused. The puzzle counts as not fully answered, the hint writer passes over this light alone, and no solve is asked for it. Typing the words in drops the mark (source_rows.mend_found_words).",
      "const": true
     },
+    "unprinted": {
+     "description": "Beside `missing` only: a person has looked at the page and it prints no clue for this light, so none was lost in the scan and no hint is asked for. Never with `text`, `redacted` or `unsourced`. Set by hand only.",
+     "const": true
+    },
     "missingNote": {
      "description": "A person's note on why the blank clue still gives its answer. Only with `missing`.",
      "type": "string",

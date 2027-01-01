@@ -565,6 +565,7 @@ def mend_clues(puzzle, rewriting=(), path=None):
                 entry["clue"].pop("missingNote", None)
                 entry["clue"].pop("redacted", None)
                 entry["clue"].pop("unsourced", None)
+                entry["clue"].pop("unprinted", None)
         if (reconstructed_clue(puzzle["id"], eid)
                 and entry["clue"].get("text") == corrected_clue(puzzle["id"], eid)):
             entry["clue"]["reconstructed"] = True
