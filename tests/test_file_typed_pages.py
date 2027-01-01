@@ -5618,7 +5618,6 @@ def test_a_reader_whose_clues_do_not_parse_holds_a_settled_page_with_a_reason():
         assert lists is None and why.startswith("held: sonnet: not a clue line"), why
 
 
-
 def test_a_paragraph_mark_one_typist_wrote_is_no_difference():
     first = "Across answers are thematic and their clues come in random order."
     second = "Down clues are normal but only alternate letters of each answer are entered."
@@ -5844,10 +5843,6 @@ def test_a_walled_grid_asks_no_count_the_page_does_not_print():
     assert typed.unclued_of_walled(walled, linked, laid) == []
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_look_that_types_a_linked_clue_again_under_its_tail_is_no_clue_of_the_tail():
     """Times 1,847: "28 and 29 Brother voyagers in 9 (4) and (7)" was typed by a look under 28 and under 29."""
     readings = {"sonnet": {"28-across": ("(28, 29) Brother voyagers in 9 (4) and", "7")}}
@@ -5858,3 +5853,7 @@ def test_a_look_that_types_a_linked_clue_again_under_its_tail_is_no_clue_of_the_
     # a light a reader does type keeps its line
     both = {"sonnet": {**readings["sonnet"], "29-across": ("See 28", None)}}
     assert typed.on_heads({"b": {"29-across": twice}}, both) == {"b": {"29-across": twice}}
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

@@ -58,7 +58,7 @@ CLUMP = "Two or more consecutive letters in the solutions to starred clues must 
 HEXES = (("E", "C", "F"), ("A", "TUS", "B"), ("G", "D", "H"))
 STARRED = [line("ATUB", "2", "*Some words"), line("CUSD", "3", "*Some words"), line("ECF", "1"), line("GDH", "4")]
 BARE = [{"solution": "GSF", "path": "0,2 1,1 2,0"}, {"solution": "ASB", "path": "0,1 1,1 2,1"}]
-BOARD = page(HEXES, preamble=CLUMP + ". Complete two unclued thematic entries.", openGrid={"way": "sixways", "partSquares": CLUMP}, board={"shape": "hex"},
+BOARD = page(HEXES, preamble=CLUMP + ". Complete two unclued thematic entries.", openGrid={"way": "sixways", "partSquares": CLUMP}, preambleGrants=[{"grants": ["fullSquares"], "words": CLUMP}], board={"shape": "hex"},
              squareLabels=[["1", "3", ""], ["2", "", ""], ["4", "", ""]], offGrid=STARRED, uncluedPaths=BARE)
 
 

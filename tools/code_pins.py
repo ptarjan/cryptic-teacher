@@ -1168,6 +1168,10 @@ STANDS = {
     # scan's page has. Reasoned, not measured on kept results.
     "47424d2181cc2d64": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "1f0dc620a8cd739c": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # A page whose openGrid is a bare true is asked nothing about drift (open_grid.unclued_said): it raised before, and no
+    # scan's page has openGrid.
+    "cf8ff8befdeff101": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "fc89f6f7f972cdd7": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

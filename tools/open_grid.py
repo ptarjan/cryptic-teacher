@@ -2123,7 +2123,7 @@ def unclued_said(puzzle):
     gives; or the 1 that a page whose lines `drift` has shaded; 0: none."""
     said = UNCLUED if "openGrid" in puzzle and way_of(puzzle) in (None, "path") else UNCLUED_THEME if clumps(puzzle) else None
     found = {unclued_counts.number(m[1]) for m in said.finditer(preamble_grants.stated(puzzle))} if said else ()
-    if "drift" in puzzle.get("openGrid", ()) and UNCLUED_SHADED.search(preamble_grants.stated(puzzle)):
+    if isinstance(puzzle.get("openGrid"), dict) and "drift" in puzzle["openGrid"] and UNCLUED_SHADED.search(preamble_grants.stated(puzzle)):
         return 1
     return found.pop() if len(found) == 1 else 0
 

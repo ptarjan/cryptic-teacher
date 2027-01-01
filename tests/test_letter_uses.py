@@ -16,7 +16,7 @@ SAID = ("In cases where the same letter appears more than once in the solution, 
 
 
 def page(*counts, preamble=SAID):
-    return {"id": "listener-1", "preamble": preamble, "looseClues": True, "entries": [{"clue": {"lines": []}}],
+    return {"id": "listener-1", "preamble": preamble, "looseClues": True, "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"lines": []}}],
             "offGrid": [{"clue": {"text": f"Clue {k}", **({"enumeration": n} if n else {})}} for k, n in enumerate(counts)]}
 
 
