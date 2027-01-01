@@ -467,7 +467,8 @@ def test_a_side_letter_typed_against_its_number_opens_the_clue():
     assert held.TYPED.match(held.apart("D 7R. True (4)")).groups() == ("D", "7", "R. True (4)")
     assert held.apart("A 12 Rum (3)") == "A 12 Rum (3)" and held.apart("A 12Rum (3)") == "A 12Rum (3)"
     assert held.apart("A 52R, 36A. Circular set (5)") == "A 52 (52R, 36A) Circular set (5)"  # a link label with no bracket (Listener 1594)
-    assert held.apart("A 52, 36A. Circular set (5)") == "A 52, 36A. Circular set (5)"
+    assert held.apart("A 52, 36A. Circular set (5)") == "A 52 (52, 36A) Circular set (5)"  # the stop ends it: a label (Listener 1685)
+    assert held.apart("A 52, 36 Circular set (5)") == "A 52, 36 Circular set (5)"  # no stop: left for the typed tail
 
 
 def test_a_star_printed_after_the_count_opens_the_clue(tmp_path):
