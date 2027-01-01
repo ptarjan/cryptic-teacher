@@ -1589,13 +1589,16 @@ def promote_with_parts(record, answers, **bounds):
         return None, {}, problems
     parts = puzzle.pop("_parts", {})
     puzzle["source"] = {**puzzle["source"], "acquiredOn": record["source"]["acquiredOn"]}
-    # The words of a clue the paper itself prints odd (asPrinted) stay named on its entry.
-    odd = {light["clue"].get("text"): light["clue"]["asPrinted"]
-           for lights in (record.get("clues") or {}).values() for light in lights
-           if (light.get("clue") or {}).get("asPrinted")}
+    # What a person or a check said of one clue stays on its entry: the words the paper prints odd (asPrinted), and
+    # that words it shares with another clue are printed on both (printedRepeat).
+    said = {light["clue"].get("text"): light["clue"]
+            for lights in (record.get("clues") or {}).values() for light in lights if light.get("clue")}
     for e in puzzle["entries"]:
-        if (words := odd.get(e["clue"].get("text"))) and "asPrinted" not in e["clue"]:
-            e["clue"]["asPrinted"] = list(words)
+        clue = said.get(e["clue"].get("text")) or {}
+        if clue.get("asPrinted") and "asPrinted" not in e["clue"]:
+            e["clue"]["asPrinted"] = list(clue["asPrinted"])
+        if clue.get("printedRepeat"):
+            e["clue"]["printedRepeat"] = True
     # The clue that states the theme was filed by hand on the record, under
     # the id its printed number gives; the grid puzzle keeps it.
     if record.get("themeClue"):
