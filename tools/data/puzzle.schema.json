@@ -561,7 +561,13 @@
        "items": {"type": "string", "pattern": "^[0-9]+-(across|down)$"}
       },
       "told": {
-       "description": "Beside `way` \"clockwise\", the lights whose start the page draws (Listener 1280's thicker radii), the others' being for the solver to find. Their cells are listed from there.",
+       "description": "The lights whose start the page draws, the others' being for the solver to find. Their cells are listed from there: clockwise beside `way` \"clockwise\" (Listener 1280's thicker radii), and without `way` in the direction the page draws (Listener 3050's dots and arrows).",
+       "type": "array",
+       "minItems": 1,
+       "items": {"type": "string", "pattern": "^[0-9]+-(across|down)$"}
+      },
+      "open": {
+       "description": "Beside `squares` \"light\" on a board of hexagons or triangles, the lights that a thick side keeps from closing on themselves, all of them but any `told` (Listener 3050's five-letter words). Each is read from either end, and unsolved its cells go clockwise from one end to the other.",
        "type": "array",
        "minItems": 1,
        "items": {"type": "string", "pattern": "^[0-9]+-(across|down)$"}

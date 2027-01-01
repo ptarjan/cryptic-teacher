@@ -221,7 +221,10 @@ def ring_puzzle(rows, numbers, clues, rule, preamble=None):
 #: Where the clues of a grid of hexagons are named by two numbers ("3-14"), each light runs straight from the one to the
 #: other and none goes round a number; "1-35 and 2-36" is one answer over two lights. `cuts` lists the pairs of numbers
 #: with a thick side between them; `bars` lists any two
-#: neighbouring hexagons with one, [line, place, line, place] from 0.
+#: neighbouring hexagons with one, [line, place, line, place] from 0. A shaded hexagon that is the middle of a light and prints no
+#: number is `*`; which of the clues left over is whose is for the solver. `starts` {clue: [line, place, "clockwise" or
+#: "anticlockwise"]} is where the page's dot has a light begin, and the way its arrow points. `shortRings` true is a page whose
+#: lights leave out a hexagon with a thick side between it and their middle (Listener 3050).
 #:
 #: Cells of any other shape are {"shape": "tiles", ...}, the `board` just as the puzzle file holds it (docs/PUZZLE_FORMAT.md);
 #: the page's clues and lights are typed as those of a grid of squares (--readings, --lists), and seen_shapes() lays it on them;
@@ -236,7 +239,7 @@ BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", 
               "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists", "listed", "spiral", "coded", "hub", "paragraphs"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
-                  "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
+                  "strips", "bars", "figures", "diagrams", "pieces", "drawn", "starts", "shortRings"}
 
 
 def seen_boards(path=BOARDS_SEEN):
@@ -455,6 +458,81 @@ def lights_round(clues, squares, numbers, grid):
     return entries, unclued, None
 
 
+#: How many letters go in a light of a page that has answers of seven entered as six ("after the removal of one letter").
+ENTERED = {"7": 6}
+
+
+def drawn_start(middle, first, way):
+    """The dot in the hexagon where the page has a light begin, and the arrow round its middle; both places are on the page."""
+    (x, y), (u, v) = middle, first
+    begin, sign = math.atan2(v - y, u - x), 1 if way == "clockwise" else -1
+    turns = [begin + sign * math.pi * k / 8 for k in range(12)]   # not as far as the number's own corner of the hexagon
+    return [{"points": [[round(x + (u - x) * 0.75, 2), round(y + (v - y) * 0.75, 2)]]},
+            {"points": [[round(x + 0.4 * math.cos(a), 3), round(y + 0.4 * math.sin(a), 3)] for a in turns], "width": "thin", "arrow": True}]
+
+
+def shaded_middles(clues, squares, placed, bars, grid):
+    """(the attributes and entries of a grid of hexagons whose lights go round shaded ones, None), or (None, why it is held). Some of
+    those print no number (`*`), and the clues left over are for their lights, by length (Listener 3050)."""
+    numbers = {token: at for at, token in squares.items() if token.isdigit()}
+    if astray := set(numbers) - set(clues):
+        return None, f"held: no clue is typed for {sorted(astray, key=int)}"
+    if odd := [name for name, (_, count) in clues.items() if not name.isdigit() or not str(count or "").isdigit()]:
+        return None, f"held: a clue of a page with unnumbered lights has no number or no single length: {odd}"
+    lights = {}
+    for at, token in squares.items():
+        if token == "*" or token.isdigit():
+            round_it = [(at[0] + dx, at[1] + dy) for dx, dy in number_rings.SIX]
+            if off := [c for c in round_it if squares.get(c) != "."]:
+                return None, f"held: there is no white square at {off[0]}, beside the shaded one at {at}"
+            kept = [c for c in round_it if not grid.get("shortRings") or tuple(sorted((at, c))) not in bars]
+            lights[at] = number_rings.clockwise(kept) if len(kept) == len(round_it) else number_rings.arc(kept)
+            if not lights[at]:
+                return None, f"held: the thick sides of the shaded square at {at} leave no one run of squares round it"
+    def size(name):
+        count = str(clues[name][1])
+        return ENTERED.get(count, int(count))
+    starts = {str(k): (placed[line, place], way) for k, (line, place, way) in (grid.get("starts") or {}).items()}
+    for name, (first, way) in starts.items():
+        light = lights.get(numbers.get(name), [])
+        if first not in light or way not in ("clockwise", "anticlockwise") or len(light) != len(number_rings.SIX):
+            return None, f"held: light {name} does not begin where `starts` says"
+        light = light if way == "clockwise" else light[::-1]
+        lights[numbers[name]] = light[light.index(first):] + light[:light.index(first)]
+    if odd := [name for name, at in numbers.items() if len(lights[at]) != size(name)]:
+        return None, f"held: these lights are not as long as their answers: {sorted(odd, key=int)}"
+    def laid(number, cells, clue, **more):
+        return {"number": number, "direction": "across", "position": {"x": cells[0][0], "y": cells[0][1]}, "length": len(cells),
+                "cells": [{"x": x, "y": y} for x, y in cells], "clue": clue, "solution": None, **more}
+    def words(name):
+        return {"text": clues[name][0], "enumeration": clues[name][1]}
+    entries = [laid(int(name), lights[numbers[name]], words(name)) for name in sorted(numbers, key=int)]
+    last, loose = max(map(int, numbers)), sorted((at for at, token in squares.items() if token == "*"), key=lambda at: lights[at][0][::-1])
+    bare = [laid(last + n, lights[at], {"lines": []}, unnumbered=True) for n, at in enumerate(loose, 1)]
+    among = {n: [f"{e['number']}-across" for e in bare if e["length"] == n] for n in {e["length"] for e in bare}}
+    left = sorted(set(clues) - set(numbers), key=int)
+    if collections.Counter(map(size, left)) != {n: len(ids) for n, ids in among.items()}:
+        return None, f"held: the clues with no number in the grid do not fill its unnumbered lights: {left}"
+    entries += bare
+    told = [f"{name}-across" for name in sorted(starts, key=int)]
+    short = [f"{e['number']}-across" for e in entries if e["length"] < len(number_rings.SIX)]
+    return {"startHidden": {"squares": "light", **({"told": told} if told else {}), **({"open": short} if short else {})},
+            "marked": [{"x": x, "y": y, "shaded": True} for x, y in sorted(lights, key=lambda at: at[::-1])],
+            **({"drawn": [shape for name, (first, way) in starts.items() for shape in drawn_start(
+                *on_page([numbers[name], first], squares, grid.get("columns")), way)]} if starts else {}),
+            "looseClues": True, "entries": entries,
+            "offGrid": [{"label": name, "among": among[size(name)], "clue": words(name)} for name in left]}, None
+
+
+def on_page(places, squares, columns):
+    """Where the middles of hexagons at `places` lie, from the centre of the whole board (web/app/board.js `hex`)."""
+    def middle(at):
+        x, y = at
+        return (x * math.sqrt(3) / 2, y + x / 2) if columns else (x + y / 2, y * math.sqrt(3) / 2)
+    centre = [(min(axis) + max(axis)) / 2 for axis in zip(*map(middle, squares))]
+    return [tuple(a - b for a, b in zip(middle(at), centre)) for at in places]
+
+
 def boxed(squares, bars):
     """Does every numbered square stand in a box of its own, barred from each unnumbered square it touches (Listener 2917,
     whose numbers are printed round the outside of the grid)? Such a square takes no letter."""
@@ -476,8 +554,10 @@ def six_sided_puzzle(clues, grid):
     numbers = {token: at for at, token in squares.items() if token.isdigit()}
     cols, rows = (max(at[i] for at in squares) + 1 for i in (0, 1))
     board = {"shape": grid["shape"], **({"columns": True} if grid.get("columns") else {})}
-    unclued, straight = [], all(BETWEEN.fullmatch(name) for name in clues)
-    if straight:
+    unclued, straight, middles = [], all(BETWEEN.fullmatch(name) for name in clues), grid["shape"] == "hex" and "*" in squares.values()
+    if middles:
+        entries, why = [], None
+    elif straight:
         entries, why = lights_between(clues, squares, numbers, grid.get("columns"))
     else:
         entries, unclued, why = lights_round(clues, squares, numbers, grid)
@@ -493,6 +573,14 @@ def six_sided_puzzle(clues, grid):
         if (u - x, v - y) not in number_rings.SIX:
             return None, f"held: a bar stands between two squares that do not touch: {[a, b, c, d]}"
         bars.add(tuple(sorted(((x, y), (u, v)))))
+    page = {}
+    if middles:
+        page, why = shaded_middles(clues, squares, placed, bars, grid)
+        if why:
+            return None, why
+        entries = page.pop("entries")
+        lit = {(c["x"], c["y"]) for e in entries for c in e["cells"]}
+        unclued = [u for u in unclued if (u["cells"][0]["x"], u["cells"][0]["y"]) not in lit]
     if straight and boxed(squares, bars):
         entries = [word_squares(e, bars) for e in entries]
         lit = {(c["x"], c["y"]) for e in entries for c in e["cells"]}
@@ -505,12 +593,12 @@ def six_sided_puzzle(clues, grid):
             e["clue"]["italics"] = [{"at": 0, "length": len(e["clue"]["text"])}]
     blank = ["".join("." if (x, y) in squares else "o" for x in range(cols)) for y in range(rows)]
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
-            **({} if straight else {"startHidden": sevens_rule(grid) or True}),
+            **({} if straight or middles else {"startHidden": sevens_rule(grid) or True}),
             "board": {**board, **({"bars": [[*a, *b] for a, b in sorted(bars)]} if bars else {})},
             **({"blank": blank} if any("o" in row for row in blank) else {}),
             "squareLabels": [[t if (t := squares.get((x, y), "")).isdigit() else "" for x in range(cols)]
                              for y in range(rows)],
-            "entries": entries, **({"unclued": unclued} if unclued else {})}, None
+            **page, "entries": entries, **({"unclued": unclued} if unclued else {})}, None
 
 
 def strip_puzzle(clues, preamble, grid, told):

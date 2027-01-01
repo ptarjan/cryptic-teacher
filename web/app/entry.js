@@ -279,8 +279,10 @@ import { signNote } from "./turned.js";
   // The squares of an entry in the order it is shown and typed along: its answer's, but where the solver has to find
   // which square each light starts in (`startHidden`), clockwise from the top left, which gives nothing away, and a square in
   // the middle of the others last. On a page whose lights go round squares of their own (`squares` "light") one in a single
-  // row or column of the grid does not: its start is told.
-  export const goesRound = (e) => !!S.P.startHidden && !!e.cells
+  // row or column of the grid does not: its start is told. Nor does one whose start the page draws (`told`), or one with a
+  // thick side across its way round (`open`), which is shown clockwise from one end to the other.
+  const named = (e, key) => ((S.P.startHidden || {})[key] || []).includes(entryId(e));
+  export const goesRound = (e) => !!S.P.startHidden && !!e.cells && !named(e, "told") && !named(e, "open")
     && (S.P.startHidden.squares !== "light" || (spotsOf(e).near ? e.cells.length > 2
       : e.cells.some((c) => c.x !== e.cells[0].x) && e.cells.some((c) => c.y !== e.cells[0].y)));
   // The widest turn about one place with none of the others in it.
@@ -306,7 +308,18 @@ import { signNote } from "./turned.js";
     return e.length - (S.P.startHidden.centre && (S.P.startHidden.squares !== "light" || cells.some((c) => Math.hypot(c.u - u, c.v - v) <= near)) ? 1 : 0);
   };
   export const walkOf = (e) => {
-    if (!goesRound(e)) return Array.from({ length: e.length }, (_, i) => squareAt(e, i));
+    if (named(e, "open")) return arcOf(roundOf(e));
+    return goesRound(e) ? roundOf(e) : Array.from({ length: e.length }, (_, i) => squareAt(e, i));
+  };
+  // From the square that does not touch the one before it, among hexagons.
+  const arcOf = (cells) => {
+    const at = cells.findIndex(({ x, y }, i) => {
+      const last = cells.at(i - 1), dx = x - last.x, dy = y - last.y;
+      return Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dx + dy)) !== 1;
+    });
+    return at < 0 ? cells : [...cells.slice(at), ...cells.slice(0, at)];
+  };
+  const roundOf = (e) => {
     const { cells, mid: [mu, mv], near } = spotsOf(e);
     // The top left is at -0.75 pi exactly, so it comes to 0; a whole turn added before the remainder would round it to the end.
     const place = ({ u, v }) => {

@@ -1335,6 +1335,11 @@ STANDS = {
     # whose row of listener_open_eye says `kings`, which no filed page has.
     "399f5f8288b5b605": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "ad05cd9412e54944": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # ring_lights lays and holds a light whose start and way the page draws, and one a thick side keeps from closing
+    # (startHidden `told`, `open`): asked only of a puzzle with startHidden, which only typed pages file. So no read or join
+    # changes. The keys named are those the results stand under.
+    "78732eef3998b150": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "99d6282e0107b519": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

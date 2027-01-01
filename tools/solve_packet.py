@@ -728,6 +728,7 @@ def figure_board_lines(puzzle):
                    + (", but anticlockwise for " + ", ".join(rule["anticlockwise"]) if "anticlockwise" in rule
                       else "" if rule.get("way") == "clockwise" else " or anticlockwise") + ", from a square the page does not tell"
                    + (", but for " + ", ".join(rule["told"]) + ", which start at their first square and whose pos is the letter's place" if "told" in rule else "")
+                   + (". " + ", ".join(rule["open"]) + " do not close on themselves: each is read from either end, and its pos counts its squares clockwise from one end to the other" if "open" in rule else "")
                    + (", and one in the middle holds " + ("the letter that labels its clue" if "centreIs" in rule else "a letter of it") if "centre" in rule else "")
                    + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")

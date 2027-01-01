@@ -87,4 +87,18 @@ main(async () => {
   select.standOn(S.entries[2], 2);
   select.moveInEntry(1);
   check(shown() === "2,0", "and typing stops at its end");
+
+  // Round hexagons (Listener 3050): a light whose start and way the page draws, and one with a thick side across its round.
+  S.P = { id: "listener-1", dimensions: { rows: 3, cols: 7 }, lightPaths: "line", startHidden: { squares: "light", told: ["1-across"], open: ["2-across"] },
+    board: { shape: "hex" }, squareLabels: [0, 1, 2].map(() => Array(7).fill("")),
+    entries: [own(1, [[1, 2], [2, 1], [2, 0], [1, 0], [0, 1], [0, 2]]), own(2, [[2, 1], [2, 2], [3, 2], [4, 1], [4, 0]]),
+      own(3, [[5, 0], [6, 0], [6, 1], [5, 2], [4, 2], [4, 1]])] };
+  buildModel();
+  check(strip(0) === "1,2 2,1 2,0 1,0 0,1 0,2", "a light whose start is drawn is shown from there, the way its arrow goes");
+  check(strip(1) === "4,0 4,1 3,2 2,2 2,1", "one that does not close goes clockwise from end to end, whichever way its answer is read");
+  check(strip(2) === "5,0 6,0 6,1 5,2 4,2 4,1", "and the others go all the way round");
+  select.selectEntry(S.entries[1], false);
+  select.standOn(S.entries[1], 4);
+  select.moveInEntry(1);
+  check(shown() === "2,1", "typing stops at the end of one that does not close");
 });

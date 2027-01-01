@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Pages whose every word goes round one shape, worked out from a few numbers a reader types (tools/reel_boards.py: Listeners 2376,
 # 2830 and 1655), nests read either way (3186), and round pages that are one spiral (2892, 3055) or whose rings a black square
-# cuts (3018): a right page is laid, and each wrong row, fill or board is refused.
+# cuts (3018), and lights round shaded hexagons (3050): a right page is laid, and each wrong row, fill or board is refused.
 #
 #     python3 tests/test_reel_boards.py
 import copy
@@ -279,6 +279,67 @@ def test_paragraphs_the_preamble_does_not_explain_are_held():
         typed, grid = paragraph_page(said, **changed)
         body, why = typed_boards.board_puzzle(typed, [grid, grid])
         assert body is None and why_not in why, why
+
+
+# Lights round shaded hexagons: one numbered with its start drawn, one with no number that a thick side cuts, and one with none (Listener 3050).
+SHADED = {"shape": "hex", "lines": [[2, ". . . . . ."], [1, ". 2 . * . * ."], [2, ". . . . . ."]], "bars": [[1, 3, 0, 2]], "shortRings": True,
+          "starts": {"2": [2, 1, "anticlockwise"]}}
+SHADED_CLUES = {"1": ("First", "7"), "2": ("Second", "6"), "3": ("Third", "5")}
+START_SHOWN = "The starting cell and direction of entry is indicated for this light."
+
+
+def shaded_page():
+    body, why = typed_boards.six_sided_puzzle(SHADED_CLUES, SHADED)
+    assert why is None, why
+    return {"id": "listener-1", **body, "preamble": START_SHOWN}
+
+
+def shaded_page_faults(puzzle):
+    return [*ring_lights.spell_faults(puzzle), *puzzle_integrity.no_number_faults(puzzle),
+            *(why for e in puzzle["entries"] for why in ring_lights.light_faults(puzzle, e, None if e.get("unnumbered") else str(e["number"])))]
+
+
+def test_lights_round_shaded_hexagons_are_laid():
+    body = shaded_page()
+    paths = {ring_lights.entry_id(e): ring_lights.groups.cells(e) for e in body["entries"]}
+    assert paths == {"2-across": [(1, 2), (2, 1), (2, 0), (1, 0), (0, 1), (0, 2)], "3-across": [(4, 0), (4, 1), (3, 2), (2, 2), (2, 1)],
+                     "4-across": [(5, 0), (6, 0), (6, 1), (5, 2), (4, 2), (4, 1)]}, paths
+    assert body["startHidden"] == {"squares": "light", "told": ["2-across"], "open": ["3-across"]}, body["startHidden"]
+    assert [(line["label"], line["among"]) for line in body["offGrid"]] == [("1", ["4-across"]), ("3", ["3-across"])], body["offGrid"]
+    rule = ring_lights.rule_of(body)
+    assert [len(ring_lights.ways(cells, ring_lights.rule_for(rule, eid))) for eid, cells in paths.items()] == [1, 2, 12]
+    assert shaded_page_faults(body) == [], shaded_page_faults(body)
+    assert ring_lights.ringed(body) == {(1, 1), (3, 1), (5, 1)}, ring_lights.ringed(body)
+
+
+def test_a_light_that_does_not_close_is_read_from_either_end():
+    body = shaded_page()
+    cut = body["entries"][1]
+    along = ring_lights.groups.cells(cut)
+    ring_lights.set_cells(cut, along[::-1])
+    assert "from one of its ends" in str(shaded_page_faults(body))
+    cut["solution"] = "ABCDE"
+    assert shaded_page_faults(body) == [] and ring_lights.unlaid(body, cut) == along, shaded_page_faults(body)
+
+
+def test_what_a_page_says_of_its_starts_is_held_to():
+    body = shaded_page()
+    for rule, preamble, says in ((body["startHidden"], "Go round.", "startHidden.told"),
+                                 ({"squares": "light", "told": ["2-across"], "open": ["4-across"]}, START_SHOWN, "startHidden.open"),
+                                 ({"squares": "light", "told": ["2-across"], "open": []}, START_SHOWN, "startHidden.open"),
+                                 ({**body["startHidden"], "way": "clockwise"}, START_SHOWN, "startHidden.open")):
+        found = ring_lights.spell_faults({**body, "startHidden": rule, "preamble": preamble})
+        assert says in str(found), (rule, found)
+
+
+def test_shaded_hexagons_that_do_not_fit_their_clues_are_held():
+    for clues, grid, says in (({**SHADED_CLUES, "3": ("Third", "6")}, SHADED, "do not fill"),
+                              ({"1": SHADED_CLUES["1"], "3": SHADED_CLUES["3"]}, SHADED, "no clue is typed"),
+                              ({**SHADED_CLUES, "2": ("Second", "5")}, SHADED, "not as long"),
+                              (SHADED_CLUES, {**SHADED, "starts": {"2": [0, 5, "clockwise"]}}, "does not begin"),
+                              (SHADED_CLUES, {**SHADED, "shortRings": False}, "do not fill")):
+        body, why = typed_boards.six_sided_puzzle(clues, grid)
+        assert body is None and says in why, why
 
 
 if __name__ == "__main__":

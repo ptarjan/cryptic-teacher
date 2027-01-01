@@ -3,7 +3,7 @@ printed in, from a square the solver finds. `true` is the eight squares round th
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
 `sidesSpell`, `centres`, `centreIn`, `centreIs`, `pair`, `beside`,
-`anticlockwise`, `told`). An unsolved light's `cells` go clockwise from the top left,
+`anticlockwise`, `told`, `open`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
 import itertools
@@ -40,6 +40,14 @@ def rule_of(puzzle):
         (c["at"][0] + on[0], c["at"][1] + on[1]): [lay(board["points"][n]) for n in c["corners"]]
         for c in board["cells"] for on, lay in curves.copies(c)}
     return {**rule, LAID: {at: curves.middle(points) for at, points in cells.items()}, **({"seam": board["seam"]} if "seam" in board else {})}
+
+
+def arc(squares):
+    """The squares of a light that a thick side keeps from closing on itself (`open`, Listener 3050), clockwise from the end they begin at:
+    on a board of hexagons or triangles, those with just one place where the next does not touch the last; else None."""
+    turned = clockwise(squares)
+    breaks = [i for i, (x, y) in enumerate(turned) if (x - turned[i - 1][0], y - turned[i - 1][1]) not in SIX]
+    return turned[breaks[0]:] + turned[:breaks[0]] if len(breaks) == 1 else None
 
 
 def _spots(squares, rule):
@@ -113,7 +121,7 @@ def round_it(puzzle, squares):
     rule = rule_of(puzzle)
     if "startHidden" not in puzzle or rule.get("way") == "steps" or rule.get("squares") == "light" and not bends(squares, rule):
         return None
-    if any(groups.cells(e) == squares for e in puzzle["entries"] if entry_id(e) in rule.get("told", ())):
+    if any(groups.cells(e) == squares for e in puzzle["entries"] if entry_id(e) in {*rule.get("told", ()), *rule.get("open", ())}):
         return None
     return clockwise(squares, rule)[:-1] if centred(squares, rule) else clockwise(squares, rule)
 
@@ -158,9 +166,10 @@ def steps(squares):
 
 def rule_for(rule, eid):
     """`rule` for the one light `eid`: its way is the other where the page's arrow says so (`anticlockwise`), and its squares stand as
-    they are where the page shows where it starts (`told`)."""
-    if eid in (rule or {}).get("told", ()):
-        return {**rule, "way": "told"}
+    they are where the page shows where it starts (`told`); one that does not close on itself (`open`) is read from either end."""
+    for way in ("told", "open"):
+        if eid in (rule or {}).get(way, ()):
+            return {**rule, "way": way}
     return {**rule, "way": "anticlockwise"} if eid in (rule or {}).get("anticlockwise", ()) else rule
 
 
@@ -172,6 +181,8 @@ def ways(squares, rule=None):
     if rule.get("squares") == "light":
         if rule.get("way") == "told" or not bends(squares, rule):
             return [squares]   # its start is told
+        if rule.get("way") == "open":
+            return [arc(squares), arc(squares)[::-1]]
         if not centred(squares, rule):
             rule = {k: v for k, v in rule.items() if k != "centre"}
     if "centreIn" in rule and not centred(squares, rule):
@@ -202,9 +213,14 @@ ROUND_SHADED = re.compile(r"\beach\s+face\b[^.]*?\b([a-z]+)\s+([a-z]+)-letter(?:
                           r"(?:\w+\s+)?shaded\s+squares\b", re.IGNORECASE)
 
 
+def hub_of(squares):
+    """{(x, y)} of the one hexagon that all of `squares` touch, or none."""
+    return set.intersection(*({(x + dx, y + dy) for dx, dy in SIX} for x, y in squares))
+
+
 def ringed(puzzle):
     """{(x, y)} of the squares a light goes round and none goes through, on a page whose lights print no middle (`squares`
-    "light", no `centre`): the one square that the light's four, or eight, are all beside."""
+    "light", no `centre`): the one square that the light's four, or eight, are all beside, or on a board of hexagons its five or six."""
     rule, out = rule_of(puzzle), set()
     if rule.get("squares") != "light" or "centre" in rule:
         return out
@@ -213,6 +229,8 @@ def ringed(puzzle):
         x, y = (sum(c[k] for c in at) // len(at) for k in (0, 1))
         if set(at) in (set(ring(x, y)), set(ring(x, y, {"squares": "compass"}))):
             out.add((x, y))
+        elif about(puzzle) is SIX and len(at) > 3:
+            out |= hub_of(at)
     return out - {at for e in puzzle["entries"] for at in groups.cells(e)}
 
 
@@ -231,9 +249,14 @@ def light_faults(puzzle, e, name):
     at = [(x, y) for y, row in enumerate(puzzle.get("squareLabels") or ()) for x, n in enumerate(row) if n == name]
     if rule.get("squares") == "light":
         squares = groups.cells(e)
-        if at and not e.get("label") and not set(at) & set(squares):
+        middle = hub_of(squares) if about(puzzle) is SIX and len(squares) > 3 else set()   # a number may stand in the hexagon its light goes round
+        if at and not e.get("label") and not set(at) & (set(squares) | middle):
             return [f"{name!r} is printed in none of its squares"]
         if entry_id(e) in rule.get("told", ()) or not bends(squares, rule):
+            return []
+        if entry_id(e) in rule.get("open", ()):
+            if not (along := arc(squares)) or squares != along and not (e.get("solution") and squares == along[::-1]):
+                return ["a light that does not close on itself runs from one of its ends to the other, clockwise while it is unsolved"]
             return []
         if centred(squares, rule) and "centre" not in rule:
             return ["it has a square in the middle of the others, and startHidden has no `centre`"]
@@ -258,6 +281,8 @@ def unlaid(puzzle, e):
     """The squares of light `e` as an unsolved puzzle lists them, which says nothing of where its answer starts."""
     rule = rule_of(puzzle)
     if rule.get("squares") == "light":
+        if entry_id(e) in rule.get("open", ()):
+            return arc(groups.cells(e)) or groups.cells(e)
         return clockwise(groups.cells(e), rule) if bends(groups.cells(e), rule) and entry_id(e) not in rule.get("told", ()) else groups.cells(e)
     name = e.get("label") or str(e["number"])
     at = [(x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, n in enumerate(row) if n == name]
@@ -381,6 +406,25 @@ def spelt(puzzle):
 SQUARES = {"numbersSpell": "the numbered squares", "sidesSpell": "the outer squares of the four sides"}
 
 
+#: "The starting cell and direction of entry is indicated for these four lights" (Listener 3050): a dot and an arrow.
+START_DRAWN = re.compile(r"\bstarting\s+(?:cell|square|hexagon)s?\s+and\s+(?:the\s+)?directions?\s+of\s+entry\s+(?:is|are)\s+(?:indicated|shown|given)\b", re.I)
+
+
+def drawn_start_faults(puzzle, rule, printed):
+    """What is wrong with the lights whose start the page draws (`told`) and those that do not close on themselves (`open`)."""
+    out, every = [], {entry_id(e): groups.cells(e) for e in puzzle["entries"]}
+    thick = rule.get("way") == "clockwise" and re.search(r"\bbeginning\s+at\s+the\s+thick(?:er)?\s+radi(?:i|us)\b", printed, re.I)
+    drawn = "way" not in rule and START_DRAWN.search(printed)
+    if "told" in rule and (rule.get("squares") != "light" or not rule["told"] or not set(rule["told"]) < set(every) or not (thick or drawn)):
+        out.append("startHidden.told lists the lights, and not all of them, whose start the page draws and its preamble speaks of, of a page whose lights go round squares of their own, "
+                   "`clockwise` or as the page draws")
+    if "open" in rule:
+        loose = {eid for eid, squares in every.items() if arc(squares)} - set(rule.get("told", ()))
+        if rule.get("squares") != "light" or "way" in rule or about(puzzle) is not SIX or not loose or set(rule["open"]) != loose:
+            out.append("startHidden.open lists every light with one break in its round of hexagons, on a page whose lights go round squares of their own, either way")
+    return out
+
+
 def spell_faults(puzzle):
     """What is wrong with `startHidden.numbersSpell` or `sidesSpell`, the preamble's words for what the letters in the numbered
     squares, or in the outer lines of the grid, make in some order: the preamble prints them, and a solved grid holds just
@@ -422,10 +466,7 @@ def spell_faults(puzzle):
                                     or not set(rule["anticlockwise"]) <= {entry_id(e) for e in puzzle["entries"]}
                                     or not re.search(r"\barrows?\b", printed, re.I)):
         out.append("startHidden.anticlockwise lists the lights whose arrow goes the other way, of a page whose lights go `clockwise` round squares of their own")
-    if "told" in rule and (rule.get("way") != "clockwise" or rule.get("squares") != "light" or not rule["told"]
-                           or not set(rule["told"]) < {entry_id(e) for e in puzzle["entries"]}
-                           or not re.search(r"\bbeginning\s+at\s+the\s+thick(?:er)?\s+radi(?:i|us)\b", printed, re.I)):
-        out.append("startHidden.told lists the lights, and not all of them, whose start the page draws and its preamble speaks of, of a page whose lights go `clockwise` round squares of their own")
+    out += drawn_start_faults(puzzle, rule, printed)
     if "pair" in rule and (set(rule) != {"pair"} or not re.search(r"\bfour-letter\b", printed, re.I)
                            or any(e["length"] != 8 for e in puzzle["entries"])):
         out.append("startHidden.pair is two answers of the preamble's four letters in a ring of eight, with nothing else said of it")
