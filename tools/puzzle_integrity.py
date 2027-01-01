@@ -1395,7 +1395,8 @@ def no_number_faults(puzzle):
     running = puzzle.get("runningClues") is True and all(line.get("noAnswer") for line in lines)
     if not by_letter:
         out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
-               for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))]
+               for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))
+               and not left_out_of_a_line(e, lines)]
     if by_letter:
         pass    # lettered.faults has asked that no letter names them
     elif "board" in puzzle:
@@ -2267,6 +2268,14 @@ def spread_faults(puzzle, items):
     if not out and all(answers) and all(words) and sorted(_alpha("".join(answers))) != sorted(_alpha("".join(words))):
         out.append("the answers of the lines that are spread over lights are not the letters those lights hold")
     return out
+
+
+def left_out_of_a_line(entry, lines):
+    """Whether a loose line prints this light's two numbers in place of the words it leaves out ("And 50-38, 4-2 a place
+    in the story", Listener 1180): the line is its clue, and the light keeps its name."""
+    label = entry.get("label") or ""
+    return "lines" in (entry.get("clue") or {}) and bool(re.fullmatch(r"\d+-\d+", label)) and any(
+        re.search(rf"(?<![\d-]){label}(?![\d-])", (line.get("clue") or {}).get("text") or "") for line in lines)
 
 
 def loose_faults(puzzle):

@@ -375,6 +375,22 @@ check("where only the chain winds, a light keeps its number and way", why is Non
     (e["number"], e["direction"], "label" in e, "cells" in e, e.get("chain")) for e in body["entries"]] == [
         (2, "down", False, False, None), (3, "across", False, False, None), (4, "across", False, True, "open")]
       and body["offGrid"] == [{"label": "A", "clue": {"text": "Round"}}], (body, why))
+# a line names two numbers in place of words (Listener 1180), and a path inside a longer one is a word across it (2002)
+gaps = {"clues": {"unnumbered-1": {"clue": "And 1-2 a place", "enum": "8"}},
+        "preamble": "A chain runs round.", "diagram": {"rows": 3, "columns": 3, "highest_number": 3}}
+keyed = {**gaps, "clues": {"50": gaps["clues"]["unnumbered-1"]}}
+GAPPED = {"-": [[(0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (1, 0), (1, 1)], [(2, 0), (2, 1), (2, 2)]]}
+NUMBERED = {(0, 0): 1, (0, 1): 2, (1, 0): 3}
+body, why = by_name(gaps, keyed, first=(None, NUMBERED, GAPPED))
+check("a light a line leaves out is filed, and the word across the chain is unclued", why is None and [
+    (e.get("label"), e["clue"], bool(e.get("unnumbered"))) for e in body["entries"]] == [
+        ("1-2", {"lines": []}, False), (None, {"lines": []}, True)]
+      and body["unclued"] == [{"cells": [{"x": 0, "y": 2}, {"x": 1, "y": 2}, {"x": 2, "y": 2}]}], (body, why))
+off = {"one": "Something else entirely is printed here, at length, by one reader.", "two": "A chain runs round the grid."}
+torn = [{**gaps, "preamble": off[n]} for n in ("one", "two")]
+said = file_typed_pages.path_puzzle(dict(zip(("one", "two"), torn)), dict.fromkeys(("one", "two"), (None, NUMBERED, GAPPED)),
+                                    looks={"third": off["two"]})
+check("a closer look settles a preamble the two typings differ on", said[1] is None and said[0]["preamble"] == off["two"], said[1])
 PAIR = {**CHAIN, "1,3": [[(0, 0), (0, 1), (0, 2)], [(2, 0), (2, 1), (2, 2)]]}
 body, why = by_name(named(**{"1 3": ("Two", "3,3")}), first=(None, PLACES, PAIR))
 check("one clue under two numbers files its second light with no words of its own", why is None and [

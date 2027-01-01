@@ -9297,7 +9297,7 @@ def unprinted_path(labels, preamble, edges):
     return None
 
 
-def path_puzzle(typed, layout, solutions=(), edges=None):
+def path_puzzle(typed, layout, solutions=(), edges=None, looks=None):
     """(the puzzle's dimensions, squareLabels, entries, unclued lights and preamble, its rows; why it is held) of a page
     whose lights run where their names say (`lightPaths` "line"): between two printed numbers, from one the way named, or
     along a typed path. `typed` as listed_puzzle's; `layout` {reader: (rows of its .grid or None, its numbers_of or None,
@@ -9309,7 +9309,10 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     and the typed paths stay unclued. Where every placed light is one of the ACROSS or DOWN list by its bare number and
     runs that way (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label.
     A page whose typings give no square a number is taken only as unprinted_path allows; `edges` is the
-    page's `edgeLabels`, or None."""
+    page's `edgeLabels`, or None. `looks`: {name: preamble} of closer looks, one reading more each (preamble_of). A clue
+    one reader keyed by no label, which another typed no label for either, is unnumbered for both. Where a line names
+    two numbers no clue is named by ("And 50-38, 4-2 a place", Listener 1180's quotations), the light between them is
+    the words the line leaves out: it is filed, and names no line."""
     import groups
     if len(typed) < 2 or len(layout) < 2:
         return None, "held: one reader alone typed the page or its layout"
@@ -9348,9 +9351,13 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     read, keys = {}, {}
     # a typing's keys are lower case; a reader that gives the letters as printed says they are capitals
     capitals = any(re.match(r"[A-Z]\b", label or "") for t in typed.values() for label in (t.get("labels") or {}).values())
+    bare = {squashed(clue.get("clue")): k for t in typed.values() for k, clue in t["clues"].items()
+            if k.startswith("unnumbered") and not (t.get("labels") or {}).get(k)}
     for name, t in sorted(typed.items()):
         labels = t.get("labels") or {}
         for k, clue in t["clues"].items():
+            if not labels.get(k):
+                k = bare.get(squashed(clue.get("clue")), k)
             label = re.sub(r"(?<=\d) (?=\d)", ",", " ".join((labels.get(k) or "").split()).rstrip("."))
             if not label or label.isdigit():
                 # a bare number runs the way of the list its clue is in: "12-back" is 12b
@@ -9371,11 +9378,20 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
     legs = {label: label.split(",") for label in keys if ENDS_JOINED.fullmatch(label)}
-    if stray := sorted(set(paths) - set(keys) - {"-"} - {leg for those in legs.values() for leg in those}):
+    chains = paths.get("-", [])
+    # the lights the lines name in place of their words (Listener 1180)
+    left_out = {}
+    if chains and SAYS_CHAIN.search(" ".join(t.get("preamble") or "" for t in typed.values())):
+        for label, light in keys.items():
+            if label not in paths and label not in legs and not ENDS.fullmatch(label) and not HEADING_WAY.fullmatch(label):
+                for a, b in ENDS.findall(clues.get(light, ("",))[0]):
+                    if f"{a}-{b}" not in keys and int(a) in at and int(b) in at:
+                        left_out[f"{a}-{b}"] = None
+    if stray := sorted(set(paths) - set(keys) - {"-"} - set(left_out) - {leg for those in legs.values() for leg in those}):
         return None, f"held: a typed path names {stray[0]}, which has no clue"
-    entries, covered, chains = [], set(), paths.get("-", [])
+    entries, covered = [], set()
     said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
-    preamble, _ = preamble_of(None, said)
+    preamble, _ = preamble_of(None, said, looks)
     if said and not preamble:
         return None, "held: the typed preambles do not agree"
     if unsaid := sorted(mark for mark in marks if not re.search(rf"\b{mark}\b", preamble or "")):
@@ -9451,6 +9467,17 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
                             "cells": [{"x": x, "y": y} for x, y in squares],
                             "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
         lines = []
+    for label in left_out:
+        cells, why = (paths[label][0], None) if label in paths else path_between(label, at, rows)
+        if why or not set(cells) <= white:
+            return None, f"held: light {label}, named in a line: {why or 'it leaves the open squares'}"
+        covered.update(cells)
+        number = max((e["number"] for e in entries), default=0) + 1
+        entry = {"number": number, "direction": "across", "label": label, "position": {"x": cells[0][1], "y": cells[0][0]},
+                 "length": len(cells), "cells": [{"x": c, "y": r} for r, c in cells], "clue": {"lines": []}, "solution": None}
+        if groups.straight([(c, r) for r, c in cells]) == "across" and cells[0] == min(cells):
+            del entry["cells"]
+        entries.append(entry)
     if off := [cell for cells in chains for cell in cells if cell not in white]:
         return None, f"held: an unclued path leaves the open squares at {off[0]}"
     if missed := sorted(white - covered - {cell for cells in chains for cell in cells}):
@@ -9466,17 +9493,23 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     if lines:
         if solutions:
             return None, "held: a printed solution does not say which letters of a chain each line is"
+        # a path all of whose squares a longer one runs over too is a word left unclued across it (Listener 2002's rows)
+        across = [c for c in chains if any(len(o) > len(c) and set(c) <= set(o) for o in chains)]
+        chains = [c for c in chains if c not in across]
         capital = any(re.match(r"[A-Z]\b", label) for label in lines)
         offgrid = [{**({} if label.startswith("unnumbered") else {"label": label.upper() if capital else label}),
                     "clue": {"text": text, **({"enumeration": count} if count else {})}}
                    for label in lines for text, count in [clues[keys[label]]]]
         said = [[names.get((r, c), "") for c in range(width)] for r in range(height)]
         last = max(lettered.numbers(said).values(), default=highest) if lettered.by_letter(said) else highest
+        last = max([last, *(e["number"] for e in entries)])
         for n, cells in enumerate(sorted(chains, key=lambda c: c[0]), last + 1):
             entries.append({"number": n, "direction": "across", "unnumbered": True, "chain": "open",
                             "position": {"x": cells[0][1], "y": cells[0][0]}, "length": len(cells),
                             "cells": [{"x": c, "y": r} for r, c in cells], "clue": {"lines": []}, "solution": None})
-        chains = []
+            if groups.straight([(c, r) for r, c in cells]) == "across" and cells[0] == min(cells):
+                del entries[-1]["cells"]
+        chains = across
     unclued = [{"cells": [{"x": c, "y": r} for r, c in cells],
                 **({"solution": "".join(grid[r][c] for r, c in cells).upper()} if solutions else {})} for cells in chains]
     bars = [row.replace("#", ".") for row in rows]
@@ -10137,6 +10170,7 @@ def file_lists(args):
     out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
     opened, naming, unclued, outlined = seen_open(), seen_names(), seen_rows(), seen_shapes()
     headings = seen_headings()
+    looks_of = readers_of(args.looks) if args.looks else {}
 
     def answers(n):
         return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
@@ -10150,8 +10184,10 @@ def file_lists(args):
             if why:
                 return None, why
             # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
+            looks = {name: note_of(folder / f"{pid}.note.txt").get("preamble")
+                     for name, folder in looks_marked(looks_of.get(pid), args.looks, pid).items()}
             return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions,
-                               shapes.get("edgeLabels"))
+                               shapes.get("edgeLabels"), {name: text for name, text in looks.items() if text})
         puzzle, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
         printed, unread = figures_beside(args.lists, number, typed)
         edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "edgeLabels"})
