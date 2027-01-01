@@ -199,6 +199,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import puzzle_write
+import ring_lights
 import root_triads
 import source_rows
 import square_sums
@@ -1261,6 +1262,16 @@ def lines_fault(puzzle, told):
         "--lines does not name one clue line of its own for each light of a loose-clued puzzle"
 
 
+def turn_rings(puzzle, told):
+    """Why the lights of a `startHidden` page cannot be put in the order their answers are read, or None, once their `cells` are. Its
+    printed solution shows each ring's letters and not where one starts, so `told`, --lines' {entry id: ANSWER}, gives every
+    light's answer, and together they must fit round their numbers in one way only (ring_lights.turn)."""
+    ids = {entry_id(e) for e in puzzle["entries"]}
+    if puzzle.get("looseClues") or not ids <= set(told) or set(told) - ids - {uid for uid, _ in groups.unclued(puzzle)}:
+        return "its print does not show where an answer starts round its number, and --lines does not give each light's answer and nothing else"
+    return "; ".join(ring_lights.turn(puzzle, told)) or None
+
+
 #: A preamble whose outer squares no clue answers.
 UNCLUED_RIM = re.compile(r"\bunclued\s+perimeter\b", re.I)
 #: One that has some answers entered from their far end.
@@ -1435,6 +1446,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 continue
         lay_radials(puzzle)
         square_sums.lay(puzzle)
+        rings = dict((lines_of or {}).get(str(puzzle["number"])) or {}) if "startHidden" in puzzle else {}
+        if "startHidden" in puzzle and (why := turn_rings(puzzle, rings)):
+            out["refused"].append((pid, why))
+            continue
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
         if in_figures(puzzle, readings):
             puzzle = {**puzzle, "numeric": True}
@@ -1452,6 +1467,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         named = None if why or all(typed_grid(puzzle, readings[r])[0] for r in readers) else spelled
         if why:
             out["refused"].append((pid, why))
+            continue
+        if off := [f"{lid} {answers[lid]}, given as {rings[lid]}" for lid in rings if answers[lid].replace("/", "") != rings[lid]]:
+            out["refused"].append((pid, f"the print reads otherwise than --lines: {', '.join(off[:3])}"))
             continue
         if puzzle is not plain_file and not apply_solution.figures_throughout(plain_file, answers):
             out["refused"].append((pid, "its print is all figures, and the answers do not make a numerical of it (figures_throughout)"))
@@ -1472,7 +1490,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
         words, placed, visits, visited, summed, shared = None, {}, None, {}, {}, {}
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
-        judged, bad, told = annotation.puzzle_as_read(puzzle), [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
+        judged, bad, told = annotation.puzzle_as_read(puzzle), [], {} if rings else dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_, whole, paths = dict(answers), {}, {}
         ships = set()       # the lines whose answers are names the print does not show
@@ -1763,7 +1781,7 @@ def main(argv=None):
     ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
                                     "{number: {entry id: line}}, where the clues themselves, or the note under the "
                                     "solution, prove it; of a `columnWords` or `openGrid` puzzle {number: {line id: ANSWER}}, "
-                                    "an open grid's with the --bars of its solution; of a `labelled` one the names, and \"by\", who worked them out")
+                                    "an open grid's with the --bars of its solution; of a `startHidden` one {number: {entry id: ANSWER}}; of a `labelled` one the names, and \"by\", who worked them out")
     ap.add_argument("--sources", help="--grids: a JSON file of the lights that hold another clue's answer, unchanged, as the printed "
                                       "solution lists them, {number: {entry id: the entry whose clue it answers}}; the preamble "
                                       "must say that clues are misplaced (a clueElsewhere grant)")

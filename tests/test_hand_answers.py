@@ -982,5 +982,41 @@ lined["entries"][0]["solution"] = "IZED"
 H.follow_lines(lined, {"1-across": "ISED"})
 check("and takes the light's new word without the old one's hint", lined["offGrid"][0] == {"clue": {"text": "x"}, "solution": "IZED"})
 
+# A printed solution shows the letters round each number and not where an answer starts: --lines gives the answers (Listener 4204).
+def ring(number, x, y):
+    at = [{"x": u, "y": v} for u, v in H.ring_lights.ring(x, y)]
+    return {"number": number, "direction": "across", "position": dict(at[0]), "length": 8, "cells": at, "clue": {"text": "A clue"}}
+
+
+RINGED = {"id": "times-1", "number": 1, "title": "Rings", "date": "2000-01-01", "dimensions": {"cols": 5, "rows": 5}, "lightPaths": "line",
+          "startHidden": True, "squareLabels": [[""] * 5, ["", "1", "", "2", ""], [""] * 5, ["", "3", "", "", ""], [""] * 5],
+          "entries": [ring(1, 1, 1), ring(2, 3, 1), ring(3, 1, 3)], "solutions": {"origin": "unsolved"}}
+ROUND_THEM = {"1-across": "FGHABCDE", "2-across": "EDCPQRST", "3-across": "GFEUVWXY"}
+
+
+def rings(lines, rows=("ABCPQ", "H#D#R", "GFETS", "Y#U##", "XWV##"), put=None):
+    """What apply_grids says of RINGED's printed solution with the answers `lines`."""
+    d = Path(tempfile.mkdtemp())
+    (d / "times-1.json").write_text(json.dumps(RINGED))
+    find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
+    writer, H.write_puzzle_file = H.write_puzzle_file, lambda path, puzzle: put.update(puzzle)
+    try:
+        got = H.apply_grids(None, [("times-1", "2000-01-02", "https://x.org/")], put is not None, lines_of=lines and {"1": lines},
+                            typed={"times-1": {r: [{**sheet(rows)[0]}] for r in "abc"}})
+    finally:
+        H.puzzle_paths.find, H.write_puzzle_file = find, writer
+    return got["refused"][0][1] if got["refused"] else "filed"
+
+
+held = {}
+check("answers that go round their numbers are filed off a printed solution", rings(ROUND_THEM, put=held) == "filed")
+check("each as it is read, its squares in that order", [e["solution"] for e in held.get("entries", [])] == list(ROUND_THEM.values())
+      and held["entries"][1]["cells"][:3] == [{"x": 2, "y": 2}, {"x": 2, "y": 1}, {"x": 2, "y": 0}])
+check("a print of rings alone says no answer", "does not show where an answer starts" in rings(None))
+check("nor do answers of some of the lights", "does not show where an answer starts" in rings({"1-across": "FGHABCDE"}))
+check("answers that do not fit together are refused", "no way of turning" in rings({**ROUND_THEM, "2-across": "EDXPQRST"}))
+check("so is one the print reads otherwise", "2-across EDCPQRSZ, given as EDCPQRST" in rings(
+    ROUND_THEM, rows=("ABCPQ", "H#D#R", "GFEZS", "Y#U##", "XWV##")))
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
