@@ -1361,6 +1361,9 @@ try:
         {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"lines": []}}]}
     ladder = [pi.content_hash({**frame, "offGrid": [{"label": "401", "clue": {"text": t}}]}) for t in ("Foot.", "Square.", "Foot.")]
     same("two ladders differ, a copy matches", (ladder[0] != ladder[1], ladder[0] == ladder[2]), (True, True))
+    sides = [pi.content_hash({**frame, "offGrid": [{"label": "1", "noAnswer": True, "clue": {"text": t}}]})
+             for t in ("1A, 25D, 27D.", "23Dx5, 28A", "1A, 25D, 27D.")]
+    same("loose lines with no answer of their own count too", (sides[0] != sides[1], sides[0] == sides[2]), (True, True))
 
     print("a row of a source table re-makes the cached row of its own puzzle, and no other's")
     import sharded_table

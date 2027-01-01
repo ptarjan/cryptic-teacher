@@ -108,6 +108,20 @@ def test_a_stamp_a_new_group_left_stale_is_cleared_at_push(tmp_path, monkeypatch
     assert puzzle["entries"][0]["group"] == ["13-down", "14-down"]
 
 
+def test_keys_are_ordered_by_the_pushed_schema_not_this_trees(tmp_path, monkeypatch):
+    path, schema = "puzzles/t/2000/t-1.json", "tools/data/puzzle.schema.json"
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for name, value in (("user.name", "t"), ("user.email", "t@t")):
+        subprocess.run(["git", "-C", str(tmp_path), "config", name, value], check=True)
+    newer = {"$defs": {"e": {"properties": {"later": {}, "number": {}}}},
+             "properties": {"id": {}, "entries": {"items": {"$ref": "#/$defs/e"}}}}
+    push(tmp_path, {schema: json.dumps(newer), path: '{"entries": [{"number": 1, "later": 2}], "id": "t-1"}'})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    tip = push_checks.git("rev-parse", "HEAD", text=True).strip()
+    assert push_checks.mended(tip, [path])[path].decode() == json.dumps(
+        {"id": "t-1", "entries": [{"later": 2, "number": 1}]}, indent=1) + "\n"
+
+
 def test_a_puzzle_the_validator_refuses_does_not_go_out(tmp_path, monkeypatch):
     puzzle, lines = held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
     assert lines and all(line.startswith("puzzles/t/2000/t-1.json: ") for line in lines), lines

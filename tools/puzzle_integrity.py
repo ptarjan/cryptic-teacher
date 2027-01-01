@@ -503,7 +503,9 @@ def content_hash(puzzle):
     """A puzzle's identity as a solver would judge it: the same clues, in the same
     cells, with the same answers, in a grid of the same size. Entries are sorted so
     that a re-fetch which happens to emit them in another order still matches. Clues
-    printed off the grid count too: a setter's word ladders share one frame of clueless lights."""
+    printed off the grid count too: a setter's word ladders share one frame of clueless lights. A
+    `looseClues` puzzle's lines all count, those with no answer of their own (`noAnswer`) as well: two
+    number puzzles can share a diagram and differ in nothing else."""
     entries = sorted(
         (entry_id(e), e.get("number"), e.get("direction"),
          (e.get("position") or {}).get("x"), (e.get("position") or {}).get("y"),
@@ -513,7 +515,9 @@ def content_hash(puzzle):
     dims = puzzle.get("dimensions") or {}
     held = [dims.get("cols"), dims.get("rows"), entries]
     if puzzle.get("offGrid"):
-        held.append(sorted((str(cid), enumeration.printed(item["clue"]), item.get("solution") or "") for cid, item in groups.off_grid(puzzle)))
+        lines = ([(f"{k}-{groups.OFF_GRID}", item) for k, item in enumerate(puzzle["offGrid"], 1)]
+                 if puzzle.get("looseClues") else groups.off_grid(puzzle))
+        held.append(sorted((str(cid), enumeration.printed(item["clue"]), item.get("solution") or "") for cid, item in lines))
     blob = json.dumps(held, ensure_ascii=False)
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()
 

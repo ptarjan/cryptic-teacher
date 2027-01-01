@@ -943,6 +943,11 @@ STANDS = {
     # its page is read. So no kept read or join changes. Reasoned, not measured on kept results.
     "901ebf51445c852c": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "54e91dd4ec380d9e": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # content_hash counts a looseClues puzzle's noAnswer lines: it compares filed puzzles, and no page is read or joined with it. These
+    # keys also cover 19bd23ea0d4, which moved them with no pin (errata.ITALICS_FITTED, which matches no preamble of
+    # tools/data/preambles.json). So no kept read or join changes.
+    "9f0ff5ff05ced1b7": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "65f239d84edc0cf7": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

@@ -74,32 +74,34 @@ def prune(value):
     return value
 
 
-def _properties_of(schema):
-    """The `properties` an object under `schema` is keyed by, following $refs."""
+def _properties_of(schema, doc=None):
+    """The `properties` an object under `schema` is keyed by, following $refs (within `doc`, the local schema by default)."""
     while "$ref" in schema and "properties" not in schema:
-        schema = _resolve(schema["$ref"])
+        schema = _resolve(schema["$ref"], doc)
     return schema
 
 
-def order(value, ref="#"):
+def order(value, ref="#", doc=None):
     """`value` with every object's keys in its schema's `properties` order,
     depth first. Keys the schema does not list (a map such as a blog facts
-    row's `entries`) keep their order, after the listed ones."""
-    return _order(value, _resolve(ref) if ref != "#" else SCHEMA)
+    row's `entries`) keep their order, after the listed ones. `doc` is the
+    schema document to order by, this tree's own by default."""
+    doc = SCHEMA if doc is None else doc
+    return _order(value, _resolve(ref, doc) if ref != "#" else doc, doc)
 
 
-def _order(value, schema):
-    schema = _properties_of(schema)
+def _order(value, schema, doc):
+    schema = _properties_of(schema, doc)
     if isinstance(value, dict):
         props = schema.get("properties", {})
         extra = schema.get("additionalProperties")
-        out = {k: _order(value[k], props[k]) for k in props if k in value}
+        out = {k: _order(value[k], props[k], doc) for k in props if k in value}
         for k, v in value.items():
             if k not in props:
-                out[k] = _order(v, extra) if isinstance(extra, dict) else v
+                out[k] = _order(v, extra, doc) if isinstance(extra, dict) else v
         return out
     if isinstance(value, list) and isinstance(schema.get("items"), dict):
-        return [_order(v, schema["items"]) for v in value]
+        return [_order(v, schema["items"], doc) for v in value]
     return value
 
 
@@ -121,10 +123,10 @@ def _is(v, t):
     return isinstance(v, TYPES[t])
 
 
-def _resolve(ref):
+def _resolve(ref, doc=None):
     if not ref.startswith("#/"):
         raise ValueError(f"only local $refs are supported, got {ref!r}")
-    node = SCHEMA
+    node = SCHEMA if doc is None else doc
     for part in ref[2:].split("/"):
         node = node[part]
     return node

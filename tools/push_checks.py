@@ -359,6 +359,10 @@ def mended(tip, changed):
 
     out = {}
     puzzles = [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]
+    # Ordered by the schema of `tip`: this tree's own may be older than the files, and lack a key they hold.
+    schema_path = "tools/data/puzzle.schema.json"
+    schema = blobs(tip, [schema_path]).get(schema_path)
+    schema = None if schema is None else json.loads(schema)
     for path, source in blobs(tip, puzzles).items():
         puzzle = json.loads(source)
         if not isinstance(puzzle, dict) or "entries" not in puzzle:
@@ -369,7 +373,7 @@ def mended(tip, changed):
 
             if ids := see_clue.drop_stale(puzzle):
                 print(f"push_checks: {path}: stale seeClue cleared on {', '.join(ids)}", file=sys.stderr)
-        ordered = puzzle_schema.order(puzzle)
+        ordered = puzzle_schema.order(puzzle, doc=schema)
         # Compared as text: two dicts in different key order are equal.
         if reordered := json.dumps(ordered) != json.dumps(puzzle):
             print(f"push_checks: {path}: keys put in the schema's order", file=sys.stderr)
