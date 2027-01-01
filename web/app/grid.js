@@ -37,7 +37,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
 
   // Whether the puzzle in front has something to show at a square: a light's, or one with a print of its own (`blank` ruled in squares, `marked`, `startHidden`).
   const shown = (x, y) => !!(S.cells[y] && S.cells[y][x]) || !!(S.P.blank && S.P.blank[y][x] === "s")
-    || (S.P.marked || []).some((m) => m.text && !m.black && m.x === x && m.y === y) || !!(S.P.startHidden && S.P.squareLabels[y][x]);
+    || (S.P.marked || []).some((m) => m.text && !m.black && m.x === x && m.y === y) || !!((S.P.startHidden || (S.P.board && S.P.board.shape === "hex")) && S.P.squareLabels[y][x]);
 
   // What is marked in one square: a text, a line across it, a circle, a dot in the top right corner or the bottom left. Drawn as SVG, not a background, so
   // that it prints.
@@ -151,8 +151,8 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
             boxes[[x, y]] = div;
           }
           // The number a light goes round (`startHidden`) stands in a square of its own; a tap on it picks the light.
-          // A cell of a tiled board may hold a printed number and nothing else.
-          const hub = (S.P.startHidden || (board && board.tiled)) && S.P.squareLabels[y][x];
+          // A cell of a tiled board, or of one of hexagons, may hold a printed number and nothing else.
+          const hub = (S.P.startHidden || (board && (board.tiled || S.P.board.shape === "hex"))) && S.P.squareLabels[y][x];
           const round = hub && S.P.startHidden && S.entries.find((e) => (e.label || String(e.number)) === hub);
           if (hub && !S.P.startHidden || round) {
             div.className += " hub";

@@ -2621,6 +2621,18 @@ def test_a_turning_answer_goes_by_its_own_points_of_the_compass():
     assert len(open_grid.turns_faults(page())) == 1
 
 
+def test_a_hexagon_light_leaves_out_boxes_and_barred_off_squares():
+    # one line: a number box, a word of two, a square barred off, a word of two, a number box
+    grid = {"shape": "hex", "lines": [[0, "1 . . . . . 2"]], "bars": [[0, at, 0, at + 1] for at in (0, 2, 3, 5)]}
+    body, why = typed_boards.six_sided_puzzle({"1-2": ("Two words", "2,2")}, grid)
+    assert why is None, why
+    light = body["entries"][0]
+    assert [c["x"] for c in light["cells"]] == [1, 2, 4, 5] and light["length"] == 4, light
+    assert [c["x"] for u in body["unclued"] for c in u["cells"]] == [3], body["unclued"]
+    assert body["squareLabels"][0][0] == "1" and body["squareLabels"][0][6] == "2"
+    assert puzzle_integrity.board_faults(body) == []
+
+
 def test_a_hexagon_side_bar_stands_between_two_neighbours():
     """The Listener No 2917 prints its bars on single sides: [line, place, line, place]."""
     grid = {"shape": "hex", "lines": [[0, "1 . 2"]], "bars": [[0, 0, 0, 1]]}

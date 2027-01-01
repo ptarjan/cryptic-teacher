@@ -1535,15 +1535,41 @@ def six_sided_faults(puzzle, lights):
 
     def beside(x, y, u, v):
         return (u - x, v - y) in ring_lights.SIX
+    bars = {frozenset(((a, b), (c, d))) for a, b, c, d in board.get("bars") or []}
+
+    def goes_on(x, y, u, v):
+        """The next square of a light: one that shares a side, or the next one further along a straight line past squares
+        a bar cuts off from both their neighbours on it, which take none of the light's words."""
+        far = max(abs(u - x), abs(v - y), abs(u + v - x - y))
+        step = ((u - x) // (far or 1), (v - y) // (far or 1))
+        run = [(x + i * step[0], y + i * step[1]) for i in range(far + 1)]
+        return beside(x, y, u, v) or step in ring_lights.SIX and run[-1] == (u, v) and all(
+            frozenset(pair) in bars for pair in zip(run, run[1:]))
     out = ["a board of six-sided squares has its bars in `board`"] if puzzle.get("bars") else []
     out += [f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) share no side"
-            for e, cells in lights for (x, y), (u, v) in zip(cells, cells[1:]) if not beside(x, y, u, v)]
+            for e, cells in lights for (x, y), (u, v) in zip(cells, cells[1:]) if not goes_on(x, y, u, v)]
     out += [f"bar {bar} is not between two squares of the board that share a side" for bar in board.get("bars") or []
             if not (beside(*bar) and on(*bar[:2]) and on(*bar[2:]))]
     if board["shape"] == "triangle":
         out += [f"({x}, {y}) is a corner of the triangles with no number, and is not blank" for y in range(rows)
                 for x in range(cols) if (x - y) % 3 == 0 and on(x, y) and not names[y][x]]
     return out
+
+
+def boxes_beyond(puzzle, squares, names):
+    """The numbers of a hexagon light that stand in boxes of their own beyond its two ends (Listener 2917): going on along
+    the line from each end, the first printed number, in a square no light enters. None where there is none."""
+    lit = {at for e in puzzle["entries"] for at in groups.cells(e)}
+    found = []
+    for (x, y), (u, v) in ((squares[1], squares[0]), (squares[-2], squares[-1])):
+        far = max(abs(u - x), abs(v - y), abs(u + v - x - y))
+        dx, dy = (u - x) // far, (v - y) // far
+        while 0 <= (v := v + dy) < len(names) and 0 <= (u := u + dx) < len(names[0]) and not names[v][u]:
+            pass
+        if not (0 <= v < len(names) and 0 <= u < len(names[0])) or (u, v) in lit:
+            return None
+        found.append(names[v][u])
+    return tuple(found)
 
 
 def board_faults(puzzle):
@@ -1788,7 +1814,7 @@ def check_paths(puzzle, flags):
                 if len(set(squares)) != len(squares):
                     bad(f"{eid}: a line passes a square twice")
                 over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
-                ringed = (puzzle.get("board") or {}).get("shape") in ("round", "tiles")  # its steps are board_faults'
+                ringed = (puzzle.get("board") or {}).get("shape") in ("round", "tiles", "hex")  # its steps are board_faults'
                 # a light round its number is judged whole (ring_lights.light_faults)
                 for (x, y), (u, v) in zip(squares, squares[1:]) if not (ringed or "startHidden" in puzzle or cube.layered(puzzle)) else ():
                     if over is not None and (x, u, v) == (over - 1, over + 1, y):
@@ -1828,6 +1854,8 @@ def check_paths(puzzle, flags):
                 # a square may print a letter beside its number, "1 A" (Listener 1258)
                 named_at = lambda x, y: lettered_number(names[y][x])
                 held = tuple(named_at(x, y) for x, y in (squares[0], squares[-1]))
+                if held != between.groups() and (puzzle.get("board") or {}).get("shape") == "hex":
+                    held = boxes_beyond(puzzle, squares, names) or held
                 # or, on a light that bends, the number it starts at and that of its next square (Listener 1429's 67-66)
                 if held != between.groups() and (groups.straight(squares) or tuple(
                         named_at(x, y) for x, y in squares[:2]) != between.groups()):

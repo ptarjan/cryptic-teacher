@@ -383,6 +383,21 @@ def lights_round(clues, squares, numbers, grid):
     return entries, unclued, None
 
 
+def boxed(squares, bars):
+    """Does every numbered square stand in a box of its own, barred from each unnumbered square it touches (Listener 2917,
+    whose numbers are printed round the outside of the grid)? Such a square takes no letter."""
+    return all(tuple(sorted(((x, y), (x + dx, y + dy)))) in bars for (x, y), token in squares.items() if token.isdigit()
+               for dx, dy in number_rings.SIX if squares.get((x + dx, y + dy)) == ".")
+
+
+def word_squares(entry, bars):
+    """The light with only the squares its words fill: those no bar cuts off from both its neighbours on the line."""
+    run = [(c["x"], c["y"]) for c in entry["cells"]]
+    joined = [tuple(sorted(pair)) not in bars for pair in zip(run, run[1:])]
+    cells = [{"x": x, "y": y} for i, (x, y) in enumerate(run) if any(joined[max(i - 1, 0):i + 1])]
+    return {**entry, "cells": cells, "length": len(cells), "position": dict(cells[0])}
+
+
 def six_sided_puzzle(clues, grid):
     """(the attributes and entries of a page with a grid of hexagons or triangles, None), or (None, why it is held)."""
     squares, placed = six_sided_squares(grid)
@@ -406,9 +421,13 @@ def six_sided_puzzle(clues, grid):
         if (u - x, v - y) not in number_rings.SIX:
             return None, f"held: a bar stands between two squares that do not touch: {[a, b, c, d]}"
         bars.add(tuple(sorted(((x, y), (u, v)))))
+    if straight and boxed(squares, bars):
+        entries = [word_squares(e, bars) for e in entries]
+        lit = {(c["x"], c["y"]) for e in entries for c in e["cells"]}
+        unclued = [{"cells": [{"x": x, "y": y}]} for y, x in sorted((y, x) for (x, y), token in squares.items() if token == "." and (x, y) not in lit)]
     for e in entries:
-        (first, second), across = e["cells"][:2], e["direction"] == "across"
-        if straight and second == {"x": first["x"] + across, "y": first["y"] + (not across)}:
+        first, across = e["cells"][0], e["direction"] == "across"
+        if straight and e["cells"] == [{"x": first["x"] + across * i, "y": first["y"] + (not across) * i} for i in range(len(e["cells"]))]:
             del e["cells"]  # the plain run of its direction, which the file leaves unsaid
         if (e["label"] if straight else e["number"]) in (grid.get("italic") or ()):
             e["clue"]["italics"] = [{"at": 0, "length": len(e["clue"]["text"])}]
