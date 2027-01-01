@@ -1335,6 +1335,11 @@ def fit_jigsaw(record, answers):
                 any_cut = {n: set(range(jigsaw_fit.MIN_LIGHT, len(w) - jigsaw_fit.MIN_LIGHT + 1))
                            for n, w in enumerate(given)}
                 placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=any_cut, mirror=True)
+            # ftcryptic-5398's JOHN WELLINGTON WELLS, "4,10,5", is three lights.
+            if why:
+                deep, _ = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=_part_cuts(lights),
+                                              mirror=True, deep=True)
+                placed, why = (deep, None) if deep else (placed, why)
         if why:
             return None, None, [f"the answers do not fit the printed grid one way: {why}"]
         off = [w for n, w in enumerate(given) if n not in {p[0] for p in placed}]
@@ -1369,6 +1374,8 @@ def fit_jigsaw(record, answers):
         entries.append(entry)
         parts[entry_id(entry)] = (n, letters)
     entries.sort(key=lambda e: (e["number"], e["direction"] != "across"))
+    order = {(num, d): at[(x, y, d)][1] for num, x, y, _, d in slots}
+    parts = {entry_id(e): parts[entry_id(e)] for e in sorted(entries, key=lambda e: order[e["number"], e["direction"]])}
     return entries, parts, []
 
 

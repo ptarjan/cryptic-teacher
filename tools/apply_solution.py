@@ -812,8 +812,9 @@ MAX_LINK = 3
 #: A clue that only points at another entry's ("See 5"), and the "(& 6dn.)"
 #: some papers print before the head of a linked clue.
 SEE_CLUE = re.compile(r"(?i)\s*see\b")
-#: What a clue prints before its own words: a linked clue's "& 12", or a lettered jigsaw's label "(A) ".
-LINKED_PREFIX = re.compile(r"(?i)^\s*(?:\(?&\s*\d+\s*(?:ac|dn|across|down)?\.?\)?\s*|(?-i:" + clue_text.LETTER_LABEL.pattern[1:] + "))")
+#: What a clue prints before its own words: a linked clue's "& 12", or a lettered jigsaw's label "(A) ",
+#: with what ftcryptic-5398 says after it as an alphabet book would, "(A) A is for agony", "(J,W) JW is for sorcerer".
+LINKED_PREFIX = re.compile(r"(?i)^\s*(?:\(?&\s*\d+\s*(?:ac|dn|across|down)?\.?\)?\s*|(?-i:" + clue_text.LETTER_LABEL.pattern[1:] + r")(?-i:(?<=\)\s)[A-Z]{1,2} is for (?=\S))?)")
 
 
 def _fold(s):

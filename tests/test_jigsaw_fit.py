@@ -158,6 +158,18 @@ if not clues_only.perimeter(said, {"perimeter": "the axe fell"})[1]:
 if not clues_only.perimeter({"preamble": "Alphabetical Jigsaw."}, {"perimeter": "the ax fell"})[1]:
     fails.append("a perimeter no preamble speaks of was taken")
 
+# ftcryptic-5398's "4,10,5" is a light a word, three of them: only `deep` cuts an answer twice, and only at its counts.
+TRIPLE = ["....", ".##.", ".##.", ".###"]      # a 4 across, a 4 down and a 3 down
+TRIPLE_WORDS, TRIPLE_CUTS = ["PLUMPEARMAN"], {0: {4, 8}}
+if jigsaw_fit.fit_grid(TRIPLE_WORDS, TRIPLE, cuts=TRIPLE_CUTS)[0] is not None:
+    fails.append("an answer was cut twice unasked")
+three, why = jigsaw_fit.fit_grid(TRIPLE_WORDS, TRIPLE, cuts=TRIPLE_CUTS, deep=True)
+if why or sorted((part, w, x, y, d) for _, part, w, x, y, d in three) != [
+        (0, "PLUM", 0, 0, "across"), (1, "PEAR", 0, 0, "down"), (2, "MAN", 3, 0, "down")]:
+    fails.append(f"a three-light answer came out as {why or three}")
+if jigsaw_fit.fit_grid(TRIPLE_WORDS, TRIPLE, cuts={0: {4}}, deep=True)[0] is not None:
+    fails.append("an answer was cut off its counts")
+
 for f in fails:
     print("FAIL", f)
 print(f"test_jigsaw_fit: {len(fails)} failure(s)")

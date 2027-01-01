@@ -112,6 +112,10 @@ if problems or sorted(e["length"] for e in entries or []) != [3, 6, 6, 13]:
     fails.append(f"a one-part count the grid puts over two lights was not cut: {problems or entries}")
 
 # One answer under two letters keeps both in its label, "(A,J) ", and neither is part of its definition.
+for said, left in (("(A) A is for planted clue", "planted clue"), ("(J,W) JW is for planted clue", "planted clue"),
+                   ("(A) A planted clue", "A planted clue"), ("(A) Planted A is for clue", "Planted A is for clue")):
+    if apply_solution.LINKED_PREFIX.sub("", said) != left:
+        fails.append(f"the label of {said!r} is not all of it, or too much")
 if clue_text.LETTER_LABEL.sub("", "(A,J) Planted clue") != "Planted clue":
     fails.append("a two-letter label is read as part of the clue")
 

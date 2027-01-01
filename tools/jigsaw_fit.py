@@ -596,7 +596,7 @@ def needs_sharing(words, grid):
     return total > sum(n for _, _, n, _ in slots(grid))
 
 
-def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False, cuts=None, mirror=False):
+def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False, cuts=None, mirror=False, deep=False):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
     agreeing, no answer twice; an answer may take no light (a preamble can
@@ -605,11 +605,14 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
     letters) and its continuation (the rest), each at least MIN_LIGHT long and
     both lights of the grid. `placements` lists (answer index, part, letters,
     x, y, direction) per light, in slots() order: part 0 for an answer in one
-    light or a linked answer's leader, 1 for its continuation.
+    light or a linked answer's leader, 1 for its continuation (2 and on for more).
 
     `cuts` ({answer index: leader lengths}) lets a shorter answer be a linked
     one too, cut only there: a count of several parts ("6 and 6") over a grid
     that gives each part its own light.
+
+    `deep` lets one answer be cut at several of its `cuts`, and only there, over
+    three lights or more: JOHN WELLINGTON WELLS, "4,10,5", a light a word.
 
     `squeeze` (a preamble that lets "more than one letter" share a cell) lets
     an answer longer than its light go in with a pair of letters in some of
@@ -664,24 +667,36 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
                 out.append(t)
         return out
 
+    def cut_at(k, n, start, w):
+        """ways_at's rows for light k taking less than the whole of `w`, a piece of answer n from `start`."""
+        ends = sorted({0, len(w)} | {c - start for c in (cuts or {}).get(n, ()) if 0 < c - start < len(w)})
+        return [(n, start + a, w[a:b], tuple((n, start + i, w[i:j]) for i, j in ((0, a), (b, len(w))) if i < j), t)
+                for a in ends for b in ends if 0 < b - a == len(cells[k]) < len(w)
+                for t in tokens_for(k, w[a:b], False)]
+
     def ways_at(k):
-        """(answer index, part, letters, other half or None, tokens) for light k."""
+        """(answer index, where the letters start in it, letters, its other pieces, tokens) for light k."""
         n_k = len(cells[k])
         out = []
         for n, w in enumerate(words):
             if n in used:
                 continue
-            out += [(n, 0, w, None, t) for t in tokens_for(k, w, True)]
+            out += [(n, 0, w, (), t) for t in tokens_for(k, w, True)]
+            if deep:
+                out += cut_at(k, n, 0, w)
+                continue
             if not MIN_LIGHT <= n_k <= len(w) - MIN_LIGHT:
                 continue
             at = (cuts or {}).get(n, ())
             if len(w) > longest or n_k in at:
-                out += [(n, 0, w[:n_k], (n, 1, w[n_k:]), t) for t in tokens_for(k, w[:n_k], False)]
+                out += [(n, 0, w[:n_k], ((n, n_k, w[n_k:]),), t) for t in tokens_for(k, w[:n_k], False)]
             if len(w) > longest or len(w) - n_k in at:
-                out += [(n, 1, w[len(w) - n_k:], (n, 0, w[:len(w) - n_k]), t)
+                out += [(n, len(w) - n_k, w[len(w) - n_k:], ((n, 0, w[:len(w) - n_k]),), t)
                         for t in tokens_for(k, w[len(w) - n_k:], False)]
         for n, part, w in pending:
-            out += [(n, part, w, None, t) for t in tokens_for(k, w, False)]
+            out += [(n, part, w, (), t) for t in tokens_for(k, w, False)]
+            if deep:
+                out += cut_at(k, n, part, w)
         return out
 
     def walk():
@@ -693,7 +708,7 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
             if not pending and all(f[0] != chosen for f in found):
                 found.append((list(chosen), list(shown)))
             return
-        if any(not any(len(cells[k]) == len(w) for k in open_) for _, _, w in pending):
+        if not deep and any(not any(len(cells[k]) == len(w) for k in open_) for _, _, w in pending):
             return
         best = None
         for k in open_:
@@ -704,23 +719,24 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
                 return
         k, ways = best
         for way in ways:
-            n, part, w, other, toks = way
+            n, part, w, others, toks = way
+            held, was_used = pending[:], n in used
             set_ = [c for c in cells[k] if c not in letter]
             for c, tok in zip(cells[k], toks):
                 letter.setdefault(c, tok)
             if (n, part, w) in pending:
                 pending.remove((n, part, w))
-                undo = lambda: pending.append((n, part, w))
-            else:
-                used.add(n)
-                if other:
-                    pending.append(other)
-                undo = lambda: (used.discard(n), other and pending.remove(other))
+            elif was_used:      # a piece of a waiting piece
+                pending.remove(next(p for p in pending if p[0] == n and p[1] <= part < p[1] + len(p[2])))
+            used.add(n)
+            pending.extend(others)
             chosen[k] = (n, part, w)
             shown[k] = "".join(tok[0] for tok in toks)
             walk()
             chosen[k] = None
-            undo()
+            pending[:] = held
+            if not was_used:
+                used.discard(n)
             for c in set_:
                 del letter[c]
 
@@ -738,8 +754,9 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
         return None, "the answers fill no way of the printed grid's lights" + _unplaceable(words, lights)
     # A squeezed answer's cells show the first letter of each pair: the entry
     # the grid holds, the answer itself being the entry's `from`.
-    return [(n, part, text, x, y, d)
-            for (n, part, _), text, (x, y, _, d) in zip(found[0][0], found[0][1], lights)], None
+    starts = {n: sorted(at for m, at, _ in found[0][0] if m == n) for n, _, _ in found[0][0]}
+    return [(n, starts[n].index(start), text, x, y, d)
+            for (n, start, _), text, (x, y, _, d) in zip(found[0][0], found[0][1], lights)], None
 
 
 def main(argv):
