@@ -2249,8 +2249,10 @@ def loose_faults(puzzle):
     own = {(e.get("clue") or {}).get("text") for e in puzzle.get("entries") or []} - {None, ""} if not lit else set()
     if twice := [k for k, item in enumerate(items, 1) if item["clue"].get("text") in own]:
         return [f"looseClues, but every light has a clue of its own and clue line {twice[0]} repeats one: drop the flag"]
-    out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
-           for e in lit if set(e["clue"]) != {"lines"}]
+    # A torn light's `reads` is the one thing beside its lines, and clue_reads.problems proves it off them.
+    beside = [(e, set(e["clue"]) - {"lines"} - ({clue_reads.KEY} if clue_reads.is_torn(puzzle, e) else set()))
+              for e in lit]
+    out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(more))}" for e, more in beside if more]
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
     if any({"cells", "jumbled"} & set(item) for item in items):
         white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}

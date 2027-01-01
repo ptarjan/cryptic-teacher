@@ -92,6 +92,13 @@ def torn_said(puzzle, i):
                for g in puzzle.get("preambleGrants") or [])
 
 
+def is_torn(puzzle, e):
+    """Whether light `e` reads its clue out of two loose lines: the one `clue` that holds `reads` beside `lines`."""
+    clue = e.get("clue") or {}
+    return (KEY in clue and "tailAt" not in clue[KEY] and len(clue.get("lines") or []) == 2
+            and torn_said(puzzle, entry_id(e)))
+
+
 def _parts(text, lines, items, length):
     """Each way `text` is a start or end of one of the two clue `lines` and then a start or end of the other, each part one
     that its line counts `length` letters for: [((line, "start" or "end", its letters), the same of the other)]."""
@@ -174,8 +181,7 @@ def problems(puzzle):
     others = [h for e in puzzle.get("entries") or [] for h in further(e)]
     out = [("puzzle", f"`{KEY}` is only for a clue printed at a light's own number")] if any(
         KEY in (h.get("clue") or {}) for h in others) else []
-    torn = {i: r for i, r in held.items() if i not in lines and "tailAt" not in r
-            and len(ids[i]["clue"].get("lines") or []) == 2 and torn_said(puzzle, i)}
+    torn = {i: r for i, r in held.items() if i not in lines and is_torn(puzzle, ids[i])}
     coded = [i for i, r in held.items() if "tailAt" not in r and not rotated(puzzle, i) and i not in torn]
     if code and not coded:
         out.append(("puzzle", f"{CODE}, but no clue `{KEY}` out of it"))

@@ -200,6 +200,9 @@ for what, change, want in (
     check(f"refused: {what}", True, want in said(TORN, change))
 check("refused where the grant's words do not say the clues are torn", True,
       "neither the puzzle's clueCode" in said(TORN, lambda p, e: p["preambleGrants"][0].update(words="The clues are not as printed")))
+alone = lambda p: [w for w in puzzle_integrity.loose_faults(p) if "stands alone" in w]
+check("a torn light's reads stands beside its lines", [], alone(TORN))
+check("no other reads does", 2, len(alone({**TORN, "preambleGrants": []})))
 
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
