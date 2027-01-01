@@ -1370,6 +1370,9 @@ STANDS = {
     # alone.
     "fd800e78dc28057c": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "762f77a0a72aac8d": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # The one new row is of listener-1405.
+    "a2579c0789a20987": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "a74cbaa3276d88e2": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
