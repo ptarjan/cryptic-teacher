@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # step_lists reads `steps.table` false (a list of steps with no table of letters, its `numbers` the printed ones):
+    # only a page with that key is read another way, and the key is new, so no kept read or join changes. Reasoned, not
+    # measured on kept results.
+    "2ebf7f19fecf4af9": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "9ad67cdffc64f5e1": "a49103fcb0d52d51",  # file_gale_listener's join_key
     # puzzle_integrity leaves the shut-in test out for a page whose clues list their own squares (lightPaths "listed"), and
     # takes a one-square light where the puzzle says oneSquareLights and a later clue group that says `renumbered`. No scan
     # read or join makes a puzzle with any of the three. Reasoned, not measured on kept results.

@@ -58,6 +58,9 @@ main(async () => {
   check(stepsHTML({ list: ["Court.", "**1 <Back>."], marks: { "**": "Two transposed" }, notes: [{ steps: [1, 2], text: "_Salt_!" }] })
     === '<ol class="steps"><li>Court.</li><li>**1 &lt;Back&gt;.</li></ol><div>** Two transposed</div><div>1, 2. <i>Salt</i>!</div>',
     "the steps a page's clues are, with the footnote and the notes");
+  check(stepsHTML({ list: ["Court.", "1A.", "Court."], table: false, numbers: { 1: 9, 3: 1 } })
+    === '<ol class="steps"><li value="9">Court.</li><li value="2">1A.</li><li value="1">Court.</li></ol>',
+    "a step under an odd printed number shows it, and the next goes back to its own");
   check(preambleHTML({ preamble: "A & B" }) === "A &amp; B" && preambleHTML({}) === "", "a preamble with none is as printed");
   open(PUZZLE);
 

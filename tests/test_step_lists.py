@@ -60,5 +60,30 @@ def test_the_list_is_shown():
     assert page_puzzle.steps_list({}) == []
 
 
+UNTABLED = {"id": "x-2", "steps": {"list": ["Court.", "1-4A.", "Beaten by 2D, _i.e._ 5-Back-s", "5-B of 32U", "1A again.", "Court."],
+                                   "table": False, "numbers": {"5": 15, "6": 1}},
+            "entries": [{"number": n, "direction": way, "clue": {"text": text}} for n, way, text in (
+                (1, "across", "Steps 2 and 5"), (4, "across", "Step 2"), (5, "across", "Step 4"), (2, "down", "Step 3"),
+                (32, "down", "Step 4"), (6, "across", ""))]}
+
+
+def test_a_page_with_no_table_has_the_steps_that_name_a_light_for_its_clue():
+    assert step_lists.faults(UNTABLED) == []
+    assert step_lists.lines(UNTABLED["steps"])[3:] == ["4. 5-B of 32U", "15. 1A again.", "1. Court."]
+    page = "".join(page_puzzle.steps_list(UNTABLED))
+    assert '<li>5-B of 32U</li><li value="15">1A again.</li><li value="1">Court.</li>' in page, page
+    for change, needle in (
+            (lambda p: p["entries"][0]["clue"].update(text="Step 2"), "make it 'Steps 2 and 5'"),
+            (lambda p: p["entries"][5]["clue"].update(text="Step 1"), "make it ''"),
+            (lambda p: p["entries"].pop(3), "a step names 2-down, no light of the grid"),
+            (lambda p: p["steps"]["numbers"].update({"4": 6}), "number 6 at step 4"),
+            (lambda p: p["steps"]["numbers"].update({"4": 2}), "number 2 at step 4"),
+            (lambda p: p["steps"].update(ditto=["1-across"]), "ditto with no table"),
+            (lambda p: p["steps"].pop("table"), "`numbers` is of a page with no table")):
+        puzzle = copy.deepcopy(UNTABLED)
+        change(puzzle)
+        assert needle in "\n".join(step_lists.faults(puzzle)), (needle, step_lists.faults(puzzle))
+
+
 if __name__ == "__main__":
     _calls.run(globals())

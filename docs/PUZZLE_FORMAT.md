@@ -1450,7 +1450,10 @@ tree.
   The page prints a table that sends each light to a step, and each clue is `Step 25`. `list` is the steps in order from 1, as printed; `marks` is what the footnote says of the marks
   before some of them; `notes` is the page's own notes; `ditto` is the lights whose row has a ditto mark for "Step". `step_lists.faults` holds the step of each light to name that
   light ("9-11 Across", "40 Back-39 Across"), so a misprinted reference shows. The app and the static page show the list under the preamble. Two agreeing rows of
-  `tools/data/listener_shape_eye.tsv` file it; `<id>.txt` has the clues, `A 9 Step 25`.
+  `tools/data/listener_shape_eye.tsv` file it; `<id>.txt` has the clues, `A 9 Step 25`. A page that prints the steps and no table
+  (Listeners 338, 403) has `"table": false`: each light's clue is then ours, the steps that name it by number and letter ("37A", "2U", B for Back),
+  `Steps 3 and 4`. `"numbers": {"89": 1, "85": 95}` is the number the page prints at a step where that is not its place: the first step printed again
+  at the end, or a misprint.
 - `preambleTable` (puzzle level) is a table the paper prints inside the `preamble`, which is typed without it and runs on:
   `{"after": "on four and on five bells:", "rows": [["1 2 3 4", "1 2 3 4 5"], ["2 1 4 3", "2 1 4 3 5"]]}`. `after` is the words it
   stands under, found once in the preamble; a row is its cells left to right, `""` for a place left empty

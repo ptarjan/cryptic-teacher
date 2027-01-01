@@ -446,6 +446,18 @@
       }
      }
     },
+    "table": {
+     "description": "false: the page prints the steps and no table (Listeners 338, 403), so each light's clue is ours, the steps that name it (\"Steps 3 and 4\").",
+     "const": false
+    },
+    "numbers": {
+     "description": "On a page with no table, the number printed at a step where that is not its place: {\"89\": 1} is the first step printed again at the end, {\"85\": 95} a misprint.",
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
     "ditto": {
      "description": "The lights whose row of the table prints a ditto mark for the word \"Step\"; their clues hold the word.",
      "type": "array",

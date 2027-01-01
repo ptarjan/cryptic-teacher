@@ -28,8 +28,11 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
     return inside.map(({ end, html }) => { const said = text(end) + html; from = end; return said; }).join("") + text();
   }
   // `steps` as the page shows it, under the preamble: the numbered list its clues are the steps of, the footnote to
-  // the marks in it and the page's notes on its steps (tools/step_lists.py).
-  export const stepsHTML = ({ list, marks = {}, notes = [] }) => `<ol class="steps">${list.map((step) => `<li>${italic(step)}</li>`).join("")}</ol>` +
+  // the marks in it and the page's notes on its steps (tools/step_lists.py). `numbers` is the odd number printed at a
+  // step; the step after it goes back to its own.
+  const stepValue = (numbers, n) => numbers[n] ? ` value="${numbers[n]}"` : numbers[n - 1] ? ` value="${n}"` : "";
+  export const stepsHTML = ({ list, marks = {}, notes = [], numbers = {} }) =>
+    `<ol class="steps">${list.map((step, i) => `<li${stepValue(numbers, i + 1)}>${italic(step)}</li>`).join("")}</ol>` +
     Object.entries(marks).map(([mark, said]) => `<div>${esc(mark)} ${italic(said)}</div>`).join("") +
     notes.map(({ steps, text }) => `<div>${steps.join(", ")}. ${italic(text)}</div>`).join("");
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.

@@ -490,7 +490,10 @@ def steps_list(puz):
         return []
     foot = [f"{mark} {said}" for mark, said in steps.get("marks", {}).items()] \
         + [f"{', '.join(map(str, note['steps']))}. {note['text']}" for note in steps.get("notes", ())]
-    return ["<ol>" + "".join(f"<li>{as_printed(step)}</li>" for step in steps["list"]) + "</ol>",
+    numbers = steps.get("numbers", {})
+    value = [f' value="{numbers[str(n)]}"' if str(n) in numbers else f' value="{n}"' if str(n - 1) in numbers else ""
+             for n in range(1, len(steps["list"]) + 1)]    # the step after an odd number goes back to its own
+    return ["<ol>" + "".join(f"<li{v}>{as_printed(step)}</li>" for v, step in zip(value, steps["list"])) + "</ol>",
             *(f'<p class="s-preamble">{as_printed(line)}</p>' for line in foot)]
 
 
