@@ -1545,6 +1545,10 @@ STANDS = {
     # (stirred_lights): no seen row has the first yet, and no other preamble on record the words of the second. Reasoned, not measured.
     "007e79610148fe9d": "4f62b3a713f98434",  # the readKey: laptop_ocr.read_key, warm_first
     "b05105fbc99ab828": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # A restored place of `clue.damaged` may be a whole word (damaged_print), and ocr_clues.suspect passes a word that holds its
+    # mark, which no reading writes: only typing does. So no read or join changes. The keys named are those the results stand under.
+    "5b317619dc848e17": "c61f9fd135cbffb1",  # the readKey: laptop_ocr.read_key, warm_first
+    "0b22594f8da94858": "e8ecff210efa60a9",  # file_gale_listener's join_key
 }
 
 

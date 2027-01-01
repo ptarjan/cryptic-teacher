@@ -88,6 +88,8 @@ main(async () => {
   const mended = hurt([{ lost: 1, restored: "o", from: "the <proverb>" }]);
   check(/^Every d\u25AFg</.test(mended) && /restored as o, not printed \(from the &lt;proverb&gt;\)/.test(mended),
     "a restored letter is told beside the clue, with where it is from: " + mended);
+  const both = plainClueHTML({ clue: { text: "the \u25AF\u25AF\u25AF \u25AF\u25AF\u25AF\u25AF\u25AF dog", damaged: ["old", "black"].map((w) => ({ lost: w.length, restored: w, from: "the answer" })) } });
+  check(/restored as old, black, not printed \(from the answer\)/.test(both), "words restored from one source share one line: " + both);
 
   // Sets of clues a space alone parts (Listener 3224) stay one list, under no heading.
   element("clues-both").children = [];

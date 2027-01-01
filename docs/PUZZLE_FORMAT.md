@@ -494,7 +494,7 @@ that holds one (`{(d`, `1)/2}²`). A reader's own mark for what cannot be read a
 bracket without its pair, and a pair that only one reader typed, are unread too (`file_typed_pages.unread`). A brace that `asPrinted`
 does not keep is a blog's markup and refused.
 
-A clue with a letter or two that the print itself destroyed, in any alphabet, holds a `▯` for each lost letter, and its `damaged`
+A clue with letters that the print itself destroyed, in any alphabet, holds a `▯` for each lost letter, and its `damaged`
 lists the damaged places in the text's order (`tools/damaged_print.py`):
 
 ```json
@@ -502,8 +502,10 @@ lists the damaged places in the text's order (`tools/damaged_print.py`):
 ```
 
 `restored` is stored only with `from`, where it comes from, and never in `text`: the app says beside the clue that the print is damaged
-and what was restored, "not printed". Each word keeps at least one printed letter, and one place lost at most two: a clue that lost a whole word is
-held. A reader types `{?}`, which alone holds the page; two agreeing `damagedClues` rows of `tools/data/listener_shape_eye.tsv`,
+and what was restored, "not printed". Where nothing is restored, each word keeps at least one printed letter and one place lost at most two:
+a clue that lost more is held. A restored place may be of any length, a whole word too; words lost in a row are a place each, with the spaces
+kept in the text (`the ▯▯▯ ▯▯▯▯▯ dog`), and the reader types a `{?}` for each. Restored letters are letters only: a lost apostrophe or
+hyphen stays in the text between two places, and a lost figure cannot be restored. A reader types `{?}`, which alone holds the page; two agreeing `damagedClues` rows of `tools/data/listener_shape_eye.tsv`,
 `{"12-across": [{"lost": 1}]}`, an item for each `{?}` of that clue in order, with `restored` and `from` where known, say the print is at fault
 and file it. A hint is written as for any clue. It quotes the marks: a word given whole, as if printed, is refused unless the
 sentence says its letter is restored (`hint_faults`).

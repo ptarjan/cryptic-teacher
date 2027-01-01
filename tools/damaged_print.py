@@ -1,4 +1,4 @@
-"""A clue the print damages: a letter or two of a word that no copy shows.
+"""A clue the print damages: letters that no copy shows.
 
 The clue's `text` holds MARK for each lost letter, and its `damaged` lists the damaged places in the text's order, one
 item a run of marks:
@@ -7,12 +7,16 @@ item a run of marks:
         {"lost": 1}, {"lost": 2, "restored": "ay", "from": "the proverb the clue quotes"}]}
 
 `restored` is what somebody says stood there, and never goes without `from`, where that comes from. It is in no text:
-the app shows it beside the clue as restored, and a hint quotes the marks. A clue that lost a whole word, or more than
-MOST letters in one place, is not such a clue: file_typed_pages.py holds it, and faults() refuses it at the write.
+the app shows it beside the clue as restored, and a hint quotes the marks. A place so restored may be of any length, a
+whole word too: words lost in a row are a place each, the spaces between them kept in the text. A clue that lost a whole
+word, or more than MOST letters in one place, and does not say what is restored there is not filed: file_typed_pages.py
+holds it, and faults() refuses it at the write. Restored letters are letters only: an apostrophe or a hyphen lost among
+them stays in the text, between two places, and a lost figure cannot be restored.
 
 A reader types {?} for what cannot be read, which says nothing of how many letters it was, nor whether the print or
 the picture is at fault. Two agreeing rows of data/listener_shape_eye.tsv, attribute `damagedClues`, say so:
-{"3-down": [{"lost": 1}]}, an item for each {?} typed in that clue.
+{"3-down": [{"lost": 1}]}, an item for each {?} typed in that clue. A word lost whole is a {?} of its own:
+"the {?} {?} dog" with {"3-down": [{"lost": 3, "restored": "old", "from": F}, {"lost": 5, "restored": "black", "from": F}]}.
 
 A count the print has lost wholly or partly is `damagedCount`, the bracket as printed with MARK for each lost place
 ("\u25af2"); `enumeration` then holds the count the light gives it, `countFrom` "grid", and no page shows that one."""
@@ -23,6 +27,7 @@ from groups import entry_id
 
 #: One lost letter. No filed puzzle prints it; a white square (Nation 1601's "X \u25a1") is a clue's own sign.
 MARK = "\u25af"
+#: The most letters one place may have lost, where nothing is restored there.
 MOST = 2
 UNREAD = re.compile(r"\{\?\}|\[\?\]")
 RUN = re.compile(MARK + "+")
@@ -82,20 +87,35 @@ def lay(puzzle, places):
     return None
 
 
+def restored(place):
+    """Whether the damaged `place` says what stood there, and on whose word."""
+    return "restored" in place and "from" in place
+
+
+def words_of(clue):
+    """(word, the places of `damaged` that its runs of marks are) of each word of the clue's text."""
+    text, places = clue.get("text") or "", clue.get("damaged") or []
+    for m in WORD.finditer(text):
+        at = len(RUN.findall(text[:m.start()]))
+        yield m[0], places[at:at + len(RUN.findall(m[0]))]
+
+
 def clue_faults(clue):
     """What is wrong with a clue's marks and its `damaged`."""
     text, places = clue.get("text") or "", clue.get("damaged") or []
     out = []
     if lost_in(text) != [place.get("lost") for place in places]:
         out.append(f"the text marks {lost_in(text)} lost letters and `damaged` lists {[p.get('lost') for p in places]}")
-    if any(n > MOST for n in lost_in(text)):
-        out.append(f"more than {MOST} letters are lost in one place")
-    out += [f"a whole word is lost ({word})" for word in WORD.findall(text) if not word.strip(MARK)]
+    if any(n > MOST and not (k < len(places) and restored(places[k])) for k, n in enumerate(lost_in(text))):
+        out.append(f"more than {MOST} letters are lost in one place, and they are not restored")
+    out += [f"a whole word is lost ({word}) and not restored" for word, at in words_of(clue)
+            if not word.strip(MARK) and not (at and restored(at[0]))]
     for place in places:
         if ("restored" in place) != ("from" in place):
             out.append("`restored` letters and `from`, where they come from, go together")
         elif "restored" in place and (len(place["restored"]) != place.get("lost") or not place["restored"].isalpha()):
-            out.append(f"{place['restored']!r} is not {place.get('lost')} letters")
+            out.append(f"{place['restored']!r} is not {place.get('lost')} letters (an apostrophe or hyphen stays in the text, "
+                       "between two places; a lost figure cannot be restored)")
     if "damagedCount" in clue:
         lost, count = clue["damagedCount"], clue.get("enumeration") or ""
         seen = r"\d+".join(map(re.escape, RUN.split(lost)))
@@ -120,11 +140,13 @@ def told(clue):
     """What a run that solves or hints the clue is told of its damage, or None."""
     if not clue.get("damaged"):
         return None
-    restored = "".join(f" In place {k} {p['restored']!r} is restored, from {p['from']}." for k, p in enumerate(clue["damaged"], 1)
-                       if "restored" in p)
+    known = "".join(f" In place {k} {p['restored']!r} is restored, from {p['from']}." for k, p in enumerate(clue["damaged"], 1)
+                    if "restored" in p)
     return (f"the print itself is damaged: each {MARK} is one lost letter, which no copy shows. It is no misreading and no page "
             f"mends it, so do not withhold the clue for it. Quote its words with the {MARK} as they stand; a note that names a "
-            f"lost letter says in the same sentence that it is restored.{restored}")
+            f"lost letter says in the same sentence that it is restored.{known}"
+            + (" Wordplay that takes letters from a restored word gives its part, quoted with the marks, `gives`: the "
+               "restored word." if known else ""))
 
 
 #: Keys of an annotation that hold the answer and its letters, no words of the clue.
@@ -156,12 +178,14 @@ def strings(value, key=None):
 def hint_faults(clue, ann):
     """Each word of a damaged `clue` that its hint `ann` gives whole, as if the print showed it: in what it quotes of the
     clue always; in its own sentences where they put it in quotation marks, or it is in a script English is not in, and
-    they do not say that a letter is restored."""
+    they do not say that a letter is restored. A word lost whole is the one word restored there, not any of its length."""
     words = WORD.findall(clue.get("text") or "")
     if not any(MARK in w for w in words):
         return []
     shown = {plain(w) for w in words}
-    whole = re.compile("|".join(plain(w).replace(MARK, r"[^\W\d_]") for w in words if MARK in w))
+    whole = re.compile("|".join(
+        re.escape(plain(at[0]["restored"])) if not w.strip(MARK) and at and restored(at[0]) else plain(w).replace(MARK, r"[^\W\d_]")
+        for w, at in words_of(clue) if MARK in w))
 
     def filled(text):
         return [w for w in WORD.findall(text) if plain(w) not in shown and whole.fullmatch(plain(w))]

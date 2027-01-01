@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-# tools/damaged_print.py: a clue with a letter or two the print lost is filed with a mark for each, says so, and shows a restored
-# letter as restored alone; a clue that lost a word is refused, and no hint quotes a lost letter as printed.
+# tools/damaged_print.py: a clue with letters the print lost is filed with a mark for each, says so, and shows a restored
+# letter as restored alone; unrestored, more than two in a place or a whole word is refused; no hint quotes a lost letter as printed.
+import json
 import sys
+import tempfile
+from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 from _check import plain as check, fails
@@ -11,6 +14,7 @@ import clue_cutoff
 import damaged_print as dp
 import definitions
 import file_typed_pages
+import ocr_clues
 import page_html
 import puzzle_integrity
 import puzzle_schema
@@ -94,5 +98,55 @@ definitions.set_clue_text(entry, LATIN["text"].replace("Every", "Each"))
 check("words mended elsewhere keep it", entry["clue"]["damaged"] == LATIN["damaged"])
 check("the puzzle's page says the print is damaged and gives no restored letter as printed",
       "print damaged" in page_html.clue_html_text(GREEK) and "restored" not in page_html.clue_html_text(GREEK))
+
+# --- words lost whole, or more than two letters, and restored ---
+def back(word):
+    """The damaged place of `word`, restored."""
+    return {"lost": len(word), "restored": word, "from": "the answer and its crossings"}
+
+
+def gone(n):
+    return "\u25af" * n
+
+
+one = {"text": f"He saw {gone(8)} in the park", "damaged": [back("sleeping")]}
+two = {"text": f"the {gone(3)} {gone(5)} dog", "damaged": [back("old"), back("black")]}
+part = {"text": f"ca{gone(3)}le", "damaged": [back("ndl")]}
+check("a restored place may be a whole word, two in a row, or over two letters",
+      not refused(one) and not refused(two) and not refused(part))
+check("unrestored places keep their limits beside restored ones",
+      "whole word is lost" in refused({**two, "damaged": [back("old"), {"lost": 5}]})
+      and "more than 2" in refused({**part, "damaged": [{"lost": 3}]}))
+check("restored letters are letters, as many as are lost: no apostrophe, hyphen or figure", all(
+    "is not 4 letters" in refused({"text": f"The {gone(4)} bone", "damaged": [{**back("dogs"), "restored": odd}]})
+    for odd in ("dog's", "d-og", "1980", "dog")))
+check("an apostrophe stays in the text, between two places",
+      not refused({"text": f"The {gone(3)}'{gone(1)} bone", "damaged": [back("dog"), back("s")]}))
+
+# a small paper's page: two readers' rows, their {?} for each whole word
+places = two["damaged"]
+with tempfile.TemporaryDirectory() as tmp:
+    sheet = Path(tmp) / "shape.tsv"
+    row = f"times-1\tdamagedClues\t{json.dumps({'1-across': places})}\t"
+    sheet.write_text(f"page\tattribute\tvalue\twho\n{row}a\n{row}b\n", encoding="utf-8")
+    seen = file_typed_pages.seen_shapes(sheet)["times-1"]
+    agreed = file_typed_pages.shape_values(seen)[0]["damagedClues"]
+typed = dp.marked("the {?} {?} dog", agreed["1-across"])
+clues, _, _, lines = file_typed_pages.settled({r: {"1-across": (typed, "3")} for r in ("a", "b")})
+check("a times page's rows and {?}s settle whole lost words", not lines and clues["1-across"] == (two["text"], "3"))
+laid = puzzle({"text": typed})
+check("and lay them on the clue", dp.lay(laid, agreed) is None and laid["entries"][0]["clue"] == two)
+check("one {?} for two words is left unread", dp.marked("the {?} dog", places) == "the {?} dog")
+check("no mark is a word OCR made up", all(not ocr_clues.suspect(text) for text in (LATIN["text"], one["text"], two["text"])))
+check("and no such page is asked for a better print", clue_cutoff.clue_why(one["text"], "8", ocr=True) is None)
+
+check("a hint of a clue restored whole quotes its marks", not hint(one, {"definitions": [{"text": f"{gone(8)} in"}],
+      "wordplay": {"parts": [{"words": gone(8), "gives": "SLEEPING"}]},
+      "explanation": {"surface": "With the lost word restored, 'sleeping' is a dog's habit."}}))
+check("never the restored word as printed", "lost" in str(hint(one, {"definitions": [{"text": "sleeping"}]}))
+      and "lost" in str(hint(one, {"explanation": {"surface": "Read 'sleeping' as resting."}})))
+check("another word of its length is no quote of it", not hint(one, {"explanation": {"surface": "'Homeward' is not here."}}))
+check("a run is told the restored words, and how wordplay takes their letters",
+      "'old' is restored" in dp.told(two) and "`gives`" in dp.told(two) and "`gives`" not in dp.told(LATIN))
 
 sys.exit(1 if fails else 0)

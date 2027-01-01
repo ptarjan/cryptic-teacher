@@ -63,8 +63,11 @@ import { blockPieces } from "./pieces.js";
     const count = e.clue.damagedCount ? ` <span class="clue-damaged">print damaged: count lost in part</span>` : "";
     if (!places.length) return count;
     const lost = places.reduce((n, p) => n + p.lost, 0);
-    const restored = places.map((p, k) => (p.restored
-      ? `; ${places.length > 1 ? `place ${k + 1} ` : ""}restored as ${esc(p.restored)}, not printed (from ${esc(p.from)})` : ""));
+    // Every place restored on one word (words lost in a row) is one short line, the words in order.
+    const one = places.length > 1 && places.every((p) => p.restored && p.from === places[0].from);
+    const restored = one ? [`; restored as ${esc(places.map((p) => p.restored).join(", "))}, not printed (from ${esc(places[0].from)})`]
+      : places.map((p, k) => (p.restored
+        ? `; ${places.length > 1 ? `place ${k + 1} ` : ""}restored as ${esc(p.restored)}, not printed (from ${esc(p.from)})` : ""));
     return count + ` <span class="clue-damaged">print damaged: ${lost} letter${lost > 1 ? "s" : ""} lost${restored.join("")}</span>`;
   };
   // In a numerical whose clues lead to words, the count is those words' and no light's, so it says so. The rule is

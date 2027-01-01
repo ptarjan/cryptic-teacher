@@ -3007,7 +3007,7 @@
      }
     },
     "damaged": {
-     "description": "Letters the print destroyed, which no copy shows: an item for each run of \u25af in `text`, in order, `lost` how many letters it stands for. `restored` is what stood there by the word of `from`, where that comes from, and never one without the other; the app shows it as restored, never in the clue. Each damaged word keeps a printed letter: a clue that lost a whole word is not filed (tools/damaged_print.py).",
+     "description": "Letters the print destroyed, which no copy shows: an item for each run of \u25af in `text`, in order, `lost` how many letters it stands for. `restored` is what stood there by the word of `from`, where that comes from, and never one without the other; the app shows it as restored, never in the clue. Without `restored` a run is two letters at most and no whole word; with it, of any length (tools/damaged_print.py).",
      "type": "array",
      "minItems": 1,
      "items": {
@@ -3017,12 +3017,11 @@
       "properties": {
        "lost": {
         "type": "integer",
-        "minimum": 1,
-        "maximum": 2
+        "minimum": 1
        },
        "restored": {
         "type": "string",
-        "pattern": "^\\S{1,2}$"
+        "pattern": "^\\S+$"
        },
        "from": {
         "type": "string",

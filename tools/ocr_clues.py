@@ -29,6 +29,7 @@ tools/file_trove_puzzles.py for the Canberra Times) reads them the same way:
 """
 import clue_text
 import collections
+import damaged_print
 import functools
 import gzip
 import itertools
@@ -5320,6 +5321,8 @@ def suspect(text, vouched=(), printed=()):
     for raw in dash_parted((text or "").split(), printed):
         s = raw.strip(EDGE)
         if not s or raw in printed or PRINT_OWN.fullmatch(raw.rstrip(",;:)\"'”")):
+            continue
+        if damaged_print.MARK in raw:  # a letter the print itself lost, which no OCR writes (damaged_print.faults holds it)
             continue
         if clue_text.figure_dashed(raw.strip(",.;:!?()\"'")) or clue_text.XREF_GLUED.fullmatch(s) \
                 or clue_text.XREF_SHORT.fullmatch(s):

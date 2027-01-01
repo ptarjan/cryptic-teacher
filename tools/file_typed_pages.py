@@ -13104,7 +13104,7 @@ def main(argv=None):
             row["result"] = why + f" ({unread})" * bool(unread)
             return
         puzzle, why = jumbo_puzzle(gjr, Path(name), number, day, grid, clues, alike, page_ws, gl.line_height(page_ws))
-        if why := why or unwhole(fa, puzzle) or typed_forms.lay(puzzle, forms_of.get(pid)):
+        if why := why or damaged_print.lay(puzzle, damage_of(pid)) or unwhole(fa, puzzle) or typed_forms.lay(puzzle, forms_of.get(pid)):
             row["result"] = why
             return
         if edition:
