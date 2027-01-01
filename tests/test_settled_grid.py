@@ -174,6 +174,10 @@ with tempfile.TemporaryDirectory() as tmp:
     longer = [{"clue": {"text": "a clue", "enumeration": "99"}}, *LOOSE[1:]]
     check("not where a count is no light's", "no typed clues to be tried by:" in bare(loose=longer), True)
     check("nor where nothing counts the lights", "nothing the page says counts its lights" in bare(loose=[{"clue": {"text": "a clue"}}]), True)
+    sums = [{"clue": {"text": f"{n}{way[0].upper()} SUM"}} for n, way in reconstruct_grid.light_cells(ROWS)]
+    check("or whose loose lines name every light", bare(loose=sums), "taken")
+    check("not where they leave one out", "nothing the page says counts its lights" in bare(loose=sums[1:]), True)
+    check("nor where they name one the grid has not", "nothing the page says counts its lights" in bare(loose=[*sums, {"clue": {"text": "99A SUM"}}]), True)
     each = "Each of the 18 clues below is two clues run together, one to an across light and a down light."
     check("nor where the page has other lights than its preamble counts", "18 across lights and 20 down" in bare(preamble=each), True)
     NO_TWO = "no two readers of different models typed it"

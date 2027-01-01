@@ -26,7 +26,8 @@ number the diagram does not print, one past its last (past_last).
 
 A page that numbers none of its clues has nothing to try a grid by, light by light. Its grid is settled only by such `files`,
 both the rows, where two of the page's readers, different models (their answer.json), each typed those rows, and the page itself
-counts its lights and the grid has them (unclued_counts.untallied). One reader's grid is refused, whoever else says it is so.
+counts its lights and the grid has them (unclued_counts.untallied), or its clue lines name every light of the grid, and no
+other, as "13A" and "3D" (Listener 2186's sums). One reader's grid is refused, whoever else says it is so.
 
 Two such readings that are both the rows (`files`, beside any method) hold the bars by themselves. A page may then print no
 counts, or a few that do not fill their lights (OFF_MOST): "off" in what `checked` gives, for the filer to file as printed.
@@ -346,6 +347,10 @@ def bent_lights(line, rows, lights, clued):
     return paths, None
 
 
+#: "13A", "3D": a light a clue line names by its number and way.
+NAMED_LIGHT = re.compile(r"\b(\d{1,2})([AD])\b")
+
+
 def unnumbered_clues(line, readers, preamble, loose):
     """Why the grid `line` of a page whose every clue is one of the `loose` lines is not settled, or None: two readers of
     different models each typed its rows, and what the page says of its lights is so of them. The rest of the line's
@@ -359,7 +364,10 @@ def unnumbered_clues(line, readers, preamble, loose):
         return "held: the settled grid has no typed clues to be tried by, and no two readers of different models typed it"
     if line.get("numbers") or line.get("unnumbered"):
         return "held: the settled grid has no typed clues to be tried by, and numbers of its own"
-    if why := unclued_counts.untallied(preamble, loose, [(n, way, len(cells)) for (n, way), cells in rg.light_cells(line["rows"]).items()]):
+    lights = [(n, way, len(cells)) for (n, way), cells in rg.light_cells(line["rows"]).items()]
+    named = {(int(n), {"A": "across", "D": "down"}[way])
+             for item in loose for n, way in NAMED_LIGHT.findall((item.get("clue") or {}).get("text") or "")}
+    if named != {(n, way) for n, way, _ in lights} and (why := unclued_counts.untallied(preamble, loose, lights)):
         return f"held: the settled grid has no typed clues to be tried by: {why}"
     return None
 
