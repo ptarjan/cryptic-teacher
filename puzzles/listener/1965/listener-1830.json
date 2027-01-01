@@ -342,8 +342,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "71 entries, 93 crossings, 0 conflicts",
+  "looked": {
+   "9-across": {
+    "answer": "SPAY",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ELL",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PRICK",
+    "sure": 90,
+    "flag": false
+   },
+   "52-across": {
+    "answer": "NILE",
+    "sure": 99,
+    "flag": false
+   },
+   "58-across": {
+    "answer": "LAME",
+    "sure": 98,
+    "flag": false
+   },
+   "60-across": {
+    "answer": "SEA",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -351,7 +389,8 @@
      "x": 0,
      "y": 5
     }
-   ]
+   ],
+   "solution": "Y"
   }
  ],
  "clueGroups": [
@@ -485,6 +524,43 @@
    "label": "1",
    "clue": {
     "text": "In a ballot the ancient Greeks used it to condemn"
+   },
+   "solution": "THTAE",
+   "alteration": {
+    "from": "THETA",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used it to condemn",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "ballot the ancient",
+       "at": 5,
+       "gives": "TTHEA",
+       "note": "the run T, T, H, E, A goes across these three words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The Athenians had a way of voting people guilty.",
+     "walkthrough": "The Greek letter began thanatos, death, so it was the mark for a guilty verdict.",
+     "definitionFit": "This Greek letter, the first of thanatos or death, was the mark on a ballot for a death sentence."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -499,6 +575,42 @@
    "clue": {
     "text": "Delay before returning to Eastern hill",
     "enumeration": "3"
+   },
+   "solution": "TEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern hill",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 13,
+       "note": "returning means coming back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Delay before",
+       "at": 0,
+       "gives": "LET",
+       "note": "a let was an old word for a hindrance or delay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller puts off going back to a slope in the Orient.",
+     "walkthrough": "The hill is 'Eastern' because the word is Arabic: a mound built up by ancient settlements.",
+     "definitionFit": "In the Middle East this is an archaeological mound, as in Tel Aviv."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eastern"
+    }
    }
   },
   {
@@ -534,6 +646,51 @@
    "label": "2",
    "clue": {
     "text": "When reading Shakespeare the archaisms are difficult: Spenser's easy"
+   },
+   "solution": "EHTAE",
+   "alteration": {
+    "from": "EATHE",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenser's easy",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Shakespeare the archaisms are difficult",
+         "at": 13,
+         "gives": "ETHEA",
+         "note": "the run E, T, H, E, A goes across the first three of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "One Elizabethan poet is hard going for his old words, while another gives no trouble.",
+     "walkthrough": "Not 'Spenser is easy' but the word he used for easy.",
+     "definitionFit": "Edmund Spenser, the Elizabethan poet, used this old spelling for something not difficult."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spenser's"
+    }
    }
   },
   {
@@ -569,6 +726,44 @@
    "label": "3",
    "clue": {
     "text": "For the effete, lace tissues are indispensable"
+   },
+   "solution": "LETAE",
+   "alteration": {
+    "from": "TELAE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tissues are indispensable",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "effete, lace",
+       "at": 8,
+       "gives": "ETELA",
+       "note": "the run E, T, E, L, A goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Delicate people cannot do without fancy handkerchiefs.",
+     "walkthrough": "'Tissues' alone defines the answer; the words after it only finish the sentence. They are the biological sort, not paper ones.",
+     "definitionFit": "In biology this Latin plural means web-like layers of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tissues"
+    }
    }
   },
   {
@@ -604,6 +799,34 @@
    "label": "4",
    "clue": {
     "text": "I hate sea-urchins with bristles"
+   },
+   "solution": "SETAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bristles",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "hate sea-urchins",
+       "at": 2,
+       "gives": "ATESE",
+       "note": "the run A, T, E, S, E goes across these words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A bather dislikes spiny creatures on the seabed.",
+     "definitionFit": "In zoology and botany this Latin plural names stiff hairs, as on a worm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -639,6 +862,42 @@
    "label": "5",
    "clue": {
     "text": "At daybreak we are the first to rouse ourselves"
+   },
+   "solution": "KWAAE",
+   "alteration": {
+    "from": "AWAKE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rouse ourselves",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "daybreak we are",
+       "at": 3,
+       "gives": "AKWEA",
+       "note": "the run A, K, W, E, A goes across these three words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Early risers are out of bed before anyone else.",
+     "definitionFit": "To do this is to stop sleeping."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -674,6 +933,42 @@
    "label": "6",
    "clue": {
     "text": "What informed people are waiting for"
+   },
+   "solution": "RWAAE",
+   "alteration": {
+    "from": "AWARE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "informed",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "are waiting",
+       "at": 21,
+       "gives": "AREWA",
+       "note": "the run A, R, E, W, A goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Those in the know expect something to happen.",
+     "definitionFit": "Someone who knows what is going on has the facts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -709,6 +1004,45 @@
    "label": "7",
    "clue": {
     "text": "In front of the camera authors give themselves airs"
+   },
+   "solution": "URAAE",
+   "alteration": {
+    "from": "AURAE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "airs",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "camera authors",
+       "at": 16,
+       "gives": "ERAAU",
+       "note": "the run E, R, A, A, U goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Writers put on a grand manner when they are filmed.",
+     "walkthrough": "The 'airs' are not affectations but subtle emanations or breezes.",
+     "definitionFit": "In Latin this plural means breezes, and in English it means subtle atmospheres round people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "airs"
+    }
    }
   },
   {
@@ -744,6 +1078,44 @@
    "label": "8",
    "clue": {
     "text": "Astronauts are lauded as pioneers of space"
+   },
+   "solution": "LRAAE",
+   "alteration": {
+    "from": "AREAL",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of space",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "are lauded",
+       "at": 11,
+       "gives": "ARELA",
+       "note": "the run A, R, E, L, A goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Spacemen are praised for exploring the cosmos.",
+     "walkthrough": "The 'space' is not the astronauts' kind but the extent of a surface.",
+     "definitionFit": "This adjective describes the extent of a surface, as in the size of a plot of land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
    }
   },
   {
@@ -780,6 +1152,60 @@
    "clue": {
     "text": "*Swindles African mariner back in the money",
     "enumeration": "5"
+   },
+   "solution": "LURKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swindles",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece sits between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the money",
+       "at": 34,
+       "gives": "LS",
+       "note": "L and S stand for pounds and shillings in the old British £sd"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back means going the other way, so the piece it goes with is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "African mariner",
+         "at": 10,
+         "gives": "KRU",
+         "note": "the Kru of the Liberian coast were famous as seamen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cheats a sailor from Africa who has just come into cash again.",
+     "walkthrough": "Pounds and shillings were the currency units of pre-decimal Britain.",
+     "definitionFit": "To lurk was old slang for getting money by fraud, so someone who does it cheats people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -815,6 +1241,48 @@
    "label": "9",
    "clue": {
     "text": "It's a pity I see so few yellowhammers"
+   },
+   "solution": "SIYTE",
+   "alteration": {
+    "from": "YITES",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yellowhammers",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "pity I see so few",
+         "at": 7,
+         "gives": "TYISE",
+         "note": "the run T, Y, I, S, E goes across the first three of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A birdwatcher regrets how rarely a certain bunting turns up.",
+     "definitionFit": "A Scots and dialect name for these yellow-headed buntings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -829,6 +1297,29 @@
    "clue": {
     "text": "Geld a hart after three years",
     "enumeration": "4"
+   },
+   "solution": "SPAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geld",
+      "at": 0,
+      "meaning": "to sterilise an animal"
+     },
+     {
+      "text": "a hart after three years",
+      "at": 5,
+      "meaning": "an old hunting term for a male red deer in its third year"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as an instruction to a vet; cut it after the first word and the rest is a term from medieval hunting.",
+     "definitionFit": "One sense is to neuter an animal, the other a hunter's name for a three-year-old stag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Geld"
+    }
    }
   },
   {
@@ -864,6 +1355,48 @@
    "label": "10",
    "clue": {
     "text": "The person with a sense of duty is the type I admire"
+   },
+   "solution": "PIYTE",
+   "alteration": {
+    "from": "PIETY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sense of duty",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "type I admire",
+         "at": 39,
+         "gives": "TYPEI",
+         "note": "the run T, Y, P, E, I takes in the first two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The speaker looks up to conscientious people.",
+     "definitionFit": "It means dutiful devotion to God, parents or country."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -899,6 +1432,42 @@
    "label": "11",
    "clue": {
     "text": "Eat some fungi as early as ten o'clock"
+   },
+   "solution": "ASYTE",
+   "alteration": {
+    "from": "YEAST",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some fungi",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "early as ten",
+       "at": 18,
+       "gives": "YASTE",
+       "note": "the run Y, A, S, T, E goes across these three words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A mushroom eater is at it by mid-morning.",
+     "definitionFit": "These single-celled organisms, used in baking and brewing, are classed among the moulds and mushrooms."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -934,6 +1503,43 @@
    "label": "12",
    "clue": {
     "text": "The beer is frothy; we haven't finished yesterday's yet"
+   },
+   "solution": "YSYTE",
+   "alteration": {
+    "from": "YESTY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beer is frothy",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "yesterday's yet",
+       "at": 40,
+       "gives": "YSYET",
+       "note": "the run Y, S, Y, E, T goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Drinkers have foaming new ale though some of the old is left.",
+     "walkthrough": "'Frothy' alone defines the answer; the beer only shows what the adjective describes.",
+     "definitionFit": "It is an old spelling of an adjective for foaming, as ale does; Macbeth says it of the waves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -969,6 +1575,48 @@
    "label": "13",
    "clue": {
     "text": "Irritate with practical jokes, like a drawing pin on the seat"
+   },
+   "solution": "EASTE",
+   "alteration": {
+    "from": "TEASE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritate with practical jokes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "like a drawing pin on the seat",
+         "at": 31,
+         "gives": "ESEAT",
+         "note": "the run E, S, E, A, T goes across the last two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A prankster leaves something sharp on a chair.",
+     "definitionFit": "To annoy someone playfully, as a prankster does."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -983,6 +1631,29 @@
    "clue": {
     "text": "An American wing-span plus 36 inches",
     "enumeration": "3"
+   },
+   "solution": "ELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An American wing",
+      "at": 0,
+      "meaning": "in the United States, an extension at right angles to a building"
+     },
+     {
+      "text": "span plus 36 inches",
+      "at": 17,
+      "meaning": "a span is nine inches, so the total is 45 inches, an old English cloth measure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Wing-span' sends you to aircraft; break it at the hyphen and each half belongs to a different definition.",
+     "definitionFit": "It names an extension to an American house and also the old cloth measure of 45 inches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wing-span"
+    }
    }
   },
   {
@@ -1018,6 +1689,49 @@
    "label": "14",
    "clue": {
     "text": "Such old liquor is vapid and tasteless"
+   },
+   "solution": "LASTE",
+   "alteration": {
+    "from": "STALE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such old liquor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "is vapid and tasteless",
+         "at": 16,
+         "gives": "ASTEL",
+         "note": "the run A, S, T, E, L stands in the middle of the last of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A drinker complains that an aged spirit has no flavour.",
+     "walkthrough": "'Vapid' would define the answer as well, in its everyday sense of flat.",
+     "definitionFit": "The adjective describes ale or beer kept long, once a compliment (clear and strong) and now meaning flat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1053,6 +1767,44 @@
    "label": "15",
    "clue": {
     "text": "It requires moral fibre to listen to Schoenberg"
+   },
+   "solution": "LISTE",
+   "alteration": {
+    "from": "ISTLE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moral fibre",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "listen",
+       "at": 27,
+       "gives": "LISTE",
+       "note": "the run ... opens this word"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "You need strength of character to sit through difficult modern music.",
+     "walkthrough": "'Fibre' alone defines the answer: a plant material, not strength of character, so 'moral' only misleads. Schoenberg was the composer who pioneered atonal music.",
+     "definitionFit": "It is a tough thread from Mexican agave plants, used for cord and nets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fibre"
+    }
    }
   },
   {
@@ -1088,6 +1840,42 @@
    "label": "16",
    "clue": {
     "text": "Places where it is essential to build houses"
+   },
+   "solution": "SISTE",
+   "alteration": {
+    "from": "SITES",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "it is essential",
+       "at": 13,
+       "gives": "TISES",
+       "note": "the run T, I, S, E, S goes across these three words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Certain areas are badly short of homes.",
+     "definitionFit": "Both words mean locations, here the plots where homes may be put up."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1102,6 +1890,49 @@
    "clue": {
     "text": "With one of his habitual remarks, this old soak becomes quite doggish!",
     "enumeration": "3"
+   },
+   "solution": "SOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old soak",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "With says the answer needs this piece added to become the other word, so here the piece comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "becomes quite doggish",
+       "at": 48,
+       "gives": "SOTHIC",
+       "note": "this adjective refers to Sirius, the Dog Star"
+      },
+      {
+       "words": "one of his habitual remarks",
+       "at": 5,
+       "gives": "HIC",
+       "note": "the hiccup that printed drunkards utter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunkard makes his usual comment and turns into something like a hound.",
+     "walkthrough": "The drunkard's 'remark' is a hiccup, and 'doggish' refers to the Dog Star, which the Egyptians called Sothis.",
+     "definitionFit": "Both are names for a habitual drunkard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "doggish"
+    }
    }
   },
   {
@@ -1115,6 +1946,43 @@
    "label": "17",
    "clue": {
     "text": "Such periods of play can be ever so tedious"
+   },
+   "solution": "OVRES",
+   "alteration": {
+    "from": "OVERS",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "periods of play",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "ever so",
+       "at": 28,
+       "gives": "VERSO",
+       "note": "the run V, E, R, S, O goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Parts of a game can be very dull.",
+     "walkthrough": "The game is cricket, in which bowling is divided into sets of six balls.",
+     "definitionFit": "In cricket, play is divided into sets of six balls bowled from one end."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1150,6 +2018,42 @@
    "label": "18",
    "clue": {
     "text": "For any distance about 2/3 mile, a car saves trouble"
+   },
+   "solution": "TVRES",
+   "alteration": {
+    "from": "VERST",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distance about 2/3 mile",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "saves trouble",
+       "at": 39,
+       "gives": "VESTR",
+       "note": "the run V, E, S, T, R goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Driving is less bother than walking even on a short trip.",
+     "definitionFit": "This is an old Russian unit of length, a little over a kilometre."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1185,6 +2089,50 @@
    "label": "19",
    "clue": {
     "text": "Press reporters report inaccurately"
+   },
+   "solution": "RERES",
+   "alteration": {
+    "from": "SERRE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "reporters report inaccurately",
+         "at": 6,
+         "gives": "ERSRE",
+         "note": "the run E, R, S, R, E goes across the first two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Journalists get their facts wrong.",
+     "walkthrough": "'Press' looks like newspapers, but it is the verb: to squeeze together.",
+     "definitionFit": "An old verb meaning to crowd or squeeze close together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
    }
   },
   {
@@ -1199,6 +2147,43 @@
    "clue": {
     "text": "Sounds fit for use, but there's still a grouse",
     "enumeration": "4"
+   },
+   "solution": "RYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grouse",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RYPE",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "Sounds says the word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fit for use",
+       "at": 7,
+       "gives": "RIPE",
+       "note": "fruit that is fully mature is ready to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seems serviceable, yet someone goes on complaining.",
+     "walkthrough": "'Grouse' looks like a complaint; it is the game bird.",
+     "definitionFit": "This is the Norwegian name for the ptarmigan, a northern game bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grouse"
+    }
    }
   },
   {
@@ -1234,6 +2219,42 @@
    "label": "20",
    "clue": {
     "text": "I appear in the courts very seldom …"
+   },
+   "solution": "YERES",
+   "alteration": {
+    "from": "EYRES",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "courts",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "very seldom",
+       "at": 23,
+       "gives": "ERYSE",
+       "note": "the run E, R, Y, S, E goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A lawyer, or a law-abiding person, is rarely before the judge.",
+     "definitionFit": "These were the circuit sessions held by travelling judges in medieval England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1269,6 +2290,49 @@
    "label": "21",
    "clue": {
     "text": "… so lawsuits in Edinburgh are apt to lapse"
+   },
+   "solution": "PLAES",
+   "alteration": {
+    "from": "PLEAS",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lawsuits in Edinburgh",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "are apt to lapse",
+         "at": 27,
+         "gives": "LAPSE",
+         "note": "the last of these words supplies all five letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Scottish cases tend to be dropped.",
+     "walkthrough": "'In Edinburgh' matters: the sense of a legal action survives in Scots law.",
+     "definitionFit": "In Scots law this is the word for actions brought before a court."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1304,6 +2368,48 @@
    "label": "22",
    "clue": {
     "text": "Grant tenure of property at the sale price"
+   },
+   "solution": "ELAES",
+   "alteration": {
+    "from": "LEASE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grant tenure of property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "the sale price",
+         "at": 28,
+         "gives": "ESALE",
+         "note": "the run E, S, A, L, E goes across the first two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A landowner hands over occupation for what it would cost to buy.",
+     "definitionFit": "It means to let land or a building to a tenant for a fixed term."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1339,6 +2445,50 @@
    "label": "23",
    "clue": {
     "text": "The colour problem is a perennial talking-point"
+   },
+   "solution": "PIAES",
+   "alteration": {
+    "from": "SEPIA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "problem is a perennial talking-point",
+         "at": 11,
+         "gives": "ISAPE",
+         "note": "the run I, S, A, P, E goes across the middle three of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Race relations are always under discussion.",
+     "walkthrough": "The 'colour' is simply a pigment, not a matter of race.",
+     "definitionFit": "It is a brown pigment got from cuttlefish, familiar from old photographs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
    }
   },
   {
@@ -1353,6 +2503,29 @@
    "clue": {
     "text": "Wound a bull makes?",
     "enumeration": "5"
+   },
+   "solution": "PRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wound",
+      "at": 0,
+      "meaning": "a small puncture made by something sharp"
+     },
+     {
+      "text": "a bull",
+      "at": 6,
+      "meaning": "the centre spot of a target, called by an old archers' word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The picture is a goring; the 'bull' is the bull's-eye of a target.",
+     "definitionFit": "A puncture is a small injury, and the same word was once used for the mark at the centre of an archery target."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bull"
+    }
    }
   },
   {
@@ -1388,6 +2561,50 @@
    "label": "24",
    "clue": {
     "text": "This hotel is a respectable place, not a harem"
+   },
+   "solution": "RIAES",
+   "alteration": {
+    "from": "SERAI",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hotel",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "is a respectable place, not a harem",
+         "at": 11,
+         "gives": "ISARE",
+         "note": "the run I, S, A, R, E goes across the first three of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A manager defends the good name of his lodgings.",
+     "walkthrough": "The word can also mean a harem, which is the joke of the clue's ending.",
+     "definitionFit": "In the East this is an inn with a courtyard where caravans put up for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harem"
+    }
    }
   },
   {
@@ -1423,6 +2640,50 @@
    "label": "25",
    "clue": {
     "text": "Clubs where there is no restaurant …"
+   },
+   "solution": "INORS",
+   "alteration": {
+    "from": "IRONS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clubs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "where there is no restaurant",
+         "at": 6,
+         "gives": "ISNOR",
+         "note": "the run I, S, N, O, R goes across the last three of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Some members' establishments do not serve meals.",
+     "walkthrough": "The 'clubs' are not for members; they are in a golfer's bag.",
+     "definitionFit": "These are the golfer's metal-headed implements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clubs"
+    }
    }
   },
   {
@@ -1458,6 +2719,48 @@
    "label": "26",
    "clue": {
     "text": "… my grandfather considers worthy of contempt"
+   },
+   "solution": "CNORS",
+   "alteration": {
+    "from": "SCORN",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contempt",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "my grandfather considers worthy of",
+         "at": 2,
+         "gives": "RCONS",
+         "note": "the run R, C, O, N, S goes across the second and third of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An old man looks down on clubs that serve no food.",
+     "definitionFit": "Both are nouns for a feeling of utter disdain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1493,6 +2796,50 @@
    "label": "27",
    "clue": {
     "text": "High flier with dark ostentatious hair-style"
+   },
+   "solution": "KTORS",
+   "alteration": {
+    "from": "STORK",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "dark ostentatious hair-style",
+         "at": 16,
+         "gives": "RKOST",
+         "note": "the run R, K, O, S, T goes across the first two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An ambitious executive has a showy head of black hair.",
+     "walkthrough": "The 'high flier' is no ambitious person but a real one, with wings.",
+     "definitionFit": "It is a large long-legged bird that soars on migration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
    }
   },
   {
@@ -1528,6 +2875,48 @@
    "label": "28",
    "clue": {
     "text": "It is not long before we pass through the tunnel"
+   },
+   "solution": "HTORS",
+   "alteration": {
+    "from": "SHORT",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not long",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "before we pass through the tunnel",
+         "at": 15,
+         "gives": "STHRO",
+         "note": "the run S, T, H, R, O goes across the third and fourth of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A train will soon be going underground.",
+     "definitionFit": "Both describe something small in extent or brief in time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1542,6 +2931,61 @@
    "clue": {
     "text": "Does its burial follow distraught banter in heated surroundings?",
     "enumeration": "7"
+   },
+   "solution": "HATCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does its burial follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in says that one piece lies between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heated",
+       "at": 44,
+       "gives": "HET",
+       "note": "het is an old past form of heat, surviving in 'het up'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distraught",
+         "at": 23,
+         "note": "distraught means agitated or distracted, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "banter",
+         "at": 34,
+         "gives": "CHAT",
+         "note": "light informal talk"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if a funeral comes after frantic teasing in an overheated place.",
+     "walkthrough": "The burial is the figure of speech for making peace, which might well follow a heated quarrel. The anagram works on a synonym of 'banter', not on the word itself.",
+     "definitionFit": "Burying this small axe is the proverbial sign that a quarrel is over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "burial"
+    }
    }
   },
   {
@@ -1577,6 +3021,50 @@
    "label": "29",
    "clue": {
     "text": "The curse of the Vampire was a common myth"
+   },
+   "solution": "AWERS",
+   "alteration": {
+    "from": "SWEAR",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curse",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "of the Vampire was a common myth",
+         "at": 10,
+         "gives": "REWAS",
+         "note": "the run R, E, W, A, S goes across the third and fourth of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "People everywhere once believed in a bloodsucker's evil spell.",
+     "walkthrough": "The 'curse' is not a spell but bad language.",
+     "definitionFit": "To do this is to use bad language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curse"
+    }
    }
   },
   {
@@ -1612,6 +3100,43 @@
    "label": "30",
    "clue": {
     "text": "Undergarments not usually worn in the West Riding"
+   },
+   "solution": "TWERS",
+   "alteration": {
+    "from": "TREWS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undergarments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "West Riding",
+       "at": 38,
+       "gives": "WESTR",
+       "note": "the run W, E, S, T, R goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Yorkshire folk go without a certain kind of underwear.",
+     "walkthrough": "The West Riding was one of the three old divisions of Yorkshire, in northern England. The clothing is Scottish.",
+     "definitionFit": "These close-fitting tartan trousers or drawers can be worn beneath a kilt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1647,6 +3172,49 @@
    "label": "31",
    "clue": {
     "text": "The rhinoceros can make a nasty scratch on your car"
+   },
+   "solution": "COERS",
+   "alteration": {
+    "from": "SCORE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scratch on your car",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "The rhinoceros can make a nasty",
+         "at": 0,
+         "gives": "CEROS",
+         "note": "the run C, E, R, O, S stands at the end of the second of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A horned beast damages somebody's paintwork.",
+     "definitionFit": "To mark a surface with a cut line or notch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -1682,6 +3250,48 @@
    "label": "32",
    "clue": {
     "text": "Cavalry-officers hold frequent bottle-parties"
+   },
+   "solution": "HOERS",
+   "alteration": {
+    "from": "HORSE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cavalry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "officers hold frequent bottle-parties",
+         "at": 8,
+         "gives": "ERSHO",
+         "note": "the run E, R, S, H, O goes across the first two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Mounted soldiers are always throwing drunken gatherings.",
+     "definitionFit": "Mounted troops are collectively called this, as in 'foot' for infantry."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1695,6 +3305,48 @@
    "label": "33",
    "clue": {
     "text": "The same loaf of bread for breakfast and lunch"
+   },
+   "solution": "ELMSA",
+   "alteration": {
+    "from": "MEALS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breakfast and lunch",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "The same loaf of bread",
+         "at": 0,
+         "gives": "SAMEL",
+         "note": "the run S, A, M, E, L goes across the second and third of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone eats from one piece of baking twice in a day.",
+     "definitionFit": "These are two of the regular occasions for eating in a day."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1730,6 +3382,49 @@
    "label": "34",
    "clue": {
     "text": "The most dismal teetotaller drinks liquor occasionally"
+   },
+   "solution": "TLMSA",
+   "alteration": {
+    "from": "MALTS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drinks liquor occasionally",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "The most dismal teetotaller",
+         "at": 0,
+         "gives": "SMALT",
+         "note": "the run S, M, A, L, T goes across the last two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Even the gloomiest abstainer has a glass now and then.",
+     "walkthrough": "The answer is a rare verb use of a familiar brewing word.",
+     "definitionFit": "As a colloquial verb it means takes beer or similar drink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1765,6 +3460,48 @@
    "label": "35",
    "clue": {
     "text": "A medicine-man's astonishing and mysterious powers …"
+   },
+   "solution": "NAMSA",
+   "alteration": {
+    "from": "MANAS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mysterious powers",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "A medicine-man's astonishing",
+         "at": 0,
+         "gives": "MANSA",
+         "note": "the run M, A, N, S, A goes from the end of the second word into the next"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A tribal healer can do wonders.",
+     "definitionFit": "In Polynesian belief these are supernatural forces residing in people or things."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1800,6 +3537,49 @@
    "label": "36",
    "clue": {
     "text": "… induce a masochistic orgy on an exotic isle"
+   },
+   "solution": "OAMSA",
+   "alteration": {
+    "from": "SAMOA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exotic isle",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "induce a masochistic orgy on an",
+         "at": 2,
+         "gives": "AMASO",
+         "note": "the run A, M, A, S, O goes across the second and third of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A healer's magic sets off a painful party in the tropics.",
+     "definitionFit": "This is a Pacific island group, far from Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -1835,6 +3615,42 @@
    "label": "37",
    "clue": {
     "text": "Herbal dish prepared à la Suedoise"
+   },
+   "solution": "LDASA",
+   "alteration": {
+    "from": "SALAD",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herbal dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "prepared à la Suedoise",
+       "at": 12,
+       "gives": "DALAS",
+       "note": "the run D, A, L, A, S goes across these four words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Swedish-style recipe uses plenty of herbs.",
+     "definitionFit": "It is a cold mixture of green leaves and vegetables."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1870,6 +3686,44 @@
    "label": "38",
    "clue": {
     "text": "Sad to say, a domestic is no longer available daily"
+   },
+   "solution": "YDASA",
+   "alteration": {
+    "from": "ADAYS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daily",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "say, a domestic",
+       "at": 7,
+       "gives": "SAYAD",
+       "note": "the run S, A, Y, A, D goes across these three words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Householders can no longer find a cleaner who comes every morning.",
+     "walkthrough": "'Daily' was also a British name for a cleaning woman, which the surface plays on; here it is the adverb.",
+     "definitionFit": "An old adverb for 'every day', still heard inside 'nowadays'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
    }
   },
   {
@@ -1905,6 +3759,33 @@
    "label": "39",
    "clue": {
     "text": "This lake is as large as any in America"
+   },
+   "solution": "NYASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lake",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "as any",
+       "at": 22,
+       "note": "the five letters of these two words are used"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A stretch of water rivals the biggest in the United States.",
+     "definitionFit": "This is the old name of Lake Malawi in East Africa."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1941,6 +3822,43 @@
    "clue": {
     "text": "*Available from many London hosiers",
     "enumeration": "5"
+   },
+   "solution": "NYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Available from many London hosiers",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Available from",
+       "at": 1,
+       "note": "Available from says the letters can be got out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many London",
+       "at": 16,
+       "gives": "NYLON",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Stocking shops all over the capital have the goods.",
+     "walkthrough": "The whole clue, not just its last word, describes the answer: 'hosiers' alone would mean the sellers, not what they sell.",
+     "definitionFit": "Hosiers sell stockings, and this synthetic fibre is what stockings were made of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Available"
+    }
    }
   },
   {
@@ -1976,6 +3894,44 @@
    "label": "40",
    "clue": {
     "text": "If the test is as easy as that students will all pass"
+   },
+   "solution": "SYASA",
+   "alteration": {
+    "from": "ASSAY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "test",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "easy as",
+       "at": 18,
+       "gives": "ASYAS",
+       "note": "the run A, S, Y, A, S goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An exam is so simple that no one could fail.",
+     "walkthrough": "The 'test' is not a school exam but a trial of metal.",
+     "definitionFit": "It is a trial of a metal or ore to find its purity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "test"
+    }
    }
   },
   {
@@ -2011,6 +3967,49 @@
    "label": "41",
    "clue": {
     "text": "Mac's bonny baby'll wake the hoose wi' its crying"
+   },
+   "solution": "YLLWA",
+   "alteration": {
+    "from": "WALLY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bonny",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "baby'll wake the hoose wi' its crying",
+         "at": 12,
+         "gives": "YLLWA",
+         "note": "the run ... goes across the first two of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Scotsman's pretty infant is about to rouse the whole household.",
+     "walkthrough": "The Scots spelling of the clue ('hoose', 'wi'') is a fair hint that the answer is a Scots word.",
+     "definitionFit": "In Scots this adjective means handsome or fine."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -2046,6 +4045,50 @@
    "label": "42",
    "clue": {
     "text": "A permit is required to view all of the ancient monuments"
+   },
+   "solution": "OLLWA",
+   "alteration": {
+    "from": "ALLOW",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "permit",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "is required to view all of the ancient monuments",
+         "at": 9,
+         "gives": "WALLO",
+         "note": "the run W, A, L, L, O starts at the end of 'view' and ends in 'of'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Sightseers need a pass for the old ruins.",
+     "walkthrough": "The clue uses 'permit' as a noun; as a definition it is the verb.",
+     "definitionFit": "As a verb, to let something be done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "permit"
+    }
    }
   },
   {
@@ -2074,6 +4117,43 @@
    "clue": {
     "text": "*These wee bairns can gie ye some sauce!",
     "enumeration": "3"
+   },
+   "solution": "OYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These wee bairns",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "can gie ye",
+       "at": 18,
+       "note": "can give you says one thing may be turned into the other, here by taking a letter round to the far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some sauce",
+       "at": 29,
+       "gives": "SOY",
+       "note": "the salty brown condiment made from fermented beans"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheeky Scottish toddlers are apt to answer back.",
+     "walkthrough": "'Sauce' looks like cheek but is the bottled kind. The Scots wording points to a Scots word.",
+     "definitionFit": "In Scots an oy is a grandchild, so these are somebody's little ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sauce"
+    }
    }
   },
   {
@@ -2109,6 +4189,49 @@
    "label": "43",
    "clue": {
     "text": "You will need vertical as well as horizontal timbers"
+   },
+   "solution": "SELWA",
+   "alteration": {
+    "from": "WALES",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "timbers",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "You will need vertical as well as horizontal",
+         "at": 0,
+         "gives": "ASWEL",
+         "note": "the run A, S, W, E, L goes across the fifth and sixth of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A builder explains that beams must go both ways.",
+     "walkthrough": "These are the shipbuilder's timbers, not the country.",
+     "definitionFit": "These are the thick planks along the side of a ship."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -2144,6 +4267,44 @@
    "label": "44",
    "clue": {
     "text": "We learn to speak Scottish well in Edinburgh"
+   },
+   "solution": "EELWA",
+   "alteration": {
+    "from": "AWEEL",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well in Edinburgh",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "We learn",
+       "at": 0,
+       "gives": "WELEA",
+       "note": "the run W, E, L, E, A goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Students master the local speech in the Scottish capital.",
+     "walkthrough": "'In Edinburgh' signals a Scots word; the 'well' is the exclamation.",
+     "definitionFit": "This is the Scots exclamation for 'oh, very good then'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -2179,6 +4340,50 @@
    "label": "45",
    "clue": {
     "text": "Grass without weeds is what every gardener dreams of"
+   },
+   "solution": "THEWA",
+   "alteration": {
+    "from": "WHEAT",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "without weeds is what every gardener dreams of",
+         "at": 6,
+         "gives": "WHATE",
+         "note": "the run W, H, A, T, E goes across the fourth and fifth of these words"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Everyone with a lawn longs for it to be perfect.",
+     "walkthrough": "The 'grass' is not a lawn but a cereal crop.",
+     "definitionFit": "Botanically this cereal belongs to the same family as lawn plants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grass"
+    }
    }
   },
   {
@@ -2214,6 +4419,51 @@
    "label": "46",
    "clue": {
     "text": "A ware-house in England is not like a ware-house in New Zealand"
+   },
+   "solution": "RHEWA",
+   "alteration": {
+    "from": "WHARE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "house in New Zealand",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "A ware-house in England is not like a ware",
+         "at": 0,
+         "gives": "WAREH",
+         "note": "the run W, A, R, E, H goes across the hyphen of the second word"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A storage building differs from one country to another.",
+     "walkthrough": "Splitting 'ware-house' at its hyphen leaves a Maori dwelling in the last four words.",
+     "definitionFit": "It is the Maori word for a dwelling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ware-house"
+    }
    }
   },
   {
@@ -2249,6 +4499,42 @@
    "label": "47",
    "clue": {
     "text": "All species of caterpillar I know eat only leaves"
+   },
+   "solution": "OTEWA",
+   "alteration": {
+    "from": "AWETO",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "species of caterpillar",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "know eat",
+       "at": 29,
+       "gives": "OWEAT",
+       "note": "the run O, W, E, A, T goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A naturalist has seen grubs live on nothing but foliage.",
+     "definitionFit": "It is a New Zealand grub that is taken over by a parasitic fungus and turns plant-like."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -2284,6 +4570,42 @@
    "label": "48",
    "clue": {
     "text": "Some of the flats we inspected were unoccupied"
+   },
+   "solution": "STEWA",
+   "alteration": {
+    "from": "WASTE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unoccupied",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "flats we",
+       "at": 12,
+       "gives": "ATSWE",
+       "note": "the run A, T, S, W, E goes across these two words"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "House-hunters find several apartments standing empty.",
+     "definitionFit": "Said of land, it means empty and uncultivated."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -2324,6 +4646,81 @@
    "clue": {
     "text": "*Discover a bit at the beginning of Ecclesiastes in Sunday School bible-reading",
     "enumeration": "6"
+   },
+   "solution": "SORTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bible-reading",
+      "at": 66
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Discover",
+       "at": 1,
+       "note": "Discover says that something is to be found within"
+      },
+      {
+       "text": "in",
+       "at": 49,
+       "note": "in says that one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sunday School",
+       "at": 52,
+       "gives": "SS",
+       "note": "SS is the abbreviation for Sunday School"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "at",
+         "at": 16,
+         "note": "at places one piece next to the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a bit",
+         "at": 10,
+         "gives": "ORT",
+         "note": "an ort is an old word for a scrap or leftover"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "the beginning of",
+           "at": 19,
+           "note": "the beginning of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Ecclesiastes",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child finds a passage near the start of an Old Testament book during a church lesson.",
+     "walkthrough": "The reading is a form of fortune-telling: a passage of the Bible, Virgil or Homer picked at random.",
+     "definitionFit": "This is divination by opening a book such as the Bible and reading a passage chosen by chance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -2356,6 +4753,48 @@
    "clue": {
     "text": "Take away from cast its moral quality",
     "enumeration": "4"
+   },
+   "solution": "THEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "its moral quality",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away from",
+       "at": 5,
+       "note": "away from says that a piece is removed from another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast",
+       "at": 15,
+       "gives": "THREW",
+       "note": "flung, in the past tense"
+      },
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, 'take', at the head of a prescription"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strip a group of actors of its virtue.",
+     "walkthrough": "'Take' is not the instruction here but the thing removed: the R of old prescriptions. The sense of the answer is an archaic one.",
+     "definitionFit": "In old use this word meant a custom, or a trait of character, before it came to mean muscle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -2384,6 +4823,48 @@
    "clue": {
     "text": "*Exotic bird dispenses with Yankee boyfriends for gentleman",
     "enumeration": "3"
+   },
+   "solution": "SIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gentleman",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dispenses with",
+       "at": 13,
+       "note": "dispenses with means does without, so that piece is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exotic bird",
+       "at": 1,
+       "gives": "SIRGANG",
+       "note": "the sirgang is a green crow-like bird of Asia"
+      },
+      {
+       "words": "Yankee boyfriends",
+       "at": 28,
+       "gives": "GANG",
+       "note": "an American's set of male pals, who go about as a group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glamorous woman drops her American admirers for someone with better manners.",
+     "walkthrough": "'Bird' suggests a woman, but it is a real one: an Asian relative of the magpie.",
+     "definitionFit": "Both are polite terms for a man, the first of them used when addressing him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -2412,6 +4893,49 @@
    "clue": {
     "text": "*I'm in a slight state. That's enough of that!",
     "enumeration": "3"
+   },
+   "solution": "VIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's enough of that!",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a slight state",
+       "at": 8,
+       "gives": "VA",
+       "note": "VA is the short form of Virginia, so the state is 'slight'"
+      },
+      {
+       "words": "I'm",
+       "at": 1,
+       "gives": "I",
+       "note": "the speaker is I, with the verb not counted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody a little upset calls a halt.",
+     "walkthrough": "The 'slight state' is an American one cut down to its abbreviation. The answer is an old interjection, not the modern preposition.",
+     "definitionFit": "As an old exclamation this was used to dismiss a subject or cut off an argument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -2444,6 +4968,34 @@
    "clue": {
     "text": "*Blue and white flower",
     "enumeration": "4"
+   },
+   "solution": "NILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue and white flower",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blue and white flower",
+       "at": 1,
+       "note": "a flower can be a thing that flows; blue and white name its two great branches, which meet at Khartoum"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flower' looks like a plant but means something that flows.",
+     "definitionFit": "The river has two main tributaries, called the Blue and the White."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -2472,6 +5024,49 @@
    "clue": {
     "text": "It's duplicity, beside taking in the weak",
     "enumeration": "3"
+   },
+   "solution": "TWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "duplicity",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 23,
+       "note": "taking in means enclosing, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beside",
+       "at": 16,
+       "gives": "TO",
+       "note": "close against, as in 'cheek to cheek'"
+      },
+      {
+       "words": "the weak",
+       "at": 33,
+       "gives": "W",
+       "note": "W is the abbreviation for weak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is deceitful to cheat the vulnerable as well.",
+     "walkthrough": "'Duplicity' looks like deceit; it is meant literally, as the state of being double.",
+     "definitionFit": "Duplicity in its literal sense is doubleness, the state of being a pair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duplicity"
+    }
    }
   },
   {
@@ -2504,6 +5099,49 @@
    "clue": {
     "text": "Old consort wanted by a copper. There's a song about it",
     "enumeration": "4"
+   },
+   "solution": "LADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old consort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 47,
+       "note": "about it says that one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a song",
+       "at": 40,
+       "gives": "LAY",
+       "note": "a lay is a ballad or short narrative poem"
+      },
+      {
+       "words": "a copper",
+       "at": 22,
+       "gives": "D",
+       "note": "d was the abbreviation for the old British penny, a copper coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police are after someone's former partner, and a ballad has been written of the affair.",
+     "walkthrough": "The 'copper' is a coin, not a policeman; the pre-decimal British penny was written d, from the Latin denarius.",
+     "definitionFit": "An old-fashioned way to speak of a man's wife, as in 'your good lady'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -2532,6 +5170,44 @@
    "clue": {
     "text": "*Goddess of the dead and most of the Underworld",
     "enumeration": "3"
+   },
+   "solution": "HEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess of the dead",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "most of",
+       "at": 25,
+       "note": "most of says that the last letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Underworld",
+       "at": 33,
+       "gives": "HELL",
+       "note": "the abode of the damned"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity rules over departed souls and nearly all of their realm.",
+     "definitionFit": "In Norse myth she is Loki's daughter, who rules the realm of those who did not die in battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underworld"
+    }
    }
   },
   {
@@ -2564,6 +5240,61 @@
    "clue": {
     "text": "*Yorkshire and England openers embracing at the wicket years ago",
     "enumeration": "4"
+   },
+   "solution": "YATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wicket years ago",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 31,
+       "note": "embracing means holding in the arms, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 23,
+         "note": "openers are the letters that come first in each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yorkshire",
+         "at": 1
+        },
+        {
+         "words": "England",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two opening batsmen from county and country once hugged on the cricket pitch.",
+     "walkthrough": "The cricket is a disguise: this 'wicket' is a small gate, and 'years ago' marks an old spelling.",
+     "definitionFit": "A wicket is a small gate, and this is an old or dialect form of that word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wicket"
+    }
    }
   },
   {
@@ -2596,6 +5327,42 @@
    "clue": {
     "text": "*Rows developing on account of learned society",
     "enumeration": "4"
+   },
+   "solution": "OARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rows",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on account of",
+       "at": 17,
+       "gives": "OA",
+       "note": "o/a is a commercial abbreviation for on account of"
+      },
+      {
+       "words": "learned society",
+       "at": 31,
+       "gives": "RS",
+       "note": "RS is the Royal Society, the British academy of science"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Academics are to blame for arguments breaking out.",
+     "walkthrough": "'Rows' looks like quarrels, but it is the verb for moving a boat.",
+     "definitionFit": "As a verb this means propels a boat through the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rows"
+    }
    }
   },
   {
@@ -2628,6 +5395,29 @@
    "clue": {
     "text": "*Armour plate is unsatisfactory",
     "enumeration": "4"
+   },
+   "solution": "LAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armour plate",
+      "at": 1,
+      "meaning": "a thin overlapping piece of metal in a suit of armour"
+     },
+     {
+      "text": "unsatisfactory",
+      "at": 17,
+      "meaning": "weak and unconvincing, like a poor excuse"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The plate sense is rare and has nothing to do with limping; it comes from the Latin lamina, a thin sheet.",
+     "definitionFit": "It names a thin metal plate in a suit of armour, and it also describes an excuse that fails to convince."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -2668,6 +5458,64 @@
    "clue": {
     "text": "Do their medicinal properties involve submerging three times in the surf (there's no end to it!)?",
     "enumeration": "6"
+   },
+   "solution": "WATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do their medicinal properties involve submerging three times in the surf (there's no end to it!)?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "submerging",
+       "at": 38,
+       "note": "submerging means plunging under, so one piece goes down inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "there's no end to it",
+         "at": 74,
+         "note": "no end says that the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the surf",
+         "at": 64,
+         "gives": "WASH",
+         "note": "the wash is the surge of breaking waves"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "three times",
+       "at": 49,
+       "gives": "TER",
+       "note": "ter is Latin for thrice, used in prescriptions"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A patient wonders if a seaside cure means repeated duckings in the breakers.",
+     "walkthrough": "The whole clue doubles as the definition: people take a cure by drinking or bathing at a spa.",
+     "definitionFit": "A spa's mineral springs are taken for health, by drinking or by bathing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -2696,6 +5544,29 @@
    "clue": {
     "text": "*Swell marine",
     "enumeration": "3"
+   },
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swell",
+      "at": 1,
+      "meaning": "the heaving motion of the waves"
+     },
+     {
+      "text": "marine",
+      "at": 7,
+      "meaning": "belonging to the ocean, as in marine birds"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as praise for a fine soldier, but both words belong to the ocean.",
+     "definitionFit": "A heavy swell is a rough one of these, and as an adjective before a noun it means of the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swell"
+    }
    }
   }
  ]
