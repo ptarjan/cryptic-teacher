@@ -1437,8 +1437,6 @@ def _jigsaw_build(record, answers):
         puzzle["preamble"] = record["preamble"]
     if record.get("bars"):
         puzzle["bars"] = list(record["bars"])
-    if full := _counted_over(puzzle, parts, answers):
-        puzzle["preambleGrants"] = full
     puzzle["_parts"] = parts
     _mark_mirror(puzzle, record)
     return puzzle, []
@@ -1626,6 +1624,9 @@ def promote_with_parts(record, answers, **bounds):
     if problems:
         return None, {}, problems
     parts = puzzle.pop("_parts", {})
+    # Said here, not by one builder: every jigsaw filer's answers may be cut at their squares.
+    if parts and (full := _counted_over(puzzle, parts, answers)):
+        puzzle["preambleGrants"] = full
     puzzle["source"] = {**puzzle["source"], "acquiredOn": record["source"]["acquiredOn"]}
     # What a person or a check said of one clue stays on its entry: the words the paper prints odd (asPrinted), and
     # that words it shares with another clue are printed on both (printedRepeat).
