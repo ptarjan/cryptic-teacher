@@ -40,6 +40,13 @@
    "words": "Themeword A has three variations, Themewords B and C have two each, all unclued"
   }
  ],
+ "messages": [
+  {
+   "text": "PLEASE TO REMEMBER THE FIFTH OF NOVEMBER",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -68,8 +75,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "44 entries, 103 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -83,6 +96,12 @@
     "text": "Variation C",
     "enumeration": "5",
     "printedTwice": true
+   },
+   "solution": "PATCH",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Variation C\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: PATCH is a synonym of Themeword C, PLOT",
+    "clue": "Variation C",
+    "answer": "PATCH"
    }
   },
   {
@@ -96,6 +115,61 @@
    "clue": {
     "text": "Clasp on un-English hat and collars",
     "enumeration": "7"
+   },
+   "solution": "BERTHAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collars",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on tells you that one piece is attached to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "un-English hat",
+       "at": 9,
+       "gives": "BERT",
+       "note": "a beret is a soft, round, flat hat; un-English takes out E, the abbreviation for English"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Clasp",
+         "at": 0,
+         "gives": "HASP",
+         "note": "a hasp is a hinged clasp for a door or lid; its P is the letter this clue has to spare"
+        },
+        {
+         "gives": "P"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is fastening a foreign hat and some collars.",
+     "walkthrough": "'Un-English' seems to call for a foreign word for a hat, but it only strikes out the abbreviation for English.",
+     "definitionFit": "These are deep falling collars, often of lace, worn on a low-necked dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clasp"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -109,6 +183,72 @@
    "clue": {
     "text": "Brown or red rag must be wrapped round — note this carefully — pot",
     "enumeration": "8"
+   },
+   "solution": "SUNBURNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown or red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must be wrapped round",
+       "at": 17,
+       "note": "something wrapped round goes on the outside, enclosing what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "rag",
+         "at": 13,
+         "gives": "SLUT",
+         "note": "slut is an old word for a rag dipped in fat and burnt as a candle; its L is the letter this clue has to spare"
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "note this carefully",
+         "at": 41,
+         "gives": "NB",
+         "note": "NB, from the Latin nota bene, means note well"
+        },
+        {
+         "words": "pot",
+         "at": 63,
+         "gives": "URN",
+         "note": "an urn is a large pot or vase"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for protecting a pot: wrap it in a coloured cloth.",
+     "walkthrough": "'Red rag' looks like one phrase, as shown to a bull, but the colour belongs to the definition and only the cloth to the wordplay.",
+     "definitionFit": "Skin that has had too long in the sun turns one of these two colours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -122,6 +262,82 @@
    "clue": {
     "text": "Gas needed for duck with chopped eel: brandy's served later",
     "enumeration": "7"
+   },
+   "solution": "OLEFINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gas needed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "duck",
+       "at": 15,
+       "gives": "O",
+       "note": "a duck is a cricket score of nought, which looks like the letter O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "served later",
+         "at": 47,
+         "note": "served later means that this piece comes after the others"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "chopped",
+           "at": 25,
+           "note": "chopped means cut up, so the letters are put in a different order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "eel",
+           "at": 33
+          }
+         ]
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "brandy's",
+           "at": 38,
+           "gives": "FINE",
+           "note": "fine is French brandy, as in fine champagne; its E is the letter this clue has to spare"
+          },
+          {
+           "gives": "E"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook needs fuel for a dish of duck and eel, with brandy to follow.",
+     "walkthrough": "The cooking scene makes the first word look like fuel for a stove, where the chemist's sense is wanted.",
+     "definitionFit": "Any hydrocarbon of the ethylene series counts, and the lightest of them are gases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -135,6 +351,61 @@
    "clue": {
     "text": "False image I'll have to treat indeed",
     "enumeration": "4"
+   },
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False image",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 17,
+       "note": "to have something is to hold it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "I'll",
+         "at": 12,
+         "gives": "AIL",
+         "note": "ignore the apostrophe and this is ill, a noun for a trouble or ailment, for which ail is an old word; its A is the letter this clue has to spare"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "to treat indeed",
+       "at": 22,
+       "gives": "DO",
+       "note": "split the last word as 'in deed': to treat in deed is to act, or do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resolves to deal with a misleading picture.",
+     "walkthrough": "Punctuation is there to mislead: drop the apostrophe from 'I'll', and put a space into 'indeed'.",
+     "definitionFit": "A statue worshipped as a god is a representation of a false deity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I'll"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -148,6 +419,90 @@
    "clue": {
     "text": "Meal a Mexican's begun, having sprinkled salt all round",
     "enumeration": "5"
+   },
+   "solution": "TAMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "all round",
+       "at": 46,
+       "note": "all round says that one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "having sprinkled",
+         "at": 24,
+         "note": "sprinkled means scattered about, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "salt",
+           "at": 41
+          },
+          {
+           "gives": "S"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "begun",
+           "at": 17,
+           "note": "begun points to the start of a word, its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Mexican's",
+           "at": 7
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Mexican seasons the food thoroughly and starts eating.",
+     "walkthrough": "The S of 'salt' is the letter this clue has to spare. The nationality in the surface is a fair nudge towards the cuisine.",
+     "definitionFit": "It is a Mexican dish of seasoned meat and crushed maize, steamed in a corn husk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sprinkled"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -161,6 +516,60 @@
    "clue": {
     "text": "Abroad, father posted a gift here",
     "enumeration": "7"
+   },
+   "solution": "PRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gift",
+      "at": 22,
+      "meaning": "something given, on a birthday for example"
+     },
+     {
+      "text": "here",
+      "at": 29,
+      "meaning": "in this place, as said at a roll-call"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Abroad, father",
+         "at": 0,
+         "gives": "PERE",
+         "note": "father in another country, France, is père; one E is the letter this clue has to spare"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "posted",
+       "at": 15,
+       "gives": "SENT",
+       "note": "posted means sent by mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father overseas has mailed something nice to this address.",
+     "walkthrough": "The clue gives two meanings at its end, 'a gift' and 'here', as well as the wordplay.",
+     "definitionFit": "One word covers both something given and being in attendance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "posted"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -175,6 +584,12 @@
     "text": "Variation A",
     "enumeration": "8",
     "printedTwice": true
+   },
+   "solution": "CHARCOAL",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Variation A\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: CHARCOAL is an ingredient of Themeword A, GUNPOWDER",
+    "clue": "Variation A",
+    "answer": "CHARCOAL"
    }
   },
   {
@@ -189,6 +604,12 @@
     "text": "Variation C",
     "enumeration": "5",
     "printedTwice": true
+   },
+   "solution": "STEEP",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Variation C\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: STEEP is a sense of Themeword C, PLOT (Scots, to scald or steep)",
+    "clue": "Variation C",
+    "answer": "STEEP"
    }
   },
   {
@@ -202,6 +623,70 @@
    "clue": {
     "text": "It's disappointing to delay completion of road in urban area",
     "enumeration": "7"
+   },
+   "solution": "LETDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's disappointing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to delay",
+       "at": 19,
+       "gives": "LET",
+       "note": "let is an old verb meaning to hinder, as in 'without let or hindrance'"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "completion of",
+         "at": 28,
+         "note": "the completion of a word is its end, the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "urban area",
+         "at": 50,
+         "gives": "TOWN",
+         "note": "a town is a built-up area; its T is the letter this clue has to spare"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents are fed up that the new city bypass is running late.",
+     "walkthrough": "'Let' now usually means allow, but the older sense, to hinder, is almost its opposite.",
+     "definitionFit": "An anticlimax, something that fails to live up to hopes, is a disappointing thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "completion"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -215,6 +700,69 @@
    "clue": {
     "text": "Field is beset by treacherous hoar",
     "enumeration": "5"
+   },
+   "solution": "ARISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "beset by",
+       "at": 9,
+       "note": "beset by means surrounded by, so one piece has another on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treacherous",
+         "at": 18,
+         "note": "treacherous means not to be trusted, so the letters cannot be taken in the order shown"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "hoar",
+           "at": 30
+          },
+          {
+           "gives": "O"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous frost lies all over the farmland.",
+     "walkthrough": "The O of 'hoar' is the letter this clue has to spare.",
+     "definitionFit": "It is an English dialect word, also spelt arrish, for a stubble field."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treacherous"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -228,6 +776,43 @@
    "clue": {
     "text": "You need a little water for a swim",
     "enumeration": "3"
+   },
+   "solution": "DIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a swim",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "You need a little water",
+       "at": 0,
+       "gives": "DRIP",
+       "note": "a little water is a drip, a single falling drop, and 'You need' introduces it; its R is the letter this clue has to spare"
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Advice to a bather: the pool needs something in it.",
+     "definitionFit": "A quick bathe in the sea or a pool goes by this short name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "little"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -241,6 +826,71 @@
    "clue": {
     "text": "Failure: French class has got about no marks at all",
     "enumeration": "5"
+   },
+   "solution": "FROST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Failure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has got about",
+       "at": 22,
+       "note": "has got about means has around it, so these letters surround another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "French",
+         "at": 9,
+         "gives": "FR"
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "class",
+           "at": 16,
+           "gives": "SET",
+           "note": "a set is a group of pupils taught together; its E is the letter this clue has to spare"
+          },
+          {
+           "gives": "E"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "words": "no marks at all",
+       "at": 36,
+       "gives": "O",
+       "note": "no marks is a score of nought, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A language lesson goes badly: every pupil scores zero.",
+     "walkthrough": "The surface reads as one school disaster, but 'French' and 'class' are separate pieces.",
+     "definitionFit": "In slang, a play or party that falls flat is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -255,6 +905,12 @@
     "text": "Variation A",
     "enumeration": "7",
     "printedTwice": true
+   },
+   "solution": "SULPHUR",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Variation A\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: SULPHUR is an ingredient of Themeword A, GUNPOWDER",
+    "clue": "Variation A",
+    "answer": "SULPHUR"
    }
   },
   {
@@ -268,6 +924,44 @@
    "clue": {
     "text": "Backbone is to give mother a turn",
     "enumeration": "5"
+   },
+   "solution": "SPINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Backbone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "to give mother a turn",
+       "at": 12,
+       "gives": "SPINMA",
+       "note": "to give something a turn is to spin it, and mother is ma; the M is the letter this clue has to spare"
+      },
+      {
+       "gives": "M"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "It takes courage to startle one's mother.",
+     "walkthrough": "To 'give someone a turn' is British for giving them a shock; here the turn is a literal rotation.",
+     "definitionFit": "This is the Latin and anatomical term for the spinal column."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -281,6 +975,66 @@
    "clue": {
     "text": "Trust Common Market fixer's turnover",
     "enumeration": "8"
+   },
+   "solution": "RELIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turnover",
+       "at": 28,
+       "note": "to turn something over is to reverse it, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "Common Market",
+           "at": 6,
+           "gives": "EEC",
+           "note": "the Common Market was the European Economic Community, EEC; one E is the letter this clue has to spare"
+          },
+          {
+           "gives": "E"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "fixer's",
+         "at": 20,
+         "gives": "NAILER",
+         "note": "a nailer is someone who fastens things with nails"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have faith in the volume of business done by a European wheeler-dealer.",
+     "walkthrough": "The surface is all business, with 'Trust' as a command and 'turnover' as sales.",
+     "definitionFit": "Dependence on someone is confidence placed in them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -294,6 +1048,12 @@
    "clue": {
     "text": "Themeword B",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Themeword B\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: TREASON completes the quotation the spare letters begin",
+    "clue": "Themeword B",
+    "answer": "TREASON"
    }
   },
   {
@@ -307,6 +1067,61 @@
    "clue": {
     "text": "Table where you see players together at one time",
     "enumeration": "5"
+   },
+   "solution": "MENSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "where you see",
+       "at": 6,
+       "note": "where you see introduces the parts that are found side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "players",
+       "at": 20,
+       "gives": "MEN",
+       "note": "men are the pieces used in a board game, or the members of a team"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "together at one time",
+         "at": 28,
+         "gives": "SAM",
+         "note": "sam is an obsolete word for together, used by Spenser, so it meant this at one time; its M is the letter this clue has to spare"
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gamblers or diners are all gathered around the same piece of furniture.",
+     "walkthrough": "'At one time' seems to mean simultaneously, but it marks a word as obsolete.",
+     "definitionFit": "This is Latin for the piece of furniture, and the name of a southern constellation representing one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -320,6 +1135,52 @@
    "clue": {
     "text": "Debauchery from Eve (Old Testament)",
     "enumeration": "4"
+   },
+   "solution": "RIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Debauchery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Eve",
+         "at": 16,
+         "gives": "RIB",
+         "note": "in Genesis, Eve was made from one of Adam's ribs, so she is a rib; its B is the letter this clue has to spare"
+        },
+        {
+         "gives": "B"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "Old Testament",
+       "at": 21,
+       "gives": "OT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first woman in the Bible is blamed for loose living.",
+     "walkthrough": "'Rib' is an old humorous word for a wife, from the story of Adam.",
+     "definitionFit": "An older sense of the word is wild, dissolute living or revelry."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -333,6 +1194,63 @@
    "clue": {
     "text": "Notion of what can be drawn with pen and ruler about centre of pages",
     "enumeration": "7"
+   },
+   "solution": "INKLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "what can be drawn with pen and ruler",
+         "at": 10,
+         "gives": "INKLINE",
+         "note": "a pen and a ruler together produce an ink line; its E is the letter this clue has to spare"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 53,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pages",
+         "at": 63
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone imagines a diagram in the middle of a notebook.",
+     "definitionFit": "A faint idea or vague suspicion of something is a notion of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -346,6 +1264,61 @@
    "clue": {
     "text": "There's a market in sewage — petroleum",
     "enumeration": "8"
+   },
+   "solution": "STONEOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "petroleum",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sewage",
+       "at": 20,
+       "gives": "SOIL",
+       "note": "soil can mean sewage, as in night soil or a soil pipe"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "There's a market",
+         "at": 0,
+         "gives": "TRONE",
+         "note": "a tron or trone is a Scots word for a public weighing machine and so for the market place where it stood; its R is the letter this clue has to spare"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waste is worth money, because fuel can be made from it.",
+     "walkthrough": "'Market' is the hard word: Glasgow's Trongate and Edinburgh's Tron Kirk keep the Scots term alive.",
+     "definitionFit": "Mineral fuel from underground is literally rock fuel: the Latin petra means rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -359,6 +1332,66 @@
    "clue": {
     "text": "Disease making skin turn red",
     "enumeration": "7"
+   },
+   "solution": "LEPROSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 20,
+         "note": "turn tells you to turn letters round, so that they run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "skin",
+           "at": 15,
+           "gives": "PELT",
+           "note": "a pelt is the skin of an animal; its T is the letter this clue has to spare"
+          },
+          {
+           "gives": "T"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "words": "red",
+       "at": 25,
+       "gives": "ROSY",
+       "note": "rosy means pink or reddish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An illness brings its victim out in a rash.",
+     "walkthrough": "The surface is close to the truth, since this illness does affect the skin.",
+     "definitionFit": "It is a chronic bacterial infection that damages skin and nerves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -372,6 +1405,58 @@
    "clue": {
     "text": "Punish almost entire class",
     "enumeration": "5"
+   },
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "class",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost entire",
+         "at": 7,
+         "note": "almost entire says that a word is nearly complete, lacking its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Punish",
+         "at": 0,
+         "gives": "CHASTEN",
+         "note": "to chasten is to punish or discipline; its H is the letter this clue has to spare"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A teacher puts nearly all the pupils in detention.",
+     "walkthrough": "The class is social, not a roomful of pupils.",
+     "definitionFit": "A hereditary social rank, as in Hindu society, is a division of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -385,6 +1470,12 @@
    "clue": {
     "text": "Themeword C",
     "enumeration": "4"
+   },
+   "solution": "PLOT",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Themeword C\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: PLOT completes the quotation the spare letters begin",
+    "clue": "Themeword C",
+    "answer": "PLOT"
    }
   },
   {
@@ -398,6 +1489,61 @@
    "clue": {
     "text": "Vast room having wings, open to all inside",
     "enumeration": "4"
+   },
+   "solution": "AULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vast room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 36,
+       "note": "inside shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "wings",
+         "at": 17,
+         "gives": "ALAE",
+         "note": "alae is the Latin and biological plural for wings; its E is the letter this clue has to spare"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "open to all",
+       "at": 24,
+       "gives": "U",
+       "note": "U is the film certificate for universal, suitable for all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great public building has extensions on either side.",
+     "walkthrough": "U was the British film rating for a picture anyone could see.",
+     "definitionFit": "It is the Latin name for a great hall, used of those in German universities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wings"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -411,6 +1557,53 @@
    "clue": {
     "text": "The fact I'm getting involved shows this is that kind of puzzle",
     "enumeration": "8"
+   },
+   "solution": "THEMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this is that kind of puzzle",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "getting involved",
+       "at": 13,
+       "note": "involved can mean tangled, so the letters get mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "The fact I'm",
+         "at": 0
+        },
+        {
+         "gives": "F"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver's own participation reveals what sort of challenge it is.",
+     "walkthrough": "'This' is the very crossword you are solving. The F of 'fact' is the letter this clue has to spare.",
+     "definitionFit": "A crossword whose unclued entries share one subject is described in this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "involved"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "F"
+    }
    }
   },
   {
@@ -424,6 +1617,73 @@
    "clue": {
     "text": "Depression shown by old bus-conductor collecting fare, we hear",
     "enumeration": "6"
+   },
+   "solution": "CAFARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "collecting",
+         "at": 38,
+         "note": "to collect is to take in, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old bus-conductor",
+         "at": 20,
+         "gives": "CAD",
+         "note": "cad was a nineteenth-century word for the conductor of a horse bus"
+        },
+        {
+         "op": "homophone",
+         "spelt": "FAIR",
+         "indicators": [
+          {
+           "text": "we hear",
+           "at": 55,
+           "note": "we hear means a word is taken as it sounds, not as it is spelt"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fare",
+           "at": 49,
+           "gives": "FARE",
+           "note": "the price of a ride; the spelling it is swapped for has an I, the letter this clue has to spare"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A retired bus employee sounds miserable taking the money.",
+     "definitionFit": "It is a French word, borrowed into English, for melancholy or the blues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collecting"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -437,6 +1697,12 @@
    "clue": {
     "text": "Themeword A",
     "enumeration": "9"
+   },
+   "solution": "GUNPOWDER",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Themeword A\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: GUNPOWDER completes the quotation the spare letters begin",
+    "clue": "Themeword A",
+    "answer": "GUNPOWDER"
    }
   },
   {
@@ -453,6 +1719,54 @@
     "asPrinted": [
      "bordelaise"
     ]
+   },
+   "solution": "EBOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archbishop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "tucking into",
+         "at": 11,
+         "note": "to be tucked into something is to be lodged within it, so look inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beef ' bordelaise",
+         "at": 24,
+         "gives": "EFBOR"
+        }
+       ]
+      },
+      {
+       "gives": "F"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A senior churchman enjoys a French dish.",
+     "walkthrough": "The F of 'beef' is the letter this clue has to spare. The Archbishop of York signs himself with the Latin short form of his see.",
+     "definitionFit": "It is short for Eboracensis, 'of York', the official signature of the prelate there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tucking"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "F"
+    }
    }
   },
   {
@@ -466,6 +1780,60 @@
    "clue": {
     "text": "Most harsh examination of complexion",
     "enumeration": "6"
+   },
+   "solution": "RUDEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most harsh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 23,
+       "note": "of reverses the order here: an examination of X is an X examination"
+      }
+     ],
+     "parts": [
+      {
+       "words": "complexion",
+       "at": 26,
+       "gives": "RUD",
+       "note": "rud is an old word for redness, or a ruddy colour of the face"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "examination",
+         "at": 11,
+         "gives": "TEST",
+         "note": "a test is an examination; one T is the letter this clue has to spare"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's skin is inspected without mercy.",
+     "walkthrough": "'Most harsh' seems to describe the examination, but it is a separate superlative.",
+     "definitionFit": "Something crude and rough, such as a shock, can be called harsh, and this is the superlative."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -479,6 +1847,71 @@
    "clue": {
     "text": "Jet black substance covering tatty shirt",
     "enumeration": "7"
+   },
+   "solution": "TRISTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 20,
+       "note": "covering means lying over and around, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black substance",
+       "at": 4,
+       "gives": "TAR",
+       "note": "tar is the thick black stuff used on roads"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tatty",
+         "at": 29,
+         "note": "tatty means ragged and untidy, so the letters are in disarray"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "shirt",
+           "at": 35
+          },
+          {
+           "gives": "H"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dark stuff has been smeared on a ragged garment.",
+     "walkthrough": "'Jet black' looks like one colour; split it, and the first word is an aircraft. The H of 'shirt' is the letter this clue has to spare.",
+     "definitionFit": "The Lockheed L-1011 was a wide-bodied airliner with three engines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jet"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -493,6 +1926,34 @@
     "text": "Variation B",
     "enumeration": "7",
     "printedTwice": true
+   },
+   "solution": "ATONERS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Variation",
+       "at": 0,
+       "note": "a variation is a changed form of something, so the letters are put in a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "B",
+       "at": 10,
+       "gives": "TREASON",
+       "note": "B stands for Themeword B, entered at 33 across, which the preamble says this light varies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Atoners are people who make amends, and the word is an anagram of its theme-word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -506,6 +1967,12 @@
    "clue": {
     "text": "Variation A",
     "enumeration": "9"
+   },
+   "solution": "SALTPETRE",
+   "annotationWithheld": {
+    "why": "the paper prints only \"Variation A\", a label sending the solver to the preamble, so there is no definition or wordplay to give; the check does not know this label as a pointer and refuses definedByPreamble without wordplay. The answer fits the theme: SALTPETRE is an ingredient of Themeword A, GUNPOWDER",
+    "clue": "Variation A",
+    "answer": "SALTPETRE"
    }
   },
   {
@@ -519,6 +1986,52 @@
    "clue": {
     "text": "Secluded mountain-pass in the South",
     "enumeration": "9"
+   },
+   "solution": "CLAUSTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secluded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "mountain-pass",
+         "at": 9,
+         "gives": "COL",
+         "note": "a col is a pass between two peaks; its O is the letter this clue has to spare"
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "in the South",
+       "at": 23,
+       "gives": "AUSTRAL",
+       "note": "austral means southern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely route crosses the hills of a warm region.",
+     "definitionFit": "It means like a cloister, shut away from the world."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -532,6 +2045,57 @@
    "clue": {
     "text": "Plant is found in temple",
     "enumeration": "5"
+   },
+   "solution": "ANISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 9,
+       "note": "found in shows that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "temple",
+         "at": 18,
+         "gives": "FANE",
+         "note": "a fane is an old or poetic word for a temple; its F is the letter this clue has to spare"
+        },
+        {
+         "gives": "F"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "is",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrub is growing in a place of worship.",
+     "definitionFit": "It is an umbelliferous herb whose seeds taste of liquorice."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "F"
+    }
    }
   },
   {
@@ -545,6 +2109,87 @@
    "clue": {
     "text": "A French lupin withers in lichen, half-powdery",
     "enumeration": "9"
+   },
+   "solution": "LUPULINIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "powdery",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 34,
+         "note": "half says that only part of a word is wanted, its first three letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lichen",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "withers",
+         "at": 15,
+         "note": "to wither is to shrivel and lose shape, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "A French",
+           "at": 0,
+           "gives": "UN",
+           "note": "un is the French word for a"
+          },
+          {
+           "gives": "N"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "lupin",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden flower from across the Channel dies under a dusty growth.",
+     "walkthrough": "'Half-powdery' looks like one description of the lichen, but each word has its own job. One N is the letter this clue has to spare.",
+     "definitionFit": "The adjective comes from lupulin, the yellow dust found on hop cones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -558,6 +2203,65 @@
    "clue": {
     "text": "Privy to unruly noise empty heads made",
     "enumeration": "8"
+   },
+   "solution": "JOHNNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty heads",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Privy",
+       "at": 0,
+       "gives": "JOHN",
+       "note": "a privy is a lavatory, and john is American slang for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unruly",
+         "at": 9,
+         "note": "unruly means disorderly, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "noise",
+           "at": 16
+          },
+          {
+           "gives": "O"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in on the racket that some silly people were making.",
+     "walkthrough": "'Privy to' looks like 'in on the secret of', but a privy is also a lavatory. The O of 'noise' is the letter this clue has to spare.",
+     "definitionFit": "It is a dated British name for idle, foolish young men about town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Privy"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -571,6 +2275,54 @@
    "clue": {
     "text": "Vicar's worship not accepted: further action needed",
     "enumeration": "7"
+   },
+   "solution": "REPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "further action needed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Vicar's",
+         "at": 0,
+         "gives": "REV",
+         "note": "Rev is short for Reverend, a clergyman's title; its V is the letter this clue has to spare"
+        },
+        {
+         "gives": "V"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "worship not accepted",
+       "at": 8,
+       "gives": "PRISE",
+       "note": "to praise God is to worship; not accepted takes out A, the abbreviation for accepted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman's services are turned down, so the matter must be pursued.",
+     "walkthrough": "'Not accepted' reads like a rejection, but 'accepted' is an abbreviation to be taken out.",
+     "definitionFit": "A renewed or repeated action, as when a passage of music returns, is a further one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accepted"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "V"
+    }
    }
   },
   {
@@ -585,6 +2337,34 @@
     "text": "Variation B",
     "enumeration": "7",
     "printedTwice": true
+   },
+   "solution": "SENATOR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Variation",
+       "at": 0,
+       "note": "a variation is a changed form of something, so the letters are put in a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "B",
+       "at": 10,
+       "gives": "TREASON",
+       "note": "B stands for Themeword B, entered at 33 across, which the preamble says this light varies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A senator is a member of an upper house, and the word is an anagram of its theme-word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -598,6 +2378,72 @@
    "clue": {
     "text": "Card-game: proceed with one's top card turned up",
     "enumeration": "6"
+   },
+   "solution": "CASINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card-game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 39,
+       "note": "in a down clue, turned up means written from bottom to top, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "proceed",
+         "at": 11,
+         "gives": "ON",
+         "note": "'On!' as a command means go forward"
+        },
+        {
+         "words": "one's",
+         "at": 24,
+         "gives": "IS",
+         "note": "one is the Roman numeral I, and the 's is kept"
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "top card",
+           "at": 30,
+           "gives": "ACE",
+           "note": "the ace is the highest card in many games; its E is the letter this clue has to spare"
+          },
+          {
+           "gives": "E"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player continues by exposing the best card in hand.",
+     "walkthrough": "The surface describes play at the table, and 'turned up' seems to mean face upwards.",
+     "definitionFit": "It is a game, also spelt with a double S, in which table cards are taken by matching them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -611,6 +2457,62 @@
    "clue": {
     "text": "This the Spanish consumed in Majorcan town?",
     "enumeration": "6"
+   },
+   "solution": "PAELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0,
+      "note": "the whole clue tells you what 'this' is: something the Spanish eat in a Majorcan town"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed in",
+       "at": 17,
+       "note": "what is consumed is swallowed, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Majorcan town",
+         "at": 29,
+         "gives": "PALMA",
+         "note": "Palma is the capital of Majorca; its M is the letter this clue has to spare"
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "the Spanish",
+       "at": 5,
+       "gives": "EL",
+       "note": "el is the Spanish word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Locals on a Mediterranean island are eating a certain dish.",
+     "walkthrough": "'This' only points at the answer; the whole clue, read straight, is what describes it.",
+     "definitionFit": "The Spanish dish of rice, saffron, chicken and shellfish is eaten in Majorca."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "the"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -624,6 +2526,41 @@
    "clue": {
     "text": "Digs for minerals",
     "enumeration": "4"
+   },
+   "solution": "ORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "minerals",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Digs",
+       "at": 0,
+       "gives": "BORES",
+       "note": "bores means drills or digs a hole; its B is the letter this clue has to spare"
+      },
+      {
+       "gives": "B"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A miner is at work underground.",
+     "definitionFit": "Rocks from which metal can be extracted are mineral deposits."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -637,6 +2574,55 @@
    "clue": {
     "text": "Public school's thrown up a mean fellow",
     "enumeration": "4"
+   },
+   "solution": "SNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mean fellow",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "thrown up",
+       "at": 16,
+       "note": "in a down clue, thrown up means sent from bottom to top, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Public school's",
+         "at": 0,
+         "gives": "ETONS",
+         "note": "Eton is a famous English public school, which means a private, fee-paying one, and the 's is kept; its E is the letter this clue has to spare"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive school has produced a nasty character.",
+     "walkthrough": "'Thrown up' looks like 'produced', but in a down clue it is about direction.",
+     "definitionFit": "As slang for a person, it means a contemptible one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thrown"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -650,6 +2636,44 @@
    "clue": {
     "text": "Concur this isn't on the level",
     "enumeration": "4"
+   },
+   "solution": "AGEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this isn't on the level",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Concur",
+       "at": 0,
+       "gives": "AGREE",
+       "note": "to agree is to concur; its R is the letter this clue has to spare"
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Everyone should admit that something dishonest is going on.",
+     "walkthrough": "'Not on the level' suggests dishonesty, but the sense is physical: something tilted.",
+     "definitionFit": "It is a Scots and dialect word for awry or off the straight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "level"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   }
  ]
