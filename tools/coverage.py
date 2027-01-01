@@ -1041,7 +1041,11 @@ def last_printed(series):
 #: 5103 and 5104, are 5104 and 5105, and are filed so.
 #: 978 was printed: the page of 28 November 1989 misprints it 979; 27 November is 977 and the 29th 979, so it is filed so.
 #: 6758 (13 June 2008) was printed only on the paper's website: Gale's list of that day's issue has no cryptic.
+#: listener 398 to 433: The Listener gave these numbers of 1937-38 to a writing competition, headed "Competition No. 398"
+#: (27 October 1937) to "No. 433" (30 June 1938); the one grid on each page is the solution of the puzzle two numbers
+#: back. 306 is "Secret Codes", two sentences in cipher with no grid and no clues.
 SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391, 6758}, "indysunday": {274, 1362}, "sundaytimes": {2536, 2820},
+                   "listener": {306, 398, 402, 406, 411, 420, 424, 428, 433},
                    # The Times Jumbo became weekly on Saturday 6 September 1997, printed as No 126 with Brian Greer's
                    # column announcing it (Gale IF0501241285, p28). The holiday Jumbos of 1997 before it print no
                    # number, so no page gives an unfiled number below 126 its date. One filed or read still counts.

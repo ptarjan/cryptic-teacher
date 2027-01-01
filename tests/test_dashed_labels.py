@@ -22,14 +22,15 @@ READ = {
     "A 15B. Six-toed daughter of Ge (4)": "A 15 B. Six-toed daughter of Ge (4)",
     "A 3U. Words (4)": "A 3 U. Words (4)",
     "A 12R Subversion (4)": "A 12 R. Subversion (4)",
+    "A 5B road (3)": "A 5 B. road (3)",
+    "D 5U Not borne (3)": "D 5 U. Not borne (3)",
 }
 for line, want in READ.items():
     check(held.apart(line) == want and bool(held.TYPED.match(want)), f"{line!r} read as {held.apart(line)!r}")
 
-# what stays refused: a down clue whose label says "B" or opens on an across letter, no stop after the label, and "B" or
-# "U" with no stop
+# what stays refused: a down clue whose label says "B" or opens on an across letter, and no stop after the label
 for line in ("D 4B-3B. Wrap up a backward knot (6)", "D 5-3B. Words (6)", "D 13A-57. Words (6)", "A 36U-39. Words (5)",
-             "A 36-39 Words (5)", "A 5B road (3)", "A 5U turn (3)"):
+             "A 36-39 Words (5)"):
     check(held.apart(line) == line and not held.TYPED.match(line), f"{line!r} was read as {held.apart(line)!r}")
 # figures and words after a clue's number are no label
 for line in ("A 5 10-12 year olds (3)", "A 5 Black (3)", "A 5 Up (2)", "A 5 B. Jonson (3)"):
