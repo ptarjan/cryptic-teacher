@@ -2875,7 +2875,7 @@ def label_depths(puzzle, side):
     if not blank or "atSquares" not in (puzzle["edgeLabels"].get(side) or {}):
         return [0] * many
     lines = [[blank[j][i] if down else blank[i][j] for j in range(deep)] for i in range(many)]
-    return [next((j for j, ch in enumerate(line if side in ("top", "left") else line[::-1]) if ch not in "os"), 0) for line in lines]
+    return [next((j for j, ch in enumerate(line if side in ("top", "left") else line[::-1]) if ch != "o"), 0) for line in lines]
 
 
 def shut_in(puzzle, x, y):
