@@ -14454,6 +14454,13 @@ def main(argv=None):
         said = {n: less_clue_verse({k: text for k, (text, _) in clues.items()}, v["preamble"]) for n, v in notes.items() if v.get("preamble")}
         said = without_box_print(said, (forms_of.get(pid) or {}).get("figures"))
         typed = bars_of(pid)
+        # the paper's own slips in the diagram (DIAGRAM_BAR_WRONG), as the Mephisto route takes them; a settled grid
+        # (--grids) stands as settled: Listener 3100's carries its added bars already
+        mended = {n: g if pid in grid_told else source_rows.mended_bars(pid, g) for n, g in typed.items()}
+        if typed and not any(mended.values()):
+            row["result"] = "held: a diagram_bar_wrong row is not what the grid prints"
+            return
+        typed = {n: mended[n] or g for n, g in typed.items()}
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         white = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("blank")
