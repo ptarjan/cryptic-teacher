@@ -1301,8 +1301,10 @@ def route_names(route):
 
 
 #: The page's own word that an answer starts at the number, wherever in its light that stands ("Seventeen answers
-#: travel (are jumbled) before entry, starting in the numbered cell").
-NUMBERED_CELL = re.compile(r"\bstart(?:s|ing)?\s+(?:in|at)\s+the\s+numbered\s+(?:cell|square)\b", re.I)
+#: travel (are jumbled) before entry, starting in the numbered cell", "the first letter of each is entered in the appropriate
+#: numbered space, but the rest must be jumbled").
+NUMBERED_CELL = re.compile(r"\bstart(?:s|ing)?\s+(?:in|at)\s+the\s+numbered\s+(?:cell|square)\b"
+                           r"|\bfirst\s+letter\s+of\s+each\s+(?:is\s+)?entered\s+in\s+the\s+(?:appropriate\s+)?numbered\s+(?:space|cell|square)\b", re.I)
 
 
 def numbers_inside(puzzle):
@@ -1317,6 +1319,16 @@ def numbers_inside(puzzle):
             n = laid.get((*cells[0], way))
             out.append((n if at.get(str(n)) in cells else 0, way, len(cells)))
     return sorted(out)
+
+
+def inside_fault(puzzle):
+    """Why `numbersInside` is not what the page says and prints, or None."""
+    if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):
+        return "numbersInside, and the preamble has no answer start in the numbered cell"
+    names = puzzle["squareLabels"]
+    if all(names[e["position"]["y"]][e["position"]["x"]] == str(e["number"]) for e in puzzle["entries"] if not e.get("unnumbered")):
+        return "numbersInside, and every number is in its light's first square"
+    return None
 
 
 def page_numbers_fault(puzzle):
@@ -1345,11 +1357,7 @@ def page_numbers_fault(puzzle):
     elif not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):
-        if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):
-            return "numbersInside, and the preamble has no answer start in the numbered cell"
-        if all(names[e["position"]["y"]][e["position"]["x"]] == str(e["number"]) for e in puzzle["entries"]):
-            return "numbersInside, and every number is in its light's first square"
-        return None
+        return inside_fault(puzzle)
     starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()} | {cell for _, cell in lone_lights(puzzle)}
     said = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
     # a light named by the numbers at both its ends ("35-36", Listener 1105): the second stands in its last square
@@ -1778,8 +1786,11 @@ def check_paths(puzzle, flags):
                 *passage_lights.faults(puzzle, passage_lights.said(puzzle.get("preamble")) and grid_of(puzzle)),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
-    if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
-        bad("numbersInside is for squareLabels without lightPaths")
+    tiled = way == "line" and (puzzle.get("board") or {}).get("shape") == "tiles"
+    if "numbersInside" in puzzle and (way and not tiled or "squareLabels" not in puzzle):
+        bad("numbersInside is for squareLabels without lightPaths, or on a board of tiles")
+    elif "numbersInside" in puzzle and tiled and (why := inside_fault(puzzle)):
+        bad(why)
     if "startHidden" in puzzle and way != "line":
         bad("startHidden goes with lightPaths line")
     elif "startHidden" in puzzle and (puzzle.get("squareLabels") or puzzle.get("noNumbers") is True):
@@ -1949,6 +1960,8 @@ def check_paths(puzzle, flags):
             # A radius read from the centre is named at the rim (Listener 1734): the innermost square is several radii's.
             if ringed_radial(board, cols, squares):
                 ends = [sq for sq in (squares[0], squares[-1]) if sq[1] == 0]
+            if puzzle.get("numbersInside"):
+                ends = squares
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")

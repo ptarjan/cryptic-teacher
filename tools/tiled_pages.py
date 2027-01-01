@@ -7,6 +7,9 @@ file; `marked`, the same; `lights`, {"12-across": [[x, y], ...]}, a light that d
 lights with no clue, each by its name or its cells. `noClueList` is a page of a diagram and a preamble alone. `embedded` is a
 `crossed` page whose numbered squares each have their word in the square and the four hexagons about it. `rounds` is one whose
 words go round the squares, {"Line 1": [1, 2, 3], ...}: each heading over the clues, and the squares its clues are for.
+`circles` is a page of radial lights whose other clues are words round its rings, {"Circle 1 (outermost)": ["unnumbered-1", ...], ...}:
+each heading over them and its clues in the page's order, one heading to each ring from the outermost in
+(`headings` then has the one over the numbered clues).
 `dodecahedron` is the net of one, {"ways": {"1": "clockwise", ...}}, the way each face's arrow goes (`dodecahedron_board`).
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
@@ -25,7 +28,7 @@ import tiles
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
 #: The figures of figure_pages.py, by the key a row names each by.
 FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches", "football", "globe")
-READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", *FIGURES}
+READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", "circles", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -320,6 +323,11 @@ def boxes(clues, preamble, grid, cols, rows):
             "offGrid": [{"label": name, "noAnswer": True, "clue": worded(clue)} for name, clue in clues.items()]}
 
 
+def cells_of(grid, cols, rows):
+    """The cells of the board a row types."""
+    return set(tiles.corners({k: v for k, v in grid.items() if k not in READ_ONLY and k != "doc"}, cols, rows))
+
+
 def off_count(ruled, way, count, long):
     """True if a light of `long` cells is not what its printed `count` says; `ruled`: the page's source_rows.counts_altered
     row, where its preamble says how its counts differ from its lights."""
@@ -330,6 +338,11 @@ def off_count(ruled, way, count, long):
 def barred(clues, preamble, grid, cols, rows, labels, pid=None):
     """An ordinary barred grid on a board of any net: each light from its printed number to the next bar, or as `lights` has it;
     beside them the lights the board's figure names itself, and `labels` ({name: "20R"}) for those entered backwards."""
+    circles = grid.get("circles") or {}
+    about = {name: clues[name] for names in circles.values() for name in names if name in clues}
+    if len(about) != sum(map(len, circles.values())):
+        raise Held("`circles` names a clue twice, or one that is not typed")
+    clues = {name: clue for name, clue in clues.items() if name not in about}
     printed, ruled = {n: tuple(at) for n, at in (grid.get("numbers") or {}).items()}, source_rows.counts_altered(pid, preamble)
     own = nets.named(grid, cols, rows)
     at = {}
@@ -341,9 +354,11 @@ def barred(clues, preamble, grid, cols, rows, labels, pid=None):
     inside = set().union(*own.values()) if own else set()
     hub = nets.hub(grid)
     for way, cells in runs(grid, cols, rows, 2, inside | set(hub)):
+        if way not in grid.get("ways", (way,)):   # `ways`: the only ways its lights go
+            continue
         if cells[0] in at:
             found[f"{at[cells[0]]}-{way}"] = cells
-        elif len(cells) > 2 and way in grid.get("ways", (way,)):   # `ways`: the only ways its lights go
+        elif len(cells) > 2:
             stray.append(cells)
     for name, cells in (grid.get("lights") or {}).items():
         found[name] = [tuple(c) for c in cells]
@@ -392,7 +407,16 @@ def barred(clues, preamble, grid, cols, rows, labels, pid=None):
     for k, (x, y) in enumerate(hub, 1):
         names[y][x] = str(k)
     quiet = [found[name] for name in found if name in silent] + [[tuple(c) for c in u] for u in bare] + ([hub] if hub else [])
-    return {"squareLabels": names, "entries": entries,
+    past = any(names[y][x] != str(e["number"]) and str(e["number"]) in {names[v][u] for u, v in groups.cells(e)}
+               for e in entries if "label" not in e for x, y in groups.cells(e)[:1])
+    lines = []
+    for y, (heading, own_clues) in enumerate(circles.items()):   # its clues do not say where each word begins: one open chain
+        last = max(e["number"] for e in entries) + 1
+        entries.append(light(last, "across", [(x, y) for x in range(cols) if (x, y) in cells_of(grid, cols, rows)], {"lines": []}, unnumbered=True, chain="open"))
+        lines += [{**({} if j else {"heading": heading}), "clue": worded(about[name])} for j, name in enumerate(own_clues)]
+    groups_ = [{"heading": headings(grid, 1)[0], "lights": [f"{e['number']}-{e['direction']}" for e in entries if "chain" not in e]}] if circles and grid.get("headings") else []
+    return {"squareLabels": names, "entries": entries, **({"numbersInside": True} if past else {}), **({"clueGroups": groups_} if groups_ else {}),
+            **({"looseClues": True, "offGrid": lines} if lines else {}),
             **({"unclued": [{"cells": [{"x": x, "y": y} for x, y in cells]} for cells in quiet]} if quiet else {})}
 
 

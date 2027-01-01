@@ -377,4 +377,18 @@ for what, grid, long in (("boxes that lie apart are lights of one square", apart
     said = [] if why else pi.lone_faults(body)
     check(what, not why and len([f for f in said if "part of a longer run" in f]) == long and len(said) == long, (why, said))
 
+# Numbers printed past the first cell of their lights, and words round the rings clued with no word of where each begins.
+inner = ruled_board(3, 3, numbers={"1": [0, 1], "2": [1, 0], "3": [2, 2]}, ways=["down"], headings=["Radials"], circles={"Circle 1": ["w-1", "w-2"], "Circle 2": ["w-3"], "Circle 3": ["w-4"]},
+                    lights={f"{n}-down": [[n - 1, y] for y in range(3)] for n in (1, 2, 3)})
+wheel = {f"{n}-down": ("A clue", "3") for n in (1, 2, 3)} | {f"w-{n}": (f"Word {n}", "2") for n in range(1, 5)}
+numbered = "The first letter of each is entered in the appropriate numbered space, but the rest must be jumbled before entry."
+body, why = tiled(wheel, numbered, inner)
+check("a ring's clues are lines under its heading, and the ring one open chain", not why and [line.get("heading") for line in body["offGrid"]] == ["Circle 1", None, "Circle 2", "Circle 3"]
+      and [e["length"] for e in body["entries"] if e.get("chain") == "open"] == [3, 3, 3], why)
+check("a number past its light's first cell is said", not why and body.get("numbersInside") and pi.inside_fault(body) is None, why)
+check("but not where the preamble does not say so", not why and "numbered cell" in (pi.inside_fault({**body, "preamble": "Jumbled."}) or ""))
+plain = tiled(wheel, numbered, {**inner, "numbers": {"1": [0, 0], "2": [1, 0], "3": [2, 0]}})
+check("numbers in the first cells say nothing of it", plain[1] is None and "numbersInside" not in plain[0], plain[1])
+check("a circle's clue that is not typed is refused", "`circles`" in (tiled({k: c for k, c in wheel.items() if k != "w-4"}, numbered, inner)[1] or ""))
+
 sys.exit(1 if fails else 0)
