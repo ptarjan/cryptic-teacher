@@ -216,6 +216,19 @@ def test_what_is_unread():
     assert typed.unread("Here {a} is one", ["Here a is one"]) and not typed.unread("Here a is one", ["Here {a} is one"])
 
 
+def test_a_settled_line_names_the_lights_a_reader_slipped_on(tmp_path):
+    for name, letters in (("opus", "P 0 0\no 0 0\n"), ("sonnet", "p 0 0\no 0 0\n")):    # two small letters in one square
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "x.txt").write_text("", encoding="utf-8")
+        (tmp_path / name / "x.numbers").write_text(letters, encoding="utf-8")
+    folders = [tmp_path / "opus", tmp_path / "sonnet"]
+    assert not lettered_pages.is_lettered(folders, "x", None)
+    assert lettered_pages.is_lettered(folders, "x", None, {(0, 0): "P o"})
+    assert not lettered_pages.is_lettered(folders, "x", None, {(0, 0): 1})
+    (folders[1] / "x.txt").write_text("A [1] A clue (4)\n", encoding="utf-8")
+    assert not lettered_pages.is_lettered(folders, "x", None, {(0, 0): "P o"})
+
+
 def test_letters_a_preamble_writes_joined():
     joined = lettered_pages.joined_letters
     assert joined("the lights FE and BD are unclued", set("ABDEF")) == set("BDEF")

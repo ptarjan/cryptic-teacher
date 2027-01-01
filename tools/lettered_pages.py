@@ -95,12 +95,13 @@ def lettered_lines(text, heads):
     return "\n".join(out) + "\n", None
 
 
-def is_lettered(folders, stem, forms):
+def is_lettered(folders, stem, forms, settled=None):
     """Whether the readers' `folders` name the lights of page `stem` by the letters printed in its squares: by the `forms` typed of
-    its clues (typed_forms), or on a page of loose lines alone, or of no clue at all, by the letters of each .numbers. A grid in parts
-    is not one."""
+    its clues (typed_forms), or on a page of loose lines alone, or of no clue at all, by the letters of each .numbers, or of the
+    `settled` line ({square: number or letters}), which stands in place of them all: a slip in one reader's does not count against
+    it (Listener 928). A grid in parts is not one."""
     def letters(folder):
-        numbers = typed_forms.numbers_of(folder / f"{stem}.numbers") or {}
+        numbers = settled or typed_forms.numbers_of(folder / f"{stem}.numbers") or {}
         return not (folder / f"{stem}.txt").read_text(encoding="utf-8").strip() \
             and any(isinstance(n, str) for n in numbers.values())
     folders = list(folders)

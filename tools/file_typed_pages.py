@@ -11302,7 +11302,7 @@ def main(argv=None):
         if not away and not named:
             row["result"] = "held: no saved page is on record for the number: nothing to check the typed grid against"
             return
-        by_letter = lettered_pages.is_lettered(pages[pid].values(), stem_of[pid], forms_of.get(pid))
+        by_letter = lettered_pages.is_lettered(pages[pid].values(), stem_of[pid], forms_of.get(pid), grid_told.get(pid, {}).get("numbers"))
         if by_letter or in_lists(pid):  # our reader knows a clue by its number alone
             reading = {**reading, "clues": {}}
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
