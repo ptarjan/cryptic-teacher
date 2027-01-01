@@ -223,6 +223,10 @@ TRUE_OF_LIGHTS = re.compile(rf"\bstatements\s+about\s+the\s+numbers\s+1\s+to\s+(
 
 #: "Each clue is actually an across clue and a down clue side by side, in either order" (Listener 4260)
 SIDE_BY_SIDE = re.compile(r"\beach\s+clue\s+is\s+(?:actually\s+|really\s+)?an\s+across\s+clue\s+and\s+a\s+down\s+clue\s+side\s+by\s+side\b", re.IGNORECASE)
+#: "the answers are clued in numerically successive pairs. Each clue comprises non-overlapping definitions of each word in the pair (either
+#: coming first), plus an anagram of the two words combined" (Listener 3575)
+SUCCESSIVE_PAIRS = re.compile(r"\banswers\s+are\s+clued\s+in\s+(?:numerically\s+)?successive\s+pairs\.\s+each\s+clue\s+comprises\b[^.]*?\bdefinitions\s+of\s+each"
+                              r"\s+word\s+in\s+the\s+pair\b", re.IGNORECASE)
 #: "Each of the 26 clues contains ... a definition of a six-letter word, definitions of two five-letter words, and a complete anagram
 #: of those three words after a letter common to each has been removed" (Listener 2495)
 THREE_LESS_ONE = re.compile(rf"\beach\s+of\s+the\s+{COUNT}\s+clues\s+contains\b[^.]*?\ba\s+definition\s+of\s+an?\s+{COUNT}-letter\s+word,\s+definitions\s+"
@@ -260,7 +264,7 @@ def squares_misfit(preamble, lines, sizes):
 
 def as_said(preamble, lines):
     """`lines` with `answers: 2` on each, where the preamble says each of as many clues is an across light's and a down
-    light's (ACROSS_AND_DOWN, SIDE_BY_SIDE), `answers: 3`, where it has three (THREE_LESS_ONE), `bothWays`, where its word is one of a
+    light's (ACROSS_AND_DOWN, SIDE_BY_SIDE) or a pair of answers' (SUCCESSIVE_PAIRS), `answers: 3`, where it has three (THREE_LESS_ONE), `bothWays`, where its word is one of a
     word square (word_squares), or `noAnswer`, where they are statements true of the lights (TRUE_OF_LIGHTS); else as they are."""
     text = " ".join(str(preamble or "").split())
     if TRUE_OF_LIGHTS.search(text):
@@ -274,7 +278,8 @@ def as_said(preamble, lines):
         said = {"answers": 3} if number(three[1]) == len(lines) else {}
     else:
         each = ACROSS_AND_DOWN.search(text)
-        said = {"answers": 2} if each and number(each[1]) == len(lines) or SIDE_BY_SIDE.search(text) else {}
+        said = {"answers": 2} if each and number(each[1]) == len(lines) or SIDE_BY_SIDE.search(text) \
+            or SUCCESSIVE_PAIRS.search(text) else {}
     return [{**{k: v for k, v in line.items() if k != "clue"}, **said, "clue": line["clue"]} for line in lines] if said else lines
 
 

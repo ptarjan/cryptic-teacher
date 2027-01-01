@@ -798,6 +798,10 @@ def test_what_the_preamble_says_of_every_line_is_on_each():
     told = "The following statements about the numbers 1 to 50 are also true about their associated lights."
     assert as_said(told, lines) == [{**line, "noAnswer": True} for line in lines]  # Listener 3277
     assert as_said("Solve the clues.", lines) == lines
+    paired = "The answers are clued in numerically successive pairs. Each clue comprises non-overlapping definitions of each word in the pair (either coming first)."
+    assert as_said(paired, lines) == [{**line, "answers": 2} for line in lines]  # Listener 3575
+    assert as_said(paired.replace("each word in the pair", "one word"), lines) == lines
+    assert as_said(paired.replace("in numerically successive pairs", "in order"), lines) == lines
 
 
 def test_a_lettered_down_list_is_loose_beside_numbered_acrosses():
