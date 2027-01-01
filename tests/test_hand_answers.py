@@ -72,6 +72,9 @@ check("a Greek answer is parsed", H.parse("listener-664 2-offgrid ναυ") == [(
 check("a rung read in print goes in by the others' length, no longer worked out", H.fill(ladder, 2, "offgrid", "ΝΑΥ", True, "2026-11-06") is None
       and ladder["solutions"] == {"origin": "published", "workedOut": {"3-offgrid": "m"}, "hand": {"2-offgrid": "2026-11-06"}} and not H.rung_fault(ladder))
 check("one of another length does not", "counts 3" in H.fill(ladder, 3, "offgrid", "ΝΑΥΣ", True))
+check("the same told backwards, and the notes under it are no rungs", H.rungs({**ladder, "preamble": "Each ‘rung’ having two letters in common with its predecessor.",
+      "offGrid": [*ladder["offGrid"], {"heading": "NOTES", "label": "2", "clue": {"text": "d"}, "noAnswer": True}]}) == H.rungs(ladder) != [])
+check("but a note's heading is what says so", H.rungs({**ladder, "offGrid": [*ladder["offGrid"], {"label": "2", "clue": {"text": "d"}, "noAnswer": True}]}) == [])
 check("nor one in our letters", "not in the letters" in H.fill(ladder, 3, "offgrid", "NAO", True))
 check("nor a Greek one in a plain puzzle", "not in the letters" in off(1, "ΝΑΟ"))
 check("a rung its neighbour does not hold is a fault", H.fill(ladder, 3, "offgrid", "ΠΑΣ", True) is None

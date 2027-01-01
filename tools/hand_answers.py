@@ -167,6 +167,7 @@ import puzzle_write
 import source_rows
 import square_values
 import squares_in_turn
+import unclued_counts
 import web_clue_proof
 from puzzle_write import write_puzzle_file
 from unclued_counts import COUNT, number as counted
@@ -228,17 +229,19 @@ def stated_length(preamble):
 
 
 #: A word ladder whose preamble says how many letters a rung keeps from the one before: "each rung has five of its letters in common
-#: with the next" (Listener 664).
-RUNG_KEEPS = re.compile(rf"\beach\s+rung\s+has\s+{COUNT}\s+of\s+its\s+letters\s+in\s+common\s+with\s+the\s+next\b", re.IGNORECASE)
+#: with the next" (Listener 664), "each 'rung' having five letters in common with its predecessor" (252).
+RUNG_KEEPS = re.compile(rf"\beach\s+['\u2018\"\u201c]?rung['\u2019\"\u201d]?\s+(?:has|having)\s+{COUNT}\s+(?:of\s+its\s+)?letters\s+in\s+common\s+with\s+"
+                        r"(?:the\s+next|its\s+predecessor)\b", re.IGNORECASE)
 
 
 def rungs(puzzle):
     """[the word of each clue line, its light's or its own, in the list's order] of a word ladder (RUNG_KEEPS); [] on any other page,
-    and where a rung has no word yet."""
+    and where a rung has no word yet. The notes under a ladder (unclued_counts.RUNG_NOTES) are no rungs."""
     if not RUNG_KEEPS.search(puzzle.get("preamble") or ""):
         return []
     lights = groups.line_lights(puzzle)
-    words = [(lights[n][0] if lights.get(n) else item).get("solution") or "" for n, item in enumerate(puzzle.get("offGrid") or (), 1)]
+    words = [(lights[n][0] if lights.get(n) else item).get("solution") or "" for n, item in
+             enumerate(unclued_counts.split_notes(puzzle.get("offGrid") or ())[0], 1)]
     return words if all(words) else []
 
 
