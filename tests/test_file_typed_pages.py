@@ -5478,3 +5478,22 @@ def test_a_second_clue_counted_with_a_note_of_its_words_is_counted_by_its_cells(
     assert why is None
     assert got[0][0] == {"lights": [(35, "across"), (21, "across")], "clue": "Road crew breaking up? (9, 2 words)",
                          "enumeration": "9"}
+
+
+def test_a_daily_with_a_light_its_page_leaves_unnumbered_is_numbered_as_the_settled_line_says():
+    """telegraph-1507: two down lights have no number and no clue, and the numbers after each run on without them."""
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    entries = [{"number": n, "direction": d, "position": {"x": x, "y": y}, "length": 5, "clue": {"text": "-"}}
+               for (n, d), ((y, x), *_) in reconstruct_grid.light_cells(rows).items()]
+    copy_ = {"entries": entries}
+    line = {"rows": rows, "numbers": {(0, 0): 1, (0, 4): 2, (2, 0): 3, (4, 0): 4}, "unnumbered": {(0, 2, "down")},
+            "lone": set(), "bent": {}, "beyond": {}}
+    got = typed.settled_numbering(copy_, line)
+    assert [(e["number"], e["direction"]) for e in got["entries"]] == [
+        (1, "across"), (3, "across"), (4, "across"), (1, "down"), (2, "down")]
+    assert got["unclued"] == [{"cells": [{"x": 2, "y": y} for y in range(5)]}]
+    assert got["unnumberedRuns"] == [{"x": 2, "y": 0, "direction": "down", "length": 5}]
+    assert len(copy_["entries"]) == 6
+    # a line that is not of the copy's grid, or names no light unnumbered, leaves the copy to the join's gates
+    assert typed.settled_numbering({"entries": entries[1:]}, line)["entries"] == entries[1:]
+    assert typed.settled_numbering(copy_, {**line, "unnumbered": set()}) is copy_

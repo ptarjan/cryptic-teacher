@@ -5397,6 +5397,28 @@ def beelzebub_headed(fa, d, leaf, number):
     return bool(heads) and all(number in numbers for numbers in heads)
 
 
+def settled_numbering(copy_, line):
+    """A daily's scan copy `copy_`, numbered as its grid's lights fall, as its settled `line` (grid_told) says the page
+    prints it: each entry under its printed number, and a light of three squares or more the page gives no number out of
+    the entries into "unclued" and "unnumberedRuns". `copy_` as it is where the line names none, names a run of two or
+    a number off a light's start, or is not of its grid: the join's own gates judge those."""
+    import reconstruct_grid as rg
+    rows, numbers = line["rows"], line["numbers"]
+    lights = rg.light_cells(rows)
+    blank = [(f"{n}-{d}", d, c) for (n, d), c in lights.items() if c[0] not in numbers]
+    starts = {cells[0] for cells in lights.values()}
+    own = {(e["position"]["y"], e["position"]["x"], e["direction"]): e["length"] for e in copy_["entries"]}
+    if not line["unnumbered"] or not blank or any(len(c) < 3 for *_, c in blank) or line["lone"] or line["bent"] \
+            or line["beyond"] or set(numbers) - starts or not rg.in_order(numbers, ()) \
+            or own != {(*c[0], d): len(c) for (_, d), c in lights.items()}:
+        return copy_
+    puzzle = copy.deepcopy(copy_)
+    to_usual = {f"{numbers[c[0]]}-{d}": f"{n}-{d}" for (n, d), c in lights.items() if c[0] in numbers}
+    numbered_as_printed(puzzle, rows, to_usual, [lid for lid, *_ in blank])
+    puzzle["unnumberedRuns"] = [{"x": c[0][1], "y": c[0][0], "direction": d, "length": len(c)} for _, d, c in blank]
+    return puzzle
+
+
 def new_copy(fa, pages, typed, clues=None, told=None, series=None):
     """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
     clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}. `told`: a barred page's grid proven off its
@@ -10395,6 +10417,8 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
+        if pid in grid_told:
+            copy_ = settled_numbering(copy_, grid_told[pid])
         noted = [note_of(d / f"{stem_of[pid]}.note.txt").get("setter") for d in pages[pid].values()]
         if setter := byline.of_typed_page(fa, copy_, page, noted):
             copy_["setter"] = setter
