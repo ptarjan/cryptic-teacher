@@ -16,7 +16,7 @@ ROW = {"routes": {"1-across": ["Aa-Ba-Cb", "Aa-Ba-Ca"], "4-across": ["Cc-Ca-Bc",
 
 def light(n, route):
     at = {name: (x, y) for y, row in enumerate(LABELS) for x, name in enumerate(row)}
-    cells = [{"x": at[s][0], "y": at[s][1]} for s in route.split("-")]
+    cells = [{"x": at[s][0], "y": at[s][1]} for s in listed_routes.names(route)]
     return {"number": n, "direction": "across", "position": cells[0], "length": 3, "cells": cells, "route": route, "clue": {"text": "A clue"}}
 
 
