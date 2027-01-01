@@ -2246,11 +2246,16 @@ def unnumbered_fault(puzzle):
 def unclued_unnumbered(puzzle):
     """The (number, direction, length) of a grid whose unclued lights the page leaves unnumbered: every light of the grid
     is an entry or is listed whole, cell for cell, in "unclued", and the numbers run in reading order over the cells an
-    entry's light starts at alone. None where "unclued" lists no whole light."""
+    entry's light starts at alone. None where "unclued" lists no whole light. A blocked grid's squares in an unclued light
+    alone are white, as the site draws them (Listener 1435: its down lights alone would leave runs of two between them)."""
     listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
     if not listed:
         return None
-    lights = light_cells(grid_of(puzzle))
+    grid = grid_of(puzzle)
+    if not puzzle.get("bars"):
+        alone = {c for cells in listed for c in cells}
+        grid = tuple("".join("." if ch == "#" and (y, x) in alone else ch for x, ch in enumerate(row)) for y, row in enumerate(grid))
+    lights = light_cells(grid)
     clued = [(d, cells) for (_, d), cells in lights.items() if tuple(cells) not in listed]
     if len(clued) == len(lights):
         return None

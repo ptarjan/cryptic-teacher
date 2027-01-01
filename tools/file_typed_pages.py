@@ -158,6 +158,7 @@ import count_notes
 import cube
 import cuboid
 import damaged_print
+import described_way
 import downloads
 import drawn_art
 import edge_rows
@@ -2629,7 +2630,7 @@ def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     dark = {tuple(c) for c in fgl.unlit(rows)}
     if dark != lone and not ISOLATED.search(preamble or "") and not (len(dark) == 1 and not lone and ONE_LEFT.search(preamble or "")):
         return "the open cells of the typed grid in no light are not the squares seen boxed in"
-    if next_to_unmarked(rows, preamble):
+    if next_to_unmarked(rows, preamble) and not described_way.unbarred(rows, clues, preamble):
         return "the typed grid has next to no bar or block and the preamble does not say the page leaves them out"
     return fgl.stray_bar(rows)
 
@@ -3186,7 +3187,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
         spot = {**{usual: key for key, usual in to_usual.items()}, **{lid: key for key, lid in printed.items()}}
         named = bool(preamble) and len(preambles) >= 2 and all(accounts_for(
             p, {spot.get(k, "?" + k) for k in unsaid}, {spot.get(k, "?" + k) for k in at.values()})
-            for p in (preamble, *preambles))
+            for p in (preamble, *preambles)) or set(blank) == described_way.laid(rows, numbers, clued, (preamble, *preambles), typed)
         if not named and (lost := sorted(bare - set(seen), key=lambda k: int(k.split("-")[0]))):
             return None, None, (f"printed numbers no clue starts at: {lost}, with no row of the whole page, and the "
                                 f"preambles neither name nor count the lights with no clue")
@@ -9974,10 +9975,11 @@ def only_other_list(preambles, way, blank, seen):
             and all({m[1].lower() for m in WAY_CLUES.finditer(p)} == {other} for p in preambles))
 
 
-def silent_way(puzzle, preambles, seen=()):
+def silent_way(puzzle, preambles, seen=(), described=()):
     """Why a direction with no typed clue on any light holds the page, or None: its list was left out of the typing (No
     3456 prints its across clues with no numbers) unless each of two readers' preambles says those lights have none,
-    of the whole direction (WHOLE_WAY) or as accounts_for reads it, or the page prints one list alone (only_other_list)."""
+    of the whole direction (WHOLE_WAY) or as accounts_for reads it, or the page prints one list alone (only_other_list), or they are the lights `described`
+    (described_way.laid)."""
     lights = {held_copies.light_of(e) for e in puzzle["entries"]}
     bare = sum(not (e["clue"].get("text") or "").strip() for e in puzzle["entries"])
     if bare and any(UNPLACED.search(p) for p in preambles):
@@ -9987,7 +9989,7 @@ def silent_way(puzzle, preambles, seen=()):
         blank = {held_copies.light_of(e) for e in puzzle["entries"] if e["direction"] == way}
         if not blank or any((e["clue"].get("text") or "").strip() for e in puzzle["entries"] if e["direction"] == way):
             continue
-        if only_other_list(preambles, way, blank, seen):
+        if only_other_list(preambles, way, blank, seen) or blank == set(described):
             continue
         if len(preambles) < 2 or not all(way in (m.group(1).lower() for m in WHOLE_WAY.finditer(p))
                                          or accounts_for(p, blank, lights) for p in preambles):
@@ -10378,13 +10380,14 @@ def as_cells(e):
 
 
 def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None,
-                    runs=(), preamble=None, later=None, sought=()):
+                    runs=(), preamble=None, later=None, sought=(), described=()):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
     one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
     accounts for it, in each of the `preambles` two readers or more typed (accounts_for): No 1022's 11 across, left out
     by both, would have filed so. `left`: the lights unclued_listed laid with no clue in `reading`, which the join must
-    then bear out (unclued_joined); `refused`: why it laid none. `sought`: the lights silent_way takes as `seen`."""
+    then bear out (unclued_joined); `refused`: why it laid none. `sought`, `described`: the lights silent_way takes as `seen` and
+    `described`."""
     typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip() and not c.get("ours")}
     puzzle, verdict, _ = fgl.join({**reading, "typed": readers >= 2}, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
@@ -10404,7 +10407,7 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
     if blank := [k for k in blank if k not in unclued or readers < 2
                  or k in own and not reading["clues"].get(k, {}).get("noCluePrinted")]:
         return None, verdict, f"gate: no clue typed for {blank}" + (f"; unclued rule: {refused}" if refused else "")
-    if why := silent_way(puzzle, preambles, sought):
+    if why := silent_way(puzzle, preambles, sought, described):
         return None, verdict, f"gate: {why}"
     if left:
         if why := unclued_joined(puzzle, verdict, left):
@@ -14635,9 +14638,11 @@ def main(argv=None):
             sought = set(seen["seen"]) if seen.get("twice") else set()
             if sought and numbered:
                 sought = {to_usual[k] for k in sought if k in to_usual} | set(blank)
+            described = described_way.laid(numbered[0], carried[0], {*clues, *tails}, (said_true, *whole_true),
+                                           set().union(*(lines for lines, _ in seen["readers"].values()))) if numbered else ()
             with counts_aside(pid) if numbered else contextlib.nullcontext():  # `meant` holds the counts already
                 puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
-                                                       seen["preambles"], left, refused, seen["runs"], preamble, later, sought)
+                                                       seen["preambles"], left, refused, seen["runs"], preamble, later, sought, described)
             if not why and numbered:
                 links = [[to_usual[k] for k in g] for g in groups.values()]
                 if verdict.get("flipped") or verdict.get("cites") \
