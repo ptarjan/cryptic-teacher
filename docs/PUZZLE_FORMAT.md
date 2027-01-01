@@ -823,7 +823,9 @@ of the row, from 0. Nothing is chosen, so there is no path to prove: `apply_solu
 its clue, and a letter must stand where its reference says (`open_grid.cited_faults`). A reference that names no square
 is a misprint (1522's "CF"): the fill's `path` gives that one square, which keeps the half that does name one. The
 squares no clue names hold what the preamble has the solver insert, and are empty where it has them blacked in. `"northing": true`
-says that figures count the rows from the foot of the grid, as a map's do (Listener 1539, whose solution says so). A capital
+says that figures count the rows from the foot of the grid, as a map's do (Listener 1539, whose solution says so).
+`"firstLast": true` says that each clue names the squares of its answer's first and last figures alone, row and then column,
+and the answer is the straight run between them (Listener 1049's "17,15"). A capital
 the diagram prints (`marked`) is a letter of the grid. `{"way": "plain"}` is a page
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,

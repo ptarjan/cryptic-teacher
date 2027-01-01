@@ -72,7 +72,7 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
-           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",)}
+           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",)}
 #: `northing`: a reference of four figures counts its rows from the foot of the grid, as a map's does (Listener 1539, whose solution says
 #: "numbered by the co-ordinates of their south-west corners, easting being taken before northing").
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
@@ -130,6 +130,12 @@ CITES_SAID = re.compile(
     r"|\bentering\s+the\s+individual\s+letters\s+of\s+each\s+light\s+in\s+accordance\s+with\s+the\s+biliteral\s+indication\b", re.I)
 #: And that the squares no clue names hold nothing.
 UNLISTED_BLACK = re.compile(r"\bsquares\s+not\s+listed\s+are\s+to\s+be\s+blacked\s+(?:in|out)\b", re.I)
+#: Or that they print the squares of its first and last figures alone (`firstLast`, Listener 1049: "17,15"), and that a reference is the
+#: number of the line and then of the column, a figure each, from 1. The answer is the straight run from the one square to the other.
+FIRST_LAST_SAID = re.compile(r"\bclued\s+by\s+the\s+reference\s+numbers\s+of\s+the\s+squares\s+containing\s+respectively\s+their\s+first\s+and"
+                             r"\s+last\s+(?:digits|figures|letters)\b", re.I)
+LINE_FIRST_SAID = re.compile(r"\bthe\s+first\s+denoting\s+the\s+(?:line|row)\s+and\s+the\s+second\s+the\s+column\b", re.I)
+FIRST_LAST = re.compile(r"(?:^|\s)([1-9])([1-9])\s*,\s*([1-9])([1-9])\s*$")
 #: One reference to a square, and the list of them that a clue of such a page begins or ends with: two letters, the names
 #: of its column and row along the edges (`edgeLabels`; "Gb", Listener 1586, whose rows have small ones), or four figures, two of the column and two of the row, from 0.
 #: One list keeps to one of these, so "BX. It's" ends its list at BX (Listener 1522).
@@ -159,9 +165,29 @@ def ref_parts(puzzle, ref):
     return tuple(found)
 
 
+def first_last(puzzle, item):
+    """The squares of the straight run between the two that the clue of the line `item` ends with (`firstLast`), one square where they are the
+    same, or [] where it names no two of the grid's in line across, down or at 45 degrees."""
+    said = FIRST_LAST.search((item.get("clue") or {}).get("text") or "")
+    if not said:
+        return []
+    y, x, v, u = (int(figure) - 1 for figure in said.groups())
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    far = max(abs(u - x), abs(v - y))
+    if max(x, u) >= cols or max(y, v) >= rows or {abs(u - x), abs(v - y)} - {0, far}:
+        return []
+    dx, dy = ((u > x) - (u < x), (v > y) - (v < y))
+    return [(x + k * dx, y + k * dy) for k in range(far + 1)]
+
+
+def squares_said(puzzle, item):
+    """What the clue of the line `item` of a `cited` page says of the square of each letter, in order: ref_parts of each reference."""
+    return first_last(puzzle, item) if option(puzzle, "firstLast") else [ref_parts(puzzle, ref) for ref in printed_refs(item)]
+
+
 def cited_path(puzzle, item):
     """The `path` that the printed references of the line `item` give it, or None where one of them names no square."""
-    squares = [ref_parts(puzzle, ref) for ref in printed_refs(item)]
+    squares = squares_said(puzzle, item)
     return " ".join(f"{x},{y}" for x, y in squares) if squares and not any(None in sq for sq in squares) else None
 
 
@@ -169,7 +195,7 @@ def blacked(puzzle):
     """The squares a `cited` page has the solver black in, those no clue lists (UNLISTED_BLACK), or an empty set; the grid is printed blank."""
     if not ("openGrid" in puzzle and way_of(puzzle) == "cited" and UNLISTED_BLACK.search(puzzle.get("preamble") or "")):
         return set()
-    named = [ref_parts(puzzle, ref) for _, item in off_grid(puzzle) for ref in printed_refs(item)]
+    named = [sq for _, item in off_grid(puzzle) for sq in squares_said(puzzle, item)]
     return set() if any(None in sq for sq in named) else {
         (x, y) for x in range(puzzle["dimensions"]["cols"]) for y in range(puzzle["dimensions"]["rows"])} - set(named)
 
@@ -182,7 +208,7 @@ def cited_answers(puzzle, held, said=None):
     out, said = {}, dict(said or {})
     for cid, item in off_grid(puzzle):
         refs, squares = printed_refs(item), []
-        parts, word = [ref_parts(puzzle, ref) for ref in refs], said.pop(cid, None)
+        parts, word = squares_said(puzzle, item), said.pop(cid, None)
         if not any(None in sq for sq in parts):
             if word:
                 return {}, f"{cid}: its clue names every square, so the grid alone says its answer"
@@ -209,19 +235,29 @@ def says_cites(puzzle):
     return bool(lines and CITES_SAID.search(puzzle.get("preamble") or "") and all(map(printed_refs, lines)))
 
 
+def says_first_last(puzzle):
+    """Whether the page says its clues name the squares of their first and last figures (`firstLast`), and every line ends with two."""
+    lines, said = [item for _, item in off_grid(puzzle)], puzzle.get("preamble") or ""
+    return bool(lines and FIRST_LAST_SAID.search(said) and LINE_FIRST_SAID.search(said)
+                and all(FIRST_LAST.search((item.get("clue") or {}).get("text") or "") for item in lines))
+
+
 def cited_page_faults(puzzle):
     """What keeps a page from being `cited`: its preamble must say so, and each line must print one reference a letter."""
     if option(puzzle, "northing") and not all(ref.isdigit() for _, item in off_grid(puzzle) for ref in printed_refs(item)):
         return ["openGrid cited: `northing` is of references in figures"]
-    out = [] if CITES_SAID.search(puzzle.get("preamble") or "") else [
+    said, ends = puzzle.get("preamble") or "", option(puzzle, "firstLast")
+    if ends and not (FIRST_LAST_SAID.search(said) and LINE_FIRST_SAID.search(said)):
+        return ["openGrid cited: `firstLast` is of a preamble that says the clues name the squares of the first and last figures, the line and then the column"]
+    out = [] if ends or CITES_SAID.search(said) else [
         "openGrid cited: the preamble does not say that the clues name the squares of their answers"]
     for name, item in off_grid(puzzle):
-        refs, count = printed_refs(item), (item.get("clue") or {}).get("enumeration") or ""
+        refs, count = squares_said(puzzle, item), (item.get("clue") or {}).get("enumeration") or ""
         if not refs:
-            out.append(f"openGrid cited: line {name}: its clue prints no list of squares")
+            out.append(f"openGrid cited: line {name}: its clue prints no " + ("two squares in a straight line" if ends else "list of squares"))
         elif count and sum(map(int, re.findall(r"\d+", count))) != len(refs):
             out.append(f"openGrid cited: line {name}: its clue lists {len(refs)} squares and counts {count}")
-        elif not any(None not in ref_parts(puzzle, ref) for ref in refs):
+        elif not any(None not in ref for ref in refs):
             out.append(f"openGrid cited: line {name}: none of its references names a square of the grid")
     return out
 
@@ -234,7 +270,7 @@ def cited_faults(puzzle, letters):
     for name, item in off_grid(puzzle):
         if not item.get("solution"):
             return []       # said of the lines (puzzle_integrity.loose_faults)
-        refs = [ref_parts(puzzle, ref) for ref in printed_refs(item)]
+        refs = squares_said(puzzle, item)
         run = [tuple(map(int, square.split(","))) for square in (item.get("path") or "").split()]
         word = item["solution"]
         if len(run) != len(word) or len(refs) != len(word):
@@ -4884,6 +4920,8 @@ def faults(puzzle):
         return cited_faults(puzzle, {sq: part for e in entries for sq, part in zip(cells(e), parts(e))})
     if says_cites(puzzle):
         out.append("openGrid: the preamble says the clues name the squares of their answers, and every line lists them: the way is `cited`")
+    if says_first_last(puzzle):
+        out.append("openGrid: the preamble says the clues name the squares of their first and last figures: the way is `cited`, with `firstLast`")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     if way_of(puzzle) == label_squares.WAY:

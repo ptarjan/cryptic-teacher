@@ -24,6 +24,7 @@ YES = ["Every number entered in the grid is a prime number below 500. Clues lead
        "Each grid entry consists of two numbers, the second a multiple of the first.",
        "All entries are perfect squares, and no two are the same.",
        "Every light is a three-digit number.",
+       "The answers are numbers of from one to five digits, and appear in straight lines.",
        "Each clue gives the factors in order. No entry begins with a zero.",
        "No grid entry starts with a zero.",
        "Each clue is of a row. No light commences with zero.",

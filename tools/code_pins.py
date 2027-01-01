@@ -1194,6 +1194,10 @@ STANDS = {
     # asked only of such a typed page. The key named takes in open_grid's `northing`, of cited pages alone. No scan read or join changes.
     "148f2713d3140cc3": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
     "7bd24b9ea694166e": "223d20d32ff3a77d",  # file_gale_listener's join_key
+    # A page whose clues name the squares of their first and last figures alone (openGrid `firstLast`), and a preamble that says "the
+    # answers are numbers of from one to five digits" (source_rows.NUMBERS_STATED): asked of Listener 1049's page alone. No scan read or join changes.
+    "e61ae879af49109b": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
+    "41e0fe62bc274035": "223d20d32ff3a77d",  # file_gale_listener's join_key
 }
 
 

@@ -63,6 +63,47 @@ def test_a_short_word_after_the_list_is_none_of_its_squares():
     assert open_grid.printed_refs({"clue": {"text": "0413, 0510. 12 of them"}}) == ["0413", "0510"]
 
 
+ENDS_SAID = ("Each square is identified by a reference number of two digits, the first denoting the line and the second the column in which it "
+             "occurs. They are clued by the reference numbers of the squares containing respectively their first and last digits.")
+
+
+def ends_page():
+    """3 from the end of row 1 back to its start, one square, and one aslant upwards."""
+    p = page()
+    p.update(preamble=ENDS_SAID, openGrid={"way": "cited", "firstLast": True})
+    del p["edgeLabels"]
+    rows = ("C/A/T/S", "/W/E/", "O///")
+    for e, split in zip(p["entries"], rows):
+        e.update(solution=split.replace("/", ""), split=split)
+    p["offGrid"] = [{"label": n, "clue": {"text": text, "enumeration": count}, "solution": answer}
+                    for n, text, count, answer in (("A", "14,11", "4", "STAC"), ("B", "=\u221a(X-A\u00b2) 13,13", "1", "T"), ("C", "31, 13", "3", "OWT"))]
+    for item in p["offGrid"]:
+        item["path"] = open_grid.cited_path(p, item)
+    return p
+
+
+def test_a_clue_may_name_its_first_and_last_squares_alone():
+    """Listener 1049: "17,15" is row 1 from column 7 to column 5."""
+    p = ends_page()
+    assert [item["path"] for item in p["offGrid"]] == ["3,0 2,0 1,0 0,0", "2,0", "0,2 1,1 2,0"]
+    assert open_grid.cited_page_faults(p) == [] and open_grid.faults(p) == [], open_grid.faults(p)
+    for text in ("14,21", "15,11", "41,11", "Pet", "14"):        # not in line, two off the grid, and no two squares
+        assert open_grid.cited_path(p, {"clue": {"text": text}}) is None, text
+
+
+def test_first_and_last_squares_are_held_to_the_page():
+    for change, says in ((lambda p: p.update(preamble=SAID), "`firstLast` is of a preamble"),
+                         (lambda p: p.update(preamble=ENDS_SAID.replace("the line and", "the column and")), "`firstLast` is of a preamble"),
+                         (lambda p: p["offGrid"][0]["clue"].update(enumeration="3"), "lists 4 squares and counts 3"),
+                         (lambda p: p["offGrid"][0]["clue"].update(text="14,21"), "no two squares in a straight line"),
+                         (lambda p: p["offGrid"][0].update(path="0,0 1,0 2,0 3,0"), "are not in the squares its clue prints"),
+                         (lambda p: p["offGrid"][0].update(solution="STAR"), "the grid does not hold letters [4]"),
+                         (lambda p: p.update(openGrid=True), "with `firstLast`")):
+        p = ends_page()
+        change(p)
+        assert says in " | ".join(open_grid.faults(p) + open_grid.cited_page_faults(p)), (says, open_grid.faults(p))
+
+
 def test_the_rows_may_have_small_letters():
     """Listener 1586: "Gb" is column G and row b."""
     p = page()

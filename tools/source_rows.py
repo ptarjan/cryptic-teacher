@@ -331,7 +331,8 @@ _ZERO = r"(?:(?:may|can)\s+)?(?:begins?|starts?|commences?)\s+with\s+(?:an?\s+)?
 #: A preamble that says of every entry that it is a number ("Every number entered in the grid is a prime number",
 #: Listener 2987; "Each grid entry consists of two numbers", 4164), or what only numbers can be asked ("No entry begins
 #: with a zero", 4281; "no clue answer or grid entry starts with a zero", 4295; "statements about the numbers 1 to 45 are also true of their respective lights", 3407),
-#: or that lights named together are one number ("Numbers written thus: 4A.56A are to be read as one number", 937).
+#: or that lights named together are one number ("Numbers written thus: 4A.56A are to be read as one number", 937),
+#: or that the answers are numbers of so many digits ("The answers are numbers of from one to five digits", 1049).
 NUMBERS_STATED = re.compile(
     r"(?i)(?<!not )\b(?:every|each|all(?:\s+the)?)\s+(?:numbers?\s+entered|" + _ENTRY + r")"
     r"(?:\s+in(?:to)?\s+the\s+(?:grid|diagram))?\s+(?:is|are|consists?\s+of)\s+"
@@ -342,6 +343,7 @@ NUMBERS_STATED = re.compile(
     r"|\bno\s+(?:(?:clue\s+)?answer\s+or\s+)?" + _ENTRY + r"(?:\s+or\s+[^.;]{1,40}?)?\s+" + _ZERO +
     r"|\ball\s+(?:the\s+)?" + _ENTRY + r"\s+are\s+different\s*(?:[;,]|\band\b|[;,]\s*and\b)\s*none\s+(?:of\s+them\s+)?" + _ZERO +
     r"|\bstatements\s+about\s+the\s+numbers\b[^.]{0,30}?\btrue\s+of\s+(?:the|their)\s+(?:respective\s+)?" + _ENTRY +
+    r"|\bthe\s+answers\s+are\s+(?:all\s+)?numbers\s+of\s+from\s+\w+\s+to\s+\w+\s+digits\b"
     r"|\bnumbers\s+written\s+thus\W{1,3}\d+[A-Z]\s?\.\s?\d+[A-Z]\W{1,3}are\s+to\s+be\s+read\s+as\s+one\s+number\b")
 
 #: What leaves NUMBERS_STATED in doubt: words turned into figures or figures into letters, a grid that is only partly
