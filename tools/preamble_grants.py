@@ -714,8 +714,10 @@ def behind(puzzle):
 def counted_problems(puzzle, grant):
     """What is wrong with a `fullSquares` grant that rests on the page's counts: more lights than a misprint accounts for, each
     with fewer squares than the count the page prints for it, at its clue or where the running text cites it, and every other
-    counted light of its own just as many. A solved light has its count's letters."""
+    counted light of its own just as many. A solved light has its count's letters, or those of the count meant where the paper's is a slip on
+    record (source_rows.printed_count_wrong)."""
     import enumeration
+    import source_rows    # it imports provenance, which imports this module
     by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     text = " ".join(str((line.get("clue") or {}).get("text") or "") for line in puzzle.get("offGrid") or [])
     out, lights = [], grant["lights"]
@@ -732,7 +734,8 @@ def counted_problems(puzzle, grant):
             out.append(f"the page prints no count of {count} for {light}")
         elif count <= e["length"]:
             out.append(f"{light} has {e['length']} squares for its count of {count}")
-        elif e.get("solution") and len((e.get("alteration") or {}).get("from") or e["solution"]) != count:
+        elif e.get("solution") and len((e.get("alteration") or {}).get("from") or e["solution"]) != sum(enumeration.counts(
+                source_rows.printed_count_wrong(puzzle.get("id"), light, e["clue"].get("enumeration")) or str(count))):
             out.append(f"{light} is solved with other than the {count} letters it counts")
     for light, e in by_id.items():
         said = 0 if e.get("group") else sum(enumeration.counts((e.get("clue") or {}).get("enumeration")))

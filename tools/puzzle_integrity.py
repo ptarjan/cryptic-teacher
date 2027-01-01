@@ -1304,6 +1304,9 @@ def check_printed_counts(puzzle, flags):
         came = held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
         if not lights and came and sum(enumeration.counts(intended)) == len(came):
             continue  # the count of the word clued, which goes in altered (listener-2211's AFRICA over seven figures)
+        if not lights and eid in preamble_grants.by_counts(puzzle) and e.get("split") and len(full_squares.parts(e)) == e["length"] \
+                and sum(enumeration.counts(intended)) == len(e.get("solution") or ""):
+            continue  # the letters of an answer laid over full squares, on a page whose counts are of letters (listener-2242)
         if not lights:
             flags.append(("LENGTH", pid, f"{eid}: PRINTED_COUNT_WRONG's intended "
                           f"({intended}) adds up to neither the light nor its group"))

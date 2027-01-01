@@ -85,7 +85,8 @@ change an answer before entry (a cipher, a jumble, a misprint) prints its entrie
 a JSON file with those answers, {"<number>": {"<entry id>": <the entry's `alteration`: {"from": ANSWER, "steps": [...]}>}},
 read off the note under the solution or worked out from the rule it states. Each must turn its answer into the entry
 printed (puzzle_integrity.check_alterations; with no steps, the answer is the entry, and only vouches for its letters), its clue's count is then the answer's, and an alteration the file holds on
-a light the print enters otherwise goes. Leave out a puzzle that alters its answers and has none of them here or in its file.
+a light the print enters otherwise goes. Where either order of a square's two letters may be used (paired_squares.CROSSED), name there, with no
+steps, each answer that reads a pair of the print the other way round. Leave out a puzzle that alters its answers and has none of them here or in its file.
 
 A line of an open numerical that only relates numbers of its grid is marked `noAnswer` where the print makes it true (tools/grid_sums.py).
 
@@ -184,6 +185,7 @@ import fleet
 import full_squares
 import page_rules
 import paired_letters
+import paired_squares
 import grid_sums
 import groups
 import garden_walk
@@ -818,6 +820,8 @@ def count_fault(puzzle, altered=None):
             continue    # the paper's own slip, on record
         if clash_symbols.stated(puzzle) and count and sum(map(int, count)) > e["length"]:
             continue    # clash_symbols.settled holds the answer to the count
+        if count and paired_squares.counts_over(puzzle, e):
+            continue    # paired_squares.unproved holds the answer to the count
         if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) not in lengths \
                 and (puzzle["id"], f"{entry_id(e)}: clue says ({e['clue']['enumeration']}) = {sum(map(int, count))}, answer holds "
                                    f"{e['length']}") not in puzzle_integrity.PUBLISHED_WRONG:
@@ -1063,7 +1067,7 @@ KEEPS_LETTERS = {"anagram", "reversal", "symbol"}
 
 def vouched(puzzle, spelled, altered):
     """{(x, y): character} of the lights whose answer in `altered`, worked out from the clue, has just the letters typed there
-    (`spelled`, {entry id: characters}): the answer is one more reading of each."""
+    (`spelled`, {entry id: [the characters of each square]}): the answer is one more reading of each."""
     out = {}
     for e in puzzle["entries"]:
         lid, flags = entry_id(e), []
@@ -1071,9 +1075,9 @@ def vouched(puzzle, spelled, altered):
         if not alt or any(s.get("op") not in KEEPS_LETTERS for s in alt.get("steps") or []):
             continue
         if not alt.get("steps"):
-            out.update(zip(cells(e), spelled[lid]) if alt["from"] == spelled[lid] else ())
+            out.update(zip(cells(e), spelled[lid]) if alt["from"] == "".join(spelled[lid]) else ())
             continue
-        puzzle_integrity.check_alterations({**puzzle, "entries": [{**e, "solution": spelled[lid], "alteration": alt}]}, flags)
+        puzzle_integrity.check_alterations({**puzzle, "entries": [{**e, "solution": "".join(spelled[lid]), "alteration": alt}]}, flags)
         if not flags:
             out.update(zip(cells(e), spelled[lid]))
     return out
@@ -1129,7 +1133,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     def spelled(entry, at):
         return "".join(at(x, y) for x, y in squares(entry))
     first = next(iter(typed.values()))
-    told = vouched(puzzle, {entry_id(e): spelled(e, lambda x, y: first[y][x]) for e in puzzle["entries"]}, altered)
+    told = vouched(puzzle, {entry_id(e): [first[y][x] for x, y in squares(e)] for e in puzzle["entries"]}, altered)
     letters, open_, bare, crossed, unread = {}, [], left_empty(puzzle), [], {}
     misprints = known_misprints(puzzle) if solve else {}
     for y, row in enumerate(next(iter(typed.values()))):
@@ -1208,6 +1212,11 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if why:
         return None, sorted(typed), why
     fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
+    if paired_squares.CROSSED.search(preamble_grants.stated(puzzle)):    # a pair is printed one way round, and a light may read it the other
+        turned, why = paired_squares.own_order(puzzle, letters, {k: a for k, a in solved.items() if a != fill_.get(k)})
+        if why:
+            return None, sorted(typed), why
+        clashed = clashed | {lid: "/".join(got) for lid, got in turned.items()}
     fill_.update({lid: cut.replace("/", "") for lid, cut in clashed.items()} | covered)
     if off := based_lights.faults(puzzle, fill_):
         return None, sorted(typed), "; ".join(off[:3])

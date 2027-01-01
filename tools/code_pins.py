@@ -1537,6 +1537,10 @@ STANDS = {
     # page_numbers_fault's numbers out of their places (scattered_numbers, Mephisto 2155), asked of `squareLabels` alone, which neither
     # writes. So what was read before stands, under the key it was read with, and the join's pin above says that one too. Reasoned, not measured.
     "0a64e087b9f3e1ea": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    # Crossed double-letter squares (paired_squares.CROSSED, Listener 2242): a page with that sentence in its preamble, a
+    # full-squares grant by counts, or a count slip on record takes the new paths; a read or a join writes none of those. Reasoned, not measured.
+    "063de82b2fc1ffde": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "428eb275c9286c74": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

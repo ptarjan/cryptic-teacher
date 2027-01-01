@@ -19,11 +19,15 @@ The letter is taken only where all of these hold, and provenance.check asks the 
 
 A caller that cannot reach those rules is told the proof was not asked, which is a fault like any other: the square is never taken without it.
 
+A square may hold two letters. Where the page lets a light read them in either order (paired_squares.turned_pair), a light through it may have
+them the other way round; `light`, which settles it, has them as the letter used does.
+
 One square a puzzle: a second would lean on the same readers' eyes, and a print that fails in two squares needs another reader.
 """
 import json
 
 import groups
+import paired_squares
 from groups import cells, entry_id
 
 KEY = "disputed"
@@ -81,7 +85,8 @@ def fault(puzzle, kept, hint_proves=None):
     if why := readers_fault(kept):
         return why
     lights = through(puzzle, (kept["x"], kept["y"]))
-    if off := [lid for lid, (_, parts, k) in lights.items() if not parts or parts[k] != kept["letter"]]:
+    if off := [lid for lid, (_, parts, k) in lights.items() if not parts or (
+            parts[k] != kept["letter"] and (lid == kept["light"] or not paired_squares.turned_pair(puzzle, parts[k], kept["letter"])))]:
         return f"{off[0]} does not have {kept['letter']} in the square"
     if kept["light"] not in lights:
         return f"{kept['light']} does not pass through the square"
