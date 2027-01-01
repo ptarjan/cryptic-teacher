@@ -633,8 +633,12 @@ def test_a_page_of_two_numbered_puzzles_is_found_by_its_second_and_stays_its_fir
         if good:
             assert shared_pages.rows(table) == {"a.pdf": (2723, 2724)}
         else:
-            with pytest.raises(ValueError, match="not shown to print 2724"):
+            try:
                 shared_pages.rows(table)
+            except ValueError as e:
+                assert "not shown to print 2724" in str(e)
+            else:
+                raise AssertionError(f"{heading!r} was taken as printing 2724")
 
 
 def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
