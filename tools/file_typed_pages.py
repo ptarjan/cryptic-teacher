@@ -8819,16 +8819,28 @@ def greek_alike(laid, readings):
             clue["asPrinted"] = [*clue.get("asPrinted", ()), *kept]
 
 
+def clued_apart(head, group, clues):
+    """Whether a light of our reading's link `group` at `head` has a clue of its own on the page as typed (`clues`, {light:
+    (text, count)}): words that cite no number and are no "See", while `head`'s typed line names no other light. Listener
+    470's "(26) Harrangedens." was linked to 30 down, which prints "(30) First of eleven past."."""
+    def alone(light):
+        text = (clues.get(light) or ("",))[0]
+        return len(re.findall(r"[^\W\d_]{2,}", text)) > 1 and not re.search(r"\d|\bsee\b", text, re.IGNORECASE)
+    return head in clues and not unlabelled(head, clues[head][0])[1] and any(alone(k) for k in group if k != head)
+
+
 def listener_reading(reading, clues, alike, cells=None, alone=()):
     """Our stored `reading` with the typed clues for its own. A linked clue ("9,12") is typed under its first number: where our
     reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for.
     With `cells` ({light id: cells} of the grid) the tails a typed label names are laid too (label_tails). A light of `alone`
     typed as its count alone is printed with no clue: it keeps the count.
-    A stored link naming a light the grid does not have is a misread one: the page's typing stands for it."""
+    A stored link naming a light the grid does not have, or one clued by itself (clued_apart), is a misread one: the page's
+    typing stands for it."""
     laid, own = {}, reading["clues"]
     if cells:
         own = {k: {f: v for f, v in c.items() if f != "group"} if any(t not in cells for t in c.get("group") or ()) else c
                for k, c in own.items()}
+    own = {k: {f: v for f, v in c.items() if f != "group"} if clued_apart(k, c.get("group") or (), clues) else c for k, c in own.items()}
     # the puzzle's own numbers, one of which a clue may cite before a capital ("See 38. Length", odd_alike)
     numbers_of = {int(k.split("-")[0]) for k in (*clues, *own, *(cells or ()))}
     for light, (text, count) in clues.items():

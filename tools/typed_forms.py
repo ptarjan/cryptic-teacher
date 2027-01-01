@@ -809,6 +809,30 @@ def as_seen(clues, texts, seen):
     return None
 
 
+def links_spelled(plain, clues):
+    """Each reader's plain lines `plain` (a list of lists), where all type one printed label "44-31" at a light ("name" in
+    each one's `clues`) and only some go on to spell it as the link it is, "A 44 [44-31] (44, 31) the clue": the rest get the
+    same words. What was seen is alike in all, and none reads it otherwise; a label no reader spells is left alone, and so
+    is one a reader follows with any other bracketed number (Listener 470)."""
+    out = [list(lines) for lines in plain]
+    shared = set.intersection(*(set(c.items()) for c in ({k: v for k, v in c.items() if k[0] == "name"} for c in clues))) if clues else ()
+    for (_, light), name in shared:
+        number = light.split("-")[0]
+        if not (m := BETWEEN.fullmatch(name)) or m[1] != number or m[2] == number:
+            continue
+        at = [[i for i, x in enumerate(lines) if (c := LINE.match(x)) and f"{int(c[2])}-{WAYS[c[1]]}" == light] for lines in out]
+        if any(len(i) != 1 for i in at):
+            continue
+        link = f"({m[1]}, {m[2]}) "
+        said = [LINE.match(lines[i[0]])[3] for lines, i in zip(out, at)]
+        spelled = [t.startswith(link) for t in said]
+        if any(spelled) and all(s or not re.match(r"\([^()]*\d", t) for s, t in zip(spelled, said)):
+            for lines, i, done in zip(out, at, spelled):
+                if not done:
+                    lines[i[0]] = re.sub(r"^([AD] \d{1,2} )", lambda c: c[1] + link, lines[i[0]])
+    return out
+
+
 def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=None, linked=None):
     """({reader: folder}, the forms two readers type alike on page `stem`, None), or (`folders`, None, why it is held).
     `looks`: {name: folder} of the page's closer looks, whose marks (seen_marks) stand over the readers'.
@@ -852,6 +876,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
     for key, lines in plain.items() if seen else ():  # what the looks saw in a label comes off the clue it heads
         if key[1] == ".txt":
             plain[key] = [marks_off(x, seen) for x in lines]
+    keys = [k for k in plain if k[1] == ".txt"]
+    plain.update(zip(keys, links_spelled([plain[k] for k in keys], clues)))
     headed = any(HEADING.match(line.strip()) for text in texts for line in text.splitlines())  # plain Across and Down are no form
     if not headed and not any((*clues, *loose, *figures, *art)):
         return folders, {}, None

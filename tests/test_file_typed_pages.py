@@ -578,6 +578,20 @@ def test_a_listener_light_printed_as_its_number_and_count_alone_keeps_the_count(
     assert "3-down" in listener(bare, 1)[2] and "3-down" in listener(bare, own={"3-down"})[2]
 
 
+
+def test_a_stored_link_to_a_light_the_page_clues_by_itself_is_dropped():
+    """Listener 470: "(26) Harrangedens." stood linked to 30 down, whose own clue is "(30) First of eleven past."."""
+    reading = {"clues": {"26-down": {"text": "Harrangedens.", "group": ["26-down", "30-down"]}, "30-down": {"text": "x"}}}
+
+    def group(head, tail):
+        clues = {"26-down": (head, ""), **({"30-down": (tail, "")} if tail else {})}
+        return typed.listener_reading(reading, clues, set())["clues"]["26-down"].get("group")
+    assert group("Harrangedens.", "First of eleven past.") is None
+    assert group("Harrangedens.", "See 26") == ["26-down", "30-down"]
+    assert group("Harrangedens.", None) == ["26-down", "30-down"]
+    assert not typed.clued_apart("26-down", ["26-down", "30-down"], {"26-down": ("(26, 30) Harrangedens.", ""), "30-down": ("First of eleven past.", "")})
+
+
 def test_a_listener_page_our_reader_stored_no_reading_of_takes_the_index_and_ledger():
     """Listener pack 04: 91 of its pages had no stored reading ("no reading parses"), and each was held unread."""
     import gale_listener as gl

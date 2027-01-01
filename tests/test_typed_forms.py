@@ -68,6 +68,22 @@ def clue(p, light):
 
 check("a plain page has no forms and keeps its files", page({".txt": PLAIN}, {".txt": PLAIN})[1:] == ({}, None))
 
+# --- a printed label one reader spells as the link it is, "A 4 [4-5] (4, 5) the clue" (Listener 470) ---
+def spelled(a, b, light="4-across"):
+    """The words after the number in each reader's plain line at `light`, the readers typing `a` and `b` before the clue there."""
+    got, _, why = page(*({".txt": "\n".join(line(k, x if k == light else "") for k in TEXT)} for x in (a, b)))
+    check(f"two readings of one label are not held here: {why}", not why)
+    head = line(light).split(" ")[:2]
+    return [next(x for x in t.splitlines() if x.split(" ")[:2] == head).split(" ", 2)[2].removesuffix(line(light).split(" ", 2)[2]).strip()
+            for t in got]
+
+
+check("a link one reader spells stands for the other, who typed the same label", spelled("[4-5] (4, 5) ", "[4-5] ") == ["(4, 5)"] * 2)
+check("a label no reader spells is left alone", spelled("[4-5] ", "[4-5] ") == ["", ""])
+check("a link with a way the label does not print is one reader's word alone", spelled("[4-5] (4, 5D) ", "[4-5] ") == ["(4, 5D)", ""])
+check("another link than the label's is not its", spelled("[4-5] (4, 6) ", "[4-5] ") == ["(4, 6)", ""])
+check("nor where the readers follow the label differently", spelled("[4-5] (4, 5) ", "[4-5] (4, 6) ") == ["(4, 5)", "(4, 6)"])
+
 # --- names ---
 p, why = laid("\n".join(line(k, {"4-across": "[4-5] ", "2-down": "[2U] ", "3-down": "[3 back] "}.get(k, "")) for k in TEXT))
 check("a name typed with its number is the light's label", not why and [e.get("label") for e in p["entries"]] == [
