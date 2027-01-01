@@ -20,12 +20,23 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   const shadeClass = (shaded) => (!shaded ? "" : shaded === "unsure" ? " shaded unsure" : " shaded");
   const THROUGH_BAR = `<svg class="stroke through-bar" viewBox="0 0 10 10" aria-hidden="true"><line x1="6.4" y1="9.6" x2="9.6" y2="6.4" vector-effect="non-scaling-stroke"/></svg>`;
   // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption,
-  // or a caption for each of the equal parts it is divided in (`captions`).
-  function edgeHtml(edges) {
+  // or a caption for each of the equal parts it is divided in (`captions`). With `atSquares` a label stands `--deep` squares in,
+  // on the first square of its column or row past the holes ("o" of `blank`).
+  function edgeHtml(edges, blank) {
+    const deep = (side, i) => {
+      if (!edges[side].atSquares || !blank) return 0;
+      const line = side === "top" || side === "bottom" ? blank.map((row) => row[i]) : [...blank[i]];
+      if (side === "bottom" || side === "right") line.reverse();
+      return Math.max(0, line.findIndex((ch) => ch !== "o"));
+    };
+    const label = (side, text, i) => {
+      const n = deep(side, i), cls = [text.length > 4 && "long", n && "deep"].filter(Boolean).join(" ");
+      return `<span${cls ? ` class="${cls}"` : ""}${n ? ` style="--deep:${n}"` : ""}>${esc(text)}</span>`;
+    };
     return SIDES.filter((side) => edges[side]).map((side) => {
       const { labels, caption, captions } = edges[side];
       const named = (text, cls) => (text ? `<div class="edge edge-${side} ${cls}${labels ? " outer" : ""}">${text}</div>` : "");
-      return (labels ? `<div class="edge edge-${side}">${labels.map((l) => `<span${l.length > 4 ? ' class="long"' : ""}>${esc(l)}</span>`).join("")}</div>` : "") +
+      return (labels ? `<div class="edge edge-${side}">${labels.map((l, i) => label(side, l, i)).join("")}</div>` : "") +
         named(esc(caption || ""), "caption") + named((captions || []).map((c) => `<span>${esc(c)}</span>`).join(""), "captions");
     }).join("");
   }
@@ -217,7 +228,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       return;
     }
     layArt();
-    if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
+    if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels, S.P.blank));
     // Lines of the grid the page leaves out (`unruled`): each such square grows over the line beside it.
     if (S.P.unruled) {
       const crosses = S.P.unruled === "crosses", { cols, rows } = S.P.dimensions;

@@ -1,5 +1,5 @@
 // What a page prints on, in and round its grid, as a real Chromium lays it out on a phone and on paper: `blank` areas
-// with their edge, `drawn` lines over the squares, shaded squares, `edgeLabels`, and a number and letter in one circle or small square.
+// with their edge, `drawn` lines over the squares, shaded squares, `edgeLabels` (`atSquares` too), and a number and letter in one circle or small square.
 // tests/test_marked_grid.js sees the markup; only a browser sees which style rule wins.
 //
 //     node tests/test_grid_drawing.js
@@ -35,6 +35,10 @@ const PUZZLES = {
   framed: { id: "test-4", dimensions: SIZE, bars: ["....", "....", "....", "...."], edgeLabels: { left: { labels: ["A", "B", "C", "D"] } },
     drawn: [{ points: [[4.5, -1], [5.5, -1], [5.5, 4], [4.5, 4], [4.5, -1]] }, { points: [[4.5, 1], [5.5, 1]] }],
     entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
+  // The four corners are holes, and every side's names stand on the first square of their column or row (Listener 1537).
+  stepped: { id: "test-6", dimensions: SIZE, bars: ["....", "....", "....", "...."], blank: ["o..o", "....", "....", "o..o"],
+    edgeLabels: Object.fromEntries(["top", "right", "bottom", "left"].map((side) => [side, { labels: LABELS, atSquares: true }])),
+    entries: [{ ...row(0, 1, 2) }, row(1, 0, 4), row(2, 0, 4), { ...row(3, 1, 2) }] },
   // Six triangles round a numbered circle that holds a letter of its own.
   circles: { id: "test-3", dimensions: { cols: 3, rows: 3 }, lightPaths: "line", board: { shape: "triangle", columns: true }, startHidden: true,
     blank: ["o..", "...", "..o"], squareLabels: [["", "", ""], ["", "12", ""], ["", "", ""]],
@@ -142,6 +146,19 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
         assert(framed.frame[0] > framed.last[2] + side / 4 && Math.abs(framed.frame[3] - framed.foot[3]) < 4 && framed.last[1] - framed.frame[1] > side / 2,
           says(`it stands clear of the squares and ends with them: ${framed.frame} by ${framed.last}`));
         assert(framed.frame[3] <= framed.after[1] && framed.ink === framed.text, says(`it is drawn in the page's ink: ${framed.ink}`));
+
+        await open("stepped");
+        const stepped = await ev(`Object.fromEntries(["top", "right", "bottom", "left"].map((side) => [side,
+          [...document.querySelectorAll("#grid .edge-" + side + " span")].map((span, i) => {
+            const [x, y] = { top: [i, i % 3 ? 0 : 1], bottom: [i, i % 3 ? 3 : 2], left: [i % 3 ? 0 : 1, i], right: [i % 3 ? 3 : 2, i] }[side];
+            return { name: box(span), square: box(document.querySelectorAll("#grid .cell")[y * 4 + x]) };
+          })]))`);
+        for (const [side, names] of Object.entries(stepped)) {
+          // Which of a box's [left, top, right, bottom] faces the square, and which two run along it.
+          const [face, far, from, to] = { top: [3, 1, 0, 2], bottom: [1, 3, 0, 2], left: [2, 0, 1, 3], right: [0, 2, 1, 3] }[side];
+          const off = names.map(({ name, square }) => [Math.abs(square[far] - name[face]), Math.abs((name[from] + name[to]) - (square[from] + square[to])) / 2]);
+          assert(off.length === 4 && off.every(([gap, aside]) => gap <= 3 && aside <= 2), says(`${side}: each name stands against its first square: ${JSON.stringify(off)}`));
+        }
 
         for (const name of ["circles", "tiles"]) {
           await open(name);

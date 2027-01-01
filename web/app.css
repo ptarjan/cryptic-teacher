@@ -533,6 +533,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .edge-bottom.outer { top: calc(100% + 18px); }
 .edge-left.outer { right: calc(100% + 18px); }
 .edge-right.outer { left: calc(100% + 18px); }
+/* `atSquares`: a label moved in over the holes to its first square, on the paper of a blank area. */
+.edge span.deep { color: var(--cellfg); }
+.edge-top span.deep { translate: 0 calc(var(--deep) * var(--unit-out)); }
+.edge-bottom span.deep { translate: 0 calc(var(--deep) * var(--unit-out) * -1); }
+.edge-left span.deep { translate: calc(var(--deep) * var(--unit-out)) 0; }
+.edge-right span.deep { translate: calc(var(--deep) * var(--unit-out) * -1) 0; }
 /* The one undivided box the page prints under the grid (`figures`, figures.js): inside #grid so that it prints, in the
    room its margin leaves (--out-bottom), and as wide as it, its top edge the grid's own bottom edge. */
 .grid-box {
