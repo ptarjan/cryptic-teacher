@@ -475,5 +475,8 @@ check("a listed page read before PROVED_FIX is due", True, gj.proved_due({"file"
 check("a stamped page is not", False, gj.proved_due({"file": "GALE_EX1200441208.pdf", "provedFix": gj.PROVED_FIX}))
 check("an unlisted page is not", False, gj.proved_due({"file": "x"}))
 
+# a number neither the citation nor the OCR gives is its row's (timesjumbo-617)
+check("a number the OCR misses", (617, "looked"), gj.number_of(None, None, None, [], name="GALE_IF0502957369.pdf"))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

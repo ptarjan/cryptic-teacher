@@ -213,6 +213,9 @@ SINGULAR_WORDS = re.compile(r"\((two|three|four|five|six) word\s*[-\u2013\u2014]
 #: brackets before the last, which held_copies.typed_clues reads as the count and leaves these on the words.
 BRACKETED_COUNTS = re.compile(r"((?:\(\s*\d{1,2}(?:\s*[,-]\s*\d{1,2})*\s*\)\s*,\s*)+)$")
 
+#: A count the paper left unclosed at the end of its line, "left out (7" (timesjumbo-280 11 across).
+UNCLOSED_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)$")
+
 
 def typed_clues(paths, moved=None):
     """held_copies.typed_clues, with a count the paper opens on "two word" for "two words" (SINGULAR_WORDS) read as it reads
@@ -222,6 +225,8 @@ def typed_clues(paths, moved=None):
         if not count and (m := SINGULAR_WORDS.search(text or "")) and \
                 len(re.findall(r"\d+", m[2])) == enumeration.NUMBER_WORDS[m[1].lower()]:
             clues[light] = f"{text[:m.start()]}({m[1]} word)", re.sub(r"\s", "", m[2])
+        elif not count and (m := UNCLOSED_COUNT.search(text or "")):
+            clues[light] = text[:m.start()], re.sub(r"\s", "", m[1])
         elif count and (m := BRACKETED_COUNTS.search(text)):
             each = [re.sub(r"\s", "", part) for part in re.findall(r"\(([^)]*)\)", m[1])]
             if len(each) + 1 == len(labelled(light, text)):  # a bracket for each light its label names, and no other
@@ -6124,10 +6129,13 @@ def of_date(rows, day):
     return dated if len(rows) > 1 and len(dated) == 1 else rows
 
 
-def mephisto_dated(number, day, numbered, ledger):
+def mephisto_dated(number, day, numbered, ledger, told=None):
     """The ledger rows that can be the page of Mephisto `number` typed as dated `day`: the number's own rows of that day,
     else that day's rows under whatever number the ledger gives them (its count runs a week out for years), under
-    `number` for headed_as to bear out. Without a `day`, the number's rows (`numbered`)."""
+    `number` for headed_as to bear out. Without a `day`, the number's rows (`numbered`). `told`, the PDF --editions
+    names for a dated page, is the page whether or not the ledger has read it, its heading likewise to bear out."""
+    if told and day:
+        return [{"file": told, "number": number, "date": day, "ledgered": None}]
     if not day:
         return numbered
     own = [r for r in numbered if r.get("date") == day]
@@ -6143,7 +6151,9 @@ def headed_as(gm, row, text, looked=False):
         return None
     headed = gm.heading_numbers(day, text)
     if "ledgered" in row and number not in [*headed, *gm.printed_numbers(text)]:
-        return f"held: the ledger numbers the page of {row['date']} {row['ledgered']}, and its heading is not read as {number}"
+        said = f"the ledger numbers the page of {row['date']} {row['ledgered']}" if row["ledgered"] else \
+            f"--editions names the page of {row['date']}"
+        return f"held: {said}, and its heading is not read as {number}"
     if "ledgered" not in row and headed and number not in headed:
         return f"held: the page of {row['date']} heads itself {headed}, not {number}"
     return None
@@ -10854,7 +10864,8 @@ def main(argv=None):
         numbered = cache["mephisto"].get(number) or []
         if day and "mephisto ledger" not in cache:
             cache["mephisto ledger"] = [r for r in gm.load_ledger().values() if r.get("date")]
-        found_, where, why = reached_pages(saved_files, gm, mephisto_dated(number, day, numbered, cache.get("mephisto ledger", ())))
+        found_, where, why = reached_pages(saved_files, gm, mephisto_dated(number, day, numbered, cache.get("mephisto ledger", ()),
+                                                               told_edition.get(pid)))
         if why:
             rows[pid]["result"] = why
             return

@@ -5523,5 +5523,21 @@ def test_halves_of_one_square_are_borne_out_by_their_counts_not_their_symmetry()
     assert typed.lopsided_parts(whole, square, {"1-across": bare}, None) is None
 
 
+def test_a_count_the_paper_left_unclosed_is_read(tmp_path):
+    page = tmp_path / "timesjumbo-280.txt"
+    page.write_text("A 11 Talk about field event, including sport left out (7\n", encoding="utf-8")
+    clues, why = typed.typed_clues([page])
+    assert why is None
+    assert clues["11-across"] == ("Talk about field event, including sport left out", "7")
+
+
+def test_a_dated_mephisto_takes_the_page_editions_names_though_the_ledger_never_read_it():
+    ledger = [{"number": 1975, "date": "1998-07-05", "file": "a"}]
+    got = typed.mephisto_dated(1975, "1998-06-28", ledger, ledger, "b.pdf")
+    assert got == [{"number": 1975, "date": "1998-06-28", "file": "b.pdf", "ledgered": None}]
+    gm = SimpleNamespace(heading_numbers=lambda day, text: [], printed_numbers=lambda text: [])
+    assert "--editions names the page" in typed.headed_as(gm, got[0], "no number read")
+
+
 if __name__ == "__main__":
     _calls.run(globals())
