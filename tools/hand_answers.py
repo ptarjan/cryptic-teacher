@@ -121,7 +121,8 @@ letters' values typed in the grid's `note`, to its sum.
 
 An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). Radials a preamble has read in and out
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
-(tools/lettered_sums.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
+(tools/lettered_sums.py); so is a clue line that is a sum on the squares of a magic square of whole numbers and halves, whose halves are
+typed `h` in `multi` ("106h", tools/square_sums.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
 `solutions.workedOut`. A misprint of the solution itself is put right by its rows in source_answer_wrong, one for each light through the
 square, and by nothing else (put_right). Where squares hold several letters the row's two answers are given cut, a part a square
 ("AN/NE//CC").
@@ -170,6 +171,7 @@ import puzzle_integrity
 import puzzle_paths
 import puzzle_write
 import source_rows
+import square_sums
 import square_values
 import squares_in_turn
 import unclued_counts
@@ -810,6 +812,8 @@ CROSS_PLACED = re.compile(r"\bplace (?:the|a) cross in the (?:\w+ )?square\b", r
 
 #: What one square may hold beside a lone character: letters, or a whole number, signed or not (Listener 3224's -1).
 SEVERAL = re.compile(r"[A-Z]{2,4}|-?\d{1,3}")
+#: And where the squares hold whole numbers and halves (square_sums), the half an H or its own sign.
+HALVED = re.compile(r"\d{1,3}[H½]?|[H½]")
 
 
 #: The joined letters a dictionary writes one sound with: two letters in one square.
@@ -851,9 +855,10 @@ def typed_squares(puzzle, grid):
     if len(multi) != len(stars) or {(y, x) for y, x, _ in multi} != stars:
         return None, "the squares typed `*` are not those `multi` lists"
     for y, x, said in multi:
-        if not SEVERAL.fullmatch(str(said).upper()):
+        halves = puzzle.get(square_values.KEY) == square_sums.KIND
+        if not (HALVED if halves else SEVERAL).fullmatch(str(said).upper()):
             return None, f"row {y} column {x} is typed {said!r}, neither letters nor a number"
-        rows[y - 1][x - 1] = str(said).upper()
+        rows[y - 1][x - 1] = str(said).upper().replace("H", "½") if halves else str(said).upper()
     return rows, None
 
 
@@ -874,6 +879,7 @@ def typed_grid(puzzle, grids):
         return None, why
     figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle) or based_lights.stated(puzzle)
     own = source_rows.high_figures(puzzle) if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
+    own += "½" if puzzle.get(square_values.KEY) == square_sums.KIND else ""
     minus = "-" if source_rows.symbols_waived(puzzle) else ""
     sign = clash_symbols.SIGN if clash_symbols.stated(puzzle) else ""
     own += source_rows.RESPELT_MARKS.replace("-", r"\-") if source_rows.respelt(puzzle) else ""
@@ -1281,6 +1287,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             out["refused"].append((pid, why))
             continue
         lay_radials(puzzle)
+        square_sums.lay(puzzle)
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
         if in_figures(puzzle, readings):
             puzzle = {**puzzle, "numeric": True}
@@ -1411,6 +1418,15 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if why:
                 out["refused"].append((pid, why))
                 continue
+            # lines that are sums on the squares of a magic square, or that relate them
+            squared, why = square_sums.answers(puzzle, held)
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            for k, item in enumerate(puzzle.get("offGrid") or (), 1):
+                if (cid := f"{k}-{groups.OFF_GRID}") in squared:
+                    item["noAnswer" if squared[cid] is None else "notEntered"] = True
+            summed |= {cid: answer for cid, answer in squared.items() if answer is not None}
             whole |= placed | visited | summed
             altered_from = {cid: item["alteration"]["from"] for cid, item in groups.off_grid(puzzle)
                             if (item.get("alteration") or {}).get("from") and whole.get(cid, item.get("solution")) == item.get("solution")}

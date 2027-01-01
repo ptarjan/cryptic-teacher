@@ -388,10 +388,11 @@ it turns back into the answer's. A sharp is held as `#`, and the app gives a key
 Where every square takes one value of several characters, the puzzle has `squaresHold` beside `numeric` (`tools/square_values.py`): `"card"`, a playing card, its rank
 and its suit, C, D, H or S ("Solvers should insert the rank and suit of each card", Listeners 2052, 2374, 2813), or `"two digits"`, a number (Listener 2341), or `"00 to 99"`, one
 that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 36"` (Listener 1219), or `"terms in x"`, a term of an algebraic
-expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822). A fill always cuts these last three with strokes. Its clues are sums, so
+expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822), or `"halves"`, a whole number below a thousand or one with a half, `"106½"`, `"47"`, `"½"` (Listener 2023). A fill always cuts these
+last four with strokes. Its clues are sums, so
 it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
 and lights that cross give the whole value alike; a fill gives the strokes, or none. The app takes the rank and the suit in either order, by keys of its
-own under the grid, and a check asks for both. Nothing works the sums out.
+own under the grid, and a check asks for both; a half has a key too, and may be typed ".5". Nothing works the sums out but those of `"halves"`.
 - Each card is a cell of a `tiles` board, typed as the part of it that shows: rectangles by their corners, or, where cards lie over one another, by the lines the page
   draws (`curves`), a corner that is covered having none. Cards lie apart, so a light is any list of them, over a gap or by every other card, and none need share a side.
   Two clues to one light, to its ranks and to its suits, are its `clue` and its `alsoClued`. Cards in no light, as those left in the pack, are `unclued`, with a `note`.
@@ -1139,6 +1140,12 @@ the final solution is no part of the file.
 `{"way": "batches"}` (Listener 1219): a magic square whose clues come in batches, one to a row ("Row A"). Each clue leads to a number of its row that the page
 does not print, and only the sums say which square it goes in. The preamble says all of it, so `tools/batched_rows.py` gives the puzzle the way, `numeric` and
 `squaresHold` as it is written, and holds its answers to the sums, the printed numbers and the batches.
+
+A magic square of whole numbers and halves (Listener 2023) is an `ownNames` page whose preamble says "magic square" and gives "a biliteral indication to each square", with a
+letter over each column and beside each row (`edgeLabels`): DL is column D, row L. Where it also prints a half in a square, `tools/square_sums.py` gives it `numeric` and
+`squaresHold` `"halves"`. Its clue lines end in a sum on those names, "—— AL − BJ", or relate them, "AJ + DP = FL + FM". Once it is solved each sum is worked out on the squares
+on every check: a line whose sum is one number has it as its `solution`, `notEntered`, which here needs no words of the preamble, and `solutions.workedOut` says `sum`; an equation,
+which has to be true, and a line that gives several numbers are `noAnswer`. Rows, columns and the two diagonals have to add up alike, and the printed numbers stand where they are.
 
 `{"way": "rows"}` (Listener 1604): each answer fills a whole row of a square with no black, in an order the list does not give. The preamble has to say that
 one of the names reads down a column of each of three groups, and that each clue has "an anagram of the full name beginning at the beginning of a word or
@@ -2578,7 +2585,7 @@ Other fields:
   sums and as sums of squares, is written `=²`. An answer named there is also filed as the line's `solution`, with its `hand` mark.
 - `solutions.workedOut` ({line id: who}) lists the `offGrid` lines of a `published` answer key whose answer the print does not show, as no
   light, no square of an `openGrid` or `columnWords` page and no number of the solution gives it: each was worked out, by the model named from its clue (Listener 529's rungs that are not entered) or as the `sum` its
-  clue gives on the printed lights (Listener 1825's X, Y and Z, `tools/lettered_sums.py`, worked out again on every check). Of a line
+  clue gives on the printed lights (Listener 1825's X, Y and Z, `tools/lettered_sums.py`; Listener 2023's lines, `tools/square_sums.py`; worked out again on every check). Of a line
   entered altered it is the word altered `from`; the letters entered are the print's (Listener 2140). `tools/hand_answers.py --grids`
   writes it over a model's solve, from `provenance.unprinted_lines`, and `provenance.check` refuses a key with such a line unmarked. `unknown` is a model whose name
   was not kept (Listeners 2140, 2361, 3367).

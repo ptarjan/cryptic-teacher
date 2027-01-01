@@ -32,6 +32,7 @@ import quotes  # clue text is stored with straight quotes; see tools/quotes.py
 import reprints  # a book and a paper printing one puzzle; see tools/reprints.py
 import series as series_meta  # what each series IS; see tools/series.py
 import small_print  # the page's competition small print in a clue; see tools/small_print.py
+import square_sums  # a magic square whose clues are sums on its squares
 import style_profile  # its bands, which the views in an index row depend on
 import clue_index as clue_store  # its store by itself, for one rewrite
 from clue_index import THRESHOLD, ClueIndex, StoredClueIndex, clue_keys # which puzzles share clues
@@ -257,6 +258,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     batched_rows.lay(puzzle)
     # And one whose labels are squares, for names that go in in a form the puzzle explains.
     index_marks.lay(puzzle)
+    # Or whose clues are sums on its squares, whole numbers and halves.
+    square_sums.lay(puzzle)
     # And the figures above nine its preamble says its squares hold.
     if puzzle.get("numeric") is True and "squaresHold" not in puzzle and (high := high_figures_stated(puzzle)):
         puzzle["highFigures"] = high

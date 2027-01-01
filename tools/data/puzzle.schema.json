@@ -1185,7 +1185,7 @@
      "split": {
       "description": "The solution cut into its squares, as an entry's `split`.",
       "type": "string",
-      "pattern": "^[A-Z0-9-]*(/[A-Z0-9-]*)*$"
+      "pattern": "^[A-Z0-9½-]*(/[A-Z0-9½-]*)*$"
      },
      "enumeration": {
       "description": "The letter counts of the answer's words, spelled as a clue's `enumeration`. Absent when the puzzle prints none.",
@@ -1864,8 +1864,8 @@
    "enum": ["A-F", "X"]
   },
   "squaresHold": {
-   "description": "Every square holds one value of several characters, and two lights that cross there the same one: a playing card, its rank and suit (\"10H\"), or a number of two digits, `00 to 99` where one of a single digit has a 0 before it (\"07\"), or `1 to 22` or `1 to 36`, a number of one digit or two entered as it is, or `terms in x`, a term of an algebraic expression with its sign (\"-2X\", \"8X4\"). Beside `numeric`; each solved light's `split` cuts it, \"AS/10H\" (tools/square_values.py). The app takes the whole value in a square, with keys under the grid for a card.",
-   "enum": ["card", "two digits", "00 to 99", "1 to 22", "1 to 36", "terms in x"]
+   "description": "Every square holds one value of several characters, and two lights that cross there the same one: a playing card, its rank and suit (\"10H\"), or a number of two digits, `00 to 99` where one of a single digit has a 0 before it (\"07\"), or `1 to 22` or `1 to 36`, a number of one digit or two entered as it is, or `terms in x`, a term of an algebraic expression with its sign (\"-2X\", \"8X4\"), or `halves`, a whole number or one with a half (\"106½\", tools/square_sums.py). Beside `numeric`; each solved light's `split` cuts it, \"AS/10H\" (tools/square_values.py). The app takes the whole value in a square, with keys under the grid for a card, a term or a half.",
+   "enum": ["card", "two digits", "00 to 99", "1 to 22", "1 to 36", "terms in x", "halves"]
   },
   "digits": {
    "description": "The preamble waiver: a themed puzzle whose setter's preamble (kept verbatim) explains digits or numerals in the grid. Solutions may then hold 0-9 beside A-Z (fetch_puzzle.digits_waived, is_grid_answer); app.js takes digit keys into the squares beside letters. Needs the preamble and a solution with a digit (puzzle_integrity.check_digits). Not for a numerical (`numeric`), whose squares are all digits.",
@@ -2573,7 +2573,7 @@
     "split": {
      "description": "The solution cut into its squares, when this light puts several letters in one: \"DO/U/B/LE\" over four squares; an empty part is a square left empty. Only on a puzzle with `fullSquares` or `squaresHold`.",
      "type": "string",
-     "pattern": "^[A-Z0-9-]*(/[A-Z0-9-]*)*$"
+     "pattern": "^[A-Z0-9½-]*(/[A-Z0-9½-]*)*$"
     },
     "solutionConfidence": {
      "description": "The letters are a model's likely fill, not the paper's.",
@@ -3702,7 +3702,7 @@
      "type": "object",
      "minProperties": 1,
      "additionalProperties": {"type": "string", "minLength": 1},
-     "description": "offGrid line id -> who worked out its answer, which the printed solution does not show: the model that solved it from its clue, or `sum`, its clue's sum on the printed lights (tools/lettered_sums.py), or `unknown`, a model whose name was not kept. Every such line is listed. Of a line entered altered, the word it is altered `from`."
+     "description": "offGrid line id -> who worked out its answer, which the printed solution does not show: the model that solved it from its clue, or `sum`, its clue's sum on the printed lights (tools/lettered_sums.py) or squares (tools/square_sums.py), or `unknown`, a model whose name was not kept. Every such line is listed. Of a line entered altered, the word it is altered `from`."
     },
     "visits": {
      "type": "object",

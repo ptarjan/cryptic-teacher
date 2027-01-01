@@ -12,6 +12,7 @@ preamble says so. One figure misread breaks two of those sums or more.
 """
 import re
 import string
+from fractions import Fraction
 
 import full_squares
 import groups
@@ -54,13 +55,18 @@ def magic_fault(numbers, broken, square="grid I"):
     """Why `numbers`, row by row, are no magic square of 1 to their count (`broken`: its broken diagonals count too), or None."""
     if sorted(numbers) != list(range(1, len(numbers) + 1)):
         return f"{square} does not hold 1 to {len(numbers)}, each once"
+    return sums_fault(numbers, broken, square)
+
+
+def sums_fault(numbers, broken, square):
+    """Why the rows, columns and diagonals of `numbers`, row by row, whatever numbers they are, have not one sum, or None."""
     n = round(len(numbers) ** 0.5)
     at = [numbers[k * n:k * n + n] for k in range(n)]
     lines = {f"row {k + 1}": at[k] for k in range(n)} | {f"column {k + 1}": [row[k] for row in at] for k in range(n)}
     for k in range(n if broken else 1):
         lines[f"the falling diagonal from column {k + 1}"] = [at[y][(k + y) % n] for y in range(n)]
         lines[f"the rising diagonal to column {(n - 1 + k) % n + 1}"] = [at[y][(n - 1 + k - y) % n] for y in range(n)]
-    want = sum(numbers) // n
+    want = Fraction(sum(numbers)) / n
     off = [f"{name} adds up to {sum(line)}" for name, line in lines.items() if sum(line) != want]
     return f"{square} is no magic square of {want}: {', '.join(off)}" if off else None
 

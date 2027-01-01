@@ -263,6 +263,7 @@ import ring_lights  # startHidden
 import clash_dots  # a dot where two entries clash
 import paired_letters  # letters entered as those a hidden phrase puts above them
 import shared_signs  # sharedSigns
+import square_sums
 import square_values  # squaresHold
 import clash_symbols  # squares with a sign for the word two clashing answers make
 import numbered_places  # a magic square whose numbers place a second grid's answers
@@ -758,7 +759,7 @@ def check_shape(puzzle, today, flags):
         # not go through convert().
         if not is_grid_answer(solution, puzzle):
             flags.append(("SHAPE", pid, f"{eid}: solution {solution!r} is not bare "
-                          + ("cards" if puzzle.get(square_values.KEY) == "card" else "terms in x" if puzzle.get(square_values.KEY) == "terms in x" else "digits" if puzzle.get("numeric") is True
+                          + ("cards" if puzzle.get(square_values.KEY) == "card" else "terms in x" if puzzle.get(square_values.KEY) == "terms in x" else "digits and halves" if puzzle.get(square_values.KEY) == "halves" else "digits" if puzzle.get("numeric") is True
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
                              else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)
@@ -2463,7 +2464,8 @@ def loose_faults(puzzle):
             and not ladder \
             and not (all(item.get("notEntered") for item in items)
                      and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])) \
-            and not grid_parts.outside(puzzle) and not open_grid.apart_said(puzzle):
+            and not grid_parts.outside(puzzle) and not open_grid.apart_said(puzzle) \
+            and puzzle.get(square_values.KEY) != square_sums.KIND:    # each such line is a sum, worked out (square_sums.faults)
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     ways = [key and key[1] for key in grid_parts.line_keys(items)]
     joined = groups.joined_lines(puzzle, lambda e: held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
@@ -3488,7 +3490,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
               + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)
-              + numbered_visits.faults(puzzle) + lettered_sums.faults(puzzle) + clash_symbols.faults(puzzle)]
+              + numbered_visits.faults(puzzle) + lettered_sums.faults(puzzle) + square_sums.faults(puzzle) + clash_symbols.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds

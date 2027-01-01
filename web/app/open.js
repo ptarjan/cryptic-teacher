@@ -168,7 +168,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     // A phone raises its number pad for a numerical puzzle, its letters otherwise.
     $("kbd").setAttribute("inputmode", S.P.numeric ? "numeric" : "text");
     if (highFigures()) $("kbd").setAttribute("inputmode", "text");   // the number pad has no A-F or X
-    if (hasOwnKeys()) $("kbd").setAttribute("inputmode", "none");   // cards and terms have keys of their own under the grid (showKeys)
+    if (hasOwnKeys()) $("kbd").setAttribute("inputmode", "none");   // cards, terms and halves have keys of their own under the grid (showKeys)
     S.meta = BY_ID[id] || { annotated: false };
     rowFlags();
     S.pick = null;

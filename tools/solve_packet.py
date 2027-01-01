@@ -748,7 +748,8 @@ def figure_board_lines(puzzle):
     if puzzle.get("squaresHold"):
         out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
                                            if puzzle["squaresHold"] == "card" else "ONE TERM OF AN EXPRESSION IN x, WITH ITS SIGN: give a light's terms with a stroke between two, the power after the x, \"8X4/4X3/-2X/13\" for 8x^4 + 4x^3 - 2x + 13."
-                                           if puzzle["squaresHold"] == "terms in x" else f"A NUMBER FROM {puzzle['squaresHold'].upper()}: give a light's numbers with a stroke between two, \"7/18/2\"."
+                                           if puzzle["squaresHold"] == "terms in x" else "A WHOLE NUMBER OR ONE WITH A HALF: give a light's numbers with a stroke between two, \"106½/47/½\"."
+                                           if puzzle["squaresHold"] == "halves" else f"A NUMBER FROM {puzzle['squaresHold'].upper()}: give a light's numbers with a stroke between two, \"7/18/2\"."
                                            if puzzle["squaresHold"].startswith("1 to ") else "A NUMBER OF TWO DIGITS: give a light's numbers with a stroke between two, \"37/52\"."
                                            + (" One of a single digit has a 0 before it: \"07/52\"." if puzzle["squaresHold"] == "00 to 99" else "")))
     if puzzle.get("noClueList"):

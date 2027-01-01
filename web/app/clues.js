@@ -16,7 +16,7 @@ import { scrollWithin } from "./typing.js";
 import { checkSolvedEntries, isEntrySolved, noHintsSolve } from "./check.js";
 import { indicatorKey, isShown } from "./steps.js";
 import { refreshAll } from "./open.js";
-import { squaresHold } from "./values.js";
+import { holdsHalves, squaresHold } from "./values.js";
 
   // ---------- clue lists ----------
   // One tap can choose only one clue. Choosing one moves the list under the finger, and iOS can then synthesise a
@@ -213,7 +213,7 @@ import { squaresHold } from "./values.js";
     const given = wholeWord((e.alteration || {}).from || "");
     box.maxLength = counted ? Math.max(e.length, given.length) : UNCOUNTED_MAX;
     box.size = counted ? e.length : 8;
-    if (S.P.numeric) box.setAttribute("inputmode", "numeric");
+    if (S.P.numeric) box.setAttribute("inputmode", holdsHalves() ? "decimal" : "numeric");   // a half is typed ".5"
     if (highFigures()) box.setAttribute("inputmode", "text");
     box.autocomplete = "off";
     box.spellcheck = false;

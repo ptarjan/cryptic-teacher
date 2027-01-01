@@ -7,7 +7,7 @@ import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { twinsOf } from "./cube.js";
 import { letterSign, turnedAlphabet } from "./turned.js";
-import { hasOwnKeys, holdsTerms, squaresHold, valueHtml } from "./values.js";
+import { hasOwnKeys, squaresHold, valueClass, valueHtml } from "./values.js";
 import { esc, squareSign } from "./text.js";
 import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
@@ -274,7 +274,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   // typed letter goes. Without touch it always shows.
   let cursorWasShown = true;
   function cursorVisible() {
-    if (!softKeyboardPossible() || hasOwnKeys()) return true;   // cards and terms are typed with keys under the grid
+    if (!softKeyboardPossible() || hasOwnKeys()) return true;   // cards, terms and halves are typed with keys under the grid
     return keyboardUp();
   }
   // Redraw only on a change, from the events that raise or drop the keys.
@@ -305,7 +305,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       else if (squaresHold()) span.innerHTML = valueHtml(c.letter);
       else if (turnedAlphabet() && c.letter) span.innerHTML = letterSign(c.letter);
       else span.textContent = squareSign(c.letter);
-      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? " value" + (holdsTerms() ? " term" + (c.letter.length > 4 ? " long" : "") : "") : "");
+      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? valueClass(c.letter) : "");
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));

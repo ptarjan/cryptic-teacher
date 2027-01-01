@@ -39,6 +39,9 @@ const PUZZLES = {
   mixed: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 22", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "7/12/21")] },
   // Terms of expressions in x, each with its sign.
   terms: { id: "test-1", dimensions: { cols: 4, rows: 1 }, numeric: true, squaresHold: "terms in x", entries: [light(1, "across", FOURTEEN.slice(0, 4), "8X4/-12X2/-2X/13")] },
+  // Whole numbers and halves, which a page's clues name by their column and row.
+  halves: { id: "test-1", dimensions: { cols: 4, rows: 1 }, numeric: true, squaresHold: "halves", entries: [light(1, "across", FOURTEEN.slice(0, 4), "106½/47/½/162½")],
+    offGrid: [{ notEntered: true, clue: { text: "74½, 90½, 110½, ——, 162½, 194½, GH" }, solution: "134½" }] },
 };
 
 // The values of all the squares, where the cursor is, and what the check says.
@@ -118,6 +121,23 @@ const LOOKS = {
     const got = await ev(`(["8X4", "-12X2", "-2X", "13"].forEach((v, x) => { S.cells[0][x].letter = v; }), import("/web/app/grid.js").then((g) => { g.refreshGrid(); return { ...stray(), said: S.cells[0].map((c) => c.el.querySelector(".letter").innerHTML), check: checked() }; }))`);
     assert(got.said[1].includes("\u221212<i>x</i><sup>2</sup>") && got.out === 0 && got.least >= 8, says("each is drawn as print has it, inside its cell: " + JSON.stringify(got)));
     assert(got.check.startsWith("All 4"), says("and a check takes them: " + got.check));
+  },
+  async halves(ev, says, width, media) {
+    await ev(READY);
+    if (media === "screen") {
+      const typed = await ev(`(S.cur = { x: 0, y: 0, dir: "across" }, ["0", "1", "0", "6", ".", "7", "5", "4", "7"].map((k) => { type(k); return now(); }))`);
+      assert(typed[0] === "0,0 - - - -" && typed[3] === "0,0 106 - - -" && typed[5] === "0,0 106. - - -" && typed[6] === "1,0 106½ - - -" && typed[8] === "1,0 106½ 47 - -",
+        says("a half is typed .5, and a whole number waits for one: " + typed.join("|")));
+      const keys = await ev(`({ n: keys.length, right: Math.max(...keys.map((b) => box(b)[2])), tapped: (S.cur = { x: 2, y: 0, dir: "across" }, ["1", "2", "3", "4", "", "½"].map((k) => { tap(k); return S.cells[0][2].letter; })), at: now(), note })`);
+      assert(keys.n === 12 && keys.right <= width && keys.tapped.join() === "1,12,123,4,,½" && keys.at.startsWith("3,0") && /with a half/.test(keys.note),
+        says("the keys under the grid type a half and delete, and a fourth figure begins again: " + JSON.stringify(keys)));
+      const box = await ev(`(() => { const b = document.querySelector(".offgrid-answer"); b.value = "134.5"; b.dispatchEvent(new Event("input")); return [b.value, b.inputMode]; })()`);
+      assert(box.join() === "134½,decimal", says("an answer off the grid takes .5 too: " + box));
+    }
+    const said = await ev(`[["106½", "47", "½", "162½"], ["106.", "47", "½", "162½"], ["106", "47", "½", "162½"]].map((row) => { row.forEach((v, x) => { S.cells[0][x].letter = v; S.cells[0][x].wrong = false; }); return checked(); })`);
+    assert(said[0].startsWith("All 4") && said[1].includes("1 square still blank") && said[2].startsWith("1 wrong"), says("a check asks for the half, and waits for one begun: " + said.join("|")));
+    const got = await ev(`(["106½", "47", "½", "162½"].forEach((v, x) => { S.cells[0][x].letter = v; }), import("/web/app/grid.js").then((g) => { g.refreshGrid(); return { ...stray(), said: S.cells[0].map((c) => c.el.querySelector(".letter").textContent) }; }))`);
+    assert(got.said.join() === "106½,47,½,162½" && got.out === 0 && got.least >= 8, says("each stands inside its cell: " + JSON.stringify(got)));
   },
   async sums(ev, says) {
     await ev(READY);

@@ -183,6 +183,7 @@ def is_bare_letters(solution):
 NOT_A_DIGIT = re.compile(r"[^0-9]")
 NOT_A_CARD = re.compile(r"[^0-9ACDHJKQS]")   # square_values
 NOT_A_TERM = re.compile(r"[^0-9X-]")
+NOT_A_HALF = re.compile(r"[^0-9½]")
 
 
 #: The figures above nine a numerical's squares hold (`highFigures`), by the preamble's words for them: hexadecimal
@@ -823,12 +824,14 @@ def mixed_letters(puzzle, text):
 
 def grid_alphabet(puzzle=None):
     """The characters a solution may hold in `puzzle`, as a regex of the
-    forbidden ones: those of ranks and suits (squares that hold cards), figures, X and a minus (terms in x), 0-9 only (numerical; and its high_figures), another alphabet's letters
+    forbidden ones: those of ranks and suits (squares that hold cards), figures, X and a minus (terms in x), figures and ½ (halves), 0-9 only (numerical; and its high_figures), another alphabet's letters
     (own_alphabet), A-Z and 0-9 (digits waived by a preamble), else A-Z."""
     if (puzzle or {}).get("squaresHold") == "card":
         return NOT_A_CARD
     if (puzzle or {}).get("squaresHold") == "terms in x":
         return NOT_A_TERM
+    if (puzzle or {}).get("squaresHold") == "halves":
+        return NOT_A_HALF
     if (puzzle or {}).get("numeric") is True:
         return re.compile(f"[^0-9{high_figures(puzzle)}]") if high_figures(puzzle) else NOT_A_DIGIT
     if own_alphabet(puzzle):
