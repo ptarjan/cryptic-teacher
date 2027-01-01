@@ -1909,6 +1909,10 @@ tree.
 - Linked answers (one answer over several lights, "See 21"): the leader, the
   light that prints the clue, carries `group`, the answer's entry ids in
   word order, and the one annotation, whose `answer` is the whole answer.
+  Where two of its lights cross, the print may count the square they share
+  once: times-3491's "19 and 20 An embarrassing dependent (11)" over 12
+  squares light by light. The count is kept as printed
+  (`groups.shared_squares`).
   The leader is the light the answer starts on, and so first in its group,
   unless the paper printed the clue on a later light: cryptic-21673 clues
   VESTED INTEREST at 26-across and prints nothing at 25-across, so 26-across
