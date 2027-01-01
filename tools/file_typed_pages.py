@@ -9114,8 +9114,8 @@ def said_again(mine, said):
     """Whether our reading's `mine` at a further light of a link is only its head's clue, the words `said`, again: all of
     it, with or without more run on after, or its first CUT_SHORT words or more where our reader's line broke off
     ("First, second and fifth terms of an Arithmetical Progression. See 3,8 and" read at 18 across: Listener 138)."""
-    mine = held_copies.words(mine)
-    return mine[:len(said)] == said or len(mine) >= CUT_SHORT and said[:len(mine)] == mine
+    long_enough, mine = len(str(mine or "").split()) >= CUT_SHORT, held_copies.words(mine)
+    return mine[:len(said)] == said or long_enough and said[:len(mine)] == mine
 
 
 #: The fewest words of a clue that, read again at another light, are that clue cut short and no clue of the light's own.
