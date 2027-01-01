@@ -131,6 +131,7 @@ NAMING = [
      "pieces’) are at 25a/8a, 2d/5d, 11d/6d and 21d"),
     "In celebration of World 2 Day",
     "The names of twelve composers are to be found, of which 3 are French, 2 Hungarian, 1 American, 4 British, 1 German, 1 Spanish.",
+    "Thus if the light were 450, this would signify that the diagonal contained 2 Spades, 2 Hearts and 1 Diamond.",
     "The squares are those of the game. THE GAME 1 e4 d5 2 c4 g5 3 Bd3 dxe4 4 Bxe4 Bg7 5 Na3 Bf6 6 Rb1 Bd7",
 ]
 for text in NAMING:

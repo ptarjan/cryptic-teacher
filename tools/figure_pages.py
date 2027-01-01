@@ -981,8 +981,8 @@ def part_seen(card, over):
 
 def cards_typing(t):
     """One reader's page of sums, the count in brackets after a sum part of its words: "2²·5·11 (23)", the sum of the ranks,
-    and "(Rev)" before a clue part of its light's name."""
-    one = lambda c: {**c, "clue": f"{c['clue']} ({c['enum']})", "enum": None} if c.get("enum") and not re.search(r"[A-Za-z]{2}", c.get("clue") or "") else c
+    and "(Rev)" before a clue part of its light's name. A row of dashes, no clue given (Listener 2893), keeps its count as a word's does."""
+    one = lambda c: {**c, "clue": f"{c['clue']} ({c['enum']})", "enum": None} if c.get("enum") and re.search(r"\d", c.get("clue") or "") and not re.search(r"[A-Za-z]{2}", c["clue"]) else c
     clues, labels = {k: one(c) for k, c in t["clues"].items()}, dict(t.get("labels") or {})
     for k, c in clues.items():   # "g (Rev) Prime number": what stands between a light's letter and its clue says the way it is entered
         if k not in labels and (m := re.match(r"(\(rev\.?\))\s+(?=\S)", c.get("clue") or "", re.IGNORECASE)):
@@ -1025,7 +1025,7 @@ def cards(clues, preamble, spec, board, size, made):
     """Sums of the ranks and of the suits of the cards in each line of a table, a letter by its first card; a second list's clue,
     "a-2", is a further clue to the light of its first, or its only one where the page says that not every line is clued in both.
     Sums of several lights, under no letter, are lines of their own."""
-    says(preamble, {"that a card's rank and suit go in its square": r"\brank\s+and\s+(?:the\s+)?suit\s+of\s+each\s+card\b"
+    says(preamble, {"that a card's rank and suit go in its square": r"\brank\s+and\s+(?:the\s+)?suit\s+of\s+each\s+(?:of\s+the\s+\d+\s+cards|card)\b"
                                                                    r"|\bcards['\u2019]\s+face\s+values\s+are\s+given\s+by\b[^.]*\band\s+their\s+suits\s+by\b"})
     at, held, labels = made["at"], made["held"], made["labels"]
     fold = len({name.casefold() for name in spec["names"]}) == len(spec["names"])   # a typing may have the letters small

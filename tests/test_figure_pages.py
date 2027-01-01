@@ -543,6 +543,10 @@ held("a card wholly under another", sums("ABC"), dealt(rows=[[0, 0, 1, 0, 2], [0
 turned = figure_pages.cards_typing({"clues": {"g-down": {"clue": "(Rev) Prime", "enum": None}, "a-across": {"clue": "Prime (rev)", "enum": None}}, "labels": {}})
 check("a light's (Rev) typed before its clue is part of its name, and one in the clue's words is not",
       turned["labels"] == {"g-down": "g (Rev)"} and [c["clue"] for c in turned["clues"].values()] == ["Prime", "Prime (rev)"], turned)
+blank = figure_pages.cards_typing({"clues": {"B": {"clue": "------", "enum": "4"}, "C": {"clue": "2·3", "enum": "5"}}, "labels": {}})["clues"]
+check("a row of dashes for a clue keeps its count apart, and a sum has its count in its words (Listener 2893)",
+      blank == {"B": {"clue": "------", "enum": "4"}, "C": {"clue": "2·3 (5)", "enum": None}}, blank)
+passes("a table of the whole pack (Listener 2307)", sums("ABC", "Solvers should insert the rank and suit of each of the 52 cards."), TABLE)
 
 # A stretch of a line named by the letters beside the board, "Aa-Ac": its row, and the columns it starts and ends in.
 spans = {"cards": {"card": [1, 1], "rows": [[0, y, 1, 0, 3] for y in range(3)], "names": {

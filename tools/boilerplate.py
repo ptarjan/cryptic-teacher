@@ -70,9 +70,9 @@ OPENING = re.compile(
     r"(?:^|(?<=[a-z,] )|(?<=(?<![\d.,])\d )|(?<=(?<![\d.,])\d\d ))(?<!\d by )[1-9]\d?"
     r"(?:\s+(?!(?i:across|acr|ac|down|dn|january|february|march|april|may|june|july|august|september|october|november|december)\b)"
     r"(?=[A-Z][a-z]|[AI] [a-z])|(?<=\d \d)(?=A [a-z])|(?<=\d \d\d)(?=A [a-z]))")
-#: A list that counts its kinds ("of which 3 are French, 2 Hungarian, 1 American, 4 British", listener-1112): no number in it
-#: opens a clue.
-COUNTED = re.compile(r"\bof (?:which|these|whom),? \d+ (?:are|is) \w+(?:,? (?:and )?\d+ [A-Z]\w+)+(?! [a-z])")
+#: A list that counts its kinds ("of which 3 are French, 2 Hungarian, 1 American, 4 British", listener-1112; "contained 2 Spades,
+#: 2 Hearts and 1 Diamond", listener-2504): no number in it opens a clue.
+COUNTED = re.compile(r"\b(?:of (?:which|these|whom),? \d+ (?:are|is)|contain(?:s|ed|ing)? \d+) \w+(?:,? (?:and )?\d+ [A-Z]\w+)+(?! [a-z])")
 #: The moves of a chess game, three in a row or more ("2 c4 g5 3 Bd3 dxe4 4 Bxe4 Bg7", Listener 3486): no number in it opens a clue.
 MOVES = re.compile(r"(?:(?<![\w.,])[1-9]\d?(?: [KQRBN]?[a-h]?x?[a-h]?[1-8]\+?){1,2}(?:\s+|$)){3,}")
 #: A clue's count, "(7)" or "(3,4)".
