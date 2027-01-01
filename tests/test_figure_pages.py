@@ -832,6 +832,9 @@ check("no name is printed in a cell", not any(name for line in body["squareLabel
 moved = copy.deepcopy(body)
 moved["squareNames"][4][0] = "1-1X"
 check("a list that is not of the squares' names is a fault", checked(moved) != [])
+moved = copy.deepcopy(body)
+moved["entries"][0]["cells"][1:3] = moved["entries"][0]["cells"][2:0:-1]
+check("cells in another order than the list names are a fault, though no two need touch", any("is not its cells" in f for f in checked(moved)), checked(moved))
 check("names beside printed ones are a fault", checked({**body, "squareLabels": body["squareNames"]}) != [])
 check("names on lights that are not listed are a fault", checked({**body, "lightPaths": "line"}) != [])
 held("a cell the board has not", brainy(a="0, 1-1L, 2, 3-2R, 6"), row, "'3-2R'")
