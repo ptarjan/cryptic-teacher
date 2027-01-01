@@ -607,6 +607,47 @@ check("the squares a typed grid marks are filed with it", why == "files" and bod
 check("one reading of them holds the page", "marks squares" in filed_grid([{5: {}}])[1])
 check("so does a square the grid has not", "the grid has not" in filed_grid([{10: {}}] * 2)[1])
 
+
+# The net of a cube whose clues list their squares by the names at its edges: each reader types the faces as .parts.
+NET_ROWS = ["##..####"] * 2 + ["........"] * 2 + ["..######"] * 2
+NET_FACES = [(2, 0), (0, 2), (2, 2), (4, 2), (6, 2), (0, 4)]
+NET_NAMED = {"names": [["" if ch == "#" else "abcdefgh"[x] + str(y + 1) for x, ch in enumerate(row)] for y, row in enumerate(NET_ROWS)],
+             "axes": (list("abcdefgh"), list("123456")), "unclued": ""}
+NET_PARTS = "".join(f"part {x} {y} 2 2 Face {n} | nothing\n" for n, (x, y) in enumerate(NET_FACES, 1)) + "paper white\nsolid net\n"
+
+
+def filed_net(parts=(NET_PARTS, NET_PARTS), rows=NET_ROWS, numbers=""):
+    """(the puzzle file_lists would write, its verdict) of that page, its two readers' .parts as given."""
+    seen, squares = [], [name for row in NET_NAMED["names"] for name in row if name]
+    said = {"preamble": "The diagram forms a cube when folded along the dotted lines.", "diagram": {"rows": 6, "columns": 8, "highest_number": None},
+            "clues": {k: {"clue": ", ".join(squares[i::6]) + " Words of a clue", "enum": "4"} for i, k in enumerate("ABCDEF")}}
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = pathlib.Path(tmp)
+        for name, told in zip(("one", "two"), parts, strict=True):
+            for kind, text in (("json", json.dumps(said)), ("grid", "\n".join(rows) + "\n"), ("parts", told), ("numbers", numbers)):
+                (folder / f"listener-1.{name}.{kind}").write_text(text, encoding="utf-8")
+        with mock.patch.multiple(gale_listener, index=lambda **kw: [], load_ledger=lambda store: {}, page_files=lambda saved: []), \
+                mock.patch.object(file_archive_org_puzzles, "held_dates", lambda series: {}), \
+                mock.patch.multiple(file_typed_pages, seen_names=lambda: {"listener-1": NET_NAMED}, unread_reading=lambda *a: dict(READING),
+                                    write_checked=lambda tool, series, puzzle, *a: (seen.append(puzzle), ("files", puzzle))[1]):
+            file_typed_pages.file_lists(SimpleNamespace(lists=folder, boards=None, listed=[1], file=False, show=None, looks=None, out=folder / "out"))
+        return (seen or [None])[0], json.loads((folder / "out").read_text(encoding="utf-8"))["result"]
+
+
+body, why = filed_net()
+check("a net whose clues list their squares files with its six faces", why == "files" and body["solid"] == "net" and len(body["numberedParts"]) == 6
+      and body["lightPaths"] == "listed" and body["squareLabels"][0][2] == "c1" and body["blank"][0] == "oo..oooo", (why, body))
+check("its clues keep the letters they are printed under", why == "files" and [e.get("label") for e in body["entries"]] == list("ABCDEF"))
+check("the checks pass it", why == "files" and paths({"id": "listed-net", **body}) == [], body and paths({"id": "listed-net", **body}))
+unfolded = NET_PARTS.replace("part 6 2", "part 6 0")
+check("faces off the typed grid hold it", "in no part" in filed_net((unfolded, unfolded))[1], filed_net((unfolded, unfolded))[1])
+check("readers who type other faces hold it", "two readers" in filed_net((NET_PARTS, unfolded))[1])
+shifted = ["....####", *NET_ROWS[1:]]
+check("a grid that is not the named one holds it", "squares are named" in filed_net(rows=shifted)[1])
+check("so does a number printed in a square no list names", "print something" in filed_net(numbers="7 0 2\n")[1])
+five = NET_PARTS.replace("part 6 2 2 2 Face 5 | nothing\n", "").replace("part 4 2 2 2", "part 4 2 4 2")
+check("faces that fold to no cube are refused by the checks", any("fold to a cube" in str(f) for f in paths({"id": "listed-net", **filed_net((five, five))[0]})))
+
 # A reader's page loads whole or as the bare object, and one that does not read is named, not counted as absent.
 with tempfile.TemporaryDirectory() as tmp:
     page, said = pathlib.Path(tmp) / "listener-1.one.json", {"clues": {"a": {"clue": "x"}}}

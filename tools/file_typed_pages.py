@@ -9532,14 +9532,16 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     where = {name: (x, y) for y, row in enumerate(square_names) for x, name in enumerate(row) if name}
     # a column named by a letter is printed apart from its rows ("a 10, 1, 3"); two figures are printed as one ("6X")
     axes = bool(named and named["axes"] and any(name.isalpha() or name[0] == "+" for name in named["axes"][0]))
-    read, lists, names, at = {}, {}, {}, {}
+    read, lists, names, at, along = {}, {}, {}, {}, set()
     for name, t in sorted(typed.items()):
         labels, head = {k.lower(): v for k, v in (t.get("labels") or {}).items()}, None
         for k, clue in t["clues"].items():
             if axes:
                 squares, head = axis_list(labels.get(k.lower()), head, named["axes"])
                 squares, words, count = "-".join(squares), clue.get("clue") or "", clue.get("enum")
-                if not squares:
+                if squares:
+                    along.add(k.lower())    # its key is the row or column the list is headed by, no letter of the clue
+                else:
                     squares, words = run_together(words, where)
                 if not squares:
                     squares, words = names_listed(words, where)
@@ -9588,7 +9590,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         if axes and (counted := re.fullmatch(r"(\d+)(?:-\d+)?", k)):
             label = counted[1] if again else None
         else:
-            label = None if axes and not (k.isalpha() and named["axes"][0][0][0] == "+") else names[k]
+            label = None if axes and not (k.isalpha() and (k not in along or named["axes"][0][0][0] == "+")) else names[k]
         wrong = WRONG_KEY.fullmatch(k)
         if wrong and wrong[1] != str(i):
             return None, f"held: {k} is clue {i} of the page"
@@ -10809,6 +10811,22 @@ def corner_unheld(folder, number, readers, way):
     return None
 
 
+def parts_listed(stems, puzzle):
+    """(the keys the readers' .parts give a page that lists its lights' squares by name, None): its diagrams, `solid` and the
+    white paper, {} where nobody typed any; or (None, why). Its squares keep the names of NAMES_SEEN, so the .grid the
+    readers typed must have its black squares where that row has none."""
+    told, why = parted_pages.layout(stems)
+    if not told:
+        return ({}, None) if not why else (None, why)
+    parts, rows, names = told
+    if [[ch == "#" for ch in row] for row in rows] != [[not name for name in row] for row in puzzle["squareLabels"]]:
+        return None, "held: the readers' .grid is not the grid whose squares are named"
+    keys, why = parted_pages.frame(rows, names, parts)
+    if why or names:
+        return None, f"held: a grid in parts: {why or 'its squares print something, which no clue list names'}"
+    return {k: v for k, v in keys.items() if k != "squareLabels"}, None
+
+
 def file_lists(args):
     """--lists or --boards: the Listener numbers of --listed, each from what its readers typed of it: with --lists from
     DIR/listener-<n>.<reader>.json, its solution from the answers for the page two numbers on, where the solution is
@@ -10846,6 +10864,9 @@ def file_lists(args):
             return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions,
                                shapes.get("edgeLabels"), look_preambles(pid))
         puzzle, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
+        if puzzle:
+            keys, why = parts_listed([args.lists / f"listener-{number}.{name}" for name in sorted(typed)], puzzle)
+            puzzle = {**puzzle, **keys} if keys is not None else None
         printed, unread = figures_beside(args.lists, number, typed)
         edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "edgeLabels"})
         unread = unread or bad
@@ -10948,8 +10969,10 @@ def file_lists(args):
                 typed, (margin, why) = answers(number), margin_of(args.lists, number)
             elif args.lists:
                 typed = answers(number)
-                layout = layout_of(args.lists, number, typed, opened[pid][1] if pid in opened else None)
-                if pid not in opened and (told := by_row(number, typed, layout)):
+                # a grid typed in parts whose squares a row names is the frame of listed lights (parts_listed), not their layout
+                framed = pid in naming and any(args.lists.glob(f"{pid}.*.parts"))
+                layout = {} if framed else layout_of(args.lists, number, typed, opened[pid][1] if pid in opened else None)
+                if pid not in opened and not framed and (told := by_row(number, typed, layout)):
                     opened[pid] = told
                 # its lights are those of the typed grid, unless its clues name or list where they run
                 by_grid = any(rows for rows, _, _ in layout.values()) and (

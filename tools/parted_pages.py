@@ -51,6 +51,7 @@ Every reader types the page's files alike:
     <id>.loose    the others, "- [A] the clue", "- [7] the clue (5)", under "# Across", "# Down", "# GROUP A: Down"
 The layers of a solid (`openGrid` of way "block", a row of listener_open_eye.tsv, filed by --lists) are typed as parts too, as
 listener-<n>.<reader>.parts beside that route's files, with no "clues" line.
+So are the faces of a net whose clues list their squares by name (a row of listener_names_eye.tsv): "paper white", "solid net".
 A clue whose name one light alone has is that light's own. Any other is a line of `offGrid`: which light it is for, or which
 answer is whose, is the solver's to find."""
 import re
