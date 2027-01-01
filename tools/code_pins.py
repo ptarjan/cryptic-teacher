@@ -1060,6 +1060,11 @@ STANDS = {
     # not measured on kept results. The keys stood as are those computed on master before the edit, themselves unpinned.
     "4f1a1e6996e32882": "b2dbcbfd363a0f77",  # the readKey: laptop_ocr.read_key, warm_first
     "e2ba3e05c7746999": "3e1070521de4c2fb",  # file_gale_listener's join_key
+    # dashes._TAKES_AWAY looks for the article before the letter it takes, not after it, so the exemption above holds at all
+    # ("Square \u2014 a multiple of D"). It acts as a puzzle is written, which every write does again. Reasoned, not measured on
+    # kept results. The keys stood as are those computed on master before the edit, themselves unpinned.
+    "7e109bf750e80e17": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
+    "0de78b907bafe2b0": "4822eb505cc704b6",  # file_gale_listener's join_key
 }
 
 

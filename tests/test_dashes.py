@@ -267,6 +267,8 @@ for text in ("= (r \u2212 3)\u2075 \u2212 (r \u2212 4)\u2075", "A \u2212 B", "9 
 check("a minus typed for a dash in words", "Took 9 \u2014 perhaps", dashes.mapped("Took 9 \u2212 perhaps")[0])
 for text, want in (("Cube \u2014 D", "Cube \u2212 D"), ("Cube \u2013 D", "Cube \u2212 D"),
                    ("Square \u2014 a multiple of D", "Square \u2014 a multiple of D"),
+                   ("Square \u2014 A multiple", "Square \u2014 A multiple"), ("B \u2014 a", "B \u2212 a"),
+                   ("To A \u2014 b Fare", "To A \u2212 b Fare"), ("GI \u2014 R and U", "GI \u2212 R and U"),
                    ("Multiple of D \u2014 reversed", "Multiple of D \u2014 reversed")):
     numbers = {"numeric": True, "entries": [{"clue": {"text": text}}]}
     check(f"a number puzzle's dash: {text}", want, dashes.normalise(numbers)["entries"][0]["clue"]["text"])
