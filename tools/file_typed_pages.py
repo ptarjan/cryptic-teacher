@@ -6017,7 +6017,6 @@ def paired_brackets(puzzle, by):
         said, last = clue.get("enumeration"), re.search(r"\((\d{1,2}(?:\s*,\s*\d{1,2})*)\)[.;]?$", clue.get("text") or "")
         cells = sum(length.get(g, 0) for g in e.get("group") or [light])
         named = [int(n) for n in re.findall(r"\d+", last.group(1))] if last else []
-        if last: print("DBG", light, said, cells, named, by.get(light), e.get("group"), file=sys.stderr)
         if (said and last and len(by.get(light) or ()) >= 2 and sum(enumeration.counts(said)) == cells
                 and sum(named) != cells and set(named) <= numbers - {e["number"]}):
             clue["pairedCount"] = True
@@ -11348,6 +11347,7 @@ def main(argv=None):
         if not why:
             join_semicolons(puzzle)
         if not why:
+            paired_brackets(puzzle, by)
             printed_repeats(puzzle, by, pages[pid])
         said = {n: p for n, d in pages[pid].items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         looked = {n: p for n, d in seen_notes.items()
@@ -11535,6 +11535,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
+        paired_brackets(puzzle, by)
         mark_rebuilt(puzzle, row)
         printed_repeats(puzzle, by, pages[pid])
         import gale_listener as gl
