@@ -37,6 +37,15 @@ def is_out_of_order(pid, day):
     return day is not None and numbers_out_of_order().get(pid) == day
 
 
+def day_refusal(pid, day, first):
+    """Why `pid` may not be filed on `day` (YYYY-MM-DD): "date already filed as <first>", when another puzzle of its
+    series, `first`, holds that day. None when it may: a paper prints one puzzle a day, so a second
+    number is a misread one, but for a puzzle whose own paper says it printed it out of order on that very day."""
+    if first == pid or is_out_of_order(pid, Day.fromisoformat(day)):
+        return None
+    return f"date already filed as {first}"
+
+
 def newest_today():
     """The latest calendar day anywhere on Earth (UTC+14). A paper prints its
     own local day, so a UK Sunday puzzle is out while UTC is still Saturday.

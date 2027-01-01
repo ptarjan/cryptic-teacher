@@ -197,6 +197,7 @@ import tiled_pages
 import typed_forms
 import unclued_counts
 import unclued_miscount
+from integrity_dates import day_refusal
 from puzzle_io import clue_words
 from typed_boards import board_puzzle, joined_rings, ring_puzzle, ring_rule, seen_boards
 from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counted_in_parts
@@ -6926,8 +6927,8 @@ def write_checked(tool, series, puzzle, file, dated, replace=False, bare=False):
     path, day = puzzle_path(series, puzzle["number"]), str(puzzle["date"])[:10]
     if path.exists() and not replace:
         return "already filed", None
-    if not replace and dated.get(day, puzzle["number"]) != puzzle["number"]:
-        return f"date already filed as {series}-{dated[day]}", None
+    if not replace and day in dated and (why := day_refusal(f"{series}-{puzzle['number']}", day, f"{series}-{dated[day]}")):
+        return why, None
     join_semicolons(puzzle)
     seen_brackets(puzzle)
     if series == "listener":

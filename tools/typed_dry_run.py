@@ -34,6 +34,8 @@ import time
 import zipfile
 from pathlib import Path
 
+import integrity_dates
+
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOW = "typed-dry-run.yml"
 BRANCH = re.compile(r"typed-dry/[\w-]+")
@@ -454,8 +456,8 @@ def merge(parts, out):
     for pid in sorted(rows):
         row, day = rows[pid], str(rows[pid].get("date"))[:10]
         if (out / "show" / f"{pid}.json").exists() and row.get("date") and "changed" not in row:
-            if (first := taken.setdefault((row["series"], day), pid)) != pid:
-                row["result"] = f"date already filed as {first}"
+            if why := integrity_dates.day_refusal(pid, day, taken.setdefault((row["series"], day), pid)):
+                row["result"] = why
                 (out / "show" / f"{pid}.json").unlink()
     (out / "verdicts.jsonl").write_text("".join(json.dumps(rows[pid], ensure_ascii=False) + "\n" for pid in sorted(rows)),
                                         encoding="utf-8")

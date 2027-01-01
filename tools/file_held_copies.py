@@ -42,6 +42,7 @@ import downloads
 from enumeration import COUNT
 import full_squares
 import groups
+from integrity_dates import day_refusal
 import itertools
 import json
 import os
@@ -1302,8 +1303,9 @@ def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, fi
         got, _ = judge(fa, commit_of, pid, puzzle, found, held, True, typed)
         if got["result"] == "files" and typed is not True:
             got["result"] = right_edge(fa, edition, was, hit) or "files"
-        if got["result"] == "files" and date and dated[series].get(date[:10], puzzle.get("number")) != puzzle.get("number"):
-            got["result"] = f"date already filed as {series}-{dated[series][date[:10]]}"
+        if got["result"] == "files" and date[:10] in dated[series]:
+            number = puzzle.get("number")
+            got["result"] = day_refusal(f"{series}-{number}", date[:10], f"{series}-{dated[series][date[:10]]}") or "files"
         if got["result"] == "files" and not file:
             dated[series][date[:10]] = puzzle.get("number")
         if got["result"] == "files" and file:
