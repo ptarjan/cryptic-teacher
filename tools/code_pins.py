@@ -1470,6 +1470,11 @@ STANDS = {
     # has the solver complete a maze or a name symbolically, and no scan reading is either. Reasoned, not measured.
     "35f7abbc52e83ca3": "2ff14cbebd4ac030",
     "9323632c0d66594f": "e39d6d7ce5bf5b92",
+    # A label that names barred lights (open_grid.label_lights, Listener 782): open_grid acts on `openGrid.lightRefs` alone, which no scanned
+    # read writes, and the typed-page filer sets it only on an `ownNames` page every label of which names lights of its diagram. Reasoned, not
+    # measured.
+    "ac453965ef3c075c": "718cd81c5b825b25",  # the readKey: laptop_ocr.read_key, warm_first
+    "cf82ccb57da621a3": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 
