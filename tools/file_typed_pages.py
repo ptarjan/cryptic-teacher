@@ -5500,12 +5500,13 @@ def misread_by_us(grid, told, typed):
     return all(lg.UNSURE[0] * thin < sides.get(e, 0) <= lg.UNSURE[1] * thin for e in edges)
 
 
-def altered_grid(fgl, pid, row, clues, ours, typed, told=None, sourced=False):
+def altered_grid(fgl, pid, row, clues, ours, typed, told=None, sourced=False, refused=None):
     """([the grid to join], its rows, {light: squares}, None) of a page with a counts_altered `row`, or (None, None, {},
     why): the one altered_counts takes of our reader's that number themselves as printed (`ours`), those typed ({reader:
     rows}) and the one `told`, the last two tried by the numbers our reader read (told_grids). Bars told on top of our
     grid are no reading apart from ours, nor is a told grid apart from the typed one it is. A grid our reader misread, by
-    the printed solution (misread_by_us), is no reading of the page. `sourced`: told_grids'."""
+    the printed solution (misread_by_us), is no reading of the page. `sourced`: told_grids'. `refused`: why unclued_listed
+    laid no light without a clue, said with the hold: a light it did not lay is among no clues'."""
     found = [("our reader", g, g["fit"]["rows"]) for g in ours if g["fit"].get("exact") and g["fit"].get("rows")
              and not g["fit"].get("moved") and not g["fit"].get("disagree") and not fgl.blocked(g["fit"]["rows"])
              and not misread_by_us(g, told or {}, typed)]
@@ -5522,7 +5523,7 @@ def altered_grid(fgl, pid, row, clues, ours, typed, told=None, sourced=False):
             found += [(n, grids[0], rows) for n in names]
     rows, cells = altered_counts(pid, row, clues, [(who, rows) for who, _, rows in found])
     if not rows:
-        return None, None, {}, "; ".join([cells, *faults])
+        return None, None, {}, "; ".join([cells, *faults, *([f"unclued rule: {refused}"] if refused else [])])
     return [next(g for _, g, r in found if list(r) == rows)], rows, cells, None
 
 
@@ -13917,7 +13918,7 @@ def main(argv=None):
                                  "printed": [[*cells[0], n] for (n, _), cells in __import__("reconstruct_grid").light_cells(rows_typed).items()]}}]
             elif altered_row:
                 found_grids, rows_told, by_rule, why = altered_grid(fgl, pid, altered_row, laid["clues"], page, typed,
-                                                                    told if given else None, pid in grid_told)
+                                                                    told if given else None, pid in grid_told, refused)
                 if not why and (off := sorted(k for k, n in solved.items() if by_rule.get(k) != n)):
                     why = f"held: the printed solution's entry does not fill the light of {off}"
             elif given:

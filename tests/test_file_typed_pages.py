@@ -2161,6 +2161,10 @@ def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_re
         assert go(free, ours(), told={"rows": FOURS})[1] == FOURS  # bars settled off the picture
         assert go(free, ours(), told={"add": []})[3]  # our own bars and some more
         assert go(free, [], {"a": FOURS}, {"rows": FOURS})[3]  # the typed grid itself, told
+        # a light printed with no clue and not laid: the hold says why it was not
+        held = typed.altered_grid(fgl, "listener-7", fixed, {k: v for k, v in said.items() if k != "1-across"}, ours(), {},
+                                  refused="a did not look")[3]
+        assert "the grid's lights are not the clues'" in held and held.endswith("unclued rule: a did not look"), held
     finally:
         typed.told_grids = was
 
