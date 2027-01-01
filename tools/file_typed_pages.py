@@ -4218,7 +4218,6 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     ones of any page; `others` the lights whose clues count other words (counting_others)."""
     import reconstruct_grid as rg
     if by_letter and end_letters.said(preamble):
-        import ocr_clues
         whole = [t for n in notes.values() if (t := n.get("preamble"))]
         if len(typed) < 2 or len(carried) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or any(v != carried[0] for v in carried[1:]) \
                 or len(whole) < 2 or not all(map(end_letters.said, whole)):
@@ -4228,8 +4227,7 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
         rows = [*typed.values()][0]
         puzzle, why = end_letters.puzzle_of(fgl.build({**laid, "clues": {}}, rows), rows, loose, carried[0], preamble)
         for clue in (e["clue"] for e in (puzzle or {}).get("entries") or ()):
-            if source_rows.seen_print(clue["text"]) and (odd := [raw for raw, _ in ocr_clues.suspect(clue["text"])]):
-                clue["asPrinted"] = odd     # a sum's own marks, in a clue a row says was seen printed so
+            keep_seen(clue)     # a sum's own marks
         return puzzle, {}, f"held: lights named by the letters of their ends: {why}" if why else None
     if by_letter and (said := numbered_squares.by_letters(preamble)):
         whole = [t for n in notes.values() if (t := n.get("preamble"))]
@@ -5273,6 +5271,14 @@ def unlined(puzzle):
     """`puzzle` with its lights whose clue is loose lines as ones with no clue, for the tests of the clues at the numbers."""
     return {**puzzle, "entries": [{**e, "clue": {"missing": True}} if "lines" in (e.get("clue") or {}) else e
                                   for e in puzzle["entries"]]}
+
+
+def keep_seen(clue):
+    """Lay on `clue` the words the check of readings would doubt (asPrinted), where a row says a crop was seen to print the clue
+    letter for letter (source_rows.seen_print)."""
+    import ocr_clues
+    if source_rows.seen_print(clue["text"]) and (odd := [raw for raw, _ in ocr_clues.suspect(clue["text"])]):
+        clue["asPrinted"] = odd
 
 
 def loose_suspect(fa, puzzle):
@@ -11683,6 +11689,8 @@ def daily_loose(copy_, folders, looks, stem):
         return None, (f"held: loose clues: the {len(counts)} lines' counts and the {len(given)} words the preamble enters are "
                       f"not the {sum(lights.values())} lights' lengths")
     entries = [{**{k: v for k, v in e.items() if k not in ("group", "selfClued")}, "clue": {"lines": []}} for e in copy_["entries"]]
+    for line in lines:
+        keep_seen(line["clue"])     # a lone letter the page does print: "not x according to subject" (independent-7811)
     return {**copy_, "entries": entries, "preamble": preamble, "looseClues": True, "offGrid": lines}, None
 
 
@@ -11698,7 +11706,12 @@ def unlabelled_jigsaw(puzzle, generator):
     if sorted(sum(enumeration.counts(count or "")) for _, count in clues) != lights:
         return None
     record, problems = clues_only.from_jigsaw(puzzle, clues, puzzle["preamble"], generator, blank_diagram(puzzle))
-    return (None, f"gate: {problems}"[:300]) if problems else (record, None)
+    if problems:
+        return None, f"gate: {problems}"[:300]
+    for item, line in zip(record["clues"]["unplaced"], lines, strict=True):
+        if odd := line["clue"].get("asPrinted"):
+            item["clue"]["asPrinted"] = odd
+    return record, None
 
 
 def lone_numbers(rows, numbers):

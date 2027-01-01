@@ -1,9 +1,12 @@
 """A daily page that numbers none of its clues, some lights holding the preamble's own italics (Telegraph 17629)."""
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 import _path  # puts tools/ on sys.path
+import file_archive_org_puzzles as fa
 import file_typed_pages as ft
+import source_rows
 import sys
 from _check import detailed_got as check, fails
 
@@ -74,4 +77,18 @@ for what, given in (("a count that is no light's", {"lines": (*LINES[:3], "- Pla
                     ("readers who differ on a clue", {"other": (*LINES[:3], "- Planted last (3)")})):
     puzzle, got = jigsaw(**given)
     check(f"{what} holds the page", puzzle is None and got.startswith("held"), got)
+# A lone letter the page does print ("not x according to subject") stands where a row says a crop showed the clue so, and there alone
+STRAY = "Planted, not x according to subject"
+lines = (*LINES[:3], f"- {STRAY} (3)")
+puzzle, _ = jigsaw(lines=lines)
+check("a lone letter no crop was seen to print holds the page", "a stray letter" in (ft.loose_suspect(fa, puzzle) or ""), puzzle)
+with mock.patch.dict(source_rows.PRINTED_LETTERS):
+    source_rows.see_print("independent-1", "4-down", STRAY, "a crop of the clue")
+    puzzle, (record, why) = jigsaw(lines=lines)
+    check("one a crop was seen to print files", ft.loose_suspect(fa, puzzle) is None and why is None, (puzzle, why))
+    check("and the record keeps it as printed, on that clue alone",
+          [c["clue"].get("asPrinted") for c in record["clues"]["unplaced"]] == [None, None, None, ["x"]], record)
+    puzzle, _ = jigsaw(lines=(*LINES[:3], "- Planted, not x according to object (3)"))
+    check("the row speaks for no other words", "a stray letter" in (ft.loose_suspect(fa, puzzle) or ""), puzzle)
+source_rows._seen_texts.cache_clear()
 sys.exit(1 if fails else 0)
