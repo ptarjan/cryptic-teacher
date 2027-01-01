@@ -934,10 +934,24 @@ def split_word(split, whole):
 
 def on_heads(looks, readings):
     """`looks` ({name: {light: (text, count)}}) with a line read under the tail of a linked clue ("(26, 29) Words" under 29
-    across) moved to its head: the one light of the label's first number whose words a reader typed as these."""
+    across) moved to its head: the one light of the label's first number whose words a reader typed as these. A line with
+    no label typed again under a light no reader types, in the words and counts of a clue whose label names that light
+    ("28 and 29 ... (4) and (7)", Times 1,847), is dropped."""
     out = {name: {} for name in looks}
+
+    def bare(words, count):
+        return re.sub(r"[^a-z0-9]", "", f"{words}{count or ''}".lower())
+
+    def repeats_head(light, text, count):
+        if not bare(text, count) or any(light in r for r in readings.values()):
+            return False
+        return any(light.split("-")[0] in [k.split("-")[0] for k in labelled(head, line[0])]
+                   and bare(unlabelled(head, line[0])[0], line[1]) == bare(text, count)
+                   for r in readings.values() for head, line in r.items() if head != light)
     for name, lines in looks.items():
         for light, (text, count) in lines.items():
+            if repeats_head(light, text, count):
+                continue
             if (m := LABEL.match(text or "")) and not labelled(light, text):
                 numbers = [int(n) for n in re.findall(r"\d+", m.group(1))]
                 heads = [k for way in ("across", "down") if (k := f"{numbers[0]}-{way}") != light

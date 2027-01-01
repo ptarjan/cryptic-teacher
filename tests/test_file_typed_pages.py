@@ -5804,3 +5804,15 @@ def test_a_walled_grid_asks_no_count_the_page_does_not_print():
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_look_that_types_a_linked_clue_again_under_its_tail_is_no_clue_of_the_tail():
+    """Times 1,847: "28 and 29 Brother voyagers in 9 (4) and (7)" was typed by a look under 28 and under 29."""
+    readings = {"sonnet": {"28-across": ("(28, 29) Brother voyagers in 9 (4) and", "7")}}
+    twice = ("Brother voyagers in 9 (4) and (7).", None)
+    assert typed.on_heads({"b": {"28-across": twice, "29-across": twice}}, readings) == {"b": {"28-across": twice}}
+    other = ("Sister voyagers in 9 (4) and (7).", None)
+    assert typed.on_heads({"b": {"29-across": other}}, readings) == {"b": {"29-across": other}}
+    # a light a reader does type keeps its line
+    both = {"sonnet": {**readings["sonnet"], "29-across": ("See 28", None)}}
+    assert typed.on_heads({"b": {"29-across": twice}}, both) == {"b": {"29-across": twice}}
