@@ -184,8 +184,10 @@ import grid_sums
 import groups
 import handed_turns
 import kept_fill
+import maze_walls
 import knight_tours
 import letter_uses
+import named_signs
 import numbered_places
 import numbered_visits
 import lettered_sums
@@ -1067,7 +1069,9 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     # A barred or altered print the solve names is held by no number, count or bar read otherwise
     typed = dict(named_by_letters(puzzle, readings)[0]) if reads_apart(puzzle) else {}
     named = bool(typed)
-    why = not named and "bars" in puzzle and (bars_fault(puzzle, bars) or count_fault(puzzle, altered))
+    # the print of a maze the solver completes has its own walls beside the puzzle's
+    walls = maze_walls.walls_fault if maze_walls.stated(puzzle) else bars_fault
+    why = not named and "bars" in puzzle and (walls(puzzle, bars) or count_fault(puzzle, altered))
     if why:
         return None, [], why
     lit = lit_squares(puzzle)
@@ -1407,6 +1411,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             continue
         readings = typed[pid] if typed is not None else {
             f.parent.name: json.loads(f.read_text())["grids"] for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
+        readings, why = named_signs.settled(puzzle, readings)
+        if why:
+            out["refused"].append((pid, why))
+            continue
         lines = Path(bars) / f"{puzzle['number']}.json" if bars else None
         thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
         mine = (altered or {}).get(str(puzzle["number"])) or {}
@@ -1666,6 +1674,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             for e in held["entries"]:
                 e["solution"] = guessed.get(entry_id(e))
         puzzle["solutions"]["origin"] = "published"
+        if maze_walls.stated(puzzle):
+            puzzle[maze_walls.KEY] = thick
         puzzle["solutions"].pop("partial", None)
         if named:
             puzzle["solutions"]["namedByLetters"] = named

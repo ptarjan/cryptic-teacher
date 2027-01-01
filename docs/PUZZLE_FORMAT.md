@@ -2724,6 +2724,11 @@ tree.
   holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
   saved with the grid and checked by nothing. It says nothing of where the lights are: a page whose lights end at an unprinted bar is an `openGrid` too
   (Listener 3624), and one with every light's bars, to which others are added at the end, a plain puzzle.
+- `mazeWalls`: all the walls of a maze whose first ones the puzzle prints as `bars`, in the same rows, where the preamble has the solver
+  complete it (Listener 3596). It is written with the printed solution, never on an unsolved page, and the walls must leave every square
+  but the `blank` ones on one path with two ends, and keep each wall of `bars` (`tools/maze_walls.py`).
+  Its preamble also has two names "completed symbolically at H6H7", where the solution prints hearts. The squares hold the letter that
+  the answers crossing there have (`tools/named_signs.py`, for the filer alone).
 - `noPreamble`: `true` where the paper printed no preamble at all, and `preamble` is absent (Listener 3094, "Top Row"). It lets such a page have `barsToAdd`, on the
   ground of its printed solution's bars. We write no preamble in its place; `paperErrorNote` says what the page does print.
 - `blocksToAdd`: `true` where the page has the solver black out squares of its grid and its preamble speaks of them (`added_blocks_faults`,

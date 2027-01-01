@@ -1466,6 +1466,10 @@ STANDS = {
     # filed does, and unnumbered_clues is asked only of a grid the settled table names: no kept read or join comes out otherwise.
     "036e641e2ef973a3": "b16b88240d6044eb",  # the readKey: laptop_ocr.read_key, warm_first
     "bf5d68b571c79977": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # The maze a solver completes (maze_walls) and the signs of named squares (named_signs): each is read only on a page whose preamble
+    # has the solver complete a maze or a name symbolically, and no scan reading is either. Reasoned, not measured.
+    "35f7abbc52e83ca3": "2ff14cbebd4ac030",
+    "9323632c0d66594f": "e39d6d7ce5bf5b92",
 }
 
 

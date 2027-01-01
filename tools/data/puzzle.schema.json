@@ -1841,6 +1841,12 @@
    "description": "The page leaves bars of its grid for the solver to add (Listener 3674): `bars` holds only those it prints, and the app lets the solver draw the rest, which nothing checks. Only where the preamble speaks of bars to add (tools/puzzle_integrity.py added_bars_faults).",
    "const": true
   },
+  "mazeWalls": {
+   "description": "All the walls of a maze the preamble has the solver complete, as rows like `bars`, which holds only those the puzzle prints (Listener 3596). Of the solution: written with the printed answers, and every square but the `blank` ones is on one path through them (tools/maze_walls.py).",
+   "type": "array",
+   "minItems": 1,
+   "items": {"type": "string", "pattern": "^[.rb+]+$"}
+  },
   "blocksToAdd": {
    "description": "The page has the solver black out squares of its grid (Listener 856): the app lets the solver do so, which nothing checks, and in a solved `openGrid` they are the squares left empty. Only where the preamble speaks of such squares (tools/puzzle_integrity.py added_blocks_faults).",
    "const": true

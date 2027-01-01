@@ -253,6 +253,7 @@ import letter_uses  # a bracketed number that says how often a letter is used
 import leading_quote
 import lettered  # squareLabels with letters
 import magic_square
+import maze_walls  # the finished walls of a maze the solver completes
 import numbered_lists  # numberedLists
 import ocr_clues
 import paired_pages  # clues that are two each
@@ -3266,7 +3267,7 @@ def check_extra_cells(puzzle, flags):
         flags.extend(("CELLS", pid, why) for why in figure_faults(puzzle))
     if "finish" in puzzle:
         flags.extend(("CELLS", pid, why) for why in finish_faults(puzzle, letters))
-    flags.extend(("CELLS", pid, why) for why in added_bars_faults(puzzle))
+    flags.extend(("CELLS", pid, why) for why in added_bars_faults(puzzle) + maze_walls.faults(puzzle))
     flags.extend(("CELLS", pid, why) for why in added_blocks_faults(puzzle))
     if "noNumbers" in puzzle and "squareLabels" in puzzle:
         flags.append(("CELLS", pid, "`noNumbers` with `squareLabels`, the numbers or names the page prints"))
