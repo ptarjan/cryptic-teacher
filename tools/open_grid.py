@@ -15,10 +15,11 @@ block about its letter in any order (centred_faults). On a `joined` one a line's
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
 fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
 that two lines share against the choices made."""
+import functools
 import re
 from collections import Counter
 from itertools import groupby, permutations, product
-from math import atan2, comb, dist, factorial, gcd, log2, pi, prod, sqrt
+from math import atan2, comb, dist, factorial, gcd, isqrt, log2, pi, prod, sqrt
 from operator import add, mul
 
 import barred_lights
@@ -3145,6 +3146,77 @@ def hexagon_steps(puzzle):
             sides.append((round(way / (pi / 3) * 2) % 12, next((c for c in edges[frozenset((tuple(a), tuple(b)))] if c != cell), None)))
         out[cell] = [on for _, on in sorted(sides, key=lambda side: side[0])]
     return out
+
+
+#: And what one on squares says (Listener 4256): each clue is a box of length a, width b and height c whose longest diagonal is d, and a and b are
+#: written in letters for the digits of base 24 in straight lines out from the grey cell that prints the clue's own letter.
+BOX_ARMS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\ba\^2\s*\+\s*b\^2\s*\+\s*c\^2\s*=\s*d\^2", r"\bno\s+factor\s+other\s+than\s+1\s+common\s+to\s+them\s+all\b",
+    r"\bbase\s+24,\s+with\s+digits\s+A\s*=\s*1,\s*B\s*=\s*2,.*?\bW\s*=\s*23,\s*Z\s*=\s*0\b",
+    r"\bhow\s+many\s+base-24\s+digits\s+there\s+are\s+in\s+each\s+of\s+a,\s*b,\s*c\s+\(none\s+starting\s+with\s+Z\)",
+    r"\bperpendicular\s+arms\s+extending\s+from\s+the\s+appropriate\s+grey\s+cell\b",
+    r"\beach\s+arm\s+terminating\s+either\s+at\s+a\s+grey\s+cell\s+or\s+on\s+the\s+grid's\s+periphery\b",
+    r"\bright\s+angle\s+from\s+a\s+to\s+b\s+is\s+always\s+clockwise\s+and\s+there\s+are\s+no\s+empty\s+cells\b"))
+#: "the letters in the four central cells may be arranged to form WHAP".
+CENTRAL_LETTERS = re.compile(r"\bletters\s+in\s+the\s+four\s+central\s+cells\s+may\s+be\s+arranged\s+to\s+form\s+([A-Z]{4})\b")
+BOX_CLUE = re.compile(r"\((\d+),\s*(\d+),\s*(\d+)\),\s*([A-W][A-WZ]*)\s*\((\d+)\)")
+
+
+def letter_number(word):
+    """The number that letters for the digits of base 24 write, A to W being 1 to 23 and Z 0."""
+    return functools.reduce(lambda n, ch: n * 24 + "ZABCDEFGHIJKLMNOPQRSTUVW".index(ch), word, 0)
+
+
+def box_arms_faults(puzzle):
+    """What is wrong with an `arms` page on a board of squares, solved or not (Listener 4256). Each line's label is the letter that one grey cell
+    prints; its clue gives the digits of a, b and c and the number d, twice over; and its answer is a and then b, each written outwards from that
+    cell in a straight line of white cells as far as a grey cell or the edge, b a quarter turn clockwise of a. Those, a whole number c of the
+    digits the clue counts, a letter in every cell and the word of the four central ones prove a fill."""
+    preamble, lines = puzzle.get("preamble") or "", [item for _, item in off_grid(puzzle)]
+    if not all(words.search(preamble) for words in BOX_ARMS_WORDS) or not (centre := CENTRAL_LETTERS.search(preamble)):
+        return ["openGrid arms: the preamble does not say how the arms of each clue's box run from its grey cell"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid arms: takes no `{odd[0]}`"]
+    grey = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("shaded") is True}
+    at = {p["letter"]: (p["x"], p["y"]) for p in puzzle.get("printed") or []}
+    labels = [item.get("label") or "" for item in lines]
+    if sorted(labels) != sorted(at) or set(at.values()) != grey or len(at) != len(puzzle.get("printed") or []) or not lines:
+        return ["openGrid arms: each clue has a letter of its own, and each grey cell prints one clue's"]
+    clues = {item["label"]: BOX_CLUE.fullmatch(item["clue"].get("text") or "") for item in lines}
+    if odd := [name for name, m in clues.items() if not m or letter_number(m[4]) != int(m[5])]:
+        return [f"openGrid arms: a clue is the digits of a, b and c and the number d, the same in base 24 and base 10: {odd[:5]}"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not all(item.get("solution") for item in lines):
+        return []
+    held, out, used = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}, [], set()
+
+    def arm(cell, way):
+        run = []
+        while (cell := (cell[0] + way[0], cell[1] + way[1])) in held and cell not in grey:
+            run.append(cell)
+        return run
+
+    for item in lines:
+        name, word = f"openGrid arms: {item['label']} {item['solution']}", item["solution"]
+        long, short, high, d = (int(clues[item["label"]][k]) for k in (1, 2, 3, 5))
+        ways = [(arm(at[item["label"]], (dx, dy)), arm(at[item["label"]], (-dy, dx))) for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not any([len(a), len(b)] == [long, short] and a + b == run for a, b in ways):
+            out.append(f"{name}: its `path` is no two whole arms of its grey cell, the second clockwise of the first")
+        elif [held.get(sq) for sq in run] != list(word) or not re.fullmatch("[A-WZ]+", word):
+            out.append(f"{name} does not read along its `path`")
+        else:
+            a, b = letter_number(word[:long]), letter_number(word[long:])
+            c = isqrt(max(0, d * d - a * a - b * b))
+            if "Z" in (word[0], word[long]) or a * a + b * b + c * c != d * d or not 24 ** (high - 1) <= c < 24 ** high or gcd(a, b, c, d) > 1:
+                out.append(f"{name}: no box of that length and width has the clue's height and diagonal")
+        used.update(run)
+    if out:
+        return out
+    if bare := sorted(set(held) - used - grey):
+        return [f"openGrid arms: no clue fills {bare[0][0]},{bare[0][1]}"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    middle = [held.get((x, y)) or "" for x in (cols // 2 - 1, cols // 2) for y in (rows // 2 - 1, rows // 2)]
+    return [] if sorted(middle) == sorted(centre[1]) else [f"openGrid arms: the four central cells do not hold the letters of {centre[1]}"]
 
 
 def arms_faults(puzzle):
@@ -6439,7 +6511,7 @@ def faults(puzzle):
     if way_of(puzzle) == "masonry":
         return out or masonry_faults(puzzle)
     if way_of(puzzle) == "arms":
-        return out or arms_faults(puzzle)
+        return out or (arms_faults if puzzle.get("board") else box_arms_faults)(puzzle)
     if way_of(puzzle) == "aslant":
         return out or aslant_faults(puzzle)
     if way_of(puzzle) == "pipes":

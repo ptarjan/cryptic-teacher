@@ -682,6 +682,32 @@ for name, why, change in (
         ("sides of no such triangle", "do not make a triangle", {"rows": ("A6", "62B", "C6"), "words": ("626",) * 3}),
         ("a preamble that says no rule", "does not say how the arms", {"preamble": "Solve."})):
     check(f"{name} is a fault", why in arms(**change), arms(**change))
+# The same on a board of squares (Listener 4256), a box's length and width in base 24; the one clue is the preamble's own example.
+boxed = """a, b, c, d (a^2 + b^2 + c^2 = d^2) are integers with no factor other than 1 common to them all, in base 24, with digits A = 1, B = 2, W = 23, Z = 0. \
+The clues indicate how many base-24 digits there are in each of a, b, c (none starting with Z). The integers a and b must be entered in perpendicular arms \
+extending from the appropriate grey cell, with each arm terminating either at a grey cell or on the grid's periphery; the right angle from a to b is always \
+clockwise and there are no empty cells in the completed grid. The letters in the four central cells may be arranged to form WHAP."""
+
+
+def box_arms(clue="(3,3,1), PEW (9359)", path="3,1 3,2 3,3 2,0 1,0 0,0", word="PCCAVV", printed="Y", preamble=boxed):
+    cell = [{"number": n, "direction": "across", "position": {"x": 3, "y": n - 1}, "length": 1, "solution": ch} for n, ch in ((2, "P"), (3, "C"), (4, "C"))]
+    return " / ".join(open_grid.box_arms_faults({
+        "id": "listener-9002", "preamble": preamble, "openGrid": {"way": "arms"}, "looseClues": True, "dimensions": {"cols": 4, "rows": 4},
+        "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "solution": "VVAY"}, *cell],
+        "marked": [{"x": 3, "y": 0, "shaded": True}], "printed": [{"x": 3, "y": 0, "letter": printed}],
+        "offGrid": [{"label": "Y", "clue": {"text": clue}, "solution": word, "path": path}]}))
+
+
+check("the page's example has nothing wrong but its missing centre", box_arms().endswith("the four central cells do not hold the letters of WHAP")
+      and " / " not in box_arms(), box_arms())
+for name, why, change in (
+        ("a clue whose two numbers differ", "the same in base 24 and base 10", {"clue": "(3,3,1), PEW (9358)"}),
+        ("a height of other digits", "no box of that length", {"clue": "(3,3,2), PEW (9359)"}),
+        ("arms the wrong way round", "is no two whole arms", {"path": "2,0 1,0 0,0 3,1 3,2 3,3", "word": "AVVPCC"}),
+        ("letters that are not the grid's", "does not read along", {"word": "PCCAVW"}),
+        ("a grey cell with another letter", "each grey cell prints one clue's", {"printed": "X"}),
+        ("a preamble that says no rule", "does not say how the arms", {"preamble": "Solve."})):
+    check(f"{name} is a fault on squares", why in box_arms(**change), box_arms(**change))
 held("a page that does not work out the example", {**typed, "preamble": said.replace("8 and 3", "8 and 5")}, row, "does not work out the example X")
 held("a grey cell off the board", typed, {"hexagons": {**row["hexagons"], "grey": [[1, 3]]}}, "none of the board's")
 

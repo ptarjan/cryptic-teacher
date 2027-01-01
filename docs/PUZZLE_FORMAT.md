@@ -1386,6 +1386,9 @@ opposite a grey cell, which takes the letter; its answer is the other two sides,
 cells to the next grey cell or the edge, the second clockwise of the first, by 60 degrees from a grey cell on the edge and 120 elsewhere.
 Its `path` is the squares of the digits. The triangle, the crossings and the preamble's turn of 120 degrees prove the fill
 (`open_grid.arms_faults`), but for turning it. It is `numeric` with `highFigures` "A-Z".
+On a board of squares (no `board`, Listener 4256) the clue is a box a x b x c with longest diagonal d: "(4,2,2), ABTE (15461)", the digits of a, b and c
+and then d in base 24 (A to W for 1 to 23, Z for 0) and in base 10, all kept in the clue's text. Each grey cell (`marked`, shaded) has its clue's letter as
+`printed`, and the answer is a and then b in those letters, b a quarter turn clockwise of a (`open_grid.box_arms_faults`). It is not `numeric`.
 `{"way": "masonry"}` (3733): a brick wall (`tiles`) with a letter to a brick. Lines under Across and Down are labelled by the letter of their row or column, in
 the order they go in it. A row's answer is a run of its bricks; a column's goes down a brick a row, through either of the two bricks that have a
 half in it, past no printed bar (`board.bars`). The crossings, and the preamble's symmetry away from the hole, prove where each stands (`open_grid.masonry_faults`).

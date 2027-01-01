@@ -10980,7 +10980,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
             return None, why
     if way == "chessmen":    # the lists are headed by the two rows and the pieces, each name over its first clue (open_grid.CHESSMEN)
         lines = [{"heading": item["label"], **{k: v for k, v in item.items() if k != "label"}} if "label" in item else item for item in lines]
-    if way in ("folds", "chequers"):    # the figures after a clue count colours (open_grid.FOLD_WORDS), or its letters' sum, as the preamble says, so they are its words
+    if way in ("folds", "chequers", "arms"):    # the figures after a clue count colours (open_grid.FOLD_WORDS), or are its letters' sum or the clue's
+        # own number in base 10 (open_grid.BOX_CLUE), as the preamble says, so they are its words
         lines = [{**item, "clue": {**{k: v for k, v in item["clue"].items() if k != "enumeration"},
                                    "text": f"{item['clue']['text']} ({item['clue']['enumeration']})"}}
                  if "enumeration" in item["clue"] else item for item in lines]
@@ -11045,13 +11046,15 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         return None, f"held: the number {off[0]} is printed in a black square"
     if open_grid.option({"openGrid": said}, "inwards") and (why := unclued_counts.inwards_misfit(lines, len(rows), len(rows[0]))):
         return None, f"held: {why}"
-    strays = []
-    if unplaced and way != "edge":
+    strays, letters = [], []
+    if way == "arms":    # a grey cell prints its clue's letter, and nothing is written there (open_grid.box_arms_faults)
+        letters, numbers = [{"x": c, "y": r, "letter": str(n)} for (r, c), n in sorted(numbers.items())], {}
+    elif unplaced and way != "edge":
         strays = [{"x": c, "y": r, "text": str(n)} for (r, c), n in sorted(numbers.items())]
         numbers = {}
     bars = [row.replace("#", ".") for row in rows]
     return {"lightPaths": "line", "openGrid": said, "looseClues": True, **({"runningClues": True} if story else {}),
-            **({"marked": strays} if strays else {}), **({"digits": True, "fullSquares": []} if way == "sum" else {}),
+            **({"marked": strays} if strays else {}), **({"printed": letters} if letters else {}), **({"digits": True, "fullSquares": []} if way == "sum" else {}),
             **({"board": {"shape": "round", "arrow": True}} if way == "dial" else {}),
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
             "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}, None

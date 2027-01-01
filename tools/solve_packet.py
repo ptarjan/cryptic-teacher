@@ -215,6 +215,11 @@ def preamble_lines(puzzle):
 
 
 #: What a `cited` page asks whose labels are the squares (tools/index_marks.py).
+#: The `arms` of a board of squares (open_grid.box_arms_faults).
+BOX_ARMS = ("Each clue is a box whose sides are a, b and c and whose longest diagonal is d, and its answer is a and then b in the letters that stand for the "
+            "digits of base 24, joined. Each is written outwards from the shaded cell that prints the clue's letter, in a straight line of white cells, and ends "
+            "before a shaded cell or at the edge; b runs a quarter turn clockwise of a. The clue counts the digits of a, b and c. Give the path of a's cells and then "
+            "b's, without the shaded one, and every row with its letters, the printed ones too; no cell is left empty.")
 LABELLED = ("Each clue leads to a name, which its count is of, and is labelled with the numbers of two squares. The name does not go in as "
             "it is: a two-letter form of it does, one letter in each of the two squares, in order, and the solved grid explains what the "
             "form is. Give each line its two letters as \"answer\" and the name as \"from\".")
@@ -562,7 +567,7 @@ MOVED = ("{many} of the down answers go down from a square that is not their num
 
 def open_way(puzzle):
     """What the page's way asks of a line's answer, with what it says beside (open_grid.OPTIONS) and of the lines it leaves out."""
-    said = LABELLED if open_grid.option(puzzle, "labelled") else OPEN_WAYS[open_grid.way_of(puzzle)]
+    said = LABELLED if open_grid.option(puzzle, "labelled") else BOX_ARMS if open_grid.way_of(puzzle) == "arms" and not puzzle.get("board") else OPEN_WAYS[open_grid.way_of(puzzle)]
     if open_grid.way_of(puzzle) == "own" and not any("way" in item for item in puzzle["offGrid"]):
         said = EITHER_WAY
     if open_grid.has_sheets(puzzle):

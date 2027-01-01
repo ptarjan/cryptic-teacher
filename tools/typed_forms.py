@@ -569,7 +569,7 @@ def read_figures(text):
             if "after" in out[-1]:
                 return None, f"a second place for one figure: {line[:60]!r}"
             out[-1]["after"] = dashes.normal(quotes.straight(" ".join(m[1].split())))
-        elif m := KEYED.match(line):
+        elif out[-1]["kind"] != "box" and (m := KEYED.match(line)):    # "WORD:" may be what a box prints (Listener 4256)
             if not keyed_line(out[-1], m[1].lower(), m[2].strip()):
                 return None, f"not a line of a {out[-1]['kind']}: {line[:60]!r}"
         elif out[-1]["kind"] == "sketch":
