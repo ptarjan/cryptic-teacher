@@ -627,7 +627,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings"]
+       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers"]
       },
       "elided": {
        "description": "`feet` only: the letters that the lines lose by elision, as the word the preamble names (Listener 3320: CATO; tools/hexameters.py).",
@@ -2755,6 +2755,20 @@
      "description": "How many squares this light's two answers share: one printed clue leads to two answers written on one light, the last this-many letters of the first being the first of the second (Azed 2196's 1 across, OVERSHOT and HOTCHPOT, is OVERSHOTCHPOT with 3). The clue's enumeration counts the two answers, and `solution` holds the light's letters once.",
      "type": "integer",
      "minimum": 1
+    },
+    "otherCells": {
+     "description": "The squares of the other way this light may run, in order, where the page names a word only by the numbers it passes and two ways of the printed count pass them (Listeners 1339 and 1380). Unsolved, `cells` is the earlier way in reading order; solved, the way the other lights' letters settled.",
+     "type": "array",
+     "minItems": 3,
+     "items": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+       "x": {"type": "integer", "minimum": 0},
+       "y": {"type": "integer", "minimum": 0}
+      }
+     }
     },
     "joinLoses": {
      "description": "How many letters, at least, the preamble discards from the end of the answer of `clue` and again from the start of that of `alsoClued`, where the two run together in this light (Listener 3628). The counts printed are of the whole answers.",

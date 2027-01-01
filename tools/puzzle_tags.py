@@ -325,6 +325,7 @@ KEY_TAGS = {
         "cells": "winding",
         "chain": "winding",
         "route": "winding",
+        "otherCells": "winding",
         "split": "full-squares",
         "alteration": "altered",
         "overlap": "overlapping",

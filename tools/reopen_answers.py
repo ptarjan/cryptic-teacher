@@ -61,6 +61,7 @@ import puzzle_integrity
 import puzzle_paths
 import puzzle_schema
 import ring_lights
+import two_routes
 import validate_annotations
 import validate_committed
 from fetch_puzzle import resolve_puzzle
@@ -124,6 +125,8 @@ def with_runs_answers(puzzle, ran):
     for e in puzzle["entries"]:
         if entry_id(e) in answers:
             e.update(answers[entry_id(e)])
+            if two_routes.KEY in e:    # and one of two ways the way its answer was read on
+                two_routes.lay(e, groups.cells(next(x for x in ran["entries"] if entry_id(x) == entry_id(e))))
             if laid:
                 ring_lights.set_cells(e, laid[entry_id(e)])
         elif e.get("solution") and provenance.set_aside(ran).get(entry_id(e)) == e["solution"]:
@@ -296,6 +299,7 @@ def reopen(puzzle, ids, ran=None, force=False):
             by_id[light].pop("annotation", None)
             if "startHidden" in puzzle:
                 ring_lights.set_cells(by_id[light], ring_lights.unlaid(puzzle, by_id[light]))
+            two_routes.lay(by_id[light], two_routes.routes(by_id[light])[0])
     detail = {**provenance.solution_detail(puzzle), "reopened": log}
     # A model's partial solve holds its blank lights out of the solve queue
     # (provenance.model_partial), and partial must list every blank: the next

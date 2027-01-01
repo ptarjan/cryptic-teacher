@@ -836,7 +836,7 @@ of a cell past the top cell 1 begins. Two paragraphs hide the anagrams of the li
 in `among`. A light labelled by the two printed numbers at its ends (`"2-14"`) may run aslant. `hexagram` `{"rings", "numbers", "star"}`, a hexagon of six wedges cut in
 rings (Listeners 1214, 1272, 1426): each number's wedge, ring from the outside and cell clockwise, and where the asterisk stands. A clue is named by the numbers its word passes (`"25-37-47"`); `dial` `{"starts", "pile", "below"}`, the cards of a game of
 clock patience (Listeners 1667, 1744, 1823): the ring from the outside and the hour of each lettered cell, the words beside the cards in the middle, and whether XIII stands under them;
-the word goes from one to the next the shortest way, round their ring where both stand in one, and the page is held where two such ways are left or the count is not that many cells.
+the word goes from one to the next the shortest way, round their ring where both stand in one. Where two such ways are left the light has both (`otherCells`); the page is held where more are, or where the count is not that many cells.
 The word-chain that goes round to the centre is the `unclued` rings.
 
 `cards` `{"card": [wide, high], "rows": [[x, y, step along, step down, how many, (wide, high)], ...], "names": {"A": ["W", "1.1", "1.2"], ...}}`, a table of playing cards, each card of a
@@ -1830,6 +1830,11 @@ tree.
   2196's 1 across is OVERSHOT and HOTCHPOT, `"solution": "OVERSHOTCHPOT"`, `"overlap": 3`, under the printed count
   `8,8`. The checker wants exactly two counts there, each longer than the overlap, filling the light together. A light
   without the key is held to its count as ever.
+- `otherCells` (entry level) is the second way a light may run, its squares in order as `cells` is the first, where the preamble
+  says numbers "will suffice to show the running of the words" and two ways of the printed count pass the numbers that name the word
+  (Listeners 1339, 1380). Unsolved, `cells` is the earlier in reading order, which claims nothing. A fill is laid whichever way the
+  other letters allow, the `unclued` lights' among them, `cells` is then that way, and a fill that fits both is refused
+  (`two_routes.turn`). The clue list tells the solver that the word runs either way.
 - `alsoClued` (entry level) lists the further clues the paper prints for one light under its one number, where the preamble
   has two answers go into it together. Listener 3507 jumbles two answers in one light and prints the second clue indented
   under the first, with no number: `clue` is the first, `"alsoClued": [{"text": "Wives found in Glasgow bars"}]` the rest.

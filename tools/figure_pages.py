@@ -18,6 +18,7 @@ import groups
 import nets
 import ring_lights
 import tiles
+import two_routes
 from tiled_pages import Held, light, loose, round_rule, same_names, total, worded
 
 
@@ -792,7 +793,8 @@ def shortest(beside, a, b):
 
 def hexagram(clues, preamble, spec, board, size, made):
     """A word goes from number to number of its clue's name, the shortest way, and along their ring where both stand in one. Its
-    count must be that many cells, and a way the page leaves open holds the page. One chain of words goes round to the centre."""
+    count must be that many cells. Where the page leaves two such ways, the light has both (two_routes); more hold the page. One chain
+    of words goes round to the centre."""
     says(preamble, {"where the chain goes": r"\bword-chain\b.*\brunning\s+clockwise\s+to\s+the\s+cent(?:re|er)\b",
                     "how a name shows where its word goes": r"\bnumbers\s+will\s+suffice\s+to\s+show\s+the\s+running\s+of\s+the\s+words\b"})
     has, at = tiles.corners({"shape": "tiles", **board}, *size), made["at"]
@@ -806,17 +808,19 @@ def hexagram(clues, preamble, spec, board, size, made):
         passed = label.split("-")
         if not re.fullmatch(r"\d+(-\d+){1,2}", label) or not set(passed) <= set(at):
             raise Held(f"clue {name} is not named by two or three numbers of the hexagon: {label!r}")
-        run = [at[passed[0]]]
+        runs = [[at[passed[0]]]]
         for a, b in itertools.pairwise(at[n] for n in passed):
             ways = shortest(beside, a, b)
             if a[1] == b[1]:
                 ways = [way for way in ways if {y for _, y in way} == {a[1]}]
-            if len(ways) != 1:
-                raise Held(f"{label} may go {len(ways)} ways, and the page does not say which")
-            run += ways[0][1:]
+            runs = [[*run, *way[1:]] for run in runs for way in ways]
+        if len(runs) not in (1, 2):
+            raise Held(f"{label} may go {len(runs)} ways, and the page does not say which")
+        run, *other = two_routes.ordered(runs)
         if clue[1] and total(clue[1]) != len(run):
             raise Held(f"{label} has {len(run)} cells, its count is ({clue[1]})")
-        entries.append(light(k, "across", run, worded(clue), label=label))
+        entries.append(light(k, "across", run, worded(clue), label=label,
+                             **({two_routes.KEY: [{"x": x, "y": y} for x, y in other[0]]} if other else {})))
     labels = [[""] * size[0] for _ in range(size[1])]
     for n, (x, y) in at.items():
         labels[y][x] = n

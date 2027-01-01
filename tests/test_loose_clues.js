@@ -250,6 +250,10 @@ main(async () => {
     "a clue's note shows after its count: " + words("5-across"));
   check(!/clue-note/.test(words("4-across")), "and a clue with none shows none");
 
+  // A light the page lets run either of two ways (`otherCells`) says so beside its clue.
+  open({ ...FIXTURE, entries: FIXTURE.entries.map((e) => (e.number === 5 ? { ...e, otherCells: [{ x: 0, y: 0 }] } : e)) });
+  check(/either of two ways/.test(words("5-across")) && !/either of two ways/.test(words("4-across")), "a light of two ways says so: " + words("5-across"));
+
   // A clue printed in bold keeps it in the list and the panel, its count apart; the others stay plain.
   open({ ...FIXTURE, entries: FIXTURE.entries.map((e) => (e.number === 5
     ? { ...e, clue: { text: "Bare rigid strengthener", enumeration: "5", bold: true } } : e)) });

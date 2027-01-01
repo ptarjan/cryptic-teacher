@@ -17,10 +17,12 @@ import curves
 import draw_art
 import figure_pages
 import grid_parts
+import groups
 import puzzle_integrity as pi
 import ring_lights
 import tiled_pages
 import tiles
+import two_routes
 from apply_solution import check_geometry
 
 BOTH = " They are read clockwise or anticlockwise."
@@ -392,7 +394,32 @@ check("a light is named by three numbers only where it passes the middle one", t
       and not tiles.past_numbers(body, {**body["entries"][0], "label": "1-9-3"}))
 star = {**HEXAGRAM, "star": ["top", 1, 1], "numbers": {"1": ["top", 1, 2], "2": ["upper right", 1, 1]}}
 passes("a chain from the asterisk", chained("1-2", preamble=CHAIN.replace("at 1 ", "at the asterisk, ")), {"hexagram": star})
-held("a word two ways are left for", chained("4-3"), {"hexagram": HEXAGRAM}, "may go 2 ways")
+held("a word four ways are left for", chained("4-3-5"), {"hexagram": {**HEXAGRAM, "numbers": {**HEXAGRAM["numbers"], "5": ["lower right", 1, 1]}}}, "may go 4 ways")
+
+# A word two ways are left for has both, and the letters about it settle which.
+body = passes("a word two ways are left for", chained("4-3", "1-2-3", "1-3"), {"hexagram": HEXAGRAM})
+either = body["entries"][0]
+OUTER, INNER = [(1, 0), (2, 0), (1, 1)], [(1, 0), (0, 1), (1, 1)]
+check("its two ways are listed in reading order", two_routes.routes(either) == [OUTER, INNER] and cells(either) == OUTER, either)
+check("and no other light has two", [two_routes.KEY in e for e in body["entries"]] == [True, False, False] and two_routes.faults(body) == [], two_routes.faults(body))
+names = [groups.entry_id(e) for e in body["entries"]]
+
+
+def turned(*words):
+    """(what is wrong, the squares of the word of two ways) once the three words are laid."""
+    laid = copy.deepcopy(body)
+    return two_routes.turn(laid, {n: w for n, w in zip(names, words) if w}), cells(laid["entries"][0])
+
+
+check("the other words settle its way", turned("BCD", "ABCD", "AXD") == ([], OUTER) and turned("BXD", "ABCD", "AXD") == ([], INNER), turned("BXD", "ABCD", "AXD"))
+check("letters that fit both ways are refused", "fit both ways" in turned("BCD", "ABCD", "")[0][0])
+check("and letters that fit neither", "neither way" in turned("BQD", "ABCD", "AXD")[0][0])
+solved = {**body, "entries": [either, *({**e, "solution": w} for e, w in zip(body["entries"][1:], ("ABCD", "AXD")))]}
+check("one answer is laid by the solved lights, or not at all", cells(two_routes.settled(solved, names[0], "BXD")["entries"][0]) == INNER
+      and two_routes.settled(solved, names[0], "BQD") is None and cells(either) == OUTER)
+backward = {**either, "cells": either["otherCells"], "otherCells": either["cells"]}
+check("an unsolved light may not claim the later way", "nobody has found" in " ".join(two_routes.faults({**body, "entries": [backward]})))
+check("a light of two ways needs the preamble's rule", "preamble" in " ".join(two_routes.faults({**body, "preamble": "A hexagon."})))
 held("a count that is not the cells", chained("1-3", count="4"), {"hexagram": HEXAGRAM}, "has 3 cells")
 held("a name that is no number of the hexagon", chained("1-7"), {"hexagram": HEXAGRAM}, "not named by")
 held("a chain that begins elsewhere", chained("1-2"), {"hexagram": star}, "does not begin in the first cell")

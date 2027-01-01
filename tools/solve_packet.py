@@ -53,6 +53,7 @@ from groups import entry_id
 import source_rows
 import step_lists
 import third_way
+import two_routes
 from provenance import model_partial, partial_lights, printed_answers
 from puzzle_integrity import grid_of, light_cells   # the hints layer may not import reconstruct_grid (tools/data/layers.json)
 
@@ -775,6 +776,11 @@ def figure_board_lines(puzzle):
         out.append("SOME LIGHTS JUMBLED: the letters of " + ", ".join(puzzle["startHidden"]["jumbled"]) + " go into their squares in any order that agrees with the "
                    "lights that share them, and each other light goes round its number, clockwise or anticlockwise, from a square the page does not tell. Give each "
                    "as it is before it is jumbled or turned; where each letter goes is worked out from the whole fill.")
+    for e in puzzle.get("entries") or ():
+        if two_routes.KEY in e:
+            one, two = (" ".join(f"({x},{y})" for x, y in way) for way in two_routes.routes(e))
+            out.append(f"ONE OF TWO WAYS: {groups.entry_id(e)} ({e.get('label')}) runs {one} or {two}, each (column,row) from 0: the page does not say which. Give the "
+                       "answer as it is read, and each unclued light's letters too: the whole fill settles which way it runs.")
     if any("joinLoses" in e for e in puzzle.get("entries") or ()):
         out.append("TWO ANSWERS RUN TOGETHER: a light's answer is its first clue's answer without two or more of its last letters, and then its second clue's "
                    "without two or more of its first, as the preamble says; the counts printed are of the clues' own answers. Give what is left, in that order.")

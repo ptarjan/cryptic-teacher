@@ -15,6 +15,7 @@ OWN, BARS = ("words of the page", "own-names"), ("words of the page", sorted(ope
 LINES = [{"clue": {"text": "a + B = 7"}}]
 
 check("the row's way says the clues name squares", typed.names_squares(OWN))
+check("so do two numbers a light runs between (Listener 1101)", typed.names_squares(("words of the page", "chequers")))
 check("another way, or no row, does not", not typed.names_squares(BARS) and not typed.names_squares(None))
 check("lines that name squares, and no light's clue", typed.clues_name_squares(OWN, LINES, {}))
 check("a page with no such line is not filed by them", not typed.clues_name_squares(OWN, [], {}))

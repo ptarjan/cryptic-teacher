@@ -7850,8 +7850,8 @@ def squashed(text):
 
 def names_squares(row):
     """Whether a page's row of listener_open_eye.tsv (seen_open's (words, way), or None) says its clues name squares by what the diagram
-    prints in them (`own-names`), so that no letter or number printed there names a light."""
-    return bool(row) and row[1] == "own-names"
+    prints in them (`own-names`, or a light's two ends on a `chequers` page), so that no letter or number printed there names a light."""
+    return bool(row) and row[1] in ("own-names", "chequers")
 
 
 def clues_name_squares(row, loose, clues):
@@ -13088,6 +13088,8 @@ def main(argv=None):
         cells = lettered_pages.lengths(next(iter(typed.values()), None), next(iter(pages[pid].values())) / f"{stem_of[pid]}.numbers") if by_letter \
             else typed_cells([*typed.values()], numbers) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
+        if names_squares(seen_open().get(pid)):  # a square that prints a number and a letter, "1 A" (Listener 1101), is no light's
+            cells = {k: n for k, n in cells.items() if k.split("-")[0].isdigit()}
         last = {k: n for k, n in both_ends(clues).items() if not {f"{n}-across", f"{n}-down"} & {*cells, *clues}}
 
         def unended(said):  # a light's two numbers are its squares', which printed_lights holds them to: no words of the clue

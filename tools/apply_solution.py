@@ -104,6 +104,7 @@ import magic_square
 import nets
 import ring_lights
 import this_clue
+import two_routes
 import shared_signs
 import square_values
 import groups
@@ -1263,7 +1264,9 @@ def hint_proves(puzzle, eid, answer, definition=None):
     if entry is None:
         return False
     answer = as_held(puzzle, answer or "")
-    puzzle = ring_lights.settled(puzzle, eid, answer)
+    puzzle = two_routes.settled(ring_lights.settled(puzzle, eid, answer), eid, answer)
+    if puzzle is None:    # the crossings leave its light both of its ways, or neither
+        return False
     entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
     lights = clue_lights(puzzle, entry)
     ann = entry.get("annotation") if isinstance(entry.get("annotation"), dict) else {}
@@ -1324,6 +1327,8 @@ def file_proven(puzzle):
                     if "startHidden" in puzzle:
                         laid = ring_lights.settled(puzzle, entry_id(light), share)["entries"]
                         ring_lights.set_cells(light, groups.cells(next(e for e in laid if entry_id(e) == entry_id(light))))
+                    elif two_routes.KEY in light and (laid := two_routes.settled(puzzle, entry_id(light), share)):
+                        two_routes.lay(light, groups.cells(next(e for e in laid["entries"] if entry_id(e) == entry_id(light))))
                     light["solution"] = filed[entry_id(light)] = share
                     light.pop(WITHHELD, None)
     if filed:
@@ -3347,6 +3352,10 @@ def main():
         if judged is not puzzle:    # the copy judged has the lights as they were before turning
             for e, held in zip(puzzle["entries"], judged["entries"], strict=True):
                 held.update({key: copy.deepcopy(e[key]) for key in ("cells", "position", "length") if key in e})
+    if any(two_routes.KEY in e for e in puzzle["entries"]):
+        unlaid = unlaid + two_routes.turn(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items() if word})
+        for e, held in zip(puzzle["entries"], judged["entries"], strict=True):
+            held.update({key: copy.deepcopy(e[key]) for key in ("cells", "position", two_routes.KEY) if key in e})
     squares, unproved = find_squares(puzzle, fill, defs, froms)
     if squares:
         puzzle[full_squares.KEY] = judged[full_squares.KEY] = squares
@@ -3445,6 +3454,7 @@ def main():
         if entry_id(entry) in left_out:
             if "startHidden" in puzzle:
                 ring_lights.set_cells(entry, ring_lights.unlaid(puzzle, entry))
+            two_routes.lay(entry, two_routes.routes(entry)[0])
             if retry:
                 continue    # blank as it was: the note on it stands
             # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and

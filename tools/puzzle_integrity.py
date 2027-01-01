@@ -284,6 +284,7 @@ import series as series_meta
 import az_letters
 import nets
 import tiles
+import two_routes
 import unclued_counts
 import wordplay
 from apply_solution import (
@@ -1810,6 +1811,8 @@ def check_paths(puzzle, flags):
     if "numbersInside" in puzzle and (way and not tiled or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths, or on a board of tiles")
     elif "numbersInside" in puzzle and tiled and (why := inside_fault(puzzle)):
+        bad(why)
+    for why in two_routes.faults(puzzle):
         bad(why)
     if "startHidden" in puzzle and way != "line":
         bad("startHidden goes with lightPaths line")
