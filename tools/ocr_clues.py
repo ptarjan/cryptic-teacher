@@ -4951,7 +4951,7 @@ def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
     them (asPrinted): a small Greek letter or one-letter word (greek_word), a letter that is the whole clue, every token of a sum (source_rows.is_sum); an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
     one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
-    "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"), or that another token raises to
+    "ten p. per gall."), and a "p" for a penny, every one directly after the word "one" or a figure ("about one p"), and any letter whose every place is beside an equation's sign ("'s + x = ?"), or that another token raises to
     a power or adds a figure to (UNKNOWN). So too a letter at a place that names
     letters (letter_named). Every token of a clue that is all symbols (symbolic). Every token of a clue a crop was seen to print letter for letter (source_rows.seen_print)."""
     import source_rows  # not at the top: source_rows' imports come back round to this module
@@ -4967,8 +4967,11 @@ def lone_printed(text):
 
     def page_or_pence(i):
         return before_figure(i) or raw[i + 1:i + 2] == ["per"]
+
+    def pence(i):
+        return i > 0 and (raw[i - 1].lower() == "one" or raw[i - 1].isdigit())
     out = {t for t in raw if re.fullmatch("[\u03b1-\u03c9]", t.strip(EDGE)) or greek_word(t.strip(EDGE))}
-    for letter, fits in (("x", before_figure), ("o", after_word), ("p.", page_or_pence)):
+    for letter, fits in (("x", before_figure), ("o", after_word), ("p.", page_or_pence), ("p", pence)):
         if (at := [i for i, t in enumerate(raw) if t == letter]) and all(map(fits, at)):
             out.add(letter)
 
