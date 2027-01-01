@@ -507,6 +507,16 @@ PAGE_READINGS = "Page readings: "
 #: issues), naming the item: a second reading of the page, so it restores words our copy cut or took from a neighbour.
 PAGE_TEXT = "Page text: "
 
+#: How the evidence opens of a row whose clue nobody read: a light another light's clue runs on into, where the page
+#: prints no line of its own and the filer wrote the pointer at that clue ("See 18A."). Nothing was read, so such a row
+#: may print a bare pointer alone (supplied_pointer).
+SUPPLIED = "Supplied: "
+
+
+def supplied_pointer(printed, why):
+    """Whether a SOURCE_CLUE_WRONG row gives a light the pointer the filer wrote for it, which rewords no clue."""
+    return why.startswith(SUPPLIED) and groups.is_pointer(printed, counted=True)
+
 
 #: How the evidence opens of a row whose clue was read off a web page by code (tools/web_clue_proof.py), which wrote
 #: the page's own words after it: "Web page: <url> prints: <words>". It may change more than OCR_MISREAD_EDITS

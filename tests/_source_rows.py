@@ -87,11 +87,14 @@ def clue_problems(pid, rows, puzzle):
             # text changes, and the note is evidence.
             for problem in V.clue_row_disk_problems(ent["clue"].get("text"), served, printed, why):
                 bad.append(f"{pid} {eid}: {problem}")
+        if why.startswith(validate_committed.SUPPLIED) and not validate_committed.supplied_pointer(printed, why):
+            bad.append(f"{pid} {eid}: evidence says the filer supplied {printed!r}, which is no bare pointer")
         # An OCR'd clue's correction mends a misread, never rewords the clue,
         # unless it was read off the scan.
         if ocr and \
                 not V.page_read(why) and not V.web_page_read(served, printed, why) and not doubled_start(served, printed, why) and \
                 not cut_pointer(served, printed) and not linked_pointer(printed, eid, puzzle["entries"]) and \
+                not validate_committed.supplied_pointer(printed, why) and \
                 not label_cut(served, printed, eid, puzzle["entries"]) and not run_in_end(served, printed, rows) and \
                 V.ocr_misread_edits(served, printed) > V.OCR_MISREAD_EDITS:
             bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")

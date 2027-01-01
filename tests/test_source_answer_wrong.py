@@ -49,6 +49,7 @@ import source_rows
 import provenance
 import puzzle_integrity as pi
 import validate_annotations as V
+import validate_committed
 from check_source_answer_table import row_problems
 from groups import entry_id, is_pointer
 from _check import got_want_below as same, fails
@@ -219,6 +220,9 @@ _linked = [{"number": 5, "direction": "down", "group": ["5-down", "26-down"]}, {
 same("a linked light's pointer at its own leader rewords nothing", linked_pointer("See 5 down", "26-down", _linked), True)
 same("a pointer at another light, or on a light in no group, is a rewording",
      [linked_pointer("See 6", "26-down", _linked), linked_pointer("See 5", "27-down", _linked)], [False, False])
+same("a supplied row is no page read, and may give a light a bare pointer alone",
+     [V.page_read(validate_committed.SUPPLIED + "no line"), validate_committed.supplied_pointer("See 18A.", validate_committed.SUPPLIED + "no line"),
+      validate_committed.supplied_pointer("Seeing eighteen", validate_committed.SUPPLIED + "no line")], [False, True, False])
 same("an OCR misread row is no page read", V.page_read("OCR misread: the feed has 'x' where the clue needs 'y'"), False)
 same("the old mend evidence, unprefixed, is no page read", V.page_read("The page's cached readings ch, en5 hold it"), False)
 same("a multi-word reword is over the misread limit",

@@ -40,6 +40,7 @@ import copy
 import datetime
 import downloads
 from enumeration import COUNT
+import groups
 import itertools
 import json
 import os
@@ -48,6 +49,7 @@ import renamed_ids
 import subprocess
 import sys
 import time
+import validate_committed
 from pathlib import Path
 
 #: What a read derives from its text and its write: judged again here, never carried from the ledger's verdict.
@@ -1251,16 +1253,29 @@ def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, fi
 def scan_rows(pid, copy_, filed, by=None):
     """{"<id>/<light>": [the machine's text, the filed text, evidence]}: the source_clue_wrong rows of the clues `filed` (the
     written puzzle) holds in other words than the machine's copy, which keep a reread from undoing them. `by` ({light:
-    readers' names}) is named in the evidence."""
+    readers' names}) is named in the evidence; a pointer at a light it does not name was typed by no reader, and its row
+    says so (supplied)."""
     machine = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
     out = {}
     for e in filed["entries"]:
         clue, light = e.get("clue") or {}, light_of(e)
         if "text" in clue and not clue.get("missing") and words(clue["text"]) != words(machine.get(light)):
             count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
-            out[f"{pid}/{light}"] = [machine.get(light, ""), clue["text"], f"Scan reads: {clue['text']}{count}"
-                                   + (f"; typed off the page by {' and '.join(by[light])}" if (by or {}).get(light) else "")]
+            names = (by or {}).get(light)
+            if by and not names and groups.is_pointer(clue["text"], counted=True):
+                why = supplied(light, filed["entries"])
+            else:
+                why = f"Scan reads: {clue['text']}{count}" + (f"; typed off the page by {' and '.join(names)}" if names else "")
+            out[f"{pid}/{light}"] = [machine.get(light, ""), clue["text"], why]
     return out
+
+
+def supplied(light, entries):
+    """The evidence for a pointer no reader typed: which clue of `entries` runs on into `light`."""
+    heads = [light_of(e) for e in entries for item in (e, *(e.get("alsoLeads") or ()))
+             if light in (item.get("group") or ())[1:]]
+    return (f"{validate_committed.SUPPLIED}no reader typed a line for this light"
+            + (f", and the clue at {' and '.join(dict.fromkeys(heads))} runs on into it" if heads else "; the filer wrote the pointer"))
 
 
 def file_judged(fa, commit_of, ledger, pid, copy_, puzzle, found, held, dated, rows, file, row, typed=True, by=None):

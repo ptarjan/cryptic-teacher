@@ -788,6 +788,21 @@ def test_the_row_names_its_readers():
     assert row == ["Machine", "Typed words", "Scan reads: Typed words (5); typed off the page by opus and sonnet"]
 
 
+def test_a_pointer_no_reader_typed_is_not_said_to_be_read():
+    def light(n, text, **more):
+        return {"number": n, "direction": "down", "clue": {"text": text}, **more}
+    filed = {"entries": [light(1, "Typed words", alsoLeads=[{"group": ["1-down", "3-down"], "clue": {"text": "Other"}}]),
+                         light(2, "Words", group=["2-down", "4-down"]), light(3, "See 1"), light(4, "See 2D."), light(5, "See 2")]}
+    copy_ = {"entries": [light(n, "") for n in range(1, 6)]}
+    by = {f"{n}-down": ["opus", "sonnet"] for n in (1, 2, 5)}
+    rows = {k.split("/")[1]: why for k, (_, _, why) in held.scan_rows("telegraph-1", copy_, filed, by).items()}
+    assert rows["3-down"] == "Supplied: no reader typed a line for this light, and the clue at 1-down runs on into it"
+    assert rows["4-down"] == "Supplied: no reader typed a line for this light, and the clue at 2-down runs on into it"
+    assert rows["5-down"] == "Scan reads: See 2; typed off the page by opus and sonnet"
+    # With no readers named there is nothing to tell a read pointer from a supplied one.
+    assert held.scan_rows("telegraph-1", copy_, filed)["telegraph-1/4-down"][2] == "Scan reads: See 2D."
+
+
 def test_a_typed_count_lays_its_word_breaks():
     fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)
     copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"text": "", "missing": True}}]}

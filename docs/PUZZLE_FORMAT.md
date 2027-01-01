@@ -1495,7 +1495,9 @@ tree.
   `Page text: `) or `Web page: <url> prints: <words>`, which code writes after
   fetching the page (`tools/web_clue_proof.py`): the page holds the whole clue (or
   the words the change touches, with a word of ours beside them) for the same
-  answer, and our copy reads as a damaged copy of it. The row is rechecked
+  answer, and our copy reads as a damaged copy of it. A light another clue runs on
+  into, with no line of its own in any typing, holds a pointer the filer wrote:
+  its row opens `Supplied: ` and may print a bare "See N" alone. The row is rechecked
   offline from its own words.
 - `indicators` holds one object per indicator phrase: `text`, `for` (the one
   type from the annotation's own `type` that the words signal) and `note` (why
