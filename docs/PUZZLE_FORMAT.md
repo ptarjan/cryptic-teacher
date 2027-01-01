@@ -1918,7 +1918,8 @@ tree.
   A page with more than one (Listener 1926) has a list of such objects in the order they stand; two under the same words stand one
   below the other. Typed as the JSON of one table is, `[{...}, {...}]`, in both rows of `listener_shape_eye.tsv`.
   Words the preamble or a cell prints in italics are kept as typed, `_A_`, and shown so (`groups.PREAMBLE_ITALIC`, Listener 1940); an
-  underscore against a word that is no pair is refused (`preamble_italic_faults`).
+  underscore against a word that is no pair is refused (`preamble_italic_faults`), but single letters the page joins by printed
+  ones, `X_Y_Z`, stand (`groups.PRINTED_UNDERSCORES`, Listener 4088).
   What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
   `tools/data/preambles.json` (`tools/file_preambles.py`). A row's `preambleGrants` are the least its file may hold: a later
   reading adds to the file alone (`preamble_rows.read_further`), and to take a grant back the file is edited too.

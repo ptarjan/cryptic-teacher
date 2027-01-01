@@ -6540,6 +6540,15 @@ def sums_marked(puzzle):
         puzzle[letter_sums.KEY] = {"in": "total", "words": says[0]}
 
 
+def heads_unsaid(puzzle):
+    """Take out of the end of the preamble the heads of a table of clues, "P Q X Y Z", which readers typed there and over the clues too
+    (`heading` "P; Q; X; Y; Z" of the first line, Listener 4088), with the word "Clues" the page prints above them."""
+    lines, said = puzzle.get("offGrid") or ({},), puzzle.get("preamble") or ""
+    heads = (lines[0].get("heading") or "").split("; ")
+    if len(heads) > 1 and (m := re.search(rf"(?<=[.!?])(?: Clues)? {re.escape(' '.join(heads))}$", said)):
+        puzzle["preamble"] = said[:m.start()]
+
+
 def words_marked(puzzle):
     """Mark `pairedCount` on each clue to two words, each with its own count (enumeration.WORD_BY_WORD), whose light the
     page's own rule makes of what the words have in common (source_rows.COUNTS_ALTERED): Listener 1210's "gymnast (7);
@@ -12850,6 +12859,7 @@ def main(argv=None):
         (HEADINGS_SEEN), and what its readers typed of its clues' form (typed_forms), on
         `puzzle`; why the page is held, or None."""
         sums_marked(puzzle)
+        heads_unsaid(puzzle)
         if "headings" not in cache:
             cache["headings"] = seen_headings()
         if headings := cache["headings"].get(pid):

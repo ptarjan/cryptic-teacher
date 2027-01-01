@@ -617,6 +617,17 @@ def test_a_page_two_readers_say_prints_no_number_has_none_to_try_its_grid_by(mon
     assert "sums" not in worded
 
 
+def test_the_heads_of_a_table_of_clues_are_not_the_end_of_the_preamble():
+    """Listener 4088: both readers typed "P Q X Y Z" after the last sentence, and again over the clues."""
+    def said(preamble, heading):
+        puzzle = {"preamble": preamble, "offGrid": [{"heading": heading, "clue": {"text": "3Gn; f(M+s+z)"}}]}
+        typed.heads_unsaid(puzzle)
+        return puzzle["preamble"]
+    assert said("Write the total in the box. P Q", "P; Q") == said("Write the total in the box. Clues P Q", "P; Q") == "Write the total in the box."
+    assert said("Write the total under P Q", "P; Q") == "Write the total under P Q"
+    assert said("Write the total. P", "P") == "Write the total. P"
+
+
 def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
     rows = BARRED
     with tempfile.TemporaryDirectory() as tmp:

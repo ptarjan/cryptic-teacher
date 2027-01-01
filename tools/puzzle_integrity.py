@@ -1089,7 +1089,7 @@ def preamble_italic_faults(puzzle):
     """An underscore against a word of the preamble, or of a cell of its tables, that is no pair round words in italics."""
     said = [puzzle.get("preamble") or "", *(cell for table in groups.preamble_tables(puzzle.get("preambleTable")) for row in table["rows"] for cell in row)]
     return [f"preamble: an underscore that is no pair round italics: {m[0]!r}" for text in said
-            for m in re.finditer(r"\S*(?:[^\W_]_|_[^\W_])\S*", groups.PREAMBLE_ITALIC.sub(r"\1", text))]
+            for m in re.finditer(r"\S*(?:[^\W_]_|_[^\W_])\S*", groups.PRINTED_UNDERSCORES.sub("", groups.PREAMBLE_ITALIC.sub(r"\1", text)))]
 
 
 def also_label_faults(puzzle):

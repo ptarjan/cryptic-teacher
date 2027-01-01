@@ -326,6 +326,8 @@ def cells(e):
 
 #: Words a preamble or a cell of its table prints in italics, "_A_", kept as typed.
 PREAMBLE_ITALIC = re.compile(r"(?<!\w)_(?=[^\s_])([^_]*[^\s_])_(?!\w)")
+#: Single letters a preamble joins by underscores it prints, a number's digits in groups: "X_Y_Z" (Listener 4088).
+PRINTED_UNDERSCORES = re.compile(r"(?<!\w)[A-Za-z](?:_[A-Za-z])+(?!\w)")
 
 
 def preamble_tables(table):

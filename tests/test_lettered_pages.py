@@ -173,6 +173,10 @@ def test_two_tables_and_italics_in_the_preamble(tmp_path, monkeypatch):
         puzzle_integrity.check_puzzle(bad, puzzle_integrity.newest_today(), flags)
         assert any(needle in why for *_, why in flags), (needle, flags)
     assert puzzle_integrity.preamble_italic_faults({"preamble": "Blanks are shown by underscores ( _ )."}) == []
+    squares = {"preamble": "P^2 + Q^2 = X_Y_Z where X_Y_Z is a nine digit string"}
+    assert puzzle_integrity.preamble_italic_faults(squares) == []
+    assert any("X_Y_Z where" in line for line in page_puzzle.special_instructions(squares))
+    assert len(puzzle_integrity.preamble_italic_faults({"preamble": "The _X of X_Y_ and AB_C"})) == 3
 
 
 def test_a_lettered_page_with_its_corners_missing(tmp_path, monkeypatch):
