@@ -588,6 +588,9 @@ with one letter, the other and both (Listener 3105, `THREE_WAYS`), and the light
 light needs no definition, and which words they are is the hint's to show; or the page prints which way each square is split
 (`marked`), and its preamble says that one split across takes one letter of its across answer and two of its down answer, and one split
 upright the other way about (Listener 2840, `USED_TWICE`): each answer has just those, and the one letter is of the two; or
+the preamble has the two letters of a clash name its square's column and row (Listener 4263, `coordinates: true` on the grant, which code
+sets from `preamble_grants.COORDINATES`): the one across and the one down light with no clue and no crossing have the 26 letters of the alphabet
+between them, every clash is its column's letter and its row's, and the clashes show which letter is whose; or
 it lets some squares hold two letters and prints the phrase that the unchecked letters of its unclued lights make (Listener 3505,
 `UNCHECKED_PHRASE`): they make it, no square clashes, and no answer can be cut another way with as few full squares. Any other
 clash is refused, as is a square that takes different runs from its two answers (LACK across, B down), or a cut one no other answer crosses
@@ -1447,7 +1450,8 @@ filed, and the expression cannot write one. The tree, in brief:
 - **A clue that runs from its answer** ("Taking dollar this waitress is stingy": "this" stands for the answer NIPPY, which taking
   S is SNIPPY, stingy) has `"answerIsThis": true` beside one definition, the word or words straight after "this" or "these". Its
   `wordplay` goes from the other word back to the answer, as it is solved: `del<Taking>([stingy]SNIPPY, [dollar]S)`, or `comp`
-  (letters taken in and shuffled), `ana` or `rev`. The key is a claim, and `tools/this_clue.py` proves it or the check refuses the
+  (letters taken in and shuffled), `ana` or `rev`, or `middle` where the other word has the answer at its heart ("Brer Rabbit creator takes
+  this lesson to heart": `middle<to heart>([Brer Rabbit creator]UNCLEREMUS)`, LERE). The key is a claim, and `tools/this_clue.py` proves it or the check refuses the
   hint: undoing the op on the answer gives the other word, which is a lexicon word that its own words of the clue mean, or is
   printed in the clue letter for letter ("About-faces could make this neat without first three?", ABOUTFACES less ABC is
   FEATOUS); every letter comes from clue words; and only linking words are left over. A solve's fill gives the

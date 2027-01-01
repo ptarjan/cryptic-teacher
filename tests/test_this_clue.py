@@ -25,6 +25,7 @@ CLUES = {   # clue, answer, definition, wordplay back to the answer
     "taken in by a pick": ("Head of state with this relish is a warning", "CREAM", "relish", "del<with>([a warning]SCREAM, first<Head of>([state]))"),
     "turned": ("Going back these vessels are a blemish", "TOPS", "vessels", "rev<Going back>([a blemish]SPOT)"),
     "shuffled": ("Upset this listener gets a period", "EAR", "listener", "ana<Upset>([a period]ERA)"),
+    "at its heart": ("Brer Rabbit creator takes this lesson to heart", "LERE", "lesson", "middle<to heart>([Brer Rabbit creator]UNCLEREMUS)"),
 }
 
 
@@ -64,6 +65,14 @@ for name, args, says in (
     got = solved(*args)
     same(f"refused: {name}", [("not proved" in w and says in w) for w in got], [True])
 same("a definition after \"this\" with no claim is refused", len(solved("Taking a bus this waitress is late", "NIPPY", "waitress")), 1)
+HEART = ("Brer Rabbit creator takes this lesson to heart", "lesson")
+for name, answer, wp, why in (
+        ("not in the middle", "CLER", "middle<to heart>([Brer Rabbit creator]UNCLEREMUS)", "CLER"),
+        ("in no known word", "LERE", "middle<to heart>([Brer Rabbit creator]UNSLEREMUS)", "no word of the lexicon"),
+        ("no word for the heart", "LERE", "middle<takes>([Brer Rabbit creator]UNCLEREMUS)", "heart"),
+        ("words left over", "LERE", "middle<to heart>([Rabbit creator]UNCLEREMUS)", "accounts for Brer")):
+    got = this_clue.fill_fault(*HEART, wp, answer)
+    same(f"at its heart, {name}: {got}", why in (got or ""), True)
 same("the hint of how is not given where no \"this\" stands before it", ["answerIsThis" in w for w in solved(
     "Eating bread, a fruit becomes a weapon", ANSWER, DEF)], [False])
 same("a definition at an end needs no proof", solved("Fruit eating bread is a weapon", ANSWER, "Fruit"), [])

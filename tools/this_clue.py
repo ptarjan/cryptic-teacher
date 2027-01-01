@@ -6,7 +6,8 @@ solve's definition is otherwise refused (apply_solution.check_definitions), as a
 
 So the key is a claim, and fault() proves it or says why not. Its wordplay is written as any other's, from the other word
 back to the answer, `del<Taking>([stingy]SNIPPY, [dollar]S)`, by an op whose undoing is what the clue says is done to the
-answer: letters taken in (`del`), taken in and shuffled (`comp`), a shuffle (`ana`) or a turn (`rev`). What the code cannot
+answer: letters taken in (`del`), taken in and shuffled (`comp`), a shuffle (`ana`) or a turn (`rev`); or the answer is what stands at the other word's heart (`middle`), in the middle
+to a letter, and the clue says heart, middle or centre. What the code cannot
 know is that the clue's words mean the other word: its note says that, as any synonym's does.
 
 The other way round, the answer loses letters ("If beheaded this room would measure very little": CELL, ELL). The wordplay still leads to the
@@ -26,9 +27,12 @@ KEY = "answerIsThis"
 #: "this" or "these", straight before the definition.
 THIS = re.compile(r"\b(?:this|these)\s+$", re.I)
 #: The ops that undo what such a clue does to its answer.
-OPS = ("deletion", "composite", "anagram", "reversal")
+OPS = ("deletion", "composite", "anagram", "reversal", "middle")
 #: The words that may join the parts of the clue and have no job of their own.
 LINKS = frozenset("this these is are be a an the to of and in it gives give giving gets get makes make making becomes become for with s".split())
+#: The words by which another word has the answer at its heart ("Brer Rabbit creator takes this lesson to heart": LERE in UNCLE REMUS).
+HEART = re.compile(r"\b(?:heart|middle|cent(?:re|er))\b", re.I)
+HEART_LINKS = LINKS | frozenset("take takes taking has have having hold holds holding keep keeps keeping".split())
 
 #: The joins whose bare letters are the ones the answer loses (module docstring); no op of OPS.
 LOSES = ("charade", "container")
@@ -165,6 +169,9 @@ def _turned_into(op, answer, other, taken):
         return bool(taken) and sorted(answer + taken) == sorted(other)
     if op == "anagram":
         return not taken and answer != other and sorted(answer) == sorted(other)
+    if op == "middle":
+        k, odd = divmod(len(other) - len(answer), 2)
+        return not taken and k >= 1 and any(other[at:at + len(answer)] == answer for at in {k, k + odd})
     return not taken and answer != other and answer[::-1] == other
 
 
@@ -182,11 +189,13 @@ def fault(clue, defs, tree, answer):
     if not before:
         return f"its definition {defs[0]['text']!r} does not stand straight after \"this\" or \"these\""
     if not isinstance(tree, dict) or tree.get("op") not in OPS or tree.get("unchecked"):
-        return ("its wordplay goes from the other word back to the answer, by one of del<...>, comp<...>, ana<...> or "
-                "rev<...>: del<Taking>([stingy]SNIPPY, [dollar]S); or, where the answer loses letters, writes them bare: "
+        return ("its wordplay goes from the other word back to the answer, by one of del<...>, comp<...>, ana<...>, "
+                "rev<...> or middle<...>: del<Taking>([stingy]SNIPPY, [dollar]S); or, where the answer loses letters, writes them bare: "
                 "C +<If beheaded> [measure very little]ELL")
     if not tree.get("indicators"):
         return "no word of the clue is named as saying what is done to the answer"
+    if tree["op"] == "middle" and not any(HEART.search(str(i.get("text"))) for i in tree["indicators"] if isinstance(i, dict)):
+        return "no word of its indicator says that the answer stands at the other word's heart"
     tree = copy.deepcopy(tree)
     nodes = wordplay._walk(tree)
     if any(n.get("unchecked") or n.get("device") for n in nodes) or any("op" not in n and not n.get("words") for n in nodes):
@@ -208,7 +217,7 @@ def fault(clue, defs, tree, answer):
     if any(a < end and before.start() < b for a, b in spans):
         return "the words of its wordplay are not \"this\" and not the definition"
     if spare := [w for w in wordplay.unaccounted_words(tree, clue, [(at, end)])
-                 if re.sub(r"[^a-z]", "", w.lower()) not in LINKS]:
+                 if re.sub(r"[^a-z]", "", w.lower()) not in (HEART_LINKS if tree["op"] == "middle" else LINKS)]:
         return f"no part of it accounts for {', '.join(spare)}"
     return None
 

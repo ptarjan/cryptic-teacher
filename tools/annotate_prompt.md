@@ -217,7 +217,7 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
 - **"This" is the answer**: `{"answerIsThis": true}` after the nine values, only where "this" (or "these") stands for the answer, the
   word straight after it is the `def`, and the clue says what the answer turns into: "Taking dollar this waitress is stingy"
   is NIPPY, which taking S is SNIPPY. The `wp` goes from that other word back to the answer:
-  `del<Taking>([stingy]SNIPPY, [dollar]S)`, or `comp`, `ana`, `rev`. The check proves it and refuses any other clue.
+  `del<Taking>([stingy]SNIPPY, [dollar]S)`, or `comp`, `ana`, `rev`, or `middle` for an answer at its heart. The check proves it and refuses any other clue.
 - **The answer loses letters**: the same key where the clue says what is left of the answer: "If beheaded this room would
   measure very little" is CELL, which beheaded is ELL. Write the lost letters bare and the indicator that says which go:
   `C +<If beheaded> [measure very little]ELL`, `ins<were heartless>([discovery]FIND, E)`; a letter the clue names keeps its

@@ -586,6 +586,19 @@ def shown_by_entry(puzzle):
 SHAPED_EMPTY = re.compile(rf"\bspaces for {COUNT} [a-z]+ of equal size but different shapes\b", re.I)
 
 
+#: "In each cell where crossing entries clash, both letters are to be entered, in either order; the two letters specify the cell's
+#: grid coordinates. The indexing row and column (shaded) comprise the 26 letters of the alphabet" (Listener 4263): the clashes are
+#: not counted, and need not be, as each names its own square (`coordinates` on the grant, set by code alone; full_squares proves them).
+COORDINATES = re.compile(r"\bwhere crossing entries clash, both letters are to be entered, in either order; the two letters specify the "
+                         r"cell['\u2019]s grid coordinates\. The indexing row and column (?:\(shaded\) )?comprise the 26 letters of the alphabet\b", re.I)
+
+
+def coordinates(puzzle):
+    """The `fullSquares` grant that the preamble's own words make by COORDINATES, or None."""
+    said = COORDINATES.search(stated(puzzle))
+    return {"grants": [FULL_SQUARES], "coordinates": True, "words": said[0]} if said else None
+
+
 def empty_squares(puzzle):
     """The `fullSquares` grant that the preamble of an `openGrid` page makes by LEFT_EMPTY, with the count it gives, or None. The
     count takes in the squares with clashes that the same words count (AND_CLASHES). Or by SHAPED_EMPTY, with its count of shapes."""
@@ -656,7 +669,7 @@ def with_squares_read(puzzle, grants):
     clues with none (counted_undefined) and the reader granted that to no clue."""
     import entry_method    # both import this module
     import left_blank
-    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle) \
+    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle) or coordinates(puzzle) \
         or ((have := HAVES.search(stated(puzzle))) and {"grants": [FULL_SQUARES], "words": have[0]})
     if not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
@@ -1032,6 +1045,9 @@ def problems(puzzle):
                        f"which one number (\"at 55\")")
         if "shapes" in g and g != empty_squares(puzzle):
             out.append("preambleGrants: `shapes` is read by code from the preamble's own words (preamble_grants.SHAPED_EMPTY), and "
+                       "this is not that reading")
+        if "coordinates" in g and g != coordinates(puzzle):
+            out.append("preambleGrants: `coordinates` is read by code from the preamble's own words (preamble_grants.COORDINATES), and "
                        "this is not that reading")
         if "halves" in g and FULL_SQUARES not in g["grants"]:
             out.append(f"preambleGrants: `halves` says how squares come to take two letters, and this grants no `{FULL_SQUARES}`")

@@ -247,6 +247,9 @@ def problems(puzzle):
     if squares and entries and USED_TWICE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
             why := _used_twice_unproved(puzzle, held)):
         out.append(f"{KEY}: {why}")
+    if squares and entries and by_coordinates(puzzle) and all(e.get("solution") for e in entries) and (
+            why := _coordinates_unproved(puzzle, held, {c for c, at in held.items() if len(set(at.values())) > 1 or any(len(p) > 1 for p in at.values())})):
+        out.append(f"{KEY}: {why}")
     if squares and entries and all(e.get("solution") for e in entries) and (
             why := paired_squares.unproved(puzzle, {entry_id(e): parts(e) for e in entries}) if paired_squares.rule(puzzle)
             else paired_squares.halved_unproved(puzzle, held, {(s["x"], s["y"]) for s in squares}) if halved_page(puzzle) else None):
@@ -699,6 +702,42 @@ def _dots_unnumbered(counts, held, squares):
         f"the clashing letters stand {', '.join(map(str, apart))} apart, and the preamble numbers the squares by that, each number once")
 
 
+def by_coordinates(puzzle):
+    """Whether the preamble has the two letters of a clash name its square's column and row (preamble_grants.COORDINATES)."""
+    return any(g.get("coordinates") for g in granted(puzzle))
+
+
+def _coordinates_unproved(puzzle, held, squares):
+    """Why the `squares` of a page that names them by coordinates are not proved by `held` ({square: {entry id: its letters
+    there}}), or None. The names are the one across light and the one down light that nothing crosses and no clue leads to, and
+    between them they have each letter of the alphabet once. Every clash is the letter over its column and the letter beside its row,
+    so a wrong letter at any crossing would have to be one of those two, its crossing answer putting the other. The clashes
+    must also say which name is whose: a clash alone in both its column and its row could have its two names the other way
+    about, and two columns or rows without a clash could change theirs; one is the letter left over."""
+    index = {}
+    for way in ("across", "down"):
+        bare = [e for e in puzzle["entries"] if e["direction"] == way and e.get("uncrossed")
+                and not any((e.get("clue") or {}).get(k) for k in ("text", "lines"))]
+        if len(bare) != 1:
+            return f"the preamble has one indexing row and one column, and {len(bare)} {way} lights have no clue and no crossing"
+        index[way] = {c: held[c][entry_id(bare[0])] for c in cells(bare[0])}
+    over = {x: letter for (x, _), letter in index["across"].items()}
+    beside = {y: letter for (_, y), letter in index["down"].items()}
+    if sorted([*over.values(), *beside.values()]) != [chr(c) for c in range(ord("A"), ord("Z") + 1)]:
+        return f"the indexing row {''.join(over.values())} and column {''.join(beside.values())} are not the 26 letters of the alphabet, each once"
+    for c in sorted(squares, key=lambda c: c[::-1]):
+        at, names = held[c], (over.get(c[0]), beside.get(c[1]))
+        if len(at) != 2 or None in names or sorted(at.values()) != sorted(names):
+            return f"cell {c} takes {' and '.join(at.values())}, and its column and row are {names[0]} and {names[1]}"
+    xs, ys = [x for x, _ in squares], [y for _, y in squares]
+    if alone := [c for c in sorted(squares) if xs.count(c[0]) == ys.count(c[1]) == 1]:
+        return f"cell {alone[0]} is the only clash of its column and of its row, so which of its letters names which is not shown"
+    unshown = [f"column {x}" for x in over if x not in xs] + [f"row {y}" for y in beside if y not in ys]
+    if len(unshown) > 1:
+        return f"no clash shows the letters of {' and '.join(unshown)}"
+    return None
+
+
 def _unproved(counts, held, squares, by_light=None):
     """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None.
     `by_light`: asked of a page that counts each light's clashes, why the fill's are others, or None."""
@@ -829,6 +868,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         square clashes, and no answer can be cut another way (_phrase_unproved).
       * or the page prints which way each square is split, and says which way gives the across answer two letters and the down
         answer one (USED_TWICE): the one is always of the two (_used_twice_unproved).
+      * or the preamble has the two letters of a clash name its square's column and row (`coordinates` on the grant): each does, by
+        the 26 letters of an indexing row and column, and the clashes say which name is whose (_coordinates_unproved).
       * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
         it only as a puzzle has `halves` on its grant, filed by a person, and may give no count (_halved).
@@ -904,6 +945,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
            else element_symbols.unproved(held) if element_symbols.stated(puzzle)
            else _die_unproved(held) if DIE.search(says)
            else _used_twice_unproved(puzzle, held) if used_twice
+           else _coordinates_unproved(puzzle, held, squares) if by_coordinates(puzzle)
            else paired_squares.unproved(puzzle, laid_in) if paired
            else _phrase_unproved(puzzle, laid_in, held) if not counts and UNCHECKED_PHRASE.search(says)
            else "; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else paired_squares.halved_unproved(puzzle, held, squares) if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
