@@ -263,6 +263,9 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     keep_reading(old, puzzle)
     if corpus:
         lay_reading(puzzle)
+    # What the code has since learnt to read of it goes on beside it.
+    if late := preamble_grants.behind(puzzle):
+        puzzle["preambleGrants"] = [*puzzle["preambleGrants"], *late]
     # A puzzle awaiting its preamble awaits it until one is filed, whatever
     # writer rewrites it; then it is annotated again.
     # A themeClue stands in for the preamble (tools/file_preambles.py).

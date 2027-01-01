@@ -602,6 +602,16 @@ def with_squares_read(puzzle, grants):
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])
 
 
+def behind(puzzle):
+    """The grants the code reads in the puzzle's preamble by itself (with_squares_read) of kinds its stored reading holds nowhere: that
+    reading was made before the code knew the words (Listener 3498's "characters must be exiled from clues")."""
+    grants = puzzle.get("preambleGrants")
+    if not grants and grants != [] or not stated(puzzle):
+        return []
+    held = {kind for g in grants for kind in g["grants"]}
+    return [g for g in with_squares_read(puzzle, grants) if not held & set(g["grants"])]
+
+
 def counted_problems(puzzle, grant):
     """What is wrong with a `fullSquares` grant that rests on the page's counts: more lights than a misprint accounts for, each
     with fewer squares than the count the page prints for it, at its clue or where the running text cites it, and every other
@@ -961,4 +971,6 @@ def problems(puzzle):
             out.append(f"preambleGrants: `chains` says how answers are altered twice, and this grants no `{TWO_STEPS}`")
         if "letters" in g and LETTER_STEP not in g["grants"]:
             out.append("preambleGrants: `letters` says which letters a letterStep moves, and this grants none")
+    out += [f"preambleGrants: the stored reading lacks `{g['grants'][0]}`, which the code reads in {g['words']!r}; write the file again "
+            "(puzzle_write.prepared adds it)" for g in behind(puzzle)]
     return out + (two_step_faults(puzzle) + other_answer_faults(puzzle) if not out else [])

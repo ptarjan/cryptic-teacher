@@ -1070,6 +1070,11 @@ STANDS = {
     # measured on kept results. The keys named are those the results stand under.
     "17368cc63e4f95d2": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
     "51fb8ddf4b97333d": "4822eb505cc704b6",  # file_gale_listener's join_key
+    # A stored reading of a preamble gains what the code has since learnt to read (preamble_grants.behind): asked only of
+    # a puzzle with preambleGrants, which no scan read or join holds, so none changes. Reasoned, not measured on kept
+    # results. The keys named are those the results stand under.
+    "ebe981e2bbdaaf7c": "6145bbba77f27eac",  # the readKey: laptop_ocr.read_key, warm_first
+    "b2e0fc716306d73e": "4822eb505cc704b6",  # file_gale_listener's join_key
 }
 
 

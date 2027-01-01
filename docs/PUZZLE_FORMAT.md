@@ -1666,7 +1666,9 @@ tree.
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). A clue line no light holds is named by its own id (`7-offgrid`), by that of a light that names it, or, on an
   `openGrid` page, by the list it is printed in: 4243's "Six across entries" are six lines under Across. `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
-  not read yet, strict. `tools/read_preamble.py` reads a new preamble or `preambleReport` before its puzzle is
+  not read yet, strict. Words the code has since learnt to read by itself (`preamble_grants.with_squares_read`) are added to a stored
+  reading that holds none of their kind whenever the file is written, and a file without them is refused (`preamble_grants.behind`).
+  `tools/read_preamble.py` reads a new preamble or `preambleReport` before its puzzle is
   hinted, and no hint run starts on it, at home or in the cloud, until it has; a person may
   file or correct one. An annotator may not (`check_hand_filed_unchanged`). `tools/preamble_grants.py` reads it.
   On a puzzle with a `themeClue` and no preamble a person files them, in the puzzle's row of

@@ -17,6 +17,16 @@ for words in ["Characters must be removed from the grid before they can be solve
               "Some letters must be removed from clues. The grid is then complete."]:
     check(f"not stated: {words}", not pg.SPARE_STATED.search(words))
 
+# A reading stored before the code knew those words is behind it: refused, and mended as the file is written.
+words = "Characters must be exiled from clues before they can be solved."
+late = {"id": "x-1", "preamble": words, "preambleGrants": [], "entries": []}
+spare = {"grants": ["spareLetters"], "words": words[:-1]}
+check("a stored reading behind the code", pg.behind(late) == [spare])
+check("is refused", "lacks `spareLetters`" in " ".join(pg.problems(late)))
+check("and one that holds it is not", pg.behind({**late, "preambleGrants": [spare]}) == [] == pg.problems({**late, "preambleGrants": [spare]}))
+check("nor one still to be read", pg.behind({k: v for k, v in late.items() if k != "preambleGrants"}) == [])
+check("nor another preamble", pg.behind({**late, "preamble": "Five answers are reversed in the grid."}) == [])
+
 # "a definition and a letter mixture" (Listener 3146): those lights' definitions may sit anywhere.
 said = ("The clues for the eight six-letter words in the grid each include a definition and a letter mixture which "
         "begins at the beginning of a word.")
