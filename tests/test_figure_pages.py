@@ -77,10 +77,12 @@ held("a clock of other lines", page(names, said, ": a light"), {"clock": {"rings
 
 # A lattice: the six spaces round each numbered ring.
 said = ("Answers must be entered in the six spaces around the numbered rings, with their beginnings, endings, or both, in the numbered rings." + BOTH)
-row = {"lattice": {"lines": [[[1, None]], [[0, None], [2, None]], [[1, 1]], [[0, None], [2, None]], [[1, None]]], "shaded": []}}
+row = {"lattice": {"lines": [[[1, None], [3, None]], [[0, None], [2, 1], [4, None]], [[1, None], [3, None]]], "shaded": []}}
 body = passes("a lattice", page("1", said), row)
 check("a ring's light is the six spaces round it", [e["length"] for e in body["entries"]] == [6])
-held("a ring beside a shaded space", page("1", said), {"lattice": {**row["lattice"], "shaded": [[[1, 0], [0, 1], [1, 2]]]}}, "has not six spaces")
+held("a ring with a place missing beside it", page("1", said), {"lattice": {**row["lattice"], "lines": [[[1, None]], *row["lattice"]["lines"][1:]]}},
+     "has not six spaces")
+held("a shaded space that is not there", page("1", said), {"lattice": {**row["lattice"], "shaded": [[[1, 0], [0, 1], [2, 1]]]}}, "none of the lattice's")
 
 # Seven-sided blocks: a word round each from its thick radius, and one round each place where three meet.
 BLOCKS = {"blocks": [[9, 2, "left", 3], [13, 2, "right", 3], [5, 4, "down", 3], [17, 4, "down", 0], [11, 6, "up", 6], [3, 8, "left", 6],
