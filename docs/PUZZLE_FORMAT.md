@@ -481,6 +481,10 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   BALL over BASE), which no other puzzle may have. The player must fill the square with all its letters. Squares where answers clash and which the finished grid leaves
   blank ("20 squares where crossing words clash ... should be left blank in the final grid", Listener 3569) are the same: both letters
   are what the solver finds there. Code reads those words and their count (`preamble_grants.blank_clashes`), whatever the reader says.
+  Where the page counts empty shapes and not squares ("spaces for five rocks of equal size but different shapes", Listener 4255),
+  code files `shapes: 5` on the grant (`preamble_grants.SHAPED_EMPTY`), and the empty squares, listed or filled, must make that many
+  groups joined side to side, all one size, no two one shape however turned, with no square of several letters
+  (`full_squares.shapes_unproved`).
   So too where the page says only that its entry method affects squares, all of them checked (Listener 3994, `preamble_grants.shown_by_entry`):
   a fill then proves them if every crossing agrees and its answers can be cut in no other way (`full_squares._shown_unproved`).
 - A page may enter the points of the compass as arrows, North at the top for the lights across and at the right for those down (Listener 1114;

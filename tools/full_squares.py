@@ -215,6 +215,9 @@ def problems(puzzle):
     if len(listed(puzzle)) != len(squares):
         out.append(f"{KEY}: a square is listed twice")
     held = _lights(puzzle)
+    if meant and entries and all(e.get("solution") for e in entries) and (
+            why := shapes_unproved(puzzle, {(s["x"], s["y"]): s.get("holds", "") for s in meant})):
+        out.append(f"{KEY}: {why}")
     if squares and entries and preamble_grants.haves(puzzle) and all(e.get("solution") for e in entries) and (
             why := _haves_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
         out.append(f"{KEY}: {why}")
@@ -694,6 +697,40 @@ def _unproved(counts, held, squares, by_light=None):
     return None
 
 
+def shapes_unproved(puzzle, squares):
+    """Why `squares` {square: what it holds, "" empty} are not the empty shapes a grant counts (`shapes`), or None: as many
+    groups of squares joined side to side as it says, all of one size, no two one shape however turned, and no square of
+    several letters. None too where no grant counts shapes."""
+    many = next((g["shapes"] for g in granted(puzzle) if "shapes" in g), None)
+    if many is None:
+        return None
+    if any(squares.values()):
+        return "the preamble counts empty shapes, and a square here takes several letters"
+    left, groups = set(squares), []
+    while left:
+        group = [left.pop()]
+        for x, y in group:      # grows as it is read
+            for near in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if near in left:
+                    left.remove(near)
+                    group.append(near)
+        groups.append(group)
+
+    def shape(group):
+        turned = []
+        for a, b, c, d in ((1, 0, 0, 1), (0, -1, 1, 0), (-1, 0, 0, -1), (0, 1, -1, 0),
+                           (-1, 0, 0, 1), (0, 1, 1, 0), (1, 0, 0, -1), (0, -1, -1, 0)):
+            at = [(a * x + b * y, c * x + d * y) for x, y in group]
+            left_, top = min(x for x, _ in at), min(y for _, y in at)
+            turned.append(tuple(sorted((x - left_, y - top) for x, y in at)))
+        return min(turned)
+    sizes = sorted(len(g) for g in groups)
+    if len(groups) == many and len(set(sizes)) == 1 and len({shape(g) for g in groups}) == many:
+        return None
+    return (f"the preamble has {many} empty shapes of equal size, all different, and the empty squares make "
+            f"{len(groups)}, of {', '.join(map(str, sizes))} squares" + (", two of one shape" if len({shape(g) for g in groups}) < len(groups) else ""))
+
+
 def _left_empty(puzzle, laid_in):
     """worked_out for an `openGrid`, whose entries are its rows and cross nothing: the squares the fill leaves empty
     (Listener 3500), the pockets, whose squares take three letters and the cards numbered 10. They are the setter's where every clue line reads in the grid
@@ -714,6 +751,8 @@ def _left_empty(puzzle, laid_in):
     if BLANK_IN_EACH.search(preamble_grants.stated(puzzle)) and (
             full := [entry_id(e) for e in puzzle["entries"] if all(laid_in[entry_id(e)])]):
         return [], f"the preamble has blank squares in every row, and {', '.join(full)} has none"
+    if why := shapes_unproved(puzzle, {c: part for c, part in laid if len(part) != 1}):
+        return [], why
     return [{"x": x, "y": y, **({"holds": part} if part else {"empty": True})}
             for (x, y), part in sorted(laid, key=lambda at: at[0][::-1]) if len(part) != 1], None
 

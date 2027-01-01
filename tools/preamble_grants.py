@@ -510,9 +510,19 @@ def shown_by_entry(puzzle):
     return said and said[0]
 
 
+#: "The grid represents Dipper's rockery, which has spaces for five rocks of equal size but different shapes" (Listener 4255): the
+#: rocks are empty squares, which no line fills. The words count the shapes, not the squares, and full_squares holds the squares
+#: a fill leaves empty to them (`shapes` on the grant, set by code alone).
+SHAPED_EMPTY = re.compile(rf"\bspaces for {COUNT} [a-z]+ of equal size but different shapes\b", re.I)
+
+
 def empty_squares(puzzle):
     """The `fullSquares` grant that the preamble of an `openGrid` page makes by LEFT_EMPTY, with the count it gives, or None. The
-    count takes in the squares with clashes that the same words count (AND_CLASHES)."""
+    count takes in the squares with clashes that the same words count (AND_CLASHES). Or by SHAPED_EMPTY, with its count of shapes."""
+    shaped = SHAPED_EMPTY.search(stated(puzzle)) if "openGrid" in puzzle and "blocksToAdd" not in puzzle else None
+    count = shaped and (int(shaped[1]) if shaped[1].isdigit() else NUMBER_WORDS.get(shaped[1].lower()))
+    if count:
+        return {"grants": [FULL_SQUARES], "shapes": count, "words": shaped[0]}
     said = LEFT_EMPTY.search(stated(puzzle)) if "openGrid" in puzzle and "blocksToAdd" not in puzzle else None
     if not said:
         return None
@@ -938,6 +948,9 @@ def problems(puzzle):
         if MARKED_SQUARE in g["grants"] and (len(g["grants"]) > 1 or "clues" in g or len(AT_NUMBER.findall(words)) != 1 or "openGrid" not in puzzle):
             out.append(f"preambleGrants: `{MARKED_SQUARE}` is one line's of an openGrid: an item of its own, with no `clues`, whose words say at "
                        f"which one number (\"at 55\")")
+        if "shapes" in g and g != empty_squares(puzzle):
+            out.append("preambleGrants: `shapes` is read by code from the preamble's own words (preamble_grants.SHAPED_EMPTY), and "
+                       "this is not that reading")
         if "halves" in g and FULL_SQUARES not in g["grants"]:
             out.append(f"preambleGrants: `halves` says how squares come to take two letters, and this grants no `{FULL_SQUARES}`")
         if TWO_STEPS in g["grants"] and (len(g["grants"]) > 1 or "clues" in g or not {"count", "chains"} <= set(g)):

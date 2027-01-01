@@ -200,6 +200,11 @@
       "description": "Which letters a letterStep moves, when not one letter: `any` number; the letters of one `solution`; the letter by which two solutions differ (`difference`); the run `count` solutions hold (`shared`).",
       "enum": ["any", "solution", "difference", "shared"]
      },
+     "shapes": {
+      "description": "`fullSquares` only, read by code from the preamble: the empty squares make this many groups joined side to side, of one size and no two one shape, and no square takes several letters (Listener 4255: spaces for five rocks of equal size but different shapes).",
+      "type": "integer",
+      "minimum": 2
+     },
      "halves": {
       "description": "`fullSquares` only: every answer is entered with its second half laid over its first, two unlike letters sharing a square in either order (Listener 3354: HIGGLEDY-PIGGLEDY as HP, I, G ...). A person files it where the preamble leaves that to the solver; the full squares then follow from the whole answers.",
       "const": true
