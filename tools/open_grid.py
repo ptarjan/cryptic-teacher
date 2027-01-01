@@ -150,7 +150,7 @@ LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "built": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"), "inwards": ("either",),
-           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "northing": ("cited",), "firstLast": ("cited",),
+           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,), "lightRefs": (None,), "northing": ("cited",), "firstLast": ("cited",),
            "labelled": ("cited",), "pairs": ("heading",), "moved": ("heading",)}
 #: `inwards`: an answer begins in an end square of its row or column and reads away from that edge, so leftwards from the right one and
 #: upwards from the bottom one, and no two begin at the same end of a line (Listener 3185, whose four bridge hands lie along the edges).
@@ -2090,11 +2090,47 @@ def named_ends(edges, label):
 COLUMN_ROWS = re.compile(r"([A-Z]) (\d+(?:\.\d+)+)")
 
 
+#: A line's label on a `lightRefs` page, its lights by their printed numbers after any letter of its own: "(b)\u2020 7A, 22A, 6D".
+LIGHT_REFS = re.compile(r"(?:\([a-z]\)[^\w\s]*\s+)?(\d{1,2}[ADBU](?:\s*,\s*\d{1,2}[ADBU])*)")
+
+
+def label_lights(puzzle, item):
+    """[the squares of each light, in the order it is entered] that the label of the line `item` names on a barred diagram
+    that prints its numbers: A and D are the light across and down from the number's square, B (back) and U (up) that light
+    entered backwards, from its far end to the numbered square (Listener 782: "14A, 32U, 3D"). None where the label is no
+    such list, or names a light the diagram has not."""
+    found = LIGHT_REFS.fullmatch((item.get("label") or "").strip())
+    if not found or not puzzle.get("bars"):
+        return None
+    size = len(puzzle["squareLabels"][0]), len(puzzle["squareLabels"])
+    numbers = {(m["x"], m["y"]): two_numbers(m.get("text") or "") for m in puzzle.get("marked") or []}
+    lights = {}
+    for down, ahead, back in ((False, "A", "B"), (True, "D", "U")):
+        for run in bar_runs(size, puzzle["bars"], down):
+            for name in numbers.get(run[0], ()):
+                lights[name + ahead], lights[name + back] = run, run[::-1]
+    out = [lights.get(ref) for ref in re.findall(r"\d+[ADBU]", found[1])]
+    return None if None in out else out
+
+
+def names_lights(puzzle):
+    """Whether every line's label names lights of the diagram (label_lights), each as long as the count its clue gives it:
+    a `lightRefs` page."""
+    lines = [item for _, item in off_grid(puzzle)]
+    return bool(lines) and all(
+        (lights := label_lights(puzzle, item))
+        and [str(len(light)) for light in lights] == re.split(r"\s*,\s*", (item.get("clue") or {}).get("enumeration") or "")
+        for item in lines)
+
+
 def printed_path(puzzle, item):
     """The squares that the label of the line `item` prints for its answer, by the names along the page's edges: a column and
     one row a letter (COLUMN_ROWS), or on a page of INCREMENTS the first square, whence the page's own steps lead (stepped_path).
     None where the label is no such list, names a square the edges do not, or has not one row for each letter: the line is then
-    laid by the fill's choice, and priced."""
+    laid by the fill's choice, and priced. On a `lightRefs` page the label names lights of the diagram (label_lights)."""
+    if option(puzzle, "lightRefs"):
+        lights = label_lights(puzzle, item)
+        return None if lights is None else [sq for light in lights for sq in light]
     if steps_by_edges(puzzle):
         return stepped_path(puzzle, item, len(item.get("solution") or ""))[0]
     found = COLUMN_ROWS.fullmatch((item.get("label") or "").strip())
@@ -6560,6 +6596,8 @@ def faults(puzzle):
     if option(puzzle, "ownNames") and (any(map(any, names)) or not (puzzle.get("marked") or puzzle.get("edgeLabels")) or same_names(
             (item.get("label") for _, item in off_grid(puzzle)), (name for m in puzzle.get("marked") or [] for name in two_numbers(m.get("text") or "")))):
         out.append("openGrid: `ownNames` is of a list whose names are not the numbers and letters that the diagram prints, each once, which are `marked`")
+    if option(puzzle, "lightRefs") and (odd := [item.get("label") for _, item in off_grid(puzzle) if label_lights(puzzle, item) is None]):
+        out.append(f"openGrid: `lightRefs` is of a list whose labels each name lights of the barred diagram: {odd[:3]}")
     loose = free_lines(puzzle)
     if puzzle.get("uncluedPaths") and not unclued_said(puzzle) and not choice_said(puzzle):
         out.append("openGrid: `uncluedPaths` are of a page whose lines state their paths, and whose preamble counts its unclued entries")

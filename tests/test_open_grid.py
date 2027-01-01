@@ -1296,6 +1296,36 @@ def test_a_label_that_prints_each_square_of_a_line_leaves_nothing_to_choose():
     assert any("squares its label prints" in why for why in open_grid.faults(page(label="B 1.2.3")))
 
 
+def test_a_label_that_names_barred_lights_leaves_nothing_to_choose():
+    """Listener 782: "14A, 32U, 3D" is the light across from 14, the one down from 32 backwards, then the one down from 3."""
+    marks = {(0, 0): "1", (1, 0): "2", (2, 0): "3", (0, 1): "4", (0, 2): "5"}
+    rows = ["CAT", "DOG", "EMU"]
+
+    def page(lines=(("1A, 2D", "CATAOM"), ("(b)\u2020 5B, 3U", "UMEUGT"), ("1D", "CDE")),
+             paths=("0,0 1,0 2,0 1,0 1,1 1,2", "2,2 1,2 0,2 2,2 2,1 2,0", "0,0 0,1 0,2")):
+        return {"preamble": "", "squareLabels": [[""] * 3 for _ in range(3)], "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line",
+                "looseClues": True, "openGrid": {"ownNames": True, "lightRefs": True}, "bars": ["..."] * 3,
+                "marked": [{"x": x, "y": y, "text": name} for (x, y), name in marks.items()],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(rows)],
+                "offGrid": [{"label": label, "clue": {"text": "x", "enumeration": ",".join(["3"] * (len(word) // 3))},
+                             "solution": word, "path": path} for (label, word), path in zip(lines, paths)]}
+    puzzle = page()
+    assert open_grid.names_lights(puzzle)
+    for item in puzzle["offGrid"]:
+        assert open_grid.printed_path(puzzle, item) == [tuple(map(int, sq.split(","))) for sq in item["path"].split()]
+    assert open_grid.faults(puzzle) == []
+    # an altered answer is still refused: a letter its crossing contradicts, and one letter too few
+    assert open_grid.faults(page(lines=(("1A, 2D", "CATBOM"), ("(b)\u2020 5B, 3U", "UMEUGT"), ("1D", "CDE"))))
+    assert open_grid.faults(page(lines=(("1A, 2D", "CATAO"), ("(b)\u2020 5B, 3U", "UMEUGT"), ("1D", "CDE"))))
+    # so is a line run elsewhere than its label prints, even one that spells the same letters
+    assert any("squares its label prints" in why for why in open_grid.faults(page(lines=(("4A, 2D", "CATAOM"), ("(b)\u2020 5B, 3U", "UMEUGT"), ("1D", "CDE")))))
+    # and a label that names no light of the diagram is never left to the fill
+    odd = page(lines=(("9A, 2D", "CATAOM"), ("(b)\u2020 5B, 3U", "UMEUGT"), ("1D", "CDE")))
+    assert not open_grid.names_lights(odd)
+    assert any("`lightRefs`" in why for why in open_grid.faults(odd))
+
+
 def stepping_page(headings=("ADDITION", "SUBTRACTION"), labels=("1,1", "1,2R", "1,3", "1,4", "1,1-2"), top=("1(2)", "2(2)", "3(3)", "4(1)"),
                   example="'addition 1, 1' will be entered in 1, 1; 3, 4; 2, 2; 4, 3", **change):
     """A page like Listener 1929's, unsolved: four lines add the increments from the first column, and one takes them away from 1,1."""

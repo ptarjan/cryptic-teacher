@@ -11082,11 +11082,14 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         strays = [{"x": c, "y": r, "text": str(n)} for (r, c), n in sorted(numbers.items())]
         numbers = {}
     bars = [row.replace("#", ".") for row in rows]
-    return {"lightPaths": "line", "openGrid": said, "looseClues": True, **({"runningClues": True} if story else {}),
+    out = {"lightPaths": "line", "openGrid": said, "looseClues": True, **({"runningClues": True} if story else {}),
             **({"marked": strays} if strays else {}), **({"printed": letters} if letters else {}), **({"digits": True, "fullSquares": []} if way == "sum" else {}),
             **({"board": {"shape": "round", "arrow": True}} if way == "dial" else {}),
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
-            "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}, None
+            "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}
+    if said == {"ownNames": True} and open_grid.names_lights(out):    # its labels print where every answer goes
+        out["openGrid"] = {**said, "lightRefs": True}
+    return out, None
 
 
 def partly_numbered(rows, numbers):

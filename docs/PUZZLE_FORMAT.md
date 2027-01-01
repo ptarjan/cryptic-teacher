@@ -929,7 +929,8 @@ one in turn, right first, not past an edge, and `{"way": "diagonal"}` along any 
 move). `{"ownNames": true}`, with no `way`, is a page that says none and whose list names its clues otherwise than the
 diagram does (Listener 2015, under the chess pieces that move; 3086, whose list has the numbers of a round twice): what the diagram prints is `marked`,
 `squareLabels` are empty and a solved line states its `path`. Where the squares print nothing, its names are those along the edges (`edgeLabels`),
-and the page turns or mirrors each entry after the clue names its first square (Listeners 2097, 2232: "E7"), so the line has no `starts`. Its preamble may instead displace every light to
+and the page turns or mirrors each entry after the clue names its first square (Listeners 2097, 2232: "E7"), so the line has no `starts`. `"lightRefs": true` beside it is a barred diagram that prints its numbers, where each line's label names lights in the order they are entered, A and D the light across and down from a number, B (back) and U (up) that light entered backwards (Listener 782: "14A, 32U, 3D"): every line then runs through the squares its label prints and no others. 
+Its preamble may instead displace every light to
 the next line at a bar (Listener 1981: each `path` is whole runs between bars), or have every light circle (Listener 2154): there an across line has `answers: 2`, its
 `solution` the two end to end and its `path` the row twice, and a jumbled down line's `solution` is its letters as entered, `alteration` `from` the answer, which
 `solutions.workedOut` marks (`tools/page_rules.py`). A square of an open grid may print two numbers, `"2 26"` (4269) or `"6/7"` (3009), each a line's start; on an `ownNames` page that is the `text` of the square's mark. `{"way": "heading"}` is a page of ordinary lights that prints their numbers and no bars (Listener 4062): a line runs right
