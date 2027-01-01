@@ -962,8 +962,10 @@ def cards_board(spec):
 
 def cards(clues, preamble, spec, board, size, made):
     """Sums of the ranks and of the suits of the cards in each line of a table, a letter by its first card; a second list's clue,
-    "a-2", is a further clue to the light of its first. Sums of several lights, under no letter, are lines of their own."""
-    says(preamble, {"that a card's rank and suit go in its square": r"\brank\s+and\s+(?:the\s+)?suit\s+of\s+each\s+card\b"})
+    "a-2", is a further clue to the light of its first, or its only one where the page says that not every line is clued in both.
+    Sums of several lights, under no letter, are lines of their own."""
+    says(preamble, {"that a card's rank and suit go in its square": r"\brank\s+and\s+(?:the\s+)?suit\s+of\s+each\s+card\b"
+                                                                   r"|\bcards['\u2019]\s+face\s+values\s+are\s+given\s+by\b[^.]*\band\s+their\s+suits\s+by\b"})
     at, held, labels = made["at"], made["held"], made["labels"]
     fold = len({name.casefold() for name in spec["names"]}) == len(spec["names"])   # a typing may have the letters small
     plain = lambda name: name.casefold() if fold else name
@@ -971,18 +973,21 @@ def cards(clues, preamble, spec, board, size, made):
     lists = {}
     for k in clues:
         if k not in sums:
-            name, _, nth = k.partition("-")
-            lists.setdefault(int(nth or 1), {})[plain(name)] = k
+            name, nth = re.fullmatch(r"(.+?)(?:-(?:across|down|diagonal))?(?:-(\d+))?", k).groups()
+            if lists.setdefault(int(nth or 1), {}).setdefault(plain(name), k) != k:
+                raise Held(f"two clues are named {name}")
     if sorted(lists) not in ([1], [1, 2]):
         raise Held(f"the page has {len(lists)} lists of clues, not one or two")
-    for of in lists.values():
+    some = re.search(r"\bnot\s+every\s+row\s+and\s+column\s+is\s+clued\b", preamble or "")
+    for of in [{name for of in lists.values() for name in of}] if some else lists.values():
         same_names(of, [plain(name) for name in spec["names"]])
     shaded, entries, drawn = [at[c] for c in spec.get("shaded") or ()], [], []
     u, v = middle_of(board, *size)
     art = lambda *points: [[round(x - u, 3), round(y - v, 3)] for x, y in points]
+    arrows = lambda name: name in spec["arrows"] if isinstance(spec.get("arrows"), list) else spec.get("arrows")
     joined, first = set(), Counter(clues[k][0] for k in lists[1].values())
     for name, (side, *names) in spec["names"].items():
-        keys = [lists[n][plain(name)] for n in sorted(lists)]
+        keys = [lists[n][plain(name)] for n in sorted(lists) if plain(name) in lists[n]]
         cells = [at[c] for c in names]
         if set(cells) & set(shaded) or len(set(cells)) != len(cells):
             raise Held(f"{name} has a card twice, or one that no clue is for")
@@ -991,9 +996,9 @@ def cards(clues, preamble, spec, board, size, made):
                              **({"alsoClued": [worded(clues[k]) for k in keys[1:]]} if keys[1:] else {})))
         joined |= {tuple(sorted(pair)) for pair in itertools.pairwise(names)}
         if side:
-            drawn += letter_by(name, side, held[names[0]], spec.get("arrows"), art)
+            drawn += letter_by(name, side, held[names[0]], arrows(name), art)
     for letter, way, card in spec.get("letters") or ():
-        drawn += letter_by(letter, way, held[card], spec.get("arrows"), art)
+        drawn += letter_by(letter, way, held[card], arrows(letter), art)
     if spec.get("lines"):   # from the edge of a card to the edge of the next in its light
         for a, b in sorted(joined):
             (ax, ay), (bx, by) = (tuple((held[c][k] + held[c][k + 2]) / 2 for k in (0, 1)) for c in (a, b))
@@ -1001,6 +1006,8 @@ def cards(clues, preamble, spec, board, size, made):
             f, g = out(a, bx - ax, by - ay), 1 - out(b, bx - ax, by - ay)
             if f < g - 0.01:
                 drawn.append({"points": art((ax + (bx - ax) * f, ay + (by - ay) * f), (ax + (bx - ax) * g, ay + (by - ay) * g))})
+    drawn += [{"points": art(*line), "width": "bar"} for line in spec.get("thick") or ()]
+    drawn += [{"points": art(*line), "dashed": True} for line in spec.get("dashed") or ()]
     drawn += [{"words": text, "at": art((x, y))[0], "size": high} for text, x, y, high in spec.get("words") or ()]
     stock = [name for name in at if name.partition(".")[0] == str(spec.get("stock"))]
     alone = {"oneSquareLights": True} if any(e["length"] == 1 for e in entries) else {}

@@ -841,7 +841,8 @@ The word-chain that goes round to the centre is the `unclued` rings.
 `cards` `{"card": [wide, high], "rows": [[x, y, step along, step down, how many, (wide, high)], ...], "names": {"A": ["W", "1.1", "1.2"], ...}}`, a table of playing cards, each card of a
 run and each later run lying over those before it, a card named by its run and place, and each letter by the side of its first card it stands on (`""` where the page
 prints it elsewhere) with the cards of its line (Listeners 2052, 2773, 3049). It may have `letters` `[[text, side, card], ...]`, `words` `[[text, x, y, size], ...]`, `arrows` and `lines` the page draws,
-`shaded` cards that lie face down, and `stock`, the run no clue is for. Each square is what shows of a card (`squaresHold: "card"`) and the clues are sums of ranks and suits; a page's second list is `alsoClued`, and a sum of several lines
+`shaded` cards that lie face down, `stock`, the run no clue is for, and `thick` and `dashed` lines, each a list of points. `arrows` may list
+the letters that have one (Listener 2651's diagonals). Cards side by side, each `[1, 1]` and a step of 1 apart, are a plain square of cards (Listeners 2095, 2651, 4242). Each square is what shows of a card (`squaresHold: "card"`) and the clues are sums of ranks and suits; a page's second list is `alsoClued`, and a sum of several lines
 under no letter is `offGrid`.
 
 `openGrid` is for a page that prints where an answer starts, or less, and leaves the way it runs to the solver (Listener

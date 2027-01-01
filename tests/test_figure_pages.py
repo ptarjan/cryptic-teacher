@@ -473,6 +473,16 @@ check("what shows of a card with a corner under another is the rest of it",
 below = passes("cards face down and a stock", sums("ABC"), dealt({"A": ["W", "1.2"], "B": ["", "1.2", "2.1"]}, shaded=["1.1"], stock=3,
                                                                  rows=[*TABLE["cards"]["rows"], [0, 3, 1, 0, 2]]))
 check("they are the squares no clue is for", [(u["note"], len(u["cells"])) for u in below["unclued"]] == [("A card face down", 1), ("The stock", 2)])
+# A plain square of cards: letters with a way after them, a thick line, one arrow, and a line that one list alone clues.
+square = {"cards": {"card": [1, 1], "rows": [[0, 0, 1, 0, 2], [0, 1, 1, 0, 2]], "arrows": ["D1"], "thick": [[[1, 0], [1, 2]]], "dashed": [[[0, 1], [2, 1]]],
+                    "names": {"A": ["W", "1.1", "1.2"], "B": ["W", "2.1", "2.2"], "D1": ["NW", "1.1", "2.2"]}}}
+valued = "The cards' face values are given by the numbers 2 to 10 then J, Q, K, A, and their suits by C, D, H and S."
+plain = passes("a plain square of cards", sums(["A-across", "B-across", "D1"], valued), square)
+check("its thick and dashed lines and its one arrow are drawn",
+      [sum(bool(d.get(k)) for d in plain["drawn"]) for k in ("width", "dashed", "arrow")] == [1, 1, 1], plain["drawn"])
+some = passes("a square with a line one list alone clues", sums(["A-across", "D1", "A-across-2", "B-across-2", "D1-2"], said + " Not every row and column is clued."), square)
+check("that line has its one clue", {e["label"]: len(e.get("alsoClued", [])) for e in some["entries"]} == {"A": 1, "B": 0, "D1": 1}, some["entries"])
+held("a line with no clue in one list, the page not saying so", sums(["A", "D1", "A-2", "B-2", "D1-2"]), square, "are not the same")
 held("a table whose page does not say what a square holds", sums("ABC", "The clues are products."), TABLE, "rank and suit")
 held("a table with a letter no clue has", sums("AB"), TABLE, "are not the same")
 held("a card no line has", sums("ABC"), dealt({"A": ["W", "1.1"]}), "no light has the cards")
