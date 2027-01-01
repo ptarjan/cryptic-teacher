@@ -123,7 +123,7 @@ def test_a_dealt_line_is_one_answer_whose_letters_go_in_turn_among_the_lights_of
     assert all(i["dealt"] and "halved" not in i for i in p["offGrid"])
     assert "dealt among" in "".join(solve_packet.part_lines(p))
     assert "dealt" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues dealt\n", clues={**dealt, "4-across": ("two", "3")})[1]
-    assert puzzle_integrity.in_order("ACE", "ABCDEF") and not puzzle_integrity.in_order("CA", "ABCDEF")
+    assert puzzle_integrity.holds_in_order("ACE", "ABCDEF") and not puzzle_integrity.holds_in_order("CA", "ABCDEF")
 
 
 def test_a_page_that_counts_its_unclued_lights_says_of_no_line_how_many_answers_it_has():

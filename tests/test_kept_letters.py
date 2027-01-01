@@ -17,6 +17,7 @@ source_rows.counts_altered = lambda pid, preamble, *a: {"across": {"fewer"}, "do
 #  A E I     ACETIC and TOUCAN across, CARGO, REBUT and FINAL down
 #  O U A
 ROWS = {"1-across": "AEI", "2-across": "OUA"}
+LOST = "Every answer goes into the grid without the letters N, E, S and W."
 WORDS = [("AEI", "ACETIC"), ("OUA", "TOUCAN"), ("AO", "CARGO"), ("EU", "REBUT"), ("IA", "FINAL")]
 
 
@@ -59,7 +60,6 @@ check("a page of ordinary lights has none", None, kept_letters.stated({"preamble
 #  A B T
 #  O U G
 PRINTED = "The diagram, with bars, is symmetrical when rotated through 180° in its own plane."
-LOST = "Every answer goes into the grid without the letters N, E, S and W."
 LONE = "Some squares are part of one entry only."
 ABT = {"1-across": "ABT", "2-across": "OUG"}
 

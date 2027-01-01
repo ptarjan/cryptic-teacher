@@ -32,7 +32,7 @@ this machine lacks from it, and downloads asks it for a page before the media di
 
 page_folders says where page files are (downloads.PAGE_FOLDERS): the folders of the media disk this machine keeps on
 its own disk, each a local directory whose path ends with the folder's own from the media disk's root
-(".../cryptic-setter-data/listener", ".../Gale crosswords/Listener"). Their page files are never read off the media
+(".../Gale crosswords/Times", ".../Gale crosswords/Listener"). Their page files are never read off the media
 disk: what the folder and the cache lack is fetched from desktop_media_copy, and waits while that can't be asked.
 
 media_copies_gb is the gigabytes of media files this machine keeps on its own disk (downloads.local_copy): a copy
