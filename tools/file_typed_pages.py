@@ -6832,15 +6832,26 @@ def printed_twice(puzzle, typings, one_reader=True):
                 by[i]["clue"]["printedTwice"] = True
 
 
+def apart_whole(puzzle):
+    """Whether a `looseClues` `puzzle` holds as many clue lines apart as it has lights with no clue at their number, each
+    line the clue of one light: not a story, nor a line that clues none or several."""
+    lines = puzzle.get("offGrid") or []
+    return bool(puzzle.get("looseClues") and lines and not puzzle.get("runningClues")
+                and not any(line.get("noAnswer") or line.get("lights") for line in lines)
+                and len(lines) == sum("lines" in (e.get("clue") or {}) for e in puzzle["entries"]))
+
+
 def standing(puzzle):
     """The lights of a typed `puzzle` whose clue is known for a line of its own: the list is whole (every light has words, or
     was seen to have none) and the clue's printed count fills its light or group, or the list prints no counts, or its preamble
     says they are not the lights'. The typist
     put each line under its number, so a line of another light run into one leaves that light with none, or the line with
-    a count that is not its own."""
+    a count that is not its own. A light whose clue is one of the lines the page prints apart (`looseClues`) is whole where
+    those lines are as many as such lights: no line is missing then either."""
     entries = {held_copies.light_of(e): e for e in puzzle["entries"]}
     clues = {k: e.get("clue") or {} for k, e in entries.items()}
-    if not all((c.get("text") or "").strip() or c.get("missing") for c in clues.values()):
+    loose = {k for k, c in clues.items() if "lines" in c} if apart_whole(puzzle) else set()
+    if not all((c.get("text") or "").strip() or c.get("missing") or k in loose for k, c in clues.items()):
         return set()
     counts = {k: None if c.get("countFrom") == "grid" else c.get("enumeration") for k, c in clues.items() if c.get("text")}
     if held_copies.mostly_countless({k: ("", n) for k, n in counts.items()}) or source_rows.counts_waived(puzzle):
@@ -6857,7 +6868,8 @@ def printed_repeats(puzzle, by, readers):
     typed the clue so (two of them, where there are more); on a page with one, the look is the second reading. Never
     one light of a pair alone. `by`: {light: names agreeing} (settled), `readers`: the names that typed the whole page.
     Without a look, a pair stands where both clues are known for lines of their own (standing) and neither holds the
-    other's line run in (interleaved.line_run_in).
+    other's line run in (interleaved.line_run_in); with lines printed apart from the numbers (apart_whole), only where two
+    typists of different models typed each of the two.
 
     Mark `printedReference`, on a look, on a clue whose numbers each name a light by number and direction ("Just fancy a
     composite 20D as a bogy"): the write gate reads any other number inside a clue as a neighbour's. And, look or none, on
@@ -6881,6 +6893,8 @@ def printed_repeats(puzzle, by, readers):
         return len(names & set(readers)) >= min(2, len(readers)) and names - set(readers)
     texts = {k: entries[k]["clue"]["text"] for k in words}
     stand = standing(puzzle)
+    if puzzle.get("looseClues"):    # which light a line apart clues is not known: two typists of different models on each clue
+        stand = {k for k in stand if len({typist(n) for n in by.get(k) or ()} - {None}) > 1}
     countless_rows = uncounted_of(puzzle.get("id"), {k: (t, entries[k]["clue"].get("enumeration")) for k, t in texts.items()})
     run_in = {a for pair in pairs for a, b in itertools.permutations(pair)
               if interleaved.line_run_in(texts[a], texts[b], b.split("-")[0], a.split("-")[0])}

@@ -6311,5 +6311,21 @@ def test_a_count_two_readers_type_with_no_word_is_their_line_on_every_path():
     assert "alone = alone_lines(alone, " in settle.split("settled(readings, own, prints")[0]
 
 
+def test_a_repeat_two_models_typed_stands_on_a_page_with_lines_printed_apart():
+    def marked(by, lines=(1,), **line):
+        entries = [{"number": n, "direction": "across", "length": 3, "clue": {"text": t}}
+                   for n, t in ((22, "Product of two different values"), (33, "Product of two different values"), (40, "A square"))]
+        p = {"id": "listener-1", "looseClues": True,
+             "entries": [*entries, {"number": 1, "direction": "down", "length": 6, "clue": {"lines": []}}],
+             "offGrid": [{"text": f"Line {n}", **line} for n in lines]}
+        typed.printed_repeats(p, {"22-across": ["opus", "sonnet"], "33-across": by}, {"opus": None, "sonnet": None})
+        return [e["number"] for e in p["entries"] if e["clue"].get("printedRepeat")]
+    both = ["opus", "sonnet"]
+    assert marked(both) == [22, 33]
+    assert marked(["opus"]) == marked(["opus", "opus2"]) == []  # one model's reading of the second
+    assert marked(both, lines=()) == marked(both, lines=(1, 2)) == []  # a line missing, and one too many
+    assert marked(both, noAnswer=True) == marked(both, lights=["1-down"]) == []
+
+
 if __name__ == "__main__":
     _calls.run(globals())
