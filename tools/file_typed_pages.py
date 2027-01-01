@@ -10384,7 +10384,10 @@ def main(argv=None):
         typed clues, under the number, name, day and source of `copy_`."""
         import file_gale_listener as fgl
         row, stem = rows[pid], stem_of[pid]
-        if not (got := settle(pid, prints=prints, windows=windows)):
+        # a list for each diagram is all in the .loose: no clue at a light for the readers to settle
+        listed_only = parted[0]["clues"] == "listed" and not any(
+            typed_clues([d / f"{stem}.txt"]) != ({}, None) for d in pages[pid].values())
+        if not (got := ({}, {}, set(), None) if listed_only else settle(pid, prints=prints, windows=windows)):
             return
         clues, by, alike, _ = got
         clues = paired_clues(dash_counts(moved_clues(pid, clues)))
