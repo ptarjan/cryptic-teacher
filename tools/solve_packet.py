@@ -320,6 +320,10 @@ OPEN_WAYS = {
               "of the pieces the page prints beside its grid, which fill the grid without overlapping. Turned any way they still "
               "fit; where the page lays them face down, as printed they are mirror images. One piece may be the wrong one: its line "
               "alone has no path, and its answer's letters are not in the squares it covers.",
+    "pentominoes": "Each answer's five digits fill, one a square and in any order, the piece of its clue's number, printed beside the "
+                   "grid. The pieces fill the grid without overlapping, turned any way but never turned over. One whose number is "
+                   "printed in the grid lies there, where the bars shut it in. The filled grid is the same in both mirrors, left "
+                   "to right and top to bottom.",
     "centred": "The answer of a line named by a letter is the nine letters of the 3 x 3 block of squares centred on that letter, in any "
                "order; blocks share the squares between them. The answer of a numbered line starts in the square of its number and goes "
                "from square to touching square, aslant too, none twice and never over a square a letter is printed in, and ends in a "
@@ -662,7 +666,7 @@ def line_lines(puzzle):
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
            + (f" {ROWS_FROM_PATHS if way in open_grid.STATED else GIVE_TRACED}" if way in open_grid.TRACED and not (
                way in open_grid.LINED and full_squares.fill_finds(puzzle)) else "")
-           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "spiral") else "")
+           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               + "".join(f" By the page {g['count']} squares hold no letter, or several; the rest hold one." for g in grants if "count" in g)
               if (grants := full_squares.granted(puzzle)) else "")

@@ -1901,6 +1901,44 @@ def test_a_jigsaw_page_has_its_pieces_and_its_rows():
     assert "each row is named" in open_grid.faults({**unsolved, "edgeLabels": {"left": {"labels": ["1", "2", "3", "5"]}}})[0]
 
 
+PENTOMINO_RULE = ("their digits are symmetrical about the vertical and horizontal axes. No pentomino needs to be turned over and only two "
+                  "different digits appear in the grid.")
+
+
+def pentominoes(paths=("1,0 0,0 0,1 0,2 1,2", "1,1 2,1 3,1 2,0 2,2", "3,0 4,0 4,1 4,2 3,2"), fill=("11111", "12121", "11111")):
+    """Two C's either side of a plus, which the page prints in place."""
+    pieces = (("XX", "X-", "XX"), ("-X-", "XXX", "-X-"), ("XX", "-X", "XX"))
+    lines = [{"label": str(n), "clue": {"text": "a"}, "solution": "".join(fill[y][x] for x, y in (map(int, sq.split(",")) for sq in path.split())),
+              "path": path} for n, path in enumerate(paths, 1)]
+    return {"dimensions": {"cols": 5, "rows": 3}, "lightPaths": "line", "looseClues": True, "numeric": True, "preamble": PENTOMINO_RULE,
+            "squareLabels": [["", "", "2", "", ""], [""] * 5, [""] * 5], "openGrid": {"way": "pentominoes"},
+            "bars": [".+rb.", "rb.+.", ".rr.."],
+            "figures": [{"kind": "piece", "name": str(n), "rows": [["" if ch == "X" else "-" for ch in row] for row in piece]}
+                        for n, piece in enumerate(pieces, 1)],
+            "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["....."] * 3), fill)], "offGrid": lines}
+
+
+def test_the_digits_of_each_answer_fill_its_pentomino_and_the_grid_is_the_same_in_both_mirrors():
+    good = pentominoes()
+    assert open_grid.faults(good) == []
+
+    def said(**more):
+        return " / ".join(open_grid.faults(pentominoes(**more)))
+    assert "not the same in both mirrors: [(0, 0)" in said(fill=("21111", "12121", "11111"))
+    assert "counts two different digits, and the grid has 1" in said(fill=("11111",) * 3)
+    assert "3: its squares are not its piece" in said(paths=(
+        "1,0 0,0 0,1 0,2 1,2", "1,1 2,1 3,1 2,0 2,2", "3,0 4,0 4,1 4,2 2,2"))
+    assert "a square is in two pieces" in said(paths=("1,0 0,0 0,1 0,2 1,2", "1,1 2,1 3,1 2,0 2,2", "1,0 0,0 0,1 0,2 1,2"))
+    assert "the page prints its piece in place elsewhere" in said(paths=(
+        "1,0 0,0 0,1 0,2 1,2", "0,1 1,1 2,1 1,0 1,2", "3,0 4,0 4,1 4,2 3,2"))
+    unsaid = {**good, "preamble": "Only two different digits appear."}
+    assert "does not say how the digits are mirrored" in " / ".join(open_grid.faults(unsaid))
+    fewer = {**good, "figures": good["figures"][:2]}
+    assert "one piece (`figures` of kind `piece`) of that `name`" in " / ".join(open_grid.faults(fewer))
+    bare = {k: v for k, v in good.items() if k != "bars"}
+    assert "the squares shut in at 2 are not its piece" in " / ".join(open_grid.faults(bare))
+
+
 def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():
     assert open_grid.value_letter("PUSHCARTFIVE") == "L"       # the page's own example, 64 x 42 / 42
     assert open_grid.value_letter("HEDONISTFLAN") is None and open_grid.value_letter("PUSHCART") is None

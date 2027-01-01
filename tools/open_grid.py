@@ -47,14 +47,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -2657,6 +2657,70 @@ def jigsaw_faults(puzzle, lines, letters):
     return out
 
 
+#: What a `pentominoes` page says of its filled grid (Listener 3685), the whole of what proves one: how its digits are mirrored,
+#: and how many different ones there are.
+MIRRORED_DIGITS = re.compile(r"\bdigits are symmetrical about the vertical and horizontal axes\b", re.I)
+DIFFERENT_DIGITS = re.compile(rf"\bonly ({COUNT}) different digits appear in the grid\b", re.I)
+
+
+def shut_in(puzzle, at):
+    """The squares that the page's `bars` shut in with the square `at`."""
+    (cols, rows), bars, seen, edge = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), puzzle.get("bars"), {at}, [at]
+    while edge:
+        x, y = edge.pop()
+        for sq in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if sq not in seen and inside(sq, (cols, rows)) and not (bars and walled((x, y), sq, bars)):
+                seen.add(sq)
+                edge.append(sq)
+    return seen
+
+
+def pentomino_page_faults(puzzle):
+    """What is wrong with a `pentominoes` page, solved or not (Listener 3685): it prints beside its grid one named piece of
+    five squares for each of its clues, as many squares as the grid, and its preamble says how the filled grid's digits are
+    mirrored. A number printed in the grid is that of a piece already in place, which the bars there shut in."""
+    figures = [f for f in puzzle.get("figures") or () if f["kind"] == "piece"]
+    labels, shapes, out = [item.get("label") for _, item in off_grid(puzzle)], printed_shapes(puzzle), []
+    if [f.get("name") for f in figures] != labels or len(set(labels)) != len(labels):
+        out.append("openGrid pentominoes: each clue has a name, and the page prints one piece (`figures` of kind `piece`) of that `name` for it")
+    elif {len(next(iter(ways))) for ways in shapes} != {5} or 5 * len(shapes) != sum(e["length"] for e in puzzle["entries"]):
+        out.append("openGrid pentominoes: each piece has five squares, and all of them as many as the grid")
+    else:
+        out += [f"openGrid pentominoes: the squares shut in at {name} are not its piece" for name, ways in zip(labels, shapes)
+                for at in starts(puzzle)[name] if turned(shut_in(puzzle, at)) not in ways]
+    if not MIRRORED_DIGITS.search(puzzle.get("preamble") or ""):
+        out.append("openGrid pentominoes: the preamble does not say how the digits are mirrored, which proves a filled grid")
+    return out
+
+
+def pentomino_faults(puzzle, lines, letters):
+    """What is wrong with the solved lines of a `pentominoes` page. Each answer's digits stand in its own piece in any order,
+    so its `path` gives their squares; a piece is turned but never turned over, one already in place stays there, no two
+    share a square, and the filled grid is as the preamble says: the same in both mirrors, with so many different digits."""
+    (cols, rows), out, taken, at = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), [], set(), starts(puzzle)
+    shapes = {f.get("name"): ways for f, ways in zip(
+        [f for f in puzzle["figures"] if f["kind"] == "piece"], printed_shapes(puzzle))}
+    for item in lines:
+        name = f"openGrid: {item['label']}"
+        run, word, why = stated_path(puzzle, item, None)
+        if why:
+            out.append(f"{name}: {why}")
+        elif turned(run) not in shapes.get(item["label"], ()):
+            out.append(f"{name}: its squares are not its piece, turned but not turned over")
+        elif at[item["label"]] and set(run) != shut_in(puzzle, at[item["label"]][0]):
+            out.append(f"{name}: the page prints its piece in place elsewhere")
+        elif taken & set(run):
+            out.append(f"{name}: a square is in two pieces")
+        elif wrong := [sq for sq, ch in zip(run, word) if letters.get(sq) != ch]:
+            out.append(f"{name}: does not read in the grid at {wrong[0][0]},{wrong[0][1]}")
+        taken.update(run)
+    if odd := sorted((x, y) for (x, y), ch in letters.items() if ch and not ch == letters.get((cols - 1 - x, y)) == letters.get((x, rows - 1 - y))):
+        out.append(f"openGrid: the digits are not the same in both mirrors: {odd[:3]}")
+    if (said := DIFFERENT_DIGITS.search(puzzle["preamble"])) and len(held := {ch for ch in letters.values() if ch}) != number(said[1]):
+        out.append(f"openGrid: the preamble counts {said[1]} different digits, and the grid has {len(held)}")
+    return out
+
+
 #: What a `spiral` page says of its first list (Listener 3902).
 WHOLE_GRID = re.compile(r"""\bAlong["'\u201d\u2019]?\s+entries\s+fill\s+the\s+whole\s+grid\b""", re.I)
 
@@ -2987,6 +3051,8 @@ def crossed_faults(puzzle, letters):
         return piece_faults(puzzle, lines, letters)
     if way == "jigsaw":
         return jigsaw_faults(puzzle, lines, letters)
+    if way == "pentominoes":
+        return pentomino_faults(puzzle, lines, letters)
     if way == "spiral":
         return spiral_faults(puzzle, letters)
     numbered = any(start)
@@ -5826,7 +5892,7 @@ def faults(puzzle):
     # A page that says no way and prints no number leaves the start of each line to the solver too.
     bare, first = way is None and not any(name for row in names for name in row), begins(puzzle)
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
-    if way not in ("jigsaw", "spiral") and not bare and (lost := list(dict.fromkeys(
+    if way not in ("jigsaw", "pentominoes", "spiral") and not bare and (lost := list(dict.fromkeys(
             item.get("label") for (_, item), squares in zip(off_grid(puzzle), first)
             if len(squares) != 1 and not unlaid(item) and not (way in (None, "pieces") and "label" not in item) and not any(item is one for one in loose)
             and (squares or item.get("label") in start)))):
@@ -5838,6 +5904,8 @@ def faults(puzzle):
         out += shape_faults(puzzle)
     if way == "jigsaw":
         out += jigsaw_page_faults(puzzle)
+    if way == "pentominoes":
+        out += pentomino_page_faults(puzzle)
     if way == "spiral":
         out += spiral_page_faults(puzzle)
     if way == "centred" and not out:

@@ -10887,7 +10887,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         named = {re.sub(r"(?<=\d)[a-z*]$", "", item.get("label") or "") or None
                  for item in lines if not any(item is one for one in loose_ones)}
     # the list has the numbers the diagram leaves out, or the diagram those of a clue's further answers
-    unprinted = open_grid.option({"openGrid": said}, "unprinted") or way == "isosceles"
+    unprinted = open_grid.option({"openGrid": said}, "unprinted") or way in ("isosceles", "pentominoes")
     if way == "isosceles":    # three words to a clue (open_grid.isosceles_faults)
         lines = [{**{k: v for k, v in item.items() if k != "clue"}, "answers": 3, "clue": item["clue"]} for item in lines]
     listed = {n for n in named if n and n.isdigit() and n not in printed} if unprinted else set()

@@ -1305,6 +1305,10 @@ lie; `"faceDown": true` where each is to be turned over), as many squares as the
 lines with a row's name fill it, either first. Each line with no `label` is the letters of one piece, turned any way, and its `path` gives
 their squares in the order of the letters. One of these may have no `path`: its piece is the wrong one, and fits what the others leave
 (`open_grid.jigsaw_faults`).
+`{"way": "pentominoes"}` (3685): the page prints a piece of five squares (`figures` of kind `piece`) for each clue, `name` the clue's
+`label`. An answer's five digits stand in its piece in any order, so its line's `path` gives their squares in the order of the digits.
+Pieces are turned, never turned over, and fill the grid once; one whose number the grid prints lies where its `bars` shut it in. What
+the preamble says of the filled grid proves it: the same in both mirrors, and so many different digits (`open_grid.pentomino_faults`).
 `{"way": "own"}` is a page with two kinds of line, each under its heading: a line's own `way` is `up`, straight up or up at 45
 degrees, or `down`, from square to touching square but never upwards, none twice. Its row of `listener_open_eye.tsv` has for the way
 `up=FIRST HEADING; down=SECOND HEADING`, and the clues are typed in `.loose` under those headings. Where the list does not say which
