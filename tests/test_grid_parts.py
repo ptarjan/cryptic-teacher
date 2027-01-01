@@ -111,7 +111,7 @@ def test_a_line_that_spans_the_diagrams_is_one_answer_linked_through_its_lights(
     p, why = page(HALVES.replace("......", "..r..."), HALF_NUMBERS, parts, clues=clues)
     assert why is None and faults(p) == [], why
     head, tail = by_label(p)["1A left"], by_label(p)["1A right"]
-    assert head["clue"]["group"] == [f"{e['number']}-across" for e in (head, tail)] and tail["clue"] == {"missing": True}
+    assert head["group"] == [f"{e['number']}-across" for e in (head, tail)] and tail["clue"] == {"missing": True}
     assert [(i["label"], i["answers"]) for i in p["offGrid"]] == [("4", 2), ("5", 2), ("1", 2), ("2", 2), ("3", 2)]
     assert "runs through its lights" in page(HALVES.replace("......", "..r..."), HALF_NUMBERS, parts, clues={**clues, "1-across": ("one", "3")})[1]
     assert "told to span" in page(HALVES.replace("......", "..r..."), HALF_NUMBERS, parts + "spans 9 across\n", clues=clues)[1]
