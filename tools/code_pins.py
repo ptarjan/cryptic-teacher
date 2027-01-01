@@ -1201,6 +1201,9 @@ STANDS = {
     # provenance keeps and checks solutions.notes, the words printed beside a solution: a new key, which no scan read or join writes.
     "d048f99af2d0cdb1": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
     "78c678622ae191c7": "223d20d32ff3a77d",  # file_gale_listener's join_key
+    # An answer in the page's own grid needs no workedOut mark, and a narrowing radius is named at its rim: both judge a filed key or board, and no scan's read or join changes.
+    "b885d6ddd639cf9e": "74ef668daee939d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "5ceccd7727c43efa": "3dc12571dc3ff8dc",  # file_gale_listener's join_key
 }
 
 
