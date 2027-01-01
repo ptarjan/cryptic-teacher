@@ -262,4 +262,13 @@ finally:
     source_rows.SOURCE_CLUE_WRONG.update(saved_rows)
     shutil.rmtree(tmp, ignore_errors=True)
 
+
+# --- a light that prints no clue of its own is not a clue the OCR lost
+bare = {"id": "x-9", "entries": [light(1), light(2, "down")]}
+by_id(bare)["1-across"]["clue"] = {"lines": []}
+by_id(bare)["2-down"]["clue"] = {"text": ""}
+real_ocr, AC.from_ocr = AC.from_ocr, lambda p: True
+check("only the lost clue is the run's", AC.unhinted(bare) == {"2-down"}, AC.unhinted(bare))
+AC.from_ocr = real_ocr
+
 sys.exit(1 if fails else 0)

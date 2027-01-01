@@ -300,6 +300,8 @@ def unhinted(puzzle):
         # a source_clue_wrong row with "" served restores it.
         missing |= {cid for cid, e in puzzle_io.unannotated(puzzle, every=True)
                     if validate_annotations.is_blank_clue(e["clue"].get("text", ""))
+                    # `lines` is a light with no clue of its own, never a lost one.
+                    and "lines" not in e["clue"]
                     and not puzzle_io.withheld_stands(e)}
     return missing
 
