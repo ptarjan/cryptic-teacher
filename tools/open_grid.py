@@ -952,6 +952,9 @@ def plain_faults(puzzle):
     if way != "string" and any(names) and not counted:
         out.append(f"openGrid {way}: the page prints no number, so no squareLabels")
     lines, entries = headings(puzzle), puzzle["entries"]
+    size = puzzle["dimensions"]
+    if option(puzzle, "inwards") and (why := unclued_counts.inwards_misfit([item for item, _ in lines], size["rows"], size["cols"])):
+        out.append(f"openGrid: {why}")
     if option(puzzle, "morse"):     # the lettered lines come first, under neither heading
         many = len(lattice(puzzle))
         out += morse_faults(puzzle, [item for item, _ in lines[:many]])

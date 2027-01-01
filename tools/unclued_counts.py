@@ -517,6 +517,15 @@ def blanks_said(preamble, lines):
     return sum(len(re.findall(r"_{2,}", (line.get("clue") or {}).get("text") or "")) for line in lines if line.get("noAnswer"))
 
 
+def inwards_misfit(lines, rows, cols):
+    """Why the answers of the clue `lines` of an `inwards` page (open_grid.OPTIONS) are not one for each end of each of its `rows`
+    and `cols`, or None: every row and column takes an answer from either end, so the 52 cards of a bridge hand fill a diagram of
+    thirteen squares a side (Listeners 3185, 3376), whose lights, taken as whole rows and columns, are half as many."""
+    want = 2 * (rows + cols)
+    got = sum(line.get("answers", 1) for line in lines if not line.get("noAnswer") and not line.get("notEntered"))
+    return None if got == want else f"{got} answers that read inwards, where {rows} rows and {cols} columns have {want} ends"
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and

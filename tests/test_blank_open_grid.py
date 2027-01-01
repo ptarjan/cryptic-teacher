@@ -34,6 +34,17 @@ def test_open_puzzle_takes_lines_already_held_alike():
     assert why is None and body["offGrid"] == lines and "bars" not in body
 
 
+def test_a_page_whose_answers_run_in_from_the_edges_has_one_for_each_end_of_a_line():
+    told = ("The clues are the cards as played.", "either inwards")
+    assert ft.bars_are_solvers([{}], {}, {}, told) and not ft.bars_are_solvers([{}], {}, {}, (told[0], "either"))
+    lines = [{"clue": {"text": f"Card {k}"}} for k in range(20)]    # five rows and five columns, from both their ends
+    body, why = ft.open_puzzle(BLANK, {}, {}, told[0], told, settled=lines)
+    assert why is None and body["openGrid"] == {"way": "either", "inwards": True} and len(body["offGrid"]) == 20
+    for some in (lines[:10], lines[1:], [*lines, lines[0]]):
+        assert "5 rows and 5 columns have 20 ends" in ft.open_puzzle(BLANK, {}, {}, told[0], told, settled=some)[1]
+    assert ft.open_puzzle(BLANK, {}, {}, told[0], (told[0], "either"), settled=lines[:10])[1] is None    # which counts no ends
+
+
 def test_the_ordinal_sign_after_a_number_is_a_degree_sign():
     assert ft.squashed("a 180\u00ba turn") == ft.squashed("a 180\u00b0 turn")
 

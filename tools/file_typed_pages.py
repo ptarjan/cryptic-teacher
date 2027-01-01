@@ -10468,10 +10468,11 @@ def blank_rows(ours, typed, solution, barred):
     return rows, None
 
 
-def bars_are_solvers(loose, clues, seen):
+def bars_are_solvers(loose, clues, seen, told=()):
     """Whether a page of `loose` clue lines alone (none in `clues`) leaves every bar to the solver, as its rows `seen` of the
-    shape table say: what its diagram prints names no light of the grid as typed."""
-    return bool(loose) and not clues and "barsToAdd" in (shape_values(seen or {})[0] or {})
+    shape table say, or as answers that run in from its edges do (`told`, its row of OPEN_SEEN, `inwards`), whether or not its
+    preamble speaks of bars (Listener 3376): what its diagram prints names no light of the grid as typed."""
+    return bool(loose) and not clues and ("barsToAdd" in (shape_values(seen or {})[0] or {}) or "inwards" in "".join(told[1:]).split())
 
 
 def unread_numbers(paths, carried):
@@ -10583,6 +10584,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         return None, f"held: these are not one printed number with a clue: {odd[:5]}"
     if off := [n for (r, c), n in numbers.items() if rows[r][c] == "#"]:
         return None, f"held: the number {off[0]} is printed in a black square"
+    if open_grid.option({"openGrid": said}, "inwards") and (why := unclued_counts.inwards_misfit(lines, len(rows), len(rows[0]))):
+        return None, f"held: {why}"
     strays = []
     if unplaced and way != "edge":
         strays = [{"x": c, "y": r, "text": str(n)} for (r, c), n in sorted(numbers.items())]
@@ -12828,7 +12831,7 @@ def main(argv=None):
             letters = letters, marks
         by_way = bar_paths.RUN_AS_INDICATED.search(preamble or "")  # its lights are laid by their names and counts, below
         # a diagram whose bars are the solver's, its clues all loose, is the open grid below: what it prints numbers no light
-        unbarred = pid in seen_open() and bars_are_solvers(loose, laid["clues"], cache["shapes"].get(pid))
+        unbarred = pid in (ways := seen_open()) and bars_are_solvers(loose, laid["clues"], cache["shapes"].get(pid), ways[pid])
         if not by_way and not unbarred and (formed := printed_form(
                 fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
                 by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others)):
@@ -12869,7 +12872,7 @@ def main(argv=None):
             drawn = solution_typed(pages[pid], args.readings, stem_of[pid])
             # a blank diagram whose bars are the solver's: no bar of it is typed, and none is taken from the solution
             if pid in (opened := seen_open()) and not laid["clues"]:
-                barred = bool((shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("barsToAdd"))
+                barred = bars_are_solvers(loose, {}, cache["shapes"].get(pid), opened[pid])
                 blank, why = blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, barred)
                 if blank and not why and carried and (len(carried) < 2 or any(v != carried[0] for v in carried)):
                     why = "held: printed numbers: two readers do not type them alike"
