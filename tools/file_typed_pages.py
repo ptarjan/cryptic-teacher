@@ -209,6 +209,11 @@ def unread(text, beside=()):
 SINGULAR_WORDS = re.compile(r"\((two|three|four|five|six) word\s*[-\u2013\u2014]+\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\)$", re.IGNORECASE)
 
 
+#: A linked clue's count as the page prints it, a bracket a light, "(5, 10), (3, 10), (9, 6)" (Telegraph 10000): the
+#: brackets before the last, which held_copies.typed_clues reads as the count and leaves these on the words.
+BRACKETED_COUNTS = re.compile(r"((?:\(\s*\d{1,2}(?:\s*[,-]\s*\d{1,2})*\s*\)\s*,\s*)+)$")
+
+
 def typed_clues(paths, moved=None):
     """held_copies.typed_clues, with a count the paper opens on "two word" for "two words" (SINGULAR_WORDS) read as it reads
     "(two words\u20143, 4)": the figures are the count and the bracket stays on the words as printed, "(two word)"."""
@@ -217,6 +222,10 @@ def typed_clues(paths, moved=None):
         if not count and (m := SINGULAR_WORDS.search(text or "")) and \
                 len(re.findall(r"\d+", m[2])) == enumeration.NUMBER_WORDS[m[1].lower()]:
             clues[light] = f"{text[:m.start()]}({m[1]} word)", re.sub(r"\s", "", m[2])
+        elif count and (m := BRACKETED_COUNTS.search(text)):
+            each = [re.sub(r"\s", "", part) for part in re.findall(r"\(([^)]*)\)", m[1])]
+            if len(each) + 1 == len(labelled(light, text)):  # a bracket for each light its label names, and no other
+                clues[light] = text[:m.start()].rstrip(), ",".join([*each, count])
     return clues, why
 
 
