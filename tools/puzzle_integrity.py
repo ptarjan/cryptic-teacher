@@ -1718,13 +1718,17 @@ def number_ring_faults(puzzle, rings):
 
 def ringed_radial(board, cols, squares):
     """Whether `squares` are a whole radius of a round grid whose inner rings have fewer squares (`rings`), from the rim or from the
-    centre: a straight line on the page, though its columns change where a ring's square is several columns wide."""
+    centre: a straight line on the page, though its columns change where a ring's square is several columns wide. Each ring's squares
+    share the columns evenly, and no ring has more than the one outside it. Not of a grid some of whose rings are `turned`, where a
+    radius does not run straight in."""
     rings = board.get("rings") or []
-    if board.get("shape") != "round" or len(squares) != len(rings) or not rings:
+    if board.get("shape") != "round" or board.get("turned") or len(rings) < 2 or len(squares) != len(rings):
+        return False
+    if any(n < 1 or cols % n for n in rings) or rings != sorted(rings, reverse=True) or rings[0] == rings[-1]:
         return False
     inward = squares if squares[0][1] == 0 else squares[::-1]
     rim = inward[0][0]
-    return list(inward) == [(rim - rim % (cols // n), y) for y, n in enumerate(rings)]
+    return 0 <= rim < cols and list(inward) == [(rim - rim % (cols // n), y) for y, n in enumerate(rings)]
 
 
 def check_paths(puzzle, flags):
@@ -1918,8 +1922,11 @@ def check_paths(puzzle, flags):
                 continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
             # On a board a light that takes one step over and over is a straight run too, whatever step that is.
             straight = groups.straight(squares) or board.get("shape") == "tiles" or (
-                board and len({(u - x, v - y) for (x, y), (u, v) in zip(squares, squares[1:])}) == 1) or ringed_radial(board, cols, squares)
+                board and len({(u - x, v - y) for (x, y), (u, v) in zip(squares, squares[1:])}) == 1)
             ends = [squares[0], squares[-1]] if straight else [squares[0]]
+            # A radius read from the centre is named at the rim (Listener 1734): the innermost square is several radii's.
+            if ringed_radial(board, cols, squares):
+                ends = [sq for sq in (squares[0], squares[-1]) if sq[1] == 0]
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")

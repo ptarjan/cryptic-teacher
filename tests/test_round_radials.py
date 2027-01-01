@@ -74,6 +74,12 @@ check("a whole radius over rings of fewer squares is a straight run, either way"
       I.ringed_radial(ROUND, 8, radius) and I.ringed_radial(ROUND, 8, radius[::-1]))
 check("one that leaves its radius is not", not I.ringed_radial(ROUND, 8, [(7, 0), (4, 1), (4, 2)]))
 check("nor a part of one", not I.ringed_radial(ROUND, 8, radius[:2]))
+check("nor one whose rings are turned, as it does not run straight in", not I.ringed_radial({**ROUND, "turned": [0, 1, 0]}, 8, radius))
+check("nor where the rings do not narrow", not I.ringed_radial({"shape": "round", "rings": [4, 8, 2]}, 8, [(7, 0), (7, 1), (4, 2)])
+      and not I.ringed_radial({"shape": "round", "rings": [8, 8, 8]}, 8, [(7, 0), (7, 1), (7, 2)]))
+check("nor where a ring's squares do not share the columns evenly", not I.ringed_radial({"shape": "round", "rings": [8, 3, 2]}, 8, [(7, 0), (6, 1), (4, 2)])
+      and not I.ringed_radial({"shape": "round", "rings": [8, 4, 0]}, 8, radius) and not I.ringed_radial({"shape": "round", "rings": [16, 4, 2]}, 8, radius))
+check("nor one off the grid", not I.ringed_radial(ROUND, 8, [(8, 0), (8, 1), (8, 2)]))
 check("nor a run on another board", not I.ringed_radial({"shape": "hex"}, 8, radius) and not I.ringed_radial({}, 8, []))
 
 print("FAILED" if fails else "ok")
