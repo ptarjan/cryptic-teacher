@@ -61,5 +61,36 @@ if texts != ["(A)'s planted first", "(B), planted second", "(C) 'Planted third'"
 elif [clue_text.LETTER_LABEL.sub("", t) for t in texts] != ["'s planted first", ", planted second", "'Planted third'", "… and fourth"]:
     fails.append(f"a label was not read off its clue: {texts}")
 
+# words in italics go to the clue of their line, and a line of two clues with italics is held
+def read_italics(italics):
+    placed = {}
+    with tempfile.TemporaryDirectory() as scratch:
+        paths = [Path(scratch) / f"{n}.loose" for n in range(2)]
+        for path in paths:
+            path.write_text("\n".join(one) + "\n", encoding="utf-8")
+        _, why = ftp.lettered_clues(paths, italics, placed)
+    return placed, why
+
+
+if read_italics({4: [(8, 0)]}) != ({5: [(8, 0)]}, None):
+    fails.append(f"italics did not go to their line's clue: {read_italics({4: [(8, 0)]})}")
+if "italics" not in (read_italics({2: [(8, 0)]})[1] or ""):
+    fails.append("italics on a line of two clues were placed")
+with tempfile.TemporaryDirectory() as scratch:
+    folders = {n: Path(scratch) / n for n in "ab"}
+    for d in folders.values():
+        d.mkdir()
+        (d / "p.loose").write_text("\n".join(one) + "\n", encoding="utf-8")
+        (d / "p.note.txt").write_text("preamble: Solve the clues and then fit the planted answers into the grid wherever they will go.\n",
+                                      encoding="utf-8")
+    if not ftp.lettered_italics({("italics", 4): [(8, 0)]}, folders, {}, "p"):
+        fails.append("a lettered jigsaw's italics were not taken")
+    if ftp.lettered_italics({("italics", 4): [(8, 0)], "setting": "verse"}, folders, {}, "p"):
+        fails.append("a jigsaw typed with another form was taken for italics alone")
+    for d in folders.values():
+        (d / "p.note.txt").write_text("preamble: Nine of the planted clues are thematic and have no definition at all.\n", encoding="utf-8")
+    if ftp.lettered_italics({("italics", 4): [(8, 0)]}, folders, {}, "p"):
+        fails.append("italics were taken on a page no preamble calls a jigsaw")
+
 print("\n".join(fails) or "ok")
 sys.exit(1 if fails else 0)

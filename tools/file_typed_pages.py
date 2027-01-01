@@ -4427,12 +4427,15 @@ DIAGRAM_TITLE = re.compile(r"^(?:clues|diagram|grid)\s+(?:[IVX]+|\d+)$", re.IGNO
 LETTERED_COUNT = re.compile(r"\((\d[\d ,.\-]*)\)")
 
 
-def lettered_clues(paths):
+def lettered_clues(paths, italics=None, placed=None):
     """(an alphabetical jigsaw's clues as [(text, count)], None) off each reader's .loose file, or (None, why);
     (None, None) where the files do not all list their clues by letter, in the alphabet's order from A.
 
     Each count ends a clue, so a letter printed with two, "… (9) Great … (8)" or "…, (5, 7)... prominent (5)", is two
-    clues under it. A space one reader left before an ellipsis is no difference."""
+    clues under it. A space one reader left before an ellipsis is no difference.
+
+    `italics`: {line, from 1: its spans} of the words the readers typed in italics; `placed` is given them by the clue's
+    place in the list. A line of two clues that holds italics is held, since the spans say not which."""
     import clue_text
     read = []
     for path in paths:
@@ -4452,8 +4455,8 @@ def lettered_clues(paths):
     if differ := sorted({a[0] for other in read[1:] for a, b in itertools.zip_longest(read[0], other, fillvalue=("?", "")) if a != b}):
         return None, f"held: the readers differ on clue {', '.join(differ)}"
     out = []
-    for label, line in read[0]:
-        at = 0
+    for n, (label, line) in enumerate(read[0], 1):
+        at, before = 0, len(out)
         for count in LETTERED_COUNT.finditer(line):
             said = line[at:count.start()].strip()
             if not (said := said.removeprefix(";").strip() if at else said):  # "… (5); … (10)": the mark parts two clues
@@ -4463,7 +4466,30 @@ def lettered_clues(paths):
             at = count.end()
         if not at or line[at:].strip():
             return None, f"held: clue {label} does not end in its count"
+        if spans := (italics or {}).get(n):
+            if len(out) - before > 1:
+                return None, f"held: clue {label} prints two clues and words in italics, which are in one of them"
+            placed[before] = spans
     return out, None
+
+
+def lettered_gate(folders, looks, stem):
+    """(the .loose files, the preamble) of a page that may be a daily alphabetical jigsaw: no clue typed by number, and a
+    preamble two readers typed alike that sends the answers wherever they will go. Else None."""
+    paths = [p for d in (*folders.values(), *looks.values()) if (p := d / f"{stem}.loose").exists()]
+    if not paths or any(any(map(str.strip, typed_lines(d / f"{stem}.txt"))) for d in folders.values()):
+        return None
+    notes = [{n: p for n, d in dirs.items() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))} for dirs in (folders, looks)]
+    preamble = preamble_of(None, *notes)[0] if sum(map(len, notes)) >= 2 else None
+    return (paths, preamble) if anywhere(preamble) else None
+
+
+def lettered_italics(forms, folders, looks, stem):
+    """Whether the typed `forms` of a page are italics in the lines of an alphabetical jigsaw alone, which daily_lettered lays."""
+    if not all(what == "words" or isinstance(what, tuple) and what[0] == "italics" and isinstance(what[1], int) for what in forms):
+        return False
+    gate = lettered_gate(folders, looks, stem)
+    return bool(gate) and lettered_clues(gate[0]) != (None, None)
 
 
 def lettered_fill(clues, rows):
@@ -4502,7 +4528,7 @@ def blank_diagram(copy_):
     return ["".join("." if (x, y) in white else "#" for x in range(size["cols"])) for y in range(size["rows"])]
 
 
-def daily_lettered(copy_, folders, looks, stem, generator):
+def daily_lettered(copy_, folders, looks, stem, generator, forms=None):
     """(clues-only record, None) of a daily page whose clues are listed by letter, A on, to go wherever they will in the
     blank diagram of `copy_` (the "Alphabetical Jigsaw" of ftcryptic-7827), or (None, why it is held); None where a reader
     typed a clue by number, no list is by letter, or no preamble two readers typed alike says so.
@@ -4510,14 +4536,12 @@ def daily_lettered(copy_, folders, looks, stem, generator):
     A letter's clue may print two counts, each its own clue (lettered_clues). Where the clues are as many as the lights
     their counts must be the lights' lengths; where a linked answer takes two, the counts must fill the lights."""
     import clues_only
-    paths = [p for d in (*folders.values(), *looks.values()) if (p := d / f"{stem}.loose").exists()]
-    if not paths or any(any(map(str.strip, typed_lines(d / f"{stem}.txt"))) for d in folders.values()):
+    if not (gate := lettered_gate(folders, looks, stem)):
         return None
-    notes = [{n: p for n, d in dirs.items() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))} for dirs in (folders, looks)]
-    preamble = preamble_of(None, *notes)[0] if sum(map(len, notes)) >= 2 else None
-    if not anywhere(preamble):
-        return None
-    clues, why = lettered_clues(paths)
+    paths, preamble = gate
+    italics = {what[1]: spans for what, spans in (forms or {}).items() if isinstance(what, tuple) and what[0] == "italics"}
+    placed = {}
+    clues, why = lettered_clues(paths, italics, placed)
     if why or not clues:
         return (None, why) if why else None
     grid, lights = blank_diagram(copy_), sorted(e["length"] for e in copy_["entries"])
@@ -4526,7 +4550,12 @@ def daily_lettered(copy_, folders, looks, stem, generator):
     if len(clues) == len(lights) and sorted(sum(enumeration.counts(count)) for _, count in clues) != lights:
         return None, "held: a jigsaw's counts are not the lengths of the grid's lights"
     record, problems = clues_only.from_jigsaw(copy_, clues, preamble, generator, grid)
-    return (None, f"gate: {problems}"[:300]) if problems else (record, None)
+    if problems:
+        return None, f"gate: {problems}"[:300]
+    for i, spans in placed.items():
+        clue = record["clues"]["unplaced"][i]["clue"]
+        clue["italics"] = typed_forms.placed_italics(clue["text"], spans)
+    return record, None
 
 
 def loose_of(path, part=False):
@@ -12649,7 +12678,7 @@ def main(argv=None):
             return
         seen_notes = looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid])  # a look may hold the note alone
         opened = seen_open().get(pid)
-        if not opened and (by_letter := daily_lettered(copy_, pages[pid], seen_notes, stem_of[pid], fa.TOOL)):
+        if not opened and (by_letter := daily_lettered(copy_, pages[pid], seen_notes, stem_of[pid], fa.TOOL, forms_of.get(pid))):
             file_jigsaw(pid, *by_letter)
             return
         if unnumbered_page := daily_open(copy_, pages[pid], seen_notes, stem_of[pid], opened) if opened else \
@@ -12854,7 +12883,10 @@ def main(argv=None):
         laying = {what for what in forms_of[pid] if what != "words"} if not why else set()
         if (laying and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
                 and not lays_italics(series_meta.parse_id(pid)[0], forms_of[pid], routes,
-                                     any((d / f"{stem_of[pid]}.parts").exists() for d in pages[pid].values()))):
+                                     any((d / f"{stem_of[pid]}.parts").exists() for d in pages[pid].values()))
+                and not (series_meta.parse_id(pid)[0] not in routes and pid not in seen_open()
+                         and lettered_italics(forms_of[pid], pages[pid], looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]),
+                                              stem_of[pid]))):
             named = ", ".join(sorted({what[0] if isinstance(what, tuple) else what for what in laying}))
             why = f"held: a name, heading, setting or figure is typed of a page whose filer lays none ({named})"
         if why:
