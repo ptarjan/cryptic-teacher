@@ -924,9 +924,14 @@ def part_seen(card, over):
 
 
 def cards_typing(t):
-    """One reader's page of sums, the count in brackets after a sum part of its words: "2²·5·11 (23)", the sum of the ranks."""
+    """One reader's page of sums, the count in brackets after a sum part of its words: "2²·5·11 (23)", the sum of the ranks,
+    and "(Rev)" before a clue part of its light's name."""
     one = lambda c: {**c, "clue": f"{c['clue']} ({c['enum']})", "enum": None} if c.get("enum") and not re.search(r"[A-Za-z]{2}", c.get("clue") or "") else c
-    return {**t, "clues": {k: one(c) for k, c in t["clues"].items()}}
+    clues, labels = {k: one(c) for k, c in t["clues"].items()}, dict(t.get("labels") or {})
+    for k, c in clues.items():   # "g (Rev) Prime number": what stands between a light's letter and its clue says the way it is entered
+        if k not in labels and (m := re.match(r"(\(rev\.?\))\s+(?=\S)", c.get("clue") or "", re.IGNORECASE)):
+            clues[k], labels[k] = {**c, "clue": c["clue"][m.end():]}, f"{re.sub(r'-(?:across|down)(?:-[0-9]+)?$', '', k)} {m[1]}"
+    return {**t, "clues": clues, "labels": labels}
 
 
 def cards_board(spec):

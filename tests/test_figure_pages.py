@@ -492,6 +492,10 @@ held("a card that is not laid", sums("ABC"), dealt({"A": ["W", "1.1", "1.3"]}), 
 held("more cards than a pack", sums("ABC"), dealt(rows=[*TABLE["cards"]["rows"], [0, 3, 1, 0, 50]]), "more than a pack")
 held("a card wholly under another", sums("ABC"), dealt(rows=[[0, 0, 1, 0, 2], [0, 0, 1, 0, 1]]), "wholly under")
 
+turned = figure_pages.cards_typing({"clues": {"g-down": {"clue": "(Rev) Prime", "enum": None}, "a-across": {"clue": "Prime (rev)", "enum": None}}, "labels": {}})
+check("a light's (Rev) typed before its clue is part of its name, and one in the clue's words is not",
+      turned["labels"] == {"g-down": "g (Rev)"} and [c["clue"] for c in turned["clues"].values()] == ["Prime", "Prime (rev)"], turned)
+
 # A stretch of a line named by the letters beside the board, "Aa-Ac": its row, and the columns it starts and ends in.
 spans = {"cards": {"card": [1, 1], "rows": [[0, y, 1, 0, 3] for y in range(3)], "names": {
     "Aa": ["", "1.1", "1.2", "1.3"], "Bb": ["", "2.2", "2.3"], "Ca": ["", "3.1", "3.2", "3.3"], "aA": ["", "1.1", "2.1"], "cC": ["", "3.3", "2.3"]},
