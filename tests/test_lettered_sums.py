@@ -116,7 +116,9 @@ def test_worked_out():
     check("and must be", said({**filed, "solutions": {"origin": "published"}}))
     check("a model's own answer needs no mark", not said({**filed, "solutions": {"origin": "model", "model": "opus"}}))
     for form in ("openGrid", "columnWords"):
-        page = {**copy.deepcopy(filed), form: True}
+        # an entered line: the fixture's Z goes in no light, which is the one kind a grid does not show
+        line_in = {k: v for k, v in filed["offGrid"][0].items() if k != "notEntered"}
+        page = {**copy.deepcopy(filed), form: True, "offGrid": [line_in]}
         shown = lambda **line: provenance.unprinted_lines({**page, "offGrid": [{**page["offGrid"][0], **line}]}) == []
         turned = {"from": "43", "steps": [{"op": "reversal"}]}
         check(f"the grid of an {form} page shows its lines", shown())

@@ -29,8 +29,9 @@ def page(rows=ROWS, solved=True):
             n += 1
             off.append({**({"heading": f"Row {'ABCDEF'[y]}"} if not i else {}), "clue": {"text": f"clue {n}"}, "solution": str(v) if solved else None})
     return {"id": "batch-1", "preamble": SAYS, "dimensions": {"cols": 6, "rows": 6}, "openGrid": {},
+            "lightPaths": "line", "looseClues": True, "squareLabels": [[""] * 6 for _ in range(6)],
             "marked": [{"x": x, "y": y, "text": str(ROWS[y][x])} for x, y in sorted(GIVEN)], "offGrid": off,
-            "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 6, "clue": {"text": ""},
+            "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 6, "clue": {"lines": []},
                          "solution": "".join(map(str, row)) if solved else None, **({"split": "/".join(map(str, row))} if solved else {})}
                         for y, row in enumerate(rows)]}
 

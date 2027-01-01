@@ -34,7 +34,8 @@ puzzle_integrity.refuse_bad_write = lambda puzzle, old=None: None
 def entry(eid, num, solution="ANSWERED"):
     return {"id": eid, "number": num, "direction": "across",
             "position": {"x": 0, "y": num - 1}, "length": 8,
-            "clue": "A clue with words in it (8)", "solution": solution,
+            "clue": {"text": "A clue with words in it", "enumeration": "8"},
+            "solution": solution,
             "group": [eid]}
 
 

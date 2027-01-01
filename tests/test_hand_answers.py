@@ -382,7 +382,9 @@ def through(of, lines=None, bars=None, write=False):
 
 
 days = {**copy.deepcopy(blank), "offGrid": [{"clue": {"text": "day one", "enumeration": "4"}, "solution": "IBEX"},
-                                            {"clue": {"text": "day two", "enumeration": "3"}, "solution": "EMU"}]}
+                                            {"clue": {"text": "day two", "enumeration": "3"}, "solution": "EMU"}],
+        # as the real file holds them: answers no light shows are already filed with who worked them out
+        "solutions": {"origin": "published", "workedOut": {"1-offgrid": "unknown", "2-offgrid": "unknown"}}}
 check("an answer off the grid already filed stays when the printed grid is filed (Listener 3367)", through(days) == "filed")
 days["offGrid"][1]["solution"] = "EMUS"
 check("but not one its clue counts otherwise", "2-offgrid: 'EMUS' is 4 letters, its clue counts 3" in through(days))

@@ -732,7 +732,8 @@ def grade_model_fill(puzzle, guessed, held=None):
         if entry_id(e) in missed:
             e.pop("annotation", None)
     record_misses(puzzle["id"], wrong, guessed)
-    _GRADES[puzzle["id"]]["typos"].update(_typo_rows(puzzle["id"], typos, former))
+    if typos:
+        _GRADES[puzzle["id"]]["typos"].update(_typo_rows(puzzle["id"], typos, former))
     return wrong
 
 
