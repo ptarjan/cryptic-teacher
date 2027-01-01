@@ -6154,8 +6154,12 @@ def unintroduced(puzzle):
     import puzzle_write
     if (puzzle.get("preamble") or puzzle_write.PREAMBLE_ROWS.get(puzzle.get("id"), {}).get("preamble") or "").strip():
         return None
+    # a light another's answer runs on into prints "See above" for that head (FT 8150's 27 down, under 26 across's
+    # "(26, 27D)"), not for an introduction
+    tails = {k for e in puzzle["entries"] for k in (e.get("group") or [])[1:]}
     out = [held_copies.light_of(e) for e in puzzle["entries"]
-           if SENDS_BACK.search(((e.get("clue") or {}).get("text") or "").strip())]
+           if SENDS_BACK.search(text := ((e.get("clue") or {}).get("text") or "").strip())
+           and not (held_copies.light_of(e) in tails and UNNUMBERED_POINTER.fullmatch(text))]
     return f"a clue sends the solver to a preamble and none is filed: {', '.join(out)}" if out else None
 
 
@@ -7891,6 +7895,8 @@ def label_groups(clues, cells, links=None, lineless=()):
     def pointed_at(head, tail):
         if tail not in clues:
             return True
+        if UNNUMBERED_POINTER.fullmatch(clues[tail][0].strip()):
+            return bool(clues[head][1])  # "See above" names no head: the head's count says its lights are filled
         if not (m := POINTER.fullmatch(clues[tail][0].strip())):
             return False
         return m.group(1) == head.split("-")[0] or bool(clues[head][1]) and any(
@@ -7986,7 +7992,8 @@ def link_groups(copy_, clues, lineless=()):
     # its label, which is what says the light ends both (puzzle_io.links_printed)
     for tail in {k for group in groups.values() for k in group[1:] if k in clues}:
         heads = [head for head, group in groups.items() if tail in group[1:]]
-        if len(heads) < 2 or not (m := POINTER.fullmatch(clues[tail][0].strip())):
+        said = clues[tail][0].strip()
+        if len(heads) < 2 or not (POINTER.fullmatch(said) or UNNUMBERED_POINTER.fullmatch(said)):
             continue
         by_id[tail]["clue"] = {"text": clues[tail][0].strip().rstrip(".")}
         for head in heads:
@@ -8070,6 +8077,8 @@ def pointed_tails(laid, clues, cells, groups):
 
 #: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6", "See (1) across" (Listener 348),
 #: "See 16R", the turned one of two clues at 16 (Listener 2136).
+#: A pointer that names no number: "See above", "See elsewhere".
+UNNUMBERED_POINTER = re.compile(r"\W*see\s+(?:above|below|elsewhere)\W*", re.IGNORECASE)
 POINTER = re.compile(r"\W*(?:\(?\s*R\s*\)?\W*)?see\s+\(?(\d{1,2})\)?\s*\(?(across|down|ac|dn|a|d|u|b|r)?\W*", re.IGNORECASE)
 
 
@@ -8710,7 +8719,9 @@ def split_shared(folders, stem, into):
 
 def only_pointer(text):
     """Whether a line only sends the solver to other lights: "See 33", "See 33 & 41A" where two heads share it,
-    or the comma list "See 12 across, 5 down, and 13 down"."""
+    the comma list "See 12 across, 5 down, and 13 down", or "See above" at a light several heads end in."""
+    if UNNUMBERED_POINTER.fullmatch(text):
+        return True
     return all(POINTER.fullmatch(p if "see" in p.lower() else f"see {p}")
                for p in re.split(r",\s*and\b|&|,|\band\b", text))
 

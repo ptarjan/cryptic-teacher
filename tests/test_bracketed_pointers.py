@@ -15,6 +15,12 @@ def test_a_bracketed_pointer_links_to_one_of_two_leaders():
     assert not puzzle_io.links_printed(light(47, "See (21)."), leaders)
 
 
+def test_see_above_points_back_where_every_leader_prints_its_link():
+    leaders = [light(5, "Part of it", "5, 27", "down"), light(8, "Character", "8, 27", "down")]
+    assert puzzle_io.links_printed(light(27, "See above", direction="down"), leaders)
+    assert not puzzle_io.links_printed(light(27, "See above", direction="down"), [leaders[0], light(8, "Character")])
+
+
 def test_a_figure_that_names_a_light_goes_back_on_the_words():
     line = {"rows": ["." * 13] * 13, "numbers": [[14, 1, 9], [39, 9, 6], [43, 11, 0]]}
     readings = {"a": {"43-across": ("(a letter dropped)", "39"), "17-across": ("Would be beneath (14).", None)}}

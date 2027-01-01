@@ -4154,6 +4154,7 @@ def test_a_linked_clue_beside_a_plain_one_is_taken_out_for_alsoleads():
     assert typed.shared_lights(taken["m0"], {**clues, "4-across": ("See 1 & 3A", None)}, cells)[1] is None
     assert not typed.only_pointer("See the light & shade")
     assert typed.only_pointer("See 12 across, 5 down, and 13 down")
+    assert typed.only_pointer("See above.") and not typed.only_pointer("See above the clouds")
     assert not typed.only_pointer("See 12 across, 5 down, and beyond")
     from file_held_copies import SEE_LIST
     assert SEE_LIST.fullmatch("See 12 across, 5 down, and 13 down")
@@ -4164,6 +4165,13 @@ def test_a_misprinted_pointer_is_read_as_its_row_has_it(monkeypatch):
     monkeypatch.setattr(typed.source_rows, "SOURCE_CLUE_WRONG", rows)
     clues = {"19-down": ("See 14.", None), "1-down": ("Wrods", "5"), "2-down": ("See 14", None)}
     assert typed.meant_pointers("p", clues) == {**clues, "19-down": ("See 15", None)}
+
+
+def test_see_above_at_a_light_several_answers_end_in_is_no_introduction():
+    entry = lambda n, text, **more: {"number": n, "direction": "down", "clue": {"text": text}, **more}
+    tail = entry(27, "See above")
+    assert typed.unintroduced({"id": "p", "entries": [entry(5, "Part of it", group=["5-down", "27-down"]), tail]}) is None
+    assert "27-down" in typed.unintroduced({"id": "p", "entries": [entry(5, "Part of it"), tail]})
 
 
 def test_a_head_slash_tail_label_is_moved_to_its_head():
