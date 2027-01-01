@@ -3,7 +3,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 import edge_rows
 import typed_forms
 from _check import plain as check, fails

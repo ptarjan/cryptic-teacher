@@ -1,7 +1,7 @@
 # tools/theme_heads.py: a heading that names a light with no clue, believed only where the headings name all such lights.
 import sys
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 import theme_heads
 from _check import plain as check, fails
 
