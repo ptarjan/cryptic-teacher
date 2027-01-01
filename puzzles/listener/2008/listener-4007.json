@@ -6,6 +6,14 @@
  "date": "2008-11-08",
  "preamble": "Each down clue has a misprint of one letter in the definition. In clue order, an alternating sequence of misprinted and correct letters spells out the title of a musical piece that provides the theme of the puzzle. Seventeen answers must be modified to conform to the song’s title (and to avoid clashes in most cases), four in one way and thirteen in another. A few ambiguities must be nominally resolved. Six specific groups of people are addressed in the piece, five of them being represented in the grid, either as complete entries or as parts of entries (in a normal orientation); solvers must write, in the box at the foot of the grid, the group that is not represented. Chambers Dictionary (2003) is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "THE TIMES THEY ARE A-CHANGIN'",
+   "kind": "misprint",
+   "direction": "down",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -34,8 +42,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "46 entries, 105 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -48,6 +62,53 @@
    "clue": {
     "text": "Clumsy person dropping second small cup?",
     "enumeration": "3"
+   },
+   "solution": "BOB",
+   "alteration": {
+    "from": "TOT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small cup",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropping",
+       "at": 14,
+       "note": "dropping something means letting it go, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clumsy person",
+       "at": 0,
+       "gives": "STOT",
+       "note": "stot is a Scots word for a young ox, and so for a stupid, clumsy person"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butterfingers lets another little cup fall to the floor.",
+     "walkthrough": "'Second' reads as the next cup in line, but it is the unit of time. The word built here is altered before entry, as the preamble says.",
+     "definitionFit": "A tot is a little drinking vessel, or the dram it holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -61,6 +122,75 @@
    "clue": {
     "text": "Councillors bypassing outskirts of former German town, one beginning to industrialise",
     "enumeration": "7"
+   },
+   "solution": "ANZIANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Councillors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "bypassing outskirts of",
+         "at": 12,
+         "note": "to bypass the outskirts is to miss out the outer edges, so the first and last letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "former German town",
+         "at": 35,
+         "gives": "DANZIG",
+         "note": "Danzig was a German city, and is now Gdansk in Poland"
+        },
+        {
+         "gives": "D"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 55,
+       "gives": "AN",
+       "note": "an, the indefinite article, means one"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 59,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "industrialise",
+         "at": 72
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local politicians skirt a German town that is starting to fill with factories.",
+     "walkthrough": "The councillors are Italian ones, a rare word found in Chambers.",
+     "definitionFit": "It is an Italian plural for senators or members of a civic council."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bypassing"
+    }
    }
   },
   {
@@ -74,6 +204,75 @@
    "clue": {
     "text": "Mature English author previously arrested by State Department",
     "enumeration": "7"
+   },
+   "solution": "RIPENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "arrested by",
+       "at": 33,
+       "note": "someone arrested is held, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "State",
+         "at": 45,
+         "gives": "RI",
+         "note": "RI is the abbreviation for Rhode Island"
+        },
+        {
+         "words": "Department",
+         "at": 51,
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "previously",
+         "at": 22,
+         "note": "previously means earlier, so the piece it follows comes first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "author",
+         "at": 15,
+         "gives": "PEN",
+         "note": "to pen is to author, or write"
+        },
+        {
+         "words": "English",
+         "at": 7,
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly English writer was once detained by American diplomats.",
+     "walkthrough": "'State Department' looks like the American foreign ministry; split it into a state and a department.",
+     "definitionFit": "Fruit or cheese brought to full development has become mature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
    }
   },
   {
@@ -87,6 +286,43 @@
    "clue": {
     "text": "Vocal East-ender's sexier having more bristles",
     "enumeration": "6"
+   },
+   "solution": "AWNIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having more bristles",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AWNIER",
+     "indicators": [
+      {
+       "text": "Vocal",
+       "at": 0,
+       "note": "vocal means spoken, so a word is taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "East-ender's sexier",
+       "at": 6,
+       "gives": "ORNIER",
+       "note": "a Cockney from London's East End drops the H of hornier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talkative Londoner has grown more attractive along with a stubbly beard.",
+     "walkthrough": "The East End is a district of London whose Cockney speakers drop an opening H.",
+     "definitionFit": "Awns are the stiff bristles on barley and other grasses, so this comparative means more bristly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vocal"
+    }
    }
   },
   {
@@ -100,6 +336,40 @@
    "clue": {
     "text": "Summon assistant weeding borders for tycoon",
     "enumeration": "7"
+   },
+   "solution": "ONASSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tycoon",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "weeding borders",
+       "at": 17,
+       "note": "weeding the borders clears away what grows at the edges, leaving the middle of the run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Summon assistant",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich man's garden needs work, so the help is called over.",
+     "walkthrough": "The borders are not flower beds but the outer letters of the two words before them.",
+     "definitionFit": "Aristotle, the Greek shipping magnate, was one of the world's richest businessmen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "borders"
+    }
    }
   },
   {
@@ -113,6 +383,65 @@
    "clue": {
     "text": "Rotten eggs might produce these as I'm cooking my supper's starter",
     "enumeration": "6"
+   },
+   "solution": "MIASMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rotten eggs might produce these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooking",
+         "at": 39,
+         "note": "cooking changes the ingredients, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as I'm",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 59,
+         "note": "the starter is what comes first, so each word gives its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "my",
+         "at": 47
+        },
+        {
+         "words": "supper's",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders what off eggs would do to the first course.",
+     "walkthrough": "'Starter' serves both 'my' and 'supper's'.",
+     "definitionFit": "Bad eggs give off foul vapours, which is what this plural names."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -126,6 +455,62 @@
    "clue": {
     "text": "Companions united for acting becoming actors with nothing to say",
     "enumeration": "5"
+   },
+   "solution": "MUSES",
+   "alteration": {
+    "from": "MUTES",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actors with nothing to say",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 18,
+       "note": "one thing for another is an exchange, so a letter is swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Companions",
+       "at": 0,
+       "gives": "MATES",
+       "note": "mates are friends or companions"
+      },
+      {
+       "words": "acting",
+       "at": 22,
+       "gives": "A",
+       "note": "A is an abbreviation for acting, as in a temporary post"
+      },
+      {
+       "words": "united",
+       "at": 11,
+       "gives": "U",
+       "note": "U is the abbreviation for united, as in football club names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends join a drama group and end up with non-speaking parts.",
+     "walkthrough": "'United for acting' seems to describe a drama group, but it is an exchange of one abbreviation for another.",
+     "definitionFit": "Performers in dumb show, or with non-speaking parts, have no lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "acting"
+    }
    }
   },
   {
@@ -139,6 +524,56 @@
    "clue": {
     "text": "Ruler shortly before going nuts",
     "enumeration": "4"
+   },
+   "solution": "MASE",
+   "alteration": {
+    "from": "MAST",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nuts",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "going",
+       "at": 21,
+       "note": "going means leaving, so some letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ruler",
+       "at": 0,
+       "gives": "MASTER",
+       "note": "a master is one who rules or controls"
+      },
+      {
+       "words": "shortly before",
+       "at": 6,
+       "gives": "ER",
+       "note": "ere is an old word for before, and shortly cuts off its last letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is about to lose their mind.",
+     "walkthrough": "'Going nuts' wants to be one phrase; cut it in two, and the nuts are the kind that fall from trees.",
+     "definitionFit": "The fallen nuts of beech, oak and chestnut, eaten by pigs, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nuts"
+    }
    }
   },
   {
@@ -152,6 +587,70 @@
    "clue": {
     "text": "Having no means of support, without housing for example and close to suicidal",
     "enumeration": "7"
+   },
+   "solution": "LEGLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having no means of support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "housing",
+       "at": 36,
+       "note": "housing something gives it room inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without",
+       "at": 28,
+       "gives": "LESS",
+       "note": "less can mean without, or minus"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 44,
+         "gives": "EG",
+         "note": "e.g. is the abbreviation for exempli gratia, for example"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "close to",
+           "at": 60,
+           "note": "the close of a word is its end, so its final letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "suicidal",
+           "at": 69
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A destitute, homeless person is in despair.",
+     "walkthrough": "The support is physical rather than financial: 'housing' belongs to the wordplay and not to a home.",
+     "definitionFit": "With no lower limbs a person, or a table, has nothing to stand on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -165,6 +664,72 @@
    "clue": {
     "text": "Ruffian spending time in choppy Med, getting soaked",
     "enumeration": "7"
+   },
+   "solution": "EMBRUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soaked",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "choppy",
+         "at": 25,
+         "note": "choppy water is disturbed, so the letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Med",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "spending",
+         "at": 8,
+         "note": "what you spend is gone, so a piece is paid out and lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ruffian",
+         "at": 0,
+         "gives": "BRUTE",
+         "note": "a brute is a rough, violent person"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lout on holiday gets drenched swimming in rough Mediterranean seas.",
+     "definitionFit": "To embrue, a form of imbrue, is to drench or steep, especially in blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "choppy"
+    }
    }
   },
   {
@@ -178,6 +743,48 @@
    "clue": {
     "text": "Queen is informed about crafty destroyer",
     "enumeration": "5"
+   },
+   "solution": "QSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crafty destroyer",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Queen",
+       "at": 0,
+       "gives": "Q",
+       "note": "Q is the abbreviation for queen, in cards and chess"
+      },
+      {
+       "words": "is",
+       "at": 6,
+       "gives": "S",
+       "note": "'s is the short form of is"
+      },
+      {
+       "words": "informed about",
+       "at": 9,
+       "gives": "HIP",
+       "note": "to be hip to something is to be in the know about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Her Majesty hears of a cunning vandal.",
+     "walkthrough": "The craft is a vessel: in the First World War these had hidden guns to lure and sink submarines.",
+     "definitionFit": "A warship disguised as a harmless merchantman was a sly craft that destroyed U-boats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crafty"
+    }
    }
   },
   {
@@ -191,6 +798,48 @@
    "clue": {
     "text": "Old writer grips us with this!",
     "enumeration": "9"
+   },
+   "solution": "SUSPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grips",
+       "at": 11,
+       "note": "to grip is to hold tight, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old writer",
+       "at": 0,
+       "gives": "SPENSER",
+       "note": "Edmund Spenser was the Elizabethan poet of The Faerie Queene"
+      },
+      {
+       "words": "us",
+       "at": 17,
+       "gives": "US",
+       "note": "us is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-dead novelist holds readers spellbound with one of their books.",
+     "walkthrough": "'This' points back to the rest of the clue: a writer grips us with it, so it is the kind of book that does so.",
+     "definitionFit": "A tense thriller is the sort of book that grips its readers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "grips"
+    }
    }
   },
   {
@@ -204,6 +853,81 @@
    "clue": {
     "text": "Young ox and tailless steer no longer on back of truck",
     "enumeration": "5"
+   },
+   "solution": "SMIRK",
+   "alteration": {
+    "from": "STIRK",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young ox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "on sets one piece against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 13,
+         "note": "without a tail, a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steer no longer",
+         "at": 22,
+         "gives": "STIRE",
+         "note": "stire is an obsolete form of steer, as 'no longer' signals"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "back of",
+         "at": 41,
+         "note": "the back of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "truck",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two farm animals are being unloaded from a lorry.",
+     "walkthrough": "'Steer' looks like a second animal, but it is the verb; 'no longer' marks it as obsolete.",
+     "definitionFit": "It is a dialect name for a yearling bullock or heifer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steer"
+    }
    }
   },
   {
@@ -217,6 +941,63 @@
    "clue": {
     "text": "Duke in queen's embrace — queen is increasingly lustful",
     "enumeration": "7"
+   },
+   "solution": "RANDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "increasingly lustful",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 5,
+         "note": "in says that one part goes inside another"
+        },
+        {
+         "text": "embrace",
+         "at": 16,
+         "note": "an embrace wraps round, so one part is held within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queen's",
+         "at": 8,
+         "gives": "RANI",
+         "note": "a rani is an Indian queen or princess"
+        },
+        {
+         "words": "Duke",
+         "at": 0,
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "queen",
+       "at": 26,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the late British queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman's cuddle with the monarch is getting her excited.",
+     "walkthrough": "The two queens are different: one is Indian, the other is British.",
+     "definitionFit": "The comparative of a word for feeling sexual desire means more and more lustful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Duke"
+    }
    }
   },
   {
@@ -230,6 +1011,69 @@
    "clue": {
     "text": "Doctor takes alcohol before beginning to inspect inner parts of sensory organs",
     "enumeration": "7"
+   },
+   "solution": "MODIOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inner parts of sensory organs",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "taking something on adds it alongside"
+      },
+      {
+       "text": "before",
+       "at": 21,
+       "note": "before sets one piece ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer"
+      },
+      {
+       "words": "alcohol",
+       "at": 13,
+       "gives": "DIOL",
+       "note": "a diol is a chemical alcohol with two hydroxyl groups"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 28,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inspect",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician has a stiff drink prior to examining someone's ears.",
+     "walkthrough": "The alcohol is a chemist's class of compound, not a drink.",
+     "definitionFit": "Each is the bony central column of the cochlea, in the inner ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alcohol"
+    }
    }
   },
   {
@@ -243,6 +1087,53 @@
    "clue": {
     "text": "Former citizen of Germany is, in due course, going back",
     "enumeration": "4"
+   },
+   "solution": "OSSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former citizen of Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going back",
+       "at": 45,
+       "note": "going back means travelling in the other direction, so the run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "is",
+         "at": 26,
+         "gives": "IS",
+         "note": "is is used as it stands"
+        },
+        {
+         "words": "in due course",
+         "at": 30,
+         "gives": "SO",
+         "note": "so can mean then, or in due course"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emigrant will return home to Germany one day.",
+     "walkthrough": "'Former' applies to the country: East Germany ceased to exist in 1990.",
+     "definitionFit": "This is an informal German name for someone from the old East Germany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Former"
+    }
    }
   },
   {
@@ -256,6 +1147,38 @@
    "clue": {
     "text": "Very little like an adolescent?",
     "enumeration": "5"
+   },
+   "solution": "WEENY",
+   "alteration": {
+    "from": "TEENY",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little",
+      "at": 0,
+      "meaning": "an informal word for tiny"
+     },
+     {
+      "text": "like an adolescent",
+      "at": 12,
+      "meaning": "a teen with a Y added, as in 'salty', would be like a person aged thirteen to nineteen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is a made-up adjective, which is why the clue ends in a question mark.",
+     "definitionFit": "Tiny is the real sense; the other treats the word as if it described someone in their teens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "adolescent"
+    }
    }
   },
   {
@@ -269,6 +1192,66 @@
    "clue": {
     "text": "Declining baron yields to pressure twice in market town",
     "enumeration": "6"
+   },
+   "solution": "EPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "market town",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "yields to",
+       "at": 16,
+       "note": "yielding means giving way, so some letters are replaced by others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Declining",
+       "at": 0,
+       "gives": "EBBING",
+       "note": "ebbing means flowing away or declining"
+      },
+      {
+       "words": "baron",
+       "at": 10,
+       "gives": "BB",
+       "note": "B is the abbreviation for baron, and it occurs two times here"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 35,
+         "note": "twice means two times, so the letter is doubled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pressure",
+         "at": 26,
+         "gives": "P",
+         "note": "P is the abbreviation for pressure in physics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing aristocrat gives in to repeated demands in a country town.",
+     "walkthrough": "'Twice' means that the change is made at both places where the baron's letter stands.",
+     "definitionFit": "It is a town in Essex, east of London, with a long-established street market."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Declining"
+    }
    }
   },
   {
@@ -282,6 +1265,41 @@
    "clue": {
     "text": "Dynamic gearing — it gives more power to handle a Mustang for instance",
     "enumeration": "7"
+   },
+   "solution": "GAGREIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it gives more power to handle a Mustang for instance",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dynamic",
+       "at": 0,
+       "note": "dynamic means full of movement, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gearing",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports car's transmission makes it lively to drive.",
+     "walkthrough": "The Mustang looks like the Ford car, but it is the wild horse.",
+     "definitionFit": "It is a rein arranged to draw the bit upwards, giving the rider extra control of the horse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mustang"
+    }
    }
   },
   {
@@ -295,6 +1313,72 @@
    "clue": {
     "text": "Fall in Wall St, perhaps, stokes debate after capital loss",
     "enumeration": "6"
+   },
+   "solution": "NAOSES",
+   "alteration": {
+    "from": "SEASON",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall in Wall St, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 40,
+       "note": "after sets one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stokes",
+       "at": 26,
+       "gives": "S",
+       "note": "S is the symbol for the stokes, a unit of viscosity"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "capital loss",
+         "at": 46,
+         "note": "losing its capital, a word drops its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "debate",
+         "at": 33,
+         "gives": "REASON",
+         "note": "to reason is to debate or argue"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stock market crash gets people arguing about the money they have lost.",
+     "walkthrough": "'Wall St' is there to mark American usage, in which fall is autumn.",
+     "definitionFit": "Autumn, called fall in New York, is one of the four divisions of the year."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fall"
+    }
    }
   },
   {
@@ -308,6 +1392,53 @@
    "clue": {
     "text": "English bank pursuing deal? — this might warm things up",
     "enumeration": "7"
+   },
+   "solution": "FIREBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this might warm things up",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursuing",
+       "at": 13,
+       "note": "pursuing means following, so what is named first comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deal",
+       "at": 22,
+       "gives": "FIR",
+       "note": "deal is sawn softwood, from fir or pine"
+      },
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "bank",
+       "at": 8,
+       "gives": "BAR",
+       "note": "a bar is a bank of sand or mud in water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London lender chases a contract that could enliven the market.",
+     "walkthrough": "Nothing here is financial: the 'deal' is timber and the 'bank' is made of sand.",
+     "definitionFit": "It can be the heating element of an electric heater, or part of a grate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -321,6 +1452,75 @@
    "clue": {
     "text": "Contract school must accept even when cut back",
     "enumeration": "7"
+   },
+   "solution": "DEVELOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 42,
+       "note": "back means in the other direction, so the run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "must accept",
+         "at": 16,
+         "note": "to accept is to take in, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 9,
+         "gives": "POD",
+         "note": "a school or group of whales is a pod"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "when cut",
+           "at": 33,
+           "note": "what is cut is shortened, so an end letter is lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "even",
+           "at": 28,
+           "gives": "LEVEL",
+           "note": "level means even or flat"
+          },
+          {
+           "gives": "L"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Terms oblige a college to take pupils despite a smaller budget.",
+     "walkthrough": "'Contract' looks like a noun, a legal agreement, but it is the verb used of an illness.",
+     "definitionFit": "To contract a disease is to begin to suffer from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contract"
+    }
    }
   },
   {
@@ -334,6 +1534,51 @@
    "clue": {
     "text": "Rum officer primarily gave as a gift",
     "enumeration": "3"
+   },
+   "solution": "ODD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "primarily",
+         "at": 12,
+         "note": "primarily means at first, so the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "officer",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "gave as a gift",
+       "at": 22,
+       "gives": "DD",
+       "note": "DD stands for dono dedit, Latin for 'gave as a gift'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in uniform chiefly handed out bottles of spirits as presents.",
+     "walkthrough": "'Rum' looks like the drink, but it is the British adjective.",
+     "definitionFit": "Rum is an old-fashioned British word for strange or peculiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rum"
+    }
    }
   },
   {
@@ -347,6 +1592,75 @@
    "clue": {
     "text": "People smooching in the river plunge without reaching the bottom",
     "enumeration": "8"
+   },
+   "solution": "BRIMMERS",
+   "alteration": {
+    "from": "TRIMMERS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People smooching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 20,
+       "gives": "T",
+       "note": "t' is the northern English short form of the"
+      },
+      {
+       "words": "river",
+       "at": 24,
+       "gives": "R"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without reaching the bottom",
+         "at": 37,
+         "note": "in a down answer the bottom is the last letter, which is not reached"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plunge",
+         "at": 30,
+         "gives": "IMMERSE",
+         "note": "to immerse is to plunge into liquid"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kissing couple fall into the water but do not sink.",
+     "walkthrough": "The misprint is in 'smooching', which should be 'smoothing'.",
+     "definitionFit": "Those who tidy edges or hair make them neat, so they are people smoothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smooching"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "C",
+     "at": 11
+    }
    }
   },
   {
@@ -360,6 +1674,74 @@
    "clue": {
     "text": "Cut fuel, raise money for relief — these might distort the graphs",
     "enumeration": "5"
+   },
+   "solution": "OIDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these might distort the graphs",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Cut",
+         "at": 0,
+         "note": "what is cut is shortened, so an end letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fuel",
+         "at": 4,
+         "gives": "OIL",
+         "note": "oil is a common fuel"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raise",
+         "at": 10,
+         "note": "in a down answer, to raise something is to turn it upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money for relief",
+         "at": 16,
+         "gives": "AID",
+         "note": "aid is money or help sent to relieve hardship"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charity's economies and fund-raising could skew the statistics.",
+     "walkthrough": "The misprint is in 'graphs', which should be 'grapes'.",
+     "definitionFit": "They are the spores of a mildew that attacks vines and spoils the grapes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "graphs"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "H",
+     "at": 63
+    }
    }
   },
   {
@@ -373,6 +1755,86 @@
    "clue": {
     "text": "Lass relaxed to catch up on first half of lecture",
     "enumeration": "6"
+   },
+   "solution": "DENSER",
+   "alteration": {
+    "from": "TENSER",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lass relaxed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "on sets one piece against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 22,
+         "note": "in a down answer, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to catch",
+         "at": 13,
+         "gives": "NET",
+         "note": "to net is to catch"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first half of",
+         "at": 28,
+         "note": "only the opening three of the six letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lecture",
+         "at": 42,
+         "gives": "SERMON",
+         "note": "a sermon can be a lecture on morals or behaviour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carefree girl student reads the part of a talk she missed.",
+     "walkthrough": "The misprint is in 'Lass', which should be 'Less'.",
+     "definitionFit": "Someone more uptight or nervous is less relaxed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lass"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "A",
+     "at": 1
+    }
    }
   },
   {
@@ -386,6 +1848,66 @@
    "clue": {
     "text": "Tame birds in Edmund's company flying up over vehicle",
     "enumeration": "7"
+   },
+   "solution": "YNAMBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tame birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 41,
+       "note": "in a down answer, over sets one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flying up",
+         "at": 31,
+         "note": "in a down answer, going up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edmund's company",
+         "at": 14,
+         "gives": "MANY",
+         "note": "many is an old word for a company or retinue, used by the poet Edmund Spenser"
+        }
+       ]
+      },
+      {
+       "words": "vehicle",
+       "at": 46,
+       "gives": "BUS",
+       "note": "a bus is a road vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edmund's pet birds take off over a car.",
+     "walkthrough": "'Edmund' is Spenser, whose archaic words are common in barred puzzles. The misprint is in 'Tame', which should be 'Game'.",
+     "definitionFit": "They are large tinamous, South American birds that are shot for sport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "G",
+     "printed": "T",
+     "at": 0
+    }
    }
   },
   {
@@ -399,6 +1921,55 @@
    "clue": {
     "text": "Notes support one setting SAT?",
     "enumeration": "6"
+   },
+   "solution": "LESSEE",
+   "alteration": {
+    "from": "TESTEE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one setting SAT",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Notes",
+       "at": 0,
+       "gives": "TES",
+       "note": "te is a note of the sol-fa scale, here in the plural"
+      },
+      {
+       "words": "support",
+       "at": 6,
+       "gives": "TEE",
+       "note": "a tee holds up a golf ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Teachers' notes help the person writing an American exam.",
+     "walkthrough": "The SAT is an American college entrance exam. The misprint is in 'setting', which should be 'sitting'.",
+     "definitionFit": "Someone taking the American college entrance paper is being examined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notes"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "E",
+     "at": 19
+    }
    }
   },
   {
@@ -412,6 +1983,77 @@
    "clue": {
     "text": "Mime from now on when prematurely closed airway stops voice",
     "enumeration": "6"
+   },
+   "solution": "NAIVER",
+   "alteration": {
+    "from": "AVENIR",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mime from now on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stops",
+       "at": 48,
+       "note": "to stop a hole is to plug it, so one part fills a gap in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voice",
+       "at": 54,
+       "gives": "AIR",
+       "note": "to air an opinion is to voice it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when prematurely closed",
+         "at": 17,
+         "note": "what closes too early lacks its ending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "airway",
+         "at": 41,
+         "gives": "VENT",
+         "note": "a vent is a passage for air"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor with a blocked throat must give up speaking parts.",
+     "walkthrough": "'Stops' has its old sense of plugging a gap. The misprint is in 'Mime', which should be 'Time'.",
+     "definitionFit": "It is a rare word, borrowed from French, for the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stops"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "M",
+     "at": 0
+    }
    }
   },
   {
@@ -425,6 +2067,57 @@
    "clue": {
     "text": "Unstimulating to fat one, unless running …",
     "enumeration": "7"
+   },
+   "solution": "INSULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unstimulating to fat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "running",
+         "at": 33,
+         "note": "running means moving about, so the letters do not stay in place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unless",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overweight person is bored unless they are out jogging.",
+     "walkthrough": "The misprint is in 'fat', which should be 'eat'.",
+     "definitionFit": "It means tasteless or insipid, so food of this kind is dull to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "F",
+     "at": 17
+    }
    }
   },
   {
@@ -438,6 +2131,51 @@
    "clue": {
     "text": "… topless bar providing sex",
     "enumeration": "3"
+   },
+   "solution": "AIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sex",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 2,
+       "note": "in a down answer the top is the first letter, which is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 10,
+       "gives": "RAIL",
+       "note": "a rail is a horizontal bar"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleazy nightspot offers more than drinks.",
+     "walkthrough": "The misprint is in 'sex', which should be 'vex'.",
+     "definitionFit": "To trouble or afflict someone, as in 'what troubles you?', is to vex them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "V",
+     "printed": "S",
+     "at": 24
+    }
    }
   },
   {
@@ -451,6 +2189,72 @@
    "clue": {
     "text": "Knight and Prince leaving premises in a shambles for unbearable rival",
     "enumeration": "7"
+   },
+   "solution": "NEMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbearable rival",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knight",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the chess abbreviation for knight"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a shambles",
+         "at": 35,
+         "note": "a shambles is a state of disorder, so the letters are in a mess"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leaving",
+           "at": 18,
+           "note": "leaving means going away, so some letters are taken out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "premises",
+           "at": 26
+          },
+          {
+           "gives": "PR"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two noblemen storm out, abandoning a wrecked building to an enemy they detest.",
+     "walkthrough": "The misprint is in 'unbearable', which should be 'unbeatable'.",
+     "definitionFit": "An opponent whom one can never defeat is called this, after the Greek goddess of retribution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knight"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "R",
+     "at": 58
+    }
    }
   },
   {
@@ -464,6 +2268,73 @@
    "clue": {
     "text": "Hery saint keeping king going heavenwards",
     "enumeration": "4"
+   },
+   "solution": "IRES",
+   "alteration": {
+    "from": "TRES",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going heavenwards",
+       "at": 24,
+       "note": "in a down answer, heading for the sky means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "keeping",
+         "at": 11,
+         "note": "keeping means holding, so one part is held inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "saint",
+         "at": 5,
+         "gives": "ST"
+        },
+        {
+         "words": "king",
+         "at": 19,
+         "gives": "ER",
+         "note": "ER stands for Edwardus Rex, King Edward"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man saves a monarch on the way to paradise.",
+     "walkthrough": "ER is usually the queen, but it fits King Edward as well. The misprint is in 'Hery', which should be 'Very'.",
+     "definitionFit": "It is the French adverb meaning very, sometimes used in English, as in 'très chic'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hery"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "V",
+     "printed": "H",
+     "at": 0
+    }
    }
   },
   {
@@ -477,6 +2348,77 @@
    "clue": {
     "text": "Walking with a real fur's not right in Hertfordshire town",
     "enumeration": "9"
+   },
+   "solution": "SOLDERING",
+   "alteration": {
+    "from": "TOTTERING",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walking with a real",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 26,
+         "note": "not rules something out, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hertfordshire town",
+         "at": 39,
+         "gives": "TRING",
+         "note": "Tring is a small town in Hertfordshire, a county north of London"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "fur's",
+       "at": 20,
+       "gives": "OTTER",
+       "note": "otter is the fur of that animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing genuine mink on a stroll is frowned upon in one English town.",
+     "walkthrough": "The misprint is in 'real', which should be 'reel'.",
+     "definitionFit": "Someone unsteady on their feet staggers along, or walks with a reel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "real"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "A",
+     "at": 17
+    }
    }
   },
   {
@@ -490,6 +2432,81 @@
    "clue": {
     "text": "The man's up before most of American team, being nosy before dawn",
     "enumeration": "5"
+   },
+   "solution": "SEHRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nosy before dawn",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 13,
+       "note": "before sets one piece ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 10,
+         "note": "in a down answer, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The man's",
+         "at": 0,
+         "gives": "HES",
+         "note": "the man's is he's, short for he is"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 20,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American team",
+         "at": 28,
+         "gives": "RIG",
+         "note": "a rig is an American term for a carriage with its horses"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early riser pries into what the rest of the squad are doing.",
+     "walkthrough": "The misprint is in 'nosy', which should be 'nosh'.",
+     "definitionFit": "It is the meal that Muslims eat before daybreak during the Ramadan fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "team"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "H",
+     "printed": "Y",
+     "at": 52
+    }
    }
   },
   {
@@ -503,6 +2520,55 @@
    "clue": {
     "text": "Wait to receive shilling for lending part of record? No, the reverse",
     "enumeration": "5"
+   },
+   "solution": "BSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lending part of record? No, the reverse",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to receive",
+       "at": 5,
+       "note": "to receive is to take in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wait",
+       "at": 0,
+       "gives": "BIDE",
+       "note": "to bide is to wait, as in biding one's time"
+      },
+      {
+       "words": "shilling",
+       "at": 16,
+       "gives": "S",
+       "note": "S is the abbreviation for shilling, an old British coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expects a small fee for the loan of an album.",
+     "walkthrough": "'The reverse' is not an instruction but the other face of the disc. The misprint is in 'lending', which should be 'leading'.",
+     "definitionFit": "The main track of a single is on the other face; this is the less important one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reverse"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "N",
+     "at": 31
+    }
    }
   },
   {
@@ -516,6 +2582,77 @@
    "clue": {
     "text": "Crest found under short harbour rail",
     "enumeration": "8"
+   },
+   "solution": "PERIGORD",
+   "alteration": {
+    "from": "PORRIDGE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rail",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found under",
+       "at": 6,
+       "note": "in a down answer, what is found under another piece comes below it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 18,
+         "note": "what is short lacks its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harbour",
+         "at": 24,
+         "gives": "PORT",
+         "note": "a port is a harbour"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Crest",
+       "at": 0,
+       "gives": "RIDGE",
+       "note": "a ridge is the crest of a hill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badge turns up beneath the railings by a quay.",
+     "walkthrough": "The misprint is in 'rail', which should be 'jail'. Time spent there is the slang sense, as in 'doing' it.",
+     "definitionFit": "In British slang it means a stretch in prison, from the breakfast served there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crest"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "J",
+     "printed": "R",
+     "at": 32
+    }
    }
   },
   {
@@ -529,6 +2666,76 @@
    "clue": {
     "text": "A president going up in more basic forms of lift",
     "enumeration": "7"
+   },
+   "solution": "AMOEBAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "basic forms of lift",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in puts one part inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "more",
+         "at": 24,
+         "gives": "MOE",
+         "note": "moe is an obsolete word for more"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "going up",
+           "at": 12,
+           "note": "in a down answer, going up means written from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "president",
+           "at": 2,
+           "gives": "ABE",
+           "note": "Abe is the familiar name of Abraham Lincoln"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of state tries out several simple elevators.",
+     "walkthrough": "The misprint is in 'lift', which should be 'life'.",
+     "definitionFit": "They are single-celled organisms, among the simplest living things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "T",
+     "at": 47
+    }
    }
   },
   {
@@ -542,6 +2749,76 @@
    "clue": {
     "text": "Blue's essentially popular in showy plant related to pea",
     "enumeration": "7"
+   },
+   "solution": "URINOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "related to pea",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "essentially",
+         "at": 7,
+         "note": "the essence of a word is its heart, so the central letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Blue's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in puts one part inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "showy plant",
+         "at": 30,
+         "gives": "ROSE",
+         "note": "a rose is grown for its showy flowers"
+        },
+        {
+         "words": "popular",
+         "at": 19,
+         "gives": "IN",
+         "note": "in can mean fashionable or popular"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gardeners favour one colour in a bright relative of the sweet pea.",
+     "walkthrough": "The misprint is in 'pea', which should be 'pee'.",
+     "definitionFit": "It is a formal adjective for what has to do with the liquid passed from the bladder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pea"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "A",
+     "at": 55
+    }
    }
   },
   {
@@ -555,6 +2832,67 @@
    "clue": {
     "text": "People shooting from Rover briefly cut through square",
     "enumeration": "7"
+   },
+   "solution": "SNIPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People shooting from Rover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 27,
+         "note": "briefly means cut short, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut",
+         "at": 35,
+         "gives": "SNIP",
+         "note": "to snip is to cut with scissors"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "through",
+       "at": 39,
+       "gives": "PER",
+       "note": "per means through or by means of"
+      },
+      {
+       "words": "square",
+       "at": 47,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gunmen fire from a car as it speeds across the plaza.",
+     "walkthrough": "The misprint is in 'Rover', which should be 'cover'.",
+     "definitionFit": "Marksmen who fire at their targets from a hiding place are shooting from cover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "C",
+     "printed": "R",
+     "at": 21
+    }
    }
   },
   {
@@ -567,6 +2905,54 @@
    "length": 6,
    "clue": {
     "text": "Rock group holding dance in American city (aka \"The Hun City\") (6, two words)"
+   },
+   "solution": "ELPASO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American city (aka \"The Hun City\")",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 11,
+       "note": "holding means keeping within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rock group",
+       "at": 0,
+       "gives": "ELO",
+       "note": "ELO is the Electric Light Orchestra, a British band"
+      },
+      {
+       "words": "dance",
+       "at": 19,
+       "gives": "PAS",
+       "note": "a pas is a step or dance in ballet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band puts on a party somewhere in the United States.",
+     "walkthrough": "The misprint is in 'Hun', which should be 'Sun'.",
+     "definitionFit": "This Texan place on the Mexican border is nicknamed for its many cloudless days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hun"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "H",
+     "at": 52
+    }
    }
   },
   {
@@ -580,6 +2966,47 @@
    "clue": {
     "text": "State's adopting the Italian name for dome",
     "enumeration": "6"
+   },
+   "solution": "AVERIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "name for dome",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "State's",
+       "at": 0,
+       "gives": "AVER",
+       "note": "to aver is to state or assert"
+      },
+      {
+       "words": "the Italian",
+       "at": 17,
+       "gives": "IL",
+       "note": "il is Italian for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government takes up the word 'duomo' for a cathedral roof.",
+     "walkthrough": "'State' looks like a country but is a verb. The misprint is in 'dome', which should be 'dame'.",
+     "definitionFit": "It is a woman's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State's"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "O",
+     "at": 39
+    }
    }
   },
   {
@@ -593,6 +3020,67 @@
    "clue": {
     "text": "Tern died after a cry (of grief possibly)",
     "enumeration": "6"
+   },
+   "solution": "DOPIER",
+   "alteration": {
+    "from": "PERIOD",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after sets one piece behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "PER",
+       "note": "per can mean a, as in ten pounds a head"
+      },
+      {
+       "words": "cry (of grief possibly)",
+       "at": 18,
+       "gives": "IO",
+       "note": "io is a classical cry of joy, triumph or sometimes grief"
+      },
+      {
+       "words": "died",
+       "at": 5,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seabird gives a mournful call and then expires.",
+     "walkthrough": "The misprint is in 'Tern', which should be 'Term'.",
+     "definitionFit": "A term is a length of time, as in a term of office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tern"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "M",
+     "printed": "N",
+     "at": 3
+    }
    }
   },
   {
@@ -606,6 +3094,62 @@
    "clue": {
     "text": "Live benefit to state importing marijuana",
     "enumeration": "5"
+   },
+   "solution": "SNEAD",
+   "alteration": {
+    "from": "STEAD",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live benefit to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "importing",
+       "at": 22,
+       "note": "importing means bringing in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 16,
+       "gives": "SD",
+       "note": "SD is the abbreviation for South Dakota"
+      },
+      {
+       "words": "marijuana",
+       "at": 32,
+       "gives": "TEA",
+       "note": "tea is an old slang word for marijuana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charity concert helps a country that is bringing in drugs.",
+     "walkthrough": "The misprint is in 'Live', which should be 'Give'.",
+     "definitionFit": "As an old verb it means to help or be of service, as in the phrase 'stand in good ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "G",
+     "printed": "L",
+     "at": 0
+    }
    }
   },
   {
@@ -619,6 +3163,20 @@
    "clue": {
     "text": "Lick of whiskey on top of tequila",
     "enumeration": "4"
+   },
+   "solution": "WAND",
+   "alteration": {
+    "from": "WANT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Lick of whiskey on top of tequila: the definition (Lick for Lack) gives WANT, W is whiskey and T the top of tequila, but no sure source gives AN from 'on'",
+    "clue": "Lick of whiskey on top of tequila",
+    "answer": "WAND"
    }
   },
   {
@@ -632,6 +3190,55 @@
    "clue": {
     "text": "Run to seed",
     "enumeration": "3"
+   },
+   "solution": "GOV",
+   "alteration": {
+    "from": "GOT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seed",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go is to run, as a machine does"
+      },
+      {
+       "words": "to",
+       "at": 4,
+       "gives": "T",
+       "note": "t' is an old shortened form of to before a vowel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neglected garden plant bolts.",
+     "walkthrough": "The misprint is in 'seed', which should be 'seen'.",
+     "definitionFit": "When you have understood a point, you have seen it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seed"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "D",
+     "at": 10
+    }
    }
   }
  ]
