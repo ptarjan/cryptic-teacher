@@ -2887,15 +2887,17 @@ def idle_twos(rows, numbers, clued, preambles, none=False, rowed=()):
     or that the preambles describe (described_way.agreed: they need no number, Listener 1326), or in lights that have a
     clue, and it stands among runs of two that no number is printed at. Only where the preambles are there and none says a
     light has no clue or no number (MAY_BE_BARE), or the page prints none (`none`): the page numbers its lights. A run of `rowed`,
-    the lights a person saw with no clue (seen_rows), is a light."""
+    the lights a person saw with no clue (seen_rows), is a light. Nor is one where the preambles count a chain of longer
+    words the grid has (described_way.chained, Listener 857): "unclued" is then said of those."""
     import reconstruct_grid as rg
+    chain = described_way.chained(rows, numbers, preambles)[0]
     # A rung ladder's preamble gives every light the letters of a rung, so no run of two is one, whatever else it says.
     ladder = bool(preambles) and all(unclued_counts.ladder_of(p) for p in preambles)
-    if not none and not ladder and (not preambles or any(not p or MAY_BE_BARE.search(p) for p in preambles)):
+    if not none and not ladder and not chain and (not preambles or any(not p or MAY_BE_BARE.search(p) for p in preambles)):
         return []
     lights = rg.light_cells(rows)
     has = {k: f"{numbers.get(c[0])}-{k[1]}" in clued for k, c in lights.items()}
-    way = described_way.agreed(preambles)
+    way = chain or described_way.agreed(preambles)
     crossed = {x for k, c in lights.items() if has[k] or len(c) > 2 and (c[0] in numbers or k[1] == way) for x in c}
     idle = [(k[1], tuple(c)) for k, c in lights.items()
             if len(c) == 2 and not has[k] and set(c) <= crossed and f"{numbers.get(c[0])}-{k[1]}" not in rowed]
@@ -3159,6 +3161,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     if stray := sorted(stray - marker_numbers(preamble, cell) - letter_squares(preamble, cell, lights)):
         return None, None, f"printed numbers no clue starts at: {stray}"
     blank = [lid for lid in at.values() if lid not in set(to_usual.values())]
+    if why := described_way.chained(rows, numbers, (preamble, *preambles))[2]:
+        return None, None, why
     if not blank:
         return to_usual, blank, None
     # the lights with no clue under the ids the page prints them by; one whose cell is not numbered has none

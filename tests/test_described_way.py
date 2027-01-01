@@ -66,6 +66,38 @@ check("a clue for a light the grid has not, as where a bar was left out", not d.
 check("a clue for an across light", not d.unbarred(ROWS, CLUED | {"1-across"}, PHRASE))
 check("a grid with a block", not d.unbarred(["...#", *ROWS[1:]], CLUED, PHRASE))
 
+# A chain of words counted by their length, with its last number where no other light starts (Listener 857).
+CHAIN = ("In the word chain (Nos. 1-11) made up of eight contiguous though not necessarily successive four-letter across words, each "
+         "has three letters of the one before it. Each of these unclued words is in the dictionary.")
+for text, told in (
+        (CHAIN, ("across", 8, 4, (1, 11))), (CHAIN.replace(" (Nos. 1-11)", ""), ("across", 8, 4, None)),
+        (CHAIN.replace("these unclued", "these"), None), (CHAIN.replace("eight ", ""), None), (CHAIN.replace("four-letter ", ""), None),
+        (CHAIN + " One across clue is false.", None), (CHAIN + " " + CHAIN, None), (NAMES, None), ("", None)):
+    check(f"{text[:20]!r}...{text[-40:]!r} counts the chain {told}", d.chain_said(text) == told)
+LINKS = ["...r##....", *[".r...r...."] * 3]
+RUN = {c: n for n, c in enumerate([(0, x) for x in (0, 1, 2, 3, 6, 7, 8, 9)] + [(1, 4), (1, 5), (3, 6)], 1)}
+FALLS = {f"{n}-down" for n in range(1, 11)}
+def link(rows=LINKS, numbers=RUN, clued=FALLS, said=(CHAIN,) * 3, typed=FALLS):
+    """The chain's lights as the filer lays them, its runs of two shut first."""
+    twos = ft.idle_twos(rows, numbers, clued, list(said))
+    return len(d.laid(d.reconstruct_grid.shut(rows, set(twos)), numbers, clued, said, typed)), len(twos)
+check("the eight words of four, and the three runs of two no lights", link() == (8, 3))
+check("none on one reader's word", link(said=(CHAIN,) * 2) == (0, 0))
+check("none where one preamble counts another chain", link(said=(CHAIN, CHAIN, CHAIN.replace("eight", "nine"))) == (0, 0))
+check("none where one reader typed a line for an across light", link(typed=FALLS | {"5-across"})[0] == 0)
+check("none where a down light has no clue", link(clued=FALLS - {"4-down"})[0] == 0)
+check("none where a number starts no light", link(numbers={c: n for c, n in RUN.items() if n < 11} | {(3, 7): 11})[0] == 0)
+why = lambda rows=LINKS, numbers=RUN, text=CHAIN: d.chained(rows, numbers, (text,) * 3)[2]
+check("no reason where the grid bears the count out, or no chain is counted", why() is None and why(text=NAMES) is None)
+check("a word too few is refused", why(text=CHAIN.replace("eight", "nine")) ==
+      "the preamble counts a chain of 9 across words of 4 letters, and the grid has 8")
+check("a bar left out is refused", "the grid has 6" in (why(rows=[*LINKS[:3], ".r........"]) or ""))
+check("a longer light beside the chain is refused", "across lights of [3]" in (
+    why(rows=[*LINKS[:3], "..r..r...."], text=CHAIN.replace("eight", "seven")) or ""))
+check("numbers that do not run as it says are refused", "do not run so" in (why(text=CHAIN.replace("1-11", "1-12")) or ""))
+readers = lambda text: ft.printed_lights(LINKS, RUN, FALLS, text, (text,) * 2)
+check("the filer gives that reason", readers(CHAIN.replace("eight", "nine"))[2] == why(text=CHAIN.replace("eight", "nine")))
+
 # A blocked grid numbered for its down lights alone, its across lights unclued (Listener 1435).
 import puzzle_integrity as pi
 rows = ["....", ".##.", "....", "#.#.", "...."]
