@@ -342,6 +342,25 @@ check("an alteration that is no deletion does not fire", not cut("GRAY", "STREET
 check("notCut lets the answer stand", not cut("GRAY", rejects={"15-across": "GREY"}))
 check("a solve's checks ask it", "do not stand together" in "".join(apply_solution.fill_problems(
     hunt, {"15-across": "GRAY"}, {"15-across": "Pursuit"}, froms={"15-across": "GREASY"})[2]))
+# listener-3402 PEIFOGGERY (PETTIFOGGERY), answered PETFOGGERY: every fellow loses a doubled letter, and the third is unchecked.
+pairs = dict(enumerate((w.split("-") for w in (
+    "PETTIFOGGERY-PETFOGGERY CHOPPER-CHOER POWWOW-POOW DEKKO-DEO EXXON-EON FORESTALL-FORESTA GRUBBLE-GRULE RELENTLESS-RELENTLE "
+    "HAJJI-HAI SAVVY-SAY RADII-RAD").split()), 1))
+pair_lights = [{"number": n, "direction": "across", "length": len(a), "position": {"x": 0, "y": n}, "clue": {"text": "Some clue"}}
+               for n, (_, a) in pairs.items()]
+pair_cells = {(i, 1): {"1-across": 1} if i == 2 else {"1-across": 1, "b": 1} for i in range(10)}
+doubled = lambda ans="PETFOGGERY", few=99, cells=pair_cells, **kw: apply_solution.check_doubled(
+    {"entries": pair_lights[:few]}, {**{f"{n}-across": a for n, (_, a) in pairs.items()}, "1-across": ans},
+    {f"{n}-across": w for n, (w, _) in pairs.items()}, cells, **kw)
+said = doubled()
+check("the one answer that loses no doubled letter is refused, the entry that does named", len(said) == 1
+      and "1-across: PETFOGGERY" in said[0] and "PEIFOGGERY does, and fits" in said[0] and "PETTIFOERY" not in said[0])
+check("the entry that loses the double passes", not doubled("PEIFOGGERY"))
+check("one whose doubles the crossings rule out is told to reparse", "reparse the clue" in "".join(doubled(
+    cells={(i, 1): {"1-across": 1, "b": 1} for i in range(10)})))
+check("a few fellows make no rule of doubles", not doubled(few=6))
+check("notCut lets the answer stand against its fellows", not doubled(rejects={"1-across": "PETFOGGERY"}))
+check("an answer this run does not give is not asked for its double", not doubled(skip={"1-across"}))
 # listener-114 LAIRS (LIARS jumbled), answered LAERS (EARLS jumbled): the label mixes the letters, and the third is unchecked.
 lair = {**hw, "entries": [{**hunt["entries"][0], "length": 5, "label": "30 (anag.)",
                            "clue": {"text": "These never without listeners are."}}]}

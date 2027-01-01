@@ -2222,6 +2222,43 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
+#: check_doubled asks when at least this many of a direction's answers lose two letters, and this share of them a doubled one.
+MANY_CUT, MOSTLY_DOUBLED = 10, 0.85
+
+
+def check_doubled(puzzle, fill, froms, cells, rejects=None, skip=()):
+    """Answers that break the rule their fellows keep, as problems: nearly every answer of a direction that loses two letters
+    loses a doubled one (CHOPPER entered CHOER, DEKKO entered DEO), and each that loses two others is asked (PETTIFOGGERY entered
+    PETFOGGERY, which is PEIFOGGERY). The preamble may say no more than "two letters subtracted". The entries that lose a
+    double and fit every crossing are named.
+    `froms`, entry id -> the answer as clued. `rejects`, entry id -> the answer itself (the fill's "notCut"), lets it stand."""
+    problems = []
+    for way in ("across", "down"):
+        cut = {}
+        for entry in puzzle["entries"]:
+            eid = entry_id(entry)
+            answer, whole = (held_letters(puzzle, dict(given).get(eid) or "", normalise) for given in (fill, froms))
+            left = iter(whole)
+            if entry["direction"] == way and answer and len(whole) == len(answer) + 2 and all(c in left for c in answer):
+                cut[eid] = entry, answer, whole, {whole[:i] + whole[i + 2:] for i in range(len(answer) + 1) if whole[i] == whole[i + 1]}
+        odd = {eid: held for eid, held in cut.items() if held[1] not in held[3]}
+        kept = len(cut) - len(odd)
+        if len(cut) < MANY_CUT or kept < MOSTLY_DOUBLED * len(cut):
+            continue
+        for eid, (entry, answer, whole, doubles) in odd.items():
+            if eid in skip or answer in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}:
+                continue
+            checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
+            rivals = sorted(w for w in doubles if not any(c and a != b for a, b, c in zip(w, answer, checked)))
+            problems.append(
+                f"{eid}: {answer} does not lose a doubled letter of {whole}, as {kept} of the {len(cut)} {way} answers that lose two "
+                f"letters do. " + (f"{', '.join(rivals)} does, and fits every crossing: reparse the alteration so. " if rivals else
+                                   f"No doubled letter of {whole} can go and fit the crossings, so reparse the clue for another word, and "
+                                   f"doubt the answers that cross it. ")
+                + f'If {answer} is right, keep it and add "notCut": "{answer}" to the entry')
+    return problems
+
+
 #: A light's printed label that has its answer's letters jumbled: "30 (anag.)", "16 (mixed)".
 JUMBLED_LABEL = re.compile(r"(?i)\banag|\bjumbl|\bmixed\b")
 
@@ -2373,6 +2410,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_method(froms, (kept or {}).get("notListed"))
     if froms:
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
+        rest += check_doubled(puzzle, fill, froms, cells, (kept or {}).get("notCut"),
+                              () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
         rest += check_jumbled(puzzle, fill, froms, cells, (kept or {}).get("notListed"))
         rest += check_extra_letter(puzzle, fill, froms, (kept or {}).get("notListed"),
                                    () if asked is None else {entry_id(e) for e in puzzle["entries"]} - set(asked))
