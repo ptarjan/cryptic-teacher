@@ -1558,6 +1558,10 @@ STANDS = {
     # writes one on such a page. Reasoned, not measured on kept results.
     "427835b4b8d09ef8": "4d7b0064cda3031f",  # the readKey: laptop_ocr.read_key, warm_first
     "d4c9f003f14359e8": "2c954b40c179e35a",  # file_gale_listener's join_key
+    # A shared head's further clue (alsoLeads) names in `selfClued` its lights that print clues of their own, and check_groups
+    # refuses one left unnamed. No read differs: the item gains a key on the filed puzzle only. Reasoned, not measured on kept results.
+    "48103b6116a7a259": "b9d7ca3078b0766b",  # the readKey: laptop_ocr.read_key, warm_first
+    "6b4088e7421dfb1b": "b3c31e5c8b74d0b0",  # file_gale_listener's join_key
 }
 
 

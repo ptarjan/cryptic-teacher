@@ -503,7 +503,8 @@ def join_shared(puzzle, shared):
     clue's head starts on (Genius 209's "22,17,3" and "22,2,5", the FT's "28
     and 7" and "28 and 11"), with the clue's `separators` over its first light
     when it has them, and the `label` the page prints at its number where that
-    says more than its lights ("16R-57"). The item's group starts on that light. A light
+    says more than its lights ("16R-57"), and the `selfClued` of its lights that are answers of their own too. The item's group
+    starts on that light. A light
     that only that clue reaches was laid as "-" and now reads "See N", with
     the direction when it is not the head's. Any other
     tail (one the paper printed as "See N") is left as it is.
@@ -519,7 +520,8 @@ def join_shared(puzzle, shared):
         lead = by_id[ids[0]]
         keys = {"separators": c["separators"]} if c.get("separators") else {}
         lead.setdefault("alsoLeads", []).append({**({"label": c["label"]} if c.get("label") else {}),
-                                                 "clue": enumeration.clue(c["clue"], **keys), "group": ids})
+                                                 "clue": enumeration.clue(c["clue"], **keys), "group": ids,
+                                                 **({"selfClued": c["selfClued"]} if c.get("selfClued") else {})})
         for x, d in c["lights"][1:]:
             e = by_id[f"{x}-{d}"]
             if e["clue"].get("text") == "-":

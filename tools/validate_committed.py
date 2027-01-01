@@ -253,6 +253,13 @@ def check_groups(puzzle, errors):
                                   f"pointer and it continues no other answer; a light whose "
                                   f"clue is \"See N\" is a plain continuation")
                 continue
+            # A further clue (alsoLeads) over a light with a clue and that light's own count: unnamed, the length
+            # check measures the count against the whole answer once the answers are in.
+            text = other["clue"].get("text", "")
+            if holder is not e and has_words(text) and not is_pointer_text(other) and not groups.opening_pointer(text) \
+                    and sum(enumeration.counts(other["clue"].get("enumeration"))) == other.get("length"):
+                errors.append(f"{entry_id(e)}: alsoLeads group {group} takes {gid}, which prints a clue and count of "
+                              f"its own; the item names it in selfClued")
             held_by.setdefault(gid, []).append(entry_id(e))
             if other.get("annotation"):
                 errors.append(f"{gid}: continues {entry_id(e)}'s linked answer, so it "

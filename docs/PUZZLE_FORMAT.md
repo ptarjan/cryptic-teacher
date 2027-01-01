@@ -1951,7 +1951,8 @@ tree.
   A light that heads more than one printed clue (a shared head: the FT's "28 and 7", "28 and 11", "28, 29
   and 23 across" are three clues under head 28; or one clue whose label gives two answers, "15, 5 (or 26), 20",
   FT 8,641, filed once for each) keeps the first clue as its own `clue`, `group` and
-  annotation. Each further clue is an item of its `alsoLeads`, `{clue, group, annotation}` (`annotationWithheld`
+  annotation. Each further clue is an item of its `alsoLeads`, `{clue, group, annotation}` (with its own `selfClued`
+  for the lights of its group that print clues of their own; `annotationWithheld`
   in place of `annotation` when the run withheld it, as on a light), in print order,
   and the item's `group` starts on the light (a shared head prints its own number first). The item's clue
   has words of its own and is not a pointer. The annotate run keys the item by the clue id

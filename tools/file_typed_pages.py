@@ -9074,6 +9074,12 @@ def link_groups(copy_, clues, lineless=()):
     return laid, groups
 
 
+def self_clued_tails(tails, clues):
+    """The lights of a linked answer's `tails` that are answers of their own too (its `selfClued`): those whose line in
+    `clues` ({light: (text, count)}) is more than a pointer."""
+    return [k for k in tails if (t := clues.get(k, ("",))[0].strip()) and not only_pointer(t)]
+
+
 def link_shared_heads(copy_, clues, further):
     """Lay on `copy_` the group of the first clue at each light that heads more (`further`: [{light: (text, count)}]), where
     one of its lights has a clue of its own, which label_groups() takes for no tail: Guardian 20,514's 3 down ends on 10
@@ -9089,7 +9095,7 @@ def link_shared_heads(copy_, clues, further):
         if not all(named) or not said[0][1]:
             continue
         group = [head, *named[0]]
-        own = [k for k in named[0] if k in clues and not only_pointer(clues[k][0].strip())]
+        own = self_clued_tails(named[0], clues)
         breaks = group_repair._cuts_into([int(n) for n in re.findall(r"\d+", said[0][1])], [cells[k] for k in group])
         if not own or by_id[head].get("group") \
                 or any(k not in tails and not (breaks and clues[k][1] == str(cells[k])) for k in own for tails in named) \
@@ -9995,15 +10001,16 @@ def shared_lights(shared, clues, cells, joint=None):
         if not count or sum(cells[k] for k in group) != sum(map(int, re.findall(r"\d+", count))):
             return None, f"held: the second clue at {head} ({[(k, cells[k]) for k in group]}) counts {count}, not its cells"
         cuts = group_repair._cuts_into([int(n) for n in re.findall(r"\d+", count)], [cells[k] for k in group])
-        if own := [k for k in tails if (t := clues.get(k, ("",))[0].strip()) and not only_pointer(t)
-                   and k not in (joint or {}).get(head, ()) and not points_home(k, head, cuts)]:
+        clued = self_clued_tails(tails, clues)
+        if own := [k for k in clued if k not in (joint or {}).get(head, ()) and not points_home(k, head, cuts)]:
             return None, f"held: the second clue at {head} takes {own}, which has a clue of its own"
         lights = [(int(k.split("-")[0]), k.split("-")[1]) for k in group]
         label = head_label(head, text)[1]
         said = text[label.end():].lstrip() if label else text
         said = said if noted else f"{said} ({count})"
         turned = {"label": label.group(1)} if label and SIDED.search(label.group(1)) else {}
-        out.append(({"lights": lights, "clue": said, "enumeration": count, **turned}, None))
+        out.append(({"lights": lights, "clue": said, "enumeration": count, **turned,
+                     **({"selfClued": clued} if clued else {})}, None))
     return out, None
 
 
