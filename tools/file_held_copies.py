@@ -320,6 +320,12 @@ def bracketed_tail(number, tail):
     return f"({', '.join([number, *(n + way[:1].upper() for n, way in said)])})"
 
 
+#: A label naming two linked answers with "to" between them, "3, 4 to 3, 22, 15." (Canberra Times 1986-10-17): every number is
+#: one label's, in order, a light said again where the second answer reads it again. Only under a count in two halves parted by
+#: ":", one for each answer, filed as ";": "3 to 5" in a clue's own words is no label.
+TO_LINK = re.compile(r"^((?:,\s*[0-9]{1,2})+)\s+to\s+([0-9]{1,2}(?:\s*,\s*[0-9]{1,2})*)\.\s+(?=\S.*\([^()]*:[^()]*\)\s*$)")
+
+
 def typed_clues(paths, moved=None):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
     (None, why) for a file holding CUT or a line that is no clue.
@@ -346,6 +352,8 @@ def typed_clues(paths, moved=None):
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
             said = re.sub(r"(\(\d{1,2}(?:[,-]\d{1,2})*)\s*,\s*\)$", r"\1)", said)  # "(5,)", a comma with no number after it
+            if to := TO_LINK.match(said):  # the two answers' counts are one bracket, parted by ";" as filed ones are
+                said = f"{to[1]}, {to[2]} " + re.sub(r"(?<=\d)\s*:(?=[^()]*\)\s*$)", ";", said[to.end():])
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
                 said = f"{bracketed_tail(m.group(2), tail.group(0))} {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)

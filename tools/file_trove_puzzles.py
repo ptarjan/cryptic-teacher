@@ -235,8 +235,9 @@ BRACKET = re.compile(rf"\(([^()]{{1,12}})\)\s*\.?|\(([{DIGITISH},\-]{{1,5}}?)[\]
                      r"|(?<=\s)[jJft\[{<]\s?(\d{1,2}(?:[,\-]\d{1,2})*)\)\s*\.?|(?<=\s)1([1-9])\)\s*\.?"
                      r"|(?<=\s)(\d{1,2}(?:,\s?\d{1,2}|-\d{1,2})*)\)\s*\.?"
                      # A linked head's whole count, longer than 12 characters:
-                     # "(3,4,2,3,5,3,4,2,3,4)" over five lights (Cyclops 103).
-                     r"|\((\d{1,2}(?:\s*[,\-]\s*\d{1,2}){5,})\)\s*\.?")
+                     # "(3,4,2,3,5,3,4,2,3,4)" over five lights (Cyclops 103), or two
+                     # answers' counts parted by ";" (Canberra Times 1986-10-17).
+                     r"|\((\d{1,2}(?:\s*[,;\-]\s*\d{1,2}){5,})\)\s*\.?")
 
 
 # ------------------------------------------------------------ the article

@@ -178,7 +178,9 @@ def separators(group_ids, by_id, enumeration, fill=None):
         start = 0
         for gid, length in lights:
             if start < at <= start + length:
-                out[gid].append({"at": at - start, "mark": sep})
+                mark = {"at": at - start, "mark": sep}
+                if mark not in out[gid]:  # a light two answers read again breaks at the same square
+                    out[gid].append(mark)
                 break
             start += length
         else:
