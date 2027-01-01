@@ -42,6 +42,33 @@ def test_a_look_at_one_loose_clue_settles_that_clue(tmp_path):
     assert got is None and "no one line of the loose clues has its words" in why, why
 
 
+def test_a_look_settles_a_loose_line_one_reader_has_wrong_or_not_at_all(tmp_path):
+    def texts(one, two, look=None):
+        folder = tmp_path / str(len(list(tmp_path.iterdir())))
+        at = {n: folder / n for n, text in (("one", one), ("two", two), ("opus", look)) if text}
+        for name, text in zip(("one", "two", "opus"), (one, two, look)):
+            if text:
+                at[name].mkdir(parents=True)
+                (at[name] / "p.loose").write_text(text, encoding="utf-8")
+        got, why = typed.loose_lines({n: at[n] for n in ("one", "two")}, {n: d for n, d in at.items() if n == "opus"}, "p")
+        return why or [line["clue"]["text"] for line in got]
+    first, ell, figure, torn = "= F = 2L\n", "= k + l = C\n", "= k + 1 = C\n", "= k + [?] = C\n"
+    right = ["F = 2L", "k + 1 = C"]
+    assert "differ on the loose clues [2]" in texts(first + figure, first + ell)
+    assert texts(first + figure, first + ell, figure) == right    # two of three have the figure
+    assert "no one line" in texts(first + figure, first + ell, "= k + 7 = C\n")
+    assert "no whole clue line" in texts(first + torn, first + figure)
+    assert texts(first + torn, first + figure, figure) == right
+    assert "differ on the loose clues [2]" in texts(first + torn, first + figure, first + ell)
+    assert "differ on the loose clues [2]" in texts(first + torn, first + figure, first)    # one reading of it is not two
+    assert texts(first, first + figure, first + figure) == right    # one reader lost the end of the list
+    # a prime and a minus typed on other keys are the same signs, and kept as the signs; another letter is not
+    assert texts("= B'—G = 2\n", "= B\u2032 \u2212 G = 2\n") == ["B\u2032 \u2212 G = 2"]
+    assert "differ" in texts("= B'—G = 2\n", "= H\u2032 \u2212 G = 2\n")
+    assert "differ" in texts("= B—G = 2\n", "= B\u2032 \u2212 G = 2\n")
+    assert "typed" in texts("= G = 9\n", first + figure, first + figure)    # its one line is not the list's first
+
+
 def test_a_label_naming_a_light_with_no_line_goes_to_the_link():
     clues = {"16-across": ("(16, 35) On the old road", "9"), "2-down": ("(16, 35) Stone", "5")}
     off = typed.silent_labels_off(clues, [["16-across", "35-across"]], ["35-across"])

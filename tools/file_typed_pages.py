@@ -4051,8 +4051,9 @@ def lettered_fill(clues, rows):
     return None if said == cells else f"held: the clues count {said} letters and the grid's lights {cells}"
 
 
-def loose_of(path):
-    """(the clue lines a reader's .loose file holds, as `offGrid` items, None), or (None, why); (None, None) with no file."""
+def loose_of(path, part=False):
+    """(the clue lines a reader's .loose file holds, as `offGrid` items, None), or (None, why); (None, None) with no file.
+    With `part`, a line holding what its reader could not make out is {"unread": True}."""
     import dashes
     import quotes
     if not path.exists():
@@ -4061,6 +4062,10 @@ def loose_of(path):
     plain, forms = typed_forms.read_loose(path.read_text(encoding="utf-8"))
     for line in filter(None, plain):
         m = LOOSE.match(line)
+        if part and m and m.group(1) != "#" and unread(line.replace(f"[{m.group(3)}]", "", 1)):
+            out.append({"unread": True, "clue": {"text": ""}})
+            at, heading = at + 1, None
+            continue
         if not m or unread(line.replace(f"[{m.group(3)}]", "", 1)):
             return None, f"no whole clue line: {line[:80]!r}"
         kind, after, label, text = m.groups()
@@ -4084,6 +4089,19 @@ def loose_of(path):
     return (out, None) if out and not heading else (None, "a title over no line" if heading else "no clue line")
 
 
+def short_list(said):
+    """`said` ({reader: its clue lines}) with the lines a reader left off the end of its list as {"unread": True}, where two or more
+    others typed a longer list of one length and all but one in ten of its lines stand in the same places in each of those, their
+    labels apart (Listener 2014: a second column under other numerals). Else as it is."""
+    words = lambda line: re.findall(r"\w+", line["clue"]["text"])
+    most = max(map(len, said.values()))
+    full = [lines for lines in said.values() if len(lines) == most]
+    alike = lambda lines: all(10 * sum(words(a) != words(b) for a, b in zip(lines, other)) <= len(lines) for other in full)
+    return said if len(full) < 2 else {
+        name: [*lines, *[{"unread": True, "clue": {"text": ""}}] * (most - len(lines))] if len(lines) < most and alike(lines) else lines
+        for name, lines in said.items()}
+
+
 def one_label(lines):
     """The two or more readings `lines` of one clue line with their labels alike, where all that parts them is the bracket or full
     stop the page prints after each and one reader left out: "b)" and "b", "1." and "1" (Listener 3179)."""
@@ -4096,14 +4114,18 @@ def one_label(lines):
 SUM_SPACES = re.compile(r" *([-+/=\u00d7\u00f7<>]) *")
 
 
+SUM_DASH = re.compile("[\u2012-\u2015\u2212]")
+
+
 def unspaced_quotes(line):
     """A loose line with the space on either side of each quote mark and ellipsis, before a stop ("given up ; try") and
     inside a bracket ("41D (2) )." for "41D (2)).", Listener 1616), left out: what two readings of it compare on. A line with
     no answer of its own is a sum or the like, whose signs mean the same however they are spaced ("D / (D-a)" and "D/(D-a)",
-    Listener 3464): no space beside a sign counts there. One between two letters or figures always does ("A B", "AB")."""
+    Listener 3464): no space beside a sign counts there. One between two letters or figures always does ("A B", "AB"). Nor does
+    the key a reader had for a sign: a prime typed "'" or "\u2032", a minus typed as any dash (Listener 2014)."""
     text = re.sub(r""" *(['"\u2026]) *| +(?=[;:?!)\]])|(?<=[(\[]) +""", r"\1", line["clue"]["text"])
     if line.get("noAnswer"):
-        text = SUM_SPACES.sub(r"\1", text)
+        text = SUM_SPACES.sub(r"\1", SUM_DASH.sub("-", text.replace("\u2032", "'")))
     return json.dumps({**line, "clue": {**line["clue"], "text": text}}, sort_keys=True)
 
 
@@ -4150,10 +4172,11 @@ def clues_elsewhere(dirs, looks, stem, unsaid, lights, bare, agreed):
 def loose_lines(folders, looks, stem, one_reader=False):
     """(page `stem`'s clue lines, None), or (None, why): each line as two of the readers' files (`folders`, {name: folder};
     `looks`, a closer look's) hold it, letter for letter, or with `one_reader` as the only one does. (None, None) where no
-    reader typed a .loose file."""
-    said = {}
+    reader typed a .loose file. Beside a closer look, a line one reader could not make out, or left off the end of its list
+    (short_list), is no reading of that line: two others must still have it alike."""
+    said, looked = {}, any((d / f"{stem}.loose").exists() for d in looks.values())
     for name, folder in (*folders.items(), *((f"look {n}", d) for n, d in looks.items())):
-        lines, why = loose_of(folder / f"{stem}.loose")
+        lines, why = loose_of(folder / f"{stem}.loose", part=looked and name in folders)
         if why:
             return None, f"held: {name}: {why}"
         if lines:
@@ -4168,15 +4191,20 @@ def loose_lines(folders, looks, stem, one_reader=False):
     for name in [n for n in said if n.startswith("look ") and len(said[n]) < most]:
         whole = [lines for n, lines in said.items() if not n.startswith("look ")]
         for line in said.pop(name):
-            at = {tuple(k for k, other in enumerate(lines, 1) if bare(other) == bare(line)) for lines in whole}
+            # a line whose words the readers typed two ways stands where the one who has the look's words has it
+            at = {tuple(k for k, other in enumerate(lines, 1) if bare(other) == bare(line)) for lines in whole} - {()}
             if len(at) != 1 or len(places := next(iter(at))) != 1:
                 return None, f"held: {name}: no one line of the loose clues has its words: {line['clue']['text'][:60]!r}"
             votes[places[0]].append(line)
+    said = short_list(said) if looked else said
     if len({len(lines) for lines in said.values()}) > 1:
         return None, f"held: the readers typed {({n: len(lines) for n, lines in said.items()})} loose clues"
     out, differ = [], []
     for k, typed in enumerate(zip(*said.values(), strict=True), 1):
-        typed = one_label([*typed, *votes[k]])
+        typed = one_label([line for line in (*typed, *votes[k]) if not line.get("unread")])
+        if not typed:
+            differ.append(k)
+            continue
         # line ends are compared apart from the words: a reading that typed none says nothing of them
         ends = {tuple(typed_forms.left(line["clue"]["text"][at:]) for at in line["clue"]["breaks"])
                 for line in typed if "breaks" in line["clue"]}
@@ -4188,12 +4216,15 @@ def loose_lines(folders, looks, stem, one_reader=False):
         same = [line for line, other in zip(typed, keys) if other == key]
         fewest = min(map(loose_quotes, same))
         kept = [line for line in same if loose_quotes(line) == fewest]
-        if all(line.get("noAnswer") for line in kept):  # a sum spaced two ways: as the reader who left the fewest spaces has it
+        if all(line.get("noAnswer") for line in kept):  # a sum typed with the prime and minus signs themselves, where one reader has them
+            signs = max(len(re.findall("[\u2032\u2212]", line["clue"]["text"])) for line in kept)
+            kept = [line for line in kept if len(re.findall("[\u2032\u2212]", line["clue"]["text"])) == signs]
+            # a sum spaced two ways: as the reader who left the fewest spaces has it
             closest = min(line["clue"]["text"].count(" ") for line in kept)
             kept = [line for line in kept if line["clue"]["text"].count(" ") == closest]
         best = max(kept, key=kept.count)
         # the same words spaced two ways: only the one whose quotes pair better than the other's is taken
-        if len(typed) > 1 and (len(same) < 2 or any(line != best and kept.count(line) == kept.count(best) for line in kept)):
+        if (looked or len(typed) > 1) and not one_reader and len(same) < 2 or len(typed) > 1 and (len(same) < 2 or any(line != best and kept.count(line) == kept.count(best) for line in kept)):
             differ.append(k)
         if len(ends) == 1:
             best = {**best, "clue": {**best["clue"], "breaks": typed_forms.placed_ends(best["clue"]["text"], *ends)}}

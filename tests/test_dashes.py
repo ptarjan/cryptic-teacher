@@ -246,7 +246,8 @@ check("doubled apostrophe: leaf and indicator", ["Guardian's", "it's"],
 clean = {"entries": [{"clue": {"text": "Guardian's big bird"}}]}
 check("doubled apostrophe: clean puzzle returned as is", True, quotes.straighten(clean) is clean)
 
-for text in ("= (r \u2212 3)\u2075 \u2212 (r \u2212 4)\u2075", "A \u2212 B", "9 \u2212 1", "\u03b2 \u2212 \u03b3 + \u03b1"):
+for text in ("= (r \u2212 3)\u2075 \u2212 (r \u2212 4)\u2075", "A \u2212 B", "9 \u2212 1", "\u03b2 \u2212 \u03b3 + \u03b1",
+             "abcd = (d \u2212 c + b \u2212 a)\u00b3", "c \u2212 c reversed = 2628"):
     check(f"a minus in a sum: {text}", text if text != "A \u2212 B" else "A \u2014 B", dashes.mapped(text)[0])
 check("a minus typed for a dash in words", "Took 9 \u2014 perhaps", dashes.mapped("Took 9 \u2212 perhaps")[0])
 
