@@ -47,14 +47,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -4014,6 +4014,95 @@ def snakes_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: What a `chequers` page (Listeners 1101 and 1133) says of its two sets of lights, and which word of the second ends at which letter.
+CHEQUERS = re.compile(r"\bgo\s+direct\s+from\s+one\s+number\s+to\s+the\s+other\b.*\binserted\s+in\s+alternate\s+squares\s+along\s+the\s+spiral\b"
+                      r".*\bbeginning\s+at\s+the\s+first\s+blank\s+square\b.*\bthe\s+(last|penultimate)\s+word\s+of\s+this\s+set\s+"
+                      r"(?:finishes|ends)\s+in\s+the\s+square\s+([A-Z])\b.*\bsum\s+of\s+the\s+letters\s+is\s+given\b", re.I | re.S)
+
+
+def chequer_squares(lengths, spiral):
+    """The squares of each of the words of `lengths` in turn, laid in alternate squares of `spiral` from the first blank one, or None where
+    one would pass the end of the spiral or fall on a square already filled."""
+    filled, out = set(), []
+    for n in lengths:
+        at = next((k for k in range(len(spiral)) if k not in filled), len(spiral))
+        run = range(at, at + 2 * n, 2)
+        if not n or run[-1] >= len(spiral) or filled & {*run}:
+            return None
+        filled |= {*run}
+        out.append([spiral[k] for k in run])
+    return out
+
+
+def straight_from(a, b):
+    """The squares from `a` straight to `b`, across, down or aslant; None where no such line joins them."""
+    (x, y), (u, v) = a, b
+    far = max(abs(u - x), abs(v - y))
+    if not far or {abs(u - x), abs(v - y)} - {0, far}:
+        return None
+    return [(x + (u - x) // far * i, y + (v - y) // far * i) for i in range(far + 1)]
+
+
+def chequers_faults(puzzle):
+    """What is wrong with a `chequers` page, solved or not: its preamble says CHEQUERS. A line named by pairs of printed numbers, "2-8, 11-10",
+    runs straight from the first of each pair to the second, and the figures after its clue are the count of those squares and the sum of its
+    letters, A = 1; one with no answer names a part of another. The rest are A, B, C ..., each with its sum alone, and " (R)" where it goes in
+    reversed. Once solved, these fill the one clockwise spiral from A, each in alternate squares from the first blank one, and the word the
+    preamble names ends at its letter. The page leaves no choice of squares, and every word has its sum to answer to."""
+    said = CHEQUERS.search(preamble_grants.stated(puzzle))
+    if not said:
+        return ["openGrid chequers: the preamble does not say that one set of lights goes from number to number and the other in alternate "
+                "squares along the spiral, and where that one ends"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way", "ownNames"}):
+        return [f"openGrid chequers: takes no `{odd[0]}`"]
+    size = cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    printed = {name: (m["x"], m["y"]) for m in puzzle.get("marked") or [] for name in (m.get("text") or "").split()}
+    spiral = next(run for run in spirals(size) if run[0] == (0, 0) and run[1] == (1, 0)) if cols > 1 < rows else []
+    if not spiral or [printed.get("A"), printed.get("B"), printed.get(said[2])] != [*spiral[:2], spiral[-1]]:
+        return [f"openGrid chequers: no clockwise spiral goes from the square A by B to the square {said[2]}"]
+    sets, parts_of, wanted = ([], []), [], []
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        label = (item.get("label") or "").strip()
+        ends = [[printed.get(n) for n in pair.split("-")] for pair in label.split(", ")]
+        runs_ = [straight_from(*pair) if len(pair) == 2 and None not in pair else None for pair in ends]
+        figures = [int(n) for n in re.findall(r"\d+", (re.search(r"\(([^()]*)\)$", (item.get("clue") or {}).get("text") or "") or [""])[0])]
+        if unlaid(item):
+            wanted.append((k, label))
+        elif None not in runs_:
+            run = [sq for part in runs_ for sq in part]
+            if len(figures) < 2 or len(run) not in figures[:2]:
+                return [f"openGrid chequers: line {k}: {label} has {len(run)} squares, and its clue ends with {figures[:2]}"]
+            parts_of += label.split(", ")
+            sets[0].append((k, item, run, figures[1 - figures[:2].index(len(run))]))
+        elif (m := re.fullmatch(r"([A-Z])( \(R\))?", label)) and m[1] == chr(ord("A") + len(sets[1])) and len(figures) == 1:
+            sets[1].append((k, item, bool(m[2]), figures[0]))
+        else:
+            return [f"openGrid chequers: line {k}: its label is neither pairs of printed numbers in straight lines nor the next letter, with its sum"]
+    if stray := [k for k, label in wanted if label not in parts_of]:
+        return [f"openGrid chequers: line {stray[0]} has no answer, and its label is no part of another's"]
+    if not all(sets):
+        return ["openGrid chequers: it wants lines from number to number and lines along the spiral"]
+    every = [*sets[0], *sets[1]]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for _, item, _, _ in every):
+        return []
+    words = [item.get("solution") or "" for _, item, _, _ in every]
+    out = [f"openGrid chequers: line {k}: the letters of {word or 'no answer'} do not come to {total}"
+           for (k, _, _, total), word in zip(every, words) if sum(ord(c) - 64 for c in word) != total]
+    laid = chequer_squares([len(word) for word in words[len(sets[0]):]], spiral)
+    if out or not laid or sum(map(len, laid)) != len(spiral):
+        return out or ["openGrid chequers: the words of the letters do not fill the spiral, each in alternate squares from the first blank one"]
+    if laid[-1 if said[1].lower() == "last" else -2][-1] != spiral[-1]:
+        return [f"openGrid chequers: the {said[1].lower()} word of the letters does not end at the square {said[2]}"]
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    squares = [*(run for _, _, run, _ in sets[0]), *(run[::-1] if back else run for run, (_, _, back, _) in zip(laid, sets[1]))]
+    for (k, item, _, _), word, run in zip(every, words, squares):
+        if item.get("path") != " ".join(f"{x},{y}" for x, y in run):
+            out.append(f"openGrid chequers: line {k}: its `path` is not the squares the page lays it in")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid chequers: line {k}: {word} does not read along its `path`")
+    return out
+
+
 #: What a `chain` page (Listener 1403) says of its one chain: the numbers of the squares it begins and ends at.
 CHAIN = re.compile(r"\bchain\s+beginning\s+at\s+square\s+(\d+),?\s+proceeding\s+clockwise,?\s+and\s+culminating\s+at\s+square\s+(\d+)", re.I)
 
@@ -5661,6 +5750,8 @@ def faults(puzzle):
         return out or golf_faults(puzzle)
     if way_of(puzzle) == "chain":
         return out or chain_faults(puzzle)
+    if way_of(puzzle) == "chequers":
+        return out or chequers_faults(puzzle)
     if way_of(puzzle) == "pipes":
         return out or pipes_faults(puzzle)
     if way_of(puzzle) == "turns":

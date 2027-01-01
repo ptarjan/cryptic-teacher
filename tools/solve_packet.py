@@ -341,6 +341,10 @@ OPEN_WAYS = {
               "to the left. Each list is one player's throws from square 1: a word takes the squares after the word before. A Ladder-word "
               "starts on the last square of the word before and goes straight up; a Snake-word starts there and goes a row down at each "
               "step, one column to either side. State each line's squares.",
+    "chequers": "A line named by pairs of numbers runs straight from the first of each pair to the second, and the figures after its "
+                "clue are its length and the sum of its letters, A = 1. The lines A, B, C and so on, with their sum alone, go along the "
+                "clockwise spiral from the top left square, each in alternate squares from the first blank one, and one marked (R) goes in "
+                "reversed. State each line's squares, in the order of its answer's letters.",
     "rounds": "Each row and column is three holes in order, end to end. The lines stand four to a hole, in hole order. State "
               "each line's squares.",
     "chessmen": "The top and bottom rows come first. Then each piece's words, in turn, each move starting on the last letter of "

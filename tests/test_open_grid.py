@@ -2910,6 +2910,36 @@ def test_a_chain_fills_one_clockwise_spiral_and_other_lines_join_numbered_square
     assert any("do not fill the spiral" in why for why in open_grid.chain_faults(page(chain=(("ABC", "0,0 1,0 2,0"), ("DEF", "2,1 2,2 1,2")))))
 
 
+def test_a_chequers_page_lays_its_letters_in_alternate_squares_of_the_spiral():
+    """Listeners 1101 and 1133: lights from number to number, and lights in alternate squares along the spiral, each with its letters' sum."""
+    said = ("Set A go direct from one number to the other. Set B are inserted in alternate squares along the spiral. The next light is inserted "
+            "in the same way beginning at the first blank square. The last word of this set finishes in the square W. "
+            "In order to assist the sum of the letters is given after each clue.")
+
+    def page(rows=("ABC", "HID", "GFE"), preamble=said, **lines):
+        laid = {"1-2": ("ABC", "0,0 1,0 2,0", "x (3, 6)"), "1-2, 3-4": ("ABCGF", "0,0 1,0 2,0 0,2 1,2", "x (19, 5)"), "3-4": None,
+                "A": ("ACE", "0,0 2,0 2,2", "x (9)"), "B": ("BDF", "1,0 2,1 1,2", "x (12)"), "C (R)": ("IG", "1,1 0,2", "x (16)"),
+                "D": ("H", "0,1", "x (8)"), **lines}
+        marks = [{"x": x, "y": y, "text": t} for x, y, t in ((0, 0, "1 A"), (1, 0, "B"), (2, 0, "2"), (0, 2, "3"), (1, 2, "4"), (1, 1, "W"))]
+        return {"preamble": preamble, "openGrid": {"way": "chequers"}, "dimensions": {"cols": 3, "rows": 3}, "marked": marks,
+                "offGrid": [{"label": k, "solution": v[0], "path": v[1], "clue": {"text": v[2]}} if v else
+                            {"label": k, "noAnswer": True, "clue": {"text": "See 1-2"}} for k, v in laid.items()],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "solution": word}
+                            for y, word in enumerate(rows)]}
+    assert open_grid.chequer_squares([3, 3, 2, 1], "abcdefghi") == [["a", "c", "e"], ["b", "d", "f"], ["g", "i"], ["h"]]
+    assert open_grid.chequer_squares([3, 3, 3], "abcdefghi") is None
+    ending = page(preamble=said.replace("last", "penultimate"))
+    assert open_grid.chequers_faults(ending) == []
+    for told, puzzle in (("does not end at the square W", page()), ("does not say", page(preamble="A spiral.")),
+                         ("no clockwise spiral", page(preamble=said.replace("square W", "square B"))),
+                         ("has 3 squares", page(**{"1-2": ("ABC", "0,0 1,0 2,0", "x (4, 6)")})),
+                         ("do not come to 7", page(**{"1-2": ("ABC", "0,0 1,0 2,0", "x (3, 7)")})),
+                         ("neither pairs", page(E=("H", "0,1", "x"))), ("no part of another", page(**{"1-4": None}))):
+        assert told in open_grid.chequers_faults(puzzle)[0], (told, open_grid.chequers_faults(puzzle))
+    wrong = page(preamble=ending["preamble"], **{"C (R)": ("GI", "0,2 1,1", "x (16)")})
+    assert "the squares the page lays it in" in open_grid.chequers_faults(wrong)[0]
+
+
 def test_a_courses_line_is_two_lights_begun_beside_the_ends_of_the_last_two():
     """Listener 2960: the number in the diagram fixes where each light begins, and the bars where it ends."""
     said = ("The frame represents two 18-hole golf courses in each of which the 'tee' (first letter of each light) of each hole is adjacent to "

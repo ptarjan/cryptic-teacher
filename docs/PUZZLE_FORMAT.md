@@ -1171,6 +1171,11 @@ at another, which is one spiral over the grid. The lines with a number are the c
 give, and fill it one after another. A line named by two squares (`3-2`) runs straight from the first to the second. The
 numbers are `marked`, and each line states its `path`.
 
+`{"way": "chequers"}` (Listeners 1101 and 1133): a line named by pairs of printed numbers (`2-8, 11-10`) runs straight from the first of
+each pair to the second, and the figures after its clue are its squares and the sum of its letters (A = 1). The lines A, B, C ... have
+their sum alone; they go along the clockwise spiral from A, each in alternate squares from the first blank one, reversed where the label
+has `(R)`. The numbers are `marked`, and each line states its `path` (`open_grid.chequers_faults`).
+
 `{"way": "courses"}` (Listener 2960): the preamble has two golf courses, a clue being two clues run together, one to each, and each
 hole beginning beside the end of the one before. The barred diagram prints each line's number in two squares (`marked`), and a solved
 line's `path` is two whole lights, one from each (`open_grid.courses_faults`).

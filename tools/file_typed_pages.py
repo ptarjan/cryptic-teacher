@@ -10779,7 +10779,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     except ValueError as err:
         return None, f"held: {err}"
     way, own = ("", False) if said is True else (said.get("way", ""), "ownNames" in said)
-    own = own or way in ("cube", "tours")    # lists naming a light printed the other way "16R" (open_grid.cube_faults), or a knight's numbers (knight_tours)
+    own = own or way in ("cube", "tours", "chequers")    # lists naming a light printed the other way "16R" (open_grid.cube_faults), a knight's numbers (knight_tours), or two ends (open_grid.chequers_faults)
     if "spareTwos" in (said if way else ()):
         said["spareTwos"] = " ".join(words.split()) or True
     lines = open_lines(clues) if settled is None else settled
@@ -10801,7 +10801,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         lines, why = own_ways(lines, {two[1].strip().casefold(): "up", two[2].strip().casefold(): "down"})
         if why:
             return None, why
-    if way == "folds":    # the figures after a clue count colours, as its preamble says (open_grid.FOLD_WORDS), so they are its words
+    if way in ("folds", "chequers"):    # the figures after a clue count colours (open_grid.FOLD_WORDS), or its letters' sum, as the preamble says, so they are its words
         lines = [{**item, "clue": {**{k: v for k, v in item["clue"].items() if k != "enumeration"},
                                    "text": f"{item['clue']['text']} ({item['clue']['enumeration']})"}}
                  if "enumeration" in item["clue"] else item for item in lines]
