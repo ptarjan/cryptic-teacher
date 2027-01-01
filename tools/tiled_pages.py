@@ -5,7 +5,8 @@ The row is the puzzle's `board` (docs/PUZZLE_FORMAT.md) with, where the page has
 `headings`, over its clue lists in their order; `numbers`, {"12": [x, y]}, where each is printed; `blank`, as in the puzzle
 file; `marked`, the same; `lights`, {"12-across": [[x, y], ...]}, a light that does not run as `runs` has it; and `unclued`, the
 lights with no clue, each by its name or its cells. `noClueList` is a page of a diagram and a preamble alone. `embedded` is a
-`crossed` page whose numbered squares each have their word in the square and the four hexagons about it.
+`crossed` page whose numbered squares each have their word in the square and the four hexagons about it. `rounds` is one whose
+words go round the squares, {"Line 1": [1, 2, 3], ...}: each heading over the clues, and the squares its clues are for.
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
 import math
@@ -17,7 +18,7 @@ import nets
 import ring_lights
 import tiles
 
-READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles"}
+READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds"}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -104,6 +105,43 @@ def embedded(clues, preamble, grid, cols, rows):
         labels[y][x] = str(n)
         entries.append(light(n, "across", ring_lights.ring(x, y, rule), worded(clues[str(n)])))
     return {"startHidden": rule, "squareLabels": labels, "entries": entries}
+
+
+def rounds(clues, preamble, grid, cols, rows, typed_labels):
+    """A word in the four hexagons about each numbered square of a `crossed` net, which holds its number alone. The clues stand
+    under the headings of `rounds`, as many to each as it has squares and in no order; a square under none has no clue."""
+    if not re.search(r"\bclockwise\b", preamble, re.IGNORECASE):
+        raise Held("the preamble does not say the letters go clockwise")
+    wide, deep = cols // 2, rows // 2
+    under = grid["rounds"]
+    told = [n for of in under.values() for n in of]
+    if len(set(told)) != len(told) or not set(told) <= set(range(1, wide * deep + 1)):
+        raise Held("`rounds` names a square twice, or one the board has not")
+    if len(clues) != len(told):
+        raise Held(f"{len(clues)} clues for the {len(told)} squares of `rounds`")
+    rule = {"squares": "compass", "way": "clockwise"}
+    entries, labels = [], [[""] * cols for _ in range(rows)]
+    for n in range(1, wide * deep + 1):
+        j, i = divmod(n - 1, wide)
+        x, y = 2 * i + 1, 2 * j + 1
+        labels[y][x] = str(n)
+        entries.append(light(n, "across", ring_lights.ring(x, y, rule), {"lines": []} if n in told else {"missing": True}))
+    lines, rest = [], iter(clues.items())
+    for heading, of in under.items():
+        for k, n in enumerate(of):
+            name, clue = next(rest)
+            for said in typed_labels:
+                if name in said and not said[name].startswith(heading):
+                    raise Held(f"clue {name} is typed under {said[name]!r}, and `rounds` has it under {heading!r}")
+            letter = "" if name.startswith("unnumbered") else name.split("-")[0]
+            lines.append({**({"heading": heading} if not k else {}), **({"label": letter} if letter else {}),
+                          "clue": worded(clue), "among": [f"{m}-across" for m in of]})
+    return {"startHidden": rule, "squareLabels": labels, "entries": entries, "offGrid": lines, "looseClues": True}
+
+
+def without_headings(preamble, heads):
+    """`preamble` without the lines that are headings of the clue lists: one reader types them there, one with the clues."""
+    return "\n".join(line for line in preamble.split("\n") if line.strip().rstrip(":") not in heads)
 
 
 def headings(grid, *many):
@@ -309,7 +347,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles"} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds"} & set(grid))
 
 
 def triangle_board(spec):
@@ -429,7 +467,7 @@ def triangles(clues, preamble, grid, labels):
 def tiled_puzzle(typed, grid):
     """(the attributes and entries of the page, None), or (None, why it is held). `typed` {reader: {"clues", "labels", "preamble"}}."""
     import file_typed_pages   # which imports typed_boards, which imports this module
-    said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    said = {name: without_headings(t["preamble"], grid.get("rounds") or ()) for name, t in typed.items() if t.get("preamble")}
     preamble, _ = file_typed_pages.preamble_of(None, said)
     if not preamble:
         return None, "held: the typed preambles do not agree, or none is typed"
@@ -445,7 +483,7 @@ def tiled_puzzle(typed, grid):
     if blank := [k for k, (text, _) in clues.items() if not text]:
         return None, f"held: clue {blank[0]} has no words"
     labels, *others = [{k: v for k, v in (t.get("labels") or {}).items() if v} for t in typed.values()]
-    if any(o != labels for o in others):
+    if "rounds" not in grid and any(o != labels for o in others):
         return None, "held: the readers differ on the clues' labels"
     made = triangle_board(grid["triangles"])[0] if "triangles" in grid else {}
     grid = {**grid, **made}
@@ -461,6 +499,8 @@ def tiled_puzzle(typed, grid):
             raise Held(why)
         if "triangles" in grid:
             body = triangles(clues, preamble, grid, labels)
+        elif "rounds" in grid:
+            body = rounds(clues, preamble, grid, cols, rows, [labels, *others])
         else:
             form = embedded if grid.get("embedded") else FORMS.get(grid.get("net"))
             body = form(clues, preamble, grid, cols, rows) if form else barred(clues, preamble, grid, cols, rows, labels)
@@ -470,6 +510,8 @@ def tiled_puzzle(typed, grid):
             "squareLabels": [[""] * cols for _ in range(rows)], **body, "preamble": preamble,
             **{k: grid[k] for k in ("blank", "marked") if k in grid}}
     lit = {at for e in body["entries"] for at in groups.cells(e)} | {(c["x"], c["y"]) for u in body.get("unclued") or () for c in u["cells"]}
+    if "rounds" in grid:   # a numbered square holds its number alone
+        lit |= {(x, y) for y, row in enumerate(body["squareLabels"]) for x, label in enumerate(row) if label}
     dark = {(x, y) for y, row in enumerate(grid.get("blank") or ()) for x, ch in enumerate(row) if ch == "o"}
     if bare := sorted(set(tiles.corners(board, cols, rows)) - lit - dark, key=lambda at: at[::-1]):
         return None, f"held: no light has the cells {bare[:5]}"

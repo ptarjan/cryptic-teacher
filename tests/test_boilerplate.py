@@ -130,6 +130,7 @@ NAMING = [
     ("Today sees the award of the 2012 Turner Prize. Previous memorable and controversial entries (‘Turner (8) "
      "pieces’) are at 25a/8a, 2d/5d, 11d/6d and 21d"),
     "In celebration of World 2 Day",
+    "The names of twelve composers are to be found, of which 3 are French, 2 Hungarian, 1 American, 4 British, 1 German, 1 Spanish.",
 ]
 for text in NAMING:
     check(f"kept: {text[:40]}", boilerplate.strip(text) == text and not boilerplate.find(text), boilerplate.find(text))

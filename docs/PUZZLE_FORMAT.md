@@ -647,6 +647,8 @@ goes in which light to the solver, the line has the two as its `among` in place 
 must be one of theirs.
 Such a line may head one answer halved between two lights, `"label": "3-13", "lights": [["3-across", "13-across"]]`
 (Listener 1287); a light that another line names too is listed in the `shared` of each line that names it.
+A `rounds` row of `tools/data/listener_boards_eye.tsv`, `{"Line 1": [1, 2, 3], ...}`, is a `crossed` board whose words go in the four
+cells round each numbered square (Listeners 1132, 1316): each clue heading, and the squares its clues are for, in no order.
 A `triangles` row of `tools/data/listener_boards_eye.tsv` is a `tiles` board typed by corners for a triangle cut into triangles, a light
 round each (`tiled_pages.triangle_board`): `side`, `letters` on a side (1 or 2), `less` (triangles left out), `clued` (`own`, `heads` or
 `any`), `at` (where a triangle's number is printed, `corner` or `middle`), `groups` (parted by thicker lines), `words` (`[text, x, row]`

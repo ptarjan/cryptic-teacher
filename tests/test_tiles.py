@@ -232,6 +232,24 @@ body, why = tiled_pages.tiled_puzzle({"a": plain, "b": plain}, {"shape": "tiles"
 check("lines for no numbered triangle go among all the lights, of six cells where a side has two letters",
       why is None and [e["length"] for e in body["entries"]] == [6] * 4 and all(len(o["among"]) == 4 for o in body["offGrid"]))
 
+# Words round the numbered squares of a crossed net: the clues of a heading are for its squares, in no order.
+said = "Each word is entered clockwise at the four points of the compass round its numeral."
+words = {k: {"clue": "A clue", "enum": None} for k in ("a", "b", "a-2")}
+with_labels = {"clues": words, "labels": {"a": "GROUP 1-2 (a)", "a-2": "GROUP 4 (a)"}, "preamble": said}
+in_preamble = {"clues": words, "labels": {}, "preamble": said + "\nGROUP 1-2\nGROUP 4"}
+about = {"shape": "tiles", "net": "crossed", "size": [5, 5], "rounds": {"GROUP 1-2": [1, 2], "GROUP 4": [4]}}
+body, why = tiled_pages.tiled_puzzle({"a": with_labels, "b": in_preamble}, about)
+check("words round numbered squares are laid, whichever way a reader types the headings", why is None and body["preamble"] == said, why)
+if body:
+    check("each square's word has the four cells about it, and a square under no heading has no clue",
+          [e["length"] for e in body["entries"]] == [4] * 4 and [e["clue"].get("missing") for e in body["entries"]] == [None, None, True, None])
+    check("a heading's clues are among its own squares", [(o.get("heading"), o["label"], o["among"]) for o in body["offGrid"]] == [
+        ("GROUP 1-2", "a", ["1-across", "2-across"]), (None, "b", ["1-across", "2-across"]), ("GROUP 4", "a", ["4-across"])])
+odd = {**with_labels, "labels": {"a": "GROUP 4 (a)"}}
+check("a clue typed under another heading is refused", "is typed under" in tiled_pages.tiled_puzzle({"a": odd, "b": odd}, about)[1])
+check("a clue too few is refused", "3 clues for the 4 squares" in tiled_pages.tiled_puzzle(
+    {"a": with_labels, "b": with_labels}, {**about, "rounds": {"GROUP 1-2": [1, 2], "GROUP 4": [3, 4]}})[1])
+
 board, _, drawn = tiled_pages.triangle_board({"side": 5, "letters": 2, "clued": "own", "at": "middle"})
 low, high = (tuple(f(q[k] for q in board["points"]) for k in (0, 1)) for f in (min, max))
 

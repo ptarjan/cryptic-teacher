@@ -70,6 +70,9 @@ OPENING = re.compile(
     r"(?:^|(?<=[a-z,] )|(?<=(?<![\d.,])\d )|(?<=(?<![\d.,])\d\d ))(?<!\d by )[1-9]\d?"
     r"(?:\s+(?!(?i:across|acr|ac|down|dn|january|february|march|april|may|june|july|august|september|october|november|december)\b)"
     r"(?=[A-Z][a-z]|[AI] [a-z])|(?<=\d \d)(?=A [a-z])|(?<=\d \d\d)(?=A [a-z]))")
+#: A list that counts its kinds ("of which 3 are French, 2 Hungarian, 1 American, 4 British", listener-1112): no number in it
+#: opens a clue.
+COUNTED = re.compile(r"\bof (?:which|these|whom),? \d+ (?:are|is) \w+(?:,? (?:and )?\d+ [A-Z]\w+)+(?! [a-z])")
 #: A clue's count, "(7)" or "(3,4)".
 COUNT = re.compile(r"\(\d{1,2}(?:\s?[,–-]\s?\d{1,2})*\)")
 
@@ -77,7 +80,8 @@ COUNT = re.compile(r"\(\d{1,2}(?:\s?[,–-]\s?\d{1,2})*\)")
 def scraps(text):
     """Whether `text` holds clue lines, not a note: a clue's opening, and a second one or a clue's count beside it. A note
     naming clues ("7, 12 and 23 are of a kind", "at 29 Across") opens none."""
-    openings = len(OPENING.findall(text or ""))
+    text = COUNTED.sub(" ", text or "")
+    openings = len(OPENING.findall(text))
     return bool(openings) and openings + len(COUNT.findall(text)) >= 2
 
 
