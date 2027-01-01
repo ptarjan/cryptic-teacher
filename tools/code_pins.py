@@ -1391,6 +1391,10 @@ STANDS = {
     # words read only there, landed before this without a pin. Reasoned, not measured on kept results.
     "363850982cbbcffb": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "e0a8d9f72a9aff12": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # football._word_faults: what is asked of a ball's lights once they are solved (Listener 3617); every solved light of a ball was
+    # refused before, and an unsolved one reads as it did. No kept read or join changes. Reasoned, not measured.
+    "4164a2b9840ab018": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "5b4645421660fe34": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
