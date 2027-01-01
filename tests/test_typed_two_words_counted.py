@@ -22,6 +22,19 @@ def test_the_lights_one_way_make_a_text():
     assert not typed.ordered_way("Across lights: these are cars.", lights, across)
 
 
+def test_the_words_of_one_way_share_a_link_and_no_clue():
+    """times-1798: under ACROSS stands only "All the words are associated with the word "green."."""
+    said, lights = 'All the words are associated with the word "green."', {"1-across", "r3c1-across", "1-down", "2-down"}
+    across = {"1-across", "r3c1-across"}
+    assert typed.linked_way(said, lights, across) and typed.accounts_for(said, across, lights)
+    # an across light with a clue, a down light with none, a grid all of whose lights want a clue, or other words
+    assert not typed.linked_way(said, lights, {"1-across"})
+    assert not typed.linked_way(said, lights, across | {"1-down"})
+    assert not typed.linked_way(said, across, across)
+    assert not typed.linked_way("Not all the words are associated with green.", lights, across)
+    assert not typed.linked_way("Some of the words are associated with green.", lights, across)
+
+
 def test_two_words_each_with_its_count():
     clue = {"text": "athlete (7); agree (5).", "pairedCount": True}
     assert enumeration.word_by_word(clue, {3}) == (7, 5)

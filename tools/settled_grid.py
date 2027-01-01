@@ -336,7 +336,8 @@ def bent_lights(line, rows, lights, clued):
     """([[(y, x), ...], ...], None): the squares, in order, of each light the settled `line` says turns a corner, or (None, why).
     Its "bent" lists the squares each starts, turns and ends at, [[1, 0], [0, 0], [0, 3]]: every leg between two of them is
     a whole run between bars of `rows` (`lights`: {light: cells} of those with a name) that no clue of `clued` is for, and no run is two lights' (Listener 1712, whose
-    unclued lights run round the diagram: a run of two there is the end of one, past the corner)."""
+    unclued lights run round the diagram: a run of two there is the end of one, past the corner). A light that goes all the way round ends
+    on the square before its own first, which its last leg lacks of a whole run (Times 1,762's epitaph on the edge squares)."""
     import reconstruct_grid as rg
     runs = {frozenset(map(tuple, c)): (way, tuple(c[0])) for (_, way), c in rg.light_cells(rows).items()}
     runs.update((frozenset(c), k) for k, c in lights.items())
@@ -350,6 +351,8 @@ def bent_lights(line, rows, lights, clued):
             step = (v > y) - (v < y), (u > x) - (u < x)
             leg = [(y + step[0] * i, x + step[1] * i) for i in range(abs(v - y) + abs(u - x) + 1)]
             run = runs.get(frozenset(leg))
+            if run is None and len(points) > 4 and (v, u) == points[-1] and (v + step[0], u + step[1]) == points[0]:
+                run = runs.get(frozenset([*leg, points[0]]))
             if run is None or run in clued or run in used:
                 return None, (f"gate: a bent light's leg from {(y, x)} to {(v, u)} is "
                               f"{'no whole run of the settled grid' if run is None else 'a clued light' if run in clued else 'in two lights'}")

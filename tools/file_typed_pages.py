@@ -2793,6 +2793,7 @@ PERIMETER_WRITTEN = re.compile(
     r"|\bperipheral\s+(?:mis)?quotation\b[^.]{0,90}?\bgives\b"
     r"|\bperimeter\s+(?:quotation|message|phrase)\s+runs\b"
     r"|\brunning\s+(?:right\s+)?round\s+the\s+(?:[\w-]+\s+){0,5}perimeter,?\s+is\s+(?:[\w-]+\s+){1,3}quotation\b"
+    r"|\bclockwise\s+(?:along|round|around)\s+the\s+(?:outer|outside|border)\s+squares,?\s+(?:is|are)\s+(?:[\w-]+\s+){1,3}from\b"
     r"|\bcomplete\s+the\s+perimeter\b", re.I)
 
 #: Every other light has a clue, by the page's word: no count of its unclued lights it states can be the whole of them.
@@ -6311,15 +6312,16 @@ def beelzebub_headed(fa, d, leaf, number):
 def settled_numbering(copy_, line):
     """A daily's scan copy `copy_`, numbered as its grid's lights fall, as its settled `line` (grid_told) says the page
     prints it: each entry under its printed number, and a light of three squares or more the page gives no number out of
-    the entries into "unclued" and "unnumberedRuns". `copy_` as it is where the line names none, names a run of two or
-    a number off a light's start, or is not of its grid: the join's own gates judge those."""
+    the entries into "unclued" and "unnumberedRuns", those a light that turns a corner is made of as the one light it is
+    (corner_lights). `copy_` as it is where the line names none, names a run of two or a number off a light's start, has
+    such a light take in a numbered one, or is not of its grid: the join's own gates judge those."""
     import reconstruct_grid as rg
     rows, numbers = line["rows"], line["numbers"]
     lights = rg.light_cells(rows)
     blank = [(f"{n}-{d}", d, c) for (n, d), c in lights.items() if c[0] not in numbers]
     starts = {cells[0] for cells in lights.values()}
     own = {(e["position"]["y"], e["position"]["x"], e["direction"]): e["length"] for e in copy_["entries"]}
-    if not line["unnumbered"] or not blank or any(len(c) < 3 for *_, c in blank) or line["lone"] or line["bent"] \
+    if not line["unnumbered"] or not blank or any(len(c) < 3 for *_, c in blank) or line["lone"] \
             or line["beyond"] or set(numbers) - starts or not rg.in_order(numbers, ()) \
             or own != {(*c[0], d): len(c) for (_, d), c in lights.items()}:
         return copy_
@@ -6327,7 +6329,7 @@ def settled_numbering(copy_, line):
     to_usual = {f"{numbers[c[0]]}-{d}": f"{n}-{d}" for (n, d), c in lights.items() if c[0] in numbers}
     numbered_as_printed(puzzle, rows, to_usual, [lid for lid, *_ in blank])
     puzzle["unnumberedRuns"] = [{"x": c[0][1], "y": c[0][0], "direction": d, "length": len(c)} for _, d, c in blank]
-    return puzzle
+    return copy_ if corner_lights(puzzle, line["bent"]) else puzzle
 
 
 def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None, facts=None):
@@ -9303,6 +9305,21 @@ def ordered_way(preamble, lights, blank):
     return len(ways) == 1 and set(blank) == {k for k in lights if k.split("-")[1] in ways}
 
 
+#: All the words of a page that share one link, in place of the clues of one way ("All the words are associated with the
+#: word "green.", under the heading ACROSS of Times 1798, which clues its downs alone).
+WORDS_LINKED = re.compile(r"(?:^|[.:]\s+)all\s+(?:of\s+)?the\s+(?:words|answers|solutions|lights)\s+(?:are|have\s+been)\s+"
+                          r"(?:associated|connected|linked)\s+with\b", re.IGNORECASE)
+
+
+def linked_way(preamble, lights, blank):
+    """Whether the lights `blank` are all those one way, and no other, of a grid with lights both ways, under a `preamble`
+    that gives the words one link (WORDS_LINKED) in place of their clues. One clue that way, or one light the other way
+    with none, and the words do not say which lights have no clue."""
+    ways = {k.split("-")[1] for k in blank}
+    return (len(ways) == 1 and len({k.split("-")[1] for k in lights}) == 2 and bool(WORDS_LINKED.search(" ".join(str(preamble or "").split())))
+            and set(blank) == {k for k in lights if k.split("-")[1] in ways})
+
+
 def unsaid(preamble, lights, bare, agreed):
     """Those of the lights `bare`, which no clue is typed for, that the `preamble` does not account for: it says what one
     of them is (told_of_light), or names or counts them (accounts_for), or, over a grid two readers drew alike
@@ -9353,7 +9370,7 @@ def accounts_for(preamble, blank, lights, runs=()):
     text = quotes.straight(" ".join(str(preamble or "").split()))
     listed = plain_lights(text)
     if blank and (clued_above(listed, lights) == set(blank) or second_answers(text, lights, blank)
-                  or ordered_way(text, lights, blank) or lights_by_part(text, blank) == set(blank)):
+                  or ordered_way(text, lights, blank) or linked_way(text, lights, blank) or lights_by_part(text, blank) == set(blank)):
         return True
     for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)

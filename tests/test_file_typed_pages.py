@@ -5947,6 +5947,36 @@ def test_a_daily_with_a_light_its_page_leaves_unnumbered_is_numbered_as_the_sett
     assert typed.settled_numbering(copy_, {**line, "unnumbered": set()}) is copy_
 
 
+def test_a_daily_with_an_unclued_light_round_its_edge_files_it_as_one_light():
+    """times-1762: an epitaph runs clockwise from the star in the top right corner to the square before it."""
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    lights = reconstruct_grid.light_cells(rows)
+    copy_ = {"entries": [{"number": n, "direction": d, "position": {"x": x, "y": y}, "length": 5, "clue": {"text": "-"}}
+                         for (n, d), ((y, x), *_) in lights.items()]}
+    ring = [(y, 4) for y in range(5)] + [(4, x) for x in (3, 2, 1, 0)] + [(y, 0) for y in (3, 2, 1, 0)] + [(0, x) for x in (1, 2, 3)]
+    sides = {(0, 0, "across"), (0, 0, "down"), (0, 4, "down"), (4, 0, "across")}
+    line = {"rows": rows, "numbers": {(0, 2): 1, (2, 0): 2}, "unnumbered": sides, "lone": set(),
+            "bent": {tuple(ring): sorted(((y, x), d) for y, x, d in sides)}, "beyond": {}}
+    got = typed.settled_numbering(copy_, line)
+    assert [(e["number"], e["direction"]) for e in got["entries"]] == [(2, "across"), (1, "down")]
+    assert got["unclued"] == [{"cells": [{"x": x, "y": y} for y, x in ring]}]
+    # a side the page numbers is a light of its own, and the ring does not take it in
+    assert typed.settled_numbering(copy_, {**line, "numbers": {(0, 0): 1, (0, 2): 2, (2, 0): 3}}) is copy_
+
+
+def test_an_epitaph_along_the_outer_squares_is_the_perimeters_and_no_other_light():
+    """times-1762's N.B. accounts for the four lights of the edge, and for nothing else left without a clue."""
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    lights = {f"{n}-{d}": c for (n, d), c in reconstruct_grid.light_cells(rows).items()}
+    edge = {k for k, c in lights.items() if all(y in (0, 4) or x in (0, 4) for y, x in c)}
+    said = ("Starting from * in the top right-hand corner, and continuing clockwise along the outer squares, are two lines "
+            "from a well-known epitaph.")
+    assert len(edge) == 4 and typed.perimeter_unclued(rows, lights, edge, said)
+    assert not typed.perimeter_unclued(rows, lights, {*edge, *lights}, said)
+    assert not typed.perimeter_unclued(rows, lights, sorted(edge)[1:], said)
+    assert not typed.perimeter_unclued(rows, lights, edge, "The outer squares are easy. Read clockwise.")
+
+
 def test_a_daily_of_several_diagrams_holds_each_diagram_to_a_grids_rules():
     """telegraph-16914: two grids side by side are no half-turn symmetric rectangle; each alone must be a grid."""
     one = [".........", ".#.#.#.#."] * 4 + ["........."]

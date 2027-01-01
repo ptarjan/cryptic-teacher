@@ -144,6 +144,17 @@ TURNS = {"bent": [[[0, 0], [0, 2], [2, 2]]]}
 PATH = [(0, 0), (0, 1), (0, 2), (1, 2), (2, 2)]
 check("a light that turns a corner is its two runs", sg.bent_lights(TURNS, PLAIN, RUNS, {"4-across"}), ([PATH], None))
 check("they are named by their first squares", sg.legs([PATH[::-1]]), {((0, 0), "across"), ((0, 2), "down")})
+OPEN = ["...", ".#.", "..."]
+SIDES = {"1-across": [(0, 0), (0, 1), (0, 2)], "1-down": [(0, 0), (1, 0), (2, 0)], "2-down": [(0, 2), (1, 2), (2, 2)], "3-across": [(2, 0), (2, 1), (2, 2)]}
+RING = [[0, 2], [2, 2], [2, 0], [0, 0], [0, 1]]
+ROUND = [(0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (1, 0), (0, 0), (0, 1)]
+check("a light all the way round ends beside its first square", sg.bent_lights({"bent": [RING]}, OPEN, SIDES, ()), ([ROUND], None))
+check("its last leg is still the whole run", sg.legs([ROUND]), {((0, 0), "across"), ((0, 0), "down"), ((0, 2), "down"), ((2, 0), "across")})
+for what, rows, bent, clued, why in (
+        ("one that stops beside another square than its first is a part of a run", PLAIN, [[1, 2], [2, 2], [2, 0], [0, 0], [0, 1]], (), "no whole run"),
+        ("the run a ring ends in has no clue", OPEN, RING, {"1-across"}, "a clued light"),
+        ("nor is it the ring's own first leg", OPEN, [[0, 0], [0, 2], [2, 2], [2, 0], [1, 0]], {"1-down"}, "a clued light")):
+    check(what, why in (sg.bent_lights({"bent": [bent]}, rows, SIDES, clued)[1] or ""), True)
 for what, bent, clued, why in (
         ("no clue may be for one of its runs", TURNS["bent"], {"3-down"}, "a clued light"),
         ("a leg is a whole run", [[[0, 0], [0, 1], [2, 1]]], (), "no whole run"),
