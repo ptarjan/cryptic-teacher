@@ -933,6 +933,10 @@ letter", where "the first of each pair of clues leads to the light which begins 
 indicated by the co-ordinates of the squares in which they (respectively) start and finish". `edgeLabels` letter the rows (left) and columns (top).
 Each solved line states its `path`: the two lines of a letter go forward and share its squares between them; a label "ej-an" runs from row e,
 column j to row a, column n. The proof pays only for how each pair shares (`open_grid.superimposed_faults`).
+`{"way": "elbow"}` (Listener 2213): "Each answer is split between two lights, a horizontal (numbered) and a vertical. Half the answers
+begin horizontally, left to right, and end vertically downwards; the rest begin vertically upwards and end horizontally, right to left", which
+the preamble has to say, on a barred diagram. Each solved line states its `path`; each down light serves one line and half go each way
+(`open_grid.elbow_faults`).
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

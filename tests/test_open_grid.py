@@ -2392,3 +2392,21 @@ def test_superimposed_lines_share_their_rows_between_them():
     slant = [*laid[:-1], ("ac-bd", "CO", "0,0 0,1")]
     assert any("not the diagonal its label gives" in why for why in open_grid.superimposed_faults(page(slant)))
     assert not [why for why in open_grid.superimposed_faults(page()) if "openGrid superimposed" in why]
+
+
+def test_an_elbow_line_is_the_light_at_its_number_and_a_down_one():
+    """Listener 2213: the bars fix every light, so a line chooses only its way and its down light."""
+    said = ("Each answer is split between two lights, a horizontal (numbered) and a vertical. Half the answers begin horizontally, left "
+            "to right, and end vertically downwards; the rest begin vertically upwards and end horizontally, right to left.")
+
+    def page(laid=(("1", "CAAT", "0,0 1,0 1,0 1,1"), ("2", "TOTO", "0,1 0,0 1,1 0,1")), **change):
+        return {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "elbow"}, "bars": ["..", ".."], "squareLabels": [["1", ""], ["2", ""]],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("CA", "OT"))],
+                "offGrid": [{"label": k, "clue": {"text": "x"}, "solution": word, "path": path} for k, word, path in laid], **change}
+
+    assert open_grid.bar_runs((2, 2), ["r.", ".."], False) == [[(0, 1), (1, 1)]]
+    assert any("does not say that each answer is split" in why for why in open_grid.elbow_faults(page(preamble="")))
+    wrong = open_grid.elbow_faults(page(laid=(("1", "CAOT", "0,0 1,0 0,1 1,1"),)))
+    assert any("does not go by its `path`" in why for why in wrong), wrong

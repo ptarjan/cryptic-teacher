@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3048,6 +3048,72 @@ def superimposed_faults(puzzle):
     return out or unproved(called, laid, total, own, beside=list(slants.values()))
 
 
+#: An `elbow` page (Listener 2213): each answer is a horizontal light and a vertical one of the barred diagram.
+ELBOW = re.compile(r"\beach\s+answer\s+is\s+split\s+between\s+two\s+lights,\s+a\s+horizontal\s+\(numbered\)\s+and\s+a\s+vertical\.\s+half\s+the\s+"
+                   r"answers\s+begin\s+horizontally,\s+left\s+to\s+right,\s+and\s+end\s+vertically\s+downwards;\s+the\s+rest\s+begin\s+vertically\s+"
+                   r"upwards\s+and\s+end\s+horizontally,\s+right\s+to\s+left\b", re.I)
+
+
+def bar_runs(size, bars, down):
+    """The barred diagram's lights of two squares or more, across or (`down`) down."""
+    (cols, rows), out = size, []
+    for line in range(cols if down else rows):
+        run = []
+        for at in range(rows if down else cols):
+            sq = (line, at) if down else (at, line)
+            if run and walled(run[-1], sq, bars):
+                out.append(run)
+                run = []
+            run.append(sq)
+        out.append(run)
+    return [run for run in out if len(run) > 1]
+
+
+def elbow_faults(puzzle):
+    """What is wrong with an `elbow` page, solved or not: its preamble says ELBOW and its diagram has bars. Once solved, each line's
+    `path` is the across light that starts at its number and then a down light, or that down light upwards and then the across
+    light backwards; each down light serves one line, and half the lines go each way. So the proof (unproved) pays only for the
+    way each line goes and which down light of the length left over it takes."""
+    if not ELBOW.search(preamble_grants.stated(puzzle)):
+        return ["openGrid elbow: the preamble does not say that each answer is split between a numbered horizontal light and a vertical"]
+    bars = puzzle.get("bars")
+    if not bars:
+        return ["openGrid elbow: the diagram has no bars to bound its lights"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid elbow: takes no `{odd[0]}`"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    numbered = {name: (x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, name in enumerate(row) if name}
+    across = {run[0]: run for run in bar_runs(size, bars, False)}
+    downs = bar_runs(size, bars, True)
+    out, called, laid, own, used, ways = [], [], [], [], [], []
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        flat = across.get(numbered.get(item.get("label")))
+        fits = [] if not flat else [d for d in downs if len(d) == len(word) - len(flat)]
+        took = [(way, d) for d in fits for way, path in enumerate((flat + d, d[::-1] + flat[::-1])) if path == run]
+        if not took:
+            out.append(f"openGrid elbow: line {k}: {word or 'no answer'} does not go by its `path` along the light at its number and "
+                       "then a down one, as the preamble says")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid elbow: line {k}: {word} does not read along its `path`")
+        else:
+            ways.append(took[0][0])
+            used.append(took[0][1][0])
+            called.append(f"line {k} {word}")
+            laid.append(run)
+            own.append(1 + log2(len(fits)))
+    if not out and (len(used) != len(set(used)) or len(set(used)) != len(downs)):
+        out.append("openGrid elbow: each down light serves one line")
+    if not out and abs(ways.count(0) - ways.count(1)) > len(lines) % 2:
+        out.append("openGrid elbow: half the answers go each way")
+    return out or unproved(called, laid, sum(own), own)
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -3735,6 +3801,8 @@ def faults(puzzle):
         return out or bend_faults(puzzle)
     if way_of(puzzle) == "maze":
         return out or maze_faults(puzzle)
+    if way_of(puzzle) == "elbow":
+        return out or elbow_faults(puzzle)
     if way_of(puzzle) == "superimposed":
         return out or superimposed_faults(puzzle)
     if way_of(puzzle) == "boustrophedon":
