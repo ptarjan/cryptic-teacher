@@ -232,6 +232,8 @@ ness = lambda ans, text="Topical pet-name for northern lacustrine monster", **kw
     {**hw, "entries": [{**hw["entries"][0], "length": 6, "clue": {"text": text, "enumeration": "6"}}]},
     {"15-across": ans}, {"15-across": text}, {}, **kw)
 check("a word entered backwards with no from is refused, naming it", '"from": "NESSIE"' in "".join(ness("EISSEN")))
+check("a row of squares of an openGrid is no answer to turn", not apply_solution.check_backwards(
+    {**hw, "openGrid": {"way": "courses"}, "entries": [{**hw["entries"][0], "length": 6, "clue": {"lines": []}}]}, {"15-across": "EISSEN"}, {}, {}))
 check("one the clue says is turned passes", not ness("EISSEN", "Lacustrine monster going backwards"))
 check("one the clue's own letters spell passes", not ness("EISSEN", "Some of the leis, senna"))
 check("the word forwards passes", not ness("NESSIE"))

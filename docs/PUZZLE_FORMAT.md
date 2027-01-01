@@ -968,6 +968,18 @@ at another, which is one spiral over the grid. The lines with a number are the c
 give, and fill it one after another. A line named by two squares (`3-2`) runs straight from the first to the second. The
 numbers are `marked`, and each line states its `path`.
 
+`{"way": "courses"}` (Listener 2960): the preamble has two golf courses, a clue being two clues run together, one to each, and each
+hole beginning beside the end of the one before. The barred diagram prints each line's number in two squares (`marked`), and a solved
+line's `path` is two whole lights, one from each (`open_grid.courses_faults`).
+
+`{"way": "pipes"}` (Listener 3009): three pipes run from inlets in the top edge to outlets in the bottom one, twice through every
+square, and each letter of the alphabet stands for one of three ways they run there. The clues are in three lists, a pipe's each. Each
+solved line states its `path`, and the proof pays only for which way each letter stands for (`open_grid.pipes_faults`).
+
+`{"way": "turns"}` (Listener 2836): each list is headed by a point of the compass, which its answers set off towards, and an N, E, S or
+W in an answer, or an NE, NW, SE or SW, which takes one square, turns the letters after it. Each solved line states its `path`, the
+square of such a pair twice, and the squares that hold pairs are `fullSquares` (`open_grid.turns_faults`).
+
 `{"way": "series"}` (Listener 3062): the preamble gives two starting pairs of series that add the previous two digits, and
 overlapping pairs of their digits name squares, read (x, y) and (y, x). The lines, in clue order, use up one of the four chains
 after another. The squares on no chain are as many as the preamble says. Each line states its `path`.

@@ -42,14 +42,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -96,7 +96,7 @@ BENT = ("touching", "own")
 #: The most paths, and the most steps to find them, that are listed for one line of a BENT page.
 BENT_MOST, BENT_STEPS = 400, 6000
 #: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
-TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips")
+TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips", "turns")
 #: The ways of a page whose diagram gives no line its place.
 EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", "feet")
 #: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
@@ -469,8 +469,8 @@ def rows_traced(puzzle, words, paths):
     white = {sq for e in puzzle["entries"] for sq in cells(e)}
     if way not in TRACED or diagrams(puzzle) or way in LINED and full_squares.fill_finds(puzzle):
         return None, ["the lines of this page do not give its rows by their paths: give each row's letters by its light"]
-    laid, out = {}, []
-    for (cid, item), first in zip(off_grid(puzzle), begins(puzzle)):
+    laid, out, turned = {}, [], turned_lines(puzzle) if way == "turns" else None
+    for n, ((cid, item), first) in enumerate(zip(off_grid(puzzle), begins(puzzle))):
         if unlaid(item) or marked(puzzle, {**item, "solution": words.get(cid) or "", "path": str(paths.get(cid) or "")}):
             continue
         name = f"{cid}" + (f" [{item['label']}]" if item.get("label") else "")
@@ -481,7 +481,9 @@ def rows_traced(puzzle, words, paths):
             out.append(f"{name}: its path is not squares as column,row with a space between: {str(paths[cid])[:40]!r}")
             continue
         line, at = {**item, "solution": words[cid], "path": paths[cid]}, next(iter(first), None)
-        if way in STATED:
+        if turned:
+            run, word, why = turned_run(line, *turned[n][1:]) if all(turned[n]) else ([], [], "no number or no heading places it")
+        elif way in STATED:
             run, word, why = stated_path(puzzle, line, at)
         else:
             run, word = [tuple(map(int, sq.split(","))) for sq in paths[cid].split()], words[cid]
@@ -503,7 +505,7 @@ def rows_traced(puzzle, words, paths):
     rows = {}
     for e in puzzle["entries"]:
         row = [laid[sq][0] if sq in laid else "" for sq in cells(e)]
-        rows[e["number"]] = "".join(row) if all(row) else "/".join(row)
+        rows[e["number"]] = "".join(row) if all(len(part) == 1 for part in row) else "/".join(row)
     return rows, None
 
 
@@ -3167,6 +3169,244 @@ def elbow_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: A `courses` page (Listener 2960): the holes of two golf courses are the lights of one barred diagram, two to a clue.
+COURSES_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\btwo\s+18-hole\s+golf\s+courses\b", r"\bfirst\s+letter\s+of\s+each\s+light\)\s+of\s+each\s+hole\s+is\s+adjacent\s+to\b.{0,80}"
+    r"\blast\s+letter\s+of\s+each\s+light\)\s+of\s+the\s+previous\s+hole\b", r"\bclues\s+is\s+actually\s+two\s+clues\s+run\s+together\b"))
+
+
+def touch(a, b):
+    """Whether squares `a` and `b` share a side."""
+    return abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
+
+
+def courses_faults(puzzle):
+    """What is wrong with a `courses` page, solved or not: its preamble says COURSES_WORDS, and its barred diagram prints each
+    line's number (`marked`, "1/16" for two) in two squares. Once solved, each line's `path` is two lights, each whole between
+    its bars and begun in one of those squares, and the two begin beside the ends of the two of the line before. So the proof
+    (unproved) pays only for which light at each number, and which of the two the line gives first."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in COURSES_WORDS):
+        return ["openGrid courses: the preamble does not give two golf courses, each hole begun beside the end of the one before"]
+    if not puzzle.get("bars"):
+        return ["openGrid courses: the diagram has no bars to bound its lights"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way", "ownNames"})):
+        return [f"openGrid courses: takes no `{odd[0]}`"]
+    lines, tees = [item for _, item in off_grid(puzzle)], {}
+    for m in puzzle.get("marked") or []:
+        for name in (m.get("text") or "").split("/"):
+            tees.setdefault(name, []).append((m["x"], m["y"]))
+    if sorted(tees) != sorted(str(item.get("label")) for item in lines) or any(len(at) != 2 for at in tees.values()):
+        return ["openGrid courses: the diagram does not print each line's number in two squares"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    lights = [run[::turn] for down in (False, True) for run in bar_runs(size, puzzle["bars"], down) for turn in (1, -1)]
+    out, called, laid, own, used, greens = [], [], [], [], Counter(), None
+    for item in lines:
+        word, name = item.get("solution") or "", item["label"]
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        first, second = ([light for light in lights if light[0] == tee] for tee in tees[name])
+        ways = [pair for a in first for b in second for pair in ((a, b), (b, a)) if len(a) + len(b) == len(word)]
+        took = next((pair for pair in ways if pair[0] + pair[1] == run), None)
+        if not took or [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid courses: line {name}: {word or 'no answer'} does not read along its `path`, two whole lights from the "
+                       "squares of its number")
+            greens = None
+            continue
+        (a, b), began = (light[0] for light in took), greens
+        if began and not (touch(a, began[0]) and touch(b, began[1]) or touch(a, began[1]) and touch(b, began[0])):
+            out.append(f"openGrid courses: line {name}: {word} does not begin beside the ends of the line before")
+        greens = [light[-1] for light in took]
+        used.update(frozenset(light) for light in took)
+        called.append(f"line {name} {word}")
+        laid.append(run)
+        own.append(log2(len(ways)))
+    if not out and any(many > 1 for many in used.values()):
+        out.append("openGrid courses: each light serves one line")
+    return out or unproved(called, laid, sum(own), own)
+
+
+#: A `pipes` page (Listener 3009): three pipes run through every square twice, and the letter in a square says how they run there.
+PIPES_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bthree\s+pipes\b.{0,60}\benter\s+at\s+the\s+top\s+and\s+leave\s+at\s+the\s+bottom\b",
+    r"\beach\s+square\s+contains\s+two\s+sections\s+of\s+pipe\s+joining\s+the\s+midpoints\s+of\s+its\s+sides,\s+in\s+one\s+of\s+three\s+configurations\b",
+    r"\bthree\s+groups,\s+one\s+corresponding\s+to\s+each\s+configuration\b",
+    r"\beach\s+of\s+the\s+three\s+pipes\s+traces\s+out\s+a\s+series\s+of\s+words\s+from\s+inlet\s+to\s+outlet\b"))
+PIPE_JOINS = re.compile(r"\b(\d+)\s+re-entrant\s+sections\s+around\s+the\s+outside\b", re.I)
+#: The sides of a square, clockwise: top, right, bottom, left.
+SIDES = ((0, -1), (1, 0), (0, 1), (-1, 0))
+
+
+def border(white):
+    """[(square, which of its SIDES)] of the edge of the squares `white`, clockwise from the top side of the first one."""
+    out, sq, side = [], min(white, key=lambda at: at[::-1]), 0
+    while not out or (sq, side) != out[0]:
+        out.append((sq, side))
+        on = (side + 1) % 4
+        ahead = sq[0] + SIDES[on][0], sq[1] + SIDES[on][1]
+        beyond = ahead[0] + SIDES[side][0], ahead[1] + SIDES[side][1]
+        sq, side = (sq, on) if ahead not in white else (beyond, (side - 1) % 4) if beyond in white else (ahead, side)
+    return out
+
+
+def pipe_joins(white, rows, cols):
+    """([the three inlets], {the three outlets}, {a side on the edge: the side its outer section joins it to}), each a side of `border`:
+    the inlets are the sides about the gap in the top row, the outlets those about the gap in the bottom one, and the sides
+    between are joined to their neighbours two by two. None where the squares `white` leave no such gaps."""
+    edge = border(white)
+    gaps = [[(sq, side) for sq, side in edge if (at := (sq[0] + SIDES[side][0], sq[1] + SIDES[side][1]))[1] == row and at not in white and 0 <= at[0] < cols]
+            for row in (0, rows - 1)]
+    spots = [[edge.index(one) for one in gap] for gap in gaps]
+    if any(len(at) != 3 or max(at) - min(at) != 2 for at in spots):
+        return None
+    right, left = edge[max(spots[0]) + 1:min(spots[1])], edge[max(spots[1]) + 1:] + edge[:min(spots[0])]
+    if len(right) % 2 or len(left) % 2:
+        return None
+    pairs = [pair for way in (right, left) for pair in zip(way[::2], way[1::2])]
+    return gaps[0], set(gaps[1]), {a: b for one, two in pairs for a, b in ((one, two), (two, one))}
+
+
+def pipes_faults(puzzle):
+    """What is wrong with a `pipes` page, solved or not: its preamble says PIPES_WORDS and how many sections join the edge, and the
+    lines are in three lists, one to a pipe. Once solved, each line's `path` starts at its number, and the lines of a list, end
+    to end, are one pipe from an inlet to an outlet: each letter takes it across its square in one of the three configurations,
+    the same one wherever that letter stands, and every side of every square is passed once. So the proof (unproved) pays
+    only for which configuration each letter has."""
+    preamble = preamble_grants.stated(puzzle)
+    joins = PIPE_JOINS.search(preamble)
+    if not joins or not all(words.search(preamble) for words in PIPES_WORDS):
+        return ["openGrid pipes: the preamble does not give three pipes, two sections to a square as its letter says"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid pipes: takes no `{odd[0]}`"]
+    white = {sq for e in puzzle["entries"] for sq in cells(e)}
+    plumbing = pipe_joins(white, *(puzzle["dimensions"][way] for way in ("rows", "cols")))
+    if not plumbing or len(plumbing[2]) != 2 * int(joins[1]):
+        return ["openGrid pipes: the edge of the grid has not three inlets, three outlets and the re-entrant sections the preamble counts"]
+    lists = []
+    for k, (_, item) in enumerate(off_grid(puzzle), 1):
+        if "heading" in item or not lists:
+            lists.append([])
+        lists[-1].append((k, item))
+    if len(lists) != 3:
+        return ["openGrid pipes: the clues are not in three lists, one to a pipe"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for _, item in off_grid(puzzle)):
+        return []
+    (inlets, outlets, across), laid, called, flow = plumbing, [], [], []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    printed = {(m["x"], m["y"]): set(re.findall(r"\d+", m.get("text") or "")) for m in puzzle.get("marked") or []}
+    for lines in lists:
+        pipe = []
+        for k, item in lines:
+            word = item.get("solution") or ""
+            run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+            if not word or [letters.get(sq) for sq in run] != list(word):
+                return [f"openGrid pipes: line {k}: {word or 'no answer'} does not read along its `path`"]
+            if item.get("label") not in printed.get(run[0], ()):
+                return [f"openGrid pipes: line {k}: {word} does not start at its number"]
+            called.append(f"line {k} {word}")
+            laid.append(run)
+            pipe += [(called[-1], sq) for sq in run]
+        enters = next((side for sq, side in inlets if sq == pipe[0][1]), None)
+        if enters is None:
+            return [f"openGrid pipes: {pipe[0][0]} does not start at an inlet"]
+        flow += [(line, sq, enters if n == 0 else None, pipe[n + 1][1] if n + 1 < len(pipe) else None) for n, (line, sq) in enumerate(pipe)]
+    turns = pipe_turns(flow, letters, outlets, across)
+    if isinstance(turns, str):
+        return [f"openGrid pipes: {turns}"]
+    if len(flow) != 2 * len(white):
+        return ["openGrid pipes: the pipes do not pass each side of each square once"]
+    return unproved(called, laid, log2(3) * len(turns), [0.0] * len(laid))
+
+
+def pipe_turns(flow, letters, outlets, across):
+    """{letter: which of the three configurations it has} by which the pipes run as `flow` says, [(the line, its square, the side it
+    enters by where that is an inlet, the next square or None at the end)], or what is wrong. No side is passed twice."""
+    left, far, why = [(0, None, {}, frozenset())], -1, ""
+    while left:
+        n, came, turns, passed = left.pop()
+        if n == len(flow):
+            return turns
+        line, sq, enters, after = flow[n]
+        came = came if enters is None else enters
+        if n > far:
+            far, why = n, f"{line}: its pipe does not run on from {sq[0]},{sq[1]} as {letters[sq]} lies elsewhere"
+        for side, by in enumerate(SIDES):
+            # 0: straight on; 1: top with right and bottom with left; 2: top with left and bottom with right
+            kind = 0 if (side - came) % 4 == 2 else 1 if {side, came} in ({0, 1}, {2, 3}) else 2
+            to = across.get((sq, side)) or ((sq[0] + by[0], sq[1] + by[1]), (side + 2) % 4)
+            if side != came and turns.get(letters[sq], kind) == kind and not passed & {(sq, came), (sq, side)} and (
+                    (sq, side) in outlets if after is None else (sq, side) not in outlets and to[0] == after):
+                left.append((n + 1, to[1], {**turns, letters[sq]: kind}, passed | {(sq, came), (sq, side)}))
+    return why
+
+
+#: A `turns` page (Listener 2836): each answer sets off as its list is headed, and its own points of the compass turn it.
+TURNS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bentered\s+in\s+the\s+directions\s+indicated\s+above\s+each\s+set\s+of\s+clues\b",
+    r"\bdigraphs\s+are\s+to\s+be\s+entered\s+in\s+a\s+single\s+square\b",
+    r"\bcause\s+subsequent\s+letters\s+in\s+the\s+light\s+to\s+turn\s+in\s+the\s+appropriate\s+direction\b"))
+HEADED = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
+
+
+def turned_path(word, at, by):
+    """[(square, what it holds)] of `word` from the square `at` in the direction `by`: a letter, or a digraph such as NE, to a square,
+    and each that is a point of the compass turns what follows it."""
+    out = []
+    for part in re.findall(r"[NS][EW]|.", word):
+        out.append((at, part))
+        by = POINTS.get(part, by)
+        at = at[0] + by[0], at[1] + by[1]
+    return out
+
+
+def turned_lines(puzzle):
+    """[(the line, the square of its number, the step its list's heading gives)], None for what the page lacks."""
+    at, heading, out = {m.get("text"): (m["x"], m["y"]) for m in puzzle.get("marked") or []}, None, []
+    for _, item in off_grid(puzzle):
+        heading = item.get("heading") or heading
+        out.append((item, at.get(str(item.get("label") or "").lstrip("*")), HEADED.get(str(heading).lower())))
+    return out
+
+
+def turned_run(item, at, by):
+    """(the squares of the solved line `item` of a `turns` page, what each holds, why its `path` is not that or None)."""
+    way = turned_path(item["solution"], at, by)
+    same = " ".join(f"{x},{y}" for (x, y), part in way for _ in part) == item.get("path")
+    return [sq for sq, _ in way], [part for _, part in way], None if same else "its `path` is not as its heading and its points turn it"
+
+
+def turns_faults(puzzle):
+    """What is wrong with a `turns` page, solved or not: its preamble says TURNS_WORDS, each list is headed by a point of the compass,
+    and the diagram prints each line's number (`marked`). Once solved, each line's `path` is the one its number, its heading and
+    its own letters give (turned_path), a digraph's square twice. So the lines choose nothing, and the proof (unproved) is
+    that they agree where they cross."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in TURNS_WORDS):
+        return ["openGrid turns: the preamble does not say that the points of the compass in an answer turn it"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid turns: takes no `{odd[0]}`"]
+    lines = [(k, *line) for k, line in enumerate(turned_lines(puzzle), 1)]
+    if lost := [k for k, _, at, by in lines if not at or not by]:
+        return [f"openGrid turns: line {lost[0]} has no number in the diagram, or no list headed by a point of the compass"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in puzzle["offGrid"]):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid = [], [], []
+    for k, item, at, by in lines:
+        if not (word := item.get("solution")):
+            return [f"openGrid turns: line {k} has no answer"]
+        run, held, why = turned_run(item, at, by)
+        if why or [letters.get(sq) for sq in run] != held:
+            out.append(f"openGrid turns: line {k}: {word}: {why or 'it does not read along its `path`'}")
+        called.append(f"line {k} {word}")
+        laid.append(run)
+    if not out and (bare := sorted(set(letters) - {sq for run in laid for sq in run})):
+        out.append(f"openGrid turns: no line runs through these squares: {bare[:5]}")
+    return out or unproved(called, laid, 0.0, [0.0] * len(laid))
+
+
 #: A `snakes` page (Listener 2313): two players' throws follow one another round a snakes-and-ladders board.
 SNAKES = re.compile(r"\bsnake-words\b.{0,80}\bladder-words\b", re.I | re.S)
 
@@ -4427,6 +4667,12 @@ def faults(puzzle):
         return out or golf_faults(puzzle)
     if way_of(puzzle) == "chain":
         return out or chain_faults(puzzle)
+    if way_of(puzzle) == "pipes":
+        return out or pipes_faults(puzzle)
+    if way_of(puzzle) == "turns":
+        return out or turns_faults(puzzle)
+    if way_of(puzzle) == "courses":
+        return out or courses_faults(puzzle)
     if way_of(puzzle) == "elbow":
         return out or elbow_faults(puzzle)
     if way_of(puzzle) == "superimposed":

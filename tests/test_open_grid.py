@@ -2567,6 +2567,60 @@ def test_a_chain_fills_one_clockwise_spiral_and_other_lines_join_numbered_square
     assert any("does not fill the spiral" in why for why in open_grid.chain_faults(page(chain=(("ABC", "0,0 1,0 2,0"), ("DEF", "2,1 2,2 1,2")))))
 
 
+def test_a_courses_line_is_two_lights_begun_beside_the_ends_of_the_last_two():
+    """Listener 2960: the number in the diagram fixes where each light begins, and the bars where it ends."""
+    said = ("The frame represents two 18-hole golf courses in each of which the 'tee' (first letter of each light) of each hole is adjacent to "
+            "the 'green' (last letter of each light) of the previous hole. Each of the clues is actually two clues run together.")
+
+    def page(laid=(("1", "ABEF", "0,0 1,0 0,2 1,2"), ("2", "DCHG", "1,1 0,1 1,3 0,3")), **change):
+        return {"preamble": said, "dimensions": {"cols": 2, "rows": 4}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "courses"}, "bars": ["bb", "bb", "bb", ".."],
+                "marked": [{"x": x, "y": y, "text": text} for x, y, text in ((0, 0, "1"), (0, 2, "1"), (1, 1, "2"), (1, 3, "2"))],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("AB", "CD", "EF", "GH"))],
+                "offGrid": [{"label": k, "clue": {"text": "x"}, "solution": word, "path": path} for k, word, path in laid], **change}
+
+    assert open_grid.touch((0, 0), (0, 1)) and not open_grid.touch((0, 0), (1, 1))
+    for said_of, puzzle in (("two golf courses", page(preamble="")), ("no bars", page(bars=None)), ("in two squares", page(marked=[])),
+                            ("takes no", page(openGrid={"way": "courses", "unprinted": True})),
+                            ("two whole lights", page(laid=(("1", "ABEF", "0,0 1,0 0,2 1,2"), ("2", "CDHG", "0,1 1,1 1,3 0,3"))))):
+        assert any(said_of in why for why in open_grid.courses_faults(puzzle)), (said_of, open_grid.courses_faults(puzzle))
+    assert not any("two whole lights" in why or "beside" in why for why in open_grid.courses_faults(page()))
+
+
+def test_a_pipe_runs_through_a_letter_the_same_way_everywhere():
+    """Listener 3009: the edge joins the pipes' ends two by two, and a letter stands for one of three configurations."""
+    white = {(x, y) for x in range(3) for y in range(4)} - {(1, 0), (1, 3)}
+    inlets, outlets, across = open_grid.pipe_joins(white, 4, 3)
+    assert inlets == [((0, 0), 1), ((1, 1), 0), ((2, 0), 3)] and outlets == {((0, 3), 1), ((1, 2), 2), ((2, 3), 3)}
+    assert len(across) == 12 and across[(0, 0), 0] == ((0, 0), 3) and across[(0, 0), 3] == ((0, 0), 0)
+    assert open_grid.pipe_joins({(x, y) for x in range(3) for y in range(4)}, 4, 3) is None
+    flow = [("line 1 AB", (0, 0), 3, (1, 0)), ("line 1 AB", (1, 0), None, None)]
+    assert open_grid.pipe_turns(flow, {(0, 0): "A", (1, 0): "B"}, {((1, 0), 2)}, {}) == {"A": 0, "B": 1}
+    assert "does not run on from 1,0" in open_grid.pipe_turns(flow, {(0, 0): "A", (1, 0): "A"}, {((1, 0), 2)}, {})
+    assert "does not give three pipes" in open_grid.pipes_faults({"preamble": "Three pipes.", "openGrid": {"way": "pipes"}})[0]
+
+
+def test_a_turning_answer_goes_by_its_own_points_of_the_compass():
+    """Listener 2836: GENES sets off East and its NE, in one square, turns the S after it."""
+    assert open_grid.turned_path("GENES", (0, 1), (1, 0)) == [((0, 1), "G"), ((1, 1), "E"), ((2, 1), "NE"), ((3, 0), "S")]
+    said = ("Lights are to be entered in the directions indicated above each set of clues. The digraphs are to be entered in a single square. "
+            "These letters and digraphs cause subsequent letters in the light to turn in the appropriate direction.")
+
+    def page(path="0,1 1,1 2,1 2,1 3,0", heading="East", **change):
+        return {"preamble": said, "dimensions": {"cols": 4, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "turns"}, "fullSquares": [{"x": 2, "y": 1, "holds": "NE"}], "marked": [{"x": 0, "y": 1, "text": "1"}],
+                "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "solution": "XXXS"},
+                            {"number": 2, "direction": "across", "position": {"x": 0, "y": 1}, "length": 4, "solution": "GENEX", "split": "G/E/NE/X"}],
+                "offGrid": [{"heading": heading, "label": "*1", "clue": {"text": "x"}, "solution": "GENES", "path": path}], **change}
+
+    for said_of, puzzle in (("no line runs through these squares", page()), ("is not as its heading", page("0,1 1,1 2,1 3,1 3,0")),
+                            ("is not as its heading", page(heading="West")), ("no list headed", page(heading="Across")),
+                            ("has no number", page(marked=[])), ("does not say", page(preamble=""))):
+        assert any(said_of in why for why in open_grid.turns_faults(puzzle)), (said_of, open_grid.turns_faults(puzzle))
+    assert len(open_grid.turns_faults(page())) == 1
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

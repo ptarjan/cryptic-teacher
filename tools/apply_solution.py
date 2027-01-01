@@ -1987,8 +1987,11 @@ def check_backwards(puzzle, fill, defs, cells, rejects=None, skip=()):
     may be a quotation, whose "up" turns nothing. There the words one unchecked letter away backwards are named as well
     (ESOP, POSE backwards, for a last line of Herrick's, which is ESOR: ROSE).
     In a random 92 puzzles with such answers it fires on 9 of 921 correct unaltered ones, 5 of which check_listed refuses anyway.
-    `rejects`, entry id -> the words backwards (the fill's "notListed"), lets such an answer stand."""
+    `rejects`, entry id -> the words backwards (the fill's "notListed"), lets such an answer stand. The entries of an `openGrid` are
+    not asked: a row of squares is no answer, and a barred page's pieces of rows are often read from their far end (Listener 2960)."""
     problems = []
+    if "openGrid" in puzzle:
+        return problems
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         answer, d = held_letters(puzzle, fill.get(eid) or "", normalise), _fold(defs.get(eid) or "")

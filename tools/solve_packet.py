@@ -343,6 +343,15 @@ OPEN_WAYS = {
     "golf": "The grid is a golf course. A line with a number is a hole: from its tee (printed for 1 and 10, else beside the green "
             "before) straight or with one right-angle turn to a circled green, no two holes sharing a square. A line with a letter "
             "goes straight down that column. State each line's squares.",
+    "courses": "Each clue is two clues, one to a golf course. The light of each is a whole light between bars from a square that prints "
+               "its number, and both begin beside the ends of the two lights before. Answer a line with its two lights as they are "
+               "entered, one after the other, and state each line's squares.",
+    "pipes": "Each list is one pipe, its answers end to end from an inlet at the top to an outlet at the bottom. The letter in a square fixes "
+             "which of the three ways both pieces of pipe there run, the same for that letter everywhere; a pipe that leaves the edge comes "
+             "back by the next side along it. Every square is passed exactly twice. State each line's squares.",
+    "turns": "Each answer sets off from its number the way its list is headed, a letter to a square, and each N, E, S or W in it turns the "
+             "letters after it that way. NE, NW, SE and SW take one square and turn them aslant. State each line's squares, the "
+             "square of such a pair twice.",
     "elbow": "Each answer is the across light that starts at its number followed by a down light, or a down light read upwards "
              "followed by that across light read backwards, half of them each way; every down light serves one answer. State each "
              "line's squares.",
