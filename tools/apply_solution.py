@@ -2252,11 +2252,16 @@ def check_doubled(puzzle, fill, froms, cells, rejects=None, skip=()):
                 continue
             checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
             rivals = sorted(w for w in doubles if not any(c and a != b for a, b, c in zip(w, answer, checked)))
+            # HUSHHUSH entered HUSHSH: the word is right, and the light that crosses its one wrong letter is not.
+            against = {w: list(dict.fromkeys(o for at, a, b in zip(groups.cells(entry), w, answer) if a != b
+                                             for o in cells.get(at, ()) if o != eid)) for w in sorted(doubles)}
+            near = min(against, key=lambda w: len(against[w]), default=None)
             problems.append(
                 f"{eid}: {answer} does not lose a doubled letter of {whole}, as {kept} of the {len(cut)} {way} answers that lose two "
                 f"letters do. " + (f"{', '.join(rivals)} does, and fits every crossing: reparse the alteration so. " if rivals else
-                                   f"No doubled letter of {whole} can go and fit the crossings, so reparse the clue for another word, and "
-                                   f"doubt the answers that cross it. ")
+                                   f"{near} does, but {' and '.join(against[near])} will not cross it. If the wordplay gives all of "
+                                   f"{whole}, reparse {' and '.join(against[near])} for another answer; if not, reparse the clue. " if near else
+                                   f"{whole} has no doubled letter, so reparse the clue for another word, and doubt the answers that cross it. ")
                 + f'If {answer} is right, keep it and add "notCut": "{answer}" to the entry')
     return problems
 

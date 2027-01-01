@@ -358,6 +358,12 @@ check("the one answer that loses no doubled letter is refused, the entry that do
 check("the entry that loses the double passes", not doubled("PEIFOGGERY"))
 check("one whose doubles the crossings rule out is told to reparse", "reparse the clue" in "".join(doubled(
     cells={(i, 1): {"1-across": 1, "b": 1} for i in range(10)})))
+# listener-3402 HUSUSH (HUSHHUSH), answered HUSHSH to fit a wrong 10D: the word was right, and the light crossing it was not.
+pairs[1], pair_lights[0] = ["HUSHHUSH", "HUSUSH"], {**pair_lights[0], "length": 6}
+said = doubled("HUSHSH", cells={(i, 1): {"1-across": 1, f"{i}-down": 1} for i in range(6)})
+check("a right word whose double one crossing bars is told to reparse that crossing",
+      len(said) == 1 and "HUSUSH does, but 3-down will not cross it" in said[0] and "reparse 3-down" in said[0])
+pairs[1], pair_lights[0] = ["PETTIFOGGERY", "PETFOGGERY"], {**pair_lights[0], "length": 10}
 check("a few fellows make no rule of doubles", not doubled(few=6))
 check("notCut lets the answer stand against its fellows", not doubled(rejects={"1-across": "PETFOGGERY"}))
 check("an answer this run does not give is not asked for its double", not doubled(skip={"1-across"}))
