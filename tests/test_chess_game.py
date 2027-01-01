@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import _calls
 import chess_game
+import puzzle_integrity
 
 SAID = ("Each clue is associated with a piece or pawn that moves at least once in the game. For example, the first letter of the answer to "
         "the Black Queen\u2019s clue should be entered in square d8, the second in d5, the third in a5 and so on. The conclusion should be "
@@ -37,6 +38,24 @@ def test_the_lights():
     black = [row.replace("s", "#") for row in puzzle["blank"]]
     assert chess_game.faults(puzzle, black) == [] == chess_game.faults(puzzle, ROWS)
     assert chess_game.faults({**puzzle, "blank": ["." * 8] * 8}, black)
+
+
+def test_a_grey_square_no_man_reaches():
+    puzzle = {**built()[0], "id": "test-1", "dimensions": {"cols": 8, "rows": 8}}
+    assert puzzle["blank"][0][:2] == "ss"
+
+    def said(marked, blank=puzzle["blank"]):
+        flags = []
+        puzzle_integrity.check_extra_cells({**puzzle, "blank": blank, "marked": marked}, flags)
+        return [why for _, _, why in flags]
+
+    for shade in (True, "unsure"):
+        assert said([{"x": 1, "y": 0, "shaded": shade}]) == []
+    refused = ["marked square (1, 0) is not a white square", "the blank cell (1, 0) is marked"]
+    for keys in ({}, {"shaded": True, "text": "*"}, {"circle": True}, {"shaded": True, "stroke": "/"}):
+        assert said([{"x": 1, "y": 0, **keys}]) == refused, keys
+    paper = ["so" + puzzle["blank"][0][2:], *puzzle["blank"][1:]]
+    assert said([{"x": 1, "y": 0, "shaded": True}], paper) == refused
 
 
 def test_a_game_typed_wrong():

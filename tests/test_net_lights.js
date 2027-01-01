@@ -32,6 +32,11 @@ const NAMED = { id: "test-2", dimensions: { cols: 16, rows: 12 }, solid: "net", 
   entries: Array.from({ length: 16 }, (_, n) => jumps.slice(6 * n, 6 * n + 6)).map((cells, n) => ({ number: n + 1, direction: "across", position: cells[0], length: 6, cells,
     route: cells.map(({ x, y }) => DOWN[y] + ALONG[x]).join("-"), solution: null, clue: { text: "A clue" } })) };
 
+// A square no light reaches on a ruled `blank` area that `marked` shades is drawn as a shaded white square is.
+const GREY = { id: "test-3", dimensions: { cols: 3, rows: 2 }, lightPaths: "listed", noNumbers: true, blank: ["...", "sss"],
+  marked: [{ x: 0, y: 0, shaded: true }, { x: 0, y: 1, shaded: true }],
+  entries: [{ number: 1, direction: "across", position: { x: 0, y: 0 }, length: 3, cells: [0, 1, 2].map((x) => ({ x, y: 0 })), solution: null, clue: { text: "A clue" } }] };
+
 const READY = `Promise.all(["typing", "open", "select"].map((m) => import("/web/app/" + m + ".js"))).then(([{ onKey }, { refreshAll }, { selectEntry }]) => {
   refreshAll();
   window.type = (k) => onKey({ key: k, preventDefault() {} });
@@ -40,7 +45,11 @@ const READY = `Promise.all(["typing", "open", "select"].map((m) => import("/web/
   return true;
 })`;
 
-shown(withPhone, { dice: DICE, named: NAMED }, {
+shown(withPhone, { dice: DICE, named: NAMED, grey: GREY }, {
+  async grey(ev, says) {
+    const got = await ev(`[...document.querySelectorAll("#grid .cell")].map((el) => getComputedStyle(el).backgroundImage)`);
+    assert(got.length === 6 && got[0] !== "none" && got[3] === got[0] && got[4] === "none" && got[5] === "none", says("the blank square shaded as the white one is, and no other: " + got.join("|")));
+  },
   async dice(ev, says) {
     await ev(READY);
     const got = await ev(`({ at: pick(0), lit: document.querySelectorAll(".cell.hl, .cell.sel").length, cell: at(1, 0).getBoundingClientRect().width, open: S.cells.flat().filter(Boolean).length,

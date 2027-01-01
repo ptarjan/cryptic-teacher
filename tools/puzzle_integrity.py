@@ -2559,14 +2559,21 @@ def entry_letters(puzzle):
     return out
 
 
+def blank_shaded(puzzle, m):
+    """Whether mark `m` does no more than shade a square of the `blank` area ruled in squares ("s"): the one mark a blank
+    cell takes (Listener 3486's chessboard, whose dark squares are grey whether a man reaches them or not)."""
+    x, y, area = m.get("x"), m.get("y"), puzzle.get("blank") or []
+    return set(m) == {"x", "y", "shaded"} and 0 <= y < len(area) and 0 <= x < len(area[y]) and area[y][x] == "s"
+
+
 def blank_faults(puzzle, white):
     """What is wrong with the puzzle's `blank` area, the squares of `white` being its white ones: rows of another shape
-    than the grid's, no cell at all, or a cell that is a square of the grid or carries a mark."""
+    than the grid's, no cell at all, or a cell that is a square of the grid or carries a mark (but for blank_shaded's)."""
     rows, cols, blank = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["blank"]
     if len(blank) != rows or any(len(row) != cols for row in blank):
         return [f"`blank` is not {rows} rows of {cols}"]
     area = {(x, y) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch in "os"}
-    marked = {(m.get("x"), m.get("y")) for m in puzzle.get("marked") or []}
+    marked = {(m.get("x"), m.get("y")) for m in puzzle.get("marked") or [] if not blank_shaded(puzzle, m)}
     out = [f"the blank cell ({x}, {y}) is a white square" for x, y in sorted(area & set(white))]
     out += [f"the blank cell ({x}, {y}) is marked" for x, y in sorted(area & marked)]
     return out if area else ["`blank` has no cell"]
@@ -3016,7 +3023,8 @@ def check_extra_cells(puzzle, flags):
     letters; the `marked` squares, each a white one unless it says it is
     `black`, and then a black one with a `text`, or one in no light that is shut
     in on all four sides (shut_in), for its `text`, or a shaded one that a light
-    goes round (ring_lights.ringed); and the `dotted` line
+    goes round (ring_lights.ringed) or on a ruled square of the `blank` area
+    (blank_shaded); and the `dotted` line
     (dotted_faults). An unclued light lies on the board, one letter per square, no
     square twice, and agrees with every answered entry it crosses; one with
     no solution is unsolved, and only its squares are checked. One of a single
@@ -3066,7 +3074,7 @@ def check_extra_cells(puzzle, flags):
                 flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a black square"))
             if "text" not in m or {"shaded", "stroke", "circle", "dots"} & set(m):
                 flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
-        elif not inside or at not in letters and not ("text" in m and shut_in(puzzle, *at)) and not (
+        elif not inside or at not in letters and not blank_shaded(puzzle, m) and not ("text" in m and shut_in(puzzle, *at)) and not (
                 set(m) == {"x", "y", "shaded"} and at in ring_lights.ringed(puzzle)):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
         if "split" in m and ("stroke" not in m or at not in letters or "text" in m):

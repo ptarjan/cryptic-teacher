@@ -2196,6 +2196,8 @@ tree.
   from entries, and a letter the setter gives the solver is `printed`.
   A square with `text` may be in no light, where bars or the grid's edge shut it in on
   all four sides (`shut_in`): it is drawn white and nothing is typed in it.
+  A square of `blank`'s `s` area may be listed to say it is printed shaded
+  (`shaded` alone, `blank_shaded`).
   So may a `shaded` square that a light goes round, on a page whose lights print no number of theirs (`startHidden` `squares` `"light"`, Listener 1405):
   it is drawn shaded and nothing is typed in it. Where the preamble has the words go "clockwise round the shaded squares", each light's
   middle is a shaded square and no other square is one (`ring_lights.shaded_faults`).
@@ -2261,6 +2263,9 @@ tree.
   in it, `s` for a square of one printed as ordinary squares with their thin lines (Listener 397's middle five by five, shut off by
   a thick bar), `.` for any other. The grid holds those cells black, so no light or letter is in them and no check asks for their
   clues; they are drawn white, with lines between the `s` squares alone, and the area's edge drawn (`blank_faults`).
+  An `s` square the page prints shaded, as a chessboard's dark squares are whether a man reaches them or not (Listener 3486),
+  is also in `marked` with `shaded` (`true` or `unsure`) and nothing else, and the app draws it as any shaded square. No
+  other mark lies on an `s` square, and none at all on an `o` cell.
   Readers type them `#` in `<id>.grid`, with no bar against them, and two rows of
   `tools/data/listener_shape_eye.tsv` give the area. Where the preamble has the solver put letters there, they are `unclued` instead.
   The bars make runs of holes inside a grid (Listener 4038): laying `blank` takes its squares out of `unclued` and
