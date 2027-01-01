@@ -8972,12 +8972,20 @@ def labels_alone(clues):
 
 def tails_twice(clues, cells):
     """{light: [heads]} of the lights that the labels of two clues or more name after their own on a page of labels_alone, each with a
-    line that is a pointer at one of them or at all, or none."""
+    line that is a pointer at one of them or at all, or none. On a page that prints counts, a light with no line, each of whose
+    heads' counts is the cells of the lights its label names, that one with them: the two answers end alike ("18-19. Reel On
+    (6)" and "26-19. Chocolate, Treat or Fad (6)", three lights each and no clue at 19: Listener 830)."""
     from puzzle_io import names_leaders
-    named = collections.defaultdict(list)
-    for head in clues if labels_alone(clues) else ():
-        for light in resolved_tails(head, clues, cells) or () if head in cells else ():
+    named, alone, filled = collections.defaultdict(list), labels_alone(clues), set()
+    for head in clues:
+        tails = (resolved_tails(head, clues, cells) or ()) if head in cells else ()
+        if tails and held_copies.count_fills([head, *tails], clues[head][1], cells):
+            filled.add(head)
+        for light in tails:
             named[light].append(head)
+    if not alone:
+        return {light: heads for light, heads in named.items() if len(heads) > 1 and len(set(heads)) == len(heads)
+                and not (clues.get(light) or ("",))[0].strip() and filled >= set(heads)}
     return {light: heads for light, heads in named.items() if len(heads) > 1
             and (not (said := (clues.get(light) or ("",))[0].strip()) or any(points_at(light, head, clues) for head in heads)
                  or names_leaders(said, heads) and {int(n) for n in re.findall(r"\d+", said)} == {int(head.split("-")[0]) for head in heads})}
@@ -8991,6 +8999,13 @@ def label_tails(laid, own, clues, cells):
     ours where we read that pointer. A tail two clues name, or one our reading has other words on (its head's
     clue, run on into it, is not other words), is left."""
     groups, twice = {}, tails_twice(clues, cells)
+    listed = {k: figureless(t) for k, (t, _) in clues.items()}
+
+    def anothers(mine, light):
+        """Whether our reading's words at `light` are the clue the page types at another light: our reader put a down
+        clue among the acrosses (Listener 138), so they are none of `light`'s."""
+        said = figureless(mine)
+        return bool(said) and any(said == t for k, t in listed.items() if k != light)
     for head, (text, count) in clues.items():
         tails = resolved_tails(head, clues, cells) if head in cells else None
         # A label with no count whose further lights have no line of their own, and our reading has no words for them: each
@@ -9006,7 +9021,7 @@ def label_tails(laid, own, clues, cells):
         # resort" read at 44 alone: Listener 183), or a pointer there at another of the label's lights ("See 54" at 55
         # under "(49, 54, 55)": Listener 348): the label it lost, no words of that light's own
         said = held_copies.words(unlabelled(head, text)[0])
-        ours = {k: ("" if held_copies.words(v[0]) == said or any(points_at(k, t, ours) for t in ours if t != k) else v[0], None)
+        ours = {k: ("" if said_again(v[0], said) or anothers(v[0], k) or any(points_at(k, t, ours) for t in ours if t != k) else v[0], None)
                 for k, v in ours.items()}
         if unlisted and each:
             unlisted = None if any(ours[k][0].strip() and not points_at(k, head, ours) for k in unlisted) else unlisted
@@ -9039,6 +9054,11 @@ def label_tails(laid, own, clues, cells):
         laid[head]["group"] = [head, tail]
         groups[head] = [tail]
     named = collections.Counter(tail for tails in groups.values() for tail in tails)
+    # a light two answers end in that the page gives no line: ours is "See 18A and 26A."
+    for tail, heads in twice.items():
+        if tail not in laid and tail not in clues and all(tail in groups.get(head, ()) for head in heads):
+            said = " and ".join(f"{h.split('-')[0]}{h.split('-')[1][0].upper()}" for h in heads)
+            laid[tail] = {"text": f"See {said}.", "ours": True}
     for head, tails in groups.items():
         number, way = head.split("-")
         for tail in tails:
@@ -9047,8 +9067,26 @@ def label_tails(laid, own, clues, cells):
             mine = ((own.get(tail) or {}).get("text") or "").strip()
             if (m := POINTER.fullmatch(mine)) and m.group(1) == number:
                 laid[tail] = {"text": mine, "ours": True}
-            elif not mine or m or held_copies.words(mine)[:len(said := held_copies.words(laid[head]["text"]))] == said:
+            elif not mine or m or said_again(mine, held_copies.words(laid[head]["text"])) or anothers(mine, tail):
                 laid[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
+
+
+def figureless(text):
+    """The words of `text` with its figures left out, which our reader drops ("Prime factor of across" for "Prime factor
+    of 15 Across.")."""
+    return [w for w in held_copies.words(text) if not w.isdigit()]
+
+
+def said_again(mine, said):
+    """Whether our reading's `mine` at a further light of a link is only its head's clue, the words `said`, again: all of
+    it, with or without more run on after, or its first CUT_SHORT words or more where our reader's line broke off
+    ("First, second and fifth terms of an Arithmetical Progression. See 3,8 and" read at 18 across: Listener 138)."""
+    mine = held_copies.words(mine)
+    return mine[:len(said)] == said or len(mine) >= CUT_SHORT and said[:len(mine)] == mine
+
+
+#: The fewest words of a clue that, read again at another light, are that clue cut short and no clue of the light's own.
+CUT_SHORT = 6
 
 
 def own_counts(head, text, count):

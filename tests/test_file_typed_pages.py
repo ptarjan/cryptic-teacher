@@ -6402,5 +6402,38 @@ def test_a_repeat_two_models_typed_stands_on_a_page_with_lines_printed_apart():
     assert marked(both, noAnswer=True) == marked(both, lights=["1-down"]) == []
 
 
+def test_two_counted_links_may_end_on_a_light_the_page_gives_no_line():
+    """Listener 830: "18-19 ... (6)" and "26-19 ... (6)", three lights each and no clue at 19."""
+    cells = {"18-across": 3, "19-across": 3, "26-across": 3}
+    clues = {"18-across": ("(18, 19) Reel On", "6"), "26-across": ("(26, 19) Treat or Fad", "6")}
+    assert typed.tails_twice(clues, cells) == {"19-across": ["18-across", "26-across"]}
+    laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
+    assert laid["19-across"] == {"text": "See 18A and 26A.", "ours": True}
+    groups = {k: c["group"] for k, c in laid.items() if c.get("group")}
+    printed = typed.shared_by_print(groups, clues, cells)
+    assert printed == {"18-across": "18, 19", "26-across": "26, 19"}
+    assert typed.overlinked(groups, clues, printed=printed, cells=cells) == []
+    # a count that is not its lights', none, a line at the light that names one leader: a label misread
+    for other in (("(26, 19) Treat or Fad", "5"), ("(26, 19) Treat or Fad", "")):
+        assert typed.tails_twice({**clues, "26-across": other}, cells) == {}, other
+    for line in (("See 18.", ""), ("A clue of its own", "3")):
+        assert typed.tails_twice({**clues, "19-across": line}, cells) == {}, line
+
+
+def test_our_readings_head_clue_or_another_lights_at_a_further_light_is_none_of_its_own():
+    """Listener 138: our reader set 15's clue, cut short, at 18 across, and 4 down's at 4 across."""
+    said = held.words("First, second and fifth terms of an Arithmetical Progression. See 3, 8 and 14 Down.")
+    assert typed.said_again("First, second and fifth terms of an Arithmetical Progression. See 3,8 and", said)
+    assert not typed.said_again("First, second and fifth", said)
+    assert not typed.said_again("First, second and fifth terms of a Geometrical Progression.", said)
+    cells = {"1-across": 3, "4-across": 4, "4-down": 6}
+    clues = {"1-across": ("(1, 4) A progression", ""), "4-down": ("Prime factor of 15 Across.", "")}
+    own = {"4-across": {"text": "Prime factor of across"}}
+    laid = typed.listener_reading({"clues": own}, clues, set(), cells)["clues"]
+    assert laid["1-across"]["group"] == ["1-across", "4-across"] and laid["4-across"]["text"] == "See 1A."
+    own = {"4-across": {"text": "Words of its own here"}}
+    assert "group" not in typed.listener_reading({"clues": own}, clues, set(), cells)["clues"]["1-across"]
+
+
 if __name__ == "__main__":
     _calls.run(globals())
