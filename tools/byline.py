@@ -55,7 +55,8 @@ def of_typed_page(fa, copy_, page, noted=()):
     if page and page[3] and page[3].get("box"):
         d = fa.CACHE / page[0]
         try:
-            img = fa.page(d, page[1].get("leaf", page[3].get("leaf")))
+            # the leaf the title's box was measured on, which a verdict older than the scan need not name
+            img = fa.page(d, page[1].get("leaf") if page[3].get("leaf") is None else page[3]["leaf"])
         except OSError:  # no picture here: a name the files or the dictionary know needs none
             img = None
         try:

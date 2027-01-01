@@ -83,6 +83,18 @@ def test_window_over_the_grid_cut_at_its_right_edge():
             (Path(tmp) / "rapid" / f"1_5.{which}.json").write_text(json.dumps({"box": [50, 80, 750, 600], "words": lines}))
         assert held.right_edge(Edge(tmp), "A/1", verdict, hit) is None
         assert held.right_edge(Edge(tmp), "A/2", verdict, hit) == "unjudged: no page picture"
+        assert held.right_edge(Edge(tmp), "A/1", verdict, {**hit, "leaf": 0}) is None
+        assert held.right_edge(Edge(tmp), "A/1", verdict, {**hit, "leaf": 1}) == \
+            "unjudged: the page read is another leaf than its title's"
+
+
+def test_a_titles_leaf_is_the_scans_own():
+    one, two = {"number": 5, "leaf": 0}, {"number": 5, "leaf": 1}
+    assert held.title_leaf(one, two) == 1 and held.title_leaf(two, one) == 0
+    assert held.title_leaf(two, {"number": 5}) == held.title_leaf(two, None) == 1
+    assert held.title_hit([one, two], {"number": 5, "leaf": 1}) is two
+    assert held.title_hit([one], {"number": 5, "leaf": 1}) is one, "the scan is newer than the verdict"
+    assert held.title_hit([one], {"number": 6, "leaf": 0}) is None
 
 
 def test_why_held():

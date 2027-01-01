@@ -96,17 +96,32 @@ def naming(words):
     return (lambda line: True) if len(words) > NAMING_MOST else lambda line: any(w in line for w in words)
 
 
+def title_hit(puzzles, verdict):
+    """The title of `puzzles` (a scan's) the verdict's number heads: the one on the verdict's own leaf where two leaves carry
+    the number, or None."""
+    hits = [p for p in puzzles if p.get("number") == verdict.get("number")]
+    return next((p for p in hits if p.get("leaf") == verdict.get("leaf")), hits[0] if hits else None)
+
+
+def title_leaf(verdict, hit):
+    """The leaf a puzzle's title stands on: its scan hit's own, which the hit's box was measured on. An edition scanned again
+    once a further leaf came keeps its last verdict beside the new scan, and that verdict names the leaf read before
+    (independent-5341: read on leaf 0, a magazine page, its title since found on leaf 1). The verdict's where the hit names none."""
+    leaf = (hit or {}).get("leaf")
+    return verdict.get("leaf") if leaf is None else leaf
+
+
 def verdicts(fa, only=None):
     """{puzzle id: (edition, its last ledger verdict, readAt, the scan's hit for its number or None)} over the archive ledgers;
     `only` keeps those ids alone (a run of a few pages: all the ledgers' ids held at once are some 260 MB)."""
     out = {}
     for row in ledger_rows(fa, (lambda line: True) if only is None else naming(only)):
         try:
-            hits = {p.get("number"): p for p in (row.get("scan") or {}).get("puzzles") or ()}
+            titles = (row.get("scan") or {}).get("puzzles") or ()
             for v in row.get("verdicts") or ():
                 if v.get("id") and v.get("number") is not None and not v.get("answersOnly") and not v.get("refused") \
                         and (only is None or v["id"] in only):
-                    hit = hits.get(v["number"]) or (out.get(v["id"]) or (None,) * 4)[3]
+                    hit = title_hit(titles, v) or (out.get(v["id"]) or (None,) * 4)[3]
                     out[v["id"]] = (row["edition"], v, str(row.get("readAt") or ""), hit)
         except (KeyError, TypeError, AttributeError):
             continue
@@ -180,9 +195,11 @@ def right_edge(fa, edition, verdict, hit):
     import crop_window
     from PIL import Image
     d = fa.CACHE / edition
-    leaf = verdict.get("leaf", (hit or {}).get("leaf"))
+    leaf = title_leaf(verdict, hit)
     if not hit or not hit.get("box") or leaf is None:
         return "unjudged: the ledger has no title box for the page"
+    if verdict.get("leaf", leaf) != leaf:
+        return "unjudged: the page read is another leaf than its title's"
     try:
         img = Image.open(d / f"leaf_{leaf:04d}.jpg")
         img.load()

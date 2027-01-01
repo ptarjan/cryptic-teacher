@@ -40,4 +40,23 @@ check("typed page: a note's known name", of(["Set by DINMUTZ", None]), "Dinmutz"
 check("typed page: any paper", of(["Quixote"], series="indysunday", date="2009-09-27"), "Quixote")
 check("typed page: an unknown name", of(["Dimnutz"]), None)
 check("typed page: notes differ", of(["Dinmutz", "Quixote"]), None)
+
+
+class Leaves(Paper):
+    """A paper whose pictures are their leaves' numbers, each naming another setter."""
+
+    def page(self, d, leaf):
+        return leaf
+
+    def byline(self, img, hit, series, day):
+        return {0: "Dinmutz", 1: "Quixote"}[img]
+
+
+def on_leaf(verdict, hit):
+    return byline.of_typed_page(Leaves(), {"id": "independent-5341", "date": "2003-11-29"},
+                                ("Item/day", verdict, "", {"box": [0, 0, 1, 1], **hit}))
+
+
+check("typed page: the title's leaf, not an older verdict's", on_leaf({"leaf": 0}, {"leaf": 1}), "Quixote")
+check("typed page: the verdict's leaf where the title names none", on_leaf({"leaf": 1}, {}), "Quixote")
 sys.exit(1 if fails else 0)

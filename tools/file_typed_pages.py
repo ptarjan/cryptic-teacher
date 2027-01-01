@@ -6113,7 +6113,7 @@ def ledger_pages(fa, pids):
         series, scan = fa.filing_series(fa.paper_of(fa.CACHE / edition)), (row.get("scan") or {}).get("puzzles") or ()
         for v in vs:
             if series in want.get(v["number"], ()):
-                hit = next((p for p in scan if p.get("number") == v["number"]), None)
+                hit = held_copies.title_hit(scan, v)
                 out[series_meta.puzzle_id(series, v["number"])][edition] = (edition, v, str(row.get("readAt") or ""), hit)
     return out
 
@@ -6225,7 +6225,7 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None
     (edition, was, read_at, hit), = pages.values()
     if not clues_refused(was):
         return None, None, f"gate: the ledger refuses the page itself: {was['refused']}"[:200]
-    d, number, leaf = fa.CACHE / edition, was["number"], was.get("leaf", (hit or {}).get("leaf"))
+    d, number, leaf = fa.CACHE / edition, was["number"], held_copies.title_leaf(was, hit)
     day = fa.edition_date(d)
     if hit is None or leaf is None or day is None:
         return None, None, "gate: the ledger has no title, leaf or day for the page"
