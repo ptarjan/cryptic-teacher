@@ -1045,7 +1045,9 @@ SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391, 6758}, "indysunday": 
                    # The Times Jumbo became weekly on Saturday 6 September 1997, printed as No 126 with Brian Greer's
                    # column announcing it (Gale IF0501241285, p28). The holiday Jumbos of 1997 before it print no
                    # number, so no page gives an unfiled number below 126 its date. One filed or read still counts.
-                   "timesjumbo": set(range(1, 126))}
+                   "timesjumbo": set(range(1, 126)),
+                   # The Listener of 23 February 1938 printed a writing competition under No 415, not a crossword.
+                   "listener": {415}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
