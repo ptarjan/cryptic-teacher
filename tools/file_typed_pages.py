@@ -10252,9 +10252,15 @@ def main(argv=None):
         line, stem, dirs = settled_lines.get(pid), stem_of[pid], typed[stem_of[pid]]
         # an --away run files nothing, and the readers' own answers stay home
         why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
-        if line and not why:
+        diagrams, odd = parted_pages.layout([d / stem for d in dirs.values()]) if line and not why else (None, None)
+        if diagrams or odd:
+            got, why = (None, odd) if odd else settled_grid.parted(line, diagrams[1], [d / f"{stem}.grid" for d in dirs.values()])
+            if got:
+                numbers = parted_pages.numbers_in(diagrams[0], diagrams[2])
+                grid_told[pid], rows[pid]["grid"] = {**got, "numbers": numbers, "parts": set()}, " ".join(got["row"][1:])
+        elif line and not why:
             lists, why = typed_lists(pages[pid], stem, moved_of(pid))
-        if line and not why:
+        if line and not why and not diagrams:
             others = counting_others(told := next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), ""),
                                      forms_of.get(pid), lists)
             lists = [{k: (text, None if k in others else n) for k, (text, n) in clues.items()} for clues in lists]

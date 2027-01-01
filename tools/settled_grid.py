@@ -468,6 +468,29 @@ def settled_lines(paths):
     return out
 
 
+def parted(line, rows, readers):
+    """(what `checked` gives, None) for a --grids line of a grid in parts (parted_pages.py), or (None, why). Its diagrams number
+    no rectangle, so the clue counts are tried part by part where the puzzle is built (parted_pages.lay), and what holds the
+    bars here is `files`: two .grid files, each the rows every reader's .grid has (`rows`). `readers`: those readers' .grid files."""
+    pid = line["id"]
+    if line.get("method") != "readings":
+        return None, "held: a grid in parts is settled by two .grid files alone (\"method\": \"readings\")"
+    if not (str(line.get("by") or "").strip() and line.get("evidence")):
+        return None, "held: the settled grid does not say who settled it and what they saw"
+    if not sound(line.get("rows")) or line["rows"] != rows:
+        return None, "held: the settled grid is not the rows the readers' .grid files have"
+    two = [line["folder"] / str(p) for p in line.get("files") or ()]
+    if len(two) != 2 or not all(p.is_file() and rows_in(p) == rows for p in two) or two[0].samefile(two[1]):
+        return None, "held: a grid in parts wants two .grid files, both the rows"
+    if any(p.samefile(r) for p in two for r in readers if r.exists()):
+        return None, "held: the settled grid's evidence is a reader's own typing"
+    proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in two)
+    words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
+    row = [pid, "readings", "1.0000", str(line["by"]), proof, words]
+    return {"rows": rows, "numbers": {}, "unnumbered": set(), "lone": set(), "bent": {}, "beyond": {}, "off": {},
+            "row": [" ".join(cell.split()) for cell in row]}, None
+
+
 def witnesses(got):
     """{name: rows} of a checked grid as the filer counts typings: the grid, and the evidence that bears it out."""
     return {f"settled by {got['row'][1]}": got["rows"], f"its evidence, {got['row'][1]}": got["rows"]}
