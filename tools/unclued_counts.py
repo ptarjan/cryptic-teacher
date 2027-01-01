@@ -14,10 +14,13 @@ NUMBER_WORDS.update({f"{ten}{sep}{unit}".rstrip("- "): t + u for t, ten in ((20,
                      for u, unit in enumerate(["", *_UNITS]) for sep in ("-", " ")})
 COUNT = rf"(\d{{1,2}}|{'|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))})"
 LIGHTS = r"(?:lights?|words?|entry|entries|answers?)"
+#: A quotation mark a preamble may put round its word for a light ("two-letter 'words'").
+QUOTE = """['"\u2018\u2019\u201c\u201d]"""
 #: A count of lights said to have no clue ("the twelve unclued lights", "Six lights are unclued", "Two further grid
 #: entries are unclued").
 UNCLUED_COUNT = re.compile(rf"\b{COUNT}\s+(?:(?:other|remaining|thematic|symmetric(?:al)?|symmetrically[\s-]+"
-                           rf"(?:placed|disposed|arranged|located))\s+)*(?:un-?clued|blank)\s+(?:radial\s+)?{LIGHTS}\b|"
+                           rf"(?:placed|disposed|arranged|located))\s+)*(?:un-?clued|blank)\s+(?:radial\s+)?"
+                           rf"(?:(?:two|three|four|\d{{1,2}})-letter\s+)?{QUOTE}?{LIGHTS}\b{QUOTE}?|"
                            rf"\b{COUNT}\s+(?:(?:further|other|remaining|grid)\s+)*{LIGHTS}\s+(?:is\s+|are\s+|ha(?:s|ve)\s+been\s+left\s+|ha(?:s|ve)\s+)?(?:un-?clued\b|not\s+clued\b|no\s+clues?\b)",
                            re.IGNORECASE)
 #: A count of one direction's unclued lights ("the eight unclued Across lights").
