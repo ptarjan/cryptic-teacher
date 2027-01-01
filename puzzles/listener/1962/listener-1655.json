@@ -1348,8 +1348,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "36 entries, 0 crossings, 0 conflicts",
+  "looked": {
+   "9-across": {
+    "answer": "BIDDER",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SILVER",
+    "sure": 80,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "BARREL",
+    "sure": 93,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "CARVER",
+    "sure": 82,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "FERRET",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "MERLIN",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "board": {
   "shape": "tiles",
   "bars": [
@@ -5155,18 +5193,62 @@
    "label": "a",
    "clue": {
     "text": "Bogies make the comedians hold on"
+   },
+   "solution": "WAGONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bogies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 26,
+       "note": "holding something means having it in your grasp, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the comedians",
+       "at": 12,
+       "gives": "WAGS",
+       "note": "wags are habitual jokers"
+      },
+      {
+       "words": "on",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golf scores one over par give a troupe of funny men the nerve to carry on.",
+     "walkthrough": "'Bogies' suggests golf or goblins, but a bogie is also a low truck, especially on a railway.",
+     "definitionFit": "A bogie is a low, heavy truck or trolley, so several of them are wheeled vehicles for carrying loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bogies"
+    }
    }
   },
   {
    "number": 2,
    "direction": "across",
    "position": {
-    "x": 0,
+    "x": 17,
     "y": 2
    },
    "length": 6,
    "cells": [
     {
+     "x": 17,
+     "y": 2
+    },
+    {
      "x": 0,
      "y": 2
     },
@@ -5185,15 +5267,71 @@
     {
      "x": 17,
      "y": 3
-    },
-    {
-     "x": 17,
-     "y": 2
     }
    ],
    "label": "b",
    "clue": {
     "text": "Cabbage takes the heart out of such an effeminate person"
+   },
+   "solution": "CODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an effeminate person",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 8,
+       "note": "taking something in means it ends up inside the taker"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cabbage",
+       "at": 0,
+       "gives": "COLE",
+       "note": "cole is an old general name for plants of the brassica family"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the heart out of",
+         "at": 14,
+         "note": "the heart of a word is its centre, so only the middle letters are lifted out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "such",
+         "at": 31,
+         "gives": "CODDLE",
+         "note": "such points forward to the person described at the end of the clue, whose own name is used"
+        },
+        {
+         "gives": "CO"
+        },
+        {
+         "gives": "LE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating greens saps the courage of a delicate man.",
+     "walkthrough": "The clue refers to itself: 'such' stands for the very word being defined, and its centre supplies the filling.",
+     "definitionFit": "An old noun use: someone pampered and over-nursed was called this, like the longer 'mollycoddle'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -5201,54 +5339,89 @@
    "direction": "across",
    "position": {
     "x": 0,
-    "y": 4
+    "y": 5
    },
    "length": 6,
    "cells": [
     {
      "x": 0,
-     "y": 4
-    },
-    {
-     "x": 1,
-     "y": 4
-    },
-    {
-     "x": 1,
      "y": 5
+    },
+    {
+     "x": 17,
+     "y": 5
+    },
+    {
+     "x": 17,
+     "y": 4
     },
     {
      "x": 0,
-     "y": 5
-    },
-    {
-     "x": 17,
-     "y": 5
-    },
-    {
-     "x": 17,
      "y": 4
+    },
+    {
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 1,
+     "y": 5
     }
    ],
    "label": "c",
    "clue": {
     "text": "Admits is not giving milk in Scotland in a way"
+   },
+   "solution": "YIELDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 38,
+       "note": "in a way means after some fashion, so the letters take up a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 7
+      },
+      {
+       "words": "not giving milk in Scotland",
+       "at": 10,
+       "gives": "YELD",
+       "note": "yeld is a Scots word for a cow or ewe that is dry or barren"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns up, after a fashion, to withholding the milk north of the border.",
+     "definitionFit": "To admit a point in argument is to concede it, or give way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Admits"
+    }
    }
   },
   {
    "number": 4,
    "direction": "across",
    "position": {
-    "x": 0,
+    "x": 1,
     "y": 6
    },
    "length": 6,
    "cells": [
     {
-     "x": 0,
-     "y": 6
-    },
-    {
      "x": 1,
      "y": 6
     },
@@ -5266,24 +5439,81 @@
     },
     {
      "x": 17,
+     "y": 6
+    },
+    {
+     "x": 0,
      "y": 6
     }
    ],
    "label": "d",
    "clue": {
     "text": "The property of an authentic demi-type"
+   },
+   "solution": "REALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "authentic",
+       "at": 19,
+       "gives": "REAL",
+       "note": "authentic means genuine"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "demi",
+         "at": 29,
+         "note": "demi- is a prefix meaning half, so only the opening half of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "type",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some half-formed character is said to have a genuine quality.",
+     "walkthrough": "'Property' looks like a quality or characteristic, but it is the kind with land and buildings.",
+     "definitionFit": "In law this is land and buildings, what estate agents deal in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "property"
+    }
    }
   },
   {
    "number": 5,
    "direction": "across",
    "position": {
-    "x": 0,
-    "y": 8
+    "x": 17,
+    "y": 9
    },
    "length": 6,
    "cells": [
     {
+     "x": 17,
+     "y": 9
+    },
+    {
+     "x": 17,
+     "y": 8
+    },
+    {
      "x": 0,
      "y": 8
     },
@@ -5298,31 +5528,74 @@
     {
      "x": 0,
      "y": 9
-    },
-    {
-     "x": 17,
-     "y": 9
-    },
-    {
-     "x": 17,
-     "y": 8
     }
    ],
    "label": "e",
    "clue": {
     "text": "Globe-trotting evidently suits a composer to a T"
+   },
+   "solution": "TRAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Globe-trotting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "suits",
+       "at": 25,
+       "note": "suiting means going well with, so one piece is matched up beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to a T",
+       "at": 42,
+       "gives": "T",
+       "note": "the letter T is taken just as it is printed"
+      },
+      {
+       "words": "a composer",
+       "at": 31,
+       "gives": "RAVEL",
+       "note": "Maurice Ravel was the French composer of Bolero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Touring the world is the perfect life for a writer of music.",
+     "walkthrough": "'To a T' is an idiom for 'perfectly', but here the letter itself is wanted.",
+     "definitionFit": "Globe-trotting is journeying all over the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "T"
+    }
    }
   },
   {
    "number": 6,
    "direction": "across",
    "position": {
-    "x": 0,
-    "y": 10
+    "x": 17,
+    "y": 11
    },
    "length": 6,
    "cells": [
     {
+     "x": 17,
+     "y": 11
+    },
+    {
+     "x": 17,
+     "y": 10
+    },
+    {
      "x": 0,
      "y": 10
     },
@@ -5337,31 +5610,73 @@
     {
      "x": 0,
      "y": 11
-    },
-    {
-     "x": 17,
-     "y": 11
-    },
-    {
-     "x": 17,
-     "y": 10
     }
    ],
    "label": "f",
    "clue": {
     "text": "The pig scoffs the lot — no wonder it's off-colour!"
+   },
+   "solution": "SALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no wonder it's off-colour",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "scoffs",
+       "at": 8,
+       "note": "scoffing is eating greedily, so one piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The pig",
+       "at": 0,
+       "gives": "SOW",
+       "note": "a sow is a female pig"
+      },
+      {
+       "words": "the lot",
+       "at": 15,
+       "gives": "ALL",
+       "note": "the lot means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy hog eats everything and makes itself ill.",
+     "definitionFit": "Someone off-colour looks unhealthily pale or yellowish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "off-colour"
+    }
    }
   },
   {
    "number": 7,
    "direction": "across",
    "position": {
-    "x": 3,
-    "y": 11
+    "x": 2,
+    "y": 0
    },
    "length": 6,
    "cells": [
     {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 11
+    },
+    {
      "x": 3,
      "y": 11
     },
@@ -5376,31 +5691,81 @@
     {
      "x": 3,
      "y": 0
-    },
-    {
-     "x": 2,
-     "y": 0
-    },
-    {
-     "x": 2,
-     "y": 11
     }
    ],
    "label": "g",
    "clue": {
     "text": "A fragment, a little bit, that's relative to the arterial way"
+   },
+   "solution": "AORTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relative to the arterial way",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "fragment",
+       "at": 2,
+       "gives": "ORT",
+       "note": "an ort is an old word for a scrap of leftover food"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bit",
+         "at": 21,
+         "note": "a bit of something is a small part, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "little",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small stretch of road has something to do with a main traffic route.",
+     "walkthrough": "An 'arterial way' sounds like a trunk road, but the route here carries blood.",
+     "definitionFit": "It describes the great artery that leads from the heart, the body's main arterial route."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arterial"
+    }
    }
   },
   {
    "number": 8,
    "direction": "across",
    "position": {
-    "x": 3,
+    "x": 2,
     "y": 1
    },
    "length": 6,
    "cells": [
     {
+     "x": 2,
+     "y": 1
+    },
+    {
      "x": 3,
      "y": 1
     },
@@ -5419,35 +5784,66 @@
     {
      "x": 2,
      "y": 2
-    },
-    {
-     "x": 2,
-     "y": 1
     }
    ],
    "label": "h",
    "clue": {
     "text": "How the provincial pike, having swallowed the top of the kettle, passed away?"
+   },
+   "solution": "GLIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passed away",
+      "at": 65
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having swallowed",
+       "at": 25,
+       "note": "swallowing something puts it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the provincial pike",
+       "at": 4,
+       "gives": "GED",
+       "note": "ged is a Scots and northern dialect name for the pike, the fish"
+      },
+      {
+       "words": "the top of the kettle",
+       "at": 42,
+       "gives": "LID",
+       "note": "a lid covers the top of a kettle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country fish has choked to death on a piece of kitchenware.",
+     "walkthrough": "'Passed away' looks like a death, but the movement is literal.",
+     "definitionFit": "To pass away can be to slip smoothly and quietly by, as a boat or time does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "passed"
+    }
    }
   },
   {
    "number": 9,
    "direction": "across",
    "position": {
-    "x": 3,
-    "y": 3
+    "x": 4,
+    "y": 4
    },
    "length": 6,
    "cells": [
     {
-     "x": 3,
-     "y": 3
-    },
-    {
-     "x": 4,
-     "y": 3
-    },
-    {
      "x": 4,
      "y": 4
     },
@@ -5461,24 +5857,64 @@
     },
     {
      "x": 2,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 4,
      "y": 3
     }
    ],
    "label": "i",
    "clue": {
     "text": "What he wants is the lot!"
+   },
+   "solution": "BIDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he wants is the lot!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he wants is the lot!",
+       "at": 0,
+       "note": "the lot is not everything here, but a numbered item in an auction catalogue"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The lot' sounds like sheer greed; move the scene to a saleroom.",
+     "definitionFit": "Someone at an auction makes offers in order to win the lot under the hammer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
    "number": 10,
    "direction": "across",
    "position": {
-    "x": 3,
+    "x": 2,
     "y": 5
    },
    "length": 6,
    "cells": [
     {
+     "x": 2,
+     "y": 5
+    },
+    {
      "x": 3,
      "y": 5
     },
@@ -5497,27 +5933,59 @@
     {
      "x": 2,
      "y": 6
-    },
-    {
-     "x": 2,
-     "y": 5
     }
    ],
    "label": "j",
    "clue": {
     "text": "The side that's the top of a round of beef"
+   },
+   "solution": "SILVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The side that's the top of a round of beef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The side that's the top of a round of beef",
+       "at": 0,
+       "note": "the round is the thigh of beef; put the word wanted before 'side' and you have the name of its choice upper cut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher points out the uppermost face of a joint.",
+     "walkthrough": "It is tempting to look for 'topside', but the clue wants only what goes before 'side' in another cut's name.",
+     "definitionFit": "With 'side' added it names the cut from the top of the round of beef, good for roasting or salting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
    "number": 11,
    "direction": "across",
    "position": {
-    "x": 3,
-    "y": 7
+    "x": 2,
+    "y": 8
    },
    "length": 6,
    "cells": [
     {
+     "x": 2,
+     "y": 8
+    },
+    {
+     "x": 2,
+     "y": 7
+    },
+    {
      "x": 3,
      "y": 7
     },
@@ -5532,31 +6000,66 @@
     {
      "x": 3,
      "y": 8
-    },
-    {
-     "x": 2,
-     "y": 8
-    },
-    {
-     "x": 2,
-     "y": 7
     }
    ],
    "label": "k",
    "clue": {
     "text": "Red-letter turned-about? Yes, yes!"
+   },
+   "solution": "VEERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turned-about? Yes, yes!",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "letter",
+       "at": 4,
+       "gives": "VEE",
+       "note": "vee is the spelt-out name of a letter of the alphabet"
+      },
+      {
+       "words": "Red",
+       "at": 0,
+       "gives": "RED",
+       "note": "the colour word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone excitedly agrees that a special day has been changed round.",
+     "walkthrough": "'Red-letter' suggests a special day, but it is two pieces. 'Turned-about' defines the answer and also says the two pieces change places; the double 'yes' confirms both.",
+     "definitionFit": "Something that has changed direction, as the wind does, has turned about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red-letter"
+    }
    }
   },
   {
    "number": 12,
    "direction": "across",
    "position": {
-    "x": 3,
-    "y": 9
+    "x": 2,
+    "y": 10
    },
    "length": 6,
    "cells": [
     {
+     "x": 2,
+     "y": 10
+    },
+    {
+     "x": 2,
+     "y": 9
+    },
+    {
      "x": 3,
      "y": 9
     },
@@ -5571,19 +6074,46 @@
     {
      "x": 3,
      "y": 10
-    },
-    {
-     "x": 2,
-     "y": 10
-    },
-    {
-     "x": 2,
-     "y": 9
     }
    ],
    "label": "l",
    "clue": {
     "text": "A species of red-leg that should give a good account of itself"
+   },
+   "solution": "LEDGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should give a good account of itself",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A species of",
+       "at": 0,
+       "note": "a species is a variety or form, so this is another form of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red-leg",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird with scarlet shanks ought to acquit itself well.",
+     "walkthrough": "'Give a good account of itself' normally means perform well; here the account is a financial one.",
+     "definitionFit": "This book holds a firm's accounts, so it gives an account in the book-keeping sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -5591,38 +6121,95 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 0
+    "y": 1
    },
    "length": 6,
    "cells": [
     {
      "x": 6,
-     "y": 0
-    },
-    {
-     "x": 7,
-     "y": 0
-    },
-    {
-     "x": 7,
      "y": 1
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 0
     },
     {
      "x": 6,
-     "y": 1
-    },
-    {
-     "x": 5,
-     "y": 1
-    },
-    {
-     "x": 5,
      "y": 0
+    },
+    {
+     "x": 7,
+     "y": 0
+    },
+    {
+     "x": 7,
+     "y": 1
     }
    ],
    "label": "m",
    "clue": {
     "text": "If I join a Norse god in bed it'll be a bit one-sided!"
+   },
+   "solution": "BIASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit one-sided",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 25
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "join",
+         "at": 5,
+         "note": "joining puts one piece directly next to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 3
+        },
+        {
+         "words": "a Norse god",
+         "at": 10,
+         "gives": "AS",
+         "note": "an As is one of the Aesir, the gods of Norse myth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fears that sharing a mattress with Thor would be an unequal affair.",
+     "walkthrough": "'As' is the rare singular of 'Aesir', the Norse gods who live in Asgard.",
+     "definitionFit": "A one-sided opinion or report is prejudiced, favouring one party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "one-sided"
+    }
    }
   },
   {
@@ -5662,18 +6249,64 @@
    "label": "n",
    "clue": {
     "text": "This horse is, indeed, to be found in Shakespeare — or is it?"
+   },
+   "solution": "BAYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 23,
+       "note": "being found in something means lying inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shakespeare",
+       "at": 38,
+       "gives": "BARD",
+       "note": "Shakespeare is known as the Bard of Avon"
+      },
+      {
+       "words": "indeed",
+       "at": 15,
+       "gives": "AY",
+       "note": "ay is an old word of agreement, like yes or indeed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader wonders whether a certain steed appears in one of the plays.",
+     "walkthrough": "'Or is it?' casts doubt because the horse comes from medieval romance, not from the plays; only the wordplay puts it in Shakespeare.",
+     "definitionFit": "This was the magic horse of Rinaldo in medieval romance, and is also a word for a bay horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shakespeare"
+    }
    }
   },
   {
    "number": 15,
    "direction": "across",
    "position": {
-    "x": 6,
+    "x": 5,
     "y": 4
    },
    "length": 6,
    "cells": [
     {
+     "x": 5,
+     "y": 4
+    },
+    {
      "x": 6,
      "y": 4
     },
@@ -5692,35 +6325,48 @@
     {
      "x": 5,
      "y": 5
-    },
-    {
-     "x": 5,
-     "y": 4
     }
    ],
    "label": "o",
    "clue": {
     "text": "The equivalent of eight pins — except when in stock!"
+   },
+   "solution": "BARREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The equivalent of eight pins",
+      "at": 0,
+      "meaning": "a pin is a small cask of four and a half gallons, so eight of them make thirty-six gallons of beer"
+     },
+     {
+      "text": "except when in stock!",
+      "at": 31,
+      "meaning": "the phrase 'lock, stock and ...' names the parts of a gun, where the word wanted is a metal tube and no measure"
+     }
+    ],
+    "explanation": {
+     "surface": "A shopkeeper counts up small metal fasteners.",
+     "walkthrough": "Forget sewing and skittles: a pin is a small beer cask. The exception points to the saying 'lock, stock and ...'.",
+     "definitionFit": "As a beer measure it holds thirty-six gallons, eight times a pin; beside a stock, it is the tube of a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pins"
+    }
    }
   },
   {
    "number": 16,
    "direction": "across",
    "position": {
-    "x": 6,
-    "y": 6
+    "x": 7,
+    "y": 7
    },
    "length": 6,
    "cells": [
     {
-     "x": 6,
-     "y": 6
-    },
-    {
-     "x": 7,
-     "y": 6
-    },
-    {
      "x": 7,
      "y": 7
     },
@@ -5734,12 +6380,48 @@
     },
     {
      "x": 5,
+     "y": 6
+    },
+    {
+     "x": 6,
+     "y": 6
+    },
+    {
+     "x": 7,
      "y": 6
     }
    ],
    "label": "p",
    "clue": {
     "text": "Just the knife to get to the meat of the matter!"
+   },
+   "solution": "CARVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the knife to get to the meat of the matter!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the knife to get to the meat of the matter!",
+       "at": 0,
+       "note": "take the meat literally, as a roast joint at the table, and ask which knife you would pick up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The meat of the matter' normally means the essential point; here the meat is real.",
+     "definitionFit": "This is the long knife used to slice a joint of roast meat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meat"
+    }
    }
   },
   {
@@ -5779,6 +6461,56 @@
    "label": "q",
    "clue": {
     "text": "Everyone, e.g., starts eagerly to claim without waiting for proof"
+   },
+   "solution": "ALLEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to claim without waiting for proof",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone means all people"
+      },
+      {
+       "words": "e.g.",
+       "at": 10,
+       "gives": "EG",
+       "note": "the abbreviation for 'for example', without its stops"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 16,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eagerly",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in general rush to put in a demand before the evidence is ready.",
+     "definitionFit": "It is to assert something, often a charge against someone, before it has been proved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -5786,38 +6518,90 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 10
+    "y": 11
    },
    "length": 6,
    "cells": [
     {
      "x": 6,
-     "y": 10
-    },
-    {
-     "x": 7,
-     "y": 10
-    },
-    {
-     "x": 7,
      "y": 11
+    },
+    {
+     "x": 5,
+     "y": 11
+    },
+    {
+     "x": 5,
+     "y": 10
     },
     {
      "x": 6,
-     "y": 11
-    },
-    {
-     "x": 5,
-     "y": 11
-    },
-    {
-     "x": 5,
      "y": 10
+    },
+    {
+     "x": 7,
+     "y": 10
+    },
+    {
+     "x": 7,
+     "y": 11
     }
    ],
    "label": "r",
    "clue": {
     "text": "Soaks the French brandy out of steeple-jacks"
+   },
+   "solution": "STEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 24,
+       "note": "taking something out of a word leaves the rest of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steeple-jacks",
+       "at": 31
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the French",
+         "at": 6,
+         "gives": "LE",
+         "note": "le is a French word for the"
+        },
+        {
+         "words": "brandy",
+         "at": 17,
+         "gives": "JACK",
+         "note": "jack is short for applejack, a brandy distilled from cider"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chimney climbers are wrung dry of their cognac.",
+     "walkthrough": "'The French brandy' looks like cognac, but it splits into a French article and a spirit made from cider.",
+     "definitionFit": "To soak something, such as tea or dried fruit, is to leave it lying in liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -5857,6 +6641,41 @@
    "label": "s",
    "clue": {
     "text": "Article (very French!) found in hollows in rocks"
+   },
+   "solution": "ANTRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hollows in rocks",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "words": "very French",
+       "at": 9,
+       "gives": "TRES",
+       "note": "très is French for very"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A typically Gallic object has turned up in some caves.",
+     "walkthrough": "'Very French' looks like a comment on the article, but it asks for the French word for 'very'. The answer is a poetic word.",
+     "definitionFit": "A poetic word, used by Shakespeare in Othello, for caves or caverns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -5864,38 +6683,75 @@
    "direction": "across",
    "position": {
     "x": 9,
-    "y": 1
+    "y": 2
    },
    "length": 6,
    "cells": [
     {
      "x": 9,
-     "y": 1
-    },
-    {
-     "x": 10,
-     "y": 1
-    },
-    {
-     "x": 10,
      "y": 2
+    },
+    {
+     "x": 8,
+     "y": 2
+    },
+    {
+     "x": 8,
+     "y": 1
     },
     {
      "x": 9,
-     "y": 2
-    },
-    {
-     "x": 8,
-     "y": 2
-    },
-    {
-     "x": 8,
      "y": 1
+    },
+    {
+     "x": 10,
+     "y": 1
+    },
+    {
+     "x": 10,
+     "y": 2
     }
    ],
    "label": "t",
    "clue": {
     "text": "Where in the world do such crazy artists come from?"
+   },
+   "solution": "MADRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in the world do such crazy artists come from?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "crazy",
+       "at": 27,
+       "gives": "MAD",
+       "note": "mad means crazy"
+      },
+      {
+       "words": "artists",
+       "at": 33,
+       "gives": "RAS",
+       "note": "RAs are Royal Academicians, members of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is baffled by the origin of some eccentric painters.",
+     "walkthrough": "'Where in the world' sounds like exasperation, but it really does ask for a place on the map.",
+     "definitionFit": "It is a place in the world, the Indian port city now called Chennai."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
    }
   },
   {
@@ -5935,26 +6791,66 @@
    "label": "u",
    "clue": {
     "text": "This, it appears, is a sign of hesitation in my wretchedness"
+   },
+   "solution": "MISERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wretchedness",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 45
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "is",
+         "at": 18
+        },
+        {
+         "words": "a sign of hesitation",
+         "at": 21,
+         "gives": "ER",
+         "note": "er is a sound made by a speaker who pauses"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhappy person notices that they have begun to falter.",
+     "definitionFit": "Wretchedness is a state of deep unhappiness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "my"
+    }
    }
   },
   {
    "number": 22,
    "direction": "across",
    "position": {
-    "x": 9,
-    "y": 5
+    "x": 10,
+    "y": 6
    },
    "length": 6,
    "cells": [
     {
-     "x": 9,
-     "y": 5
-    },
-    {
-     "x": 10,
-     "y": 5
-    },
-    {
      "x": 10,
      "y": 6
     },
@@ -5968,24 +6864,61 @@
     },
     {
      "x": 8,
+     "y": 5
+    },
+    {
+     "x": 9,
+     "y": 5
+    },
+    {
+     "x": 10,
      "y": 5
     }
    ],
    "label": "v",
    "clue": {
     "text": "Ribbon for catching rabbits!"
+   },
+   "solution": "FERRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ribbon",
+      "at": 0,
+      "meaning": "a narrow tape of silk or cotton used for binding and edging fabric"
+     },
+     {
+      "text": "for catching rabbits!",
+      "at": 7,
+      "meaning": "a tame polecat is sent down burrows to drive the rabbits out"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody hunts bunnies with a strip of silk.",
+     "walkthrough": "The tape and the animal are unrelated words that happen to share a spelling.",
+     "definitionFit": "It is both a narrow woven tape and the half-tame polecat used by rabbit hunters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Ribbon"
+    }
    }
   },
   {
    "number": 23,
    "direction": "across",
    "position": {
-    "x": 9,
+    "x": 8,
     "y": 7
    },
    "length": 6,
    "cells": [
     {
+     "x": 8,
+     "y": 7
+    },
+    {
      "x": 9,
      "y": 7
     },
@@ -6004,27 +6937,65 @@
     {
      "x": 8,
      "y": 8
-    },
-    {
-     "x": 8,
-     "y": 7
     }
    ],
    "label": "w",
    "clue": {
     "text": "The weight of a Saracen talisman"
+   },
+   "solution": "CENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of can mean belonging to, so the answer is part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saracen talisman",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How heavy is the lucky charm of a medieval Muslim warrior?",
+     "walkthrough": "Scott's crusading novel The Talisman is a distraction; the charm and its owner only supply letters.",
+     "definitionFit": "It is a unit of weight of one hundred pounds, used for grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
    "number": 24,
    "direction": "across",
    "position": {
-    "x": 9,
-    "y": 9
+    "x": 8,
+    "y": 10
    },
    "length": 6,
    "cells": [
     {
+     "x": 8,
+     "y": 10
+    },
+    {
+     "x": 8,
+     "y": 9
+    },
+    {
      "x": 9,
      "y": 9
     },
@@ -6039,19 +7010,53 @@
     {
      "x": 9,
      "y": 10
-    },
-    {
-     "x": 8,
-     "y": 10
-    },
-    {
-     "x": 8,
-     "y": 9
     }
    ],
    "label": "x",
    "clue": {
     "text": "Chalcedony confuses little Pamela with little Sarah"
+   },
+   "solution": "PLASMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chalcedony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confuses",
+       "at": 11,
+       "note": "confusing things muddles them up, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little Pamela",
+       "at": 20,
+       "gives": "PAM",
+       "note": "Pam is the short form of Pamela"
+      },
+      {
+       "words": "little Sarah",
+       "at": 39,
+       "gives": "SAL",
+       "note": "Sal is a pet form of Sarah"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with an odd name cannot tell two small girls apart.",
+     "walkthrough": "'Chalcedony' is dressed up as a person's name, but it is a mineral.",
+     "definitionFit": "Apart from its blood sense, this is a green variety of chalcedony, the translucent quartz."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chalcedony"
+    }
    }
   },
   {
@@ -6059,38 +7064,96 @@
    "direction": "across",
    "position": {
     "x": 12,
-    "y": 0
+    "y": 1
    },
    "length": 6,
    "cells": [
     {
      "x": 12,
-     "y": 0
-    },
-    {
-     "x": 13,
-     "y": 0
-    },
-    {
-     "x": 13,
      "y": 1
+    },
+    {
+     "x": 11,
+     "y": 1
+    },
+    {
+     "x": 11,
+     "y": 0
     },
     {
      "x": 12,
-     "y": 1
-    },
-    {
-     "x": 11,
-     "y": 1
-    },
-    {
-     "x": 11,
      "y": 0
+    },
+    {
+     "x": 13,
+     "y": 0
+    },
+    {
+     "x": 13,
+     "y": 1
     }
    ],
    "label": "y",
    "clue": {
     "text": "The French are, even before heartless hh"
+   },
+   "solution": "LATINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The French are, even before heartless hh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "before tells you which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 28,
+         "note": "losing the heart means the two middle letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hh",
+         "at": 38,
+         "gives": "TITANS",
+         "note": "hh is the label of another clue on the page, whose answer, the children of Uranus, is used here"
+        },
+        {
+         "gives": "TA"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A whole nation is set against some cruel beings known only by initials.",
+     "walkthrough": "The clues are lettered, so 'hh' means the one so labelled: 'It came in tawny colours for the sons of Uranus'. 'The French' serves the wordplay and the description.",
+     "definitionFit": "The French are counted among the peoples whose language and culture come from Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hh"
+    }
    }
   },
   {
@@ -6098,38 +7161,78 @@
    "direction": "across",
    "position": {
     "x": 12,
-    "y": 2
+    "y": 3
    },
    "length": 6,
    "cells": [
     {
      "x": 12,
-     "y": 2
-    },
-    {
-     "x": 13,
-     "y": 2
-    },
-    {
-     "x": 13,
      "y": 3
+    },
+    {
+     "x": 11,
+     "y": 3
+    },
+    {
+     "x": 11,
+     "y": 2
     },
     {
      "x": 12,
-     "y": 3
-    },
-    {
-     "x": 11,
-     "y": 3
-    },
-    {
-     "x": 11,
      "y": 2
+    },
+    {
+     "x": 13,
+     "y": 2
+    },
+    {
+     "x": 13,
+     "y": 3
     }
    ],
    "label": "z",
    "clue": {
     "text": "More than one way out is to be found in more than one kind of beer"
+   },
+   "solution": "AISLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one way out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 25,
+       "note": "being found in something means lying inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more than one kind of beer",
+       "at": 40,
+       "gives": "ALES",
+       "note": "ales are beers, and the plural covers several"
+      },
+      {
+       "words": "is",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are various escapes for those who turn to drink.",
+     "walkthrough": "'Way out' suggests an exit; think of what you walk along to leave a theatre or church.",
+     "definitionFit": "These passages between rows of seats are the ways out of a theatre or church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -6169,18 +7272,75 @@
    "label": "aa",
    "clue": {
     "text": "Hardy character in South Africa returning for all her worldly possessions"
+   },
+   "solution": "ASSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all her worldly possessions",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 32,
+       "note": "returning means going back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South Africa",
+         "at": 19,
+         "gives": "SA"
+        },
+        {
+         "words": "Hardy character",
+         "at": 0,
+         "gives": "TESS",
+         "note": "Tess of the d'Urbervilles is the heroine of Thomas Hardy's novel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough woman abroad comes back to collect everything she owns.",
+     "walkthrough": "'Hardy' looks like an adjective for someone tough, but the capital letter hides the novelist.",
+     "definitionFit": "A person's worldly possessions are the property and money that they own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
    }
   },
   {
    "number": 28,
    "direction": "across",
    "position": {
-    "x": 12,
+    "x": 11,
     "y": 6
    },
    "length": 6,
    "cells": [
     {
+     "x": 11,
+     "y": 6
+    },
+    {
      "x": 12,
      "y": 6
     },
@@ -6199,31 +7359,56 @@
     {
      "x": 11,
      "y": 7
-    },
-    {
-     "x": 11,
-     "y": 6
     }
    ],
    "label": "bb",
    "clue": {
     "text": "Anne, if upset, would be in favour of Irish home-rule"
+   },
+   "solution": "FENIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in favour of Irish home-rule",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 9,
+       "note": "something upset is knocked over and disordered, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anne, if",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressed woman might come round to self-government for Dublin.",
+     "definitionFit": "The Irish Republican Brotherhood, founded in the 1850s, sought an independent Ireland, and this word describes its supporters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
    "number": 29,
    "direction": "across",
    "position": {
-    "x": 12,
+    "x": 13,
     "y": 8
    },
    "length": 6,
    "cells": [
     {
-     "x": 12,
-     "y": 8
-    },
-    {
      "x": 13,
      "y": 8
     },
@@ -6241,24 +7426,72 @@
     },
     {
      "x": 11,
+     "y": 8
+    },
+    {
+     "x": 12,
      "y": 8
     }
    ],
    "label": "cc",
    "clue": {
     "text": "Little credit is, in France, given one for a run on ice"
+   },
+   "solution": "CRESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a run on ice",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "Cr is the short form of credit in book-keeping"
+      },
+      {
+       "words": "is, in France",
+       "at": 14,
+       "gives": "EST",
+       "note": "est is the French for is"
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a pound'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French skater's short sprint across a rink wins hardly any praise.",
+     "definitionFit": "This is the famous toboggan run at St Moritz in Switzerland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
    "number": 30,
    "direction": "across",
    "position": {
-    "x": 12,
+    "x": 11,
     "y": 10
    },
    "length": 6,
    "cells": [
     {
+     "x": 11,
+     "y": 10
+    },
+    {
      "x": 12,
      "y": 10
     },
@@ -6277,27 +7510,52 @@
     {
      "x": 11,
      "y": 11
-    },
-    {
-     "x": 11,
-     "y": 10
     }
    ],
    "label": "dd",
    "clue": {
     "text": "A wizard bird, this!"
+   },
+   "solution": "MERLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wizard",
+      "at": 0,
+      "meaning": "the magician of King Arthur's court"
+     },
+     {
+      "text": "bird, this!",
+      "at": 9,
+      "meaning": "a small falcon, once flown by ladies in falconry"
+     }
+    ],
+    "explanation": {
+     "surface": "An enthusiast declares that a certain feathered creature is splendid.",
+     "walkthrough": "'Wizard' was British slang for 'excellent', so the phrase sounds like praise; cut it between the two nouns.",
+     "definitionFit": "The name belongs both to King Arthur's magician and to a small falcon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wizard"
+    }
    }
   },
   {
    "number": 31,
    "direction": "across",
    "position": {
-    "x": 15,
+    "x": 14,
     "y": 11
    },
    "length": 6,
    "cells": [
     {
+     "x": 14,
+     "y": 11
+    },
+    {
      "x": 15,
      "y": 11
     },
@@ -6316,15 +7574,41 @@
     {
      "x": 14,
      "y": 0
-    },
-    {
-     "x": 14,
-     "y": 11
     }
    ],
    "label": "ee",
    "clue": {
     "text": "One couldn't have this when in one's birthday suit, whether in form or not!"
+   },
+   "solution": "LESSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whether in form or not!",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LESS ON",
+     "parts": [
+      {
+       "words": "One couldn't have this when in one's birthday suit",
+       "at": 0,
+       "note": "a naked person is already wearing nothing, so could not be wearing any smaller amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone naked is missing something, however fit they may be.",
+     "walkthrough": "'In form' sounds like being fit, but a form is a class in a British school. The rest is a joke about nakedness.",
+     "definitionFit": "It is a period of teaching, usually given to a form, a school class, though it can be had privately too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -6364,18 +7648,70 @@
    "label": "ff",
    "clue": {
     "text": "One's got to hold seven and a half score to maintain these foreign relations"
+   },
+   "solution": "ONCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these foreign relations",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got to hold",
+       "at": 6,
+       "note": "holding something means having it within your grasp, so one piece goes inside another"
+      },
+      {
+       "text": "to maintain",
+       "at": 41,
+       "note": "maintaining something is keeping it in hand, which repeats the idea of one piece gripping another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "ONES",
+       "note": "the letters are taken as printed, without the apostrophe"
+      },
+      {
+       "words": "seven and a half score",
+       "at": 18,
+       "gives": "CL",
+       "note": "a score is twenty, so this is 150, which is CL in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country needs about 150 diplomats to stay on good terms abroad.",
+     "walkthrough": "'Foreign relations' sounds like diplomacy, but these relations are family members, named in French.",
+     "definitionFit": "These are relations in French: the brothers of one's father or mother."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relations"
+    }
    }
   },
   {
    "number": 33,
    "direction": "across",
    "position": {
-    "x": 15,
+    "x": 14,
     "y": 3
    },
    "length": 6,
    "cells": [
     {
+     "x": 14,
+     "y": 3
+    },
+    {
      "x": 15,
      "y": 3
     },
@@ -6394,15 +7730,47 @@
     {
      "x": 14,
      "y": 4
-    },
-    {
-     "x": 14,
-     "y": 3
     }
    ],
    "label": "gg",
    "clue": {
     "text": "Hails with drops of water mixed with Scotch (list on board?)"
+   },
+   "solution": "SLEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hails with drops of water mixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 50,
+       "gives": "SS",
+       "note": "on board means in an SS, a steamship, so the other piece goes inside"
+      },
+      {
+       "words": "Scotch (list",
+       "at": 37,
+       "gives": "LEET",
+       "note": "a leet is a Scots word for a list of candidates for a post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody orders whisky and water from the drinks menu of a ship.",
+     "walkthrough": "'Scotch' is not whisky: it marks a word used in Scotland. 'Hails' looks like greeting or calling.",
+     "definitionFit": "This weather brings a mixture of hail or snow with rain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scotch"
+    }
    }
   },
   {
@@ -6442,26 +7810,57 @@
    "label": "hh",
    "clue": {
     "text": "It came in tawny colours for the sons of Uranus"
+   },
+   "solution": "TITANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sons of Uranus",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "came in",
+       "at": 3,
+       "note": "coming in means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tawny colours",
+       "at": 11,
+       "gives": "TANS",
+       "note": "tans are yellowish-brown shades"
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yellowish-brown delivery arrives for the children of a god.",
+     "definitionFit": "In Greek myth, Uranus and Gaia were the parents of this race of giants, among them Cronus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "came"
+    }
    }
   },
   {
    "number": 35,
    "direction": "across",
    "position": {
-    "x": 15,
-    "y": 7
+    "x": 16,
+    "y": 8
    },
    "length": 6,
    "cells": [
     {
-     "x": 15,
-     "y": 7
-    },
-    {
-     "x": 16,
-     "y": 7
-    },
-    {
      "x": 16,
      "y": 8
     },
@@ -6475,12 +7874,64 @@
     },
     {
      "x": 14,
+     "y": 7
+    },
+    {
+     "x": 15,
+     "y": 7
+    },
+    {
+     "x": 16,
      "y": 7
     }
    ],
    "label": "ii",
    "clue": {
     "text": "Take a laic upheaval as characteristic of the nation"
+   },
+   "solution": "RACIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "characteristic of the nation",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for the Latin 'recipe', meaning take, written on prescriptions"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upheaval",
+         "at": 12,
+         "note": "an upheaval is a violent disturbance, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a laic",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uprising by people outside the church is seen as typical of the country.",
+     "definitionFit": "A nation here is a people of common descent, so this describes what belongs to their ethnic stock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -6488,38 +7939,80 @@
    "direction": "across",
    "position": {
     "x": 15,
-    "y": 9
+    "y": 10
    },
    "length": 6,
    "cells": [
     {
      "x": 15,
-     "y": 9
-    },
-    {
-     "x": 16,
-     "y": 9
-    },
-    {
-     "x": 16,
      "y": 10
+    },
+    {
+     "x": 14,
+     "y": 10
+    },
+    {
+     "x": 14,
+     "y": 9
     },
     {
      "x": 15,
-     "y": 10
-    },
-    {
-     "x": 14,
-     "y": 10
-    },
-    {
-     "x": 14,
      "y": 9
+    },
+    {
+     "x": 16,
+     "y": 9
+    },
+    {
+     "x": 16,
+     "y": 10
     }
    ],
    "label": "jj",
    "clue": {
     "text": "A traitor in time will make mistakes"
+   },
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mistakes",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 13,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      },
+      {
+       "words": "A traitor",
+       "at": 0,
+       "gives": "RAT",
+       "note": "a rat is someone who deserts or betrays their side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sooner or later a turncoat is bound to slip up.",
+     "walkthrough": "'Make mistakes' looks like a verb phrase, but the definition is the noun alone.",
+     "definitionFit": "These are faults in printing or writing, often listed in a slip at the front of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   }
  ]
