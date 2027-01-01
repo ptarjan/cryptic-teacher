@@ -5497,3 +5497,16 @@ def test_a_daily_with_a_light_its_page_leaves_unnumbered_is_numbered_as_the_sett
     # a line that is not of the copy's grid, or names no light unnumbered, leaves the copy to the join's gates
     assert typed.settled_numbering({"entries": entries[1:]}, line)["entries"] == entries[1:]
     assert typed.settled_numbering(copy_, {**line, "unnumbered": set()}) is copy_
+
+
+def test_a_daily_of_several_diagrams_holds_each_diagram_to_a_grids_rules():
+    """telegraph-16914: two grids side by side are no half-turn symmetric rectangle; each alone must be a grid."""
+    one = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    whole = [row + "#" + row for row in one]
+    parts = [{"name": "L", "x": 0, "y": 0, "cols": 5, "rows": 5}, {"name": "S", "x": 6, "y": 0, "cols": 5, "rows": 5}]
+    assert typed.diagrams_grid(None, {"a": whole, "b": whole}, parts) == (whole, None)
+    assert typed.diagrams_grid(None, {"a": whole}, parts)[0] is None
+    bent = [*whole[:1], ".#.#.#.###.", *whole[2:]]
+    rows, why = typed.diagrams_grid(None, {"a": bent, "b": bent}, parts)
+    assert rows is None and why.endswith("(diagram S)")
+    assert typed.diagrams_grid(["....."] * 5, {"a": whole, "b": whole}, parts)[0] is None

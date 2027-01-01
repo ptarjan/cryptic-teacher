@@ -2084,6 +2084,22 @@ def typed_grid(ours, typed, clues=None):
     return rows, None
 
 
+def diagrams_grid(ours, typed, diagrams):
+    """typed_grid of a page of several diagrams (`diagrams`, <id>.parts: {name, x, y, cols, rows} each): (the whole
+    rectangle two readers typed alike, None), each diagram in it held to what typed_grid asks of a page's one grid, or
+    (None, why). `ours`, where our reader read a grid, is one of the diagrams."""
+    grids = list(typed.values())
+    if len(grids) < 2 or any(g != grids[0] for g in grids):
+        return None, "held: a grid in parts wants two readers who type the .grid alike"
+    cut = {p["name"]: [row[p["x"]:p["x"] + p["cols"]] for row in grids[0][p["y"]:p["y"] + p["rows"]]] for p in diagrams}
+    for name, grid in cut.items():
+        if why := typed_grid(None, {"one": grid, "other": grid})[1]:
+            return None, f"{why} (diagram {name})"
+    if ours and ours not in cut.values():
+        return None, "held: no diagram of the typed grid is our reader's"
+    return grids[0], None
+
+
 def lopsided_print(puzzle):
     """Whether a black-square `puzzle` made from typed_grid's rows is half-turn symmetric in no way: its page's grid is lopsided."""
     import grid_halfturn
@@ -5419,14 +5435,15 @@ def settled_numbering(copy_, line):
     return puzzle
 
 
-def new_copy(fa, pages, typed, clues=None, told=None, series=None):
+def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None):
     """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
     clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}. `told`: a barred page's grid proven off its
     clue numbers and counts (--told "rows"), taken in place of any reading; told_bars then holds it to its checks.
     `series`: the typed puzzle's (default: the one the page's paper files as), one its paper prints: an Independent on
     Sunday page files its Beelzebub by default and carries its Quixote (the paper's own series) beside it. A page of the
     Prize Crossword's folders files as a Beelzebub only under that puzzle's own heading (beelzebub_headed) and on a barred
-    grid: both papers number alike, so the number and the day tell neither from the other."""
+    grid: both papers number alike, so the number and the day tell neither from the other.
+    `diagrams`: the parts of a page of several grids (diagrams_grid)."""
     if len(pages) != 1:
         return None, None, f"gate: {'two pages' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
     (edition, was, read_at, hit), = pages.values()
@@ -5454,7 +5471,7 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None):
         ours, told = own_grid(fa, d, leaf, typed), None
         if not ours:
             return None, None, "held: no block clear of the other series' title reads as the typed grid"
-    rows, why = (told, None) if told else typed_grid(ours, typed, clues)
+    rows, why = (told, None) if told else diagrams_grid(ours, typed, diagrams) if diagrams else typed_grid(ours, typed, clues)
     if why:
         return None, None, why
     paper = fa.paper_of(d)
@@ -5471,7 +5488,7 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None):
     url = page_address(fa, d, edition, leaf)
     puzzle = fa.build(number, day, rows, "image", {}, edition, leaf, series=series,
                       name=paper.name.format(number), url=url)
-    if ours is None and not told and lopsided_print(puzzle):
+    if ours is None and not told and not diagrams and lopsided_print(puzzle):
         puzzle["asymmetric"] = True
     verdict = {"number": number, "leaf": leaf, "grid": "image", **{k: was[k] for k in ("read_as",) if k in was}}
     return puzzle, (edition, verdict, read_at, hit), None
@@ -10409,8 +10426,12 @@ def main(argv=None):
                     if why:
                         row["result"] = why
                         return
+            parted = parted_pages.layout([d / stem_of[pid] for d in pages[pid].values()])[0]
             copy_, page, why = new_copy(fa, known, grids, said, (told_of.get(pid) or {}).get("rows"),
-                                       series)
+                                       series, parted and parted[0]["parts"])
+            # the grid stands, but only listener_page builds `numberedParts`: filed as one grid, the parts would be lost
+            if not why and parted:
+                why = "held: a daily page of several diagrams has no route past its grid"
             row["made"] = True
             if not why:
                 row["edition"], row["date"] = page[0], copy_["date"]
