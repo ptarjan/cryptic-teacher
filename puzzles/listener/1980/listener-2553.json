@@ -17,6 +17,13 @@
    "words": "what 1 might, on solving the puzzle, have said to 30"
   }
  ],
+ "messages": [
+  {
+   "text": "AN ELEMENTARY THREE PIPE PROBLEM",
+   "kind": "alteration",
+   "order": "clues"
+  }
+ ],
  "lightPaths": "line",
  "startHidden": {
   "squares": "light"
@@ -306,8 +313,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "30 entries, 58 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "board": {
   "shape": "tiles",
   "points": [
@@ -2144,23 +2157,11 @@
    "number": 1,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 5,
     "y": 0
    },
    "length": 6,
    "cells": [
-    {
-     "x": 2,
-     "y": 0
-    },
-    {
-     "x": 3,
-     "y": 0
-    },
-    {
-     "x": 4,
-     "y": 0
-    },
     {
      "x": 5,
      "y": 0
@@ -2172,73 +2173,135 @@
     {
      "x": 1,
      "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
     }
    ],
    "label": "1",
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "HOLMES"
   },
   {
    "number": 2,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 4,
     "y": 1
    },
    "length": 6,
    "cells": [
+    {
+     "x": 4,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
     {
      "x": 2,
      "y": 1
     },
     {
      "x": 3,
-     "y": 1
+     "y": 0
     },
     {
      "x": 4,
-     "y": 1
+     "y": 0
     },
     {
      "x": 5,
      "y": 1
-    },
-    {
-     "x": 4,
-     "y": 0
-    },
-    {
-     "x": 3,
-     "y": 0
     }
    ],
    "label": "2",
    "clue": {
     "text": "Iris's brother I meet being brought back in"
+   },
+   "solution": "FREESI",
+   "alteration": {
+    "from": "FREESIA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iris's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "brother",
+       "at": 7,
+       "gives": "FR",
+       "note": "Fr is the abbreviation for a friar, who is addressed as Brother"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "being brought back",
+         "at": 22,
+         "note": "something brought back returns the way it came, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I meet",
+         "at": 15,
+         "gives": "ISEE",
+         "note": "to meet someone is to see them, so this is 'I see'"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 41,
+       "gives": "A",
+       "note": "a is an old preposition meaning in or on, as at the front of 'abed'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone runs into Iris's sibling as he is carried home again.",
+     "walkthrough": "The goddess or girl of the surface is a plant family.",
+     "definitionFit": "This South African plant with fragrant flowers belongs to the family of the flag and the crocus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Iris's"
+    }
    }
   },
   {
    "number": 3,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 5,
     "y": 2
    },
    "length": 6,
    "cells": [
-    {
-     "x": 2,
-     "y": 2
-    },
-    {
-     "x": 3,
-     "y": 2
-    },
-    {
-     "x": 4,
-     "y": 2
-    },
     {
      "x": 5,
      "y": 2
@@ -2250,11 +2313,72 @@
     {
      "x": 3,
      "y": 1
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 2
     }
    ],
    "label": "3",
    "clue": {
     "text": "Violate, actually, without right"
+   },
+   "solution": "IFRACT",
+   "alteration": {
+    "from": "INFRACT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without in its old sense means outside, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "actually",
+       "at": 9,
+       "gives": "INFACT",
+       "note": "actually means in fact"
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to break a rule with no real justification.",
+     "walkthrough": "'Without' reads as lacking, but it has its older sense, the opposite of within.",
+     "definitionFit": "To break a law or an agreement; the noun made from this rarer verb is much more familiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -2262,17 +2386,17 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 0
+    "y": 3
    },
    "length": 6,
    "cells": [
     {
      "x": 6,
-     "y": 0
+     "y": 3
     },
     {
      "x": 5,
-     "y": 0
+     "y": 3
     },
     {
      "x": 4,
@@ -2280,11 +2404,11 @@
     },
     {
      "x": 5,
-     "y": 3
+     "y": 0
     },
     {
      "x": 6,
-     "y": 3
+     "y": 0
     },
     {
      "x": 1,
@@ -2294,6 +2418,73 @@
    "label": "4",
    "clue": {
     "text": "Wild hound having to run round in wretched place"
+   },
+   "solution": "DOGHOL",
+   "alteration": {
+    "from": "DOGHOLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wretched place",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 11,
+       "note": "having something can mean holding it, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wild hound",
+       "at": 0,
+       "gives": "DHOLE",
+       "note": "the dhole is the wild dog of India"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 25,
+         "note": "turning round means facing the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to run",
+         "at": 18,
+         "gives": "GO",
+         "note": "to run, as a machine does, is to go"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untamed dog is obliged to run in circles somewhere miserable.",
+     "walkthrough": "'Having to' looks like one phrase of obligation; split it, and 'having' is a container.",
+     "definitionFit": "An old word for a mean, squalid hovel, a spot fit only for a cur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "having"
+    }
    }
   },
   {
@@ -2301,13 +2492,21 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 0
+    "y": 3
    },
    "length": 6,
    "cells": [
     {
      "x": 4,
-     "y": 0
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 4
     },
     {
      "x": 5,
@@ -2315,15 +2514,7 @@
     },
     {
      "x": 4,
-     "y": 4
-    },
-    {
-     "x": 5,
-     "y": 4
-    },
-    {
-     "x": 4,
-     "y": 3
+     "y": 0
     },
     {
      "x": 5,
@@ -2333,29 +2524,68 @@
    "label": "5",
    "clue": {
     "text": "Like silly young things? Get e.g. this from their giggles perhaps"
+   },
+   "solution": "GIRISH",
+   "alteration": {
+    "from": "GIRLISH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like silly young things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "this from",
+       "at": 34,
+       "note": "one set of letters can be got out of another, leaving the rest over"
+      },
+      {
+       "text": "perhaps",
+       "at": 58,
+       "note": "perhaps allows that the letters may fall in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their giggles",
+       "at": 44
+      },
+      {
+       "words": "Get e.g.",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Silly youngsters are known by their constant tittering.",
+     "walkthrough": "A composite anagram: 'this' stands for the answer, which together with 'Get e.g.' uses up exactly the letters of 'their giggles'.",
+     "definitionFit": "Behaving as giddy schoolgirls are traditionally supposed to behave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
    }
   },
   {
    "number": 6,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 1
+    "x": 5,
+    "y": 5
    },
    "length": 6,
    "cells": [
-    {
-     "x": 4,
-     "y": 1
-    },
-    {
-     "x": 5,
-     "y": 2
-    },
-    {
-     "x": 4,
-     "y": 5
-    },
     {
      "x": 5,
      "y": 5
@@ -2367,25 +2597,100 @@
     {
      "x": 5,
      "y": 1
+    },
+    {
+     "x": 4,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 5
     }
    ],
    "label": "6",
    "clue": {
     "text": "Opening's round if in a small branch somewhere"
+   },
+   "solution": "ORIFIC",
+   "alteration": {
+    "from": "ORIFICE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 10,
+       "gives": "O",
+       "note": "the letter O is round"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a small branch somewhere",
+         "at": 22,
+         "gives": "RICE",
+         "note": "rice is a dialect word for twigs or brushwood; 'somewhere' says it is used only in some regions"
+        },
+        {
+         "words": "if",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hole looks circular when it is found in a twig.",
+     "walkthrough": "'Somewhere' is a dictionary setter's way of marking a dialect word.",
+     "definitionFit": "A hole or aperture, especially one in the body such as the mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "somewhere"
+    }
    }
   },
   {
    "number": 7,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 2
+    "x": 5,
+    "y": 6
    },
    "length": 6,
    "cells": [
     {
+     "x": 5,
+     "y": 6
+    },
+    {
      "x": 4,
-     "y": 2
+     "y": 6
     },
     {
      "x": 3,
@@ -2393,47 +2698,93 @@
     },
     {
      "x": 4,
-     "y": 6
-    },
-    {
-     "x": 5,
-     "y": 6
-    },
-    {
-     "x": 4,
-     "y": 5
+     "y": 2
     },
     {
      "x": 5,
      "y": 2
+    },
+    {
+     "x": 4,
+     "y": 5
     }
    ],
    "label": "7",
    "clue": {
     "text": "Jewish mass you'll find in big towns all over"
+   },
+   "solution": "SEITIC",
+   "alteration": {
+    "from": "SEMITIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jewish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you'll find in",
+       "at": 12,
+       "note": "a thing found in another is enclosed by it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "all over",
+         "at": 37,
+         "note": "all over suggests things scattered about in disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "big towns",
+         "at": 27,
+         "gives": "CITIES",
+         "note": "big towns are cities"
+        }
+       ]
+      },
+      {
+       "words": "mass",
+       "at": 7,
+       "gives": "M",
+       "note": "M is the symbol for mass in physics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange Hebrew church service can be attended in every large town.",
+     "walkthrough": "'Jewish mass' sounds like a religious service; cut it after the first word, and the mass is the physicist's.",
+     "definitionFit": "Of the peoples or languages that include Hebrew, and often used loosely of the Jews alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mass"
+    }
    }
   },
   {
    "number": 8,
    "direction": "across",
    "position": {
-    "x": 6,
-    "y": 3
+    "x": 5,
+    "y": 7
    },
    "length": 6,
    "cells": [
-    {
-     "x": 6,
-     "y": 3
-    },
-    {
-     "x": 5,
-     "y": 3
-    },
-    {
-     "x": 4,
-     "y": 7
-    },
     {
      "x": 5,
      "y": 7
@@ -2445,11 +2796,69 @@
     {
      "x": 1,
      "y": 7
+    },
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 7
     }
    ],
    "label": "8",
    "clue": {
     "text": "He's composed ode to Iris"
+   },
+   "solution": "ISIDOR",
+   "alteration": {
+    "from": "ISIDORE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 5,
+       "note": "composed means put together, so the letters are put together in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ode",
+       "at": 14
+      },
+      {
+       "words": "Iris",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet has written verses in honour of Iris.",
+     "walkthrough": "The definition is as bare as it could be: it asks only for a man's name.",
+     "definitionFit": "It is a man's name, borne by the scholar saint of Seville."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -2457,13 +2866,13 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 3
+    "y": 8
    },
    "length": 6,
    "cells": [
     {
      "x": 4,
-     "y": 3
+     "y": 8
     },
     {
      "x": 5,
@@ -2471,11 +2880,11 @@
     },
     {
      "x": 4,
-     "y": 8
+     "y": 3
     },
     {
      "x": 5,
-     "y": 8
+     "y": 3
     },
     {
      "x": 4,
@@ -2483,12 +2892,54 @@
     },
     {
      "x": 5,
-     "y": 3
+     "y": 8
     }
    ],
    "label": "9",
    "clue": {
-    "text": "Gloss in build, they may be, in Rome perhaps!"
+    "text": "Gross in build, they may be, in Rome perhaps!"
+   },
+   "solution": "SIGORS",
+   "alteration": {
+    "from": "SIGNORS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they may be, in Rome perhaps",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "build",
+       "at": 9,
+       "note": "to build is to put parts together, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gross in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people in the Italian capital may be heavily built.",
+     "walkthrough": "'Gross in build' runs together as a description of fat people; only 'build' is the instruction.",
+     "definitionFit": "Italian men are addressed by this title, here in an anglicised plural, so they might be met in the Italian capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "build"
+    }
    }
   },
   {
@@ -2496,13 +2947,13 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 4
+    "y": 9
    },
    "length": 6,
    "cells": [
     {
      "x": 4,
-     "y": 4
+     "y": 9
     },
     {
      "x": 5,
@@ -2510,11 +2961,11 @@
     },
     {
      "x": 4,
-     "y": 9
+     "y": 4
     },
     {
      "x": 5,
-     "y": 9
+     "y": 4
     },
     {
      "x": 4,
@@ -2522,12 +2973,62 @@
     },
     {
      "x": 5,
-     "y": 4
+     "y": 9
     }
    ],
    "label": "10",
    "clue": {
     "text": "Kind of socket? It's contained by a stump"
+   },
+   "solution": "MORISE",
+   "alteration": {
+    "from": "MORTISE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of socket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contained by",
+       "at": 21,
+       "note": "contained by means held within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stump",
+       "at": 34,
+       "gives": "MORE",
+       "note": "more is an old and dialect word for a root or tree stump"
+      },
+      {
+       "words": "It's",
+       "at": 16,
+       "gives": "TIS",
+       "note": "'tis is a poetic short form of it is, as 'it's' is the everyday one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrical fitting has been set into the remains of a tree.",
+     "walkthrough": "The socket belongs to a joiner, not an electrician.",
+     "definitionFit": "A hole cut in a piece of wood to receive a tenon is a socket in carpentry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "socket"
+    }
    }
   },
   {
@@ -2545,15 +3046,7 @@
     },
     {
      "x": 5,
-     "y": 6
-    },
-    {
-     "x": 4,
-     "y": 10
-    },
-    {
-     "x": 5,
-     "y": 10
+     "y": 5
     },
     {
      "x": 4,
@@ -2561,26 +3054,97 @@
     },
     {
      "x": 5,
-     "y": 5
+     "y": 10
+    },
+    {
+     "x": 4,
+     "y": 10
+    },
+    {
+     "x": 5,
+     "y": 6
     }
    ],
    "label": "11",
    "clue": {
     "text": "With which ship's company uses map at sea"
+   },
+   "solution": "COMPSS",
+   "alteration": {
+    "from": "COMPASS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which ship's company uses map at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "company",
+       "at": 18,
+       "gives": "CO"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "at sea",
+         "at": 35,
+         "note": "at sea means confused or all over the place, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "map",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "ship's",
+       "at": 11,
+       "gives": "SS",
+       "note": "SS, for steamship, is the abbreviation put before a ship's name"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A crew finds its way across the ocean with a chart and an instrument.",
+     "walkthrough": "The whole clue describes the answer while its second half supplies the letters.",
+     "definitionFit": "A crew steers by this magnetic instrument, which shows north, when following a chart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
    "number": 12,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 6
+    "x": 5,
+    "y": 11
    },
    "length": 6,
    "cells": [
     {
+     "x": 5,
+     "y": 11
+    },
+    {
      "x": 4,
-     "y": 6
+     "y": 11
     },
     {
      "x": 3,
@@ -2588,49 +3152,101 @@
     },
     {
      "x": 4,
-     "y": 11
-    },
-    {
-     "x": 5,
-     "y": 11
-    },
-    {
-     "x": 4,
-     "y": 10
+     "y": 6
     },
     {
      "x": 5,
      "y": 6
+    },
+    {
+     "x": 4,
+     "y": 10
     }
    ],
    "label": "12",
    "clue": {
     "text": "Wander away from the relevant taunt about attending Sunday School"
+   },
+   "solution": "DIGESS",
+   "alteration": {
+    "from": "DIGRESS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wander away from the relevant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attending",
+       "at": 42,
+       "note": "attending means being present with, so the next piece comes alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taunt",
+       "at": 30,
+       "gives": "DIG",
+       "note": "a dig is a cutting remark"
+      },
+      {
+       "words": "about",
+       "at": 36,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "Sunday School",
+       "at": 52,
+       "gives": "SS",
+       "note": "SS is the abbreviation for Sunday School"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody strays off the point of a jibe about going to church classes.",
+     "walkthrough": "'The relevant taunt' wants to be read together; the definition stops at 'relevant'.",
+     "definitionFit": "To stray from the main subject when speaking or writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wander"
+    }
    }
   },
   {
    "number": 13,
    "direction": "across",
    "position": {
-    "x": 6,
-    "y": 7
+    "x": 4,
+    "y": 12
    },
    "length": 6,
    "cells": [
-    {
-     "x": 6,
-     "y": 7
-    },
-    {
-     "x": 5,
-     "y": 7
-    },
     {
      "x": 4,
      "y": 12
     },
     {
      "x": 5,
+     "y": 7
+    },
+    {
+     "x": 6,
+     "y": 7
+    },
+    {
+     "x": 1,
      "y": 12
     },
     {
@@ -2638,27 +3254,75 @@
      "y": 12
     },
     {
-     "x": 1,
+     "x": 5,
      "y": 12
     }
    ],
    "label": "13",
    "clue": {
     "text": "Religious talk's frightening? What Christ gave his disciples?"
+   },
+   "solution": "PISCAR",
+   "alteration": {
+    "from": "PISCARY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Christ gave his disciples",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Religious talk",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is old school slang for pious, and for a sanctimonious talk"
+      },
+      {
+       "words": "frightening",
+       "at": 17,
+       "gives": "SCARY",
+       "note": "something frightening is scary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sermon alarms its hearers, and so perhaps did Christ's words to his followers.",
+     "walkthrough": "The surface suggests a blessing or a commandment; the gift alludes to his promise to make the disciples 'fishers of men'.",
+     "definitionFit": "This is the legal right of fishing in someone else's waters, and he told them to be fishers of men."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gave"
+    }
    }
   },
   {
    "number": 14,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 7
+    "x": 5,
+    "y": 13
    },
    "length": 6,
    "cells": [
     {
+     "x": 5,
+     "y": 13
+    },
+    {
      "x": 4,
-     "y": 7
+     "y": 13
     },
     {
      "x": 5,
@@ -2666,38 +3330,89 @@
     },
     {
      "x": 4,
-     "y": 13
-    },
-    {
-     "x": 5,
-     "y": 13
-    },
-    {
-     "x": 4,
-     "y": 12
+     "y": 7
     },
     {
      "x": 5,
      "y": 7
+    },
+    {
+     "x": 4,
+     "y": 12
     }
    ],
    "label": "14",
    "clue": {
     "text": "Lay bare in places: 'arsh invader's sally would do"
+   },
+   "solution": "UNSRIP",
+   "alteration": {
+    "from": "UNSTRIP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay bare in places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'arsh invader's",
+       "at": 20,
+       "gives": "UNS",
+       "note": "a Hun is a savage invader, and like ''arsh' he loses his H; the possessive adds its S"
+      },
+      {
+       "words": "sally would do",
+       "at": 36,
+       "gives": "TRIP",
+       "note": "a sally can be an excursion or outing, so a trip would do for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney says that a cruel raider's attack would expose parts of the land.",
+     "walkthrough": "The dropped H of ''arsh' has to be carried over to the invader. 'In places' means the word is a dialect one.",
+     "definitionFit": "A dialect form, hence 'in places', whose prefix adds nothing: it means to uncover or take the clothes off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
    }
   },
   {
    "number": 15,
    "direction": "across",
    "position": {
-    "x": 4,
+    "x": 5,
     "y": 8
    },
    "length": 6,
    "cells": [
     {
-     "x": 4,
+     "x": 5,
      "y": 8
+    },
+    {
+     "x": 4,
+     "y": 13
+    },
+    {
+     "x": 5,
+     "y": 14
+    },
+    {
+     "x": 4,
+     "y": 14
     },
     {
      "x": 5,
@@ -2705,24 +3420,66 @@
     },
     {
      "x": 4,
-     "y": 14
-    },
-    {
-     "x": 5,
-     "y": 14
-    },
-    {
-     "x": 4,
-     "y": 13
-    },
-    {
-     "x": 5,
      "y": 8
     }
    ],
    "label": "15",
    "clue": {
     "text": "Scytheman's all familiar with calmly holding them"
+   },
+   "solution": "SNATES",
+   "alteration": {
+    "from": "SNATHES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scytheman's all familiar with calmly holding them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "familiar with",
+       "at": 16,
+       "note": "being familiar with something is mixing closely with it, so two sets of letters are mingled"
+      },
+      {
+       "text": "holding them",
+       "at": 37,
+       "note": "'them' stands for the word sought, whose letters are held along with the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scytheman's all",
+       "at": 0,
+       "gives": "SCYTHEMANSALL",
+       "note": "every letter of these two words is used"
+      },
+      {
+       "words": "calmly",
+       "at": 30
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A reaper knows how to keep a cool, steady grip on his equipment.",
+     "walkthrough": "A composite anagram: the answer together with 'calmly' uses up the letters of 'Scytheman's all'. The whole clue also describes the answer.",
+     "definitionFit": "These are the curved shafts of a mower's tool, the parts he grips while working."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -2730,10 +3487,18 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 9
+    "y": 14
    },
    "length": 6,
    "cells": [
+    {
+     "x": 4,
+     "y": 14
+    },
+    {
+     "x": 5,
+     "y": 9
+    },
     {
      "x": 4,
      "y": 9
@@ -2749,19 +3514,72 @@
     {
      "x": 5,
      "y": 15
-    },
-    {
-     "x": 4,
-     "y": 14
-    },
-    {
-     "x": 5,
-     "y": 9
     }
    ],
    "label": "16",
    "clue": {
     "text": "Upset, encountered power and god in such a surrounding?"
+   },
+   "solution": "TEMPLA",
+   "alteration": {
+    "from": "TEMPLAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in such a surrounding",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Upset",
+         "at": 0,
+         "note": "upset means overturned, so the letters are turned back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "encountered",
+         "at": 7,
+         "gives": "MET",
+         "note": "encountered means met"
+        }
+       ]
+      },
+      {
+       "words": "power",
+       "at": 19,
+       "gives": "P",
+       "note": "P is the symbol for power in physics"
+      },
+      {
+       "words": "god",
+       "at": 29,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressed person came upon a mighty deity in some awesome setting.",
+     "walkthrough": "'Such a surrounding' points back to where a god would be found. The answer is better known as a noun, a crusading knight or a London lawyer.",
+     "definitionFit": "As an adjective it means of a temple, the setting where one would find a deity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
@@ -2779,15 +3597,7 @@
     },
     {
      "x": 5,
-     "y": 11
-    },
-    {
-     "x": 4,
-     "y": 16
-    },
-    {
-     "x": 5,
-     "y": 16
+     "y": 10
     },
     {
      "x": 4,
@@ -2795,211 +3605,90 @@
     },
     {
      "x": 5,
-     "y": 10
+     "y": 16
+    },
+    {
+     "x": 4,
+     "y": 16
+    },
+    {
+     "x": 5,
+     "y": 11
     }
    ],
    "label": "17",
    "clue": {
     "text": "United, long in life's variety, then died?"
+   },
+   "solution": "SPLICD",
+   "alteration": {
+    "from": "SPLICED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "United",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 32,
+       "note": "then means next in order, so another piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "life's variety",
+         "at": 16,
+         "gives": "SPICE",
+         "note": "in the proverb, variety is the spice of life"
+        },
+        {
+         "words": "long",
+         "at": 8,
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "died",
+       "at": 37,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple or team stayed together for many years before death came.",
+     "walkthrough": "The proverb is from the poet Cowper: 'Variety's the very spice of life'.",
+     "definitionFit": "Joined together, as two ropes are by weaving their strands, or a couple by marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
    }
   },
   {
    "number": 18,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 11
-   },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 11
-    },
-    {
-     "x": 3,
-     "y": 17
-    },
-    {
-     "x": 4,
-     "y": 17
-    },
-    {
-     "x": 5,
-     "y": 17
-    },
-    {
-     "x": 4,
-     "y": 16
-    },
-    {
-     "x": 5,
-     "y": 11
-    }
-   ],
-   "label": "18",
-   "clue": {
-    "text": "Variable star of the Marathon Race, Pheidippides!"
-   }
-  },
-  {
-   "number": 19,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 12
-   },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 12
-    },
-    {
-     "x": 5,
-     "y": 13
-    },
-    {
-     "x": 4,
-     "y": 18
-    },
-    {
-     "x": 5,
-     "y": 18
-    },
-    {
-     "x": 6,
-     "y": 18
-    },
-    {
-     "x": 5,
-     "y": 12
-    }
-   ],
-   "label": "19",
-   "clue": {
-    "text": "First-class steak's soft inside — I fill with wind"
-   }
-  },
-  {
-   "number": 20,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 13
-   },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 13
-    },
-    {
-     "x": 5,
-     "y": 14
-    },
-    {
-     "x": 4,
-     "y": 19
-    },
-    {
-     "x": 5,
-     "y": 19
-    },
-    {
-     "x": 4,
-     "y": 18
-    },
-    {
-     "x": 5,
-     "y": 13
-    }
-   ],
-   "label": "20",
-   "clue": {
-    "text": "Numbers one in dingy surroundings set free"
-   }
-  },
-  {
-   "number": 21,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 14
-   },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 14
-    },
-    {
-     "x": 5,
-     "y": 15
-    },
-    {
-     "x": 4,
-     "y": 20
-    },
-    {
-     "x": 5,
-     "y": 20
-    },
-    {
-     "x": 4,
-     "y": 19
-    },
-    {
-     "x": 5,
-     "y": 14
-    }
-   ],
-   "label": "21",
-   "clue": {
-    "text": "Coastal vessel from settlement on river"
-   }
-  },
-  {
-   "number": 22,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 15
-   },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 15
-    },
-    {
-     "x": 5,
-     "y": 16
-    },
-    {
-     "x": 4,
-     "y": 21
-    },
-    {
-     "x": 5,
-     "y": 21
-    },
-    {
-     "x": 4,
-     "y": 20
-    },
-    {
-     "x": 5,
-     "y": 15
-    }
-   ],
-   "label": "22",
-   "clue": {
-    "text": "To feel strongly is true, I almost understand"
-   }
-  },
-  {
-   "number": 23,
    "direction": "across",
    "position": {
     "x": 4,
@@ -3017,11 +3706,388 @@
     },
     {
      "x": 4,
-     "y": 22
+     "y": 17
+    },
+    {
+     "x": 3,
+     "y": 17
+    },
+    {
+     "x": 4,
+     "y": 11
     },
     {
      "x": 5,
-     "y": 22
+     "y": 11
+    }
+   ],
+   "label": "18",
+   "clue": {
+    "text": "Variable star of the Marathon Race, Pheidippides!"
+   },
+   "solution": "CEPHID",
+   "alteration": {
+    "from": "CEPHEID",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Variable star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "of can mean taken from, so the letters are a part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Marathon Race, Pheidippides",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The famous runner Pheidippides is hailed as an inconsistent champion over the long distance.",
+     "walkthrough": "Pheidippides is the Greek said to have run from Marathon to Athens with news of victory, so 'star' looks like an athlete.",
+     "definitionFit": "An astronomer's term for a pulsating sun whose brightness rises and falls in a regular cycle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
+   }
+  },
+  {
+   "number": 19,
+   "direction": "across",
+   "position": {
+    "x": 5,
+    "y": 18
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 5,
+     "y": 18
+    },
+    {
+     "x": 6,
+     "y": 18
+    },
+    {
+     "x": 5,
+     "y": 12
+    },
+    {
+     "x": 4,
+     "y": 12
+    },
+    {
+     "x": 5,
+     "y": 13
+    },
+    {
+     "x": 4,
+     "y": 18
+    }
+   ],
+   "label": "19",
+   "clue": {
+    "text": "First-class steak's soft inside — I fill with wind"
+   },
+   "solution": "AIRPUM",
+   "alteration": {
+    "from": "AIRPUMP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I fill with wind",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First-class",
+       "at": 0,
+       "gives": "AI",
+       "note": "A1 means first-class, and the figure 1 looks like the letter I"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 25,
+         "note": "inside shows that one piece is enclosed by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steak's",
+         "at": 12,
+         "gives": "RUMP",
+         "note": "rump is a cut of beef used for steak"
+        },
+        {
+         "words": "soft",
+         "at": 20,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning soft"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner enjoys a fine, tender steak but suffers from flatulence.",
+     "walkthrough": "'I' is the answer itself speaking, not a diner with indigestion.",
+     "definitionFit": "The device speaks for itself: it blows up tyres and the like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
+  },
+  {
+   "number": 20,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 19
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 4,
+     "y": 19
+    },
+    {
+     "x": 5,
+     "y": 14
+    },
+    {
+     "x": 4,
+     "y": 13
+    },
+    {
+     "x": 5,
+     "y": 13
+    },
+    {
+     "x": 4,
+     "y": 18
+    },
+    {
+     "x": 5,
+     "y": 19
+    }
+   ],
+   "label": "20",
+   "clue": {
+    "text": "Numbers one in dingy surroundings set free"
+   },
+   "solution": "MANUMT",
+   "alteration": {
+    "from": "MANUMIT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set free",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that something sits within another piece"
+      },
+      {
+       "text": "surroundings",
+       "at": 21,
+       "note": "surroundings are what lies round about, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dingy",
+       "at": 15,
+       "gives": "MAT",
+       "note": "mat is a spelling of matt, meaning dull"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Numbers",
+         "at": 0,
+         "gives": "NUM",
+         "note": "Num is the abbreviation for Numbers, a book of the Old Testament"
+        },
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people held somewhere gloomy have been released.",
+     "walkthrough": "'Numbers' looks like a verb or a crowd; the capital letter conceals a book of the Bible.",
+     "definitionFit": "To release from slavery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Numbers"
+    }
+   }
+  },
+  {
+   "number": 21,
+   "direction": "across",
+   "position": {
+    "x": 5,
+    "y": 15
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 5,
+     "y": 15
+    },
+    {
+     "x": 4,
+     "y": 14
+    },
+    {
+     "x": 5,
+     "y": 14
+    },
+    {
+     "x": 4,
+     "y": 19
+    },
+    {
+     "x": 5,
+     "y": 20
+    },
+    {
+     "x": 4,
+     "y": 20
+    }
+   ],
+   "label": "21",
+   "clue": {
+    "text": "Coastal vessel from settlement on river"
+   },
+   "solution": "ATAMAR",
+   "alteration": {
+    "from": "PATAMAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coastal vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "on shows that one piece is next to another, as a town is on a river"
+      }
+     ],
+     "parts": [
+      {
+       "words": "settlement",
+       "at": 20,
+       "gives": "PA",
+       "note": "a pa is a Maori village or fort"
+      },
+      {
+       "words": "river",
+       "at": 34,
+       "gives": "TAMAR",
+       "note": "the Tamar divides Devon from Cornwall in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat sets out from a riverside town to trade along the shore.",
+     "walkthrough": "The settlement is in New Zealand and the river in the west of England.",
+     "definitionFit": "A sailing ship formerly used in trade along the Bombay coast of India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
+   }
+  },
+  {
+   "number": 22,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 20
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 4,
+     "y": 20
+    },
+    {
+     "x": 5,
+     "y": 15
+    },
+    {
+     "x": 4,
+     "y": 15
+    },
+    {
+     "x": 5,
+     "y": 16
     },
     {
      "x": 4,
@@ -3029,12 +4095,155 @@
     },
     {
      "x": 5,
+     "y": 21
+    }
+   ],
+   "label": "22",
+   "clue": {
+    "text": "To feel strongly is true, I almost understand"
+   },
+   "solution": "RALISE",
+   "alteration": {
+    "from": "REALISE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To feel strongly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "true",
+       "at": 20,
+       "gives": "REAL",
+       "note": "true can mean real or genuine"
+      },
+      {
+       "words": "I",
+       "at": 26
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 28,
+         "note": "almost means not quite all, so the end of the word is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "understand",
+         "at": 35,
+         "gives": "SEE",
+         "note": "to understand is to see, as in 'I see'"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly grasps why passionate emotion is genuine.",
+     "walkthrough": "'Understand' tempts you as the definition, since the answer commonly means just that; here the definition is at the other end.",
+     "definitionFit": "An older dictionary sense: to be vividly aware of something, as if it were present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "understand"
+    }
+   }
+  },
+  {
+   "number": 23,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 22
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 4,
+     "y": 22
+    },
+    {
+     "x": 5,
+     "y": 17
+    },
+    {
+     "x": 4,
      "y": 16
+    },
+    {
+     "x": 5,
+     "y": 16
+    },
+    {
+     "x": 4,
+     "y": 21
+    },
+    {
+     "x": 5,
+     "y": 22
     }
    ],
    "label": "23",
    "clue": {
     "text": "Abstract English — very!"
+   },
+   "solution": "RECISE",
+   "alteration": {
+    "from": "PRECISE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Abstract",
+       "at": 0,
+       "gives": "PRECIS",
+       "note": "a précis is a summary or abstract"
+      },
+      {
+       "words": "English",
+       "at": 9,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody complains that the language is extremely theoretical.",
+     "walkthrough": "'Abstract' looks like an adjective and is a noun. 'Very' is an adjective too, not an adverb.",
+     "definitionFit": "As an adjective, as in 'the very moment I arrived', it means exact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
    }
   },
   {
@@ -3052,15 +4261,7 @@
     },
     {
      "x": 5,
-     "y": 19
-    },
-    {
-     "x": 4,
-     "y": 23
-    },
-    {
-     "x": 5,
-     "y": 23
+     "y": 18
     },
     {
      "x": 6,
@@ -3068,38 +4269,7 @@
     },
     {
      "x": 5,
-     "y": 18
-    }
-   ],
-   "label": "24",
-   "clue": {
-    "text": "Mix tsar with anarchy? Not this Red"
-   }
-  },
-  {
-   "number": 25,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 19
-   },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 19
-    },
-    {
-     "x": 5,
-     "y": 20
-    },
-    {
-     "x": 4,
-     "y": 24
-    },
-    {
-     "x": 5,
-     "y": 24
+     "y": 23
     },
     {
      "x": 4,
@@ -3110,91 +4280,55 @@
      "y": 19
     }
    ],
-   "label": "25",
+   "label": "24",
    "clue": {
-    "text": "Openings may be dull in a portico"
-   }
-  },
-  {
-   "number": 26,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 20
+    "text": "Mix tsar with anarchy? Not this Red"
    },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 20
-    },
-    {
-     "x": 5,
-     "y": 21
-    },
-    {
-     "x": 4,
-     "y": 25
-    },
-    {
-     "x": 5,
-     "y": 25
-    },
-    {
-     "x": 4,
-     "y": 24
-    },
-    {
-     "x": 5,
-     "y": 20
-    }
-   ],
-   "label": "26",
-   "clue": {
-    "text": "Beats right time out on these?"
-   }
-  },
-  {
-   "number": 27,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 21
+   "solution": "MAXIST",
+   "alteration": {
+    "from": "MARXIST",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    },
-   "length": 6,
-   "cells": [
-    {
-     "x": 4,
-     "y": 21
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not this Red",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with anarchy",
+       "at": 9,
+       "note": "anarchy is disorder, so the letters come in no regular order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mix tsar",
+       "at": 0
+      }
+     ]
     },
-    {
-     "x": 5,
-     "y": 22
+    "explanation": {
+     "surface": "Would a revolutionary combine monarchy with lawlessness? Surely not.",
+     "walkthrough": "'Mix' looks like the signal to shuffle, but its letters are wanted; the disorder is in 'anarchy'.",
+     "definitionFit": "A follower of Karl's communism would want nothing to do with an emperor or with anarchism."
     },
-    {
-     "x": 4,
-     "y": 26
-    },
-    {
-     "x": 5,
-     "y": 26
-    },
-    {
-     "x": 4,
-     "y": 25
-    },
-    {
-     "x": 5,
-     "y": 21
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mix"
     }
-   ],
-   "label": "27",
-   "clue": {
-    "text": "Lyre's keynote holds high tone for islanders"
    }
   },
   {
-   "number": 28,
+   "number": 25,
    "direction": "across",
    "position": {
     "x": 4,
@@ -3208,6 +4342,275 @@
     },
     {
      "x": 5,
+     "y": 19
+    },
+    {
+     "x": 4,
+     "y": 19
+    },
+    {
+     "x": 5,
+     "y": 20
+    },
+    {
+     "x": 4,
+     "y": 24
+    },
+    {
+     "x": 5,
+     "y": 24
+    }
+   ],
+   "label": "25",
+   "clue": {
+    "text": "Openings may be dull in a portico"
+   },
+   "solution": "STMATA",
+   "alteration": {
+    "from": "STOMATA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Openings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a portico",
+       "at": 24,
+       "gives": "STOA",
+       "note": "a stoa is a portico or covered colonnade in ancient Greece"
+      },
+      {
+       "words": "dull",
+       "at": 16,
+       "gives": "MAT",
+       "note": "mat is a spelling of matt, meaning not shiny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "First nights, or doorways, can be gloomy beneath a colonnade.",
+     "definitionFit": "These are the tiny pores in a leaf through which a plant breathes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Openings"
+    }
+   }
+  },
+  {
+   "number": 26,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 24
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 4,
+     "y": 24
+    },
+    {
+     "x": 5,
+     "y": 20
+    },
+    {
+     "x": 4,
+     "y": 20
+    },
+    {
+     "x": 5,
+     "y": 21
+    },
+    {
+     "x": 4,
+     "y": 25
+    },
+    {
+     "x": 5,
+     "y": 25
+    }
+   ],
+   "label": "26",
+   "clue": {
+    "text": "Beats right time out on these?"
+   },
+   "solution": "TARETS",
+   "alteration": {
+    "from": "TABRETS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beats right time out on these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "time",
+       "at": 12,
+       "gives": "T"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 17,
+         "note": "out can mean wrong or out of place, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Beats",
+         "at": 0
+        },
+        {
+         "words": "right",
+         "at": 6,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A percussionist keeps perfect rhythm on certain instruments.",
+     "walkthrough": "The whole clue describes the answer while its opening words supply the letters.",
+     "definitionFit": "They are small drums of biblical times, on which a player would tap a rhythm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
+  },
+  {
+   "number": 27,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 26
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 4,
+     "y": 26
+    },
+    {
+     "x": 5,
+     "y": 26
+    },
+    {
+     "x": 4,
+     "y": 25
+    },
+    {
+     "x": 5,
+     "y": 21
+    },
+    {
+     "x": 4,
+     "y": 21
+    },
+    {
+     "x": 5,
+     "y": 22
+    }
+   ],
+   "label": "27",
+   "clue": {
+    "text": "Lyre's keynote holds high tone for islanders"
+   },
+   "solution": "MATESE",
+   "alteration": {
+    "from": "MALTESE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "islanders",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 15,
+       "note": "holding something means having it within one's grasp, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lyre's keynote",
+       "at": 0,
+       "gives": "MESE",
+       "note": "the mese was the middle string of the ancient Greek lyre, and its keynote"
+      },
+      {
+       "words": "high tone",
+       "at": 21,
+       "gives": "ALT",
+       "note": "alt is a musical term for a high tone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient instrument sustains a high note to entertain the people of an island.",
+     "definitionFit": "They live on a Mediterranean island south of Sicily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
+  },
+  {
+   "number": 28,
+   "direction": "across",
+   "position": {
+    "x": 5,
+    "y": 24
+   },
+   "length": 6,
+   "cells": [
+    {
+     "x": 5,
      "y": 24
     },
     {
@@ -3225,37 +4628,105 @@
     {
      "x": 5,
      "y": 23
+    },
+    {
+     "x": 4,
+     "y": 23
     }
    ],
    "label": "28",
    "clue": {
     "text": "Diana's magic is enmeshing me horribly"
+   },
+   "solution": "ARTMIS",
+   "alteration": {
+    "from": "ARTEMIS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diana",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enmeshing",
+       "at": 17,
+       "note": "enmeshing means entangling as if in a net, so one piece is caught inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "magic",
+         "at": 8,
+         "gives": "ART",
+         "note": "art can mean magic, as in 'the black art'"
+        },
+        {
+         "words": "is",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "horribly",
+         "at": 30,
+         "note": "horribly means in a dreadful way, so the letters are badly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is caught most unpleasantly in the spell that Diana casts.",
+     "definitionFit": "The Greek goddess of hunting, whom the Romans worshipped under the other name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diana's"
+    }
    }
   },
   {
    "number": 29,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 24
+    "x": 5,
+    "y": 25
    },
    "length": 6,
    "cells": [
-    {
-     "x": 4,
-     "y": 24
-    },
     {
      "x": 5,
      "y": 25
     },
     {
      "x": 4,
-     "y": 28
+     "y": 24
     },
     {
      "x": 5,
-     "y": 28
+     "y": 24
     },
     {
      "x": 4,
@@ -3263,12 +4734,68 @@
     },
     {
      "x": 5,
-     "y": 24
+     "y": 28
+    },
+    {
+     "x": 4,
+     "y": 28
     }
    ],
    "label": "29",
    "clue": {
     "text": "Most dream about reaching it perhaps, but not me, here, say?"
+   },
+   "solution": "STARDO",
+   "alteration": {
+    "from": "STARDOM",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most dream about reaching it perhaps, but not me, here, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean here and there, so the letters are scattered"
+      },
+      {
+       "text": "but not",
+       "at": 38,
+       "note": "but not tells you that some of the letters are to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Most dream",
+       "at": 0
+      },
+      {
+       "words": "me",
+       "at": 46
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Nearly everyone longs to be famous, though the speaker claims to be an exception.",
+     "walkthrough": "A composite anagram: the answer together with 'me' uses up the letters of 'Most dream'. The whole clue also describes the answer.",
+     "definitionFit": "Fame as a leading performer is what many people long for, though the speaker disclaims any such wish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -3276,13 +4803,13 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 25
+    "y": 29
    },
    "length": 6,
    "cells": [
     {
      "x": 4,
-     "y": 25
+     "y": 29
     },
     {
      "x": 5,
@@ -3290,11 +4817,11 @@
     },
     {
      "x": 4,
-     "y": 29
+     "y": 25
     },
     {
      "x": 5,
-     "y": 29
+     "y": 25
     },
     {
      "x": 4,
@@ -3302,13 +4829,14 @@
     },
     {
      "x": 5,
-     "y": 25
+     "y": 29
     }
    ],
    "label": "30",
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "WATSON"
   }
  ]
 }
