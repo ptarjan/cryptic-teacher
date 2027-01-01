@@ -28,6 +28,9 @@ TAKES = {"M": 2, "L": 2, "C": 6, "Q": 4, "A": 7, "Z": 0}
 CAPITAL, LETTER_WIDE = 0.72, 0.68
 #: The letters much narrower than that, which a numeral is made of (Listener 1508): at most this in any face the site is shown in.
 NARROW = {"I": 0.4}
+#: How far a font's tall letters and its tails reach from the line it stands on, the characters with tails, and the paper
+#: left between words and the squares of the gap they stand in, as in art.js.
+ASCENT, DESCENT, TAILS, GAP_EDGE = 0.74, 0.24, set("gjpqyQ()[]{}|/,;@$"), 0.06
 SAME = (1, 0, 0, 1, 0, 0)
 
 
@@ -336,10 +339,32 @@ def on_rings(puzzle, shape):
     return {**shape, "points": [(r * grid.straight(a) * math.sin(a), -r * grid.straight(a) * math.cos(a)) for r, a in at]}
 
 
-def runs_out(puzzle):
-    """{side: how many squares the puzzle's art runs out past that side of the grid}, only the sides it does."""
+def settled(shape, puzzle, white):
+    """`shape` as the app draws it: level words in a gap between rows of squares, or beyond the first or last row, are moved
+    off the squares they run over, and made smaller where the gap is too low for them (art.js, `settled`). `faults` measures
+    words as they are written."""
+    if "words" not in shape or "board" in puzzle or {"repeat", "layer"} & set(shape) or shape.get("turn"):
+        return shape
+    (x, y), size = shape["at"], shape["size"]
+    (left, _), (right, _), *_ = points_of(shape)
+    bare = {(c, r) for r, row in enumerate(puzzle.get("blank") or ()) for c, mark in enumerate(row) if mark == "s"}
+    rows = {r for c, r in {*white, *bare} if left + 1e-9 < c + 1 and c < right - 1e-9}
+    top, foot = max((r + 1 for r in rows if r + 1 <= y), default=-math.inf), min((r for r in rows if r >= y), default=math.inf)
+    if y in (top, foot) or any(r < y < r + 1 for r in rows):
+        return shape
+    tail, font, line = DESCENT if TAILS & set(shape["words"]) else 0, size / CAPITAL, y + size / 2
+    if line - ASCENT * font >= top - 1e-9 and line + tail * font <= foot + 1e-9:
+        return shape
+    fit = min(font, (foot - top - 2 * GAP_EDGE) / (ASCENT + tail))
+    on = min(max(line, top + GAP_EDGE + ASCENT * fit), foot - GAP_EDGE - tail * fit)
+    return {**shape, "at": [x, on - fit * CAPITAL / 2], "size": fit * CAPITAL}
+
+
+def runs_out(puzzle, white):
+    """{side: how many squares the puzzle's art runs out past that side of the grid}, only the sides it does, `white` being
+    the squares {(x, y)} with a letter."""
     left, top, right, foot = Grid(puzzle, ()).box
-    points = [p for s in puzzle.get("drawn") or [] for p in points_of(on_rings(puzzle, s))]
+    points = [p for s in puzzle.get("drawn") or [] for p in points_of(on_rings(puzzle, settled(s, puzzle, white)))]
     out = {"top": max((top - y for _, y in points), default=0), "right": max((x - right for x, _ in points), default=0),
            "bottom": max((y - foot for _, y in points), default=0), "left": max((left - x for x, _ in points), default=0)}
     return {side: by for side, by in out.items() if by > 1e-9}

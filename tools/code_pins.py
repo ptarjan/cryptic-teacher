@@ -1523,6 +1523,10 @@ STANDS = {
     # `solutions.disputed` alone, which no read or join writes. Reasoned, not measured.
     "135a05c2dbfbfdfc": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "ca82fb0464e3bd17": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # Drawn words settled in the gap they stand in (drawn_art.settled, Listener 4176): of the checks only runs_out asks, which a read or a join
+    # reaches through figure_faults alone, for a page with both `drawn` words and a box under its grid. Reasoned, not measured.
+    "659d97c931a75a73": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    "561246486f5bddfd": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
 }
 
 

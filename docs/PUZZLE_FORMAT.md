@@ -2658,7 +2658,8 @@ tree.
     and a line `[[12.5, y], [13.5, y]]` under each row is a column of 12 boxes to the right of a 12-square grid.
   - Any other shape is one of: `points` with `"closed": true`; `path`, a line with curves as SVG writes it, of the letters M L C Q A and Z and plain numbers alone;
     `circle` `[x, y, r]`; `ellipse` `[x, y, rx, ry]`, a fifth number turning it clockwise; `{"words": "MOTTO", "at": [x, y], "size": 0.5}`, the middle of
-    the words and the height of a capital, `turn` them if they slope; `{"sign": "Goat", "at": [x, y], "size": 2}`, one of the app's own twelve outlines of the zodiac
+    the words and the height of a capital, `turn` them if they slope (level words in a gap between rows of squares, or above or below them all, are
+    moved off the squares their letters would run over, and made smaller where the gap is too low: Listener 4176's "Layer 3"); `{"sign": "Goat", "at": [x, y], "size": 2}`, one of the app's own twelve outlines of the zodiac
     (`web/app/signs.js`; the names are in the schema); or `shapes`, a group in units of its own, put `at` a place, `turn`ed and `size`d as one.
   - `fill: "tint"` is a pale shape printed on the squares themselves, under the letters (Listener 4038's sixteen discs): the one fill that may lie over
     the squares of lights. The app draws it see-through, in the shade of a `shaded` square, and leaves the whole shape off `blank` cells, which are printed white.

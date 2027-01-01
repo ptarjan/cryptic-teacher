@@ -44,6 +44,14 @@ asked = {**MADE, "a plain line on a round board": ROUND,
          "an arc of each kind": puzzle({"grid": ["...."] * 4, "drawn": [
              {"path": "M0 0 A5 3 20 1 0 -1 -2 A1 1 0 0 1 5 5 Q8 0 5 -1 C9 -2 3 -4 4 0 Z", "mirror": {"y": 2}},
              {"shapes": [{"ellipse": [1, 0, 2, 1, 30]}], "at": [4, 4], "turn": 70, "size": 1.5, "repeat": {"times": 3, "turn": 40, "about": [1, 1]}}]})}
+# Listener 4176: words over a layer of squares, in the gap below another or beyond the first row.
+GAP = ["....", "....", "####", "...."]
+def heading(words, y, size, **more):
+    return puzzle({"grid": GAP, "drawn": [{"words": words, "at": [2, y], "size": size, **more}]})
+HEADINGS = {"over the grid": heading("Layer", -0.4, 0.6), "under the grid": heading("Up", 4.3, 0.7), "in a gap": heading("Layer", 2.6, 0.6),
+            "too large for the gap": heading("Layer", 2.5, 1.2), "capitals that fit": heading("TOP", 2.5, 0.6), "on the squares": heading("Layer", 0.6, 0.6),
+            "turned": heading("Layer", -0.2, 0.6, turn=90)}
+asked |= {f"a heading {k}": p for k, p in HEADINGS.items()}
 BOARDS = {"straight rings": ({"shape": "round", "rings": [24, 24, 12], "sides": 12}, 24, 3), "a small centre": ({"shape": "round", "rings": [24, 24, 12], "centre": {"deep": 0.4}}, 24, 3),
           "a number ring": ({"shape": "round", "rings": [24, 24], "numberRing": True}, 24, 2), "an arrow": ({"shape": "round", "arrow": True}, 24, 2),
           "a diamond": ({"shape": "diamond"}, 5, 4), "hexagons": ({"shape": "hex"}, 5, 4), "hexagons in columns": ({"shape": "hex", "columns": True}, 5, 4),
@@ -58,9 +66,25 @@ for name, (board, cols, rows) in BOARDS.items():
 said = json.loads(subprocess.run(["node", "--input-type=module", "-e", OUT, str(ROOT)], text=True, capture_output=True, check=True,
                                  input=json.dumps([[n, p, sorted(white(p))] for n, p in asked.items()])).stdout)
 for name, p in asked.items():
-    ours, room = drawn_art.runs_out(p), 0 if all(map(drawn_art.is_plain, p["drawn"])) else 0.05
+    ours, room = drawn_art.runs_out(p, white(p)), 0 if all(map(drawn_art.is_plain, p["drawn"])) else 0.05
     check(f"{name}: the app leaves the room the checks measure", all(
         abs(said[name][side] - (ours[side] + room if side in ours else 0)) < 0.01 for side in ("top", "right", "bottom", "left")))
+def ink(p):
+    """(top, foot, size) of a page's one heading as it is drawn, from its tall letters to its tails."""
+    s = drawn_art.settled(p["drawn"][0], p, white(p))
+    line, font = s["at"][1] + s["size"] / 2, s["size"] / drawn_art.CAPITAL
+    return line - 0.74 * font, line + 0.24 * font, s["size"]
+check("a heading over the grid keeps its size and clears the first row", ink(HEADINGS["over the grid"])[1] < 0 and abs(ink(HEADINGS["over the grid"])[2] - 0.6) < 1e-9)
+check("one under the grid clears the last row", ink(HEADINGS["under the grid"])[0] > 4)
+for what in ("in a gap", "too large for the gap"):
+    check(f"a heading {what} stands within it", 2 < ink(HEADINGS[what])[0] and ink(HEADINGS[what])[1] < 3)
+check("as it is written it would run into the squares below", 2.6 + 0.3 + 0.24 * 0.6 / drawn_art.CAPITAL > 3)
+check("and only one too large is made smaller", ink(HEADINGS["in a gap"])[2] > 0.599 and ink(HEADINGS["too large for the gap"])[2] < 0.7)
+for what in ("capitals that fit", "on the squares", "turned"):
+    p = HEADINGS[what]
+    check(f"words {what} stay as written", drawn_art.settled(p["drawn"][0], p, white(p)) is p["drawn"][0])
+check("words written too large for their gap are refused still", "over the letter" in " ".join(
+    drawn_art.faults(heading("Layer", 2.5, 2.4), white(HEADINGS["in a gap"]))))
 signs = (ROOT / "web/app/signs.js").read_text(encoding="utf-8")
 names = puzzle_schema.SCHEMA["$defs"]["drawnShape"]["properties"]["sign"]["enum"]
 check("the schema's twelve signs are the ones the app draws", len(names) == 12 and all(f"    {n}: [" in signs or f'    "{n}": [' in signs for n in names))

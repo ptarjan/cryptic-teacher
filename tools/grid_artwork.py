@@ -347,7 +347,7 @@ def look(picture, puzzle):
     x0, x1, y0, y1 = int(xs[0]), int(xs[-1]), int(ys[0]), int(ys[-1])
     strips = {"top": ink[max(0, y0 - far):max(0, y0 - near), x0:x1], "right": ink[y0:y1, x1 + near:x1 + far],
               "bottom": ink[y1 + near:y1 + far, x0:x1], "left": ink[y0:y1, max(0, x0 - far):max(0, x0 - near)]}
-    edges = {**(puzzle.get("edgeLabels") or {}), **drawn_art.runs_out(puzzle)}
+    edges = {**(puzzle.get("edgeLabels") or {}), **drawn_art.runs_out(puzzle, white)}
     found["round"] = {name for name, strip in strips.items() if name not in edges and min(strip.shape) >= near and strip.mean() >= ROUND_INK}
     return {k: v for k, v in found.items() if v}
 

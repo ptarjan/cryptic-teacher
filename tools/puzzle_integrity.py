@@ -2913,14 +2913,15 @@ def placed_faults(puzzle, figure):
 BOX_COUNT = re.compile(r"\(\d+(?:[,-]\d+)*\)")
 
 
-def figure_faults(puzzle):
+def figure_faults(puzzle, letters=()):
     """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
     missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
     pieces of one name, a square with more than three characters printed in it, or a `box` that is not one box under the
     grid: one row, at most one thing printed in it, `at` the place of that inside the grid's width, and no room beside
     room but where as many lines (three at most) are printed on either side ("__ __ by __ __", Listener 4031); or `lines` whose rows are not a name
     and a line; or a `stave` that is not a clef and notes, or another figure that has them; a `diagram` (diagram_faults) or
-    `sketch` (sketch_faults) that is none, or a figure whose place in the preamble is not there (placed_faults)."""
+    `sketch` (sketch_faults) that is none, or a figure whose place in the preamble is not there (placed_faults).
+    `letters` holds the grid's white squares, by which its drawn words are placed."""
     out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
     for k, figure in enumerate(puzzle["figures"], 1):
         name = f"figure {k}"
@@ -2987,7 +2988,7 @@ def figure_faults(puzzle):
         out.append("two boxes under one grid")
     drawn = "drawn" in puzzle and not drawn_art.written_wrong(puzzle)
     if boxes and ("board" in puzzle or "bottom" in (puzzle.get("edgeLabels") or {})
-                  or drawn and "bottom" in drawn_art.runs_out(puzzle)):
+                  or drawn and "bottom" in drawn_art.runs_out(puzzle, letters)):
         out.append("a box under the grid, where the page prints something else, or whose grid has no straight lower edge")
     return out + [f"two pieces are named {n}" for n, many in names.items() if many > 1]
 
@@ -3279,7 +3280,7 @@ def check_extra_cells(puzzle, flags):
     if "edgeLabels" in puzzle:
         flags.extend(("CELLS", pid, why) for why in edge_faults(puzzle))
     if "figures" in puzzle:
-        flags.extend(("CELLS", pid, why) for why in figure_faults(puzzle))
+        flags.extend(("CELLS", pid, why) for why in figure_faults(puzzle, letters))
     if "finish" in puzzle:
         flags.extend(("CELLS", pid, why) for why in finish_faults(puzzle, letters))
     flags.extend(("CELLS", pid, why) for why in added_bars_faults(puzzle) + maze_walls.faults(puzzle))

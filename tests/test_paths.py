@@ -933,7 +933,7 @@ check("a drawn line off the grid is flagged",
       "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [14.1, 1]]}])[0]))
 check("a frame printed beside the grid passes, and says how far out it runs",
       shape_faults(drawn=[{"points": [[4.5, 0], [5.5, 0], [5.5, 4], [4.5, 4], [4.5, 0]]}]) == ([], [])
-      and drawn_art.runs_out({**LISTED, "drawn": [{"points": [[-1, 0], [5.5, 4]]}]}) == {"right": 1.5, "left": 1})
+      and drawn_art.runs_out({**LISTED, "drawn": [{"points": [[-1, 0], [5.5, 4]]}]}, set()) == {"right": 1.5, "left": 1})
 check("a drawn line of one point is a dot", shape_faults(drawn=[{"points": [[1, 1]]}]) == ([], []))
 check("a dashed dot is flagged, and no point at all refused",
       "dashed" in str(shape_faults(drawn=[{"points": [[1, 1]], "dashed": True}])[0])

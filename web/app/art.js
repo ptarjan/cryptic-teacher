@@ -136,6 +136,30 @@ import { esc } from "./text.js";
     const w = [...shape.words].reduce((sum, c) => sum + (NARROW[c] || LETTER_WIDE), 0) * high / CAPITAL / 2, h = high / 2;
     return [[-w, -h], [w, -h], [w, h], [-w, h]].map((p) => put(times([1, 0, 0, 1, x, y], turned(turn)), p));
   };
+  const ASCENT = 0.74, DESCENT = 0.24;  // how far a font's tall letters and its tails reach from the line it stands on
+  const TAILS = /[gjpqyQ()[\]{}|/,;@$]/;
+  const GAP_EDGE = 0.06;      // the paper left between words and the squares of the gap they stand in
+  // Level words in a gap between rows of squares, or beyond the first or last row, as the gap holds them: moved off the
+  // squares they run over, and made smaller where the gap is too low for them. Any other words, and words that already
+  // fit, stay as they are. `settled` in tools/drawn_art.py works out the same.
+  function settled(s, { cols, rows }, white) {
+    if (!("words" in s) || s.turn || s.repeat || s.layer) return s;
+    const [x, y] = s.at, [[left], [right]] = wordsBox({ shape: s, at: s.at, turn: 0, high: s.size });
+    const first = Math.max(0, Math.floor(left + 1e-9)), last = Math.min(cols, Math.ceil(right - 1e-9));
+    let top = -Infinity, foot = Infinity;
+    for (let r = 0; r < rows; r++) for (let c = first; c < last; c++) {
+      if (!white(c, r)) continue;
+      if (r + 1 <= y) top = Math.max(top, r + 1);
+      else if (r >= y) foot = Math.min(foot, r);
+      else return s;
+    }
+    if (y === top || y === foot) return s;
+    const tail = TAILS.test(s.words) ? DESCENT : 0, font = s.size / CAPITAL, line = y + s.size / 2;
+    if (line - ASCENT * font >= top - 1e-9 && line + tail * font <= foot + 1e-9) return s;
+    const fit = Math.min(font, (foot - top - 2 * GAP_EDGE) / (ASCENT + tail));
+    const on = Math.min(Math.max(line, top + GAP_EDGE + ASCENT * fit), foot - GAP_EDGE - tail * fit);
+    return { ...s, at: [x, on - fit * CAPITAL / 2], size: fit * CAPITAL };
+  }
   // [left, top, right, bottom] of what `shapes` draw.
   function bounds(shapes) {
     const all = shapes.flatMap((s) => laid(s)).flatMap((one) => (one.lines ? one.lines.flatMap((l) => l.points) : wordsBox(one)));
@@ -229,7 +253,7 @@ import { esc } from "./text.js";
     const onRings = (s) => (board && p.board && p.board.curves && !isPlain(s) ? asGroup(s, board.place(0, 0).map((v, k) => v - from[k])) : board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
     const wide = board ? board.width : p.dimensions.cols, high = board ? board.height || board.width : p.dimensions.rows;
     const from = board ? [wide / 2, high / 2] : [0, 0];
-    const items = (p.drawn || []).map(onRings), { cols, rows } = p.dimensions, parts = p.numberedParts || [];
+    const items = (p.drawn || []).map((s) => (board ? onRings(s) : settled(s, p.dimensions, white))), { cols, rows } = p.dimensions, parts = p.numberedParts || [];
     // Diagrams with nothing but white paper between them stand apart, with no frame round them all.
     const partOf = (x, y) => parts.some((q) => x >= q.x && x < q.x + q.cols && y >= q.y && y < q.y + q.rows);
     const paper = (x, y) => !!p.blank && p.blank[y][x] === "o", every = Array.from({ length: rows * cols }, (_, i) => [i % cols, Math.floor(i / cols)]);
