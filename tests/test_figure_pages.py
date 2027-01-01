@@ -445,4 +445,40 @@ for name, change, why in [
         ("no word of an omitted letter", lambda p: p.update(preamble=p["preamble"].replace("omitted wherever", "gone wherever")), "1-across: ")]:
     check(f"a solved ball with {name} is refused", why in solved_faults(change), solved_faults(change)[:300])
 
+
+# Cards on a table: two rows, the second over the first, sums of the ranks in a first list and of the suits in a second.
+said = "The clues are products. The rank and suit of each card should be inserted in the diagram."
+TABLE = {"cards": {"card": [1, 1], "rows": [[0, 0, 1, 0, 2], [0.5, 0.5, 1, 0, 1]], "arrows": True, "lines": True,
+                   "names": {"A": ["W", "1.1", "1.2"], "B": ["NW", "1.1", "2.1"], "C": ["E", "2.1"]}}}
+
+
+def dealt(change=None, **more):
+    return {"cards": {**TABLE["cards"], **more, "names": {**TABLE["cards"]["names"], **(change or {})}}}
+
+
+def sums(names, preamble=said):
+    typed = page(names, preamble)
+    typed["clues"] = {k: {"clue": "4·5", "enum": str(n)} for n, k in enumerate(typed["clues"], 9)}
+    return typed
+
+
+body = passes("a table of cards", sums(["A", "B", "C", "A-2", "B-2", "C-2", "unnumbered-1"]), TABLE)
+by = {e["label"]: (e["length"], e["clue"]["text"], [c["text"] for c in e["alsoClued"]]) for e in body["entries"]}
+check("a line of cards is a light, its rank sum and its suit sum two clues to it, the count part of the sum",
+      by == {"A": (2, "4·5 (9)", ["4·5 (12)"]), "B": (2, "4·5 (10)", ["4·5 (13)"]), "C": (1, "4·5 (11)", ["4·5 (14)"])}, by)
+check("a square holds a card, and a sum under no letter is a line of its own",
+      body["squaresHold"] == "card" and body["numeric"] and body["oneSquareLights"] and [c["noAnswer"] for c in body["offGrid"]] == [True])
+check("what shows of a card with a corner under another is the rest of it",
+      sorted(figure_pages.part_seen((0, 0, 1, 1), [(0.5, 0.5, 1.5, 1.5)])) == [(0, 0), (0, 1), (0.5, 0.5), (0.5, 1), (1, 0), (1, 0.5)])
+below = passes("cards face down and a stock", sums("ABC"), dealt({"A": ["W", "1.2"], "B": ["", "1.2", "2.1"]}, shaded=["1.1"], stock=3,
+                                                                 rows=[*TABLE["cards"]["rows"], [0, 3, 1, 0, 2]]))
+check("they are the squares no clue is for", [(u["note"], len(u["cells"])) for u in below["unclued"]] == [("A card face down", 1), ("The stock", 2)])
+held("a table whose page does not say what a square holds", sums("ABC", "The clues are products."), TABLE, "rank and suit")
+held("a table with a letter no clue has", sums("AB"), TABLE, "are not the same")
+held("a card no line has", sums("ABC"), dealt({"A": ["W", "1.1"]}), "no light has the cards")
+held("a card twice in a line", sums("ABC"), dealt({"A": ["W", "1.1", "1.1", "1.2"]}), "has a card twice")
+held("a card that is not laid", sums("ABC"), dealt({"A": ["W", "1.1", "1.3"]}), "does not say all")
+held("more cards than a pack", sums("ABC"), dealt(rows=[*TABLE["cards"]["rows"], [0, 3, 1, 0, 50]]), "more than a pack")
+held("a card wholly under another", sums("ABC"), dealt(rows=[[0, 0, 1, 0, 2], [0, 0, 1, 0, 1]]), "wholly under")
+
 sys.exit(1 if fails else 0)

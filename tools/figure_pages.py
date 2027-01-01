@@ -4,7 +4,8 @@ A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says 
 `wheels`, circles that overlap in a square lattice; `stars`, six points round each number; `clock`, a ring of rings; `lattice`,
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
-pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
+`cards`, playing cards dealt on a table. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -883,11 +884,152 @@ def dial(clues, preamble, spec, board, size, made):
 
 
 #: What a row names each figure by: (its board, its form).
+# --- cards on a table, some lying over others ----------------------------------------------------------------------------
+
+#: Where a light's letter stands by its first card: which way out from the middle of the card.
+SIDES = {"N": (0, -1), "NE": (1, -1), "E": (1, 0), "SE": (1, 1), "S": (0, 1), "SW": (-1, 1), "W": (-1, 0), "NW": (-1, -1)}
+
+
+def part_seen(card, over):
+    """The corners of what shows of a card, (left, top, right, bottom), under those that lie over it: its largest piece."""
+    near = [o for o in over if o[0] < card[2] and o[2] > card[0] and o[1] < card[3] and o[3] > card[1]]
+    xs, ys = (sorted({v for c in [card, *near] for v in (c[k], c[k + 2]) if card[k] <= v <= card[k + 2]}) for k in (0, 1))
+    left = {(i, j) for i, (a, b) in enumerate(itertools.pairwise(xs)) for j, (c, d) in enumerate(itertools.pairwise(ys))
+            if not any(o[0] < b and o[2] > a and o[1] < d and o[3] > c for o in near)}
+    pieces = []
+    while left:
+        piece, todo = set(), [left.pop()]
+        while todo:
+            i, j = todo.pop()
+            piece.add((i, j))
+            todo += (beside := left & {(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)})
+            left -= beside
+        pieces.append(piece)
+    if not pieces:
+        raise Held("a card is wholly under others, so no answer could be written in it")
+    seen = max(pieces, key=lambda piece: sum((xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j]) for i, j in piece))
+    after = {}
+    for i, j in seen:
+        for a, b, beyond in (((i, j), (i + 1, j), (i, j - 1)), ((i + 1, j), (i + 1, j + 1), (i + 1, j)),
+                             ((i + 1, j + 1), (i, j + 1), (i, j + 1)), ((i, j + 1), (i, j), (i - 1, j))):
+            if beyond not in seen:
+                after[a] = b
+    round_it = [min(after)]
+    while (q := after[round_it[-1]]) != round_it[0]:
+        round_it.append(q)
+    if len(round_it) != len(after):
+        raise Held("what shows of a card is not one plain outline")
+    bends = [q for k, q in enumerate(round_it) if not any(round_it[k - 1][v] == q[v] == round_it[(k + 1) % len(round_it)][v] for v in (0, 1))]
+    return [(xs[i], ys[j]) for i, j in bends]
+
+
+def cards_typing(t):
+    """One reader's page of sums, the count in brackets after a sum part of its words: "2²·5·11 (23)", the sum of the ranks."""
+    one = lambda c: {**c, "clue": f"{c['clue']} ({c['enum']})", "enum": None} if c.get("enum") and not re.search(r"[A-Za-z]{2}", c.get("clue") or "") else c
+    return {**t, "clues": {k: one(c) for k, c in t["clues"].items()}}
+
+
+def cards_board(spec):
+    """`rows`: runs of cards, [the first one's left, its top, the next one's step along, and down, how many], each card lying over those
+    named before it; a run with cards of another size than `card` [wide, high] says it after. A card is "run.place", from 1."""
+    held = {}
+    for r, (x, y, along, down, count, *other) in enumerate(spec["rows"], 1):
+        wide, high = other or spec["card"]
+        for k in range(count):
+            a, b = x + k * along, y + k * down
+            held[f"{r}.{k + 1}"] = tuple(round(v, 3) for v in (a, b, a + wide, b + high))
+    for c in [*(c for _, *of in spec["names"].values() for c in of), *(c for *_, c in spec.get("letters") or ()), *(spec.get("shaded") or ())]:
+        held[c]   # a card the row names and does not lay holds the page
+    if len(held) > 52:
+        raise Held(f"{len(held)} cards are more than a pack")
+    order = list(held.values())
+    shapes = {name: part_seen(card, order[k + 1:]) for k, (name, card) in enumerate(held.items())}
+    middle = lambda card, k: (card[k] + card[k + 2]) / 2
+
+    def places(k):
+        out = []
+        for v in sorted({middle(c, k) for c in order}):
+            if not out or v - out[-1][-1] > 0.1:
+                out.append([])
+            out[-1].append(v)
+        return {v: n for n, some in enumerate(out) for v in some}
+    across, down = places(0), places(1)
+    at = {name: (across[middle(c, 0)], down[middle(c, 1)]) for name, c in held.items()}
+    if len(set(at.values())) != len(at):
+        raise Held("two cards come to one square of the grid")
+    return polygons({at[name]: shapes[name] for name in sorted(at, key=lambda n: at[n][::-1])}), [max(across.values()) + 1, max(down.values()) + 1], {"at": at, "held": held}
+
+
+def cards(clues, preamble, spec, board, size, made):
+    """Sums of the ranks and of the suits of the cards in each line of a table, a letter by its first card; a second list's clue,
+    "a-2", is a further clue to the light of its first. Sums of several lights, under no letter, are lines of their own."""
+    says(preamble, {"that a card's rank and suit go in its square": r"\brank\s+and\s+(?:the\s+)?suit\s+of\s+each\s+card\b"})
+    at, held, labels = made["at"], made["held"], made["labels"]
+    fold = len({name.casefold() for name in spec["names"]}) == len(spec["names"])   # a typing may have the letters small
+    plain = lambda name: name.casefold() if fold else name
+    sums = [k for k in clues if re.fullmatch(r"unnumbered-\d+", k)]
+    lists = {}
+    for k in clues:
+        if k not in sums:
+            name, _, nth = k.partition("-")
+            lists.setdefault(int(nth or 1), {})[plain(name)] = k
+    if sorted(lists) not in ([1], [1, 2]):
+        raise Held(f"the page has {len(lists)} lists of clues, not one or two")
+    for of in lists.values():
+        same_names(of, [plain(name) for name in spec["names"]])
+    shaded, entries, drawn = [at[c] for c in spec.get("shaded") or ()], [], []
+    u, v = middle_of(board, *size)
+    art = lambda *points: [[round(x - u, 3), round(y - v, 3)] for x, y in points]
+    joined, first = set(), Counter(clues[k][0] for k in lists[1].values())
+    for name, (side, *names) in spec["names"].items():
+        keys = [lists[n][plain(name)] for n in sorted(lists)]
+        cells = [at[c] for c in names]
+        if set(cells) & set(shaded) or len(set(cells)) != len(cells):
+            raise Held(f"{name} has a card twice, or one that no clue is for")
+        twice = {"printedTwice": True} if first[clues[keys[0]][0]] > 1 else {}   # each reader has it by both letters
+        entries.append(light(0, "across", cells, {**worded(clues[keys[0]]), **twice}, label=labels.get(keys[0]) or name,
+                             **({"alsoClued": [worded(clues[k]) for k in keys[1:]]} if keys[1:] else {})))
+        joined |= {tuple(sorted(pair)) for pair in itertools.pairwise(names)}
+        if side:
+            drawn += letter_by(name, side, held[names[0]], spec.get("arrows"), art)
+    for letter, way, card in spec.get("letters") or ():
+        drawn += letter_by(letter, way, held[card], spec.get("arrows"), art)
+    if spec.get("lines"):   # from the edge of a card to the edge of the next in its light
+        for a, b in sorted(joined):
+            (ax, ay), (bx, by) = (tuple((held[c][k] + held[c][k + 2]) / 2 for k in (0, 1)) for c in (a, b))
+            out = lambda card, dx, dy: min((held[card][2] - held[card][0]) / 2 / abs(dx) if dx else 9, (held[card][3] - held[card][1]) / 2 / abs(dy) if dy else 9)
+            f, g = out(a, bx - ax, by - ay), 1 - out(b, bx - ax, by - ay)
+            if f < g - 0.01:
+                drawn.append({"points": art((ax + (bx - ax) * f, ay + (by - ay) * f), (ax + (bx - ax) * g, ay + (by - ay) * g))})
+    drawn += [{"words": text, "at": art((x, y))[0], "size": high} for text, x, y, high in spec.get("words") or ()]
+    stock = [name for name in at if name.partition(".")[0] == str(spec.get("stock"))]
+    alone = {"oneSquareLights": True} if any(e["length"] == 1 for e in entries) else {}
+    lit = {cell for e in entries for cell in groups.cells(e)}
+    if bare := sorted(name for name, cell in at.items() if cell not in lit and cell not in shaded and name not in stock):
+        raise Held(f"no light has the cards {bare[:5]}, which the row does not shade")
+    left = [{"cells": [{"x": at[c][0], "y": at[c][1]}], "note": "A card face down"} for c in at if at[c] in shaded]
+    if stock:
+        left.append({"cells": [{"x": at[c][0], "y": at[c][1]} for c in stock], "note": "The stock"})
+    return {"numeric": True, "squaresHold": "card", **alone, "entries": in_reading_order(entries, 0), "drawn": drawn,
+            **({"marked": [{"x": x, "y": y, "shaded": True} for x, y in shaded]} if shaded else {}), **({"unclued": left} if left else {}),
+            **({"offGrid": [{"noAnswer": True, "clue": worded(clues[k])} for k in sums], "looseClues": True} if sums else {})}
+
+
+def letter_by(letter, side, card, arrows, art):
+    """A light's letter outside a card, and the arrow from it where the page draws them."""
+    dx, dy = SIDES[side]
+    reach = lambda far: ((card[0] + card[2]) / 2 + dx * ((card[2] - card[0]) / 2 + far), (card[1] + card[3]) / 2 + dy * ((card[3] - card[1]) / 2 + far))
+    lean = 0.72 if dx and dy else 1
+    return [{"words": letter, "at": art(reach((0.62 if arrows else 0.32) * lean))[0], "size": 0.34},
+            *([{"points": art(reach(0.42 * lean), reach(0.05)), "arrow": True}] if arrows else [])]
+
+
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
-           "dial": (dial_board, dial)}
+           "dial": (dial_board, dial),
+           "cards": (cards_board, cards)}
 
 
 def board_of(grid):
