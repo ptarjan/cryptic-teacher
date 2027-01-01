@@ -79,6 +79,21 @@ def listed(puzzle):
     return {(s["x"], s["y"]): s for s in puzzle.get(KEY) or []}
 
 
+def prefilled(puzzle):
+    """{(x, y): its letters} of the listed squares the page prints filled with just those letters (`printed`), several in
+    the one square (Independent 6,809's OF). The print itself is the proof that such a square takes them."""
+    full = listed(puzzle)
+    return {at: p["letter"] for p in puzzle.get("printed") or [] if len(p.get("letter") or "") > 1
+            and (at := (p.get("x"), p.get("y"))) in full and full[at].get("holds") == p["letter"] and "slip" not in full[at]}
+
+
+def room(puzzle):
+    """{light: how many letters it takes}: one a square, and every letter of a square the page prints with several (prefilled)."""
+    filled = prefilled(puzzle)
+    return {entry_id(e): e.get("length") and e["length"] + (sum(len(filled.get(c, " ")) - 1 for c in cells(e)) if filled else 0)
+            for e in puzzle.get("entries") or []}
+
+
 def parts(entry):
     """The letters `entry`'s answer puts in each of its squares."""
     answer = entry.get("solution")
@@ -203,9 +218,11 @@ def problems(puzzle):
     squares = puzzle[KEY]
     meant = [s for s in squares if "slip" not in s]
     grants = granted(puzzle)
-    if (meant or not squares) and not fill_finds(puzzle):
-        out.append(f"{KEY}: no words of the preamble say a square takes several letters (preambleGrants), and no slip of "
-                   f"the paper's is given")
+    printed = prefilled(puzzle)
+    unsaid = [s for s in meant if (s["x"], s["y"]) not in printed]
+    if (unsaid or not squares) and not fill_finds(puzzle):
+        out.append(f"{KEY}: no words of the preamble say a square takes several letters (preambleGrants), the page prints none "
+                   f"so filled (`printed`), and no slip of the paper's is given")
     for want in counted(puzzle) if meant else ():
         if want != len(meant):
             out.append(f"{KEY}: {len(meant)} squares listed, the preamble says {want}")

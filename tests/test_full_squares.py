@@ -661,4 +661,34 @@ check("a page whose phrase and crossings settle every full square", [s["holds"] 
 got, why = phrase('"L" E', across=("ST/O/A/T", "P/L/AN/E"), downs={0: "ST/A/P", 2: "E/R/AN"})
 check("... has no clash", not got and "never clash" in why, why)
 
+# --- a square the page prints with its letters already in it
+PRINTED = {"x": 0, "y": 1, "letter": "AO"}
+BOTH = {**ANSWERS, "4-across": "AO/X/E", "1-down": "C/AO/B"}
+for answers in (BOTH, {}):
+    how = "solved" if answers else "unsolved"
+    shown = puzzle(answers, preamble=None, fullSquares=[CLASH], printed=[PRINTED])
+    check(f"a square printed with two letters needs no words of the preamble ({how})", not full_squares.problems(shown), full_squares.problems(shown))
+    flags = []
+    puzzle_integrity.check_extra_cells(shown, flags)
+    check(f"... and passes the check of the grid's squares ({how})", not flags, flags)
+    said = [w for w in puzzle_schema.validate(shown) if "printed" in w or "fullSquares" in w]
+    check(f"... and the schema ({how})", not said, said)
+    for name, printed in (("nothing printed", []), ("one letter printed", [{**PRINTED, "letter": "A"}]),
+                          ("other letters printed", [{**PRINTED, "letter": "AE"}]), ("another square printed", [{**PRINTED, "x": 1}])):
+        got = full_squares.problems({**shown, "printed": printed})
+        check(f"with {name}, the square still wants its grant ({how})", any("no words of the preamble" in w for w in got), got)
+    got = full_squares.problems({**shown, "fullSquares": [CLASH, {"x": 1, "y": 1, "holds": "XY"}]})
+    check(f"one printed square does not speak for another ({how})", any("no words of the preamble" in w for w in got), got)
+    for name, squares in (("no list", None), ("other letters listed", [{**CLASH, "holds": "OA"}])):
+        flags, bad = [], {**shown, "fullSquares": squares}
+        if squares is None:
+            del bad["fullSquares"]
+        puzzle_integrity.check_extra_cells(bad, flags)
+        check(f"two letters printed in a square with {name} are refused ({how})", any("printed AO" in f[2] for f in flags), flags)
+shown = puzzle({}, preamble=None, fullSquares=[CLASH], printed=[PRINTED])
+check("each light through it takes one letter more", full_squares.room(shown) == {**dict.fromkeys(CLUES, 3), "4-across": 4, "1-down": 4}, full_squares.room(shown))
+for name, p in (("not printed", {**shown, "printed": []}), ("not listed", {k: v for k, v in shown.items() if k != "fullSquares"}),
+                ("a slip", {**shown, "fullSquares": [SLIP]}), ("printed with one letter", {**shown, "printed": [{**PRINTED, "letter": "A"}]})):
+    check(f"... and a letter a square where it is {name}", set(full_squares.room(p).values()) == {3}, full_squares.room(p))
+
 sys.exit(1 if fails else 0)

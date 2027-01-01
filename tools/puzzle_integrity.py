@@ -3081,6 +3081,9 @@ def check_extra_cells(puzzle, flags):
         if (x, y) not in letters:
             flags.append(("CELLS", pid, f"printed {letter} at ({x}, {y}) is not "
                           f"on a white square"))
+        elif len(letter) > 1 and (x, y) not in full_squares.prefilled(puzzle):
+            flags.append(("CELLS", pid, f"printed {letter} at ({x}, {y}): a square printed with several letters is in "
+                          f"`fullSquares`, holding just those"))
         elif letters[(x, y)] and letter not in full.get((x, y), {}).get("holds", letters[(x, y)]):
             flags.append(("CELLS", pid, f"printed {letter} at ({x}, {y}) but the "
                           f"solution there is {letters[(x, y)]}"))

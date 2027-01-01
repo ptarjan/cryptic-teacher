@@ -24886,11 +24886,14 @@ def faults(puzzle):
     """{entry id: why} of each clue of a filed puzzle ocr_clues.fault refuses, or that holds a neighbouring column's words
     (interleaved_lights). A count printed wrong, with its row (source_rows.printed_count_wrong), is judged by the count meant,
     or by what the page's rule makes of it (source_rows.count_altered)."""
+    import full_squares
     import source_rows
 
     def lid(e):
         return f"{e.get('number')}-{e.get('direction')}"
     length = {lid(e): e.get("length") for e in puzzle["entries"]}
+    if puzzle.get("printed"):  # a square the page prints with several letters takes them all
+        length = full_squares.room(puzzle)
     out = {}
     for e in puzzle["entries"]:
         clue = e.get("clue") or {}

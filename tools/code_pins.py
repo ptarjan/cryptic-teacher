@@ -1242,6 +1242,10 @@ STANDS = {
     # square where `blank` says so: no scanned page has a round board or such lines. Reasoned, not measured.
     "f9255179817ce4ec": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "06d6b7ac9b8542d8": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # A square the page prints with several letters in it (Independent 6,809's OF): the count of a light through it, asked only of a
+    # puzzle with both `printed` and `fullSquares`, which no scan read or join lays. Reasoned, not measured on kept results.
+    "6135ff461bcdb333": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "28df7d92a1dfa714": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

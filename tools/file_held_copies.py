@@ -40,6 +40,7 @@ import copy
 import datetime
 import downloads
 from enumeration import COUNT
+import full_squares
 import groups
 import itertools
 import json
@@ -613,7 +614,7 @@ def label_links(copy_, clues):
     of its own): it keeps that clue and is named in the leader's `selfClued`. So does a bare number only one light has
     ("3 & 8" with no 8 across), where the typed count fills the label's lights exactly and that light's own clue heads no
     link of its own ("& 22" beside a "22 & 23" must say "22 across"). A label naming no such light stays as typed."""
-    cells = {light_of(e): e.get("length") or 0 for e in copy_["entries"]}
+    cells = {k: n or 0 for k, n in full_squares.room(copy_).items()}
     ids = {light_of(e) for e in copy_["entries"]}
     out, groups, own = dict(clues), {}, {}
     misprinted = {(tail, leader.split("-")[1]): leader for tail, leader in misprinted_tails(copy_, clues, cells).items()}
@@ -847,7 +848,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
     import ocr_clues
     import puzzle_io
     import quick_set_held
-    lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
+    lengths = full_squares.room(copy_)
     typed_lights = set(clues)
     if apart := sorted(k for k, (text, _) in clues.items() if ocr_clues.typed_apart(text)):
         return None, f"gate: a word typed letter by letter is left in {', '.join(apart[:4])}"

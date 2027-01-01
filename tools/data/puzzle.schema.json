@@ -1709,7 +1709,7 @@
    "const": true
   },
   "printed": {
-   "description": "Letters the setter printed in the grid, which the player is given rather than asked for. Each is on a white square, an entry's or an unclued light's, 0-based from the top left, and is the solution's letter there, or its figure in a puzzle with `digits` (tools/puzzle_integrity.py check_extra_cells).",
+   "description": "Letters the setter printed in the grid, which the player is given rather than asked for. Each is on a white square, an entry's or an unclued light's, 0-based from the top left, and is the solution's letter there, or its figure in a puzzle with `digits` (tools/puzzle_integrity.py check_extra_cells). A square printed with several letters has them all in `letter`, in the order printed, and is in `fullSquares`, holding just those.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -1731,7 +1731,7 @@
      },
      "letter": {
       "type": "string",
-      "pattern": "^[A-Z0-9]$"
+      "pattern": "^[A-Z0-9]+$"
      }
     }
    }

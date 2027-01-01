@@ -2692,6 +2692,40 @@ def test_a_solid_line_stands_only_on_its_row_a_wall_and_two_typings_alike():
     assert typed.blank_line(puzzle, {"column 5"}) is None
 
 
+def test_a_square_printed_with_two_letters_lengthens_its_lights_where_two_readers_typed_it(tmp_path):
+    """Independent 6,809: OF is printed in the centre square, and the counts fit only with both letters."""
+    fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)
+    clues = {"1-across": ("A first one", "5"), "1-down": ("A second one", "4")}
+
+    def read(**typed_by):
+        folder = Path(tempfile.mkdtemp(dir=tmp_path))
+        for name in ("opus", "sonnet"):
+            (folder / name).mkdir()
+            (folder / name / "independent-0.txt").write_text("A 1 A first one (5)\n")
+        for name, line in typed_by.items():
+            (folder / name.replace("_", "-")).mkdir(exist_ok=True)
+            (folder / name.replace("_", "-") / "independent-0.printed").write_text(line)
+        copy_ = {"id": "independent-0", "entries": [
+            {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "clue": {}},
+            {"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 4, "clue": {}}]}
+        return copy_, typed.printed_squares(copy_, folder, "independent-0")
+    copy_, why = read(opus="row 1, column 3: OF\n", sonnet="1 3 OF")
+    assert why is None
+    assert (copy_["printed"], copy_["fullSquares"]) == ([{"x": 2, "y": 0, "letter": "OF"}], [{"x": 2, "y": 0, "holds": "OF"}])
+    assert typed.held_copies.typed_copy(fa, copy_, clues)[1] is None
+    assert "1-down" in typed.held_copies.typed_copy(fa, copy_, {**clues, "1-down": ("A second one", "5")})[1]
+    bare, why = read()
+    assert why is None and "printed" not in bare and "fullSquares" not in bare
+    assert "1-across" in typed.held_copies.typed_copy(fa, bare, clues)[1]
+    for said, files in (("two readers alike", {"opus": "1 3 OF"}), ("two readers alike", {"opus": "1 3 OF", "opus_2": "1 3 OF"}),
+                        ("two readers alike", {"opus": "1 3 OF", "sonnet": "1 3 ON"}), ("two readers alike", {"opus": "1 3 OF", "sonnet": "1 2 OF"}),
+                        ("is not lines", {"opus": "1 3 O", "sonnet": "1 3 O"}), ("is not lines", {"opus": "", "sonnet": ""}),
+                        ("a black square", {"opus": "2 2 OF", "sonnet": "2 2 OF"}),
+                        ("one twice", {"opus": "1 3 OF\n1 3 ON", "sonnet": "1 3 OF\n1 3 ON"})):
+        copy_, why = read(**files)
+        assert why and said in why and "printed" not in copy_, (files, why)
+
+
 def test_a_folder_holding_a_grid_alone_is_a_reading_of_the_grid():
     with tempfile.TemporaryDirectory() as d:
         for name, ext in (("sonnet", "txt"), ("sonnet", "grid"), ("solution", "grid")):

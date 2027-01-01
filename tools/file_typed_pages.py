@@ -160,6 +160,7 @@ import enumeration
 import errata
 import fa_papers
 import file_held_copies as held_copies
+import full_squares
 import head_letters
 import inserts
 import paired_pages
@@ -263,6 +264,39 @@ def typed_grids(folder, stem):
     """{reader: rows} of page `stem`'s .grid files in a --readings folder. A folder holding the .grid alone is a reading
     of the grid and of no clue (the blocks of the printed solution, say)."""
     return {d.name: g for d in sorted(p for p in folder.iterdir() if p.is_dir()) if (g := grid_rows(d / f"{stem}.grid"))}
+
+
+#: A line of a <stem>.printed: a square the page prints with several letters already in it, its row and column from 1.
+PRINTED_SQUARE = re.compile(r"(?:row )?(\d{1,2}),? (?:column )?(\d{1,2}):? ([A-Z]{2,})")
+
+
+def printed_squares(copy_, folder, stem):
+    """Lay on `copy_` the squares of page `stem` that print several letters ("row 8, column 8: OF", Independent 6,809),
+    as `printed` and as `fullSquares`, or why not. Each reader who sees one types it in <stem>.printed beside the clues;
+    two models or more must, all alike, on a white square. No such file, and nothing is laid. A square that prints one
+    letter is listener_shape_eye.tsv's."""
+    import groups
+    typed = {d.name: [line.strip() for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+             for d in sorted(folder.iterdir()) if d.is_dir() and (p := d / f"{stem}.printed").exists()}
+    if not typed:
+        return None
+    read = {}
+    for name, lines in typed.items():
+        marks = [PRINTED_SQUARE.fullmatch(line) for line in lines]
+        if not marks or not all(marks):
+            return f"held: {name}/{stem}.printed is not lines such as \"row 8, column 8: OF\""
+        read[name] = sorted((int(m[2]) - 1, int(m[1]) - 1, m[3]) for m in marks)
+    squares = next(iter(read.values()))
+    if len({reader_of(name) for name in read}) < 2 or any(other != squares for other in read.values()):
+        return f"held: the squares printed with several letters want two readers alike, and {sorted(read)} typed {[*read.values()]}"[:300]
+    white = {at for e in copy_["entries"] for at in groups.cells(e)}
+    if len({(x, y) for x, y, _ in squares}) < len(squares) or any((x, y) not in white for x, y, _ in squares):
+        return f"held: {stem}.printed names a black square, or one twice: {squares}"[:300]
+    if copy_.get("printed") or copy_.get(full_squares.KEY):
+        return "held: the copy has printed or full squares already"
+    copy_["printed"] = [{"x": x, "y": y, "letter": letters} for x, y, letters in squares]
+    copy_[full_squares.KEY] = [{"x": x, "y": y, "holds": letters} for x, y, letters in squares]
+    return None
 
 
 def readers_of(folder):
@@ -632,15 +666,15 @@ def bars_given_away(typed, solution, preamble):
 
 def unread_beside(folder, stem=None):
     """Why files in the --readings `folder` (of page `stem`, else of every page no reader typed a .txt of) would be passed
-    over unsaid, or None: a .marks, which only a --looks folder gives, or a .loose whose reader has no .txt."""
+    over unsaid, or None: a .marks, which only a --looks folder gives, or a .loose or .printed whose reader has no .txt."""
     lost = []
     typed = readers_of(folder)
     for d in sorted(p for p in folder.iterdir() if p.is_dir()):
-        for p in sorted((*d.glob("*.marks"), *d.glob("*.loose"))):
+        for p in sorted((*d.glob("*.marks"), *d.glob("*.loose"), *d.glob("*.printed"))):
             if (p.stem == stem or stem is None and p.stem not in typed) \
                     and (p.suffix == ".marks" or not p.with_suffix(".txt").exists()):
                 lost.append(f"{d.name}/{p.name}")
-    return f"held: typed and not read (a .marks goes in a --looks folder, a .loose beside its .txt): {', '.join(lost)}" if lost else None
+    return f"held: typed and not read (a .marks goes in a --looks folder, a .loose or .printed beside its .txt): {', '.join(lost)}" if lost else None
 
 
 #: A clue of a label file: the label as printed, a tab, the clue and count. Only a label that names its light is read.
@@ -8287,7 +8321,7 @@ def link_groups(copy_, clues, lineless=()):
     leader, "See 9" on its tails."""
     by_id = {held_copies.light_of(e): e for e in copy_["entries"]}
     links = {k: e["group"] for k, e in by_id.items() if e.get("group")}
-    laid, groups = label_groups(clues, {k: e.get("length") for k, e in by_id.items()}, links, lineless)
+    laid, groups = label_groups(clues, full_squares.room(copy_), links, lineless)
     for head, group in groups.items():
         if links.get(head) == group:
             continue
@@ -11756,6 +11790,9 @@ def main(argv=None):
             return
         if pid in grid_told and not parted:  # a grid in parts prints each number once a diagram, as its .numbers say
             copy_ = settled_numbering(copy_, grid_told[pid])
+        if why := printed_squares(copy_, args.readings, stem_of[pid]):
+            row["result"] = why
+            return
         noted = [note_of(d / f"{stem_of[pid]}.note.txt").get("setter") for d in pages[pid].values()]
         if setter := byline.of_typed_page(fa, copy_, page, noted):
             copy_["setter"] = setter
@@ -11787,7 +11824,7 @@ def main(argv=None):
             else:
                 gale_page(pid, fa.TOOL, puzzle, own, {})
             return
-        lengths = {held_copies.light_of(e): e["length"] for e in copy_["entries"]}
+        lengths = full_squares.room(copy_)
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return
         clues, by, alike, readers = got
@@ -11846,7 +11883,7 @@ def main(argv=None):
             return
         clues.update({k: ("", clues[k][1]) for k in unprinted if k in clues})  # a link label alone is no words
         # a Nation label settled() took off with the words, in a list that prints no counts: its readers' lines still name it
-        linked = labels_named(typed_by.get(pid) or {}, {held_copies.light_of(e): e["length"] for e in copy_["entries"]})
+        linked = labels_named(typed_by.get(pid) or {}, lengths)
         for head, group in linked.items():
             if head in clues and not set(group) & {k for g in groups.values() for k in g} and not set(group[1:]) & set(clues):
                 number, way = head.split("-")

@@ -522,6 +522,11 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   take one arrow. Each crossed arrow is a full square that `holds` the across letters and the down ones. A fill gives each answer in its own light's letters, cut where a
   pair shares a square ("A/SW/E/L/L"), and files the squares by itself: every crossing is one arrow or one letter, and the answers can be cut in no
   other way. A filed page is held to the same.
+- The page prints the square with its letters already in it (Independent 6,809: "One square in the grid is already filled", with OF in
+  it): `printed` has the same letters, `{"x": 7, "y": 7, "letter": "OF"}` beside `{"x": 7, "y": 7, "holds": "OF"}`, and the print is
+  the proof, with no words of the preamble needed (`full_squares.prefilled`). A light through it takes a letter more for each letter
+  past the first, and its clue's count is held to that (`full_squares.room`). Two readers each type the square as they see it, row and
+  column from 1, in `<id>.printed` beside the clues: `row 8, column 8: OF`. The player is given the letters.
 - The paper slipped, its own two answers disagreeing: the square has `slip`, a source's sentence (`words`) that names both
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.
@@ -2092,7 +2097,8 @@ tree.
   light none of whose squares is in an entry is drawn unshaded, and shaded only
   where `marked` says so. `printed` holds the letters the setter
   printed in the grid as `{x, y, letter}` (a figure in a puzzle with `digits`: the two powers Listener 3727 prints in the
-  row its preamble has the solver complete); the app fills them in and locks them.
+  row its preamble has the solver complete); the app fills them in and locks them. A `letter` of several
+  letters is a square printed with them all, which `fullSquares` lists with the same.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).
 - `marked` lists the squares `{x, y}` the paper marks, each once; the app

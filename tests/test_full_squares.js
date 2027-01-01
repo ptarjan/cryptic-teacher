@@ -128,6 +128,26 @@ for (const [letter, right] of [["R", true], ["X", true], ["Q", false]]) {
   check(solved("9-across") === right && solved("2-down") === right, `a slip ${right ? "takes" : "refuses"} ${letter} for both lights`);
 }
 
+// --- the page prints the square with both letters in it (Independent 6,809)
+plain.printed = [{ x: 4, y: 2, letter: "RX" }];
+open(MEANT, "REXUN");
+check(shown() === "RX" && square().printed, "both printed letters are shown at the start: " + shown());
+check(!solved("9-across"), "which alone solve nothing");
+click();
+reg["add-letter"].onclick();
+key("Q");
+check(shown() === "RX", "a letter typed there changes nothing: " + shown());
+click();
+key("Backspace");
+check(shown() === "RX", "nor does Backspace: " + shown());
+open(MEANT, "REXUN");
+type("9-across", "THEOEM");
+check(shown() === "RX" && solved("9-across"), "typing passes over it, and the light is solved: " + shown());
+check(!(AT in flush().letters), "and it is not saved as the player's");
+open(MEANT, "REXUN", Object.fromEntries(Object.entries(full).filter(([k]) => k !== AT)));
+check(app.pickerStatus({ id: ID }).done, "the picker calls the grid solved with the square never typed");
+delete plain.printed;
+
 // --- a puzzle without the key
 open(null, "RERUN", { ...full, [AT]: "R" });
 check(solved("9-across") && solved("2-down"), "any other puzzle is checked as before");
