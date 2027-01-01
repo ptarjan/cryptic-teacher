@@ -34,7 +34,7 @@ def test_a_p_after_one_or_a_figure_is_a_penny():  # Telegraph book 26082
     for text in ("It costs about one p", "One p for a stamp", "Change of 50 p in the till"):
         assert "p" in ocr_clues.lone_printed(text), text
         assert not [t for t, why in ocr_clues.suspect(text, printed={"p"}) if why == "a stray letter"], text
-    for text in ("Cross the p road", "p one for the pot", "Some p one left", "About one p in the p urse", "None p left"):
+    for text in ("Cross wet p road", "p one for the pot", "Some p one left", "About one p in the p urse", "None p left"):
         assert "p" not in ocr_clues.lone_printed(text), text
         assert [t for t, why in ocr_clues.suspect(text, printed={"p"}) if why == "a stray letter"], text
 

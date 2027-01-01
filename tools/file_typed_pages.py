@@ -8061,7 +8061,7 @@ HEADING_WORDS = frozenset("""a an and by competition cross crossword crosswords 
 def own_title(title, series_name=""):
     """Whether a typed `title` names the puzzle ("SPARE PARTS"), not only the heading every one of its series stands under
     ("The Times Crossword Puzzle No. 1,822", "PRIZE CROSSWORD")."""
-    words = re.findall(r"[^\W\d_]+", title.lower().replace("'", "").replace("\u2019", ""))
+    words = re.findall(r"[^\W\d_]+", title.lower())
     return bool(set(words) - HEADING_WORDS - set(re.findall(r"[^\W\d_]+", series_name.lower())))
 
 
