@@ -18,8 +18,8 @@ def check(ok, said):
 
 
 ITEM = "TheGuardian1985UKEnglish"
-old = S.Entry("cryptic-17232", "cryptic", "print hidden by show-through", "1985-05-10", (f"{ITEM}/1985-05-10_594",))
-gale = S.Entry("telegraph-5137", "telegraph", "print cut off the scan", "1942-04-11", ("IO1",))
+old = S.Entry("cryptic-17232", "cryptic", "print hidden by show-through", "1985-05-10", frozenset({f"{ITEM}/1985-05-10_594"}))
+gale = S.Entry("telegraph-5137", "telegraph", "print cut off the scan", "1942-04-11", frozenset({"IO1"}))
 
 
 def listed(*entries):
