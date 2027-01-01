@@ -5560,7 +5560,7 @@ def test_two_clues_on_one_number_may_chain_their_labels_and_turn_the_light_round
         assert taken["m0"] == taken["m1"] == {"16-across": ("(16R-57) Back and on", "6")}
         clues, _ = held.typed_clues([new["m0"] / "listener-9.txt"])
         # one label twice, and the same words under two labels, hold the page as ever
-        for line in ("A 16 (16-29) Back and on (6)", "A 16 (16R-57) A pair of lights (6)", "A 16 (15-57) Back and on (6)"):
+        for line in ("A 16 (16-29) Back and on (6)", "A 16 (16R-57) A pair of lights (7)", "A 16 (15-57) Back and on (6)"):
             folders = two_lines_at_a_light(root, line, first)
             assert typed.split_shared(folders, "listener-9", root / "no") == (folders, {}), line
     cells = {"16-across": 4, "29-across": 3, "57-across": 2, "2-down": 4}

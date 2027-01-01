@@ -3534,6 +3534,7 @@ check("a leaf with its own document is linked to it; one without has the date's 
 check("two puzzles of a date claiming one address are refused; the one on its own page is not", [True, None],
       ["19133" in (f.same_scan(19134, f.page_url(two_pages, {}, 2), D("1986-03-29"), "times") or ""),
        f.same_scan(19134, f.page_url(two_pages, {}, 1), D("1986-03-29"), "times")])
+(scan_root / "puzzles" / "times" / "1993" / "times-19133.json").unlink()  # the checks below count the files left
 
 # held_dates() and held_scans() share one parse per file (held_files): a
 # read unit forked after plan() warmed it parses no file of the series,

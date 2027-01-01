@@ -31,6 +31,13 @@ def test_squares_two_lights_cross_in():
     assert groups.shared_squares(unplaced) == 0  # lights no grid has placed yet
 
 
+def test_a_light_named_twice_crosses_nothing_by_it():
+    """Guardian 22,575 links "10,12,10": the repeat is no crossing, so its count is still told."""
+    across, down = ({"number": n, "direction": way, "length": 3, "position": {"x": 0, "y": y}}
+                    for n, way, y in ((1, "across", 0), (2, "down", 5)))
+    assert groups.shared_squares([across, down, across]) == 0
+
+
 def test_a_label_is_borne_out_by_either_count():
     for count, linked in (("9", True), ("8", True), ("7", False), ("10", False)):
         groups_ = typed.link_groups(copy.deepcopy(COPY), said(count))[1]
