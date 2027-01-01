@@ -50,7 +50,8 @@ SPLIT_UNSAID = r"(?:\s*\*|\s*[,.]\s*(?:(?:two|three|four|five|six|seven|eight|[2
 #: "(11*)". It stays in the clue's text as printed, since `enumeration` holds
 #: counts and marks alone; the breaks come from the answer when one is known
 #: (file_blog_puzzles.worded).
-WORDED = re.compile(r"\(\s*(\d{1,2})(?:\s*\*|\s*[,.]\s*(?:(two|three|four|five|six|seven|eight|[2-8])\s+words|(hyphen(?:(?:at)?ed)?)))"
+#: A dash may stand for the comma, "(10\u2014two words)" (Mephisto 109).
+WORDED = re.compile(r"\(\s*(\d{1,2})(?:\s*\*|\s*[,.\-\u2013\u2014]\s*(?:(two|three|four|five|six|seven|eight|[2-8])\s+words|(hyphen(?:(?:at)?ed)?)))"
                     r"\s*\)\s*$", re.IGNORECASE)    # "(6,hyphen)" too (Listener 3402)
 NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
                 "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}   # "(7, 2 words)" too

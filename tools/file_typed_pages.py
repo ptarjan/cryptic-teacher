@@ -3064,6 +3064,13 @@ ENTERED_BACK = re.compile(r"\b(\w+)\s+of\s+the\s+(across|down)\s+(?:lights|entri
 WAY_LABEL = re.compile(r"^\((\d{1,2}) ?(NE|SE|SW|NW|[BRU])\)\s*")
 
 
+def closed_commas(clues):
+    """`clues` ({light: (text, count)}) with the space a page sets before a comma closed up ("importance , so", Mephisto
+    1000): a slip of setting, and no word of the clue."""
+    import punctuation
+    return {k: (punctuation.SPACED_COMMA.sub(",", text or "") or text, count) for k, (text, count) in clues.items()}
+
+
 def closed_marks(clues):
     """`clues` ({light: (text, count)}) with each WAY_LABEL closed up, "(15 U)" as "(15U)": the page's space, which one
     reader types and another does not, is no difference between them."""
@@ -5436,6 +5443,22 @@ def renumbered(told, keyed):
     return keyed
 
 
+def undivided_list(paths, lengths):
+    """typed_clues()'s `moved` for a page that prints all its clues in one list with no Down heading (Mephisto 1960), of the
+    readers' files `paths` and the grid's lights `lengths` ({light: squares}, drawn_alike), or {}: no number of the grid
+    has lights both ways, and a reader's file gives one direction to a clue of every number, in order. Each clue then goes
+    to the one light of its number."""
+    at = {k.split("-")[0]: k for k in lengths or ()}
+    if len(at) != len(lengths or ()):
+        return {}
+    lists = [held_copies.typed_clues([p])[0] or {} for p in paths if p.exists()]
+    order = sorted(map(int, at))
+    if not any(len({k.split("-")[1] for k in said}) == 1 and [int(k.split("-")[0]) for k in said] == order for said in lists):
+        return {}
+    return {(k, held_copies.words(text)): at[k.split("-")[0]] for said in lists for k, (text, _) in said.items()
+            if k not in lengths and k.split("-")[0] in at}
+
+
 def told_lines(told):
     """typed_clues()'s `moved` for the clues a told page prints under another clue's number ("readings"): each line typed
     under the printed number in the words told goes to its own light, and is no second clue of the number."""
@@ -5790,7 +5813,7 @@ def countless(text):
 def typed_bars(typed, clues, uncounted=(), pid=None, sourced=False, silent=()):
     """(rows, None) of a Mephisto whose barred grid two readers typed alike and our reader did not read so, or (None,
     why): every light clued and every count its light's (held_copies.misfit, by `pid`'s rows), its lights half-turn symmetric
-    (half_turn_printed). `uncounted`: the lights the page prints with no count (uncounted_of). `sourced`: the one grid of
+    (half_turn_printed) or, as the page printed it lopsided, every one borne out by a printed count (lopsided). `uncounted`: the lights the page prints with no count (uncounted_of). `sourced`: the one grid of
     `typed` is a settled one (--grids), and needs no second. `silent`: the lights
     the page prints no clue for (its rows of unprinted_clues.json)."""
     import reconstruct_grid as rg
@@ -5806,7 +5829,9 @@ def typed_bars(typed, clues, uncounted=(), pid=None, sourced=False, silent=()):
                                  {k: v for k, v in clues.items() if k not in linked}, pid=pid, uncounted=uncounted):
         return None, f"gate: the typed grid: {why}"
     if not half_turn_printed(pid, rows):
-        return None, "held: the typed grid is not half-turn symmetric"
+        counted = {k: (text, count or str(held_copies.worded_total(text, lengths.get(k)) or "")) for k, (text, count) in clues.items()}
+        if len(typed) < 2 or not lopsided(rows, counted):
+            return None, "held: the typed grid is not half-turn symmetric"
     return rows, None
 
 
@@ -6502,9 +6527,22 @@ SENDS_BACK = re.compile(r"(?:^|[.;:!?(\[\u2014]\s*)see\s+(?:(?:the\s+)?(?:preamb
                         r"|above(?=\s*(?:$|[.;:)\]]|\(\d)))", re.IGNORECASE)
 
 
-def unintroduced(puzzle):
+#: A reader's note line that says the page prints no preamble.
+NO_PREAMBLE = re.compile(r"^preamble:[ \t]*(?:none)?[ \t]*\.?$", re.IGNORECASE | re.MULTILINE)
+
+
+def seen_bare(folders, looks, stem):
+    """Whether two closer `looks` ({name: folder}) say page `stem` prints no preamble (NO_PREAMBLE) and no note, theirs or
+    the readers' (`folders`), holds one: a clue's "see above" there is the clue's own words."""
+    notes = [d / f"{stem}.note.txt" for d in (*folders.values(), *looks.values())]
+    said = [p.read_text(encoding="utf-8") for p in (d / f"{stem}.note.txt" for d in looks.values()) if p.exists()]
+    return sum(bool(NO_PREAMBLE.search(text)) for text in said) > 1 and not any(note_of(p).get("preamble") for p in notes)
+
+
+def unintroduced(puzzle, bare=False):
     """Why a solver cannot use `puzzle`: a clue sends to an introduction and no preamble is filed (Listener 2578's "See
-    preamble" on three lights), or None. A preambles.json row is filed by the write itself (puzzle_write)."""
+    preamble" on three lights), or None. A preambles.json row is filed by the write itself (puzzle_write). `bare`: the
+    page is seen to print none (seen_bare), so "see above" is no pointer to one."""
     import puzzle_write
     if (puzzle.get("preamble") or puzzle_write.PREAMBLE_ROWS.get(puzzle.get("id"), {}).get("preamble") or "").strip():
         return None
@@ -6512,7 +6550,8 @@ def unintroduced(puzzle):
     # "(26, 27D)"), not for an introduction
     tails = {k for e in puzzle["entries"] for k in (e.get("group") or [])[1:]}
     out = [held_copies.light_of(e) for e in puzzle["entries"]
-           if SENDS_BACK.search(text := ((e.get("clue") or {}).get("text") or "").strip())
+           if (sent := SENDS_BACK.search(text := ((e.get("clue") or {}).get("text") or "").strip()))
+           and not (bare and sent[0].lower().endswith("above") and not SENDS_BACK.search(text, sent.end()))
            and not (held_copies.light_of(e) in tails and UNNUMBERED_POINTER.fullmatch(text))]
     return f"a clue sends the solver to a preamble and none is filed: {', '.join(out)}" if out else None
 
@@ -6558,9 +6597,9 @@ def wall_off(puzzle):
                 e["uncrossed"] = True
 
 
-def write_checked(tool, series, puzzle, file, dated, replace=False):
+def write_checked(tool, series, puzzle, file, dated, replace=False, bare=False):
     """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
-    are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
+    are, else (which refuses it, None). `dated` ({day: number}): the series' filed days. `bare`: unintroduced's."""
     import scan_queue
     from fetch_puzzle import puzzle_path
     from puzzle_write import prepared, write_puzzle_file
@@ -6572,7 +6611,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
     join_semicolons(puzzle)
     if series == "listener":
         wall_off(puzzle)
-    if why := worded_misfit(puzzle) or unintroduced(puzzle):
+    if why := worded_misfit(puzzle) or unintroduced(puzzle, bare):
         return f"held: {why}", None
     verdict, seen = {"typed": True}, []  # scan_queue.keep_longer_text: a typed clue may be shorter than the held one
 
@@ -6744,6 +6783,18 @@ def reached_pages(scans, reader, rows):
         if not where:
             return None, None, saved_scans.unreached(whys)
     return [r for r in rows if r["file"] in where], where, None
+
+
+def edition_picture(root, told, leaf=None):
+    """(the saved file's name, its picture's path) of the page --editions tells as an edition folder ("<item>/<date>") of
+    `root`: its `leaf`, else its one crossword page. None where `told` names no folder, or not one page of it."""
+    folder = Path(root) / (told or "")
+    if "/" not in (told or "") or not (folder / "pages.json").is_file():
+        return None
+    pages = [p for p in json.loads((folder / "pages.json").read_text(encoding="utf-8")).get("crossword_pages") or ()
+             if p.get("file") and leaf in (None, p["leaf"])]
+    path = folder / f"leaf_{pages[0]['leaf']:04d}.jpg" if len(pages) == 1 else None
+    return (pages[0]["file"], path) if path and path.is_file() else None
 
 
 def of_date(rows, day):
@@ -7096,6 +7147,19 @@ def mephisto_lettered(gm, row, rows, clues, alike, numbers, preamble, silent, un
     return puzzle, None
 
 
+#: A bracketed figure the clue itself asks about, "Illiterate (10) - or should it be (9)?": words of the clue, no count.
+ASKED_COUNT = re.compile(r"\(\d{1,2}\)\s*\?\s*$")
+
+
+def asked_back(puzzle, clues):
+    """Put back on `puzzle` the ASKED_COUNT of each of the typed `clues` ({light: (text, count)}) that the builder split off
+    its words as a count."""
+    for e in puzzle["entries"]:
+        text, count = clues.get(held_copies.light_of(e)) or ("", None)
+        if not count and ASKED_COUNT.search(text or ""):
+            e["clue"] = {**{k: v for k, v in e["clue"].items() if k not in ("enumeration", "separators", "missing")}, "text": text}
+
+
 def mephisto_built(gm, row, rows, clues, alike, shortened=False, groups=None):
     """(puzzle, None) of the clues on the page's barred grid `rows`, or (None, why). A count the paper printed wrong, with
     its row (source_rows.PRINTED_COUNT_WRONG), is built as the light reads it and filed as printed. `groups`:
@@ -7107,6 +7171,7 @@ def mephisto_built(gm, row, rows, clues, alike, shortened=False, groups=None):
     laid = {k: (text, count, groups.get(k)) for k, (text, count) in meant.items()}
     printed = {k: odd for k in alike if (odd := held_copies.odd_alike(clues[k][0]))}
     puzzle = gm.built(row["file"], row["number"], datetime.date.fromisoformat(row["date"]), rows, laid, printed)
+    asked_back(puzzle, clues)
     lost = reworded(puzzle, {k: text for k, (text, _) in clues.items()})
     if lost:
         return None, f"held: the build would change the typed words of {lost}"
@@ -7477,8 +7542,9 @@ def in_story(puzzle, texts):
 
 
 #: The prize line a Mephisto page prints by its grid, whole: "£10 book tokens to the first five correct solutions opened."
-PRIZE_LINE = re.compile(r"\W*(?:\d+\s+)?book\s+tokens?\s+(?:to|for)\s+(?:the\s+senders\s+of\s+)?the\s+first\s+\w+\s+correct\s+"
-                        r"solutions?\s+opened\W*", re.IGNORECASE)
+PRIZE_LINE = re.compile(r"\W*(?:\d+[a-z]?,?\s+(?:[a-z']+\s+){1,3}(?:street|road|lane|square),\s+london,?\s+[a-z. ]{1,6}\d*\W*)?"
+                        r"(?:not\s+later\s+than\s+[a-z]+\s+\d{1,2}\W*)?(?:(?:\d+\s+)?book\s+tokens?\s+)?(?:to|for)\s+"
+                        r"(?:the\s+senders\s+of\s+)?the\s+first\s+\w+\s+correct\s+solutions?\s+opened\W*", re.IGNORECASE)
 
 
 #: A line end typed inside a preamble, " / ", and a line that is a row of single letters or signs, "Thus: K E Y W O R D".
@@ -7935,6 +8001,9 @@ def typed_preamble(puzzle, folders, looks, stem):
                 if (text := note_of(folder / f"{stem}.note.txt").get("preamble"))
                 and not ((gale_preamble.NOT_PREAMBLE.search(text) or "correct solutions opened" in text) and not PUZZLE_TALK.search(text))}
     said, looked = said_in(folders), said_in(looks)
+    if not said and len(looked) > 1 and len({squashed(text) for text in looked.values()}) == 1 \
+            and any(note_of(folder / f"{stem}.note.txt").get("preamble") for folder in folders.values()):
+        said = looked  # the readers typed the prize notice for the preamble, and every closer look the same preamble
     if not said and (notes := footnoted(puzzle["id"], None) if "id" in puzzle else None):
         puzzle["preamble"] = notes
     if not said or in_story(puzzle, said.values()):
@@ -11645,7 +11714,9 @@ def main(argv=None):
         return seen_of(pid, "damagedClues") or {}
 
     def moved_of(pid):
-        return {**moved_lines(pid), **told_lines(told_of.get(pid) or {})}
+        files = [d / f"{stem_of[pid]}.txt" for d in (*pages[pid].values(), *looks_of.get(stem_of[pid], {}).values())]
+        listed = undivided_list(files, drawn_alike(bars_of(pid))) if rows[pid]["series"] == "mephisto" else {}
+        return {**listed, **moved_lines(pid), **told_lines(told_of.get(pid) or {})}
 
     def misprints_said(pid):
         """Whether the preamble of the page, a row's or a reader's note's, says it holds misprints."""
@@ -11713,7 +11784,7 @@ def main(argv=None):
         if not readings:
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
-        readings, looks = ({name: number_slips(pid, said) for name, said in read.items()} for read in (readings, looks))
+        readings, looks = ({name: closed_commas(number_slips(pid, said)) for name, said in read.items()} for read in (readings, looks))
         if row["series"] == "listener":
             readings = {name: closed_marks(said) for name, said in readings.items()}
         def witness(light, text):
@@ -12345,7 +12416,8 @@ def main(argv=None):
         row = rows[pid]
         row["date"] = puzzle["date"]
         stem = stem_of[pid]
-        if why := headed(puzzle, pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem):
+        beside = looks_marked(looks_of.get(stem), args.looks, stem)
+        if why := headed(puzzle, pages[pid], beside, stem):
             row["result"] = why
             return
         said, why = annex_said(pages[pid].values(), stem)
@@ -12365,7 +12437,7 @@ def main(argv=None):
         if why := unfiled_lines(puzzle, pages[pid], stem) or held_copies.refused_write(pid, puzzle):
             row["result"] = why
             return
-        row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated_of(series))
+        row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated_of(series), bare=seen_bare(pages[pid], beside, stem))
         shown[pid] = wrote or puzzle
         if row["result"] == "filed":
             new = typed_record(pid, own, wrote, by)
@@ -12383,8 +12455,13 @@ def main(argv=None):
         numbered = cache["mephisto"].get(number) or []
         if day and "mephisto ledger" not in cache:
             cache["mephisto ledger"] = [r for r in gm.load_ledger().values() if r.get("date")]
-        found_, where, why = reached_pages(saved_files, gm, mephisto_dated(number, day, numbered, cache.get("mephisto ledger", ()),
-                                                               told_edition.get(pid)))
+        told = told_edition.get(pid)
+        if picture := edition_picture(fa.CACHE, told, told_leaf.get(pid)):  # a page laid out as an edition, no PDF saved
+            found_, where, why = mephisto_dated(number, day, numbered, (), picture[0]), dict([picture]), None
+            found_ = [r for r in found_ if r["file"] in where]
+        else:
+            found_, where, why = reached_pages(saved_files, gm, mephisto_dated(number, day, numbered,
+                                                                               cache.get("mephisto ledger", ()), told))
         if why:
             rows[pid]["result"] = why
             return
