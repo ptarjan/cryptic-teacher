@@ -31,8 +31,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "40 entries, 96 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CAP",
+    "sure": 96,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "POSE",
+    "sure": 95,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "LIP",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,6 +68,29 @@
    "clue": {
     "text": "Top player's bowl up north",
     "enumeration": "3"
+   },
+   "solution": "CAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top player",
+      "at": 0,
+      "meaning": "a player chosen to represent the country, named after the headgear awarded"
+     },
+     {
+      "text": "bowl up north",
+      "at": 13,
+      "meaning": "an old Scots word for a wooden drinking bowl; 'up north' points to Scotland"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bowl' next to 'player' suggests cricket or bowls, but here it is a dish.",
+     "definitionFit": "An international sportsman, and a Scottish wooden drinking vessel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowl"
+    }
    }
   },
   {
@@ -58,6 +104,58 @@
    "clue": {
     "text": "*A crust forming on spotty tropical fruit",
     "enumeration": "12"
+   },
+   "solution": "CUDAPPLE",
+   "alteration": {
+    "from": "CUSTARDAPPLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tropical fruit",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "forming",
+         "at": 9,
+         "note": "forming means taking shape, so these letters are made up into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A crust",
+         "at": 1
+        }
+       ]
+      },
+      {
+       "words": "spotty",
+       "at": 20,
+       "gives": "DAPPLE",
+       "note": "dapple, like dappled, means marked with spots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something exotic in the bowl is going hard and blotchy.",
+     "definitionFit": "It grows in hot countries and has soft, sweet, creamy pulp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crust"
+    }
    }
   },
   {
@@ -71,6 +169,60 @@
    "clue": {
     "text": "One's taken by proxy before being returned on it?",
     "enumeration": "5"
+   },
+   "solution": "APPRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's taken by proxy before being returned on it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "by proxy",
+       "at": 12,
+       "gives": "PP",
+       "note": "p.p., from the Latin per procurationem, is written when signing on behalf of another"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "being returned",
+         "at": 28,
+         "note": "returned means sent back, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "before",
+         "at": 21,
+         "gives": "OR",
+         "note": "or is an archaic word for before, as in 'or ever'"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is collected by a stand-in and then sent home.",
+     "walkthrough": "The whole clue also serves as the definition: goods sent out on this basis may be taken and then given back.",
+     "definitionFit": "It is short for 'approval': goods had on that basis are tried at home and may be sent back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "returned"
+    }
    }
   },
   {
@@ -84,6 +236,46 @@
    "clue": {
     "text": "Bodily exercises can suppress a stroke",
     "enumeration": "3"
+   },
+   "solution": "PAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stroke",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "can suppress",
+       "at": 17,
+       "note": "to suppress is to hold something in, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bodily exercises",
+       "at": 0,
+       "gives": "PT",
+       "note": "PT is the abbreviation for physical training"
+      },
+      {
+       "words": "a",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping fit helps to ward off a serious illness.",
+     "walkthrough": "'Stroke' wants to be the medical emergency; it is a gentle touch of the hand.",
+     "definitionFit": "A light, friendly touch, as one might give a dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
    }
   },
   {
@@ -97,6 +289,51 @@
    "clue": {
     "text": "Scythe handle hasn't to be carved to a point",
     "enumeration": "6"
+   },
+   "solution": "SNATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scythe handle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be carved",
+         "at": 21,
+         "note": "carving cuts a thing into a new shape, so these letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hasn't",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "a point",
+       "at": 37,
+       "gives": "E",
+       "note": "E for east is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wooden shaft of a farm tool need not be whittled until it is sharp.",
+     "walkthrough": "'Carved to a point' reads as sharpening, but the point belongs on a compass.",
+     "definitionFit": "It is the curved wooden shaft to which a mower's blade is fixed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -110,6 +347,53 @@
    "clue": {
     "text": "I think and see as if wrestling with a sense of muscular effort",
     "enumeration": "12"
+   },
+   "solution": "KINAESTHESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sense of muscular effort",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "if wrestling",
+         "at": 19,
+         "note": "wrestling bodies twist and tangle, so these letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I think",
+         "at": 0
+        },
+        {
+         "words": "see as",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "My thoughts and vision seem to be struggling against a physical strain.",
+     "walkthrough": "'As if wrestling' reads as one phrase, but 'as' belongs with the letters to be rearranged.",
+     "definitionFit": "It is the body's awareness of its own movement, felt through the muscles and joints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrestling"
+    }
    }
   },
   {
@@ -123,6 +407,56 @@
    "clue": {
     "text": "Shellfish love running water, mostly",
     "enumeration": "6"
+   },
+   "solution": "OSTREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shellfish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 10,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so O"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 30,
+         "note": "mostly means not quite all, so a word loses its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "running water",
+         "at": 15,
+         "gives": "STREAM",
+         "note": "a stream is a flow of running water"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Creatures of the seabed are generally fond of a good current.",
+     "walkthrough": "'Love' looks like a verb, but it is a tennis score.",
+     "definitionFit": "It is the Latin name of the oyster genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -136,6 +470,69 @@
    "clue": {
     "text": "*Film actress holding best whisky back? That's standard",
     "enumeration": "10"
+   },
+   "solution": "STLAMP",
+   "alteration": {
+    "from": "STREETLAMP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standard",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 14,
+       "note": "holding means having something in its grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Film actress",
+       "at": 1,
+       "gives": "STREEP",
+       "note": "Meryl Streep is the American film star"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 34,
+         "note": "back means going the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "best whisky",
+         "at": 22,
+         "gives": "MALT",
+         "note": "single malt is regarded as the finest Scotch"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A screen star nurses a fine Scotch behind her, and nobody is surprised.",
+     "walkthrough": "'That's standard' sounds like a shrug meaning 'that's normal'; here a standard is an upright pole.",
+     "definitionFit": "A standard can be an upright post, such as the tall one that carries a light beside the road."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
    }
   },
   {
@@ -149,6 +546,55 @@
    "clue": {
     "text": "Will you get large number of cheers slipping over in this?",
     "enumeration": "5"
+   },
+   "solution": "SHARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will you get large number of cheers slipping over in this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "slipping over",
+       "at": 36,
+       "note": "slipping over means taking a tumble, so the whole run is turned back to front"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "large number",
+         "at": 13,
+         "gives": "N",
+         "note": "n stands for an indefinitely large number in mathematics"
+        },
+        {
+         "words": "of cheers",
+         "at": 26,
+         "gives": "RAHS",
+         "note": "rahs are shouts of hurrah"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Will the crowd applaud loudly when you lose your footing?",
+     "walkthrough": "The whole clue hints at the meaning: this is a Scots word for cow dung, and a fall in it might well amuse onlookers.",
+     "definitionFit": "It is a Scots word for cattle dung, a slippery thing to fall in and sure to raise a laugh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -162,6 +608,67 @@
    "clue": {
     "text": "Is crazy one in hardly credible setting supplied with magic powers?",
     "enumeration": "12"
+   },
+   "solution": "TALISMANICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplied with magic powers",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in marks the inside, so one piece goes within another"
+      },
+      {
+       "text": "setting",
+       "at": 32,
+       "note": "a setting surrounds what is placed there, as a ring's does its jewel"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hardly credible",
+       "at": 16,
+       "gives": "TALL",
+       "note": "a tall story is one that is hard to believe"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0
+        },
+        {
+         "words": "crazy",
+         "at": 3,
+         "gives": "MANIC",
+         "note": "manic means wildly excited or crazy"
+        },
+        {
+         "words": "one",
+         "at": 9,
+         "gives": "A",
+         "note": "a is the indefinite article, meaning one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has some lunatic in a fantastic place been given the gifts of a wizard?",
+     "definitionFit": "It describes a charm or amulet, which is believed to work supernatural effects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setting"
+    }
    }
   },
   {
@@ -175,6 +682,66 @@
    "clue": {
     "text": "Island that lies next to Los Angeles, turned into criminal sanctuary once",
     "enumeration": "7"
+   },
+   "solution": "ALSATIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "criminal sanctuary once",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 38,
+       "note": "turned means facing the other way, so the whole run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "lies next to",
+         "at": 12,
+         "note": "lying next to something is being beside it, so the pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Island",
+         "at": 0,
+         "gives": "AIT",
+         "note": "an ait is a small island in a river, especially the Thames"
+        },
+        {
+         "words": "that",
+         "at": 7,
+         "gives": "AS",
+         "note": "as is used in dialect for 'that', as in 'him as did it'"
+        },
+        {
+         "words": "Los Angeles",
+         "at": 25,
+         "gives": "LA",
+         "note": "LA is the abbreviation for the Californian city"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An isle off the Californian coast became a hideout for gangsters.",
+     "walkthrough": "'Once' points to history: this was the nickname of the Whitefriars district of London, where debtors and criminals were safe from arrest.",
+     "definitionFit": "It was the nickname of Whitefriars in London, a refuge for lawbreakers until 1697."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Island"
+    }
    }
   },
   {
@@ -188,6 +755,29 @@
    "clue": {
     "text": "Claim the right to begin domino game",
     "enumeration": "4"
+   },
+   "solution": "POSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claim",
+      "at": 0,
+      "meaning": "to assert or put forward, as one does an argument"
+     },
+     {
+      "text": "the right to begin domino game",
+      "at": 6,
+      "meaning": "in dominoes, the entitlement to play first"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Claim the right' reads as one instruction; cut the clue after its first word.",
+     "definitionFit": "An old sense of the verb is to assert, and in dominoes the noun is the entitlement to lead off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Claim"
+    }
    }
   },
   {
@@ -201,6 +791,51 @@
    "clue": {
     "text": "High class Greek god is tolerated in Sanskrit work",
     "enumeration": "9"
+   },
+   "solution": "UPANISHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sanskrit work",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High class",
+       "at": 0,
+       "gives": "U",
+       "note": "U is the British label for upper-class usage"
+      },
+      {
+       "words": "Greek god",
+       "at": 11,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of shepherds and flocks"
+      },
+      {
+       "words": "is",
+       "at": 21
+      },
+      {
+       "words": "tolerated",
+       "at": 24,
+       "gives": "HAD",
+       "note": "to have something, as in 'I won't have it', is to put up with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocratic deity from Greece is allowed a place in an Indian text.",
+     "walkthrough": "'Tolerated' is the sense of 'have' in 'I won't have such behaviour'.",
+     "definitionFit": "It is one of the ancient Hindu philosophical treatises, written in Sanskrit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tolerated"
+    }
    }
   },
   {
@@ -214,6 +849,48 @@
    "clue": {
     "text": "You may associate it with onions — barley has it in abbreviated form",
     "enumeration": "5"
+   },
+   "solution": "BERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may associate it with onions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 42,
+       "note": "having something suggests it is attached, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barley",
+       "at": 35,
+       "gives": "BERE",
+       "note": "bere is a kind of barley grown in Scotland"
+      },
+      {
+       "words": "it in abbreviated form",
+       "at": 46,
+       "gives": "T",
+       "note": "'t is the shortened form of it, as in 'twas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grain is often paired with a vegetable in short recipe names.",
+     "walkthrough": "The onions belong to the traditional French onion seller, who cycled round Britain with strings of them.",
+     "definitionFit": "It is the flat cap in the popular British image of a Breton onion seller on a bicycle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "onions"
+    }
    }
   },
   {
@@ -227,6 +904,40 @@
    "clue": {
     "text": "Torturing of sin at least torments people …",
     "enumeration": "10"
+   },
+   "solution": "TANTALISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "torments people",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Torturing of",
+       "at": 0,
+       "note": "torturing twists and racks its victim, so these letters are wrenched into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sin at least",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inflicting pain for wrongdoing is, at the very minimum, an agony for its victims.",
+     "walkthrough": "The dots only run the sentence on into the next clue; each clue is solved by itself.",
+     "definitionFit": "To torment people by keeping what they want just out of reach, as the gods did to Tantalus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Torturing"
+    }
    }
   },
   {
@@ -240,6 +951,41 @@
    "clue": {
     "text": "… no longer commit one — exchange it briefly",
     "enumeration": "4"
+   },
+   "solution": "ARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no longer commit",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "exchange it briefly",
+       "at": 25,
+       "gives": "RET",
+       "note": "to take a purchase back for another is to return it, and 'ret.' is the short form of return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The torturers give up their sin and quickly swap it for something else.",
+     "walkthrough": "'No longer' does not negate 'commit': it marks the word as obsolete, a Spenserian spelling.",
+     "definitionFit": "It is an old verb, used by Spenser, meaning to entrust or hand over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commit"
+    }
    }
   },
   {
@@ -253,6 +999,62 @@
    "clue": {
     "text": "*A crustacean's reversible part for finding air afloat",
     "enumeration": "9"
+   },
+   "solution": "BARE",
+   "alteration": {
+    "from": "BARCAROLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "air afloat",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversible",
+         "at": 16,
+         "note": "reversible means able to be turned round, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A crustacean's",
+         "at": 1,
+         "gives": "ACRAB",
+         "note": "a crab is a crustacean, and the article 'A' is kept with it"
+        }
+       ]
+      },
+      {
+       "words": "part",
+       "at": 27,
+       "gives": "ROLE",
+       "note": "an actor's part in a play is a role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea creature has a two-way organ that lets it breathe on the surface.",
+     "walkthrough": "'Air afloat' suggests breathing at sea, but the air is a tune. The reversed piece includes the clue's opening 'A'.",
+     "definitionFit": "An air is a tune, and this is the song of the Venetian gondoliers, sung on the water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -266,6 +1068,50 @@
    "clue": {
     "text": "Irish hootch has power — it's the one that explodes",
     "enumeration": "7"
+   },
+   "solution": "POTHEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish hootch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "power",
+       "at": 17,
+       "gives": "P",
+       "note": "P is the abbreviation for power in physics"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that explodes",
+         "at": 38,
+         "note": "something that explodes flies apart, so these letters are scattered and land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the one",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Illicit liquor from Ireland is so strong that it blows up.",
+     "definitionFit": "It is whiskey distilled illicitly in Ireland, and 'hootch' is slang for illegal spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "explodes"
+    }
    }
   },
   {
@@ -279,6 +1125,53 @@
    "clue": {
     "text": "Places which upset regular lines",
     "enumeration": "5"
+   },
+   "solution": "SITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 13,
+       "note": "upset means overturned, so the whole run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "regular",
+         "at": 19,
+         "gives": "SET",
+         "note": "set can mean fixed or established, as in set hours"
+        },
+        {
+         "words": "lines",
+         "at": 27,
+         "gives": "IS",
+         "note": "the capital letter I is a plain upright stroke, so lines can be I's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain spots disrupt the normal train services.",
+     "walkthrough": "'Regular lines' looks like one phrase about transport; take the two words separately.",
+     "definitionFit": "They are locations, the spots where things stand or happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -292,6 +1185,66 @@
    "clue": {
     "text": "*Ancient riddle people put in street graffiti?",
     "enumeration": "12"
+   },
+   "solution": "SBLEMENT",
+   "alteration": {
+    "from": "SCRIBBLEMENT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "graffiti",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 23,
+       "note": "put in means inserted, so one run goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 30,
+       "gives": "ST"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ancient riddle",
+         "at": 1,
+         "gives": "CRIBBLE",
+         "note": "a riddle is a coarse sieve, and cribble is an old word for one"
+        },
+        {
+         "words": "people",
+         "at": 16,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old puzzle has been daubed on the walls of the road by the locals.",
+     "walkthrough": "'Riddle' wants to be a puzzle; it is a sieve for soil or corn.",
+     "definitionFit": "It is careless, worthless writing, such as might be scrawled on a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "riddle"
+    }
    }
   },
   {
@@ -305,6 +1258,59 @@
    "clue": {
     "text": "For example, for going back into action they were later knighted",
     "enumeration": "5"
+   },
+   "solution": "PAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they were later knighted",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 28,
+       "note": "into means entering, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 33,
+       "gives": "PAS",
+       "note": "pas is a dictionary word from French for a step or action, as in dancing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 17,
+         "note": "going back means returning, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "For example",
+         "at": 0,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers who returned to the fighting were given honours afterwards.",
+     "walkthrough": "'Later knighted' suggests honours for bravery, but it describes the usual career of a medieval boy attendant.",
+     "definitionFit": "In the Middle Ages these boys served in a noble household as the first stage of training for knighthood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -318,6 +1324,53 @@
    "clue": {
     "text": "Knowing old townsman's ballad getting reaction",
     "enumeration": "7"
+   },
+   "solution": "GNOSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "getting reaction",
+       "at": 30,
+       "note": "a reaction is an action in the opposite direction, so the whole run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old townsman's",
+         "at": 8,
+         "gives": "CIT",
+         "note": "cit is an archaic, scornful word for a citizen or townsman"
+        },
+        {
+         "words": "ballad",
+         "at": 23,
+         "gives": "SONG",
+         "note": "a ballad is a simple song that tells a story"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audience responds to a familiar tune sung by an elderly local.",
+     "walkthrough": "'Knowing' looks like a verb with 'ballad' as its object, but it is an adjective.",
+     "definitionFit": "As an adjective it means having knowledge, especially of spiritual mysteries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knowing"
+    }
    }
   },
   {
@@ -331,6 +1384,41 @@
    "clue": {
     "text": "Put plate on to strengthen mine in part near shoulder",
     "enumeration": "6"
+   },
+   "solution": "ARMPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part near shoulder",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put plate on to strengthen",
+       "at": 0,
+       "gives": "ARM",
+       "note": "an old technical sense of arm is to strengthen something with a metal plate"
+      },
+      {
+       "words": "mine",
+       "at": 27,
+       "gives": "PIT",
+       "note": "a coal mine is a pit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tunnel is shored up with metal close to the side of the road.",
+     "walkthrough": "'Mine' looks like the thing being strengthened, but it is a separate piece.",
+     "definitionFit": "It is the hollow of the body beneath the joint at the top of the upper limb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -344,6 +1432,60 @@
    "clue": {
     "text": "Orange stuff from a spruce reduced to nothing",
     "enumeration": "6"
+   },
+   "solution": "ANATTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orange stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduced",
+         "at": 27,
+         "note": "reduced means made smaller, so a word is cut short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spruce",
+         "at": 20,
+         "gives": "NATTY",
+         "note": "spruce as an adjective means neat and smart in dress"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 38,
+       "gives": "O",
+       "note": "O looks like the figure zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An evergreen has been worn away completely, leaving only a coloured residue.",
+     "walkthrough": "'Spruce' wants to be the conifer; it is the adjective meaning smartly turned out.",
+     "definitionFit": "It is a yellowish-red dye from a tropical American tree, used to colour cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spruce"
+    }
    }
   },
   {
@@ -357,6 +1499,66 @@
    "clue": {
     "text": "A heavily backed horse rounds end of corner on the left",
     "enumeration": "5"
+   },
+   "solution": "APORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the left",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "rounds",
+         "at": 23,
+         "note": "to round something is to go about it, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heavily backed horse",
+         "at": 2,
+         "gives": "POT",
+         "note": "pot is racing slang for a horse on which large sums are staked"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 30,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "corner",
+           "at": 37
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The favourite takes the final bend on the inside.",
+     "definitionFit": "It is the nautical term for towards the left-hand side of a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rounds"
+    }
    }
   },
   {
@@ -370,6 +1572,48 @@
    "clue": {
     "text": "A fungal stage and what is offensive about one",
     "enumeration": "6"
+   },
+   "solution": "OIDIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fungal stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what is offensive",
+       "at": 19,
+       "gives": "ODIUM",
+       "note": "odium is hatred, and also the quality of being offensive"
+      },
+      {
+       "words": "one",
+       "at": 43,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mould is the thing that other people find unpleasant in somebody.",
+     "walkthrough": "'About one' reads as 'concerning a person', but it is an instruction.",
+     "definitionFit": "It is the spore-bearing phase in the life of certain mildews."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -383,6 +1627,48 @@
    "clue": {
     "text": "Get one to raise hat as before and serve",
     "enumeration": "5"
+   },
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "serve",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get asks for the next thing to be brought along, so one piece is handed to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "to raise hat as before",
+       "at": 8,
+       "gives": "VAIL",
+       "note": "vail is an old verb for doffing the hat in respect; 'as before' marks it as archaic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Persuade someone to doff their headgear in the usual way and then wait at table.",
+     "walkthrough": "'As before' sounds like 'once again', but it tells you the word for raising a hat is out of use.",
+     "definitionFit": "To serve here is to be of use or benefit, as in 'it will not serve us to complain'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serve"
+    }
    }
   },
   {
@@ -396,6 +1682,41 @@
    "clue": {
     "text": "Such jellyfish have in-turned rim and look puffed up",
     "enumeration": "6"
+   },
+   "solution": "VELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such jellyfish have in-turned rim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "look",
+       "at": 38,
+       "gives": "V",
+       "note": "v. is short for the Latin vide, meaning see or look"
+      },
+      {
+       "words": "puffed up",
+       "at": 43,
+       "gives": "ELATE",
+       "note": "elate is an old adjective for lifted up or puffed up with success"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain sea creatures with curled edges appear swollen.",
+     "walkthrough": "'Look puffed up' reads as 'appear swollen', but 'look' is a piece by itself.",
+     "definitionFit": "It describes a jellyfish having a velum, the inward-growing membrane round the edge of the bell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -409,6 +1730,53 @@
    "clue": {
     "text": "Date hard to manage when it comes round",
     "enumeration": "5"
+   },
+   "solution": "EPOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Date",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "when it comes round",
+         "at": 20,
+         "note": "coming round suggests turning about, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to manage",
+         "at": 10,
+         "gives": "COPE",
+         "note": "to cope is to manage or get by"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 5,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward anniversary or romantic evening is difficult to handle once it arrives.",
+     "walkthrough": "'Hard to manage' reads as one phrase, but 'hard' is a piece of its own.",
+     "definitionFit": "It is a point of time from which a new period is reckoned, and so a date fixed in history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -422,6 +1790,53 @@
    "clue": {
     "text": "Bold play — but it's slightly mad to stick head in",
     "enumeration": "7"
+   },
+   "solution": "FINESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bold play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to stick",
+       "at": 34,
+       "note": "to stick one thing somewhere is to push it into place, so a piece is being inserted"
+      },
+      {
+       "text": "in",
+       "at": 48,
+       "note": "in marks the inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slightly mad",
+       "at": 21,
+       "gives": "FIE",
+       "note": "fie is a dictionary variant of fey, meaning slightly mad or whimsical"
+      },
+      {
+       "words": "head",
+       "at": 43,
+       "gives": "NESS",
+       "note": "a ness is a headland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audacious drama involves the rather crazy business of poking one's face through a gap.",
+     "walkthrough": "'Bold play' suggests theatre, but it is a move at the card table.",
+     "definitionFit": "At bridge it is the risky attempt to win a trick with a lower card while a higher one is still out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -435,6 +1850,46 @@
    "clue": {
     "text": "I'm in better health having lost a bit — no longer a strain!",
     "enumeration": "5"
+   },
+   "solution": "FITTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no longer a strain",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having lost a bit",
+       "at": 21,
+       "note": "having lost a bit means being slightly short, so a word gives up a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm in better health",
+       "at": 0,
+       "gives": "FITTER",
+       "note": "someone in better health is fitter"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slimmer feels well, and carrying the weight around is easy now.",
+     "walkthrough": "'Strain' wants to be effort; it is a passage of song, and 'no longer' marks the word as archaic.",
+     "definitionFit": "It is an old word for a song or a division of a poem, and a strain is a passage of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strain"
+    }
    }
   },
   {
@@ -448,6 +1903,54 @@
    "clue": {
     "text": "Monkey — it's associated with Japan or from France",
     "enumeration": "5"
+   },
+   "solution": "SAJOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 14,
+       "note": "being associated with something is keeping it company, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 9,
+       "gives": "SA",
+       "note": "both 'it' and SA, short for sex appeal, are old slang for allure"
+      },
+      {
+       "words": "Japan",
+       "at": 30,
+       "gives": "J",
+       "note": "J is the vehicle registration code for Japan"
+      },
+      {
+       "words": "or from France",
+       "at": 36,
+       "gives": "OU",
+       "note": "ou is the French word for or"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ape is linked either to an Asian country or to a European one.",
+     "walkthrough": "'Or from France' is not an alternative origin: it asks for the French word for 'or'.",
+     "definitionFit": "It is a small South American primate, a capuchin or spider monkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -461,6 +1964,48 @@
    "clue": {
     "text": "*Island plunder's for certain Russians",
     "enumeration": "8"
+   },
+   "solution": "COSS",
+   "alteration": {
+    "from": "COSSACKS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certain Russians",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Island",
+       "at": 1,
+       "gives": "COS",
+       "note": "Cos, or Kos, is a Greek island"
+      },
+      {
+       "words": "plunder's",
+       "at": 8,
+       "gives": "SACKS",
+       "note": "sack is the plundering of a captured town, and the 's adds its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loot from an isle is set aside for a few people from Moscow.",
+     "definitionFit": "They are a people of southern Russia and Ukraine, famous as cavalrymen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -474,6 +2019,58 @@
    "clue": {
     "text": "This demand round US would be unfeeling and cruel",
     "enumeration": "4"
+   },
+   "solution": "CALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demand",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would be",
+       "at": 21,
+       "note": "'would be' says what the wanted word turns into with more added, so the extra letters must come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unfeeling and cruel",
+       "at": 30,
+       "gives": "CALLOUS",
+       "note": "someone callous is hardened and without pity"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "round",
+         "at": 12,
+         "gives": "O",
+         "note": "the letter O is round in shape"
+        },
+        {
+         "words": "US",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "answerIsThis": true,
+    "explanation": {
+     "surface": "Making such a claim on Americans everywhere would be heartless.",
+     "walkthrough": "'This' stands for the answer: put the pieces from 'round US' after it and you have a word for 'unfeeling and cruel'.",
+     "definitionFit": "A demand or claim, as in 'many things make a claim on my time'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -487,6 +2084,48 @@
    "clue": {
     "text": "Cover with soil and hit hard, packing round",
     "enumeration": "4"
+   },
+   "solution": "LOAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover with soil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "packing",
+       "at": 30,
+       "note": "packing means carrying or containing, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hit hard",
+       "at": 20,
+       "gives": "LAM",
+       "note": "to lam is to thrash or beat soundly"
+      },
+      {
+       "words": "round",
+       "at": 38,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bury something and pound the earth down firmly on every side.",
+     "walkthrough": "The answer is usually a noun, but dictionaries give it as a verb too.",
+     "definitionFit": "As a verb it means to spread earth of clay and sand over something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "packing"
+    }
    }
   },
   {
@@ -500,6 +2139,71 @@
    "clue": {
     "text": "Look around — glamour model and painter will reflect this description",
     "enumeration": "10"
+   },
+   "solution": "ARTISTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this description",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "will reflect",
+       "at": 40,
+       "note": "a mirror's reflection is the wrong way round, so the whole run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Look",
+         "at": 0,
+         "gives": "LA",
+         "note": "la is an old exclamation meaning look! or see!"
+        },
+        {
+         "words": "around",
+         "at": 5,
+         "gives": "C",
+         "note": "c is short for circa, meaning about or around"
+        },
+        {
+         "words": "glamour",
+         "at": 14,
+         "gives": "IT",
+         "note": "it is old slang for sex appeal, as in the 'It girl'"
+        },
+        {
+         "words": "model",
+         "at": 22,
+         "gives": "SIT",
+         "note": "to model for an artist is to sit"
+        },
+        {
+         "words": "painter",
+         "at": 32,
+         "gives": "RA",
+         "note": "an RA is a member of the Royal Academy of Arts in London"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glance about the studio, where the poser and the artist both match what has been said.",
+     "walkthrough": "The five short pieces are one each from the words before 'will reflect', and the clue's subject matter tells you what sort of adjective is wanted.",
+     "definitionFit": "The adjective describes a studio scene with a painter and a model, which belongs to the world of fine art."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflect"
+    }
    }
   },
   {
@@ -513,6 +2217,29 @@
    "clue": {
     "text": "Muscular flap, fat at the front",
     "enumeration": "3"
+   },
+   "solution": "LIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muscular flap",
+      "at": 0,
+      "meaning": "one of the two fleshy edges of the mouth"
+     },
+     {
+      "text": "fat at the front",
+      "at": 15,
+      "meaning": "a combining form meaning fat, which stands at the front of medical words"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'At the front' tells you the second meaning is a prefix, from the Greek for fat.",
+     "definitionFit": "It is a fleshy edge of the mouth, and also the prefix for fat in words such as lipaemia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -526,6 +2253,61 @@
    "clue": {
     "text": "No one showing strain is about to be put into office",
     "enumeration": "9"
+   },
+   "solution": "SITUATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "office",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about to be put",
+       "at": 25,
+       "note": "about can mean turned round, so the whole run is to be placed in reverse order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "No",
+         "at": 0
+        },
+        {
+         "words": "one",
+         "at": 3,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "showing strain",
+         "at": 7,
+         "gives": "TAUT",
+         "note": "something taut is stretched tight and under tension"
+        },
+        {
+         "words": "is",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody who looks stressed will be elected to power.",
+     "walkthrough": "'About to be put into office' reads as one phrase about an election, but it has to be cut before 'office'.",
+     "definitionFit": "An office can be a post or job, as in the 'vacant' columns of a newspaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -539,6 +2321,73 @@
    "clue": {
     "text": "*You'd see insect in it streak aged family of trees",
     "enumeration": "11"
+   },
+   "solution": "LACEAE",
+   "alteration": {
+    "from": "SANTALACEAE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "family of trees",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in marks the inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 21,
+         "gives": "SA",
+         "note": "both 'it' and SA, short for sex appeal, are old slang for allure"
+        },
+        {
+         "words": "insect",
+         "at": 11,
+         "gives": "ANT",
+         "note": "an ant is a small social insect"
+        }
+       ]
+      },
+      {
+       "words": "streak",
+       "at": 24,
+       "gives": "LACE",
+       "note": "to lace can mean to streak with colour"
+      },
+      {
+       "words": "aged",
+       "at": 31,
+       "gives": "AE",
+       "note": "ae. is short for the Latin aetatis, meaning aged, as on old tombstones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug can be spotted in a line running through some very old woodland.",
+     "walkthrough": "'It' meaning SA (sex appeal) is an old crossword favourite, from the 'It girl' of the 1920s.",
+     "definitionFit": "It is the botanical name of the sandalwood family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -552,6 +2401,41 @@
    "clue": {
     "text": "Drive the striking-face of a steam-hammer back",
     "enumeration": "3"
+   },
+   "solution": "PUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 42,
+       "note": "back means going the other way, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the striking-face of a steam-hammer",
+       "at": 6,
+       "gives": "TUP",
+       "note": "the tup is the part of a steam-hammer that strikes the metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Force the business end of a heavy machine to retreat.",
+     "definitionFit": "To drive a blade or weapon into something is to thrust it there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
    }
   }
  ]
