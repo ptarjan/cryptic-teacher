@@ -37,6 +37,7 @@ import chess_lights
 import kept_letters
 import knight_tours
 import label_squares
+import page_rules
 import preamble_grants
 import unclued_counts
 from unclued_counts import COUNT, NUMBER_WORDS, number
@@ -3767,6 +3768,11 @@ def crossed_faults(puzzle, letters):
         if wrong or puzzle.get("uncluedPaths") or len(places) != len(lines):
             return [*out, *(wrong or ["openGrid: the preamble has answers say where every line starts, and one has no such start"])]
         free = [bits for _, bits in places.values()]
+    if ruled := page_rules.laid_bits(puzzle, letters):      # the preamble's rule gave every path, and is held to them: what it left open is the choice
+        bits, why = ruled
+        if why:
+            return [*out, f"openGrid: {why}"]
+        total, own, begun, free = sum(bits.values()), list(bits.values()), 0.0, [0.0] * len(lines)
     if handed_turns.filed(puzzle):      # its faults() held every bend to the letters: what is left to choose is where each line starts
         total, own, (begun, free) = 0.0, [0.0] * len(lines), handed_turns.start_bits(puzzle, lines)
     total, own = total + begun + where, [bits + more for bits, more in zip(own, free)]

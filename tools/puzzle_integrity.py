@@ -257,6 +257,7 @@ import maze_walls  # the finished walls of a maze the solver completes
 import numbered_lists  # numberedLists
 import ocr_clues
 import paired_pages  # clues that are two each
+import page_rules
 import paper_notes
 import passage_lights
 import preamble_grants
@@ -2668,7 +2669,8 @@ def loose_faults(puzzle):
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))
         if solved and "lights" not in item and not several_along and item.get("answers", len(lights)) != len(lights) \
-                and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) in ("bishops", "isosceles")) and not lights):    # (open_grid lays every answer)
+                and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) in ("bishops", "isosceles")
+                         or "openGrid" in puzzle and page_rules.circled(puzzle) is not None) and not lights):    # (open_grid lays every answer)
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
         if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')

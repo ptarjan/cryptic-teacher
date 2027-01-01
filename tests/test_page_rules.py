@@ -172,6 +172,33 @@ def test_circled_refused():
     check("with another sentence it is no such page", not P.stated(circled(preamble=DEALT.replace("circling round", "going on"))[0]))
 
 
-for test in (test_chain, test_chain_refused, test_turned, test_turned_refused, test_displaced, test_displaced_refused, test_circled, test_circled_refused):
+def filed(page):
+    """(the page with its lines solved as the filer writes them, its letters)."""
+    puzzle, held, told = page
+    for cid, path in P.lay(puzzle, held, told)[0].items():
+        item = puzzle["offGrid"][int(cid.split("-")[0]) - 1]
+        item.update(path=path, solution="".join(held[tuple(map(int, sq.split(",")))] for sq in path.split()))
+        if item["solution"] != told[cid]:
+            item["alteration"] = {"from": told[cid], "steps": P.steps(told[cid], item["solution"])}
+    return puzzle, held
+
+
+def test_laid_bits():
+    check("a displaced light may stop at a bar or go on into a run there", [round(2 ** n) for n in P.laid_bits(*filed(displaced()))[0].values()] == [3, 3, 3, 4, 4, 3])
+    check("a circled row has one square to choose, a jumble its order, and what is not jumbled nothing",
+          [round(2 ** n) for n in P.laid_bits(*filed(circled()))[0].values()] == [3] * 4 + [1, 1, 24, 2])
+    check("no other page is priced so", P.laid_bits({"preamble": "All clues are normal.", "openGrid": OWN}, {}) is None)
+    for page in (displaced, circled):
+        puzzle, held = filed(page())
+        puzzle["offGrid"][0]["path"] = " ".join(puzzle["offGrid"][0]["path"].split()[::-1])
+        check("a path the rule does not give", "the preamble's rule lays it" in P.laid_bits(puzzle, held)[1])
+        puzzle, held = filed(page())
+        check("a letter changed in the grid", bool(P.laid_bits(puzzle, {**held, (0, 0): "X"})[1]))
+    puzzle, held = filed(circled())
+    puzzle["offGrid"][6]["alteration"]["from"] = "TAPE"
+    check("an altered answer of a jumbled light", "is no jumble of TAPE" in P.laid_bits(puzzle, held)[1])
+
+
+for test in (test_chain, test_chain_refused, test_turned, test_turned_refused, test_displaced, test_displaced_refused, test_circled, test_circled_refused, test_laid_bits):
     test()
 sys.exit(1 if fails else 0)

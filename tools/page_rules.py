@@ -20,10 +20,12 @@ its own). The preamble does, in one of four ways:
 
 `stated(puzzle)`: whether the page is one of these. `leaders(puzzle, told)`: the answers of its "See 18." lines.
 `lay(puzzle, letters, told)`: each line's `path`, along which the printed `letters` read its answer, or a circled page's jumble of it.
+`laid_bits(puzzle, letters)`: what choice the rule left each line of a displaced or circled page, whose paths must be those it gives.
 `steps(word, run)`: how an answer came to be entered as another `run` of letters.
 """
 import re
 from collections import Counter
+from math import factorial, log2, prod
 
 from unclued_counts import COUNT, number
 
@@ -121,6 +123,33 @@ def lay(puzzle, letters, told):
         if (held := "".join(letters.get(sq, "?") for sq in run)) != told[cid]:
             return None, f"{cid}: {told[cid]} does not read along its squares in the printed solution, which hold {held}"
     return {cid: " ".join(f"{x},{y}" for x, y in run) for cid, run in laid.items()}, None
+
+
+def laid_bits(puzzle, letters):
+    """({line id: the bits of choice its light took}, None) on a solved page of displaced or circled lights, whose rule leaves a light little choice,
+    or (None, why) where its lines' paths are not those the rule gives their answers over the grid's `letters`. None on any other page."""
+    if puzzle.get("openGrid") != {"ownNames": True} or not (displaced(puzzle) or circled(puzzle) is not None):
+        return None
+    lines = {f"{k}-offgrid": item for k, item in enumerate(puzzle["offGrid"], 1)}
+    told = {cid: (item.get("alteration") or {}).get("from") or item["solution"] for cid, item in lines.items()}
+    paths, why = lay(puzzle, letters, told)
+    if not why and (odd := [cid for cid, item in lines.items() if item.get("path") != paths[cid]]):
+        why = f"{odd[0]}: its `path` is {lines[odd[0]].get('path')}, and the preamble's rule lays it {paths[odd[0]]}"
+    if why:
+        return None, why
+    out, runs, down = {}, bar_runs(puzzle), False
+    for cid, item in lines.items():
+        down = (item.get("heading") or "down" * down).lower() == "down"
+        path = [tuple(map(int, sq.split(","))) for sq in paths[cid].split()]
+        if displaced(puzzle):       # at each bar it stops or goes on into one of the runs there
+            ends = {run[-1] for (way, at), run in runs.items() if way == down and at in path}
+            out[cid] = sum(log2(1 + len(next_runs(runs, down, sq))) for sq in path if sq in ends)
+        elif not down:              # where its second answer starts
+            out[cid] = log2(puzzle["dimensions"]["cols"])
+        else:                       # the order of its letters, where it is jumbled
+            word = item["solution"]
+            out[cid] = 0.0 if item["label"] in circled(puzzle) else log2(factorial(len(word)) / prod(map(factorial, Counter(word).values())))
+    return out, None
 
 
 def chain_paths(puzzle, letters, told, lines):
@@ -281,12 +310,9 @@ def numbered(puzzle):
     return out
 
 
-def displaced_paths(puzzle, letters, told, lines):
-    """({line id: its squares}, None) on a page of displaced lights, or (None, why)."""
-    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    if not (named := headed(lines)):
-        return None, "the page's lists are not headed Across and Down"
-    runs = {}       # {(whether down, its first square): its squares}
+def bar_runs(puzzle):
+    """{(whether it goes down, its first square): its squares} of each run of squares from bar to bar, those of one square too."""
+    cols, rows, runs = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"], {}
     for down, lasts, sides in ((False, cols - 1, "r+"), (True, rows - 1, "b+")):
         for line in range(cols if down else rows):
             run = []
@@ -295,7 +321,20 @@ def displaced_paths(puzzle, letters, told, lines):
                 if k == lasts or puzzle["bars"][x_y[1]][x_y[0]] in sides:
                     runs[down, run[0]] = run
                     run = []
-    at, out = numbered(puzzle), {}
+    return runs
+
+
+def next_runs(runs, down, last):
+    """The first squares of the `runs` that a light may go on into from its square `last` at a bar: in its own line, or in the next to either side."""
+    x, y = last
+    return [to for side in (0, 1, -1) if (down, to := (x + side, y + 1) if down else (x + 1, y + side)) in runs]
+
+
+def displaced_paths(puzzle, letters, told, lines):
+    """({line id: its squares}, None) on a page of displaced lights, or (None, why)."""
+    if not (named := headed(lines)):
+        return None, "the page's lists are not headed Across and Down"
+    runs, at, out = bar_runs(puzzle), numbered(puzzle), {}
     for cid, item, down in named:
         if len(starts := at.get(item.get("label"), ())) != 1 or (down, starts[0]) not in runs:
             return None, f"{cid}: {item.get('label')!r} is no one number that starts a run between bars"
@@ -307,11 +346,8 @@ def displaced_paths(puzzle, letters, told, lines):
                 if held == told[cid] and moved:
                     found.append(path)
                 return
-            x, y = path[-1]
-            for side in (0, 1, -1):
-                to = (x + side, y + 1) if down else (x + 1, y + side)
-                if (down, to) in runs:
-                    go_on(path + runs[down, to], moved or bool(side))
+            for to in next_runs(runs, down, path[-1]):
+                go_on(path + runs[down, to], moved or to[not down] != path[-1][not down])
         go_on(runs[down, starts[0]], False)
         if len(found) != 1:
             return None, (f"{cid}: {told[cid]} does not read from {item['label']} in the printed solution, displaced at a bar or more" if not found
