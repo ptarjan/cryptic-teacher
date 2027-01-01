@@ -3924,6 +3924,25 @@
      },
      "description": "The one square of the printed solution whose letter its readers cannot agree on: every reading, by the reader, `of` the square alone or the whole grid; the letter used; the `light` whose own clue needs it, with the `annotation` that proves its answer; who worked it out, and why (tools/disputed_square.py). Never a letter read in print."
     },
+    "clumps": {
+     "type": "object",
+     "required": ["listed"],
+     "additionalProperties": false,
+     "properties": {
+      "listed": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {"anyOf": [{"type": "string", "pattern": "^[A-Z]$"}, {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[0-9]+ [A-Z()]+$"}}]}
+       }
+      },
+      "misprint": {"type": "string", "pattern": "^[0-9]+ [A-Z()]+$"}
+     },
+     "description": "The list printed beside the solution of a page whose starred answers clump letters: for each letter the diagram shows in place of a clump, the answers that meet there, the letters each clumps in brackets (\"2 (TUSS)LE\"); and the one line the paper misprints with a letter too many (tools/clumped_print.py, Listener 3527)."
+    },
     "visits": {
      "type": "object",
      "required": ["rows"],

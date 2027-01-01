@@ -1505,6 +1505,10 @@ STANDS = {
     # the file's solutions hold `clumps`, and provenance carries that key alone; no read or join makes it. Reasoned, not measured.
     "d4f779b82cff0933": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "aa090a6339f11fc2": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # The above with a square its readers dispute (disputed_square, provenance): provenance.check acts on `solutions.disputed` alone, which
+    # hand_answers writes and no read or join does. Reasoned, not measured.
+    "dfc3cef69e93c6d1": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "2c160ca3a77a892a": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

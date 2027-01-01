@@ -2,7 +2,9 @@
 """The printed solution of a page whose starred answers clump letters in one square (clumped_print): one letter a square in the diagram, and a
 list of the answers with the letters each puts in the clump. A made-up board of three rows of hexagons."""
 import copy
+import json
 import sys
+from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import clumped_print
@@ -58,4 +60,7 @@ for at in ((1, 1), (0, 0)):
     other = {**copy.deepcopy(SHOWN), at: "X"}
     check(f"another letter at {at}", clumped_print.laid(page([]), other, SHOWN)[0], None)
 check("a square the print lacks", clumped_print.laid(page([]), {sq: ch for sq, ch in SHOWN.items() if sq != (2, 2)}, SHOWN)[0], None)
+
+KEPT = json.loads((Path(__file__).resolve().parent.parent / "tools/data/puzzle.schema.json").read_text(encoding="utf-8"))["$defs"]["solutions"]["properties"]
+check("the schema has the key the filer writes", set(KEPT[clumped_print.KEY]["properties"]), {"listed", "misprint"})
 sys.exit(1 if fails else 0)
