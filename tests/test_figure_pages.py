@@ -616,7 +616,7 @@ check("each circle is a light of one square that says its letter", [(cells(e), e
 check("the strokes run from rim to rim, the thick ones apart", [(d["width"], d["path"]) for d in body["drawn"]] == [("thin", "M1.80 1.00L2.50 1.00"), ("bar", "M1.00 1.80L1.00 2.50")], body["drawn"])
 held("a clue of a letter with no circle", relations({"A": "b, c"}), row, "no relation of the cells' letters")
 held("numbers up to what no square holds", relations({"A": "b, b"}, "positive integer not greater than 64"), row, "1 to 64")
-held("letters not said to differ", {**typed, "preamble": "Place integers."}, row, "different number")
+held("letters not said to differ", {**typed, "preamble": typed["preamble"].replace("a different", "a")}, row, "different number")
 rings = {"lettered": {"rings": 2, "parts": 3, "cells": {n: [k // 3, k % 3 + 1] for k, n in enumerate("ABCDEF")}, "apart": ["T"],
                       "paths": [{"style": style, "through": ["A", "E", "hub"]} for style in ("dashed", "dotted", "dash-dot", "crosses")]}}
 body = passes("the parts of rings", relations({"1": "A = 2B", "2": "T = F + A"}, "integer less than 100"), rings)
