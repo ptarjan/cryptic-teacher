@@ -706,7 +706,7 @@ def whole_answer(entry, entries=None):
     (HEAD OF + STATE on 2-down and 28-across), not the leader's own light, which is a part."""
     import annotation
     solution = entry.get("solution", "")
-    if built := annotation.alteration_from(entry):
+    if built := annotation.alteration_from(entry, {"entries": entries} if entries else None):
         return letters(built)   # the preamble alters the answer: the wordplay builds `from`, not the form entered
     if entries and entry.get("group") and solution:
         try:

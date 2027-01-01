@@ -63,10 +63,34 @@ def _clone(x):
 BEFORE_REVERSAL = "beforeReversal"
 
 
-def alteration_from(entry):
+def reversed_lights_from(entry, puzzle):
+    """The joined source of a linked answer whose altered lights are each written backwards: every light's
+    `alteration.from` in group order, a light with no alteration giving its solution. None for any other entry.
+    Only a reversal says whose letters each `from` is: other alterations of a linked lead file the whole answer."""
+    if len((entry or {}).get("group") or []) < 2 or not puzzle:
+        return None
+    try:
+        lights = _lights(entry, puzzle)
+    except KeyError:
+        return None
+    parts, backwards = [], False
+    for light in lights:
+        solution, alt = str(light.get("solution") or ""), light.get("alteration")
+        if alt:
+            steps, frm = alt.get("steps") or [], str(alt.get("from") or "")
+            if not (solution and steps and all(s.get("op") == "reversal" for s in steps) and frm == solution[::-1]):
+                return None
+            backwards = True
+        parts.append(str(alt["from"]) if alt else solution)
+    return "".join(parts) if backwards and all(parts) else None
+
+
+def alteration_from(entry, puzzle=None):
     """The word the entry's wordplay builds where the preamble alters answers before entry: its
     `alteration.from`, or None when it has none or builds the form entered (`builds: entered`). With `builds:
     beforeReversal` it is what the steps before the last, a reversal, give (Listener 2892: RESTATE, RESTTE, entered ETTSER)."""
+    if built := reversed_lights_from(entry, puzzle):
+        return built
     alt = (entry or {}).get("alteration")
     if isinstance(alt, dict) and alt.get("builds") == BEFORE_REVERSAL:
         steps = alt.get("steps") or []
@@ -85,11 +109,11 @@ def inserted_alteration(entry):
                                                for s in alt.get("steps") or [])
 
 
-def wordplay_letters(ann, entry):
+def wordplay_letters(ann, entry, puzzle=None):
     """The letters the clue's wordplay builds: the entry's `alteration.from`
     where the preamble alters answers before entry (unless it builds the form
     entered), else the answer."""
-    frm = alteration_from(entry)
+    frm = alteration_from(entry, puzzle)
     if frm:
         return _letters(frm)
     return _letters(ann.get("answer") or (entry or {}).get("solution"))
@@ -1212,7 +1236,7 @@ def view(ann, entry, puzzle=None):
             wordplay.locate(tree, wclue, [(at, at + len(t)) for at, t in kept])
         else:
             wordplay.locate(tree, clue, avoid + [(i["at"], i["at"] + len(i["text"])) for i in def_inds])
-        got = wordplay.evaluate(tree, alteration_from(entry) or answer)
+        got = wordplay.evaluate(tree, alteration_from(entry, puzzle) or answer)
         # An answer that loses letters (this_clue): the join that puts them back is a deletion to the reader.
         lost = this_clue.lost_parts({**ann, "wordplay": tree})
         stays = [p for p in _parts(tree) if not any(p is q for q in lost)] if lost else []
@@ -1251,7 +1275,7 @@ def view(ann, entry, puzzle=None):
     for t in ann.get(ALSO) or []:
         t = _clone(t)
         wordplay.locate(t, clue, avoid)
-        stamp_yields(t, wordplay.evaluate(t, alteration_from(entry) or answer))
+        stamp_yields(t, wordplay.evaluate(t, alteration_from(entry, puzzle) or answer))
         also.append(t)
         spans += [(at, text) for at, text in tree_spans(t)]
     if sourced:
@@ -1812,7 +1836,7 @@ def from_model(m, entry, puzzle=None):
         if shares_light(entry) or display is None or said.casefold() != spaced(display, entry, puzzle).casefold():
             out["spelling"] = said
     if wp:
-        want = alteration_from(entry) or out.get("spelling") or display
+        want = alteration_from(entry, puzzle) or out.get("spelling") or display
         if entry.get("wordplaySource"):
             # the wordplay's words are the source clue's: its definition is off limits, ours is not
             taken = [(at, at + len(t)) for at, t in kept]

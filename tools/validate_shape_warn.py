@@ -955,7 +955,7 @@ def follow_warnings(tag, ann, held, puzzle):
     # the solver has.
     if walk and ann.get("fromBlog"):
         try:
-            gaps = walkthrough_gaps(tree, annotation.alteration_from(held)
+            gaps = walkthrough_gaps(tree, annotation.alteration_from(held, puzzle)
                                     or annotation.display_answer(held, puzzle), walk)
         except (wordplay.WordplayError, KeyError, TypeError, ValueError):
             gaps = []   # a tree that does not give its answer is already an error

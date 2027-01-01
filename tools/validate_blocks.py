@@ -31,19 +31,19 @@ UNBALANCED_EXACT_TYPES = (["letter_selection"],)
 # would keep forgiving the same defect on every puzzle fetched.
 
 
-def blocks_miss_letters(ann, entry):
+def blocks_miss_letters(ann, entry, puzzle=None):
     """Whether check_blocks_account_for_answer reports this entry: its blocks give
     letters, not the answer's, and its type builds from them."""
     atype = types_of(ann)
     if any(x in atype for x in UNBALANCED_TYPES) or atype in UNBALANCED_EXACT_TYPES:
         return False
     got = "".join(letters(b.get("gives")) for b in ann.get("blocks") or [] if isinstance(b, dict))
-    want = block_letters(ann, wordplay_letters(ann, entry), entry)
+    want = block_letters(ann, wordplay_letters(ann, entry, puzzle), entry)
     # A repeat shows one copy as its blocks (annotation.repeat_copy_letters).
-    got2 = got + annotation.repeat_copy_letters(ann.get("wordplay"), wordplay_letters(ann, entry))
+    got2 = got + annotation.repeat_copy_letters(ann.get("wordplay"), wordplay_letters(ann, entry, puzzle))
     if bool(got) and sorted(got) != sorted(want) and sorted(got2) != sorted(want):
         # A selection over a built value shows the letters before the pick.
-        cut, kept = annotation.selection_over_built(ann.get("wordplay"), wordplay_letters(ann, entry))
+        cut, kept = annotation.selection_over_built(ann.get("wordplay"), wordplay_letters(ann, entry, puzzle))
         if cut:
             from collections import Counter
             want3 = Counter(want) - Counter(cut) + Counter(kept)
@@ -145,9 +145,9 @@ def check_blocks_account_for_answer(entries, errors, warnings):
         ann = e.get("annotation") or {}
         if not ann:
             continue
-        if blocks_miss_letters(ann, e):
+        if blocks_miss_letters(ann, e, {"entries": entries}):
             got = "".join(letters(b.get("gives")) for b in ann.get("blocks", []))
-            want = block_letters(ann, wordplay_letters(ann, e), e)
+            want = block_letters(ann, wordplay_letters(ann, e, {"entries": entries}), e)
             tag = f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}"
             hits.append(tag)
             extra, missing = multiset_diff(got, want)
@@ -196,7 +196,7 @@ def check_blocks_decompose(entries, errors, warnings):
         if all(len(letters(p)) <= 1 for p in pieces):
             continue
         full = [b for b in ann.get("blocks", [])
-                if letters(b.get("gives")) == wordplay_letters(ann, e)]
+                if letters(b.get("gives")) == wordplay_letters(ann, e, {"entries": entries})]
         lettered = [b for b in ann.get("blocks", []) if letters(b.get("gives"))]
         if full and len(lettered) == 1:
             tag = f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}"
@@ -245,7 +245,7 @@ def check_blocks_in_answer_order(entries, errors, warnings):
         if types_of(ann) != ["charade"]:
             continue
         got = "".join(letters(b.get("gives")) for b in ann.get("blocks", []))
-        want = wordplay_letters(ann, e)
+        want = wordplay_letters(ann, e, {"entries": entries})
         if not got or got == want:
             continue
         from collections import Counter

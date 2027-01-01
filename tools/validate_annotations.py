@@ -441,6 +441,8 @@ def _whole_answer(held, puzzle):
     (annotation.alteration_from); None when the entry holds no solution."""
     if groups.shares_light(held):
         return held["annotation"].get("spelling")
+    if built := annotation.reversed_lights_from(held, puzzle):
+        return built
     if len(held.get("group") or []) < 2 and held.get("solution") and (built := annotation.alteration_from(held)):
         return built
     return annotation.whole_answer(held, puzzle) or None
@@ -1036,7 +1038,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                 errors.append(f"{tag}: reversal {r['from']} reversed != {r['to']}")
         # The wordplay builds the clue's own word; an alteration then turns it
         # into the entry, and the write gate checks that step.
-        built = wordplay_letters(ann, e)
+        built = wordplay_letters(ann, e, puzzle)
         # A clue that builds the answer a second way: each further route is a whole wordplay (and
         # its indicators are documented like the first route's).
         errors.extend(f"{tag}: {p}" for p in also_route_errors(
@@ -1078,7 +1080,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # that miss the answer's letters, which check_blocks_account_for_answer
         # already reports.
         if not (bare or build.get("pieces") or whole_anagram(ann, e) or {"hidden_word", "double_definition", "cryptic_definition",
-                    "homophone"} & set(types_of(ann)) or blocks_miss_letters(ann, e)):
+                    "homophone"} & set(types_of(ann)) or blocks_miss_letters(ann, e, puzzle)):
             warnings.append(f"{tag}: no machine-checkable assembly, and the blocks do not "
                             f"rebuild the answer by joining them with the reversals, "
                             f"insertions and anagrams `type` names. Give `assembly.pieces` "

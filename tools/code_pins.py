@@ -1585,6 +1585,10 @@ STANDS = {
     # listener_open_eye.tsv tells `spans`, and no kept read or join has one. Reasoned, not measured on kept results.
     "51f02f1d5b8aafdf": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "e53781d8d210a60c": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # annotation.alteration_from joins the sources of a linked answer whose lights are each reversed. It judges only an
+    # annotation's wordplay, so no kept read or join changes. The keys named are those of master before the edit.
+    "43b48db1bc2a8881": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "e0a3745dcdb640b8": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 
