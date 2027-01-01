@@ -2643,6 +2643,11 @@ PERIMETER_WRITTEN = re.compile(
 #: Every other light has a clue, by the page's word: no count of its unclued lights it states can be the whole of them.
 ALTERNATE_CLUED = re.compile(r"\bonly\s+alternate\s+(?:grid\s+)?(?:entries|lights)\s+are\s+clued\b", re.I)
 
+#: Half the lights each way have a clue that is printed, and the clues of the others are there and not to be seen ("Half the across and
+#: half the down entries have normal clues", "this latter set of coded clues has been written in invisible ink", Listener 4115).
+HALF_CLUED = re.compile(r"\bhalf\s+(?:of\s+)?the\s+across\s+and\s+half\s+(?:of\s+)?the\s+down\s+(?:entries|lights|answers)\s+have\s+normal\s+clues\b", re.I)
+CLUES_UNSEEN = re.compile(r"\bclues\s+ha(?:s|ve)\s+been\s+(?:written|printed)\s+in\s+invisible\s+ink\b", re.I)
+
 
 def perimeter_lights(rows, lights, blank, preambles):
     """The ids of `blank` every preamble accounts for as the grid's perimeter: all of them lights lying along an outer
@@ -2681,6 +2686,18 @@ def alternate_lights(lights, blank, preambles):
         if any(a == b for a, b in zip(run, run[1:])):
             return set()
     return set(blank)
+
+
+def half_unseen(lights, blank, preamble):
+    """Whether `preamble` says half the lights each way have clues and the rest of the clues cannot be seen (HALF_CLUED, CLUES_UNSEEN),
+    and the ids `blank` are just half of `lights` ((number, way) each) across and half of those down."""
+    return bool(blank and preamble and HALF_CLUED.search(preamble) and CLUES_UNSEEN.search(preamble)) and all(
+        2 * sum(f"{n}-{d}" in blank for n, d in lights if d == way) == sum(d == way for _, d in lights) for way in ("across", "down"))
+
+
+def half_lights(lights, blank, preambles):
+    """The ids `blank` where every preamble accounts for them so (half_unseen), three of them at least; else an empty set."""
+    return set(blank) if len(preambles) >= 3 and all(half_unseen(lights, blank, p) for p in preambles) else set()
 
 
 def lights_holding(lights, cell, clued):
@@ -2808,7 +2825,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     numbered as `numbers` prints it, or (None, None, why not). The numbers run 1, 2, 3 ... in reading order, each stands
     where a light starts, and each clue's light (`clued`: the ids typed, by the printed numbers) starts at its number;
     where every preamble has answers start "in the numbered cell" (puzzle_integrity.NUMBERED_CELL), the number may stand
-    anywhere in the light instead (lights_holding). Lights an "alternate entries" page leaves out are alternate_lights'.
+    anywhere in the light instead (lights_holding). Lights an "alternate entries" page leaves out are alternate_lights',
+    those whose clues are in "invisible ink" half_lights'.
     A number may be left out at a run the settled grid names as unnumbered (`page`'s "bare", first squares).
     `page` (unclued_listed's): no reader, nor our reading, may have a line for a light left with no clue, and any count
     of unclued lights the preamble states must be theirs. Its "inside" are the lights another clue says its answer is set
@@ -2879,6 +2897,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     inside = {k: printed[k] for k in page.get("inside") or () if k in printed}
     edge = edge | {*inside.values()}
     cited = {k: lid for k, lid in printed.items() if k in bare and cited_by_all(page.get("texts") or (), k)}
+    unseen = half_lights(lights, blank, [preamble, *preambles])     # the lists print their numbers, with no clue after
+    cited.update((k, lid) for k, lid in printed.items() if lid in unseen)
     edge = edge | {*cited.values()}
     edge = edge | {lid for lid in blank if at_cells(lights, lid) in (page.get("parts") or ()) and lid not in {*printed.values()}}
     edge = edge | {lid for lid in blank if at_cells(lights, lid) in (page.get("bent") or ())}
@@ -7677,9 +7697,10 @@ def unfiled_lines(puzzle, folders, stem, table=None):
         words = squashed(held_copies.COUNT.sub("", LINE_LABEL.sub("", line)))
         return words and not any(words in text for text in everywhere)
     silent = {held_copies.light_of(e) for e in puzzle["entries"] if not e["clue"].get("text")} | set(puzzle.get("noClue") or ())
-    silent &= set((unprinted_table() if table is None else table).get(puzzle.get("id")) or ())
+    if not half_unseen([(e.get("number"), e.get("direction")) for e in puzzle["entries"]], silent, puzzle.get("preamble")):
+        silent &= set((unprinted_table() if table is None else table).get(puzzle.get("id")) or ())
 
-    def number_alone(line):  # "41." printed with no words, a row of unprinted_clues.json saying so (Listener 60)
+    def number_alone(line):  # "41." printed with no words, a row of unprinted_clues.json saying so (Listener 60), or the preamble (half_unseen)
         m = NUMBER_ALONE.match(line)
         return m and f"{m[2]}-{'across' if m[1] == 'A' else 'down'}" in silent
     lost, filed = [], len(puzzle.get("offGrid") or ())

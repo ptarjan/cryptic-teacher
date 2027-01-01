@@ -44,6 +44,32 @@ def test_a_strip_under_the_grid_is_no_unclued_light():
     assert typed.strip_light(["...", "..."], lights, ["2-across"], said) == set()
 
 
+INVISIBLE = ("Half the across and half the down entries have normal clues and their answers must be encoded. The remaining clues have been encoded. "
+             "However, this latter set of coded clues has been written in invisible ink.")
+
+
+def test_lights_whose_clues_are_in_invisible_ink_are_half_of_each_way():
+    lights = dict.fromkeys([(1, "across"), (4, "across"), (1, "down"), (2, "down"), (3, "down"), (5, "down")])
+    blank = ["1-across", "2-down", "5-down"]
+    assert typed.half_lights(lights, blank, [INVISIBLE] * 3) == set(blank)
+    assert not typed.half_lights(lights, blank[:2], [INVISIBLE] * 3) and not typed.half_lights(lights, [*blank, "3-down"], [INVISIBLE] * 3)
+    assert not typed.half_lights(lights, ["1-down", "2-down", "5-down"], [INVISIBLE] * 3)   # one across clue lost, one down too many
+    assert not typed.half_lights(lights, blank, [INVISIBLE] * 2)
+    assert not typed.half_lights(lights, blank, [INVISIBLE, INVISIBLE, INVISIBLE.replace("invisible ink", "capitals")])
+    assert not typed.half_lights(lights, blank, [INVISIBLE, INVISIBLE, INVISIBLE.replace("Half the across", "All the across")])
+
+
+def test_a_number_printed_alone_is_filed_by_the_light_it_heads(tmp_path):
+    puzzle = {"id": "x-1", "preamble": INVISIBLE, "entries": [
+        {"number": n, "direction": way, "clue": {"text": text}} for n, way, text in
+        ((11, "across", "Seen"), (14, "across", ""), (11, "down", ""), (12, "down", "Read"))]}
+    (tmp_path / "x.txt").write_text("A 11 Seen (4)\nA 14\nD 11\nD 12 Read (4)\n", encoding="utf-8")
+    assert typed.unfiled_lines(puzzle, {"one": tmp_path}, "x", {}) is None
+    assert "A 14" in typed.unfiled_lines({**puzzle, "preamble": "Solve the clues."}, {"one": tmp_path}, "x", {})
+    puzzle["entries"][3]["clue"]["text"] = ""
+    assert "A 14" in typed.unfiled_lines(puzzle, {"one": tmp_path}, "x", {})    # one clue more is lost than the page hides
+
+
 def test_a_first_answers_count_stays_before_its_light():
     assert count_leak.inside("A variety of ring, not enough for a sorceress (4) as 16", "4") is None
     assert count_leak.inside("Wooded hill (3,4). area", "3,4") == "Wooded hill area"
