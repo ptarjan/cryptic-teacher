@@ -74,6 +74,42 @@ for wrong in ("NAOS", "ASON"):
     check(f"refused: {wrong}, another order", True, "in the order its letters first appear" in (chess_lights.misordered({**NAOS, "solution": wrong}) or ""))
 check("refused: an order with no answer given", True, "as `from`" in chess_lights.misordered({"clue": NAOS["clue"], "solution": "ASNO"}))
 
+# Listener 687: each piece of a board without pawns makes two lights, each by a double move to the square its label names.
+DOUBLED = ("Imagine the board set for a game without pawns. Each piece traces the course of two lights by making (on each occasion) a double "
+           "move; the squares reached at the end of these double moves are indicated. No piece ever moves along its first rank. The Kt's "
+           "diagonal step may either precede or follow his straight step.")
+check("a rook goes up and along", ("White QR", [((0, 7), (0, 6), (0, 5), (1, 5), (2, 5), (3, 5), (4, 5), (5, 5))]), chess_lights.double_routes("White", "1. QR to KB3"))
+check("Black counts from the top", (0, 2), chess_lights.double_routes("Black", "QR to QB3")[1][0][2])
+check("a bishop's first move ends on the square named", [((2, 0), (1, 1), (2, 2))], [way for way in chess_lights.double_routes("Black", "5. QB to QB3. (via Kt2)")[1] if way[1] == (1, 1)])
+check("a knight's move goes over one of two squares", {(1, 6), (2, 6), (0, 6)}, {way[1] for way in chess_lights.double_routes("White", "QKt to QKt5")[1]})
+check("no such piece", None, chess_lights.double_routes("White", "QP to QB3"))
+TWICE = [("QR to KB3", "8"), ("QR to QB2", "4"), ("QKt to QB4", ""), ("QKt to K4", "5"), ("QB to QB3. (via Kt2)", "3"), ("QB to Q4", "4"), ("Q to KB6", "6"),
+         ("Q to K4", "4"), ("K to KB3", "3"), ("K to KB3", "3"), ("KB to KB3", "3"), ("KB to KR5", "5"), ("KKt to KB4", "5"), ("KKt to KR4", "5"), ("KR to KB3", "5"),
+         ("KR to Q2", "6")]
+
+
+def doubled(lines=TWICE, said=DOUBLED):
+    off = [{**({"heading": side} if not k else {}), "label": f"{k + 1}. {name}", "clue": {"text": "x", **({"enumeration": count} if count else {})}}
+           for side in ("Black", "White") for k, (name, count) in enumerate(lines)]
+    return {"preamble": said, "openGrid": {"way": "doublemoves"}, "dimensions": {"cols": 8, "rows": 8}, "offGrid": off,
+            "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 8} for y in range(8)]}
+
+
+check("two lights for each piece", [], open_grid.doublemoves_faults(doubled()))
+for told, page in (("does not say that the board is set without pawns", doubled(said=DOUBLED.replace("without pawns", ""))),
+                   ("line 1: no double move of Black QR to there goes over (7) squares", doubled([("QR to KB3", "7"), *TWICE[1:]])),
+                   ("is no piece of White or Black", doubled([("QP to KB3", "7"), *TWICE[1:]])),
+                   ("not two for each of the 16 pieces", doubled([("KR to Q2", "6"), *TWICE[1:]]))):
+    check(f"refused: {told}", True, told in " ".join(open_grid.doublemoves_faults(page)))
+LAID = doubled()
+for entry in LAID["entries"]:
+    entry["solution"] = "Z" * 8
+for item, ways in zip(LAID["offGrid"], chess_lights.double_lines(LAID)[1]):
+    item.update(solution="Z" * len(ways[0]), path=" ".join(f"{x},{y}" for x, y in ways[0]))
+check("no line's path or word is wrong", False, any(f"line {k}: " in why for k in range(1, 33) for why in open_grid.doublemoves_faults(LAID)))
+LAID["offGrid"][0]["path"] = "0,0 1,0 2,0 3,0 4,0 5,0 5,1 5,2"
+check("refused: a way along the first rank", True, "line 1: the `path` of ZZZZZZZZ is no double move" in " ".join(open_grid.doublemoves_faults(LAID)))
+
 if fails:
     raise SystemExit(len(fails))
 print("all chess-board checks passed")

@@ -115,14 +115,14 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The label of a row or column that says how many bars it has, and whether it is entered in reverse (`barsCounted`): "b [6] (rev)".
 BARS_COUNTED = re.compile(r"(\S+) \[(\d+)\]( \(rev\))?")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
@@ -4863,6 +4863,28 @@ def chessmen_faults(puzzle):
     return unproved(called, laid, sum(own) + 1, own)
 
 
+def doublemoves_faults(puzzle):
+    """What is wrong with a `doublemoves` page (chess_lights.double_lines), solved or not. Once solved, each line's `path` is one of its
+    piece's double moves and its answer reads along it, and the crossings pay for the choice among them (unproved)."""
+    out, ways = chess_lights.double_lines(puzzle)
+    if out or not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in puzzle["offGrid"]):
+        return out
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    called, laid, own = [], [], []
+    for k, (item, runs) in enumerate(zip(puzzle["offGrid"], ways), 1):
+        word = item.get("solution") or ""
+        run = tuple(tuple(map(int, square.split(","))) for square in item.get("path", "").split())
+        if run not in runs:
+            out.append(f"openGrid doublemoves: line {k}: the `path` of {word or 'no answer'} is no double move of its piece to its square")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid doublemoves: line {k}: {word} does not read along its `path`")
+        else:
+            called.append(f"line {k} {word}")
+            laid.append(list(dict.fromkeys(run)))
+            own.append(log2(len(runs)))
+    return out or unproved(called, laid, sum(own), own)
+
+
 def chessboard_faults(puzzle):
     """What is wrong with a `chessboard` page (chess_lights), solved or not. Once solved, the proof (unproved) pays for which of its
     legal moves each piece made, and for nothing else: the page says where each starts."""
@@ -6008,6 +6030,8 @@ def faults(puzzle):
         return out or chain_faults(puzzle)
     if way_of(puzzle) == "chequers":
         return out or chequers_faults(puzzle)
+    if way_of(puzzle) == chess_lights.DOUBLE:
+        return out or doublemoves_faults(puzzle)
     if way_of(puzzle) == "aslant":
         return out or aslant_faults(puzzle)
     if way_of(puzzle) == "pipes":

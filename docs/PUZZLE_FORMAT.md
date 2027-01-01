@@ -1260,6 +1260,11 @@ at the bottom) by three of its moves on an otherwise empty board, and each squar
 moves each man had, and the words have to fill the board in one way only. The line the preamble enters in reverse is held to that,
 and where it says the letters go in the order a later word of the clue first has them, they do, from the answer in `alteration`.
 
+`{"way": "doublemoves"}` (Listener 687; `chess_lights.double_lines`): the board is set without pawns and each of the 16 pieces makes two
+lights, each a double move from its own square, under headings that name White and Black. A line's label is the piece and the square
+reached, counted from that side (`5. QB to QB3. (via Kt2)`), and its light is every square started on, passed over or landed on, as many as
+the clue's count and none of them on the side's first rank after the first. Each line states its `path` (`open_grid.doublemoves_faults`).
+
 `{"way": "rounds"}` (Listener 3086): each row and column of the diagram is three holes of golf in order, and each hole is
 clued four times, once a round. Each line states its `path`. Each row or column holds three lines end to end, for holes 1
 to 3, 4 to 6 and so on, and each three takes four of the rows and columns.

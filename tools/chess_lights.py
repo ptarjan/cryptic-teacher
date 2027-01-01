@@ -210,3 +210,70 @@ def laid(puzzle, letters):
         out.append(f"openGrid {WAY}: " + ("these words can fill the board in more than one way" if found else
                                          "whether these words fill the board in one way only was not settled"))
     return out, called, runs, own
+
+
+# --- two lights for each piece of a board set without pawns, by double moves (Listener 687) -------------------------------
+
+DOUBLE = "doublemoves"
+DOUBLE_SAYS = {name: re.compile(said, re.I) for name, said in {
+    "that the board is set without pawns": r"\bboard\s+set\s+for\s+a\s+game\s+without\s+pawns\b",
+    "that each piece makes two lights, each by a double move":
+        r"\beach\s+piece\s+traces\s+the\s+course\s+of\s+two\s+lights\s+by\s+making\s+\(on\s+each\s+occasion\)\s+a\s+double\s+move\b",
+    "that the square each double move ends at is given": r"\bsquares\s+reached\s+at\s+the\s+end\s+of\s+these\s+double\s+moves\s+are\s+indicated\b",
+    "that no piece moves along its first rank": r"\bno\s+piece\s+ever\s+moves\s+along\s+its\s+first\s+rank\b",
+    "that a knight passes over a square beside or aslant of him":
+        r"\bdiagonal\s+step\s+may\s+either\s+precede\s+or\s+follow\s+his\s+straight\s+step\b",
+}.items()}
+#: "5. QB to QB3. (via Kt2)": the number of the clue, the piece, the square its double move ends at, and one its first move ends at.
+DOUBLE_LABEL = re.compile(r"(?:\d+\. )?(QR|QKt|QB|Q|K|KB|KKt|KR) to (QR|QKt|QB|Q|K|KB|KKt|KR)([1-8])(?:\.? \(via ([QK]?(?:R|Kt|B)|Q|K)([1-8])\.?\))?\.?")
+
+
+def double_moves(piece, at):
+    """Every move of `piece` from the square `at`, each the squares it goes over and lands on. A knight's goes over the square beside him
+    or the one aslant of him that touches where he lands."""
+    if not piece.endswith("Kt"):
+        return list(moves(f"White {piece}", at, False).values())
+    ends = [((at[0] + x, at[1] + y), (at[0] + (x > 0) - (x < 0), at[1] + (y > 0) - (y < 0)),
+             (at[0] + (x if abs(x) == 2 else 0) // 2, at[1] + (y if abs(y) == 2 else 0) // 2)) for x, y in LEAPS]
+    return [[over, end] for end, aslant, beside in ends if 0 <= end[0] < 8 and 0 <= end[1] < 8 for over in (aslant, beside)]
+
+
+def double_routes(side, label):
+    """(the piece, the ways it can go): each the squares from home, by two moves on an empty board, to the square `label` names as `side`
+    does, the first rank its own, and none on that rank after the first; a way of other moves over the same squares is no other way.
+    None where the label is no such name."""
+    if not side or not (said := DOUBLE_LABEL.fullmatch((label or "").strip())):
+        return None
+    piece, file, rank, via, by = said.groups()
+    first = {"White": 7, "Black": 0}[side]
+    row = lambda n: abs(first - (int(n) - 1))
+    start, end = (FILES.index(piece), first), (FILES.index(file), row(rank))
+    turns = {(k, row(by)) for k, name in enumerate(FILES) if via in (name, name[1:])} if via else None
+    out = {(start, *a, *b) for a in double_moves(piece, start) if not turns or a[-1] in turns for b in double_moves(piece, a[-1]) if b[-1] == end}
+    return f"{side} {piece}", sorted(way for way in out if all(y != first for _, y in way[1:]))
+
+
+def double_lines(puzzle):
+    """(the faults of a `doublemoves` page, solved or not; the squares each line can go over, in order, by its clue's count)."""
+    said = preamble_grants.stated(puzzle)
+    if missing := [name for name, words in DOUBLE_SAYS.items() if not words.search(said)]:
+        return [f"openGrid {DOUBLE}: the preamble does not say {missing[0]}"], []
+    if odd := sorted(set(puzzle["openGrid"]) - {"way", "ownNames"}):
+        return [f"openGrid {DOUBLE}: takes no `{odd[0]}`"], []
+    if puzzle["dimensions"] != {"cols": 8, "rows": 8}:
+        return [f"openGrid {DOUBLE}: a chess board is eight rows of eight squares"], []
+    side, pieces, out = None, Counter(), []
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        if found := re.search(r"\b(white|black)\b", item.get("heading") or "", re.I):
+            side = found[1].capitalize()
+        if not (known := double_routes(side, item.get("label"))):
+            return [f"openGrid {DOUBLE}: line {k}: {item.get('label') or 'no name'} is no piece of White or Black and the square it reaches"], []
+        count = ((item.get("clue") or {}).get("enumeration") or "").strip()
+        ways = [way for way in known[1] if not count or len(way) == sum(map(int, re.findall(r"\d+", count)))]
+        if not ways:
+            return [f"openGrid {DOUBLE}: line {k}: no double move of {known[0]} to there goes over ({count}) squares"], []
+        pieces[known[0]] += 1
+        out.append(ways)
+    if pieces != Counter({f"{one} {piece}": 2 for one in ("White", "Black") for piece in FILES}):
+        return [f"openGrid {DOUBLE}: the lines are not two for each of the 16 pieces, under White and Black"], []
+    return [], out

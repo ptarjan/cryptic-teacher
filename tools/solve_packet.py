@@ -362,6 +362,10 @@ OPEN_WAYS = {
                   "Queen's Rook's file on the left. Each line starts on its man's own square and makes three of his moves, a pawn's first "
                   "of one square or two. Two different lines use every square. State each line's four squares, landings only, "
                   "and where the letters go in in another order than the answer's, the answer as `from`.",
+    "doublemoves": "The board is empty but for the piece named, White's on the bottom row and Black's on the top one, the Queen's Rook's file on "
+                   "the left, and each side counts the ranks from its own. Each line goes from its piece's own square, by two of its moves, to "
+                   "the square named, with a letter in every square it starts on, passes over or lands on and none on its own first rank "
+                   "but the first; a knight passes over the square beside him or aslant of him on his way. State each line's squares.",
     "tours": "Two knights each go round every square that holds a letter once and come back to their start: the squares of one list's answers, one "
              "after another, are one knight's tour, each answer starting at its printed number. The second half of a tour is its first half "
              "turned half round, and on a cube its sides fold. State each line's squares.",
