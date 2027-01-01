@@ -820,6 +820,16 @@ def across_count_faults(puzzle):
     return out
 
 
+def names_squares(puzzle, said):
+    """Whether the `said` after a clue, "20-40", is no count but two of an `aslant` page's printed numbers, which "denote the squares at which
+    entries begin and end" (Listener 1222)."""
+    if (puzzle.get("openGrid") or True) is True or puzzle["openGrid"].get("way") != "aslant":
+        return False
+    printed = {name for m in puzzle.get("marked") or [] for name in (m.get("text") or "").split()}
+    ends = str(said or "").split("-")
+    return len(ends) == 2 and set(ends) <= printed
+
+
 def off_grid_count(puzzle, cid):
     """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where that is
     not all of what is printed (source_rows.meant_count). A line that says it has several `answers` and prints one count
@@ -835,6 +845,8 @@ def off_grid_count(puzzle, cid):
         return 0
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]
+    if names_squares(puzzle, item["clue"].get("enumeration")):
+        return 0
     if "lights" in item and word_pairs(puzzle.get("preamble")):
         return 0
     said = item["clue"].get("enumeration")

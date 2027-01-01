@@ -911,21 +911,22 @@ def jumble(rings, words, laid, given):
     return out
 
 
-def turn(puzzle, words, lines=None):
+def turn(puzzle, words, lines=None, printed=None):
     """Put each light's `cells` in the order its answer in `words` ({entry id: letters}) is read, and return []; or
     change nothing and return why they cannot be. The words may answer an unclued light too ("1-unclued": what the
     perimeter or the numbered squares read), which then settles the lights that fit more than one way. `lines`: each
-    light's clue line, where the clue's label is its middle letter."""
+    light's clue line, where the clue's label is its middle letter. `printed`: {square: the letter its solution prints there}."""
     rings = {entry_id(e): room(puzzle, e, words.get(entry_id(e)) or "") for e in puzzle["entries"]}
     if short := [eid for eid, squares in rings.items() if len(words.get(eid) or "") != len(squares)]:
         return [f"{', '.join(short)}: no answer of the light's length, and only the whole fill tells where each light starts"]
-    rule, given = rule_of(puzzle), {}
+    rule, given = rule_of(puzzle), dict(printed or {})
     if "centreIn" in rule and (held := sum(centred(squares, rule) for squares in rings.values())) != rule["centreIn"]:
         return [f"{held} answers take the square their number is printed in, and the preamble says {rule['centreIn']} do"]
     if "centreIs" in rule:
-        given, why = labelled(puzzle, rings, lines or {})
+        labels, why = labelled(puzzle, rings, lines or {})
         if why:
             return why
+        given |= labels
     for uid, light in groups.unclued(puzzle):
         for at, ch in zip(groups.cells(light), words.get(uid) or light.get("solution") or ""):
             if given.setdefault(at, ch) != ch:

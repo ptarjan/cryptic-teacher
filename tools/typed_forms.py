@@ -900,6 +900,27 @@ def links_spelled(plain, clues):
     return out
 
 
+def unversed(looks, stem, into):
+    """`looks` ({name: folder}) of page `stem` with each one whose clues stand under "## verse" copied under `into`, its
+    clues plain as a reader's are (read_clues): Listener 167's looked-at lines. A copy of any other text is not made."""
+    out = dict(looks)
+    for name, folder in looks.items():
+        path = folder / f"{stem}.txt"
+        if not path.exists() or not re.search(r"^## verse *$", text := path.read_text(encoding="utf-8"), re.M):
+            continue
+        lines, _, _ = read_clues(text)
+        if lines is None:
+            continue
+        copy = into / name
+        copy.mkdir(parents=True, exist_ok=True)
+        for one in folder.glob(f"{stem}.*"):
+            if one != path and not (copy / one.name).exists():
+                (copy / one.name).symlink_to(one.resolve())
+        (copy / path.name).write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
+        out[name] = copy
+    return out
+
+
 def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=None, linked=None):
     """({reader: folder}, the forms two readers type alike on page `stem`, None), or (`folders`, None, why it is held).
     `looks`: {name: folder} of the page's closer looks, whose marks (seen_marks) stand over the readers'.

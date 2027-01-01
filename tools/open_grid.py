@@ -81,6 +81,31 @@ def aslant_ways(a, b, size):
     return [run for run in out if all(0 <= c < size[0] and 0 <= r < size[1] for c, r in run)]
 
 
+def aslant_routes(puzzle):
+    """[(line, from 1, its clue, every path its answer may take)] of an `aslant` page: the pairs of printed numbers in its label, each
+    with its aslant_ways, one after another; no path where a pair is no two printed numbers with a way between them."""
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    printed = {name: (m["x"], m["y"]) for m in puzzle.get("marked") or [] for name in (m.get("text") or "").split()}
+    out = []
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        ends = [[printed.get(n) for n in pair.split("-")] for pair in re.split(r", | and ", (item.get("label") or "").strip())]
+        routes = [aslant_ways(*pair, size) if len(pair) == 2 and None not in pair else [] for pair in ends]
+        out.append((k, item, [[sq for run in runs for sq in run] for runs in product(*routes)]))
+    return out
+
+
+def lay_aslant(puzzle, held, told):
+    """({clue id: its path}, None) for the answers `told` ({clue id: ANSWER}) of an `aslant` page whose solution prints the letters `held`
+    ({square: letter}): each answer on the one way between its clue's printed numbers that reads it. (None, why) where none or more than one does."""
+    laid = {}
+    for cid, item, whole in ((f"{k}-offgrid", item, whole) for k, item, whole in aslant_routes(puzzle)):
+        reads = [run for run in whole if [held.get(sq) for sq in run] == list(told[cid])]
+        if len(reads) != 1:
+            return None, f"{cid}: {told[cid]} reads along {len(reads)} of the {len(whole)} ways aslant between the numbers of {item.get('label') or 'no label'}, not one"
+        laid[cid] = " ".join(f"{x},{y}" for x, y in reads[0])
+    return laid, None
+
+
 def aslant_faults(puzzle):
     """What is wrong with an `aslant` page, solved or not: its preamble says ASLANT. Each line is named by the two printed numbers its light
     runs between, and by several pairs where its answer fills them one after another: "29-27", "19-12, 3-42", "28-41 and 28-41". Each pair has
@@ -91,17 +116,11 @@ def aslant_faults(puzzle):
     if odd := sorted(set(puzzle["openGrid"]) - {"way", "ownNames"}):
         return [f"openGrid aslant: takes no `{odd[0]}`"]
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    printed = {name: (m["x"], m["y"]) for m in puzzle.get("marked") or [] for name in (m.get("text") or "").split()}
-    lines, reached = [], set()
-    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
-        label = (item.get("label") or "").strip()
-        ends = [[printed.get(n) for n in pair.split("-")] for pair in re.split(r", | and ", label)]
-        routes = [aslant_ways(*pair, size) if len(pair) == 2 and None not in pair else [] for pair in ends]
-        if not all(routes):
-            return [f"openGrid aslant: line {k}: {label or 'no name'} is no pair of printed numbers with a way aslant between them"]
-        whole = [[sq for run in runs for sq in run] for runs in product(*routes)]
+    lines, reached = aslant_routes(puzzle), set()
+    for k, item, whole in lines:
+        if not whole:
+            return [f"openGrid aslant: line {k}: {(item.get('label') or '').strip() or 'no name'} is no pair of printed numbers with a way aslant between them"]
         reached |= {sq for run in whole for sq in run}
-        lines.append((k, item, whole))
     if bare := [(x, y) for y in range(size[1]) for x in range(size[0]) if (x, y) not in reached]:
         return [f"openGrid aslant: no line can run through {bare[0][0]},{bare[0][1]}"]
     if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for _, item, _ in lines):

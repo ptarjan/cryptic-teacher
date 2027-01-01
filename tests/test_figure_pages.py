@@ -448,6 +448,14 @@ CLIMBS = ("A plant (5, two words) climbs the wall from A to B. Five more floweri
           "and run back across the top (2, 3, 3, 3, 2). A further two seven-letter plants run across the stretchers. Clues are given to words grouped round the stretchers.")
 numbered = [str(n) for n in range(1, 7)]
 body = passes("a wall of bricks", page(numbered, CLIMBS), {"wall": {"courses": COURSES}})
+# Solved, a light's cells stand in its answer's order, letters in any: they are still the long brick and those that touch it.
+solved = copy.deepcopy({**body, "entries": [{**e, "solution": "A" * e["length"]} for e in body["entries"]]})
+solved["entries"][0]["cells"].reverse()
+check("a solved brick's cells may stand in any order", tiles.faults(solved) == [], tiles.faults(solved))
+check("an unsolved one's may not", tiles.faults({**solved, "entries": [{**e, "solution": None} for e in solved["entries"]]}) != [])
+far = copy.deepcopy(solved)
+far["entries"][0]["cells"][1] = dict(far["entries"][-1]["cells"][-1])
+check("a cell that does not touch the brick is refused", "share no side" in str(tiles.faults(far)), tiles.faults(far))
 check("a word fills its long brick and all that touch it, that one last", [(len(cells(e)), cells(e)[-1]) for e in body["entries"]]
       == [(7, (0, 1)), (7, (2, 1)), (5, (4, 1)), (7, (0, 3)), (7, (2, 3)), (5, (4, 3))], body["entries"])
 runs = [[(c["x"], c["y"]) for c in u["cells"]] for u in body["unclued"]]

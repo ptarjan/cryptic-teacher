@@ -1694,10 +1694,11 @@ def quoted_lines(pid, clues, alike, table=None):
 LONE_WORDS = {"Italian": frozenset("eoiaèéòàEOIAÈÉÒÀ")}
 
 
-def foreign_lines(pid, clues, preambles, table=None):
+def foreign_lines(pid, clues, preambles, table=None, alike=()):
     """The lights of `clues` ({light: (text, count)}) whose only fault is a one-letter word of the language the page's clues are
     in (LONE_WORDS), where a row of tools/data/clue_language.tsv names that language in words every one of `preambles` prints
-    ("An Italian crossword", Listener 167). ValueError for a row whose quote does not name its language."""
+    ("An Italian crossword", Listener 167). The word list is English, so on such a page a light of `alike`, typed alike by
+    the two blind readers, may also hold words it does not know. ValueError for a row whose quote does not name its language."""
     import ocr_clues
     if table is None:
         table = Path(__file__).resolve().parent / "data" / "clue_language.tsv"
@@ -1709,9 +1710,10 @@ def foreign_lines(pid, clues, preambles, table=None):
             continue
         if not preambles or not all(squashed(quote) in squashed(p or "") for p in preambles):
             return []
-        fault = lambda raw, why: why == "a stray letter" and raw.strip(ocr_clues.EDGE) in LONE_WORDS[language]
+        fault = lambda light, raw, why: (why == "not a word" and light in alike) \
+            or why == "a stray letter" and raw.strip(ocr_clues.EDGE) in LONE_WORDS[language]
         return [light for light, (text, _) in clues.items()
-                if (odd := ocr_clues.suspect(text)) and all(fault(*one) for one in odd) and not ocr_clues.bled(text)]
+                if (odd := ocr_clues.suspect(text)) and all(fault(light, *one) for one in odd) and not ocr_clues.bled(text)]
     return []
 
 
@@ -8376,13 +8378,43 @@ PRIZE_LINE = re.compile(r"\W*(?:\d+[a-z]?,?\s+(?:[a-z']+\s+){1,3}(?:street|road|
 ROW_END, LETTER_ROW = re.compile(r"(?<=\s)//?(?=\s)"), re.compile(r"(?:.*:\s+)?\S(?: \S){3,}")
 
 
+def paragraphs_alike(preamble, texts):
+    """The places (letters and digits before each) where every one of `texts` starts a new paragraph (PARAGRAPH_MARK), where
+    all of them and `preamble` are the same letters and digits; else None. One typist's mark alone is layout (Listener 2724)."""
+    def letters(text):
+        return re.sub(r"[\W_]", "", text).casefold()
+    if not texts or {letters(t) for t in texts} != {letters(preamble)}:
+        return None
+    return set.intersection(*({len(letters(t[:m.start()])) for m in PARAGRAPH_MARK.finditer(t)} for t in texts))
+
+
+def paragraphed(preamble, paths):
+    """`preamble` with a line end where every note of `paths` ({reader: path}) starts a paragraph: the vote files the words
+    alone, and the sections a page sets apart would run on."""
+    places = paragraphs_alike(preamble, [t for path in paths.values() if (t := note_of(path).get("preamble"))])
+    if not places or "\n" in preamble or ROW_END.search(preamble):
+        return preamble
+    out, seen = [], 0
+    for word in preamble.split(" "):
+        if out:
+            out.append("\n" if seen in places else " ")
+        out.append(word)
+        seen += len(re.sub(r"[\W_]", "", word))
+    return "".join(out)
+
+
 def rows_run_on(puzzle, paths):
     """Why a table or lines the page prints inside the preamble would be filed run on, or None: one of the notes `paths`
     ({reader: path}) types more line ends in it than `puzzle` keeps, or sets rows of letters on lines of their own (Listener 2843's keyword over
     the rest of the alphabet). Two readings alike in every letter are one preamble to the vote, so the other's words hide
     the break. The cells of a `preambleTable` are no part of these notes (typed_forms.untabled)."""
-    kept = len(ROW_END.findall(puzzle.get("preamble") or ""))
+    preamble = puzzle.get("preamble") or ""
+    kept = len(ROW_END.findall(preamble)) + preamble.count("\n")
     said = {name: note_of(path).get("preamble") or "" for name, path in paths.items()}
+    if "\n" in preamble and (places := paragraphs_alike(preamble, [t for t in said.values() if t])) is not None:
+        def lone(m):  # a paragraph mark another typist did not make
+            return " / " if len(re.sub(r"[\W_]", "", m.string[:m.start()])) in places else " "
+        said = {name: PARAGRAPH_MARK.sub(lone, t) for name, t in said.items()}
     if not all(PARAGRAPH_MARK.search(t) for t in said.values() if t):  # one typist's paragraph mark is layout
         said = {name: PARAGRAPH_MARK.sub(" ", t) for name, t in said.items()}
     for name, path in sorted(paths.items()):
@@ -8500,8 +8532,12 @@ def typed_heading(puzzle, dirs, stem, looks=None):
                                                 and not PRIZE_LINE.fullmatch(v["preamble"])
                                                 and not in_story(puzzle, [v["preamble"]])]):
         return f"held: the preamble typed by {lost} is not filed: {notes[lost[0]]['preamble'][:80]!r}"
-    return rows_run_on(puzzle, {**{n: d / f"{stem}.note.txt" for n, d in dirs.items()},
-                                **{f"look {n}": d / f"{stem}.note.txt" for n, d in (looks or {}).items()}}) if puzzle.get("preamble") else None
+    if not puzzle.get("preamble"):
+        return None
+    paths = {**{n: d / f"{stem}.note.txt" for n, d in dirs.items()},
+             **{f"look {n}": d / f"{stem}.note.txt" for n, d in (looks or {}).items()}}
+    puzzle["preamble"] = paragraphed(puzzle["preamble"], paths)
+    return rows_run_on(puzzle, paths)
 
 
 #: A line of The Listener's that sends the reader to another of its pages or issues, and says nothing of the puzzle it
@@ -13236,8 +13272,9 @@ def main(argv=None):
             text, why = clues[light][0], "the whole line, its counts with it, typed alike and quoted from the page in uncounted_clues.json"
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
-        for light in foreign_lines(pid, clues, [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]) if not lines else ():
-            text, why = clues[light][0], "the page's clues are in the language its clue_language.tsv row names, and its lone letters are words of it"
+        for light in foreign_lines(pid, clues, [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()], alike=alike) if not lines else ():
+            text, why = clues[light][0], "the page's clues are in the language its clue_language.tsv row names: its lone letters are words of it, " \
+                "and any other word the English list does not know is typed alike by both readers"
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
         for light in letters_typed_twice(clues, alike, readings) if not lines else ():
@@ -13773,6 +13810,8 @@ def main(argv=None):
                                                  Path(plain_pages.name) / f"{pid}.joined")
         if looks:
             looks_of[stem_of[pid]] = looks
+        if stem_of[pid] in looks_of:
+            looks_of[stem_of[pid]] = typed_forms.unversed(looks_of[stem_of[pid]], stem_of[pid], Path(plain_pages.name) / f"{pid}.unversed")
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,

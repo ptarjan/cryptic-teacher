@@ -1066,6 +1066,21 @@ def not_a_value(puzzle, rows):
                  if said not in ("#", "?") and not re.fullmatch(square_values.VALUES[kind], said)), None)
 
 
+def tiled_rows(puzzle, rows):
+    """`rows` on the squares the file gives a page of tiles, whose wider tiles leave columns with no square: a row typed with one letter for
+    each tile, no block among them, and fewer than the columns, has each on its tile's own column and "#" on the rest (Listener 1676)."""
+    if (puzzle.get("board") or {}).get("shape") != "tiles":
+        return rows
+    lit, cols, out = lit_squares(puzzle), puzzle["dimensions"]["cols"], []
+    for y, row in enumerate(rows):
+        mine = [x for x in range(cols) if (x, y) in lit]
+        if len(row) == len(mine) < cols and "#" not in row:
+            held = dict(zip(mine, row))
+            row = "".join(held.get(x, "#") for x in range(cols)) if isinstance(row, str) else [held.get(x, "#") for x in range(cols)]
+        out.append(row)
+    return out
+
+
 def typed_grid(puzzle, grids):
     """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
     own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it."""
@@ -1081,6 +1096,7 @@ def typed_grid(puzzle, grids):
     rows, why = typed_squares(puzzle, mine[0])
     if why:
         return None, why
+    rows = tiled_rows(puzzle, rows)
     figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle) or based_lights.stated(puzzle)
     own = source_rows.high_figures(puzzle) if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
     minus = "-" if source_rows.symbols_waived(puzzle) else ""
@@ -1443,14 +1459,22 @@ def lines_fault(puzzle, told):
         "--lines does not name one clue line of its own for each light of a loose-clued puzzle"
 
 
-def turn_rings(puzzle, told):
+def printed_letters(grids):
+    """{(x, y): letter} of the squares where every one of `grids`, the readers' typed rows, has the same letter."""
+    return {(x, y): ch for y, row in enumerate(grids[0] if grids else ()) for x, ch in enumerate(row)
+            if ch.isalpha() and all(y < len(rows) and x < len(rows[y]) and rows[y][x] == ch for rows in grids)}
+
+
+def turn_rings(puzzle, told, printed=None):
     """Why the lights of a `startHidden` page cannot be put in the order their answers are read, or None, once their `cells` are. Its
     printed solution shows each ring's letters and not where one starts, so `told`, --lines' {entry id: ANSWER}, gives every
-    light's answer, and together they must fit round their numbers in one way only (ring_lights.turn)."""
+    light's answer, and together they must fit round their numbers in one way only (ring_lights.turn). Where the letters
+    may stand in any order, the answers alone can leave two free to change places, and `printed` ({square: letter}) says which is where."""
     ids = {entry_id(e) for e in puzzle["entries"]}
     if puzzle.get("looseClues") or not ids <= set(told) or set(told) - ids - {uid for uid, _ in groups.unclued(puzzle)}:
         return "its print does not show where an answer starts round its number, and --lines does not give each light's answer and nothing else"
-    return "; ".join(ring_lights.turn(puzzle, told)) or None
+    scattered = ring_lights.rule_of(puzzle).get("way") == "any"
+    return "; ".join(ring_lights.turn(puzzle, told, printed=printed if scattered else None)) or None
 
 
 #: A preamble whose outer squares no clue answers.
@@ -1649,7 +1673,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         lay_radials(puzzle)
         square_sums.lay(puzzle)
         rings = dict((lines_of or {}).get(str(puzzle["number"])) or {}) if "startHidden" in puzzle else {}
-        if "startHidden" in puzzle and (why := turn_rings(puzzle, rings)):
+        if "startHidden" in puzzle and (why := turn_rings(puzzle, rings, printed_letters(
+                [rows for g in readings.values() if (rows := typed_grid(puzzle, g)[0])]))):
             out["refused"].append((pid, why))
             continue
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
@@ -1821,6 +1846,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 entered, paths = told, paths | (laid or {})
             elif open_grid.way_of(puzzle) == "arms":      # each answer runs along two arms out from the grey cell of its own letter
                 laid, why = open_grid.lay_arms(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(
+                    squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}, told)
+                entered, paths = told, paths | (laid or {})
+            elif open_grid.way_of(puzzle) == "aslant":      # each answer runs between the two printed numbers its clue names
+                laid, why = open_grid.lay_aslant(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(
                     squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}, told)
                 entered, paths = told, paths | (laid or {})
             elif pentominoes:     # each answer's digits fill the piece its clue has, wherever the outlines put it

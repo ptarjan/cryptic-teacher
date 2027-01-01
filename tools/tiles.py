@@ -351,6 +351,8 @@ def faults(puzzle):
         if k >= len(puzzle["entries"]) and all(a in has and b in has and follows(board, has, a, b) for a, b in itertools.pairwise(run)):
             continue   # the lights go round, and this one that has no clue goes on from cell to cell
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
+        if about and k < len(puzzle["entries"]) and puzzle["entries"][k].get("solution") and drawn.get("way") == "any":
+            run = ring_lights.clockwise(run, drawn)   # once solved its cells are in its answer's order, letters in any: the same cells are held
         steps = [(run[-1], at) for at in run[:-1]] if about and ring_lights.round_centre(puzzle, run) else itertools.pairwise([*about, about[0]] if about else run)
         out += [f"{who}: {a} to {b} share no side" for a, b in steps
                 if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal) and not nets.cubes_apart(puzzle, a, b) and not nets.folded_apart(puzzle, a, b)]
