@@ -1475,6 +1475,10 @@ STANDS = {
     # measured.
     "ac453965ef3c075c": "718cd81c5b825b25",  # the readKey: laptop_ocr.read_key, warm_first
     "cf82ccb57da621a3": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # An open grid with no squareLabels is one that prints none (handed_turns.stated): it raised a KeyError, so no kept read or join came
+    # of it. Reasoned, not measured.
+    "ef8b3b9f158091a8": "9ba6207795d4beb2",  # the readKey: laptop_ocr.read_key, warm_first
+    "ad053a2223d565ef": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

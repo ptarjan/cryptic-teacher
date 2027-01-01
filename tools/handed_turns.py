@@ -19,7 +19,7 @@ ACROSS, DOWN = (1, 0), (0, 1)
 
 def stated(puzzle):
     """Whether the preamble of an open grid that prints no name leaves the rule of entry to the solver."""
-    return "openGrid" in puzzle and not any(map(any, puzzle["squareLabels"])) and bool(RULE.search(preamble_grants.stated(puzzle)))
+    return "openGrid" in puzzle and not any(map(any, puzzle.get("squareLabels") or [])) and bool(RULE.search(preamble_grants.stated(puzzle)))
 
 
 def filed(puzzle):
