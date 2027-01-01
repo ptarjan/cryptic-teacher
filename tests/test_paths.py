@@ -597,7 +597,7 @@ def filed_grid(marks):
                 mock.patch.object(file_archive_org_puzzles, "held_dates", lambda series: {}), \
                 mock.patch.multiple(file_typed_pages, seen_marks=lambda: {"listener-1": marks}, unread_reading=lambda *a: dict(READING),
                                     write_checked=lambda tool, series, puzzle, *a: (seen.append(puzzle), ("files", puzzle))[1]):
-            file_typed_pages.file_lists(SimpleNamespace(lists=folder, boards=None, listed=[1], file=False, show=None, out=folder / "out"))
+            file_typed_pages.file_lists(SimpleNamespace(lists=folder, boards=None, listed=[1], file=False, show=None, looks=None, out=folder / "out"))
         return (seen or [None])[0], json.loads((folder / "out").read_text(encoding="utf-8"))["result"]
 
 

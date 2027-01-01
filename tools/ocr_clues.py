@@ -4867,7 +4867,10 @@ def strays(text):
     out = []
     for k in range(1, len(raw)):
         a, b = bare[k - 1], bare[k]
-        if a.isalpha() and len(a) > 1 and a.lower() == b.lower() and raw[k - 1] == a and raw[k].startswith(b) \
+        before = raw[k - 1]
+        if "\u2014" in before:  # a dash ends what stood before it: "going\u2014wubba wubba" doubles "wubba"
+            a = before = before.rsplit("\u2014", 1)[1]
+        if a.isalpha() and len(a) > 1 and a.lower() == b.lower() and before == a and raw[k].startswith(b) \
                 and not (k == 1 and a[0].isupper() and b.islower()) \
                 and (pair_count(f"{a.lower()} {a.lower()}") or 0) < DOUBLE_FLOOR and not printed_so(text):
             out.append((k, "a word doubled"))

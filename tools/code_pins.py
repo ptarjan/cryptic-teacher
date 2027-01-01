@@ -1029,6 +1029,10 @@ STANDS = {
     "29625a7efc206935": "a885221d5d88e2e5",  # the readKey
     "bc9b4c0273dc5a9c": "1ab038cccf800552",  # scan_anywhere
     "baaf0f945a6c4b85": "6681e5cad55f6314",  # the Gale Listener join_key
+    # ocr_clues.strays sees a word doubled after an em dash ("going\u2014wubba wubba"), with the same pair floor and the
+    # same pass for a clue seen printed. Only a clue of that shape is judged otherwise. Reasoned, not measured on kept results.
+    "159b66d18eadee17": "332f1f6d3444a10e",  # the readKey: laptop_ocr.read_key, warm_first
+    "71ef7fc22f19354b": "5462f5d6d833fc3a",  # file_gale_listener's join_key
 }
 
 

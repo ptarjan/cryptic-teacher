@@ -500,7 +500,7 @@ def test_a_page_of_layers_is_filed_from_the_lists_route():
         for reader in "ab":
             for kind, text in files.items():
                 Path(tmp, f"listener-9998.{reader}.{kind}").write_text(text, encoding="utf-8")
-        typed.file_lists(SimpleNamespace(lists=Path(tmp), boards=None, listed=[9998], file=False, show=None, out=Path(tmp, "out")))
+        typed.file_lists(SimpleNamespace(lists=Path(tmp), boards=None, listed=[9998], file=False, show=None, looks=None, out=Path(tmp, "out")))
         result = Path(tmp, "out").read_text()
     assert got, result
     assert got[0]["openGrid"] == {"way": "block"} and [p["name"] for p in got[0]["numberedParts"]] == ["Top", "Bottom"]
