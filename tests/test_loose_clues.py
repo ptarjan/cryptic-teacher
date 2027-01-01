@@ -51,6 +51,13 @@ def own_clues(p):
         e["clue"] = {"text": f"The words at {entry_id(e).replace('-', ' ')}", "enumeration": "5"}
 
 
+def read_in_print(p):
+    """The answers of the lines no light holds, printed beside the solution grid: a published key shows them no other way."""
+    lit = groups.line_lights(p)
+    p["solutions"]["hand"] = {cid: "1990-06-09" for cid, item in groups.off_grid(p)
+                              if item.get("solution") and not lit.get(int(cid.split("-")[0]))}
+
+
 #: A made-up page whose lines name their lights: 1 across, 3 across reversed, 5 across in two pieces with 2 down.
 NAMED = {"preamble": "Double lights are pairs. R = reversed.", "dimensions": {"cols": 3, "rows": 3}, "looseClues": True,
          "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "Own"}, "solution": "CAT"},
@@ -295,7 +302,10 @@ def test_one_change_breaks_each_check():
 def test_a_titled_list_beside_a_clue_for_every_light_files():
     """Listener 2636 prints code-words under a title of their own, which no light holds."""
     assert HELD["offGrid"][0]["heading"]
-    assert refusal(own_clues) == "", refusal(own_clues)
+    def listed(p):
+        own_clues(p)
+        read_in_print(p)
+    assert refusal(listed) == "", refusal(listed)
     assert refusal(lambda p: (blank(p), own_clues(p))) == ""
 
 
@@ -507,7 +517,7 @@ def test_the_flags_keys_are_refused_without_it():
     del plain["looseClues"], plain["offGrid"]
     assert refusal(base=plain) == "", refusal(base=plain)
     item = {"clue": {"text": "Off the grid", "enumeration": "3"}, "solution": "CAT"}
-    assert refusal(lambda p: p.update(offGrid=[item]), plain) == ""
+    assert refusal(lambda p: (p.update(offGrid=[item]), read_in_print(p)), plain) == ""
     for key, value in (("label", "a"), ("heading", "Threes"), ("noAnswer", True)):
         assert "no looseClues" in refusal(lambda p, k=key, v=value: p.update(offGrid=[{**item, k: v}]), plain), key
     assert "no enumeration" in refusal(lambda p: p.update(offGrid=[{"clue": {"text": "No count"}}]), plain)
@@ -618,6 +628,7 @@ def bridge(p):
     """A line whose answer the preamble keeps out of the grid."""
     p["preamble"] += " The first clue's answer is a bridge and not for entry."
     p["offGrid"].append({"notEntered": True, "clue": {"text": "A drain under the road"}, "solution": "CULVERT"})
+    read_in_print(p)
 
 
 def test_a_line_answered_but_not_entered():
