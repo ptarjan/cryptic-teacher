@@ -1139,6 +1139,10 @@ STANDS = {
     # page filer asks; no scan's. Reasoned, not measured on kept results. The keys named are those master answers before it.
     "dfafbea8e981e0db": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "ce0f7a8ae9f0c7ba": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # A bracketed number that counts a letter's uses stays on its clue's words (letter_uses): read only of a typed page
+    # whose preamble says so, which no scan's reading is.
+    "5f6dc2cf6a2e3f4b": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "dd2dcb20a4d88f35": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

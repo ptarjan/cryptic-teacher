@@ -237,6 +237,7 @@ import hidden_messages  # a message a grant quotes
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import kept_letters  # an open grid whose lines enter some of their letters
 import letter_sums  # clues that are sums
+import letter_uses  # a bracketed number that says how often a letter is used
 import leading_quote
 import lettered  # squareLabels with letters
 import numbered_lists  # numberedLists
@@ -2469,7 +2470,8 @@ def loose_faults(puzzle):
 
 
 def check_loose(puzzle, flags):
-    flags.extend(("SHAPE", puzzle.get("id"), why) for why in loose_faults(puzzle) + hidden_messages.quoted_line_problems(puzzle))
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in
+                 loose_faults(puzzle) + letter_uses.faults(puzzle) + hidden_messages.quoted_line_problems(puzzle))
 
 
 def entry_letters(puzzle):

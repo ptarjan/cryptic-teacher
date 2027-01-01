@@ -163,6 +163,7 @@ import head_letters
 import inserts
 import paired_pages
 import json_merge
+import letter_uses
 import lettered
 import lettered_pages
 import numbered_lists
@@ -11039,6 +11040,7 @@ def file_lists(args):
             if args.lists:
                 why = laid(pid, puzzle)
         if not why:
+            letter_uses.mark(puzzle)
             why, wrote = write_checked(fgl.TOOL, "listener", puzzle, args.file, dated)
             if args.show:
                 args.show.mkdir(parents=True, exist_ok=True)

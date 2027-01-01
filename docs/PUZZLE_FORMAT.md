@@ -1960,6 +1960,9 @@ tree.
     none: the paper printed none, and none is filed), every write lays the
     `separators` out from that one, and `puzzle_integrity` holds the file to
     the row.
+  - `pairedCount: true` with no `enumeration`: the brackets close the clue's `text` as printed, for they are no length
+    of its one answer: both answers' counts, a digit total (Listener 3652), or how often its letter is used
+    (Listener 1308, `tools/letter_uses.py`: a letter used 4 times has 4 clues marked "(4)"),
   - `separators`: the marks inside this light's answer, in order, as
     `{"at", "mark"}`. `at` counts this light's answer letters before the mark,
     not clue characters. Each light of a linked answer carries the marks inside

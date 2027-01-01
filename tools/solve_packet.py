@@ -40,6 +40,7 @@ import groups
 import known_grids
 import label_squares
 import letter_sums
+import letter_uses
 import lettered
 import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
@@ -627,6 +628,7 @@ def line_lines(puzzle):
         clue = item["clue"]
         name = f"{k}." + (f" [{item['label']}]" if item.get("label") else "")
         out.append(f"  {name} {clue.get('text', '')}" + (f" ({clue['enumeration']})" if clue.get("enumeration") else "")
+                   + (" -- its closing number is no length: see the preamble" if letter_uses.said(puzzle) and clue.get("pairedCount") else "")
                    + (f" -- {where[k]}" if k in where else "")
                    + (f" -- goes {item['way']}" if "way" in item else "")
                    + (f" -- starts at {item['starts']['x']},{item['starts']['y']}" if "starts" in item else "")
