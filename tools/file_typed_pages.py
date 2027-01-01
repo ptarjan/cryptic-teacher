@@ -7070,6 +7070,16 @@ def without_pointers(texts):
     return cut if any((text or "") == cut[name] for name, text in texts.items()) else dict(texts)
 
 
+def without_box_print(texts, figures):
+    """`texts` ({reader: preamble}) with the words a box under the grid prints ("WRITER: (2,7)", Listener 4093) cut off the
+    end of the one whose reader typed them on after it: only where another reader ends without them."""
+    for figure in figures or ():
+        words = " ".join(" ".join(t for row in figure.get("rows") or () for t in row).split())
+        if figure["kind"] == "box" and words and any(not " ".join(t.split()).endswith(words) for t in texts.values()):
+            texts = {n: " ".join(t.split())[:-len(words)].rstrip() if " ".join(t.split()).endswith(f" {words}") else t for n, t in texts.items()}
+    return texts
+
+
 def without_notice(texts):
     """`texts` ({reader: preamble}) with the prize notice one reader typed ahead of the preamble cut off: only where another
     reader's whole text is how the longer one ends, word for word, and what stands before it is the notice. The lines of
@@ -11386,6 +11396,7 @@ def main(argv=None):
         for n, text in without_pointers({n: v.get("preamble") for n, v in notes.items()}).items():
             notes[n]["preamble"] = text
         said = {n: less_clue_verse({k: text for k, (text, _) in clues.items()}, v["preamble"]) for n, v in notes.items() if v.get("preamble")}
+        said = without_box_print(said, (forms_of.get(pid) or {}).get("figures"))
         typed = bars_of(pid)
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()

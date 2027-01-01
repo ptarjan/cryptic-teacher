@@ -724,6 +724,9 @@ def test_notes_and_the_preamble_two_readings_agree_on():
     text = "Each across light is the name of a river."
     assert typed.preamble_of(None, {"a": text, "b": text}) == (text, None)
     assert typed.preamble_of(text, {"a": text}) == (text, None)
+    box = [{"kind": "box", "rows": [["WRITER:", "", "(2,7)"]]}]
+    assert typed.without_box_print({"a": f"{text} WRITER: (2,7)", "b": text}, box) == {"a": text, "b": text}
+    assert typed.without_box_print({"a": f"{text} WRITER: (2,7)"}, box) == {"a": f"{text} WRITER: (2,7)"}
     curly = "Every word is in Chambers\u2019s Dictionary."
     assert typed.preamble_of(None, {"a": curly, "b": curly.replace("\u2019", "'")}) == (curly, None)
     for notes in ({"a": text}, {"a": text, "b": "Every down light is the name of some lake or sea."}):
