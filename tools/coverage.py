@@ -1026,6 +1026,8 @@ def last_printed(series):
 #: printed 3181 and the 31st 3183.
 #: 688 was printed: the pages of 23 and 24 December 1988 misprint 689 and 690, and that of 27 December 691. By the
 #: run (687 is the 22nd, 691 the 28th) they are 688, 689 and 690, and are filed so.
+#: 5105 was printed: by the run (5102 is 24 February 2003, 5106 the 28th) the pages of 26 and 27 February, printing
+#: 5103 and 5104, are 5104 and 5105, and are filed so.
 SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391}, "indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
