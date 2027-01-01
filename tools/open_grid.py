@@ -18,7 +18,7 @@ that two lines share against the choices made."""
 import re
 from collections import Counter
 from itertools import groupby, permutations, product
-from math import comb, factorial, gcd, log2
+from math import comb, factorial, gcd, log2, prod
 from operator import add, mul
 
 import barred_lights
@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3355,6 +3355,74 @@ def heading_faults(puzzle):
     return [f"openGrid heading: {n} lines at {name}" + (f" {at}" if at else "") for (name, at), n in many.items() if n > (1 if at else 2)]
 
 
+#: What a `rows` page says (Listener 1604): which columns read an answer down, and that each clue holds its answer's letters, mixed.
+ROW_COLUMNS = re.compile(r"\bif\s+the\s+(\w+)\s+were\s+arranged\s+in\s+a\s+certain\s+way\s+one\s+of\s+the\s+names\s+appeared\s+reading\s+downwards\s+in\s+a"
+                         r"\s+column\s+between\s+(\d+)\s+and\s+(\d+),\s+another\s+between\s+(\d+)\s+and\s+(\d+)\s+and\s+another\s+between\s+(\d+)\s+and\s+(\d+)\b", re.I)
+ROW_ANAGRAMS = re.compile(r"\balso\s+an\s+anagram\s+of\s+the\s+full\s+name\s+beginning\s+at\s+the\s+beginning\s+of\s+a\s+word\s+or\s+ending\s+at\s+the"
+                          r"\s+end\s+of\s+one\b", re.I)
+
+
+def mixed_in(word, text):
+    """Whether the letters of `word` stand together in `text`, in any order, from the start of one of its words or up to the end of one."""
+    words = [re.sub(r"[^A-Z]", "", part) for part in text.upper().split()]
+    run, n, ends = "".join(words), len(word), {0}
+    for part in words:
+        ends.add(max(ends) + len(part))
+    return any(sorted(run[at:at + n]) == sorted(word) for at in range(len(run) - n + 1) if at in ends or at + n in ends)
+
+
+def row_orders(words, bands):
+    """How many orders of `words`, one to a row, have a column in each of `bands` [(first, last)], counted from 1, that reads one of them down."""
+    held = [sorted(column) for column in zip(*words)]
+    orders = 0
+    for picked in product(*([(x, word) for x in range(first - 1, last) for word in sorted(set(words)) if held[x] == sorted(word)]
+                            for first, last in bands)):
+        asked = Counter(zip(*(word for _, word in picked)))
+        if asked == Counter(tuple(word[x] for x, _ in picked) for word in words):
+            orders += prod(factorial(n) for n in asked.values())
+    return orders
+
+
+def row_faults(puzzle):
+    """What is wrong with a `rows` page (Listener 1604), solved or not: its preamble says ROW_COLUMNS and ROW_ANAGRAMS, and it has a line for
+    each whole row of a square with no black. Once solved, each line's `path` is a row of its own, left to right; its letters stand mixed in its clue
+    (mixed_in); and the order of the rows is the only one with an answer down a column of each band (row_orders), which is its proof."""
+    preamble = preamble_grants.stated(puzzle)
+    told = ROW_COLUMNS.search(preamble)
+    if not told or not ROW_ANAGRAMS.search(preamble):
+        return ["openGrid rows: the preamble does not say which columns read an answer down, and that each clue holds an anagram of its answer"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid rows: takes no `{odd[0]}`"]
+    lines, cols, rows = [item for _, item in off_grid(puzzle)], puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    bands = [(int(told[k]), int(told[k + 1])) for k in (2, 4, 6)]
+    if not 1 <= bands[0][0] <= bands[0][1] < bands[1][0] <= bands[1][1] < bands[2][0] <= bands[2][1] <= cols:
+        return ["openGrid rows: the columns the preamble names are not in the grid, each group right of the one before"]
+    if cols != rows or len(lines) != rows or [e["length"] for e in puzzle["entries"]] != [cols] * rows:
+        return ["openGrid rows: the page has not one line for each row of a square with no black"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    out, taken = [], {}
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        y = next((y for y in range(rows) if item.get("path", "").split() == [f"{x},{y}" for x in range(cols)]), None)
+        if y is None or y in taken:
+            out.append(f"openGrid rows: line {k}: the `path` of {word or 'no answer'} is not a whole row, left to right, that no other line has")
+        elif puzzle["entries"][y]["solution"] != word:
+            out.append(f"openGrid rows: line {k}: {word} is not what row {y + 1} reads")
+        elif not mixed_in(word, item["clue"]["text"]):
+            out.append(f"openGrid rows: line {k}: the clue holds no anagram of {word} that starts or ends with a word")
+        taken.setdefault(y, word)
+    if out:
+        return out
+    words = [taken[y] for y in range(rows)]
+    down = ["".join(column) for column in zip(*words)]
+    if bare := [f"{first}-{last}" for first, last in bands if not set(down[first - 1:last]) & set(words)]:
+        return [f"openGrid rows: no answer reads down a column of {', '.join(bare)}"]
+    if (orders := row_orders(words, bands)) != 1:
+        return [f"openGrid rows: {orders} orders of the answers read one down a column of each group, so the order is not proved"]
+    return []
+
+
 def faults(puzzle):
     """What is wrong with an `openGrid` puzzle: its entries are the runs of its rows and name no line, its numbered lines
     are printed in the grid, and a solved line reads from its number the `way` the page says."""
@@ -3402,6 +3470,8 @@ def faults(puzzle):
         return out or bend_faults(puzzle)
     if way_of(puzzle) == "walk":
         return out or walk_faults(puzzle)
+    if way_of(puzzle) == "rows":
+        return out or row_faults(puzzle)
     if way_of(puzzle) == "cube":
         return out or cube_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):

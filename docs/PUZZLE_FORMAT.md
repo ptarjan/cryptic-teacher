@@ -910,6 +910,11 @@ order and for each line's choice of bent ways from where the one before ends (`o
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has
 the letters that agree at second visits pay for every walk from one number to the next (`open_grid.walk_faults`).
+`{"way": "rows"}` (Listener 1604): each answer fills a whole row of a square with no black, in an order the list does not give. The preamble has to say that
+one of the names reads down a column of each of three groups, and that each clue has "an anagram of the full name beginning at the beginning of a word or
+ending at the end of one". Each solved line states its `path`, a row; its letters are held to its clue; and its order has to be the only one that reads an
+answer down a column of each group (`open_grid.row_faults`).
+
 `{"way": "cube"}` (Listener 2165): the net of a cube, its numbers `marked` and `squareLabels` empty. A numbered line is a diagonal across a face from its
 number, or to it under a label such as `16R`; the lettered line after them has its letters, in any order, in the face's other squares. Each
 solved line states its `path`. Letters along borders that meet when the cube folds have to be the same, and a lettered line's order has to make more

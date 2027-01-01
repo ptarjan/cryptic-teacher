@@ -1197,6 +1197,36 @@ def test_two_fills_of_one_grid_put_a_letter_each_in_every_square():
     assert any("lines [2]" in why for why in open_grid.faults(once))
 
 
+def test_each_answer_fills_a_row_in_the_one_order_that_reads_answers_down():
+    """Listener 1604: the list gives no order, and three columns that read answers leave one."""
+    said = ("If the horses were arranged in a certain way one of the names appeared reading downwards in a column between 1 and 1, another between 2 and 2 "
+            "and another between 3 and 3. There is also an anagram of the full name beginning at the beginning of a word or ending at the end of one.")
+    laid = [("TEN", 2, "a net for fish"), ("BIT", 0, "a bait, Tib"), ("ICE", 1, "nice old man")]
+
+    def page(laid=laid, rows=("BIT", "ICE", "TEN"), **change):
+        return {"preamble": said, "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "rows"},
+                "squareLabels": [["1", "", ""], ["2", "", ""], ["3", "", ""]],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []}, "solution": row}
+                            for y, row in enumerate(rows)],
+                "offGrid": [{"label": str(k), "clue": {"text": text}, "solution": word, "path": f"0,{y} 1,{y} 2,{y}"}
+                            for k, (word, y, text) in enumerate(laid, 1)], **change}
+
+    def wrong(**change):
+        return [why for why in open_grid.faults(page(**change)) if "openGrid rows" in why]
+
+    assert wrong() == []
+    assert open_grid.mixed_in("BIT", "a bit") and open_grid.mixed_in("BIT", "orb it") and not open_grid.mixed_in("BIT", "habits")
+    assert "does not say" in wrong(preamble=said.replace("downwards", "upwards"))[0] and "does not say" in wrong(preamble=said.split(". ")[0])[0]
+    assert "not in the grid" in wrong(preamble=said.replace("3 and 3", "3 and 4"))[0]
+    assert "takes no" in wrong(openGrid={"way": "rows", "odd": 1})[0]
+    assert "holds no anagram of ICE" in wrong(laid=[*laid[:2], ("ICE", 1, "a cold thing")])[0]
+    assert "is not a whole row" in wrong(laid=[*laid[:2], ("ICE", 0, "nice old man")])[0]
+    assert "is not what row 2 reads" in wrong(laid=[*laid[:2], ("ICY", 1, "nice old man")])[0]
+    assert "no answer reads down" in wrong(laid=[("TEN", 1, "a net"), laid[1], ("ICE", 2, "nice")], rows=("BIT", "TEN", "ICE"))[0]
+    assert open_grid.row_orders(["BIT", "ICE", "TEN"], [(1, 1), (2, 2), (3, 3)]) == 1
+    assert open_grid.row_orders(["AAA", "AAA"], [(1, 1)]) == 0 and open_grid.row_orders(["AA", "AA"], [(1, 1)]) == 2
+
+
 def test_each_light_bends_once_and_ends_where_the_next_begins():
     """Listener 1430: a chain of lights from number to number, each with one bend, in a list of no order."""
     said = ("Every light changes direction once and only once. The last letter of each light is the initial letter of the next one. Numbers in the "

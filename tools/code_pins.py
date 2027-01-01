@@ -956,6 +956,10 @@ STANDS = {
     # no kept read or join changes. Reasoned, not measured on kept results.
     "55c536e2452e648c": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "57c53a3564422ecc": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's way `rows` (open_grid.row_faults, listener-1604): asked only of a puzzle with that way, which a typed page alone files, after its
+    # page is read. So no kept read or join changes. Reasoned, not measured on kept results.
+    "1fbcd88d32943010": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "af62c952922ee9d5": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 
