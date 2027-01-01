@@ -787,6 +787,18 @@ check("a mid-clue definition passes in a clue the reader guessed out of the list
 check("but in no more clues than the reader counted", "1 more than it allows" in placed(l1935, "settle"))
 check("and ids stand where the preamble does not go by place", "sits in the middle" in placed({**l1935, "preamble": "Eight clues are normal."}))
 
+# listener-495 UNTENDER: the clues are themselves anagrams, so where a definition stands among their words says nothing.
+l495 = {"preamble": "The original clues have, with the exception of a few words been turned into anagrams ; one word of the original "
+                    "has not infrequently become two words, but the reverse process has not been employed.",
+        "entries": [{"number": 12, "direction": "across", "length": 8,
+                     "clue": {"text": "Shout by an imp. Coil it in any stone. Inn serves."}}]}
+jumbled = lambda said, **page: "".join(apply_solution.check_definitions({**l495, **page}, {"12-across": said}))
+check("a mid-clue definition passes where the clues are anagrams", not jumbled("Coil it in any stone"))
+check("words the clue does not print are still refused there", "not words of the clue" in jumbled("South by implication"))
+for other in ("", "In six clues one word has been turned into an anagram.", "The clues are anagrams of their answers.",
+              "Some clues have been made into anagrams of the answers."):
+    check(f"but not under {other!r}", "sits in the middle" in jumbled("Coil it in any stone", preamble=other))
+
 # A scan that kept some of its answers is filled around them, never over them;
 # a previous model fill is not the paper's and may be replaced.
 part = {**hw, "solutions": {"origin": "published"},

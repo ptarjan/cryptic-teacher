@@ -151,12 +151,22 @@ DEFINITION_ANYWHERE = re.compile(
     r"(?:in|within)\s+the\s+clue(?:[-\s]+sentence)?\b")
 
 
+#: A preamble whose clues are themselves anagrams (Listener 495: "The original clues have, with the exception of a few words been
+#: turned into anagrams"): the printed words are out of their order, so the place of a definition among them says nothing. Not one
+#: whose clues hold a jumbled word, or are anagrams of their answers: those clues still read in order.
+CLUES_JUMBLED = re.compile(
+    r"(?is)\bclues\s+(?:have|had|were|are)\b[^.;]{0,60}?\b(?:been\s+)?(?:turned|made|converted|changed|transformed)\s+into\s+anagrams\b(?!\s+of\b)"
+    r"|\bclues\s+(?:have\s+(?:all\s+)?been|are\s+all|were\s+all)\s+anagrammed\b")
+
+
 def definition_anywhere(puzzle, eid):
     """Whether the definition of the clue `eid` is not held to an end of it: the preamble says each clue holds its
-    definition and a jumble of the answer's letters in running text (DEFINITION_ANYWHERE), or `preambleGrants`
+    definition and a jumble of the answer's letters in running text (DEFINITION_ANYWHERE), or that the clues are
+    themselves anagrams (CLUES_JUMBLED), or `preambleGrants`
     gives the entry `definitionAnywhere`, or `partnerClue`: a text that is two clues run together has its own
     definition ending where the partner's clue begins (Listener 2629)."""
-    return bool(DEFINITION_ANYWHERE.search((puzzle or {}).get("preamble") or "")) \
+    preamble = (puzzle or {}).get("preamble") or ""
+    return bool(DEFINITION_ANYWHERE.search(preamble) or CLUES_JUMBLED.search(preamble)) \
         or preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid) \
         or preamble_grants.allows(puzzle, preamble_grants.PARTNER_CLUE, eid)
 
