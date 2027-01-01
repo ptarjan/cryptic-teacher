@@ -53,6 +53,7 @@ import time
 import urllib.error
 import urllib.parse
 from pathlib import Path
+from xml.etree import ElementTree
 
 import downloads
 import media_manifest
@@ -344,7 +345,17 @@ def edition_dir(day):
     return Path(downloads.ARCHIVE_ORG) / EDITION_ITEM.format(day[:4]) / day
 
 
-def lay_out(day, item, leaves, count, pad=NATION_PAD):
+def viewer_page(scandata, leaf):
+    """The N of archive.org's /page/nN for leaf `leaf` of an item with scandata.xml `scandata`: its viewer counts only the
+    leaves in the access formats, and a bound volume leaves its leaf 0 out, so leaf 412 is n411. None for a leaf left out."""
+    out = set()
+    for page in ElementTree.fromstring(scandata).iter("page"):
+        if (page.findtext("addToAccessFormats") or "").strip().lower() == "false":
+            out.add(int(page.get("leafNum")))
+    return None if leaf in out else leaf - sum(1 for n in out if n < leaf)
+
+
+def lay_out(day, item, leaves, count, pad=NATION_PAD, scandata=None):
     """Write the edition dir of `day`: the leaves ({leaf: JPEG bytes}) of `item`, padded, in a hidden dir beside the
     editions that is renamed in whole, its pages.json written last and the edition recorded (media_manifest), and kept for
     the gaming PC, whose reader reads only its own disk (page_push.stage; fetch_unit sends it). Returns it."""
@@ -359,7 +370,8 @@ def lay_out(day, item, leaves, count, pad=NATION_PAD):
         jpeg, width, height = padded(data, pad)
         files[f"leaf_{leaf:04d}.jpg"] = jpeg
         pages.append({"leaf": leaf, "width": width, "height": height, "file": item})
-    url = f"https://archive.org/details/{item}/page/n{pages[0]['leaf']}/mode/1up"
+    shown = pages[0]["leaf"] if scandata is None else viewer_page(scandata, pages[0]["leaf"])
+    url = f"https://archive.org/details/{item}/page/n{shown}/mode/1up"
     files["pages.json"] = json.dumps({"item": parent.name, "edition": day, "date": day, "leaves": count,
                                       "crossword_pages": pages, "source": item, "pad": pad, "url": url}, indent=1).encode()
     for name, body in files.items():
@@ -519,6 +531,10 @@ def lay_out_volume(root, item, year):
         return "fetched"
     ids, _ = read_listing(root)
     pending = set(issue_days(ids or [], read_json(root / "index.json") or {})) - dealt_days(root)
+    scandata = scan_fetch.get(f"{base}_scandata.xml")
+    if not scandata:
+        log(f"{item}: no scandata, so no leaf's link is known")
+        return "failed"
     found = volume_issues(texts, year)
     laid, deferred = [], []
     for day, leaf in found:
@@ -531,7 +547,7 @@ def lay_out_volume(root, item, year):
         if not data:
             log(f"{item}: leaf {leaf} of {day} not served")
             continue
-        d = lay_out(day, item, {leaf: data}, len(texts), VOLUME_PAD)
+        d = lay_out(day, item, {leaf: data}, len(texts), VOLUME_PAD, scandata)
         scan_fetch.append_row(str(root), {"item": item, "date": day, "edition": f"{d.parent.name}/{d.name}", "leaves": [leaf],
                                           "count": len(texts), "by": "volume"})
         laid.append(day)

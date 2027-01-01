@@ -130,6 +130,17 @@ def test_padded_leaf_is_wider_and_as_tall():
     assert img.getpixel((img.width - 2, 30)) > 250 and img.getpixel((10, 30)) < 10
 
 
+def test_a_bound_volumes_link_is_the_viewers_page_not_the_leaf_number():
+    # nation176jannewy leaves its leaf 0 and its last leaf out of the access formats, so leaf 412 is the viewer's n411
+    def leaf(n, shown="true"):
+        return f'<page leafNum="{n}"><addToAccessFormats>{shown}</addToAccessFormats></page>'
+    scandata = ("<book><pageData>" + leaf(0, "false") + "".join(leaf(n) for n in range(1, 675)) + leaf(675, "false")
+                + "</pageData></book>").encode()
+    assert fns.viewer_page(scandata, 412) == 411
+    assert fns.viewer_page(scandata, 0) is None and fns.viewer_page(scandata, 675) is None
+    assert fns.viewer_page(b'<book><pageData><page leafNum="0"/></pageData></book>', 0) == 0
+
+
 def test_a_laid_out_issue_is_kept_for_the_gaming_pc_as_it_is_on_the_share():
     from PIL import Image
     buf = io.BytesIO()
