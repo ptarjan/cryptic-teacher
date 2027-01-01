@@ -142,8 +142,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "25 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "10-across": {
+    "answer": "SHELL",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LACE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "CHAFF",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SCAPEGALLOWS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -196,6 +224,67 @@
    "clue": {
     "text": "So cautious after Roman conspirator begins to get the bird",
     "enumeration": "9"
+   },
+   "solution": "CASSOWARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 12,
+       "note": "after says this part comes later than another, though the clue prints it first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "begins",
+         "at": 36,
+         "note": "begins says that only the opening stretch of a name is wanted, not all of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roman conspirator",
+         "at": 18,
+         "gives": "CASCA",
+         "note": "Casca was one of the plotters who killed Julius Caesar"
+        },
+        {
+         "gives": "CA"
+        }
+       ]
+      },
+      {
+       "words": "So",
+       "at": 0
+      },
+      {
+       "words": "cautious",
+       "at": 3,
+       "gives": "WARY",
+       "note": "someone wary is careful and on guard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker grows careful once a plotter in ancient Rome starts being booed off the stage.",
+     "walkthrough": "'Get the bird' is British theatre slang for being hissed by the audience; here the bird is a real one. Casca supplies only his first three letters.",
+     "definitionFit": "A cassowary is a large flightless bird of Australia and New Guinea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -245,6 +334,60 @@
    "clue": {
     "text": "Make narrow island in harsh, broken setting",
     "enumeration": "8"
+   },
+   "solution": "STRAITEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make narrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken setting",
+         "at": 29,
+         "note": "a broken setting is a surround whose letters have been knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harsh",
+         "at": 22,
+         "gives": "STERN",
+         "note": "stern means harsh or severe"
+        }
+       ]
+      },
+      {
+       "words": "island",
+       "at": 12,
+       "gives": "AIT",
+       "note": "an ait is a small island in a river, especially the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slender island is to be formed amid rugged, jagged scenery.",
+     "walkthrough": "'Narrow island' reads as one phrase, but 'narrow' belongs with 'Make' as a verb phrase.",
+     "definitionFit": "To straiten something is to restrict it or reduce its width, as in 'straitened circumstances'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "narrow"
+    }
    }
   },
   {
@@ -306,6 +449,77 @@
    "clue": {
     "text": "The insecticide — he's swallowed hantle, mixed, after forty winks",
     "enumeration": "11"
+   },
+   "solution": "NAPHTHALENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The insecticide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 48,
+       "note": "after says this part follows another, though the clue prints it first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forty winks",
+       "at": 54,
+       "gives": "NAP",
+       "note": "forty winks is a short sleep"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallowed",
+         "at": 23,
+         "note": "swallowed means one piece has taken another inside itself"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he's",
+         "at": 18,
+         "gives": "HE",
+         "note": "the 's stands for 'has' and only the pronoun gives letters"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "mixed",
+           "at": 41,
+           "note": "mixed tells you to stir the letters into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "hantle",
+           "at": 33
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has just woken from a doze and gulped down a concoction of bug killer.",
+     "walkthrough": "'Hantle' is a Scots word for a good many, but its meaning does not matter here; only its letters are used.",
+     "definitionFit": "Naphthalene is the chemical in traditional mothballs, used to kill clothes moths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallowed"
+    }
    }
   },
   {
@@ -359,6 +573,40 @@
    "clue": {
     "text": "Cataract could make law falter",
     "enumeration": "9"
+   },
+   "solution": "WATERFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cataract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 9,
+       "note": "could make says the letters can be rebuilt into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "law falter",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eye disease might cause the justice system to stumble.",
+     "walkthrough": "'Cataract' suggests clouded eyesight, but its older sense is a great rush of water over a drop.",
+     "definitionFit": "A cataract, in its geographical sense, is a large waterfall on a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cataract"
+    }
    }
   },
   {
@@ -408,6 +656,72 @@
    "clue": {
     "text": "Without resources shoots back, inside study has gone awry",
     "enumeration": "8"
+   },
+   "solution": "STRANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without resources",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 31,
+       "note": "inside places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means the piece is written from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shoots",
+         "at": 18,
+         "gives": "DARTS",
+         "note": "to dart is to shoot or move suddenly, so darts is shoots"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gone awry",
+         "at": 48,
+         "note": "gone awry means out of its proper order, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "study",
+         "at": 38,
+         "gives": "DEN",
+         "note": "a den is a private room for work or reading"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with no supplies returns fire after a research project goes wrong.",
+     "walkthrough": "'Shoots back' suggests returning gunfire; the shooting here is quick movement.",
+     "definitionFit": "A person left stranded has no money or means of getting away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shoots"
+    }
    }
   },
   {
@@ -481,6 +795,47 @@
    "clue": {
     "text": "Ahoy — chips ought to be upset, living on fish",
     "enumeration": "14"
+   },
+   "solution": "ICHTHYOPHAGOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "living on fish",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be upset",
+       "at": 19,
+       "note": "to be upset means to be overturned or disturbed, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ahoy",
+       "at": 0,
+       "note": "the first part of the letters to be rearranged"
+      },
+      {
+       "words": "chips ought",
+       "at": 7,
+       "note": "the rest of the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor's shout warns that the fries should be annoyed at a diet of seafood.",
+     "walkthrough": "Fish and chips are a British pairing, but only the chips are in the letter mixture. The word is built from Greek roots for fish and eating.",
+     "definitionFit": "Ichthyophagous is the learned adjective for people or animals that eat fish as their staple food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chips"
+    }
    }
   },
   {
@@ -530,6 +885,41 @@
    "clue": {
     "text": "Beginning to clean a ship's hull abounding in small stones",
     "enumeration": "8"
+   },
+   "solution": "GRAVELLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abounding in small stones",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beginning to clean a ship's hull",
+       "at": 0,
+       "gives": "GRAVE",
+       "note": "to grave a ship is to scrape its bottom and coat it with tar, as in a graving dock"
+      },
+      {
+       "words": "Beginning to clean a ship's hull",
+       "at": 0,
+       "gives": "LLY",
+       "note": "the clue describes only the opening of the word, so these last letters have no clue words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work starts on scraping a vessel whose bottom is encrusted with pebbles.",
+     "walkthrough": "The setter clues only the opening; the last three letters must come from the definition. The nautical verb survives in 'graving dock'.",
+     "definitionFit": "Ground that is gravelly is full of little pebbles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beginning"
+    }
    }
   },
   {
@@ -595,6 +985,12 @@
    "clue": {
     "text": "Branching via indicator",
     "enumeration": "12"
+   },
+   "solution": "DIVARICATION",
+   "annotationWithheld": {
+    "why": "Branching via indicator: 'via indicator' is an anagram of the answer DIVARICATION, but the only word that could signal the anagram is 'Branching', which is also the definition, so one word does two jobs",
+    "clue": "Branching via indicator",
+    "answer": "DIVARICATION"
    }
   },
   {
@@ -652,6 +1048,51 @@
    "clue": {
     "text": "Fibre, twisted and finished, favoured here",
     "enumeration": "10"
+   },
+   "solution": "BEFRIENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "favoured here",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 7,
+         "note": "twisted means bent out of shape, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fibre",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "finished",
+       "at": 19,
+       "gives": "ENDED",
+       "note": "something finished has ended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spun thread with its final treatment is the preferred material in this place.",
+     "walkthrough": "'Twisted and finished' sounds like two stages in making yarn, but each word does a separate job.",
+     "definitionFit": "Someone befriended has been shown favour and kindness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
    }
   },
   {
@@ -689,6 +1130,35 @@
    "clue": {
     "text": "What edifice could become if one hits it",
     "enumeration": "5"
+   },
+   "solution": "SHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What edifice could become if one hits it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What edifice could become if one hits it",
+       "at": 0,
+       "note": "'one' is a missile fired from a big gun, and the same word names a building reduced to its outer walls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may happen to a grand building if a person strikes it.",
+     "walkthrough": "'One' reads as 'a person', but it stands for the answer itself: the thing that does the damage and the ruin it leaves share a name.",
+     "definitionFit": "A building struck by an artillery shell may be left a shell, a gutted ruin with only its walls standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -738,6 +1208,40 @@
    "clue": {
     "text": "Hid today in a pickle like water",
     "enumeration": "8"
+   },
+   "solution": "HYDATOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like water",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a pickle",
+       "at": 10,
+       "note": "to be in a pickle is to be in a mess, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hid today",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was concealed in brine this very day, as though it were in water.",
+     "walkthrough": "'Pickle' suggests preserving liquid, which goes neatly with 'water'; the sense wanted is a muddle.",
+     "definitionFit": "Hydatoid is a rare adjective from Greek 'hydor', meaning watery or resembling water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pickle"
+    }
    }
   },
   {
@@ -771,6 +1275,29 @@
    "clue": {
     "text": "Delicate work used for trimming and making fast",
     "enumeration": "4"
+   },
+   "solution": "LACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delicate work",
+      "at": 0,
+      "meaning": "fine openwork fabric made by looping or twisting threads"
+     },
+     {
+      "text": "used for trimming and making fast",
+      "at": 14,
+      "meaning": "as an edging it decorates clothes, and as a cord it ties up a shoe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Making fast' means securing, not speeding up.",
+     "definitionFit": "Lace is a fine ornamental fabric that trims garments, and a lace is also the cord that fastens a shoe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -820,6 +1347,48 @@
    "clue": {
     "text": "Sirenian mammals consumed in spirits",
     "enumeration": "8"
+   },
+   "solution": "MANATEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sirenian mammals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spirits",
+       "at": 29,
+       "gives": "MANES",
+       "note": "the manes were the spirits of the dead in Roman religion"
+      },
+      {
+       "words": "consumed",
+       "at": 17,
+       "gives": "ATE",
+       "note": "consumed means ate, as of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sea creatures have been eaten after being preserved in alcohol.",
+     "walkthrough": "'Spirits' looks like alcohol, but these are ghosts: the Romans' deified souls of the dead.",
+     "definitionFit": "Manatees are sea cows, large plant-eating members of the order Sirenia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirits"
+    }
    }
   },
   {
@@ -861,6 +1430,39 @@
    "clue": {
     "text": "Gold offered to obtain song at dawn",
     "enumeration": "6"
+   },
+   "solution": "AUBADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song at dawn",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gold",
+       "at": 0,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "offered",
+       "at": 5,
+       "gives": "BADE",
+       "note": "bade is a past tense of bid, to make an offer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is ready to pay richly for a piece of early-morning music.",
+     "definitionFit": "An aubade is a piece of music or poem greeting the early morning, the counterpart of a serenade."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -898,6 +1500,41 @@
    "clue": {
     "text": "Whatever the fabric huckaback harbours this grub",
     "enumeration": "5"
+   },
+   "solution": "CHUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this grub",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "harbours",
+       "at": 30,
+       "note": "harbours means shelters, so the words hold the letters within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Whatever the fabric huckaback",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caterpillar is living in the towelling, no matter what sort of cloth it is.",
+     "walkthrough": "'Grub' beside a fabric suggests a cloth-eating larva, but it is food. Huckaback is a rough linen or cotton used for towels.",
+     "definitionFit": "Chuck is an informal word for food, as in the cowboys' chuck wagon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grub"
+    }
    }
   },
   {
@@ -935,6 +1572,46 @@
    "clue": {
     "text": "Rim component measuring about a yard inside",
     "enumeration": "5"
+   },
+   "solution": "FELLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rim component",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 37,
+       "note": "inside says that what is described lies within the word, not at its edges"
+      }
+     ],
+     "parts": [
+      {
+       "gives": "FY",
+       "note": "the clue describes only the inside of the word, so its first and last letters have no clue words"
+      },
+      {
+       "words": "measuring about a yard",
+       "at": 14,
+       "gives": "ELL",
+       "note": "an ell was an old cloth measure, 45 inches in England and 37 in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A part of a wheel's edge is roughly three feet long on its inner side.",
+     "walkthrough": "The setter clues only what lies within the word; the first and last letters must come from the definition.",
+     "definitionFit": "A felly is one of the curved wooden sections that make up the edge of a spoked wheel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yard"
+    }
    }
   },
   {
@@ -984,6 +1661,39 @@
    "clue": {
     "text": "Sail thou deviously like mist or fume",
     "enumeration": "8"
+   },
+   "solution": "HALITOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like mist or fume",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "deviously",
+       "at": 10,
+       "note": "deviously means by a roundabout route, so the letters take a different course"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sail thou",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mariner is urged to steer a sly course, slipping along like vapour.",
+     "definitionFit": "Halitous means vaporous; it comes from the Latin for breath, as does halitosis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sail"
+    }
    }
   },
   {
@@ -1025,6 +1735,46 @@
    "clue": {
     "text": "As to that going around, it's a menace",
     "enumeration": "6"
+   },
+   "solution": "THREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a menace",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going around",
+       "at": 11,
+       "note": "going around means one word surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 6
+      },
+      {
+       "words": "As to",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Concerning that bug everybody is catching, it is dangerous.",
+     "walkthrough": "'Going around' suggests an illness that is spreading.",
+     "definitionFit": "A threat is a person or thing likely to cause harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -1062,6 +1812,29 @@
    "clue": {
     "text": "Worthless matter to make a joke of",
     "enumeration": "5"
+   },
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worthless matter",
+      "at": 0,
+      "meaning": "the husks thrown away when grain is threshed, and so any rubbish"
+     },
+     {
+      "text": "make a joke of",
+      "at": 20,
+      "meaning": "to tease someone in a good-humoured way"
+     }
+    ],
+    "explanation": {
+     "surface": "A trivial subject is fit only to be laughed at.",
+     "definitionFit": "Chaff is the husk separated from wheat, hence rubbish; to chaff someone is to tease them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -1103,6 +1876,58 @@
    "clue": {
     "text": "He begins to limp badly making toast",
     "enumeration": "6"
+   },
+   "solution": "HEALTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "toast",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "begins to",
+       "at": 3,
+       "note": "begins says that this piece stands at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 18,
+         "note": "badly means wrongly, so the letters are put in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "limp",
+         "at": 13,
+         "gives": "HALT",
+         "note": "to halt is an old word for walking lamely, as in 'the halt and the lame'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man hurts his leg while clumsily browning some bread.",
+     "walkthrough": "'Making toast' sounds like breakfast, but this toast is drunk, not eaten.",
+     "definitionFit": "'Health', short for 'good health', is what drinkers wish each other as they raise a glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toast"
+    }
    }
   },
   {
@@ -1136,6 +1961,42 @@
    "clue": {
     "text": "Loyal people all show it",
     "enumeration": "4"
+   },
+   "solution": "LEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loyal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "show it",
+       "at": 17,
+       "note": "to show something is to have it on display, so it can be seen among the letters of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people all",
+       "at": 6,
+       "gives": "LEAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every faithful citizen makes that allegiance plain.",
+     "walkthrough": "'Loyal people' reads as one phrase, but the two words do different jobs.",
+     "definitionFit": "Leal is a Scots and literary word for faithful, as in 'the land o' the leal'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "people"
+    }
    }
   },
   {
@@ -1197,6 +2058,53 @@
    "clue": {
     "text": "Transmitter's broken, and I'm sorry for faculty to make lucky finds",
     "enumeration": "11"
+   },
+   "solution": "SERENDIPITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "faculty to make lucky finds",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 14,
+         "note": "broken means in pieces, so the letters are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Transmitter's",
+         "at": 0,
+         "gives": "SENDER",
+         "note": "a transmitter is a sender of signals"
+        }
+       ]
+      },
+      {
+       "words": "I'm sorry",
+       "at": 26,
+       "gives": "IPITY",
+       "note": "to be sorry for someone is to pity them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone apologises to a college department about a radio set that has stopped working.",
+     "walkthrough": "'I'm sorry for' sounds like an apology, but the feeling is compassion. The word was coined by Horace Walpole in 1754.",
+     "definitionFit": "Serendipity is the knack of making happy discoveries by accident."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faculty"
+    }
    }
   },
   {
@@ -1262,6 +2170,34 @@
    "clue": {
     "text": "A criminal who was lucky not to swing",
     "enumeration": "12"
+   },
+   "solution": "SCAPEGALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A criminal who was lucky not to swing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A criminal who was lucky not to swing",
+       "at": 0,
+       "note": "to swing is slang for to be hanged, so this is a villain who avoided execution"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Swing' suggests playgrounds or dancing, but it is slang for dying at the end of a rope.",
+     "definitionFit": "A scapegallows is someone who has escaped hanging though deserving it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swing"
+    }
    }
   },
   {
@@ -1323,6 +2259,80 @@
    "clue": {
     "text": "Recognize accent in reverse; a precious stone inside for former supreme council",
     "enumeration": "11"
+   },
+   "solution": "WITENAGEMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former supreme council",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Recognize",
+       "at": 0,
+       "gives": "WIT",
+       "note": "wit is an old verb meaning to know or be aware of, as in 'to wit'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 46,
+         "note": "inside places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "in reverse",
+           "at": 17,
+           "note": "in reverse means the piece is written from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "accent",
+           "at": 10,
+           "gives": "TONE",
+           "note": "tone can mean accent, a manner of speaking"
+          }
+         ]
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 29
+          },
+          {
+           "words": "precious stone",
+           "at": 31,
+           "gives": "GEM",
+           "note": "a gem is a precious stone"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A backwards voice is identified, and a jewel is hidden in the chamber of a bygone ruling body.",
+     "walkthrough": "The verb meaning 'know' survives in the phrase 'to wit'.",
+     "definitionFit": "The witenagemot was the national assembly that advised the Anglo-Saxon kings of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accent"
+    }
    }
   },
   {
@@ -1380,6 +2390,41 @@
    "clue": {
     "text": "Bird monarch — an inappropriate name for the pekan",
     "enumeration": "10"
+   },
+   "solution": "KINGFISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "monarch",
+       "at": 5,
+       "gives": "KING",
+       "note": "a king is a monarch"
+      },
+      {
+       "words": "an inappropriate name for the pekan",
+       "at": 15,
+       "gives": "FISHER",
+       "note": "the pekan is a North American marten also called the fisher, though it seldom catches fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal bird has been given a name that does not suit it.",
+     "walkthrough": "'Bird monarch' suggests an eagle, or a species called the monarch; take the words separately.",
+     "definitionFit": "A kingfisher is a brightly coloured bird that dives for its food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "monarch"
+    }
    }
   }
  ]
