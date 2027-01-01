@@ -93,6 +93,10 @@ ROMAN = dict(zip("I II III IV V VI VII VIII IX X XI XII".split(), range(1, 13)))
 #: comprise the 26 letters of the alphabet in an order to be determined", Listener 4263).
 INDEX_LIGHTS = re.compile(r"\bthe\s+indexing\s+row\s+and\s+column\s+(?:\([^()]*\)\s+)?comprise\b", re.IGNORECASE)
 
+#: The columns at the grid's two sides, which no clue is for ("the film's main star (S) and director (D) placed in the
+#: unclued columns constituting the film clip's edges", Listener 3361).
+EDGE_COLUMNS = re.compile(r"\bthe\s+un-?clued\s+columns\s+(?:constituting|forming)\s+(?:[^\s.;,]+\s+){1,4}edges\b", re.IGNORECASE)
+
 
 def unclued_said(text):
     """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
@@ -107,6 +111,8 @@ def unclued_said(text):
         counts = {ROMAN[m[1].upper()] * number(m[2])}
     if not counts and (one := the_unclued(text)):
         return len(one), None
+    if not counts and EDGE_COLUMNS.search(text):
+        return 2, None
     if not counts and re.search(r"\bun-?clued\b", text, re.IGNORECASE):
         return None, UNCOUNTED
     if not counts and INDEX_LIGHTS.search(text):
@@ -259,11 +265,20 @@ def as_said(preamble, lines):
     return [{**{k: v for k, v in line.items() if k != "clue"}, **said, "clue": line["clue"]} for line in lines] if said else lines
 
 
+def spare_twos(preamble, lines):
+    """Whether a page may leave its runs of two squares with no clue and say nothing of them, so that its clue `lines` are
+    to account for every longer light: each line prints a count and none is 2, or the preamble counts the lights left
+    unclued by the columns at the grid's sides (EDGE_COLUMNS) and no line prints a count."""
+    counts = [sum(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) for line in lines]
+    return all(counts) and 2 not in counts or not any(counts) and bool(EDGE_COLUMNS.search(" ".join(str(preamble or "").split())))
+
+
 def untallied(preamble, lines, lights):
     """Why the page itself does not bear out the `lights` ([(number, way, length)]) of a grid that no clue is numbered for,
     or None. It does where it says how many lights it has and the grid has them, each way or under each number; or where
     every one of the clue `lines` prints a count, and the counts are the lengths of the lights; or where its words and the
-    longer words they make are the lights (words_make_longer)."""
+    longer words they make are the lights (words_make_longer); or where it leaves the columns at its two sides unclued
+    (EDGE_COLUMNS), two lights down longer than any other, and every other light is a line's."""
     text = " ".join(str(preamble or "").split())
     if said := ACROSS_AND_DOWN.search(text):
         ways = [sum(way == each for _, way, _ in lights) for each in ("across", "down")]
@@ -288,6 +303,10 @@ def untallied(preamble, lines, lights):
         return loose_misfit(preamble, lines, [size for _, _, size in lights])
     if words_make_longer(text, len(lines), [size for _, _, size in lights]):
         return None
+    if EDGE_COLUMNS.search(text):
+        down = [size for _, way, size in lights if way == "down"]
+        return loose_misfit(preamble, lines, [size for size in sizes if size != 2 or not spare_twos(preamble, lines)]) if down.count(max(down, default=0)) == 2 else \
+            "its two side columns are not its two longest lights down, where the preamble leaves them unclued"
     return "no clue has a light's number, and nothing the page says counts its lights"
 
 

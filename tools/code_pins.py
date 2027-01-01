@@ -1204,6 +1204,11 @@ STANDS = {
     # An answer in the page's own grid needs no workedOut mark, and a narrowing radius is named at its rim: both judge a filed key or board, and no scan's read or join changes.
     "b885d6ddd639cf9e": "74ef668daee939d5",  # the readKey: laptop_ocr.read_key, warm_first
     "5ceccd7727c43efa": "3dc12571dc3ff8dc",  # file_gale_listener's join_key
+    # unclued_counts counts the two side columns a preamble leaves unclued (Listener 3361), and file_typed_pages keeps the signs
+    # printed in a diagram whose bars are the solvers (3654): only typed pages with those words or rows come there;
+    # loose_uncounted asks what it asked before of every other page. Reasoned, not measured.
+    "42c558803b84c208": "74ef668daee939d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "54327d1f89876ca9": "3dc12571dc3ff8dc",  # file_gale_listener's join_key
 }
 
 

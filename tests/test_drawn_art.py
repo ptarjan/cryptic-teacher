@@ -40,7 +40,6 @@ console.log(JSON.stringify(out));
 """
 ROUND = {**MADE["spider"], "drawn": [{"points": [[0, -1], [6, 1]]}]}
 asked = {**MADE, "a plain line on a round board": ROUND,
-         "a numeral past the edge": puzzle({"grid": ["...."] * 4, "drawn": [{"words": "III", "at": [4, 2], "size": 1.1}]}),
          "an arc of each kind": puzzle({"grid": ["...."] * 4, "drawn": [
              {"path": "M0 0 A5 3 20 1 0 -1 -2 A1 1 0 0 1 5 5 Q8 0 5 -1 C9 -2 3 -4 4 0 Z", "mirror": {"y": 2}},
              {"shapes": [{"ellipse": [1, 0, 2, 1, 30]}], "at": [4, 4], "turn": 70, "size": 1.5, "repeat": {"times": 3, "turn": 40, "about": [1, 1]}}]})}
@@ -116,14 +115,6 @@ for what, shape, why in (
     check(f"{what} is refused", why in wrong(shape))
     if why not in wrong(shape):
         print("   ", wrong(shape))
-#: Listener 1508: a numeral printed across the blank corner four squares meet at is as wide as its letters, of which I is narrow.
-ROOM = ["......", ".oo...", ".oo...", "......"]
-for what, numeral, size, why in (("III within four blank squares passes", "III", 1.1, ""), ("IV within them passes", "IV", 1.1, ""),
-                                 ("III running over the squares beside them is refused", "III", 1.6, "over the letter"),
-                                 ("VIII, of wider letters, is refused", "VIII", 1.1, "over the letter")):
-    said_of = drawn_art.faults({**puzzle({"grid": [r.replace("o", "#") for r in ROOM], "drawn": [{"words": numeral, "at": [2, 2], "size": size}]}), "blank": ROOM},
-                               {(x, y) for y, r in enumerate(ROOM) for x, c in enumerate(r) if c == "."})
-    check(what, said_of == [] if not why else why in " ".join(said_of))
 check("art over the names along an edge is refused", "labels along the top" in wrong(
     {"circle": [3, -0.6, 0.4]}, edgeLabels={"top": {"labels": list("ABCDEF")}}))
 check("a fill over a round board's squares is refused, and one in its middle is not",

@@ -4871,7 +4871,7 @@ def loose_suspect(fa, puzzle):
 
 def loose_uncounted(puzzle):
     """Why the lights of a page whose every clue is a loose line are not those its lines and preamble make (loose_misfit), or
-    None. The Listener prints no clue for some words of two letters: where every line prints its count and none is 2, such
+    None. The Listener prints no clue for some words of two letters: where the lines show it (unclued_counts.spare_twos), such
     lights are filed as ones the page has no clue for, and the lines must account for all the others."""
     bare = [e for e in puzzle["entries"] if "lines" in e["clue"]]
     if len(bare) != len(puzzle["entries"]):
@@ -4881,9 +4881,8 @@ def loose_uncounted(puzzle):
     # blanks of a verse that the page gives no number are lights all the same, filed as "unclued" (Listener 3496)
     sizes = [e["length"] for e in bare] + [len(u["cells"]) for u in puzzle.get("unclued") or () if unclued_counts.blanks_said(preamble, lines)]
     why = unclued_counts.loose_misfit(preamble, lines, sizes, altered)
-    counts = [sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines]
     short = [e for e in bare if e["length"] == 2]
-    if why and short and all(counts) and 2 not in counts:
+    if why and short and unclued_counts.spare_twos(preamble, lines):
         why = unclued_counts.loose_misfit(preamble, lines, [e["length"] for e in bare if e["length"] != 2], altered)
         if not why:
             for e in short:
@@ -10374,6 +10373,19 @@ def blank_rows(ours, typed, solution, barred):
     return rows, None
 
 
+def bars_are_solvers(loose, clues, seen):
+    """Whether a page of `loose` clue lines alone (none in `clues`) leaves every bar to the solver, as its rows `seen` of the
+    shape table say: what its diagram prints names no light of the grid as typed."""
+    return bool(loose) and not clues and "barsToAdd" in (shape_values(seen or {})[0] or {})
+
+
+def unread_numbers(paths, carried):
+    """Why the readers' .numbers files `paths` are not all among the `carried`, or None: numbers_of has none for a file with
+    a line it cannot read, and an open grid would be filed without what it prints."""
+    typed = [p for p in paths if p.is_file() and p.read_text(encoding="utf-8").strip()]
+    return "held: printed numbers: a line is not a number, a letter or a sign, its row and its column" if len(carried) < len(typed) else None
+
+
 def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, settled=None):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
@@ -11473,7 +11485,7 @@ def main(argv=None):
             return [{**grid_told[pid]["numbers"], **grid_told[pid]["beyond"]} or None] * 2
         if in_lists(pid):  # each list's own, which name no light alone
             return [None] * len(pages[pid])
-        return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in grid_folders(args.readings, pages[pid], stem_of[pid]).values()]
+        return [numbers_of(d / f"{stem_of[pid]}.numbers", pid in seen_open()) for d in grid_folders(args.readings, pages[pid], stem_of[pid]).values()]
 
     def running_text(pid, stem, line, lists):
         """Whether page `pid` is one running text whose cites name its lights on the grid of its --grids `line`, and each
@@ -12683,7 +12695,9 @@ def main(argv=None):
         if letters:
             letters = letters, marks
         by_way = bar_paths.RUN_AS_INDICATED.search(preamble or "")  # its lights are laid by their names and counts, below
-        if not by_way and (formed := printed_form(
+        # a diagram whose bars are the solver's, its clues all loose, is the open grid below: what it prints numbers no light
+        unbarred = pid in seen_open() and bars_are_solvers(loose, laid["clues"], cache["shapes"].get(pid))
+        if not by_way and not unbarred and (formed := printed_form(
                 fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
                 by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others)):
             puzzle, under, why = formed
@@ -12728,6 +12742,7 @@ def main(argv=None):
                 if blank and not why and carried and (len(carried) < 2 or any(v != carried[0] for v in carried)):
                     why = "held: printed numbers: two readers do not type them alike"
                 if blank or why:
+                    why = why or unread_numbers([d / f"{stem_of[pid]}.numbers" for d in pages[pid].values()], carried)
                     if not why:
                         body, why = open_puzzle(blank, carried[0] if carried else {}, {}, preamble, opened[pid], settled=loose)
                     if not why:

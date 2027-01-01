@@ -35,6 +35,25 @@ def test_an_open_grid_may_print_signs_that_name_no_clue():
         assert signs(bad) == (None, None), bad
 
 
+def test_a_label_of_letters_and_a_figure_is_kept_and_one_unread_holds_the_page():
+    # the kings and queens of Listener 3654, two of them in its first square
+    assert signs("W3 0 0\nM2 0 0\nJa1 0 7\n")[0] == {(0, 0): "M2 W3", (0, 7): "Ja1"}
+    with tempfile.TemporaryDirectory() as tmp:
+        paths = [Path(tmp, name) for name in ("a.numbers", "b.numbers", "none.numbers")]
+        paths[0].write_text("Ja1 0 7\n", encoding="utf-8")
+        paths[1].write_text("W3 M2 0 0\n", encoding="utf-8")
+        carried = [n for p in paths if (n := typed_forms.numbers_of(p, pairs=True))]
+        assert len(carried) == 1 and ft.unread_numbers([paths[0], paths[2]], carried) is None
+        assert ft.unread_numbers(paths, carried).startswith("held: printed numbers")
+
+
+def test_a_diagram_whose_bars_are_the_solvers():
+    seen = {"barsToAdd": [True, True]}
+    assert ft.bars_are_solvers([{}], {}, seen)
+    assert not ft.bars_are_solvers([{}], {"1-across": {}}, seen) and not ft.bars_are_solvers([], {}, seen)
+    assert not ft.bars_are_solvers([{}], {}, None)
+
+
 def test_plain_numbers_are_still_read_as_names():
     assert signs("1 0 0\n2 0 0\n") == (None, None)      # a square with two numbers and no sign: one is mistyped
     assert signs("1,16 0 0\n")[0] == {(0, 0): "1 16"}

@@ -386,6 +386,21 @@ def test_the_lights_of_word_squares_and_of_clues_side_by_side():
     assert untallied(three, clue(0, 0), lights([5, 4, 4], [5, 5, 4]))
 
 
+def test_the_unclued_columns_at_the_sides_are_two_lights():
+    said = "The star and director are placed in the unclued columns constituting the film clip's edges."   # Listener 3361
+    lines = [{"clue": {"text": "A film"}} for _ in range(5)]
+    lights = [(1, "across", 6), (4, "across", 6), (2, "down", 4), (3, "down", 5), (5, "across", 3), (1, "down", 7), (6, "down", 7)]
+    twos = [(7, "across", 2), (8, "across", 2)]
+    assert unclued_counts.unclued_said(said) == (2, None)
+    assert untallied(said, lines, lights) is None and untallied(said, lines, lights + twos) is None
+    assert untallied(said, lines, lights[1:]) and untallied(said, lines, lights + [(9, "across", 3)])
+    assert "two side columns" in untallied(said, lines, [*lights[:-1], (6, "down", 6)])
+    assert untallied("The star is placed in an unclued column.", lines, lights)
+    assert unclued_counts.spare_twos(said, lines) and not unclued_counts.spare_twos("", lines)
+    counted = [{"clue": {"text": "A film", "enumeration": n}} for n in ("5", "4")]
+    assert unclued_counts.spare_twos("", counted) and not unclued_counts.spare_twos("", [*counted, {"clue": {"enumeration": "2"}}])
+
+
 def test_a_count_of_the_word_clued_is_no_lights_length():
     # Listener 1727: a line clues one partner of a firm, with its count, and the other is entered
     lines = [{"clue": {"text": "Clue", "enumeration": str(n)}} for n in (5, 3)]
