@@ -123,9 +123,9 @@ def file_counts(rows):
 
 def index_counts(puzzles):
     """file_counts() of index rows (puzzles/index.json's "puzzles"), whose
-    hasSolutions and annotated are the same tests progress_record.puzzle_row()
-    applies to the files (puzzle_io.puzzle_is_solved / puzzle_is_annotated)."""
-    return file_counts((p["series"], p.get("hasSolutions"), p.get("annotated")) for p in puzzles)
+    hasSolutions, annotated and quotations are the same tests progress_record.puzzle_row()
+    applies to the files (puzzle_io.puzzle_is_solved / hints_complete)."""
+    return file_counts((p["series"], p.get("hasSolutions"), p.get("annotated") or p.get("quotations")) for p in puzzles)
 
 
 def own(row):

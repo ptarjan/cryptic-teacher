@@ -3809,6 +3809,28 @@ def check_high_figures(puzzle, flags):
         flags.append(("SHAPE", pid, "highFigures: no answer holds a figure above nine: drop the flag"))
 
 
+def check_quotations(puzzle, flags):
+    """`quotations` (a quotation quiz) marks a puzzle complete with no hint, so it must be one: no clue is annotated, and
+    every clue shows the gap its answer left. The gap is a dash, or the numbers of the light's squares (Listener 1672):
+    in the quotation's words, or, where they head it, in the light's `route` alone."""
+    if "quotations" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    if puzzle["quotations"] is not True:
+        flags.append(("SHAPE", pid, f"quotations is true or absent, never {puzzle['quotations']!r}"))
+    if "numeric" in puzzle:
+        flags.append(("SHAPE", pid, "quotations beside numeric: the clues are quotations or sums, not both"))
+    holders = groups.clue_holders(puzzle)
+    if hinted := [cid for cid, item in holders if item.get("annotation")]:
+        flags.append(("SHAPE", pid, f"quotations: {', '.join(hinted)} has an annotation, so the clues are not all quotations: drop the flag"))
+    clued = [(cid, item, (item.get("clue") or {}).get("text") or "") for cid, item in holders]
+    clued = [(cid, item, text) for cid, item, text in clued if text.strip()]
+    if not clued:
+        flags.append(("SHAPE", pid, "quotations: no clue has words"))
+    elif whole := [cid for cid, item, text in clued if "\N{EM DASH}" not in text and not item.get("route")]:
+        flags.append(("SHAPE", pid, f"quotations: {', '.join(whole)} shows no gap, so it may be a clue with wordplay"))
+
+
 def lone_symbols(puzzle):
     """The squares whose symbol two crossing answers do not both give: [(x, y)], for a puzzle of plain lights."""
     given = {}
@@ -4002,6 +4024,7 @@ def check_puzzle(puzzle, today, flags):
     check_letters_as_numbers(puzzle, flags)
     check_numeric(puzzle, flags)
     check_high_figures(puzzle, flags)
+    check_quotations(puzzle, flags)
     check_symbols(puzzle, flags)
     check_alphabet(puzzle, flags)
     check_respelt(puzzle, flags)

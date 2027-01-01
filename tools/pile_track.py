@@ -297,7 +297,7 @@ def stage(puzzle):
     import puzzle_io  # slow, so only where commits came
     entries, solved = puzzle["entries"], puzzle_io.puzzle_is_solved(puzzle)
     return (sum(bool(e.get("solution")) for e in entries), sum(bool(e.get("annotation")) for e in entries),
-            solved, solved and puzzle_io.puzzle_is_annotated(puzzle))
+            solved, solved and puzzle_io.hints_complete(puzzle))
 
 
 def commit_events(old, new):

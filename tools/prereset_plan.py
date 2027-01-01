@@ -206,9 +206,11 @@ LAST = ["canberra", "listener"]
 def row_hold(row):
     """Why the index row alone keeps an unhinted puzzle out of the queue, None when it does not. backlog() leaves
     out exactly these, and print_backlog names them with this reason."""
-    from puzzle_io import cold_solvable, takes_no_hints
+    from puzzle_io import cold_solvable, quotation_quiz, takes_no_hints
     if not series.is_cryptic(row["series"]):
         return "not a cryptic series"
+    if quotation_quiz(row):
+        return "a quotation quiz, which takes no hints"
     if takes_no_hints(row):
         return "numerical, parked"
     if row.get("awaitsPreamble"):

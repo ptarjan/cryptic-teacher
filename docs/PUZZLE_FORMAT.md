@@ -332,6 +332,13 @@ clued answer's `from` (Listener 4248: an unclued 4468 across 4FLUSH, 4BYTWO, 6AI
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, whose clues are sums (`source_rows.number_clues`), or whose preamble plainly says every entry is a number (`source_rows.numbers_stated`, which reads "Numbers written thus: 4A.56A are to be read as one number" so too, Listener 937), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues or the preamble whichever reader files the puzzle. A numerical that neither shows gets it from its fill, when every light takes bare figures and every crossing agrees (`apply_solution.figures_throughout`, Listeners 1023, 2499); before that it needs it set by hand. `highFigures` beside it, "A-F" or "X", says the squares also hold figures above nine, in the preamble's own words ("a digit being any of 0-9 or A-F", Listener 4321; "figures comprise two each of 1, 8 and X", Listener 1547): `puzzle_write.prepared` sets it from them, and `puzzle_integrity.check_high_figures` refuses it without them. Where the clues of a numerical lead to "words of the indicated length" (Listener 2987), its counts are those words' and no light's (`source_rows.words_counted`): the length check passes them over and the site prints "(clued words: 7)".
 
+A quotation quiz (`quotations: true`) has for every clue a quotation with the answer left out, to be named and not worked
+out (Listeners 1396, Virgil, and 1672, Aeschylus). No clue has a definition or wordplay, so the puzzle is complete without
+hints: no hint queue takes it (`puzzle_io.takes_no_hints`), no check waits for hints on it, and the progress page counts it
+done (`puzzle_io.hints_complete`), while its page still says "answers only". It is a person's to set. `puzzle_integrity.check_quotations`
+refuses it beside `numeric`, on a puzzle with an annotation, and where a clue shows no gap: a dash, or the numbers of its
+light's squares (`route`).
+
 A puzzle whose clues are sums on answers that are words or squares files `sums`, a person's to set, `words` the preamble's own that say so
 (`tools/letter_sums.py`). `{"in": "letters"}`: a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408: "Twice a
 mediæval weapon"). `{"in": "squares"}`: a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023, "4356"

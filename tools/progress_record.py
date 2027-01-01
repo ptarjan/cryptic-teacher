@@ -66,10 +66,10 @@ def puzzle_row(path):
         series = series_meta.parse_id(p["id"])[0]
     got = p["source"]["acquiredOn"]
     sol = p.get("solutions") or {}
-    # The index's own tests (hasSolutions, annotated), so a night's row and the
+    # The index's own tests (hasSolutions, annotated or quotations), so a night's row and the
     # page build's overlay (progress.index_counts) count the same puzzles.
     solved = max(got, sol.get("date") or got) if puzzle_io.puzzle_is_solved(p) else None
-    return p["id"], series, got, solved, puzzle_io.puzzle_is_annotated(p)
+    return p["id"], series, got, solved, puzzle_io.hints_complete(p)
 
 
 #: Wall-clock seconds a night spends re-deriving rows that are only stale (their

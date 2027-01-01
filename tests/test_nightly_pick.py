@@ -11,6 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import annotate_check
 import prereset_plan
+import progress
+import puzzle_integrity
 import puzzle_io
 from _check import detailed_got as check, fails
 
@@ -34,7 +36,8 @@ rows = [row("cryptic-9002", "2030-06-14"),                      # fresh
         row("cryptic-8006", "2029-12-03", hasSolutions=False),
         row("cryptic-8007", "2029-12-04", annotated=True),
         row("cryptic-8008", "2029-12-05"),                      # blocked
-        row("listener-3776", "2030-06-14", numeric=True)]       # a numerical: no hints, however new
+        row("listener-3776", "2030-06-14", numeric=True),       # a numerical: no hints, however new
+        row("listener-1396", "2030-06-14", quotations=True)]    # a quotation quiz: none either
 
 with tempfile.TemporaryDirectory() as sand:
     (Path(sand) / "puzzles").mkdir()
@@ -64,5 +67,37 @@ check("the same clue without `numeric` is owed a hint",
 bare = {**numerical, "entries": [{**numerical["entries"][0], "clue": {"text": "(13)"}}]}
 check("a bare number is a numerical's clue, so its puzzle is not done (Listener 1916)",
       not puzzle_io.puzzle_is_annotated(bare) and puzzle_io.puzzle_is_annotated({k: v for k, v in bare.items() if k != "numeric"}))
+
+quiz = {**words, "quotations": True, "entries": [{**words["entries"][0], "solution": "ARMA", "clue": {"text": "\u2014\u2014 virumque cano."}}]}
+check("the burn leaves a quotation quiz out", prereset_plan.row_hold(quiz) == "a quotation quiz, which takes no hints", prereset_plan.row_hold(quiz))
+check("a quotation quiz owes no hint", annotate_check.nothing_due(quiz) and not annotate_check.unhinted(quiz))
+check("and is complete without one, though no hint is shown for it",
+      puzzle_io.hints_complete(quiz) and not puzzle_io.puzzle_is_annotated(quiz))
+unmarked = {k: v for k, v in quiz.items() if k != "quotations"}
+check("the same quotation unmarked is not complete", not puzzle_io.hints_complete(unmarked) and annotate_check.unhinted(unmarked) == {"1-across"})
+solved = {"series": "listener", "hasSolutions": True, "annotated": False}
+check("the progress page counts a quiz's row done, and no other unhinted row",
+      progress.index_counts([{**solved, "quotations": True}, solved, {**solved, "numeric": True}]) == {"listener": [3, 3, 1]})
+
+
+def quotation_flags(puzzle):
+    flags = []
+    puzzle_integrity.check_quotations(puzzle, flags)
+    return [why for _, _, why in flags]
+
+
+def reclued(text, **more):
+    return {**quiz, "entries": quiz["entries"] + [{**quiz["entries"][0], "number": 2, "clue": {"text": text}, **more}]}
+
+
+check("a dash, or the light's squares at the head of the quotation, is its gap",
+      not quotation_flags(quiz) and not quotation_flags(reclued("virumque cano.", route="13, 3, 41, 30")), quotation_flags(quiz))
+for what, wrong, said in (("a clue with no gap", reclued("Limb in a mob of people"), "2-across shows no gap"),
+                          ("a hinted clue", reclued("\u2014 cano", annotation={"wp": "x"}), "2-across has an annotation"),
+                          ("a numerical", {**quiz, "numeric": True}, "beside numeric"),
+                          ("a puzzle with no clues", {**quiz, "entries": []}, "no clue has words"),
+                          ("a mark that is not true", {**quiz, "quotations": "Virgil"}, "true or absent")):
+    got = quotation_flags(wrong)
+    check(f"`quotations` is refused on {what}", len(got) == 1 and said in got[0], got)
 
 sys.exit(1 if fails else 0)

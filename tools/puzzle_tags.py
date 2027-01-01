@@ -292,6 +292,7 @@ KEY_TAGS = {
         "board": "shaped-grid",
         "printed": "letters-given",
         "numeric": "numerical",
+        "quotations": NO_TAG + "only that its clues are quotations with a word left out; two puzzles",
         "squaresHold": NO_TAG + "a kind of numerical, which has a tag",
         "highFigures": NO_TAG + "a kind of numerical, which has a tag",
         "sums": NO_TAG + "a way its clues are read; three puzzles of one setter, and one more",

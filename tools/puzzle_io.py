@@ -443,8 +443,21 @@ def clues_by_id(puzzle):
 def takes_no_hints(puzzle):
     """Whether `puzzle` (a puzzle file or its index row) is owed no hint, and no solve a hint would follow: a
     numerical (`numeric`), whose answers are numbers and whose clues are arithmetic, with no definition or wordplay
-    for an annotation to hold. Every picker and annotate_check's --unhinted and --nothing-due ask here."""
-    return puzzle.get("numeric") is True
+    for an annotation to hold; or a quotation quiz (`quotations`), whose clues are quotations with a word left out.
+    Every picker and annotate_check's --unhinted and --nothing-due ask here."""
+    return puzzle.get("numeric") is True or quotation_quiz(puzzle)
+
+
+def quotation_quiz(puzzle):
+    """Whether `puzzle` (a file or its index row) is marked `quotations` (puzzle_integrity.check_quotations): it is
+    complete with no hint, and the progress page counts it so (hints_complete)."""
+    return puzzle.get("quotations") is True
+
+
+def hints_complete(puzzle):
+    """Whether the progress page counts a puzzle file as hinted: every clue that can hold a hint has one
+    (puzzle_is_annotated, the index's `annotated`), or no clue of it can (quotation_quiz)."""
+    return quotation_quiz(puzzle) or puzzle_is_annotated(puzzle)
 
 
 def unannotated(puzzle, every=False):

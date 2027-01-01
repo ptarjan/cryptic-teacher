@@ -1123,6 +1123,9 @@ STANDS = {
     # the results stand under.
     "36225ed02294bd4d": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "0751c83e59d8ce03": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # The quotation quiz mark (quotations: true) in puzzle_io, puzzle_integrity and the index: no reading of a page changes.
+    "f92ade0e52293170": "6a06546dcb656d52",  # the readKey: laptop_ocr.read_key, warm_first
+    "c69561e9f0fd651c": "f44cef662d82fe8f",  # file_gale_listener's join_key
 }
 
 

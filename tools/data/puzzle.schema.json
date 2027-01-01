@@ -1772,6 +1772,10 @@
    "description": "Every answer is a number, one digit to a square (a numerical: Listener No 111). Solutions are 0-9, not A-Z (fetch_puzzle.is_grid_answer); app.js types digits into the grid and raises a phone's number pad; puzzle_tags tags it `numerical`; puzzle_style calls it straight, so the hint queue takes it last and its ladder has no wordplay rungs.",
    "const": true
   },
+  "quotations": {
+   "description": "Every clue is a quotation with the answer left out of it (a quotation quiz: Listeners 1396, 1672), so none has a definition or wordplay and the puzzle is complete without hints: puzzle_io.takes_no_hints keeps it out of every hint queue, progress.index_counts counts it done, puzzle_style calls it straight. A person's to set; refused beside `numeric`, on a puzzle with an annotation, or where a clue shows no gap (puzzle_integrity.check_quotations).",
+   "const": true
+  },
   "highFigures": {
    "description": "A numerical whose squares also hold figures above nine, as its preamble says: A-F (hexadecimal, Listener 4321) or X for ten (Listener 1547). Set by puzzle_write.prepared from the preamble; refused without `numeric`, without the words, or where no answer of a solved puzzle holds one (puzzle_integrity.check_high_figures).",
    "enum": ["A-F", "X"]

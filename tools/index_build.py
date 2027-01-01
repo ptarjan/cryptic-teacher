@@ -130,6 +130,8 @@ def index_row(path):
         # digits): the annotation pickers leave it out, since wordplay reads an
         # answer as A-Z only (wordplay.letters), so no hint can be checked.
         **({"numeric": True} if p.get("numeric") is True else {}),
+        # Likewise only on a quotation quiz (puzzle_io.takes_no_hints): progress.index_counts counts it complete.
+        **({"quotations": True} if p.get("quotations") is True else {}),
         # Clue coverage, written ONLY where some clue is unreadable: absent
         # means every entry carries a clue, which is nearly every puzzle. The
         # browser downloads all of index.js, so a field that would say "28 of

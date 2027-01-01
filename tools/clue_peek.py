@@ -81,6 +81,8 @@ def try_wp(puzzle, eid, wp):
         return _unknown(puzzle, eid)
     if puzzle.get("numeric") is True:
         return f"{eid} {e.get('solution')}: every answer of this puzzle is a number (`numeric`), and it takes no hints: nothing is due here"
+    if puzzle.get("quotations") is True:
+        return f"{eid} {e.get('solution')}: every clue of this puzzle is a quotation with a word left out (`quotations`), and it takes no hints: nothing is due here"
     clue = (e.get("clue") or {}).get("text") or ""
     # a linked answer ("22-across, 5-down") is the lights joined, as apply/check read it
     answer = (annotation.display_answer(e, puzzle) if e.get("solution") else "") or ""
