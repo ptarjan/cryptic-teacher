@@ -9361,6 +9361,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
     unplaced = own or way in ("plain", "either", "edge", "sum") and not counted
     bare = by_edge or unplaced or way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
+    if way == "coordinates":    # its other labels are two letters of the answers of these (label_squares.page_faults)
+        named &= {*printed}
     if way == "heading":    # those of its lines that start at a number
         loose_ones = open_grid.free_lines({"openGrid": said, "offGrid": lines})
         named = {re.sub(r"(?<=\d)[a-z*]$", "", item.get("label") or "") or None

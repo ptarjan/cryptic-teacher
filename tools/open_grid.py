@@ -27,6 +27,7 @@ import full_squares
 import grid_parts
 import hexameters
 import kept_letters
+import label_squares
 import preamble_grants
 import unclued_counts
 from unclued_counts import COUNT, NUMBER_WORDS, number
@@ -40,7 +41,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", label_squares.WAY)
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -1266,6 +1267,16 @@ def text_cites(puzzle):
     return list(dict.fromkeys(name for item, _ in headings(puzzle) for name in CITE_LIKE.findall(item["clue"].get("text") or "")))
 
 
+def word_names(puzzle):
+    """The names whose words a solved page records in `openGrid.words`, and a fill gives as "<name>-word": those in a `sum` page's
+    running text, and the groups and squares that the preamble of a `coordinates` page names. []: a page with no such words."""
+    if "openGrid" not in puzzle:
+        return []
+    if way_of(puzzle) == label_squares.WAY:
+        return label_squares.word_names(puzzle)
+    return text_cites(puzzle) if way_of(puzzle) == "sum" and puzzle.get("runningClues") is True else []
+
+
 def sum_faults(puzzle):
     """What is wrong with a `sum` page (Listener 1371): its rows are the suits of a pack, each square a card, and each line's label
     names the squares whose cards add up to its word, A=1 to Z=26 (CARDS). In a solved puzzle every row is a whole suit. A page of
@@ -2345,6 +2356,23 @@ def centred_faults(puzzle, letters):
     return unproved(names, laid, sum(own), own)
 
 
+def coordinate_faults(puzzle):
+    """What is wrong with a `coordinates` page (label_squares): its lines prove the fill by their crossings with one another, and
+    so do the lines and the preamble's groups together, each group letter a crossing only where it is a check."""
+    solved = all(row.get("solution") for row in [*puzzle["entries"], *(item for _, item in off_grid(puzzle))])
+    if out := label_squares.page_faults(puzzle):
+        return out
+    if not solved:
+        return [f"openGrid {label_squares.WAY}: `words` are of a solved page"] if "words" in puzzle["openGrid"] and not any(
+            e.get("solution") for e in puzzle["entries"]) else []
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    out, lines, grouped = label_squares.laid_lines(puzzle, lambda at, n: runs("heading", at, n, size, True, None, puzzle.get("bars")))
+    if out:
+        return out
+    return unproved(*lines[:2], sum(lines[2]), lines[2]) or unproved(
+        *(one + more for one, more in zip(lines[:2], grouped)), sum(lines[2]) + sum(grouped[2]), lines[2] + grouped[2])
+
+
 def crossed_faults(puzzle, letters):
     """What is wrong with the solved lines of a CROSSED page over the grid's `letters` {square: what it holds, "" empty}."""
     held = [(item, squares) for (_, item), squares in zip(off_grid(puzzle), begins(puzzle)) if not unlaid(item)]
@@ -2769,14 +2797,16 @@ def faults(puzzle):
             or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
         out.append("openGrid: its rows are not numbered in reading order, each once")
     out += named_faults(puzzle)
-    if isinstance(puzzle["openGrid"], dict) and "words" in puzzle["openGrid"] and way_of(puzzle) != "sum":
-        out.append("openGrid: `words` are of a `sum` page")
+    if isinstance(puzzle["openGrid"], dict) and "words" in puzzle["openGrid"] and way_of(puzzle) not in ("sum", label_squares.WAY):
+        out.append(f"openGrid: `words` are of a `sum` page or a `{label_squares.WAY}` one")
     if isinstance(puzzle["openGrid"], dict) and "solvedBars" in puzzle["openGrid"] and way_of(puzzle) != "joined":
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
         out.append("openGrid: `elided` is of a `feet` page")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
+    if way_of(puzzle) == label_squares.WAY:
+        return out or coordinate_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):
         return out or diagram_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)

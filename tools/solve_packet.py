@@ -37,6 +37,7 @@ import preamble_grants
 import shared_signs
 import groups
 import known_grids
+import label_squares
 import letter_sums
 import lettered
 import puzzle_paths
@@ -229,6 +230,10 @@ OPEN_WAYS = {
             "A clue's label is the turns made before it, a disc each from the outer one in (2L: two squares anticlockwise; 1R: "
             "one clockwise), on from where the clue above left them; the first clue's discs stand as given. Each answer then "
             "reads inwards under the arrow, past the squares left empty.",
+    "coordinates": "The clues whose numbers the grid prints are its edges: the answer of one that reads down gives a letter to each row, "
+                   "that of one that reads across a letter to each column, as far as the next edge. Any other label is a row's letter and "
+                   "a column's, and its answer starts at that square and reads across or down. A letter twice in an edge names more "
+                   "squares than one, and the page may have a label's two letters the other way about.",
     "feet": "Each numbered line is a hexameter: its answers, run together, cut in six feet. The dactyls, three letters each, fill the rows "
             "in order; the spondees, two letters each, fill the columns in order, each column from the top. The lines lose a few "
             "letters by elision, which spell a word the preamble names. Give each answer whole, and each row's letters.",
@@ -438,6 +443,10 @@ def open_way(puzzle):
         names = open_grid.text_cites(puzzle)
         said += (f" The labels stand inside the text, each in place of the one word whose letters add up to its cards. Give each of the {len(names)} "
                  f"words by its label, \"{names[0]}{open_grid.WORD_KEY}\": \"HELD\", with no definition; the text itself has no answer.")
+    if open_grid.way_of(puzzle) == label_squares.WAY and len(names := label_squares.word_names(puzzle)) > 1:
+        said += (f" The groups of squares in the preamble, a row's letter and then a column's, each spell a word. Give those words in the order printed, \"{names[0]}"
+                 f"{open_grid.WORD_KEY}\", \"{names[1]}{open_grid.WORD_KEY}\" and so on, and each word that it says starts at a square by that square, "
+                 f"\"{names[-1]}{open_grid.WORD_KEY}\", each in capitals with no definition.")
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
     if apart := open_grid.diagrams(puzzle):

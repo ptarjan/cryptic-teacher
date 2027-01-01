@@ -930,6 +930,10 @@ STANDS = {
     # in `asPrinted` and of what two readers typed. No read of a scan or join changes.
     "bc201f8093406e39": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "174a541549aefd8b": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's way `coordinates` (label_squares, through open_grid and apply_solution, listener-2086): asked only of a puzzle with
+    # that key, which a typed page alone files, after its page is read. So no read or join changes. Reasoned, not measured on kept results.
+    "da57f14801f74a68": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "a2ab635a6afc3f82": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

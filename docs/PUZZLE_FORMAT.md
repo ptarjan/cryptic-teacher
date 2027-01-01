@@ -866,6 +866,16 @@ sixth a spondee, and a word ends after the first letter of the third or fourth. 
 lines lose. The counts have to come to twice the squares and those letters, and a solved page has to scan so throughout, each printed number
 (`marked`) where its line's first dactyl or spondee begins (`tools/hexameters.py`).
 
+`{"way": "coordinates"}` (Listener 2086): the clues whose numbers the diagram prints are its edges, and the preamble says that letter
+positions can be ascertained from them for the columns and rows. An edge's answer that reads down gives a letter to each row, one that
+reads across a letter to each column, and a square has those of the edges nearest to it. Every other clue's `label` is two such
+letters, and its answer starts at a square they name, in either order, and reads right or down. The preamble also names squares by these letters,
+row first: groups that each spell a word of one text or its title, and words that start at one square each. A solved page records them as
+`words` beside `way`, `{"1": "THIMBLES", ... "SL": "WALRUS"}`, the groups by their place in the preamble, which a fill gives as `"1-word": "THIMBLES"`
+and `"SL-word": "WALRUS"`. They have to be of one of the texts in `label_squares.TEXTS`. Each line costs the layings its label leaves, no
+fewer, and a group's letter counts as a crossing only where a line runs through every square its pair could name; the
+lines have to be proved without the groups and again with them (`label_squares.laid_lines`).
+
 `{"way": "joined"}` (Listener 832): the page prints no bar (`barsToAdd`) and only a few of the numbers (`marked`), and a clue's `label` is, as
 printed, the lights its answer is cut into: "33-38A-24A", or "37U-33A-34A" for one that starts backwards. B is an across light reversed
 and U a down one, as the preamble has to say, and a first number with no letter is of the list it is in. The count has a part for each light. A solved page has

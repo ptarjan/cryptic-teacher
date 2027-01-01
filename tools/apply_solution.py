@@ -2646,13 +2646,13 @@ def loose_fill(puzzle, fill):
             return puzzle, [f"{', '.join(odd)}: an unclued entry gives its \"answer\" and its \"path\""]
         puzzle["uncluedPaths"] = [{"solution": as_held(puzzle, v["answer"]), "path": v["path"]} for v in given]
         filled["uncluedPaths"] = copy.deepcopy(puzzle["uncluedPaths"])
-    # The words for the squares a running text names ("2S-C-word") are no light and no line either.
+    # The words for the squares a running text names ("2S-C-word"), or a preamble ("SL-word"), are no light and no line either.
     if worded := [k for k in fill if k.endswith(open_grid.WORD_KEY)]:
-        if open_grid.way_of(puzzle) != "sum" or puzzle.get("runningClues") is not True:
-            return puzzle, [f"{', '.join(worded)}: only the squares that a running text names have a word"]
+        if not (names := open_grid.word_names(puzzle)):
+            return puzzle, [f"{', '.join(worded)}: only the squares that a running text names have a word, or those a preamble names by co-ordinates"]
         given = {k: fill.pop(k) for k in worded}
         said = {k.removesuffix(open_grid.WORD_KEY): normalise((v.get("answer") if isinstance(v, dict) else v) or "") for k, v in given.items()}
-        puzzle["openGrid"] = {**puzzle["openGrid"], "words": {name: said.pop(name) for name in open_grid.text_cites(puzzle) if name in said} | said}
+        puzzle["openGrid"] = {**puzzle["openGrid"], "words": {name: said.pop(name) for name in names if name in said} | said}
         filled["openGrid"] = copy.deepcopy(puzzle["openGrid"])
     if stated and not any("path" in item for _, item in groups.off_grid(filled)):
         # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
