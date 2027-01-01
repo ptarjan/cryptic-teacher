@@ -124,6 +124,32 @@ def test_a_text_that_does_not_fit_the_bars_from_one_corner_alone_is_refused():
         assert why in open_grid.faults(told(STORY.replace(was, now)))[0]
 
 
+def marked_story(text="In 1 (4) I met 2R (3) at 1DR (4).", preamble="The lights not clued in the tale are places. R. = reversed.", **marks):
+    puzzle = told()
+    lights = barred_lights.runs(puzzle)[0]
+    both = next(run[0] for run in lights["across"] if len(run) == 4 and any(d[0] == run[0] and len(d) == 4 for d in lights["down"]))
+    down = next(run[0] for run in lights["down"] if len(run) == 3 and run[0] not in {a[0] for a in lights["across"]})
+    at = {"1": both, "2": down, **marks}
+    return {**puzzle, "preamble": preamble, "marked": [{"x": x, "y": y, "text": n} for n, (x, y) in at.items()],
+            "offGrid": [{"noAnswer": True, "clue": {"text": text}}]}
+
+
+def test_a_text_that_cites_the_printed_numbers_is_held_to_them():
+    good = marked_story("In 1A (4) I met 2R (3) at 1DR (4).")
+    assert open_grid.faults(good) == []
+    assert "printed in the diagram" in solve_packet.open_way(good) and "yours to find" not in solve_packet.open_way(good)
+    assert open_grid.faults(marked_story("In 1A (2-2) I met '2-2 (3-3)!' at 1D (4).")) == []   # hyphened, and said twice over
+    assert "1 of the 3 lights" in open_grid.faults(marked_story("In 1A (2-3) I met 2 (3) at 1D (4)."))[0]
+    for wrong, why in [
+        (marked_story("In 1A (4) I met 2R (4)."), "1 of the 2 lights the text cites do not fit"),
+        (marked_story(), "1 of the 3 lights"),   # 1 is two lights, and the cite does not say which
+        (marked_story("In 1A (4) I stayed."), "cites no light at 2"),
+        (marked_story("In 1A (4) I met 2R (3).", "R. = reversed."), "the preamble does not say so"),
+        (marked_story("In 1A (4) I met 2R (3).", "The lights not clued in the tale are places."), "1 of the 2 lights"),
+    ]:
+        assert why in open_grid.faults(wrong)[0]
+
+
 def test_both_ends_of_a_row_agree_and_a_light_has_a_first_square():
     assert "column 4" in refused(lambda: told(edged=["...b..", *EDGED[1:]]))
     assert "no bar anywhere along row 1" in open_grid.faults(told(edged=["......"] * 6))[0]

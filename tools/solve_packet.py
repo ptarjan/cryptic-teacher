@@ -549,7 +549,8 @@ def open_way(puzzle):
             said += " There are more runs of two squares than clues of two letters: any of them may have no clue."
         if puzzle.get("runningClues"):
             said += (" The clues are in the text, each cited by its light's number and length; \"(=57)\" is the answer of light 57 again. "
-                     "The numbers go in reading order from a corner that is yours to find: along its row and over the edge, then the row beneath, the top row after the last.")
+                     + ("The numbers are those printed in the diagram; a light that starts where none is printed has no clue in the text." if puzzle.get("marked") else
+                        "The numbers go in reading order from a corner that is yours to find: along its row and over the edge, then the row beneath, the top row after the last."))
     if open_grid.way_of(puzzle) == "sum" and puzzle.get("runningClues"):
         names = open_grid.text_cites(puzzle)
         said += (f" The labels stand inside the text, each in place of the one word whose letters add up to its cards. Give each of the {len(names)} "

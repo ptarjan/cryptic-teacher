@@ -928,7 +928,8 @@ first square and is refused. The clues of such a page may be one running text (`
 numbers the diagram does not print: "23 (4)", "18A (2)", or "68A (=57)" for a light with the answer of 57. The numbers go in reading
 order from a corner the solver finds: along its row and on over the edge, then the row beneath, the top row coming after the last. The cites
 have to fit one such numbering and no other, no light of three squares or more may go uncited, and as the public file is what a reader's
-browser gets, neither the numbers nor that corner is in it. The text is all of the page's (Listener 1334 has no preamble: `.note.txt` has the title and setter alone).
+browser gets, neither the numbers nor that corner is in it. Where the diagram does print the numbers (Listener 1790) they are `marked`, and each cite has to fit the light
+that starts there; a light that starts at no number, or goes uncited, is one the preamble says is "not clued". The text is all of the page's (Listener 1334 has no preamble: `.note.txt` has the title and setter alone).
 Rows of `listener_open_eye.tsv`: `plain barred spare-twos`, the preamble's words beside it, or `either wraps barred`, with no words where the preamble does
 not speak of it. The `.grid` of a page that is `barred` and `wraps` has a line more above it and a column more before it, for the bars on
 its top edge (`b`, else `.`) and its left (`r`, else `.`): both ends of every row and column have to agree. `"morse": true` beside `plain` is a page whose diagram is a cross at each corner of its squares and nothing else

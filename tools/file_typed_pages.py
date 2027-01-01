@@ -10989,6 +10989,14 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
     if any(o[1] != first[1] for o in others):
         return None, "held: the readers differ on the printed numbers"
     rows, numbers = first[:2]
+    # a story typed whole in the .loose lines: what a reader cut from it under the numbers it cites is that text again
+    if told and loose and loose[0] and all(line.get("noAnswer") for line in loose[0]):
+        def words(text):    # a reader types the counts, "(5)" or "(4, 3)", apart from the words
+            return squashed(re.sub(r"\([\d,\s-]+\)", " ", text or ""))
+        whole = words(" ".join(line["clue"]["text"] for line in loose[0]))
+        if cut := [k for t in typed.values() for k, c in t["clues"].items() if words(c.get("clue")) not in whole]:
+            return None, f"held: clues in running text: what a reader typed at {cut[:5]} is not in the .loose lines"
+        typed = {name: {**t, "clues": {}} for name, t in typed.items()}
     if len({frozenset(t["clues"]) for t in typed.values()}) != 1:
         return None, "held: the readers name different clues"
     keys = {k: f"{i}-across" for i, k in enumerate(next(iter(typed.values()))["clues"], 1)}

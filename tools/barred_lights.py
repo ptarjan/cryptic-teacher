@@ -5,6 +5,7 @@ edge unless a bar stands there, `r` in the last column of `bars` or `b` in the l
 Where the clues are a list, its counts must be the runs' lengths (list_faults). Where they are one running text that cites its lights
 by number (Listener 1334), the numbers go in reading order from a corner the solver has to find, on over the edges: the counts must
 fit from one corner and no other (story_faults), and no file says which, as the public file is what a reader's browser gets.
+Where the diagram prints the numbers (`marked`, Listener 1790), the cites are held to those (marked_faults).
 
 A `joined` page (Listener 832) prints neither: the solver adds every bar, and a clue's label names the lights its answer is cut
 into, in order (joined_faults)."""
@@ -18,6 +19,14 @@ from groups import cells, off_grid
 
 #: "68A (=57)": this light has the answer of that one.
 SAME = re.compile(r"(?<![\d,.])(\d{1,2})\s?([AD])?\s?\(=\s?(\d{1,2})\s?([AD])?\)")
+#: A page's key to an R after a number that only says the light reads backwards, across or down: "R. = reversed", "19R (3)", "2DR (3)".
+REVERSED = re.compile(r"(?<![\w.])R\.?\s*=\s*reversed\b", re.I)
+AFTER_R = re.compile(r"(?<![\d,.])(\d{1,2}[AD]?)R(?![A-Za-z])")
+#: A light's answer said twice over, each time with its count, "35-35 (3-3)"; and one of hyphened words, "13 (2-2)".
+TWICE = re.compile(r"(?<![\d,.])(\d{1,2}[AD]?)-\1 \((\d+)-\2\)")
+HYPHENED = re.compile(r"\((\d+(?:-\d+)+)\)")
+#: The preamble's own word that the story leaves some lights out.
+NOT_CLUED = re.compile(r"\b[Tt]he lights not clued in the \w+")
 WAY = {"A": "across", "D": "down", "": None, None: None}
 #: The label of a line of a `joined` page: the numbers of its lights, each with its way, "33-38A-24A" or "37U-33A-34A". The first may
 #: leave its way to the list it is in; B is an across light read backwards, U a down one.
@@ -138,12 +147,42 @@ def misfits(lights, cited, same):
     return bad, named
 
 
+def marked_faults(puzzle, lights):
+    """What is wrong with the lights a running text cites by the numbers that the diagram prints (`marked`): a number printed twice, or
+    where no light starts, or that no cite names, or a cite that is no light of its length. A light of three squares or more that no
+    cite names is one the preamble says is not clued (NOT_CLUED)."""
+    text, words = " ".join(item["clue"]["text"] for item in puzzle["offGrid"]), puzzle.get("preamble") or ""
+    text = HYPHENED.sub(lambda m: f"({sum(map(int, m[1].split('-')))})", TWICE.sub(r"\1 (\2)", text))
+    cited, same = told(AFTER_R.sub(r"\1", text) if REVERSED.search(words) else text)
+    begins, at = {}, {}
+    for way, found in lights.items():
+        for run in found:
+            begins.setdefault(run[0], {})[way] = run
+    for mark in puzzle["marked"]:
+        sq, n = (mark["x"], mark["y"]), str(mark["text"])
+        if not n.isdigit() or int(n) in at or sq not in begins:
+            return [f"openGrid: {n!r} is printed in {sq}, and is not the one number of a square where a light starts"]
+        at[int(n)] = begins[sq]
+    bad, named = misfits(at, cited, same)
+    if bad:
+        return [f"openGrid: {bad} of the {len(cited) + len(same)} lights the text cites do not fit the bars at the printed numbers"]
+    if idle := sorted(set(at) - {n for n, _ in named}):
+        return [f"openGrid: the text cites no light at {', '.join(map(str, idle[:5]))}"]
+    of = {tuple(run) for run in named.values()}
+    left = [run for found in lights.values() for run in found if len(run) > 2 and tuple(run) not in of]
+    if left and not NOT_CLUED.search(words):
+        return [f"openGrid: the text cites no light of {len(left)} runs of three squares or more, and the preamble does not say so"]
+    return []
+
+
 def story_faults(puzzle, lights, letters):
     """What is wrong with the lights a running text cites: they fit the grid from no corner, or number it several ways, or leave out a light of
     three squares or more; or a solved grid has two answers where the text says one."""
     cited, same = told(" ".join(item["clue"]["text"] for item in puzzle["offGrid"]))
     if not cited:
         return ["openGrid: the running text cites no light by its number and length"]
+    if puzzle.get("marked"):
+        return marked_faults(puzzle, lights)
     size = puzzle["dimensions"]
     corners = [(x, y) for y in range(size["rows"]) for x in range(size["cols"])]
     ways = {json.dumps(sorted(at.items())): (at, first) for first in corners for at in [numbered(puzzle, lights, first)]}   # corners that number it alike are one

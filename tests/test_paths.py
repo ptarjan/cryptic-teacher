@@ -580,6 +580,21 @@ check("so does a number that starts no light", "clue 9 of one list with no Acros
     {**{k: c for k, c in LISTED_AS.items() if k != "4"}, "9": ("Fourth", "2")}, ONEWAY)[1]))
 
 
+def storied(cut):
+    """Why grid_puzzle holds an open page whose two readers typed one story whole, and one of whom typed `cut` from it by number."""
+    story = [[{"noAnswer": True, "clue": {"text": "We sailed off in a battered old 1 (3) and met a 2 (4) at sea."}}]] * 2
+    page = {"one": {"clues": {"1": {"clue": "We sailed off in a battered old 1", "enum": "3"}}, "preamble": "Other words."},
+            "two": {"clues": {"1": {"clue": "We sailed off in a battered old 1", "enum": "3"}, "1-2": {"clue": cut, "enum": "4"}},
+                    "preamble": "Other words."}}
+    return file_typed_pages.grid_puzzle(file_gale_listener, READING, page, dict.fromkeys(page, (["...."] * 4, None, {})), story,
+                                        ("The lights run either way.", "either"))[1]
+
+
+check("what readers cut from a story under its numbers is that story again", "has not the words" in (storied("1 and met a 2 at sea.") or ""),
+      storied("1 and met a 2 at sea."))
+check("and words the story has not hold the page", "typed at ['1-2'] is not in the .loose lines" in (storied("and met a 2 ashore") or ""))
+
+
 def unprinted_page(*missing):
     """grid_puzzle of ONEWAY's named clues, whose reader n types 4-down as having no clue where `missing`[n] says so."""
     typed = {name: {"clues": {k: {"missing": True} if k == "4-down" and gone else {"clue": text, "enum": count}
