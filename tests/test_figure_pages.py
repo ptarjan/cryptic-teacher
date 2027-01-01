@@ -714,4 +714,28 @@ for name, why, change in (
     check(f"{name} is a fault", why in wall_of(**change), wall_of(**change))
 held("a second clue before its first", page(["a-across-2", *names[1:]], said), row, "is no clue of a row or a column")
 
+# Petals out from the centre, black wedges between them, and lights round three of the rings.
+said = ("Answers are to be written clockwise, and do not all start at the same point. The clue letter does not indicate the start.\n"
+        "Answers to the petal lights radiate from the centre of the diagram, and the clue number is therefore at the end of the required word.")
+counts = {"A": "48, 17 Words", "B": "24", "C": "12"}
+
+
+def petals(counts, said):
+    typed = page([*counts, *map(str, range(1, 25))], said)
+    for k, clue in typed["clues"].items():
+        clue["enum"] = counts.get(k) or str(figure_pages.PETALS[int(k) - 1])
+    return typed
+
+
+row = {"flower": {"petals": figure_pages.PETALS, "circles": {"A": [1, 1], "B": [4, 18], "C": [6, 9]}}}
+body = passes("petals and rings", petals(counts, said), row)
+by = {e["label"]: e for e in body["entries"]}
+check("a petal is read from the centre and its start is told", cells(by["2"]) == [(1, y) for y in range(5)] and "2-down" in body["startHidden"]["told"])
+check("a ring is a light round its squares", [by[k]["length"] for k in "ABC"] == [48, 24, 12])
+check("a count of words stays in the clue", by["A"]["clue"] == {"text": "Clue A (17 Words)", "enumeration": "48"}, by["A"]["clue"])
+check("a letter or number is in the square that prints it", [(t, x, y) for y, r in enumerate(body["squareLabels"]) for x, t in enumerate(r) if t in ("1", "A", "B", "C")]
+      == [("C", 8, 0), ("B", 17, 0), ("A", 0, 6), ("1", 0, 7)], body["squareLabels"])
+held("a ring whose count is not its squares", petals({**counts, "B": "23"}, said), row, "its ring 24 squares")
+held("a page that does not say petals start at the centre", petals(counts, said.replace("radiate from", "run to")), row, "petals are read from the centre")
+
 sys.exit(1 if fails else 0)

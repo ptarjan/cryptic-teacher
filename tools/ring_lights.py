@@ -483,11 +483,15 @@ SQUARES = {"numbersSpell": "the numbered squares", "sidesSpell": "the outer squa
 START_DRAWN = re.compile(r"\bstarting\s+(?:cell|square|hexagon)s?\s+and\s+(?:the\s+)?directions?\s+of\s+entry\s+(?:is|are)\s+(?:indicated|shown|given)\b", re.I)
 
 
+#: "Petal lights radiate from the centre" (Listener 1042): those begin there, and the others go round.
+FROM_CENTRE = re.compile(r"\blights\s+radiate\s+from\s+the\s+centre\b", re.I)
+
+
 def drawn_start_faults(puzzle, rule, printed):
     """What is wrong with the lights whose start the page draws (`told`) and those that do not close on themselves (`open`)."""
     out, every = [], {entry_id(e): groups.cells(e) for e in puzzle["entries"]}
     thick = rule.get("way") == "clockwise" and re.search(r"\bbeginning\s+at\s+the\s+thick(?:er)?\s+radi(?:i|us)\b", printed, re.I)
-    drawn = "way" not in rule and START_DRAWN.search(printed)
+    drawn = "way" not in rule and START_DRAWN.search(printed) or FROM_CENTRE.search(printed)
     if "told" in rule and (rule.get("squares") != "light" or not rule["told"] or not set(rule["told"]) < set(every) or not (thick or drawn)):
         out.append("startHidden.told lists the lights, and not all of them, whose start the page draws and its preamble speaks of, of a page whose lights go round squares of their own, "
                    "`clockwise` or as the page draws")

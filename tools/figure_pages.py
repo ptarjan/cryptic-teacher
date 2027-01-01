@@ -7,7 +7,7 @@ four faces folded out; `patches`, regions between thick lines cut into spaces by
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
 `cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `hexagons`, upright
 columns of them, some grey; `masonry`, a wall with a hole; `lettered`, lettered
-cells that each hold a number. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+cells that each hold a number; `flower`, petals out from the centre and lights round some of its rings. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -1384,13 +1384,84 @@ def hexagons(clues, preamble, spec, board, size, made):
             "offGrid": [{"label": name.upper(), "clue": worded(clue)} for name, clue in clues.items()]}
 
 
+# --- a flower of petals in rings ---------------------------------------------------------------------------------------
+
+#: How long the petals may be, by where they stand: four reach the disc round the centre, the others between even places the ring round that, the rest five rings.
+PETALS = [8, 5, 7, 5, 7, 5] * 4
+#: The rings that are lights, from the rim in, with how many squares each has: a ring of petals alone, or of the squares between them as well.
+CIRCULAR = {1: 48, 4: 24, 6: 12}
+
+
+def flower_board(spec):
+    """`petals`, how many squares each of 24 has, clockwise from the top; `circles`, {letter: [ring from the rim in from 0, the petal the letter is
+    printed in]}. Petal n is column n, from the centre out, and the last row is the squares of the second ring between petals: so a petal
+    is one column and no circular light one row. Petals narrow to the centre between black wedges."""
+    if spec.get("petals") != PETALS or sorted(ring for ring, _ in spec["circles"].values()) != sorted(CIRCULAR):
+        raise Held("a `flower` is laid for petals of 8, 5, 7, 5, 7 and 5 squares four times round, and circular lights in its rings 1, 4 and 6")
+    spot = lambda out, turn: [round(out * math.sin(math.radians(turn)), 3), round(-out * math.cos(math.radians(turn)), 3)]
+    arc = lambda out, a, b: [spot(out, a + (b - a) * k / 6) for k in range(7)]
+    round_by = lambda times: [{"times": times, "turn": 360 / times, "about": [0, 0]}]
+    edge = math.sqrt(1.5 ** 2 - .25)   # where an arm's side meets the disc's circle
+    lines = [{"circle": [0, 0, k + 1.5]} for k in range(8)]
+    for ends, times in (((spot(8.5, 3.75), spot(6.5, 3.75)), 48), ((spot(6.5, 3.75), spot(4.5, 7.5)), 24), ((spot(6.5, 11.25), spot(4.5, 7.5)), 24),
+                        ((spot(4.5, 7.5), spot(3.5, 7.5)), 24), ((spot(3.5, 7.5), spot(2.5, 15)), 12), ((spot(3.5, 22.5), spot(2.5, 15)), 12),
+                        ((spot(2.5, 15), spot(1.5, 15)), 12), (([-.5, -round(edge, 3)], [-.5, -.5]), 4), (([.5, -round(edge, 3)], [.5, -.5]), 4),
+                        (([-.5, -.5], [.5, -.5]), 4)):
+        lines.append({"points": [list(at) for at in ends], "repeat": round_by(times)})
+    corner = math.degrees(math.asin(1 / 3))   # the bearing of an arm's side on the disc's circle
+    black = [[[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]]
+    black += [[*arc(8.5, t + 3.75, t + 11.25), *arc(7.5, t + 11.25, t + 3.75)] for t in range(0, 360, 15)]
+    black += [[*arc(6.5, t + 3.75, t + 11.25), spot(4.5, t + 7.5)] for t in range(0, 360, 15)]
+    black += [[*arc(3.5, t + 7.5, t + 22.5), spot(2.5, t + 15)] for t in range(0, 360, 30)]
+    black += [[*arc(1.5, t + corner, t + 90 - corner), spot(math.sqrt(.5), t + 45)] for t in range(0, 360, 90)]
+    at = {(n, ring): (n, PETALS[n] - 1 - ring) for n in range(24) for ring in range(PETALS[n])}
+    cells = [{"at": list(square), "in": spot(8 - ring, 15 * n)} for (n, ring), square in at.items()]
+    cells += [{"at": [n, 8], "in": spot(7, 15 * n + 7.5)} for n in range(24)]
+    rings = {name: [at[n, ring] for n in range(24) if (n, ring) in at] + ([(n, 8) for n in range(24)] if ring == 1 else []) for name, (ring, _) in spec["circles"].items()}
+    return {"curves": lines, "cells": cells}, [24, 9], {
+        "petals": [[(n, y) for y in range(PETALS[n])] for n in range(24)], "rings": rings, "letters": {name: at[n - 1, ring] for name, (ring, n) in spec["circles"].items()},
+        "drawn": [{"path": "M" + "L".join(f"{x} {y}" for x, y in shape) + "Z", "fill": "black"} for shape in black]}
+
+
+def flower_typing(t):
+    """A reader's typing with the letter of each circular light a capital, as printed, a verse's two lines as one, and no stop at the end of a numbered clue, which one reader set and one did not."""
+    plain = lambda k, text: re.sub(r"(?<=\w)\.$" if k.isdigit() else r"$^", "", re.sub(r"\s*(?:/|\n)\s*", " ", text.strip()))
+    return {**t, "labels": {}, "clues": {k.upper(): {**c, "clue": plain(k, c.get("clue") or "")} for k, c in t["clues"].items()}}
+
+
+def flower(clues, preamble, spec, board, size, made):
+    """A light out along each petal, its number at its end, and one round each lettered ring from a square the page does not tell (Listener 1042)."""
+    says(preamble, {"that petals are read from the centre": r"\bpetal\s+lights\s+radiate\s+from\s+the\s+centre\b", "that a petal's number is at its end": r"\bnumber\s+is\s+therefore\s+at\s+the\s+end\b",
+                    "that a ring's letter is not its start": r"\bletter\s+does\s+not\s+indicate\s+the\s+start\b"})
+    same_names(clues, [*made["rings"], *map(str, range(1, 25))])
+    rule, labels = round_rule(preamble), [[""] * size[0] for _ in range(size[1])]
+    entries = []
+    for n, cells in enumerate(made["petals"], 1):
+        if str(clues[str(n)][1]) != str(len(cells)):
+            raise Held(f"clue {n} has {clues[str(n)][1]} letters and its petal {len(cells)} squares")
+        entries.append(light(n, "down", cells, worded(clues[str(n)]), label=str(n)))
+        labels[cells[-1][1]][cells[-1][0]] = str(n)
+    for n, (name, cells) in enumerate(made["rings"].items(), 25):
+        text, count = clues[name]
+        if m := re.fullmatch(r"(\d+),\s*(\d+ words)", count or "", re.I):  # "(48, 17 words)": the words in the text, the letters the count
+            text, count = f"{text} ({m[2]})", m[1]
+        elif m := re.search(r"\s*\((\d+), (\d+ words)\)$", text, re.I):
+            text, count = f"{text[:m.start()]} ({m[2]})", m[1]
+        if count != str(len(cells)):
+            raise Held(f"clue {name} has {count} letters and its ring {len(cells)} squares")
+        entries.append(round_light(n, cells, worded((text, count)), rule, board, label=name))
+        labels[made["letters"][name][1]][made["letters"][name][0]] = name
+    rule["told"] = [f"{n}-down" for n in range(1, 25)]
+    return {"startHidden": rule, "entries": entries, "squareLabels": labels, "drawn": made["drawn"]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
-           "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered),
+           "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered), "flower": (flower_board, flower),
            "cards": (cards_board, cards)}
 
 

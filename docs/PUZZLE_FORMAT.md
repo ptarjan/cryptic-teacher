@@ -863,6 +863,8 @@ part of a longer run, and `oneSquareLights` needs no bars between them.
 straight line and `thick` those drawn heavy (Listeners 1905, 2084), a small circle about one square wide; or `{"rings", "parts", "cells": {"A": [ring in from 0, part clockwise from 1]}, "paths":
 [{"style", "through": ["hub", "X", ...]}], "apart"}`, rings cut in equal parts round a black hub, the first part's middle at the top, with curves drawn through the middles of cells,
 `dashed`, `dotted`, `dash-dot` or of `crosses`, and `apart` the letters that have no cell (Listener 2444). An underlined letter is its letter and U+0332, a name of its own.
+`flower`, 24 petals of 8, 5, 7, 5, 7 and 5 squares round a centre, black wedges between them (Listener 1042): petal n is column n, read outwards, its number at its end, and
+the last row is the 24 squares between petals in the second ring. Lights `A`, `B` and `C` go round three rings, each letter in the square that prints it, which is not the light's start.
 
 `masonry` `{"rows": [[2, 2, ...], [1, 2, ..., -4, 2, ..., 1], ...], "level": [[4, 15], ...]}`, a brick wall with a hole (Listener 3733): the bricks of each row in
 halves of one, a gap with a minus sign, and the printed bars, each below a row on the half brick counted from the left. Its clues go by `openGrid`'s way `masonry`.
