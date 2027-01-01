@@ -13,6 +13,7 @@ import json
 import re
 import tempfile
 from pathlib import Path
+from unittest import mock
 import _path  # puts tools/ on sys.path
 import apply_solution
 import disputed_square
@@ -21,6 +22,7 @@ import hand_answers as H
 import proved_squares
 import provenance
 import source_rows
+import trove_solution_ocr
 from _check import indented as check, fails
 
 
@@ -281,11 +283,11 @@ archive.flagged_lights = lambda answers, enums, entries: [k for k, a in answers.
 
 @contextlib.contextmanager
 def real_words():
-    stub, archive.flagged_lights = archive.flagged_lights, flagged_real
-    try:
+    # The filed puzzles' own answers are left out: a fast shard has none of their files, and git would ask the remote for each in turn.
+    none = {str(trove_solution_ocr.CORPUS_ROOT): frozenset()}
+    with (mock.patch.object(archive, "flagged_lights", flagged_real), mock.patch.dict(trove_solution_ocr._CORPUS, none),
+          mock.patch.dict(trove_solution_ocr._FILED, none)):
         yield
-    finally:
-        archive.flagged_lights = stub
 
 
 blank = puzzle()

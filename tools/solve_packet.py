@@ -22,6 +22,7 @@ import clash_numbers
 import clue_text
 import clues_only
 import cube
+import cuboid
 import damaged_print
 import definitions
 import entry_marks
@@ -472,6 +473,11 @@ GIVE_PATH = ('Beside each line\'s "answer" and "definition" give "path", the col
 #: Of a page that has unclued entries beside its lines (open_grid.unclued_said).
 UNCLUED_PATHS = ("The {many} unclued entries are in no list: give each as well, \"1-unclued\": {{\"answer\": ..., \"path\": ...}}. They are "
                  "real words or phrases and run by the same method as the rest; the squares that only they use hold their letters.")
+#: And of a cuboid (cuboid.edge_path_faults), whose lines need no path: the run of words round its edges does.
+EDGE_PATH = ("The words round the edges are in no list: give them as one more, \"1-unclued\": {\"answer\": ..., \"path\": ...}, all of them run "
+             "together, where \"path\" is every square they take, in order, as \"column,row\" counted from 0 at the top left of the whole diagram "
+             "(\"0,0 1,0 2,0\"). They go from square to touching square of the cuboid along its edges, from one layer to the next too, and into "
+             "no square twice; the squares that no line uses hold their letters.")
 #: Of a page some of whose answers run off its edge (open_grid.runs_out).
 RUNS_OUT = ("An answer too long for the grid goes straight to the edge and past it: give the whole of it, with the \"path\" of only the "
             "squares it has in the grid.")
@@ -709,7 +715,7 @@ def line_lines(puzzle):
               if (puzzle.get("board") or {}).get("shape") == "octagon" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
            + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
-           + (f" {UNCLUED_PATHS.format(many=many)}" if (many := open_grid.unclued_said(puzzle)) else "")
+           + (f" {EDGE_PATH if way == cuboid.WAY else UNCLUED_PATHS.format(many=many)}" if (many := open_grid.unclued_said(puzzle)) else "")
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
            + (f" {stowaways.told(puzzle)}" if stowaways.stated(puzzle) else "")
            + (f" {ROWS_FROM_PATHS if way in open_grid.STATED else GIVE_TRACED}" if way in open_grid.TRACED and not (
