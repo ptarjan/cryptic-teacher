@@ -10742,10 +10742,10 @@ def printed_rows(typed, solution):
 
 
 def bars_are_solvers(loose, clues, seen, told=()):
-    """Whether a page of `loose` clue lines alone (none in `clues`) leaves every bar to the solver, as its rows `seen` of the
+    """Whether a page of `loose` clue lines alone (none in `clues`) leaves every bar or black square to the solver, as its rows `seen` of the
     shape table say, or as answers that run in from its edges do (`told`, its row of OPEN_SEEN, `inwards`), whether or not its
     preamble speaks of bars (Listener 3376): what its diagram prints names no light of the grid as typed."""
-    return bool(loose) and not clues and ("barsToAdd" in (shape_values(seen or {})[0] or {}) or "inwards" in "".join(told[1:]).split())
+    return bool(loose) and not clues and bool({"barsToAdd", "blocksToAdd"} & set(shape_values(seen or {})[0] or ()) or "inwards" in "".join(told[1:]).split())
 
 
 def unread_numbers(paths, carried):

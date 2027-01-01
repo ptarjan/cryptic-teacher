@@ -52,6 +52,7 @@ def test_a_diagram_whose_bars_are_the_solvers():
     assert ft.bars_are_solvers([{}], {}, seen)
     assert not ft.bars_are_solvers([{}], {"1-across": {}}, seen) and not ft.bars_are_solvers([], {}, seen)
     assert not ft.bars_are_solvers([{}], {}, None)
+    assert ft.bars_are_solvers([{}], {}, {"blocksToAdd": [True, True]}), "a blank diagram whose black squares are the solver's (Listener 1919)"
 
 
 def test_plain_numbers_are_still_read_as_names():
