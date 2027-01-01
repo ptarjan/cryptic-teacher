@@ -453,7 +453,8 @@ def unannotated(puzzle, every=False):
     wall. `every` lists the wordless and the withheld too, for a reader that sorts them itself."""
     pairs = clues_by_id(puzzle)
     on_grid = [e for _, e in pairs if e.get("direction") != groups.OFF_GRID]
-    readable = {id(e) for e in clued(on_grid)}
+    # In a numerical a bare "(13)" is the clue, not a count that lost its words (Listener 1916).
+    readable = {id(e) for e in ([e for e in on_grid if (e["clue"].get("text") or "").strip()] if takes_no_hints(puzzle) else clued(on_grid))}
     return [(cid, e) for cid, e in pairs if not e.get("annotation")
             and (every or ((e.get("direction") == groups.OFF_GRID or id(e) in readable) and not withheld_stands(e)))]
 

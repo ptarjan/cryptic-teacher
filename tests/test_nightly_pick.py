@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import annotate_check
 import prereset_plan
+import puzzle_io
 from _check import detailed_got as check, fails
 
 TODAY = dt.date(2030, 6, 15)
@@ -60,5 +61,8 @@ words = {k: v for k, v in numerical.items() if k != "numeric"}
 check("the same clue without `numeric` is owed a hint",
       annotate_check.unhinted(words) == {"1-across"} and not annotate_check.nothing_due(words),
       annotate_check.unhinted(words))
+bare = {**numerical, "entries": [{**numerical["entries"][0], "clue": {"text": "(13)"}}]}
+check("a bare number is a numerical's clue, so its puzzle is not done (Listener 1916)",
+      not puzzle_io.puzzle_is_annotated(bare) and puzzle_io.puzzle_is_annotated({k: v for k, v in bare.items() if k != "numeric"}))
 
 sys.exit(1 if fails else 0)
