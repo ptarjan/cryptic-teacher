@@ -116,14 +116,14 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "arms", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "arms", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "arms", "masonry", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The label of a row or column that says how many bars it has, and whether it is entered in reverse (`barsCounted`): "b [6] (rev)".
 BARS_COUNTED = re.compile(r"(\S+) \[(\d+)\]( \(rev\))?")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
@@ -2877,6 +2877,81 @@ def pentomino_faults(puzzle, lines, letters):
         out.append(f"openGrid: the digits are not the same in both mirrors: {odd[:3]}")
     if (said := DIFFERENT_DIGITS.search(puzzle["preamble"])) and len(held := {ch for ch in letters.values() if ch}) != number(said[1]):
         out.append(f"openGrid: the preamble counts {said[1]} different digits, and the grid has {len(held)}")
+    return out
+
+
+#: What a `masonry` page says (Listener 3733): the clues of each row and column of a brick wall stand in order, and a column runs through
+#: whole bricks and one or the other of the two halves between them.
+MASONRY_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bclues\s+are\s+listed\s+in\s+the\s+order\s+of\s+their\s+entry\s+into\s+rows\s+and\s+columns\b",
+    r"\bcolumn\s+consists\s+of\s+whole\s+bricks\s+alternating\s+with\s+pairs\s+of\s+adjoining\s+half-bricks\b", r"\bonly\s+one\s+letter\s+in\s+each\s+brick\b",
+    r"\b180-degree\s+symmetry\s+prevails\s+except\s+for\s+the\s+necessary\s+asymmetry\s+at\s+the\s+vertical\s+edges\s+of\s+the\s+hole\b"))
+
+
+def masonry_columns(puzzle):
+    """{column: {row: [(brick, the half of a brick, counted from the left, that it has in the column)]}}, two to a column of each row."""
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    out = {}
+    for (x, y), points in tiles.corners(puzzle["board"], *size).items():
+        for half in range(round(2 * min(q[0] for q in points)), round(2 * max(q[0] for q in points))):
+            out.setdefault(half // 2, {}).setdefault(y, []).append(((x, y), half))
+    return out
+
+
+def masonry_faults(puzzle):
+    """What is wrong with a `masonry` page, solved or not (Listener 3733). Each line's label is the letter of its row or column, as its list is
+    headed, and the lines of one stand in the order they go in. Once solved, a row's answers are runs of its bricks, left to right; a column's
+    go down it a brick a row, through either of the two bricks that have half of theirs in it, past no printed bar; no brick is in two
+    columns' answers; and the answers stand alike either way up, but in the columns beside the hole. So the crossings prove the
+    choice of each brick and of where an answer starts."""
+    if not all(words.search(puzzle.get("preamble") or "") for words in MASONRY_WORDS):
+        return ["openGrid masonry: the preamble does not say how the rows and columns of its wall are read"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid masonry: takes no `{odd[0]}`"]
+    if (puzzle.get("board") or {}).get("shape") != "tiles":
+        return ["openGrid masonry: the board is a wall of bricks"]
+    columns, rows = masonry_columns(puzzle), puzzle["dimensions"]["rows"]
+    lines = [(item, way, ord(item["label"]) - 65 if re.fullmatch("[A-Z]", item.get("label") or "") else -1) for item, way in headings(puzzle)]
+    order = [(way, at) for _, way, at in lines]
+    if order != sorted(order, key=lambda line: (line[0] or "", line[1])) or {at for way, at in order if way == "across"} != set(range(rows)) \
+            or {at for way, at in order if way == "down"} != set(columns) or any(way is None for way, _ in order):
+        return ["openGrid masonry: its lists are of every row, across, and every column, down, each by its letter and in order"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not all(item.get("solution") for item, _, _ in lines):
+        return []
+    held, out = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}, []
+    shut = {frozenset(((a, b), (c, d))) for a, b, c, d in puzzle["board"].get("bars") or []}
+    stands, used, last = {"across": [], "down": []}, {"across": Counter(), "down": Counter()}, {}
+    for item, way, at in lines:
+        name, run = f"openGrid masonry: {item['label']} {way} {item['solution']}", [tuple(map(int, sq.split(","))) for sq in item.get("path", "").split()]
+        along, across = (0, 1) if way == "across" else (1, 0)
+        steps = run and [sq[along] for sq in run] == list(range(run[0][along], run[0][along] + len(run)))
+        if not steps or any(sq not in held for sq in run) or (any(sq[1] != at for sq in run) if way == "across" else any(
+                sq not in [brick for brick, _ in columns[at].get(sq[1], ())] for sq in run)):
+            out.append(f"{name}: its `path` is no run of bricks of its {'row' if way == 'across' else 'column'}")
+            continue
+        if [held[sq] for sq in run] != list(item["solution"]):
+            out.append(f"{name} does not read along its `path`")
+        if (way, at) in last and last[way, at] >= run[0][along]:
+            out.append(f"{name}: it does not follow the line before it")
+        if way == "down" and any(frozenset(step) in shut for step in zip(run, run[1:])):
+            out.append(f"{name}: a printed bar stops it")
+        last[way, at] = run[-1][along]
+        used[way].update(run)
+        stands[way].append((at, run[0][along], run[-1][along]))
+    if out:
+        return out
+    if twice := sorted(sq for sq, n in used["down"].items() if n > 1):
+        out.append(f"openGrid masonry: the brick {twice[0][0]},{twice[0][1]} is in two columns' answers")
+    if bare := sorted(sq for sq, ch in held.items() if ch and not used["across"][sq] and not used["down"][sq]):
+        out.append(f"openGrid masonry: no clue fills the brick {bare[0][0]},{bare[0][1]}")
+    wide, whole = {y: len([sq for sq in held if sq[1] == y]) for y in range(rows)}, max(columns) + 1
+    beside = {c for c, held_in in columns.items() if any(len(held_in.get(y, ())) < 2 for y in range(rows))}
+    beside |= {c + by for c in beside for by in (-1, 1)}
+    far = {y: max(x for x, row in held if row == y) for y in wide}
+    for way, spans in stands.items():
+        turned = {(rows - 1 - at, far[at] - b, far[at] - a) if way == "across" else (whole - 1 - at, rows - 1 - b, rows - 1 - a) for at, a, b in spans}
+        if odd := sorted(span for span in set(spans) ^ turned if way == "across" or span[0] not in beside):
+            out.append(f"openGrid masonry: the answers {way} are not the same either way up, at {chr(65 + odd[0][0])}")
     return out
 
 
@@ -6130,6 +6205,8 @@ def faults(puzzle):
         return out or doublemoves_faults(puzzle)
 
 
+    if way_of(puzzle) == "masonry":
+        return out or masonry_faults(puzzle)
     if way_of(puzzle) == "arms":
         return out or arms_faults(puzzle)
     if way_of(puzzle) == "aslant":

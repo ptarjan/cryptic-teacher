@@ -864,6 +864,9 @@ straight line and `thick` those drawn heavy (Listeners 1905, 2084), a small circ
 [{"style", "through": ["hub", "X", ...]}], "apart"}`, rings cut in equal parts round a black hub, the first part's middle at the top, with curves drawn through the middles of cells,
 `dashed`, `dotted`, `dash-dot` or of `crosses`, and `apart` the letters that have no cell (Listener 2444). An underlined letter is its letter and U+0332, a name of its own.
 
+`masonry` `{"rows": [[2, 2, ...], [1, 2, ..., -4, 2, ..., 1], ...], "level": [[4, 15], ...]}`, a brick wall with a hole (Listener 3733): the bricks of each row in
+halves of one, a gap with a minus sign, and the printed bars, each below a row on the half brick counted from the left. Its clues go by `openGrid`'s way `masonry`.
+
 `hexagons` `{"columns": [5, 7, ...], "tops": [7, 4, ...], "grey": [[1, 1], ...], "examples": [["X", ["SW", "7623"], ["NW", "3128"]], ...]}`, a board of hexagons in
 upright columns (Listener 3529): how many in each, how far down each begins in halves of a hexagon, the grey ones by column and place from the top, and the page's worked
 examples, each the letter in its grey cell and the digits of each arm outwards, which become `figures` of kind `sketch`. Each of its rows is a line of hexagons down to the right; its clues go by `openGrid`'s way `arms`.
@@ -1350,6 +1353,9 @@ opposite a grey cell, which takes the letter; its answer is the other two sides,
 cells to the next grey cell or the edge, the second clockwise of the first, by 60 degrees from a grey cell on the edge and 120 elsewhere.
 Its `path` is the squares of the digits. The triangle, the crossings and the preamble's turn of 120 degrees prove the fill
 (`open_grid.arms_faults`), but for turning it. It is `numeric` with `highFigures` "A-Z".
+`{"way": "masonry"}` (3733): a brick wall (`tiles`) with a letter to a brick. Lines under Across and Down are labelled by the letter of their row or column, in
+the order they go in it. A row's answer is a run of its bricks; a column's goes down a brick a row, through either of the two bricks that have a
+half in it, past no printed bar (`board.bars`). The crossings, and the preamble's symmetry away from the hole, prove where each stands (`open_grid.masonry_faults`).
 `{"way": "own"}` is a page with two kinds of line, each under its heading: a line's own `way` is `up`, straight up or up at 45
 degrees, or `down`, from square to touching square but never upwards, none twice. Its row of `listener_open_eye.tsv` has for the way
 `up=FIRST HEADING; down=SECOND HEADING`, and the clues are typed in `.loose` under those headings. Where the list does not say which

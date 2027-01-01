@@ -683,4 +683,35 @@ for name, why, change in (
 held("a page that does not work out the example", {**typed, "preamble": said.replace("8 and 3", "8 and 5")}, row, "does not work out the example X")
 held("a grey cell off the board", typed, {"hexagons": {**row["hexagons"], "grey": [[1, 3]]}}, "none of the board's")
 
+# A brick wall with a hole (Listener 3733): each row's and column's clues in order, a column through one or other of two bricks.
+said = """The clues are listed in the order of their entry into rows and columns. A column consists of whole bricks alternating with pairs of adjoining half-bricks. There is only
+one letter in each brick. The customary 180-degree symmetry prevails except for the necessary asymmetry at the vertical edges of the hole."""
+names = ["a-across", "b-across", "c-across", "a-down", "b-down", "c-down"]
+row = {"masonry": {"rows": [[2, 2, 2], [1, 2, 2, 1], [2, 2, 2]], "level": [[1, 2]]}}
+body = passes("a wall of bricks", page(names, said), row)
+check("a wall's bars lie between two bricks", body["board"]["bars"] == [[0, 0, 1, 1]], body["board"]["bars"])
+check("its lists are headed once each", [line.get("heading") for line in body["offGrid"]] == ["Across", None, None, "Down", None, None])
+
+
+def wall_of(rows=("CAT", "ORES", "DEN"), paths=("0,0 1,0 2,0", "0,1 1,1 2,1 3,1", "0,2 1,2 2,2", "0,0 0,1 0,2", "1,0 1,1 1,2", "2,0 3,1 2,2"),
+            words=("CAT", "ORES", "DEN", "COD", "ARE", "TSN"), **more):
+    whole = {"id": "listener-9001", "title": "", **copy.deepcopy(body), **more}
+    for e, letters in zip(whole["entries"], rows):
+        e["solution"] = letters
+    for item, path, word in zip(whole["offGrid"], paths, words):
+        item.update(solution=word, path=path)
+    return " / ".join(open_grid.masonry_faults(whole))
+
+
+check("a right wall passes", wall_of() == "", wall_of())
+across = ("0,0 1,0 2,0", "0,1 1,1 2,1 3,1", "0,2 1,2 2,2")
+for name, why, change in (
+        ("a column through a brick outside it", "no run of bricks of its column", {"paths": (*across, "0,0 2,1 0,2", "1,0 1,1 1,2", "2,0 3,1 2,2")}),
+        ("a column past a bar", "a printed bar stops it", {"paths": (*across, "0,0 1,1 0,2", "1,0 2,1 1,2", "2,0 3,1 2,2"), "words": ("CAT", "ORES", "DEN", "CRD", "AEE", "TSN")}),
+        ("a brick in two columns", "is in two columns' answers", {"paths": (*across, "0,0 0,1 0,2", "1,0 2,1 1,2", "2,0 2,1 2,2"), "words": ("CAT", "ORES", "DEN", "COD", "AEE", "TEN")}),
+        ("an answer shorter than the one opposite", "not the same either way up", {"paths": ("0,0 1,0", *across[1:], "0,0 0,1 0,2", "1,0 1,1 1,2", "2,0 3,1 2,2"), "words": ("CA", "ORES", "DEN", "COD", "ARE", "TSN")}),
+        ("a preamble that says no rule", "does not say how the rows", {"preamble": "Solve."})):
+    check(f"{name} is a fault", why in wall_of(**change), wall_of(**change))
+held("a second clue before its first", page(["a-across-2", *names[1:]], said), row, "is no clue of a row or a column")
+
 sys.exit(1 if fails else 0)

@@ -1795,7 +1795,7 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     for way in (*open_grid.WAYS, None):
         said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
         assert ('"path"' in said) == (way in (*open_grid.STATED, *open_grid.TRACED, "cited")) and ("must cross another" in said) == (
-            way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral", "arms"))       # its lines do not cross one another
+            way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral", "arms", "masonry"))       # its lines do not cross one another
 
 
 def stairs(way, rows=("CATX", "XROE", "XXWS")):

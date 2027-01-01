@@ -324,6 +324,11 @@ OPEN_WAYS = {
                    "grid. The pieces fill the grid without overlapping, turned any way but never turned over. One whose number is "
                    "printed in the grid lies there, where the bars shut it in. The filled grid is the same in both mirrors, left "
                    "to right and top to bottom.",
+    "masonry": "The grid is a brick wall, a letter to a brick. Each line goes in the row (Across) or the column (Down) of its letter, and the lines of one "
+               "stand in the order they go in, with bricks between them or none. A column takes one brick from each row: a whole one under its letter, and "
+               "in every other row either of the two bricks that reach into it, whichever the crossing needs, and no brick serves two columns. The bars are "
+               "not printed but for those shown, and the answers stand the same way after half a turn, except in the columns beside the hole. "
+               "Give each line's path, and every row with a letter a brick; a brick no answer uses is nothing between two strokes, \"A/B//C\".",
     "arms": "Each clue is the side of a triangle opposite a grey cell (shaded in the diagram), and its answer is the other two sides, a and b, their digits "
             "joined. Each is written outwards from that cell in a straight line of white cells, and ends before a grey cell or at the edge; the "
             "second runs 60 degrees clockwise of the first where the grey cell is on the edge, and 120 degrees elsewhere. So the clue's square is a*a + b*b - a*b "
@@ -685,7 +690,7 @@ def line_lines(puzzle):
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
            + (f" {ROWS_FROM_PATHS if way in open_grid.STATED else GIVE_TRACED}" if way in open_grid.TRACED and not (
                way in open_grid.LINED and full_squares.fill_finds(puzzle)) else "")
-           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral", "arms") else "")
+           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral", "arms", "masonry") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               + "".join(f" By the page {g['count']} squares hold no letter, or several; the rest hold one." for g in grants if "count" in g)
               if (grants := full_squares.granted(puzzle)) else "")

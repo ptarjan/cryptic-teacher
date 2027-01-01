@@ -6,7 +6,7 @@ circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cu
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
 `cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `hexagons`, upright
-columns of them, some grey; `lettered`, lettered
+columns of them, some grey; `masonry`, a wall with a hole; `lettered`, lettered
 cells that each hold a number. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
@@ -1287,6 +1287,45 @@ def lettered(clues, preamble, spec, board, size, made):
             "offGrid": [{"label": name, "noAnswer": True, "clue": worded(clue)} for name, clue in clues.items()]}
 
 
+def masonry_board(spec):
+    """`rows`, from the top: the bricks of each from the left, in halves of one, a gap with a minus sign; `level`, the printed bars, [row, half brick]
+    each, a bar below the row."""
+    cells, halves = {}, {}
+    if len({sum(map(abs, row)) for row in spec["rows"]}) != 1 or any(piece not in (1, 2) and piece > 0 for row in spec["rows"] for piece in row):
+        raise Held("the rows of the wall are as wide as each other, of bricks and half bricks")
+    for y, row in enumerate(spec["rows"]):
+        left = 0
+        for piece in row:
+            if piece > 0:
+                at = ((left + 1) // 2, y)
+                cells[at] = [(left / 2, y), ((left + piece) / 2, y), ((left + piece) / 2, y + 1), (left / 2, y + 1)]
+                halves.update({(left + k, y): at for k in range(piece)})
+            left += abs(piece)
+    bars = []
+    for row, half in spec["level"]:
+        if (half - 1, row - 1) not in halves or (half - 1, row) not in halves:
+            raise Held(f"the bar below row {row} at half brick {half} is between no two bricks")
+        bars.append([*halves[half - 1, row - 1], *halves[half - 1, row]])
+    return {**polygons(cells), "bars": bars}, [max(x for x, _ in cells) + 1, len(spec["rows"])], {"cells": list(cells), "wide": sum(map(abs, spec["rows"][0])) // 2}
+
+
+def masonry(clues, preamble, spec, board, size, made):
+    """The clues of each row and column of a brick wall in the order they go in (Listener 3733): open_grid's way `masonry` says and checks the rule."""
+    import open_grid
+    rows = ["".join("." if (x, y) in set(made["cells"]) else "#" for x in range(size[0])) for y in range(size[1])]
+    lines, under = [], None
+    for name, clue in clues.items():
+        named = re.fullmatch(r"([a-z])-(across|down)(?:-(\d+))?", name)
+        if not named or int(named[3] or 1) != 1 + sum(k == (named[1], named[2]) for k, _ in lines):
+            raise Held(f"{name} is no clue of a row or a column, the first, second or third there in turn")
+        lines.append(((named[1], named[2]), {**({"heading": named[2].capitalize()} if named[2] != under else {}), "label": named[1].upper(), "clue": worded(clue)}))
+        under = named[2]
+    u, v = made["wide"] / 2, size[1] / 2
+    names = [(chr(65 + k), k + .5 - u, -v - .6) for k in range(made["wide"])] + [(chr(65 + y), -u - .6, y + .5 - v) for y in range(size[1])]
+    return {"openGrid": {"way": "masonry"}, "looseClues": True, "entries": open_grid.row_entries(rows), "offGrid": [line for _, line in lines],
+            "drawn": [{"words": name, "at": [x, round(y, 3)], "size": 0.55} for name, x, y in names]}
+
+
 #: The way a straight line of hexagons goes, in columns and halves of a hexagon.
 HEXAGON_WAYS = {"N": (0, -2), "NE": (1, -1), "SE": (1, 1), "S": (0, 2), "SW": (-1, 1), "NW": (-1, -1)}
 
@@ -1351,7 +1390,7 @@ FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clo
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
-           "wall": (wall_board, wall), "lettered": (lettered_board, lettered),
+           "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered),
            "cards": (cards_board, cards)}
 
 
