@@ -7771,6 +7771,14 @@ def note_headed(puzzle, folders, looks, stem):
     return why
 
 
+def printed_setter(setters, readers):
+    """The setter's name the page prints, where every one of two `readers` or more and a look besides typed it alike (`setters`, {name:
+    setter}), else None. Three who saw the page outrank a year's index, which has Listener 192 as Janus's: it prints "By AFRIT"."""
+    if len(readers) < 2 or not setters.keys() > set(readers) or len({squashed(s) for s in setters.values()}) != 1:
+        return None
+    return next((s for s in setters.values() if not s.isupper()), None) or next(iter(setters.values()))
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
@@ -7791,6 +7799,8 @@ def typed_heading(puzzle, dirs, stem, looks=None):
     for name, folder in sorted((looks or {}).items()):
         if setter := note_of(folder / f"{stem}.note.txt").get("setter"):
             setters[f"look {name}"], thanks[f"look {name}"] = split_byline(setter)
+    if printed := printed_setter(setters, notes):
+        puzzle["setter"] = printed
     for reader, setter in setters.items():
         if squashed(puzzle.get("setter") or next(iter(setters.values()))) != squashed(setter):
             return f"held: the setter {reader} typed is not filed: {setter[:80]!r}"
@@ -13052,6 +13062,41 @@ def main(argv=None):
         puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
         return puzzle, None
 
+    def referred_page(pid, reading, lines):
+        """(the puzzle, None) of a page whose lettered loose `lines` cite the lights, a table in its instructions naming each
+        light's line (story_clues.reference), or (None, why it is held); None for any other page."""
+        import file_gale_listener as fgl
+        import story_clues
+        if not (tables := seen_shapes().get(pid, {}).get("preambleTable")):
+            return None
+        agreed, why = shape_values({"preambleTable": tables})
+        found = [t for table in typed_forms.preamble_tables((agreed or {}).get("preambleTable")) if (t := story_clues.reference(table))]
+        if why or len(found) != 1:
+            return (None, why) if why and any(map(story_clues.reference, (t for v in tables for t in typed_forms.preamble_tables(v)))) else None
+        dirs, stem = pages[pid], stem_of[pid]
+        said = {n: t for n, d in dirs.items() if (t := note_of(d / f"{stem}.note.txt").get("preamble"))}
+        head = preamble_of(None, said)[0]
+        grids = [barred_rows(d / f"{stem}.grid") for d in dirs.values()]
+        numbers = [numbers_of(d / f"{stem}.numbers") for d in dirs.values()]
+        if len(said) < 2 or len(said) != len(dirs) or not head:
+            return None, "held: lines a table refers to want two readers who type the instructions alike"
+        if not grids[0] or not numbers[0] or any(g != grids[0] for g in grids) or any(n != numbers[0] for n in numbers):
+            return None, "held: lines a table refers to want two readers who type the grid and the numbers alike"
+        if told_of.get(pid) or not all(re.fullmatch("[a-z]", line.get("label") or "") for line in lines):
+            return None, "held: lines a table refers to want a letter each, and no fault told"
+        texts = story_clues.referred([(line["label"], line["clue"]["text"]) for line in lines], found[0], grids[0], numbers[0], head)
+        if isinstance(texts, str):
+            return None, f"held: {texts}"
+        story, why = story_clues.read(["\n".join(texts)] * len(dirs), grids, numbers, head=head) or (None, "held: the lines cite too few lights")
+        if why:
+            return None, why
+        puzzle, why = running_puzzle(fgl, {**reading, "preamble": head}, grids[0], numbers[0],
+                                     [{**line, "noAnswer": True} for line in lines], story["cited"])
+        if puzzle:
+            puzzle["preamble"] = head
+            why = turn_lights(puzzle, story["turned"]) if story["turned"] else None
+        return (None, why) if why else (puzzle, None)
+
     def hidden_page(pid, reading, apart, notes, grids, numbers):
         """(the puzzle, None) of a page with no ordinary clues, its answers' letters hidden in the text typed apart
         (story_clues.HIDDEN), or (None, why it is held). The diagonals the instructions name by two numbers are lights."""
@@ -13146,7 +13191,8 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        if loose and (story := blank_page(pid, reading, loose) or ruled_page(pid, reading, loose)):
+        if loose and (story := blank_page(pid, reading, loose) or ruled_page(pid, reading, loose)
+                                 or referred_page(pid, reading, loose)):
             puzzle, why = story
             if why := why or mark_page(pid, puzzle):
                 row["result"] = why

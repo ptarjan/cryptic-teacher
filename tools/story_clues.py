@@ -41,6 +41,11 @@ LISTED = re.compile(r"(\d{1,2})(?:\s?(Ac|Dn)\b\.?)?(?:\s?(?:rev|Anag)\b\.?)?(?:\
 #: A page's key to a letter before a number, "Prefixes: A=Anag.; M=Mixed; ... X=Diagonal", and a cite of such a light.
 SLANT_KEY = re.compile(r"\bPrefixes\s*:[^:]*\bX\s*=\s*Diagonal\b")
 SLANT = re.compile(r"(?<!\w)X(\d{1,2})(?!\w)")
+#: A cell of a page's reference table, a light's number and the letter of the line that cites it, "27. o."
+REFERRED = re.compile(r"(\d{1,2})\.?\s*([a-z])\.?")
+#: The star a page's footnote explains, between a cite's number and its way, "34**U"; and a chain of bare numbers before one with a way, "27-14-28A".
+STARRED = re.compile(r"(?<=\d)\*+(?=[ABDRU](?![A-Za-z]))")
+CHAINED = re.compile(r"(?<![\d,.])((?:\d{1,2}-)+\d{1,2})([ABDRU])(?![A-Za-z])")
 BLANK = re.compile(r"\u2026|\.(?:\s?\.){2,3}")
 
 
@@ -111,6 +116,47 @@ def ruled(lines, rows, at, letters):
     if bare := sorted(set().union(*(cited for _, cited in used.values())) - {n for n, signs in letters.items() if signs}):
         return f"{bare} are cited and print no line's letter"
     return [text for text, _ in used.values()], aslant
+
+
+def reference(table):
+    """{(number, way): letter} of a printed table (`preambleTable`) that names beside every light the lettered line its cite is
+    in, "1. g." down its columns under ACROSS and DOWN (Listener 192); None for any other table."""
+    rows, out, way = table["rows"], {}, None
+    for cell in (row[x].strip() for x in range(max(map(len, rows))) for row in rows if x < len(row)):
+        if cell.lower() in ("across", "down"):
+            way = cell.lower()
+        elif cell:
+            if not way or not (m := REFERRED.fullmatch(cell)) or (int(m[1]), way) in out:
+                return None
+            out[int(m[1]), way] = m[2]
+    return out if {way for _, way in out} == {"across", "down"} else None
+
+
+def referred(lines, table, rows, at, head):
+    """The texts of `lines` [(letter, text)] as their cites read, or why they are not the page's. Each line cites the lights its
+    letter stands beside in `table` (reference), all of them and no other, and a light the table leaves out has two squares.
+    A star the instructions `head` explain ("* Last letter missing.") parts a number from its way, "29*D"; a bare number
+    in a chain has the way of the next that says one, "27-14-28A"."""
+    texts, used = [], collections.defaultdict(set)
+    if len({letter for letter, _ in lines}) != len(lines):
+        return "two lines have one letter"
+    for letter, text in lines:
+        for stars in {m[0] for m in STARRED.finditer(text)}:
+            if not re.search(rf"(?<!\*){re.escape(stars)} ?[A-Z]", head):
+                return f"the instructions do not say what {stars} is"
+        text = CHAINED.sub(lambda m: re.sub(r"\d+(?=-)", lambda n: n[0] + m[2], m[1]) + m[2], STARRED.sub("", text))
+        used[letter] = {(n, way) for chain, *_ in cites(text) for n, way, _ in chain}
+        texts.append(text)
+    for letter in sorted({*used, *table.values()}):
+        want = {light for light, said in table.items() if said == letter}
+        if odd := sorted(f"{n} {way or ''}".strip() for n, way in want ^ used[letter]):
+            return f"line {letter} and the reference table differ on {', '.join(odd)}"
+    lights = {(at.get(cells[0]), way): len(cells) for (_, way), cells in rg.light_cells(rows).items()}
+    if odd := sorted(f"{n} {way}" for n, way in set(table) - set(lights)):
+        return f"the reference table has {', '.join(odd)}, no light"
+    if odd := sorted(f"{n or 'an unnumbered'} {way}" for (n, way), size in lights.items() if size > 2 and (n, way) not in table):
+        return f"the reference table leaves out {', '.join(odd)}"
+    return texts
 
 
 def split(text):

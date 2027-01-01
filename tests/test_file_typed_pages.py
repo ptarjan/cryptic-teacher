@@ -6063,5 +6063,15 @@ def test_a_jumbo_lays_italics_and_no_other_form():
     assert not typed.lays_italics("timesjumbo", {"setting": []}, routes)
 
 
+def test_three_who_type_one_setter_outrank_the_index():
+    """Listener 192 prints "By AFRIT" and its year's index has Janus."""
+    readers = {"sonnet": {}, "opus": {}}
+    typed_by = {"sonnet": "AFRIT", "opus": "Afrit", "look third": "AFRIT"}
+    assert typed.printed_setter(typed_by, readers) == "Afrit"
+    assert typed.printed_setter({"sonnet": "AFRIT", "opus": "Afrit"}, readers) is None, "no look saw it"
+    assert typed.printed_setter({**typed_by, "opus": "Janus"}, readers) is None
+    assert typed.printed_setter({"opus": "Afrit", "look third": "AFRIT"}, readers) is None
+
+
 if __name__ == "__main__":
     _calls.run(globals())

@@ -210,5 +210,25 @@ def test_lettered_lines_are_held_to_the_letters_beside_the_numbers():
     assert "line a does not cite" in held([("a", "1A X1 ?7D 5A 3U 2D"), lines[1]])
 
 
+def test_a_table_names_the_line_each_light_is_in():
+    """The Listener No 192: "1. g." under ACROSS, the rhyme's "34**U" with its footnote, and "27-14-28A"."""
+    table = {"rows": [["ACROSS", "", "DOWN"], ["1. a.", "5. b.", "1. b."], ["4. b.", "", "2. a."], ["", "", "3. b."]]}
+    where = story_clues.reference(table)
+    assert where == {(1, "across"): "a", (4, "across"): "b", (5, "across"): "b", (1, "down"): "b", (2, "down"): "a", (3, "down"): "b"}
+    assert story_clues.reference({"rows": [["T", "H"], ["E", "W"]]}) is None
+    assert story_clues.reference({"rows": [["1. a.", "2. b."]]}) is None, "a cell under no heading"
+    lines = [("a", "The 1A of 2*U"), ("b", "So 4-5B, 1D and 3D")]
+    rows, head = ["....."] * 5, "* Last letter missing."
+    held = lambda lines=lines, where=where, head=head: story_clues.referred(lines, where, ROWS, AT, head)
+    assert held() == ["The 1A of 2U", "So 4B-5B, 1D and 3D"], held()
+    assert "what * is" in held(head="** Two letters transposed.")
+    assert "line a and the reference table differ on 2 down" in held([("a", "The 1A"), lines[1]])
+    assert "differ on 2 down" in held([lines[0], ("b", lines[1][1] + " 2D")])
+    assert "one letter" in held([lines[0], ("a", "So")])
+    assert "leaves out 2 down" in held([("a", "The 1A"), lines[1]], {k: v for k, v in where.items() if k != (2, "down")})
+    assert "7 down, no light" in held([("a", "The 1A of 2*U 7D"), lines[1]], {**where, (7, "down"): "a"})
+    assert "leaves out" in story_clues.referred(lines, where, rows, AT, head)
+
+
 if __name__ == "__main__":
     _calls.run(globals())
