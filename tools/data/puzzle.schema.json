@@ -1193,6 +1193,10 @@
      "description": "`round` only: outside row 0 the page prints one more ring, whose squares take the number of the clue answered under each (Listener 4218). It is no row of the grid: the app draws a box to write in at each square, and puts the number there once the light is right (tools/puzzle_integrity.py number_ring_faults).",
      "const": true
     },
+    "wraps": {
+     "description": "`round` only: a radius runs on from the innermost ring to the outermost, as the preamble says (Listener 1125); such a light has its `cells` (tools/puzzle_integrity.py wrapped_faults).",
+     "const": true
+    },
     "sides": {
      "description": "`round`: each ring line runs straight between so many spokes, the first at the top. The net `web`: the sides of the figure, one level at the top. The net `circles`: those of each layer, a corner at the top.",
      "type": "integer",

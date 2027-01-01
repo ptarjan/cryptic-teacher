@@ -625,6 +625,8 @@ def board_lines(puzzle):
            "is given one way whatever its answer does: a down light from the outside in, an across one clockwise. Where the "
            "preamble has an answer entered the other way, give its light the letters as they then stand, and the word clued as "
            '"from": {"answer": "TAC", "from": "CAT", "definition": "Pet"}.']
+    if "wraps" in board:
+        out.append("Its radii WRAP: one runs on from the innermost ring to the outermost, and back, as its cells say.")
     if "numberRing" in board:
         out.append("Outside row 0 the page has one more ring, for the numbers of the clues. It is no part of a fill: each light's "
                    '"line" says which number stands over it.')

@@ -1159,7 +1159,7 @@ def mended_numbers(pid, printed, starts):
             out[cell] = belongs
     return out
 # The clues whose odd letters were seen on the scan: {(puzzle id, entry id): (the clue's text as typed off the page, the
-# same, what a crop of its print showed)}. A letter standing alone ("d ≠ y", "sq. m", "b. Gooch") is a reading's speck
+# text as the puzzle file has it, what a crop of its print showed)}. A letter standing alone ("d ≠ y", "sq. m", "b. Gooch") is a reading's speck
 # far more often than the print's, so the stray-letter check takes one only in these very words (ocr_clues.lone_printed).
 # A row needs a small crop of the clue, and is committed with its puzzle.
 PRINTED_LETTERS = load_source_table("printed_letters")
@@ -1167,7 +1167,7 @@ PRINTED_LETTERS = load_source_table("printed_letters")
 
 @functools.lru_cache(maxsize=None)
 def _seen_texts():
-    return frozenset(quotes.straight(row[0]) for row in PRINTED_LETTERS.values())
+    return frozenset(quotes.straight(text) for row in PRINTED_LETTERS.values() for text in row[:2])
 
 
 def seen_print(text):

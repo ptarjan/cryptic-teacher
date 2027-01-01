@@ -330,6 +330,20 @@ body, why = round_page({"rings": [6] * 3, "shaded": {"0": [2, 4]}, "sectors": li
 check("a shaded square is marked, and the rim's names are the board's", why is None and every({"id": "round-11", **body}) == []
       and [(m["x"], m["y"]) for m in body["marked"] if m.get("shaded")] == [(1, 0), (3, 0)] and body["board"]["sectors"] == list("ABCDEF"), why)
 
+# Radii that run on from the innermost ring to the outermost, and words named by their place in a ring.
+WRAPPED = {"rings": [6] * 3, "wraps": True, "marked": {"1": {"3": "B"}}, "unclued": [0],
+           "lights": {"1": [0, 1, "down", 3], "2": [4, 2, "down", -3], "3": [5, 0, "down", 3], "2a": [2, 1, "across", 4], "2b": [0, 1, "across", 2]}}
+body, why = round_page(WRAPPED, **{k: (f"Clue {k}", None) for k in ("1", "2", "3", "2a", "2b")})
+wrapped = {"id": "round-13", "preamble": "The three spaces must be considered continuous.", **(body or {})}
+check("a radius runs on from the innermost ring to the outermost", why is None and every(wrapped) == []
+      and [[c["y"] for c in e.get("cells", [])] for e in body["entries"]][:3] == [[1, 2, 0], [2, 1, 0], []], why or every(wrapped))
+check("the words of a ring have their place in it as their labels", [e.get("label") for e in body["entries"]] == [None, None, None, "2a", "2b"])
+check("a board whose radii wrap says so in its preamble", any("considered continuous" in f for f in every({**wrapped, "preamble": ""})))
+gap = copy.deepcopy(wrapped)
+gap["entries"][3]["length"] = 3
+check("and the words named in a ring fill it", any("do not fill it" in f for f in every(gap)))
+check("an ordinary round page wraps no radius", any("does not go straight in" in f for f in every({**wrapped, "board": {"shape": "round"}})))
+
 # A word read anticlockwise, and a ring cut finer than the one outside it.
 back = {**copy.deepcopy(ROUND), "entries": [*ROUND["entries"], light(5, "across", 1, 1, 3, [(1, 1), (0, 1), (3, 1)])]}
 back["squareLabels"][1][1] = "5"

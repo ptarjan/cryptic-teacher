@@ -1033,6 +1033,8 @@ def test_a_letter_standing_alone_is_the_prints_only_in_words_seen_on_the_scan():
     import source_rows
     clue = "Elegant way of expressing d \u2260 y"
     assert source_rows.seen_print(clue) and not source_rows.seen_print(clue + " t")
+    typed_, filed = source_rows.PRINTED_LETTERS["listener-1189", "31-down"][:2]   # seen as typed, and as the file has it
+    assert typed_ != filed and source_rows.seen_print(typed_) and source_rows.seen_print(filed)
     assert held.odd_alike(clue) == ["\u2260", "d", "y"] and ocr_clues.suspect(clue, printed=["\u2260", "d", "y"]) == []
     assert ocr_clues.suspect(clue)  # not without asPrinted
     assert held.odd_alike("Elegant way of saying d \u2260 y") == ["\u2260"]  # the letters are not taken

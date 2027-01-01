@@ -1526,7 +1526,7 @@ def board_faults(puzzle):
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
     if board["shape"] == "tiles":
         return tiles.faults(puzzle)
-    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
+    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre", "wraps"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
@@ -1558,6 +1558,8 @@ def board_faults(puzzle):
         out.append(f"{sides} sides do not share the rings {rings}, or stand under an arrow")
     if "fill" in board.get("centre", {}) and not board["centre"]["deep"]:
         out.append("a centre that is filled, and has no depth")
+    if "wraps" in board:
+        out += wrapped_faults(puzzle, lights)
 
     def held(x, y):
         return ring_lights.held(board, cols, x, y)
@@ -1577,6 +1579,8 @@ def board_faults(puzzle):
             y == v and 0 <= y < rows and (u + cols // rings[y]) % cols == held(x, y) for (x, y), (u, v) in zip(cells, cells[1:])) else 1
         for pair in zip(cells, cells[1:]):
             (x, y), (u, v) = pair if e["direction"] == "across" else sorted(pair, key=lambda at: at[1])
+            if "wraps" in board and e["direction"] == "down" and (x, y, v) == (u, 0, rows - 1):
+                continue   # from the innermost ring on to the outermost
             if not (0 <= y < rows and 0 <= v < rows):
                 continue
             if e["direction"] == "across" and (u, v) != ((held(x, y) + way * (cols // rings[y])) % cols, y):
@@ -1586,6 +1590,27 @@ def board_faults(puzzle):
         # One column runs through every square of a radius: where the rings are turned, two squares may touch and no more.
         if e["direction"] == "down" and all(0 <= y < rows for _, y in cells) and not set.intersection(*(columns(x, y) for x, y in cells)):
             out.append(f"{entry_id(e)}: no radius runs through its squares, so it does not go straight in")
+    return out
+
+
+def wrapped_faults(puzzle, lights):
+    """What is wrong with a round grid whose radii run on from the innermost ring to the outermost (`wraps`, Listener
+    1125): the preamble says so, one of them does, each goes one way throughout, and the words named by their place in a
+    ring ("1a", "A i") fill it, each beginning where the one before it ends."""
+    size, out = puzzle["dimensions"], []
+    cols, rows = size["cols"], size["rows"]
+    if "considered continuous" not in (puzzle.get("preamble") or ""):
+        out.append("its radii wrap, and the preamble does not say that the spaces of one are considered continuous")
+    if not any(e["direction"] == "down" and {(a[1], b[1]) for a, b in zip(at, at[1:])} & {(0, rows - 1), (rows - 1, 0)} for e, at in lights):
+        out.append("its radii wrap, and none goes over the join")
+    out += [f"{entry_id(e)}: it turns about on its radius" for e, at in lights
+            if e["direction"] == "down" and {(v - y) % rows for (_, y), (_, v) in zip(at, at[1:])} not in ({1}, {rows - 1})]
+    rounds = defaultdict(list)
+    for e, at in lights:
+        if e["direction"] == "across" and e.get("label"):
+            rounds[at[0][1]].append(at)
+    out += [f"the words named in ring {y} do not fill it, one after another" for y, words in sorted(rounds.items())
+            if sum(map(len, words)) != cols or any((a[-1][0] + 1) % cols != b[0][0] for a, b in zip(words, words[1:] + words[:1]))]
     return out
 
 
@@ -1689,7 +1714,7 @@ def check_paths(puzzle, flags):
     # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
     # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
     apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle) or third_way.called(puzzle) or (
-        (puzzle.get("board") or {}).get("shape") == "round" and all(re.fullmatch(r"[ivx]+|[A-Za-z]", lab) for lab in labels if lab))   # its radii are named, the squares under it numbered; a round grid's rings are lettered or in roman, its radii numbered (Listener 2670); a cube's through lights are, and a third way's
+        (puzzle.get("board") or {}).get("shape") == "round" and all(re.fullmatch(r"[ivx]+|[A-Za-z]" + (r"|\d[a-z]|[A-E] ?[ivx]+|\d+R" if "wraps" in puzzle["board"] else ""), lab) for lab in labels if lab))   # its radii are named, the squares under it numbered; a round grid's rings are lettered or in roman, its radii numbered (Listener 2670); a cube's through lights are, and a third way's
     if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
     # a linked light with no clue but "See 22" is known by its head, so a head of its own number may stand beside it (Listener 2789)
@@ -1769,6 +1794,8 @@ def check_paths(puzzle, flags):
                 for why in ring_lights.light_faults(puzzle, e, name):
                     bad(f"{eid}: {why}")
                 continue
+            if "wraps" in board and e["direction"] == "across" and e.get("label"):
+                continue   # a word named by its place in its ring: wrapped_faults
             if by_length:
                 continue   # its letter and its length are the light's name (length_faults)
             if outside & set(re.findall(r"\w+", name)):

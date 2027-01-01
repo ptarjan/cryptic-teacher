@@ -1876,6 +1876,9 @@ tree.
     the grid having the number alone (Listener 1037), and rings named by letters or roman numerals have those as `label` beside
     plain numbered radii (Listener 2670). Where the radii of a segment are clued together, they are `unnumbered` and the clues
     loose lines labelled with the segment; a radius more than the lines answer is one the preamble counts as unclued (Listener 3731).
+    `"wraps": true` is a page whose radii run on from the innermost ring to the outermost ("the five spaces must be considered
+    continuous", Listener 1125): such a light has its `cells`, and the words clued one after another round a ring have their
+    place in it as `label` ("1a", "A i"), the letter printed where the first begins being a `marked` square's `text`.
     `"numberRing": true` is one more ring printed outside row 0, whose squares take the number of the clue answered under each
     (Listener 4218). It is no row of the grid: every light is an `unnumbered` radius for the solver to find the line of, the
     lines are labelled 1, 2, 3 ..., and the app has a box at each square of the ring, filled once its light is right
