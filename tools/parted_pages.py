@@ -88,7 +88,9 @@ LINK = re.compile(r"(\d+)(?:\s+(across|down))?")
 #: A light's name on a page of one list whose clues say their diagram: "24(A)".
 LETTERED = re.compile(r"(\d+)\s*\(([^()]+)\)")
 #: A preamble's word that the clues of one number stand in the diagrams' order.
-PRECEDE = re.compile(r"\bclues? (?:to|for) the \S+ (?:diagram|grid) (?:always )?precedes? (?:that|those) (?:to|for) the \S+(?: (?:diagram|grid))?\b", re.I)
+PRECEDE = re.compile(r"\bclues? (?:to|for) the (\S+) (?:diagram|grid) (?:always )?precedes? (?:that|those) (?:to|for) the (\S+?)(?: (?:diagram|grid))?(?![\w-])", re.I)
+#: The two sides such a preamble may name, first and second of a pair, and the corner that tells them apart.
+SIDES = {"left": ("right", "x"), "left-hand": ("right-hand", "x"), "upper": ("lower", "y"), "top": ("bottom", "y")}
 #: a clue that is its count and nothing else: "(5)", "(4,2)"
 COUNT_ALONE = re.compile(r"\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)")
 
@@ -349,12 +351,31 @@ def lay_listed(lines, puzzle, may, size):
     return own, items, lists, back, None
 
 
+def first_side(said, parts):
+    """Why the order a preamble gives (`said`, a PRECEDE match) is not the order of the two `parts`, or None: its sides are a known
+    pair, and the part typed first is the one it puts first."""
+    one, two = (word.lower() for word in said.groups())
+    pair, corner = SIDES.get(one, (None, None))
+    turned = pair is None
+    if turned:
+        pair, corner = SIDES.get(two, (None, None))
+    if len(parts) != 2 or pair != (one if turned else two):
+        return f'"clues in turn", and the preamble\'s "{one}" before "{two}" is not two sides of two diagrams'
+    a, b = (part[corner] for part in parts)
+    if a == b or (a > b) != turned:
+        return f'"clues in turn", and the "part" lines are not in the preamble\'s order, "{one}" before "{two}"'
+    return None
+
+
 def in_turn(lines, parts, may, size, preamble):
     """(the clue `lines` of a "clues in turn" page as lay_lettered has them, None), or (None, why). Under a number and way with a
     line for each of the `parts`, the first is the first part's and so on: each gets its part's name, "10" -> "10(left)". A number
     with one line is clues run together, which count every answer: one answer's count there is a line lost."""
-    if not PRECEDE.search(" ".join((preamble or "").split())):
+    said = PRECEDE.search(" ".join((preamble or "").split()))
+    if not said:
         return None, '"clues in turn", and no preamble that says whose clue precedes whose'
+    if why := first_side(said, parts):
+        return None, why
     keys, out, met = grid_parts.line_keys(lines), [], Counter()
     many = Counter(keys)
     for line, key in zip(lines, keys, strict=True):

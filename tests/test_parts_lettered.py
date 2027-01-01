@@ -53,11 +53,11 @@ for bad in (line("5(A)", ""), line("5", "", "5"), line("5(A), 5(B)", "", "10")):
           "has no words" in (lay(line("1", "one : two", "7"), bad, line("5(B)", "x", "5"))[2] or ""))
 
 # one list that names no diagram, whose preamble says whose clue comes first ("clues in turn")
-SAYS = "In all cases clues to the left diagram precede those to the right diagram."
+SAYS = "In all cases clues to the upper diagram precede those to the lower diagram."
 
 
-def turn(*lines, says=SAYS):
-    return parted_pages.in_turn(list(lines), PARTS, MAY, SIZE, says)
+def turn(*lines, says=SAYS, parts=PARTS):
+    return parted_pages.in_turn(list(lines), parts, MAY, SIZE, says)
 
 
 lines, why = turn(line("1", "one thing another", "7;7"), line("5", "top five", "5"), line("5", "bottom five", "5"))
@@ -67,6 +67,20 @@ check("a single line with one answer's count is a line lost",
       "does not count the answers" in (turn(line("1", "one", "7"), line("5", "x", "5"), line("5", "y", "5"))[1] or ""))
 check("more lines than diagrams hold the page", "has 3 lines" in (turn(*[line("5", "x", "5")] * 3)[1] or ""))
 check("the order is the preamble's to say", "no preamble" in (turn(line("1", "x", "7;7"), says="Two diagrams.")[1] or ""))
+BESIDE = [{**PARTS[0], "name": "left"}, {**PARTS[1], "name": "right", "x": 8, "y": 0}]
+PAIR = (line("5", "one", "5"), line("5", "two", "5"))
+LEFT_FIRST = "Clues to the left diagram precede those to the right diagram."
+RIGHT_FIRST = "Clues to the right diagram precede those to the left."
+check("left before right is the order of parts side by side",
+      [x["label"] for x in turn(*PAIR, says=LEFT_FIRST, parts=BESIDE)[0] or ()] == ["5(left)", "5(right)"])
+check("the reversed sentence holds parts typed left first",
+      "not in the preamble's order" in (turn(*PAIR, says=RIGHT_FIRST, parts=BESIDE)[1] or ""))
+check("the reversed sentence goes with parts typed right first",
+      [x["label"] for x in turn(*PAIR, says=RIGHT_FIRST, parts=BESIDE[::-1])[0] or ()] == ["5(right)", "5(left)"])
+check("sides that do not tell the parts apart hold the page",
+      "not in the preamble's order" in (turn(*PAIR, says=LEFT_FIRST)[1] or ""))
+check("words that name no pair of sides hold the page",
+      "not two sides" in (turn(*PAIR, says="Clues to the red diagram precede those to the blue diagram.", parts=BESIDE)[1] or ""))
 
 # a whole page of two diagrams of one row: 1 across of A has a clue, that of B a count alone
 GRID = ["...", "###", "..."]
