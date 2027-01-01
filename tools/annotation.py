@@ -182,6 +182,15 @@ def _with_clue_of(entry, source):
     return {**out, "clue": source.get("clue") or {}}
 
 
+def _noted(entry, read):
+    """`read`, which is `entry` with the clue it is solved from: a withheld note written against the printed words
+    (puzzle_io.withheld_note) is held to the words now there, or withheld_recorded calls the clue a blank."""
+    note = entry.get("annotationWithheld")
+    if isinstance(note, dict) and note.get("clue") == (entry.get("clue") or {}).get("text", ""):
+        return {**read, "annotationWithheld": {**note, "clue": read["clue"].get("text", "")}}
+    return read
+
+
 def puzzle_as_read(puzzle):
     """`puzzle` with every entry as_read, and every loose clue line (`offGrid`) whose clue has a `reads`; itself when
     no clue is read otherwise than it is printed at its number. An entry whose source
@@ -193,8 +202,8 @@ def puzzle_as_read(puzzle):
     if not any(whole_source(e) or reads_otherwise(e) for e in entries):
         return puzzle
     ids = {entry_id(e): e for e in entries}
-    return {**puzzle, "entries": [_with_clue_of(e, ids[s]) if (s := whole_source(e)) in ids
-                                  else {**e, "clue": clue_reads.clue_of(e)} if reads_otherwise(e) else e for e in entries]}
+    return {**puzzle, "entries": [_noted(e, _with_clue_of(e, ids[s])) if (s := whole_source(e)) in ids
+                                  else _noted(e, {**e, "clue": clue_reads.clue_of(e)}) if reads_otherwise(e) else e for e in entries]}
 
 
 def with_own_answers(puzzle):

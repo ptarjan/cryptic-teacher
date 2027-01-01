@@ -13,6 +13,7 @@ import definitions
 import groups
 import preamble_grants
 import puzzle_integrity
+import puzzle_io
 import puzzle_schema
 import puzzle_tags
 import solve_packet
@@ -243,6 +244,12 @@ def refused_code(code):
 check("a letter of a code may be printed as a group", False, refused_code({"V": "CACHA", "D": "C"}))
 check("... but as capitals only, and at least one", [True, True], [refused_code({"V": "cacha", "D": "C"}), refused_code({"V": "", "D": "C"})])
 check("a group is put in for its letter", "CACHAAC", clue_reads.encoded("Vad", {"V": "CACHA", "A": "A", "D": "C"}))
+
+held = entry(1, "AEESHEAT", "LIBERTY", reads="Takes a liberty")
+held["annotationWithheld"] = puzzle_io.withheld_note("no word defines it", held)
+stale = {**held, "annotationWithheld": {**held["annotationWithheld"], "clue": "OTHER WORDS"}}
+check("a coded clue withheld as printed is still withheld as read, and one withheld for other words is not", [True, False],
+      [puzzle_io.withheld_recorded(annotation.puzzle_as_read({"entries": [e]})["entries"][0]) for e in (held, stale)])
 
 if fails:
     raise SystemExit(len(fails))
