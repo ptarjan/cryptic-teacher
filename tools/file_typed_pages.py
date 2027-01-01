@@ -9358,6 +9358,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     except ValueError as err:
         return None, f"held: {err}"
     way, own = ("", False) if said is True else (said.get("way", ""), "ownNames" in said)
+    own = own or way == "cube"    # its list names a light printed the other way "16R", and its faces by letters (open_grid.cube_faults)
     if "spareTwos" in (said if way else ()):
         said["spareTwos"] = " ".join(words.split()) or True
     lines = open_lines(clues)

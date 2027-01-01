@@ -18,7 +18,7 @@ that two lines share against the choices made."""
 import re
 from collections import Counter
 from itertools import permutations, product
-from math import comb, factorial, log2
+from math import comb, factorial, gcd, log2
 from operator import add, mul
 
 import barred_lights
@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", label_squares.WAY, "bends")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", label_squares.WAY, "bends", "walk", "cube")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -2715,6 +2715,226 @@ def bend_faults(puzzle):
     return out or unproved(called, laid, sum(own) + log2(factorial(len(laid) - 1)), own)
 
 
+#: What a `walk` page (Listener 2614) has to say, each with the words that say it.
+WALK_WORDS = {
+    "a path starts in each corner": re.compile(r"\bstarting in each corner is a\b[^.]*\bpath\b", re.I),
+    "only one path leads to the square marked X": re.compile(r"\bmarked X\b.*?\bonly one path leads to\b", re.I | re.S),
+    "it moves in any direction but diagonally": re.compile(r"\bmove in any direction \(except diagonally\)", re.I),
+    "it stands still twice and otherwise keeps moving": re.compile(r"\bmust stand still twice but at all other times must keep moving\b", re.I),
+    "each square but the central one is covered exactly twice": re.compile(r"\beach square, apart from the central one, is covered exactly twice\b",
+                                                                          re.I)}
+
+
+def walk_ways(begin, moves, ends, squares):
+    """How many walks of `moves` steps, across or down from square to touching square, lead from `begin` to one of `ends`."""
+    at = Counter([begin])
+    for _ in range(moves):
+        then = Counter()
+        for (x, y), n in at.items():
+            for sq in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if sq in squares:
+                    then[sq] += n
+        at = then
+    return sum(at[sq] for sq in set(ends))
+
+
+def walk_faults(puzzle):
+    """What is wrong with a `walk` page (Listener 2614), solved or not: its preamble says WALK_WORDS, every line has its number printed once, and
+    four lines start in the corners, the first of each path. Once solved, each line's `path` starts at its number, and the lines of a path, end to
+    end, are one walk; one of the four ends on the X of the central square, which no other step covers. The four stand still twice between them, and
+    cover every other square exactly twice.
+    The proof pays for every walk that the letters' count allows from a number to beside the next one (walk_ways), and for where the two stand-stills
+    come. A letter had to agree at each square's second visit, by the same line too: nothing but the walk chose to come back there."""
+    preamble, names = preamble_grants.stated(puzzle), puzzle["squareLabels"]
+    if lost := [said for said, words in WALK_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid walk: the preamble does not say that {lost[0]}"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way"}):
+        return [f"openGrid walk: takes no `{odd[0]}`"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    squares = {sq for e in puzzle["entries"] for sq in cells(e)}
+    if len(squares) != cols * rows or not cols % 2 or not rows % 2:
+        return ["openGrid walk: its grid is no full one with a central square"]
+    middle = cols // 2, rows // 2
+    printed = {}
+    for y, row in enumerate(names):
+        for x, name in enumerate(row):
+            if name:
+                printed.setdefault(name, []).append((x, y))
+    lines = [item for _, item in off_grid(puzzle)]
+    if sorted(printed) != sorted(str(item.get("label")) for item in lines) or any(len(at) != 1 for at in printed.values()):
+        return ["openGrid walk: its lines are not the numbers that the grid prints, each once"]
+    begin = [printed[item["label"]][0] for item in lines]
+    corners = {(x, y) for x in (0, cols - 1) for y in (0, rows - 1)}
+    if begin[0] not in corners or sorted(sq for sq in begin if sq in corners) != sorted(corners):
+        return ["openGrid walk: its list is not four paths, the first line of each starting in a corner"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid = [], [], []
+    for k, (item, first) in enumerate(zip(lines, begin), 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or run[0] != first or not set(run) <= squares:
+            out.append(f"openGrid walk: line {k}: {word or 'no answer'} does not go from its number, a square to a letter, by its `path`")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid walk: line {k}: {word} does not read along its `path`")
+        called.append(f"line {k} {word}")
+        laid.append(run)
+    if out:
+        return out
+    own, stills, steps = [], 0, 0
+    for k, run in enumerate(laid):
+        full = [*run] if k + 1 == len(laid) or begin[k + 1] in corners else [*run, begin[k + 1]]
+        far = [abs(x - u) + abs(y - v) for (x, y), (u, v) in zip(full, full[1:])]
+        if max(far, default=0) > 1:
+            out.append(f"openGrid walk: {called[k]} is no walk from its number on to the next line's")
+        stills, steps = stills + far.count(0), steps + len(far)
+        # nothing says where the last line of a path ends
+        own.append(log2(max(walk_ways(run[0], len(far) - far.count(0), squares if len(full) == len(run) else full[-1:], squares), 1)))
+    if out:
+        return out
+    if stills != 2:
+        out.append(f"openGrid walk: it stands still {stills} times, and the preamble says twice")
+    visits = Counter(sq for run in laid for sq in run)
+    finishes = [run[-1] for k, run in enumerate(laid) if k + 1 == len(laid) or begin[k + 1] in corners]
+    if visits[middle] != 1 or middle not in finishes or letters[middle] != "X":
+        out.append("openGrid walk: no one path, and one alone, ends on the X of the central square")
+    if odd := sorted(sq for sq in squares - {middle} if visits[sq] != 2):
+        out.append(f"openGrid walk: the page covers each square exactly twice, and the lines do not cover these so: {odd[:5]}")
+    if out:
+        return out
+    # of a square the line itself covers twice, the second visit alone had to agree
+    out = [f"openGrid walk: {name} agrees at {len(set(run))} of its squares, too few to check where it was laid"
+           for name, run, bits in zip(called, laid, own) if AGREE * len(set(run)) <= bits]
+    total, agreed = sum(own) + log2(comb(steps, 2)), visits.total() - len(visits)
+    if AGREE * agreed < total + SURE:
+        out.append(f"openGrid walk: {agreed} second visits agree, worth {AGREE * agreed:.0f} bits, too few to prove walks of {total:.0f} bits of choice")
+    return out
+
+
+#: What a `cube` page (Listener 2165) has to say, each with the words that say it.
+CUBE_WORDS = {
+    "the numbered clues' lights are the diagonal ones": re.compile(r"\bnumbered clues relate to the diagonal lights\b", re.I),
+    "a lettered clue's letters complete each face of the spread cube": re.compile(
+        r"\bcomplete each face of the spread-eagled cube\b.*?\bmust use the letters of the\b.*?\brelevant lettered clue\b", re.I | re.S),
+    "neighbouring faces have the same letters along their borders": re.compile(r"\badjacent border letters of neighbouring faces are the same\b", re.I)}
+
+#: The one light of a `cube` page that no list of words need hold: "All lights, except the poet's name, are in Chambers's".
+CUBE_NAME = re.compile(r"\ball lights, except the poet's name, are in chambers", re.I)
+
+
+def cube_edges(faces, side):
+    """The groups of squares that lie together when the net of `faces`, (column, row) of six squares of `side`, folds to a cube: each square on a
+    border with those of the other faces there. None where the net folds to no cube."""
+    def back(v):
+        return tuple(-c for c in v)
+    first = min(faces)
+    laid, todo = {first: ((1, 0, 0), (0, 1, 0), (0, 0, 1))}, [first]      # which way right, down and out of each face point
+    while todo:
+        x, y = todo.pop()
+        right, down, out = laid[x, y]
+        for at, turned_to in (((x + 1, y), (back(out), down, right)), ((x - 1, y), (out, down, back(right))),
+                              ((x, y + 1), (right, back(out), down)), ((x, y - 1), (right, out, back(down)))):
+            if at in faces and at not in laid:
+                laid[at] = turned_to
+                todo.append(at)
+    if len(faces) != 6 or len({out for _, _, out in laid.values()}) != 6:
+        return None
+    met, half = {}, side - 1
+    for (x, y), (right, down, out) in laid.items():
+        for i, j in product(range(side), repeat=2):
+            if {i, j} & {0, half}:
+                point = tuple((2 * i - half) * r + (2 * j - half) * d + half * o for r, d, o in zip(right, down, out))
+                met.setdefault(point, []).append((x * side + i, y * side + j))
+    return list(met.values())
+
+
+def cube_faults(puzzle):
+    """What is wrong with a `cube` page (Listener 2165), solved or not: its preamble says CUBE_WORDS, its squares are on the six faces of a cube's
+    net, its numbers are `marked`, and its list gives each face its numbered lines and then one lettered one. Once solved, each numbered line's
+    `path` is the one diagonal across its face from its number, or to it where the list adds R (reversed); the lettered line's is the squares of
+    the face that no diagonal crosses, in the order of its letters; and squares that the folded cube brings together hold one letter. The
+    diagonals prove themselves by their crossings (unproved). Nothing crosses a lettered line but the page's unclued lights across and down, so its
+    letters have to make more listed words of those than any other order of them would. Another order may make as many in one face alone, where a light
+    is the name that the preamble excepts (CUBE_NAME)."""
+    preamble = preamble_grants.stated(puzzle).replace("\u2019", "'")
+    if lost := [said for said, words in CUBE_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid cube: the preamble does not say that {lost[0]}"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way"}):
+        return [f"openGrid cube: takes no `{odd[0]}`"]
+    if any(map(any, puzzle["squareLabels"])):
+        return ["openGrid cube: its numbers are `marked`, not the names of its squares"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    side = gcd(cols, rows)
+    squares = {sq for e in puzzle["entries"] for sq in cells(e)}
+    faces = {(x // side, y // side) for x, y in squares}
+    if not (edges := cube_edges(faces, side)):
+        return ["openGrid cube: its squares are no net of six faces that folds to a cube"]
+    if any(len({sq in squares for sq in group}) > 1 for group in edges):
+        return ["openGrid cube: the folded cube brings a square together with none"]
+    marks = Counter(mark.get("text") for mark in puzzle.get("marked") or ())
+    at = {mark["text"]: (mark["x"], mark["y"]) for mark in puzzle.get("marked") or () if mark.get("text")}
+    lines, face_of, here = [item for _, item in off_grid(puzzle)], [], None
+    for item in lines:
+        label = item.get("label") or ""
+        if number := re.fullmatch(r"(\d+)R?", label):
+            if marks[number[1]] != 1 or at[number[1]] not in squares:
+                return [f"openGrid cube: {label} is not `marked` once in a square"]
+            face = tuple(c // side for c in at[number[1]])
+            if here not in (None, face):
+                return [f"openGrid cube: {label} is of another face than the lines before it, which no lettered clue has closed"]
+            here = face
+        elif not re.fullmatch(r"[A-Z]", label) or here is None:
+            return [f"openGrid cube: {label or 'a line with no name'} is no number, and no letter after the numbers of a face"]
+        face_of.append(here)
+        here = here if number else None
+    lettered = [face for item, face in zip(lines, face_of) if item["label"].isalpha()]
+    if here or len(lettered) != 6 or set(lettered) != faces or len(lines) - 6 != len(marks):
+        return ["openGrid cube: its list does not give each face its numbers and then one letter"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid, own, jumbled = [], [], [], [], []
+    for k, (item, face) in enumerate(zip(lines, face_of), 1):
+        word, label = item.get("solution") or "", item["label"]
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid cube: line {k}: {word or 'no answer'} does not read along its `path`")
+        elif label.isalpha():
+            jumbled.append((k, word, run, face))
+        else:
+            x, y = at[label.rstrip("R")]
+            ways = [[(x + i * dx, y + i * dy) for i in range(len(word))] for dx, dy in product((1, -1), repeat=2)]
+            ways = [one for one in ways if all(sq in squares and (sq[0] // side, sq[1] // side) == face for sq in one)]
+            if (run[::-1] if label.endswith("R") else run) not in ways:
+                out.append(f"openGrid cube: line {k}: {word} is no diagonal across its face {'to' if label.endswith('R') else 'from'} its number")
+            else:
+                called.append(f"line {k} {word}")
+                laid.append(run)
+                own.append(log2(len(ways)))
+    if out:
+        return out
+    if odd := [group for group in edges if len({letters.get(sq) for sq in group}) > 1]:
+        out.append(f"openGrid cube: squares that the folded cube brings together have different letters: {odd[:3]}")
+    crossed, listed, spare = {sq for run in laid for sq in run}, full_squares._words(), bool(CUBE_NAME.search(preamble))
+    for k, word, run, face in jumbled:
+        mine = {sq for sq in squares if (sq[0] // side, sq[1] // side) == face}
+        if sorted(run) != sorted(mine - crossed):
+            out.append(f"openGrid cube: line {k}: {word} does not complete its face, a letter to each square that no diagonal crosses")
+            continue
+        left, top = face[0] * side, face[1] * side
+        lights = [[(left + i, top + j) for i in range(side)] for j in range(side)] + [[(left + j, top + i) for i in range(side)] for j in range(side)]
+        lights = [light for light in lights if set(light) <= mine]
+        made = {order: sum("".join(held[sq] for sq in light) in listed for light in lights)
+                for order in set(permutations(word)) for held in [{**letters, **dict(zip(run, order))}]}
+        mine_made, best = made.pop(tuple(word)), max(made.values(), default=0)
+        if spare and best == mine_made == len(lights) - 1:
+            spare = False
+        elif made and best >= mine_made:
+            out.append(f"openGrid cube: line {k}: another order of {word} makes as many words of its face's lights across and down")
+    return out or unproved(called, laid, sum(own), own)
+
+
 def pieces_taken(letters, run, answer):
     """How `answer` reads along just the squares `run`, each time as [(square, from, to)], the letters it takes of each: the one
     of a square of one letter, and one or more in a row of a square of several."""
@@ -2993,6 +3213,10 @@ def faults(puzzle):
         return out or coordinate_faults(puzzle)
     if way_of(puzzle) == "bends":
         return out or bend_faults(puzzle)
+    if way_of(puzzle) == "walk":
+        return out or walk_faults(puzzle)
+    if way_of(puzzle) == "cube":
+        return out or cube_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):
         return out or diagram_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)

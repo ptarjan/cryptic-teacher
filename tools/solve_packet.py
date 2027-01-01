@@ -309,6 +309,14 @@ OPEN_WAYS = {
              "numbered square, over no square twice. The preamble gives the first clue's start. The answers make one chain: each starts in the square where "
              "the one before it ends. The list is not in the chain's order, and its own numbers are not the squares'. Every number "
              "is the start or the finish of some answer.",
+    "walk": "The list is four paths, each from a corner. The answers of a path, end to end, are one walk, a letter to a square, across or down from "
+            "square to touching square and back over squares where it likes: each answer starts in its numbered square, which touches the last "
+            "square of the one before. One path alone ends on the central square, whose letter is X. In all four walks together two steps "
+            "stand still, the next letter in the same square, and every square but the central one is used exactly twice.",
+    "cube": "The diagram is the net of a cube. Each numbered answer runs diagonally across one face from its number; a number with R in the list runs "
+            "the other way, to end at it. The letters of each lettered answer go in the squares of its face that no diagonal crosses, in an order "
+            "the solver finds: the one that makes words of the face's unclued lights across and down. Its `path` gives their squares in the "
+            "order of the answer's letters. Squares along borders that meet when the cube is folded hold the same letter.",
     "spiral": "The Along answers, end to end in the order of their clues, are one spiral over the whole grid, from a corner in to the "
               "middle or out from there. Each Athwart number goes straight in from the edge across the coils, as far as its answer has "
               "letters and no further than where the spiral turns to run beside it; an answer with two numbers goes on at the second. The "

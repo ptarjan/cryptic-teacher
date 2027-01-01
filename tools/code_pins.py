@@ -948,6 +948,10 @@ STANDS = {
     # tools/data/preambles.json). So no kept read or join changes.
     "9f0ff5ff05ced1b7": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "65f239d84edc0cf7": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's ways `walk` (open_grid.walk_faults, listener-2614) and `cube` (cube_faults, listener-2165): asked only of a puzzle with that
+    # way, which a typed page alone files, after its page is read. So no kept read or join changes. Reasoned, not measured on kept results.
+    "e45da5250090315f": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "46d420ab0eceac94": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

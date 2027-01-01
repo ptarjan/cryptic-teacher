@@ -4,6 +4,7 @@ made-up 4x4 page files, and one change breaks each check."""
 import copy
 import json
 import random
+from collections import Counter
 
 import _path  # puts tools/ on sys.path
 import apply_annotations
@@ -1182,6 +1183,92 @@ def test_each_light_bends_once_and_ends_where_the_next_begins():
     assert open_grid.bent_once((0, 0), 3, {(2, 2)}, size) == []       # straight on is no bend
     assert open_grid.one_trail([(1, 2), (2, 1), (1, 3)], 1) and not open_grid.one_trail([(1, 2), (3, 4)], 1)
     assert not open_grid.one_trail([(1, 2), (3, 4), (4, 3)], 1)
+
+
+def test_a_walk_covers_each_square_twice_and_stands_still_twice():
+    """Listener 2614: a path from each corner, one of them to the X in the middle."""
+    said = ("Starting in each corner is a potential path to the treasure trove marked X. Only one path leads to the real treasure. You may move in any "
+            "direction (except diagonally) at any time. You must stand still twice but at all other times must keep moving. Each square, apart from "
+            "the central one, is covered exactly twice.")
+    laid = [("ABBX", "0,0 1,0 1,0 1,1"), ("CCE", "2,0 2,0 2,1"), ("HEHG", "2,2 2,1 2,2 1,2"), ("FGF", "0,2 1,2 0,2"), ("DAD", "0,1 0,0 0,1")]
+
+    def page(laid=laid, rows=("ABC", "DXE", "FGH"), **change):
+        return {"preamble": said, "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "walk"},
+                "squareLabels": [["1", "", "2"], ["5", "", ""], ["4", "", "3"]],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []},
+                             **({"solution": row} if laid else {})} for y, row in enumerate(rows)],
+                "offGrid": [{"label": str(k), "clue": {"text": "x"}, "solution": word, "path": path} for k, (word, path) in enumerate(laid, 1)]
+                or [{"label": str(k), "clue": {"text": "x"}} for k in range(1, 6)], **change}
+
+    def wrong(p):
+        return " ".join(why for why in open_grid.faults(p) if "openGrid walk" in why)
+    assert open_grid.faults(page(laid=())) == []
+    assert "too few to prove walks" in wrong(page()) and "stands still" not in wrong(page()) and "covers" not in wrong(page())
+    for words in ("Starting in each", "Only one path", "(except diagonally)", "stand still twice", "covered exactly twice"):
+        assert "the preamble does not say that" in wrong(page(laid=(), preamble=said.replace(words, "")))
+    assert "takes no `stops`" in wrong(page(laid=(), openGrid={"way": "walk", "stops": True}))
+    assert "not the numbers that the grid prints" in wrong(page(laid=(), squareLabels=[["1", "", "2"], ["", "", ""], ["4", "", "3"]]))
+    assert "starting in a corner" in wrong(page(laid=(), squareLabels=[["1", "2", ""], ["5", "", ""], ["4", "", "3"]]))
+    assert "does not go from its number" in wrong(page(laid=[*laid[:4], ("ADD", "0,0 0,1 0,1")]))
+    assert "does not read along" in wrong(page(laid=[*laid[:4], ("DAB", laid[4][1])]))
+    assert "is no walk" in wrong(page(laid=[laid[0], ("CCD", "2,0 2,0 0,1"), *laid[2:]]))
+    assert "stands still 1 times" in wrong(page(laid=[laid[0], ("CE", "2,0 2,1"), *laid[2:]]))
+    assert "exactly twice" in wrong(page(laid=[laid[0], ("CE", "2,0 2,1"), *laid[2:]]))
+    assert "ends on the X" in wrong(page(laid=[("ABB", "0,0 1,0 1,0"), *laid[1:]]))
+    grid = {(x, y) for x in range(3) for y in range(3)}
+    assert open_grid.walk_ways((0, 0), 2, [(1, 1)], grid) == 2 and open_grid.walk_ways((0, 0), 2, grid, grid) == 6
+    assert open_grid.walk_ways((0, 0), 1, [(1, 1)], grid) == 0
+
+
+def test_a_cube_has_the_same_letters_where_its_faces_meet():
+    """Listener 2165: numbered diagonals, and a lettered word's letters in each face's other squares."""
+    said = ("The numbered clues relate to the diagonal lights. To complete each face of the spread-eagled cube forming the diagram, solvers must use the "
+            "letters of the word which forms the solution to the relevant lettered clue. Adjacent border letters of neighbouring faces are the same.")
+    faces = [(1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (1, 3)]
+    white = {(5 * a + i, 5 * b + j) for a, b in faces for i in range(5) for j in range(5) if i in (1, 3) or j in (1, 3)}
+    marked, lines = [], []
+    for k, (a, b) in enumerate(faces):
+        for n, ((i, j), dx) in enumerate((((1, 0), 1), ((3, 0), -1), ((0, 1), 1), ((4, 1), -1)), 4 * k + 1):
+            marked.append({"x": 5 * a + i, "y": 5 * b + j, "text": str(n)})
+            lines.append((str(n), [(5 * a + i + dx * m, 5 * b + j + m) for m in range(4)]))
+        lines.append(("ABCDEF"[k], [(5 * a + i, 5 * b + j) for j in (1, 3) for i in (1, 3)]))
+
+    def page(solved=True, lines=lines, other=(), **change):
+        letters = {sq: "A" for sq in white} | dict(other)
+        entries = []
+        for y in range(20):
+            for x in range(15):
+                if (x, y) in white and (x - 1, y) not in white:
+                    run = [(u, y) for u in range(x, next(u for u in range(x, 16) if (u, y) not in white))]
+                    entries.append({"number": len(entries) + 1, "direction": "across", "position": {"x": x, "y": y}, "length": len(run),
+                                    "clue": {"lines": []}, **({"solution": "".join(letters[sq] for sq in run)} if solved else {})})
+        return {"preamble": said, "dimensions": {"cols": 15, "rows": 20}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "cube"},
+                "squareLabels": [[""] * 15 for _ in range(20)], "marked": marked, "entries": entries,
+                "offGrid": [{"label": name, "clue": {"text": "x"}, **({"solution": "".join(letters[sq] for sq in run),
+                                                                       "path": " ".join(f"{x},{y}" for x, y in run)} if solved else {})}
+                            for name, run in lines], **change}
+
+    def wrong(p):
+        return " ".join(open_grid.faults(p))
+    assert wrong(page(solved=False)) == "" == wrong(page())
+    for words in ("diagonal", "spread-eagled", "Adjacent border"):
+        assert "the preamble does not say that" in wrong(page(solved=False, preamble=said.replace(words, "")))
+    assert "takes no `ownNames`" in wrong(page(solved=False, openGrid={"way": "cube", "ownNames": True}))
+    assert "is not `marked` once" in wrong(page(solved=False, marked=marked[1:]))
+    assert "of another face" in wrong(page(solved=False, lines=[line for line in lines if line[0] != "A"]))
+    assert "its numbers and then one letter" in wrong(page(solved=False, lines=lines[:-1]))
+    back = [("1R", lines[0][1][::-1]), *lines[1:]]
+    assert wrong(page(lines=back)) == ""
+    assert "no diagonal across its face to its number" in wrong(page(lines=[("1R", lines[0][1]), *lines[1:]]))
+    assert "no diagonal across its face from its number" in wrong(page(lines=[("1", back[0][1]), *lines[1:]]))
+    assert "different letters" in wrong(page(other={(6, 0): "B"}))
+    assert "does not complete its face" in wrong(page(lines=[*lines[:4], ("A", lines[4][1][:3]), *lines[5:]]))
+    mixed = {(6, 1): "B", (8, 1): "B"}      # no order of ABBA makes a word of the face's lights
+    assert "another order of BBAA" in wrong(page(other=mixed))
+    assert open_grid.cube_edges(set(faces[:5]), 5) is None
+    assert open_grid.cube_edges({(x, y) for x in range(3) for y in range(2)}, 5) is None
+    groups = open_grid.cube_edges(set(faces), 5)
+    assert sorted(Counter(map(len, groups)).items()) == [(2, 36), (3, 8)]
 
 
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():

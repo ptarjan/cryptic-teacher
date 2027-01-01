@@ -891,6 +891,15 @@ finish", and "The last letter of each light is the initial letter of the next on
 begins. The list is in no order, so a line's `label` says nothing of its start, and each solved line states its `path`: two straight runs, from a
 number to a number. The lines make one chain from the first, every number is an end of one and every letter on one; the proof pays for the chain's
 order and for each line's choice of bent ways from where the one before ends (`open_grid.bend_faults`).
+`{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
+likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
+printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has
+the letters that agree at second visits pay for every walk from one number to the next (`open_grid.walk_faults`).
+`{"way": "cube"}` (Listener 2165): the net of a cube, its numbers `marked` and `squareLabels` empty. A numbered line is a diagonal across a face from its
+number, or to it under a label such as `16R`; the lettered line after them has its letters, in any order, in the face's other squares. Each
+solved line states its `path`. Letters along borders that meet when the cube folds have to be the same, and a lettered line's order has to make more
+listed words of the face's unclued lights than any other, or as many in the one face that
+has the name the preamble excepts (`open_grid.cube_faults`).
 `{"way": "spiral"}` (Listener 3902): the clues are in two lists, `Along` with no numbers and `Athwart` with them, and the preamble says
 that the Along entries fill the whole grid. Those, end to end in the order of their clues, are one spiral over all its squares, which
 code checks. An Athwart answer goes straight in from the edge across the coils, one of two numbers ("1, 9") twice, and the numbers go
