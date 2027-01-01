@@ -588,6 +588,19 @@ def squares_fault(puzzle):
 SQUARES = ("squares", "")
 
 
+def follow_lines(puzzle, was):
+    """A clue line one light answers holds that light's word, so it takes the light's new one, and loses the hint on the old
+    one, as the light does (fill_light). `was`: {entry id: its word before}."""
+    for k, lights in groups.line_lights(puzzle).items():
+        item = puzzle["offGrid"][k - 1] if len(lights) == 1 else {}
+        old = was[entry_id(lights[0])] if item else None
+        new = next((e.get("solution") for e in puzzle["entries"] if item and entry_id(e) == entry_id(lights[0])), None)
+        if old and new and old != new and item.get("solution") == old:
+            item["solution"] = new
+            item.pop("annotation", None)
+            item.pop("annotationWithheld", None)
+
+
 def apply(rows, write=False, replace=False, post=None, model=False, squares=None, get=None, turned=False):
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
     if every line of it was taken and the file's provenance findings gain none. `squares` ({puzzle id: its
@@ -631,6 +644,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
             out["refused"] += [(r, "another line of its puzzle was refused") for r in items
                                if not any(r == x[0] for x in out["refused"])]
             continue
+        follow_lines(puzzle, was)
         why = post and writeup_detail(puzzle, post) or any(r[2] == groups.OFF_GRID for r in lines) and rung_fault(puzzle)
         if not why and full_squares.KEY in puzzle:
             why = squares_fault(puzzle) or "; ".join(

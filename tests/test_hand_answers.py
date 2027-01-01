@@ -842,5 +842,13 @@ check("two readings and no solve file nothing", "not settled" in printed(of=bare
 check("third_rows is the third reading that files it", printed(of=bare_tea, third="CAT/O#E/W#A") == "filed")
 check("and a letter it reads otherwise is not settled", "not settled" in printed(of=bare_tea, third="CAT/O#E/W#N"))
 
+lined = {"entries": [{"number": 1, "direction": "across", "solution": "ISED", "clue": {"lines": [1]}}],
+         "offGrid": [{"clue": {"text": "x"}, "solution": "ISED", "annotation": {}}]}
+H.follow_lines(lined, {"1-across": "ISED"})
+check("a clue line keeps its hint while its light's word stands", "annotation" in lined["offGrid"][0])
+lined["entries"][0]["solution"] = "IZED"
+H.follow_lines(lined, {"1-across": "ISED"})
+check("and takes the light's new word without the old one's hint", lined["offGrid"][0] == {"clue": {"text": "x"}, "solution": "IZED"})
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
