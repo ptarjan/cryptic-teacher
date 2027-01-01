@@ -1461,6 +1461,11 @@ STANDS = {
     # what the commit before it stands as.
     "a7a3ba77f6823ecf": "b9969d68a44e1861",  # the readKey: laptop_ocr.read_key, warm_first
     "420bd9069b9af8a8": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # A grid no page prints (openGrid `built`, tools/built_grid.py, Listener 3713), and a light's name typed "15a" (settled_grid). Reasoned,
+    # not measured: open_grid.plain_faults and full_squares.fill_finds act otherwise only on a puzzle whose openGrid says `built`, which none
+    # filed does, and unnumbered_clues is asked only of a grid the settled table names: no kept read or join comes out otherwise.
+    "036e641e2ef973a3": "b16b88240d6044eb",  # the readKey: laptop_ocr.read_key, warm_first
+    "bf5d68b571c79977": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 
