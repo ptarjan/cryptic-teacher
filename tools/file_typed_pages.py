@@ -9075,6 +9075,30 @@ def unsaid(preamble, lights, bare, agreed):
     return [] if not left or preamble and (accounts_for(preamble, left, lights) or agreed and SAYS_UNCLUED.search(preamble)) else left
 
 
+#: A preamble's count of the grid entries it then indicates part by part ("Ten grid entries ... enter the diagram as
+#: groups of real words loosely indicated as follows:", Listener 3583), and one of those parts: its label, letters and a
+#: number, and its lights in brackets ("K1 (43 and 31)").
+PARTS_COUNT = re.compile(rf"\b{unclued_counts.COUNT}\s+(?:grid\s+)?(?:entries|lights)\b[^.:;]{{0,200}}?"
+                         rf"\b(?:indicated|described)\s+as\s+follows\s*:", re.IGNORECASE)
+PART_LIGHTS = re.compile(rf"(?<!\w)([A-Z]{{1,2}})(\d)\s*\(\s*({_ITEM}(?:\s*(?:,\s*and\b|,|&|\band\b)\s*{_ITEM})*)\s*\)")
+
+
+def lights_by_part(text, blank):
+    """The lights of `blank` that `text` indicates part by part, or None: after its count of them (PARTS_COUNT), two parts
+    or more of one letter numbered from 1 (PART_LIGHTS), which name so many lights of `blank`, each once. Such a light has
+    what stands in it indicated by its part's words, and no clue. A bare number is the one light of `blank` that has it."""
+    if not (said := PARTS_COUNT.search(text)):
+        return None
+    parts = list(PART_LIGHTS.finditer(text, said.end()))
+    if len(parts) < 2 or len({m[1] for m in parts}) != 1 or [int(m[2]) for m in parts] != [*range(1, len(parts) + 1)]:
+        return None
+    each = [named_lights(m[3], blank) for m in parts]
+    if None in each:
+        return None
+    named = [k for lights in each for k in lights]
+    return set(named) if len(named) == len(set(named)) == unclued_counts.number(said[1]) else None
+
+
 def headed_unclued(before, text):
     """Whether the title a list of lights stands under, at the end of `before`, is of what the preamble `text` calls unclued: "Eight
     pseudonyms (unclued and ...) ... Pseudonyms: 1 ..." (Listener 2823)."""
@@ -9085,14 +9109,15 @@ def headed_unclued(before, text):
 def accounts_for(preamble, blank, lights, runs=()):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
-    are" (clued_above); or it speaks of the one unclued light (unclued_counts.the_unclued); or it counts as many unclued
+    are" (clued_above), or indicates them part by part (lights_by_part); or it speaks of the one unclued
+    light (unclued_counts.the_unclued); or it counts as many unclued
     lights as are blank (counted_blank), those whose passage it tells of apart (told_of_light), and `runs` together (`runs`: the unclued lights
     told as unnumbered runs, which have no id to be among `blank`)."""
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
     listed = plain_lights(text)
     if blank and (clued_above(listed, lights) == set(blank) or second_answers(text, lights, blank)
-                  or ordered_way(text, lights, blank)):
+                  or ordered_way(text, lights, blank) or lights_by_part(text, blank) == set(blank)):
         return True
     for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)

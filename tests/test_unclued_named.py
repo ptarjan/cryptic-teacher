@@ -91,6 +91,22 @@ def test_page_with_one_list():
     assert typed.silent_way(puzzle, [said, "The names will be revealed."], ["1-across"])
 
 
+def test_lights_indicated_part_by_part():
+    said = ("Four Ks (11, 8, 7 and 9) appear to represent a thematic object. Ten grid entries \u2014 the mixed ingredients "
+            "of these four Ks \u2014 enter the diagram as groups of real words loosely indicated as follows: K1 (43 and 31) "
+            "Carry marsupial too far K2 (17 and 24) Result of crossing border K3 (27 and 38) Made countless caricatures "
+            "K4 (28, 49, 33a and 41) In a frenzy, beat some egg with long pin K5 (two words) is given by the lettered cells.")
+    blank = lights("43A 31A 17A 24D 27D 38A 28A 49A 33A 41A")
+    grid = blank | lights("1A 17D 24A 33D")
+    assert typed.accounts_for(said, blank, grid)
+    assert not typed.accounts_for(said, blank - lights("41A"), grid)
+    assert not typed.accounts_for(said, blank | lights("1A"), grid)
+    assert not typed.accounts_for(said.replace("Ten grid entries", "Nine grid entries"), blank, grid)
+    assert not typed.accounts_for(said.replace("indicated as follows", "shown below"), blank, grid)
+    assert not typed.accounts_for(said.replace("K3 (27 and 38)", "K3"), blank, grid)
+    assert not typed.accounts_for(said, blank | lights("24A"), grid)  # 24 is then either of two lights
+
+
 def test_entries_without_clues():
     assert typed.SAYS_UNCLUED.search("Nine entries without explicit clues could be the result of 5 Down.")
     assert not typed.SAYS_UNCLUED.search("Some entries are made without clue numbers.")
