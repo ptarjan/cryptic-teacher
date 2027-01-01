@@ -290,6 +290,20 @@ check("squares named with nothing between them open the clue, and a star by its 
       and [(e["route"], e["clue"]["text"]) for e in body["entries"]] == [("Ca-Aa-Bb", "Trifle"), ("Ba-Ab", "* Box with a lid")]
       and paths({"id": "named-2", **body}) == [], str(why))
 check("a name the grid has not holds the page", "no list" in paired_page("CbAaBb Trifle", "BaAb Box")[1])
+
+
+def worded_lists(*texts):
+    """What a page files as whose two lists, "1 a-c" and "2 a-c", have `texts` for clues."""
+    page = {"clues": {k: {"clue": v} for k, v in zip("ab", texts)}, "labels": {"a": "1 a-c", "b": "2 a-c"}, "preamble": "Ten writers.",
+            "diagram": {"rows": 2, "columns": 3, "highest_number": None}}
+    return file_typed_pages.listed_puzzle({"one": page, "two": page}, [], named={"names": LETTERED[0], "axes": LETTERED[1], "unclued": ""})
+
+
+body, why = worded_lists("", "")
+check("lists with no clue beside them file as a page with no clue list, as the ten writers of Listener 1709", why is None and body["noClueList"] is True
+      and [e["clue"] for e in body["entries"]] == [{"lines": []}] * 2
+      and pi.no_list_faults({"id": "named-3", "preamble": "Ten writers.", **body}) == [], str(why))
+check("  a list with a clue keeps the page a clued one", "noClueList" not in (worded_lists("Trifle", "")[0] or {}))
 CODED = [["0X", "1X", "2X"], ["00", "10", "20"]], (["0", "1", "2"], ["X", "0"])
 body, why = named_page(*CODED, ["A 0X, 1X, 2X", "B 20, 10", "C 00, 0X"])
 check("squares named by two figures file",

@@ -1,5 +1,6 @@
 """The `tours` way of an `openGrid`: two knights each make a closed tour of the grid, and the answers of one list, one after another, are
-the letters of one knight's tour (Listener 2407, a board of 12 by 12, and 2428, a cube opened out).
+the letters of one knight's tour (Listener 2407, a board of 12 by 12, 2428, a cube opened out, and 2512, 2579 and 2868, whose two
+tours are one pattern).
 
 The page prints where each answer starts, for each knight by himself: his numbers are plain or underlined, or stand before or after a
 dash. So a solved page is two rings of knight's moves through every square. Each has the numbers in their places, comes back to its start
@@ -8,7 +9,8 @@ middles of any two opposite sides, which is what gives each side its symmetry an
 
 Nothing is left to the solver but the way each knight went between his printed numbers. bits() counts those ways, and the price is an
 upper bound: every walk of knight's moves that is at each number when its answer starts, also one that comes to a square twice. Half a tour
-settles the other half, by the turn."""
+settles the other half, by the turn; a page that says nothing of a turn (2579) is priced over the whole tour. Where the two tours are
+identical, one is the other turned or turned over, and the second is paid for as the choice of which of the eight ways, and which way round."""
 import re
 from itertools import product
 from math import log2
@@ -18,13 +20,21 @@ import preamble_grants
 WAY = "tours"
 #: What the preamble has to say, each in its own words.
 SAYS = {name: re.compile(said, re.I) for name, said in {
-    "that two knights make closed tours": r"\btwo\s+knights\b.{0,60}?\bmake\s+independent\s+closed\s+tours\b",
-    "that each visits every square once": r"\beach\s+knight\s+visiting\s+each\s+square\s+once\s+only\b",
-    "that the moves of each have half-turn symmetry":
-        r"\bmoves\s+of\s+each\s+(?:tour|knight)\s+give\s+180\s+degree\s+symmetry\s+to\s+the\s+halves\s+of\s+(?:the\s+grid|each\s+side\s+of\s+the\s+cube)\b",
-    "that they spell the answers one after another": r"\bconsecutively\s+spell(?:ing|\s+out)\b",
-    "that each ends one move from its start": r"\b(?:finishing|stopping)\s+one\s+move\s+from\s+the\s+start\b",
+    "that two knights make closed tours": r"\btwo\s+knights\b.{0,60}?\bmake\s+(?:independent|independent\s+and\s+symmetrical|identical\s+but\s+(?:diagonally\s+opposite|opposite\s+diagonal))"
+                                           r"\s+closed\s+tours\b",
+    "that each visits every square once": r"\bvisiting\s+each\s+square\s+once\s+only\b|\bclosed\s+tours\s+of\s+the\s+grid,\s+each\s+tour\s+spelling\s+out\b",
+    "that they spell the answers one after another":
+        r"\b(?:consecutively|progressively)\s+spell(?:ing|\s+out)\b|\beach\s+(?:tour\s+)?spell(?:s|ing)\s+out\s+the\s+answers\s+to\s+(?:its|their)\s+respective\s+clues\b",
+    # 2579 says no more than that its tours are closed, which is the same
+    "that each ends one move from its start": r"\b(?:finishing|stopping)\s+one\s+move\s+(?:from\s+the\s+start|away\s+from\s+the\s+starting\s+square)\b"
+        r"|\bfinishing,\s+in\s+each\s+case,\s+one\s+knight\s+move\s+away\s+from\s+each\s+individual\s+start\b|\bopposite\s+diagonal\s+closed\s+tours\b",
 }.items()}
+#: The moves of each knight have half-turn symmetry. A page may say nothing of it (2579); one that speaks of degrees has to say this.
+TURNS = re.compile(r"\bmoves\s+of\s+each\s+(?:tour|knight)\s+give\s+180\s+degree\s+symmetry\s+to\s+the\s+halves\s+of\s+(?:the\s+grid|each\s+side\s+of\s+the\s+cube)\b"
+                   r"|\bsymmetry\s+of\s+each\s+tour\s+is\s+such\s+as\s+(?:to\s+give\s+180\s+degree\s+identity\s+to\s+its\s+halves"
+                   r"|would\s+give\s+complete\s+identity\s+to\s+the\s+halves\s+of\s+the\s+design\s+if\s+one\s+half\s+was\s+turned\s+through\s+180\s+degrees)\b", re.I)
+#: The two tours are one pattern, one of them turned, turned over or gone round the other way.
+TWINS = re.compile(r"\bmake\s+identical\s+but\s|\bthe\s+tours\s+are\s+identical\b", re.I)
 #: The page's diagram folds to a cube, and then the symmetry is this.
 CUBE = re.compile(r"\bdiagram\s+represents\s+an\s+opened-out\s+cube\b", re.I)
 CUBE_SAYS = re.compile(r"\bhalves\s+of\s+each\s+side\s+of\s+the\s+cube,?\s+and\s+an\s+identical\s+pattern\s+to\s+each\s+pair\s+of\s+opposite\s+sides\b", re.I)
@@ -32,11 +42,14 @@ CUBE_SAYS = re.compile(r"\bhalves\s+of\s+each\s+side\s+of\s+the\s+cube,?\s+and\s
 DATE = re.compile(r"\bmissing\s+the\s+date\b", re.I)
 LEAPS = tuple((x * a, y * b) for x, y in ((1, 2), (2, 1)) for a in (1, -1) for b in (1, -1))
 
+#: The words that promise a number where each answer starts (Listeners 2512 and 2407).
+PROMISED = re.compile(r"\bnumbers\b.{0,80}?\b(?:begins?|starts?|beginnings?)\b", re.I)
+
 
 def names(text, dashed):
     """The answers that start where `text` is printed: (the knight, 0 or 1, the number) each. "1 1̲" and, on a `dashed` page, "1-1" are both
     knights' first; "3-" is the first knight's and "-3" the other's. None where it names no answer, as a year does on a dashed page."""
-    text = re.sub("[\u2013\u2212]", "-", text or "").strip()
+    text = re.sub("[\u2013\u2212\u00b7]", "-", text or "").strip()    # 2868 prints "1\u2212" and then "9\u00b7"
     if dashed:
         found = re.fullmatch(r"(\d*)-(\d*)", text)
         return [(k, int(n)) for k, n in enumerate(found.groups()) if n] or None if found else None
@@ -52,7 +65,7 @@ def page(puzzle):
     """(the name (knight, number) of each clue line, {name: its square}, the squares that print a date) of the page; a line whose label is
     no one name has None."""
     labels = [item.get("label") for item in puzzle.get("offGrid") or []]
-    dashed = any(re.search("[-\u2013\u2212]", label or "") for label in labels)
+    dashed = any(re.search("[-\u2013\u2212\u00b7]", label or "") for label in labels)
     called = [found[0] if (found := names(label, dashed)) and len(found) == 1 else None for label in labels]
     at, dates = {}, set()
     for mark in puzzle.get("marked") or ():
@@ -127,6 +140,8 @@ def page_faults(puzzle, cube_laid):
     said = preamble_grants.stated(puzzle)
     if missing := [name for name, words in SAYS.items() if not words.search(said)]:
         return [f"openGrid {WAY}: the preamble does not say {missing[0]}"]
+    if not TURNS.search(said) and re.search(r"\bdegrees?\b|\bcube\b", said, re.I):
+        return [f"openGrid {WAY}: the preamble does not say that the moves of each have half-turn symmetry"]
     if CUBE.search(said) and not CUBE_SAYS.search(said):
         return [f"openGrid {WAY}: the preamble does not say that opposite sides of the cube have one pattern"]
     if odd := sorted(set(puzzle["openGrid"]) - {"way"}):
@@ -137,14 +152,30 @@ def page_faults(puzzle, cube_laid):
     each = [sum(name is not None and name[0] == k for name in called) for k in (0, 1)]
     if called != [(k, n) for k in (0, 1) for n in range(1, each[k] + 1)] or not all(each):
         return [f"openGrid {WAY}: its clues are not the one knight's answers and then the other's, each numbered from 1"]
-    if odd := [name for name in {*called, *at} if len(at.get(name, ())) != 1 or name not in called]:
+    gone = unprinted(called, at, said)
+    if odd := [name for name in {*called, *at} if len(at.get(name, ())) != 1 and name not in gone or name not in called]:
         return [f"openGrid {WAY}: a number that is not one clue's and `marked` in one square: {min(odd)[1]} of knight {min(odd)[0] + 1}"]
     squares, _, why = net(puzzle, cube_laid)
     if why:
         return [f"openGrid {WAY}: {why}"]
-    if off := [f"{x},{y}" for name in called for x, y in at[name] if (x, y) not in squares]:
+    if off := [f"{x},{y}" for name in called for x, y in at.get(name, ()) if (x, y) not in squares]:
         return [f"openGrid {WAY}: numbers outside the squares a knight visits: {off[:5]}"]
     return []
+
+
+def unprinted(called, at, said):
+    """The answers whose start the page does not print. Listener 2579's numbers go from 18 to 20 for both of its knights, and it does not say
+    that there is one for each answer. One that only one of the knights lacks, or that the page promises, is a number that was not read."""
+    if not TWINS.search(said) or PROMISED.search(said):
+        return set()
+    return {(k, n) for k, n in filter(None, called) if n > 1 and (k, n) not in at and (1 - k, n) in called and (1 - k, n) not in at}
+
+
+def turned(square, way, cols, rows):
+    """`square` of the grid turned or turned over in one of eight ways: over left to right, top to bottom, and about the diagonal."""
+    x, y = square
+    x, y = cols - 1 - x if way & 1 else x, rows - 1 - y if way & 2 else y
+    return (y, x) if way & 4 else (x, y)
 
 
 def walks(moves, pins):
@@ -163,6 +194,9 @@ def walks(moves, pins):
 def bits(moves, turns, starts):
     """The choice, in bits, of a tour with its numbers in their places: `starts` is the square, or None, of each of its steps. By the turn that
     takes each step of the tour to the one half a tour on, the second half is the first again, with its numbers too."""
+    if not turns:
+        ways = walks(moves, [*starts, starts[0]])
+        return log2(ways) if ways else None
     half, ways = len(starts) // 2, 0
     for turn in turns:    # a half-turn undoes itself
         pins = [(one, turn.get(two)) for one, two in zip(starts, starts[half:])]
@@ -189,7 +223,9 @@ def laid(puzzle, letters, cube_laid):
     """(faults, the name of each line, its squares, its bits of choice, those of both tours) of a solved page whose grid holds `letters`,
     {square: letter}."""
     squares, sides, _ = net(puzzle, cube_laid)
-    moves, turns = board(squares, (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), sides)
+    cols, rows, said = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"], preamble_grants.stated(puzzle)
+    moves, turns = board(squares, (cols, rows), sides)
+    turns = turns if TURNS.search(said) else []
     called, at, dates = page(puzzle)
     out, title, runs, own, tours, starts = [], [], [], [], ([], []), ([], [])
     for k, (name, item) in enumerate(zip(called, puzzle["offGrid"]), 1):
@@ -198,17 +234,17 @@ def laid(puzzle, letters, cube_laid):
         if not word or [letters.get(sq) for sq in run] != list(word):
             out.append(f"openGrid {WAY}: line {k}: {word or 'no answer'} does not read along its `path`")
             continue
-        if [run[0]] != at[name]:
+        if [run[0]] != at.get(name, [run[0]]):
             out.append(f"openGrid {WAY}: line {k}: {word} does not start at its number")
         title.append(f"line {k} {word}")
         runs.append(run)
         tours[name[0]].extend(run)
-        starts[name[0]].extend([run[0], *[None] * (len(run) - 1)])
+        starts[name[0]].extend([run[0] if name in at else None, *[None] * (len(run) - 1)])
     if filled := [f"{x},{y}" for x, y in sorted(dates) if letters.get((x, y))]:
         out.append(f"openGrid {WAY}: a letter in a square that prints a date: {' '.join(filled)}")
     if out:
         return out, title, runs, own, 0
-    total, made = 0, set()
+    total, made, each = 0, set(), []
     for k, (tour, pins) in enumerate(zip(tours, starts), 1):
         steps = list(zip(tour, tour[1:] + tour[:1]))
         edges = {frozenset(step) for step in steps}
@@ -223,6 +259,12 @@ def laid(puzzle, letters, cube_laid):
         else:
             total += price
         made |= edges
+        each.append((edges, price if not out else 0))
+    if not out and TWINS.search(said):
+        (one, first), (two, second) = each
+        if not any({frozenset(turned(sq, way, cols, rows) for sq in edge) for edge in one} == two for way in range(8 if cols == rows else 4)):
+            out.append(f"openGrid {WAY}: the two tours are not one pattern turned or turned over, as the preamble says")
+        total = min(first, second) + 4
     if not out and (off := [move for move in drawn_moves(puzzle) if frozenset(move) not in made]):
         out.append("openGrid {}: neither knight makes the move the page draws, {},{} to {},{}".format(WAY, *off[0][0], *off[0][1]))
     for k, run in enumerate([] if out else runs):

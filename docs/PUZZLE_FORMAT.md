@@ -621,6 +621,7 @@ as a light no clue is printed for, there is no `offGrid`, and the preamble says 
 `unclued`, its `solution` clockwise from its first cell. The app shows the preamble in the clue list's place, over the lights' names
 (`puzzle_integrity.no_list_faults`). `numeric` where it is digits. A one-ring page is filed from two rows `{"rings": [10], "noClueList": true, "starts": {"A": 1, "B": 5}}` of `listener_boards_eye.tsv`
 (the squares a letter is printed in, clockwise from the top from 1; the light begins at the first) and each reader's `{"clues": {}, "preamble": "..."}`.
+A page whose lights are lists of squares and nothing more (Listener 1709's ten writers) is filed the same way, `lightPaths: "listed"`.
 
 A puzzle whose page lists clues tied to no one light files `looseClues: true` (Listener 3115's two groups of clues with
 no number; Listener 2523's sums): the clue list and the lights are then two lists, and which light a line belongs to is
@@ -1194,12 +1195,13 @@ each word is a move, starting on the last letter of the one before, to a square 
 top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states
 its `path`, which lies as its piece moves, and the lines fill the grid.
 
-`{"way": "tours"}` (Listeners 2407, 2428; `knight_tours`): two knights each make a closed tour of the grid, and the answers of one
-list, one after another, are the letters of one tour. The numbers are `marked`, each knight's his own ("1" and "1̲", "1-" and "-1"),
+`{"way": "tours"}` (Listeners 2407, 2428, 2512, 2579, 2868; `knight_tours`): two knights each make a closed tour of the grid, and the answers of one
+list, one after another, are the letters of one tour. The numbers are `marked`, each knight's his own ("1" and "1̲", "1-" and "-1", "1·" and "·1"),
 and each line states its `path` from its number. Each tour has to visit every square once, go back to its start by one more move, be
 the same turned half round, and make the moves the page has `drawn`. Where the preamble says the diagram is an opened-out cube its
 sides fold, and the turn is the cube's, about the middles of each two opposite sides. A figure that is no clue's is the date the
-preamble says the knights miss, and its square stays empty. The fill pays for the ways the knights could have gone between the numbers.
+preamble says the knights miss, and its square stays empty. A page that says nothing of a half-turn is not held to one (2579), and where
+the two tours are said to be identical one has to be the other turned or turned over. The fill pays for the ways the knights could have gone between the numbers.
 
 `{"way": "chessboard"}` (Listeners 1533, 2117, 2140; `chess_lights`): one line for each of the 32 men, under headings that name White
 and Black and labels that name the man ("QKtP", "Q.R.P"). Each line states its `path` of four squares, from the man's own square (White

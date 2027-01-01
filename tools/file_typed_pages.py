@@ -10100,7 +10100,9 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     for k, said in lists.items():
         if len(said) != len(typed) or len({tuple(route_names(v)) for v in said.values()}) != 1:
             return None, f"held: the readers differ on the squares of light {names[k]}"
-    clues, _, _, lines = settled(read)
+    # a page of lists alone, whose preamble says what every light holds (Listener 1709's ten writers)
+    wordless = not any(re.search(r"\w", text or "") or count for said in read.values() for text, count in said.values())
+    clues, _, _, lines = ({}, None, None, None) if wordless else settled(read)
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
     layers, under = (named or {}).get("layers") or [], {}
@@ -10118,7 +10120,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
             return None, f"held: light {names[k]} lists a square the grid has not: {printed}"
         covered.update(spot[n] for n in squares)
         cells = [{"x": spot[n][0], "y": spot[n][1]} for n in squares]
-        text, count = clues[at[k]]
+        text, count = clues.get(at[k], (None, None))
         # "10-2" is the second clue 10 of a page whose lists each count from 1: every clue there has the number it prints
         if axes and (counted := re.fullmatch(r"(\d+)(?:-\d+)?", k)):
             label = counted[1] if again else None
@@ -10132,7 +10134,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         entries.append({"number": i, "direction": "across", **({"label": label} if label and not wrong else {}),
                         **({"printedNumber": int(wrong[2])} if wrong else {}), "route": printed,
                         "position": cells[0], "length": len(cells), "cells": cells,
-                        "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
+                        "clue": {"lines": []} if wordless else {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
     # A page's own list of the squares no clue fills (Listener 1652 uses three in a clue's text alone) must be exactly those left.
     alone = named["unclued"].split(",") if named and named["unclued"] not in ("", "rows") else []
     if missed := sorted({n for spot in spots for n, at in spot.items() if at not in covered} ^ set(alone), key=str):
@@ -10155,6 +10157,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         if why:
             return None, why
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed", **({"marked": marked} if marked else {}),
+            **({"noClueList": True} if wordless else {}),
             **({"oneSquareLights": True} if any(e["length"] == 1 for e in entries) else {}),
             "squareLabels": square_names, "entries": entries,
             **({"clueGroups": [{"heading": layer["heading"], "lights": [at[k] for k in lists if under[k] == n]}
@@ -11486,7 +11489,7 @@ def file_lists(args):
             keys, why = parts_listed([args.lists / f"listener-{number}.{name}" for name in sorted(typed)], puzzle)
             puzzle = {**puzzle, **keys} if keys is not None else None
         printed, unread = figures_beside(args.lists, number, typed)
-        edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "edgeLabels"})
+        edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k in ("edgeLabels", "printed")})
         unread = unread or bad
         if puzzle and edges:
             puzzle.update(edges)

@@ -93,6 +93,41 @@ check("a drawn move of a tour passes", [], refusals(page(drawn=made)))
 for name, words in (("closed tours", "make independent closed tours"), ("every square", "each knight visiting each square once only"),
                     ("the symmetry", "give 180 degree symmetry to"), ("the order", "consecutively spell out"), ("the end", "finishing one move from the start")):
     refused(f"a preamble that does not say {name}", open_grid.faults(page(SAID.replace(words, "go"))), "the preamble does not say")
+
+# Pages whose two tours are one pattern (Listeners 2512, 2579, 2868): the second here is the first turned over, left to right.
+TWIN_SAID = {
+    2512: "Two knights, starting where indicated at 1 & 1, make independent and symmetrical closed tours of the grid, visiting each square once only and "
+          "finishing one move away from the starting square. The symmetry of each tour is such as would give complete identity to the halves of the "
+          "design if one half was turned through 180 degrees. The tours are identical, though one has been reversed and superimposed on the other. On "
+          "tour, each spells out the answers to its respective clues.",
+    2579: "Two knights, starting where indicated at 1- & -1, make identical but opposite diagonal closed tours of the grid, each visiting each square "
+          "once only, progressively spelling out the answers to their respective clues.",
+    2868: "Two knights, 1- & -1, make identical but diagonally opposite closed tours of the grid, each tour spelling out the answers to their respective "
+          "clues, starting where indicated at 1- & -1 and finishing, in each case, one knight move away from each individual start. The symmetry of each "
+          "tour is such as to give 180 degree identity to its halves."}
+for n, words in TWIN_SAID.items():
+    check(f"the words of Listener {n}", [], open_grid.faults(page(words)))
+    refused(f"{n}: two tours that are not one pattern", refusals(page(words)), "not one pattern")
+check("turning over and back", [(1, 2)] * 8, [knight_tours.turned(knight_tours.turned((1, 2), way, 6, 6), way if way < 4 else (4, 6, 5, 7)[way - 4], 6, 6)
+                                             for way in range(8)])
+check("a raised dot parts one knight's number from the other's", [(0, 9), (1, 2)], knight_tours.names("9\u00b72", True))
+
+
+def without(held, *texts):
+    """The page with the numbers of `texts` not printed."""
+    for mark in held["marked"]:
+        mark["text"] = " ".join(name for name in mark["text"].split() if name not in texts)
+    held["marked"] = [mark for mark in held["marked"] if mark["text"]]
+    return held
+
+
+check("a start that neither knight's numbers print, as 2579's nineteenth", [], open_grid.faults(without(page(TWIN_SAID[2579]), "3", "3\u0332")))
+check("  the filled page", [], [why for why in refusals(without(page(TWIN_SAID[2579]), "3", "3\u0332")) if "number" in why])
+refused("a start that one knight's numbers lack", open_grid.faults(without(page(TWIN_SAID[2579]), "3")), "3 of knight 1")
+refused("a start that neither prints where the page promises them", open_grid.faults(without(
+    page(TWIN_SAID[2579] + " Numbers in the squares indicate where answers to each of the respective clues begin."), "3", "3\u0332")), "3 of knight 1")
+refused("a page that speaks of degrees and not of each tour's half-turn", open_grid.faults(page(TWIN_SAID[2868].replace("its halves", "all"))), "half-turn")
+
 held = page()
 refused("a number that no clue has", open_grid.faults({**held, "marked": [*held["marked"][:-1], {**held["marked"][-1], "text": held["marked"][-1]["text"] + " 9"}]}),
         "a number that is not one clue's")
