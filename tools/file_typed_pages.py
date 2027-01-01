@@ -4661,7 +4661,7 @@ def unlined(puzzle):
 
 def loose_suspect(fa, puzzle):
     """The loose clue lines of `puzzle` with a word no list knows, or None."""
-    odd = [word for line in puzzle.get("offGrid") or [] if (word := fa.suspect(line["clue"]["text"]))]
+    odd = [word for line in puzzle.get("offGrid") or [] if (word := fa.suspect(line["clue"]["text"], printed=line["clue"].get("asPrinted") or ()))]
     return f"held: loose clues: a word no list knows: {odd}"[:300] if odd else None
 
 
@@ -10918,8 +10918,8 @@ def main(argv=None):
         typed clues, under the number, name, day and source of `copy_`."""
         import file_gale_listener as fgl
         row, stem = rows[pid], stem_of[pid]
-        # a list for each diagram is all in the .loose: no clue at a light for the readers to settle
-        listed_only = parted[0]["clues"] == "listed" and not any(
+        # a list for each diagram, or one whose clues say theirs, is all in the .loose: no clue at a light for the readers to settle
+        listed_only = parted[0]["clues"] in ("listed", "lettered") and not any(
             typed_clues([d / f"{stem}.txt"]) != ({}, None) for d in pages[pid].values())
         if not (got := ({}, {}, set(), None) if listed_only else settle(pid, prints=prints, windows=windows)):
             return
@@ -10952,6 +10952,11 @@ def main(argv=None):
             filed_as = {**{k: v for k, v in copy_.items() if k not in ("entries", "dimensions")},
                         **{k: v for k, v in puzzle.items() if k not in own}}
             typings = {n: typed_clues([d / f"{stem}.txt"])[0] or {} for n, d in pages[pid].items()}
+            if len(pages[pid]) > 1:   # every reader's .loose is the same: a word the paper misspelt is kept as at a light (keep_printed)
+                for clue in (line["clue"] for line in filed_as.get("offGrid") or ()):
+                    odd = [raw for raw, no in fa.suspect(clue["text"], printed=clue.get("asPrinted") or ()) if no == "not a word"]
+                    if 0 < len(odd) <= 2:
+                        clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *odd]))
             why = (mark_page(pid, filed_as) or lost_print(listed, typings, preamble) or unwhole(fa, asked, bare)
                    or loose_suspect(fa, filed_as))
         if why:

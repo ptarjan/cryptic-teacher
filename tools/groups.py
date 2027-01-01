@@ -64,11 +64,12 @@ from collections import Counter, defaultdict
 # parts of clues (7)" (WITNESS, TWINS+ES), and cryptic 27,884 "See 5 across out
 # to find another date". The space after "see" is optional because the paper's
 # markup does not always print one: cryptic-23101's 9-across reads "See10".
+# A page of two diagrams names its light's own: "See 24(A), 6(B), and 11(B)".
 # This is the one statement of the shape: puzzle_io.is_continuation, the
 # linked-enumeration normaliser, every parser and cross_validate read it here.
 POINTER = re.compile(
-    r"(?i)^see(?![a-z])[\s\d½,&.]*"
-    r"(?:(?:across|down|and|or|also|above|dn|ac|a|d)\b[\s\d½,&.]*)*$")
+    r"(?i)^see(?![a-z])(?:[\s\d½,&.]|(?<=\d)\([a-z]\))*"
+    r"(?:(?:across|down|and|or|also|above|dn|ac|a|d)\b(?:[\s\d½,&.]|(?<=\d)\([a-z]\))*)*$")
 # The leg's own cell count some papers print beside a pointer ("See 2 (6)").
 _POINTER_COUNT = re.compile(r"\s*\(\s*\d[\d\s,.;'’\-–]*\)\s*$")
 _WRAPPED = re.compile(r"(?i)^\(\s*(see\b[^()]*)\)")

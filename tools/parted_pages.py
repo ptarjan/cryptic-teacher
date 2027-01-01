@@ -25,6 +25,9 @@ Every reader types the page's files alike:
                   ("# GRID A: ACROSS", "# CLUES-LEFT"), a number as printed: "[3]"; "[12A]" where the list says the way;
                   "[3R]", "[12AR]" where the page's key says R is reversed. A list whose heading names no diagram comes after
                   them, its answers in no light ("# WORDS", "- [A] the clue").
+                  "clues lettered": it prints one list for all its diagrams, all typed in the .loose, and a clue says its
+                  diagram: "- [10(A)] the clue (5)", "- [11(A), 17(A), 24(B)] the clue (5,3,4)" for a linked one, "- [17(A)]
+                  See 11(A)"; "- [9] the clue (9; 9)", a number alone, is a clue for each of them run together (lay_lettered).
                   "clues in order": it prints a list for each diagram and way, "# I: ACROSS", and no number: a clue for some of its
                   rows (columns), "- the clue", in the order they stand in, and it does not say which have none.
                   "clues loose": the lines are named by no light. "clues not entered": they name rows, columns and diagonals
@@ -63,7 +66,7 @@ from barred_lights import length_of
 from grid_lights import read_grid
 
 PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
-CLUES = ("shared", "halved", "dealt", "split", "each", "listed", "in order", "loose", "not entered")
+CLUES = ("shared", "halved", "dealt", "split", "each", "listed", "lettered", "in order", "loose", "not entered")
 #: A light's name in the list of its own diagram: its number, "A" or "D" where the list says the way, "R" for reversed.
 LISTED = re.compile(r"(\d+)([AD]?)(R?)")
 #: Between two clues of a "clues split" line.
@@ -72,6 +75,8 @@ BETWEEN = re.compile(r"\s+:\s+")
 #: "9 & 15 down. Liner ...".
 LINKED = re.compile(r"(?:(?:&|and\b|,)\s*\d+(?:\s+(?:across|down)\b)?\s*)+\.(?=\s|$)\s*")
 LINK = re.compile(r"(\d+)(?:\s+(across|down))?")
+#: A light's name on a page of one list whose clues say their diagram: "24(A)".
+LETTERED = re.compile(r"(\d+)\s*\(([^()]+)\)")
 
 
 def read_parts(path):
@@ -319,6 +324,73 @@ def lay_listed(lines, puzzle, may, size):
     return own, items, lists, back, None
 
 
+def lay_lettered(lines, parts, may, size):
+    """({light's start: its clue}, the `offGrid` items, None) of a page with one list for all its diagrams, or (None, None, why). A
+    line whose label says its diagram ("10(A)") is that light's own clue, and one that names further lights ("11(A), 17(A), 24(B)")
+    has them, of any diagram, as its "group"; such a light has no line of its own or only a pointer ("See 11(A)"), and may be in
+    the group of more than one. A line with a number alone is a clue for each light of that number and way, run together; a
+    light of it may be a further light of a group too.
+    `may`, `size`: as lay_listed has them."""
+    own, items, heading, way, tails, silent, run = {}, [], None, None, [], set(), set()
+    named = {p["name"]: p for p in parts}
+
+    def light(number, name, first):
+        """The light of that number in the part `name`: the one of the list's way, which a further light need not be (not `first`)."""
+        found = [at for to in ("across", "down") for at in may.get((number, to), ()) if grid_parts.holds(named[name], *at[1])]
+        found = [at for at in found if at[0] == way] or ([] if first else found)
+        return found[0] if len(found) == 1 else None
+
+    def cited(clue):
+        """`clue` with each word that names a light the page has ("17(B),", "21(A)s") in its `asPrinted`: no misread word."""
+        words = [w for w in (clue.get("text") or "").split() if (m := re.fullmatch(r"(\d+)\(([^()]+)\)(?:['’]?s)?\W*", w)) and m[2] in named
+                 and any(grid_parts.holds(named[m[2]], *at[1]) for to in ("across", "down") for at in may.get((m[1], to), ()))]
+        return {**clue, "asPrinted": list(dict.fromkeys([*clue.get("asPrinted", ()), *words]))} if words else clue
+    for line in lines:
+        if "heading" in line:
+            heading, way = line["heading"], grid_parts.heading_way(line["heading"])
+        label, clue = line.get("label") or "", cited(line["clue"])
+        line = {**line, "clue": clue}
+        said, count = f"[{label}] of {heading!r}", length_of(clue)
+        if not way or line.get("noAnswer"):
+            return None, None, f"the clue {said} is under no heading that says its way, or has no answer"
+        if label.isdigit():
+            lights = may.get((label, way)) or []
+            # two answers' counts add up; or the page prints one count once, the length of every diagram's light alike
+            if len(lights) != len(parts) or count != sum(size[at] for at in lights) and {size[at] for at in lights} != {count}:
+                return None, None, f"the clue {said} counts {count} letters, its lights have {[size[at] for at in lights]}"
+            if run & set(lights):
+                return None, None, f"two clues {said}"
+            run |= set(lights)
+            items.append({**{k: v for k, v in line.items() if k != "heading"}, **({} if items and under == heading else {"heading": heading}),
+                          "answers": len(lights)})
+            under = heading
+            continue
+        names = [LETTERED.fullmatch(name.strip()) for name in label.split(",")]
+        if not all(m and m[2] in named for m in names):
+            return None, None, f"the clue {said} names no light of a diagram"
+        group = [light(m[1], m[2], k == 0) for k, m in enumerate(names)]
+        if None in group or len(set(group)) < len(group):
+            return None, None, f"the clue {said} names a light that is none of its diagram, or one twice"
+        if group[0] in own:
+            return None, None, f"two clues {said} for one light"
+        if count and count != (held := sum(size[at] for at in group)):
+            return None, None, f"the clue {said} counts {count} letters, its lights have {held}"
+        own[group[0]] = {**clue, **({"group": group} if len(group) > 1 else {})}
+        tails += [(said, at) for at in group[1:]]
+    for said, at in tails:
+        if at in own and ("group" in own[at] or not re.match(r"see \d", own[at].get("text") or "", re.I)):
+            return None, None, f"the clue {said} links {at[0]} at {at[1]}, which has a clue of its own"
+        silent.add(at)
+    if twice := run & set(own):
+        return None, None, f"{len(twice)} lights have a clue run together and one of their own"
+    every = {at for lights in may.values() for at in lights}
+    if lost := sorted(every - run - silent - set(own)):
+        return None, None, f"lights with no clue: {[(at[0], at[1]) for at in lost[:5]]}"
+    if lone := sorted(at for at in set(own) - silent if re.match(r"see \d", own[at].get("text") or "", re.I) and not length_of(own[at])):
+        return None, None, f"the clue at {lone[0][1]} points at one that does not link it"
+    return own, items, None
+
+
 def lay_ordered(lines, told, called, size):
     """(the `offGrid` items, None) of a page whose lists each clue some lights of one part and way, in the diagram's order
     (grid_parts.ordered_lists), its parts marked so; or (None, why). `called`: {(way, first square): label}."""
@@ -459,10 +531,12 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     shape = {**keys, "dimensions": size, "entries": []}
     lines = printed_lines(laid["clues"], loose)
     clued, listed = {key for key in grid_parts.line_keys(lines) if key}, told["clues"] == "listed"
-    if (listed or told["clues"] == "in order") and laid["clues"]:
-        return None, (), "a page with a list for each diagram has all its clues in the .loose"
+    if (listed or told["clues"] in ("in order", "lettered")) and laid["clues"]:
+        return None, (), "a page with a list for each diagram, or whose clues say theirs, has all its clues in the .loose"
     if told["clues"] == "in order" and told["unclued"]:
         return None, (), "\"clues in order\" leaves the lights with no clue to the solver, and some are told unclued"
+    if told["clues"] == "lettered" and told["unclued"]:
+        return None, (), "\"clues lettered\" has a clue for every light, and some are told unclued"
     if told["unnumbered"] and not listed:
         return None, (), "\"unclued unnumbered\" goes with \"clues listed\""
     shorts = {(part["name"], name, way) for line, (part, name, way, _) in zip(lines, listed_keys(lines, told["parts"]), strict=True)
@@ -493,6 +567,8 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     size, lists, back = {(way, cells[0]): len(cells) for (_, way), cells in lights.items()}, [], set()
     if listed:
         own, items, lists, back, why = lay_listed(lines, shape, may, size)
+    elif told["clues"] == "lettered":
+        own, items, why = lay_lettered(lines, told["parts"], may, size)
     elif told["clues"] == "squares":    # no light names a line: each has squares of its own, or is the solver's to place
         own, items = {}, loose
     elif told["clues"] == "in order":
@@ -503,8 +579,9 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
         own, items, why = lay(lines, may, told, size)
     if why:
         return None, (), why
-    # a linked clue's further light with no line of its own is printed with no clue (lay_listed)
-    bare |= {ids[at] for clue in own.values() for at in clue.get("group", ()) if at not in own}
+    # a linked clue's further light with no line of its own is printed with no clue (lay_listed), if none is run together for it
+    together = {at for key in grid_parts.line_keys(items) if told["clues"] == "lettered" for at in may.get(key, ())}
+    bare |= {ids[at] for clue in own.values() for at in clue.get("group", ()) if at not in own and at not in together}
     given = {ids[at]: {**clue, "group": [ids[a] for a in clue["group"]]} if "group" in clue else clue
              for at, clue in own.items()} | {lid: {"text": "", "noCluePrinted": True} for lid in bare}
     puzzle = fgl.build({**laid, "clues": given}, rg.shut(rows, runs), rows, runs)

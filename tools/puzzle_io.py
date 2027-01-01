@@ -159,9 +159,9 @@ def is_continuation(clue):
 # prune_one_sided_members below and by tools/validate_annotations.py
 # check_groups, which must agree about which disagreements are the
 # paper's doing rather than a fetch's.
-_LEADER_REF = r"\d+\s*(?:across|down|ac|dn|[ad]\b)?\.?"
+_LEADER_REF = r"\d++(?:\([a-z]\))?\s*+(?:across|down|ac|dn|[ad]\b)?\.?"
 LEADERS_NAMED = re.compile(
-    rf"\s*See\s*({_LEADER_REF}(?:\s*(?:,|&|and)?\s*(?:also\s+)?{_LEADER_REF})*)"
+    rf"\s*See\s*({_LEADER_REF}(?:\s*+,?\s*+(?:(?:&|and)\s*+)?(?:also\s+)?{_LEADER_REF})*)"
     r"\s*(?:\(\d+(?:[,-]\d+)*\))?\.?\s*", re.IGNORECASE)
 
 
@@ -174,7 +174,7 @@ def leaders_named(clue):
     both leaders' groups.
 
     A number may carry its direction ("See 1 across and 22", "See 22 and
-    21down", the Listener's "See 8D and 43A.") and the pointer may end on the leg's own count ("See 2 and 24
+    21down", the Listener's "See 8D and 43A."), or its diagram ("see 24(A), 6(B), and 11(B)"), and the pointer may end on the leg's own count ("See 2 and 24
     across (4)"). Zero for a clue with words of its own, which is not a
     continuation, and zero for a pointer that says anything else, "or" above
     all. That narrowness is the point: a continuation naming ONE leader is an
