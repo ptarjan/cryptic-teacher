@@ -226,7 +226,7 @@ import { esc } from "./text.js";
   export function artOf(p, { white, board, name = "art" }) {
     // On a round board a plain line's places are columns clockwise and rings in; any other shape has the board's own units.
     // On a board of `curves` every shape is in the curves' own units: one that is no plain line goes there as a group moved as a whole.
-    const onRings = (s) => (board && p.board?.curves && !isPlain(s) ? asGroup(s, board.place(0, 0).map((v, k) => v - from[k])) : board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
+    const onRings = (s) => (board && p.board && p.board.curves && !isPlain(s) ? asGroup(s, board.place(0, 0).map((v, k) => v - from[k])) : board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
     const wide = board ? board.width : p.dimensions.cols, high = board ? board.height || board.width : p.dimensions.rows;
     const from = board ? [wide / 2, high / 2] : [0, 0];
     const items = (p.drawn || []).map(onRings), { cols, rows } = p.dimensions, parts = p.numberedParts || [];
