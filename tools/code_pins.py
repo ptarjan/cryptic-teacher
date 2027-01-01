@@ -996,6 +996,10 @@ STANDS = {
     # read or join changes. The keys named are those the results stand under.
     "69c500a5eb3b15cc": "e2ea77ff7b60150d",  # the readKey: laptop_ocr.read_key, warm_first
     "a2aeb0c244819303": "8b2375b8c300641a",  # file_gale_listener's join_key
+    # Master moved under that edit before it landed, so the two keys above are not the ones it made: these are, pinned to
+    # what laptop_ocr.read_key and join_key answered on the commit before it.
+    "9fe468dbcdfc6ac5": "84bf0504df22f05b",  # the readKey: laptop_ocr.read_key, warm_first
+    "c2fbbe14f5a7deaa": "a0d1f757c0daea63",  # file_gale_listener's join_key
 }
 
 

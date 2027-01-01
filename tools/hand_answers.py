@@ -29,6 +29,11 @@ hint that no longer checks against a replaced light goes, so its leader is annot
 A clue line (`<id> 16offgrid WORD`) whose answer the preamble says goes into an `openGrid` as another word
 is given as `ANSWER>ENTRY` (Listener 3841), which files the `alteration` with the entry.
 
+    python3 tools/hand_answers.py --turn [--apply] answers.txt
+
+lays the unmarked radials of a round grid the way its preamble prints them (turn): each line's ANSWER is the held one
+reversed, and no square's letter changes.
+
     python3 tools/hand_answers.py --squares squares.json [--apply] [answers.txt]
 
 files the squares that take several letters (`fullSquares`, tools/full_squares.py): {"<puzzle id>": [{"x": 4, "y": 2,
@@ -377,6 +382,63 @@ def correct_model(puzzle, items):
     return puzzle, None
 
 
+def turn(puzzle, items):
+    """Turn the radials `items` name to the way a round grid's preamble prints them (validate_annotations
+    .R_RADIALS: from the centre out unless R follows the number), each filed as a plain run from the rim: the light
+    gets `cells` in the printed direction, its answer read along them, and the reversal that made up for the old path
+    leaves its `alteration` and hint. Refused (the puzzle, why) unless every square holds the letter it held, so the
+    answers' source is unchanged and no light is marked hand."""
+    lights = {entry_id(e): e for e in puzzle["entries"]}
+    log = []
+    for _, number, direction, word in items:
+        lid = f"{number}-{direction}"
+        light = lights.get(lid)
+        if light is None:
+            return puzzle, f"no {lid} in {puzzle['id']}"
+        if direction != "down" or light.get("cells") or "R" in light.get("label", "") or light.get("group"):
+            return puzzle, f"{lid} is not an unmarked radial still filed as a plain run"
+        held = light.get("solution") or ""
+        if len(held) != light["length"] or word != held[::-1]:
+            return puzzle, f"{lid} holds {held}, which turned is not {word}"
+        x, y = light["position"]["x"], light["position"]["y"]
+        path = [{"x": x, "y": y + i} for i in reversed(range(light["length"]))]
+        alteration = light.get("alteration")
+        steps = (alteration or {}).get("steps") or []
+        if steps and steps[-1]["op"] == "reversal":
+            steps = steps[:-1]
+            if steps and steps[-1].get("gives") not in (None, word):
+                return puzzle, f"{lid}: its alteration gives {steps[-1]['gives']} before the reversal, not {word}"
+            if steps:
+                steps[-1].pop("gives", None)    # the last step's result is the solution
+                alteration["steps"] = steps
+            elif alteration["from"] == word:
+                del light["alteration"]
+            else:
+                return puzzle, f"{lid}: its alteration is a reversal of {alteration['from']}, not of {word}"
+            ann = light.get("annotation") or {}
+            tree = ann.get("wordplay") or {}
+            if tree.get("op") == "reversal":
+                if len(tree.get("parts") or []) == 1 and not set(tree) - {"op", "parts", "device"}:
+                    ann["wordplay"] = tree["parts"][0]
+                else:
+                    light.pop("annotation")
+        light.update(position=dict(path[0]), cells=path, solution=word)
+        light.setdefault("label", str(number))
+        if word != held:
+            log.append({"entry": lid, "was": held, "now": word, "date": datetime.date.today().isoformat()})
+    turned = {f"{number}-{direction}" for _, number, direction, _ in items}
+    grants = puzzle.get("preambleGrants") or []
+    for grant in grants:
+        if grant["grants"] == ["reversal"] and "clues" in grant:
+            grant["clues"] = [c for c in grant["clues"] if c not in turned]
+    if grants:
+        puzzle["preambleGrants"] = [g for g in grants if g.get("clues") != []]
+    if log and "model" in provenance.solution_detail(puzzle):
+        detail = provenance.solution_detail(puzzle)
+        puzzle = provenance.with_solution_detail(puzzle, {**detail, "corrected": [*(detail.get("corrected") or []), *log]})
+    return puzzle, None
+
+
 def slip_unproved(square, get=None):
     """Why the page of a slip does not carry its words, or None: the page is fetched and read here (`get`: a test's)."""
     slip = square["slip"]
@@ -404,7 +466,7 @@ def squares_fault(puzzle):
 SQUARES = ("squares", "")
 
 
-def apply(rows, write=False, replace=False, post=None, model=False, squares=None, get=None):
+def apply(rows, write=False, replace=False, post=None, model=False, squares=None, get=None, turned=False):
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
     if every line of it was taken and the file's provenance findings gain none. `squares` ({puzzle id: its
     `fullSquares`}) go in with them, each puzzle's as a row of its own; `get` fetches a slip's page in a test."""
@@ -429,14 +491,16 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         together = {(r[1], r[2]) for r in lines} if replace else set()
         mutual = clashing(puzzle, lines) if replace else None
-        if model:
+        if turned:
+            puzzle, mutual = turn(puzzle, lines)
+        elif model:
             puzzle, mutual = correct_model(puzzle, lines)
         if mutual:
             out["refused"] += [(r, mutual) for r in items]
             continue
         if post:
             adopt_writeup(puzzle, post)
-        for r in () if model else lines:
+        for r in () if model or turned else lines:
             why = fill(puzzle, r[1], r[2], r[3], replace, together=together, blog=post and post["blog"])
             if why:
                 out["refused"].append((r, why))
@@ -1118,6 +1182,8 @@ def main(argv=None):
     ap.add_argument("file", nargs="?", help="lines of '<puzzle id> <light> <ANSWER>', or - for stdin")
     ap.add_argument("--apply", action="store_true", help="write the files (default: check only)")
     ap.add_argument("--replace", action="store_true", help="take a hand answer over a held one")
+    ap.add_argument("--turn", action="store_true",
+                    help="each line is an unmarked radial of a round grid, its held answer reversed: lay it the printed way")
     ap.add_argument("--model", action="store_true",
                     help="these correct a model's wrong answers from their clues: recorded as the model's, not the print's")
     ap.add_argument("--blog-post", help="the URL of the one write-up these answers were read from: they are "
@@ -1137,7 +1203,7 @@ def main(argv=None):
                                      '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)
     if args.solutions:
-        if args.grids or args.pages or args.file or args.squares or args.model or args.blog_post or args.replace:
+        if args.grids or args.pages or args.file or args.squares or args.model or args.blog_post or args.replace or args.turn:
             print("hand_answers: --solutions goes with --apply alone", file=sys.stderr)
             return 2
         pages, typed, refused = printed_list(args.solutions)
@@ -1145,7 +1211,7 @@ def main(argv=None):
         got["refused"] = refused + got["refused"]
         return report(got, args.apply)
     if args.grids or args.pages or not (args.file or args.squares):
-        if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:
+        if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post or args.turn:
             print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
             return 2
         got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line],
@@ -1164,6 +1230,9 @@ def main(argv=None):
     if args.model and (args.blog_post or args.replace or args.squares):
         print("hand_answers: --model goes with none of --replace, --blog-post and --squares", file=sys.stderr)
         return 2
+    if args.turn and (args.model or args.blog_post or args.replace or args.squares):
+        print("hand_answers: --turn goes with none of --replace, --model, --blog-post and --squares", file=sys.stderr)
+        return 2
     if args.blog_post:
         blog = file_blog_puzzles.blog_name(None, args.blog_post)
         if blog not in provenance.WRITEUP_KINDS or not provenance.ISO_DATE.fullmatch(args.post_date or "") \
@@ -1172,7 +1241,7 @@ def main(argv=None):
                   file=sys.stderr)
             return 2
         post = {"blog": blog, "url": args.blog_post, "date": args.post_date}
-    got = apply(rows, write=args.apply, replace=args.replace, post=post, model=args.model,
+    got = apply(rows, write=args.apply, replace=args.replace, post=post, model=args.model, turned=args.turn,
                 squares=json.loads(Path(args.squares).read_text()) if args.squares else None)
     verb = "filed" if args.apply else "would file"
     for pid, n, d, word in got["done"]:
