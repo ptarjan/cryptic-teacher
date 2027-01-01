@@ -5,7 +5,21 @@
  "setter": "Phil Brindall",
  "date": "1993-01-16",
  "preamble": "This puzzle shows a bridge hand in which West and East make a Grand Slam (winning all 13 tricks) with Clubs as trump. The diagram represents the table and each clue represents one card in the order in which they are played. In each trick except the first, the first card or lead is played by the winner of the previous trick, and the other three follow in clockwise order. Next to each trick is shown which suit is lead. A player must always follow suit if possible. So if a diamond is led, a diamond must be played if the player has one. If the player does not have one, a card from another suit may be played; if that suit is trumps, the trump will beat any diamond. The clues are normal but the solver must decide which card a clue represents so as to know where to enter it in the diagram. Answers should be entered starting from the player's side of the table (ie. West's answers are entered left to right, East's right to left, North's down and South's up). Some of the answers must be adjusted before entry: (a) if a card is a discard (i.e. the player is unable to follow suit and so plays another suit), then one letter must be discarded. (b) the winning card in each trick must have one letter doubled. (c) if a trick is won by trumping, there must be both a letter discarded and a letter doubled. No letter is unchecked. Discarded letters can be found in SPADE ACE ? GET ME CLUB. Bars need not be marked.",
- "preambleGrants": [],
+ "preambleGrants": [
+  {
+   "grants": [
+    "twoSteps"
+   ],
+   "count": 6,
+   "chains": [
+    [
+     "deletion",
+     "insertion"
+    ]
+   ],
+   "words": "(c) if a trick is won by trumping, there must be both a letter discarded and a letter doubled"
+  }
+ ],
  "looseClues": true,
  "lightPaths": "line",
  "openGrid": {
@@ -222,7 +236,10 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "13 entries, 0 crossings, 0 conflicts"
  },
  "edgeLabels": {
   "top": {
@@ -310,7 +327,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "TRIUMPPHSTTOB"
   },
   {
    "number": 2,
@@ -322,7 +340,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "AUCTIONEERARE"
   },
   {
    "number": 3,
@@ -334,7 +353,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "IMITANTRAENIL"
   },
   {
    "number": 4,
@@ -346,7 +366,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "LINESTSEGNNOC"
   },
   {
    "number": 5,
@@ -358,7 +379,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "SNEDMOOORDAEH"
   },
   {
    "number": 6,
@@ -370,7 +392,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "PASSIONNELGAE"
   },
   {
    "number": 7,
@@ -382,7 +405,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "INSECNETELETS"
   },
   {
    "number": 8,
@@ -394,7 +418,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "NTERSSUONISER"
   },
   {
    "number": 9,
@@ -406,7 +431,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "BITTENNEIBRRO"
   },
   {
    "number": 10,
@@ -418,7 +444,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "MAACHAIRRYOOT"
   },
   {
    "number": 11,
@@ -430,7 +457,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "ONEETIMTTEJBA"
   },
   {
    "number": 12,
@@ -442,7 +470,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "HIRPPLINTNART"
   },
   {
    "number": 13,
@@ -454,7 +483,8 @@
    "length": 13,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "RACSSEDEYOMAS"
   }
  ],
  "offGrid": [
@@ -464,13 +494,23 @@
    "clue": {
     "text": "Bridge is a card game",
     "enumeration": "7"
-   }
+   },
+   "solution": "PONTOON"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Gets no clubs after shuffling pack",
     "enumeration": "7"
+   },
+   "solution": "CONNGEST",
+   "alteration": {
+    "from": "CONGEST",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -478,13 +518,23 @@
    "clue": {
     "text": "Concentrates on spades and hearts, perhaps?",
     "enumeration": "6"
-   }
+   },
+   "solution": "MAJORS"
   },
   {
    "label": "(d)",
    "clue": {
     "text": "For a change three spades — with no hearts North has the right to pre-empt",
     "enumeration": "6"
+   },
+   "solution": "NTERS",
+   "alteration": {
+    "from": "ENTERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -493,20 +543,31 @@
    "clue": {
     "text": "Aye, some diamonds need shifting — one from East perhaps",
     "enumeration": "8"
-   }
+   },
+   "solution": "SAMOYEDE"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "This one rotates round, not East",
     "enumeration": "6"
-   }
+   },
+   "solution": "STATOR"
   },
   {
    "label": "(c)",
    "clue": {
     "text": "Deceived by 10 after ace of trumps held back once",
     "enumeration": "6"
+   },
+   "solution": "BITTENN",
+   "alteration": {
+    "from": "BITTEN",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -514,7 +575,8 @@
    "clue": {
     "text": "Voids cause complications with clubs (heart missing). Hearts East doubled",
     "enumeration": "7"
-   }
+   },
+   "solution": "BELCHES"
   },
   {
    "heading": "TRICK 3 ♣",
@@ -522,6 +584,15 @@
    "clue": {
     "text": "Master gains position of control forming links with North's Queen of Spades perhaps",
     "enumeration": "7"
+   },
+   "solution": "MAACHAIR",
+   "alteration": {
+    "from": "MACHAIR",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -529,6 +600,15 @@
    "clue": {
     "text": "Borderline holding of 10, relative to Jack of Clubs",
     "enumeration": "6"
+   },
+   "solution": "ORIOE",
+   "alteration": {
+    "from": "ORIOLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -536,14 +616,16 @@
    "clue": {
     "text": "Dealer's call… North's entry… for one that Queen of Hearts made overturned",
     "enumeration": "5"
-   }
+   },
+   "solution": "TRANT"
   },
   {
    "label": "(d)",
    "clue": {
     "text": "2 Aces and 2 Kings to be sorted out — in such spots one might be put in the shade",
     "enumeration": "8"
-   }
+   },
+   "solution": "ARBORETA"
   },
   {
    "heading": "TRICK 4 ♠",
@@ -551,20 +633,31 @@
    "clue": {
     "text": "Three players have diamonds. What does the one making the cut hold?",
     "enumeration": "4"
-   }
+   },
+   "solution": "SNED"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Getting in diamonds with double from South — cool required",
     "enumeration": "7"
-   }
+   },
+   "solution": "ICINESS"
   },
   {
    "label": "(c)",
    "clue": {
     "text": "One can become sick of these leads to bids of two spades",
     "enumeration": "4"
+   },
+   "solution": "BOTTS",
+   "alteration": {
+    "from": "BOTS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -572,7 +665,8 @@
    "clue": {
     "text": "They appear to have honours, though opening two is out of place",
     "enumeration": "8"
-   }
+   },
+   "solution": "SPECTRES"
   },
   {
    "heading": "TRICK 5 ♦",
@@ -580,6 +674,15 @@
    "clue": {
     "text": "What's needed for bridge to be once understood — it's road home otherwise",
     "enumeration": "8"
+   },
+   "solution": "HEADROOOM",
+   "alteration": {
+    "from": "HEADROOM",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -587,6 +690,15 @@
    "clue": {
     "text": "Pass this, lacking wherewithal — just ace in my account",
     "enumeration": "9"
+   },
+   "solution": "ONEYBILL",
+   "alteration": {
+    "from": "MONEYBILL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -594,6 +706,15 @@
    "clue": {
     "text": "In previous cutting turned over 10, in this one get 3 of Spades perhaps",
     "enumeration": "9"
+   },
+   "solution": "INSECNET",
+   "alteration": {
+    "from": "INSECTNET",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -601,7 +722,8 @@
    "clue": {
     "text": "What could be done to hide worry in finessing a ten",
     "enumeration": "7"
-   }
+   },
+   "solution": "TANNAGE"
   },
   {
    "heading": "TRICK 6 ♦",
@@ -609,13 +731,23 @@
    "clue": {
     "text": "Negative response, rejecting old bridge cardinal point, one with common sense",
     "enumeration": "8"
-   }
+   },
+   "solution": "RESINOUS"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Try it! A finesse is elementary stuff!",
     "enumeration": "6"
+   },
+   "solution": "YTTRI",
+   "alteration": {
+    "from": "YTTRIA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -623,6 +755,19 @@
    "clue": {
     "text": "King followed by Ace? South is in a hurry",
     "enumeration": "5"
+   },
+   "solution": "RACSS",
+   "alteration": {
+    "from": "RACES",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "RACS"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -630,7 +775,8 @@
    "clue": {
     "text": "Initially Trump split shows this inclination",
     "enumeration": "5"
-   }
+   },
+   "solution": "TREND"
   },
   {
    "heading": "TRICK 7 ♠",
@@ -638,20 +784,35 @@
    "clue": {
     "text": "What should not be forgotten during play — East has nothing to back spades",
     "enumeration": "5"
-   }
+   },
+   "solution": "LINES"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Odd, in a No Trumps contract I lead Ace — we must chew it over together",
     "enumeration": "10"
-   }
+   },
+   "solution": "RUMINANTIA"
   },
   {
    "label": "(c)",
    "clue": {
     "text": "When it's sorted out, bet Jack, not King is discarded",
     "enumeration": "6"
+   },
+   "solution": "ABJETT",
+   "alteration": {
+    "from": "ABJECT",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "ABJET"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -659,7 +820,8 @@
    "clue": {
     "text": "Produce pack for East to cut",
     "enumeration": "6"
-   }
+   },
+   "solution": "CREATE"
   },
   {
    "heading": "TRICK 8 ♦",
@@ -667,13 +829,23 @@
    "clue": {
     "text": "Plant heart and waste lead, holding this",
     "enumeration": "5"
-   }
+   },
+   "solution": "STELE"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Not Peter to shuffle! Put pack here perhaps",
     "enumeration": "8"
+   },
+   "solution": "ENTREOT",
+   "alteration": {
+    "from": "ENTREPOT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -681,6 +853,19 @@
    "clue": {
     "text": "North's game, setting up grip with length in hearts",
     "enumeration": "8"
+   },
+   "solution": "HIRPPLIN",
+   "alteration": {
+    "from": "HIRPLING",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "HIRPLIN"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -688,7 +873,8 @@
    "clue": {
     "text": "After adding together points tally, North put in the shade in the main",
     "enumeration": "8"
-   }
+   },
+   "solution": "SEAGREEN"
   },
   {
    "heading": "TRICK 9 ♠",
@@ -696,20 +882,35 @@
    "clue": {
     "text": "Limit (lacking length) a no Trumps contract, but it's artificial",
     "enumeration": "7"
-   }
+   },
+   "solution": "IMITANT"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "State of agitation as to what to do? It's plain! Finesse!",
     "enumeration": "8"
-   }
+   },
+   "solution": "TAILSPIN"
   },
   {
    "label": "(c)",
    "clue": {
     "text": "Player returns king — little one isolated",
     "enumeration": "5"
+   },
+   "solution": "TOOYR",
+   "alteration": {
+    "from": "TOYER",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "TOYR"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -717,7 +918,8 @@
    "clue": {
     "text": "North's own hand contains singleton (short of hearts and diamonds).",
     "enumeration": "3"
-   }
+   },
+   "solution": "AIN"
   },
   {
    "heading": "TRICK 10 ♦",
@@ -725,13 +927,23 @@
    "clue": {
     "text": "A high one? Could be an ace, or could be a 2 or a 3 of course",
     "enumeration": "5"
-   }
+   },
+   "solution": "EAGLE"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "I'm in diamonds! Due no breaks — getting soft…",
     "enumeration": "10"
+   },
+   "solution": "DIMINUENO",
+   "alteration": {
+    "from": "DIMINUENDO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -739,6 +951,19 @@
    "clue": {
     "text": "…old old trap gets me in two cases",
     "enumeration": "7"
+   },
+   "solution": "ONEETIM",
+   "alteration": {
+    "from": "ONETIME",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "ONETIM"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -746,7 +971,8 @@
    "clue": {
     "text": "On this point show East's play before Hearts led back",
     "enumeration": "6"
-   }
+   },
+   "solution": "HEREON"
   },
   {
    "heading": "TRICK 11 ♠",
@@ -754,13 +980,23 @@
    "clue": {
     "text": "A point count I re-assessed with queen putting me in control of the bidding",
     "enumeration": "10"
-   }
+   },
+   "solution": "AUCTIONEER"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Takes a gamble just for kicks?",
     "enumeration": "5"
+   },
+   "solution": "PNTS",
+   "alteration": {
+    "from": "PUNTS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -768,6 +1004,19 @@
    "clue": {
     "text": "Crow from North at heart bid put in, lacking diamonds",
     "enumeration": "6"
+   },
+   "solution": "ORRBIE",
+   "alteration": {
+    "from": "CORBIE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "ORBIE"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -775,7 +1024,8 @@
    "clue": {
     "text": "Tricky hombre makes this diamond lead for East",
     "enumeration": "5"
-   }
+   },
+   "solution": "RHOMB"
   },
   {
    "heading": "TRICK 12 ♥",
@@ -783,20 +1033,31 @@
    "clue": {
     "text": "North and East taken in by one trying to deceive with system of doubling?",
     "enumeration": "6"
-   }
+   },
+   "solution": "LINEAR"
   },
   {
    "label": "(b)",
    "clue": {
     "text": "Nearly lead spades in poor support for one essaying slam in his own name?",
     "enumeration": "6"
-   }
+   },
+   "solution": "ELIANS"
   },
   {
    "label": "(c)",
    "clue": {
     "text": "After opening No Bid, I put forward a heart, feeling this perhaps",
     "enumeration": "7"
+   },
+   "solution": "PASSIONN",
+   "alteration": {
+    "from": "PASSION",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -804,7 +1065,8 @@
    "clue": {
     "text": "Offensive needed here — give impression of hold ace (spades).",
     "enumeration": "7"
-   }
+   },
+   "solution": "MIASMIC"
   },
   {
    "heading": "TRICK 13 ♠",
@@ -812,6 +1074,15 @@
    "clue": {
     "text": "Win one taken by ruff with hearts",
     "enumeration": "7"
+   },
+   "solution": "TRIUMPPH",
+   "alteration": {
+    "from": "TRIUMPH",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -819,6 +1090,15 @@
    "clue": {
     "text": "Went in head first — obvious high one from West, diamonds",
     "enumeration": "6"
+   },
+   "solution": "UTTED",
+   "alteration": {
+    "from": "BUTTED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -826,6 +1106,15 @@
    "clue": {
     "text": "They take ages to complete two-thirds of a rubber",
     "enumeration": "4"
+   },
+   "solution": "ERA",
+   "alteration": {
+    "from": "ERAS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   },
   {
@@ -833,6 +1122,15 @@
    "clue": {
     "text": "Leaves in spades, most of the diamonds to be discarded",
     "enumeration": "7"
+   },
+   "solution": "SPTHES",
+   "alteration": {
+    "from": "SPATHES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
    }
   }
  ]

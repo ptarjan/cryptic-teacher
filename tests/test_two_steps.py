@@ -3,8 +3,10 @@
 ANAGRAMS ROUNDABOUTS BACK TO FRONT): the `twoSteps` grant, its count, its letters lost and gained, and its messages' words."""
 import _path  # puts tools/ on sys.path
 import apply_solution
+import bridge_tricks
 import hidden_messages
 import preamble_grants
+import source_rows
 from _check import want_got_args as check, fails
 
 GRANT = {"grants": ["twoSteps"], "count": 2, "words": "MIX OR TURN", "chains": [["deletion", "anagram"], ["insertion", "reversal"]]}
@@ -113,5 +115,33 @@ def lines(*off, **grant):
 
 check("a clue line's answer is counted, and gains other letters than it loses", [], preamble_grants.problems(lines(LINE)))
 check("the count holds for clue lines", 1, len(preamble_grants.problems(lines(LINE, count=2))))
+
+# a hand of bridge: a discard loses a letter, the winning card has one doubled, a winning trump does both (Listener 3185)
+HAND = ("Clues are normal. (a) if a card is a discard (i.e. the player plays another suit), then one letter must be discarded. (b) the winning card in "
+        "each trick must have one letter doubled. (c) if a trick is won by trumping, there must be both a letter discarded and a letter doubled. "
+        "Discarded letters can be found in BE ?.")
+
+
+def card(word, frm=None, *steps):
+    return {"clue": {"text": "Card"}, "solution": word, **({"alteration": {"from": frm, "steps": list(steps)}} if frm else {})}
+
+
+def hand(*cards):
+    return {"id": "x-1", "preamble": HAND, "looseClues": True, "entries": [], "offGrid": [{**cards[0], "heading": "TRICK 1"}, *cards[1:]]}
+
+
+LOSE, GAIN = {"op": "deletion"}, {"op": "insertion"}
+TRUMP = card("ORRBI", "CORBI", {**LOSE, "gives": "ORBI"}, GAIN)
+PLAIN, SHORT, WON = card("TRANT"), card("NTERS", "ENTERS", LOSE), card("BITTENN", "BITTEN", GAIN)
+GONE = card("RIDGE", "BRIDGE", LOSE)
+check("a discard, a winner and two that follow suit", [], bridge_tricks.faults(hand(WON, SHORT, GONE, PLAIN)))
+check("two winning cards in a trick", 1, len(bridge_tricks.faults(hand(WON, SHORT, GONE, WON))))
+check("a trick nobody wins", 1, len(bridge_tricks.faults(hand(PLAIN, SHORT, GONE, PLAIN))))
+check("a trump is discarded and doubled, and its letter is not in the phrase", ["the letters discarded (BCE) are not those of BE"],
+      bridge_tricks.faults(hand(TRUMP, SHORT, GONE, PLAIN)))
+check("a letter added is a letter doubled", 2, len(bridge_tricks.faults(hand(card("BITTENS", "BITTEN", GAIN), SHORT, GONE, PLAIN))))
+check("nothing is asked of an unsolved hand", [], bridge_tricks.faults(hand(WON, {"clue": {"text": "Card"}}, GONE, PLAIN)))
+check("its counts are of the answers clued", [True, False], [source_rows.count_waived(p, "1-offgrid", [6], 7)
+                                                             for p in (hand(WON), {**hand(WON), "preamble": "Clues are normal."})])
 
 raise SystemExit(1 if fails else 0)

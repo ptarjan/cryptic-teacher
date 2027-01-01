@@ -203,6 +203,7 @@ from pathlib import Path
 import annotation
 import boilerplate
 import cipher_square  # answers entered in a key-word's cipher
+import bridge_tricks  # answers altered by the card each is in a hand of bridge
 import base_entry  # answers entered as numbers in the base of their row or column
 import index_marks  # names entered as the marks of the vehicles registered there
 import based_lights  # lights entered as numbers to the base another light names
@@ -2537,7 +2538,7 @@ def loose_faults(puzzle):
 
 def check_loose(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in
-                 loose_faults(puzzle) + letter_uses.faults(puzzle) + hidden_messages.quoted_line_problems(puzzle))
+                 loose_faults(puzzle) + bridge_tricks.faults(puzzle) + letter_uses.faults(puzzle) + hidden_messages.quoted_line_problems(puzzle))
 
 
 def entry_letters(puzzle):

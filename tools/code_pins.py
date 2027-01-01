@@ -1366,6 +1366,10 @@ STANDS = {
     # a loose line's count may be of its across light, by words only this preamble has; no kept read has them
     "f395da98c290db00": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "90473af74ae84f59": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # A hand of bridge alters its answers (bridge_tricks): asked only of a looseClues puzzle whose preamble says so, Listener 3185
+    # alone.
+    "fd800e78dc28057c": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "762f77a0a72aac8d": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
