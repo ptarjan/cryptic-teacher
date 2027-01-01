@@ -3257,17 +3257,22 @@ HYPHENED_A_TO = ("day", "morrow", "night", "do", "bomb", "level", "levels", "lis
                  "team", "frame", "line", "plus")
 
 
+#: "* * *", the setter's blank for a word the preamble hints at ("two * * * characters", "* * *'s number"): no speck comes in
+#: three evenly spaced.
+WITHHELD = r"(?P<withheld>(?:(?<![^(])|\s+)\* \* \*(?![^\s'’]))"
+
+
 def clean(text):
     """A reading without OCR's specks: a not-sign read for the hyphen that
     breaks a word over a line end is the join, an asterisk or bullet beside
-    a word is no part of it, and a comma or exclamation mark misread as a
-    full stop or an I is put back. No clue prints a brace: one is a misread
+    a word is no part of it (three spaced ones stand: WITHHELD), and a comma
+    or exclamation mark misread as a full stop or an I is put back. No clue prints a brace: one is a misread
     mark, often the clue's number ("}) Very wealthy tributary"), and goes
     with any mark it leaves at the front."""
     if "{" in text or "}" in text:
         text = re.sub(r"\s*[{}]+\s*", " ", text)
         text = re.sub(r"^[^\w\"'‘“(.…]+", "", text.strip())
-    text = re.sub(r"\s*[*•|]+(?=\s|$)", "", re.sub(r"(?<=[a-z])¬\s*(?=[a-z])", "", text))
+    text = re.sub(WITHHELD + r"|\s*[*•|]+(?=\s|$)", lambda m: m.group("withheld") or "", re.sub(r"(?<=[a-z])¬\s*(?=[a-z])", "", text))
     # An opening quote glued to the word before it opens the next word
     # ("this\u2018enamelled'"): kept as the straight quote below, it would close.
     text = re.sub(r"(?<=[a-z]{2})[\u2018\u201c](?=[A-Za-z])", lambda m: " " + m.group(0), text)
@@ -3316,7 +3321,7 @@ def clean(text):
     # An exclamation mark read as a capital I or a one, last before the count; "See 1" and "like 7 and 1" name
     # a clue.
     text = re.sub(r"(?<=[a-z])(?<!\bSee)(?<!\d and) [I1l](?=\s*(?:\(\s*\d|$))", "!", text)
-    text = re.sub(r"(?<![\d(])\b1(?=[a-z]*\b)(?![a-z]*\s+(?:and|or|&)\s+\d)([a-z]*)", one_for_i, text)
+    text = re.sub(r"(?<![\d(])(?<!\b[Pp]art )\b1(?=[a-z]*\b)(?![a-z]*\s+(?:and|or|&)\s+\d)([a-z]*)", one_for_i, text)
     return rejoined(re.sub(r"\b([A-Za-z]+)-\s+([a-z]+)\b", line_end_hyphen, text))
 
 
