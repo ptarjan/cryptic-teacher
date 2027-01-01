@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "29 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "OPERATOR",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ILLBEBOUND",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SECONDWIND",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ABANDONED",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "RAPPER",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CARD",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +68,43 @@
    "clue": {
     "text": "We hear mum's bound to visit debtors' prison",
     "enumeration": "10"
+   },
+   "solution": "MARSHALSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "debtors' prison",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MARSHALSEA",
+     "indicators": [
+      {
+       "text": "We hear",
+       "at": 0,
+       "note": "hearing something means it is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mum's bound to visit",
+       "at": 8,
+       "gives": "MASHALLSEE",
+       "note": "mum is Ma, 'is bound to' is shall, and to visit someone is to see them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word reaches us that mother is obliged to call on someone in jail for debt.",
+     "walkthrough": "'Bound' suggests either being tied up or travelling, but here it expresses certainty about the future.",
+     "definitionFit": "This was the notorious London jail for people who owed money, where Charles Dickens's father was held."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -43,6 +118,30 @@
    "clue": {
     "text": "Telephonist, one working in the theatre",
     "enumeration": "8"
+   },
+   "solution": "OPERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telephonist",
+      "at": 0,
+      "meaning": "someone who works a switchboard and connects calls"
+     },
+     {
+      "text": "one working in the theatre",
+      "at": 13,
+      "meaning": "a surgeon at work in a hospital theatre"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Theatre' suggests the stage, but it is the British name for the room where surgery is done.",
+     "definitionFit": "Someone connecting calls on a switchboard has this job title, and a surgeon at work can be described the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
    }
   },
   {
@@ -56,6 +155,63 @@
    "clue": {
     "text": "Local writer mostly supports volunteers",
     "enumeration": "6"
+   },
+   "solution": "TAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supports",
+       "at": 20,
+       "note": "in a down clue, what supports something stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "volunteers",
+       "at": 29,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former volunteer reserve force"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 13,
+         "note": "mostly means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 6,
+         "gives": "VERNE",
+         "note": "Jules Verne was the French author of Around the World in Eighty Days"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author from the area is largely in favour of people who work unpaid.",
+     "walkthrough": "'Local writer' sounds like one person, but 'local' is a noun here: in Britain, the pub nearest home.",
+     "definitionFit": "A local is British slang for the neighbourhood pub, and this is an older word for a pub or inn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Local"
+    }
    }
   },
   {
@@ -69,6 +225,45 @@
    "clue": {
     "text": "Cool box is troublesome — it doesn't open",
     "enumeration": "4"
+   },
+   "solution": "ESKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cool box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it doesn't open",
+       "at": 26,
+       "note": "the opening is missing, so the first letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "troublesome",
+       "at": 12,
+       "gives": "PESKY",
+       "note": "pesky means annoying or causing trouble"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picnic container is a nuisance because its lid is stuck.",
+     "walkthrough": "'It doesn't open' sounds like a complaint about a jammed lid, but it is an instruction about a word's opening letter.",
+     "definitionFit": "It is an Australian trade name, now used generally there, for a portable insulated container that keeps drinks cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -92,6 +287,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ILLBEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Definitely",
+      "at": 0,
+      "meaning": "an old-fashioned exclamation of certainty, like 'I'm sure of it'"
+     },
+     {
+      "text": "how Houdini announced the start of his act?",
+      "at": 11,
+      "meaning": "Harry Houdini was the escape artist whose act began with ropes and chains being fastened round him"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes a stock phrase literally: an escapologist has to be tied up before he can get free.",
+     "definitionFit": "The phrase is a dated way of saying 'I'm certain', and an escapologist could say it literally to announce he is about to be tied up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Definitely"
+    }
    }
   },
   {
@@ -105,6 +324,56 @@
    "clue": {
     "text": "Expected reduced allowance for a while",
     "enumeration": "8"
+   },
+   "solution": "DURATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a while",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduced",
+         "at": 9,
+         "note": "something reduced is made smaller, so here a letter is cut from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Expected",
+         "at": 0,
+         "gives": "DUE",
+         "note": "due means expected, as a train is due at noon"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "allowance",
+       "at": 17,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of food in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone foresaw getting by on less money for a time.",
+     "walkthrough": "'Reduced allowance' reads as one phrase, but 'reduced' acts on the word before it.",
+     "definitionFit": "Both refer to a stretch of time, the period for which something lasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduced"
+    }
    }
   },
   {
@@ -118,6 +387,44 @@
    "clue": {
     "text": "British and Italian robber",
     "enumeration": "6"
+   },
+   "solution": "BANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "robber",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "words": "and",
+       "at": 8
+      },
+      {
+       "words": "Italian",
+       "at": 12,
+       "gives": "IT",
+       "note": "IT is an abbreviation for Italian, as in Italian vermouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief has dual nationality, from the UK and Italy.",
+     "walkthrough": "The little word 'and' is easy to pass over as a joiner, but it is used exactly as it stands.",
+     "definitionFit": "An outlaw of this kind lives by theft, typically holding up travellers as part of a gang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -131,6 +438,43 @@
    "clue": {
     "text": "Group of people drink loudly",
     "enumeration": "4"
+   },
+   "solution": "BEVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group of people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEVY",
+     "indicators": [
+      {
+       "text": "loudly",
+       "at": 22,
+       "note": "loudly suggests something said out loud, so the word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 16,
+       "gives": "BEVVY",
+       "note": "a bevvy is British slang for an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rowdy party is out boozing and making a racket.",
+     "walkthrough": "'Drink' looks like a verb describing what the group does, but it is a noun here.",
+     "definitionFit": "It is a collective noun for a company, traditionally of ladies, and also of quails or larks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -144,6 +488,57 @@
    "clue": {
     "text": "Artist is included in shock critique",
     "enumeration": "9"
+   },
+   "solution": "APPRAISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "critique",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 10,
+       "note": "what is included in something sits inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shock",
+       "at": 22,
+       "gives": "APPAL",
+       "note": "to appal someone is to shock or horrify them"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of London's Royal Academy of Arts"
+        },
+        {
+         "words": "is",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter finds himself mentioned in a startling review.",
+     "walkthrough": "'Shock' looks like an adjective describing the critique, but it is a verb here.",
+     "definitionFit": "Each is a considered assessment of how good or bad something is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shock"
+    }
    }
   },
   {
@@ -157,6 +552,51 @@
    "clue": {
     "text": "America's extremely gruesome custom",
     "enumeration": "5"
+   },
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "custom",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "America's",
+       "at": 0,
+       "gives": "USA",
+       "note": "USA is America; the 's only joins it to what follows"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 10,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gruesome",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The United States has a truly horrible tradition.",
+     "walkthrough": "'Extremely gruesome' sounds like one strong description, but 'extremely' points at the edges of its neighbour.",
+     "definitionFit": "Both mean an established practice, the way things are habitually done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -170,6 +610,48 @@
    "clue": {
     "text": "Heathen practice? Church put out word of apology",
     "enumeration": "7"
+   },
+   "solution": "SORCERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heathen practice?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 25,
+       "note": "the word is put on the outside, so it surrounds something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "word of apology",
+       "at": 33,
+       "gives": "SORRY",
+       "note": "sorry is the word people use to apologise"
+      },
+      {
+       "words": "Church",
+       "at": 18,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did the clergy issue a statement of regret over some pagan ritual?",
+     "walkthrough": "'Put out' seems to mean issued, but here it is read literally as 'placed outside'.",
+     "definitionFit": "Witchcraft and spells were traditionally regarded by Christians as pagan, and the question mark admits this is only one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -193,6 +675,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BYANDBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Before long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BYANDBY",
+     "indicators": [
+      {
+       "text": "you'll hear",
+       "at": 13,
+       "note": "what you will hear is a sound, so the spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "repetitive advertising slogan",
+       "at": 25,
+       "gives": "BUYANDBUY",
+       "note": "an advertiser's message might be 'buy and buy', urging customers to keep spending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soon an annoying commercial catchphrase will be ringing in your ears.",
+     "walkthrough": "No real slogan is meant: the setter has invented one that tells shoppers to purchase again and again.",
+     "definitionFit": "It is an old-fashioned phrase for soon or eventually, as in the hymn 'In the Sweet...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "repetitive"
+    }
    }
   },
   {
@@ -206,6 +726,41 @@
    "clue": {
     "text": "Law concerning a London district",
     "enumeration": "5"
+   },
+   "solution": "ACTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a London district",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Law",
+       "at": 0,
+       "gives": "ACT",
+       "note": "an act is a law passed by Parliament"
+      },
+      {
+       "words": "concerning",
+       "at": 4,
+       "gives": "ON",
+       "note": "on can mean concerning, as in a book on gardening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legislation has been passed that affects one part of the capital.",
+     "walkthrough": "'Concerning' seems to connect the law to the district, but it supplies letters itself.",
+     "definitionFit": "This is a residential area of west London, in the borough of Ealing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concerning"
+    }
    }
   },
   {
@@ -225,6 +780,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOBSISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 22,
+       "note": "out can mean dislocated or not in its proper place, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tires",
+       "at": 11
+      },
+      {
+       "words": "boss",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper reporter leaves the editor exhausted.",
+     "walkthrough": "The term is chiefly American and dated, from the female reporters who covered murder trials in the early 1900s.",
+     "definitionFit": "It is an old American name for a reporter who writes sentimental stories or answers readers' personal problems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -244,6 +837,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SECONDWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minor players in orchestra",
+      "at": 0,
+      "meaning": "the less important seats among those who play flutes, oboes and the like"
+     },
+     {
+      "text": "breathe again, thanks to this?",
+      "at": 27,
+      "meaning": "a fresh burst of energy that comes to a tired runner"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Orchestras rank their players, so a 'minor' part of the woodwind or brass is named by its lower rank.",
+     "definitionFit": "Lower-ranked woodwind or brass players could be called this, and it is also the renewed energy that lets a tired runner breathe easily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Minor"
+    }
    }
   },
   {
@@ -257,6 +874,49 @@
    "clue": {
     "text": "Person in suit dispatched again to bring in some water?",
     "enumeration": "10"
+   },
+   "solution": "RESPONDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person in suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to bring in",
+       "at": 32,
+       "note": "bringing something in means taking it inside, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dispatched again",
+       "at": 15,
+       "gives": "RESENT",
+       "note": "resent here is re-sent, meaning sent a second time"
+      },
+      {
+       "words": "some water",
+       "at": 44,
+       "gives": "POND",
+       "note": "a pond is a small body of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smartly dressed office worker is sent out once more to fetch drinks.",
+     "walkthrough": "'Suit' suggests a jacket and trousers, but it is a lawsuit.",
+     "definitionFit": "In a lawsuit, especially a divorce or an appeal, this is the party who has to answer the case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -280,6 +940,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SIRALECGUINNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smiley actor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "waves",
+       "at": 31,
+       "note": "waves move up and down and to and fro, so the letters are tossed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rescuing seals in",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful film star saves marine animals from the sea.",
+     "walkthrough": "'Smiley' looks like a cheerful adjective, but it is a surname: George Smiley is John le Carré's spymaster.",
+     "definitionFit": "He played George Smiley in the BBC adaptations of John le Carré's Tinker Tailor Soldier Spy and Smiley's People."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smiley"
+    }
    }
   },
   {
@@ -293,6 +988,51 @@
    "clue": {
     "text": "Boy treated Kylie as a woman",
     "enumeration": "8"
+   },
+   "solution": "LADYLIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a woman",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "LAD",
+       "note": "a lad is a boy or young man"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treated",
+         "at": 4,
+         "note": "something treated has been processed and altered, so the letters are changed round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kylie",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad behaved towards Miss Minogue as a grown-up female.",
+     "walkthrough": "'Treated ... as' reads as one phrase about behaviour, but the two words do separate jobs.",
+     "definitionFit": "Behaving this way means acting in the manner of a refined or well-bred female."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
    }
   },
   {
@@ -306,6 +1046,58 @@
    "clue": {
     "text": "After drug, terrible mishaps and stress",
     "enumeration": "8"
+   },
+   "solution": "EMPHASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stress",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after tells you that one part comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drug",
+       "at": 6,
+       "gives": "E",
+       "note": "E is the abbreviation for ecstasy, the drug"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 12,
+         "note": "terrible means in a bad state, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mishaps",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking narcotics leads to dreadful accidents and anxiety.",
+     "walkthrough": "'Stress' looks like mental strain alongside the accidents, but it is the kind a speaker puts on a word.",
+     "definitionFit": "To put weight on a word or point, as a speaker does, is to give it this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stress"
+    }
    }
   },
   {
@@ -319,6 +1111,29 @@
    "clue": {
     "text": "Left with no inhibitions?",
     "enumeration": "9"
+   },
+   "solution": "ABANDONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0,
+      "meaning": "deserted or walked away from, as a ship by its crew"
+     },
+     {
+      "text": "with no inhibitions?",
+      "at": 5,
+      "meaning": "wild and unrestrained in behaviour, as of dancing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Left' could be a direction or a political side, but it is the past tense of 'leave'.",
+     "definitionFit": "A deserted ship has been left behind, and the same word describes wild, unrestrained behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -332,6 +1147,54 @@
    "clue": {
     "text": "Gounod opera initially fails in Texas town",
     "enumeration": "6"
+   },
+   "solution": "AUSTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Texas town",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "initially fails",
+         "at": 13,
+         "note": "it fails at its initial, so the first letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gounod opera",
+         "at": 0,
+         "gives": "FAUST",
+         "note": "Faust is Charles Gounod's opera of 1859"
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French composer's work flops at first with audiences in the American south.",
+     "walkthrough": "'In' seems only to introduce the location, but it provides letters of its own.",
+     "definitionFit": "It is the capital of the state of Texas, so 'town' is a modest description."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -345,6 +1208,40 @@
    "clue": {
     "text": "Copy of work of art stored in here, probably",
     "enumeration": "5"
+   },
+   "solution": "REPRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy of work of art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "stored in",
+       "at": 20,
+       "note": "what is stored in something is kept inside it, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "here, probably",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A replica painting is most likely being kept in this building.",
+     "walkthrough": "The comma after 'here' separates the words in the sentence, but the letters run straight across it.",
+     "definitionFit": "It is an informal shortening of 'reproduction', such as a print of a famous painting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -358,6 +1255,30 @@
    "clue": {
     "text": "Pop performer, one making hits?",
     "enumeration": "6"
+   },
+   "solution": "RAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pop performer",
+      "at": 0,
+      "meaning": "a musician who delivers rhythmic rhymes over a beat"
+     },
+     {
+      "text": "one making hits?",
+      "at": 15,
+      "meaning": "someone who knocks sharply, as on a door or table"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hits' suggests chart successes, but here they are physical knocks.",
+     "definitionFit": "A hip-hop vocalist performs popular music, and someone who knocks sharply on a door is also making hits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hits"
+    }
    }
   },
   {
@@ -377,6 +1298,70 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CASELAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rule?",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 39,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "communist",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "repulsed",
+         "at": 17,
+         "note": "repulsed means driven back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Polish statesman",
+         "at": 0,
+         "gives": "WALESA",
+         "note": "Lech Walesa led the Solidarity trade union and became President of Poland in 1990"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician from Warsaw is generally disgusted by the head of the Party.",
+     "walkthrough": "'As a rule' sounds like 'usually', but the rule is a legal one.",
+     "definitionFit": "Earlier court judgments set the rule that later courts follow, so this is one source of legal rules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -390,6 +1375,51 @@
    "clue": {
     "text": "Tom Sharpe's first musical",
     "enumeration": "4"
+   },
+   "solution": "CATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tom",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 13,
+         "note": "first points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sharpe's",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The author of Wilt makes his debut in writing for the West End stage.",
+     "walkthrough": "Tom Sharpe was a British comic novelist, but his first name is only an animal here.",
+     "definitionFit": "It is Andrew Lloyd Webber's long-running stage show based on poems by T. S. Eliot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
    }
   },
   {
@@ -403,6 +1433,47 @@
    "clue": {
     "text": "Composer needed business strategy, to a degree",
     "enumeration": "7"
+   },
+   "solution": "COPLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "business",
+       "at": 16,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company, a business"
+      },
+      {
+       "words": "strategy",
+       "at": 25,
+       "gives": "PLAN",
+       "note": "a plan is a strategy or scheme"
+      },
+      {
+       "words": "a degree",
+       "at": 38,
+       "gives": "D",
+       "note": "D is an abbreviation for degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of music had some need of a commercial plan.",
+     "walkthrough": "'Business strategy' reads as one phrase, but it splits into two separate parts.",
+     "definitionFit": "Aaron, the American who wrote Appalachian Spring and Fanfare for the Common Man, was one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -416,6 +1487,29 @@
    "clue": {
     "text": "Eccentric person's greeting",
     "enumeration": "4"
+   },
+   "solution": "CARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eccentric person",
+      "at": 0,
+      "meaning": "a dated informal word for an amusing or odd character"
+     },
+     {
+      "text": "greeting",
+      "at": 19,
+      "meaning": "a folded message sent for a birthday or at Christmas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 's looks possessive, as if an oddball were saying hello, but it stands for 'is'.",
+     "definitionFit": "An amusing oddball is known by this dated slang word, and a birthday greeting is often sent on one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "greeting"
+    }
    }
   },
   {
@@ -429,6 +1523,59 @@
    "clue": {
     "text": "Epithet ultimately applied to country bumpkin?",
     "enumeration": "5"
+   },
+   "solution": "THICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epithet ultimately applied to country bumpkin?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "applied to",
+       "at": 19,
+       "note": "applied to means put on or against, so one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 8,
+         "note": "ultimately means at the end, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Epithet",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "country bumpkin",
+       "at": 30,
+       "gives": "HICK",
+       "note": "a hick is a mainly American word for an unsophisticated country person"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An insulting label ends up being attached to someone from the sticks.",
+     "walkthrough": "The whole clue is both the definition and the wordplay, so no part of it is a definition on its own.",
+     "definitionFit": "Unsophisticated rural people are stereotypically called stupid, so this is a label that might be attached to one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "applied"
+    }
    }
   },
   {
@@ -442,6 +1589,41 @@
    "clue": {
     "text": "European wearing no flares?",
     "enumeration": "9"
+   },
+   "solution": "NORWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "flares",
+       "at": 20,
+       "note": "to flare is to burst or spread out suddenly, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wearing no",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from the Continent has given up their bell-bottom trousers.",
+     "walkthrough": "'Flares' looks like 1970s trousers with wide bottoms, but it is a verb here.",
+     "definitionFit": "Someone from Oslo or Bergen is this, and so comes from Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flares"
+    }
    }
   }
  ]
