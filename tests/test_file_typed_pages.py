@@ -5467,10 +5467,6 @@ def test_one_typist_s_paragraph_mark_is_no_lost_line(tmp_path):
     assert typed.rows_run_on({"preamble": plain}, paths).startswith("held: print is lost")
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_second_clue_counted_with_a_note_of_its_words_is_counted_by_its_cells():
     """beelzebub-800: "A 35 (35, 21A) Road crew breaking up? (9, 2 words)" beside the head's own clue."""
     got, why = typed.shared_lights({"35-across": ("(35, 21A) Road crew breaking up? (9, 2 words)", None)},
@@ -5510,3 +5506,7 @@ def test_a_daily_of_several_diagrams_holds_each_diagram_to_a_grids_rules():
     rows, why = typed.diagrams_grid(None, {"a": bent, "b": bent}, parts)
     assert rows is None and why.endswith("(diagram S)")
     assert typed.diagrams_grid(["....."] * 5, {"a": whole, "b": whole}, parts)[0] is None
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
