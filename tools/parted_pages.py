@@ -415,12 +415,13 @@ def lay_ordered(lines, told, called, size):
     return [dict(line) for line in lines], None
 
 
-def layered_page(fgl, laid, told, rows, names, preamble, called, boxed=frozenset()):
+def layered_page(fgl, laid, loose, told, rows, names, preamble, called, boxed=frozenset()):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page that is the layers of a cube, or (None, (), why). Its clues
     name lights by number and list, and each is on the whole run from that number. `called`: {"46-down": "2 Through"}, the through
     clues as typed_forms.read_clues has them, under numbers of ours after the last printed one. A run of two squares that no
     clue names is no light, and as many longer ones as "idle" says. A square shut in on every side, through the layers too, is
-    in no light: an `unclued` one of one square, and one of those `boxed` (fgl.boxed_seen)."""
+    in no light: an `unclued` one of one square, and one of those `boxed` (fgl.boxed_seen). The `loose` lines are the clues printed
+    with no number (Listeners 1012 and 1081), one for each light that no other clue names, which of them being the solver's to find."""
     keys, why = frame(rows, names, told)
     if why:
         return None, (), why
@@ -448,32 +449,39 @@ def layered_page(fgl, laid, told, rows, names, preamble, called, boxed=frozenset
         if not m or (key := (int(m[1]), m[2].lower())) not in at or key in clued:
             return None, (), f"told unclued, and no light without a clue: {name}"
         bare.add(key)
+    if any("label" in line or line.get("noAnswer") for line in loose):
+        return None, (), "a loose line of the layers of a cube has a name or no answer, and each is the clue of a light it does not name"
+    spare = sorted(set(at) - set(clued) - bare) if loose else []
+    if loose and len(loose) != len(spare):
+        return None, (), f"{len(loose)} clues have no number, and {len(spare)} lights have no clue of their own"
     if odd := sorted(set(clued) - set(at)):
         return None, (), f"no light {odd[0][1]} starts at {odd[0][0]}"
     size = {(n, way): len(lights[way, start]) for (n, way), start in at.items()}
     if wrong := [f"{n} {way} counts {k}, its light has {size[n, way]}" for (n, way), clue in clued.items()
                  if (k := length_of(clue)) and k != size[n, way]]:
         return None, (), "; ".join(wrong[:3])
-    named = {(way, at[n, way]) for n, way in (*clued, *bare)}
+    named = {(way, at[n, way]) for n, way in (*clued, *bare, *spare)}
     idle = [f"{way} from row {start[0]}, column {start[1]}" for (way, start), run in lights.items() if len(run) > 2 and (way, start) not in named]
     if len(idle) != told["idle"]:
         return None, (), f"{len(idle)} runs of three squares or more have no clue, and {told['idle']} are told idle: {'; '.join(idle[:3])}"
     ours = {n: int(key.split("-")[0]) for key, n in through.items()}
-    for n in sorted(n for n, way in bare if way == "through"):
+    for n in sorted(n for n, way in (*bare, *spare) if way == "through"):
         ours[n] = max([len(said), *ours.values()]) + 1
     entries = []
-    for n, way in (*clued, *bare):
+    for n, way in (*clued, *bare, *spare):
         run, deep, clue = lights[way, at[n, way]], way == "through", clued.get((n, way))
         squares = [{"x": x, "y": y} for y, x in run]
         entries.append({"number": ours[n] if deep else n, "direction": "down" if deep else way,
                         **({"label": f"{n} Through"} if deep else {}), "position": dict(squares[0]), "length": len(run),
                         **({"cells": squares} if deep else {}),
-                        "clue": {k: v for k, v in clue.items() if k in ("text", "enumeration", "asPrinted") and v} if clue else {"missing": True},
+                        "clue": {k: v for k, v in clue.items() if k in ("text", "enumeration", "asPrinted") and v} if clue
+                        else {"missing": True} if (n, way) in bare else {"lines": []},
                         "solution": None})
     entries.sort(key=lambda e: (e["direction"], e["number"]))
     built = fgl.build({**laid, "clues": {}}, rows)
     puzzle = {**{k: v for k, v in built.items() if k not in ("unnumberedRuns", "unclued")}, **keys, "lightPaths": "line", "entries": entries,
-              **({"unclued": [{"cells": [{"x": x, "y": y}]} for y, x in sorted(lone)]} if lone else {})}
+              **({"unclued": [{"cells": [{"x": x, "y": y}]} for y, x in sorted(lone)]} if lone else {}),
+              **({"looseClues": True, "offGrid": [dict(line) for line in loose]} if loose else {})}
     if preamble:
         puzzle["preamble"] = preamble
     return puzzle, {groups.entry_id(e) for e in entries if "missing" in e["clue"]}, None
@@ -515,9 +523,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s."""
     import reconstruct_grid as rg
     if told["keys"].get("solid") == "layers":
-        if loose:
-            return None, (), "loose lines on the layers of a cube, whose clues are typed by number"
-        return layered_page(fgl, laid, told, rows, names, preamble, called or {}, boxed)
+        return layered_page(fgl, laid, loose, told, rows, names, preamble, called or {}, boxed)
     if not told["clues"]:
         told, loose, why = squares_named(told, rows, names, loose, laid["clues"])
         if why:

@@ -234,6 +234,17 @@ def test_layers_with_clues_tied_to_no_light():
     assert loose and flags == [], flags
 
 
+def test_layers_are_filed_with_clues_that_print_no_number(tmp_path, monkeypatch):
+    clues = {k: v for k, v in CLUES.items() if k[1] < 4}
+    rest = "".join(f"- {v}\n" for k, v in CLUES.items() if k not in clues)
+    result, p = filed(tmp_path, monkeypatch, lines(clues), loose=rest)
+    assert result.startswith("passes on Actions"), result
+    bare = [e for e in p["entries"] if e["clue"] == {"lines": []}]
+    assert p["looseClues"] and len(p["offGrid"]) == len(bare) == len(CLUES) - len(clues) and "4 Through" in {e.get("label") for e in bare}
+    result, _ = filed(tmp_path, monkeypatch, lines(clues), loose=rest.split("\n", 1)[1])
+    assert "clues have no number, and" in result, result
+
+
 def test_layers_are_solved_and_told():
     p = layers()
     letters = {(4 * z + i, j): "ABCDEFGHIJKLMNOPQRSTUVWXYZA"[9 * z + 3 * j + i] for z in range(3) for j in range(3) for i in range(3)}
