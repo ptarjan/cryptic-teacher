@@ -97,6 +97,16 @@ git add -A && git commit -qm base && git push -q origin HEAD:master
 master=$(git rev-parse HEAD)
 export TMPDIR="$d/tmp" CT_CLOUD_WAIT=0.2 CT_CLOUD_WIDTH=1
 mkdir "$TMPDIR"
+# `wait` gives up after 54 sleeps and says to wait again, as a session then does. At 0.2 s a sleep that is 11 s, which
+# a loaded runner outlasts. Bounded, so a driver that hangs still fails what follows.
+wait_out() {
+  local said _
+  for _ in $(seq 30); do
+    said=$(tools/cloud_run.sh wait "$1")
+    [ "${said##*$'\n'}" = "still running: wait again" ] || break
+  done
+  echo "$said"
+}
 
 unset CLAUDE_CODE_REMOTE
 tools/cloud_run.sh start b-test cw-1 opus medium times-1 2>/dev/null; check "it does not run at home" 1 $?
@@ -105,7 +115,7 @@ tools/cloud_run.sh start b-test RUN opus medium times-1 2>/dev/null
 check "the brief's word RUN is refused as a run id: its report would never be matched" 2 $?
 tools/cloud_run.sh start b-test cw-1 opus medium times-1 times-2 times-3 times-4 times-5 times-6 times-7 times-8 times-9 >/dev/null
 check "a second start starts nothing" 1 "$(tools/cloud_run.sh start b-test cw-1 opus medium times-1 | grep -c 'already started')"
-out=$(tools/cloud_run.sh wait b-test)
+out=$(wait_out b-test)
 check "the wait says when all are done" "all done" "$(tail -n 1 <<<"$out")"
 check "four runs cut off in a row end the batch" "7 of 9 finished" "$(tail -n 2 <<<"$out" | head -n 1)"
 git fetch -q origin '+refs/heads/claude/burn-b-test:refs/x'
@@ -142,13 +152,13 @@ EOF
 kept=$(printf '100644 blob %s\ttimes-14.json\n' "$(echo '{"old": 1}' | git hash-object -w --stdin)" | git mktree)
 git push -q origin "$(git commit-tree "$kept" -m kept):refs/heads/claude/kept-b-kept"
 tools/cloud_run.sh start b-kept cw-9 opus medium kept hint:times-14 >/dev/null
-check "a batch with kept work runs its jobs" "1 of 1 finished" "$(tools/cloud_run.sh wait b-kept | tail -n 2 | head -n 1)"
+check "a batch with kept work runs its jobs" "1 of 1 finished" "$(wait_out b-kept | tail -n 2 | head -n 1)"
 check "and has that work where its runs look for it" '{"old": 1}' "$(cat .failed_fills/times-14.json)"
 rm -f turns
 
 # --- hints on held answers ---
 tools/cloud_run.sh start b-hint cw-2 opus medium hint:times-11,times-12 hint:times-13 >/dev/null
-check "a bag is one run" "2 of 2 finished" "$(tools/cloud_run.sh wait b-hint | tail -n 2 | head -n 1)"
+check "a bag is one run" "2 of 2 finished" "$(wait_out b-hint | tail -n 2 | head -n 1)"
 check "with the bag's task" "times-11: bag of times-11 times-12" "$(sed -n 1p turns)"
 check "what does not validate goes back to it, once" 1 "$(grep -c '^times-11: times-12 (its annotations' turns)"
 check "a puzzle of its own gets the burn's task" 1 "$(grep -c '^times-13: Annotate the crossword times-13 ' turns)"
@@ -160,7 +170,7 @@ check "as they are after the mend" 'mended: yes' "$(git show refs/y:results/time
 
 # --- preambles nobody has read ---
 tools/cloud_run.sh start b-read cw-3 opus medium times-21 times-22 hint:times-23,times-24 >/dev/null
-out=$(tools/cloud_run.sh wait b-read)
+out=$(wait_out b-read)
 check "a job whose preamble could not be read is not run, and says so" "1 0" \
   "$(grep -c '^times-22 is left for home, its preamble could not be read: read_preamble: times-22: refused twice' <<<"$out") $(grep -c times-22 began)"
 check "the others begin on a committed reading" "times-21 1 times-23 1" "$(xargs <began)"
@@ -179,7 +189,7 @@ printf '%s\n' '{"message": {"content": [{"type": "tool_use", "name": "Read", "in
   '{"message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "ls tools/_scan_times-31.png"}}]}}' \
   >"$CLAUDE_CONFIG_DIR/projects/x/01234567-89ab-cdef-0123-456789abcdef.jsonl"
 tools/cloud_run.sh start b-pic cw-4 opus medium picture:times-31,times-32,times-33,times-34 times-31 times-32 times-33 times-34 >/dev/null
-out=$(tools/cloud_run.sh wait b-pic)
+out=$(wait_out b-pic)
 check "a run with its picture says how often it opened it" 1 "$(grep -c '^times-31 finished (exit 0, page picture opened 1 times)$' <<<"$out")"
 check "one whose picture is not there is not run" 1 "$(grep -c '^times-32 is left for home, the page picture of times-32 is not here$' <<<"$out")"
 check "a result with a picture in it is not pushed" 1 "$(grep -c '^times-33 is left for home, its result is not pushed to a public repository: ann.json is no text$' <<<"$out")"
@@ -195,7 +205,7 @@ git reset -q --hard && git clean -fdq
 ( git clone -q "$d/origin" "$d/away/other" && cd "$d/away/other" && echo '{"preamble": "Read me", "entries": [1]}' >puzzles/times/2000/times-24.json &&
   git -c user.name=t -c user.email=t@example.com commit -qam "the answers" && git push -q origin HEAD:master ) 2>/dev/null
 tools/cloud_run.sh start b-old cw-5 opus medium times-24 times-1 >/dev/null
-out=$(tools/cloud_run.sh wait b-old)
+out=$(wait_out b-old)
 check "one master changed since is not run, the next is" "1 1" \
   "$(grep -c '^times-24 is left for home, master has changed it since$' <<<"$out") $(grep -c '^times-1 finished' <<<"$out")"
 
