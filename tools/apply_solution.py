@@ -1003,6 +1003,34 @@ def _wrapped_beside(answer, before, after):
     return False
 
 
+def _filled_beside(answer, before, after):
+    """The other way round from _wrapped_beside: whether the clue mixes letters on one side of the definition and on the other says
+    that a word goes round them ("Poor Bella's liable to be beaten when he's around" = MA(LLEAB)LE, Listener 2807): four letters or
+    more of whole words (a possessive's S may drop) and nothing else there but a known anagram indicator, inside the answer, whose
+    other letters are a word of the lexicon; and on the other side a known container indicator at one end and the few words that name it."""
+    want = answer.lower()
+    sides = [re.findall(r"[a-z]+", re.sub(r"['\u2019]s\b", " s", s).replace("'", "")) for s in (before, after)]
+    for mixed, round_it in (sides, sides[::-1]):
+        says = any(" ".join(said).upper() in _held_indicators("container") and 1 <= len(_less_links(rest)) <= MAX_LINK
+                   for k in range(1, min(MAX_LINK + 1, len(round_it)))
+                   for said, rest in ((round_it[-k:], round_it[:-k]), (round_it[:k], round_it[k:])))
+        if not says:
+            continue
+        for i in range(len(mixed)):
+            for j in range(i + 1, len(mixed) + 1):
+                rest = [r for r in (_less_links(mixed[:i], LINK_WORDS | {"s"}), _less_links(mixed[j:], LINK_WORDS | {"s"})) if r]
+                if len(rest) != 1 or " ".join(rest[0]).upper() not in _held_indicators("anagram"):
+                    continue
+                letters = "".join(mixed[i:j])
+                n = len(letters)
+                if 4 <= n <= len(want) - 2 and any(
+                        sorted(want[at:at + n]) == sorted(letters) and want[at:at + n] != letters
+                        and (want[:at] + want[at + n:]).upper() in wordplay._lexicon_words()
+                        for at in range(1, len(want) - n)):
+                    return True
+    return False
+
+
 #: "Produce becomes unproductive without one": what stands between the longer word and the definition of what is left of it,
 #: and the words after the definition that say letters go, before the words for those letters or after them.
 TURNS = {"becomes", "become", "becoming", "turns", "turning"}
@@ -1103,6 +1131,7 @@ def _at_an_end(text, d, spots, answer):
                or _part_beside(answer, text[:i], text[i + len(d):])
                or _composite_beside(answer, text[:i], text[i + len(d):])
                or _wrapped_beside(answer, text[:i], text[i + len(d):])
+               or _filled_beside(answer, text[:i], text[i + len(d):])
                or _lost_beside(answer, text[:i], text[i + len(d):])
                for i in spots)
 
@@ -1334,7 +1363,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
     it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
-    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside), says a word becomes it by losing letters (_lost_beside) or names its own kind (_kind_said), or where the hint on file
+    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside), or puts them inside one (_filled_beside), says a word becomes it by losing letters (_lost_beside) or names its own kind (_kind_said), or where the hint on file
     proves the answer and files that definition (hint_proves), or "this" and the definition stand where the answer does in a sentence about another
     light, and the crossings leave no other answer (said_in_place).
 

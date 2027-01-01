@@ -482,6 +482,18 @@ for what, text, ans, passes in (
         ("words left over", bent + " flying home", "INTERNAL", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "this kind of evidence"}, answers={"15-across": ans}))
     check(f"a mid-clue definition between an anagram and the word it goes round: {what}", ("sits in the middle" in said) != passes)
+# listener-2807 MALLEABLE, entered MALLABLE: BELLA mixed before the definition, inside the MALE named after it.
+bella = "Poor Bella's liable to be beaten when he's around"
+for what, text, d, ans, passes in (
+        ("proves it", bella, "liable to be beaten", "MALLEABLE", True),
+        ("another answer", bella, "liable to be beaten", "BREAKABLE", False),
+        ("a definition cut short", bella, "to be beaten", "MALLEABLE", False),
+        ("no anagram indicator", bella.replace("Poor", "Zinc"), "liable to be beaten", "MALLEABLE", False),
+        ("nothing said to go round", bella.replace("around", "asleep"), "liable to be beaten", "MALLEABLE", False),
+        ("other letters", bella.replace("Bella", "Betty"), "liable to be beaten", "MALLEABLE", False),
+        ("no word left outside", bella, "liable to be beaten", "MXLLEABLE", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans}))
+    check(f"a mid-clue definition between an anagram and the word round it: {what}", ("sits in the middle" in said) != passes)
 # listener-1839 YELD, entered HELD: YIELD becomes the definition without I, so the definition stands between the two.
 barren = "Produce becomes unproductive without one"
 for what, text, ans, passes in (
