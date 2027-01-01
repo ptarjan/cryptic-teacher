@@ -2982,8 +2982,8 @@ def loose_fill(puzzle, fill):
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
         # the whole answer says how it is laid, a brick's says by its lost letter which shape it takes, and a chess piece's gives the
-        # letters whose order its clue tells (chess_lights.misordered)
-        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", chess_lights.WAY)
+        # letters whose order its clue tells (chess_lights.misordered); a cube's lettered line is the heart, or the rest, of it
+        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", "cube", chess_lights.WAY)
                                                                    or index_marks.filed(puzzle)):
             item["alteration"] = {"from": as_held(puzzle, given["from"])}
     # A page that counts unclued entries keeps its paths, as nothing else says where those are.

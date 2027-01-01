@@ -1587,6 +1587,16 @@ def test_a_cube_may_take_the_heart_of_an_eight_letter_answer_or_the_rest():
     for whole in ("ENLECIRC", "ENLE"):
         odd = [*lines[:4], {**lines[4], "alteration": {"from": whole, "steps": [{"op": "deletion"}]}}, *lines[5:]]
         assert "line 5: ENLE is neither the heart" in " ".join(open_grid.faults({**page, "offGrid": odd}))
+    # The fill's "from" reaches the line, so the check has the eight letters to measure.
+    fill = {f"{e['number']}-{e['direction']}": {"answer": e["solution"]} for e in entries}
+    for i, line in enumerate(lines, 1):
+        fill[f"{i}-offgrid"] = {"answer": line["solution"], "path": line["path"],
+                                **({"from": line["alteration"]["from"]} if "alteration" in line else {})}
+    bare = {**page, "entries": [{**e, "solution": None} for e in entries],
+            "offGrid": [{k: v for k, v in line.items() if k in ("label", "clue")} for line in lines]}
+    assert apply_solution.loose_fill(copy.deepcopy(bare), fill)[1] == []
+    unsaid = {k: {key: v for key, v in given.items() if key != "from"} for k, given in fill.items()}
+    assert "line 5: ENLE is neither the heart" in " ".join(apply_solution.loose_fill(bare, unsaid)[1])
 
 
 def test_lights_run_on_over_the_folds_of_a_cube():
