@@ -1159,9 +1159,18 @@ def page_vouches(puzzle, light, words):
     return sum(others) >= 3 and 2 * sum(others) > len(others) and all(ops[op](a, b) for op, a, b in zip(steps, words, words[1:]))
 
 
+def builds_either(puzzle, eid):
+    """Whether the wordplay of clue `eid` may build the letters entered or the answer they are made from: every `buildsEntry`
+    grant that reaches it counts its clues ("Twelve of the clues, to be determined by the solver"), so holds for some alone."""
+    grants = [g for g in preamble_grants.of_entry(puzzle, eid) if preamble_grants.BUILDS_ENTRY in g["grants"]]
+    return bool(grants) and all("count" in g for g in grants)
+
+
 def alteration_stands(puzzle, light, entered):
     """Whether the `alteration` a hint gave `light` is the one the preamble makes of its `from` to enter `entered`:
-    worked out again (altered), or shown by the page's other lights (page_vouches), never taken on the hint's word."""
+    worked out again (altered), or shown by the page's other lights (page_vouches), never taken on the hint's word. Where
+    only some clues build the letters entered (builds_either), the hint says whether this one does, and its wordplay has to
+    build the word it says (Listener 2925: IYNX, entered IPNX)."""
     alt = light["alteration"]
     steps = alt.get("steps") if isinstance(alt, dict) else None
     if not steps or not all(isinstance(s, dict) for s in steps):
@@ -1170,7 +1179,8 @@ def alteration_stands(puzzle, light, entered):
     via = [as_held(puzzle, s.get("gives") or "") for s in steps[:-1]]
     if not frm or frm == entered or not all(via):
         return False
-    made, _ = altered(puzzle, entry_id(light), frm, entered, via or None)
+    plain = not alt.get("builds") and builds_either(puzzle, entry_id(light))
+    made, _ = altered(puzzle, entry_id(light), frm, entered, via or None, builds=False if plain else None)
     if not made:
         return page_vouches(puzzle, light, [frm, *via, entered])
     return [s["op"] for s in made["steps"]] == [s.get("op") for s in steps] and made.get("builds") == alt.get("builds")
@@ -2244,6 +2254,8 @@ def prove_altered(puzzle, raw, fill, froms, mid):
     return "".join(f' {eid} is altered before entry: its hint gives "answer": "{as_held(puzzle, fill[eid])}" and '
                    f'"alteration": {json.dumps(made[eid], ensure_ascii=False)}, and its wordplay builds '
                    f'{as_held(puzzle, fill[eid]) if made[eid].get("builds") else made[eid]["from"]}.'
+                   + (f' The preamble says so of some clues only: if this one builds {made[eid]["from"]}, leave "builds" out.'
+                      if made[eid].get("builds") and builds_either(puzzle, eid) else "")
                    for eid in changed if made.get(eid))
 
 
@@ -2375,14 +2387,15 @@ def cut_and_turned(puzzle, eid, frm, entered, steps_for):
     return [{**first[0], "gives": left}, {"op": "reversal"}]
 
 
-def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters=None):
+def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters=None, builds=None):
     """(the `alteration` that turns the answer `frm` into `entered`, None), or (None, why none does). One step where the
     fill says no more. `via`, the words it passes on the way (RIMU, "via": ["MUIR"], MUDIR), makes a step to each in
     turn, and each has to be one the preamble states (step_stated): a chain of any ops joins any two words. `letters`, the
-    fill's {square: letter}, show an answer that overruns its light from its first square (overrun)."""
+    fill's {square: letter}, show an answer that overruns its light from its first square (overrun). `builds`: whether the
+    wordplay builds `entered`, by the preamble when None."""
     import genius_puzzles   # both import this module
     import puzzle_integrity
-    builds = definitions.wordplay_builds_entry(puzzle, eid)
+    builds = definitions.wordplay_builds_entry(puzzle, eid) if builds is None else builds
     ops, allowed = puzzle_integrity.alteration_ops(puzzle), puzzle_integrity.fill_ops(puzzle, eid)
     marked, off = entry_marks.steps(puzzle, eid, frm, entered)
     if off:

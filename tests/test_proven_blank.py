@@ -125,6 +125,26 @@ check("so does a word its wordplay does not build", not S.hint_proves(shortened(
 check("and an alteration that does not make them", not S.hint_proves(shortened(op="reversal"), "1-across", "RIC"))
 
 
+# Listener 2925 34d (IYNX entered IPNX, solved and left blank): the preamble says of twelve clues, and not which, that the
+# wordplay builds the letters entered. The hint says whether its own does; where the preamble says it of every clue, it must.
+def granted(builds=False, frm="ERIC", down="ROE", **count):
+    p = shortened(frm=frm, down=down)
+    p["preambleGrants"] = [{"grants": ["buildsEntry"], "words": "One letter is to be omitted", **count}]
+    p["entries"][0]["alteration"].update({"builds": "entered"} if builds else {})
+    return p
+
+
+proved = lambda **kw: S.hint_proves(granted(**kw), "1-across", "RIC", "him")
+check("a clue may build its answer where only some build the entry", proved(count=1))
+check("not where all do", not proved())
+check("nor by wordplay for the other word", not proved(count=1, builds=True))
+check("nor against a crossing", not proved(count=1, down="OWL"))
+check("nor for another answer", not proved(count=1, frm="URIC"))
+told = lambda p: S.prove_altered(p, {}, {"1-across": "RIC", "1-down": "ROE"}, {"1-across": "ERIC"}, ["1-across"])
+check("the run is told to say which", 'if this one builds ERIC, leave "builds" out' in told(granted(count=1)))
+check("and not where all do", "leave" not in told(granted()))
+
+
 # Listener 2191 46a (LINER entered ELR, solved and left blank): the preamble is scrambled, so its steps are read off the other lights.
 def scrambled(frm="ERIC", gives="ERI", ops=("deletion", "move"), others=3, unlike=0):
     p = variant(hint={**copy.deepcopy(HINT), "spelling": "RIE"}, down="ROE")
