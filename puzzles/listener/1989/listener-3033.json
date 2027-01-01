@@ -218,8 +218,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "37 entries, 104 crossings, 0 conflicts",
+  "looked": {
+   "3-across": {
+    "answer": "HORSEMAN",
+    "sure": 85,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "REPTILES",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "COASTERS",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MCESCHER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "board": {
   "shape": "tiles",
   "points": [
@@ -5132,16 +5160,12 @@
    "number": 1,
    "direction": "across",
    "position": {
-    "x": 0,
-    "y": 0
+    "x": 1,
+    "y": 1
    },
    "length": 4,
    "cells": [
     {
-     "x": 0,
-     "y": 0
-    },
-    {
      "x": 1,
      "y": 1
     },
@@ -5152,37 +5176,81 @@
     {
      "x": 0,
      "y": 1
+    },
+    {
+     "x": 0,
+     "y": 0
     }
    ],
    "label": "1",
    "clue": {
     "text": "What protect 'eads — trees?",
     "enumeration": "4"
+   },
+   "solution": "ELMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trees",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "'eads",
+       "at": 13,
+       "note": "the dropped aitch here shows a Cockney speaker, so the word wanted loses its H as well"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What protect",
+       "at": 0,
+       "gives": "HELMS",
+       "note": "helms, an old word for helmets, protect the skull"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney wonders whether trees would keep something off his skull.",
+     "walkthrough": "'eads looks like mere dialect colour, but the accent applies to the headgear too.",
+     "definitionFit": "Large broad-leaved timber species, once common in English hedgerows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "protect"
+    }
    }
   },
   {
    "number": 2,
    "direction": "across",
    "position": {
-    "x": 10,
+    "x": 11,
     "y": 0
    },
    "length": 4,
    "cells": [
     {
-     "x": 10,
+     "x": 11,
      "y": 0
     },
     {
-     "x": 11,
+     "x": 10,
      "y": 1
     },
     {
-     "x": 11,
+     "x": 10,
      "y": 0
     },
     {
-     "x": 10,
+     "x": 11,
      "y": 1
     }
    ],
@@ -5190,18 +5258,73 @@
    "clue": {
     "text": "Mrs Quickly's fright — it would have to follow Jock's strip!",
     "enumeration": "4"
+   },
+   "solution": "TIRR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jock's strip",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would have to follow",
+       "at": 26,
+       "note": "these words say a piece must be added at the end to complete the longer word, so here it is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mrs Quickly's fright",
+       "at": 0,
+       "gives": "TIRRIT",
+       "note": "tirrit is Mistress Quickly's own word for an alarm in Shakespeare's Henry IV Part 2"
+      },
+      {
+       "words": "it",
+       "at": 23,
+       "gives": "IT",
+       "note": "the word 'it' is used as its own two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Falstaff plays' hostess is alarmed at the thought of a Scotsman undressing.",
+     "walkthrough": "The clue says what the answer becomes, not what it is made from: add a piece and you have the hostess's word. Jock marks a Scots word.",
+     "definitionFit": "A Scots verb meaning to tear off or lay bare; Jock is a nickname for a Scotsman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strip"
+    }
    }
   },
   {
    "number": 3,
    "direction": "across",
    "position": {
-    "x": 0,
-    "y": 0
+    "x": 2,
+    "y": 1
    },
    "length": 8,
    "cells": [
     {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
      "x": 0,
      "y": 0
     },
@@ -5220,24 +5343,22 @@
     {
      "x": 3,
      "y": 0
-    },
-    {
-     "x": 2,
-     "y": 1
-    },
-    {
-     "x": 1,
-     "y": 2
-    },
-    {
-     "x": 0,
-     "y": 3
     }
    ],
    "label": "3",
    "clue": {
     "text": "See preamble",
     "enumeration": "8"
+   },
+   "solution": "HORSEMAN",
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "It is a 1946 print of mounted knights riding both ways round a looped band, by the artist at 15m."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -5245,63 +5366,113 @@
    "direction": "across",
    "position": {
     "x": 2,
-    "y": 0
+    "y": 3
    },
    "length": 8,
    "cells": [
     {
      "x": 2,
-     "y": 0
-    },
-    {
-     "x": 3,
-     "y": 1
-    },
-    {
-     "x": 4,
-     "y": 2
-    },
-    {
-     "x": 5,
      "y": 3
-    },
-    {
-     "x": 5,
-     "y": 0
-    },
-    {
-     "x": 4,
-     "y": 1
-    },
-    {
-     "x": 3,
-     "y": 2
     },
     {
      "x": 2,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 5,
      "y": 3
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 2
     }
    ],
    "label": "4",
    "clue": {
     "text": "Rudely, Will's caress pinches bottom at length",
     "enumeration": "8"
+   },
+   "solution": "COARSELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rudely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pinches",
+       "at": 22,
+       "note": "pinching is gripping between two fingers, so one piece holds others between its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Will's caress",
+       "at": 8,
+       "gives": "COY",
+       "note": "coy is an old verb meaning to stroke or caress, used by Will Shakespeare"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "bottom",
+         "at": 30,
+         "gives": "ARSE",
+         "note": "arse is a vulgar word for the bottom"
+        },
+        {
+         "words": "at length",
+         "at": 37,
+         "gives": "L",
+         "note": "L is the abbreviation for length"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Will fondles somebody's behind for far too long.",
+     "walkthrough": "Will is Shakespeare, signalling a word in a sense he used: 'do coy' is how Titania strokes Bottom's cheeks.",
+     "definitionFit": "In a crude or vulgar manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Will's"
+    }
    }
   },
   {
    "number": 5,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 0
+    "x": 5,
+    "y": 1
    },
    "length": 8,
    "cells": [
     {
-     "x": 4,
-     "y": 0
-    },
-    {
      "x": 5,
      "y": 1
     },
@@ -5328,28 +5499,66 @@
     {
      "x": 4,
      "y": 3
+    },
+    {
+     "x": 4,
+     "y": 0
     }
    ],
    "label": "5",
    "clue": {
     "text": "Douro booze gives you bad wind, we hear",
     "enumeration": "4-4"
+   },
+   "solution": "PORTWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Douro booze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PORTWINE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 32,
+       "note": "what we hear is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bad wind",
+       "at": 22,
+       "gives": "POORTWINE",
+       "note": "poor is bad, and to twine is to wind or coil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink from northern Portugal leaves you with painful flatulence.",
+     "walkthrough": "'Wind' is the verb that rhymes with 'kind', not the digestive complaint.",
+     "definitionFit": "The fortified drink from Portugal's Douro valley, shipped through Oporto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
    "number": 6,
    "direction": "across",
    "position": {
-    "x": 6,
-    "y": 0
+    "x": 7,
+    "y": 1
    },
    "length": 8,
    "cells": [
     {
-     "x": 6,
-     "y": 0
-    },
-    {
      "x": 7,
      "y": 1
     },
@@ -5376,28 +5585,102 @@
     {
      "x": 6,
      "y": 3
+    },
+    {
+     "x": 6,
+     "y": 0
     }
    ],
    "label": "6",
    "clue": {
     "text": "Islander gets sick abroad — bottom of tummy grips one with wind",
     "enumeration": "8"
+   },
+   "solution": "MALAGASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grips",
+       "at": 44,
+       "note": "gripping is holding tightly, so some pieces are held between others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "sick abroad",
+         "at": 14,
+         "gives": "MAL",
+         "note": "mal is French for ill or sickness, as in mal de mer"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "bottom of",
+           "at": 28,
+           "note": "the bottom of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tummy",
+           "at": 38
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 50,
+         "gives": "A",
+         "note": "one thing is a thing, so the article serves"
+        },
+        {
+         "words": "wind",
+         "at": 59,
+         "gives": "GAS",
+         "note": "gas is wind in the stomach"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaymaker from an island suffers stomach cramps and wind in a foreign country.",
+     "walkthrough": "'Abroad' does not scramble anything: it asks for a French word.",
+     "definitionFit": "A native of Madagascar, the big island off south-east Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
    "number": 7,
    "direction": "across",
    "position": {
-    "x": 8,
-    "y": 0
+    "x": 9,
+    "y": 1
    },
    "length": 8,
    "cells": [
     {
-     "x": 8,
-     "y": 0
-    },
-    {
      "x": 9,
      "y": 1
     },
@@ -5424,24 +5707,50 @@
     {
      "x": 8,
      "y": 3
+    },
+    {
+     "x": 8,
+     "y": 0
     }
    ],
    "label": "7",
    "clue": {
     "text": "See preamble",
     "enumeration": "8"
+   },
+   "solution": "REPTILES",
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "It is a 1943 lithograph of little alligators crawling out of a drawing and back into it, by the artist at 15m."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
    "number": 8,
    "direction": "across",
    "position": {
-    "x": 0,
-    "y": 2
+    "x": 2,
+    "y": 3
    },
    "length": 8,
    "cells": [
     {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 5
+    },
+    {
      "x": 0,
      "y": 2
     },
@@ -5460,40 +5769,78 @@
     {
      "x": 3,
      "y": 2
-    },
-    {
-     "x": 2,
-     "y": 3
-    },
-    {
-     "x": 1,
-     "y": 4
-    },
-    {
-     "x": 0,
-     "y": 5
     }
    ],
    "label": "8",
    "clue": {
     "text": "There's nothing against my by-pass operation!",
     "enumeration": "8"
+   },
+   "solution": "COLOTOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "operation",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 27,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pass",
+       "at": 30,
+       "gives": "COL",
+       "note": "a col is a mountain pass"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      },
+      {
+       "words": "against",
+       "at": 16,
+       "gives": "TO",
+       "note": "to can mean against, as in face to face or ten to one"
+      },
+      {
+       "words": "my",
+       "at": 24,
+       "gives": "MY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heart patient declares complete approval of the surgery.",
+     "walkthrough": "'By-pass' has to be cut at its hyphen: the pass is in the mountains.",
+     "definitionFit": "Surgery that makes an opening in the large bowel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
    "number": 9,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 2
+    "x": 3,
+    "y": 3
    },
    "length": 8,
    "cells": [
     {
-     "x": 2,
-     "y": 2
-    },
-    {
      "x": 3,
      "y": 3
     },
@@ -5520,32 +5867,81 @@
     {
      "x": 2,
      "y": 5
+    },
+    {
+     "x": 2,
+     "y": 2
     }
    ],
    "label": "9",
    "clue": {
     "text": "A right chatty bird takes sailors as lovers?",
     "enumeration": "3-2-3"
+   },
+   "solution": "ARMINARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as lovers",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 20,
+       "note": "taking something on means having it alongside, so the next piece is joined at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "right",
+       "at": 2,
+       "gives": "R"
+      },
+      {
+       "words": "chatty bird",
+       "at": 8,
+       "gives": "MINA",
+       "note": "a mina, also spelt myna, is an Asian bird that can mimic speech"
+      },
+      {
+       "words": "sailors",
+       "at": 26,
+       "gives": "RM",
+       "note": "RM is the Royal Marines, Britain's seagoing troops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talkative young woman goes to bed with seamen.",
+     "walkthrough": "'Chatty bird' looks like British slang for a talkative woman; here it has feathers.",
+     "definitionFit": "Sweethearts out walking typically go linked at the elbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
    "number": 10,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 2
+    "x": 6,
+    "y": 4
    },
    "length": 8,
    "cells": [
     {
-     "x": 4,
-     "y": 2
-    },
-    {
-     "x": 5,
-     "y": 3
-    },
-    {
      "x": 6,
      "y": 4
     },
@@ -5568,12 +5964,48 @@
     {
      "x": 4,
      "y": 5
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 3
     }
    ],
    "label": "10",
    "clue": {
     "text": "What you'd see cycling around — rests going downhill?",
     "enumeration": "8"
+   },
+   "solution": "COASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you'd see cycling around — rests going downhill?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What you'd see cycling around — rests going downhill",
+       "at": 0,
+       "note": "think of riders who stop pedalling on a slope; 'rests' also hints at the small mats that drinks stand on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rests' works two ways: the cyclists rest their legs on the slope, and a glass rests on a small mat.",
+     "definitionFit": "Cyclists who freewheel down a slope are having a rest, and a mat on which a glass stands is a rest as well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rests"
+    }
    }
   },
   {
@@ -5581,59 +6013,102 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 2
+    "y": 5
    },
    "length": 8,
    "cells": [
     {
      "x": 6,
-     "y": 2
-    },
-    {
-     "x": 7,
-     "y": 3
-    },
-    {
-     "x": 8,
-     "y": 4
-    },
-    {
-     "x": 9,
      "y": 5
-    },
-    {
-     "x": 9,
-     "y": 2
-    },
-    {
-     "x": 8,
-     "y": 3
-    },
-    {
-     "x": 7,
-     "y": 4
     },
     {
      "x": 6,
+     "y": 2
+    },
+    {
+     "x": 7,
+     "y": 3
+    },
+    {
+     "x": 8,
+     "y": 4
+    },
+    {
+     "x": 9,
      "y": 5
+    },
+    {
+     "x": 9,
+     "y": 2
+    },
+    {
+     "x": 8,
+     "y": 3
+    },
+    {
+     "x": 7,
+     "y": 4
     }
    ],
    "label": "11",
    "clue": {
     "text": "Uncovered cloister? More than just one!",
     "enumeration": "8"
+   },
+   "solution": "CORTILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncovered cloister? More than just one!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Uncovered",
+       "at": 0,
+       "note": "uncovered can mean exposed or brought out, so the letters come out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cloister",
+       "at": 10
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An archaeologist finds not one covered monastery walk but several.",
+     "walkthrough": "'Uncovered' does two things at once, since the places described have no roof; 'More than just one' makes the answer plural.",
+     "definitionFit": "A cortile is an Italian inner courtyard, usually roofless and often arcaded; the clue asks for several."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Uncovered"
+    }
    }
   },
   {
    "number": 12,
    "direction": "across",
    "position": {
-    "x": 8,
-    "y": 2
+    "x": 9,
+    "y": 4
    },
    "length": 8,
    "cells": [
     {
+     "x": 9,
+     "y": 4
+    },
+    {
+     "x": 8,
+     "y": 5
+    },
+    {
      "x": 8,
      "y": 2
     },
@@ -5656,20 +6131,80 @@
     {
      "x": 10,
      "y": 3
-    },
-    {
-     "x": 9,
-     "y": 4
-    },
-    {
-     "x": 8,
-     "y": 5
     }
    ],
    "label": "12",
    "clue": {
     "text": "One to look back? Yes, strangely, with second grades",
     "enumeration": "8"
+   },
+   "solution": "ANALYSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grades",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article, used for one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back means going the other way, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "look",
+         "at": 7,
+         "gives": "LA",
+         "note": "la is an old exclamation meaning look or see"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strangely",
+         "at": 23,
+         "note": "strangely means in an odd way, so letters fall into an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yes",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 39,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student regrets a year that ended in mediocre marks.",
+     "walkthrough": "'Second grades' looks like a pair, but the two words have separate jobs.",
+     "definitionFit": "To grade a material is to examine and assess what it is made of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grades"
+    }
    }
   },
   {
@@ -5677,71 +6212,114 @@
    "direction": "across",
    "position": {
     "x": 0,
-    "y": 4
+    "y": 7
    },
    "length": 8,
    "cells": [
     {
      "x": 0,
-     "y": 4
-    },
-    {
-     "x": 1,
-     "y": 5
-    },
-    {
-     "x": 2,
-     "y": 6
-    },
-    {
-     "x": 3,
      "y": 7
-    },
-    {
-     "x": 3,
-     "y": 4
-    },
-    {
-     "x": 2,
-     "y": 5
-    },
-    {
-     "x": 1,
-     "y": 6
     },
     {
      "x": 0,
+     "y": 4
+    },
+    {
+     "x": 1,
+     "y": 5
+    },
+    {
+     "x": 2,
+     "y": 6
+    },
+    {
+     "x": 3,
      "y": 7
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 5
+    },
+    {
+     "x": 1,
+     "y": 6
     }
    ],
    "label": "13",
    "clue": {
     "text": "US freemasons put 'The Saint' on electoral roll, maybe?",
     "enumeration": "8"
+   },
+   "solution": "TEMPLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US freemasons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 14,
+       "note": "putting a name on a list sets one part down next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Saint",
+       "at": 19,
+       "gives": "TEMPLAR",
+       "note": "Simon Templar is the Saint, the hero of Leslie Charteris's thrillers"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "on electoral roll, maybe",
+         "at": 30,
+         "note": "a register of voters may print the surname and then only the initial of the forename"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Saint",
+         "at": 19,
+         "gives": "SIMON",
+         "note": "the Saint's first name is Simon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American lodge members register a holy man to vote.",
+     "walkthrough": "The Saint is a fictional adventurer, played on British television by Roger Moore; a voters' list would print him surname first.",
+     "definitionFit": "Knights of this name form an order within American freemasonry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saint"
+    }
    }
   },
   {
    "number": 14,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 4
+    "x": 5,
+    "y": 7
    },
    "length": 8,
    "cells": [
     {
-     "x": 2,
-     "y": 4
-    },
-    {
-     "x": 3,
-     "y": 5
-    },
-    {
-     "x": 4,
-     "y": 6
-    },
-    {
      "x": 5,
      "y": 7
     },
@@ -5760,28 +6338,90 @@
     {
      "x": 2,
      "y": 7
+    },
+    {
+     "x": 2,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 5
+    },
+    {
+     "x": 4,
+     "y": 6
     }
    ],
    "label": "14",
    "clue": {
     "text": "Mechanical tissue? Top's broken off nose-meter, blowing",
     "enumeration": "8"
+   },
+   "solution": "STEREOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mechanical tissue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "blowing",
+       "at": 48,
+       "note": "blowing suggests things scattered by the wind, so the letters are blown about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Top's broken off",
+         "at": 19,
+         "note": "losing the top means the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nose",
+         "at": 36
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "meter",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A machine-made handkerchief fails while somebody uses it on a gauge of noses.",
+     "walkthrough": "The tissue is botanical, not a paper handkerchief: mechanical tissue is the kind that stiffens a plant.",
+     "definitionFit": "In botany, the strengthening tissue that supports a plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tissue"
+    }
    }
   },
   {
    "number": 15,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 4
+    "x": 5,
+    "y": 5
    },
    "length": 8,
    "cells": [
     {
-     "x": 4,
-     "y": 4
-    },
-    {
      "x": 5,
      "y": 5
     },
@@ -5808,12 +6448,26 @@
     {
      "x": 4,
      "y": 7
+    },
+    {
+     "x": 4,
+     "y": 4
     }
    ],
    "label": "15",
    "clue": {
     "text": "See preamble",
     "enumeration": "1,1,6"
+   },
+   "solution": "MCESCHER",
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "He is the Dutch graphic artist (1898-1972) who drew ants crawling on the strip of the title, and the linked lights are titles of his prints."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -5821,71 +6475,94 @@
    "direction": "across",
    "position": {
     "x": 6,
-    "y": 4
+    "y": 7
    },
    "length": 8,
    "cells": [
     {
      "x": 6,
-     "y": 4
-    },
-    {
-     "x": 7,
-     "y": 5
-    },
-    {
-     "x": 8,
-     "y": 6
-    },
-    {
-     "x": 9,
      "y": 7
-    },
-    {
-     "x": 9,
-     "y": 4
-    },
-    {
-     "x": 8,
-     "y": 5
-    },
-    {
-     "x": 7,
-     "y": 6
     },
     {
      "x": 6,
+     "y": 4
+    },
+    {
+     "x": 7,
+     "y": 5
+    },
+    {
+     "x": 8,
+     "y": 6
+    },
+    {
+     "x": 9,
      "y": 7
+    },
+    {
+     "x": 9,
+     "y": 4
+    },
+    {
+     "x": 8,
+     "y": 5
+    },
+    {
+     "x": 7,
+     "y": 6
     }
    ],
    "label": "16",
    "clue": {
     "text": "Where clans dot about?",
     "enumeration": "8"
+   },
+   "solution": "SCOTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where clans dot about?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean here and there, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clans dot",
+       "at": 6
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Highland families are scattered across the landscape.",
+     "walkthrough": "The whole clue both describes the place and supplies its letters.",
+     "definitionFit": "The country whose Highland families, such as the Campbells and MacDonalds, are spread across it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "dot"
+    }
    }
   },
   {
    "number": 17,
    "direction": "across",
    "position": {
-    "x": 8,
-    "y": 4
+    "x": 11,
+    "y": 7
    },
    "length": 8,
    "cells": [
     {
-     "x": 8,
-     "y": 4
-    },
-    {
-     "x": 9,
-     "y": 5
-    },
-    {
-     "x": 10,
-     "y": 6
-    },
-    {
      "x": 11,
      "y": 7
     },
@@ -5904,12 +6581,92 @@
     {
      "x": 8,
      "y": 7
+    },
+    {
+     "x": 8,
+     "y": 4
+    },
+    {
+     "x": 9,
+     "y": 5
+    },
+    {
+     "x": 10,
+     "y": 6
     }
    ],
    "label": "17",
    "clue": {
     "text": "Off-key practice drops lead in choir for love of singing",
     "enumeration": "8"
+   },
+   "solution": "OPERATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of singing",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Off-key",
+       "at": 0,
+       "note": "off-key means out of tune, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "drops",
+         "at": 17,
+         "note": "dropping one thing for another is an exchange, so a letter goes and a new one comes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "practice",
+         "at": 8
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "lead in",
+           "at": 23,
+           "note": "the lead in a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "choir",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "words": "love",
+         "at": 41,
+         "gives": "O",
+         "note": "love is a score of nil in tennis, written O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tuneless rehearsal abandons the principal singer out of sheer love of music.",
+     "walkthrough": "'Love of singing' wants to be the definition; cut it after 'love', which is a tennis score.",
+     "definitionFit": "Describes the style and art form of Verdi and Puccini, where drama is sung."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -5958,47 +6715,89 @@
    "clue": {
     "text": "The old sneak about toon, maybe, for Highland whiskey",
     "enumeration": "4-4"
+   },
+   "solution": "PEATREEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highland whiskey",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The old sneak",
+       "at": 0,
+       "gives": "PEAK",
+       "note": "peak is an obsolete verb meaning to sneak or slink"
+      },
+      {
+       "words": "toon, maybe",
+       "at": 20,
+       "gives": "TREE",
+       "note": "the toon is an Indian timber tree, so it is one example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly thief creeps round town looking for Scotch.",
+     "walkthrough": "'Toon' reads as Scots for 'town', but it is also an Indian tree of the mahogany family.",
+     "definitionFit": "Named for the smoky fuel over which the malt is dried, it is a term for illicitly made Scotch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toon"
+    }
    }
   },
   {
    "number": 19,
    "direction": "across",
    "position": {
-    "x": 2,
+    "x": 5,
     "y": 6
    },
    "length": 8,
    "cells": [
     {
-     "x": 2,
+     "x": 5,
      "y": 6
     },
     {
-     "x": 3,
+     "x": 4,
      "y": 7
     },
     {
-     "x": 4,
+     "x": 3,
      "y": 8
     },
     {
-     "x": 5,
+     "x": 2,
      "y": 9
     },
     {
-     "x": 5,
+     "x": 2,
      "y": 6
     },
     {
-     "x": 4,
+     "x": 3,
      "y": 7
     },
     {
-     "x": 3,
+     "x": 4,
      "y": 8
     },
     {
-     "x": 2,
+     "x": 5,
      "y": 9
     }
    ],
@@ -6006,22 +6805,78 @@
    "clue": {
     "text": "Edition's got witch, on the wing, capturing prince",
     "enumeration": "8"
+   },
+   "solution": "HEXAPLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edition's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "got",
+       "at": 10,
+       "note": "having got something means having it alongside, so pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "witch",
+       "at": 14,
+       "gives": "HEX",
+       "note": "a hex can be a witch as well as a spell"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "capturing",
+         "at": 34,
+         "note": "capturing is taking prisoner, so one piece holds another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on the wing",
+         "at": 21,
+         "gives": "ALAR",
+         "note": "alar means of or on a wing"
+        },
+        {
+         "words": "prince",
+         "at": 44,
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The book includes a flying sorceress who kidnaps a king's son.",
+     "walkthrough": "The 's makes the definition possessive, so an adjective is wanted.",
+     "definitionFit": "Describes an edition, above all of the Bible, that sets six versions side by side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wing"
+    }
    }
   },
   {
    "number": 20,
    "direction": "across",
    "position": {
-    "x": 4,
-    "y": 6
+    "x": 5,
+    "y": 7
    },
    "length": 8,
    "cells": [
     {
-     "x": 4,
-     "y": 6
-    },
-    {
      "x": 5,
      "y": 7
     },
@@ -6048,32 +6903,87 @@
     {
      "x": 4,
      "y": 9
+    },
+    {
+     "x": 4,
+     "y": 6
     }
    ],
    "label": "20",
    "clue": {
     "text": "Flip-flop — can it input discarded character, the same as English?",
     "enumeration": "4-4"
+   },
+   "solution": "SANDSHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flip-flop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "discarded character",
+       "at": 25,
+       "gives": "SAN",
+       "note": "san is a letter that dropped out of the Greek alphabet"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "input",
+         "at": 19,
+         "note": "input means put in, so one piece is entered into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the same as",
+         "at": 46,
+         "gives": "DO",
+         "note": "do is short for ditto, the same"
+        },
+        {
+         "words": "can it",
+         "at": 12,
+         "gives": "SH",
+         "note": "'can it!' is slang for 'be quiet!', as is sh"
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 58,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electronic circuit is asked whether it accepts an obsolete letter like an English one.",
+     "walkthrough": "A flip-flop is also a computing circuit, and 'can it' looks like the start of a question; here it is an order to be quiet.",
+     "definitionFit": "Light footwear for the beach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flip-flop"
+    }
    }
   },
   {
    "number": 21,
    "direction": "across",
    "position": {
-    "x": 6,
-    "y": 6
+    "x": 8,
+    "y": 8
    },
    "length": 8,
    "cells": [
     {
-     "x": 6,
-     "y": 6
-    },
-    {
-     "x": 7,
-     "y": 7
-    },
-    {
      "x": 8,
      "y": 8
     },
@@ -6096,53 +7006,125 @@
     {
      "x": 6,
      "y": 9
+    },
+    {
+     "x": 6,
+     "y": 6
+    },
+    {
+     "x": 7,
+     "y": 7
     }
    ],
    "label": "21",
    "clue": {
     "text": "Shell advanced power in automobile with 'Super'",
     "enumeration": "8"
+   },
+   "solution": "CARAPACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so some pieces sit between others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "automobile",
+         "at": 24,
+         "gives": "CAR",
+         "note": "a car is an automobile"
+        },
+        {
+         "words": "Super",
+         "at": 41,
+         "gives": "ACE",
+         "note": "ace is slang for excellent or super"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "advanced",
+         "at": 6,
+         "gives": "A",
+         "note": "A is the abbreviation for advanced, as in A level"
+        },
+        {
+         "words": "power",
+         "at": 15,
+         "gives": "P",
+         "note": "P is the symbol for power in physics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oil company's top-grade petrol makes a car go better.",
+     "walkthrough": "Shell and Super suggest a petrol station; neither is fuel here.",
+     "definitionFit": "The hard case on the back of a tortoise or crab."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shell"
+    }
    }
   },
   {
    "number": 22,
    "direction": "across",
    "position": {
-    "x": 8,
+    "x": 11,
     "y": 6
    },
    "length": 8,
    "cells": [
     {
-     "x": 8,
+     "x": 11,
      "y": 6
     },
     {
-     "x": 9,
+     "x": 10,
      "y": 7
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 8
     },
     {
-     "x": 11,
+     "x": 8,
      "y": 9
     },
     {
-     "x": 11,
+     "x": 8,
      "y": 6
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 7
     },
     {
-     "x": 9,
+     "x": 10,
      "y": 8
     },
     {
-     "x": 8,
+     "x": 11,
      "y": 9
     }
    ],
@@ -6150,6 +7132,59 @@
    "clue": {
     "text": "Like this crossword? No! One preambled without a twitch",
     "enumeration": "8"
+   },
+   "solution": "UNTITLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like this crossword? No",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 39,
+       "note": "without can mean outside, so pieces stand on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 25,
+         "gives": "UN",
+         "note": "un is a dialect form of one, as in 'a good un', and French for one"
+        },
+        {
+         "words": "preambled",
+         "at": 29,
+         "gives": "LED",
+         "note": "to preamble is to go before, so led is the past tense"
+        }
+       ]
+      },
+      {
+       "words": "a twitch",
+       "at": 47,
+       "gives": "TIT",
+       "note": "tit is an old and dialect word for a twitch or tug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver denies that this puzzle's introduction was set out calmly.",
+     "walkthrough": "'Without' is the old sense, the opposite of 'within', so nothing is taken away.",
+     "definitionFit": "This puzzle has a name at its head, so it is not one of those lacking a heading."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -6157,41 +7192,41 @@
    "direction": "across",
    "position": {
     "x": 0,
-    "y": 8
+    "y": 11
    },
    "length": 8,
    "cells": [
     {
      "x": 0,
-     "y": 8
-    },
-    {
-     "x": 1,
-     "y": 9
-    },
-    {
-     "x": 2,
-     "y": 10
-    },
-    {
-     "x": 3,
      "y": 11
-    },
-    {
-     "x": 3,
-     "y": 8
-    },
-    {
-     "x": 2,
-     "y": 9
-    },
-    {
-     "x": 1,
-     "y": 10
     },
     {
      "x": 0,
+     "y": 8
+    },
+    {
+     "x": 1,
+     "y": 9
+    },
+    {
+     "x": 2,
+     "y": 10
+    },
+    {
+     "x": 3,
      "y": 11
+    },
+    {
+     "x": 3,
+     "y": 8
+    },
+    {
+     "x": 2,
+     "y": 9
+    },
+    {
+     "x": 1,
+     "y": 10
     }
    ],
    "label": "23",
@@ -6199,33 +7234,31 @@
     "text": "See preamble",
     "enumeration": "6,3,7"
    },
+   "solution": "CONVEXAN",
    "group": [
     "23-across",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "With 27m it names a 1955 lithograph, by the artist at 15m, of buildings that seem to bulge out or sink in as you look."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 8
+    "x": 5,
+    "y": 11
    },
    "length": 8,
    "cells": [
     {
-     "x": 2,
-     "y": 8
-    },
-    {
-     "x": 3,
-     "y": 9
-    },
-    {
-     "x": 4,
-     "y": 10
-    },
-    {
      "x": 5,
      "y": 11
     },
@@ -6244,12 +7277,76 @@
     {
      "x": 2,
      "y": 11
+    },
+    {
+     "x": 2,
+     "y": 8
+    },
+    {
+     "x": 3,
+     "y": 9
+    },
+    {
+     "x": 4,
+     "y": 10
     }
    ],
    "label": "24",
    "clue": {
     "text": "What's caught by a rod? The wriggling sea-squirt, for example",
     "enumeration": "8"
+   },
+   "solution": "CHORDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sea-squirt, for example",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 14,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caught",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wriggling",
+         "at": 28,
+         "note": "wriggling is squirming about, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a rod? The",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler lands a squirming sea creature.",
+     "walkthrough": "The sentence break after 'rod' is a false one: the next word belongs with what comes before it.",
+     "definitionFit": "Sea-squirts belong to the same phylum as the backboned animals, having a notochord as larvae."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {
@@ -6257,67 +7354,112 @@
    "direction": "across",
    "position": {
     "x": 4,
-    "y": 8
+    "y": 11
    },
    "length": 8,
    "cells": [
     {
      "x": 4,
-     "y": 8
-    },
-    {
-     "x": 5,
-     "y": 9
-    },
-    {
-     "x": 6,
-     "y": 10
-    },
-    {
-     "x": 7,
      "y": 11
-    },
-    {
-     "x": 7,
-     "y": 8
-    },
-    {
-     "x": 6,
-     "y": 9
-    },
-    {
-     "x": 5,
-     "y": 10
     },
     {
      "x": 4,
+     "y": 8
+    },
+    {
+     "x": 5,
+     "y": 9
+    },
+    {
+     "x": 6,
+     "y": 10
+    },
+    {
+     "x": 7,
      "y": 11
+    },
+    {
+     "x": 7,
+     "y": 8
+    },
+    {
+     "x": 6,
+     "y": 9
+    },
+    {
+     "x": 5,
+     "y": 10
     }
    ],
    "label": "25",
    "clue": {
     "text": "Fastener? Mum spread around that paste",
     "enumeration": "8"
+   },
+   "solution": "MARZIPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paste",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mum",
+       "at": 10,
+       "gives": "MA",
+       "note": "ma is an informal word for mum"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around that",
+         "at": 21,
+         "note": "around means on both sides, so some pieces surround another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spread",
+         "at": 14,
+         "gives": "RAN",
+         "note": "a dye that ran has spread"
+        },
+        {
+         "words": "Fastener",
+         "at": 0,
+         "gives": "ZIP",
+         "note": "a zip fastens clothes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mother applies glue to hold something together.",
+     "walkthrough": "The paste suggests glue, but this one is eaten.",
+     "definitionFit": "A sweet mixture of ground almonds and sugar used on cakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paste"
+    }
    }
   },
   {
    "number": 26,
    "direction": "across",
    "position": {
-    "x": 6,
-    "y": 8
+    "x": 8,
+    "y": 10
    },
    "length": 8,
    "cells": [
     {
-     "x": 6,
-     "y": 8
-    },
-    {
-     "x": 7,
-     "y": 9
-    },
-    {
      "x": 8,
      "y": 10
     },
@@ -6340,91 +7482,204 @@
     {
      "x": 6,
      "y": 11
+    },
+    {
+     "x": 6,
+     "y": 8
+    },
+    {
+     "x": 7,
+     "y": 9
     }
    ],
    "label": "26",
    "clue": {
     "text": "Can it, in swaying, suck in head of amoeba?",
     "enumeration": "8"
+   },
+   "solution": "ACTINIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can it, in swaying, suck in head of amoeba?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "suck in",
+       "at": 20,
+       "note": "sucking in is drawing inside, so one piece is taken into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swaying",
+         "at": 11,
+         "note": "swaying is moving to and fro, so letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can it, in",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 28,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amoeba",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some creature waving in the sea tries to swallow a tiny organism.",
+     "walkthrough": "The whole clue is also the definition, asking about the animal's feeding habits.",
+     "definitionFit": "A sea anemone, whose waving tentacles draw tiny prey into its mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Can"
+    }
    }
   },
   {
    "number": 27,
    "direction": "across",
    "position": {
-    "x": 8,
+    "x": 11,
     "y": 8
    },
    "length": 8,
    "cells": [
     {
-     "x": 8,
+     "x": 11,
      "y": 8
     },
     {
-     "x": 9,
+     "x": 10,
      "y": 9
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 10
     },
     {
-     "x": 11,
+     "x": 8,
      "y": 11
     },
     {
-     "x": 11,
+     "x": 8,
      "y": 8
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 9
     },
     {
-     "x": 9,
+     "x": 10,
      "y": 10
     },
     {
-     "x": 8,
+     "x": 11,
      "y": 11
     }
    ],
    "label": "27",
    "clue": {
     "text": "See 23"
-   }
+   },
+   "solution": "DCONCAVE"
   },
   {
    "number": 28,
    "direction": "across",
    "position": {
     "x": 0,
-    "y": 10
+    "y": 11
    },
    "length": 4,
    "cells": [
     {
      "x": 0,
-     "y": 10
-    },
-    {
-     "x": 1,
      "y": 11
-    },
-    {
-     "x": 1,
-     "y": 10
     },
     {
      "x": 0,
+     "y": 10
+    },
+    {
+     "x": 1,
      "y": 11
+    },
+    {
+     "x": 1,
+     "y": 10
     }
    ],
    "label": "28",
    "clue": {
     "text": "What goes with pro I grabbed for money?",
     "enumeration": "4"
+   },
+   "solution": "COIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbed",
+       "at": 21,
+       "note": "grabbed means seized, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What goes with pro",
+       "at": 0,
+       "gives": "CON",
+       "note": "con goes with pro in 'pros and cons'"
+      },
+      {
+       "words": "I",
+       "at": 19,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody seized a professional's companion to get cash.",
+     "walkthrough": "'Pro' looks like a professional; it is the Latin 'for', of arguments on one side.",
+     "definitionFit": "Metal currency, and slang for cash in general."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pro"
+    }
    }
   },
   {
@@ -6432,31 +7687,79 @@
    "direction": "across",
    "position": {
     "x": 10,
-    "y": 10
+    "y": 11
    },
    "length": 4,
    "cells": [
     {
      "x": 10,
-     "y": 10
-    },
-    {
-     "x": 11,
      "y": 11
-    },
-    {
-     "x": 11,
-     "y": 10
     },
     {
      "x": 10,
+     "y": 10
+    },
+    {
+     "x": 11,
      "y": 11
+    },
+    {
+     "x": 11,
+     "y": 10
     }
    ],
    "label": "29",
    "clue": {
     "text": "Some birds are virginal. Not half!",
     "enumeration": "4"
+   },
+   "solution": "AVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "are",
+       "at": 11,
+       "gives": "A",
+       "note": "A is the abbreviation for the are, a metric unit of area"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Not half",
+         "at": 25,
+         "note": "only half of a word is wanted, here its opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "virginal",
+         "at": 15,
+         "gives": "VESTAL",
+         "note": "vestal means chaste, like the Vestal Virgins of Rome"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is very sure that certain young women are chaste.",
+     "walkthrough": "'Not half!' is British slang for 'very much so', but here it is meant literally.",
+     "definitionFit": "The Latin plural for birds, and the name of their class in zoology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birds"
+    }
    }
   },
   {
@@ -6471,6 +7774,56 @@
    "clue": {
     "text": "Gutted and cooked lemon sole",
     "enumeration": "4"
+   },
+   "solution": "LONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sole",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 11,
+       "note": "cooked means prepared or altered, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Gutted",
+         "at": 0,
+         "note": "gutting takes out the insides, so the middle letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lemon",
+         "at": 18
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish dish is prepared with citrus.",
+     "walkthrough": "'Lemon sole' wants to be one fish; the two words have separate jobs.",
+     "definitionFit": "Single, with no other for company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sole"
+    }
    }
   },
   {
@@ -6485,6 +7838,41 @@
    "clue": {
     "text": "This despot's a Russian inside",
     "enumeration": "4"
+   },
+   "solution": "TSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This despot's a Russian inside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 24,
+       "note": "inside means within, so a run of letters is found in the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This despot's a Russian",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A tyrant is Russian at heart.",
+     "walkthrough": "The whole clue describes the ruler as well as holding the name.",
+     "definitionFit": "An autocratic emperor who ruled from Moscow or St Petersburg until 1917."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -6499,6 +7887,61 @@
    "clue": {
     "text": "Queen came back after second encore",
     "enumeration": "4"
+   },
+   "solution": "MORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encore",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 22,
+       "gives": "MO",
+       "note": "a mo, short for moment, is a second"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "came back",
+         "at": 6,
+         "note": "coming back is returning, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Queen",
+         "at": 0,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the late Queen Elizabeth II"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rock band returned to the stage for a further song.",
+     "walkthrough": "Queen looks like Freddie Mercury's band, but the royal cipher ER is wanted; the 'second' is one of time.",
+     "definitionFit": "A cry from an audience that wants extra, and the meaning of the French word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
@@ -6513,6 +7956,41 @@
    "clue": {
     "text": "On the road, one selling soft cloth?",
     "enumeration": "4"
+   },
+   "solution": "REPP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "On the road, one selling",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep is a travelling sales representative"
+      },
+      {
+       "words": "soft",
+       "at": 25,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street trader offers dusters.",
+     "walkthrough": "'Soft cloth' wants to stay together; 'soft' is a musical direction.",
+     "definitionFit": "A corded fabric used in upholstery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -6527,6 +8005,42 @@
    "clue": {
     "text": "Boxing surely is against punishment?",
     "enumeration": "4"
+   },
+   "solution": "TOKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "punishment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 17,
+       "gives": "TO",
+       "note": "to can mean against, as in face to face"
+      },
+      {
+       "words": "Boxing surely is",
+       "at": 0,
+       "gives": "KO",
+       "note": "a KO is a knockout, what a boxer surely aims at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody argues that a fighting sport is opposed to hurting people.",
+     "walkthrough": "The clue can also be read straight through: the aim of the sport is surely 'to KO'.",
+     "definitionFit": "An old slang word for a thrashing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Boxing"
+    }
    }
   },
   {
@@ -6541,6 +8055,57 @@
    "clue": {
     "text": "Scruffy sod inspired duke: 'Scraps'",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scraps",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inspired",
+       "at": 12,
+       "note": "inspired can mean breathed in, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Scruffy",
+         "at": 0,
+         "note": "scruffy means untidy, so letters are in disarray"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sod",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "duke",
+       "at": 21,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unkempt wretch gives a nobleman the idea for a fight.",
+     "walkthrough": "'Inspired' is used in its old physical sense of drawing in breath.",
+     "definitionFit": "Leftover bits and pieces, as paired with 'ends'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inspired"
+    }
    }
   },
   {
@@ -6555,6 +8120,65 @@
    "clue": {
     "text": "The same notion: one nipped off to get married",
     "enumeration": "4"
+   },
+   "solution": "IDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 32,
+       "note": "getting something means gaining it, so a piece is added at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nipped off",
+         "at": 21,
+         "note": "nipping off is pinching away, so a piece is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "notion",
+         "at": 9,
+         "gives": "IDEA",
+         "note": "an idea is a notion"
+        },
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "A",
+         "note": "one thing is a thing, so the article serves"
+        }
+       ]
+      },
+      {
+       "words": "married",
+       "at": 39,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone else with the same thought sneaks away for a wedding.",
+     "walkthrough": "'The same notion' must be split: only its first two words define the answer.",
+     "definitionFit": "The Latin word used in footnotes to refer again to an author just cited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nipped"
+    }
    }
   },
   {
@@ -6569,6 +8193,67 @@
    "clue": {
     "text": "Former ruler, I rejected most of red spots",
     "enumeration": "4"
+   },
+   "solution": "INCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 14,
+       "gives": "I"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 16,
+         "note": "rejected means sent back, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "most of",
+           "at": 25,
+           "note": "most of a word is all but its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "red spots",
+           "at": 33,
+           "gives": "ACNE",
+           "note": "acne is a skin complaint with red spots"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deposed monarch has got rid of nearly all his pimples.",
+     "definitionFit": "A king of the people who governed Peru before the Spanish conquest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rejected"
+    }
    }
   }
  ]
