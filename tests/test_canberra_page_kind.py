@@ -132,4 +132,13 @@ for name, ocr, title, want in (
 check("a cross-reference is no heading", ftp.heading_lines(["2 Kind of boat (see 5 DOWN)."]) ==
       ["2 Kind of boat (see 5 DOWN)."])
 
+# A definition puzzle prints no letter counts, whatever it is headed; a two-in-one page holding only answers is not one.
+DEFINITIONS = "1 Slope.\n5 Crisp cake. 10 Escaped.\n11 Luxury Food.\n"
+for head in ("TIMES CROSSWORD\n", "CRYPTIC CROSSWORD\n"):
+    check(f"no counts under {head.strip()!r} is not a cryptic",
+          ftp.kind(page(head, "ACROSS\n", DEFINITIONS, "DOWN\n", DEFINITIONS), "") == "not a cryptic")
+check("a two-in-one page of answers is left alone",
+      ftp.kind(page("TWO-IN-ONE CROSSWORD\nYesterday's Cryptic Solution\nACROSS\n", DEFINITIONS, "DOWN\n",
+                    DEFINITIONS), "") != "not a cryptic")
+
 sys.exit(1 if fails else 0)

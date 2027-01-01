@@ -380,6 +380,14 @@ def lettered(ocr):
     return heading_above(lines, first, 0)[0]
 
 
+def definitions_only(ocr, title):
+    """Whether no clue on the page has a letter count, as a cryptic's clues all do: the definition puzzle the paper
+    also prints, sometimes headed "Times crossword" or "CRYPTIC CROSSWORD". A two-in-one page is left alone: it has a
+    cryptic's clues, and the text may hold only the day before's answers."""
+    return (not re.search(r"\(\s*\d", ocr) and len(LIST_COUNT.findall(ocr)) < HEADLESS_RUN
+            and not re.search(r"two\W*in\W*one", title + "\n" + ocr, re.IGNORECASE))
+
+
 def kind(ocr, title):
     """What the article is: "cryptic" when one of the puzzles on its page (puzzles()) has its clue lists under a
     heading that reads cryptic; else why it is skipped (KIND_SKIPS). A heading that says neither, or cannot be read,
@@ -394,7 +402,7 @@ def kind(ocr, title):
         head = (title + " " + header(ocr)[1]).lower()
         return "a solution grid" if "solution" in head.split("crossword")[0] else "not a crossword"
     if "cryptic" in found:
-        return "cryptic"
+        return "not a cryptic" if definitions_only(ocr, title) else "cryptic"
     return "an Australian cryptic" if "australian" in found else "not a cryptic"
 
 
@@ -812,6 +820,21 @@ def wrapped_direction(lines, i, m):
         and clue_text.direction(h.group(2)) == way for x in lines[i + 1:])
 
 
+#: "Yesterday's solution" alone on its line: the caption of the solution grid beside the lists, which the OCR
+#: can set in the middle of one.
+SOLUTION_CAPTION = re.compile(r"\W*yesterday\W{0,2}s\s+solutions?\W*", re.IGNORECASE)
+
+
+def list_resumes(before, after):
+    """Whether the lines `after` a caption number on from the list in the lines `before` it: the next two numbered
+    lines both rise past its last number."""
+    def numbers(lines):
+        found = (readings(m.group(1)) for line in lines if (m := LEAD.match(line)))
+        return [min(r) for r in found if r]
+    last, then = numbers(before)[-1:], numbers(after)[:2]
+    return bool(last) and len(then) == 2 and last[0] < then[0] < then[1]
+
+
 def sections(ocr):
     """{"across": text, "down": text}, or None when either list is missing
     and cannot be put back from the clue numbers (heads())."""
@@ -824,8 +847,11 @@ def sections(ocr):
     if set(marks) != {"across", "down"} or marks["across"][0] > marks["down"][0]:
         return None
     (a, a_rest), (d, d_rest) = marks["across"], marks["down"]
-    end = len(lines)
+    end, captions = len(lines), set()
     for i in range(d + 1, len(lines)):
+        if SOLUTION_CAPTION.fullmatch(lines[i]) and list_resumes(lines[d:i], lines[i + 1:]):
+            captions.add(i)
+            continue
         if re.match(r"\s*[(.]*\s*(solution|yesterday|today's solution)", lines[i], re.IGNORECASE):
             # A lower-case "solution in Cluedo mystery" under a clue with no
             # count yet, its count on it or on a next line opening no clue of
@@ -853,7 +879,7 @@ def sections(ocr):
     # The paper's "(Solution Monday)" after the last clue is not its text,
     # nor is what follows it on the page (the next puzzle's lists).
     down = re.sub(r"(?<=[).])\s*\(\s*solution\b[^()]{0,25}\)[\s\S]*$", "",
-                  rejoin([rest(d_rest)] + lines[d + 1:end]), flags=re.IGNORECASE)
+                  rejoin([rest(d_rest)] + [lines[i] for i in range(d + 1, end) if i not in captions]), flags=re.IGNORECASE)
     down = re.sub(r"(?<=[).])\s*\(?\.?\s*solution\b[^()]{0,25}\)?[.*]?\s*$", "", down, flags=re.IGNORECASE)
     down = footer_cut(down)
     across = [line for line in lines[a + 1:d] if not INSIDE_HEAD.fullmatch(line)]
@@ -2432,7 +2458,10 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                  # The held-grid rung (held_rung) and the list's footer and inner heading (sections).
                  **{cause: "2026-12-27T12:15:00+00:00" for cause in ("no-grid", "clues-dont-parse")},
                  # A list's first 1 glued as I (list_start), a wrapped "down" above the DOWN heading (sections).
-                 "clues-dont-parse": "2027-01-01T14:50:00+00:00"}
+                 "clues-dont-parse": "2027-01-01T14:50:00+00:00",
+                 # A solution caption set in the middle of a list (sections), and definition puzzles (kind).
+                 **{cause: "2027-01-01T15:10:00+00:00"
+                    for cause in ("no-grid", "lights-without-clue", "clues-dont-parse")}}
 
 
 #: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's

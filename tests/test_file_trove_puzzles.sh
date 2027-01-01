@@ -589,6 +589,10 @@ check "a wrapped down and an inner solution heading" "11 Pub for a 21 down squar
 # and a list's first 1 read as a capital I glued to its clue is the 1
 # (Canberra 1985, 1995).
 got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F
+print(F.sections('ACROSS\\n1 A b (3).\\nDOWN\\n2 C d (3).\\n6 E f (4).\\nYesterday\\'s solution\\n7 G h (3).\\n9 I j (5).')['down'])")
+check "a solution caption in the middle of a list does not end it" "2 C d (3). 6 E f (4). 7 G h (3). 9 I j (5)." "$got"
+got=$(cd "$REPO/tools" && python3 -c "
 import re
 import file_trove_puzzles as F
 s = F.sections('ACROSS\\n25 Stop work at sun\\ndown but get no more (5, 4).\\nDOWN\\n1 Asked (9).')
