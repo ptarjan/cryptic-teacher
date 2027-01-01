@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "RESORT",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "JACKOFALLTRADES",
+    "sure": 99,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SHAPED",
+    "sure": 94,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HIGHLYCONNECTED",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DOGHOUSE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "RESIGNING",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "KNOCKOFF",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "STAINER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BRAVEFACE",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "OVERDRAWN",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "TRAIN",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,41 @@
    "clue": {
     "text": "Study exactly how to make another alteration",
     "enumeration": "8"
+   },
+   "solution": "READJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make another alteration",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "READ",
+       "note": "to read a subject is to study it, especially at a British university"
+      },
+      {
+       "words": "exactly",
+       "at": 6,
+       "gives": "JUST",
+       "note": "just can mean exactly, as in 'just so'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor pores over the method for altering a garment one more time.",
+     "walkthrough": "'Study exactly how' reads as one instruction; the first two words are separate pieces, and 'how' only joins them to the definition.",
+     "definitionFit": "Altering something that was altered before means setting it right a second time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exactly"
+    }
    }
   },
   {
@@ -42,6 +140,29 @@
    "clue": {
     "text": "Haunt a place like Brighton",
     "enumeration": "6"
+   },
+   "solution": "RESORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Haunt",
+      "at": 0,
+      "meaning": "a place someone visits often"
+     },
+     {
+      "text": "a place like Brighton",
+      "at": 6,
+      "meaning": "Brighton is a seaside holiday town on the south coast of England"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Haunt' looks like a verb about ghosts; it is a noun, a place someone often goes.",
+     "definitionFit": "It can be a spot that people frequent, or a seaside holiday town such as the one named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Haunt"
+    }
    }
   },
   {
@@ -61,6 +182,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABOUTTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "none too soon",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 7,
+       "note": "a moment for something is the occasion set aside for it, so the moment is named second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "fight",
+       "at": 13,
+       "gives": "BOUT",
+       "note": "a bout is a boxing or wrestling match"
+      },
+      {
+       "words": "Moment",
+       "at": 0,
+       "gives": "TIME",
+       "note": "a moment is a point in time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two rivals have waited long enough to come to blows.",
+     "definitionFit": "Each is what people say when something overdue finally happens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -88,6 +253,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JACKOFALLTRADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll never be masterly it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He'll never be masterly it's said",
+       "at": 0,
+       "note": "a proverb says that someone who turns a hand to everything is master of none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is thought by others to have no hope of becoming an expert.",
+     "walkthrough": "'It's said' points to a proverb, the one that ends 'master of none'.",
+     "definitionFit": "According to the saying, a person who does many kinds of work never excels at any of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "masterly"
+    }
    }
   },
   {
@@ -101,6 +294,36 @@
    "clue": {
     "text": "Top expert on the sea-board",
     "enumeration": "7"
+   },
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SURF ACE",
+     "parts": [
+      {
+       "words": "expert on the sea-board",
+       "at": 4,
+       "note": "a star performer at riding the waves, standing on a board at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading authority on a stretch of coast.",
+     "walkthrough": "'Sea-board' looks like the coastline; take it as a board used on the sea.",
+     "definitionFit": "The uppermost layer of something, such as a table or a lake, can be called by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sea-board"
+    }
    }
   },
   {
@@ -114,6 +337,29 @@
    "clue": {
     "text": "Having a figure adapted",
     "enumeration": "6"
+   },
+   "solution": "SHAPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having a figure",
+      "at": 0,
+      "meaning": "a figure is a bodily form or outline, so this means possessing a form"
+     },
+     {
+      "text": "adapted",
+      "at": 16,
+      "meaning": "moulded or fashioned to suit a purpose"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Figure' suggests a number; it is the outline of a body.",
+     "definitionFit": "One sense is possessing a form or outline, the other is being moulded to suit a purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {
@@ -133,6 +379,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHLYCONNECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climbers on rope on Everest are",
+      "at": 0,
+      "meaning": "mountaineers tied to one another at a great altitude"
+     },
+     {
+      "text": "aristocratic",
+      "at": 32,
+      "meaning": "related to, or friendly with, people of rank"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half takes the phrase literally: 'on Everest' gives the altitude and 'on rope' the link between the climbers.",
+     "definitionFit": "Mountaineers roped together are joined at altitude, and the nobility have relations in the upper ranks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Climbers"
+    }
    }
   },
   {
@@ -146,6 +416,47 @@
    "clue": {
     "text": "Little prince one morning meets Trojan leader",
     "enumeration": "5"
+   },
+   "solution": "PRIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trojan leader",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little prince",
+       "at": 0,
+       "gives": "PR",
+       "note": "PR is a short form of prince, and 'little' tells you to shorten it"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      },
+      {
+       "words": "morning",
+       "at": 18,
+       "gives": "AM",
+       "note": "AM marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy of royal blood encounters a commander from Troy early in the day.",
+     "walkthrough": "'Little' describes the word, not the boy: it asks for an abbreviation.",
+     "definitionFit": "He was the king of Troy during the Trojan War, the father of Hector and Paris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -165,6 +476,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOGHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgraceful place for a kennel-maid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disgraceful place for a kennel-maid",
+       "at": 0,
+       "note": "someone in disgrace is said to be in a pet's outdoor shelter, which is also where a kennel-maid works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman looking after pets has to put up with shocking conditions.",
+     "walkthrough": "'Disgraceful' looks like a comment on squalor; take it as 'of being in disgrace'.",
+     "definitionFit": "Being in it means being in disgrace, and it is literally the sort of shelter a kennel-maid looks after."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Disgraceful"
+    }
    }
   },
   {
@@ -178,6 +518,52 @@
    "clue": {
     "text": "Way of looking at a flutter before tea",
     "enumeration": "6"
+   },
+   "solution": "ASPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way of looking at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before sets the order, with what precedes it coming first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "flutter",
+       "at": 20,
+       "gives": "SPEC",
+       "note": "a spec, short for speculation, is a gamble, as a flutter is in British slang"
+      },
+      {
+       "words": "tea",
+       "at": 35,
+       "gives": "T",
+       "note": "T sounds like tea and is its usual short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone considers a small bet before the afternoon cuppa.",
+     "walkthrough": "'Looking at a flutter' suggests eyeing up a bet; the phrase breaks after 'at'.",
+     "definitionFit": "It is one side of a question, the view taken of it from a particular angle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flutter"
+    }
    }
   },
   {
@@ -191,6 +577,51 @@
    "clue": {
     "text": "Patient sufferer finds a way round I see",
     "enumeration": "5"
+   },
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patient sufferer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a way",
+       "at": 23,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way through a town"
+      },
+      {
+       "words": "round",
+       "at": 29,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      },
+      {
+       "words": "I",
+       "at": 35
+      },
+      {
+       "words": "see",
+       "at": 37,
+       "gives": "C",
+       "note": "the name of the letter C sounds like this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in hospital works out a detour and understands it.",
+     "walkthrough": "'Patient' looks like a noun for someone in hospital; here it is an adjective, describing how the sufferer bears things.",
+     "definitionFit": "Such a person endures pain or hardship calmly and without complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Patient"
+    }
    }
   },
   {
@@ -204,6 +635,28 @@
    "clue": {
     "text": "Giving up or starting again",
     "enumeration": "9"
+   },
+   "solution": "RESIGNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving up",
+      "at": 0,
+      "meaning": "quitting a job or a post"
+     },
+     {
+      "text": "starting again",
+      "at": 13,
+      "meaning": "putting one's name to a new contract, as a footballer does to begin another term"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are near opposites: with a hyphen after the first two letters, the word means putting your name to a fresh contract.",
+     "definitionFit": "One sense is quitting a post; the other, said with a hyphen, is joining up once more by a new signature."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -217,6 +670,39 @@
    "clue": {
     "text": "Justification for having to restrict supply of beer",
     "enumeration": "9"
+   },
+   "solution": "RATIONALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Justification",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "restrict supply",
+       "at": 28,
+       "gives": "RATION",
+       "note": "to ration goods is to limit how much each person may have"
+      },
+      {
+       "words": "beer",
+       "at": 47,
+       "gives": "ALE",
+       "note": "ale is a type of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publican explains why drinkers can only have so many pints.",
+     "definitionFit": "The reasoning behind a decision is what justifies it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -230,6 +716,48 @@
    "clue": {
     "text": "Member taken round in oblivion",
     "enumeration": "5"
+   },
+   "solution": "LIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oblivion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 7,
+       "note": "taken means accepted or added on, so the next piece is joined to this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "LIMB",
+       "note": "an arm or leg is a member of the body"
+      },
+      {
+       "words": "round",
+       "at": 13,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from a club is led about without being aware of anything.",
+     "walkthrough": "'Member' suggests someone who belongs to a club; it is a part of the body.",
+     "definitionFit": "Both name a state of being forgotten or neglected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Member"
+    }
    }
   },
   {
@@ -243,6 +771,41 @@
    "clue": {
     "text": "Six have a man of wisdom to face",
     "enumeration": "6"
+   },
+   "solution": "VISAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "face",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six",
+       "at": 0,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "words": "a man of wisdom",
+       "at": 9,
+       "gives": "SAGE",
+       "note": "a sage is a wise man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a dozen people must confront a wise old man.",
+     "walkthrough": "'To face' reads as a verb meaning to confront; the definition is the noun, the front of the head.",
+     "definitionFit": "This is a literary word for a person's features or countenance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -256,6 +819,48 @@
    "clue": {
     "text": "Ancient historian understood by you and me",
     "enumeration": "7"
+   },
+   "solution": "TACITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient historian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 29,
+       "note": "by can mean next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "understood",
+       "at": 18,
+       "gives": "TACIT",
+       "note": "something tacit is understood without being said"
+      },
+      {
+       "words": "you and me",
+       "at": 32,
+       "gives": "US",
+       "note": "you and me together are us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The two of us can follow what a scholar of antiquity wrote.",
+     "walkthrough": "'Ancient' describes the historian himself, who lived in ancient times, not the period a modern scholar studies.",
+     "definitionFit": "He was a Roman who wrote the Annals and the Histories, around AD 100."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "understood"
+    }
    }
   },
   {
@@ -269,6 +874,62 @@
    "clue": {
     "text": "Name given to a disorderly gnat biting woman",
     "enumeration": "9"
+   },
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biting woman",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 5,
+       "note": "given to means handed over to, so this piece is attached to what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "TERM",
+       "note": "a term is a word or name for something"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorderly",
+         "at": 16,
+         "note": "disorderly means out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gnat",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unruly insect that nips a lady is called something.",
+     "walkthrough": "'Biting' looks like what the gnat is doing; it describes the woman's sharp tongue.",
+     "definitionFit": "She is a quarrelsome, overbearing scold, whose remarks are sharp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "biting"
+    }
    }
   },
   {
@@ -288,6 +949,27 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KNOCKOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give up working",
+      "at": 0,
+      "meaning": "to stop for the day, as at the end of a shift"
+     },
+     {
+      "text": "steal",
+      "at": 28,
+      "meaning": "to pinch or pilfer, in British slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The phrase can mean to finish a shift, and in slang it means to pilfer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -301,6 +983,48 @@
    "clue": {
     "text": "Unnecessary to lose Bob on the rocks",
     "enumeration": "7"
+   },
+   "solution": "NEEDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rocks",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to lose",
+       "at": 12,
+       "note": "to lose something is to be without it, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unnecessary",
+       "at": 0,
+       "gives": "NEEDLESS",
+       "note": "something needless is not necessary"
+      },
+      {
+       "words": "Bob",
+       "at": 20,
+       "gives": "S",
+       "note": "a bob was slang for a shilling, the old British coin, abbreviated to S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was no call for Bob to be lost in a shipwreck.",
+     "walkthrough": "Bob looks like a sailor; he is an old British coin. The capital letter on 'Bob' is part of the disguise.",
+     "definitionFit": "These are a famous row of chalk stacks in the sea off the Isle of Wight, in southern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -314,6 +1038,41 @@
    "clue": {
     "text": "Tube makes contribution to fashion",
     "enumeration": "6"
+   },
+   "solution": "SUBWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tube",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "contribution",
+       "at": 11,
+       "gives": "SUB",
+       "note": "a sub, short for subscription, is a payment made to a club or fund"
+      },
+      {
+       "words": "fashion",
+       "at": 27,
+       "gives": "WAY",
+       "note": "a fashion is a manner of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A narrow style of dress has had an influence on what people wear.",
+     "walkthrough": "'Fashion' suggests clothes; it means a manner here. The Tube is London's underground railway.",
+     "definitionFit": "Each is an underground railway, the first word in New York and the other in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -327,6 +1086,39 @@
    "clue": {
     "text": "Quite a number find daylight uninteresting",
     "enumeration": "6"
+   },
+   "solution": "SUNDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "daylight",
+       "at": 20,
+       "gives": "SUN",
+       "note": "the sun is the source of daylight, and the word can mean its light"
+      },
+      {
+       "words": "uninteresting",
+       "at": 29,
+       "gives": "DRY",
+       "note": "a dry book or lecture is a dull one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people are bored by the hours before dark.",
+     "definitionFit": "An old-fashioned word for various or several, it describes a fair quantity of things."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -340,6 +1132,30 @@
    "clue": {
     "text": "One who spots an English composer",
     "enumeration": "7"
+   },
+   "solution": "STAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who spots",
+      "at": 0,
+      "meaning": "to spot cloth is to mark it, so this is a person who leaves marks"
+     },
+     {
+      "text": "an English composer",
+      "at": 14,
+      "meaning": "John, a Victorian organist, wrote The Crucifixion"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spots' looks like 'notices'; it means 'marks with spots'.",
+     "definitionFit": "A person who leaves marks on things shares a name with Sir John, the Victorian who wrote The Crucifixion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spots"
+    }
    }
   },
   {
@@ -353,6 +1169,48 @@
    "clue": {
     "text": "Flag like a writer with no French",
     "enumeration": "6"
+   },
+   "solution": "PENNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 19,
+       "note": "with means accompanied by, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a writer",
+       "at": 10,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "words": "no French",
+       "at": 24,
+       "gives": "NON",
+       "note": "non is the French word for no"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone droops like an author who cannot speak the language of Paris.",
+     "walkthrough": "'Flag' looks like a verb meaning to tire; it is a noun. 'No French' is the French word for 'no', not a lack of French.",
+     "definitionFit": "It is a long narrow banner, once carried on a knight's lance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flag"
+    }
    }
   },
   {
@@ -366,6 +1224,40 @@
    "clue": {
     "text": "Caught mimic going to dance",
     "enumeration": "5"
+   },
+   "solution": "CAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "mimic",
+       "at": 7,
+       "gives": "APER",
+       "note": "one who apes others is a mimic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impressionist is seized on the way to a ball.",
+     "definitionFit": "To skip or leap about playfully is a lively way of moving to music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
    }
   },
   {
@@ -379,6 +1271,40 @@
    "clue": {
     "text": "Dress feathers inside to stop re-entry",
     "enumeration": "5"
+   },
+   "solution": "PREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress feathers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 15,
+       "note": "inside tells you to look within the words themselves for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stop re-entry",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plumage is worn within a garment to keep something from coming back in.",
+     "walkthrough": "'Dress' looks like a noun or a thing made of feathers; it is a verb meaning to tidy.",
+     "definitionFit": "This is what a bird does when it tidies its plumage with its beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
    }
   },
   {
@@ -398,6 +1324,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRAVEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defiant attitude",
+      "at": 0,
+      "meaning": "a bold front shown in the teeth of trouble"
+     },
+     {
+      "text": "requiring war-paint",
+      "at": 17,
+      "meaning": "what a Native American warrior, in old Westerns, would decorate before battle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes the first word of the answer as a noun, an old term for a Native American warrior.",
+     "definitionFit": "One sense is a bold front put on in adversity; the other is the features a warrior decorated for battle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "war-paint"
+    }
    }
   },
   {
@@ -411,6 +1361,30 @@
    "clue": {
     "text": "Painted too much in red",
     "enumeration": "9"
+   },
+   "solution": "OVERDRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painted too much",
+      "at": 0,
+      "meaning": "portrayed with exaggeration, as a character in a novel may be"
+     },
+     {
+      "text": "in red",
+      "at": 17,
+      "meaning": "owing money to the bank, from the red ink once used for debts in account books"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In red' looks like the colour of the paint; it is the state of a bank account.",
+     "definitionFit": "A picture or portrait can be exaggerated, and a bank account can have more taken out than it holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -424,6 +1398,29 @@
    "clue": {
     "text": "Coach needed for followers",
     "enumeration": "5"
+   },
+   "solution": "TRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach",
+      "at": 0,
+      "meaning": "to teach or prepare someone, as for a sport or an exam"
+     },
+     {
+      "text": "followers",
+      "at": 17,
+      "meaning": "a retinue or body of attendants trailing behind an important person"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Coach' looks like a person or a bus; it is the verb meaning to teach.",
+     "definitionFit": "As a verb it is to instruct someone; as a noun it is a retinue of attendants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coach"
+    }
    }
   },
   {
@@ -437,6 +1434,44 @@
    "clue": {
     "text": "Sounds foreign — possibly Polish",
     "enumeration": "6"
+   },
+   "solution": "FINISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polish",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FINISH",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "this tells you to listen, as the word is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foreign — possibly",
+       "at": 7,
+       "gives": "FINNISH",
+       "note": "Finnish is one possible example of a foreign nationality or language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's accent is not local, and may come from Warsaw.",
+     "walkthrough": "'Polish' looks like the nationality; the capital letter helps the disguise, and the word is the one that rhymes with 'dollish'.",
+     "definitionFit": "The smooth gloss on a surface such as furniture goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Polish"
+    }
    }
   },
   {
@@ -450,6 +1485,51 @@
    "clue": {
     "text": "Believe there's no backing in Devon",
     "enumeration": "8"
+   },
+   "solution": "CREDITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Devon",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Believe",
+       "at": 0,
+       "gives": "CREDIT",
+       "note": "to credit a story is to believe it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 19,
+         "note": "backing means going backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is hard to credit that nobody in an English county will give support.",
+     "walkthrough": "'No backing' looks like a lack of support; split it, and the second word acts on the first.",
+     "definitionFit": "It is a town in that county of south-west England, north-west of Exeter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   }
  ]
