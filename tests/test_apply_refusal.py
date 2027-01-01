@@ -68,6 +68,20 @@ check("a few fellows make no rule", not extra("NOTHERE", dict(list(plus_one.item
 check("fellows that keep no such rule do not fire", not extra("NOTHERE", {**plus_one, "30-down": "QXZVK", "31-down": "ZZQXV"}))
 check("notListed lets the answer stand", not extra("NOTHERE", rejects={"10-down": "NOTHERE"}))
 check("an answer this run does not give is not asked", not extra("NOTHERE", skip={"10-down"}))
+# listener-3507 STATITS and EISTRB6, which are STATIST and E1STRB6: the rows of jumbles read on as a text, which was not read.
+rows = ["STATITSICSPL", "OVERSEASSEND", "ERSAVAILABLE"]
+lights = {f"{n}-across": (x, y, rows[y][x:x + 4]) for n, (x, y) in enumerate(((x, y) for y in range(3) for x in (0, 4, 8)), 1)}
+text_page = {"entries": [{"number": int(eid.split("-")[0]), "direction": "across", "length": 4, "position": {"x": x, "y": y}}
+                         for eid, (x, y, _) in lights.items()]}
+text_cells = {(x + i, y): {eid: ch} for eid, (x, y, held) in lights.items() for i, ch in enumerate(held)}
+reads = lambda froms, **kw: apply_solution.check_rows_read(
+    text_page, {eid: held for eid, (_, _, held) in lights.items()}, froms, text_cells, **kw)
+turned = {eid: held[::-1] for eid, (_, _, held) in lights.items()}
+said = reads(turned)
+check("jumbles whose rows read on as a text are refused, the text printed",
+      len(said) == 1 and "AVAILABLE, OVERSEAS, PLOVERS, SENDERS" in said[0] and "".join(rows) in said[0])
+check("rowsRead lets the fill stand", not reads(turned, read=["1-across"]))
+check("a page of few jumbles is not asked", not reads({"1-across": turned["1-across"]}))
 # book-30031 ALSO: the definition stands between the hidden letters and their indicator.
 hid = sp("Cathedral songsters too taken in")
 check("a mid-clue definition beside its hidden answer passes", not apply_solution.check_definitions(

@@ -446,6 +446,8 @@ def crossed_characters(puzzle, fill, froms=None):
     any is given by one answer only, for a numerical, and for a digit without a preamble to explain it: a symbol
     needs none, as an answer is printed with its own ("ROMEO & JULIET" across "TOM COBLEY & ALL", Listener 532).
     An answer whose letters alone fill its light holds none ("TWO-FOLD").
+    A 1 or 0 that one answer gives is not returned, but is no slip, where the answer as clued (`froms`) has an I or O for it and another of its
+    figures is crossed (E1STRB6, whose 6 is, Listener 3507).
     An unclued light the fill answers is a second answer too (Listener 4248: the 4468 across 4FLUSH, 4BYTWO, 6AINE and
     UNDERW8). No clue proves it, so a figure it shares must stand for a number word in the clued answer (`froms`, entry id -> the
     whole answer: FOURFLUSH)."""
@@ -472,6 +474,10 @@ def crossed_characters(puzzle, fill, froms=None):
         if not special & set(str(raw)):
             continue
         mine = [occupants for occupants in cells.values() if eid in occupants and occupants[eid] in special]
+        proved = [o for o in mine if len(o) > 1 and len(set(o.values())) == 1 and o[eid] in figures]
+        whole = normalise((froms or {}).get(eid) or "")
+        if proved:      # a lone 1 or 0 for the I or O of its answer, beside a figure that is crossed
+            mine = [o for o in mine if len(o) > 1 or {"1": "I", "0": "O"}.get(o[eid], "-") not in whole]
         if not mine or any(len(o) < 2 or len(set(o.values())) > 1 for o in mine):
             return set()
         if any(o[eid] in figures and len(clued := o.keys() - lights.keys()) < 2 and not clued <= named for o in mine):
@@ -2569,6 +2575,44 @@ def check_extra_letter(puzzle, fill, froms, rejects=None, skip=()):
     return problems
 
 
+#: check_rows_read asks when at least this share of a page's answers go in as jumbles, and at least this many words of at
+#: least this many letters run on from light to light.
+MOSTLY_JUMBLED, TEXT_WORDS, TEXT_LETTERS = 0.5, 3, 7
+
+
+def check_rows_read(puzzle, fill, froms, cells, read=()):
+    """A page of jumbles whose filled rows, or columns, read on as a text, as a problem that prints it: a jumble may put its
+    unchecked letters in any order, and take O for 0, and only the text settles them (STATITS for STATIST before ICSPL, and
+    EISTRB6 for E1STRB6 in "AT LEAST 220 X 110 MM", Listener 3507).
+    `froms`, entry id -> the answer as clued. `read`: the entry ids that say the text was read ("rowsRead"); any one lets
+    the fill stand."""
+    froms, said = dict(froms), []
+    words = {eid: (held_letters(puzzle, froms.get(eid) or "", normalise), as_held(puzzle, fill.get(eid) or ""))
+             for eid in map(entry_id, puzzle["entries"])}
+    jumbled = {eid for eid, (whole, held) in words.items() if whole and whole != held
+               and (sorted(whole) == sorted(held) or re.search("[0-9]", held))}
+    if (read or len(jumbled) < MOSTLY_JUMBLED * len(words)
+            or not any(len(held) == 1 and set(held) <= jumbled for held in cells.values())):
+        return []
+    lexicon = wordplay._lexicon_words()     # cached
+    for way, name in (("across", "rows"), ("down", "columns")):
+        # Each letter in reading order, with the light of this direction that holds it, or its square when none does.
+        order = [(ch, next((eid for eid in cells[at] if eid.endswith("-" + way)), at))
+                 for at in sorted(cells, key=lambda c: (c[1], c[0]) if way == "across" else c)
+                 for ch in next(iter(cells[at].values()))]
+        text = "".join(ch for ch, _ in order)
+        found = {text[i:j] for i in range(len(text)) for j in range(i + TEXT_LETTERS, min(i + 15, len(text)) + 1)
+                 if text[i:j] in lexicon and len({light for _, light in order[i:j]}) > 1}
+        found = sorted(w for w in found if not any(w != o and w in o for o in found))
+        if len(found) >= TEXT_WORDS:
+            said.append(
+                f"the {name} read on from light to light as a text, with {', '.join(found)} in it: {text}. Read it all through. Where it "
+                f"breaks off, put the unchecked letters of the jumble there in the order the text wants, or reparse that clue; where "
+                f"it has a number, enter 1 and 0, not I and O. Once it all reads, or if it is no text, add "
+                f'"rowsRead": true to one entry')
+    return said
+
+
 #: A sentence of a preamble on the one letter it adds or changes in an answer, and its saying that this letter is checked.
 ONE_LETTER = re.compile(r"(?i)\bmisprint|\b(?:extra|added|superfluous) letter|\bletter\b[^.;]{0,30}\b(?:added|encoded|changed|altered)\b")
 NEVER_UNCHECKED = re.compile(r"(?i)\b(?:never|not)\b[^.;]{0,25}\bunchecked\b|\b(?:always|all|each|every)\b[^.;]{0,40}\bchecked\b")
@@ -3529,6 +3573,7 @@ def main():
     as_clued = {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")}
     rest += check_unaltered(judged, fill, froms, as_clued, {*aside, *unsolved})
     rest += check_promised(judged, froms, as_clued) if not unsolved else []
+    rest += check_rows_read(judged, fill, froms, cells, [eid for eid, v in raw.items() if isinstance(v, dict) and v.get("rowsRead")])
     # asked of the puzzle itself: the copy judged has each line's words on its light, as if the page tied them
     rest += check_traded(puzzle, fill, froms, {eid: v["notTraded"] for eid, v in raw.items() if isinstance(v, dict) and v.get("notTraded")})
     if squares and aside:
