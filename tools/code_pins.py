@@ -1581,6 +1581,10 @@ STANDS = {
     # those of master before the edit.
     "cbe1ed49192afb62": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
     "cff4fd58e43b869a": "ce0ddecb732bee9e",  # file_gale_listener's join_key
+    # openGrid way `spans` (barred_lights.spans_faults, puzzle_integrity's line key `noCount`): checks asked only of a page
+    # listener_open_eye.tsv tells `spans`, and no kept read or join has one. Reasoned, not measured on kept results.
+    "51f02f1d5b8aafdf": "781deaeb5153dd19",  # the readKey: laptop_ocr.read_key, warm_first
+    "e53781d8d210a60c": "ce0ddecb732bee9e",  # file_gale_listener's join_key
 }
 
 

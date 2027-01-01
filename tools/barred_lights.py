@@ -8,7 +8,8 @@ fit from one corner and no other (story_faults), and no file says which, as the 
 Where the diagram prints the numbers (`marked`, Listener 1790), the cites are held to those (marked_faults).
 
 A `joined` page (Listener 832) prints neither: the solver adds every bar, and a clue's label names the lights its answer is cut
-into, in order (joined_faults)."""
+into, in order (joined_faults). A `spans` one (Sunday Times Mephisto 1896) prints neither either: a label names the light or
+lights its answer is entered in, one count covers them all, and one of them may be a single square (spans_faults)."""
 import json
 import re
 from collections import Counter
@@ -35,6 +36,15 @@ CHAIN = re.compile(r"\d{1,2}[ABDU]?(?:-\d{1,2}[ABDU])*")
 BACKWARDS = re.compile(r"\bB\s*=\s*Across reversed\b.*\bU\s*=\s*Down reversed\b", re.I | re.S)
 #: ... and of the lights of two letters, which stand for the bars: with every one clued, the bars leave no light that no clue names.
 ALL_CLUED = re.compile(r"\ball two-letter lights are clued\b", re.I)
+
+#: The way of the lines of a page as Mephisto 1896 (spans_faults).
+SPANS = "spans"
+#: The ways whose bars a solved fill gives, filed as `openGrid.solvedBars` (apply_solution).
+SOLVER_BARS = ("joined", SPANS)
+#: The preamble's words that leave every bar to the solver, without which no page is `spans`.
+BARS_TO_INSERT = re.compile(r"\bbars\b[^.]*\bare to be inserted by solvers\b", re.I)
+#: One light of a `spans` line's label: "3", "47 down".
+PIECE = re.compile(r"(\d{1,2})(?: (across|down))?")
 
 
 #: The label of a line of a `centred` page whose answer is cut in half between two of the diagram's lights: "1A/40D" (Listener 3177).
@@ -303,3 +313,101 @@ def joined_faults(puzzle, listed):
         if [len(part) for part in parts] != counts or "".join(parts) != "".join(answers):
             out.append(f"openGrid joined: {item['label']} is {''.join(answers)}, and its lights hold {'/'.join(part or '-' for part in parts)}")
     return out
+
+
+def span_lights(label, way):
+    """[(number, "across" or "down")] of the lights that a `spans` line's answer is entered in, in the order its label names
+    them ("1 and 3", "24 and 47 down"), each of the list the line is in (`way`) unless it says otherwise; None where the label
+    is no such one."""
+    found = [PIECE.fullmatch(part) for part in re.split(r", | and ", label or "")]
+    if not all(found) or not all(m[2] or way for m in found):
+        return None
+    return [(int(m[1]), m[2] or way) for m in found]
+
+
+def span_numbered(puzzle, bars, named, fits):
+    """{(number, way): squares} of the lights between `bars`, or None where no numbering of them has exactly the lights of
+    `named` ({(number, way): whether its label names more than one light}) and passes `fits` ({number: a test of the lights
+    numbered so far, made once that number is given}). The numbers go in reading order: a square takes the next where a run
+    of two squares or more starts there, and may take it where it stands alone in a direction that a label of more than one
+    light names, as the bars alone do not say which single squares are lights. Every square is in one of the lights."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    squares = [(x, y) for y in range(rows) for x in range(cols)]
+    starts, alone = {}, {sq: {"across", "down"} for sq in squares}
+    for way, found in runs({**puzzle, "bars": bars})[0].items():
+        for run in found:
+            starts.setdefault(run[0], {})[way] = run
+            for sq in run:
+                alone[sq].discard(way)
+    top = max(n for n, _ in named)
+
+    def walk(i, n, lights):
+        if i == len(squares):
+            return lights if n > top and {sq for run in lights.values() for sq in run} == set(squares) else None
+        sq, begins = squares[i], starts.get(squares[i], {})
+        here = {way for way in ("across", "down") if (n, way) in named}
+        single = here - set(begins)
+        if here and set(begins) <= here and single <= {way for way in alone[sq] if named[n, way]}:
+            held = {**lights, **{(n, way): begins.get(way, [sq]) for way in here}}
+            if n not in fits or fits[n](held):
+                if found := walk(i + 1, n + 1, held):
+                    return found
+        return None if begins else walk(i + 1, n, lights)
+
+    return walk(0, 1, {})
+
+
+def spans_faults(puzzle, listed):
+    """What is wrong with a `spans` page: a label that names no light, or a light another line has; a line that has not one
+    count for all its lights, nor records that the page prints none (`noCount`); and in a solved one, `solvedBars`, the bars
+    the solver adds, that leave a light no label names, lack one a label names, or whose lights do not hold a line's count
+    and answer in the label's order. A single square is a light only where a label of more than one light names it."""
+    if set(puzzle["openGrid"]) - {"way", "solvedBars"} or "bars" in puzzle or puzzle.get("barsToAdd") is not True:
+        return ["openGrid spans: every bar is the solver's to add (`barsToAdd`), and it takes `solvedBars` alone"]
+    if any(name for row in puzzle["squareLabels"] for name in row) or any(one.get("text", "").isdigit() for one in puzzle.get("marked") or ()):
+        return ["openGrid spans: the diagram prints no number"]
+    if not BARS_TO_INSERT.search(puzzle.get("preamble") or ""):
+        return ["openGrid spans: the preamble does not say that the bars are to be inserted by solvers"]
+    out, spanned, lines = [], {}, []
+    for item, way in listed:
+        label, lights = item.get("label"), span_lights(item.get("label"), way)
+        if not lights:
+            out.append(f"openGrid spans: {label!r} ({way or 'no list'}) names no light")
+            continue
+        count = sum(enumeration.counts((item.get("clue") or {}).get("enumeration") or ""))
+        if bool(count) == bool(item.get("noCount")):
+            out.append(f"openGrid spans: {label} {way} has a count, or records that the page prints none (`noCount`), and not both")
+        elif count and count < len(lights):
+            out.append(f"openGrid spans: {label} counts {count} letters for {len(lights)} lights")
+        for light in lights:
+            if light in spanned:
+                out.append(f"openGrid spans: {light[0]} {light[1]} is named twice")
+            spanned[light] = len(lights) > 1
+        lines.append((item, lights, count))
+    if not out and not any(spanned.values()):
+        out.append("openGrid spans: no label names two lights")
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    size, bars = puzzle["dimensions"], puzzle["openGrid"].get("solvedBars")
+    if not bars or len(bars) != size["rows"] or any(len(row) != size["cols"] or set(row) - set("rb+.") for row in bars):
+        return ["openGrid spans: a solved page has the solver's bars, a string for each row (`solvedBars`)"]
+    letters = {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), e["solution"], strict=True)}
+
+    def held(lights, item, count, spelt):
+        found = [sq for run in lights for sq in run]
+        return (not count or len(found) == count) and (not spelt or not item.get("solution")
+                                                        or "".join(letters[sq] for sq in found) == item["solution"])
+
+    def fits(counted, spelt):
+        due = {}
+        for item, lit, count in lines:
+            due.setdefault(max(n for n, _ in lit), []).append((item, lit, count if counted else 0))
+        return {n: lambda lights, here=here: all(held([lights[one] for one in lit], item, count, spelt)
+                                                 for item, lit, count in here) for n, here in due.items()}
+    # the first of these that no numbering passes says what the bars get wrong
+    for counted, spelt, wrong in ((False, False, "leave a light that no label names, lack one that a label names, or leave a square in none"),
+                                  (True, False, "give a label's lights other than its count of letters"),
+                                  (True, True, "do not give each line's lights the letters of its answer")):
+        if not span_numbered(puzzle, bars, spanned, fits(counted, spelt)):
+            return [f"openGrid spans: the solver's bars {wrong}"]
+    return []

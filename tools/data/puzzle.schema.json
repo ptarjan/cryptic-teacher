@@ -639,7 +639,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "coordinates", "bends", "walk", "cube", "cuboid", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
+       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "spans", "feet", "games", "coordinates", "bends", "walk", "cube", "cuboid", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
       },
       "arrowed": {
        "description": "`either` only, where the preamble has entry begin in the arrowed squares and each answer omit one letter (Listener 3647): the quotation, in words, that the squares under the dashed outline begin and the letters omitted, in clue order, end. Written with the printed solution (tools/arrowed_starts.py).",
@@ -666,7 +666,7 @@
        "enum": ["printed", "any", "first"]
       },
       "solvedBars": {
-       "description": "`joined` only, once solved: the bars the solver adds, written as `bars` are, by which the lights its labels name are numbered (Listener 832).",
+       "description": "`joined` and `spans` only, once solved: the bars the solver adds, written as `bars` are, by which the lights its labels name are numbered (Listener 832, Mephisto 1896).",
        "type": "array",
        "minItems": 1,
        "items": {"type": "string", "pattern": "^[.rb+]+$"}
@@ -2257,6 +2257,10 @@
       "description": "Beside the `cells` of a cube on a page that draws cubes' nets and leaves their bottom faces out: the one letter of the answer that is in none of them."
      },
      "wordplaySource": {"type": "string", "description": "The light or line whose printed clue holds this line's wordplay, as an entry's."},
+     "noCount": {
+      "description": "`openGrid` way `spans` only: the page prints no count after this line, so it has no `enumeration` (Mephisto 1896's 49 down).",
+      "const": true
+     },
      "noAnswer": {
       "description": "`looseClues` only: the line has no answer of its own (a sum, a line of verse), so no `solution` and no box. Only in a `numeric` puzzle or on a line with no enumeration.",
       "const": true

@@ -353,6 +353,7 @@ KEY_TAGS = {
         **dict.fromkeys(("clue", "solution", "solutionConfidence", "group", "annotation"), _PLAIN),
         "annotationWithheld": _BOOKKEEPING,
         "noAnswer": NO_TAG + "a line with nothing to solve",
+        "noCount": NO_TAG + "a line the page prints no count after; its puzzle is `blank-grid` by its openGrid",
         "notEntered": "off-grid",
         "path": NO_TAG + "where a solve found the line; its puzzle is `winding` by its openGrid",
         "entered": NO_TAG + "the word a pair of answers makes between them; one puzzle does it",

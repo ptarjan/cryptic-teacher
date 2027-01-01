@@ -77,6 +77,7 @@ from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import annex
 import annotation
+import barred_lights
 import built_grid
 import chess_lights
 import clash_numbers
@@ -3242,6 +3243,14 @@ def promote_jigsaw(record, fill):
     return puzzle, by_id, []
 
 
+def take_bars(puzzle, fill):
+    """Move the bars a fill draws ("solvedBars", a string for each row) from it to `puzzle`'s `openGrid`, where the page
+    leaves every bar to the solver (barred_lights.SOLVER_BARS); the page's check judges the lights between them
+    (open_grid.faults). On any other page the key stays, and is refused as no entry's."""
+    if open_grid.way_of(puzzle) in barred_lights.SOLVER_BARS and "solvedBars" in fill:
+        puzzle["openGrid"] = {**puzzle["openGrid"], "solvedBars": fill.pop("solvedBars")}
+
+
 def loose_fill(puzzle, fill):
     """(the puzzle to judge the fill on, problems) of a `looseClues` puzzle. A light's fill names the clue line (or the
     list of them) it answers in "line", which goes into its `clue.lines`; `puzzle` and `fill` are changed in place. A line
@@ -3530,6 +3539,7 @@ def main():
             fill = traced
             Path(args.fill).write_text(json.dumps(fill, indent=0, ensure_ascii=False), encoding="utf-8")
             print(f"{args.number}: the {len(puzzle['entries'])} rows are worked out from the paths")
+    take_bars(puzzle, fill)
     # An entry the preamble alters (Letters Latent) gives its full answer as
     # "from", as promote_clues_only reads it.
     # A held set that is another puzzle's grid comes off before anything is judged against it: it is

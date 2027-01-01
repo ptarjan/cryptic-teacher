@@ -17,6 +17,7 @@ Usage: python3 tools/solve_packet.py 30080
 import argparse
 
 import arrow_squares
+import barred_lights
 import clash_dots
 import clash_numbers
 import clue_text
@@ -246,7 +247,14 @@ OPEN_WAYS = {
     "either": "Each answer reads across or down.",
     "joined": "A line's label names the lights its answer is cut into, in order, one for each part of its count (33-38A-24A: the first is "
               "of the list it is in). B is an across light read backwards, U a down one. The bars and the numbers are for you to find: "
-              "every run of two squares or more between bars is a light some label names, and the numbers go in reading order as usual.",
+              "every run of two squares or more between bars is a light some label names, and the numbers go in reading order as usual. "
+              "Give the bars in the fill as \"solvedBars\": a string for each row, \"r\" a bar right of the square, \"b\" one under it, "
+              "\"+\" both, \".\" neither.",
+    "spans": "A line's label names the light or lights its answer is entered in, in order (\"1 and 3\": 1 then 3, of the list the line is "
+             "in; \"24 and 47 down\": 24 then 47 down), and its one count covers them all; a light named in such a label may be one square "
+             "long. The bars and the numbers are for you to find: every run of two squares or more between bars is a light some label "
+             "names, every square is in a named light, and the numbers go in reading order as usual. Give the bars in the fill as "
+             "\"solvedBars\": a string for each row, \"r\" a bar right of the square, \"b\" one under it, \"+\" both, \".\" neither.",
     "string": "Each answer reads along the rows, each joined on to the next, or down the columns, joined the same way. "
               "A top row or a left column that a printed bar cuts off along its whole length is no part of these.",
     "cyclic": "Each row and each column is a ring of three words that fill it, the last running on from its end to its start. "
@@ -779,7 +787,7 @@ def bar_lines(puzzle):
         said = [f"{side} " + " ".join(at) for side, mark in (("right of", "r"), ("under", "b"))
                 if (at := [f"{x},{y}" for y, row in enumerate(dashed) for x, ch in enumerate(row) if ch in (mark, "+")])]
         out.append(f"DASHED BARS: of its bars the page prints these dashed (column,row from 0): {'; '.join(said)}.")
-    if "barsToAdd" in puzzle:
+    if "barsToAdd" in puzzle and open_grid.way_of(puzzle) not in barred_lights.SOLVER_BARS:
         out.append("The page leaves bars out of its grid for the solver to add, as the preamble says. They are no part of a fill.")
     if "blocksToAdd" in puzzle and "openGrid" not in puzzle:
         out.append("The page has the solver black out squares of its grid, as the preamble says. That is no part of a fill.")

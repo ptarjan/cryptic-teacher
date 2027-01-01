@@ -106,6 +106,11 @@ main(async () => {
     "none on the grid's edge, beside a black square or over a printed bar");
   check(figureKeys().join() === "bars-offgrid", "they are saved");
   clearTimeout(S.saveTimer);  // the save itself is progress.js's
+  // The bars of a solved page that left them to the solver (openGrid `solvedBars`) show at a square once it is revealed.
+  draw({ bars: undefined, barsToAdd: true, openGrid: { way: "spans", solvedBars: ["r.+", "b.."] } });
+  S.cells[0][2].revealed = true;
+  refreshGrid();
+  check(barred("bar-r") === "2" && barred("bar-b") === "2", "only the revealed square's bars are drawn: " + barred("bar-r") + "/" + barred("bar-b"));
   // Squares the page has the solver black out: a tap does, a second undoes it, and one left empty in the answers is black once revealed.
   const { toggleOwnBlock } = await app("figures");
   const black = () => element("grid").children.map((el, i) => (el.classList.contains("own-block") ? i : -1)).filter((i) => i >= 0).join();

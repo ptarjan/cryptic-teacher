@@ -10,7 +10,8 @@ several to each (edge_faults), and on a `sum` one a line's label is the squares 
 On a `value` one an answer goes in as the one letter its numbers work out to (value_letter). On a `heading` one a line runs
 right or down, as its list is headed, and only where it stops is left open (laid_faults). On a `centred` one an answer fills the
 block about its letter in any order (centred_faults). On a `joined` one a line's label names the lights its answer is cut into
-(barred_lights.joined_faults).
+(barred_lights.joined_faults), and on a `spans` one the light or lights it is
+entered in, with one count for them all (barred_lights.spans_faults).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
 fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
@@ -127,7 +128,7 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", cuboid.WAY, "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", barred_lights.SPANS, "feet", "games", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", cuboid.WAY, "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -197,7 +198,7 @@ BENT_MOST, BENT_STEPS = 400, 6000
 #: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
 TRACED = (None, "path", "points", "chess", "compass", "bends", *BENT, *RUNS, "quadrangle", "strips", "turns")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", "feet", "games")
+EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", barred_lights.SPANS, "feet", "games")
 #: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
 CORNER = re.compile(r"\d{1,2} [A-Za-z]")
 #: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
@@ -1141,6 +1142,8 @@ def plain_faults(puzzle):
         return sum_faults(puzzle)
     if way == "joined":
         return barred_lights.joined_faults(puzzle, headings(puzzle))
+    if way == barred_lights.SPANS:
+        return barred_lights.spans_faults(puzzle, headings(puzzle))
     if way == "feet":
         return hexameters.faults(puzzle)
     if way == "games":
@@ -6644,8 +6647,10 @@ def faults(puzzle):
     out += named_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and "words" in puzzle["openGrid"] and way_of(puzzle) not in ("sum", label_squares.WAY):
         out.append(f"openGrid: `words` are of a `sum` page or a `{label_squares.WAY}` one")
-    if isinstance(puzzle["openGrid"], dict) and "solvedBars" in puzzle["openGrid"] and way_of(puzzle) != "joined":
-        out.append("openGrid: `solvedBars` are of a `joined` page")
+    if isinstance(puzzle["openGrid"], dict) and "solvedBars" in puzzle["openGrid"] and way_of(puzzle) not in barred_lights.SOLVER_BARS:
+        out.append("openGrid: `solvedBars` are of a `joined` or a `spans` page")
+    if way_of(puzzle) != barred_lights.SPANS and any(item.get("noCount") for item in puzzle.get("offGrid") or ()):
+        out.append("openGrid: `noCount` is of a `spans` page")
     if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
         out.append("openGrid: `elided` is of a `feet` page")
     if has_sheets(puzzle) and way_of(puzzle) != "cited":

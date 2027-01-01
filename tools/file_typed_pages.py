@@ -11575,6 +11575,57 @@ def unread_numbers(paths, carried):
     return "held: printed numbers: a line is not a number, a letter or a sign, its row and its column" if len(carried) < len(typed) else None
 
 
+#: The lights of a `spans` line as its readers type them before its words: "(1, 3)", "(24, 47D)".
+SPAN_PREFIX = re.compile(r"\((\d{1,2}(?:\s?[AD])?(?:\s*(?:,|and)\s*\d{1,2}(?:\s?[AD])?)+)\)\s*")
+
+
+def span_lines(clues, uncounted):
+    """(the `offGrid` lines of a `spans` page of {light: (text, count)}, None), or (None, why it is held). Each line's label
+    names its lights, the one it is typed under first ("1 and 3", "24 and 47 down", barred_lights.span_lights), as the
+    readers type them before its words (SPAN_PREFIX). A line typed with no count is one `uncounted` (uncounted_of) names,
+    and says that the page prints none (`noCount`)."""
+    lines = open_lines(clues)
+    for (light, _), line in zip(clues.items(), lines, strict=True):
+        if m := SPAN_PREFIX.match(line["clue"]["text"]):
+            (first, shown), *rest = re.findall(r"(\d{1,2})\s?([AD])?", m[1])
+            number, way = light.split("-")
+            if first != number or shown not in ("", way[0].upper()):
+                return None, f"held: spans: {light} is typed as naming {m[1]!r}, its own light not first"
+            named = [n + {"A": " across", "D": " down", "": ""}[d] for n, d in rest]
+            line["label"] = f"{', '.join([number, *named[:-1]])} and {named[-1]}"
+            line["clue"]["text"] = line["clue"]["text"][m.end():]
+        if "enumeration" not in line["clue"]:
+            if light not in uncounted:
+                return None, f"held: spans: {light} is typed with no count, and none is recorded as unprinted"
+            line["noCount"] = True
+    return lines, None
+
+
+def spans_puzzle(clues, uncounted, sizes, preambles, told):
+    """(the keys of a `spans` puzzle, None), or (None, why it is held): the page prints a blank diagram, and each line names
+    the light or lights its answer is entered in (barred_lights.spans_faults). `sizes` ({reader: rows}) give the
+    diagram's size and nothing else, as the page prints no bar a reader's could be; `preambles` are as the readers typed
+    them, and `told` is the page's row of OPEN_SEEN."""
+    import open_grid
+    words, way = told
+    said = {" ".join((one or "").split()) for one in preambles}
+    if len(said) != 1:
+        return None, "held: the readers typed the preamble apart"
+    preamble = said.pop()
+    if " ".join(words.split()) not in preamble or not barred_lights.BARS_TO_INSERT.search(preamble):
+        return None, f"held: the preamble has not the words that leave the bars to the solver: {words[:60]!r}"
+    shapes = {(len(rows), len(rows[0])) for rows in sizes.values()}
+    if len(sizes) < 2 or len(shapes) != 1:
+        return None, "held: spans: two readers do not type one size of diagram"
+    (high, wide), = shapes
+    lines, why = span_lines(clues, uncounted)
+    if why:
+        return None, why
+    return {"dimensions": {"cols": wide, "rows": high}, "preamble": preamble, "lightPaths": "line",
+            "openGrid": open_grid.typed_way(way), "looseClues": True, "squareLabels": [[""] * wide for _ in range(high)],
+            "entries": open_grid.row_entries(["." * wide] * high), "offGrid": lines}, None
+
+
 def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, settled=None):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
@@ -13505,6 +13556,9 @@ def main(argv=None):
             return
         bare = count_alone({name: said for name, folder in pages[pid].items()
                             if (said := typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))[0])}, {})
+        if (told := seen_open().get(pid)) and told[1] == barred_lights.SPANS:
+            mephisto_spans(pid, gm, found_[0], told, prints, bare)
+            return
         if not (got := settle(pid, None, prints, lengths=drawn_alike(bars_of(pid)), alone=bare)):
             return
         clues, by, alike, _ = got
@@ -13552,6 +13606,25 @@ def main(argv=None):
         if args.file and rows[pid].get("result") == "filed":
             for printed, light in slips:
                 sharded_table.update("clue_number_wrong", {f"{pid}/{light}": slip_row(printed, light, clues[printed])})
+
+    def mephisto_spans(pid, gm, found_, told, prints, bare):
+        """A Mephisto whose diagram is blank and whose lines name their lights (spans_puzzle), filed from the saved page
+        `found_`. The bars a reader typed on the blank diagram are read for its size alone."""
+        if not (got := settle(pid, None, prints, alone=bare)):
+            return
+        clues, by, _, _ = got
+        preambles = [noted_preamble(note_of(d / f"{stem_of[pid]}.note.txt")) for d in pages[pid].values()]
+        body, why = spans_puzzle(clues, uncounted_of(pid, clues), bars_of(pid), preambles, told)
+        if not why:
+            size = body["dimensions"]
+            head = gm.built(found_["file"], found_["number"], datetime.date.fromisoformat(found_["date"]),
+                            ["." * size["cols"]] * size["rows"], {})
+            puzzle = {**head, **body}
+            why = mark_page(pid, puzzle) or damaged_print.lay(puzzle, damage_of(pid))
+        if why:
+            rows[pid]["result"] = why
+            return
+        gale_page(pid, gm.TOOL, puzzle, {}, by or {"offGrid": list(pages[pid])})
 
     def jumbo_page(pid):
         """A Jumbo's one-page Gale PDF, which no edition ledger names: the page our Jumbo reader read the number off

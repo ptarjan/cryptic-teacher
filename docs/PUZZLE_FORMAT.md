@@ -1257,6 +1257,17 @@ and U a down one, as the preamble has to say, and a first number with no letter 
 the solver's bars as `solvedBars` beside `way`, in the form of `bars`; the lights between them, numbered as usual, have the printed numbers, are each
 named by a clue, and hold the parts of every answer (`barred_lights.joined_faults`).
 
+`{"way": "spans"}` (Sunday Times Mephisto 1896): the page prints a blank diagram, with no bar and no number, and "The bars for this
+week's Mephisto ... are to be inserted by solvers" (`barred_lights.BARS_TO_INSERT`, without which no page is one; `barsToAdd`, a row of
+the shapes list). A clue's `label` names the light or lights its answer is entered in, in order, each of the list the clue is in unless
+it says otherwise: "1 and 3", "24 and 47 down". One count covers them all, and where the page prints none (1896's 49 down) the line has
+`"noCount": true` and no `enumeration`, as `tools/data/uncounted_clues.json` records. A light may be one square long only where a label
+of more than one light names it. Each entry is a whole row of the diagram. A solved page has the solver's bars as `solvedBars` beside
+`way`, in the form of `bars`, which a fill gives as `"solvedBars"`; it is refused where a run of two squares or more between them is no
+light a label names, a named light is not there, a square is in no named light, or a label's lights, numbered in reading order, do not
+hold its count and its answer (`barred_lights.spans_faults`). The grant is the page's row of the open list, which quotes the preamble:
+the preamble says only that the bars are the solver's, and nothing of the split answers, so a person has to have seen the page.
+
 `{"way": "bends"}` (Listener 1430): "every light changes direction once and only once", "Numbers in the diagram indicate where lights start and
 finish", and "The last letter of each light is the initial letter of the next one"; the preamble has to say all three, and at which number the first clue
 begins. The list is in no order, so a line's `label` says nothing of its start, and each solved line states its `path`: two straight runs, from a

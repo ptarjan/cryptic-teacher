@@ -299,7 +299,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     const showCur = cursorWasShown = cursorVisible();
     const typeIt = nuxPointsStrip();
     const light = currentLight(), named = S.pick ? namedSquares(S.pick) : downSquares(), own = S.P.barsToAdd && ownBars();
-    const blocks = S.P.blocksToAdd && ownBlocks();
+    const blocks = S.P.blocksToAdd && ownBlocks(), solved = (S.P.openGrid || {}).solvedBars;
     // A line picked off an `openGrid`'s list lights its own squares or, where the page names none, no row of the grid.
     if ((S.P.openGrid || {}).morse) {
       const paths = elementPaths();
@@ -326,6 +326,8 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       if (S.P.edgesMatch) el.classList.toggle("twin", showCur && twins.includes(c));
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
+      // The bars the page left the solver to draw (openGrid `solvedBars`) show at a square once it is revealed.
+      if (solved) for (const way of ["r", "b"]) el.classList.toggle("bar-" + way, !!c.revealed && [way, "+"].includes((solved[c.y] || "")[c.x]));
       const inEntry = lined ? named.includes(c) : e && cellInEntry(c.x, c.y, e);
       el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === S.cur.x && c.y === S.cur.y));
       el.classList.toggle("sel", showCur && c.x === S.cur.x && c.y === S.cur.y);
