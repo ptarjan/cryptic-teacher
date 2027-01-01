@@ -50,11 +50,24 @@ for what, row in {"one list alone": {"routes": {"1-across": ROW["routes"]["1-acr
     same(f"refused: {what}", bool(faults(right, **row)), True)
 same("a solved diagram that reads something else", faults(page(True, n1="Aa-Ba-Ca", n4="Cc-Cb-Bc"), text="tin"),
      ["listed_route_wrong: the diagram does not read tin at Cb"])
+ONE = {"misprint": True, "routes": {"1-across": ["Aa. Ba. Cb", "Aa. Ba. Ca"]}}
+listed_routes.rows = lambda: {"made-up": {**ROW, **ONE}}
+same("one misprinted number of one list, punctuated as printed", listed_routes.mend(page(n1="Aa. Ba. Cb"))["entries"][0],
+     light(1, "Aa-Ba-Ca") | {"route": "Aa. Ba. Ca"})
+listed_routes.rows = real
+one = page(True, n1="Aa. Ba. Ca", n4="Cc-Cb-Bc")
+one["entries"][0] |= light(1, "Aa-Ba-Ca") | {"route": "Aa. Ba. Ca"}
+same("a misprint row that holds", faults(one, **ONE), [])
+for what, row in {"two squares of it changed": {"routes": {"1-across": ["Aa. Bb. Cb", "Aa. Ba. Ca"]}},
+                  "a number nothing like the print": {"routes": {"1-across": ["Aa. Ba. Bc", "Aa. Ba. Ca"]}},
+                  "a reading that passes it by": {"reads": "Aa-Ab-Ac", "text": "cow"}}.items():
+    same(f"refused of a misprint: {what}", bool(faults(one, **{**ONE, **row})), True)
 clash = {(2, 0): {"1-across": "X", "2-across": "Y"}, (2, 1): {"3-across": "Y", "4-across": "X"}}
 same("a refused fill is told of the exchange", [("Only Ca and Cb disagree" in a, "1-across and 3-across or of 2-across and 4-across" in a)
                                                  for a in listed_routes.advice(page(), clash)], [(True, True)])
 same("not where the letters do not cross over", listed_routes.advice(page(), {**clash, (2, 1): {"3-across": "Z", "4-across": "X"}}), [])
 same("nor on a page of plain lights", listed_routes.advice({**page(), "lightPaths": "line"}, clash), [])
 for pid, row in real().items():
-    same(f"{pid}: its row exchanges two squares", listed_routes.exchanged(row["routes"]) is not None, True)
+    same(f"{pid}: its row mends a square", (listed_routes.misprinted if row.get("misprint") else listed_routes.exchanged)(row["routes"])
+         is not None, True)
 sys.exit(1 if fails else 0)

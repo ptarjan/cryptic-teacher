@@ -11,8 +11,12 @@ finished diagram, here "a quotation (together with its source)", which reads thr
 
 mend() puts the lists right at every write, so a page typed again keeps them. faults() holds the row: two lights and no others, one name of
 each list exchanged for the other's, two names that differ in one character; the reading goes from square to neighbouring square
-through both; and once the puzzle is solved its squares spell it."""
+through both; and once the puzzle is solved its squares spell it.
+
+A page also misprints one number of one list (Listener 1443: 15 across prints 109 for 100). Its row has that one list and
+`"misprint": true`, and is held to the same proof: the reading goes through both the number printed and the number meant."""
 import json
+import re
 from functools import cache
 from pathlib import Path
 
@@ -40,21 +44,44 @@ def mend(puzzle):
     for e in puzzle.get("entries") or [] if row else ():
         was, now = row["routes"].get(entry_id(e), (None, None))
         if was and e.get("route") == was:
-            e["route"], e["cells"] = now, [{"x": at[n][0], "y": at[n][1]} for n in now.split("-")]
+            e["route"], e["cells"] = now, [{"x": at[n][0], "y": at[n][1]} for n in names(now)]
             e["position"] = dict(e["cells"][0])
     return puzzle
+
+
+def names(route):
+    """The squares a list names, in order, whatever stands between them."""
+    return re.findall(r"[A-Za-z0-9]+", route)
+
+
+def alike(a, b):
+    return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
+
+
+def changes(routes):
+    """The (was, now) names each list of `routes` ({light: [was, now]}) changes, a set each; None for lists of two lengths."""
+    return [{(a, b) for a, b in zip(names(was), names(now)) if a != b} if len(names(was)) == len(names(now)) else set()
+            for was, now in routes.values()]
+
+
+def misprinted(routes):
+    """The two names, printed and meant, of the one list that `routes` mends, or None: not one list with one name changed for one
+    alike but for one character."""
+    moves = changes(routes)
+    if len(moves) != 1 or len(moves[0]) != 1:
+        return None
+    a, b = next(iter(moves[0]))
+    return (a, b) if alike(a, b) else None
 
 
 def exchanged(routes):
     """The two names that the lists `routes` ({light: [was, now]}) exchange, or None: not two lists with one name of each changed for
     the other's, alike but for one character."""
-    moves = [{(a, b) for a, b in zip(was.split("-"), now.split("-")) if a != b} if was.count("-") == now.count("-") else set()
-             for was, now in routes.values()]
+    moves = changes(routes)
     if len(moves) != 2 or any(len(m) != 1 for m in moves):
         return None
     (a, b), (c, d) = (next(iter(m)) for m in moves)
-    alike = len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
-    return (a, b) if (a, b) == (d, c) and alike else None
+    return (a, b) if (a, b) == (d, c) and alike(a, b) else None
 
 
 def faults(puzzle, row=None):
@@ -65,15 +92,16 @@ def faults(puzzle, row=None):
     at, lists = _where(puzzle), {entry_id(e): e.get("route") for e in puzzle.get("entries") or []}
     out = [f"{light}: its list of squares is {lists.get(light)}, and listed_route_wrong has {now}"
            for light, (_, now) in row["routes"].items() if lists.get(light) != now]
-    swap, path = exchanged(row["routes"]), row["reads"].split("-")
+    swap, path = (misprinted if row.get("misprint") else exchanged)(row["routes"]), row["reads"].split("-")
     if not swap:
-        out.append("listed_route_wrong: a row exchanges one square between two lights' lists, their names alike but for one character")
+        out.append("listed_route_wrong: a row exchanges one square between two lights' lists, or with `misprint` changes one square of "
+                   "one list, their names alike but for one character")
     if row["words"] not in " ".join(str(puzzle.get("preamble") or "").split()):
         out.append("listed_route_wrong: its `words` are not in the preamble")
     text = "".join(ch for ch in row["text"].upper() if ch.isalpha())
     if not set(path) <= set(at) or len(set(path)) != len(text) or len(path) != len(text) or not set(swap or ()) <= set(path) or any(
             max(abs(at[a][0] - at[b][0]), abs(at[a][1] - at[b][1])) != 1 for a, b in zip(path, path[1:])):
-        out.append("listed_route_wrong: `reads` goes from square to neighbouring square, through both the squares exchanged, a letter each")
+        out.append("listed_route_wrong: `reads` goes from square to neighbouring square, through both the squares named, a letter each")
         return out
     held = {(c["x"], c["y"]): ch for e in puzzle.get("entries") or [] if len(e.get("solution") or "") == len(e.get("cells") or ())
             for c, ch in zip(e["cells"], e["solution"])}
