@@ -231,11 +231,17 @@ SIDED_LINK = re.compile(r"^([AD]) (\d{1,2})([RUB](?:,\s*\d{1,2}[ADRUB]?)+)\.\s+(
 STOPPED_LINK = re.compile(r"^([AD] \d{1,2})\.(?=\d{1,2} )")
 
 
+#: A link's label chaining its further lights with hyphens, printed "(32-34D-36D)" and typed "A 32-34D-36D Seminated" (Listener
+#: 466). Each further number says its list, so a range of figures that opens a clue is none.
+CHAINED_LINK = re.compile(r"^([AD]) (\d{1,2})((?:-\d{1,2}[AD])+)\.?(?= )")
+
+
 def apart(line):
     """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
     one set in brackets (SIDED_LINK), a link's comma typed as a stop set right (STOPPED_LINK) and a star printed after the
-    count set before the words (STAR_AFTER)."""
-    line = STOPPED_LINK.sub(r"\1, ", line.strip())
+    count set before the words (STAR_AFTER), and a label chained with hyphens set in brackets (CHAINED_LINK)."""
+    line = CHAINED_LINK.sub(lambda m: f"{m[1]} {m[2]} ({m[2]}{m[3].replace('-', ', ')})", line.strip())
+    line = STOPPED_LINK.sub(r"\1, ", line)
     return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))
 
 
