@@ -52,8 +52,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "40 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CARD",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "OVERDO",
+    "sure": 95,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "REELS",
+    "sure": 90,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ROVER",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "RAZE",
+    "sure": 92,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TOOTS",
+    "sure": 92,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "SCANT",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,6 +109,30 @@
    "clue": {
     "text": "He likes to joke and tease",
     "enumeration": "4"
+   },
+   "solution": "CARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He likes to joke",
+      "at": 0,
+      "meaning": "an old-fashioned word for an amusing, eccentric fellow"
+     },
+     {
+      "text": "tease",
+      "at": 21,
+      "meaning": "to comb out wool or other fibres before spinning"
+     }
+    ],
+    "explanation": {
+     "surface": "A fellow who enjoys joking also likes to needle people.",
+     "walkthrough": "'Tease' seems to carry on the joking, but it belongs to the wool trade: fibres are teased out with a toothed instrument.",
+     "definitionFit": "A witty character was once called this, and to disentangle wool with a wire comb is the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tease"
+    }
    }
   },
   {
@@ -78,7 +145,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ATTORNEY"
   },
   {
    "number": 11,
@@ -91,6 +159,31 @@
    "clue": {
     "text": "Cook too much ham",
     "enumeration": "6"
+   },
+   "solution": "OVERDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook too much",
+      "at": 0,
+      "meaning": "to leave food on the heat past its best"
+     },
+     {
+      "text": "ham",
+      "at": 14,
+      "meaning": "here a verb: to perform a part with exaggerated emotion"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone leaves a joint of pork in the oven for far too long.",
+     "walkthrough": "'Ham' looks like the meat being cooked; it is what a theatrical actor does.",
+     "definitionFit": "Burning the dinner and exaggerating a stage performance are both going too far."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ham"
+    }
    }
   },
   {
@@ -104,6 +197,69 @@
    "clue": {
     "text": "Leader of orchestra in English hat. Topper?",
     "enumeration": "6"
+   },
+   "solution": "ETOILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topper?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 23,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 31,
+         "gives": "TILE",
+         "note": "tile is old slang for a hat"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Leader of",
+           "at": 0,
+           "note": "the leader is the one at the front, so take only the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "orchestra",
+           "at": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orchestra's conductor is wearing an English hat, possibly a top hat.",
+     "walkthrough": "After 'hat', 'Topper' wants to be a silk hat. It means the one at the top of the bill, a leading ballet dancer.",
+     "definitionFit": "The French word for a star is used of a leading ballerina, who tops her profession."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Topper?"
+    }
    }
   },
   {
@@ -117,6 +273,54 @@
    "clue": {
     "text": "Grandpa's turned blue! Old fashioned lotion provides solution",
     "enumeration": "8"
+   },
+   "solution": "LAVATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old fashioned lotion provides solution",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 10,
+         "note": "turned signals that some letters run the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Grandpa's",
+         "at": 0,
+         "gives": "AVAL",
+         "note": "aval is a rare adjective meaning of a grandparent"
+        }
+       ]
+      },
+      {
+       "words": "blue",
+       "at": 17,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party, whose colour is blue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old man has gone an alarming colour, and an antiquated ointment puts him right.",
+     "walkthrough": "'Blue' seems to be the old man's complexion, but it is his politics. The definition is an obsolete sense in the dictionary.",
+     "definitionFit": "Long before it was a room, the word meant a wash or liquid for bathing the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -136,6 +340,12 @@
       "length": 5
      }
     ]
+   },
+   "solution": "STRESSED",
+   "annotationWithheld": {
+    "why": "Sweets considered as unimportant? Quite the reverse: 'the reverse' does two jobs, turning DESSERTS (Sweets) backwards and also negating 'considered as unimportant' to make the definition",
+    "clue": "Sweets considered as unimportant? Quite the reverse",
+    "answer": "STRESSED"
    }
   },
   {
@@ -155,6 +365,59 @@
       "length": 5
      }
     ]
+   },
+   "solution": "OGRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To make one get scared, need these act nastily?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "To make",
+       "at": 0,
+       "note": "to make says that the letters just after it are the finished result of the mixing"
+      },
+      {
+       "text": "nastily",
+       "at": 39,
+       "note": "nastily suggests being badly treated, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one get scared",
+       "at": 8
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "need",
+         "at": 24
+        },
+        {
+         "words": "act",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Frightening somebody calls for a few creatures to behave unpleasantly.",
+     "walkthrough": "'These' stands for the answer: mix it with 'need' and 'act' and you can spell 'one get scared'.",
+     "definitionFit": "Man-eating giants of fairy tale behaving horribly are just what would frighten a person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -168,6 +431,31 @@
    "clue": {
     "text": "At Ibrox, noise from rattle and drum is staggering",
     "enumeration": "5"
+   },
+   "solution": "REELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At Ibrox, noise from rattle and drum",
+      "at": 0,
+      "meaning": "Ibrox is a Glasgow football ground, so a Scots word for loud rattling din is wanted"
+     },
+     {
+      "text": "is staggering",
+      "at": 37,
+      "meaning": "sways or lurches about, as after a blow"
+     }
+    ],
+    "explanation": {
+     "surface": "The racket made by the fans at a Glasgow football ground is astounding.",
+     "walkthrough": "'Staggering' looks like 'astounding', but it is unsteady movement. Ibrox, the home of Rangers football club in Glasgow, signals a Scots word.",
+     "definitionFit": "Scots uses the word for clattering din, and someone who lurches as if dizzy does the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "staggering"
+    }
    }
   },
   {
@@ -181,6 +469,30 @@
    "clue": {
     "text": "Scout car?",
     "enumeration": "5"
+   },
+   "solution": "ROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scout",
+      "at": 0,
+      "meaning": "a senior member of the youth movement founded by Baden-Powell"
+     },
+     {
+      "text": "car?",
+      "at": 6,
+      "meaning": "an old British make of motor vehicle"
+     }
+    ],
+    "explanation": {
+     "surface": "A vehicle is used for reconnaissance.",
+     "walkthrough": "A 'scout car' is a light military vehicle, but the two words are separate definitions.",
+     "definitionFit": "Older boys in the youth movement had this title, and it was also a famous British motor manufacturer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scout"
+    }
    }
   },
   {
@@ -194,6 +506,30 @@
    "clue": {
     "text": "Slight scrape",
     "enumeration": "4"
+   },
+   "solution": "RAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slight",
+      "at": 0,
+      "meaning": "an old verb meaning to demolish a fortress, level with the ground"
+     },
+     {
+      "text": "scrape",
+      "at": 7,
+      "meaning": "to graze or rub the surface off something"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has a minor graze.",
+     "walkthrough": "'Slight' looks like an adjective, but it is a verb once used of knocking down castles and their walls.",
+     "definitionFit": "To level a castle is one sense of the verb, and to graze or erase a surface is an older one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slight"
+    }
    }
   },
   {
@@ -206,7 +542,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SNAP"
   },
   {
    "number": 25,
@@ -219,6 +556,48 @@
    "clue": {
     "text": "Eminent spot in Sinai where War Minister disowned prophet",
     "enumeration": "5"
+   },
+   "solution": "HOREB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eminent spot in Sinai where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disowned",
+       "at": 41,
+       "note": "to disown is to cast off, so one run of letters is thrown out of a longer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "War Minister",
+       "at": 28,
+       "gives": "HOREBELISHA",
+       "note": "Leslie Hore-Belisha was the British Secretary of State for War from 1937 to 1940"
+      },
+      {
+       "words": "prophet",
+       "at": 50,
+       "gives": "ELISHA",
+       "note": "Elisha was the Old Testament prophet who succeeded Elijah"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician repudiated a holy man at a famous place in the desert.",
+     "walkthrough": "'Eminent' is meant literally: the place stands high. The minister is also remembered for Britain's Belisha beacons at pedestrian crossings.",
+     "definitionFit": "This is the biblical mountain where Moses saw the burning bush, so it is a raised place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eminent"
+    }
    }
   },
   {
@@ -232,6 +611,42 @@
    "clue": {
     "text": "Scene of witch hunt by extremely perverted men",
     "enumeration": "5"
+   },
+   "solution": "SALEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of witch hunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "extremely perverted",
+       "at": 23,
+       "note": "perverted means turned from the right order, and extremely limits the change to the two extremes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men",
+       "at": 43,
+       "gives": "MALES",
+       "note": "males are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Very depraved males persecute women accused of sorcery.",
+     "walkthrough": "'Extremely' is exact: only the letters at the extremes change places, and the middle stays put.",
+     "definitionFit": "This Massachusetts town held the notorious trials for sorcery in 1692."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -245,6 +660,48 @@
    "clue": {
     "text": "Derive pleasure from holding one's head up",
     "enumeration": "5"
+   },
+   "solution": "LOAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "head up",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 21,
+       "note": "holding means that one piece has another within its grasp"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Derive pleasure from",
+       "at": 0,
+       "gives": "LOVE",
+       "note": "to love something is to enjoy it greatly"
+      },
+      {
+       "words": "one's",
+       "at": 29,
+       "gives": "A",
+       "note": "one is the indefinite article a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys keeping their chin high.",
+     "walkthrough": "'Head up' looks like a proud posture, but it is a gardening verb for what a cabbage does.",
+     "definitionFit": "It is an old dialect verb for a cabbage or lettuce forming a firm heart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -258,6 +715,42 @@
    "clue": {
     "text": "Golfing members collectively pull together to change course",
     "enumeration": "8"
+   },
+   "solution": "CLUBHAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change course",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Golfing members collectively",
+       "at": 0,
+       "gives": "CLUB",
+       "note": "golfers who belong to the same course form a club"
+      },
+      {
+       "words": "pull together",
+       "at": 29,
+       "gives": "HAUL",
+       "note": "to haul is to drag with effort, as a team does on a rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golfers join forces so that they can play somewhere else.",
+     "walkthrough": "'Change course' looks like moving to other golf links; it is a sailor's emergency manoeuvre.",
+     "definitionFit": "At sea it means to tack in an emergency by dropping the lee anchor to swing the ship round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -271,6 +764,84 @@
    "clue": {
     "text": "Surrounded by outer parts of circle touching faces of nearby triangle on the inside",
     "enumeration": "8"
+   },
+   "solution": "INCENTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the inside",
+      "at": 73
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "touching",
+       "at": 36,
+       "note": "touching things are in contact, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surrounded by",
+       "at": 0,
+       "gives": "IN",
+       "note": "something surrounded by a thing is in it"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outer parts of",
+         "at": 14,
+         "note": "the outer parts are the letters at the edges of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "circle",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "faces of",
+         "at": 45,
+         "note": "a face is the front of something, so take the letter at the front of each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nearby",
+         "at": 54
+        },
+        {
+         "words": "triangle",
+         "at": 61
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 70,
+       "gives": "RE",
+       "note": "re means on the subject of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometrical drawing shows a ring fitted snugly against the sides of a three-sided figure.",
+     "walkthrough": "The whole clue also sketches the geometry: a circle that touches every side of a triangle from within.",
+     "definitionFit": "It is the midpoint of the circle drawn within a triangle to touch all three sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faces"
+    }
    }
   },
   {
@@ -284,6 +855,75 @@
    "clue": {
     "text": "End of December — wearing nothing — it follows that Jock's frozen",
     "enumeration": "6"
+   },
+   "solution": "NIRLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jock's frozen",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 39,
+       "note": "follows means comes next, so this piece goes on behind"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "wearing",
+         "at": 18,
+         "note": "what you wear goes round you, so one piece is clothed in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 26,
+         "gives": "NIL",
+         "note": "nil means nothing"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "End of",
+           "at": 0,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "December",
+           "at": 7
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked Scotsman at the year's close is inevitably very cold.",
+     "walkthrough": "'Jock' is a nickname for a Scotsman, so the answer is a Scots word.",
+     "definitionFit": "It is the Scots form of a word for being stiff with ice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wearing"
+    }
    }
   },
   {
@@ -297,6 +937,51 @@
    "clue": {
     "text": "Out of tune — horribly. Signal for players to quit",
     "enumeration": "6"
+   },
+   "solution": "EXEUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signal for players to quit",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out of",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex is Latin for out of"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "horribly",
+         "at": 14,
+         "note": "horribly means in a dreadful way, so the letters come out badly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tune",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The musicians sound so dreadful that they are told to stop.",
+     "walkthrough": "'Players' sound like the musicians who are off key; they are actors on a stage.",
+     "definitionFit": "This Latin stage direction tells several actors to leave the scene."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -310,6 +995,58 @@
    "clue": {
     "text": "Curiously, desert isle starts off like this",
     "enumeration": "8"
+   },
+   "solution": "TREELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like this",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Curiously",
+       "at": 0,
+       "note": "curiously means strangely, so the letters end up in an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "starts off",
+         "at": 23,
+         "note": "with the starts off, each word loses its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "desert isle",
+         "at": 11
+        },
+        {
+         "gives": "D"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barren island seems strange from the very beginning.",
+     "walkthrough": "'This' points back at the desert isle, so the definition describes that landscape.",
+     "definitionFit": "A desert island may well have no palms or other wood growing on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -322,7 +1059,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "TAPE"
   },
   {
    "number": 1,
@@ -334,7 +1072,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "COLLOPS"
   },
   {
    "number": 2,
@@ -347,6 +1086,59 @@
    "clue": {
     "text": "Within Rome's boundaries always show awed respect",
     "enumeration": "6"
+   },
+   "solution": "REVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show awed respect",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Within",
+       "at": 0,
+       "note": "within puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "boundaries",
+         "at": 14,
+         "note": "the boundaries of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rome's",
+         "at": 7,
+         "gives": "ROME",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      },
+      {
+       "words": "always",
+       "at": 25,
+       "gives": "EVER",
+       "note": "ever means always, as in ever yours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors to the Italian capital are told to be respectful.",
+     "definitionFit": "To venerate someone is to regard them with deep admiration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boundaries"
+    }
    }
   },
   {
@@ -359,7 +1151,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "DRAPER"
   },
   {
    "number": 5,
@@ -372,6 +1165,34 @@
    "clue": {
     "text": "How Scottish driver expresses impatience",
     "enumeration": "5"
+   },
+   "solution": "TOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Scottish driver expresses impatience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Scottish driver expresses impatience",
+       "at": 0,
+       "note": "think of a motorist leaning on the horn, and of a Scots exclamation of annoyance that sounds just like it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is both what a cross motorist does with the horn and, in Scots, an interjection of impatience.",
+     "definitionFit": "It describes sounding a car horn, and Scots speakers say it as a cry of annoyance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driver"
+    }
    }
   },
   {
@@ -384,7 +1205,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "TERRIER"
   },
   {
    "number": 7,
@@ -397,6 +1219,45 @@
    "clue": {
     "text": "One stepping into road perhaps, has head clipped. By me?",
     "enumeration": "6"
+   },
+   "solution": "ROSSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By me?",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has head clipped",
+       "at": 32,
+       "note": "to clip the head is to cut off the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One stepping into road perhaps",
+       "at": 0,
+       "gives": "CROSSER",
+       "note": "a pedestrian going from one pavement to the other is a crosser"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pedestrian is struck a glancing blow by a passing car, and the driver wonders about blame.",
+     "walkthrough": "'By me?' follows from the clipping: the speaker is a person who trims for a living, though it is timber that is trimmed.",
+     "definitionFit": "To ross timber is to strip the bark from it, so the worker who does that is a clipper of a kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clipped"
+    }
    }
   },
   {
@@ -410,6 +1271,52 @@
    "clue": {
     "text": "Dressing up enthralls a brownie",
     "enumeration": "5"
+   },
+   "solution": "NISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a brownie",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 9,
+       "note": "up in a down clue means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "enthralls",
+         "at": 12,
+         "note": "to enthral is to hold captive, so the letters are held within the clue's own text"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dressing",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior Girl Guide loves putting on costumes.",
+     "walkthrough": "A 'brownie' looks like a young Girl Guide, but it is the helpful household goblin of folklore.",
+     "definitionFit": "In Scandinavian folklore this is a friendly goblin that haunts a house or farm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brownie"
+    }
    }
   },
   {
@@ -422,7 +1329,8 @@
    "length": 3,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ELM"
   },
   {
    "number": 10,
@@ -435,6 +1343,70 @@
    "clue": {
     "text": "The old, old copper, takes in doctor's tip and walks no more",
     "enumeration": "5"
+   },
+   "solution": "YEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walks no more",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The old",
+       "at": 0,
+       "gives": "YE",
+       "note": "ye is an old way of writing the"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "takes in",
+         "at": 21,
+         "note": "to take in is to admit, so one piece has another put inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old copper",
+         "at": 9,
+         "gives": "AS",
+         "note": "an as was a copper coin of ancient Rome"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "tip",
+           "at": 39,
+           "note": "the tip is the extreme point, so take just the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "doctor's",
+           "at": 30
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired policeman accepts medical advice and gives up his beat.",
+     "walkthrough": "'No more' applies to the word itself: it meant 'walks' once, in Spenser's day, and is no longer used.",
+     "definitionFit": "This obsolete verb meant goes, so it is a word for walking that nobody uses any more."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -448,6 +1420,58 @@
    "clue": {
     "text": "One young lady keeping at home with a sore throat",
     "enumeration": "7"
+   },
+   "solution": "ANGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a sore throat",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "keeping",
+         "at": 15,
+         "note": "keeping means holding on to, so one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "young lady",
+         "at": 4,
+         "gives": "GAL",
+         "note": "gal is an informal word for a girl"
+        },
+        {
+         "words": "at home",
+         "at": 23,
+         "gives": "IN",
+         "note": "in means at home, as in is she in?"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poorly girl stays indoors because it hurts to swallow.",
+     "definitionFit": "The adjective comes from angina, which originally meant an inflammation such as quinsy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeping"
+    }
    }
   },
   {
@@ -461,6 +1485,74 @@
    "clue": {
     "text": "Translation of Ezra and Leviticus I start to read, is of unusual type",
     "enumeration": "7"
+   },
+   "solution": "ELZEVIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of unusual type",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Translation of",
+         "at": 0,
+         "note": "translation changes one thing into another, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ezra",
+         "at": 15,
+         "gives": "EZ",
+         "note": "Ez is an abbreviation for the Old Testament book Ezra"
+        },
+        {
+         "words": "Leviticus",
+         "at": 24,
+         "gives": "LEV",
+         "note": "Lev is the abbreviation for the Old Testament book Leviticus"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 34
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 36,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "read",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A version of two Old Testament books turns out to be out of the ordinary.",
+     "walkthrough": "'Type' is the printer's kind, and a family of Dutch printers gave its name to the style.",
+     "definitionFit": "It names a Dutch printing family, their small books and the typeface associated with them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -474,6 +1566,47 @@
    "clue": {
     "text": "Moving nimbly, rodent seizes insect",
     "enumeration": "7"
+   },
+   "solution": "VOLANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving nimbly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seizes",
+       "at": 22,
+       "note": "to seize is to grab, so one piece closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rodent",
+       "at": 15,
+       "gives": "VOLE",
+       "note": "a vole is a small mouse-like rodent"
+      },
+      {
+       "words": "insect",
+       "at": 29,
+       "gives": "ANT",
+       "note": "an ant is an insect that lives in a colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick little animal pounces on a bug.",
+     "definitionFit": "In music this term, from the Italian for flying, directs a light and rapid style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Moving"
+    }
    }
   },
   {
@@ -487,6 +1620,75 @@
    "clue": {
     "text": "Interpreter's wanted, as Scottish viewer, accepting box at last, needs to learn English",
     "enumeration": "7"
+   },
+   "solution": "EXEGETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interpreter's wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 42,
+         "note": "to accept is to take in, so one piece receives another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scottish viewer",
+         "at": 25,
+         "gives": "EE",
+         "note": "ee is a Scots form of eye, the thing you view with"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "at last",
+           "at": 56,
+           "note": "at last points to the closing letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "box",
+           "at": 52
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "to learn",
+       "at": 71,
+       "gives": "GET",
+       "note": "to get something by heart is to learn it"
+      },
+      {
+       "words": "English",
+       "at": 80,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot has finally taken delivery of a television and needs help with the language.",
+     "walkthrough": "The 'viewer' is no television watcher: it is the organ of sight, in its Scots spelling. 'Interpreter's' stands for 'interpreter is'.",
+     "definitionFit": "This scholar explains difficult texts, especially the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "viewer"
+    }
    }
   },
   {
@@ -499,7 +1701,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "PEBBLE"
   },
   {
    "number": 26,
@@ -511,7 +1714,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BONNET"
   },
   {
    "number": 27,
@@ -524,6 +1728,58 @@
    "clue": {
     "text": "Sloppy gown aunt abandoned is grabbed by mother",
     "enumeration": "6"
+   },
+   "solution": "MANTUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sloppy gown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is grabbed by",
+       "at": 27,
+       "note": "to be grabbed is to be held, so one piece lies in the grip of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 41,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abandoned",
+         "at": 17,
+         "note": "abandoned can mean wild or unrestrained, so the letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aunt",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother seizes a shapeless dress that her sister has left behind.",
+     "walkthrough": "'Abandoned' looks like 'left behind', but it is used in its wild, uninhibited sense.",
+     "definitionFit": "This loose dress was worn by women in the seventeenth and eighteenth centuries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
    }
   },
   {
@@ -537,6 +1793,32 @@
    "clue": {
     "text": "Stint!",
     "enumeration": "5"
+   },
+   "solution": "SCANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stint!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stint!",
+       "at": 0,
+       "note": "read it as a command: be mean with the allowance, and give out less than is needed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no letter play here. The clue is a bare synonym, itself as skimpy as it can be.",
+     "definitionFit": "As a verb, it means to provide too little of something, or to limit it meanly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -550,6 +1832,40 @@
    "clue": {
     "text": "Cluer needs to be versatile to make lots of shekels …",
     "enumeration": "5"
+   },
+   "solution": "LUCRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lots of shekels",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs to be versatile",
+       "at": 6,
+       "note": "versatile means able to change readily, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cluer",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword setter must have many talents to earn a great deal.",
+     "walkthrough": "'Shekels' is slang for cash of any kind, not only the coins of Israel.",
+     "definitionFit": "It is a word for money or profit, often with a hint of greed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "versatile"
+    }
    }
   },
   {
@@ -563,6 +1879,41 @@
    "clue": {
     "text": "… Unsound clues and dull lights won't produce many",
     "enumeration": "5"
+   },
+   "solution": "LUCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dull lights won't produce many",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unsound",
+       "at": 2,
+       "note": "unsound means not in good order, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clues",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor crossword clues with boring answers will not earn a setter much.",
+     "walkthrough": "'Lights' are the answers in a crossword grid on the surface; here they are lamps, and the answer counts their brightness.",
+     "definitionFit": "These are the plural units of illumination, and a dim lamp gives out few of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lights"
+    }
    }
   },
   {
@@ -575,7 +1926,8 @@
    "length": 3,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "FIR"
   }
  ]
 }
