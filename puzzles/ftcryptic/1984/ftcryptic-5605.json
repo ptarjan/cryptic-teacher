@@ -21,8 +21,28 @@
   "origin": "model",
   "model": "opus",
   "date": "2027-01-01",
-  "check": "29 entries, 52 crossings, 0 conflicts"
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "UNNERVE",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "KEEPFREE",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "JONESES",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -46,7 +66,31 @@
    "group": [
     "1-across",
     "1-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nonsense",
+      "at": 4,
+      "meaning": "gibberish, speech that nobody can make head or tail of"
+     },
+     {
+      "text": "from the Nether-Nether-Lands",
+      "at": 13,
+      "meaning": "the country's first half is printed twice, so its nationality word is wanted two times over"
+     }
+    ],
+    "explanation": {
+     "surface": "Gibberish arrives from some fairy-tale country beyond Never-Never Land.",
+     "walkthrough": "The invented country echoes Peter Pan's Never-Never Land, but it is Holland with a stutter.",
+     "definitionFit": "Unintelligible talk goes by this name, and a Hollander counted twice would literally be it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nether-Nether-Lands"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +117,31 @@
     "text": "(U) make fearful or anaethetise?",
     "enumeration": "7"
    },
-   "solution": "UNNERVE"
+   "solution": "UNNERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make fearful",
+      "at": 4,
+      "meaning": "to rob someone of their courage or confidence"
+     },
+     {
+      "text": "anaethetise",
+      "at": 20,
+      "meaning": "to take away feeling, as if the body's wiring for sensation had been removed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether to scare a patient or put them under.",
+     "walkthrough": "The second half is fanciful: the prefix is taken literally, as removing the fibres that carry feeling.",
+     "definitionFit": "To rattle someone is to scare them, and taking away their sensory fibres would leave them numb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "anaethetise"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +155,52 @@
     "text": "(L) \"a rose-red city,\" part of England, sugar",
     "enumeration": "9"
    },
-   "solution": "LANCASTER"
+   "solution": "LANCASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rose-red city",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 23,
+         "note": "part of says that only a portion of what it points at is wanted, a run of letters inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "sugar",
+       "at": 40,
+       "gives": "CASTER",
+       "note": "caster is a finely ground sugar used in baking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beautiful rose-coloured English city seems to be addressed as 'sugar'.",
+     "walkthrough": "'A rose-red city' is a famous line of verse about Petra in Jordan; here it points to the red rose, badge of one side in the Wars of the Roses.",
+     "definitionFit": "The red rose was the emblem of the royal house named after this city in north-west England."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rose-red"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +214,66 @@
     "text": "(Z) the (lisping) name returned by scientist with effect",
     "enumeration": "6"
    },
-   "solution": "ZEEMAN"
+   "solution": "ZEEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scientist with effect",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "ZE",
+       "indicators": [
+        {
+         "text": "lisping",
+         "at": 9,
+         "note": "lisping describes a speech fault, so a word is taken as it would be mispronounced"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 4,
+         "gives": "THE",
+         "note": "the ordinary article, whose opening consonant a faulty speaker may turn into a buzz"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 23,
+         "note": "returned means sent back, so the letters it points at run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 18,
+         "gives": "NAME",
+         "note": "the clue's own word, used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist with a speech impediment gives back a name to great effect.",
+     "walkthrough": "'With effect' looks like 'effectively', but physics names an effect after this Dutch Nobel prizewinner: the splitting of spectral lines in a magnetic field.",
+     "definitionFit": "Pieter, a Dutch physicist, gave his surname to the splitting of spectral lines by magnetism."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "effect"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +287,48 @@
     "text": "(E) be way out without a little society",
     "enumeration": "5"
    },
-   "solution": "EXIST"
+   "solution": "EXIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 15,
+       "note": "without has an old sense of outside, so one piece stands on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way out",
+       "at": 7,
+       "gives": "EXIT",
+       "note": "an exit is the way out of a building"
+      },
+      {
+       "words": "a little society",
+       "at": 23,
+       "gives": "S",
+       "note": "S is the abbreviation for society, little because it is shortened"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You would be very eccentric if you had no company at all.",
+     "walkthrough": "'Way out' suggests bizarre and 'without' suggests lacking; both are meant more literally.",
+     "definitionFit": "To be is to live or have reality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +342,36 @@
     "text": "(M) sea story writer: time of wedding should follow",
     "enumeration": "7"
    },
-   "solution": "MARRYAT"
+   "solution": "MARRYAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sea story writer",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MARRY AT",
+     "parts": [
+      {
+       "words": "time of wedding should follow",
+       "at": 22,
+       "note": "the letters, cut in two, make the start of a statement about a ceremony, which only the hour would complete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nautical novelist finishes a book, and then a wedding is due.",
+     "walkthrough": "Nothing is missing from the clue: 'should follow' says what you would expect to come next once the name is split.",
+     "definitionFit": "Captain Frederick, a naval officer turned novelist, wrote seafaring tales such as Mr Midshipman Easy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +385,73 @@
     "text": "(N) bad name for poor Tony, interrupted by most of the Conservatives",
     "enumeration": "9"
    },
-   "solution": "NOTORIETY"
+   "solution": "NOTORIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad name",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 28,
+       "note": "interrupted by means broken into, so one piece is split open by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 17,
+         "note": "poor means in a bad state, so the letters it points at are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tony",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 43,
+         "note": "most of means not quite all, so the word it points at loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Conservatives",
+         "at": 51,
+         "gives": "TORIES",
+         "note": "Tories are members of the British Conservative Party"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlucky Tony gets a bad reputation while being heckled by a crowd of Conservatives.",
+     "walkthrough": "'Poor Tony' invites sympathy for a politician, but the name is only letters to work on.",
+     "definitionFit": "It is fame of the wrong kind, being widely known for something discreditable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +465,48 @@
     "text": "(S) old execution — give tongue about weight",
     "enumeration": "7"
    },
-   "solution": "STONING"
+   "solution": "STONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old execution",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "give tongue",
+       "at": 20,
+       "gives": "SING",
+       "note": "to give tongue is to use the voice, here to sing"
+      },
+      {
+       "words": "weight",
+       "at": 38,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At an execution long ago, somebody speaks out about being heavy.",
+     "walkthrough": "'About' reads as 'concerning', but it works as 'on both sides of'.",
+     "definitionFit": "Pelting a condemned person with rocks was an ancient way of putting them to death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +520,42 @@
     "text": "(V) invite female garment to tremble",
     "enumeration": "7"
    },
-   "solution": "VIBRATE"
+   "solution": "VIBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to tremble",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "invite",
+       "at": 4,
+       "gives": "VITE",
+       "note": "invite is split up and read as in VITE, so the other piece goes in those letters"
+      },
+      {
+       "words": "female garment",
+       "at": 11,
+       "gives": "BRA",
+       "note": "a bra is an item of women's underwear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks a piece of women's clothing to shiver.",
+     "walkthrough": "'Invite' has to be cut after its second letter: it tells you where the garment goes as well as what surrounds it.",
+     "definitionFit": "To tremble is to shake with small rapid movements, as a phone does on silent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "invite"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +575,48 @@
      }
     ]
    },
-   "solution": "FOURBELLS"
+   "solution": "FOURBELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after half the watch",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps suggests that things could be otherwise, so the letters may take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little French",
+       "at": 4,
+       "gives": "FR",
+       "note": "Fr is the short form of French"
+      },
+      {
+       "words": "soluble",
+       "at": 19,
+       "note": "the clue's own word, used for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With half the watch gone, a small French item may turn out to dissolve.",
+     "walkthrough": "The watch is a sailor's spell of duty, not a timepiece. It lasts four hours, with the ship's bell struck once more at each half-hour.",
+     "definitionFit": "On board ship this signal sounds two hours into a four-hour spell of duty, its midpoint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +630,75 @@
     "text": "(W) approximate locality of U-boat destroyed after we surrounded her",
     "enumeration": "10"
    },
-   "solution": "WHEREABOUT"
+   "solution": "WHEREABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "approximate locality",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 45,
+       "note": "after gives the order: what is named second in the clue is placed first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "surrounded",
+         "at": 54,
+         "note": "surrounded means enclosed on all sides, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we",
+         "at": 51,
+         "note": "the clue's own word"
+        },
+        {
+         "words": "her",
+         "at": 65,
+         "note": "the clue's own word"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "destroyed",
+         "at": 35,
+         "note": "destroyed means broken up, so the letters it points at are in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "U-boat",
+         "at": 28,
+         "note": "the clue's own word, used for its letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naval men report roughly where an encircled German submarine was sunk.",
+     "walkthrough": "'Her' sounds like the submarine, as ships are traditionally female, but in the wordplay it is a separate piece.",
+     "definitionFit": "It is the rough place where someone or something is, more often met in the plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "her"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +712,42 @@
     "text": "(Y) length in back of cart",
     "enumeration": "4"
    },
-   "solution": "YARD"
+   "solution": "YARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "length",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back of",
+       "at": 14,
+       "note": "back tells you to go the other way, so the word it points at is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cart",
+       "at": 22,
+       "gives": "DRAY",
+       "note": "a dray is a low cart, once used to deliver beer barrels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something long is lying in the rear of a wagon.",
+     "walkthrough": "'Back of cart' looks like a request for the last letter; it is the whole vehicle turned round.",
+     "definitionFit": "It is an imperial unit of distance, three feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +771,58 @@
    "group": [
     "13-across",
     "13-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old relation",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tremendous",
+       "at": 4,
+       "gives": "GREAT",
+       "note": "great can mean tremendous, as in a great success"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "show of",
+         "at": 15,
+         "note": "a show of something is a display of it, here with its letters in a fresh arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rage",
+         "at": 23,
+         "note": "the clue's own word, used for its letters"
+        }
+       ]
+      },
+      {
+       "words": "tease",
+       "at": 31,
+       "gives": "TAUNT",
+       "note": "to taunt is to tease cruelly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flies into a huge temper to wind up an elderly family member.",
+     "walkthrough": "The joins fall in different places from the breaks in the answer, so the teasing word starts before the last part does.",
+     "definitionFit": "A sister of one's great-grandparent belongs to a generation long past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +855,41 @@
     "text": "(R) person on the defensive in case of fat",
     "enumeration": "8"
    },
-   "solution": "REBUTTER"
+   "solution": "REBUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person on the defensive",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in case of",
+       "at": 28,
+       "gives": "RE",
+       "note": "re means in the matter of, as used in the headings of legal cases"
+      },
+      {
+       "words": "fat",
+       "at": 39,
+       "gives": "BUTTER",
+       "note": "butter is a fat made from cream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is touchy and ready to argue in the event of being overweight.",
+     "walkthrough": "'In case of' sounds like a precaution, but 'case' is the legal kind.",
+     "definitionFit": "Someone who answers accusations by disproving them is defending a position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +903,41 @@
     "text": "(B) coarse Othello performed in prison?",
     "enumeration": "9"
    },
-   "solution": "BROADMOOR"
+   "solution": "BROADMOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "coarse",
+       "at": 4,
+       "gives": "BROAD",
+       "note": "broad can mean coarse or vulgar, as in broad humour"
+      },
+      {
+       "words": "Othello performed",
+       "at": 11,
+       "gives": "MOOR",
+       "note": "the part played in Othello is that of the Moor of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inmates put on a vulgar version of Shakespeare's tragedy behind bars.",
+     "walkthrough": "'Othello' is the character, not the play. The place is in Berkshire, England, and is strictly a high-security psychiatric hospital, which the question mark allows for.",
+     "definitionFit": "This secure hospital in Berkshire holds dangerous offenders, so it is popularly thought of as a jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Othello"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +957,31 @@
      }
     ]
    },
-   "solution": "KEEPFREE"
+   "solution": "KEEPFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reserve in case",
+      "at": 4,
+      "meaning": "to leave a seat or a date unfilled because it might be needed"
+     },
+     {
+      "text": "don't become slaves",
+      "at": 22,
+      "meaning": "an order to hold on to your liberty"
+     }
+    ],
+    "explanation": {
+     "surface": "A warning goes out to hold something back or end up in bondage.",
+     "walkthrough": "The dash marks the join between two separate meanings of the same two words.",
+     "definitionFit": "An unfilled slot in the diary is available if needed, and people who stay at liberty are not enslaved."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reserve"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +995,41 @@
     "text": "(P) discover from relations what Americans put in pie",
     "enumeration": "7"
    },
-   "solution": "PUMPKIN"
+   "solution": "PUMPKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what Americans put in pie",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "discover from",
+       "at": 4,
+       "gives": "PUMP",
+       "note": "to pump someone is to draw information out of them by questioning"
+      },
+      {
+       "words": "relations",
+       "at": 18,
+       "gives": "KIN",
+       "note": "kin are members of one's family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks the family about the secret of an American pie filling.",
+     "walkthrough": "The clue reads as one smooth question to relatives, but the recipe is only the definition.",
+     "definitionFit": "The large orange squash is the classic filling for a Thanksgiving dessert in the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discover"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +1043,37 @@
     "text": "(O) how to call the cattle on the Bakerloo Line",
     "enumeration": "5"
    },
-   "solution": "OXHEY"
+   "solution": "OXHEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Bakerloo Line",
+      "at": 27,
+      "note": "the Bakerloo is a line of the London Underground, and a place served by it is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OX HEY",
+     "parts": [
+      {
+       "words": "how to call the cattle",
+       "at": 4,
+       "note": "the letters, cut in two, give a farm animal and then a shout to catch its attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants advice on summoning cows while travelling on the London Underground.",
+     "walkthrough": "Bakerloo trains once ran out past their present terminus to Watford, stopping at Bushey and the place wanted here.",
+     "definitionFit": "It is a Hertfordshire district near Watford whose station, shared with Bushey, was once served by Bakerloo trains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,10 +1084,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "(H) place for girds sounds like a boy!",
+    "text": "(H) place for birds sounds like a boy!",
     "enumeration": "7"
    },
-   "solution": "HENNERY"
+   "solution": "HENNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place for birds",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HENNERY",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 20,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 32,
+       "gives": "HENRY",
+       "note": "Henry is a boy's name, here spoken with an extra syllable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aviary is apparently as noisy as a young lad.",
+     "walkthrough": "The match works if the boy's name is drawn out to three syllables, as some speakers do.",
+     "definitionFit": "It is a building or yard where domestic fowl are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "birds"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1137,41 @@
     "text": "(I) particular form of time",
     "enumeration": "4"
    },
-   "solution": "ITEM"
+   "solution": "ITEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "particular",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 15,
+       "note": "a form of something is a version of it, so the letters take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 23,
+       "note": "the clue's own word, used for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a special kind of time in mind.",
+     "walkthrough": "'Particular' looks like an adjective with 'form', but it is a noun, as in the particulars of a case.",
+     "definitionFit": "A particular, used as a noun, is a single detail or entry on a list."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "particular"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1195,41 @@
    "group": [
     "21-across",
     "21-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "through the Great Glen",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wandering",
+       "at": 25,
+       "note": "wandering means straying about, so the letters do not stay in their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once a lad in a clan",
+       "at": 4,
+       "note": "the clue's own words, used for their letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Highlander recalls his boyhood with his kinsmen, roaming a Scottish valley.",
+     "walkthrough": "The Great Glen is the long valley that cuts across the Scottish Highlands from Inverness to Fort William.",
+     "definitionFit": "This waterway links the lochs along the Highland valley between Inverness and Fort William."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wandering"
+    }
+   }
   },
   {
    "number": 21,
@@ -417,7 +1256,41 @@
     "text": "(A) correct last word — died shortly",
     "enumeration": "5"
    },
-   "solution": "AMEND"
+   "solution": "AMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correct",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "last word",
+       "at": 12,
+       "gives": "AMEN",
+       "note": "amen is the word that ends a prayer"
+      },
+      {
+       "words": "died shortly",
+       "at": 24,
+       "gives": "D",
+       "note": "d is the abbreviation for died, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's dying utterance was accurate, and the end came soon afterwards.",
+     "walkthrough": "'Correct' looks like an adjective describing the word, but it is a verb; 'shortly' means in short form, not soon.",
+     "definitionFit": "To correct a text or a law is to change it for the better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 23,
@@ -431,7 +1304,40 @@
     "text": "(Q) fearful in capacity of ruler",
     "enumeration": "7"
    },
-   "solution": "QUAKING"
+   "solution": "QUAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fearful",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in capacity of",
+       "at": 12,
+       "gives": "QUA",
+       "note": "qua is a Latin word used in English to mean in the capacity of"
+      },
+      {
+       "words": "ruler",
+       "at": 27,
+       "gives": "KING",
+       "note": "a king rules a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous monarch is scared of the job.",
+     "definitionFit": "Someone very frightened may be shaking with terror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capacity"
+    }
+   }
   },
   {
    "number": 24,
@@ -445,7 +1351,35 @@
     "text": "(J) standard for upkeep?",
     "enumeration": "7"
    },
-   "solution": "JONESES"
+   "solution": "JONESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standard for upkeep",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "standard for upkeep",
+       "at": 4,
+       "note": "swap the two halves of the last word and think of the neighbours whose possessions people try to match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be a rule about how well a property should be maintained.",
+     "walkthrough": "'Upkeep' suggests maintenance, but it hints at 'keep up', as in the saying about matching one's neighbours.",
+     "definitionFit": "They are the proverbial neighbours whose lifestyle others measure themselves against and struggle to equal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upkeep"
+    }
+   }
   },
   {
    "number": 25,
@@ -459,7 +1393,41 @@
     "text": "(T) confuse junction with corner?",
     "enumeration": "6"
    },
-   "solution": "TANGLE"
+   "solution": "TANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confuse",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "junction",
+       "at": 12,
+       "gives": "T",
+       "note": "a T is a road junction, named from its shape"
+      },
+      {
+       "words": "corner",
+       "at": 26,
+       "gives": "ANGLE",
+       "note": "an angle is the corner where two lines meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver cannot tell a road junction from a bend.",
+     "walkthrough": "'Confuse' looks like a call to rearrange letters, but it is the definition.",
+     "definitionFit": "To confuse things is to muddle them together, as with knotted threads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confuse"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1447,52 @@
      }
     ]
    },
-   "solution": "XRAYED"
+   "solution": "XRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "photographed",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unknown",
+       "at": 17,
+       "gives": "X",
+       "note": "x stands for an unknown quantity in algebra"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hardly",
+         "at": 26,
+         "note": "hardly can mean in a harsh way, so the letters are roughly handled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ready",
+         "at": 33,
+         "note": "the clue's own word, used for its letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stranger is snapped by the camera before having time to pose.",
+     "walkthrough": "'Hardly' reads as 'scarcely', but it has its old sense of harshly.",
+     "definitionFit": "A hospital picture of someone's bones is a kind of photograph, made with radiation instead of light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hardly"
+    }
+   }
   }
  ]
 }
