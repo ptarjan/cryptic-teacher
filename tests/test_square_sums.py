@@ -75,7 +75,7 @@ for what, text in {"a false equation": "FK − GK = CN", "a factor that is no cu
 wrong("a line that names no square", "names no square", lambda p: p["offGrid"][0]["clue"].update(text="1, 2, 3, ——"))
 wrong("a sum that is no whole number or half", "no whole number or half", lambda p: p["offGrid"][0]["clue"].update(text="1, 2, —— AJ/4"))
 
-check("values stand beside ownNames for halves alone", any("openGrid" in f for f in square_values.faults({**good, "squaresHold": "1 to 36"})))
+check("values from 1 to 36 stand beside no ownNames", any("openGrid" in f for f in square_values.faults({**good, "squaresHold": "1 to 36"})))
 for bad in ("0", "07", "1000", "106½½"):
     p = copy.deepcopy(good)
     p["entries"][1].update(solution=p["entries"][1]["solution"].replace("5", bad, 1), split=bad + p["entries"][1]["split"][1:])

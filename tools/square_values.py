@@ -1,6 +1,6 @@
 """Squares that hold a value of several characters (`squaresHold`, docs/PUZZLE_FORMAT.md): a playing card, its rank and its suit
 ("10H"), or a number of two digits ("37"); `00 to 99` is a page whose numbers of one digit are entered with a 0 before them ("07"),
-and `1 to 22` or `1 to 36` one whose numbers are entered as they are, some of one digit and some of two; `terms in x` is a page whose lights are
+and `1 to 20`, `1 to 22` or `1 to 36` one whose numbers are entered as they are, some of one digit and some of two; `terms in x` is a page whose lights are
 algebraic expressions, a term a square with its sign ("13", "-2X", "8X4" for 8x to the fourth: Listener 822); `halves` is one of whole
 numbers and halves, below a thousand ("106½", "47": Listener 2023), which tools/square_sums.py grants.
 
@@ -14,21 +14,23 @@ import groups
 KEY = "squaresHold"
 #: What a square holds, by the name of its kind.
 VALUES = {"card": r"(?:A|[2-9]|10|J|Q|K)[CDHS]", "two digits": r"[1-9][0-9]", "00 to 99": r"[0-9][0-9]", "1 to 22": r"[1-9]|1[0-9]|2[0-2]",
-          "1 to 36": r"[1-9]|[12][0-9]|3[0-6]",
+          "1 to 20": r"[1-9]|1[0-9]|20", "1 to 36": r"[1-9]|[12][0-9]|3[0-6]",
           "terms in x": r"-?(?:(?:[2-9]|[1-9][0-9])?X[2-9]?|[1-9][0-9]?)",
           "halves": r"(?:[1-9][0-9]{0,2})?½|[1-9][0-9]{0,2}"}
 #: Kinds a run of whose values can be cut in more than one way ("112" is 1, 12 or 11, 2): only strokes say how.
-NEEDS_STROKES = ("1 to 22", "1 to 36", "terms in x", "halves")
+NEEDS_STROKES = ("1 to 20", "1 to 22", "1 to 36", "terms in x", "halves")
 #: What a value is called, where it is no number of two digits.
-NAMES = {"card": "card", "1 to 22": "number from 1 to 22", "1 to 36": "number from 1 to 36", "terms in x": "term in x",
+NAMES = {"card": "card", "1 to 20": "number from 1 to 20", "1 to 22": "number from 1 to 22", "1 to 36": "number from 1 to 36", "terms in x": "term in x",
          "halves": "whole number or half"}
 #: What a value of a kind may not hold, where it is not of figures alone.
 NOT_IN = {"card": r"[^0-9ACDHJKQS]", "terms in x": r"[^0-9X-]", "halves": r"[^0-9½]"}
 #: Attributes that say something else of what a square takes. An open grid does but for the one way of numbers (tools/batched_rows.py)
-#: and, of halves, the page whose clues name its squares (tools/square_sums.py).
+#: and the page whose clues have names of their own, of halves (tools/square_sums.py) or of numbers printed in squares, which start
+#: no light, under headed columns (Listener 1537).
 NOT_WITH = ("fullSquares", "digits", "symbols", "alphabet", "lettersAsNumbers", "respelt", "printed", "openGrid")
 NUMBER_WAY = {"way": "batches"}
 NAMED_SQUARES = {"ownNames": True}
+NAMED_KINDS = ("halves", "1 to 20")
 _SUITS = str.maketrans("\u2663\u2667\u2666\u2662\u2665\u2661\u2660\u2664", "CCDDHHSS")
 _TERMS = str.maketrans("\u2010\u2011\u2012\u2013\u2014\u2212\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "------23456789")
 
@@ -57,7 +59,7 @@ def faults(puzzle):
         return []
     if puzzle[KEY] not in VALUES:
         return [f"{KEY} is {' or '.join(VALUES)}, never {puzzle[KEY]!r}"]
-    way = NAMED_SQUARES if puzzle[KEY] == "halves" else NUMBER_WAY
+    way = NAMED_SQUARES if puzzle[KEY] in NAMED_KINDS else NUMBER_WAY
     out = [f"{KEY} beside {key}" for key in NOT_WITH if key in puzzle and not (key == "openGrid" and puzzle[key] == way)]
     if puzzle.get("numeric") is not True:
         out.append(f"{KEY} goes with numeric: its clues are sums")

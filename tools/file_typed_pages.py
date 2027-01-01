@@ -11868,17 +11868,27 @@ def main(argv=None):
         # an --away run files nothing, and the readers' own answers stay home
         why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
         diagrams, odd = parted_pages.layout([d / stem for d in dirs.values()]) if line and not why else (None, None)
+        named = False
         if diagrams or odd:
             got, why = (None, odd) if odd else settled_grid.parted(line, diagrams[1], [d / f"{stem}.grid" for d in dirs.values()])
             if got:
                 numbers = parted_pages.numbers_in(diagrams[0], diagrams[2])
                 grid_told[pid], rows[pid]["grid"] = {**got, "numbers": numbers, "parts": set()}, " ".join(got["row"][1:])
+        elif named := bool(line and not why) and (seen_open().get(pid) or ("", ""))[1] == "own-names":
+            grids, numbers = ([read(d / f"{stem}.{ext}") for d in dirs.values()] for read, ext in (
+                (lambda p: p.is_file() and settled_grid.rows_in(p), "grid"), (functools.partial(numbers_of, pairs=True), "numbers")))
+            got, why = settled_grid.own_names(line, grids[0], numbers[0], [d / f"{stem}.grid" for d in dirs.values()],
+                                              functools.partial(numbers_of, pairs=True)) \
+                if all(g == grids[0] for g in grids) and all(n == numbers[0] for n in numbers) else \
+                (None, "held: the readers' files print other names, or the grid another way, and one settled grid stands for both")
+            if got:
+                grid_told[pid], rows[pid]["grid"] = {**got, "parts": set()}, " ".join(got["row"][1:])
         elif line and not why:
             lists, why = typed_lists(pages[pid], stem, moved_of(pid))
-        running = bool(line and not why and not diagrams) and running_text(pid, stem, line, lists)
+        running = bool(line and not why and not diagrams and not named) and running_text(pid, stem, line, lists)
         if running:
             lists = [{} for _ in lists]
-        if line and not why and not diagrams:
+        if line and not why and not diagrams and not named:
             others = counting_others(told := next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), ""),
                                      forms_of.get(pid), lists)
             lists = [{k: (text, None if k in others else n) for k, (text, n) in clues.items()} for clues in lists]
@@ -12847,7 +12857,9 @@ def main(argv=None):
         if not away and not named:
             row["result"] = "held: no saved page is on record for the number: nothing to check the typed grid against"
             return
-        by_letter = lettered_pages.is_lettered(pages[pid].values(), stem_of[pid], forms_of.get(pid), grid_told.get(pid, {}).get("numbers"))
+        # letters that name squares, as an `own-names` page's preamble says ("AH" runs from A to H), name no light
+        by_letter = (seen_open().get(pid) or ("", ""))[1] != "own-names" and lettered_pages.is_lettered(
+            pages[pid].values(), stem_of[pid], forms_of.get(pid), grid_told.get(pid, {}).get("numbers"))
         if by_letter or in_lists(pid):  # our reader knows a clue by its number alone
             reading = {**reading, "clues": {}}
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
@@ -13098,7 +13110,10 @@ def main(argv=None):
             letters = letters, marks
         by_way = bar_paths.RUN_AS_INDICATED.search(preamble or "")  # its lights are laid by their names and counts, below
         # a diagram whose bars are the solver's, its clues all loose, is the open grid below: what it prints numbers no light
-        unbarred = pid in (ways := seen_open()) and bars_are_solvers(loose, laid["clues"], cache["shapes"].get(pid), ways[pid])
+        # so are the squares of a page whose clues have names of their own, whose bars and blocks stand as printed
+        squares_named = bool(loose) and not laid["clues"] and (seen_open().get(pid) or ("", ""))[1] == "own-names"
+        unbarred = squares_named or pid in (ways := seen_open()) and bars_are_solvers(
+            loose, laid["clues"], cache["shapes"].get(pid), ways[pid])
         if not by_way and not unbarred and (formed := printed_form(
                 fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
                 by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters, marks, others)):
@@ -13141,7 +13156,7 @@ def main(argv=None):
             # a blank diagram whose bars are the solver's: no bar of it is typed, and none is taken from the solution
             if pid in (opened := seen_open()) and not laid["clues"]:
                 barred, edges = bars_are_solvers(loose, {}, cache["shapes"].get(pid), opened[pid]), None
-                if opened[pid][1] in open_grid.PRINTED_BARS:
+                if opened[pid][1] in open_grid.PRINTED_BARS or squares_named and not barred:
                     printed, why = shape_values(cache["shapes"].get(pid) or {})
                     edges = (printed or {}).get("edgeLabels")
                     blank, why = (None, why) if why else printed_rows(typed, drawn)

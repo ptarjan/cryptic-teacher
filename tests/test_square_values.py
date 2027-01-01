@@ -125,6 +125,12 @@ refuses("a number past 22", TWENTYTWO, "23 is no number from 1 to 22", held(0, s
 THIRTYSIX = solved({**SUMS, "squaresHold": "1 to 36"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "36"})
 check("a page of 1 to 36 takes its numbers alike", faults(THIRTYSIX) == [] and "FROM 1 TO 36" in "\n".join(solve_packet.figure_board_lines(THIRTYSIX)), faults(THIRTYSIX))
 refuses("a number past 36", THIRTYSIX, "37 is no number from 1 to 36", held(0, solution="37", split="37"))
+TWENTY = solved({**SUMS, "squaresHold": "1 to 20"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "20"})
+check("a page of 1 to 20 takes its numbers alike", faults(TWENTY) == [] and "FROM 1 TO 20" in "\n".join(solve_packet.figure_board_lines(TWENTY)), faults(TWENTY))
+refuses("a number past 20", TWENTY, "21 is no number from 1 to 20", held(0, solution="21", split="21"))
+check("its columns may have names of their own", not any("beside openGrid" in why for why in faults({**TWENTY, "openGrid": {"ownNames": True}})))
+check("and its squares no other open way", any("beside openGrid" in why for why in faults({**TWENTY, "openGrid": {"way": "batches"}})))
+check("numbers to 22 stand on no such page", any("beside openGrid" in why for why in faults({**TWENTYTWO, "openGrid": {"ownNames": True}})))
 refuses("nought where numbers begin at 1", TWENTYTWO, "0 is no number from 1 to 22", held(0, solution="0", split="0"))
 refuses("a 0 before a number entered as it is", TWENTYTWO, "07 is no number from 1 to 22", held(0, solution="07", split="07"))
 #: A plain square of four: no card board, no names at the squares, and each light has its own clue.

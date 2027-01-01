@@ -489,20 +489,38 @@ def settled_lines(paths):
     return out
 
 
-def parted(line, rows, readers):
+def own_names(line, rows, numbers, readers, numbers_of):
+    """(what `checked` gives, None) for a --grids line of a page whose clues name its squares otherwise than the diagram's numbers and
+    letters do (an `own-names` row of listener_open_eye.tsv: "AH" from A to H, Listener 1293), or (None, why). What is printed in
+    a square starts no light, so no clue or count tries it, and what holds it is `files`: two .grid files that are the rows and,
+    beside each, a .numbers file that prints the line's names in the line's squares. `rows` and `numbers`: what every reader's
+    files have; `numbers_of(path)`: a .numbers file's {square: name}; `readers`: those readers' .grid files."""
+    got, why = parted(line, rows, readers, "a grid whose clues have names of their own")
+    if why:
+        return None, why
+    told = {(y, x): str(n) for n, y, x in line.get("numbers") or ()}
+    if not told or len(told) != len(line["numbers"]):
+        return None, "held: the settled grid does not say what its squares print, one name a square"
+    beside = [numbers_of((line["folder"] / str(p)).with_suffix(".numbers")) for p in line["files"]]
+    if any({at: str(n) for at, n in (names or {}).items()} != told for names in (*beside, numbers)):
+        return None, "held: the settled grid's printed names are not those of its two readings and of the readers' files"
+    return {**got, "numbers": dict(numbers)}, None
+
+
+def parted(line, rows, readers, what="a grid in parts"):
     """(what `checked` gives, None) for a --grids line of a grid in parts (parted_pages.py), or (None, why). Its diagrams number
     no rectangle, so the clue counts are tried part by part where the puzzle is built (parted_pages.lay), and what holds the
-    bars here is `files`: two .grid files, each the rows every reader's .grid has (`rows`). `readers`: those readers' .grid files."""
+    bars here is `files`: two .grid files, each the rows every reader's .grid has (`rows`). `readers`: those readers' .grid files; `what`: what the page is, for the reason."""
     pid = line["id"]
     if line.get("method") != "readings":
-        return None, "held: a grid in parts is settled by two .grid files alone (\"method\": \"readings\")"
+        return None, f"held: {what} is settled by two .grid files alone (\"method\": \"readings\")"
     if not (str(line.get("by") or "").strip() and line.get("evidence")):
         return None, "held: the settled grid does not say who settled it and what they saw"
     if not sound(line.get("rows")) or line["rows"] != rows:
         return None, "held: the settled grid is not the rows the readers' .grid files have"
     two = [line["folder"] / str(p) for p in line.get("files") or ()]
     if len(two) != 2 or not all(p.is_file() and rows_in(p) == rows for p in two) or two[0].samefile(two[1]):
-        return None, "held: a grid in parts wants two .grid files, both the rows"
+        return None, f"held: {what} wants two .grid files, both the rows"
     if any(p.samefile(r) for p in two for r in readers if r.exists()):
         return None, "held: the settled grid's evidence is a reader's own typing"
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in two)

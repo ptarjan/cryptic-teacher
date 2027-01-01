@@ -406,9 +406,9 @@ Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is
 it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
 Where every square takes one value of several characters, the puzzle has `squaresHold` beside `numeric` (`tools/square_values.py`): `"card"`, a playing card, its rank
 and its suit, C, D, H or S ("Solvers should insert the rank and suit of each card", Listeners 2052, 2374, 2813), or `"two digits"`, a number (Listener 2341), or `"00 to 99"`, one
-that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 36"` (Listener 1219), or `"terms in x"`, a term of an algebraic
+that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 20"`, which may stand on an `ownNames` page (Listener 1537), or `"1 to 36"` (Listener 1219), or `"terms in x"`, a term of an algebraic
 expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822), or `"halves"`, a whole number below a thousand or one with a half, `"106½"`, `"47"`, `"½"` (Listener 2023). A fill always cuts these
-last four with strokes. Its clues are sums, so
+last five with strokes. Its clues are sums, so
 it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
 and lights that cross give the whole value alike; a fill gives the strokes, or none. The app takes the rank and the suit in either order, by keys of its
 own under the grid, and a check asks for both; a half has a key too, and may be typed ".5". Nothing works the sums out but those of `"halves"`.

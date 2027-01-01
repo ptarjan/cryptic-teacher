@@ -58,7 +58,8 @@ python3 tools/fetch_puzzle.py --reindex
 Pages typed off their pictures are filed by `tools/file_typed_pages.py`. Two readers' files must be two typings:
 never write one grid or numbers file into both folders. A grid settled another way (by the clue counts, the bars measured
 on the scan, the printed solution, or two differing readings and an enlargement) goes in a `--grids` line naming its
-method, its evidence and who settled it (`tools/settled_grid.py`). The filer runs the evidence again and keeps the line in
+method, its evidence and who settled it (`tools/settled_grid.py`). Where the clues name squares and no light
+(an `own-names` row), the evidence is two `.grid` files, each with the `.numbers` read beside it (`settled_grid.own_names`). The filer runs the evidence again and keeps the line in
 `tools/data/settled_grids.tsv`. To try them without loading the home
 server, `python3 tools/typed_dry_run.py --readings DIR --out ROWS.jsonl --show DIR` has GitHub Actions judge them by
 way of a throwaway branch. It sends typed text and a few plain facts only, and each verdict names the checks that need a
