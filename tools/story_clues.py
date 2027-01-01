@@ -39,6 +39,9 @@ SHARE = 0.6
 #: "Missing words are in following order: 13, 14, 23 Ac., ... 30 rev. 42, ... 12 22 18, ... 6 Anag.": a comma parts two blanks.
 MISSING = re.compile(r"\b[Mm]issing words are in (?:the )?following order:\s*([^:]+?)\.?\s*$")
 LISTED = re.compile(r"(\d{1,2})(?:\s?(Ac|Dn)\b\.?)?(?:\s?(?:rev|Anag)\b\.?)?(?:\s+|$)")
+#: A page's key to a letter before a number, "Prefixes: A=Anag.; M=Mixed; ... X=Diagonal", and a cite of such a light.
+SLANT_KEY = re.compile(r"\bPrefixes\s*:[^:]*\bX\s*=\s*Diagonal\b")
+SLANT = re.compile(r"(?<!\w)X(\d{1,2})(?!\w)")
 BLANK = re.compile(r"\u2026|\.(?:\s?\.){2,3}")
 
 
@@ -76,6 +79,39 @@ def blanks(head, lines, rows, at):
         return f"{', '.join(left)} not listed"
     gaps = sum(len(BLANK.findall(line)) for line in lines)
     return "" if gaps == len(parts) else f"{gaps} blanks and {len(parts)} missing words listed"
+
+
+def ruled(lines, rows, at, letters):
+    """(the lines' texts with every doubtful "?" settled, the X cites {"X1": [(y, x)]}), or why not. For a page whose key has
+    "X=Diagonal" and whose numbered squares print beside the number the letters of clues that use it (`letters`, {number: "cj"}, `lines` [(letter, text)]).
+    "X1" is the diagonal from the corner square 1 to the far corner, through no block. A "?" a reader typed for a broken
+    figure before another is the one figure, or none, for which the line cites each number that prints its letter, and no other reading does."""
+    where, sizes, aslant = {n: cell for cell, n in at.items()}, (len(rows), len(rows[0])), {}
+    for n in sorted({int(n) for _, text in lines for n in SLANT.findall(text)}):
+        y, x = where.get(n, (None, None))
+        cells = [(k if y == 0 else sizes[0] - 1 - k, k if x == 0 else sizes[1] - 1 - k) for k in range(sizes[0])]
+        if sizes[0] != sizes[1] or y not in (0, sizes[0] - 1) or x not in (0, sizes[1] - 1) or any(rows[v][u] == "#" for v, u in cells):
+            return f"no diagonal runs from corner to corner at X{n}"
+        aslant[f"X{n}"] = cells
+    used = {}
+    for letter, text in lines:
+        names = {n for n, signs in letters.items() if letter in signs}
+        fits = {}
+        for figure in ("", *"123456789") if "?" in text else ("",):
+            tried = text.replace("?", figure, 1)
+            cited = {n for chain, *_ in cites(SLANT.sub("", tried)) for n, *_ in chain} | {int(n) for n in SLANT.findall(tried)}
+            if names <= cited <= set(where):
+                fits[tried] = cited
+        if len(fits) != 1 or "?" in next(iter(fits)):
+            return f"line {letter} does not cite the numbers that print its letter, {sorted(names)}" if not fits else f"line {letter} can be read two ways"
+        used[letter], = fits.items()
+    if len(used) != len(lines):
+        return "two lines have one letter"
+    if stray := sorted(set("".join(letters.values())) - set(used)):
+        return f"the squares print {', '.join(stray)}, no line's letter"
+    if bare := sorted(set().union(*(cited for _, cited in used.values())) - {n for n, signs in letters.items() if signs}):
+        return f"{bare} are cited and print no line's letter"
+    return [text for text, _ in used.values()], aslant
 
 
 def split(text):

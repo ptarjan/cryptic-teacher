@@ -187,5 +187,28 @@ def test_a_story_of_blanks_is_held_to_the_list_of_its_missing_words():
     assert story_clues.blanks(short, [". . . and . . ."], wide, at) == "a light starts at (1, 0), which prints no number"
 
 
+def test_lettered_lines_are_held_to_the_letters_beside_the_numbers():
+    """The Listener No 214: "X=Diagonal", "7cj" printed in a square for clues c and j, and a broken figure before a 7."""
+    letters = {1: "ab", 2: "a", 3: "ab", 4: "b", 5: "a"}
+    lines = [("a", "A T1A met X1 by ?2D; A5A and 3U"), ("b", "So 3U a 4B of 1D.")]
+
+    def held(lines=lines, letters=letters, rows=["....."] * 5):
+        return story_clues.ruled(lines, rows, AT, letters)
+    texts, aslant = held()
+    assert texts == ["A T1A met X1 by 2D; A5A and 3U", lines[1][1]], texts
+    assert aslant == {"X1": [(k, k) for k in range(5)]}, aslant
+    assert held([("a", lines[0][1].replace("X1", "X3")), lines[1]])[1] == {"X3": [(k, 4 - k) for k in range(5)]}
+    assert "X2" in held([("a", lines[0][1].replace("X1", "X2")), lines[1]])
+    assert "X1" in held(rows=ROWS)
+    assert "line b does not cite" in held([lines[0], ("b", "So 3U of 1D.")])
+    assert "no line's letter" in held(letters={**letters, 4: "bq"})
+    assert "print no line's letter" in held(letters={**letters, 4: ""}, lines=lines)
+    # a "?" that more figures than one would fit, and one that none does
+    both = {1: "ab", 2: "a", 3: "ab", 4: "b", 5: "a", 12: "", 22: ""}
+    at = {**AT, (1, 0): 12, (1, 2): 22}
+    assert "two ways" in story_clues.ruled([("a", "1A X1 2D ?2D 5A 3U"), lines[1]], ["....."] * 5, at, both)
+    assert "line a does not cite" in held([("a", "1A X1 ?7D 5A 3U 2D"), lines[1]])
+
+
 if __name__ == "__main__":
     _calls.run(globals())

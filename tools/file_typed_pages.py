@@ -3278,6 +3278,15 @@ def corner_lights(puzzle, bent):
     return None
 
 
+def signed_numbers(path):
+    """{(row, col): (number, letters)} of a reader's <id>.numbers whose squares print small letters after the number ("7cj 0 8"),
+    or None for any other file."""
+    rows = [re.fullmatch(r"(\d{1,2})([a-z]*) (\d+) (\d+)", line.strip())
+            for line in (path.read_text(encoding="utf-8") if path.exists() else "").splitlines() if line.strip()]
+    out = {(int(m[3]), int(m[4])): (int(m[1]), m[2]) for m in rows if m}
+    return out if rows and len(out) == len(rows) == len({n for n, _ in out.values()}) else None
+
+
 def add_slants(puzzle, aslant):
     """Give the numbered grid `puzzle` the lights `aslant` ({"11-59": [(y, x)]}) that run between two of its printed numbers,
     numbered after its last and named by those two."""
@@ -12312,6 +12321,52 @@ def main(argv=None):
             puzzle["preamble"] = head
         return puzzle, why
 
+    def ruled_page(pid, reading, lines):
+        """(the puzzle, None) of a page whose lettered loose `lines` cite the lights, each numbered square printing beside its
+        number the letters of lines that use it (story_clues.ruled), or (None, why it is held); None for any other page."""
+        import file_gale_listener as fgl
+        import story_clues
+        dirs, stem = pages[pid], stem_of[pid]
+        said = {n: t for n, d in dirs.items() if (t := note_of(d / f"{stem}.note.txt").get("preamble"))}
+        if not any(map(story_clues.SLANT_KEY.search, said.values())):
+            return None
+        head = preamble_of(None, said)[0]
+        grids = [barred_rows(d / f"{stem}.grid") for d in dirs.values()]
+        signs = [signed_numbers(d / f"{stem}.numbers") for d in dirs.values()]
+        if len(said) < 2 or len(said) != len(dirs) or not head:
+            return None, "held: lines that cite lights want two readers who type the instructions alike"
+        if not grids[0] or not signs[0] or any(g != grids[0] for g in grids) or any(n != signs[0] for n in signs):
+            return None, "held: lines that cite lights want two readers who type the grid, the numbers and their letters alike"
+        if told_of.get(pid) or not all(re.fullmatch("[a-z]", line.get("label") or "") for line in lines):
+            return None, "held: lines that cite lights want a letter each, and no fault told"
+        at = {cell: n for cell, (n, _) in signs[0].items()}
+        found = story_clues.ruled([(line["label"], line["clue"]["text"]) for line in lines], grids[0], at, dict(signs[0].values()))
+        if isinstance(found, str):
+            return None, f"held: lines that cite lights: {found}"
+        texts, aslant = found
+        text = story_clues.SLANT.sub("", "\n".join(texts))
+        story, why = story_clues.read([text] * len(dirs), grids, [at] * len(dirs), head=head) or (None, "held: the lines cite too few lights")
+        if why or story["uncited"]:
+            return None, why or f"held: lines that cite lights: no cite of {', '.join(story['uncited'])}"
+        lines = [{**line, "noAnswer": True, "clue": {**line["clue"], "text": text}} for line, text in zip(lines, texts)]
+        puzzle, why = running_puzzle(fgl, {**reading, "preamble": head}, grids[0], at, lines, story["cited"])
+        if why:
+            return None, why
+        puzzle["preamble"] = head
+        puzzle["marked"] = [{"x": x, "y": y, "text": letters} for (y, x), (_, letters) in sorted(signs[0].items()) if letters]
+        if story["turned"] and (why := turn_lights(puzzle, story["turned"])):
+            return None, why
+        add_slants(puzzle, aslant)
+        for e in puzzle["entries"]:  # no square prints "X1": the key says what it is, and its first square prints the 1
+            if e.get("label") in aslant:
+                del e["label"]
+                e["unnumbered"] = True
+        bare = [e for e in puzzle["entries"] if e.get("unnumbered")]
+        for n, e in enumerate(sorted(bare, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"])), max(at.values()) + 1):
+            e["number"] = n
+        puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
+        return puzzle, None
+
     def hidden_page(pid, reading, apart, notes, grids, numbers):
         """(the puzzle, None) of a page with no ordinary clues, its answers' letters hidden in the text typed apart
         (story_clues.HIDDEN), or (None, why it is held). The diagonals the instructions name by two numbers are lights."""
@@ -12404,7 +12459,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        if loose and (story := blank_page(pid, reading, loose)):
+        if loose and (story := blank_page(pid, reading, loose) or ruled_page(pid, reading, loose)):
             puzzle, why = story
             if why := why or mark_page(pid, puzzle):
                 row["result"] = why
