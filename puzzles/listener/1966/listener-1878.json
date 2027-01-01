@@ -93,8 +93,120 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "54 entries, 129 crossings, 0 conflicts",
+  "reopened": {
+   "1-across": "KNITTERS",
+   "44-down": "TIDE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "KNITTERS",
+    "sure": 62,
+    "flag": true
+   },
+   "7-across": {
+    "answer": "REGAL",
+    "sure": 88,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SEMELE",
+    "sure": 88,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "SACRIFICE",
+    "sure": 97,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "FERN",
+    "sure": 95,
+    "flag": false
+   },
+   "39-across": {
+    "answer": "FIERY",
+    "sure": 95,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "MINCE",
+    "sure": 87,
+    "flag": false
+   },
+   "47-across": {
+    "answer": "PIANOS",
+    "sure": 95,
+    "flag": false
+   },
+   "48-across": {
+    "answer": "NOURISHED",
+    "sure": 97,
+    "flag": false
+   },
+   "50-across": {
+    "answer": "TIRESIAS",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "KITES",
+    "sure": 80,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "NORWEGIAN",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "EFT",
+    "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "GILPIN",
+    "sure": 95,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "LETTERED",
+    "sure": 80,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "REJOICING",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ARGUMENT",
+    "sure": 97,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "OCEANS",
+    "sure": 92,
+    "flag": false
+   },
+   "43-down": {
+    "answer": "CARE",
+    "sure": 95,
+    "flag": false
+   },
+   "44-down": {
+    "answer": "RIDE",
+    "sure": 35,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -118,7 +230,8 @@
    "length": 5,
    "clue": {
     "text": "Herbert"
-   }
+   },
+   "solution": "REGAL"
   },
   {
    "number": 12,
@@ -131,6 +244,60 @@
    "clue": {
     "text": "Once upon a time I ate more fat, not at all messily",
     "enumeration": "9"
+   },
+   "solution": "AFORETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once upon a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all messily",
+       "at": 40,
+       "note": "messily suggests things in disorder, and all says that every letter collected is thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I ate more",
+       "at": 17
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 33,
+         "note": "not tells you that what comes next is missing and must be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fat",
+         "at": 28
+        },
+        {
+         "words": "at",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner recalls gobbling greasy food, though with perfect table manners.",
+     "walkthrough": "'Not at all' reads as one phrase, but it splits: 'not at' trims 'fat', and 'all messily' governs the whole collection.",
+     "definitionFit": "An old word meaning in former days, as a storyteller's opening phrase does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -144,6 +311,45 @@
    "clue": {
     "text": "Brief transactions I perform having a number of beams",
     "enumeration": "6"
+   },
+   "solution": "TRIACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a number of beams",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brief transactions",
+       "at": 0,
+       "gives": "TR",
+       "note": "TR is the abbreviation for transactions"
+      },
+      {
+       "words": "I",
+       "at": 19
+      },
+      {
+       "words": "perform",
+       "at": 21,
+       "gives": "ACT",
+       "note": "to perform is to do something, or to appear on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does short deals in timber or lamps.",
+     "walkthrough": "The beams are rays, and the number is three.",
+     "definitionFit": "It means three-rayed, and rays are beams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beams"
+    }
    }
   },
   {
@@ -157,7 +363,8 @@
    "clue": {
     "text": "Shakespeare",
     "printedTwice": true
-   }
+   },
+   "solution": "SEMELE"
   },
   {
    "number": 16,
@@ -170,6 +377,41 @@
    "clue": {
     "text": "Indispensable in any brewery, one would imagine",
     "enumeration": "4"
+   },
+   "solution": "EWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indispensable in any brewery, one would imagine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Indispensable in",
+       "at": 0,
+       "note": "something indispensable in a thing is a necessary part of it, so look within the words for an unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any brewery",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A beer-maker could hardly manage without this piece of equipment.",
+     "walkthrough": "The whole clue serves as the definition, while part of it also supplies the letters.",
+     "definitionFit": "A large jug for liquids is something you would expect a beer-maker to need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indispensable"
+    }
    }
   },
   {
@@ -183,6 +425,71 @@
    "clue": {
     "text": "What Jock contributes — tin bent all the way round inside",
     "enumeration": "5"
+   },
+   "solution": "INPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Jock contributes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 51,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bent",
+         "at": 28,
+         "note": "bent means twisted out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 24,
+         "note": "these letters are used as they are printed"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 45,
+         "note": "round here means turned about, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all the way",
+         "at": 33,
+         "gives": "UP",
+         "note": "up can mean completely, all the way, as in 'fill it up'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman hands over a can that is dented along its whole inner wall.",
+     "walkthrough": "Jock is a nickname for a Scotsman and marks a Scots usage.",
+     "definitionFit": "In Scots this noun is a share of money put in, a contribution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -196,6 +503,42 @@
    "clue": {
     "text": "Parts of January and February see the reverse of wasting away",
     "enumeration": "5"
+   },
+   "solution": "SEBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts of January and February",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "see the reverse of",
+       "at": 30,
+       "note": "the reverse of something is its opposite direction, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wasting away",
+       "at": 49,
+       "gives": "TABES",
+       "note": "tabes is a medical term for emaciation or wasting of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The early weeks of the year bring an improvement in a declining patient's health.",
+     "walkthrough": "The definition is a month of the Jewish calendar, which straddles two of ours.",
+     "definitionFit": "This is the Jewish month, also spelt Shebat, that falls across the first two months of our year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -209,6 +552,48 @@
    "clue": {
     "text": "Steer kids back and bounce",
     "enumeration": "4"
+   },
+   "solution": "STOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steer",
+      "at": 0,
+      "meaning": "a young ox or bullock, in northern dialect"
+     },
+     {
+      "text": "bounce",
+      "at": 20,
+      "meaning": "to rebound or jump, in Scots usage"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 11,
+       "note": "back tells you to read a piece in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kids",
+       "at": 6,
+       "gives": "TOTS",
+       "note": "tots are small children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone guides the children homeward and springs along with them.",
+     "walkthrough": "'Steer' looks like a verb of guiding, but it is the animal; the clue gives a definition at each end.",
+     "definitionFit": "In Scots and northern dialect it is both a bullock and a verb meaning to rebound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steer"
+    }
    }
   },
   {
@@ -222,6 +607,49 @@
    "clue": {
     "text": "Cold wind in Siberia, wild and airless",
     "enumeration": "4"
+   },
+   "solution": "BISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cold wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 22,
+       "note": "wild suggests disorder, so the letters are not in their printed sequence"
+      },
+      {
+       "text": "airless",
+       "at": 31,
+       "note": "airless means lacking air, so those three letters have to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Siberia",
+       "at": 13,
+       "note": "these letters are used as they are printed"
+      },
+      {
+       "gives": "AIR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An icy gale blows across the untamed and stifling Russian wastes.",
+     "walkthrough": "The wind itself belongs to Switzerland and southern France, not to Russia.",
+     "definitionFit": "It is the name of a dry, chilling northerly that blows in Switzerland and nearby France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "airless"
+    }
    }
   },
   {
@@ -235,6 +663,57 @@
    "clue": {
     "text": "The lowest of the low — tease somebody about it",
     "enumeration": "9"
+   },
+   "solution": "GIBEONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lowest of the low",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tease",
+       "at": 24,
+       "gives": "GIBE",
+       "note": "to gibe at someone is to mock or taunt them"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 39,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "somebody",
+         "at": 30,
+         "gives": "ONE",
+         "note": "one can stand for an unspecified person"
+        },
+        {
+         "words": "it",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a truly despicable person would taunt someone over that.",
+     "walkthrough": "In the Book of Joshua the people of Gibeon were made 'hewers of wood and drawers of water'.",
+     "definitionFit": "From the Bible story of a people condemned to menial labour, it came to mean a slave's slave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -248,6 +727,42 @@
    "clue": {
     "text": "A hard ball, about average",
     "enumeration": "3"
+   },
+   "solution": "NUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hard ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean turned to face the other way, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "average",
+       "at": 19,
+       "gives": "RUN",
+       "note": "the run of things is the ordinary or average sort, as in 'the common run of men'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman faces a tricky delivery of roughly normal standard.",
+     "walkthrough": "'About' looks like 'approximately', but it gives a direction.",
+     "definitionFit": "It is a variant of 'knur', the wooden ball or knot used in the northern English game of knur and spell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -261,6 +776,59 @@
    "clue": {
     "text": "Fetter's back but not on. What a shiner!",
     "enumeration": "5"
+   },
+   "solution": "RIGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a shiner!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 9,
+       "note": "back tells you to read what you have in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 14,
+         "note": "but not means except for, so the letters that follow are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fetter's",
+         "at": 0,
+         "gives": "LEGIRON",
+         "note": "a leg-iron is a shackle for a prisoner's ankle"
+        },
+        {
+         "words": "on",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wrestler called Fetter has returned, unclothed and with a splendid black eye.",
+     "walkthrough": "A shiner suggests a black eye; this one is in the night sky.",
+     "definitionFit": "It is one of the brightest stars in the sky, in the constellation Orion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shiner"
+    }
    }
   },
   {
@@ -274,6 +842,45 @@
    "clue": {
     "text": "On numerous occasions the right to hold court is used",
     "enumeration": "3"
+   },
+   "solution": "SOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the right to hold court",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "on marks the words that the letters rest upon, so look along them for an unbroken run"
+      },
+      {
+       "text": "is used",
+       "at": 46,
+       "note": "is used says that only some of the letters printed are employed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "numerous occasions",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord frequently exercises his judicial privilege.",
+     "walkthrough": "The definition sits in the middle of the clue, with the wordplay on both sides of it.",
+     "definitionFit": "In old English law it was a lord's privilege of holding a local tribunal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -287,6 +894,55 @@
    "clue": {
     "text": "People lose their head, go mad and run away",
     "enumeration": "5"
+   },
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "run away",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "go mad",
+       "at": 24,
+       "note": "to go mad is to become deranged, so the letters are thrown out of their usual arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lose their head",
+         "at": 7,
+         "note": "a word's head is its first letter, and here that is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "People",
+         "at": 0,
+         "note": "these letters are used as they are printed"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd panics, goes berserk and flees.",
+     "definitionFit": "Lovers who do this leave home secretly to marry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -300,6 +956,45 @@
    "clue": {
     "text": "A strait, i.e., a narrow channel with no end",
     "enumeration": "3"
+   },
+   "solution": "GAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A strait",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no end",
+       "at": 33,
+       "note": "with no end says that the final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a narrow channel",
+       "at": 16,
+       "gives": "GATE",
+       "note": "a gate can be a narrow passage or opening, including one that water passes through"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geographer explains that a certain sea passage goes on for ever.",
+     "walkthrough": "'With no end' sounds like endless length, but it trims a word.",
+     "definitionFit": "This word of Dutch or Norse origin names a narrow passage of water, as between sandbanks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -312,7 +1007,8 @@
    "length": 9,
    "clue": {
     "text": "Keats"
-   }
+   },
+   "solution": "SACRIFICE"
   },
   {
    "number": 36,
@@ -325,6 +1021,61 @@
    "clue": {
     "text": "Scottish not in use, we hear? That's sloth",
     "enumeration": "4"
+   },
+   "solution": "UNAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sloth",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "UU",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 21,
+         "note": "we hear means that a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "use",
+         "at": 16,
+         "gives": "USE",
+         "note": "said aloud, this verb sounds like the plural name of a letter, so write that letter twice"
+        }
+       ]
+      },
+      {
+       "words": "Scottish not",
+       "at": 0,
+       "gives": "NA",
+       "note": "na is a Scots form of not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laziness, one is told, is a word Scots never employ.",
+     "walkthrough": "The 'sloth' is the animal, not the sin.",
+     "definitionFit": "It is the two-toed South American tree-dweller, an animal famous for moving slowly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sloth"
+    }
    }
   },
   {
@@ -338,7 +1089,8 @@
    "clue": {
     "text": "Milton",
     "printedTwice": true
-   }
+   },
+   "solution": "FERN"
   },
   {
    "number": 39,
@@ -350,7 +1102,8 @@
    "length": 5,
    "clue": {
     "text": "Gilbert"
-   }
+   },
+   "solution": "FIERY"
   },
   {
    "number": 42,
@@ -363,7 +1116,8 @@
    "clue": {
     "text": "Milton",
     "printedTwice": true
-   }
+   },
+   "solution": "MINCE"
   },
   {
    "number": 45,
@@ -376,6 +1130,42 @@
    "clue": {
     "text": "Funny name for 'Beatle' haircut!",
     "enumeration": "4"
+   },
+   "solution": "MANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Beatle' haircut!",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Funny",
+       "at": 0,
+       "note": "funny can mean odd or peculiar, so the letters are put in an odd arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name",
+       "at": 6,
+       "note": "these letters are used as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has found a comical title for a pop star's mop-top.",
+     "walkthrough": "The puzzle appeared in the 1960s, when the Beatles' long hair was much remarked on.",
+     "definitionFit": "The pop group's hair was thought so long and shaggy that it suggested a lion's or a horse's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Funny"
+    }
    }
   },
   {
@@ -389,6 +1179,60 @@
    "clue": {
     "text": "Old dwarfs put back after Turkish officer",
     "enumeration": "6"
+   },
+   "solution": "AGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old dwarfs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turkish officer",
+       "at": 26,
+       "gives": "AGA",
+       "note": "an aga was a commander in the Ottoman Empire"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 15,
+         "note": "back tells you to read a piece in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 11,
+         "gives": "SET",
+         "note": "to set something down is to put it there"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly little people are returned to their places behind an Ottoman commander.",
+     "walkthrough": "'Old' marks an obsolete sense of the word, not the age of the dwarfs.",
+     "definitionFit": "Shakespeare used the word for tiny people, from the little figures cut in gemstones for seals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -401,7 +1245,8 @@
    "length": 6,
    "clue": {
     "text": "Marlowe"
-   }
+   },
+   "solution": "PIANOS"
   },
   {
    "number": 48,
@@ -413,7 +1258,8 @@
    "length": 9,
    "clue": {
     "text": "Lear"
-   }
+   },
+   "solution": "NOURISHED"
   },
   {
    "number": 49,
@@ -426,6 +1272,45 @@
    "clue": {
     "text": "Is lost in evil destiny; was painful for Spenser",
     "enumeration": "5"
+   },
+   "solution": "TYNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was painful for Spenser",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "lost in evil",
+       "at": 3,
+       "note": "lost says that some letters go missing, and evil that the rest are in a bad arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "destiny",
+       "at": 16,
+       "note": "these letters are used as they are printed"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doomed soul goes astray, to the distress of an Elizabethan poet.",
+     "walkthrough": "'For Spenser' marks a word found in the poet's work, not something he suffered.",
+     "definitionFit": "In Spenser's verse this verb, also spelt with an I, means smarted or hurt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spenser"
+    }
    }
   },
   {
@@ -439,7 +1324,8 @@
    "clue": {
     "text": "Shakespeare",
     "printedTwice": true
-   }
+   },
+   "solution": "TIRESIAS"
   },
   {
    "number": 1,
@@ -451,7 +1337,8 @@
    "length": 5,
    "clue": {
     "text": "Shelley"
-   }
+   },
+   "solution": "KITES"
   },
   {
    "number": 2,
@@ -463,7 +1350,8 @@
    "length": 9,
    "clue": {
     "text": "Burns"
-   }
+   },
+   "solution": "NORWEGIAN"
   },
   {
    "number": 3,
@@ -476,6 +1364,51 @@
    "clue": {
     "text": "Soften up a mitre",
     "enumeration": "5"
+   },
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mitre",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down light, up means that the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soften",
+         "at": 0,
+         "gives": "RAIT",
+         "note": "to rait, a form of 'ret', is to soften flax or hemp by soaking it"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop's stiff headgear needs to be made more supple.",
+     "walkthrough": "'Soften up' looks like one verb; only 'soften' is the verb, and 'up' is a direction.",
+     "definitionFit": "The triple crown worn by popes is, like a bishop's hat, ceremonial church headgear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -489,6 +1422,40 @@
    "clue": {
     "text": "Here's a fastening. Thanks, chief!",
     "enumeration": "4"
+   },
+   "solution": "TACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fastening",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thanks",
+       "at": 20,
+       "gives": "TA",
+       "note": "ta is an informal British word for thank you"
+      },
+      {
+       "words": "chief",
+       "at": 28,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underling politely hands the boss a clip.",
+     "walkthrough": "The word is found in the King James Bible's description of the tabernacle curtains.",
+     "definitionFit": "In the Bible it is a clasp or hook that joins curtains together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chief"
+    }
    }
   },
   {
@@ -502,7 +1469,8 @@
    "clue": {
     "text": "Shakespeare",
     "printedTwice": true
-   }
+   },
+   "solution": "EFT"
   },
   {
    "number": 6,
@@ -515,6 +1483,51 @@
    "clue": {
     "text": "What's left after distillation of turpentine is pink and and slightly tacky",
     "enumeration": "5"
+   },
+   "solution": "ROSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left after distillation of turpentine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pink",
+       "at": 48,
+       "gives": "ROSE",
+       "note": "rose is a shade of pink"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "slightly",
+         "at": 61,
+         "note": "slightly means only to a small degree, so take just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tacky",
+         "at": 70
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist inspects the sticky coloured residue in the flask.",
+     "walkthrough": "The word is a Scots form of 'rosin'.",
+     "definitionFit": "Rosin, of which this is a Scots form, is the solid residue when the oil has been boiled off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slightly"
+    }
    }
   },
   {
@@ -528,6 +1541,58 @@
    "clue": {
     "text": "Pardon me. Turned in your score, Jock?",
     "enumeration": "5"
+   },
+   "solution": "REMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pardon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your score, Jock",
+       "at": 21,
+       "gives": "RIT",
+       "note": "rit is a Scots word for a scratch or scored line, and Jock is a nickname for a Scotsman"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turned",
+         "at": 11,
+         "note": "turned means facing the other way, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite official asks a Scottish player whether he has handed over his card.",
+     "walkthrough": "'Pardon me' looks like one polite phrase, but the two words do separate jobs, and the 'score' is a scratch.",
+     "definitionFit": "To forgive sins or a debt is to let them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -541,6 +1606,41 @@
    "clue": {
     "text": "Atlas, for instance, essential for the complete navigator",
     "enumeration": "4"
+   },
+   "solution": "ETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atlas, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "essential for",
+       "at": 21,
+       "note": "something essential is at the very heart of a thing, so look within the words for an unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the complete navigator",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No fully equipped sailor should be without a book of maps.",
+     "walkthrough": "'Atlas' wants to be the book of maps; it is the figure of Greek myth who held up the sky.",
+     "definitionFit": "It is an old word for a giant, and the Titan who bore the heavens was one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Atlas"
+    }
    }
   },
   {
@@ -553,7 +1653,8 @@
    "length": 6,
    "clue": {
     "text": "Crashaw"
-   }
+   },
+   "solution": "GILPIN"
   },
   {
    "number": 10,
@@ -566,7 +1667,8 @@
    "clue": {
     "text": "Shakespeare",
     "printedTwice": true
-   }
+   },
+   "solution": "LETTERED"
   },
   {
    "number": 11,
@@ -579,6 +1681,42 @@
    "clue": {
     "text": "It's beefy — with second half first it's a whopper!",
     "enumeration": "6"
+   },
+   "solution": "LIEBIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's beefy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "with second half first",
+       "at": 13,
+       "note": "with second half first says that the two halves of the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's a whopper",
+       "at": 36,
+       "gives": "BIGLIE",
+       "note": "a whopper is an outrageous untruth, so two words, 'big' and 'lie'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge steak looks even larger when you start from the other end.",
+     "walkthrough": "The 'whopper' is a falsehood, not a huge portion.",
+     "definitionFit": "This extract of beef was named after the German chemist who devised it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whopper"
+    }
    }
   },
   {
@@ -591,7 +1729,8 @@
    "length": 9,
    "clue": {
     "text": "Milton"
-   }
+   },
+   "solution": "REJOICING"
   },
   {
    "number": 17,
@@ -604,6 +1743,53 @@
    "clue": {
     "text": "Sides close perhaps? No, dead equal here",
     "enumeration": "9"
+   },
+   "solution": "ISOSCELES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "equal here",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps suggests other possibilities, so the letters can take another arrangement"
+      },
+      {
+       "text": "No",
+       "at": 21,
+       "note": "no says that what follows is absent and has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sides close",
+       "at": 0,
+       "note": "these letters are used as they are printed"
+      },
+      {
+       "words": "dead",
+       "at": 25,
+       "gives": "D",
+       "note": "D is the abbreviation for dead or died"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two teams seem nearly level in a match, but in fact there is nothing between them.",
+     "walkthrough": "'Dead equal' belongs together on the surface, but 'dead' is part of the wordplay. The 'sides' are those of a triangle, not teams.",
+     "definitionFit": "The word describes a triangle in which two sides have the same length."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sides"
+    }
    }
   },
   {
@@ -617,6 +1803,51 @@
    "clue": {
     "text": "A hindrance put up — by a spider?",
     "enumeration": "4"
+   },
+   "solution": "TELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by a spider?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 12,
+       "note": "in a down light, put up means that the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "hindrance",
+         "at": 2,
+         "gives": "LET",
+         "note": "a let is an old word for an obstruction, as in 'without let or hindrance'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some eight-legged creature has erected an obstacle.",
+     "walkthrough": "The word is the Latin for a web, used in anatomy for web-like tissue.",
+     "definitionFit": "It is a web or web-like structure, which is what the eight-legged creature spins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hindrance"
+    }
    }
   },
   {
@@ -630,6 +1861,63 @@
    "clue": {
     "text": "Setting us up with buzzard eggs — that's brilliant",
     "enumeration": "9"
+   },
+   "solution": "SUPERNOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's brilliant",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Setting",
+         "at": 0,
+         "note": "setting means placing, and it leads on to the word that gives the direction"
+        },
+        {
+         "text": "up",
+         "at": 11,
+         "note": "in a down light, up means that the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "buzzard",
+       "at": 19,
+       "gives": "PERN",
+       "note": "a pern is a honey buzzard"
+      },
+      {
+       "words": "eggs",
+       "at": 27,
+       "gives": "OVA",
+       "note": "ova is the plural of ovum, an egg cell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to be supplied with a bird of prey's clutch.",
+     "walkthrough": "'Brilliant' is meant literally here: shining with great light.",
+     "definitionFit": "An exploding star can for a time outshine a whole galaxy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brilliant"
+    }
    }
   },
   {
@@ -642,7 +1930,8 @@
    "length": 8,
    "clue": {
     "text": "Tennyson"
-   }
+   },
+   "solution": "ARGUMENT"
   },
   {
    "number": 26,
@@ -655,6 +1944,48 @@
    "clue": {
     "text": "And not as a rule without mum",
     "enumeration": "3"
+   },
+   "solution": "NOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 18,
+       "note": "without means lacking, so the letters that follow are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as a rule",
+       "at": 8,
+       "gives": "NORMA",
+       "note": "a norma is a rule or standard, from the Latin for a carpenter's square"
+      },
+      {
+       "words": "mum",
+       "at": 26,
+       "gives": "MA",
+       "note": "ma is a short word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The children seldom go out alone, their mother being nearly always there.",
+     "walkthrough": "'Not as a rule' looks like one phrase meaning 'seldom'; cut it after 'not'.",
+     "definitionFit": "The conjunction adds a second negative, as in 'he did not eat, and he did not drink'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -668,6 +1999,53 @@
    "clue": {
     "text": "The old bring back the following briefly: Abyssinian cereal",
     "enumeration": "4"
+   },
+   "solution": "TEFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abyssinian cereal",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back tells you to read a piece in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The old bring",
+         "at": 0,
+         "gives": "FET",
+         "note": "fet is an obsolete form of 'fetch', to bring"
+        }
+       ]
+      },
+      {
+       "words": "the following briefly",
+       "at": 19,
+       "gives": "F",
+       "note": "F is an abbreviation for following, as in page references"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pensioners return from Africa with a little grain.",
+     "walkthrough": "'The old' looks like elderly people; it marks an obsolete verb.",
+     "definitionFit": "It is the grass grown for its grain in Ethiopia, formerly called Abyssinia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -681,7 +2059,8 @@
    "clue": {
     "text": "Shakespeare",
     "printedTwice": true
-   }
+   },
+   "solution": "OCEANS"
   },
   {
    "number": 34,
@@ -694,6 +2073,51 @@
    "clue": {
     "text": "Tawny gnu disturbed piebald pony",
     "enumeration": "6"
+   },
+   "solution": "TANGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piebald pony",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tawny",
+       "at": 0,
+       "gives": "TAN",
+       "note": "tan is a yellowish-brown colour"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 10,
+         "note": "disturbed means upset or unsettled, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gnu",
+         "at": 6,
+         "note": "these letters are used as they are printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brown antelope startled a small patchy horse.",
+     "definitionFit": "It is a small, sturdy horse of Tibet and Bhutan with patches of colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
    }
   },
   {
@@ -707,6 +2131,62 @@
    "clue": {
     "text": "Evil-smelling fish's head — a strange diet!",
     "enumeration": "5"
+   },
+   "solution": "FETID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evil-smelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 21,
+         "note": "a word's head is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fish's",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 30,
+         "note": "strange means odd or unusual, so the letters are put in an unusual arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diet",
+         "at": 38,
+         "note": "these letters are used as they are printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been living on rotting cod's heads, which is a peculiar way to eat.",
+     "definitionFit": "Stagnant water or rotten food that gives off a foul stench is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -720,6 +2200,41 @@
    "clue": {
     "text": "Mad Irish poet",
     "enumeration": "5"
+   },
+   "solution": "RISHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mad",
+       "at": 0,
+       "note": "mad means deranged, so the letters are put out of their usual arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irish",
+       "at": 4,
+       "note": "these letters are used as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crazy writer of verse hails from Dublin.",
+     "walkthrough": "The definition is a Hindu figure, whatever the nationality suggested by the clue.",
+     "definitionFit": "In Hindu tradition it is an inspired sage, such as those who composed the Vedic hymns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irish"
+    }
    }
   },
   {
@@ -733,6 +2248,57 @@
    "clue": {
     "text": "Leaders of individual mosques at Muslim services",
     "enumeration": "5"
+   },
+   "solution": "IMAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaders of individual mosques at Muslim services",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Leaders of",
+       "at": 0,
+       "note": "the leaders of words are the letters that stand at their front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "individual",
+       "at": 11
+      },
+      {
+       "words": "mosques",
+       "at": 22
+      },
+      {
+       "words": "at",
+       "at": 30
+      },
+      {
+       "words": "Muslim",
+       "at": 33
+      },
+      {
+       "words": "services",
+       "at": 40
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "These are the people who conduct prayers in Islam.",
+     "walkthrough": "The whole clue serves as both the definition and the wordplay.",
+     "definitionFit": "These are the clerics who conduct the prayers of an Islamic congregation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaders"
+    }
    }
   },
   {
@@ -746,6 +2312,48 @@
    "clue": {
     "text": "Ferments once, certainly, with a small stone inside",
     "enumeration": "5"
+   },
+   "solution": "YESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ferments once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 45,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certainly",
+       "at": 15,
+       "gives": "YES",
+       "note": "certainly can be a reply that agrees to something"
+      },
+      {
+       "words": "a small stone",
+       "at": 31,
+       "gives": "ST",
+       "note": "ST is the abbreviation for stone, the British weight of 14 pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fruit drink with its pip left in will definitely go fizzy a single time.",
+     "walkthrough": "'Once' means formerly, marking an old spelling, and 'small' signals an abbreviation.",
+     "definitionFit": "It is an old spelling of the plural of the fungus that bakers and brewers use to start fermentation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -758,7 +2366,8 @@
    "length": 4,
    "clue": {
     "text": "Arnold"
-   }
+   },
+   "solution": "CARE"
   },
   {
    "number": 44,
@@ -783,6 +2392,42 @@
    "clue": {
     "text": "A corded cloth backing",
     "enumeration": "3"
+   },
+   "solution": "PER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 15,
+       "note": "backing means going into reverse, so the piece is read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "corded cloth",
+       "at": 2,
+       "gives": "REP",
+       "note": "rep is a fabric with a ribbed or corded surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor chooses ribbed material to line a garment.",
+     "walkthrough": "'A' looks like a mere article, but it is the whole definition.",
+     "definitionFit": "Both words mean 'for each', as in 'ten pounds a head'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   }
  ]
