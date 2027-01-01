@@ -12,9 +12,13 @@ each heading over them and its clues in the page's order, one heading to each ri
 (`headings` then has the one over the numbered clues).
 `cubes` is a block of cubes each drawn as its top and four sides, {"across": [["a", "b"], ["g", "h"]], "down": [...]}: the letters
 at the two ends of the words along its edges, top before bottom and left before right (`headings` has one over the edge words, the top faces and the cubes).
+`icosahedron` is its surface printed flat with two spirals of words, {"black": [[x, y], ...], "X": {"1": [x, y], ...}, "Y": {...}}:
+the black triangles, and those with a number in their upper part (X) and in their lower (Y), x in half sides from the left end of the bottom row
+of the belt (nets.Icosahedron). `headings` has the one over each list.
 `dodecahedron` is the net of one, {"ways": {"1": "clockwise", ...}}, the way each face's arrow goes (`dodecahedron_board`).
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
+import itertools
 import math
 import re
 from collections import Counter
@@ -30,7 +34,7 @@ import tiles
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
 #: The figures of figure_pages.py, by the key a row names each by.
 FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches", "football", "globe")
-READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", "circles", "cubes", *FIGURES}
+READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", "circles", "cubes", "icosahedron", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -361,6 +365,72 @@ def cubes(clues, preamble, grid, cols, rows, labels):
             "unclued": [{"cells": [{"x": x, "y": y} for x, y in run], "note": "Sides that two cubes share: letters of their words, and no word of their own"} for run in shared]}
 
 
+def icosahedron_board(spec):
+    """(the `points`, `cells` and `size` of an icosahedron's surface laid flat and its `blank` black triangles, and what is printed on it).
+    A cell is its triangle without the corners, where the page's numbers stand; the triangles are drawn."""
+    solid, high = nets.Icosahedron(), math.sqrt(3)
+    place = lambda x, y: [round(1.5 * x, 3), round(1.5 * y * high, 3)]
+    part = lambda a, b, f: tuple(p + (q - p) * f for p, q in zip(a, b, strict=True))
+    cells = {at: [tuple(place(*part(one, two, f))) for one, two in zip(q, q[1:] + q[:1], strict=True) for f in (1 / 3, 2 / 3)]
+             for at, q in solid.cells.items()}
+    points = sorted({q for corners in cells.values() for q in corners})
+    cols, rows = (max(at[k] for at in cells) + 1 for k in (0, 1))
+    wide, deep = ((min(q[k] for q in points) + max(q[k] for q in points)) / 2 for k in (0, 1))
+    spot = lambda x, y: [round(p - half, 3) for p, half in zip(place(x, y), (wide, deep), strict=True)]
+    drawn, sides = [], sorted({tuple(sorted(side)) for q in solid.cells.values() for side in itertools.combinations(q, 2)})
+    while sides:   # each line as far as it goes
+        one, two = sides.pop(0)
+        step = two[0] - one[0], two[1] - one[1]
+        while (on := (two, (two[0] + step[0], two[1] + step[1]))) in sides:
+            sides.remove(on)
+            two = on[1]
+        drawn.append({"points": [spot(*one), spot(*two)], "width": "thin"})
+    black = {tuple(at) for at in spec["black"]}
+    drawn += [{"points": [spot(*q) for q in solid.cells[at]], "closed": True, "fill": "black"} for at in sorted(black) if at in cells]
+    for name, ends in POLES.items():
+        drawn += [{"words": name, "at": spot(x, y + off), "size": 1.1} for (x, y), off in zip(ends, (-.4, .4), strict=True)]
+        for number, at in spec[name].items():
+            # the upper part of a triangle is its point or the left end of the side on top, the lower its left end or the point below
+            corner = min(solid.cells[tuple(at)], key=lambda q: (q[1] if name == "X" else -q[1], q[0]))
+            drawn.append({"words": number, "at": spot(*part(corner, [sum(axis) / 3 for axis in zip(*solid.cells[tuple(at)], strict=True)], .3)), "size": 0.42})
+    blank = ["".join("o" if (x, y) in black else "." for x in range(cols)) for y in range(rows)]
+    return {"points": [list(q) for q in points], "size": [cols, rows], "blank": blank,
+            "cells": [{"at": list(at), "corners": [points.index(q) for q in corners]} for at, corners in cells.items()]}, drawn
+
+
+#: The two points of the solid that each axis goes through, (x, y) on the page, the upper first.
+POLES = {"X": ((6, 0), (27, 9)), "Y": ((9, 3), (24, 6))}
+
+
+def icosahedron(clues, preamble, grid):
+    """Two lists of words end to end, each down a spiral of triangles round its own axis: X clockwise with its numbers in the upper part of
+    a triangle, Y anticlockwise with its numbers in the lower. Each number printed must stand where the counts before it put it."""
+    for what, said in {"that the diagram is an icosahedron laid flat": nets.ICOSAHEDRON.pattern,
+                       "which way each spiral goes": r"\bX\s*&\s*Y\s+clues\b.*\bspiral\s+paths,\s+respectively\s+clockwise\s+and\s+anti-?clockwise\b",
+                       "how a spiral goes down": r"\bdropping\s+from\s+level\s+to\s+level\s+through\s+the\s+appropriate\s+bases\b",
+                       "which numbers are whose": r"\bupper\s+part\s+of\s+a\s+triangle\s+to\s+the\s+X\b.*\blower\s+part\s+of\s+a\s+triangle\s+to\s+the\s+Y\b"}.items():
+        if not re.search(said, preamble, re.IGNORECASE | re.DOTALL):
+            raise Held(f"the preamble does not say {what}")
+    spec, heads, solid = grid["icosahedron"], headings(grid, 2), nets.Icosahedron()
+    black, entries, lists = {tuple(at) for at in spec["black"]}, [], []
+    same_names(clues, [f"{n}{more}" for name, more in (("X", ""), ("Y", "-2")) for n in spec[name]])
+    for head, name, more in zip(heads, POLES, ("", "-2"), strict=True):
+        at = {number: tuple(cell) for number, cell in spec[name].items()}
+        if list(at) != [str(n) for n in range(1, len(at) + 1)] or not set(at.values()) <= set(solid.cells) - black:
+            raise Held(f"the {name} numbers are not 1, 2, 3 ... each in a white triangle")
+        run, done = solid.spiral(at["1"], POLES[name][0], name == "X", black), 0
+        for number, cell in at.items():
+            text, long = worded(clues[number + more]), total(clues[number + more][1])
+            if run[done:done + 1] != [cell]:
+                raise Held(f"{name} {number} is printed at {cell}, and the counts before it end before {run[done:done + 1]}")
+            entries.append(light(len(entries) + 1, "across", run[done:done + long], text, label=number))
+            done += long
+        if done != len(run) or set(run) != set(solid.cells) - black:
+            raise Held(f"the {name} clues count {done} letters, and the spiral has {len(run)} of {len(solid.cells) - len(black)} triangles")
+        lists.append({"heading": head, "lights": [f"{e['number']}-across" for e in entries[-len(at):]], **({"renumbered": True} if more else {})})
+    return {"entries": entries, "clueGroups": lists, "drawn": icosahedron_board(spec)[1]}
+
+
 def cells_of(grid, cols, rows):
     """The cells of the board a row types."""
     return set(tiles.corners({k: v for k, v in grid.items() if k not in READ_ONLY and k != "doc"}, cols, rows))
@@ -490,7 +560,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "cubes", *REELS, *FIGURES} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "cubes", "icosahedron", *REELS, *FIGURES} & set(grid))
 
 
 #: The one net of a dodecahedron the page prints, as (face, the way its next lies, next): 2 hangs under 1, 2 to 6 stand in a row with their
@@ -706,6 +776,8 @@ def tiled_puzzle(typed, grid, pid=None):
     made = triangle_board(grid["triangles"])[0] if "triangles" in grid else {}
     if "dodecahedron" in grid:
         made = dodecahedron_board((grid["dodecahedron"] or {}).get("ways") or {})[0]
+    if "icosahedron" in grid:
+        made = icosahedron_board(grid["icosahedron"])[0]
     try:
         reel = reel_board(grid)
         figure = figure_pages.board_of(grid)
@@ -737,6 +809,8 @@ def tiled_puzzle(typed, grid, pid=None):
             body = boxes(clues, preamble, grid, cols, rows)
         elif "cubes" in grid:
             body = cubes(clues, preamble, grid, cols, rows, labels)
+        elif "icosahedron" in grid:
+            body = icosahedron(clues, preamble, grid)
         elif "rounds" in grid:
             body = rounds(clues, preamble, grid, cols, rows, [labels, *others])
         else:

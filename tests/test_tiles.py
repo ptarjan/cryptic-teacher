@@ -20,6 +20,7 @@ import puzzle_schema
 import drawn_art
 import groups
 import line_squares
+import nets
 import open_grid
 import tiled_pages
 import tiles
@@ -440,5 +441,27 @@ for what, page, held in (("words that go round no triangle", triangles_page(("NO
                          ("a printed number with no clue", {**unsolved, "squareLabels": [["", "9", ""], ["", "", ""]]}, "printed numbers with no clue"),
                          ("a clue not said to have three answers", {**unsolved, "offGrid": [{"label": "1", "clue": {"text": "x"}}]}, "`answers` 3")):
     check(f"{what} is refused", any(held in f for f in iso(page)), iso(page))
+
+# An icosahedron's surface laid flat, two spirals of words round it (Listener 2443).
+solid = nets.Icosahedron()
+check("each side of the folded triangles is two triangles'", len(solid.cells) == 180 and {len(two) for two in solid.sides.values()} == {2} and len(solid.sides) == 270)
+dark = {(16, 4), (17, 4)}
+spiral = solid.spiral((6, 0), (6, 0), True, dark)
+check("a clockwise spiral goes round the top to the left, over the edges of the page, and down through a base",
+      spiral[:7] == [(6, 0), (30, 0), (24, 0), (18, 0), (12, 0), (12, 1), (11, 1)] and len(set(spiral)) == 178 and not dark & set(spiral), spiral[:7])
+flat = ("The puzzle is constructed on the surface of an icosahedron, flattened in the diagram. Answers to the X & Y clues follow continuous spiral paths, respectively "
+        "clockwise and anti-clockwise, round the axes XX and YY, dropping from level to level through the appropriate bases of triangles. Numbers in the diagram refer, "
+        "in the upper part of a triangle to the X clues and in the lower part of a triangle to the Y.")
+folds = {"shape": "tiles", "headings": ["X", "Y"], "icosahedron": {"black": [[16, 4], [17, 4]], "X": {"1": [6, 0], "2": [11, 1]}, "Y": {"1": [8, 2], "2": [6, 2]}}}
+spun = {"1": ("Clue X", "6"), "2": ("Clue Xx", "172"), "1-2": ("Clue Y", "9"), "2-2": ("Clue Yy", "169")}
+body, why = tiled(spun, flat, folds)
+check("each word runs on down its spiral from its number", not why and [(e["label"], groups.cells(e)[0], e["length"]) for e in body["entries"]]
+      == [("1", (6, 0), 6), ("2", (11, 1), 172), ("1", (8, 2), 9), ("2", (6, 2), 169)], why)
+check("the second list counts from 1 again", not why and [g.get("renumbered") for g in body["clueGroups"]] == [None, True])
+check("a light goes on over a side of the solid only where the preamble says the page is one", not why and not tiles.faults(body)
+      and any("share no side" in f for f in tiles.faults({**body, "preamble": "Triangles."})))
+check("a number that is not where the counts put it is refused", "X 2 is printed at (11, 1)" in (tiled({**spun, "1": ("Clue X", "5"), "2": ("Clue Xx", "173")}, flat, folds)[1] or ""))
+check("a spiral with triangles left over is refused", "count 177 letters" in (tiled({**spun, "2": ("Clue Xx", "171")}, flat, folds)[1] or ""))
+check("a page that does not say which way the spirals go is refused", "which way each spiral goes" in (tiled(spun, flat.replace("clockwise", "round"), folds)[1] or ""))
 
 sys.exit(1 if fails else 0)

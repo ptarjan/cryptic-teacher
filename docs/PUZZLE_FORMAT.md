@@ -2354,6 +2354,8 @@ tree.
     are `o` in `blank`. A cell in no light with a `squareLabels` number holds that number alone, one with none is black, and a
     white empty one is an `unclued` light of one square. Two cells one after the other in a light share a side, whole or in
     part, and so do the two of a bar: a brick's bar over half its edge is `[x, y, u, v]` with the brick it touches there.
+    Where the preamble says the page is a solid laid flat ("constructed on the surface of an icosahedron, flattened in the diagram",
+    Listener 2443), a light may also go on over a side of the solid that the page prints in two places.
     The puzzle's own `bars` are not used. `net` names the tiling:
     - `crossed`: numbers in squares at every odd row and column, and lines from their corners that cross at 45 degrees midway between
       four of them. The six-sided cells between are at (odd, even) and (even, odd), nothing at (even, even), and rows and

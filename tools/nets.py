@@ -197,6 +197,71 @@ def cubes_apart(puzzle, a, b):
     return sorted(abs(p - q) for p, q in zip(a, b)) == [0, 2] and bool(CUBES.search(puzzle.get("preamble") or ""))
 
 
+#: "The puzzle is constructed on the surface of an icosahedron, flattened in the diagram" (Listener 2443).
+ICOSAHEDRON = re.compile(r"\bconstructed\s+on\s+the\s+surface\s+of\s+an\s+icosahedron\b[^.]*\bflattened\b", re.IGNORECASE)
+
+
+class Icosahedron:
+    """The twenty faces of an icosahedron, each side cut in three: five faces point up out of a belt of ten, and five hang down from it.
+    `cells` is {(x, y): its three corners, clockwise on the page}, x counted in half sides; the corners are points (x, y) of the page,
+    and `folded` is the point of the solid that one is, which the page prints up to five times."""
+    def __init__(self):
+        self.cells = {}
+        for y in range(9):
+            faces = [(6 + 6 * i, y) for i in range(5)] if y < 3 else [(3 + 6 * i, 8 - y) for i in range(5)]
+            for x in range(6 - y, 36 - y) if 3 <= y < 6 else [x for middle, half in faces for x in range(middle - half, middle + half + 1)]:
+                self.cells[x, y] = [(x - 1, y), (x + 1, y), (x, y + 1)] if (x + y) % 2 else [(x, y), (x + 1, y + 1), (x - 1, y + 1)]
+        self.sides = {}
+        for at, corners in self.cells.items():
+            for side in itertools.combinations(map(self.folded, corners), 2):
+                self.sides.setdefault(frozenset(side), []).append(at)
+
+    @staticmethod
+    def folded(point):
+        x, y = point
+        if 3 <= y <= 6:
+            return (x - (6 - y)) % 30, y   # the belt's two ends meet
+        k, middle = (y, 6) if y < 3 else (9 - y, 3)   # one of the five faces round a point, which is that point `k` steps off
+        face = min(range(5), key=lambda i: abs(x - middle - 6 * i))
+        return ((face * 2 * k + x - middle - 6 * face + k) % (10 * k) if k else 0), y
+
+    def beyond(self, at, *corners):
+        """The cell over the side of `at` between two of its corners, on the solid."""
+        one, two = self.sides[frozenset(map(self.folded, corners))]
+        return two if at == one else one
+
+    def spiral(self, start, pole, clockwise, black):
+        """The cells from `start` round the corner `pole`, seen from outside: round each level until a black cell or the level's first
+        stands in the way, then over the base of the last to the level below, as long as there is one."""
+        far, todo = {self.folded(pole): 0}, [self.folded(pole)]
+        for one in todo:   # how many sides each point is from the pole
+            for side in self.sides:
+                for two in side - {one} if one in side else ():
+                    if two not in far:
+                        far[two] = far[one] + 1
+                        todo.append(two)
+        run = [start]
+        while True:
+            at, corners = run[-1], self.cells[run[-1]]
+            away = [far[self.folded(q)] for q in corners]
+            odd = next(i for i in range(3) if away.count(away[i]) == 1)   # the corner over the base, or under it
+            tip, after, before = (corners[(odd + i) % 3] for i in range(3))
+            on_base = away[odd] == min(away)
+            on = self.beyond(at, tip, before if on_base == clockwise else after)
+            if on in run or on in black:
+                if not on_base or (on := self.beyond(at, after, before)) in run or on in black:
+                    return run
+            run.append(on)
+
+
+def folded_apart(puzzle, a, b):
+    """Whether `a` and `b` share a side of the solid that the page prints flat, and not one of the page's."""
+    if (puzzle.get("board") or {}).get("net") or not ICOSAHEDRON.search(puzzle.get("preamble") or ""):
+        return False
+    solid = Icosahedron()
+    return any({a, b} == set(pair) for pair in solid.sides.values())
+
+
 def globe(x, y, cols, rows, board):
     """Row 0 is the left map's pole and the rows after it its rings outwards, then the right map's rings inwards and its pole. A column
     is one stretch of longitude over both, and the next column lies anticlockwise on the left map and clockwise on the right."""
