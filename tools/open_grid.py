@@ -23,6 +23,7 @@ from operator import add, mul
 
 import barred_lights
 import entry_instructions
+import enumeration
 import full_squares
 import grid_parts
 import hexameters
@@ -677,6 +678,31 @@ def unread_letters(puzzle, letters, lines):
     return sorted((square for square, part in letters.items() if part and square not in used), key=lambda c: c[::-1])
 
 
+#: Each clue line leads to two whole lights of an `either` page, one across and one down, that share a square (Listener 2778).
+CROSSED_PAIRS = re.compile(r"\b(?:every|each) clue is in fact two clues side by side to two intersecting lights\b", re.I)
+
+
+def crossed_pairs(puzzle):
+    """Whether the preamble gives each line of an `either` page two lights that cross (CROSSED_PAIRS)."""
+    return way_of(puzzle) == "either" and bool(CROSSED_PAIRS.search(preamble_grants.stated(puzzle)))
+
+
+def pair_fault(puzzle, letters, item):
+    """What is wrong with a solved line of a crossed_pairs() page, or None. Its clue's two counts cut its answer in two, and somewhere
+    in the grid one part reads across and the other down through a square of it."""
+    counts, answer = enumeration.counts((item.get("clue") or {}).get("enumeration")), item["solution"]
+    if len(counts) != 2 or sum(counts) != len(answer):
+        return f"{answer} is not two answers of the counts its clue prints"
+
+    def places(word):
+        return [[{(x + k * dx, y + k * dy) for k in range(len(word))} for (x, y) in letters
+                 if all(letters.get((x + k * dx, y + k * dy)) == ch for k, ch in enumerate(word))] for dx, dy in ((1, 0), (0, 1))]
+
+    one, other = places(answer[:counts[0]]), places(answer[counts[0]:])
+    return None if any(a & b for way in (0, 1) for a in one[way] for b in other[1 - way]) else (
+        f"{answer[:counts[0]]} and {answer[counts[0]:]} do not read one across and one down through a square they share")
+
+
 def ignored_said(puzzle):
     """How many clues the preamble has the solver ignore for filling the grid (IGNORED), or None."""
     said = IGNORED.search(preamble_grants.stated(puzzle))
@@ -784,6 +810,9 @@ def plain_faults(puzzle):
         cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         out += kept_letters.cut_faults(puzzle, ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
                                        laid)
+    if crossed_pairs(puzzle):
+        return out + [f"openGrid: line {k}: {why}" for k, (item, _) in enumerate(lines, 1)
+                      if item.get("solution") and not unlaid(item) and (why := pair_fault(puzzle, letters, item))]
     unread = [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
               for k, (item, at) in enumerate(lines, 1)
               if item.get("solution") and not unlaid(item) and at != "drawn" and not any(

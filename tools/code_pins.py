@@ -1094,6 +1094,11 @@ STANDS = {
     # The keys named are those the results stand under.
     "b0c94777970f02de": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "0fbb2ffb145b0e25": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # open_grid reads a line's answer as two crossing lights on a page whose preamble says so (Listener 2778): a check of
+    # a solved page, no part of what these readers ask or keep. Reasoned, not measured on kept results. The keys named are
+    # those the results stand under.
+    "fd2167eac1969e30": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "8418f278a36e082a": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 

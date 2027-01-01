@@ -839,6 +839,9 @@ order of their lists (`open_grid.morse_faults`). The app draws a word's dots and
 same diagram with a list that has neither heading (Listener 3482), each line reading along a row or down a column; where its
 clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order. Where the list is in
 titled groups, each numbered from 1 up (Listener 1768), those numbers are the list's own and the diagram prints none.
+Where the preamble says that every clue is "two clues side by side to two intersecting lights" (Listener 2778: `open_grid.crossed_pairs`,
+no key), a line's `solution` is its two answers end to end as the clue has them, cut by the two counts it prints, one annotation does for
+both, and one of them reads across and the other down through a square they share.
 `{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042), but for a
 top row and a left column that `bars` cut off along their whole length (3683), whose squares are typed as the grid's, `#` where
 they would meet; where the preamble grants `fullSquares`, a square may take two letters that lines read both ways: a line
