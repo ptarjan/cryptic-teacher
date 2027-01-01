@@ -1492,6 +1492,11 @@ STANDS = {
     # that key, which hand_answers writes and no read or join does, and says what it said where the answers agree. Reasoned, not measured.
     "7d236646390f8661": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "8eba46324ec598d0": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # The outlines a solver draws round printed pieces (open_grid.outlines, lay_pentominoes, Listener 3685): asked only by hand_answers of a
+    # `pentominoes` page, one filed; pentomino_faults asks for its clues' sums only of a solved one, as
+    # does provenance.unprinted_lines. Reasoned, not measured.
+    "66b7a83ae042d61b": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "250bc8e25e74e537": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

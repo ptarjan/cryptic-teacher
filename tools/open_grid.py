@@ -37,6 +37,7 @@ import chess_lights
 import kept_letters
 import knight_tours
 import label_squares
+import lettered_sums
 import page_rules
 import preamble_grants
 import unclued_counts
@@ -3089,7 +3090,129 @@ def pentomino_faults(puzzle, lines, letters):
         out.append(f"openGrid: the digits are not the same in both mirrors: {odd[:3]}")
     if (said := DIFFERENT_DIGITS.search(puzzle["preamble"])) and len(held := {ch for ch in letters.values() if ch}) != number(said[1]):
         out.append(f"openGrid: the preamble counts {said[1]} different digits, and the grid has {len(held)}")
+    if not out and (why := fifth_powers_fault(puzzle, {item["label"]: item["solution"] for item in lines})):
+        out.append(f"openGrid: {why}")
     return out
+
+
+#: "EACH letter used in the clues represents a single digit raised to the power of five" (Listener 3685).
+FIFTH_POWERS = re.compile(r"\beach\s+letter\s+used\s+in\s+the\s+clues\s+represents\s+a\s+single\s+digit\s+raised\s+to\s+the\s+power\s+of\s+five\b", re.I)
+
+
+def fifth_powers_fault(puzzle, answers):
+    """Why no fifth powers of single digits, one for each letter, make the clues of a page that says FIFTH_POWERS come to `answers`
+    ({label: the number}), or None: some do, or the page says nothing of them."""
+    if not FIFTH_POWERS.search(preamble_grants.stated(puzzle)):
+        return None
+    sums = {item["label"]: item["clue"]["text"] for _, item in off_grid(puzzle)}
+    known = [{}]    # every value of the letters met so far that the sums so far allow
+    while sums:
+        label = min(sums, key=lambda name: len(set(re.findall("[a-z]", sums[name])) - known[0].keys()))
+        text = sums.pop(label)
+        fresh = sorted(set(re.findall("[a-z]", text)) - known[0].keys())
+        tried = ({**held, **dict(zip(fresh, powers))} for held in known for powers in product([n ** 5 for n in range(10)], repeat=len(fresh)))
+        known = [held for held in tried if str(lettered_sums.work(text, held)) == answers.get(label)]
+        if not known:
+            return f"{label}: no fifth powers of single digits make {text} come to {answers.get(label)} beside the other answers"
+    return None
+
+
+def sides_named(bars):
+    """{(the square left of or above it, "r" or "b")} of the sides that rows of `bars` make thick."""
+    return {((x, y), side) for y, row in enumerate(bars) for x, ch in enumerate(row) for side in "rb" if ch in (side, "+")}
+
+
+def piece_cut(puzzle, sides):
+    """([the squares of each piece], None) where the thick `sides` cut the lights of a `pentominoes` page into the pieces it prints, each turned
+    but not turned over, or (None, why). A side between a light and a square of no light is an edge, drawn or not."""
+    lit = {sq for e in puzzle["entries"] for sq in cells(e)}
+    todo, pieces = set(lit), []
+    while todo:
+        edge = [min(todo)]
+        piece = {edge[0]}
+        while edge:
+            x, y = edge.pop()
+            for to, side in (((x + 1, y), ((x, y), "r")), ((x - 1, y), ((x - 1, y), "r")), ((x, y + 1), ((x, y), "b")), ((x, y - 1), ((x, y - 1), "b"))):
+                if to in lit and to not in piece and side not in sides:
+                    piece.add(to)
+                    edge.append(to)
+        todo -= piece
+        pieces.append(piece)
+        x, y = min(piece, key=lambda sq: sq[::-1])
+        if not any(turned(piece) in ways for ways in printed_shapes(puzzle)):
+            return None, f"the outline round row {y + 1} column {x + 1} holds {len(piece)} squares that are no printed piece, turned but not turned over"
+    of = {sq: k for k, piece in enumerate(pieces) for sq in piece}
+    if loose := sorted((y, x, side) for (x, y), side in sides if (x, y) in of and of[x, y] == of.get((x + (side == "r"), y + (side == "b")))):
+        y, x, side = loose[0]
+        return None, f"row {y + 1} column {x + 1} {'right' if side == 'r' else 'below'} is a thick line inside a piece"
+    return pieces, None
+
+
+def outlines(puzzle, bars, unread=()):
+    """(the rows of `bars`, None) of the printed solution of a `pentominoes` page, whose outlines the solver draws: every bar the puzzle
+    prints is there, and they cut the grid into its pieces (piece_cut); or (None, why). `unread`: the sides the print leaves in doubt
+    ("row 2 column 4 below"), which those rules settle where one reading of them alone passes."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if not bars or [len(row) for row in bars] != [cols] * rows or not set("".join(bars)) <= set("rb+."):
+        return None, f"no outlines of {cols} by {rows} squares were read off the print"
+    doubt = set()
+    for name in unread:
+        found = re.fullmatch(r"row (\d+) column (\d+) (right|below)", name)
+        side = found and ((int(found[2]) - 1, int(found[1]) - 1), found[3][0])
+        if not side or not inside(side[0], (cols, rows)):
+            return None, f"{name!r} names no side of the grid"
+        doubt.add((side[0], "r" if side[1] == "r" else "b"))
+    if len(doubt) > 10:
+        return None, f"{len(doubt)} sides unread are too many to settle"
+    read, own = sides_named(bars) - doubt, sides_named(puzzle.get("bars") or ())
+    if lost := sorted(own - read - doubt):
+        (x, y), side = lost[0]
+        return None, f"the print lacks a bar of the puzzle: row {y + 1} column {x + 1} {'right' if side == 'r' else 'below'}"
+    good, why = [], None
+    for more in product((False, True), repeat=len(doubt)):
+        sides = read | {side for side, thick in zip(sorted(doubt), more) if thick}
+        if own <= sides:
+            pieces, fault = piece_cut(puzzle, sides)
+            why = why or fault
+            if pieces:
+                good.append(sides)
+    if len(good) != 1:
+        return None, f"{len(good)} readings of the {len(doubt)} unread sides cut the grid into the printed pieces" if doubt else why
+    return ["".join(".rb+"[(((x, y), "r") in good[0]) + 2 * (((x, y), "b") in good[0])] for x in range(cols)) for y in range(rows)], None
+
+
+def outlines_fault(puzzle, bars):
+    """Why `bars`, every one of them read, are not the outlines() of a `pentominoes` page, or None."""
+    return outlines(puzzle, bars)[1]
+
+
+def lay_pentominoes(puzzle, letters, told, bars):
+    """({line id: its `path`}, None) where the outlines `bars` put the answers `told` ({line id: ANSWER}) on the filled grid `letters`
+    ({square: digit}) in one way only, or (None, why): each printed piece is one outline, with just the digits of its clue's answer, and one the
+    page has in place is where it shows it; the clues' sums hold as well. Equal digits of a piece are taken row by row."""
+    pieces, why = piece_cut(puzzle, sides_named(bars))
+    if why:
+        return None, why
+    lines, shapes, at = list(off_grid(puzzle)), printed_shapes(puzzle), starts(puzzle)
+    if why := fifth_powers_fault(puzzle, {item["label"]: told[cid] for cid, item in lines}):
+        return None, why
+    fits = []
+    for (cid, item), ways in zip(lines, shapes):
+        here = [k for k, piece in enumerate(pieces) if turned(piece) in ways and Counter(map(letters.get, piece)) == Counter(told[cid])
+                and all(piece == shut_in(puzzle, sq) for sq in at[item["label"]])]
+        if not here:
+            return None, f"{item['label']}: no outline is its piece with the digits of {told[cid]}"
+        fits.append(here)
+    found = [()]
+    for here in fits:
+        found = [(*some, k) for some in found for k in here if k not in some][:1000]
+    if len(found) != 1 or len(pieces) != len(lines):
+        return None, f"the answers go into the outlines in {len(found) or 'no'} ways"
+    paths = {}
+    for (cid, _), k in zip(lines, found[0]):
+        left = sorted(pieces[k], key=lambda sq: sq[::-1])
+        paths[cid] = " ".join("{},{}".format(*left.pop(next(i for i, sq in enumerate(left) if letters[sq] == ch))) for ch in told[cid])
+    return paths, None
 
 
 #: What a `masonry` page says (Listener 3733): the clues of each row and column of a brick wall stand in order, and a column runs through

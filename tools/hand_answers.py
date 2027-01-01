@@ -1075,7 +1075,9 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     typed = dict(named_by_letters(puzzle, readings)[0]) if reads_apart(puzzle) else {}
     named = bool(typed)
     # the print of a maze the solver completes has its own walls beside the puzzle's
-    walls = maze_walls.walls_fault if maze_walls.stated(puzzle) else bars_fault
+    # and that of the pieces the solver puts together has their outlines
+    walls = maze_walls.walls_fault if maze_walls.stated(puzzle) else (
+        open_grid.outlines_fault if "openGrid" in puzzle and open_grid.way_of(puzzle) == "pentominoes" else bars_fault)
     why = not named and "bars" in puzzle and (walls(puzzle, bars) or count_fault(puzzle, altered))
     if why:
         return None, [], why
@@ -1410,7 +1412,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
     its own must name; of a `columnWords` or `openGrid` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}):
     an open grid's are all the runs between the bars of its printed solution (lines_entered), or read along the squares the page's
-    increments lead to (open_grid.stepped_lines), or along two knights' tours (knight_tours.lay).
+    increments lead to (open_grid.stepped_lines), or along two knights' tours (knight_tours.lay), or in the outlines of printed pieces
+    (open_grid.lay_pentominoes), where --bars may name sides `unread`.
     Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}}), `sources_of` --sources'
     ({number: {entry id: the entry whose clue it answers}}), by which each light is judged against the clue it answers."""
@@ -1436,12 +1439,22 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             out["refused"].append((pid, why))
             continue
         lines = Path(bars) / f"{puzzle['number']}.json" if bars else None
-        thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
+        print_bars = json.loads(lines.read_text()) if lines and lines.exists() else {}
+        thick, unread = print_bars.get("bars"), print_bars.get("unread") or []
         mine = (altered or {}).get(str(puzzle["number"])) or {}
         proofs, proved = (proofs_of or {}).get(str(puzzle["number"])), {}
         if "bars" in puzzle and (why := adopt_bars(puzzle, thick, url)):
             out["refused"].append((pid, why))
             continue
+        pentominoes = "openGrid" in puzzle and open_grid.way_of(puzzle) == "pentominoes"
+        if unread and not pentominoes:
+            out["refused"].append((pid, "--bars has sides unread, which only the outlines of printed pieces settle"))
+            continue
+        if pentominoes:     # the pieces it prints settle the sides the print leaves in doubt
+            thick, why = open_grid.outlines(puzzle, thick, unread)
+            if why:
+                out["refused"].append((pid, why))
+                continue
         if moved := (sources_of or {}).get(str(puzzle["number"])) or {}:
             if why := sources_fault(puzzle, moved):
                 out["refused"].append((pid, why))
@@ -1604,6 +1617,11 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 laid, why = knight_tours.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told,
                                              open_grid.cube_laid)
                 entered, paths = told, paths | (laid or {})
+            elif pentominoes:     # each answer's digits fill the piece its clue has, wherever the outlines put it
+                laid, why = open_grid.lay_pentominoes(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told, thick)
+                entered, paths = told, paths | (laid or {})
+                if open_grid.FIFTH_POWERS.search(preamble_grants.stated(puzzle)):       # a piece shows its digits in no order: the printed values give it
+                    summed = dict(told)
             else:
                 entered, why = lines_entered(puzzle, answers, told, thick)
                 if why and thick and handed_turns.stated(puzzle):      # the rule its print shows: answers turn at their own letters

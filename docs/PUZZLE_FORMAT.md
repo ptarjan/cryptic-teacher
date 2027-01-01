@@ -1425,6 +1425,11 @@ their squares in the order of the letters. One of these may have no `path`: its 
 `label`. An answer's five digits stand in its piece in any order, so its line's `path` gives their squares in the order of the digits.
 Pieces are turned, never turned over, and fill the grid once; one whose number the grid prints lies where its `bars` shut it in. What
 the preamble says of the filled grid proves it: the same in both mirrors, and so many different digits (`open_grid.pentomino_faults`).
+Where it says that each letter of the clues is a digit to the power of five, some such powers must make every sum come to its answer.
+A printed solution's outlines (`hand_answers.py --bars` with `--lines`) are the solver's work, so they need not be the puzzle's `bars`: they stand
+where they hold all of those and cut the grid into just the printed pieces, and each answer goes into the one outline that is its piece and has
+its digits (`open_grid.outlines`, `lay_pentominoes`). `"unread": ["row 2 column 4 below", ...]` beside the file's `bars` names the sides a blot
+covers, and they are settled only where one reading of them alone passes.
 `{"way": "arms"}` (3529): a board of hexagons (`tiles`), some grey (`marked`, shaded). A clue, labelled by a letter, is the side of a triangle
 opposite a grey cell, which takes the letter; its answer is the other two sides, each outwards from there in a straight line of white
 cells to the next grey cell or the edge, the second clockwise of the first, by 60 degrees from a grey cell on the edge and 120 elsewhere.
@@ -2902,7 +2907,8 @@ Other fields:
   light, no square of an `openGrid` or `columnWords` page and no number of the solution gives it: each was worked out, by the model named from its clue (Listener 529's rungs that are not entered) or as the `sum` its
   clue gives on the printed lights (Listener 1825's X, Y and Z, `tools/lettered_sums.py`; Listener 2023's lines, `tools/square_sums.py`; the X that ends Listener 3303's triads, `tools/root_triads.py`; worked out again on every check). Of a line
   entered altered it is the word altered `from`; the letters entered are the print's (Listener 2140). On a page that
-  sorts its letters into diagrams it is every line: the print shows each diagram's letters, and how an answer mixes them is the model's (Listener 2657). `tools/hand_answers.py --grids`
+  sorts its letters into diagrams it is every line: the print shows each diagram's letters, and how an answer mixes them is the model's (Listener 2657). So is every line of a
+  `pentominoes` page: a piece shows its digits in no order, and the number is the `sum` its clue gives on the printed letter values (Listener 3685). `tools/hand_answers.py --grids`
   writes it over a model's solve, from `provenance.unprinted_lines`, and `provenance.check` refuses a key with such a line unmarked. `unknown` is a model whose name
   was not kept (Listeners 2140, 2361, 3367).
 - A puzzle whose preamble has clashes "resolved symbolically within the squares" prints a sign in each such square (Listener 3300's crossed

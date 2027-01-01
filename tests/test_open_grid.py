@@ -14,6 +14,7 @@ import full_squares
 import groups
 import open_grid
 import place_lines
+import provenance
 import puzzle_integrity
 import puzzle_io
 import puzzle_paths
@@ -2025,6 +2026,66 @@ def test_the_digits_of_each_answer_fill_its_pentomino_and_the_grid_is_the_same_i
     assert "one piece (`figures` of kind `piece`) of that `name`" in " / ".join(open_grid.faults(fewer))
     bare = {k: v for k, v in good.items() if k != "bars"}
     assert "the squares shut in at 2 are not its piece" in " / ".join(open_grid.faults(bare))
+
+
+CUT = [".+rb.", "rb.+.", ".rr.."]     # the outlines of the three pieces of pentominoes()
+
+
+def undrawn():
+    """pentominoes() before it is solved, with its first piece alone in place."""
+    return {**pentominoes(), "bars": [".+...", "rb...", ".r..."], "squareLabels": [["1", "", "", "", ""], [""] * 5, [""] * 5]}
+
+
+def test_printed_outlines_stand_only_where_they_cut_the_grid_into_the_printed_pieces():
+    page = undrawn()
+    assert open_grid.outlines(page, CUT) == (CUT, None)
+    for y, row in enumerate(CUT):       # each side drawn that should not be, or not drawn that should
+        for x, ch in enumerate(row):
+            for side, inside in (("r", x < 4), ("b", y < 2)):
+                if inside:
+                    other = {".": side, side: ".", "+": "b" if side == "r" else "r"}.get(ch, "+")
+                    moved = [*CUT[:y], row[:x] + other + row[x + 1:], *CUT[y + 1:]]
+                    assert open_grid.outlines_fault(page, moved), (x, y, side)
+    assert "lacks a bar of the puzzle" in open_grid.outlines_fault(page, ["..rb.", "rb.+.", ".rr.."])
+    assert "no outlines of 5 by 3" in open_grid.outlines_fault(page, CUT[:2])
+
+
+def test_sides_a_print_leaves_unread_are_settled_by_the_one_reading_that_makes_the_pieces():
+    page = undrawn()
+    smudged = [".+r..", "rb.+.", ".rr.."]
+    assert open_grid.outlines(page, smudged, ["row 1 column 4 below", "row 1 column 3 below"]) == (CUT, None)
+    assert "0 readings of the 1 unread sides" in open_grid.outlines(page, smudged, ["row 1 column 3 below"])[1]
+    assert "names no side" in open_grid.outlines(page, smudged, ["row 9 column 1 below"])[1]
+
+
+def test_answers_go_into_the_outlines_that_hold_their_digits():
+    page, letters = undrawn(), {(x, y): ch for y, row in enumerate(("11111", "12121", "11111")) for x, ch in enumerate(row)}
+    told = {"1-offgrid": "11111", "2-offgrid": "12112", "3-offgrid": "11111"}
+    paths, why = open_grid.lay_pentominoes(page, letters, told, CUT)
+    assert why is None
+    assert paths["2-offgrid"] == "2,0 1,1 2,1 2,2 3,1"
+    assert set(paths["3-offgrid"].split()) == {"3,0", "4,0", "4,1", "4,2", "3,2"}
+    assert "2: no outline is its piece with the digits of 12111" in open_grid.lay_pentominoes(page, letters, {**told, "2-offgrid": "12111"}, CUT)[1]
+    assert "1: no outline" in open_grid.lay_pentominoes(page, {**letters, (0, 0): "2"}, told, CUT)[1]
+    loose = {**page, "squareLabels": [[""] * 5] * 3}
+    assert "in 2 ways" in open_grid.lay_pentominoes(loose, letters, told, CUT)[1]
+
+
+def test_a_piece_shows_no_order_so_its_answer_is_marked_worked_out():
+    page = pentominoes()
+    lines = {cid: "sum" for cid, _ in groups.off_grid(page)}
+    assert provenance.unprinted_lines(page) == list(lines)
+    said = lambda marks: [f for f in provenance.check({**page, "solutions": {"origin": "published", **marks}}) if "workedOut" in f]
+    assert said({}) and not said({"workedOut": lines})
+
+
+def test_clues_of_fifth_powers_come_to_their_answers():
+    page = {"preamble": "EACH letter used in the clues represents a single digit raised to the power of five.",
+            "offGrid": [{"label": "1", "clue": {"text": "c + d"}}, {"label": "2", "clue": {"text": "5c + 2b"}}]}
+    assert open_grid.fifth_powers_fault(page, {"1": "40544", "2": "38944"}) is None
+    assert "2: no fifth powers" in open_grid.fifth_powers_fault(page, {"1": "40544", "2": "38945"})
+    assert "1: no fifth powers" in open_grid.fifth_powers_fault(page, {"1": "40545", "2": "38944"})
+    assert open_grid.fifth_powers_fault({**page, "preamble": "Solve the sums."}, {"1": "3", "2": "4"}) is None
 
 
 def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():
