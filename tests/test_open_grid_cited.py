@@ -4,6 +4,7 @@ change breaks each check."""
 import copy
 
 import _path  # puts tools/ on sys.path
+import file_typed_pages as typed
 import full_squares
 import groups
 import open_grid
@@ -98,6 +99,18 @@ def test_where_the_preamble_blacks_in_the_unlisted_squares_they_hold_nothing():
     assert "has them blacked in" in faults(filled)
     assert faults(lambda p: p.update(preamble=black)) == ""
     assert faults(lambda p: p["entries"][2].update(solution="E", split="E///")) == ""
+
+
+def test_a_diagram_with_no_number_is_filed_only_where_every_line_names_its_squares():
+    lines = [{key: v for key, v in line.items() if key != "solution"} for line in page()["offGrid"]]
+    body, why = typed.open_puzzle(["...."] * 3, {}, {}, SAID, ("a square is denoted by two letters", "cited"), [lines, lines])
+    assert why is None and [line["label"] for line in body["offGrid"]] == ["1", "2"]
+    p = {**page(), **body}
+    assert open_grid.cited_page_faults(p) == []
+    p["offGrid"] = [p["offGrid"][0], {**p["offGrid"][1], "clue": {"text": "Farm animal", "enumeration": "2"}}]
+    assert "prints no list of squares" in open_grid.cited_page_faults(p)[0]
+    assert "not one printed number" in typed.open_puzzle(
+        ["...."] * 3, {(0, 0): 1}, {}, SAID, ("a square is denoted by two letters", "cited"), [lines, lines])[1]
 
 
 def test_an_unsolved_page_owes_no_letters():

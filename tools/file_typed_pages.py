@@ -10308,12 +10308,13 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         if why:
             return None, why
     # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set
-    # its discs, typed as rows: open_grid.faults holds them to it
+    # its discs, typed as rows: open_grid.faults holds them to it. Those of a `cited` page name the squares of their letters
+    # (open_grid.cited_page_faults), so its diagram need print no number (Listener 1586)
     counted = way == "either" and [n for _, n in sorted(numbers.items())] == list(range(1, len(rows) * len(rows[0]) + 1))
     if own and (not printed or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
         return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
     unplaced = own or way in ("plain", "either", "edge", "sum") and not counted
-    bare = by_edge or unplaced or way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
+    bare = by_edge or unplaced or way in ("cyclic", "dial", "cited") and not printed or named == {None} and (way == "string" or not printed)
     if way == "coordinates":    # its other labels are two letters of the answers of these (label_squares.page_faults)
         named &= {*printed}
     if way == "heading":    # those of its lines that start at a number

@@ -800,7 +800,7 @@ these must prove their own paths (`open_grid.unproved`): the letters that two li
 20 bits the choices made in laying the lines, and every line shares one. Where the preamble says that answers contain the way they are
 entered (Listener 3286), a line whose whole answer (`alteration.from`) has one part OVER, ABOVE, ON, UNDER or BELOW the other, and which lies
 just so, is held to the choice of that word and not to its bends (`tools/entry_instructions.py`). A square no line runs through is left empty
-(`fullSquares`), which needs no grant. `{"way": "cited"}` is a page whose every clue prints the square of each letter of
+(`fullSquares`), which needs no grant. `{"way": "cited"}` is a page, its diagram numbered or not, whose every clue prints the square of each letter of
 its answer, in order, before or after its words, and says so (`open_grid.CITES_SAID`; Listeners 1495, 1522, 1539, 1653):
 two letters, the names of the column and row along the edges (`edgeLabels`; "Gb" where the rows have small ones, Listener 1586), or four figures, two of the column and two
 of the row, from 0. Nothing is chosen, so there is no path to prove: `apply_solution.py` writes each line's `path` from
