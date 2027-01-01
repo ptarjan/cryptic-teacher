@@ -145,11 +145,11 @@ check("still quiet within the limit", cs.deferred(now=1000.0 + 3600 * 11) == 0)
 check("alerts after many hours", cs.deferred(now=1000.0 + 3600 * 13) == 1)
 
 # --- a local jobs_root has no media marker; the media disk without one is still refused
-del os.environ["CT_DOWNLOADS"]
+del os.environ["CT_DOWNLOADS"]  # downloads.ROOT is still TMP, read at import
 cs.artifacts = lambda name: []
-cs.CACHES["fifteensquared"] = Path(TMP) / "fifteensquared"
+cs.CACHES["fifteensquared"] = Path(tempfile.mkdtemp()) / "fifteensquared"
 check("a cache off the media disk is synced without the marker", cs.sync("fifteensquared") == 0)
-cs.downloads.on_media = lambda path: True
+cs.CACHES["fifteensquared"] = dest
 check("a cache on the media disk still needs it", cs.sync("fifteensquared") == 1)
 
 sys.exit(1 if fails else 0)
