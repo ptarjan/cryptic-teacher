@@ -12,8 +12,8 @@
 A cold solve can fit every crossing and still be wrong, and a definition-only
 clue (a cryptic or double definition) has no wordplay to prove the word. So,
 once the puzzle has passed validation, one Opus call at medium effort solves
-those lights again from the clue, its enumeration and the crossing letters
-alone: never our answer, no tools, no repo (measured 2026-12-06,
+those lights again from the clue, its enumeration, the crossing letters and any
+other light the clue names (named_lights) alone: never our answer, no tools, no repo (measured 2026-12-06,
 memory cryptic-archive/cryptic-definition-second-look.md: 6-8 of 10 wrong
 definition lights caught, 0-2 of 300 right ones flagged). A light is flagged
 when the second solver's word differs from ours or it is 70% sure or less.
@@ -23,6 +23,8 @@ never shown to that solve, so a right answer can stand, and one that stands
 ships (solutions.reopened settles the light: nothing doubts it again).
 
 The prompt below is the one that was measured. Rewording it voids the numbers.
+The lights a clue names were added to its line on 2027-01-01, after the trial:
+compare --report's flags on such clues with those before it (8.8%, 1% for the rest).
 
 Each light is second-solved once: `solutions.looked` (entry id -> {answer, sure,
 flag}, provenance.SOLUTION_DETAIL) is written into the puzzle file, which is
@@ -151,10 +153,41 @@ def pattern(puzzle, entry):
     return "".join(held.get(c, "?") for c in cells(entry))
 
 
+#: A clue's words for another light: "30 down", "9dn", "6D", "16". A lone letter says the way only against its number ("26 a penny").
+NAMED_LIGHT = re.compile(r"(?i)(?<![\d.,:/£$-])\b(\d{1,3})(?:\s*-?\s*(across|down|ac|dn)|([ad]))?\b(?![.,:/-]?\d)")
+#: A count some papers print in the clue's words: "(9, two words)".
+COUNT_SAID = re.compile(r"\(\d[^()]*\)")
+
+
+def named_lights(puzzle, entry, entries):
+    """What a clue that names other lights needs beside it, " [30 down: MEDUSA]", else "". Without it the second solver has
+    "Origin of 30 down" and no 30 down (Listener 55: CERO, where we had CETO). A bare number names the one light that has it.
+    A named light that is one of `entries`, asked about in the same call, gives its clue and never our answer."""
+    by_id, asking, said = {entry_id(e): e for e in puzzle["entries"]}, {entry_id(e) for e in entries}, {}
+    for number, way, letter in NAMED_LIGHT.findall(COUNT_SAID.sub(" ", entry["clue"]["text"])):
+        ways = {"a": ("across",), "d": ("down",)}.get((way or letter)[:1].lower(), ("across", "down"))
+        named = [i for i in (f"{number}-{w}" for w in ways) if i in by_id]
+        if len(named) != 1:
+            continue
+        eid, light = named[0], by_id[named[0]]
+        run = light.get("group") or [eid]
+        if entry_id(entry) in (eid, *run):   # its answer is ours, or holds it
+            continue
+        if eid in asking:
+            shown = f'"{light["clue"]["text"]}"'
+        else:
+            parts = [by_id.get(i) or {} for i in run]
+            shown = "".join((x.get("alteration") or {}).get("from") or x.get("solution") or "" for x in parts)
+        if shown:
+            said[eid.replace("-", " ")] = shown
+    return f" [{'; '.join(f'{k}: {v}' for k, v in said.items())}]" if said else ""
+
+
 def prompt_text(puzzle, entries, start=0):
-    """One line a clue: `n | clue (enumeration) | pattern`. Nothing else is shown.
-    `start` numbers the first line: a bag numbers on across its puzzles."""
-    return "\n".join(f"{n} | {e['clue']['text']} ({e['clue'].get('enumeration') or e['length']}) | "
+    """One line a clue: `n | clue (enumeration) | pattern`, and after the clue the lights it names (named_lights).
+    Nothing else is shown. `start` numbers the first line: a bag numbers on across its puzzles."""
+    return "\n".join(f"{n} | {e['clue']['text']}{named_lights(puzzle, e, entries)} "
+                     f"({e['clue'].get('enumeration') or e['length']}) | "
                      f"{pattern(puzzle, e)}" for n, e in enumerate(entries, start))
 
 

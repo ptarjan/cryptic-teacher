@@ -52,6 +52,18 @@ text = S.prompt_text(base, S.definition_lights(base))
 lines = text.split("\n")
 check("one line a light: id, clue, enumeration, pattern",
       len(lines) == 2 and all(l.count(" | ") == 2 for l in lines))
+# Listener 55's 33 across, CETO: "Origin of 30 down." Shown no 30 down, which is MEDUSA, the second solver said CERO.
+for said, want in (("Origin of 19 across", "Origin of 19 across [19 across: %s] (" % by["19-across"]["solution"]),
+                   ("Origin of 19ac.", "[19 across: %s] (" % by["19-across"]["solution"]),
+                   ("Like 16 across", 'Like 16 across [16 across: "%s"] (' % by["16-across"]["clue"]["text"]),
+                   ("Like 12 across", "Like 12 across ("), ("Origin of 99 down", "Origin of 99 down ("),
+                   ("19 responsible for it", "19 responsible for it [19 across: %s] (" % by["19-across"]["solution"]),
+                   ("Wicked product (19, two words)", "Wicked product (19, two words) ("), ("Made in 1900", "Made in 1900 (")):
+    names = copy.deepcopy(base)
+    next(e for e in names["entries"] if entry_id(e) == "12-across")["clue"]["text"] = said
+    shown = S.prompt_text(names, S.definition_lights(names))
+    check(f"a clue that names another light is shown with it, and never the answer to one asked about: {said}",
+          want in shown.split("\n")[0] and "JUMP" not in shown and "PARENTAL" not in shown)
 free = next(i for i, c in enumerate(S.cells(by["16-across"]))
             if not any(c in S.cells(o) for o in base["entries"] if o is not by["16-across"]))
 patt = S.pattern(base, by["16-across"])
