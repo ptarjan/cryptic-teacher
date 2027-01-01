@@ -2635,9 +2635,9 @@ def headed_link(e):
     return (len(linked) > 1 or said != e["label"]) and re.findall(r"\d+", said) == linked
 
 
-#: A square's name by a letter and a number, and the run of them a clue ends in.
+#: A square's name by a letter and a number, and the run of them a clue ends in, in brackets or not.
 NUMBERED_SQUARE = r"(?:[A-Za-z]\d{1,2}|\d{1,2}[A-Za-z])"
-SQUARES_AT_END = re.compile(rf"\s+({NUMBERED_SQUARE}(?:[\s,\u2013\u2014-]+{NUMBERED_SQUARE})+)\.?\s*$")
+SQUARES_AT_END = re.compile(rf"\s+(?:\((?=[^()]*\)))?({NUMBERED_SQUARE}(?:[\s,\u2013\u2014-]+{NUMBERED_SQUARE})+)(?:\s*\u2014\s*(\w+ words))?\)?\.?\s*$")
 #: A square's name in a list of them: those, or two letters, a capital and a small one ("HrCqJm").
 SQUARE_IN_LIST = rf"(?:{NUMBERED_SQUARE}|[A-Z][a-z])"
 
@@ -2654,10 +2654,10 @@ def squares_named(edges, text):
 
 def light_squares(edges, label, text):
     """(route, clue words, squares (x, y)) of a clue which itself names its light's squares by the names along the
-    grid's `edges`: a run the clue ends in (Listener 1682), or the clue's name, and then no route (Listener 1841).
+    grid's `edges`: a run the clue ends in (Listener 1682; in brackets, Listener 3596), or the clue's name, and then no route (Listener 1841).
     None where it does neither."""
     if (end := SQUARES_AT_END.search(text)) and (squares := squares_named(edges, end[1])):
-        return end[1], text[:end.start()].rstrip(), squares
+        return end[1], text[:end.start()].rstrip() + (f" ({end[2]})" if end[2] else ""), squares
     if squares := squares_named(edges, label):
         return None, text, squares
     return None

@@ -52,6 +52,24 @@ def test_clues_naming_their_squares_are_listed_lights():
     assert any("not a line" in why for _, _, why in flags), flags
 
 
+def test_clues_ending_in_bracketed_squares_need_no_path_told():
+    """Listener 3596: unnumbered clues, one list's squares in capitals and the other's small, and a centre none fills."""
+    edges = {"top": {"labels": ["1", "2", "3"]}, "left": {"labels": ["A", "B"]}}
+    typed = {"diagram": {"rows": 2, "columns": 3, "highest_number": 0}, "preamble": "The centre A2 is unclued.",
+             "clues": {"unnumbered-1": {"clue": "A fish (old) (A1, B3)"}, "unnumbered-2": {"clue": "A tree (b1, a3 \u2014 two words)"}}, "labels": {}}
+    layout = (["...", ".#."], {}, {"-": [[(0, 1)]]})
+    body, why = ft.path_puzzle({"x": typed, "y": typed}, {"x": layout, "y": layout}, edges=edges)
+    assert why is None, why
+    assert [(e.get("label"), e["route"], e["cells"][0], e["clue"]["text"]) for e in body["entries"]] == [
+        (None, "A1, B3", {"x": 0, "y": 0}, "A fish (old)"), (None, "b1, a3", {"x": 0, "y": 1}, "A tree (two words)")]
+    flags = []
+    pi.check_paths({"id": "listener-0", **body}, flags)
+    assert not flags, flags
+    typed["clues"]["unnumbered-2"]["clue"] = "A tree"
+    _, why = ft.path_puzzle({"x": typed, "y": typed}, {"x": layout, "y": layout}, edges=edges)
+    assert "how the path runs" in why
+
+
 def test_squares_named_by_two_letters_told_apart_by_case():
     edges = {"top": {"labels": ["a", "b", "c"]}, "left": {"labels": ["A", "B", "C"]}}
     assert pi.light_squares(edges, "BaAcCb", "Clue") == (None, "Clue", [(0, 1), (2, 0), (1, 2)])

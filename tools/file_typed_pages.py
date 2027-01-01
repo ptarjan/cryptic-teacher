@@ -10294,12 +10294,14 @@ def path_puzzle(typed, layout, solutions=(), edges=None, looks=None):
     leaves open; unless each names its own squares by the edges' names (light_squares), when they are `listed` lights
     and the typed paths stay unclued. Where every placed light is one of the ACROSS or DOWN list by its bare number and
     runs that way (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label.
-    A page whose typings give no square a number is taken only as unprinted_path allows; `edges` is the
+    A page whose typings give no square a number is taken only as unprinted_path allows, or where every clue names its own
+    squares (a clue with no name of its own is filed with no label); `edges` is the
     page's `edgeLabels`, or None. `looks`: {name: preamble} of closer looks, one reading more each (preamble_of). A clue
     one reader keyed by no label, which another typed no label for either, is unnumbered for both. Where a line names
     two numbers no clue is named by ("And 50-38, 4-2 a place", Listener 1180's quotations), the light between them is
     the words the line leaves out: it is filed, and names no line."""
     import groups
+    from puzzle_integrity import light_squares
     if len(typed) < 2 or len(layout) < 2:
         return None, "held: one reader alone typed the page or its layout"
     sizes = {(t["diagram"]["rows"], t["diagram"]["columns"], t["diagram"]["highest_number"]) for t in typed.values()}
@@ -10382,9 +10384,11 @@ def path_puzzle(typed, layout, solutions=(), edges=None, looks=None):
         return None, "held: the typed preambles do not agree"
     if unsaid := sorted(mark for mark in marks if not re.search(rf"\b{mark}\b", preamble or "")):
         return None, f"held: a square prints {unsaid[0]}, which the preamble does not name"
-    if unprinted and (why := unprinted_path(keys, preamble, edges)):
+    # every clue names its own squares (Listener 3596): no path need be told, whatever the squares no clue fills spell
+    own = unprinted and edges and all(light_squares(edges, label, clues[light][0]) for label, light in keys.items())
+    if unprinted and not own and (why := unprinted_path(keys, preamble, edges)):
         return None, why
-    lines = [label for label in keys if label not in paths and label not in legs and not ENDS.fullmatch(label)
+    lines = list(keys) if own else [label for label in keys if label not in paths and label not in legs and not ENDS.fullmatch(label)
              and not HEADING_WAY.fullmatch(label)] if chains and SAYS_CHAIN.search(preamble or "") else []
     placed = [k for k in keys if k not in lines]
     plain = not paths.keys() - {"-"} and {k for t in typed.values() for k in t["clues"]} >= {
@@ -10434,7 +10438,6 @@ def path_puzzle(typed, layout, solutions=(), edges=None, looks=None):
                 entry["group"].append(f"{n}-across")
     named = {}
     if lines and unprinted and edges:
-        from puzzle_integrity import light_squares
         named = {label: found for label in lines if (found := light_squares(edges, label, clues[keys[label]][0]))}
     if named:
         if placed or len(named) != len(lines):
@@ -10448,8 +10451,8 @@ def path_puzzle(typed, layout, solutions=(), edges=None, looks=None):
             if count and sum(map(int, re.findall(r"\d+", count))) != len(cells):
                 return None, f"held: light {label} has {len(cells)} squares, its count is ({count})"
             covered.update(cells)
-            entries.append({"number": i, "direction": "across", "label": label, **({"route": route} if route else {}),
-                            "position": {"x": squares[0][0], "y": squares[0][1]}, "length": len(cells),
+            entries.append({"number": i, "direction": "across", **({} if label.startswith("unnumbered") else {"label": label}),
+                            **({"route": route} if route else {}), "position": {"x": squares[0][0], "y": squares[0][1]}, "length": len(cells),
                             "cells": [{"x": x, "y": y} for x, y in squares],
                             "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
         lines = []
