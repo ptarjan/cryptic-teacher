@@ -29,6 +29,7 @@ import built_grid
 import entry_instructions
 import enumeration
 import full_squares
+import garden_walk
 import grid_parts
 import handed_turns
 import hexameters
@@ -350,9 +351,12 @@ def cited_path(puzzle, item):
 
 def blacked(puzzle):
     """The squares a `cited` page has the solver black in, those no clue lists (UNLISTED_BLACK), or an empty set; the grid is printed blank.
-    Of a page of `twoFills`, whose grid is printed blank too, those listed as empty (two_fill_blacks reads them off its solution)."""
+    Of a page of `twoFills`, whose grid is printed blank too, those listed as empty (two_fill_blacks reads them off its solution). Of a garden
+    (garden_walk), its trees."""
     if two_fills(puzzle):
         return {(s["x"], s["y"]) for s in puzzle.get(full_squares.KEY) or () if s.get("empty")}
+    if garden_walk.stated(puzzle):
+        return garden_walk.trees(puzzle)
     if not ("openGrid" in puzzle and way_of(puzzle) == "cited" and UNLISTED_BLACK.search(puzzle.get("preamble") or "")):
         return set()
     named = [sq for _, item in off_grid(puzzle) for sq in squares_said(puzzle, item)]
@@ -5555,6 +5559,13 @@ def tour_faults(puzzle):
     return out or unproved(called, laid, total, own)
 
 
+def garden_faults(puzzle):
+    """What is wrong with a solved page of a queen and her dog (garden_walk): every letter is read by both, and the proof (unproved) pays for
+    the ways each could have gone."""
+    out, called, laid, own, total = garden_walk.laid(puzzle, {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e)) if part})
+    return out or unproved(called, laid, total, own)
+
+
 #: Listener 3086: each row and column of the diagram is three holes of one round of golf, each hole clued once a round.
 ROUNDS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
     r"\beach\s+line\s+of\s+the\s+diagram,\s*across\s+and\s+down,\s*represents\s+three\s+holes\s+in\s+correct\s+order\b",
@@ -6719,6 +6730,10 @@ def faults(puzzle):
     if handed_turns.filed(puzzle) and (why := handed_turns.faults(puzzle, [item for _, item in off_grid(puzzle)], {
             sq: part for e in entries for sq, part in zip(cells(e), parts(e))} if all(e.get("solution") for e in entries) else {})):
         return out + why
+    if garden_walk.stated(puzzle):      # the preamble has the rule of its two walks, and a solved line states its path
+        out += garden_walk.page_faults(puzzle)
+        if out or all("solution" in e for e in entries):
+            return out or garden_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
     if (way == "block") != ("numberedParts" in puzzle):
         return [*out, "openGrid: a block, and nothing else, has its layers in numberedParts"]

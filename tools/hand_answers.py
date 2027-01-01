@@ -184,6 +184,7 @@ import page_rules
 import paired_letters
 import grid_sums
 import groups
+import garden_walk
 import handed_turns
 import kept_fill
 import maze_walls
@@ -1412,7 +1413,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
     its own must name; of a `columnWords` or `openGrid` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}):
     an open grid's are all the runs between the bars of its printed solution (lines_entered), or read along the squares the page's
-    increments lead to (open_grid.stepped_lines), or along two knights' tours (knight_tours.lay), or in the outlines of printed pieces
+    increments lead to (open_grid.stepped_lines), or along two knights' tours (knight_tours.lay), or a queen's walk and her dog's round a garden (garden_walk.lay), or in the outlines of printed pieces
     (open_grid.lay_pentominoes), where --bars may name sides `unread`.
     Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}}), `sources_of` --sources'
@@ -1478,6 +1479,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if added_blocks.printed(puzzle) and not puzzle.get(full_squares.KEY):    # the solver's blocks are those its solution prints
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in added_blocks.blacks(
                 puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
+        if garden_walk.stated(puzzle) and not puzzle.get(full_squares.KEY):     # no answer enters a tree
+            puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in garden_walk.trees(puzzle))]
         if arrowed_starts.stated(puzzle) and not puzzle.get(full_squares.KEY):      # the star the page prints is in no answer
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for x, y in sorted(arrowed_starts.given(puzzle))]
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
@@ -1616,6 +1619,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             elif open_grid.way_of(puzzle) == knight_tours.WAY:     # each knight's answers go round the grid in the one way they can
                 laid, why = knight_tours.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told,
                                              open_grid.cube_laid)
+                entered, paths = told, paths | (laid or {})
+            elif garden_walk.stated(puzzle):      # the queen's answers and her dog's each go once round the garden, beside its trees
+                laid, why = garden_walk.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(
+                    squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)]) if ch}, told)
                 entered, paths = told, paths | (laid or {})
             elif pentominoes:     # each answer's digits fill the piece its clue has, wherever the outlines put it
                 laid, why = open_grid.lay_pentominoes(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told, thick)

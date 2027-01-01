@@ -341,10 +341,11 @@ def fill_finds(puzzle):
     """Whether a fill may say which squares hold no letter, or several: the preamble grants it, or the page's lines must
     prove their own paths, and the squares none runs through are then the empty ones (open_grid.crossed_faults), or the
     solver blacks out squares of its rows (`blocksToAdd`), or its squares hold cards, a 10 among them (`sum`), or its
-    clues name the squares their answers fill, and the rest may be empty (`cited`), or the solver builds the grid on a larger sheet (`built`)."""
+    clues name the squares their answers fill, and the rest may be empty (`cited`), or the solver builds the grid on a larger sheet (`built`), or its walks go round trees (garden_walk)."""
+    import garden_walk
     import open_grid    # it imports this module
     return bool(granted(puzzle)) or "openGrid" in puzzle and (
-        "blocksToAdd" in puzzle or open_grid.option(puzzle, "built") or open_grid.way_of(puzzle) in (*open_grid.CROSSED, "sum", "cited"))
+        "blocksToAdd" in puzzle or garden_walk.stated(puzzle) or open_grid.option(puzzle, "built") or open_grid.way_of(puzzle) in (*open_grid.CROSSED, "sum", "cited"))
 
 
 def _steps(a, b):

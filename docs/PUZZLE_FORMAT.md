@@ -1346,6 +1346,14 @@ the two tours are said to be identical one has to be the other turned or turned 
 the knights' own, unless the preamble says they belong to a third closed tour and of how many squares (2868's quotation): then one such tour has to make them all.
 For a printed solution `hand_answers.py --lines` takes the answers and works the `path`s out (`knight_tours.lay`), and refuses answers that go round in no way or several.
 
+A queen and her dog in a garden (Listener 2488; `garden_walk`) need no `way`: `{"ownNames": true}`, and the preamble's words about the dog who
+examines each of its trees switch the form on. The trees are the one mark printed more than once, each in the middle of its own nine squares. They hold
+no letter (`fullSquares`, `empty`, written when the solution is filed; a typed solution has `#` there). The lines stand under the headings Queen ("1:") and
+Dog (":1"), and each solved line states its `path`. A list's answers, one after another, are the letters of one closed walk from 1:1 over every square
+but the trees: the queen's by steps across or down, the same in a mirror; the dog's by knight's moves, all eight squares round one tree before the next,
+the same turned half round, with each answer from its printed number. `hand_answers.py --lines` works the `path`s out (`garden_walk.lay`), and refuses
+answers that go round in no way or several.
+
 `{"way": "chessboard"}` (Listeners 1533, 2117, 2140; `chess_lights`): one line for each of the 32 men, under headings that name White
 and Black and labels that name the man ("QKtP", "Q.R.P"). Each line states its `path` of four squares, from the man's own square (White
 at the bottom) by three of its moves on an otherwise empty board, and each square is used by two lines. The fill pays for the legal

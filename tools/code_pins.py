@@ -1497,6 +1497,10 @@ STANDS = {
     # does provenance.unprinted_lines. Reasoned, not measured.
     "66b7a83ae042d61b": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "250bc8e25e74e537": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # A queen's walk and her dog's round a garden (garden_walk, Listener 2488): open_grid, full_squares and hand_answers ask for it only where the
+    # preamble has the dog's sentence, as one filed puzzle's does, and no read or join makes its paths. Reasoned, not measured.
+    "97044c8afb60dd2d": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "533c1f9001d5ce10": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 
