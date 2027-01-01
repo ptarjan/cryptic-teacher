@@ -5596,6 +5596,14 @@ def test_a_count_the_paper_left_unclosed_is_read(tmp_path):
     assert clues["11-across"] == ("Talk about field event, including sport left out", "7")
 
 
+def test_a_stop_between_two_counts_reads_as_the_comma(tmp_path):
+    page = tmp_path / "ftcryptic-5715.txt"
+    page.write_text("A 20 M a bit sheepish at bottom? (4. 10)\nA 25 No. 4. (5)\n", encoding="utf-8")
+    clues, why = typed.typed_clues([page])
+    assert why is None
+    assert clues == {"20-across": ("M a bit sheepish at bottom?", "4,10"), "25-across": ("No. 4.", "5")}
+
+
 def test_a_dated_mephisto_takes_the_page_editions_names_though_the_ledger_never_read_it():
     ledger = [{"number": 1975, "date": "1998-07-05", "file": "a"}]
     got = typed.mephisto_dated(1975, "1998-06-28", ledger, ledger, "b.pdf")

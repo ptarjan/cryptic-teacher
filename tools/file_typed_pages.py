@@ -217,12 +217,18 @@ BRACKETED_COUNTS = re.compile(r"((?:\(\s*\d{1,2}(?:\s*[,-]\s*\d{1,2})*\s*\)\s*,\
 #: A count the paper left unclosed at the end of its line, "left out (7" (timesjumbo-280 11 across).
 UNCLOSED_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)$")
 
+#: A stop for a comma between a count's figures, "(4. 10)": worn print that one reader types as seen and another as meant
+#: (ftcryptic-5715). The count is the one with commas.
+COUNT_STOP = re.compile(r"(?<=\d)\.(?=\d)")
+
 
 def typed_clues(paths, moved=None):
     """held_copies.typed_clues, with a count the paper opens on "two word" for "two words" (SINGULAR_WORDS) read as it reads
     "(two words\u20143, 4)": the figures are the count and the bracket stays on the words as printed, "(two word)"."""
     clues, why = held_copies.typed_clues(paths, moved)
     for light, (text, count) in (clues or {}).items():
+        if count and COUNT_STOP.search(count):
+            clues[light] = text, count = text, COUNT_STOP.sub(",", count)
         if not count and (m := SINGULAR_WORDS.search(text or "")) and \
                 len(re.findall(r"\d+", m[2])) == enumeration.NUMBER_WORDS[m[1].lower()]:
             clues[light] = f"{text[:m.start()]}({m[1]} word)", re.sub(r"\s", "", m[2])
