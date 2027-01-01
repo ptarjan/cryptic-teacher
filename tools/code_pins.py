@@ -1381,6 +1381,11 @@ STANDS = {
     # Reasoned, not measured on kept results.
     "7ad937cf9309710d": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "4efbe598b2e2a6be": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # A clue held to a consecutive letter mixture where the preamble promises one (definitions.consecutive_mixture_fault, Listener
+    # 3361), and the place of an edge label beside the holes of a grid: both are checks of a filed puzzle, and only typed pages have
+    # edge labels. Reasoned, not measured on kept results.
+    "9274b12411f44f34": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "d4d53b3d538947fc": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

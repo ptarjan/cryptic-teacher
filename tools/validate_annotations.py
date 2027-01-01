@@ -191,7 +191,7 @@ from validate_shape_base import (
     _attested, _frozen_attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
     CONNECTIVE_WORDS, _accounted_words,
 )
-from definitions import both_elsewhere, definition_elsewhere, misplaced_definitions, mixture_clue, running_text_device
+from definitions import both_elsewhere, consecutive_mixture_fault, definition_elsewhere, misplaced_definitions, mixture_clue, running_text_device
 from validate_shape_ops import (
     preamble_ops, check_device_ops, puzzle_solutions, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -517,6 +517,8 @@ def tree_view(puzzle):
             shape_ann = {**shape_ann, "_mayRemoveWord": True}   # a word left over may be the one the preamble takes out
         if running_text_device(puzzle) or mixture_clue(puzzle, entry_id(held)):
             shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
+        if msg := consecutive_mixture_fault(puzzle, ann.get("wordplay")):
+            errors.append(f"{_tag_of(puzzle, where)}: wordplay: {msg}")
         for op in check_device_ops(ann, preamble_grants.of_entry(puzzle, entry_id(held)), puzzle_solutions(puzzle)):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
                           f"preamble signs no such op for this clue (preambleGrants); name the op's indicator "

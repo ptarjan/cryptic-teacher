@@ -50,17 +50,33 @@ DEFINING_PHRASE = re.compile(r"(?i)\bwords?\s+or\s+phrases?\s+(?:which|that)\s+d
 #: a mixture or reversal of the letters ... of the three answers indicated by the clue numbers". The
 #: words between those indications are no link, so linkVocab has nothing to judge there. Or a joke or verse that
 #: does so for its own answer alone (Listener 2273's crackers): "Each numbered clue contains both a definition (one
-#: or two words) and the jumbled letters of the answer".
+#: or two words) and the jumbled letters of the answer", or so for a run of neighbouring letters
+#: (_CONSECUTIVE: Listener 3361's film reviews).
+_CONSECUTIVE = r"\beach\s+contains?\s+a\s+definition\s+and\s+a\s+consecutive\s+letter\s+mixture\s+of\s+the\s+answer\b"
 RUNNING_TEXT_DEVICE = re.compile(
     r"(?is)\bcontains?\s+both\s+a\s+definition\b(?:.{0,200}?\b(?:mixtures?|reversals?|anagrams?|jumbles?)\b"
     r".{0,160}?\bof\s+(?:the\s+)?(?:two|three|four|five|six|\d+)\s+answers\b"
-    r"|[^.]{0,60}?\band\s+the\s+jumbled\s+letters\s+of\s+the\s+answer\b)")
+    r"|[^.]{0,60}?\band\s+the\s+jumbled\s+letters\s+of\s+the\s+answer\b)"
+    r"|" + _CONSECUTIVE)
 
 
 def running_text_device(puzzle):
     """Whether the puzzle's preamble says each clue is running text hiding a definition and a letter mixture
     of every answer it names (RUNNING_TEXT_DEVICE). Only then are the clue's unfiled words no link words."""
     return bool(RUNNING_TEXT_DEVICE.search((puzzle or {}).get("preamble") or ""))
+
+
+def consecutive_mixture_fault(puzzle, tree):
+    """What is wrong with a clue's wordplay `tree` where the preamble says every clue holds a consecutive letter mixture of its
+    answer (_CONSECUTIVE), or None. Its filler is judged by nothing else, so the mixture has to be shown: an anagram of
+    one hidden run of the clue's letters and of no other piece."""
+    if not re.search("(?i)" + _CONSECUTIVE, (puzzle or {}).get("preamble") or ""):
+        return None
+    parts = tree.get("parts") or [] if isinstance(tree, dict) and tree.get("op") == "anagram" else []
+    if len(parts) == 1 and parts[0].get("op") == "hidden" and len(parts[0].get("parts") or ()) == 1:
+        return None
+    return ("the preamble says each clue holds a consecutive letter mixture of the answer, so the wordplay is an anagram of one "
+            "hidden run of the clue's letters: ana(hid([its words]THERUN))")
 
 
 #: "Half the remaining clues each contain a definition and a letter mixture" (Listeners 3146, 3322): the two sit
