@@ -1501,6 +1501,10 @@ STANDS = {
     # preamble has the dog's sentence, as one filed puzzle's does, and no read or join makes its paths. Reasoned, not measured.
     "97044c8afb60dd2d": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "533c1f9001d5ce10": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # The printed solution of a page whose starred answers clump letters (clumped_print, Listener 3527): open_grid asks for its list only where
+    # the file's solutions hold `clumps`, and provenance carries that key alone; no read or join makes it. Reasoned, not measured.
+    "d4f779b82cff0933": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "aa090a6339f11fc2": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

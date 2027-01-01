@@ -1185,6 +1185,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # The order the printed solution visits the shaded squares in (numbered_visits.py)
     if origin == "published" and (puzzle.get("solutions") or {}).get("visits"):
         solutions["visits"] = puzzle["solutions"]["visits"]
+    # The list beside the printed solution of the answers that clump letters in a square (clumped_print.py)
+    if origin == "published" and (puzzle.get("solutions") or {}).get("clumps"):
+        solutions["clumps"] = puzzle["solutions"]["clumps"]
     # The clue lines whose answer the print does not show (unprinted_lines)
     if origin == "published" and (puzzle.get("solutions") or {}).get("workedOut"):
         solutions["workedOut"] = puzzle["solutions"]["workedOut"]
@@ -1314,6 +1317,8 @@ def check(puzzle):
         findings.append("solutions.placed quotes a printed answer key, and these answers are not one's")
     if "visits" in solutions and origin != "published":
         findings.append("solutions.visits copies the numbers of a printed answer key, and these answers are not one's")
+    if "clumps" in solutions and origin != "published":
+        findings.append("solutions.clumps copies the list beside a printed answer key, and these answers are not one's")
     if "notes" in solutions and origin != "published":
         findings.append("solutions.notes quotes what is printed with an answer key, and these answers are not one's")
     if origin == "published" and (left := [cid for cid in unprinted_lines(puzzle) if cid not in (solutions.get("workedOut") or {})]):

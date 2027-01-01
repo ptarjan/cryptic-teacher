@@ -175,6 +175,7 @@ import batched_rows
 import index_marks
 import based_lights
 import clash_symbols
+import clumped_print
 import column_words
 import disputed_square
 import enumeration
@@ -1165,6 +1166,12 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
+    if "openGrid" in puzzle and open_grid.clumps(puzzle):      # the print shows one letter where the solve holds a clump
+        shown, off = open_grid.submitted(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
+            squares(e), (e.get("split") or "").split("/") if e.get("split") else e.get("solution") or "")})
+        letters, why = (None, f"its clumps are not solved, and the print does not show them: {off[0]}") if off else clumped_print.laid(puzzle, letters, shown)
+        if why:
+            return None, sorted(typed), why
     letters, why = put_right(puzzle, letters)
     if why:
         return None, sorted(typed), why
@@ -1540,6 +1547,16 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
         judged, bad, told = annotation.puzzle_as_read(puzzle), [], {} if rings else dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
+        if "openGrid" in puzzle and open_grid.clumps(puzzle):      # the list beside the print names every answer that clumps letters
+            puzzle["solutions"][clumped_print.KEY] = {"listed": clumped_print.typed({r: readings[r] for r in readers}),
+                                                      **({"misprint": told.pop("misprint")} if "misprint" in told else {})}
+            if off := open_grid.part_faults(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
+                    squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}):
+                out["refused"].append((pid, "; ".join(off[:3])))
+                continue
+            if told:
+                out["refused"].append((pid, "--lines of a page of clumps names the one misprint of the printed list, and nothing else"))
+                continue
         fill_, whole, paths = dict(answers), {}, {}
         ships = set()       # the lines whose answers are names the print does not show
         if "columnWords" in puzzle:

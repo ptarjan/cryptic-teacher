@@ -2907,6 +2907,12 @@ Other fields:
   "numbered in the (clue) order they are visited" as a magic square (Listener 3257). Each lettered `offGrid` clue has the letters met from
   the square that shows its letter to the next clue's. The sums of rows and columns and each answer are worked out again on every check
   (`tools/numbered_visits.py`).
+- `solutions.clumps` ({listed, misprint}) holds the list printed beside the solution of a page whose starred answers clump letters in one square
+  (Listener 3527): `listed` is `[["B", ["2 (TUSS)LE", "9 BL(OCK)"]], ...]`, under the letter the submitted diagram has in a square the answers
+  that meet there, the letters each puts there in brackets. The printed grid must be the diagram our solve submits, square for square, and the list
+  name each starred answer and each full square once, or the solution is refused. `misprint` is the one listed answer with a letter too many,
+  named with `--lines {"<number>": {"misprint": "16 SU(CKL)"}}`: its letters in brackets are in no full square, and are once that letter is out
+  (`tools/clumped_print.py`).
 - `solutions.notes` ([paragraph]) holds what the paper prints beside the solution of a `published` answer key about the puzzle, the setter's
   notes or the editor's report, word for word and misprints with it: where a quotation is from, how a clue works, a slip owned up to
   (Listeners 885, 967, 2033). The names of prizewinners and the standing rules are left out. An equals sign with a 2 over it, equal both as

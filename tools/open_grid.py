@@ -29,6 +29,7 @@ import built_grid
 import entry_instructions
 import enumeration
 import full_squares
+import clumped_print
 import garden_walk
 import grid_parts
 import handed_turns
@@ -4034,7 +4035,8 @@ def submitted(puzzle, letters):
 def clump_faults(puzzle, letters, lines):
     """What is wrong with the clumps of a page of clumps() whose solved `lines` [(line, the ways it reads, as pieces_taken has them)]
     read from their numbers: a starred line takes two or more letters of just one full square and an unstarred line none of any, two lines or more
-    take letters of each full square, and the unclued entries give each its one letter in the submitted diagram."""
+    take letters of each full square, and the unclued entries give each its one letter in the submitted diagram. The list a printed solution
+    gives of the clumps, where the file keeps one, agrees (clumped_print.faults)."""
     out, through = [], Counter()
     for item, found in lines:
         star = (item["clue"].get("text") or "").lstrip().startswith("*")
@@ -4046,7 +4048,8 @@ def clump_faults(puzzle, letters, lines):
         through.update({sq for clumped in fit for sq, _ in clumped})
     if thin := sorted(sq for sq, part in letters.items() if len(part) > 1 and through[sq] < 2):
         out.append(f"openGrid: full squares that fewer than two starred lines take letters of: {thin[:5]}")
-    return out or submitted(puzzle, letters)[1]
+    shown, why = (None, out) if out else submitted(puzzle, letters)
+    return why or (clumped_print.faults(puzzle, letters, lines, shown) if clumped_print.KEY in (puzzle.get("solutions") or {}) else [])
 
 
 def listed_squares(puzzle):
