@@ -4645,6 +4645,27 @@ def triangle(apex, side, down):
             *((x + to * i, y + down * i) for to in (-1, 1) for i in range(side))]
 
 
+def covering(choices, squares, tries=10000):
+    """One of each line's `choices`, sets of squares, that together take in all `squares`, or None when none do (or none is
+    found in `tries` steps). A line with one choice takes it; the rest are tried square by square, on the squares still bare,
+    and a line no bare square needs takes its first."""
+    def walk(chosen, bare):
+        nonlocal tries
+        if not bare:
+            return chosen
+        tries -= 1
+        if tries < 0:
+            return None
+        may = {sq: [(i, read) for i, reads in enumerate(choices) if i not in chosen for read in reads if sq in read] for sq in bare}
+        for i, read in may[min(bare, key=lambda sq: (len(may[sq]), sq))]:
+            if (found := walk({**chosen, i: read}, bare - read)) is not None:
+                return found
+        return None
+    fixed = {i: reads[0] for i, reads in enumerate(choices) if len(reads) == 1}
+    found = walk(fixed, squares - set().union(*fixed.values()))
+    return None if found is None else [found.get(i, reads[0]) for i, reads in enumerate(choices)]
+
+
 def isosceles_faults(puzzle):
     """What is wrong with an `isosceles` page, solved or not: its preamble says ISOSCELES_WORDS, each clue has three answers and a
     number of its own, and each number the diagram prints is a clue's. The page does not say where a triangle whose number it leaves
@@ -4681,13 +4702,14 @@ def isosceles_faults(puzzle):
             out.append(f"openGrid isosceles: {item['label']}: {word} does not read round a triangle"
                        + (" from its number" if item["label"] in printed else ""))
             continue
-        laid.append(set(reads[0]))
+        laid.append([set(run) for run in reads])
         own.append(log2(len(open_ones)))
     if out:
         return out
-    if odd := sorted(squares - set().union(*laid)):
+    if (chosen := covering(laid, squares)) is None:
+        odd = sorted(squares - set().union(*(reads[0] for reads in laid)))
         return [f"openGrid isosceles: squares on no triangle, and the preamble fills them all: {odd[:5]}"]
-    return unproved(names, laid, sum(own), own)
+    return unproved(names, chosen, sum(own), own)
 
 
 #: Listener 2015: a back row of chessmen crosses an elongated board, one word a move, to the like squares at the other end.

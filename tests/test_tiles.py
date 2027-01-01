@@ -442,6 +442,16 @@ for what, page, held in (("words that go round no triangle", triangles_page(("NO
                          ("a clue not said to have three answers", {**unsolved, "offGrid": [{"label": "1", "clue": {"text": "x"}}]}, "`answers` 3")):
     check(f"{what} is refused", any(held in f for f in iso(page)), iso(page))
 
+def twice_page(*names):
+    rows = ((1, 0, "S"), (3, 0, "S"), (0, 1, "OGOGO"))
+    return {**triangles_page(), "dimensions": {"cols": 5, "rows": 2}, "squareLabels": [[""] * 5, [""] * 5],
+            "entries": [{"number": i, "direction": "across", "position": {"x": x, "y": y}, "length": len(word), "clue": {"lines": []}, "solution": word}
+                        for i, (x, y, word) in enumerate(rows, 1)],
+            "offGrid": [{"label": n, "clue": {"text": "x"}, "answers": 3, "solution": "OGOSOSO"} for n in names]}
+bare = "squares on no triangle"
+check("words that read round two triangles are laid where they cover every square", not any(bare in f for f in iso(twice_page("1", "2"))), iso(twice_page("1", "2")))
+check("and are refused where no choice of them covers", any(bare in f for f in iso(twice_page("1"))), iso(twice_page("1")))
+
 # An icosahedron's surface laid flat, two spirals of words round it (Listener 2443).
 solid = nets.Icosahedron()
 check("each side of the folded triangles is two triangles'", len(solid.cells) == 180 and {len(two) for two in solid.sides.values()} == {2} and len(solid.sides) == 270)
