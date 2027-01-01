@@ -627,7 +627,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
+       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
       },
       "elided": {
        "description": "`feet` only: the letters that the lines lose by elision, as the word the preamble names (Listener 3320: CATO; tools/hexameters.py).",
@@ -1384,6 +1384,10 @@
      }
     }
    }
+  },
+  "quotedLights": {
+   "description": "The page's clues are quotations, each a clue line of `offGrid` with no one answer (`noAnswer`): its label is the letters of the down lights that hold its poet's name, and the numbers in its text are the across lights that are its missing words (Listener 705). Each light's clue is the `lines` that name it (tools/quoted_lights.py).",
+   "const": true
   },
   "runningClues": {
    "description": "The page prints its clues one after another as one text, prose or verse, and not as a list a clue a line. Their order is `clueGroups`', or by number, or `offGrid`'s; where the lines of verse end is each clue's `breaks`. A text that does not say where one clue ends and the next begins is one `noAnswer` line of a `looseClues` puzzle. The app and its print view set the clues so.",

@@ -493,11 +493,12 @@ def lay_lettered(lines, parts, may, size):
     return own, items, None
 
 
-def lay_ordered(lines, told, called, size):
+def lay_ordered(lines, told, called, size, preamble=None):
     """(the `offGrid` items, None) of a page whose lists each clue some lights of one part and way, in the diagram's order
-    (grid_parts.ordered_lists), its parts marked so; or (None, why). `called`: {(way, first square): label}."""
-    many, now = Counter(), None
-    for line in lines:
+    (grid_parts.ordered_lists), its parts marked so; or (None, why). `called`: {(way, first square): label}. The clues to the parts'
+    keywords (grid_parts.keyword_lines), which no light holds, are `notEntered`."""
+    many, now, apart = Counter(), None, grid_parts.keyword_lines(lines, told["parts"], preamble)
+    for line in lines[apart:]:
         if "heading" in line:
             part, way = grid_parts.heading_part(line["heading"], told["parts"]), grid_parts.heading_way(line["heading"])
             if not part or not way or (part["name"], way) in many:
@@ -514,7 +515,7 @@ def lay_ordered(lines, told, called, size):
             return None, f"a clue of {part['name']} {way} counts {count} letters, and no light of it has as many"
     if lost := [p["name"] for p in told["parts"] if not any(name == p["name"] for name, _ in many)]:
         return None, f"no list names the diagram {lost[0]!r}"
-    return [dict(line) for line in lines], None
+    return [{**line, **({"notEntered": True} if k < apart else {})} for k, line in enumerate(lines)], None
 
 
 def layered_page(fgl, laid, loose, told, rows, names, preamble, called, boxed=frozenset()):
@@ -744,7 +745,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
         own, items = {}, loose
     elif told["clues"] == "in order":
         own = {}
-        items, why = lay_ordered(lines, told, called, size)
+        items, why = lay_ordered(lines, told, called, size, preamble)
         keys = {**keys, "numberedParts": [{**p, "clued": "in order"} for p in told["parts"]]}
     else:
         own, items, why = lay(lines, may, told, size)

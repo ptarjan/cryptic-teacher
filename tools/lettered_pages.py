@@ -9,6 +9,7 @@ import groups
 import lettered
 import magic_square
 import puzzle_integrity
+import quoted_lights
 import source_rows
 import typed_forms
 from grid_lights import alone, light_cells
@@ -178,6 +179,10 @@ def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None, boxed=f
     if loose and not laid["clues"] and lettered.SAYS_LENGTH.search(preamble or ""):
         puzzle, why = measured_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble)
         return puzzle, {}, f"held: letters in squares: {why}" if why else None
+    if loose and not laid["clues"] and quoted_lights.SAYS.search(preamble or ""):
+        labels = [[" ".join(reversed(text.split(" "))) for text in row] for row in lettered.print_labels(grids[0], numbers[0])]    # typed "1 A"
+        puzzle, why = quoted_lights.puzzle_of(fgl.build(laid, grids[0]), light_cells(grids[0]), labels, lettered.numbers(labels), loose, preamble)
+        return puzzle, {}, f"held: {why}" if why else None
     puzzle, why = lettered_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble, bare, seen, boxed, repeated)
     return puzzle, {k: k for k in laid["clues"]}, f"held: letters in squares: {why}" if why else None
 

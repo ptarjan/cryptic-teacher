@@ -39,9 +39,25 @@ ROMANS = [t + u for t in ("", "X", "XX", "XXX") for u in ("", "I", "II", "III", 
 GREEK = re.compile(r"[\u0391-\u03a9\u03b1-\u03c9]")
 
 
+#: A down light's letter and then the number of the across light that starts in the same square (Listener 705, tools/quoted_lights.py).
+NUMBERED = re.compile(r"[A-Z] \d{1,2}")
+
+
+def numbered(rows):
+    """Whether some square of `rows` prints a letter and a number (NUMBERED): the letters are then the down lights' and the numbers the across ones'."""
+    return any(NUMBERED.fullmatch(text or "") for row in rows or () for text in row)
+
+
+def figures(text):
+    """The number a square prints, alone or after a letter, or ""."""
+    return text if text.isdigit() else text[2:] if NUMBERED.fullmatch(text) else ""
+
+
 def names(text):
     """The names printed in a square, [] for one that prints none or is no such print: one, or a capital and then a small
     letter."""
+    if NUMBERED.fullmatch(text or ""):
+        return [text[0]]
     said = (text or "").split(" ")
     if not all(map(NAME.fullmatch, said)) or len(said) > 2 or len(said) == 2 and not (
             (said[0].isupper() or GREEK.fullmatch(said[0])) and (said[1].islower() or GREEK.fullmatch(said[1]))):
@@ -163,6 +179,8 @@ def told_pairs(preamble):
 def name_of(rows, y, x, way):
     """The name `rows` prints for the light that runs `way` from the square (y, x), or None."""
     said = names(rows[y][x])
+    if numbered(rows):
+        return said[0] if said and way == "down" else None
     if cased(rows) and len(said) == 2:
         said = said[:1] if way == "across" else said[1:]
     elif cased(rows):
@@ -173,9 +191,9 @@ def name_of(rows, y, x, way):
 def numbers(rows):
     """{(y, x): the `number` of a light that starts there}: the one printed, or ours for a lettered square."""
     at = [(y, x, text) for y, row in enumerate(rows) for x, text in enumerate(row) if text]
-    out = {(y, x): int(text) for y, x, text in at if text.isdigit()}
+    out = {(y, x): int(figures(text)) for y, x, text in at if figures(text)}
     last = max(out.values(), default=0)
-    out.update({(y, x): last + k for k, (y, x, _) in enumerate(((y, x, t) for y, x, t in at if names(t)), 1)})
+    out.update({(y, x): last + k for k, (y, x, _) in enumerate(((y, x, t) for y, x, t in at if names(t) and not figures(t)), 1)})
     return out
 
 
@@ -222,7 +240,7 @@ def faults(puzzle, lights):
         return [f"squareLabels has {text!r} at {coordinate(y, x)}: a square is named by where it stands only on a `coordinateNames` page"]
     if other := [key for key in ("numberedParts", "numbersInside") if key in puzzle]:
         return [f"letters in squareLabels go with no {other[0]}"]
-    said = [int(text) for row in rows for text in row if text.isdigit()]
+    said = [int(figures(text)) for row in rows for text in row if figures(text)]
     if said != list(range(1, len(said) + 1)):
         out.append("the numbers of squareLabels do not run 1, 2, 3 ... in reading order")
     every = [name for row in rows for text in row for name in names(text)]
@@ -244,7 +262,7 @@ def faults(puzzle, lights):
         if (way, *cells[0]) in nameless:
             if name_of(rows, *cells[0], way) or rows[cells[0][0]][cells[0][1]].isdigit() or len(cells) < (2 if told else 3):
                 out.append(f"the {way} light at row {cells[0][0] + 1}, column {cells[0][1] + 1} is `unnumbered`, and has a name or is a run of two")
-        elif not rows[cells[0][0]][cells[0][1]].isdigit() and not name_of(rows, *cells[0], way):
+        elif not (figures(rows[cells[0][0]][cells[0][1]]) and not (way == "down" and numbered(rows))) and not name_of(rows, *cells[0], way):
             out.append(f"the {way} light at row {cells[0][0] + 1}, column {cells[0][1] + 1} has neither a number nor a letter")
     for e in puzzle["entries"]:
         name = name_of(rows, e["position"]["y"], e["position"]["x"], e["direction"])

@@ -256,6 +256,9 @@ OPEN_WAYS = {
     "feet": "Each numbered line is a hexameter: its answers, run together, cut in six feet. The dactyls, three letters each, fill the rows "
             "in order; the spondees, two letters each, fill the columns in order, each column from the top. The lines lose a few "
             "letters by elision, which spell a word the preamble names. Give each answer whole, and each row's letters.",
+    "games": "Each clue is a game and each letter of its answer a point, won by A or by B. A's points, in the order of the clues, fill the rows "
+             "left to right, top to bottom; B's fill the same squares column by column, each from the top. So each answer is cut, letter by "
+             "letter in order, between the next squares of the two. Give each answer whole, and each row's letters.",
     "edge": "Each line is named by a row or a column, and its answers read along it.",
     "sum": "Each row is a suit of a pack of cards, S, H, D and C, a card a square (A K Q J 10 9 ... 2); give it with strokes, a "
            "square between two: \"A/10/9/...\". A line's label is squares, a column and the rows it runs between or a row and the "
@@ -964,7 +967,8 @@ def number_lines(puzzle):
             " " * 5 + "".join(str(x).rjust(width) for x in range(len(names[0]))),
             *(f"{y:>4}:" + "".join(name.rjust(width) for name in row) for y, row in enumerate(rows)), "",
             *(["LIGHTS NAMED BY LETTERS: a letter printed in a square names the light that starts there"
-               + (", a capital the across light and a small letter the down one" if lettered.cased(names) else "")
+               + (", a capital the across light and a small letter the down one" if lettered.cased(names) else
+                  ", always a down one, and a number the across one" if lettered.numbered(names) else "")
                + ". Clues use those names (\"[printed a]\" below); the numbers below are ours, for the fill alone. In a hint call a light by its "
                "letter, never by our number.", ""] if lettered.by_letter(names) and not {"lightPaths", "numberedParts"} & puzzle.keys() else []),
             *(["NUMBERS WITH A HALF: the page numbers these lights so, and its clues name them so (\"See "

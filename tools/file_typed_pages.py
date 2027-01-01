@@ -10920,9 +10920,9 @@ def printed_rows(typed, solution):
 
 def bars_are_solvers(loose, clues, seen, told=()):
     """Whether a page of `loose` clue lines alone (none in `clues`) leaves every bar or black square to the solver, as its rows `seen` of the
-    shape table say, or as answers that run in from its edges do (`told`, its row of OPEN_SEEN, `inwards`), whether or not its
-    preamble speaks of bars (Listener 3376): what its diagram prints names no light of the grid as typed."""
-    return bool(loose) and not clues and bool({"barsToAdd", "blocksToAdd"} & set(shape_values(seen or {})[0] or ()) or "inwards" in "".join(told[1:]).split())
+    shape table say, or as answers that run in from its edges do (`told`, its row of OPEN_SEEN, `inwards`) or a match's points (`games`), whether or not its
+    preamble speaks of bars (Listeners 3376, 2906): what its diagram prints names no light of the grid as typed."""
+    return bool(loose) and not clues and bool({"barsToAdd", "blocksToAdd"} & set(shape_values(seen or {})[0] or ()) or {"inwards", "games"} & {*"".join(told[1:]).split()})
 
 
 def unread_numbers(paths, carried):
@@ -11018,7 +11018,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     # a `doublemoves` page's lines name pieces and squares, and chess_lights.double_lines holds them to the 16 pieces on their squares
     if own and way != "doublemoves" and (not (printed or edges) or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
         return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
-    unplaced = own or way in ("plain", "either", "edge", "sum", "interlock", "chessmen") and not counted
+    unplaced = own or way in ("plain", "either", "edge", "sum", "interlock", "chessmen", "games") and not counted
     bare = by_edge or unplaced or way in ("cyclic", "dial", "cited") and not printed or named == {None} and (way == "string" or not printed)
     if way == "coordinates":    # its other labels are two letters of the answers of these (label_squares.page_faults)
         named &= {*printed}
@@ -12974,6 +12974,9 @@ def main(argv=None):
         import dashes
         import quotes
         import story_clues
+        import open_grid
+        if (row := seen_open().get(pid)) and row[1] in open_grid.EMPTY:  # no number of its diagram starts a light, so its scores cite none
+            return None
         if names_squares(seen_open().get(pid)):  # the numbers in its squares are no light's, and its sums cite none (Listener 1537)
             return None
         dirs, stem = pages[pid].values(), stem_of[pid]

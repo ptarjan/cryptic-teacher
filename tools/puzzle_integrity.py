@@ -267,6 +267,7 @@ import quotes
 import redaction
 import style_profile
 import reprints
+import quoted_lights  # quotedLights
 import ring_lights  # startHidden
 import clash_dots  # a dot where two entries clash
 import paired_letters  # letters entered as those a hidden phrase puts above them
@@ -2583,7 +2584,7 @@ def loose_faults(puzzle):
             for k, item in enumerate(items, 1) if item.get("after", None) not in {None, *clued}]
     runs = [e["solution"] for e in lit if e.get("chain") == "open" and e.get("solution")]
     solved, circling = puzzle_is_solved(puzzle), ring_lights.worded(puzzle)[0]
-    out += ring_lights.worded_faults(puzzle) + ring_lights.lettered_faults(puzzle) + groups.across_count_faults(puzzle)
+    out += ring_lights.worded_faults(puzzle) + ring_lights.lettered_faults(puzzle) + quoted_lights.faults(puzzle) + groups.across_count_faults(puzzle)
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
                                                      if not item.get("noAnswer") and not item.get("solution")]):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
@@ -2595,7 +2596,7 @@ def loose_faults(puzzle):
             and not ladder \
             and not (all(item.get("notEntered") for item in items)
                      and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])) \
-            and not grid_parts.outside(puzzle) and not open_grid.apart_said(puzzle) \
+            and not grid_parts.outside(puzzle) and not grid_parts.keywords_apart(puzzle) and not open_grid.apart_said(puzzle) \
             and puzzle.get(square_values.KEY) != square_sums.KIND:    # each such line is a sum, worked out (square_sums.faults)
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     ways = [key and key[1] for key in grid_parts.line_keys(items)]

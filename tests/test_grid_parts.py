@@ -485,6 +485,18 @@ def test_lists_that_do_not_say_which_rows_and_columns_have_no_clue():
     assert "no list names it" in " ".join(faults({**p, "offGrid": p["offGrid"][:4]}))
 
 
+def test_the_parts_keywords_are_clued_apart_from_the_ordered_lists():
+    says = ("The encoding is effected by 'adding' the appropriate keyword using A=1 (=27), B=2 (=28), etc. "
+            "The keywords are clued separately, by non-standard clues.")
+    loose = "# KEYWORDS\n- [I] sand\n- [II] dune\n" + SOME
+    p, why = page(APART, "", SOME_PARTS, loose=loose, preamble=says)
+    assert why is None, why
+    assert [k for k, i in enumerate(p["offGrid"]) if i.get("notEntered")] == [0, 1] and grid_parts.keywords_apart(p)
+    assert page(APART, "", SOME_PARTS, loose=loose)[1]  # a preamble that tells of no keywords
+    assert page(APART, "", SOME_PARTS, loose=loose.replace("- [II] dune\n", ""), preamble=says)[1]  # a part with none
+    assert not grid_parts.keywords_apart({**p, "preamble": ""})
+
+
 def test_a_fill_says_which_rows_and_columns_the_clues_are_for():
     p, rows = some(), ["ABC#DEF", "GHI#JKL", "OPQ#RST"]
     lines = {"I: row 1": 1, "I: row 3": 2, "I: column 2": 3, "I: column 3": 4, "II: row 2": 5, "II: column 1": 6, "II: column 2": 7,

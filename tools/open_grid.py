@@ -40,6 +40,7 @@ from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
 import source_rows
+import tennis_points
 import tiles
 
 #: The step (x, y) to each touching square.
@@ -116,7 +117,7 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -184,7 +185,7 @@ BENT_MOST, BENT_STEPS = 400, 6000
 #: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
 TRACED = (None, "path", "points", "chess", "compass", "bends", *BENT, *RUNS, "quadrangle", "strips", "turns")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", "feet")
+EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", "feet", "games")
 #: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
 CORNER = re.compile(r"\d{1,2} [A-Za-z]")
 #: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
@@ -1127,6 +1128,8 @@ def plain_faults(puzzle):
         return barred_lights.joined_faults(puzzle, headings(puzzle))
     if way == "feet":
         return hexameters.faults(puzzle)
+    if way == "games":
+        return tennis_points.faults(puzzle)
     if odd := [name for name in ("wraps", "barred", "inwards") if option(puzzle, name) and way not in OPTIONS[name]]:
         return [f"openGrid {way}: takes no `{odd[0]}`"]
     if "drift" in puzzle["openGrid"] and (why := drift_page_faults(puzzle)):

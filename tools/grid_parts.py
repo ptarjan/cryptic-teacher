@@ -302,6 +302,25 @@ def ordered_lists(puzzle):
     return out
 
 
+#: A preamble whose parts each have a keyword that no light holds, with a clue to it apart from the lists (Listener 2949).
+KEYWORDS = re.compile(r"\bby\s.adding.\sthe\sappropriate\skeyword\b[^.]*\..*\bThe\skeywords\sare\sclued\sseparately\b", re.DOTALL)
+
+
+def keyword_lines(items, parts, preamble):
+    """How many of the clue lines `items`, the first ones, clue the parts' keywords: one for each part, under its name and under a heading that
+    names no part, where the preamble says so (KEYWORDS). Else 0."""
+    first = items[:len(parts)]
+    return len(parts) if KEYWORDS.search(preamble or "") and [item.get("label") for item in first] == [p["name"] for p in parts] \
+        and "heading" in first[0] and not heading_part(first[0]["heading"], parts) and not any("heading" in item for item in first[1:]) else 0
+
+
+def keywords_apart(puzzle):
+    """Whether the puzzle's `notEntered` lines are its parts' keywords (keyword_lines), and no others."""
+    items = puzzle.get("offGrid") or []
+    n = keyword_lines(items, puzzle.get("numberedParts") or [], puzzle.get("preamble"))
+    return n > 0 and [k for k, item in enumerate(items) if item.get("notEntered")] == list(range(n))
+
+
 def order_faults(puzzle, named):
     """What is wrong with the lists of the parts that are `clued` in order (ordered_lists): a list with more lines than lights, or
     two for one way of a part; a part with none; and a line answered at two lights, or lines answered (`named`, groups.line_lights) out of order."""
