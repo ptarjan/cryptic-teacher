@@ -401,6 +401,10 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     for n, y, x in line.get("numbers") or ():
         numbers[y, x] = " ".join(sorted((numbers[y, x], n), key=down_last)) if isinstance(numbers.get((y, x)), str) else n
     letters = lettered.by_letter(lettered.print_labels(rows, numbers))
+    # two letters of one square are two lines of `numbers`, or "A a": run together, "Aa", they are no name, and no light would have them
+    if letters and (odd := [(n, at) for at, n in numbers.items() if isinstance(n, str) and not n.isdigit() and not lettered.names(n)]):
+        (n, (y, x)), *_ = odd
+        return None, f"held: the settled grid has {n!r} in row {y + 1}, column {x + 1}, which is neither a number nor the letters of a light"
     lists = [clues for clues in lists if clues]
     if not lists and loose and not (letters or story):
         if why := unnumbered_clues(line, readers, preamble, loose):
