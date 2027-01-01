@@ -8346,6 +8346,8 @@ def shared_lights(shared, clues, cells, joint=None):
         if not tails:
             return None, f"held: the second clue at {head} names no lights of the grid"
         group = [head, *tails]
+        noted = None if count else enumeration.noted_words(text, count)  # "(9, 2 words)": the text keeps it
+        count = str(noted[1]) if noted else count
         if not count or sum(cells[k] for k in group) != sum(map(int, re.findall(r"\d+", count))):
             return None, f"held: the second clue at {head} ({[(k, cells[k]) for k in group]}) counts {count}, not its cells"
         if own := [k for k in tails if (t := clues.get(k, ("",))[0].strip()) and not only_pointer(t)
@@ -8353,7 +8355,8 @@ def shared_lights(shared, clues, cells, joint=None):
             return None, f"held: the second clue at {head} takes {own}, which has a clue of its own"
         lights = [(int(k.split("-")[0]), k.split("-")[1]) for k in group]
         label = head_label(head, text)[1]
-        said = f"{text[label.end():].lstrip() if label else text} ({count})"
+        said = text[label.end():].lstrip() if label else text
+        said = said if noted else f"{said} ({count})"
         turned = {"label": label.group(1)} if label and SIDED.search(label.group(1)) else {}
         out.append(({"lights": lights, "clue": said, "enumeration": count, **turned}, None))
     return out, None
@@ -10439,7 +10442,9 @@ def main(argv=None):
             seconds += got
         for c, _ in seconds:  # a light only a further clue takes: "See 3", with no count to look for
             given |= {k for n, way in c["lights"][1:] if only_pointer(clues.get(k := f"{n}-{way}", ("-",))[0])}
-        puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, unprinted, groups, {*uncounted, *given},
+        # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
+        ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
+        puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, {*unprinted, *ends}, groups, {*uncounted, *given},
                                               lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())))
         if puzzle and not why:
             keep_printed(puzzle, alike)
@@ -10453,6 +10458,9 @@ def main(argv=None):
         if seconds and not why:
             import groups as group_forms
             import repair_fetched
+            for e in puzzle["entries"]:
+                if held_copies.light_of(e) in ends and e["clue"].get("missing"):
+                    e["clue"] = {"text": "-"}
             group_forms.join_shared(puzzle, seconds)
             repair_fetched.self_clue_tails(puzzle)  # a further light with a clue of its own is an answer of its own too
         if not why:
@@ -10500,6 +10508,7 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
+        pages[pid] = slash_heads(pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.slash")  # before any gate reads them
         pages[pid], marked_of[pid], why = marked_typings(pages[pid], stem_of[pid], pid, Path(plain_pages.name) / f"{pid}.marked")
         if why:
             rows[pid]["result"] = why
@@ -11504,8 +11513,7 @@ def main(argv=None):
         """The lines split_shared() takes out of the page's readers, whose folders are left without them."""
         if "shared" not in cache:
             cache["shared"] = tempfile.TemporaryDirectory()
-        into = Path(cache["shared"].name) / pid
-        pages[pid], taken = split_shared(slash_heads(pages[pid], stem_of[pid], into / "slash"), stem_of[pid], into)
+        pages[pid], taken = split_shared(pages[pid], stem_of[pid], Path(cache["shared"].name) / pid)
         return taken
 
     def second_clues(pid, taken):

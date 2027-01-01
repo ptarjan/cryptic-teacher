@@ -5416,3 +5416,12 @@ def test_one_typist_s_paragraph_mark_is_no_lost_line(tmp_path):
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_second_clue_counted_with_a_note_of_its_words_is_counted_by_its_cells():
+    """beelzebub-800: "A 35 (35, 21A) Road crew breaking up? (9, 2 words)" beside the head's own clue."""
+    got, why = typed.shared_lights({"35-across": ("(35, 21A) Road crew breaking up? (9, 2 words)", None)},
+                                   {"21-across": ("See 35", None)}, {"35-across": 5, "21-across": 4})
+    assert why is None
+    assert got[0][0] == {"lights": [(35, "across"), (21, "across")], "clue": "Road crew breaking up? (9, 2 words)",
+                         "enumeration": "9"}
