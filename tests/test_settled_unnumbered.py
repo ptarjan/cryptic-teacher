@@ -34,5 +34,12 @@ def test_a_declared_square_that_starts_no_light_is_refused():
     assert sg.lights_named(ROWS, LESS, {(2, 0, "across"), (1, 1, "down")}) is None
 
 
+def test_a_number_outside_the_rows_is_refused():
+    line = {"id": "listener-1", "rows": ROWS, "by": "opus", "evidence": ["seen"], "method": "counts"}
+    for y, x in ((1, 3), (3, 1), (-1, 0), (0, -1)):
+        got, why = sg.checked({**line, "numbers": [[1, 0, 0], [9, y, x]]}, [])
+        assert got is None and f"has 9 in row {y + 1}, column {x + 1}, outside its 3 rows of 3" in why, why
+
+
 if __name__ == "__main__":
     _calls.run(globals())

@@ -105,6 +105,21 @@ def test_our_reading_lost_a_digit_of_a_number():
     assert typed.read_misnumbered(ours, {**two, "two": {**two["two"], "1-down": ("Cloud", "5")}}) == set()
 
 
+def test_our_words_at_a_light_whose_clue_is_in_another_are_not_its_clue():
+    one = {"9-across": ("THEME-WORD C (6). _Variations:_ 11A (9) and 19D! (8)", None)}
+    two = {"9-across": ("THEME-WORD C. Variations: 11A (9) and 19D! (8)", "6")}
+    ours = {"19-down": ("Dictionary of", None), "2-down": ("Stone in a field", "5")}
+    assert typed.cited_with_count(ours, {"one": one, "two": two}) == {"19-down"}
+    assert typed.cited_with_count(ours, {"one": {"9-across": (one["9-across"][0][:-4], "8")}, "two": two}) == {"19-down"}
+    assert typed.cited_with_count(ours, {"one": one}) == set()  # one reader
+    assert typed.cited_with_count(ours, {"one": one, "two": {**two, "19-down": ("Cloud", "8")}}) == set()
+    other = lambda text, count: {"9-across": (text, count)}
+    assert typed.cited_with_count(ours, {"one": one, "two": other("THEME-WORD C. Variations: 11A (9) and 19D! (7)", "6")}) == set()
+    for said in (other("THEME-WORD C. Variations: 11A and 19D", "6"), other("Variations: 11A (9) and 19D! (8)", None),
+                 other("Partner of 19D (8)", "6")):  # no count for the light, none of the clue's own, no list
+        assert typed.cited_with_count(ours, {"one": said, "two": said}) == set(), said
+
+
 def test_a_told_clue_moves_to_its_own_light():
     text = "A 14 River by the old road (5)\nA 14 *Stone* in a field (5)\n"
     lines = typed_forms.read_clues(text, moved={("14-across", typed_forms.held_copies.words("Stone in a field")): "15-across"})[0]

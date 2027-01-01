@@ -1009,6 +1009,29 @@ def cross_referring(clues, alike):
             and m[1] in numbers - {light.split("-")[0]} and int(m[1]) != sum(enumeration.counts(count))]
 
 
+#: Why a letter of its own, which one reader may make of a speck, is printed.
+LETTER_TWICE = "two readers of the page each typed the letter that stands alone, and the whole clue, alike"
+
+
+def letters_typed_twice(clues, alike, readings):
+    """The lights of `clues` ({light: (text, count)}) among `alike` whose only fault is a letter standing alone ("poet b.
+    1887", "Take b . . . care"), where two or more `readings` of the page ({reader: {light: (text, count)}}, closer looks
+    not among them) have the clue, and every one that has it types the same words, letters, marks and count. A clue any other guard faults needs its look."""
+    import ocr_clues
+    import quotes
+    flat = lambda text: " ".join(quotes.straight(text or "").split())
+    out = []
+    for light, (text, count) in clues.items():
+        said = [of[light] for of in readings.values() if light in of] if light in alike else []
+        if len(said) < 2 or any(flat(t) != flat(text) or c != count for t, c in said):
+            continue
+        lone = ocr_clues.lone_printed(text)
+        faults = {why for raw, why in ocr_clues.suspect(text) if why != "a stray letter" or raw not in lone}
+        if faults == {"a stray letter"} and (needs_look(text) or "").startswith("a stray letter") and not slip_mended(text):
+            out.append(light)
+    return out
+
+
 def chained(light, text):
     """The light the CHAIN label of `light`'s clue `text` runs on into, or None."""
     number, direction = light.split("-")
@@ -9707,6 +9730,28 @@ def read_misnumbered(own, typings):
     return out
 
 
+#: The lights a theme clue ends by listing, each with its count: "THEME-WORD C (6). Variations: 11A (9) and 19D! (8)".
+CITED_LIGHT = r"\d{1,2}[AD]!?\s\(\d{1,2}\)"
+CITED_LIST = re.compile(rf":[\s_*]*({CITED_LIGHT}(?:(?:,|,?\s+and|\s*&)\s+{CITED_LIGHT})*)[\s.]*(\(\d{{1,2}}\))?$")
+
+
+def cited_with_count(own, typings):
+    """The lights of our reading (`own`, {light: (text, count)}) that have their clue in another's: each of two or more
+    `typings` has no line for the light, and the same one clue there, which has a count of its own, ends in a list of lights
+    with their counts (CITED_LIST) that gives it the same count. What we read at its number is not its clue
+    (Listener 2599's 19 down: a dictionary's name from the notes on another puzzle)."""
+    def cites(said):
+        for head, (text, count) in said.items():
+            whole = f"{text or ''} ({count})" if count else text or ""
+            if (m := CITED_LIST.search(whole)) and (m[2] or re.search(r"\(\d{1,2}\)", whole[:m.start()])):
+                for n, way, cells in re.findall(r"(\d+)([AD])!?\s\((\d+)\)", m[1]):
+                    yield f"{n}-{LETTERED[way]}", head, cells
+    found = [set(cites(said)) for said in typings.values()]
+    alike = set.intersection(*found) if len(found) > 1 else set()
+    times = collections.Counter(light for light, _, _ in set().union(*found))
+    return {light for light, _, _ in alike if light in own and times[light] == 1 and not any(light in t for t in typings.values())}
+
+
 #: How many lights our reading and the typed page must both have words on before the two can be told for different puzzles.
 ANOTHERS_SHARED = 5
 
@@ -9948,6 +9993,8 @@ def unclued_joined(puzzle, verdict, left):
         cells = [length.get(k) for k in (e.get("group") or [lid])]
         said = WORDS_COUNT.search(clue.get("text") or "")  # "(9, two words)" stays in the clue's words
         count = clue.get("enumeration") or (said[1] if said else "")
+        if not count and None not in cells:  # so does "(3, hyphenated)"
+            count = str(held_copies.worded_total(clue.get("text"), sum(cells)) or "")
         if None in cells or sum(map(int, re.findall(r"\d+", count))) != sum(cells):
             wrong.append(lid)
     return f"no count that fills the light: {sorted(wrong)}" if wrong else None
@@ -12715,6 +12762,9 @@ def main(argv=None):
             text, why = clues[light][0], "a bracketed number naming another clue, typed alike before the clue's own count"
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
+        for light in letters_typed_twice(clues, alike, readings) if not lines else ():
+            source_rows.see_print(pid, light, clues[light][0], LETTER_TWICE)
+            witnessed.setdefault(pid, {})[clues[light][0]] = LETTER_TWICE
         for light, (text, count, why) in weighed_of.get(pid, {}).items():
             row.setdefault("weighed", {})[light] = why
             if not lines and (light not in clues or clues[light][1] != count or not same_words(clues[light][0], text)):
@@ -14254,7 +14304,7 @@ def main(argv=None):
         if told.get("clueNumber"):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))
-        seen = {"own": own_lights(pid, own) - read_misnumbered(own, typings), "preamble": preamble, "preambles": list(without_layout(said).values()),
+        seen = {"own": own_lights(pid, own) - read_misnumbered(own, typings) - cited_with_count(own, typings), "preamble": preamble, "preambles": list(without_layout(said).values()),
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
@@ -14752,6 +14802,7 @@ def main(argv=None):
             sharded_table.update("printed_letters", {
                 f"{pid}/{held_copies.light_of(e)}": [text, text, next(
                     (why for said, _, why in weighed_of.get(pid, {}).values() if said == text),
+                    LETTER_TWICE if witnessed[pid][text] == LETTER_TWICE else
                     f"a reader and a closer look at the printed clue typed it alike; without this row: {witnessed[pid][text]}")]
                 for e in shown[pid]["entries"] if (text := (e.get("clue") or {}).get("text")) in witnessed[pid]})
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:

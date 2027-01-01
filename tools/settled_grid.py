@@ -492,6 +492,8 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         return None, "held: the settled grid is not the rows of a .grid file"
     numbers = {}
     for n, y, x in line.get("numbers") or ():
+        if not (0 <= y < len(rows) and 0 <= x < len(rows[0])):
+            return None, f"held: the settled grid has {n!r} in row {y + 1}, column {x + 1}, outside its {len(rows)} rows of {len(rows[0])}"
         numbers[y, x] = " ".join(sorted((numbers[y, x], n), key=down_last)) if isinstance(numbers.get((y, x)), str) else n
     letters = lettered.by_letter(lettered.print_labels(rows, numbers))
     # two letters of one square are two lines of `numbers`, or "A a": run together, "Aa", they are no name, and no light would have them

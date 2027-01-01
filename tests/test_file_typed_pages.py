@@ -1180,6 +1180,20 @@ def test_unclued_lights_are_laid_before_the_join_and_a_lenient_join_is_still_hel
     assert "no count that fills" in run(Sized(short))[2]
 
 
+def test_a_count_with_words_in_its_bracket_must_fill_its_light_beside_unclued_ones():
+    def why(text, length=3):
+        entries = [{"number": 1, "direction": "across", "length": 4, "clue": {"text": "Cloud", "enumeration": "4"}},
+                   {"number": 2, "direction": "down", "length": length, "clue": {"text": text}},
+                   {"number": 3, "direction": "down", "length": 5, "clue": {"missing": True}}]
+        return typed.unclued_joined({"entries": entries}, {}, ["3-down"])
+
+    assert why("Starts on a high note (3, hyphenated)") is None
+    assert why("Starts on a high note (9, two words)", 9) is None
+    for text, length in (("Starts on a high note (3, hyphenated)", 4), ("Starts on a high note (hyphenated)", 3),
+                         ("Starts on a high note", 3), ("Starts on a high note (3, hyphenated)", None)):
+        assert "no count that fills" in why(text, length), (text, length)
+
+
 def test_a_direction_with_no_typed_clue_holds_unless_the_page_says_all_of_it_is_unclued():
     class Silent(Fgl):
         def join(self, *a, **kw):
