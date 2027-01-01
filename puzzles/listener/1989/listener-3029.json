@@ -229,7 +229,10 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "12 entries, 0 crossings, 0 conflicts"
  },
  "entries": [
   {
@@ -242,7 +245,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "OVATESGARDEB"
   },
   {
    "number": 2,
@@ -254,7 +258,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "VIDEMULLIONA"
   },
   {
    "number": 3,
@@ -266,7 +271,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "ESLFHOOTZOON"
   },
   {
    "number": 4,
@@ -278,7 +284,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "ROOFOMBOZRUK"
   },
   {
    "number": 5,
@@ -290,7 +297,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "NDMENIALINTH"
   },
   {
    "number": 6,
@@ -302,7 +310,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "IIACROTENRIO"
   },
   {
    "number": 7,
@@ -314,7 +323,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "CANESCENCENL"
   },
   {
    "number": 8,
@@ -326,7 +336,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "EOXFORDENGLI"
   },
   {
    "number": 9,
@@ -338,7 +349,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "NUCLEEATMUID"
   },
   {
    "number": 10,
@@ -350,7 +362,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "EPOSCANNULEA"
   },
   {
    "number": 11,
@@ -362,7 +375,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "SHDICTIONARY"
   },
   {
    "number": 12,
@@ -374,7 +388,8 @@
    "length": 12,
    "clue": {
     "lines": []
-   }
+   },
+   "solution": "SIEVEEOSIRIS"
   }
  ],
  "offGrid": [
@@ -383,84 +398,801 @@
    "clue": {
     "text": "Enthusiastically receives Welsh graduates",
     "enumeration": "6"
+   },
+   "solution": "OVATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enthusiastically receives",
+      "at": 0,
+      "meaning": "a verb: gives someone a rapturous, cheering welcome"
+     },
+     {
+      "text": "Welsh graduates",
+      "at": 26,
+      "meaning": "holders of an eisteddfod degree who are neither bards nor druids"
+     }
+    ],
+    "explanation": {
+     "surface": "A university in Wales is cheering as people collect their degrees.",
+     "walkthrough": "The degree is an eisteddfod one: the festival of Welsh arts admits people to three orders, and this is the one beside bard and druid.",
+     "definitionFit": "As a verb it means welcomes with an ovation; as a noun it names members of an eisteddfod order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "graduates"
+    }
    }
   },
   {
    "clue": {
     "text": "Scottish minister's man almost returns dry measure",
     "enumeration": "5"
+   },
+   "solution": "ARDEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dry measure",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 31,
+       "note": "returns means goes back, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 24,
+         "note": "almost means not quite all of it, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scottish minister's man",
+         "at": 0,
+         "gives": "BEDRAL",
+         "note": "a bedral is a Scots word for a beadle, the church officer who attends the minister"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician's aide from Scotland very nearly brings back a policy of prohibition.",
+     "walkthrough": "The minister is in the kirk, not in the government, and his attendant has his own Scots name.",
+     "definitionFit": "It is an Egyptian unit of capacity for grain, a little over five bushels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister's"
+    }
    }
   },
   {
    "clue": {
     "text": "Spell of energy, following hard in race, perhaps",
     "enumeration": "8"
+   },
+   "solution": "ESLFHOOT",
+   "alteration": {
+    "from": "ELFSHOOT",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "energy",
+       "at": 9,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race, perhaps",
+         "at": 35,
+         "gives": "SLOOT",
+         "note": "a race can be a channel of water, and a sloot is a South African ditch or watercourse"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "following",
+           "at": 17,
+           "gives": "F"
+          },
+          {
+           "words": "hard",
+           "at": 27,
+           "gives": "H",
+           "note": "H is the pencil-grade abbreviation for hard"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner has a burst of vigour after chasing closely in a contest.",
+     "walkthrough": "'Race' is running water here, as in mill-race. The wordplay gives the form entered, with the S one place from home.",
+     "definitionFit": "To bewitch someone with a fairy's arrow, the old folk explanation of sudden illness, is to put them under enchantment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
    "clue": {
     "text": "Morphological individual still identifiable after quarter turn anticlockwise",
     "enumeration": "4"
+   },
+   "solution": "ZOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morphological individual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "IDENTIFIABLE AFTER QUARTER TURN",
+     "parts": [
+      {
+       "words": "still identifiable after quarter turn anticlockwise",
+       "at": 25,
+       "note": "write the word in capitals and turn the paper a quarter turn to the left: the same word can be read down the page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biologist's specimen can be recognised even when it is tipped on its side.",
+     "walkthrough": "Turned on their sides, capital N and Z become each other and O does not change, so the turned word reads the same from top to bottom.",
+     "definitionFit": "In biology it is the whole product of one fertilised egg, counted as a single organism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
    "clue": {
     "text": "Rate-cap money's an upper limit",
     "enumeration": "4"
+   },
+   "solution": "ROOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an upper limit",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "cap",
+         "at": 5,
+         "note": "a cap sits on top, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rate",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "money",
+       "at": 9,
+       "gives": "OOF",
+       "note": "oof is old slang for cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money raised by local taxes is subject to a ceiling set by the government.",
+     "walkthrough": "Rate-capping was the 1980s British policy of limiting what councils could raise in local property tax; here the hyphen has to be ignored.",
+     "definitionFit": "The top covering of a building is used figuratively for a ceiling, the highest level allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cap"
+    }
    }
   },
   {
    "clue": {
     "text": "Being a great gun over the hump, old Dickens is introduced to the handsomest man in Britain(?)",
     "enumeration": "8"
+   },
+   "solution": "OMBOZRUK",
+   "alteration": {
+    "from": "ZOMBORUK",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being a great gun over the hump",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 33,
+       "gives": "O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is introduced to",
+         "at": 45,
+         "note": "being introduced means being brought in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the handsomest man in Britain",
+         "at": 62,
+         "gives": "MRUK",
+         "note": "the winner of a male beauty contest would hold the title Mr UK"
+        },
+        {
+         "words": "Dickens",
+         "at": 37,
+         "gives": "BOZ",
+         "note": "Boz was the pen-name of the novelist Charles Dickens"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing, celebrated Charles Dickens meets the best-looking fellow in the land.",
+     "walkthrough": "The 'great gun' is not a celebrity but artillery, and the hump belongs to a camel. The wordplay gives the form entered, with its Z moved.",
+     "definitionFit": "It is a small swivel-gun fired from a camel's back, so it is carried above the hump."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gun"
+    }
    }
   },
   {
    "clue": {
     "text": "Churchless choir capture killer-whales, all reflected in pedimental ornament",
     "enumeration": "10"
+   },
+   "solution": "ACROTENRIO",
+   "alteration": {
+    "from": "ACROTERION",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pedimental ornament",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "all reflected",
+       "at": 40,
+       "note": "a reflection shows things the other way round, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Churchless",
+           "at": 0,
+           "note": "without the church: CH, its abbreviation, is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "choir",
+           "at": 11,
+           "gives": "CHOIR"
+          },
+          {
+           "gives": "CH"
+          }
+         ]
+        },
+        {
+         "words": "capture",
+         "at": 17,
+         "gives": "NET",
+         "note": "to net something is to catch it"
+        },
+        {
+         "words": "killer-whales",
+         "at": 25,
+         "gives": "ORCA",
+         "note": "orca is the killer whale, here with a plural like 'grouse'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of singers with no church catches some whales, as a carving over a temple shows.",
+     "walkthrough": "The wordplay gives the form entered, in which the N has moved. 'All' matters: three pieces turn together.",
+     "definitionFit": "It is a carved figure or its base placed at the top or corner of a classical gable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capture"
+    }
    }
   },
   {
    "clue": {
     "text": "Tendency to white stick caught in the early stage",
     "enumeration": "10"
+   },
+   "solution": "CANESCENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tendency to white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stick",
+       "at": 18,
+       "gives": "CANE",
+       "note": "a cane is a walking stick"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 31,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the early stage",
+         "at": 34,
+         "gives": "SCENE",
+         "note": "scene is an old word for the stage of a theatre"
+        },
+        {
+         "words": "caught",
+         "at": 24,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A white stick tends to get jammed when things have only just begun.",
+     "walkthrough": "'White stick' reads as one object, but 'white' belongs to the definition. 'Early' means the theatrical word is an old one.",
+     "definitionFit": "Something that is becoming hoary or growing pale has this quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
    "clue": {
     "text": "Produce kernels to consume after yield is two thousand short",
     "enumeration": "8"
+   },
+   "solution": "NUCLEEAT",
+   "alteration": {
+    "from": "NUCLEATE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produce kernels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after places this piece later than the other one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 55,
+         "note": "short means lacking, so letters are to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yield",
+         "at": 33,
+         "gives": "KNUCKLE",
+         "note": "to knuckle, or knuckle under, is to give in"
+        },
+        {
+         "words": "two thousand",
+         "at": 42,
+         "gives": "KK",
+         "note": "K stands for a thousand, so two of them are KK"
+        }
+       ]
+      },
+      {
+       "words": "to consume",
+       "at": 16,
+       "gives": "EAT",
+       "note": "to eat is to consume"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disappointing harvest leaves a farmer growing seeds to eat.",
+     "walkthrough": "'Yield' looks like a crop figure but is a verb, to give in. The wordplay gives the form entered, with one E moved.",
+     "definitionFit": "To form a nucleus is to make the central part round which things gather, a kernel in the figurative sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yield"
+    }
    }
   },
   {
    "clue": {
     "text": "An amount of corn namely kept from house-fly",
     "enumeration": "4"
+   },
+   "solution": "MUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An amount of corn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "kept from",
+       "at": 25,
+       "note": "being kept from something means being absent, so letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "house-fly",
+       "at": 35,
+       "gives": "MUSCID",
+       "note": "a muscid is any fly of the house-fly family"
+      },
+      {
+       "words": "namely",
+       "at": 18,
+       "gives": "SC",
+       "note": "sc is the abbreviation for scilicet, Latin for namely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some grain is being protected from a buzzing insect.",
+     "definitionFit": "It is an old French measure of capacity, used for grain and wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
    }
   },
   {
    "clue": {
     "text": "Eg Beowulf's ip-bone?",
     "enumeration": "4"
+   },
+   "solution": "EPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eg Beowulf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ip",
+       "at": 13,
+       "gives": "EP",
+       "note": "a hip, the fruit of the rose, is also spelt hep; the H is dropped here as it is in 'ip"
+      },
+      {
+       "words": "bone",
+       "at": 16,
+       "gives": "OS",
+       "note": "os is the anatomical term for a bone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks whether a part of an Old English hero's skeleton is a hip.",
+     "walkthrough": "Say 'hip-bone' without its H. The hip is the one that grows on a rose, which has another spelling.",
+     "definitionFit": "Beowulf is a long heroic poem, and this is a word for an epic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ip"
+    }
    }
   },
   {
    "clue": {
     "text": "Tubes, into windpipe steer rubber one",
     "enumeration": "8"
+   },
+   "solution": "CANNULEA",
+   "alteration": {
+    "from": "CANNULAE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tubes, into windpipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "steer",
+       "at": 21,
+       "gives": "CANN",
+       "note": "cann is an old spelling of con, to direct the steering of a ship"
+      },
+      {
+       "words": "rubber",
+       "at": 27,
+       "gives": "ULE",
+       "note": "ule is a Central American rubber tree and its crude rubber"
+      },
+      {
+       "words": "one",
+       "at": 34,
+       "gives": "A",
+       "note": "a means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guiding pipes down a patient's throat, one of them made of rubber.",
+     "walkthrough": "The wordplay gives the form entered, in which the final two vowels have changed places.",
+     "definitionFit": "These are surgical tubes put into the body, for example through the throat in a tracheotomy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steer"
+    }
    }
   },
   {
    "clue": {
     "text": "C4 alternating? It's finer than a riddle",
     "enumeration": "5"
+   },
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's finer than a riddle",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alternating",
+       "at": 3,
+       "note": "alternating means taking turns, so letters from the two sets are interwoven one by one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "C4",
+       "at": 0,
+       "gives": "SEE",
+       "note": "the letter C said aloud sounds like see"
+      },
+      {
+       "words": "C4",
+       "at": 0,
+       "gives": "IV",
+       "note": "the figure 4 is IV in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late-night television channel keeps changing, and is better than a puzzle.",
+     "walkthrough": "A riddle is also a coarse garden mesh for soil or gravel. The letters are not freely mixed: one from each set is taken in turn.",
+     "definitionFit": "A riddle is a coarse mesh for sifting, and this kitchen utensil has smaller holes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "riddle"
+    }
    }
   },
   {
    "clue": {
     "text": "Starters in race include Seb's offspring? Take starters back to see him",
     "enumeration": "6"
+   },
+   "solution": "OSIRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starters in race include Seb's offspring? Take starters back to see him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 56,
+       "note": "back means the letters are read from last to first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Take starters",
+         "at": 42,
+         "note": "starters are the letters that begin each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Starters",
+         "at": 0
+        },
+        {
+         "words": "in",
+         "at": 9
+        },
+        {
+         "words": "race",
+         "at": 12
+        },
+        {
+         "words": "include",
+         "at": 17
+        },
+        {
+         "words": "Seb's",
+         "at": 25
+        },
+        {
+         "words": "offspring",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The runners at the line include a child of Seb, so they are called back for a look.",
+     "walkthrough": "Seb suggests the runner Sebastian Coe, but Seb (or Geb) is the Egyptian earth god. The whole clue also points to his son.",
+     "definitionFit": "He was the Egyptian god of the underworld, a son of the earth god Seb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seb's"
+    }
    }
   },
   {
@@ -468,144 +1200,1219 @@
    "clue": {
     "text": "Being too fastidious throughout about where ecumenical councils sat on saints",
     "enumeration": "12"
+   },
+   "solution": "OVERNICENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being too fastidious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 68,
+       "note": "on joins this piece to the one beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throughout",
+       "at": 21,
+       "gives": "OVER",
+       "note": "over can mean throughout, as in 'all over the country'"
+      },
+      {
+       "words": "about where ecumenical councils sat",
+       "at": 32,
+       "gives": "NICENE",
+       "note": "Nicene means concerning Nicaea, the city where two early councils of the church were held"
+      },
+      {
+       "words": "saints",
+       "at": 71,
+       "gives": "SS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fussing over where the churchmen sat down, possibly on top of the holy.",
+     "walkthrough": "'Sat on saints' is a false picture: the councils sat at a place, and the saints are a separate piece.",
+     "definitionFit": "It is the quality of being excessively particular or fussy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sat"
+    }
    }
   },
   {
    "clue": {
     "text": "Grass? It would be odious splitting haul",
     "enumeration": "3"
+   },
+   "solution": "TEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "splitting",
+       "at": 26,
+       "note": "splitting means dividing something, so the thing it divides surrounds it and has to be removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It would be odious",
+       "at": 7,
+       "gives": "HATEFUL",
+       "note": "the result once the grass is put in place: hateful means odious"
+      },
+      {
+       "words": "haul",
+       "at": 36,
+       "gives": "HAUL",
+       "note": "these letters stand at either side and are taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sharing out the stolen goods would be a vile thing for an informer to do.",
+     "walkthrough": "The clue says what the answer makes: set it inside 'haul' and a word for odious appears.",
+     "definitionFit": "It is an Ethiopian cereal, a member of the grass family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grass"
+    }
    }
   },
   {
    "clue": {
     "text": "Rising note in composer's measure",
     "enumeration": "2"
+   },
+   "solution": "EM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composer's measure",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "rising means going up, so in a down answer the letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 7,
+       "gives": "ME",
+       "note": "me is a note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical tone climbs in a bar written by a composer.",
+     "walkthrough": "The composer works with type: 'composer' stands for a compositor, who sets a printed page.",
+     "definitionFit": "It is the unit by which a printer or typesetter measures a line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "composer's"
+    }
    }
   },
   {
    "clue": {
     "text": "Finns brought up irreverent, not pi?",
     "enumeration": "5"
+   },
+   "solution": "SUOMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 6,
+       "note": "brought up means raised, so in a down answer the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 29,
+         "note": "not means that something is absent, so letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "irreverent",
+         "at": 17,
+         "gives": "IMPIOUS",
+         "note": "impious means lacking reverence"
+        },
+        {
+         "words": "pi",
+         "at": 33,
+         "gives": "PI",
+         "note": "the clue gives these two letters as they are"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Finland were raised without respect and were not pious.",
+     "walkthrough": "'Pi' is slang for pious, which helps the surface; only its letters count.",
+     "definitionFit": "It is the Finnish people's own name for themselves and their country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
    "clue": {
     "text": "Opener comprises a slow, high underhand ball, showing all-roundness?",
     "enumeration": "7"
+   },
+   "solution": "GLOBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing all-roundness",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comprises",
+       "at": 7,
+       "note": "comprises means contains, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Opener",
+       "at": 0,
+       "gives": "GATE",
+       "note": "a gate is something that opens"
+      },
+      {
+       "words": "a slow, high underhand ball",
+       "at": 17,
+       "gives": "LOB",
+       "note": "a lob is a slow, high ball bowled underarm in cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer who bats first also bowls gentle lobs, and so is good at everything.",
+     "walkthrough": "In cricket an opener bats first and an all-rounder both bats and bowls; here the roundness is a matter of shape.",
+     "definitionFit": "It describes something shaped like a sphere, round from every side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-roundness"
+    }
    }
   },
   {
    "clue": {
     "text": "Viola's in disguise a lot",
     "enumeration": "4"
+   },
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Viola",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disguise",
+       "at": 8,
+       "note": "someone in disguise has a changed appearance, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lot",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's heroine often goes about dressed as someone else.",
+     "walkthrough": "Viola in 'Twelfth Night' spends most of the play dressed as a man; here she is only an instrument.",
+     "definitionFit": "The viola is the instrument of this range in the violin family, and French and Italian players call it by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Viola's"
+    }
    }
   },
   {
    "clue": {
     "text": "It's prickly in South Africa giving benefactor heart transplant",
     "enumeration": "5"
+   },
+   "solution": "DOORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's prickly in South Africa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "heart transplant",
+       "at": 47,
+       "note": "the heart is the middle letter, and transplanting it puts it in a new place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "benefactor",
+       "at": 36,
+       "gives": "DONOR",
+       "note": "a donor is someone who gives"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tricky situation arises in Cape Town when a generous person supplies a new heart.",
+     "walkthrough": "The first human heart transplant was done in South Africa, in 1967, which makes the surface fit well.",
+     "definitionFit": "It is the Afrikaans word for a thorn, used in South African plant names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
    "clue": {
     "text": "They often make weekends long and cross and rank in literary renown",
     "enumeration": "12"
+   },
+   "solution": "BANKHOLIDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They often make weekends long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 49,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "literary renown",
+       "at": 52,
+       "gives": "BAYS",
+       "note": "bays are the laurel wreath given to a poet, and so a poet's fame"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "cross",
+         "at": 34,
+         "gives": "ANKH",
+         "note": "an ankh is the Egyptian cross with a loop at the top"
+        },
+        {
+         "words": "rank",
+         "at": 44,
+         "gives": "OLID",
+         "note": "olid means foul-smelling"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people make Saturday and Sunday tedious and bad-tempered for famous writers.",
+     "walkthrough": "'Long and cross and rank' looks like a list of complaints, but 'long' ends the definition. 'Rank' means smelly.",
+     "definitionFit": "In Britain these public days off often fall on a Monday and give a three-day weekend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
    "clue": {
     "text": "Feast where I'll get one doused in fizzy drink",
     "enumeration": "6"
+   },
+   "solution": "ISODIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'll",
+       "at": 12,
+       "gives": "I",
+       "note": "the speaker supplies the letter I"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "doused in",
+         "at": 25,
+         "note": "doused means plunged in liquid, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fizzy drink",
+         "at": 35,
+         "gives": "SODA",
+         "note": "soda is a fizzy drink"
+        },
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest at a rowdy party expects to be soaked with lemonade.",
+     "definitionFit": "It is a church festival of the Eastern calendar, marking the presentation of the Virgin in the Temple."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
    "clue": {
     "text": "Dead salesman's mantle",
     "enumeration": "6"
+   },
+   "solution": "DLOMAN",
+   "alteration": {
+    "from": "DOLMAN",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mantle",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dead",
+       "at": 0,
+       "gives": "D"
+      },
+      {
+       "words": "salesman",
+       "at": 5,
+       "gives": "LOMAN",
+       "note": "Willy Loman is the salesman of Arthur Miller's play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloak has been left behind by a commercial traveller who has died.",
+     "walkthrough": "The surface leans on the play 'Death of a Salesman', and so does the wordplay. It gives the form entered, in which the L has moved.",
+     "definitionFit": "It is a robe or cloak, such as a hussar's jacket worn like a cape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "salesman's"
+    }
    }
   },
   {
    "clue": {
     "text": "What's wrong with re mi fa so la ky?",
     "enumeration": "4"
+   },
+   "solution": "NOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ky",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO UT",
+     "parts": [
+      {
+       "words": "What's wrong with re mi fa so la",
+       "at": 0,
+       "note": "the scale has lost its opening note, which was called ut before it was called do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer has gone astray somewhere in the sol-fa scale.",
+     "walkthrough": "'Ky' looks like a misprint for the last note of the scale, but it is a dialect word for cows.",
+     "definitionFit": "Both are northern or Scots words for cattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ky"
+    }
    }
   },
   {
    "clue": {
     "text": "What might honorary radiological safety officer mean to Shakespeare?",
     "enumeration": "6"
+   },
+   "solution": "HONRSO",
+   "alteration": {
+    "from": "HORSON",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean to Shakespeare",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "What might",
+       "at": 0,
+       "note": "this asks what the words might be shortened to, set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "honorary",
+       "at": 11,
+       "gives": "HON",
+       "note": "hon is the abbreviation for honorary"
+      },
+      {
+       "words": "radiological safety officer",
+       "at": 20,
+       "gives": "RSO",
+       "note": "RSO is the abbreviation for radiological safety officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It wonders what an unpaid radiation expert would signify to the Bard.",
+     "walkthrough": "'Mean' is an adjective, not a verb. The wordplay gives the form entered, in which one letter has moved.",
+     "definitionFit": "It is an old spelling of whoreson, which Shakespeare uses to describe something low or contemptible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
    "clue": {
     "text": "It's used in galvanizin' corrugated iron",
     "enumeration": "4"
+   },
+   "solution": "ZINC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's used in galvanizin' corrugated iron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 5,
+       "note": "used in tells us that the letters lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "galvanizin' corrugated",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A metalworker is coating wavy sheets of iron.",
+     "walkthrough": "The dropped G is there so that the run of letters works. The whole clue describes the answer.",
+     "definitionFit": "This is the metal with which sheets of corrugated iron are coated to stop them rusting."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
    "clue": {
     "text": "Sparing, lean, when one becomes subject to no further reduction",
     "enumeration": "6"
+   },
+   "solution": "LENETN",
+   "alteration": {
+    "from": "LENTEN",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sparing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 15,
+       "note": "when introduces the change that has to be made"
+      },
+      {
+       "text": "becomes",
+       "at": 24,
+       "note": "becomes means turns into, so one part is replaced by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lean",
+       "at": 9,
+       "gives": "LEAN",
+       "note": "the clue gives this word as it is"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "A",
+       "note": "a means one"
+      },
+      {
+       "words": "subject to no further reduction",
+       "at": 32,
+       "gives": "NET",
+       "note": "a net amount is what is left after all deductions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thin and frugal has reached the point where no more weight can be lost.",
+     "walkthrough": "'Lean' looks like part of the definition beside 'sparing'. The wordplay gives the form entered, in which the second N has moved.",
+     "definitionFit": "Like the meals of a fast before Easter, it means meagre or frugal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lean"
+    }
    }
   },
   {
    "clue": {
     "text": "Character on staff flourished under civil engineer",
     "enumeration": "4"
+   },
+   "solution": "CEFL",
+   "alteration": {
+    "from": "CLEF",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Character on staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 30,
+       "note": "under puts this piece below the other one in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "civil engineer",
+       "at": 36,
+       "gives": "CE"
+      },
+      {
+       "words": "flourished",
+       "at": 19,
+       "gives": "FL",
+       "note": "fl is the abbreviation for flourished, used with the dates of historical people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric employee did well when working for a bridge-builder.",
+     "walkthrough": "The staff is the five lines of written music. The wordplay gives the form entered, with its L out of place.",
+     "definitionFit": "It is a sign written on the musical stave to fix the pitch of the notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
    "clue": {
     "text": "Produce offspring, lacking price of sheath",
     "enumeration": "7"
+   },
+   "solution": "OCREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of sheath",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 19,
+       "note": "lacking means without, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Produce offspring",
+       "at": 0,
+       "gives": "PROCREATE",
+       "note": "to procreate is to produce children"
+      },
+      {
+       "gives": "PR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple have children because they could not afford a contraceptive.",
+     "walkthrough": "'Sheath' suggests a condom, but it is a botanical one round a plant's stem.",
+     "definitionFit": "In botany it means having stipules joined into a tube round the stem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sheath"
+    }
    }
   },
   {
    "clue": {
     "text": "Erect one-piece part of entablature",
     "enumeration": "6"
+   },
+   "solution": "REGULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of entablature",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Erect",
+       "at": 0,
+       "note": "erect means standing up, so in a down answer the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 6,
+         "gives": "A",
+         "note": "a means one"
+        },
+        {
+         "words": "piece",
+         "at": 10,
+         "gives": "LUGER",
+         "note": "a piece can be a gun, and a Luger is a German pistol"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put up a section of a classical building that is made from a single block.",
+     "walkthrough": "The hyphen in 'one-piece' has to be ignored.",
+     "definitionFit": "In a Doric building it is the short band below the triglyph, above the columns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
    }
   },
   {
    "clue": {
     "text": "Might it form broken line in the middle of final stages of diapir?",
     "enumeration": "6"
+   },
+   "solution": "INLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might it form broken line in the middle of final stages of diapir?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle of",
+       "at": 26,
+       "note": "in the middle of shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "final stages of",
+         "at": 43,
+         "note": "the final stages are the letters at the end, here two of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diapir",
+         "at": 59
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 14,
+         "note": "broken means no longer in its proper order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A geologist wonders what might interrupt the strata where a dome of rock has pushed upwards.",
+     "walkthrough": "A diapir is a fold in which mobile rock has pierced the brittle rock above, so the whole clue describes the answer.",
+     "definitionFit": "It is an outcrop of older rock surrounded by younger, which a diapir might produce."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
    "clue": {
     "text": "Shakespeare's changeling discovered in gill would have to climb",
     "enumeration": "4"
+   },
+   "solution": "OUPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespeare's changeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 25,
+       "note": "found inside something, so what surrounds it has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would have to climb",
+       "at": 44,
+       "gives": "GOUPHILL",
+       "note": "to go uphill is to climb"
+      },
+      {
+       "words": "gill",
+       "at": 39,
+       "gives": "GILL",
+       "note": "these letters stand at either side and are taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairy child found in a ravine would need to scramble out.",
+     "walkthrough": "The clue says what the answer makes: put it inside 'gill' and a phrase meaning to climb appears.",
+     "definitionFit": "It is a spelling of 'oaf', an elf's child left in place of a human one, as in 'The Merry Wives of Windsor'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gill"
+    }
    }
   },
   {
    "clue": {
     "text": "Ninety-poem manuscript volume",
     "enumeration": "5"
+   },
+   "solution": "XCODE",
+   "alteration": {
+    "from": "CODEX",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manuscript volume",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ninety",
+       "at": 0,
+       "gives": "XC",
+       "note": "XC is ninety in Roman numerals"
+      },
+      {
+       "words": "poem",
+       "at": 7,
+       "gives": "ODE",
+       "note": "an ode is a poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handwritten book holds a large collection of verse.",
+     "walkthrough": "The hyphen in 'Ninety-poem' has to be ignored. The wordplay gives the form entered, in which the X has moved.",
+     "definitionFit": "It is an ancient handwritten text bound as a book instead of a scroll."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
    "clue": {
     "text": "Natural swimmer gets level of proficiency with triumphant cry",
     "enumeration": "5"
+   },
+   "solution": "DANIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural swimmer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 42,
+       "note": "with sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "level of proficiency",
+       "at": 21,
+       "gives": "DAN",
+       "note": "a dan is a grade in judo and other martial arts"
+      },
+      {
+       "words": "triumphant cry",
+       "at": 47,
+       "gives": "IO",
+       "note": "io was a shout of joy or triumph in ancient Greece and Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted athlete in the pool earns a badge and gives a whoop.",
+     "walkthrough": "The swimmer is a natural one because it is a creature that lives in water.",
+     "definitionFit": "It is a small, brightly coloured tropical fish, often kept in aquariums."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "swimmer"
+    }
    }
   },
   {
    "clue": {
     "text": "Scots viewer sees swell, look!",
     "enumeration": "4"
+   },
+   "solution": "ECCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look!",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swell",
+       "at": 18,
+       "note": "to swell something is to make it bigger, here by going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scots viewer",
+       "at": 0,
+       "gives": "EE",
+       "note": "ee is the Scots word for an eye"
+      },
+      {
+       "words": "sees",
+       "at": 13,
+       "gives": "CC",
+       "note": "the sound of the plural of the letter C, so two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone watching in Scotland notices something splendid.",
+     "walkthrough": "'Sees' is a noun here, the letter C twice, and 'swell' is what the pair does to the eye.",
+     "definitionFit": "It is Latin for 'behold', as in the words of Pontius Pilate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
    }
   },
   {
    "clue": {
     "text": "Dialectal and Roman ones comprise campus",
     "enumeration": "3"
+   },
+   "solution": "UNI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "campus",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comprise",
+       "at": 25,
+       "note": "comprise shows that the pieces together make up the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dialectal",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is a dialect form of one, as in 'a good un'"
+      },
+      {
+       "words": "Roman ones",
+       "at": 14,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Rome who speak in dialect make up the college.",
+     "walkthrough": "'Ones' serves both adjectives: a dialect one and a Roman one.",
+     "definitionFit": "It is an informal word for a place of higher education."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Roman"
+    }
    }
   },
   {
    "clue": {
     "text": "Metal spangles that will do up a dog's dinner?",
     "enumeration": "2"
+   },
+   "solution": "OS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal spangles",
+      "at": 0,
+      "meaning": "small round ornaments, called after the letter that they look like"
+     },
+     {
+      "text": "a dog's dinner",
+      "at": 31,
+      "meaning": "a bone, by its Latin name"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 28,
+       "note": "up means that in a down answer the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that will do",
+       "at": 15,
+       "gives": "SO",
+       "note": "so can be used to mean 'that is enough'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheap glitter will smarten up an untidy mess.",
+     "walkthrough": "To be 'done up like a dog's dinner' is British slang for dressed too showily. Here the dinner is a bone.",
+     "definitionFit": "The plural of a round letter names round spangles, and the Latin for bone is what a dog might eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dinner"
+    }
    }
   }
  ]
