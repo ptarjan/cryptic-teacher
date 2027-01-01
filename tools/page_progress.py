@@ -252,8 +252,8 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
         if done_by(site, today) != NO_DATE:
             here += f" They should all have them by about {done_by(site, today)}."
     numbers = sum(1 for p in idx["puzzles"] if p.get("hasSolutions") and puzzle_io.number_puzzle(p))
-    answers_only = (f'<p class="muted small-note">{numbers:,} number puzzle{" is" if numbers == 1 else "s are"} counted '
-                    'as finished but shown with answers and no hints.</p>') if numbers else ""
+    answers_only = (f'<p class="muted small-note">Also counted as finished: {numbers:,} number puzzle{"" if numbers == 1 else "s"}, '
+                    'shown with answers and no hints.</p>') if numbers else ""
     title = "Progress: what\u2019s left to do"
     desc = (f"{stages[0]:,} of the {target:,} cryptic crosswords in our target have full hints on "
             "Cryptic Teacher: what is left, and what is being done about it.")

@@ -332,7 +332,7 @@ idx3 = {"puzzles": [*idx2["puzzles"],
                     {**idx2["puzzles"][0], "id": "times-u", "number": 99, "annotated": False, "numeric": True,
                      "hasSolutions": False}]}
 said = B.progress_page(idx3, now=datetime(2026, 10, 9, 14, 5), counts={})
-assert "1 number puzzle is counted as finished but shown with answers and no hints." in said, said
+assert "Also counted as finished: 1 number puzzle, shown with answers and no hints." in said, said
 # The page draws last night's piles: known 40, 10 filed, 4 pages unread, 16 with a copy that is not
 # finished, 10 with no free copy, which are told apart from the target and never dropped.
 night["2026-10-09"]["times"] = [30, 3, 4, 3, 2, 30, 4, 20]
