@@ -1151,6 +1151,10 @@ STANDS = {
     # ladder_lines act another way only on a typed Listener page whose preamble tells a ladder.
     "58e4218f63265815": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "7d2f09c03486c435": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # Word squares whose corners overlap (word_squares) and half-column clues (half_columns): read only of a page whose
+    # preamble says so
+    "064bcb8e5de8ff41": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "6d7720658d4e16dd": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

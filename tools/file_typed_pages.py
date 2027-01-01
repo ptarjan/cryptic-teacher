@@ -176,6 +176,8 @@ import puzzle_write
 import reader_env
 import renamed_ids
 import run_lights
+import word_squares
+import half_columns
 import saved_scans
 import settled_grid
 import source_rows
@@ -10746,6 +10748,10 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
             return None, "held: the readers differ on the clues' names, or two clues share one"
         body, why = open_puzzle(rows, numbers or {}, {names[k]: clues[light] for k, light in keys.items()}, preamble, told, loose, edges)
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
+    if word_squares.said(preamble):
+        if len(loose) < 2 or any(word_squares.lines_of(o) != word_squares.lines_of(loose[0]) for o in loose):
+            return None, "held: the readers differ on the clue lines, or one alone typed them"
+        return word_squares.puzzle_of(fgl.build(reading, rows), rows, numbers or {}, loose[0], preamble)
     rule, why = ring_rule(rows, numbers or {}, preamble)
     if why:
         return None, why
@@ -10997,6 +11003,18 @@ def file_lists(args):
         why = why or lay_shapes(puzzle, shapes)
         return (None, why) if why else (puzzle, None)
 
+    def halved(number, typed, reading, margin):
+        """(the puzzle, None) of a page whose clues each fill half a column (half_columns), or (None, why): `margin` (margin_of) is the
+        grid and its edges as two readers saw them, and the grid of each reader of the clues is the same."""
+        lines, why = lines_of(number, typed)
+        preamble, _ = preamble_of(None, {name: t["preamble"] for name, t in typed.items()}, look_preambles(f"listener-{number}"))
+        grids = [barred_rows(args.lists / f"listener-{number}.{name}.grid") for name in sorted(typed)]
+        if why or not preamble or len(lines) < 2 or any(o != lines[0] for o in lines):
+            return None, why or "held: the readers differ on the preamble or the clue lines, or one alone typed them"
+        if any(rows != margin[0] for rows in grids) or margin[1]:
+            return None, "held: the readers of the clues and of the edges differ on the grid, or it prints a number"
+        return half_columns.puzzle_of(fgl.build({**reading, "preamble": preamble}, margin[0]), margin[0], margin[2], lines[0], preamble)
+
     def laid(pid, puzzle):
         """Put on a page of listed or typed lights what its readers saw of its shape, its marks and its clue headings; why
         it is held, or None. The names at its edges are on it already."""
@@ -11045,7 +11063,8 @@ def file_lists(args):
         if not why and (margin or columns):
             looks = {p.name.split(".")[1]: json.loads(p.read_text(encoding="utf-8"))
                      for p in sorted(args.lists.glob(f"{pid}.*.look"))}
-            puzzle, why = (margin_puzzle(fgl, reading, typed, margin, looks) if margin else
+            puzzle, why = (halved(number, typed, reading, margin) if margin and all(half_columns.said(t.get("preamble")) for t in typed.values()) else
+                           margin_puzzle(fgl, reading, typed, margin, looks) if margin else
                            columns_puzzle(fgl, reading, typed, columns, looks))
             why = why or laid(pid, puzzle)
         elif not why and by_grid:

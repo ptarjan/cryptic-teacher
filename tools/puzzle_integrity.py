@@ -213,6 +213,8 @@ import clue_reads
 import clue_text
 import bar_paths
 import column_words
+import half_columns
+import word_squares
 import count_leak
 import count_notes
 import cryptic_epoch
@@ -1719,6 +1721,8 @@ def check_paths(puzzle, flags):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
+    halved = bool(half_columns.said(puzzle.get("preamble")))    # half_columns.faults has its lights from its edges, not from names of squares
+    squared = "lightsCrossBars" in puzzle and bool(word_squares.said(puzzle.get("preamble")))   # and word_squares.faults from its numbers
     if puzzle.get("oneSquareLights") is not True and (one := [entry_id(e) for e in entries if len(e.get("cells") or "xx") == 1]):
         bad(f"{one[0]} lists one square: a page with such lights says oneSquareLights")
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
@@ -1727,6 +1731,7 @@ def check_paths(puzzle, flags):
                 *bar_paths.faults(puzzle, "lightsCrossBars" in puzzle and grid_of(puzzle),
                                   [[(y, x) for x, y in groups.cells(e)] for e in entries]),
                 *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
+                *(half_columns.faults(puzzle, grid_of(puzzle)) if halved else ()),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
@@ -1750,7 +1755,7 @@ def check_paths(puzzle, flags):
     capitals = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
     apart = way == "line" and any(re.fullmatch(r"[A-Z]" if not e.get("cells") else r"\d+[-\u2013\u2014]\d+", e.get("label") or "")
                                   for e in entries)
-    if not {"board", "columnWords", "openGrid", "numberedLists"} & set(puzzle) and not capitals and not any(e.get("cells") for e in entries):
+    if not {"board", "columnWords", "openGrid", "numberedLists"} & set(puzzle) and not squared and not capitals and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -1763,7 +1768,7 @@ def check_paths(puzzle, flags):
     unprinted = way == "line" and puzzle.get("noNumbers") is True and names is None
     edges = puzzle.get("edgeLabels") if way == "listed" and puzzle.get("noNumbers") is True and names is None else None
     if edges:
-        for e in entries:
+        for e in () if halved else entries:
             # Its squares are named by its route, else by its label: straight runs by their ends, or square by square.
             key = "route" if "route" in e else "label"
             said = e.get(key) or ""
@@ -1841,6 +1846,8 @@ def check_paths(puzzle, flags):
             if e.get("unnumbered") and ring_lights.rule_of(puzzle).get("squares") == "light":
                 for why in ring_lights.light_faults(puzzle, e, None):   # it goes round, though the page names it nowhere
                     bad(f"{eid}: {why}")
+            if squared:
+                continue
             if "numberedLists" in puzzle:
                 continue  # numbered_lists.faults makes every square's numbers, and each light's label and cells, from the lists
             if unprinted or e.get("unnumbered") or "openGrid" in puzzle or cube.layered(puzzle) or third_way.called(puzzle):
