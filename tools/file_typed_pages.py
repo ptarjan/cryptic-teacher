@@ -251,6 +251,23 @@ COUNT_STOP = re.compile(r"(?<=\d)\.(?=\d)")
 DOTTED_COUNT = re.compile(r"\s*\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)\s*(?:\.\s*){2,}$")
 
 
+#: A line that only points on, "See 25A and 14B.", as old Listeners letter the lights.
+ONLY_POINTS = re.compile(r"see\s+\d{1,2}[ADUB]?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUB]?)*\.?", re.IGNORECASE)
+
+
+def shared_pointers(clues):
+    """`clues` with a line set under two numbers that only points on ("(5 and 6) See 25A and 14B.", typed at 5 down) laid
+    at each light its label names: the page's one line is the line of both, and neither heads the other (Listener 285)."""
+    for light, (text, count) in list(clues.items()):
+        named = labelled(light, text)
+        if count or len(named) < 2:
+            continue
+        said = text[LABEL.match(text).end():]
+        if ONLY_POINTS.fullmatch(said) and not any(k in clues for k in named[1:]):
+            clues.update({k: (said, count) for k in named})
+    return clues
+
+
 def typed_clues(paths, moved=None):
     """held_copies.typed_clues, with a count the paper opens on "two word" for "two words" (SINGULAR_WORDS) read as it reads
     "(two words\u20143, 4)": the figures are the count and the bracket stays on the words as printed, "(two word)"."""
@@ -269,7 +286,7 @@ def typed_clues(paths, moved=None):
             each = [re.sub(r"\s", "", part) for part in re.findall(r"\(([^)]*)\)", m[1])]
             if len(each) + 1 == len(labelled(light, text)):  # a bracket for each light its label names, and no other
                 clues[light] = text[:m.start()].rstrip(), ",".join([*each, count])
-    return clues, why
+    return clues and shared_pointers(clues), why
 
 
 def typed_lists(folders, stem, moved=None):

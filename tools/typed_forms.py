@@ -103,6 +103,8 @@ SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
 #: The title a page sets over all its clues, above the lists' own headings (Listeners 285, 298).
 LIST_TITLE = re.compile(r"clues", re.IGNORECASE)
+#: A heading that ends in the name of the across list and says nothing of the down one.
+ACROSS_ONLY = re.compile(r"^(?!.*\bdown\b).*\bacross\W*$", re.IGNORECASE)
 #: A heading printed across both clue columns.
 ACROSS_BOTH = re.compile(r"^(.*\S)\s*\[both columns\]$", re.IGNORECASE)
 #: What a reader types for a heading where the page sets the next clues apart by a space and prints none.
@@ -460,6 +462,10 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
             words.setdefault(light, squashed(uncounted(said)))     # the entry's own clue is the first of two
             at_light[light].append(said)
             order.append(light)
+            # "OTHER CLUES—ACROSS" heads its across list only: the plain DOWN after it is a heading a reader leaves out
+            over = groups[-1][0] or ""
+            if m[1] == "D" and ACROSS_ONLY.search(over) and groups[-1][1] and all(k.endswith("across") for k in groups[-1][1]):
+                groups.append(["DOWN" if over.isupper() else "Down", []])
             if light not in groups[-1][1]:
                 groups[-1][1].append(light)
         plain.append(line)
@@ -1156,8 +1162,11 @@ def lay_groups(puzzle, groups, wide=None, feet=None):
     lights = [entry_id(e) for e in puzzle["entries"]]
     listed = {light for _, under in groups for light in under}
     heads = {tail: entry_id(e) for e in puzzle["entries"] for tail in (e.get("group") or ())[1:]}
+    said = {entry_id(e): e["clue"]["text"] for e in puzzle["entries"] if (e.get("clue") or {}).get("printedTwice")}
     for light in lights:
         if light not in listed:
+            # one line set under two numbers stands where it was typed, under the first of them
+            heads.setdefault(light, next((k for k in listed if light in said and said.get(k) == said[light]), None))
             under = next((under for _, under in groups if heads.get(light) in under), None)
             if under is None and puzzle.get("solid") == "layers":     # under the list its name says, by number
                 e = next(e for e in puzzle["entries"] if entry_id(e) == light)
@@ -1165,7 +1174,10 @@ def lay_groups(puzzle, groups, wide=None, feet=None):
                 under = next((ids for heading, ids in groups if way in (heading or "").lower()), groups[-1][1])
                 under.insert(next((k for k, other in enumerate(under) if int(other.split("-")[0]) > e["number"]), len(under)), light)
             elif under is None:
-                [g for k, g in enumerate(groups) if k != wide or len(groups) == 1][-1][1].append(light)
+                open_ = [g for k, g in enumerate(groups) if k != wide or len(groups) == 1]
+                own = [g for g in open_ if bool(ACROSS_ONLY.search(g[0] or "")) == light.endswith("across")] \
+                    if any(ACROSS_ONLY.search(g[0] or "") for g in open_) else []
+                (own or open_)[-1][1].append(light)
             else:
                 under.insert(under.index(heads[light]) + 1, light)
     by_number = [(way, sorted((k for k in lights if k.endswith(way)), key=lambda k: int(k.split("-")[0]))) for way in WAYS.values()]

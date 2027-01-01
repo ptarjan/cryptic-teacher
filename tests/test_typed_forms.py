@@ -391,4 +391,17 @@ with tempfile.TemporaryDirectory() as tmp:
     (looks["b"] / "x.marks").write_text("D 33 _Fervidor_\n", encoding="utf-8")
     check("and looks that see different words are refused", "do not see" in str(typed_forms.seen_marks(looks, "x")[1]))
 
+headed = typed_forms.read_clues("# OTHER CLUES\u2014ACROSS\nA 1 Word\nD 2 Other", ["..."] * 3)
+check("an across heading ends where the downs start",
+      [g for g in headed[1]["groups"]] == [["OTHER CLUES\u2014ACROSS", ["1-across"]], ["DOWN", ["2-down"]]])
+both = typed_forms.read_clues("# ACROSS AND DOWN\nA 1 Word\nD 2 Other", ["..."] * 3)[1]
+check("a heading that names the downs too keeps them", both["groups"] == [["ACROSS AND DOWN", ["1-across", "2-down"]]])
+
+shared = file_typed_pages.shared_pointers({"5-down": ("(5, 6) See 25A and 14B.", None)})
+check("one pointing line under two numbers is the line of both",
+      shared == {"5-down": ("See 25A and 14B.", None), "6-down": ("See 25A and 14B.", None)})
+for kept in ({"5-down": ("(5, 6) A fruit", None)}, {"5-down": ("(5, 6) See 25A.", "7")},
+             {"5-down": ("(5, 6) See 25A.", None), "6-down": ("Own clue", None)}):
+    check(f"any other labelled line is left as typed: {kept}", file_typed_pages.shared_pointers(dict(kept)) == kept)
+
 sys.exit(1 if fails else 0)
