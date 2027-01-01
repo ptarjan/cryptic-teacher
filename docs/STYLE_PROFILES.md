@@ -133,7 +133,7 @@ Measured 12-03 over the failure ledgers.
 | Daily Telegraph and Sunday Times 1930-1946, Nation 1943-1948 | the same | 1-4% of printed clues are a bare labelled anagram (4.3) |
 | Times 1930-1959 (end uncertain: 1960s residual 0.1%) | "(anag.)" label stands for the indicator | label 3.6 / 3.1 / 2.1% then 0.1% |
 | Times 1930-1959 | a whole-answer anagram with no signal ("Dry aim of many" MYRIAD); `anagram.unsignalled`, filed bare with a fodder note that says so | some 3,100 withheld clues give this as the reason (text match on the reasons, 12-22, approximate); stored hints showed none only because the check refused them |
-| Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1950 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
+| Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1954 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
 | Listener 1930s, Telegraph 1940s | same label | 2.2%, 1.8% (small n; annotation sparse) |
 | Genius (all); Listener and Azed puzzles WITH a preamble | indicators removed or replaced by the device; definition may be the preamble's | noInd 3-13%, defPre 6-7%; every sampled noIndicator clue was a device clue |
 | Azed, Listener (all eras), Mephisto to 2017-04 | enumeration counts letters, not words | 4.5 |
@@ -159,7 +159,7 @@ to 1959). A band needs a share of about 5% or more and hand-read cases.
 | Sunday Times | 1930-47 1 of 31, 1948-58 8-41%, 1959 8%, 1960 5%, 1961-84 0-3% | 70 | 1948-1959 |
 | Financial Times | 1966-69 11-19%, 1970-71 6-9%, 1972-78 0-4% | 42 | 1966-1971 |
 | Nation | 1944-49 17-50%, 1952-59 0-38% (small samples), 1960-78 0-4% | 22 | 1944-1959 |
-| Listener | 1930-39 none, 1940-50 0-38%, 1952-59 1 of 41, 1960-84 none | 27 | 1940-1950 |
+| Listener | 1930-39 none, 1940-50 0-38%, 1951 18%, 1952 7%, 1953 9%, 1954 7%, 1955 4%, 1956-59 under 3%, 1960-84 none | 63 | 1940-1954 |
 | Telegraph | 4% 1945-49, under 2% most other years | 15 | no: rare |
 | Book, Canberra, Guardian, Sunday Telegraph | about 2% or less | 24 (book, Canberra, Guardian) | no: rare |
 | Azed, Mephisto, TLS, Everyman | none, or almost none | 0 | no |
@@ -171,6 +171,12 @@ Canberra was measured the same way over every hinted year (12-28): none before 1
 
 No hand-read case had a separate signal word. Page crops checked: sundaytimes-1453, 1652, 1753,
 times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as held.
+
+Listener 1951-1955 was measured again on 01-01, with its hints in (no signal of all: 14 of 79, 7 of 101, 9 of 101,
+6 of 81, 5 of 122). Page crops checked, two clues or more a year, none with a sign the stored text lacks:
+listener-1086 and 1091 (1951), 1135 and 1178 (1952), 1195 and 1235 (1953), 1238, 1247 and 1274 (1954).
+An anagram of a word the clue does not print ("Style from school", ETON) is not covered: five such off-grid clues of
+1953 were withheld, and five on the grid (1952-1954) wait in the redo list with the cause `rule-no-indicator`.
 
 Where a band allows the bare form, an anagram whose indicators are only link words ("in", "for",
 "as", "use"; validate_shape_ops.BARE_SIGNAL_WORDS) is refused: runs had named one to pass the old

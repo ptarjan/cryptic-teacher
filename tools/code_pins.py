@@ -1420,6 +1420,11 @@ STANDS = {
     # Measured: all 3883 pages with a preamble among 136588 files read as before.
     "64ff2b6f36f361dd": "9c74583767e7902b",  # the readKey: laptop_ocr.read_key, warm_first
     "6a0cb2de577c6a0c": "ca87426656a53a8a",  # file_gale_listener's join_key
+    # a clue off the grid that only points ("See 22") is not counted as one waiting for a hint (groups.points_on, in
+    # puzzle_io.unannotated): no reading of a page. The keys named are those master answers before the edit, so what
+    # other edits moved stays moved. Reasoned, not measured on kept results.
+    "8817fc2270f81ee4": "bb9f7c0263c1c1f4",  # the readKey: laptop_ocr.read_key, warm_first
+    "ae1e4c3744d0daf3": "01d9ee6afe46b46e",  # file_gale_listener's join_key
 }
 
 

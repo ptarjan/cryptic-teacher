@@ -89,6 +89,16 @@ def is_pointer(text, counted=False):
     return bool(POINTER.match(text)) and bool(_NUMBER.search(text))
 
 
+#: The letter some papers print after a clue's number, its way in the grid: "22R." (reversed), "76u" (up).
+_WAY_LETTER = re.compile(r"(?<=\d)[A-Za-z](?![A-Za-z])")
+
+
+def points_on(text):
+    """Is this clue line nothing but "See N", N as the paper names its lines ("See 22R.", "See 76u")? Its answer is line
+    N's or a part of it, so there is nothing in it to hint (puzzle_io.unannotated)."""
+    return is_pointer(_WAY_LETTER.sub("", text or ""), counted=True)
+
+
 # A pointer that opens a clue and is set off from the rest by brackets: "(See 14) (Lion, strong and
 # willingly ancient!)" on canberra-880321, "See 1 (Alias Maria)" on canberra-841229.
 _OPENING = re.compile(r"(?i)^(?:\(\s*(?P<wrapped>see\b[^()]*)\)\s*(?=\S)|(?P<bare>see\b[^()]*)(?=\(.*\)$))")

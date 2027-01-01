@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import groups
+import puzzle_io
 from validate_committed import check_line_groups
 from _check import indented as check, fails
 
@@ -62,5 +63,20 @@ noted = copy.deepcopy(pair)
 del noted["offGrid"][0]["group"]
 noted["offGrid"][0]["annotationWithheld"] = {"why": "half an answer"}
 check("a line with a withheld note is left to whoever clears it", groups.link_pointed_lines(noted) == [] and refusals(noted) == [])
+
+# Listener 1238: the clue's own label names both lines and each holds the whole answer, so they are not linked as halves.
+twice = {"id": "x", "entries": [], "offGrid": [
+    {**line("22R. & 26", "Negotiation as prayer ends"), "solution": "TREATY", "annotation": {"definition": "Negotiation"}},
+    {**line("26", "See 22R."), "solution": "TREATY"}]}
+check("a line that only points at a hinted line is not counted as missing a hint",
+      puzzle_io.unannotated(twice) == [] and puzzle_io.puzzle_is_annotated(twice))
+check("but is listed for a reader that sorts them itself", [c for c, _ in puzzle_io.unannotated(twice, every=True)] == ["2-offgrid"])
+del twice["offGrid"][0]["annotation"]
+check("the line it points at is still owed its hint", [c for c, _ in puzzle_io.unannotated(twice)] == ["1-offgrid"])
+twice["offGrid"][1]["clue"]["text"] = "See 22 if confused"
+check("a clue that goes on after the pointer is owed one too", len(puzzle_io.unannotated(twice)) == 2)
+for text, points in (("See 7.", True), ("See 76u", True), ("See 8d and 30b", True), ("See 2 (6)", True), ("See 7up", False),
+                     ("Sea 7", False), ("See", False), (None, False)):
+    check(f"{text!r} {'only points' if points else 'does not only point'}", groups.points_on(text) is points)
 
 sys.exit(1 if fails else 0)
