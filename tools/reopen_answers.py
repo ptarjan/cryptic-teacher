@@ -60,6 +60,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import puzzle_schema
+import ring_lights
 import validate_annotations
 import validate_committed
 from fetch_puzzle import resolve_puzzle
@@ -113,14 +114,18 @@ def reopenable(puzzle):
 
 def with_runs_answers(puzzle, ran):
     """`puzzle` carrying `ran`'s model solve, when the run holds one, and the marks the solve filed for what its
-    squares hold (`digits`, `symbols`, `alphabet`): the answers are refused without them."""
+    squares hold (`digits`, `symbols`, `alphabet`): the answers are refused without them. A light that runs round its number
+    (`startHidden`) keeps the squares its answer was read on: from the clues alone nothing says where it starts."""
     if provenance.solution_origin_from_file(ran) != "model":
         return puzzle
     answers = {entry_id(e): {key: copy.deepcopy(e[key]) for key in ANSWER_KEYS if key in e}
                for e in ran["entries"] if e.get("solution")}
+    laid = {entry_id(e): groups.cells(e) for e in ran["entries"]} if "startHidden" in puzzle else {}
     for e in puzzle["entries"]:
         if entry_id(e) in answers:
             e.update(answers[entry_id(e)])
+            if laid:
+                ring_lights.set_cells(e, laid[entry_id(e)])
         elif e.get("solution") and provenance.set_aside(ran).get(entry_id(e)) == e["solution"]:
             # The run found the scan's word misread and left the light blank (solutions.setAside).
             del e["solution"]
@@ -289,6 +294,8 @@ def reopen(puzzle, ids, ran=None, force=False):
                 by_id[light].pop(key, None)
             # A hedged hint for the word being sent back explains nothing.
             by_id[light].pop("annotation", None)
+            if "startHidden" in puzzle:
+                ring_lights.set_cells(by_id[light], ring_lights.unlaid(puzzle, by_id[light]))
     detail = {**provenance.solution_detail(puzzle), "reopened": log}
     # A model's partial solve holds its blank lights out of the solve queue
     # (provenance.model_partial), and partial must list every blank: the next

@@ -12,6 +12,7 @@ from _check import detailed_below as check, fails
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import apply_solution
 import puzzle_integrity as pi
+import reopen_answers
 import ring_lights
 
 
@@ -219,5 +220,19 @@ for name, given, says in (("the letters its crossings have", "AB", None), ("anot
                           ("too few", "A", "fills 1 squares"), ("none", "", None)):
     why = apply_solution.check_unclued(WORDS, {"1-unclued": given}, CELLS)
     check(f"an unclued light given {name}", (why == []) if says is None else says in str(why), why)
+
+# A solve sent back in part keeps the squares the lights that stay were read on.
+solved = copy.deepcopy(RINGS)
+ring_lights.turn(solved, FILL)
+for e in solved["entries"]:
+    e["solution"] = FILL[f"{e['number']}-across"]
+solved["solutions"] = {"origin": "model", "model": "opus", "date": "2027-01-01", "check": "3 entries"}
+unsolved = copy.deepcopy(RINGS)
+for e in unsolved["entries"]:
+    del e["solution"]
+unsolved["solutions"] = {"origin": "unsolved"}
+back = reopen_answers.reopen(copy.deepcopy(unsolved), ["3-across"], solved, force=True)
+check("the lights that stay keep their squares", back["entries"][:2] == solved["entries"][:2], back["entries"][:2])
+check("the light sent back says nothing of its start", back["entries"][2] == unsolved["entries"][2], back["entries"][2])
 
 sys.exit(1 if fails else 0)
