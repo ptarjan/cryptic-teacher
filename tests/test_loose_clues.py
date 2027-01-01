@@ -22,7 +22,7 @@ import puzzle_write
 import solve_packet
 import source_rows
 from groups import entry_id
-from unclued_counts import as_said, loose_misfit, unentered
+from unclued_counts import as_said, loose_misfit, unentered, untallied
 
 HELD = json.loads((Path(__file__).parent / "fixtures" / "loose-clues.json").read_text(encoding="utf-8"))
 OPERA, TITLE, ALERT = 1, 2, 4   # places in `entries`
@@ -357,6 +357,32 @@ def test_a_line_may_be_clue_to_several_answers():
                                   "entries": [{"length": 6, "clue": {"lines": [1]}}] * 2}, "1-offgrid") == 12
     assert "beside a count they print" in loose_misfit("", lines, [5] * 5)
     assert "answers, but the puzzle has no looseClues" in refusal(lambda p: (two(p), own_clues(p), p.pop("looseClues")))
+
+
+def test_the_lights_of_word_squares_and_of_clues_side_by_side():
+    clue = lambda *sizes: [{"clue": {"text": "Clue", **({"enumeration": str(n)} if n else {})}} for n in sizes]
+    lights = lambda across, down: [(n, way, size) for way, sizes in (("across", across), ("down", down)) for n, size in enumerate(sizes, 1)]
+    # Listener 1068: each word of a word square goes in a light across and one down
+    squares = "The diagram provides for three word-squares, two of four-letter words, and one of six-letter words."
+    words = [4] * 8 + [6] * 6
+    assert untallied(squares, clue(*words), lights(words, words)) is None
+    lines = as_said(squares, clue(*words))
+    assert all(line["bothWays"] for line in lines) and loose_misfit(squares, lines, words * 2) is None
+    assert untallied(squares, clue(*words), lights(words, words[:-1] + [5])) and untallied(squares, clue(*words[:-1], 5), lights(words, words))
+    assert loose_misfit(squares, lines[:-1], words * 2) and loose_misfit(squares, lines, words)
+    assert "bothWays" not in as_said("The diagram provides for two word-squares, two of four-letter words, and one of six-letter words.", clue(*words))[0]
+    # Listener 1004: a line for each square
+    whole = "There are two four-letter word squares in the puzzle."
+    assert untallied(whole, clue(0, 0), lights([4] * 8, [4] * 8)) is None and as_said(whole, clue(0, 0))[0]["noAnswer"]
+    assert untallied(whole, clue(0, 0, 0), lights([4] * 8, [4] * 8))
+    # Listener 4260, and 2495's three words less a letter
+    beside = "Each clue is actually an across clue and a down clue side by side, in either order."
+    assert untallied(beside, clue(0, 0), lights([5, 7], [6, 4])) is None and as_said(beside, clue(0, 0))[0]["answers"] == 2
+    assert untallied(beside, clue(0, 0), lights([5, 7, 4], [6, 4]))
+    three = ("Each of the 2 clues contains a definition of a six-letter word, definitions of two five-letter words, and a complete anagram of "
+             "those three words after a letter common to each has been removed.")
+    assert untallied(three, clue(0, 0), lights([5, 4, 4], [5, 4, 4])) is None and as_said(three, clue(0, 0))[0]["answers"] == 3
+    assert untallied(three, clue(0, 0), lights([5, 4, 4], [5, 5, 4]))
 
 
 def test_a_count_of_the_word_clued_is_no_lights_length():

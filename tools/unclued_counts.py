@@ -199,17 +199,61 @@ ACROSS_AND_DOWN = re.compile(rf"\beach\s+of\s+the\s+{COUNT}\s+clues\s+(?:below\s
 TRUE_OF_LIGHTS = re.compile(rf"\bstatements\s+about\s+the\s+numbers\s+1\s+to\s+(\d+)\s+are\s+also\s+true\s+(?:about|of)\s+their\s+(?:associated\s+)?{LIGHTS}\b",
                             re.IGNORECASE)
 
+#: "Each clue is actually an across clue and a down clue side by side, in either order" (Listener 4260)
+SIDE_BY_SIDE = re.compile(r"\beach\s+clue\s+is\s+(?:actually\s+|really\s+)?an\s+across\s+clue\s+and\s+a\s+down\s+clue\s+side\s+by\s+side\b", re.IGNORECASE)
+#: "Each of the 26 clues contains ... a definition of a six-letter word, definitions of two five-letter words, and a complete anagram
+#: of those three words after a letter common to each has been removed" (Listener 2495)
+THREE_LESS_ONE = re.compile(rf"\beach\s+of\s+the\s+{COUNT}\s+clues\s+contains\b[^.]*?\ba\s+definition\s+of\s+an?\s+{COUNT}-letter\s+word,\s+definitions\s+"
+                            rf"of\s+two\s+{COUNT}-letter\s+words\b[^.]*?\bafter\s+a\s+letter\s+common\s+to\s+each\s+has\s+been\s+removed\b", re.IGNORECASE)
+#: "nine word-squares, four of four-letter words, four of five-letter words, and one of six-letter words" (the count of Listeners 1068, 1119,
+#: 1171 and 1224), or "nine four-letter word squares" (Listener 1004)
+WORD_SQUARES = re.compile(rf"\b{COUNT}\s+(?:{COUNT}-letter\s+)?word[\s-]squares\b((?:,?\s+(?:and\s+)?{COUNT}\s+of\s+{COUNT}-letter\s+words)*)", re.IGNORECASE)
+SQUARES_OF = re.compile(rf"\b{COUNT}\s+of\s+{COUNT}-letter\s+words", re.IGNORECASE)
+
+
+def word_squares(preamble):
+    """{letters: words read each way} in the word squares `preamble` counts by size, or None. A word square's words read the same
+    across and down, so each goes in two lights."""
+    if not (said := WORD_SQUARES.search(" ".join(str(preamble or "").split()))):
+        return None
+    sizes = [(number(said[2]), number(said[1]))] if said[2] else [(number(m[2]), number(m[1])) for m in SQUARES_OF.finditer(said[3])]
+    if not sizes or sum(squares for _, squares in sizes) != number(said[1]):
+        return None
+    return Counter({size: size * squares for size, squares in sizes})
+
+
+def squares_misfit(preamble, lines, sizes):
+    """Why lights of `sizes` and the clue `lines` are not those of the word squares `preamble` counts (word_squares): each word
+    twice, and a line for each word, printing its count, or a line for each square."""
+    words = word_squares(preamble)
+    if Counter(sizes) != Counter({size: 2 * n for size, n in words.items()}):
+        return f"{len(sizes)} lights, where the word squares the preamble counts have {2 * sum(words.values())} of other lengths or number"
+    counts = [enumeration.counts((line.get("clue") or {}).get("enumeration") or "") for line in lines]
+    if all(line.get("bothWays") for line in lines) and Counter(c[0] for c in counts if len(c or ()) == 1) == words:
+        return None
+    if all(line.get("noAnswer") for line in lines) and len(lines) == sum(n // size for size, n in words.items()):
+        return None
+    return "the clue lines are not one for each word of the word squares, each with its count, nor one for each square"
+
 
 def as_said(preamble, lines):
     """`lines` with `answers: 2` on each, where the preamble says each of as many clues is an across light's and a down
-    light's (ACROSS_AND_DOWN), or `noAnswer`, where they are statements true of the lights (TRUE_OF_LIGHTS); else as they are."""
+    light's (ACROSS_AND_DOWN, SIDE_BY_SIDE), `answers: 3`, where it has three (THREE_LESS_ONE), `bothWays`, where its word is one of a
+    word square (word_squares), or `noAnswer`, where they are statements true of the lights (TRUE_OF_LIGHTS); else as they are."""
     text = " ".join(str(preamble or "").split())
     if TRUE_OF_LIGHTS.search(text):
         return [{**{k: v for k, v in line.items() if k != "clue"}, "noAnswer": True, "clue": line["clue"]} for line in lines]
-    said = ACROSS_AND_DOWN.search(text)
-    if not said or number(said[1]) != len(lines) or any({"noAnswer", "answers"} & set(line) for line in lines):
+    if any({"noAnswer", "answers"} & set(line) for line in lines):
         return lines
-    return [{**{k: v for k, v in line.items() if k != "clue"}, "answers": 2, "clue": line["clue"]} for line in lines]
+    if words := word_squares(text):
+        said = {"bothWays": True} if len(lines) == sum(words.values()) else \
+            {"noAnswer": True} if len(lines) == sum(n // size for size, n in words.items()) else {}
+    elif three := THREE_LESS_ONE.search(text):
+        said = {"answers": 3} if number(three[1]) == len(lines) else {}
+    else:
+        each = ACROSS_AND_DOWN.search(text)
+        said = {"answers": 2} if each and number(each[1]) == len(lines) or SIDE_BY_SIDE.search(text) else {}
+    return [{**{k: v for k, v in line.items() if k != "clue"}, **said, "clue": line["clue"]} for line in lines] if said else lines
 
 
 def untallied(preamble, lines, lights):
@@ -222,6 +266,17 @@ def untallied(preamble, lines, lights):
         ways = [sum(way == each for _, way, _ in lights) for each in ("across", "down")]
         return None if ways == [number(said[1])] * 2 and len(lines) == ways[0] else \
             f"{ways[0]} across lights and {ways[1]} down, where the preamble has {said[1]} of each and the page {len(lines)} clues"
+    sizes = [size for _, _, size in lights]
+    if SIDE_BY_SIDE.search(text):
+        ways = [sum(way == each for _, way, _ in lights) for each in ("across", "down")]
+        return None if ways == [len(lines)] * 2 else f"{ways[0]} across lights and {ways[1]} down, where the page has {len(lines)} clues for one of each"
+    if said := THREE_LESS_ONE.search(text):
+        want = Counter({number(said[2]) - 1: len(lines), number(said[3]) - 1: 2 * len(lines)})
+        return None if number(said[1]) == len(lines) and Counter(sizes) == want else \
+            f"{len(lights)} lights, where {said[1]} clues give {dict(want)} of each length"
+    if word_squares(text):
+        ways = [Counter(size for _, way, size in lights if way == each) for each in ("across", "down")]
+        return squares_misfit(text, as_said(text, lines), sizes) if ways[0] == ways[1] else "its lights across and down are not alike, as a word square's are"
     if said := TRUE_OF_LIGHTS.search(text):
         return None if sorted(n for n, _, _ in lights) == list(range(1, int(said[1]) + 1)) else \
             f"its numbers are not 1 to {said[1]}, each of one light, as the preamble has them"
@@ -271,6 +326,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     the word clued and another is entered (COUNTS_THE_CLUED). Where it speaks of unclued
     lights and gives no number, they are those left over, which the lines' own counts, each the length of a light, bear
     out. `altered`, the page's counts_altered row, says how many of those counts are not their light's."""
+    if lines and word_squares(preamble) and (all(line.get("bothWays") for line in lines) or all(line.get("noAnswer") for line in lines)):
+        return squares_misfit(preamble, lines, sizes)
     if lines and all(line.get("noAnswer") for line in lines):
         return None  # the paragraphs of a running text, which does not say how many clues it holds
     text = " ".join(str(preamble or "").split())

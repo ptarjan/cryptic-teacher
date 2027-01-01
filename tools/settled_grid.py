@@ -365,7 +365,7 @@ def unnumbered_clues(line, readers, preamble, loose):
     if line["method"] != "readings":
         return "held: the settled grid has no typed clues to be tried by"
     models = {json.loads(said.read_text(encoding="utf-8")).get("model") for p in readers
-              if rows_in(p) == line["rows"] and (said := p.with_suffix(".answer.json")).is_file()}
+              if p.is_file() and rows_in(p) == line["rows"] and (said := p.with_suffix(".answer.json")).is_file()}
     if len(models - {None}) < 2:
         return "held: the settled grid has no typed clues to be tried by, and no two readers of different models typed it"
     if line.get("numbers") or line.get("unnumbered"):

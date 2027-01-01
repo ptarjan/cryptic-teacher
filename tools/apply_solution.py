@@ -2719,7 +2719,7 @@ def loose_fill(puzzle, fill):
         words = [as_held(puzzle, (e.get("alteration") or {}).get("from") or e.get("solution") or "") for e in mine]
         if words and all(words) and cid not in fill and not item.get("dealt"):   # dealt letters do not say their order
             said = fill.get(entry_id(mine[0]))
-            fill[cid] = {"answer": "".join(words),
+            fill[cid] = {"answer": words[0] if item.get("bothWays") else "".join(words),
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None

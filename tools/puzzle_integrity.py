@@ -2129,7 +2129,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled")
+LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled", "bothWays")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram").
@@ -2341,6 +2341,8 @@ def loose_faults(puzzle):
                 out.append(f"{name}: alsoAnswers, but the preamble does not say a clue gives two answers")
             if len({e.get("length") for e in lights}) > 1 or len(answer or "") % (1 + len(several)):
                 out.append(f"{name}: alsoAnswers, but its answers are not all of one length")
+        if item.get("bothWays") and (not unclued_counts.word_squares(puzzle.get("preamble")) or {"answers", "noAnswer", "notEntered", "dealt"} & set(item)):
+            out.append(f"{name}: bothWays is for the one answer of a line where the preamble counts word squares")
         if item.get("notEntered") and lights:
             out.append(f"{name}: notEntered, but {by} names it")
         if item.get("noAnswer"):
@@ -2362,6 +2364,10 @@ def loose_faults(puzzle):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
         if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')
+            continue
+        if item.get("bothWays"):   # a word square's word, the same across and down
+            if sorted(e.get("direction") for e in lights) != ["across", "down"] or set(words) != {answer}:
+                out.append(f"{name}: bothWays, so {answer or 'its answer'} is that of one light across and one down, and {by} hold {' + '.join(words)}")
             continue
         if item.get("dealt"):   # its lights take its letters in turn, not one after another
             if answer and (sorted(answer) != sorted("".join(words)) or not all(holds_in_order(word, answer) for word in words)):
