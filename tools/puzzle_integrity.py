@@ -251,6 +251,7 @@ import numbered_lists  # numberedLists
 import ocr_clues
 import paired_pages  # clues that are two each
 import paper_notes
+import passage_lights
 import preamble_grants
 import preamble_rows
 import provenance
@@ -1769,6 +1770,7 @@ def check_paths(puzzle, flags):
                 *(half_columns.faults(puzzle, grid_of(puzzle)) if halved else ()),
                 *jumping_lights.faults(puzzle, jumps and grid_of(puzzle)),
                 *(back_lights.faults(puzzle, grid_of(puzzle)) if back_lights.said(puzzle.get("preamble")) else ()),
+                *passage_lights.faults(puzzle, passage_lights.said(puzzle.get("preamble")) and grid_of(puzzle)),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):

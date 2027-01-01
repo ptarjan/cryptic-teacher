@@ -25,6 +25,7 @@ import cube  # the clues of a Through list
 import damaged_print  # a word the print lost
 import groups  # item_entry(): a shared head's further clues
 import lettered  # a light's name where the page prints letters
+import passage_lights  # the underlined portions of a passage
 import third_way
 from groups import entry_id
 from page_html import (
@@ -498,6 +499,13 @@ def steps_list(puz):
             *(f'<p class="s-preamble">{as_printed(line)}</p>' for line in foot)]
 
 
+def passage(puz):
+    """`passage`, its underlined portions marked, as the solver shows it (web/app/text.js passageHTML)."""
+    if not (lines := puz.get("passage")):
+        return []
+    return ['<p class="s-preamble">' + "<br>".join(passage_lights.marked(line, esc) for line in lines) + "</p>"]
+
+
 def paper_error_note(puz):
     """`paperErrorNote`, labelled as the solver labels it (web/app/text.js paperErrorNoteHTML)."""
     if not (note := puz.get("paperErrorNote")):
@@ -670,6 +678,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         *page_opening(n, puz, row, entry_id(entries[0]) if entries else None),
         *special_instructions(puz),
         *steps_list(puz),
+        *passage(puz),
         *paper_error_note(puz),
         *answers_note(puz, n.paper),
         *how_to_read(puz, annotated),

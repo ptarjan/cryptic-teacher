@@ -174,6 +174,7 @@ import numbered_lists
 import ordered_clues
 import paper_notes
 import parted_pages
+import passage_lights
 import punctuation
 import puzzle_write
 import reader_env
@@ -11307,6 +11308,25 @@ def file_lists(args):
         why = why or lay_shapes(puzzle, shapes)
         return (None, why) if why else (puzzle, None)
 
+    def passaged(number, typed, layout, reading):
+        """(the puzzle, None) of a page whose clues are underlined in a passage (passage_lights), or (None, why): the passage as two
+        readers or more typed it alike (listener-<n>.<reader>.passage), and the bars on its frame as two readers saw them."""
+        pid, pages = f"listener-{number}", [page[:2] for page in layout.values()]
+        preamble, _ = preamble_of(None, {name: t["preamble"] for name, t in typed.items()}, look_preambles(pid))
+        if not preamble or len(pages) < 2 or any(page != pages[0] for page in pages) or not all(pages[0]):
+            return None, "held: the readers differ on the preamble, the grid or its numbers, or type none"
+        texts = [passage_lights.typed(path.read_text(encoding="utf-8")) for path in sorted(args.lists.glob(f"{pid}.*.passage"))]
+        if len(texts) < 2 or any(lines != texts[0] for lines in texts):
+            return None, "held: two readers have to type the passage and its underlines alike"
+        shapes, why = shape_values(outlined.get(pid, {}))
+        if why:
+            return None, why
+        rows, numbers = pages[0]
+        puzzle, why = passage_lights.puzzle_of(fgl.build({**reading, "preamble": preamble}, rows), rows, shapes.pop("frameBars", None), numbers,
+                                               texts[0], preamble, paper_notes.of(pid))
+        why = why or lay_shapes(puzzle, shapes)
+        return (None, why) if why else (puzzle, None)
+
     def laid(pid, puzzle):
         """Put on a page of listed or typed lights what its readers saw of its shape, its marks and its clue headings; why
         it is held, or None. The names at its edges are on it already."""
@@ -11366,7 +11386,8 @@ def file_lists(args):
             why = why or laid(pid, puzzle)
         elif not why and by_grid:
             jumps = typed and all(jumping_lights.said(t.get("preamble")) for t in typed.values())
-            puzzle, why = (jumping if jumps else gridded)(number, typed, layout, reading)
+            underlined = typed and all(passage_lights.said(t.get("preamble")) for t in typed.values())
+            puzzle, why = (jumping if jumps else passaged if underlined else gridded)(number, typed, layout, reading)
         elif not why:
             frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
             puzzle = {**frame, **body}

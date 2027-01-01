@@ -11,6 +11,7 @@ their counts, and the bars have to cut as many lights as the preamble counts."""
 import re
 from collections import Counter
 
+import passage_lights
 from unclued_counts import number
 
 SAYS = re.compile(r"\bDown lights appear in jumping-cracker form\. The first line of each couplet contains three clues\b.*?"
@@ -140,7 +141,8 @@ def read_back(puzzle):
 def faults(puzzle, rows):
     """What is wrong with the lights of a puzzle whose preamble says they jump, `rows` its .grid; `frameBars` is no other's."""
     if not said(puzzle.get("preamble")):
-        return ["frameBars is for a page whose across lights run on from row to row (jumping_lights)"] if "frameBars" in puzzle else []
+        runs_on = passage_lights.said(puzzle.get("preamble"))    # the other such page, whose bars are passage_lights.faults'
+        return ["frameBars is for a page whose across lights run on from row to row (jumping_lights, passage_lights)"] if "frameBars" in puzzle and not runs_on else []
     body, why = laid(rows, puzzle.get("frameBars"), puzzle.get("edgeLabels") or {}, read_back(puzzle), puzzle["preamble"])
     squares = lambda lights: [(light.get("cells"), (light.get("clue") or {}).get("lines")) for light in lights or ()]
     parted = lambda lines: [tuple(line.get(key) for key in ("label", "answers", "lights", "noAnswer")) for line in lines or ()]

@@ -14,7 +14,7 @@ const PUZZLE = { id: "test-1", dimensions: { rows: 3, cols: 3 }, runningClues: t
 
 main(async () => {
   const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
-  const { preambleHTML, stepsHTML } = await app("text");
+  const { passageHTML, preambleHTML, stepsHTML } = await app("text");
   const { markUp, plainClueHTML } = await app("marks"), { figureKeys, preambleFigures, renderFigures } = await app("figures");
   const open = (puz) => {
     S.P = JSON.parse(JSON.stringify(puz));
@@ -58,6 +58,8 @@ main(async () => {
   check(stepsHTML({ list: ["Court.", "**1 <Back>."], marks: { "**": "Two transposed" }, notes: [{ steps: [1, 2], text: "_Salt_!" }] })
     === '<ol class="steps"><li>Court.</li><li>**1 &lt;Back&gt;.</li></ol><div>** Two transposed</div><div>1, 2. <i>Salt</i>!</div>',
     "the steps a page's clues are, with the footnote and the notes");
+  check(passageHTML([{ text: "5;8\u2605<4", underlined: [{ at: 1, length: 2 }, { at: 3, length: 2 }] }, { text: "46" }])
+    === '<div class="passage"><div>5<u>;8</u><u>\u2605&lt;</u>4</div><div>46</div></div>', "a passage underlines the portions that are its clues");
   check(stepsHTML({ list: ["Court.", "1A.", "Court."], table: false, numbers: { 1: 9, 3: 1 } })
     === '<ol class="steps"><li value="9">Court.</li><li value="2">1A.</li><li value="1">Court.</li></ol>',
     "a step under an odd printed number shows it, and the next goes back to its own");

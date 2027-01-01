@@ -186,6 +186,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .preamble table.boxed { border-collapse: collapse; }
 .preamble table.boxed td { box-sizing: border-box; min-width: 1.9em; height: 1.9em; padding: 0 .2em; border: 1px solid var(--fg); color: var(--fg); font-weight: 700; text-align: center; }
 .preamble td { padding: 0 2.5em 0 0; }
+/* The passage a page's clues are underlined in: its own lines, scrolled sideways where the screen is narrower. */
+.preamble .passage { margin: 6px 0; font-style: normal; white-space: nowrap; overflow-x: auto; line-height: 1.7; }
+.preamble .passage u { text-underline-offset: 3px; }
 /* The numbered list a page's clues are the steps of. */
 .preamble .steps { columns: 11em; margin: 6px 0; font-style: normal; }
 /* More columns than a phone has room for at the full size. */

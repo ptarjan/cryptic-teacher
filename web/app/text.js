@@ -41,6 +41,16 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
     `<ol class="steps">${list.map((step, i) => `<li${stepValue(numbers, i + 1)}>${italic(step)}</li>`).join("")}</ol>` +
     Object.entries(marks).map(([mark, said]) => `<div>${esc(mark)} ${italic(said)}</div>`).join("") +
     notes.map(({ steps, text }) => `<div>${steps.join(", ")}. ${italic(text)}</div>`).join("");
+  // `passage` as the page shows it, under the preamble: its lines, the portions that are the clues underlined (tools/passage_lights.py).
+  export const passageHTML = (lines) => `<div class="passage">${lines.map(({ text, underlined = [] }) => {
+    const signs = Array.from(text);    // the spans count code points
+    let out = "", done = 0;
+    for (const { at, length } of underlined) {
+      out += `${esc(signs.slice(done, at).join(""))}<u>${esc(signs.slice(at, at + length).join(""))}</u>`;
+      done = at + length;
+    }
+    return `<div>${out}${esc(signs.slice(done).join(""))}</div>`;
+  }).join("")}</div>`;
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.
   export const paperErrorNoteHTML = (note) => `<b>Our note on a mistake in the paper</b> (not the paper's words): ${esc(note)}`;
   // Words of a clue, as shown: stored straight, curled for the page (quotes.js). A redacted word is a run of "$",

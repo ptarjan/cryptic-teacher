@@ -34,6 +34,7 @@ import kept_letters
 import left_blank
 import open_grid
 import paper_notes
+import passage_lights
 import preamble_grants
 import shared_signs
 import groups
@@ -142,6 +143,9 @@ def preamble_lines(puzzle):
     if steps := puzzle.get("steps"):
         out += ["Each clue is a step of this list, which the page prints under its table of lights:",
                 *("  " + line for line in step_lists.lines(steps)), ""]
+    if lines := puzzle.get("passage"):
+        out += ["The passage it prints, line by line, the portions it underlines in <u> marks (each is the clue of one light, in order):",
+                *("  " + passage_lights.marked(line) for line in lines), ""]
     for figure in puzzle.get("figures") or ():
         out += figure_lines(figure)
     if "magicSquare" in puzzle:

@@ -2388,6 +2388,13 @@ tree.
   lights are one walk through the grid in reading order, the last square before the first, cut at every bar, as many as the preamble counts. Its `down` lights
   have `cells`, in the rows their `label` lists in order ("i 3, 15, 12, 4, 9, 1 (6)", i being the column's name in `edgeLabels`); a column's three lists
   name every row once. A couplet is two `offGrid` lines: the first, `"answers": 3`, names the three lights of its column (`lights`), and the second is `noAnswer`.
+  Or only for a page whose clues are underlined in a `passage`.
+- `passage`: the passage a page prints under its preamble, a line an item (`text`), where "portions of the passage have been underlined" and are the
+  clues, "in diagram order" (`tools/passage_lights.py`, Listener 1485). `underlined` has the spans of a line that are underlined (`at`, `length`); one that reaches
+  the line's end goes on in one that opens the next. Portion 1 is the clue of light 1 and so on, and the page prints no clue list. The lights are one walk through the grid in reading order, cut at a
+  black square, at every bar and at `frameBars`; one that runs on into the next row has `cells` (`lightPaths` `"line"`), and `squareLabels` has the numbers.
+  A portion has as many signs as its light has squares. One the paper underlines otherwise is filed as printed, where the `paperErrorNote` names its light
+  and quotes it ("for 9, “5);”,"). Readers type it in `listener-<n>.<reader>.passage`, each portion in `<u>` marks, two of them alike.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
   for each column or row (three characters at most, or a Roman numeral of four, "VIII") and `""` for none, and its `caption`, printed outside them:

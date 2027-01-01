@@ -1302,6 +1302,10 @@ STANDS = {
     # (`startHidden.words`): asked only of a typed page whose row names the figure. So no read or join changes.
     "d68d7c0352b03770": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
     "3330f779ef9e3bc7": "b0a92e553130a531",  # file_gale_listener's join_key
+    # Lights clued in a passage (passage_lights, Listener 1485): asked only of a typed page whose preamble has those words. No
+    # scan read or join changes. Reasoned, not measured on kept results.
+    "e818b56b7fa7b53b": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "9671b09ea95b7af9": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
