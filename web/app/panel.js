@@ -107,7 +107,8 @@ import { panelView, settleAsk } from "./panelview.js";
 
   // Where the answer of a clue line with squares of its own goes.
   const ownSquaresHTML = (e) => (e.ownSquares ? `<div class="hint-step"><p class="muted">This answer goes in the ${e.ownSquares.length} squares marked in the grid${
-    e.jumbled ? ", its letters in another order: which order is for you to find" : ""}.</p></div>` : "");
+    e.jumbled ? ", its letters in another order: which order is for you to find" : ""}${
+    e.unseen ? ". One of its letters is on a face the page does not show" : ""}.</p></div>` : "");
 
   // A clue with no hints of ours: why.
   function silenceHTML(e, silence) {

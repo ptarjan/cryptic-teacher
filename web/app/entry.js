@@ -82,7 +82,7 @@ import { signNote } from "./turned.js";
     if (o.backwards) v.backwards = o.backwards;   // those of them the line reads from the far end
     if (o.among) v.among = o.among;
     // The squares its answer fills, which make no light of their own (tools/line_squares.py), `jumbled` in some other order.
-    if (o.cells) Object.assign(v, { ownSquares: o.cells, length: v.length || o.cells.length, jumbled: o.jumbled });
+    if (o.cells) Object.assign(v, { ownSquares: o.cells, length: v.length || o.cells.length + (o.unseen || 0), jumbled: o.jumbled, unseen: o.unseen });
     if (lights.length) v.lights = lights;
     if (!o.alsoAnswers) return [v];
     const answers = [o, ...o.alsoAnswers], size = o.solution ? o.solution.length / answers.length : v.length;

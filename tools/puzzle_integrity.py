@@ -1928,16 +1928,17 @@ def check_paths(puzzle, flags):
             # A round grid's radius with a star or "R" for a word entered inwards has it at the clue alone (Listener 1037's 3R*).
             if board_round and re.fullmatch(rf"{e['number']}R?\**", label):
                 name = str(e["number"])
-            # A label "37-5" is the two printed numbers the light runs between.
-            if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
+            # A label "37-5" is the two printed numbers the light runs between, "a-b" the letters (Listener 2419's edge words).
+            if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)|([a-z])[-\u2013\u2014]([a-z])", name):
+                ends = tuple(filter(None, between.groups()))
                 # a square may print a letter beside its number, "1 A" (Listener 1258)
                 named_at = lambda x, y: lettered_number(names[y][x])
                 held = tuple(named_at(x, y) for x, y in (squares[0], squares[-1]))
-                if held != between.groups() and (puzzle.get("board") or {}).get("shape") == "hex":
+                if held != ends and (puzzle.get("board") or {}).get("shape") == "hex":
                     held = boxes_beyond(puzzle, squares, names) or held
                 # or, on a light that bends, the number it starts at and that of its next square (Listener 1429's 67-66)
-                if held != between.groups() and (groups.straight(squares) or tuple(
-                        named_at(x, y) for x, y in squares[:2]) != between.groups()):
+                if held != ends and (groups.straight(squares) or tuple(
+                        named_at(x, y) for x, y in squares[:2]) != ends):
                     bad(f"{eid}: its label {name!r} is not the numbers at its two ends, {'-'.join(held)}")
                 continue
             board = puzzle.get("board") or {}
@@ -2275,7 +2276,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled", "bothWays", "spare")
+LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled", "unseen", "bothWays", "spare")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram", 3303's "number X in the last clue").
@@ -2463,7 +2464,7 @@ def loose_faults(puzzle):
               for e in lit]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(more))}" for e, more in beside if more]
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items) + spread_faults(puzzle, items)
-    if any({"cells", "jumbled"} & set(item) for item in items):
+    if any({"cells", "jumbled", "unseen"} & set(item) for item in items):
         white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}
         held = entry_letters(puzzle)
         for light in puzzle.get("unclued") or []:   # a square only an unclued light covers is one too (Listener 1757's middles)

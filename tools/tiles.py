@@ -270,7 +270,7 @@ def between_numbers(puzzle, e):
 def faults(puzzle):
     """What is wrong with a puzzle on a `tiles` board: keys that are not its net's, numbers that do not fit the grid, typed
     cells that are no cells, a light, letter, number or mark where there is no cell, and a step of a light or a bar
-    between cells that share no side."""
+    between cells that share no side (a light may go from cube to cube of a page of their nets: nets.cubes_apart)."""
     board, cols, rows = puzzle["board"], puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     net = board.get("net") or ("curves" if "curves" in board else "")
     needed, more = KEYS[net]
@@ -306,7 +306,7 @@ def faults(puzzle):
             continue   # shaded_round asks how its squares go on within each shaded area, and a side's only go along it
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
         out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
-                if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal)]
+                if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal) and not nets.cubes_apart(puzzle, a, b)]
     names = nets.named(board, cols, rows)
     out += [f"{entry_id(e)}: its label is the board's own light {e['label']}, and its cells are not"
             for e in puzzle["entries"] if e.get("label") in names and groups.cells(e) != names[e["label"]]]

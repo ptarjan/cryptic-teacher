@@ -335,6 +335,10 @@ main(async () => {
   key("ArrowUp");
   check(!S.pick && S.cur.y === 1, "an arrow hands the clue back to the cursor's light");
 
+  // A cube of a page of their nets (Listener 2419): one letter of its word is on a face the page leaves out.
+  open({ ...plain, squareLabels: undefined, offGrid: [{ label: "1", clue: { text: "Mixed up" }, cells: [{ x: 2, y: 0 }, { x: 2, y: 1 }], jumbled: true, unseen: 1 }] });
+  check(S.byId["1-offgrid"].length === 3 && namedSquares(S.byId["1-offgrid"]).length === 2, "a face unseen counts a letter and lights no square");
+
   // A page of a diagram and a preamble: the preamble stands in the clue list, over the lights' names.
   open({ id: "listener-1", dimensions: { rows: 1, cols: 3 }, lightPaths: "line", noClueList: true, numeric: true, preamble: "Read it round.",
     board: { shape: "round" }, squareLabels: [["A", "", "B"]], entries: [{ number: 1, direction: "across", label: "A", position: { x: 0, y: 0 }, length: 3,

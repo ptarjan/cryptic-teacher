@@ -10,6 +10,8 @@ words go round the squares, {"Line 1": [1, 2, 3], ...}: each heading over the cl
 `circles` is a page of radial lights whose other clues are words round its rings, {"Circle 1 (outermost)": ["unnumbered-1", ...], ...}:
 each heading over them and its clues in the page's order, one heading to each ring from the outermost in
 (`headings` then has the one over the numbered clues).
+`cubes` is a block of cubes each drawn as its top and four sides, {"across": [["a", "b"], ["g", "h"]], "down": [...]}: the letters
+at the two ends of the words along its edges, top before bottom and left before right (`headings` has one over the edge words, the top faces and the cubes).
 `dodecahedron` is the net of one, {"ways": {"1": "clockwise", ...}}, the way each face's arrow goes (`dodecahedron_board`).
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
@@ -28,7 +30,7 @@ import tiles
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
 #: The figures of figure_pages.py, by the key a row names each by.
 FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches", "football", "globe")
-READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", "circles", *FIGURES}
+READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", "circles", "cubes", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -323,6 +325,42 @@ def boxes(clues, preamble, grid, cols, rows):
             "offGrid": [{"label": name, "noAnswer": True, "clue": worded(clue)} for name, clue in clues.items()]}
 
 
+def cubes(clues, preamble, grid, cols, rows, labels):
+    """A square block of cubes numbered along its rows, each its top and the four sides it shares with the next ones: a word along
+    each edge of the block and each row of tops, and one to each cube, its letters in any order and one of them on the bottom, which is not drawn."""
+    if not nets.CUBES.search(preamble):
+        raise Held("the preamble does not say that the diagram is the nets of cubes")
+    n, heads, ends = cols // 2, headings(grid, 3), grid["cubes"]
+    if cols != rows or cols % 2 == 0 or [len(ends.get(way, ())) for way in ("across", "down")] != [2, 2]:
+        raise Held("`cubes` is a square of them, and the letters at the ends of two edges each way")
+    tops = {k: (2 * ((k - 1) % n) + 1, 2 * ((k - 1) // n) + 1) for k in range(1, n * n + 1)}
+    names, edges, rows_ = [[""] * cols for _ in range(rows)], [], []
+    for k, (x, y) in tops.items():
+        names[y][x] = str(k)
+    for way, pairs in ends.items():
+        for far, pair in zip((0, cols - 1), pairs, strict=True):
+            cells = [(k, far) if way == "across" else (far, k) for k in range(1, cols, 2)]
+            for (x, y), letter in zip((cells[0], cells[-1]), pair, strict=True):
+                names[y][x] = letter
+            edges.append((pair[0], way, cells, "-".join(pair)))
+    for k in range(1, n * n + 1, n):
+        rows_.append((str(k), "across", [tops[m] for m in range(k, k + n)], f"{k}-{k + n - 1}"))
+    of_cube = {k: f"{k}-2" if k % n == 1 else str(k) for k in tops}
+    same_names(clues, [name for name, *_ in edges + rows_] + list(of_cube.values()))
+    entries, lists = [], []
+    for title, words, first in zip(heads, (sorted(edges), rows_), (n * n + 1, None)):
+        for k, (name, way, cells, label) in enumerate(words):
+            if labels.get(name, label) != label:
+                raise Held(f"clue {name} is labelled {labels[name]!r}, and its word runs {label}")
+            entries.append(light(first + k if first else int(name), way, cells, worded(clues[name]), label=label))
+        lists.append({"heading": title, "lights": [f"{e['number']}-{e['direction']}" for e in entries[-len(words):]]})
+    lines = [{**({"heading": heads[2]} if k == 1 else {}), "label": str(k), "clue": worded(clues[of_cube[k]]), "jumbled": True, "unseen": 1,
+              "cells": [{"x": x + i, "y": y + j} for i, j in ((0, 0), (0, -1), (1, 0), (0, 1), (-1, 0))]} for k, (x, y) in tops.items()]
+    shared = [[(x, y) for x in range(1 + y % 2, cols - 1, 2)] for y in range(1, rows - 1)]   # the sides of two cubes each, in no word but theirs
+    return {"looseClues": True, "squareLabels": names, "entries": entries, "clueGroups": lists, "offGrid": lines,
+            "unclued": [{"cells": [{"x": x, "y": y} for x, y in run], "note": "Sides that two cubes share: letters of their words, and no word of their own"} for run in shared]}
+
+
 def cells_of(grid, cols, rows):
     """The cells of the board a row types."""
     return set(tiles.corners({k: v for k, v in grid.items() if k not in READ_ONLY and k != "doc"}, cols, rows))
@@ -452,7 +490,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", "boxes", *REELS, *FIGURES} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "cubes", *REELS, *FIGURES} & set(grid))
 
 
 #: The one net of a dodecahedron the page prints, as (face, the way its next lies, next): 2 hangs under 1, 2 to 6 stand in a row with their
@@ -697,6 +735,8 @@ def tiled_puzzle(typed, grid, pid=None):
             body = reels(clues, preamble, grid, reel)
         elif "boxes" in grid:
             body = boxes(clues, preamble, grid, cols, rows)
+        elif "cubes" in grid:
+            body = cubes(clues, preamble, grid, cols, rows, labels)
         elif "rounds" in grid:
             body = rounds(clues, preamble, grid, cols, rows, [labels, *others])
         else:

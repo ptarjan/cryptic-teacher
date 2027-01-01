@@ -793,7 +793,8 @@ A line's `cells` are the squares its answer fills where they are no light of the
 one straight run. The page prints the line's `label` in the first of them; with `jumbled: true`, where the preamble says so, in the
 middle one, and the letters go in an order the solver finds (3197's A to N, printed in the row that no clue is for: `marked`, off two
 readings). No light names such a line; the app lights its squares
-and types along them.
+and types along them. On a page of the nets of cubes (Listeners 2419, 2524) they are the cube's top, where the label is printed, and the four
+about it, `jumbled`, with `"unseen": 1`: a letter of the answer is on the face the page leaves out, so it has one more than its squares.
 A part of `numberedParts` with `prints: "squares"` has a letter in some squares, which its clue lines go by and its lights do not
 (Listener 3179's diagram I: "b)" under Across, "(3)", is the three squares from b). Its rows and columns are entries with `"lines": []`.
 A page's `.parts` needs no "clues" line for it where the `.loose` heads a list for each diagram ("# CLUES I", "# Across", ... "# CLUES II"). Two readers' labels

@@ -18,6 +18,8 @@ import file_typed_pages as typed
 import puzzle_integrity as pi
 import puzzle_schema
 import drawn_art
+import groups
+import line_squares
 import tiled_pages
 import tiles
 
@@ -390,5 +392,27 @@ check("but not where the preamble does not say so", not why and "numbered cell" 
 plain = tiled(wheel, numbered, {**inner, "numbers": {"1": [0, 0], "2": [1, 0], "3": [2, 0]}})
 check("numbers in the first cells say nothing of it", plain[1] is None and "numbersInside" not in plain[0], plain[1])
 check("a circle's clue that is not typed is refused", "`circles`" in (tiled({k: c for k, c in wheel.items() if k != "w-4"}, numbered, inner)[1] or ""))
+
+# Cubes laid side by side and drawn as nets, each sharing its side faces with the next ones (Listeners 2419, 2524).
+block = {"shape": "tiles", "size": [5, 5], "points": [[u + i, v + j] for u, v in ((1, 1), (1, 0), (0, 1)) for i, j in ((0, 0), (1, 0), (1, 1), (0, 1))],
+         "cells": [{"at": at, "corners": [4 * k + i for i in range(4)], "repeat": [{"times": w, "by": [2, 0], "at": [2, 0]}, {"times": h, "by": [0, 2], "at": [0, 2]}]}
+                   for k, (at, w, h) in enumerate((([1, 1], 2, 2), ([1, 0], 2, 3), ([0, 1], 3, 2)))],
+         "cubes": {"across": [["a", "b"], ["g", "h"]], "down": [["c", "e"], ["d", "f"]]}, "headings": ["Edge words", "Top face words", "Cube words"]}
+netted = "The diagram shows the 'nets' of the four cubes overlapping at the common faces with the 'bottom' faces omitted."
+words = {k: (f"Clue {k}", None) for k in ("a", "c", "d", "g", "1", "3", "1-2", "2", "3-2", "4")}
+body, why = tiled(words, netted, block)
+check("a block of cubes files its edge words, its rows of tops and a line to each cube", not why and [e["label"] for e in body["entries"]] == ["a-b", "c-e", "d-f", "g-h", "1-2", "3-4"]
+      and [line["label"] for line in body["offGrid"]] == list("1234") and groups.cells(body["entries"][0]) == [(1, 0), (3, 0)], why)
+check("a light goes from cube to cube only where the preamble has their nets", not why and not tiles.faults(body)
+      and any("share no side" in f for f in tiles.faults({**body, "preamble": "Cubes."})))
+white, cube = set(tiles.corners(body["board"], 5, 5)), lambda **more: [{**body["offGrid"][0], **more}]
+said = lambda item, held={}: line_squares.faults(body, item, white, held)
+check("a cube's word is its top, the four faces about it and one unseen", not said(cube()) and not said(cube(solution="CASTLE")), (said(cube()), said(cube(solution="CASTLE"))))
+check("a word of five letters is no cube's", any("a face unseen for 5 letters" in f for f in said(cube(solution="CASTE"))))
+faces = dict(zip([(1, 1), (1, 0), (2, 1), (1, 2), (0, 1)], "TLSAC"))
+check("the faces hold five of its six letters in any order", not said(cube(solution="CASTLE"), faces) and said(cube(solution="CASTLE"), {**faces, (1, 1): "S"}))
+check("a face unseen is a cube's alone", any("are no cube" in f for f in said([{**body["offGrid"][0], "cells": body["offGrid"][0]["cells"][:3]}])))
+check("a page that says nothing of nets is refused", "nets of cubes" in (tiled(words, "Cubes.", block)[1] or ""))
+check("a cube with no clue is refused", "not the same" in (tiled({k: c for k, c in words.items() if k != "4"}, netted, block)[1] or ""))
 
 sys.exit(1 if fails else 0)

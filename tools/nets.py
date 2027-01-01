@@ -187,6 +187,14 @@ POLE, RING, APART = 1.9, 1.2, 0.6   # a pole's radius, how deep a ring is, and t
 PIECES = 3   # straight pieces to the arc of a cell
 #: What the preamble of such a page says: the lights go on from one map to the other.
 GLOBE = re.compile(r"\bterrestrial\s+globe\b[^.]*\bhemispheres\b", re.IGNORECASE)
+#: "The diagram shows the 'nets' of the thirty-six cubes overlapping at the common faces with the 'bottom' faces omitted" (Listeners 2419, 2524):
+#: a cube is its top square and the four about it, and the next cube's top is two squares on.
+CUBES = re.compile(r"\bnets\b[^.]*\bcubes\b[^.]*\bcommon\s+faces\b[^.]*\bbottom\b[^.]*\bomitted\b", re.IGNORECASE)
+
+
+def cubes_apart(puzzle, a, b):
+    """Whether `b` is the same face as `a` of the next cube along a row or a column, on a page that draws its cubes' nets."""
+    return sorted(abs(p - q) for p, q in zip(a, b)) == [0, 2] and bool(CUBES.search(puzzle.get("preamble") or ""))
 
 
 def globe(x, y, cols, rows, board):
