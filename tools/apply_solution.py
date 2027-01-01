@@ -1999,6 +1999,87 @@ def check_turned(puzzle, fill, defs, froms, rejects=None, skip=()):
     return problems
 
 
+#: Words that set one piece beside another, which give no letters in a reading of _jumbled_out.
+BESIDE = JOINS | {"follows", "following", "after", "before", "by", "on", "with", "has", "having", "gets", "getting",
+                  "takes", "taking", "to", "and"}
+
+
+@functools.lru_cache(maxsize=None)
+def _listed_by_letters():
+    found = defaultdict(list)
+    for w in wordplay._lexicon_words():
+        found["".join(sorted(w))].append(w)
+    return found
+
+
+def _jumbled_out(words, size, clues):
+    """{listed word of `size` letters: (the definition left over, the words jumbled)} that `words` give as an anagram: a known
+    indicator beside the consecutive words jumbled, four letters or more, and at most one reading `clues` clues or more use
+    on each side of them, set at the ends of the word. Every word is used but BESIDE, and the definition is the rest, at one end."""
+    def read(said):
+        said = [w for w in said if w not in BESIDE]
+        return {""} if not said else {piece for piece, n in _held_readings().get(" ".join(said).upper(), {}).items()
+                                      if n >= clues and piece.isalpha()}
+    found, n = {}, len(words)
+    for i in range(n):
+        for j in range(i + 1, min(i + 3, n) + 1):
+            if " ".join(words[i:j]).upper() not in _held_indicators("anagram"):
+                continue
+            # (the words jumbled, from and to; what they and the indicator cover)
+            for a, b, lo, hi in [(j, k, i, k) for k in range(j + 1, n + 1)] + [(k, i, k, j) for k in range(i)]:
+                fodder = "".join(words[a:b]).upper()
+                if not 4 <= len(fodder) <= size:
+                    continue
+                for start, end in [(at, n) for at in range(1, lo + 1)] + [(0, at) for at in range(hi, n)]:
+                    for x, y in itertools.product(read(words[start:lo]), read(words[hi:end])):
+                        if len(fodder + x + y) != size:
+                            continue
+                        for w in _listed_by_letters().get("".join(sorted(fodder + x + y)), ()):
+                            if any(w.startswith(u) and w.endswith(v) and w[len(u):size - len(v)] != fodder
+                                   for u, v in ((x, y), (y, x), (x + y, ""), (y + x, ""), ("", x + y), ("", y + x))):
+                                found[w] = " ".join(words[:start] or words[end:]), " ".join(words[a:b])
+    return found
+
+
+def check_mixed(puzzle, fill, froms, cells, rejects=None, skip=(), unsolved=(), guesses=()):
+    """Lights answered with another word, or given up (`unsolved`), where the clue gives a listed word as an anagram with
+    every word of it used (_jumbled_out), as problems: "South Island follows crazy dance" given up as WATUSI, a dance, which is
+    DECANI, South: DANCE jumbled, then I. The definition the fill read is not asked, as that is what was misread.
+    The rival has to fit every crossing. Where the preamble misprints a letter of each light it may miss one, its own misprint,
+    and on a light given up or marked as a guess (`guesses`) a second, a crossing letter that is wrong too. Other altered
+    lights are not asked.
+    Over a sample of 2,978 puzzles it fires on 7 of 92,907 correct answers; over 293 Listener, Genius and Azed puzzles with
+    misprints, on 10 of 12,265 (41 if all were guesses).
+    `rejects`, entry id -> the other words (the fill's "notListed"), lets such an answer stand."""
+    problems, froms = [], dict(froms)
+    misprinted = re.search(STEP_WORDS["substitution"], puzzle.get("preamble") or "")
+    for entry in puzzle["entries"]:
+        eid, size = entry_id(entry), entry["length"]
+        entered = held_letters(puzzle, fill.get(eid) or "", normalise)
+        answer = held_letters(puzzle, froms.get(eid) or "", normalise) or entered
+        if (eid in skip or size < 5 or entry.get("group") or not entered and eid not in unsolved
+                or str(entry["clue"].get("enumeration") or "").strip() != str(size)
+                or entered and (len(answer) != size or answer != entered and not misprinted)):
+            continue
+        words = re.findall(r"[a-z]+", _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", ""))))
+        rivals = _jumbled_out(words, size, CHARADE_CLUES)
+        if not rivals or answer in rivals or answer and answer in _jumbled_out(words, size, 1):
+            continue
+        slips = 0 if not misprinted else 2 if eid in unsolved or eid in guesses else 1
+        crossing = [{c for light, c in cells.get(at, {}).items() if light != eid} for at in groups.cells(entry)]
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        rivals = {w: how for w, how in sorted(rivals.items())
+                  if sum(bool(held) and c not in held for c, held in zip(w, crossing)) <= slips}
+        if rivals.keys() - kept:
+            named = "; ".join(f"{w}, {fodder!r} jumbled, leaving {d!r} as the definition" for w, (d, fodder) in rivals.items())
+            problems.append(
+                f"{eid}: the clue's words spell {named}. Reparse the clue with the definition at that end, even one word of a "
+                f"phrase or name: does it mean that word? If so that is the answer, and doubt any crossing it breaks. "
+                + (f"If {answer} is still the better answer, keep it and add" if answer else "If not, leave it unsolved and add")
+                + f' "notListed": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 def check_propped(puzzle, fill, defs, cells, rejects=None, skip=()):
     """Two crossing answers that may both be wrong, as problems: the preamble defines both (neither is given a definition),
     no word list here nor _known_words has either, and another letter where they cross makes one of them a listed word that
@@ -2214,7 +2295,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase" | "notJoined": {entry id: words}}, its "answerIsThis" (this_clue.KEY) and its "removedWord".
+    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase" | "notJoined": {entry id: words}}, its "answerIsThis" (this_clue.KEY), its "removedWord" and its "guess".
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
     blank itself (unsolved_lights).
@@ -2264,6 +2345,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_turned(puzzle, fill, defs, froms, kept.get("notListed"), settled)
     rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     rest += check_propped(puzzle, fill, defs, agreed, kept.get("notListed"), known)
+    rest += check_mixed(puzzle, fill, froms, agreed, kept.get("notListed"), settled - set(unsolved), unsolved,
+                        kept.get("guess") or ())
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
@@ -3050,7 +3133,7 @@ def main():
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notSound": unsounded, "notListed": unlisted, "notCut": uncut, "notPhrase": unphrased,
               **{key: {eid: v[key] for eid, v in raw.items() if isinstance(v, dict) and v.get(key)}
-                 for key in (this_clue.KEY, "removedWord", "notJoined")}},
+                 for key in (this_clue.KEY, "removedWord", "notJoined", "guess")}},
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade

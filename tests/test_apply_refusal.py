@@ -242,6 +242,28 @@ check("nor one that leaves words over", not back("ASSE", "RASSE", {
 check("notListed lets the answer stand", not back("ASSE", "RASSE", rejects={"15-across": "FOSSA"}))
 check("a solve's checks ask it", "read backwards, spell FOSSA" in "".join(apply_solution.fill_problems(
     civet, {"15-across": "ASSE"}, {"15-across": "a civet"}, froms={"15-across": "RASSE"})[2]))
+# listener-3367 DECANI (South), entered DNCANI, given up as WATUSI, a dance: the definition is the first half of a name.
+south = {**hw, "preamble": "", "entries": [{**hw["entries"][0], "length": 6, "position": {"x": 0, "y": 0}, "direction": "across",
+                                            "clue": {"text": "South Island follows crazy dance", "enumeration": "6"}}]}
+misprints = {**south, "preamble": "Answers appear in the diagram with a misprint of exactly one letter."}
+crossed = lambda letters: {(i, 0): {"b": c} for i, c in enumerate(letters) if c != "."}
+mixed = lambda ans, letters, puzzle=south, **kw: apply_solution.check_mixed(
+    puzzle, {"15-across": ans} if ans else {}, kw.pop("froms", {}), crossed(letters), **kw)
+check("an anagram that uses every word of the clue is named against another answer", "DECANI" in "".join(mixed("WATUSI", ".....I")))
+check("the anagram itself passes", not mixed("DECANI", "D.C.NI"))
+check("a rival the crossings rule out does not fire", not mixed("WATUSI", "W....I"))
+check("a light given up is asked, its misprint and one wrong crossing allowed",
+      "'south' as the definition" in "".join(mixed(None, "DNTA.I", misprints, unsolved={"15-across"})))
+check("so is a guess", mixed("WATUSI", "DNTA.I", misprints, guesses={"15-across": True}))
+check("any other misprinted answer is allowed the misprint only", not mixed("WATUSI", "DNTA.I", misprints)
+      and mixed("WATUSI", "DNCA.I", misprints))
+check("a right answer entered misprinted passes", not mixed("DNCANI", "DNCA.I", misprints, froms={"15-across": "DECANI"}))
+check("a word of the clue left over does not fire", not mixed("WATUSI", ".....I", {
+    **south, "entries": [{**south["entries"][0], "clue": {"text": "South Island follows crazy old dance", "enumeration": "6"}}]}))
+check("notListed lets the answer stand", not mixed("WATUSI", ".....I", rejects={"15-across": "DECANI"}))
+check("a solve's checks ask it of a guess and of a light given up", all("DECANI" in "".join(apply_solution.fill_problems(
+    misprints, fill, {"15-across": "dance"}, **kw)[2]) for fill, kw in (
+        ({"15-across": "WATUSI"}, {"kept": {"guess": {"15-across": True}}}), ({}, {"unsolved": {"15-across": "why"}}))))
 # listener-1109 EISSEN, right but given without its "from": the whole clue defines NESSIE, and nothing in it says reversed.
 ness = lambda ans, text="Topical pet-name for northern lacustrine monster", **kw: apply_solution.check_backwards(
     {**hw, "entries": [{**hw["entries"][0], "length": 6, "clue": {"text": text, "enumeration": "6"}}]},
