@@ -1331,6 +1331,10 @@ STANDS = {
     # 3124): asked only of a solved `folds` page. Reasoned, not measured on kept results.
     "c6a86f203d1a22de": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "510fe8dbabf737ef": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # The `kings` form of an open grid (Listener 3279), and the typed grid of such a page kept bars and all: asked only of a page
+    # whose row of listener_open_eye says `kings`, which no filed page has.
+    "399f5f8288b5b605": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "ad05cd9412e54944": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

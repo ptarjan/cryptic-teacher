@@ -1591,6 +1591,42 @@ def test_lights_run_on_over_the_folds_of_a_cube():
     assert "takes no `ownNames`" in wrong(solved=False, openGrid={"way": "folds", "ownNames": True})
 
 
+def test_paths_by_a_kings_moves_join_the_two_squares_their_clues_name():
+    """Listener 3279: a clue under Across or Down names the first square of its light, and any other the two ends of a path."""
+    said = ("These are entered along a path through the grid, the ends of which are two knight\u2019s moves part and indicated in the clue labels; "
+            "each move along the path is to an adjacent cell, horizontally, vertically or diagonally.")
+    lines = [{"heading": "2K", "label": "a1-d4", "starts": {"x": 0, "y": 0}, "ends": {"x": 3, "y": 3}, "path": "0,0 1,1 2,2 3,3"}]
+    lines += [{**({"heading": "Across"} if not y else {}), "label": f"a{y + 1}", "starts": {"x": 0, "y": y},
+               "path": " ".join(f"{x},{y}" for x in range(4))} for y in range(4)]
+    lines += [{**({"heading": "Down"} if not x else {}), "label": f"{'abcd'[x]}1", "starts": {"x": x, "y": 0},
+               "path": " ".join(f"{x},{y}" for y in range(4))} for x in range(4)]
+    lines = [{**item, "clue": {"text": "x"}, "solution": "AAAA"} for item in lines]
+
+    def wrong(lines=lines, solved=True, **change):
+        page = {"preamble": said, "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "kings"},
+                "edgeLabels": {"top": {"labels": [*"abcd"]}, "left": {"labels": [*"1234"]}}, "squareLabels": [[""] * 4 for _ in range(4)],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 4, "clue": {"lines": []},
+                             **({"solution": "AAAA"} if solved else {})} for y in range(4)],
+                "offGrid": [item if solved else {k: v for k, v in item.items() if k not in ("solution", "path")} for item in lines], **change}
+        return " ".join(open_grid.faults(page))
+
+    def other(k, **change):
+        return [*lines[:k], {**lines[k], **change}, *lines[k + 1:]]
+    assert wrong() == "" == wrong(solved=False)
+    for words in ("indicated in the clue labels", "or diagonally"):
+        assert "the preamble does not say that" in wrong(solved=False, preamble=said.replace(words, ""))
+    assert "not two knight's moves apart" in wrong(solved=False, lines=other(0, label="a1-d3", ends={"x": 3, "y": 2}))
+    assert "no path of 3 squares" in wrong(solved=False, lines=other(0, clue={"text": "x", "enumeration": "3"}))
+    assert "its light has 4 squares" in wrong(solved=False, lines=other(1, clue={"text": "x", "enumeration": "5"}))
+    assert "the two ends of its path" in wrong(solved=False, lines=other(1, label="a1-d4", ends={"x": 3, "y": 3}))
+    assert "no light runs across" in wrong(solved=False, lines=other(1, label="b1", starts={"x": 1, "y": 0}))
+    assert "does not touch" in wrong(lines=other(0, path="0,0 1,1 1,3 3,3"))
+    assert "does not go from" in wrong(lines=other(0, path="0,0 1,1 2,2 2,3"))
+    assert "is not the light from its square" in wrong(bars=[".r..", "....", "....", "...."])
+    assert "takes no" in wrong(solved=False, openGrid={"way": "kings", "ownNames": True})
+    assert open_grid.king_ways((4, 4), (0, 0), (3, 3), 4) == 1 and open_grid.king_ways((4, 4), (0, 0), (2, 0), 3) == 2
+
+
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():
     p = starred(*COLUMNS)
     p["offGrid"][8]["heading"] = "Set B"

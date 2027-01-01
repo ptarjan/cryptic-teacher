@@ -47,14 +47,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY)
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY)
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -124,8 +124,11 @@ WORD_KEY = "-word"
 #: What stands as such a name inside running text, right or not: capitals and figures both, about one hyphen ("3-0" is no name).
 CITE_LIKE = re.compile(r"(?<![\w-])(?=[A-Z\d-]*[A-Z])(?=[A-Z\d-]*\d)[A-Z\d]+-[A-Z\d]+(?![\w-])")
 #: The ways whose lines may have their first square, and their last, from the names along the grid's edges (`starts`, `ends`).
-NAMED = (None, "path", "compass", "mines", "points", "touching", "own", "folds", *RUNS)
+NAMED = (None, "path", "compass", "mines", "points", "touching", "own", "folds", "kings", *RUNS)
 
+
+#: The ways whose page prints its bars and names its lines by the grid's edges: its readers' typed grid stands, bars and all.
+PRINTED_BARS = ("kings",)
 
 #: A `cited` page's clues print the square of each letter of their answers, in order (Listeners 1495, 1522, 1539, 1653): the
 #: words of the preamble that say so.
@@ -4517,6 +4520,102 @@ def walk_faults(puzzle):
     return out
 
 
+#: What a `kings` page (Listener 3279) has to say, each with the words that say it.
+KING_WORDS = {
+    "the clues name the two ends of each path": re.compile(
+        r"\bentered along a path through the grid, the ends of which are\b[^;.]*\bindicated in the clue labels\b", re.I),
+    "each move of a path is to a square that touches, aslant too": re.compile(
+        r"\beach move along the path is to an adjacent (?:cell|square), horizontally, vertically or diagonally\b", re.I)}
+
+#: And that the two ends of each path are two knight's moves apart.
+TWO_LEAPS = re.compile(r"\bthe ends of which are two knight's moves (?:a)?part\b", re.I)
+
+#: The moves of a king, and of a knight.
+KING_STEPS = tuple(move for move in product((-1, 0, 1), repeat=2) if any(move))
+KNIGHT_STEPS = tuple(move for move in product((-2, -1, 1, 2), repeat=2) if abs(move[0]) != abs(move[1]))
+
+
+def barred_run(puzzle, at, to):
+    """The squares from `at` on `to` across or down as far as the next printed bar or the edge; None where no bar or edge is behind `at`, so
+    that no light starts there."""
+    bars, bar, (dx, dy) = puzzle.get("bars"), *(("r+", (1, 0)) if to == "across" else ("b+", (0, 1)))
+    size, (x, y) = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), at
+    if inside((x - dx, y - dy), size) and not (bars and bars[y - dy][x - dx] in bar):
+        return None
+    run = [at]
+    while inside((x + dx, y + dy), size) and not (bars and bars[y][x] in bar):
+        x, y = x + dx, y + dy
+        run.append((x, y))
+    return run
+
+
+def king_ways(size, first, last, n):
+    """How many walks of `n` squares a king has from `first` to `last` on a board of `size`, no fewer than the paths a line may take."""
+    at = Counter([first])
+    for _ in range(n - 1):
+        on = Counter()
+        for (x, y), many in at.items():
+            for dx, dy in KING_STEPS:
+                if inside((x + dx, y + dy), size):
+                    on[x + dx, y + dy] += many
+        at = on
+    return at[last]
+
+
+def king_faults(puzzle):
+    """What is wrong with a `kings` page (Listener 3279), solved or not: its preamble says KING_WORDS, and its clues name squares by the page's
+    `edgeLabels`. One under Across or Down names the first square of a run between the printed bars, which is its light. Any other names the two ends
+    of a path, TWO_LEAPS apart where the preamble says so, and far enough in the letters it counts. Once solved, each line's `path` is that run, or goes
+    from the one end to the other by a king's moves, no square twice; every letter is on some line; and the lights prove themselves by their
+    crossings (unproved), each path for as many bits as there are ways between its ends."""
+    preamble = preamble_grants.stated(puzzle).replace("\u2019", "'")
+    if lost := [said for said, words in KING_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid kings: the preamble does not say that {lost[0]}"]
+    if any(map(any, puzzle["squareLabels"])):
+        return ["openGrid kings: the squares of its clues are named by the edges of the grid, and none prints a name"]
+    size, out, lit = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), [], []
+    for item, to in headings(puzzle):
+        name, first, last = item.get("label"), square_of(item, "starts"), square_of(item, "ends")
+        if not first or bool(last) == bool(to):
+            out.append(f"openGrid kings: {name}: a clue under Across or Down names one square, and any other the two ends of its path")
+            continue
+        run, count = barred_run(puzzle, first, to) if to else None, str(item["clue"].get("enumeration") or "")
+        if to and (not run or len(run) < 2):
+            out.append(f"openGrid kings: {name} {to}: no light runs {to} from that square, by the printed bars")
+        elif to and count.isdigit() and int(count) != len(run):
+            out.append(f"openGrid kings: {name} {to}: its clue counts {count} letters, and its light has {len(run)} squares")
+        elif last and TWO_LEAPS.search(preamble) and not any(
+                (first[0] + a + c, first[1] + b + d) == last for (a, b), (c, d) in product(KNIGHT_STEPS, repeat=2)):
+            out.append(f"openGrid kings: {name}: its two squares are not two knight's moves apart")
+        elif last and count.isdigit() and not king_ways(size, first, last, int(count)):
+            out.append(f"openGrid kings: {name}: no path of {count} squares joins its two ends")
+        lit.append((item, to, first, last, run))
+    if not any(last for _, _, _, last, _ in lit):
+        out.append("openGrid kings: no clue names the two ends of a path")
+    if out or not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item, *_ in lit):
+        return out
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    called, laid, own = [], [], []
+    for item, to, first, last, run in lit:
+        word, name = item.get("solution") or "", f"{item.get('label')}{' ' + to if to else ''}"
+        path = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or [letters.get(sq) for sq in path] != list(word):
+            out.append(f"openGrid kings: {name}: {word or 'no answer'} does not read along its `path`")
+        elif to and path != run:
+            out.append(f"openGrid kings: {name}: the `path` of {word} is not the light from its square, {len(run)} squares long")
+        elif last and (path[0] != first or path[-1] != last):
+            out.append(f"openGrid kings: {name}: the `path` of {word} does not go from the one square its clue names to the other")
+        elif last and (len(set(path)) != len(path) or any((c - a, d - b) not in KING_STEPS for (a, b), (c, d) in zip(path, path[1:]))):
+            out.append(f"openGrid kings: {name}: the `path` of {word} uses a square twice, or steps to one that does not touch")
+        else:
+            called.append(f"{name} {word}")
+            laid.append(path)
+            own.append(log2(king_ways(size, first, last, len(path))) if last else 0.0)
+    if not out and (bare := sorted({sq for sq, part in letters.items() if part} - {sq for path in laid for sq in path})):
+        out.append(f"openGrid kings: letters in squares that no line runs through: {bare[:5]}")
+    return out or unproved(called, laid, sum(own), own)
+
+
 #: The words of a `cube` page whose lettered clues have answers of eight letters (Listener 2316), each of which gives its face its heart, the four
 #: in the middle, or the four about it.
 CUBE_HEARTS = re.compile(r"\bfaces of the spread-eagled cube are completed by the letters heartlessly or heartily provided by the eight-letter "
@@ -5236,6 +5335,8 @@ def faults(puzzle):
         return out or bishop_faults(puzzle)
     if way_of(puzzle) == "folds":
         return out or fold_faults(puzzle)
+    if way_of(puzzle) == "kings":
+        return out or king_faults(puzzle)
     if way_of(puzzle) == "golf":
         return out or golf_faults(puzzle)
     if way_of(puzzle) == "chain":

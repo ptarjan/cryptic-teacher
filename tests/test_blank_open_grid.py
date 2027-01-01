@@ -45,6 +45,24 @@ def test_a_page_whose_answers_run_in_from_the_edges_has_one_for_each_end_of_a_li
     assert ft.open_puzzle(BLANK, {}, {}, told[0], (told[0], "either"), settled=lines[:10])[1] is None    # which counts no ends
 
 
+def test_a_page_whose_lights_run_to_its_printed_bars_keeps_them():
+    """Listener 3279: the two typed grids stand, bars and all, and a clue names its squares by the edges of the grid."""
+    barred = ["..r.."] + BLANK[1:]
+    assert ft.printed_rows({"a": barred, "b": [*barred]}, {}) == (barred, None)
+    assert "one alone or differ" in ft.printed_rows({"a": barred}, {})[1]
+    assert "one alone or differ" in ft.printed_rows({"a": barred, "b": BLANK}, {})[1]
+    assert "not the size" in ft.printed_rows({"a": barred, "b": barred}, {"a": ["......"] * 6})[1]
+    told = ("each move along the path is to an adjacent cell", "kings")
+    edges = {"top": {"labels": [*"12345"]}, "left": {"labels": [*"ABCDE"]}}
+    lines = [{"label": "A1-C5", "clue": {"text": "One"}}, {"heading": "Across", "label": "A1", "clue": {"text": "Two"}}]
+    body, why = ft.open_puzzle(barred, {}, {}, told[0], told, edges=edges, settled=lines)
+    assert why is None and body["bars"] == barred and body["openGrid"] == {"way": "kings"}
+    first, second = body["offGrid"]
+    assert (first["starts"], first["ends"]) == ({"x": 0, "y": 0}, {"x": 4, "y": 2})
+    assert second["starts"] == {"x": 0, "y": 0} and "ends" not in second
+    assert "no square, or two" in ft.open_puzzle(barred, {}, {}, told[0], told, edges=edges, settled=[{**lines[0], "label": "F1"}])[1]
+
+
 def test_the_ordinal_sign_after_a_number_is_a_degree_sign():
     assert ft.squashed("a 180\u00ba turn") == ft.squashed("a 180\u00b0 turn")
 

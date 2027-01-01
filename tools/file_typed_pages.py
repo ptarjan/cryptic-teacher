@@ -10488,6 +10488,17 @@ def blank_rows(ours, typed, solution, barred):
     return rows, None
 
 
+def printed_rows(typed, solution):
+    """(the rows two readers typed alike (`typed`, {reader: rows}) of a page whose printed bars stand, open_grid.PRINTED_BARS, None), or
+    (None, why it is held). The `solution` grids give a size to hold it to and never a bar."""
+    grids = list(typed.values())
+    if len(grids) < 2 or any(g != grids[0] for g in grids):
+        return None, "held: a page whose lights run to its printed bars, and the readers' typed grids are one alone or differ"
+    if any((len(g), len(g[0])) != (len(grids[0]), len(grids[0][0])) for g in solution.values()):
+        return None, "held: the printed solution is not the size of the typed diagram"
+    return grids[0], None
+
+
 def bars_are_solvers(loose, clues, seen, told=()):
     """Whether a page of `loose` clue lines alone (none in `clues`) leaves every bar to the solver, as its rows `seen` of the
     shape table say, or as answers that run in from its edges do (`told`, its row of OPEN_SEEN, `inwards`), whether or not its
@@ -12946,16 +12957,22 @@ def main(argv=None):
             return
         if loose and not by_way:
             drawn = solution_typed(pages[pid], args.readings, stem_of[pid])
+            import open_grid
             # a blank diagram whose bars are the solver's: no bar of it is typed, and none is taken from the solution
             if pid in (opened := seen_open()) and not laid["clues"]:
-                barred = bars_are_solvers(loose, {}, cache["shapes"].get(pid), opened[pid])
-                blank, why = blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, barred)
+                barred, edges = bars_are_solvers(loose, {}, cache["shapes"].get(pid), opened[pid]), None
+                if opened[pid][1] in open_grid.PRINTED_BARS:
+                    printed, why = shape_values(cache["shapes"].get(pid) or {})
+                    edges = (printed or {}).get("edgeLabels")
+                    blank, why = (None, why) if why else printed_rows(typed, drawn)
+                else:
+                    blank, why = blank_rows([g for gs in grids for g in gs if g["fit"]], typed, drawn, barred)
                 if blank and not why and carried and (len(carried) < 2 or any(v != carried[0] for v in carried)):
                     why = "held: printed numbers: two readers do not type them alike"
                 if blank or why:
                     why = why or unread_numbers([d / f"{stem_of[pid]}.numbers" for d in pages[pid].values()], carried)
                     if not why:
-                        body, why = open_puzzle(blank, carried[0] if carried else {}, {}, preamble, opened[pid], settled=loose)
+                        body, why = open_puzzle(blank, carried[0] if carried else {}, {}, preamble, opened[pid], edges=edges, settled=loose)
                     if not why:
                         # each reader's own .figures, and those of a folder that typed nothing else
                         beside, why = figures_alike(sorted(args.readings.glob(f"*/{stem_of[pid]}.figures")))

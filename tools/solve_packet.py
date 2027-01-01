@@ -385,6 +385,10 @@ OPEN_WAYS = {
     "folds": "The diagram is the net of a cube. Each light starts at the square its clue names by the letters and numbers at the edges, and runs "
              "straight or diagonally, as its list says, going on over an edge of the folded cube to the next face. Which way it sets out is yours to find. The "
              "two figures after a clue count its colours and their sum, not its letters. Give each light's `path`.",
+    "kings": "Every clue names its squares by the letters and numbers at the edges. One under Across or Down names the first square of its light, which "
+             "runs on to the next printed bar or the edge. Any other names the first and the last square of a path: its answer goes from the one "
+             "to the other, a letter to a square, each step to a square that touches the last, aslant too, over bars and no square "
+             "twice. The path between is yours to find, by the letters of the lights it crosses. Give each line's `path`, the straight ones too.",
     "cube": "The diagram is the net of a cube. Each numbered answer runs diagonally across one face from its number; a number with R in the list runs "
             "the other way, to end at it. The letters of each lettered answer go in the squares of its face that no diagonal crosses, in an order "
             "the solver finds: the one that makes words of the face's unclued lights across and down. Its `path` gives their squares in the "
