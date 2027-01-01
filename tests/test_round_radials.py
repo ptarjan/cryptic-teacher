@@ -9,6 +9,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import copy
 import _path  # puts tools/ on sys.path
 import hand_answers as H
+import puzzle_integrity as I
 import validate_annotations as V
 from _check import indented as check, fails
 
@@ -50,6 +51,30 @@ check("and the validator takes it", not V.unturned_radials(turned))
 check("a word that is not the held one reversed is refused",
       "turned is not" in H.turn(copy.deepcopy(puzzle()), [("listener-1", 1, "down", "HOOP")])[1])
 check("as is an R light", "not an unmarked radial" in H.turn(puzzle(), [("listener-1", 2, "down", "DCBA")])[1])
+
+# The odd radials from the rim, the even ones from the centre (Listener 1734): an unanswered page is laid so before the print is read in.
+ALTERNATE = ("They read alternately from the outer ring to the centre (odd-numbered clues) and from centre to outer ring "
+             "(even-numbered clues).")
+turns = {**puzzle(), "preamble": ALTERNATE, "entries": [entry(1, 0, None), entry(2, 1, None), entry(3, 2, None)]}
+check("an even radial laid from the rim is refused", [eid for eid, _ in V.unturned_radials(turns)] == ["2-down"])
+check("with the ways the other way about, the odd ones are", V.backward_radials({**turns, "preamble": ALTERNATE.replace(
+    "odd", "x").replace("even", "odd").replace("x", "even")}) == ["1-down", "3-down"])
+check("no such rule, none", V.backward_radials({**turns, "preamble": "Solve."}) == [])
+held = copy.deepcopy(turns)
+held["entries"][1]["solution"] = "ABCD"
+H.lay_radials(held)
+check("an answered one is not laid again, as its answer would run backwards", V.backward_radials(held) == ["2-down"])
+H.lay_radials(turns)
+check("an unanswered one is laid from the centre", V.unturned_radials(turns) == [] and "cells" not in turns["entries"][0]
+      and [c["y"] for c in turns["entries"][1]["cells"]] == [3, 2, 1, 0] and turns["entries"][1]["position"] == {"x": 1, "y": 3})
+
+ROUND = {"shape": "round", "rings": [8, 4, 2]}
+radius = [(7, 0), (6, 1), (4, 2)]
+check("a whole radius over rings of fewer squares is a straight run, either way",
+      I.ringed_radial(ROUND, 8, radius) and I.ringed_radial(ROUND, 8, radius[::-1]))
+check("one that leaves its radius is not", not I.ringed_radial(ROUND, 8, [(7, 0), (4, 1), (4, 2)]))
+check("nor a part of one", not I.ringed_radial(ROUND, 8, radius[:2]))
+check("nor a run on another board", not I.ringed_radial({"shape": "hex"}, 8, radius) and not I.ringed_radial({}, 8, []))
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

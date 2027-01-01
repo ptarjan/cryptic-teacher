@@ -3630,6 +3630,12 @@
      "properties": {"words": {"type": "string", "minLength": 1}},
      "description": "The words beside the printed solution that say the numbers of grid I, a magic square, are the places of the clues' answers in grid II (tools/numbered_places.py)."
     },
+    "workedOut": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {"type": "string", "minLength": 1},
+     "description": "offGrid line id -> who worked out its answer, which the printed solution does not show: the model that solved it from its clue, or `sum`, its clue's sum on the printed lights (tools/lettered_sums.py). Of a line entered altered, the word it is altered `from`."
+    },
     "visits": {
      "type": "object",
      "required": ["rows"],

@@ -105,6 +105,12 @@ Where the preamble numbers the shaded squares in the order they are visited, 1-6
 3257), type the numbers printed with the solution in the grid's "visits": [[1, 48, ...], ...], a list a row. The lettered clues' answers
 are read along them, each from the square that shows its letter.
 
+An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). Radials a preamble has read in and out
+by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
+(tools/lettered_sums.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
+`solutions.workedOut`. A misprint of the solution itself is put right by its rows in source_answer_wrong, one for each light through the
+square, and by nothing else (put_right).
+
 A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
 lights (tools/proved_squares.py, which works them out and refuses any that leaves a choice or could fit by luck). It is never counted as
 read: the file lists it in `solutions.proved`.
@@ -134,6 +140,7 @@ import paired_letters
 import groups
 import numbered_places
 import numbered_visits
+import lettered_sums
 import open_grid
 import preamble_grants
 import proved_squares
@@ -437,6 +444,46 @@ def turn(puzzle, items):
         detail = provenance.solution_detail(puzzle)
         puzzle = provenance.with_solution_detail(puzzle, {**detail, "corrected": [*(detail.get("corrected") or []), *log]})
     return puzzle, None
+
+
+def lay_radials(puzzle):
+    """Lay each unanswered radial that runs against its number's way in the preamble (validate_annotations.backward_radials) from
+    its other end, so the print is read into it as the preamble reads it. One with an answer is left: that would be stored backwards."""
+    import validate_annotations
+    backward = set(validate_annotations.backward_radials(puzzle))
+    for e in puzzle["entries"]:
+        if entry_id(e) in backward and not e.get("solution"):
+            path = [{"x": x, "y": y} for x, y in reversed(cells(e))]
+            e.update(position=dict(path[0]), cells=path)
+
+
+def in_figures(puzzle, readings):
+    """Whether the print shows an unanswered Listener to be a numerical its file does not say it is: every reader of its number, two or
+    more, typed figures and no letter. The answers made of it must then bear it out (apply_solution.figures_throughout)."""
+    grids = [g for of in readings.values() for g in of if str(g.get("number")) == str(puzzle["number"])]
+    shown = ["".join(str(r) for r in g.get("grid") or ()) for g in grids]
+    return (puzzle["id"].startswith("listener-") and not puzzle.get("numeric") and len(shown) > 1
+            and not any(e.get("solution") for e in puzzle["entries"]) and all(re.fullmatch(r"[#?]*[0-9][0-9#?]*", s) for s in shown))
+
+
+def put_right(puzzle, letters):
+    """(`letters`, {(x, y): letter}, with the print's own misprints put right, None), or (None, why). A misprint is one a row of
+    source_answer_wrong gives with its evidence: each light through the square needs a row, whose served word is the one typed."""
+    fixed, lights = {}, {}
+    for e in puzzle["entries"]:
+        at, eid = squares(e), entry_id(e)
+        for c in at:
+            lights.setdefault(c, set()).add(eid)
+        served, corrected = (source_rows.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) or ("", ""))[:2]
+        if served and "".join(letters.get(c, "?") for c in at) == served:
+            for c, was, now in zip(at, served, corrected):
+                if was != now:
+                    fixed.setdefault(c, {})[eid] = now
+    for (x, y), said in fixed.items():
+        if set(said) != lights[x, y] or len(set(said.values())) != 1:
+            return None, (f"row {y + 1} column {x + 1}: source_answer_wrong corrects {', '.join(sorted(said))} there, and not alike "
+                          f"every light through the square ({', '.join(sorted(lights[x, y]))})")
+    return {**letters, **{c: next(iter(said.values())) for c, said in fixed.items()}}, None
 
 
 def slip_unproved(square, get=None):
@@ -869,6 +916,9 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
+    letters, why = put_right(puzzle, letters)
+    if why:
+        return None, sorted(typed), why
     letters, figure, why = squares_in_turn.settled(puzzle, letters)
     if why:
         return None, sorted(typed), why
@@ -1036,12 +1086,19 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
         mine = (altered or {}).get(str(puzzle["number"])) or {}
         proofs, proved = (proofs_of or {}).get(str(puzzle["number"])), {}
+        lay_radials(puzzle)
+        plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
+        if in_figures(puzzle, readings):
+            puzzle = {**puzzle, "numeric": True}
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
         spelled = None if why else named_by_letters(puzzle, readings)[1]
         named = None if why or all(typed_grid(puzzle, readings[r])[0] for r in readers) else spelled
         if why:
             out["refused"].append((pid, why))
+            continue
+        if puzzle is not plain_file and not apply_solution.figures_throughout(plain_file, answers):
+            out["refused"].append((pid, "its print is all figures, and the answers do not make a numerical of it (figures_throughout)"))
             continue
         if based_lights.stated(puzzle):
             puzzle["digits"], mine = True, {**based_lights.words(puzzle, answers), **mine}
@@ -1051,7 +1108,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
         if clash_symbols.stated(puzzle):    # each square holds the whole word, a part of it in each answer
             puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
-        words, placed, visits, visited = None, {}, None, {}
+        words, placed, visits, visited, summed = None, {}, None, {}, {}
+        altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_, whole = dict(answers), {}
@@ -1096,12 +1154,19 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if why:
                 out["refused"].append((pid, why))
                 continue
-            whole |= placed | visited
+            # numbers in no light, each a sum on the lights'
+            summed, why = lettered_sums.answers(puzzle, held)
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            whole |= placed | visited | summed
+            altered_from = {cid: item["alteration"]["from"] for cid, item in groups.off_grid(puzzle)
+                            if (item.get("alteration") or {}).get("from") and whole.get(cid, item.get("solution")) == item.get("solution")}
             fill_ = whole | {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | fill_
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
             k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()},
-            {k: v["from"] for k, v in fill_.items() if isinstance(v, dict) and "from" in v})
+            {**altered_from, **{k: v["from"] for k, v in fill_.items() if isinstance(v, dict) and "from" in v}})
         if bad:
             out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
             continue
@@ -1143,6 +1208,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             puzzle["solutions"]["placed"] = {"words": words}
         if visited:
             puzzle["solutions"]["visits"] = {"rows": visits}
+        # what the print does not show: a model's answers from the clues, and sums
+        unshown = provenance.unprinted_lines(puzzle, {*told, *whole} - {*summed})
+        if by := {cid: "sum" if cid in summed else solver for cid in unshown if cid in summed or solver}:
+            puzzle["solutions"]["workedOut"] = by
         if figures:
             puzzle["solutions"]["figures"] = [{"x": x, "y": y, "read": "I"} for x, y in figures]
         gained = set(provenance.check(puzzle)) - before

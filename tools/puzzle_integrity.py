@@ -263,6 +263,7 @@ import shared_signs  # sharedSigns
 import square_values  # squaresHold
 import clash_symbols  # squares with a sign for the word two clashing answers make
 import numbered_places  # a magic square whose numbers place a second grid's answers
+import lettered_sums  # numbers in no light, each a sum on the lights'
 import numbered_visits  # answers along a path whose squares, numbered as visited, make a magic square
 import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
 import step_lists  # steps
@@ -1714,6 +1715,17 @@ def number_ring_faults(puzzle, rings):
     return out
 
 
+def ringed_radial(board, cols, squares):
+    """Whether `squares` are a whole radius of a round grid whose inner rings have fewer squares (`rings`), from the rim or from the
+    centre: a straight line on the page, though its columns change where a ring's square is several columns wide."""
+    rings = board.get("rings") or []
+    if board.get("shape") != "round" or len(squares) != len(rings) or not rings:
+        return False
+    inward = squares if squares[0][1] == 0 else squares[::-1]
+    rim = inward[0][0]
+    return list(inward) == [(rim - rim % (cols // n), y) for y, n in enumerate(rings)]
+
+
 def check_paths(puzzle, flags):
     """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
     held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
@@ -1904,7 +1916,7 @@ def check_paths(puzzle, flags):
                 continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
             # On a board a light that takes one step over and over is a straight run too, whatever step that is.
             straight = groups.straight(squares) or board.get("shape") == "tiles" or (
-                board and len({(u - x, v - y) for (x, y), (u, v) in zip(squares, squares[1:])}) == 1)
+                board and len({(u - x, v - y) for (x, y), (u, v) in zip(squares, squares[1:])}) == 1) or ringed_radial(board, cols, squares)
             ends = [squares[0], squares[-1]] if straight else [squares[0]]
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
@@ -3440,7 +3452,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
               + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)
-              + numbered_visits.faults(puzzle) + clash_symbols.faults(puzzle)]
+              + numbered_visits.faults(puzzle) + lettered_sums.faults(puzzle) + clash_symbols.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds

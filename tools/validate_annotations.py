@@ -281,10 +281,27 @@ STALE_OFFSET = "a clue text change left its offset behind"
 #: A round grid's rule that a radial runs one way, and the other way where R follows its clue number (Listener 1131).
 R_RADIALS = re.compile(r"\bR\s+follows\s+the\s+number\s+of\s+the\s+clue\b[^.]{0,40}\bdirection\s+is\s+reversed")
 
+#: One whose radials run in and out by turns, the odd numbers one way and the even the other (Listener 1734).
+TURNABOUT = re.compile(r"\bread\s+alternately\s+from\s+the\s+outer\s+ring\s+to\s+the\s+cent(?:re|er)\s+\((odd|even)-numbered\s+clues\)"
+                       r"\s+and\s+from\s+(?:the\s+)?cent(?:re|er)\s+to\s+(?:the\s+)?outer\s+ring\s+\((?!\1)(?:odd|even)-numbered\s+clues\)")
+
+
+def backward_radials(puzzle):
+    """The ids of the radials whose squares run against the way a TURNABOUT preamble reads their number. Row 0 is the outer ring."""
+    said = TURNABOUT.search(puzzle.get("preamble") or "")
+    if (puzzle.get("board") or {}).get("shape") != "round" or not said:
+        return []
+    inward = said[1] == "odd"
+    return [entry_id(e) for e in puzzle["entries"] if e["direction"] == "down" and e["length"] > 1
+            and (groups.cells(e)[0][1] < groups.cells(e)[-1][1]) != ((e["number"] % 2 == 1) == inward)]
+
 
 def unturned_radials(puzzle):
     """[(entry id, why)] of the unmarked radials of such a grid filed as plain runs, which read from the rim inwards:
     the way of the R lights, so the answer is stored backwards and a hint must invent a reversal."""
+    if backward := backward_radials(puzzle):
+        return [(eid, "the preamble reads the odd radials one way and the even the other, and its `cells` run against its number's")
+                for eid in backward]
     if (puzzle.get("board") or {}).get("shape") != "round" or not R_RADIALS.search(puzzle.get("preamble") or ""):
         return []
     return [(entry_id(e), "the preamble prints an unmarked radial from the centre out, so it takes `cells` in that "

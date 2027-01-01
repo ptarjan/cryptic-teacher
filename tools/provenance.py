@@ -78,6 +78,7 @@ import sys
 from urllib.parse import urlparse
 
 import puzzle_schema
+import groups
 from groups import cells, clue_holders, entry_id
 import series as series_table
 
@@ -722,6 +723,16 @@ def hand_lights(puzzle):
     return listed if isinstance(listed, dict) else {}
 
 
+def unprinted_lines(puzzle, shown=()):
+    """The ids of the answered offGrid lines whose answer a printed solution does not show: no light holds it, its squares
+    (`path`, `cells`) do not spell it, no person read it beside the grid (solutions.hand), and it is not in `shown`. Of a line
+    entered altered its squares do not show it: they hold what was entered, not the word the clue leads to."""
+    lit = groups.line_lights(puzzle)
+    return [cid for cid, item in groups.off_grid(puzzle)
+            if item.get("solution") and cid not in hand_lights(puzzle) and not lit.get(int(cid.split("-")[0]))
+            and (item.get("alteration") or not (cid in shown or item.get("path") or item.get("cells")))]
+
+
 def restored_lights(puzzle):
     """{entry id: answer} solutions.restored lists: lights a clearing rule (lone_cleared, guessed_cleared) blanked and a
     reviewer put back, the word the review stood behind. Not an eye-read of the print (solutions.hand): it says only that
@@ -1146,6 +1157,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # The order the printed solution visits the shaded squares in (numbered_visits.py)
     if origin == "published" and (puzzle.get("solutions") or {}).get("visits"):
         solutions["visits"] = puzzle["solutions"]["visits"]
+    # The clue lines whose answer the print does not show (unprinted_lines)
+    if origin == "published" and (puzzle.get("solutions") or {}).get("workedOut"):
+        solutions["workedOut"] = puzzle["solutions"]["workedOut"]
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -1267,6 +1281,11 @@ def check(puzzle):
         findings.append("solutions.placed quotes a printed answer key, and these answers are not one's")
     if "visits" in solutions and origin != "published":
         findings.append("solutions.visits copies the numbers of a printed answer key, and these answers are not one's")
+    if "workedOut" in solutions:
+        unshown, listed = unprinted_lines(puzzle), solutions["workedOut"]
+        if origin != "published" or not isinstance(listed, dict) or not listed or not set(listed) <= set(unshown):
+            findings.append(f"solutions.workedOut is {listed!r}: it lists answered offGrid lines of a published answer key whose "
+                            f"answer no light, path or `hand` mark shows, each with who worked it out")
     if "figures" in solutions and origin != "published":
         findings.append("solutions.figures lists what a printed answer key shows, and these answers are not one's")
     if "restored" in solutions:
