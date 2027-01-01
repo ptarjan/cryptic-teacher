@@ -1503,7 +1503,10 @@ def test_lights_run_on_over_the_folds_of_a_cube():
     assert run((3, 0), (0, -1), 3) == [(3, 0), (3, 11), (3, 10)]
     assert run((5, 0), (1, 0), 3) == [(5, 0), (8, 3), (8, 4)]
     assert run((5, 1), (1, 1), 3) == [(5, 1), (6, 3), (5, 4)]
-    assert run((7, 4), (1, -1), 3) is None      # a corner of the cube
+    assert run((7, 4), (1, -1), 3) is None      # a corner of the cube, with no face beyond it in the net
+    assert run((1, 4), (1, -1), 3) == [(1, 4), (2, 3), (3, 2)]      # and one where the net goes straight on, corner to corner
+    assert run((5, 2), (1, 1), 4) == [(5, 2), (6, 3), (7, 4), (8, 5)]
+    assert run((3, 3), (-1, -1), 2) is None and run((3, 2), (-1, 1), 4) == [(3, 2), (2, 3), (1, 4), (0, 5)]
     said = ("The diagram represents a jumbled Rubik Cube. The six colours are clued in the order in which the faces must be read. The number of "
             "different colours the light passes through and the sum of their values is given for each clue. Lights begin in the squares indicated, "
             "their direction of entry must be decided by cross checking. Lights are 1, 2, 3 or 4 letters in length in the ratio (1:1:36:1).")

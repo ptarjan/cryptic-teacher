@@ -1290,6 +1290,10 @@ STANDS = {
     # mends of a hint reach the lines of no light. Neither is asked of a page being read or joined.
     "844d1ba652dd5312": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
     "d7c279aa6c9f774b": "b0a92e553130a531",  # file_gale_listener's join_key
+    # A run over a cube's net goes on at a corner of the cube (open_grid.fold_run, Listener 3124): asked only of a page of the way
+    # `folds`, which a person files. So no read or join changes.
+    "451548c080c8304d": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
+    "e960ef9ecd27e965": "b0a92e553130a531",  # file_gale_listener's join_key
 }
 
 

@@ -4557,7 +4557,8 @@ def cube_edges(faces, side):
 
 def fold_run(faces, side, square, step, n):
     """The `n` squares from `square` by the step (x, y), straight or aslant, that go on over the edges of the cube that the net folds to, as they would
-    with the next face laid flat beside this one. None where the run comes to a corner of the cube, beyond which no one face lies."""
+    with the next face laid flat beside this one. One that comes to a corner of the cube goes straight on in the net as printed, to the face that
+    touches this one corner to corner there (Listener 3124's SIX, b5-c4-d3). None where the net has no face there, as no one face lies beyond."""
     laid, half = cube_laid(faces), side - 1
     # a square is the face it is on, by the way that points out, and its middle from that face's own, in halves of a square
     on = {(out, tuple((2 * i - half) * r + (2 * j - half) * d for r, d in zip(right, down))): (x * side + i, y * side + j)
@@ -4569,7 +4570,15 @@ def fold_run(faces, side, square, step, n):
         at = tuple(a + 2 * b for a, b in zip(at, by))
         over = [k for k in range(3) if abs(at[k]) > half]
         if len(over) > 1:
-            return None
+            x, y = run[-1]
+            right, down, _ = laid[x // side, y // side]
+            x, y = x + sum(map(mul, by, right)), y + sum(map(mul, by, down))
+            if (x // side, y // side) not in laid:
+                return None
+            by = tuple(sum(map(mul, by, right)) * r + sum(map(mul, by, down)) * d for r, d in zip(*laid[x // side, y // side][:2]))
+            out, at = next(place for place, sq in on.items() if sq == (x, y))
+            run.append((x, y))
+            continue
         if over:
             beyond = tuple((1 if at[k] > 0 else -1) if k == over[0] else 0 for k in range(3))
             at = tuple(0 if k == over[0] else at[k] + half * out[k] for k in range(3))
