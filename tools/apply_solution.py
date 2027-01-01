@@ -2150,19 +2150,31 @@ def check_jumbled(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
-#: check_unaltered asks when at least this share of a page's answers give a `from`, and at most this many do not.
+#: check_unaltered asks when at least this share of a page's answers, or a heading's, give a `from`, and at most this many do not.
 MOSTLY_ALTERED, FEW_UNALTERED = 0.85, 4
 
 
 def check_unaltered(puzzle, fill, froms, stand=(), skip=()):
-    """The few answers given no `from` on a page that alters nearly all the others, as one problem naming them: each is the
+    """The few answers given no `from` on a page that alters nearly all the others, as a problem naming them: each is the
     word entered with no word the clue gives behind it, so it proves no crossing (ANTILES and DEAREST, which are ENSILES from
     ESILES and POOREST from FOREST, held up ADOPT from COPT, which is EPOPT). A light whose number the preamble prints is not
     asked, as it may be the exception, nor is one with no clue of its own.
     Of the 343 puzzles with altered answers and a published or blogged key it fires on 5 (8 of 13,017 answers); of the 1,259
     a model filled, on 38 (77 of 55,204), some of them wrong.
+    Where the page as a whole passes, each of its headings (`clueGroups`) is asked alone, as each may have a rule of its own
+    (Listener 3265: SOLES, which is SOLER from SOLERA, among 27 lights "topped and tailed" beside 19 of "normal clues"). Of
+    the 21 puzzles with headings and altered answers in 45 Listener years (956 answers) that fires on one, for DOR there,
+    which has no parse.
     `stand`: the entry ids the fill says go in as clued (its "notAltered")."""
     held = {entry_id(e): e for e in puzzle["entries"] if fill.get(entry_id(e)) and entry_id(e) not in skip}
+    return _few_unaltered(puzzle, fill, froms, stand, held, "here") or [
+        said for group in puzzle.get("clueGroups") or ()
+        for said in _few_unaltered(puzzle, fill, froms, stand, {eid: held[eid] for eid in group.get("lights") or () if eid in held},
+                                   f"under {group['heading']!r}" if group.get("heading") else "in its list of clues")]
+
+
+def _few_unaltered(puzzle, fill, froms, stand, held, where):
+    """check_unaltered of the lights `held`, {entry id: entry}, which the page has `where`."""
     bare = [eid for eid in held if not dict(froms).get(eid)]
     if len(held) - len(bare) < MOSTLY_ALTERED * len(held) or len(bare) > FEW_UNALTERED:
         return []
@@ -2172,7 +2184,7 @@ def check_unaltered(puzzle, fill, froms, stand=(), skip=()):
     if not asked:
         return []
     return [f"{', '.join(f'{eid} {fill[eid]}' for eid in asked)}: no \"from\", though {len(held) - len(bare)} of the {len(held)} answers "
-            f"here are altered before entry, so nothing shows that the clue gives what is entered, and a crossing with it proves "
+            f"{where} are altered before entry, so nothing shows that the clue gives what is entered, and a crossing with it proves "
             f"nothing. Reparse each: what word do its definition and wordplay give, and does the alteration the others take turn that "
             f"into these letters? If so add that word as \"from\"; if not, the answer is wrong, and so may be those that cross it: try "
             f"their other alterations too. If the preamble does leave one as clued, or its alteration changes nothing, add "

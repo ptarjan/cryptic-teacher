@@ -330,6 +330,17 @@ check("a page that leaves a fifth as clued passes", not unaltered({"1-down", "2-
 check("a light the preamble names is not asked", not unaltered({"1-down"}, {**hydra, "preamble": "All are altered except 1."}))
 check("notAltered lets the answer stand", not unaltered({"1-down"}, stand={"1-down"}))
 check("a light left blank is not asked", not unaltered({"1-down"}, skip={"1-down"}))
+# listener-3265 SOLER (SOLERA), answered SOLES with no "from" under a heading that alters its answers, on a page where another does not.
+medley = {**hydra, "entries": hydra["entries"] + [{**e, "direction": "across"} for e in hydra["entries"]], "clueGroups": [
+    {"heading": "NORMAL CLUES", "lights": [f"{n}-across" for n in range(1, 11)]}, {"heading": "TOPPED AND TAILED", "lights": list(heads)}]}
+topped = lambda bare, puzzle=medley, **kw: apply_solution.check_unaltered(
+    puzzle, {**heads, **{f"{n}-across": "SORI" for n in range(1, 11)}}, {eid: "COPT" for eid in heads if eid not in bare}, **kw)
+said = "".join(topped({"1-down"}))
+check("the one answer with no from under a heading that alters the others is refused, and only it",
+      "1-down ADOPT: no" in said and "under 'TOPPED AND TAILED'" in said and "across" not in said)
+check("a heading that alters none passes", not topped(set()))
+check("without the headings the page passes", not topped({"1-down"}, {**medley, "clueGroups": []}))
+check("notAltered lets it stand under a heading", not topped({"1-down"}, stand={"1-down"}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):
