@@ -166,10 +166,18 @@ def ways(squares, rule=None):
     return [way[:k] + middle + way[k:] for way in found for k in places]
 
 
+def read_so(squares, whole, rule):
+    """Whether a light through `whole` may be read in the order `squares`: one of `ways`, which a light read in `any` order has
+    too many of to list (362,880 for nine letters, Listener 3487)."""
+    if (rule or {}).get("way") == "any":
+        return sorted(squares) == sorted(whole)
+    return squares in ways(whole, rule)
+
+
 def light_faults(puzzle, e, name):
     """What is wrong with the squares of light `e`, whose printed number is `name`."""
     rule = rule_of(puzzle)
-    at = [(x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, n in enumerate(row) if n == name]
+    at = [(x, y) for y, row in enumerate(puzzle.get("squareLabels") or ()) for x, n in enumerate(row) if n == name]
     if rule.get("squares") == "light":
         squares = groups.cells(e)
         if at and not e.get("label") and not set(at) & set(squares):
@@ -179,7 +187,7 @@ def light_faults(puzzle, e, name):
         if centred(squares, rule) and "centre" not in rule:
             return ["it has a square in the middle of the others, and startHidden has no `centre`"]
         if e.get("solution"):
-            return [] if squares in ways(squares, rule_for(rule, entry_id(e))) else ["its cells do not go once round, or not the way the page says"]
+            return [] if read_so(squares, squares, rule_for(rule, entry_id(e))) else ["its cells do not go once round, or not the way the page says"]
         return [] if squares == clockwise(squares, rule) else ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
     if not at or len(at) > 1 and rule.get("squares") != "printed":
         return [f"{name!r} is printed in {len(at)} squares, not one"]
@@ -188,7 +196,7 @@ def light_faults(puzzle, e, name):
         return []
     if "centreIn" in rule and at[0] in squares:
         whole = [*whole, at[0]]
-    if squares not in ways(whole, rule):
+    if not read_so(squares, whole, rule):
         return [f"its cells do not go once round the square {name!r} is printed in"]
     if not e.get("solution"):
         return ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
@@ -385,6 +393,72 @@ def one_of(puzzle):
     return {(x, y): min((x, y), *((u, v) for v, u in same)) for (y, x), same in cube.alike(puzzle).items()}
 
 
+#: How many squares `scattered` tries letters in before it says that the words alone do not settle the grid.
+TRIES = 200_000
+
+
+def scattered(rings, words, letters, same):
+    """placings of words whose letters go in their rings' squares in any order, nothing but the crossings and `letters` ({square:
+    the letter it is known to hold}) placing them (Listener 3487): up to two, or two alike where TRIES run out first."""
+    lights = {eid: [same.get(at, at) for at in squares] for eid, squares in rings.items()}
+    through = defaultdict(list)
+    for eid, squares in lights.items():
+        for at in squares:
+            through[at].append(eid)
+    left, held, found, tries = {eid: Counter(words[eid]) for eid in rings}, {}, [], 0
+
+    def put(at, ch, by):
+        for eid in through[at]:
+            left[eid][ch] += by
+        if by < 0:
+            held[at] = ch
+        else:
+            del held[at]
+
+    def choices():
+        """The fewest [(square, letter)] one of which must be so: what a square may hold, or where a light's letter may go."""
+        may = {at: {ch for ch in left[eids[0]] if all(left[eid][ch] > 0 for eid in eids)} for at, eids in through.items() if at not in held}
+        options = [[(at, ch) for ch in sorted(some)] for at, some in may.items()]
+        for eid, squares in lights.items():
+            for ch, count in left[eid].items():
+                if count > 0:
+                    where = [(at, ch) for at in squares if ch in may.get(at, ())]
+                    if len(where) <= count or count == 1:   # so no two choices lead to one grid
+                        options.append(where[:1] if len(where) == count else where if count == 1 else [])
+        return min(options, key=len)
+
+    def lay():
+        nonlocal tries
+        tries += 1
+        if len(held) == len(through):
+            found.append(dict(held))
+            return
+        for at, ch in choices():
+            if len(found) > 1 or tries > TRIES:
+                break
+            put(at, ch, -1)
+            lay()
+            put(at, ch, 1)
+
+    for at, ch in letters.items():
+        if at in through:
+            if not all(left[eid][ch] > 0 for eid in through[at]):
+                return []
+            put(at, ch, -1)
+    lay()
+    if tries > TRIES:
+        found = (found or [None]) * 2
+
+    def order(eid, fill):
+        spare = list(zip(rings[eid], lights[eid]))
+        out = []
+        for ch in words[eid]:
+            out.append(spot := next(s for s in spare if fill[s[1]] == ch))
+            spare.remove(spot)
+        return [at for at, _ in out]
+    return [fill and {eid: order(eid, fill) for eid in rings} for fill in found[:2]]
+
+
 def placings(rings, words, rule=None, given=None, made=(), same=None):
     """Up to two grids that hold each word in its ring with every crossing agreeing: {id: its squares in order}. Ways of
     one word that put the same letters in the same squares (TSETSE from either T, ZEBEDEE either way round) are one, the first
@@ -392,6 +466,8 @@ def placings(rings, words, rule=None, given=None, made=(), same=None):
     `same`: one_of, the squares that count as one."""
     same = same or {}
     found, letters = [], {same.get(at, at): ch for at, ch in (given or {}).items()}
+    if (rule or {}).get("way") == "any" and not (rule.get("beside") or made):
+        return scattered(rings, words, letters, same)
     pools = [(set(squares), Counter(held)) for squares, held in made]
     unlike = middles(rings, rule) if (rule or {}).get("centres") == "different" else set()
     orders = {eid: apart(ways(squares, rule_for(rule, eid)), words[eid]) for eid, squares in rings.items()}

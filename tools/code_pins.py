@@ -1126,6 +1126,10 @@ STANDS = {
     # The quotation quiz mark (quotations: true) in puzzle_io, puzzle_integrity and the index: no reading of a page changes.
     "f92ade0e52293170": "6a06546dcb656d52",  # the readKey: laptop_ocr.read_key, warm_first
     "c69561e9f0fd651c": "f44cef662d82fe8f",  # file_gale_listener's join_key
+    # Words whose letters go round their number in any order, and words about boxes of a grid with no number (Listeners 3487,
+    # 3642): only the typed-page filer asks; no scan's. Reasoned, not measured on kept results. The keys named are master's before it.
+    "31b24894eae913a7": "8fd7641b87b61fb5",  # the readKey: laptop_ocr.read_key, warm_first
+    "a5ddbeaec09eec92": "8f0fccbe76051e87",  # file_gale_listener's join_key
 }
 
 

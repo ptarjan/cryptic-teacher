@@ -696,6 +696,9 @@ def figure_board_lines(puzzle):
     if (puzzle.get("startHidden") or True) is not True and "beside" in puzzle["startHidden"]:
         out.append("LETTERS PLACED BY THE ALPHABET: the letters of an answer go into its light's squares in any order, each next in the alphabet (A and Z are next "
                    "to each other) to every letter over a thick line from it. Give the answer as it is read; where each letter goes is worked out from the whole fill.")
+    if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("way") == "any" and "beside" not in puzzle["startHidden"]:
+        out.append("LETTERS IN ANY ORDER: the letters of an answer go into its light's squares in any order that agrees with the lights that share them. Give the "
+                   "answer as it is read, and each unclued light's letters too: where each letter goes is worked out from the whole fill.")
     if (puzzle.get("startHidden") or True) is not True and "pair" in puzzle["startHidden"]:
         out.append("TWO ANSWERS A LIGHT: a light of eight holds two answers of four letters, one read clockwise and the other anticlockwise. Give the "
                    "two run together as they are entered, read one way round: TAPE and CORD as TAPEDROC.")

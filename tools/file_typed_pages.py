@@ -9978,7 +9978,7 @@ def clue_lines(loose, preamble, rest):
         return None, "held: the clue list has titles, so its lines need each reader's .loose"
     # "a-2" is the second clue printed at A; the typings' keys are lower case, and an alphabetical jigsaw prints capitals
     labels = [re.sub(r"-\d+$", "", k) for k in rest]
-    if set(string.ascii_lowercase) <= set(labels):
+    if len(set(string.ascii_lowercase) - set(labels)) < 2:   # Listener 3642 has no Y
         labels = [label.upper() if len(label) == 1 else label for label in labels]
     return [{**({} if k.startswith("unnumbered") else {"label": label}),
              "clue": {"text": text, **({"enumeration": count} if count else {})}}
@@ -10694,7 +10694,7 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
         return None, why
     if rule:
         by_number = all(k.isdigit() for k in keys)
-        body, why = ring_puzzle(rows, numbers, {int(k): clues[light] for k, light in keys.items()} if by_number else {}, rule, preamble)
+        body, why = ring_puzzle(rows, numbers or {}, {int(k): clues[light] for k, light in keys.items()} if by_number else {}, rule, preamble)
         if not why and not by_number:
             items, why = clue_lines(loose, preamble, {k: clues[light] for k, light in keys.items()})
             if not why and (misfit := unclued_counts.loose_misfit(preamble, items, [e["length"] for e in body["entries"]])):

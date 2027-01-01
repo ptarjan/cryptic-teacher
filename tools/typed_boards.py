@@ -25,7 +25,12 @@ ANSWER_LONG = re.compile(rf"\b({'|'.join(_LONG)}|[4-9]|1\d)\b(?:(?=(?:[\s,-]|\b(
 #: Where a nine-letter answer has its number's own square; and an answer that goes by steps, not round.
 CENTRE_FIRST = re.compile(r"\bfirst\s+letter\s+in\s+the\s+numbered\s+square\b", re.IGNORECASE)
 BY_STEPS = re.compile(r"\b(?:vertically\s+or\s+horizontally|horizontally\s+or\s+vertically)[\s,]+but\s+not\s+diagonally\b", re.IGNORECASE)
-#: The surrounding letters in no order the page gives (Listener 3487).
+#: The surrounding letters in no order the page gives, and the quotation round its edge that helps to place them (Listener 3487);
+#: its middle squares hold letters no two alike.
+FROM_BAR = re.compile(r"\bperimeter\s+contains\s+a\s+quotation\b[^.]*\bstarting\s+from\s+the\s+bar\s+on\s+the\s+top\s+line\s+and\s+running\s+clockwise\b", re.IGNORECASE)
+MIDDLES = re.compile(r"\bcentral\s+squares\s+each\s+contain\s+a\s+different\s+letter\b", re.IGNORECASE)
+#: A page that prints no number: each word goes about a square with a thick line on all four sides (Listener 3642).
+ISOLATED = re.compile(r"\bisolated\s+(?:box|square)\s+at\s+the\s+centre\s+of\s+a\s+3\s*(?:by|x|\u00d7)\s*3\s+square\b", re.IGNORECASE)
 ANY_ORDER = re.compile(r"\bin\s+any\s+(?:way|order)\s+(?:a?round|surrounding)\b", re.IGNORECASE)
 #: Two four-letter answers in the eight squares, one read each way (Listener 3201).
 PAIRED = re.compile(r"\bpair\s+of\s+four-letter\s+answers\b[^.]*\bback\s+to\s+back\b", re.IGNORECASE)
@@ -42,6 +47,11 @@ CLOCKWISE = re.compile(r"(?<!anti)(?<!anti-)(?<!counter)(?<!counter-)\bclockwise
 EITHER_WAY = re.compile(r"\b(?:anti|counter)-?\s?clockwise\b|\beither\s+(?:direction|way)\b", re.IGNORECASE)
 
 
+def isolated(rows):
+    """The squares of `rows` (`bars`) with a thick line on all four sides, in reading order."""
+    return [(x, y) for y in range(1, len(rows)) for x in range(1, len(rows[y])) if rows[y][x] == "+" and rows[y][x - 1] in "r+" and rows[y - 1][x] in "b+"]
+
+
 def ring_rule(rows, numbers, preamble):
     """(the `startHidden` rule of a page, None) read from its preamble and its grid (tools/ring_lights.py), or (None, why it
     is held); (None, None) for a page whose answers do not go round their numbers."""
@@ -52,6 +62,10 @@ def ring_rule(rows, numbers, preamble):
     white = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"}
     if ROUND_LINE.search(text):
         return {"squares": "light"}, None
+    if ISOLATED.search(text):
+        if numbers or not isolated(rows):
+            return None, "held: the preamble speaks of isolated boxes, and the grid has numbers or no square barred on all four sides"
+        return {"squares": "light", "centre": "any"}, None
     if BESIDE.search(text):
         return {"squares": "compass", "centre": "any", "way": "any", "beside": "alphabet"}, None
     if DOUBLE_OR_QUIT.search(text):
@@ -81,8 +95,10 @@ def ring_rule(rows, numbers, preamble):
     if other := [word for n, word in said.items() if n != size]:
         return None, f"held: the preamble gives answers of {other[0]} letters, and a light round its number has {size}"
     if ANY_ORDER.search(text):
-        return None, "held: the preamble puts the letters round the number in any order"
-    if BY_STEPS.search(text):
+        if size != 9 or rule.get("centre") != "any":
+            return None, "held: the preamble puts the letters round the number in any order, and no letter of nine in its own square"
+        rule["way"] = "any"
+    elif BY_STEPS.search(text):
         rule["way"] = "steps"
     elif not EITHER_WAY.search(text) and any(
             CLOCKWISE.search(part) and re.search(r"\b(?:round|around|compass|inserted|entered)\b", part, re.IGNORECASE)
@@ -100,9 +116,15 @@ def ring_puzzle(rows, numbers, clues, rule, preamble=None):
     that a line of `looseClues` answers. A quotation that `preamble` says is round the whole grid is an `unclued` light."""
     import file_typed_pages   # both import this module
     import ring_lights
+    told = {} if rule is True else rule
+    boxes = isolated(rows) if told.get("squares") == "light" and "centre" in told else ()
+    if boxes and (numbers or clues):
+        return None, "held: a page of isolated boxes prints no number, and its clues name none"
+    printed = numbers
+    if boxes:   # the lights count by their first squares, as on any page with no number
+        numbers = {(y, x): n for n, (x, y) in enumerate(boxes, 1)}
     if not numbers or clues and set(numbers.values()) != set(clues):
         return None, "held: the clues are not one for each printed number"
-    told = {} if rule is True else rule
     at = collections.defaultdict(list)
     for (r, c), n in sorted(numbers.items()):
         at[n].append((c, r))
@@ -111,7 +133,7 @@ def ring_puzzle(rows, numbers, clues, rule, preamble=None):
         white -= {(c, r) for r, c in numbers}
     entries, covered = [], set()
     for n, places in sorted(at.items()):
-        squares = (ring_lights.round_line(rows, *places[0]) if told.get("squares") == "light" else ring_lights.printed_ring(places, told))
+        squares = (ring_lights.ring(*places[0], told) if boxes else ring_lights.round_line(rows, *places[0]) if told.get("squares") == "light" else ring_lights.printed_ring(places, told))
         if not squares:
             return None, f"held: {n} is not beside one thick line alone"
         text, count = clues.get(n, (None, None))
@@ -135,7 +157,18 @@ def ring_puzzle(rows, numbers, clues, rule, preamble=None):
     edge = [(x, y) for y in range(len(rows)) for x in range(len(rows[0])) if x in (0, len(rows[0]) - 1) or y in (0, len(rows) - 1)]
     round_all = [{"cells": [{"x": x, "y": y} for x, y in ring_lights.clockwise(edge)],
                   "note": "The perimeter, clockwise from the top left: a quotation that may begin anywhere and run either way"}] if PERIMETER.search(preamble or "") else []
-    return {"lightPaths": "line", "startHidden": rule, **({"unclued": round_all} if round_all else {}), **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}), "squareLabels": file_typed_pages.print_labels(rows, numbers), "entries": entries}, None
+    if FROM_BAR.search(preamble or ""):
+        starts = [x + 1 for x, ch in enumerate(rows[0][:-1]) if ch in "r+" and (0, x) not in numbers]
+        if len(starts) != 1:
+            return None, f"held: the preamble starts a quotation from the bar on the top line, and {len(starts)} are there"
+        clockwise = ring_lights.clockwise(edge)
+        begin = clockwise.index((starts[0], 0))
+        round_all.append({"cells": [{"x": x, "y": y} for x, y in clockwise[begin:] + clockwise[:begin]],
+                          "note": "The perimeter, clockwise from the bar on the top line: a quotation"})
+    if told.get("way") == "any" and MIDDLES.search(preamble or ""):
+        round_all.append({"cells": [{"x": c, "y": r} for r, c in sorted(numbers)],
+                          "note": "The numbered squares, row by row: letters no two alike"})
+    return {"lightPaths": "line", "startHidden": rule, **({"unclued": round_all} if round_all else {}), **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}), **({"noNumbers": True} if boxes else {"squareLabels": file_typed_pages.print_labels(rows, printed)}), "entries": entries}, None
 
 
 #: The round grid a page prints, read off its picture: a row a reading, two a page, which must agree. `grid` is JSON:
