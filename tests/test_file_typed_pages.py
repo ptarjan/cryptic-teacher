@@ -5553,6 +5553,28 @@ def test_a_light_read_backwards_in_one_link_and_forwards_in_another():
         assert said in " ".join(puzzle_integrity.backwards_faults(puzzle)), (k, light_named)
 
 
+def test_labels_put_on_a_filed_puzzle_take_its_links_and_clue_rows_with_them():
+    """Listeners 1282 and 1702: the R labels were put on once the puzzle and its source_clue_wrong rows were filed."""
+    import puzzle_integrity
+    import relabel_filed
+
+    def light(n, x, text, **keys):
+        return {"number": n, "direction": "down", "position": {"x": x, "y": 0}, "length": 3, "clue": {"text": text}, "solution": None, **keys}
+
+    puzzle = {"id": "listener-1", "preamble": "R = reversed.", "dimensions": {"cols": 3, "rows": 3}, "bars": ["..."] * 3, "entries": [
+        light(1, 0, "(1, 2R) Goes on", group=["1-down", "2-down"], backwards=["2-down"]), light(2, 1, "See 1."), light(3, 2, "Plain")]}
+    rows = {"listener-1/1-down": ["", "(1, 2R) Goes on", "Scan reads: (1, 2R) Goes on"], "listener-1/3-down": ["", "Plain", "Scan reads: Plain"]}
+    labels = {"1-down": "1 and 2R", "2-down": "2R"}
+    assert relabel_filed.relabelled(puzzle, labels) is None
+    head, turned, _ = puzzle["entries"]
+    assert head["clue"]["text"] == "Goes on" and "cells" in turned and "backwards" not in head
+    assert puzzle_integrity.backwards_faults(puzzle) == []
+    changed = relabel_filed.rows_followed(puzzle, rows)
+    assert changed == {"listener-1/1-down": ["", "Goes on", "Scan reads: (1, 2R) Goes on"]}
+    # a second run finds the labels on and the rows followed
+    assert relabel_filed.relabelled(puzzle, labels) is None and relabel_filed.rows_followed(puzzle, {**rows, **changed}) == {}
+
+
 def test_a_printed_label_takes_the_place_of_its_copy_in_the_words():
     """Listener 938 prints "(14, 44U)" and "12-5..." at linked clues, and a plain number at the rest."""
     import puzzle_integrity

@@ -3277,15 +3277,26 @@ def label_clues(puzzle, labels):
         return f"held: a clue label is typed for {stray[0]}, which is no light"
     for light, label in labels.items():
         entries[light]["label"] = label
-        words = entries[light]["clue"].get("text") or ""
-        mark = re.sub(r"^\(?\d+\)?\.?\s*", "", label)  # "11 rev.*" typed as "D 11 rev.* Hephæstus ..." (Listener 137)
-        own = without_copy(words, label) or (words.removeprefix(f"{mark} ") if re.search(r"\brev\b", mark)
-                                             and not re.search(r"\d", mark) else None)
-        if own:
+        if own := unheaded(entries[light]["clue"].get("text") or "", label):
             entries[light]["clue"]["text"] = own
         link_label(entries, light, label)
     turned -= read_both_ways(puzzle, turned)
-    return turn_lights(puzzle, turned) if turned else None
+    if not turned:
+        return None
+    if why := turn_lights(puzzle, turned):
+        return why
+    # a link filed while a light stood forward named it in `backwards`: turned round, it is read as stored
+    for holder in (h for e in puzzle["entries"] for h in (e, *(e.get("alsoLeads") or ()))):
+        if left := [k for k in holder.pop("backwards", ()) if k not in turned]:
+            holder["backwards"] = left
+    return None
+
+
+def unheaded(words, label):
+    """The clue `words` without the head they open on that the printed `label` says already; None where they open on none."""
+    mark = re.sub(r"^\(?\d+\)?\.?\s*", "", label)  # "11 rev.*" typed as "D 11 rev.* Hephæstus ..." (Listener 137)
+    return without_copy(words, label) or (words.removeprefix(f"{mark} ") if words.startswith(f"{mark} ") and re.search(r"\brev\b", mark)
+                                          and not re.search(r"\d", mark) else None)
 
 
 def counted_lights(value):
