@@ -8,13 +8,16 @@ lights with no clue, each by its name or its cells. `noClueList` is a page of a 
 `crossed` page whose numbered squares each have their word in the square and the four hexagons about it.
 
 A clue is typed under its own name, with "-2" or "-3" after it in the second or the third list that has that name."""
+import math
 import re
+from collections import Counter
 
 import groups
 import nets
+import ring_lights
 import tiles
 
-READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded"}
+READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles"}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -306,7 +309,119 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded"} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles"} & set(grid))
+
+
+def triangle_board(spec):
+    """(the `points` and `cells` of a triangle of side `side` cut into triangles, less those numbered in `less`, its size, the
+    three or six cells of each triangle clockwise, and what is drawn over them). A letter mirrored across a side is one cell
+    that lies on both its triangles, so the side is drawn over the cell, broken where the letters stand. Triangles are numbered
+    row by row from the top; a vertex (j, i) is the i-th along the level line j."""
+    n, two = spec["side"], spec.get("letters", 1) == 2
+    long = 4.5 if two else 3
+    high = long * math.sqrt(3) / 2
+    triangles = {}
+    for r in range(1, n + 1):
+        for m in range(1, 2 * r):
+            k = (m - 1) // 2
+            triangles[(r - 1) ** 2 + m] = ([(r - 1, k), (r, k + 1), (r, k)] if m % 2 else
+                                            [(r - 1, k), (r - 1, k + 1), (r, k + 1)])
+    triangles = {t: v for t, v in triangles.items() if t not in spec.get("less", ())}
+    spot = lambda j, i: (((n - j) / 2 + i) * long, j * high)
+    left, top = (min(spot(*v)[k] for corners in triangles.values() for v in corners) for k in (0, 1))
+    move = lambda q: (round(q[0] - left, 3), round(q[1] - top, 3))
+    mean = lambda *qs: tuple(sum(axis) / len(qs) for axis in zip(*qs, strict=True))
+    part = lambda a, b, f: (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+    middle = {t: mean(*(spot(*v) for v in corners)) for t, corners in triangles.items()}
+    sides = {}
+    for t, corners in triangles.items():
+        for a, b in zip(corners, corners[1:] + corners[:1], strict=True):
+            sides.setdefault(frozenset((a, b)), []).append(t)
+    held, drawn = [], []
+    groups_of = {t: g for g, group in enumerate(spec.get("groups") or ()) for t in group}
+    for side, of in sides.items():
+        a, b = (spot(*v) for v in sorted(side))
+        across = [middle[t] for t in of]
+        if two:
+            half = across if len(of) == 2 else [*across, mean(a, b)]
+            held += [(of, [a, *half]), (of, [b, *half])]
+        else:
+            # The cell stops short of the corners, which leaves the page's print room there.
+            short = [[part(c, corner, .55) for c in across] for corner in (a, b)]
+            ends = [] if len(of) == 2 else [part(a, b, .225), part(b, a, .225)]
+            held.append((of, [*across, *short[0], *short[1], *ends]))
+        if len(of) == 1:
+            drawn.append({"points": [list(move(a)), list(move(b))]})
+        else:
+            thick = groups_of.get(of[0]) != groups_of.get(of[1])
+            for f, g in ((0, .22), (.45, .55), (.78, 1)) if two else ((0, .3), (.7, 1)):
+                drawn.append({"points": [list(move(part(a, b, f))), list(move(part(a, b, g)))], **({} if thick else {"width": "thin"})})
+    clockwise = []
+    for of, points in held:
+        u, v = mean(*points)
+        clockwise.append((of, sorted((move(q) for q in points), key=lambda q: math.atan2(q[1] - move((u, v))[1], q[0] - move((u, v))[0]))))
+    mids = [mean(*points) for _, points in clockwise]
+    rows = sorted({round(y, 1) for _, y in mids})
+    at, cols = {}, 0
+    for row, y in enumerate(rows):
+        along = sorted((c for c, q in enumerate(mids) if round(q[1], 1) == y), key=lambda c: mids[c][0])
+        at.update({c: (x, row) for x, c in enumerate(along)})
+        cols = max(cols, len(along))
+    points = sorted({q for _, corners in clockwise for q in corners})
+    cells = [{"at": list(at[c]), "corners": [points.index(q) for q in corners]} for c, (_, corners) in enumerate(clockwise)]
+    rule = {ring_lights.LAID: {at[c]: mids[c] for c in at}}
+    lights = {t: ring_lights.clockwise([at[c] for c, (of, _) in enumerate(clockwise) if t in of], rule) for t in triangles}
+    if spec.get("at"):
+        for t, corners in triangles.items():
+            # the print stands in the middle, or by the bottom left corner of an upright triangle and the foot of the others
+            to = part(spot(*corners[2]), middle[t], .3) if spec["at"] == "corner" else middle[t]
+            drawn.append({"words": str(t), "at": list(move(to)), "size": 0.35})
+    drawn += [{"words": word, "at": list(move((x * long, j * high))), "size": 0.5} for word, x, j in spec.get("words") or ()]
+    # what is drawn is measured from the middle of the board
+    wide, deep = (max(q[k] for q in points) / 2 for k in (0, 1))
+    for shape in drawn:
+        for q in shape.get("points") or [shape["at"]]:
+            q[0], q[1] = round(q[0] - wide, 3), round(q[1] - deep, 3)
+    return {"points": [list(q) for q in points], "cells": cells, "size": [cols, len(rows)]}, lights, drawn
+
+
+def triangles(clues, preamble, grid, labels):
+    """A light round each triangle (triangle_board). `clued` says how the lines go to them: "own", a line is numbered as its
+    triangle is and the rest have none; "heads", a line is headed by the numbers of the two triangles its answer is halved
+    between, and is known by the first; "any", each line's answer goes round one triangle the page does not say."""
+    spec = grid["triangles"]
+    board, lights, drawn = triangle_board(spec)
+    clued, heads = spec["clued"], spec.get("heads") or {}
+    lines = []
+    if clued == "any":
+        entries, ids = loose({t: ("across", cells, {}) for t, cells in lights.items()}, 0)
+        among = sorted(ids.values(), key=lambda i: int(i.split("-")[0]))
+        lines = [{**({"heading": heads[k]} if k in heads else {}), "label": k, "clue": worded(clue), "among": among}
+                 for k, clue in clues.items()]
+    elif clued == "own":
+        same_names(set(clues) | {str(t) for t in lights}, [str(t) for t in lights])
+        entries = [light(t, "across", cells, worded(clues[str(t)]) if str(t) in clues else {"lines": []})
+                   for t, cells in lights.items()]
+    elif clued == "heads":
+        named = []
+        for k, clue in clues.items():
+            of = [int(t) for t in re.findall(r"\d+", labels.get(k) or "")]
+            if len(of) != 2 or str(of[0]) != k or not set(of) <= set(lights):
+                raise Held(f"clue {k} is not headed by the numbers of two triangles, its own first: {labels.get(k)!r}")
+            named.append(of)
+        taken = Counter(t for of in named for t in of)
+        for (k, clue), of in zip(clues.items(), named, strict=True):
+            shared = [f"{t}-across" for t in of if taken[t] > 1]
+            lines.append({"label": labels[k], "clue": worded(clue), "lights": [[f"{t}-across" for t in of]],
+                          **({"shared": shared} if shared else {})})
+        if bare := sorted(set(lights) - set(taken)):
+            raise Held(f"no clue is headed by the triangles {bare[:5]}")
+        entries = [light(t, "across", cells, {"lines": [n for n, of in enumerate(named, 1) if t in of]})
+                   for t, cells in lights.items()]
+    else:
+        raise Held(f"`clued` is own, heads or any, not {clued!r}")
+    return {"startHidden": round_rule(preamble), "entries": entries, "drawn": drawn,
+            **({"offGrid": lines, "looseClues": True} if lines else {})}
 
 
 def tiled_puzzle(typed, grid):
@@ -330,6 +445,8 @@ def tiled_puzzle(typed, grid):
     labels, *others = [{k: v for k, v in (t.get("labels") or {}).items() if v} for t in typed.values()]
     if any(o != labels for o in others):
         return None, "held: the readers differ on the clues' labels"
+    made = triangle_board(grid["triangles"])[0] if "triangles" in grid else {}
+    grid = {**grid, **made}
     size = grid.get("size") or (SIZED[grid["net"]](grid) if grid.get("net") in SIZED else None)
     if not size:
         return None, "held: the row does not say the `size` of its grid, [columns, rows]"
@@ -340,8 +457,11 @@ def tiled_puzzle(typed, grid):
             raise Held(f"the board does not say its {missing[0]}")
         if why := tiles.size_fault(board, cols, rows):
             raise Held(why)
-        form = embedded if grid.get("embedded") else FORMS.get(grid.get("net"))
-        body = form(clues, preamble, grid, cols, rows) if form else barred(clues, preamble, grid, cols, rows, labels)
+        if "triangles" in grid:
+            body = triangles(clues, preamble, grid, labels)
+        else:
+            form = embedded if grid.get("embedded") else FORMS.get(grid.get("net"))
+            body = form(clues, preamble, grid, cols, rows) if form else barred(clues, preamble, grid, cols, rows, labels)
     except Held as why:
         return None, f"held: {why}"
     body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "board": board,

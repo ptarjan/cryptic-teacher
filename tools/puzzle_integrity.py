@@ -2179,7 +2179,7 @@ def named_faults(puzzle, items):
             continue
         name, lights = groups.line_name(puzzle, k), [lid for answer in item["lights"] for lid in answer]
         taken.update(lights)
-        if item.get("answers") != len(item["lights"]):
+        if item.get("answers", 1) != len(item["lights"]):
             out.append(f"{name}: {len(item['lights'])} answers have their lights named, and `answers` is {item.get('answers')}")
         if gone := [lid for lid in lights if lid not in by_id]:
             out.append(f"{name}: names {', '.join(gone)}, no light of the puzzle")
@@ -2187,7 +2187,9 @@ def named_faults(puzzle, items):
         if pairs and len(set(lights)) < len(lights):
             out.append(f"{name}: names one light twice")
         said = re.findall(r"\d+" if pairs else r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
-        if said != [str(by_id[lid]["number"]) for lid in lights]:
+        numbers = [str(by_id[lid]["number"]) for lid in lights]
+        # "3-13" heads a line whose one answer is halved between lights 3 and 13; "67-66" is one light's own label.
+        if said != numbers and re.findall(r"\d+", item.get("label") or "") != numbers:
             out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
         elif pairs or "backwards" in item:
             marked = groups.marked_in({**item, "group": lights}) or set()
@@ -2198,7 +2200,13 @@ def named_faults(puzzle, items):
                 if k in ((e.get("clue") or {}).get("lines") or ()) and lid not in lights]
         out += [f"{lid}: {name} names it, and it has neither that line nor a clue of its own" for lid in lights
                 if k not in (by_id[lid]["clue"].get("lines") or ()) and not by_id[lid]["clue"].get("text")]
-    return out + [f"{lid}: {n} answers of the lines that name their lights" for lid, n in taken.items() if n > 1 and not pairs]
+    # Elsewhere a light two lines name is said to be `shared` by each of them (Listener 1287's authors' names).
+    twice = set() if pairs else {lid for lid, n in taken.items() if n > 1}
+    named = [(k, item, [lid for answer in item.get("lights") or () for lid in answer]) for k, item in enumerate(items, 1)]
+    out += [f"{groups.line_name(puzzle, k)}: `shared` is its lights that another line names too" for k, item, of in named
+            if "shared" in item and item["shared"] != [lid for lid in of if lid in twice]]
+    return out + [f"{lid}: {taken[lid]} answers of the lines that name their lights" for lid in sorted(twice)
+                  if any(lid in of and lid not in (item.get("shared") or ()) for _, item, of in named)]
 
 
 def among_faults(puzzle, items):

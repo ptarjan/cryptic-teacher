@@ -264,7 +264,7 @@ import { FIGURES } from "./nets.js";
     return {
       tiled: true,
       // Where a cell's middle lies, on a board whose rows and columns do not say it (ring order, entry.js).
-      middle: board.curves && ((x, y) => areaMiddle(corners.get(tileKey(x, y)))),
+      middle: board.cells && !board.net && ((x, y) => areaMiddle(corners.get(tileKey(x, y)))),
       place: (x, y) => move([x, y]),   // a point of the net's own units (`drawn`)
       width,
       height: foot - top + 2 * EDGE,

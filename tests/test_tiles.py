@@ -16,6 +16,7 @@ from _check import detailed_below as check, fails
 import file_typed_pages as typed
 import puzzle_integrity as pi
 import puzzle_schema
+import tiled_pages
 import tiles
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -197,5 +198,26 @@ laid = {"dimensions": {"cols": 4, "rows": 1}, "entries": [light(1, (0, 0), (1, 0
 check("the board is laid on a grid's lights, which then print their own numbers", typed.lay_shapes(laid, values) is None
       and laid["lightPaths"] == "line" and laid["squareLabels"] == [["1", "", "", ""]] and faults({"id": "tiles-2", **laid}) == [])
 check("a page of tiles typed as a round one is held", "typed as a grid's" in typed.board_puzzle({"a": {}, "b": {}}, [row, row])[1])
+
+# A triangle cut into triangles, a light round each: a letter mirrored across a side is one cell of both lights.
+said = "One letter goes to each side of a triangle, and the word is read clockwise."
+reader = {"clues": {k: {"clue": "A clue", "enum": ""} for k in ("1", "2", "3")},
+          "labels": {"1": "1-3", "2": "2-3", "3": "3-4"}, "preamble": said}
+cut = {"shape": "tiles", "triangles": {"side": 2, "letters": 1, "clued": "heads", "at": "corner"}}
+body, why = tiled_pages.tiled_puzzle({"a": reader, "b": reader}, cut)
+check("a page of triangles is laid", why is None)
+cells = [pi.groups.cells(e) for e in body["entries"]]
+check("the four lights of a side of two have three cells each, nine in all, the middle one's shared with the other three",
+      [len(c) for c in cells] == [3] * 4 and len({at for c in cells for at in c}) == 9)
+check("a line is headed by its two lights, and says which of them another names",
+      body["offGrid"][2]["lights"] == [["3-across", "4-across"]] and body["offGrid"][2]["shared"] == ["3-across"]
+      and pi.named_faults(body, body["offGrid"]) == [])
+unsaid = copy.deepcopy(body["offGrid"])
+del unsaid[2]["shared"]
+check("a light two lines name is refused unless each says so", "3-across: 3 answers" in str(pi.named_faults({**body, "offGrid": unsaid}, unsaid)))
+plain = {**reader, "labels": {}, "clues": {k: {"clue": "A clue", "enum": ""} for k in "abcd"}}
+body, why = tiled_pages.tiled_puzzle({"a": plain, "b": plain}, {"shape": "tiles", "triangles": {"side": 2, "letters": 2, "clued": "any"}})
+check("lines for no numbered triangle go among all the lights, of six cells where a side has two letters",
+      why is None and [e["length"] for e in body["entries"]] == [6] * 4 and all(len(o["among"]) == 4 for o in body["offGrid"]))
 
 sys.exit(1 if fails else 0)

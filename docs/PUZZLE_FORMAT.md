@@ -643,6 +643,13 @@ such a line too, `"label": "1,33", "answers": 2, "lights": [["1-across"], ["33-a
 with `<id>.numbers`, and an empty `<id>.txt` if every clue is one of a pair. Each count must be its light's. Where the preamble leaves which answer
 goes in which light to the solver, the line has the two as its `among` in place of `lights`, as Listener 2592's below, and each count
 must be one of theirs.
+Such a line may head one answer halved between two lights, `"label": "3-13", "lights": [["3-across", "13-across"]]`
+(Listener 1287); a light that another line names too is listed in the `shared` of each line that names it.
+A `triangles` row of `tools/data/listener_boards_eye.tsv` is a `tiles` board typed by corners for a triangle cut into triangles, a light
+round each (`tiled_pages.triangle_board`): `side`, `letters` on a side (1 or 2), `less` (triangles left out), `clued` (`own`, `heads` or
+`any`), `at` (where a triangle's number is printed, `corner` or `middle`), `groups` (parted by thicker lines), `words` (`[text, x, row]`
+in sides) and `heads` (`{clue name: heading}`). A letter mirrored across a side is one cell, the side drawn over it and broken there.
+On any board typed by corners or `curves`, clockwise is read from where the cells lie on the page.
 Where the preamble says a clue under two numbers leads to a word entered at neither ("At the first of the two numbers a synonym, at the second
 an antonym, of the word must be entered", Listener 1583, `groups.word_pairs`), its count is of no light, and several lines may name one. "47B-46,
 45D" is `"answers": 2, "lights": [["47-across", "46-down"], ["45-down"]], "backwards": ["47-across"]`: a hyphen joins two whole lights, and

@@ -20,7 +20,7 @@ SIX = [(0, -1), (1, -1), (1, 0), (0, 1), (-1, 1), (-1, 0)]
 SIX_SIDED = {"hex", "triangle"}
 
 
-#: The key a rule has beside the file's own on a board of `curves`: {cell: where its middle lies on the page}, as the rows and
+#: The key a rule has beside the file's own on a board of `curves` or of typed corners: {cell: where its middle lies on the page}, as the rows and
 #: columns of such cells say nothing of which is beside which.
 LAID = "laid"
 
@@ -30,7 +30,12 @@ def rule_of(puzzle):
     said = puzzle.get("startHidden")
     rule = said if isinstance(said, dict) else {}
     board = puzzle.get("board") or {}
-    return {**rule, LAID: {at: curves.middle(points) for at, points in curves.cells(board).items()}} if said and "curves" in board else rule
+    if not said or "cells" not in board or "net" in board:
+        return rule
+    cells = curves.cells(board) if "curves" in board else {
+        (c["at"][0] + on[0], c["at"][1] + on[1]): [lay(board["points"][n]) for n in c["corners"]]
+        for c in board["cells"] for on, lay in curves.copies(c)}
+    return {**rule, LAID: {at: curves.middle(points) for at, points in cells.items()}}
 
 
 def _spots(squares, rule):
