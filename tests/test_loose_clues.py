@@ -660,6 +660,30 @@ def test_a_rung_ladder_places_every_light_once_and_keeps_the_other_rungs_out():
     assert "names 2 in 3" in loose_misfit(said, twice, [6, 6])
 
 
+def test_a_ladder_told_backwards_has_notes_that_are_no_rungs():
+    said = "An adaptation of the ‘word-ladder’, each ‘rung’ having five letters in common with its predecessor."
+    texts = ["MERELY.", "9a.", "23D or 25d.", "24a, still very French."]
+    rungs = [{"label": str(k), "clue": {"text": t}} for k, t in enumerate(texts, 1)]
+    rungs[0]["heading"] = "LADDER"
+    notes = [{"label": "2", "clue": {"text": "The feast."}, "heading": "NOTES"}, {"label": "4", "clue": {"text": "Or present."}}]
+    lights = {(9, "across"), (23, "down"), (25, "down"), (24, "across")}
+    wrong = lambda lines, over=lights, sizes=(6, 6, 6, 6): (
+        loose_misfit(said, typed.ladder_lines(lines, said), list(sizes))
+        or unclued_counts.ladder_unplaced(said, typed.ladder_lines(lines, said), over))
+    lines = typed.ladder_lines(rungs + notes, said)
+    assert [(x.get("noAnswer"), x.get("notEntered")) for x in lines] == [
+        (None, True), (True, None), (True, None), (None, None), (True, None), (True, None)]
+    assert wrong(rungs + notes) is None
+    assert "5 letters" in wrong(rungs + notes, sizes=(6, 6, 6, 5))
+    assert "names 3" in wrong(rungs[:3] + notes[:1])                                    # a rung left out
+    assert "not one light" in wrong(rungs + notes, lights - {(24, "across")} | {(24, "down")})
+    assert "not one light" in wrong(rungs + notes, lights - {(25, "down")} | {(26, "down")})
+    assert "cites no rung" in wrong(rungs + [notes[0], {**notes[1], "label": "5"}])
+    assert "not in the order" in wrong(rungs + [notes[0], {**notes[1], "label": "1"}])
+    assert "not numbered through" in wrong([*rungs[:3], {**rungs[3], "label": "5"}, *notes])
+    assert "names 3 in 4" in wrong([rungs[0], rungs[1], {**rungs[2], "clue": {"text": "9a or 25d."}}, rungs[3]])
+
+
 def test_a_ladder_series_places_only_its_odd_lines_and_its_first_word_once():
     said = ("Of the series of 5 clues, the even-numbered lead to answers that are not to be entered in the diagram, but "
             "the 2 answers that must be entered go at the places specified by the numbers following the odd "

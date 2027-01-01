@@ -615,7 +615,7 @@ diagram does not hold, `notEntered`. `ladder_misfit` and `loose_faults` hold the
 rung's length, and to the numbers of rungs placed and clued where the preamble gives them. A run of two squares between two
 rungs is no light (`unnumberedRuns`).
 
-The same ladder may give its length first ("In a six-letter word ladder each rung has five of its letters in common with the next", Listener 2212, which writes a light "12 ac."). Or it is a numbered series (Listener 885, `unclued_counts.RUNG_SERIES`): the even-numbered lines are `notEntered`, every odd-numbered line starts with its light (a number alone where only one light is printed at it), and the first and last lines name one light.
+The same ladder may give its length first ("In a six-letter word ladder each rung has five of its letters in common with the next", Listener 2212, which writes a light "12 ac."), or look back ("each 'rung' having five letters in common with its predecessor", Listener 252). There a line "23D or 25d." gives its one word to two lights, and the lines under the heading "NOTES" each cite a rung by its number: they are `noAnswer` and no rungs. Or it is a numbered series (Listener 885, `unclued_counts.RUNG_SERIES`): the even-numbered lines are `notEntered`, every odd-numbered line starts with its light (a number alone where only one light is printed at it), and the first and last lines name one light.
 
 Where the preamble says some answers are not for entry (Listener 1146's word ladder, whose verbal clues are bridges between
 the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light

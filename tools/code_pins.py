@@ -1147,6 +1147,10 @@ STANDS = {
     # field, and a clue without it is read, joined and checked as before.
     "f581a10491baec55": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "c60b4970f7e426c9": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # A ladder told backwards, and the notes under one (unclued_counts.RUNG_BACK, RUNG_NOTES, Listener 252): loose_misfit and
+    # ladder_lines act another way only on a typed Listener page whose preamble tells a ladder.
+    "58e4218f63265815": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "7d2f09c03486c435": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

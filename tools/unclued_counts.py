@@ -330,6 +330,8 @@ RUNG_SIZED = re.compile(r"\b(\w+)-letter\s+word\s+ladder\s+each\s+rung\s+has\s+\
                         r"\s+with\s+the\s+next\b", re.I)
 #: The same with the words' length left out, which is then a letter more ("each rung has five of its letters", Listener 664).
 RUNG_SHORT = re.compile(r"\beach\s+rung\s+has\s+(\w+)\s+of\s+its\s+letters\s+in\s+common\s+with\s+the\s+next\b", re.I)
+#: The same told backwards ("each 'rung' having five letters in common with its predecessor", Listener 252), a letter more too.
+RUNG_BACK = re.compile(r"\beach\s+['‘’\"“”]?rung['‘’\"“”]?\s+having\s+(\w+)\s+letters\s+in\s+common\s+with\s+its\s+predecessor\b", re.I)
 #: A ladder printed as a numbered series (Listener 885): only its odd-numbered lines say where a word is entered, the
 #: first and last being one word. Read with RUNG_WORDS, the words' length, and RUNG_ENTERED, how many the diagram holds.
 RUNG_SERIES = re.compile(r"\bseries\s+of\s+(\d+)\s+clues,\s+the\s+even-numbered\s+lead\s+to\s+answers\s+that\s+are\s+not\s+"
@@ -344,6 +346,10 @@ RUNG_PLACE = re.compile(r"^\s*(\d{1,2})\s*(ac|dn|[ad])\b\.?", re.I)
 #: A rung's own number and its light bracketed as one name: "[(3) 26a] How Theseus wished" (Listener 664). On such a page a light
 #: that a clue's words begin with ("[(64)] 50A was ...") is cited, not its place.
 RUNG_TAGGED = re.compile(r"\(\d+\)\s+(\d{1,2})\s*(ac|dn|[ad])\.?", re.I)
+#: A line that gives its one word to two lights and says no more: "23D or 25d." (Listener 252).
+RUNG_EITHER = re.compile(r"\s*(\d{1,2})\s*([ad])\s+or\s+(\d{1,2})\s*([ad])\s*\.?\s*", re.I)
+#: The heading of the notes printed under a ladder, each of which cites a rung by its number and is no rung (Listener 252).
+RUNG_NOTES = re.compile(r"\s*notes\s*[.:]?\s*", re.I)
 SERIES_PLACE = re.compile(r"^\s*(\d{1,2})(?:\s*(ac|dn|[ad])\b)?\s*(?:[.:]|$)", re.I)
 
 
@@ -355,7 +361,7 @@ def ladder_of(preamble):
         words = RUNG_WORDS.search(text)
         return (number(words[1]), True) if words and number(words[1]) and RUNG_ENTERED.search(text) else None
     m = RUNG_LADDER.search(text) or RUNG_SIZED.search(text)
-    if not m and (m := RUNG_SHORT.search(text)) and number(m[1]):
+    if not m and (m := RUNG_SHORT.search(text) or RUNG_BACK.search(text)) and number(m[1]):
         return number(m[1]) + 1, False
     return (number(m[1]), False) if m and (number(m[1]) or 0) > 2 else None
 
@@ -373,9 +379,31 @@ def rung_place(line, series=False, tagged=False):
     return (int(m[1]), way), not text[m.end():].strip()
 
 
+def split_notes(lines):
+    """A ladder's `lines` as (its rungs, the notes under them: RUNG_NOTES)."""
+    at = next((k for k, line in enumerate(lines) if k and RUNG_NOTES.fullmatch(line.get("heading") or "")), len(lines))
+    return lines[:at], lines[at:]
+
+
+def notes_misfit(lines):
+    """Why the notes under a ladder do not each cite one of its rungs, in the rungs' order, or None."""
+    rungs, notes = split_notes(lines)
+    if not notes:
+        return None
+    if [str(line.get("label") or "").strip("()") for line in rungs] != [str(k) for k in range(1, len(rungs) + 1)]:
+        return "the ladder has notes to its rungs, which are not numbered through"
+    cited = [str(line.get("label") or "").strip("()") for line in notes]
+    if not all(c.isdigit() and 0 < int(c) <= len(rungs) for c in cited):
+        return "a note under the ladder cites no rung of it"
+    if sorted({int(c) for c in cited}) != [int(c) for c in cited]:
+        return "the notes under the ladder are not in the order of its rungs"
+    return None
+
+
 def ladder_marks(series, lines):
-    """[(the light each of a ladder's `lines` names or None, its noAnswer, its notEntered)]; None where a series is not
-    numbered 1 to its end, or an odd-numbered line of one names no light."""
+    """[(the lights each of a ladder's `lines` names, its noAnswer, its notEntered)]; None where a series is not
+    numbered 1 to its end, or an odd-numbered line of one names no light. A note to a rung has no answer of its own."""
+    lines, notes = split_notes(lines)
     if series and [line.get("label") for line in lines] != [str(k) for k in range(1, len(lines) + 1)]:
         return None
     tagged = not series and any(RUNG_TAGGED.fullmatch(line.get("label") or "") for line in lines)
@@ -384,8 +412,12 @@ def ladder_marks(series, lines):
         place = None if series and not k % 2 else rung_place(line, series, tagged)
         if series and k % 2 and not place:
             return None
-        out.append((place and place[0], bool(place and place[1]), place is None))
-    return out
+        if not (series or tagged) and (two := RUNG_EITHER.fullmatch((line.get("clue") or {}).get("text") or "")):
+            way = {"a": "across", "d": "down"}
+            out.append((((int(two[1]), way[two[2].lower()]), (int(two[3]), way[two[4].lower()])), True, False))
+            continue
+        out.append((place[:1] if place else (), bool(place and place[1]), place is None))
+    return out + [((), True, False)] * len(notes)
 
 
 def ladder_misfit(text, lines, sizes):
@@ -400,7 +432,9 @@ def ladder_misfit(text, lines, sizes):
     for line, (_, bare, out) in zip(lines, marks):
         if (bool(line.get("noAnswer")), bool(line.get("notEntered"))) != (bare, out):
             return f"the ladder's line {line['clue']['text']!r} is marked otherwise than its words say"
-    named = [place for place, _, _ in marks if place]
+    if why := notes_misfit(lines):
+        return why
+    named = [place for places, _, _ in marks for place in places]
     if series:
         said = RUNG_SERIES.search(text)
         if len(lines) != int(said[1]) or int(RUNG_ENTERED.search(text)[1]) != len(sizes):
@@ -410,7 +444,7 @@ def ladder_misfit(text, lines, sizes):
     if len(named) != len(sizes) or len(set(named)) != len(named):
         return f"{len(sizes)} lights, where the ladder names {len(set(named))} in {len(named)} lines"
     if said := RUNGS_HELD.search(text):
-        clued = sum(1 for place, bare, _ in marks if place and not bare)
+        clued = sum(1 for places, bare, _ in marks if places and not bare)
         if (number(said[1]), number(said[2])) != (len(named), clued):
             return f"{len(named)} rungs placed, {clued} of them clued, where the preamble says {said[1]} and {said[2]}"
     return None
@@ -423,9 +457,7 @@ def ladder_unplaced(preamble, lines, lights):
     if marks is None:
         return "the ladder's series is not numbered through, or an odd-numbered line of it names no light"
     named = set()
-    for place, _, _ in marks:
-        if not place:
-            continue
+    for place in (place for places, _, _ in marks for place in places):
         at = [light for light in lights if light[0] == place[0] and place[1] in (None, light[1])]
         if len(at) != 1:
             return f"the ladder's line names {place[0]} {place[1] or ''}, which is not one light"
