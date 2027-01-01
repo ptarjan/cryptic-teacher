@@ -478,5 +478,10 @@ check("an unlisted page is not", False, gj.proved_due({"file": "x"}))
 # a number neither the citation nor the OCR gives is its row's (timesjumbo-617)
 check("a number the OCR misses", (617, "looked"), gj.number_of(None, None, None, [], name="GALE_IF0502957369.pdf"))
 
+# a puzzle filed off a newspaper edition's page (file_typed_pages) has no saved page to ask to be read again
+gj.append_row({"file": "NewsUK1998UKEnglish/1998-12-28_66395", "number": 9202, "date": "1998-12-28", "whole": True,
+               "wrote": True, "version": gj.VERSION}, store)
+check("no read asked of an edition's page", None, gj.request_page(9202, ["blog"], store))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

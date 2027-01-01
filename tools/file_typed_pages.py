@@ -92,8 +92,10 @@ copy not answering: saved_scans) holds the page and says so. Only a scan that wa
     number off, the number checked against its printed date as that reader takes it. No grid need be typed: the grid is
     the one that reader reads off the picture, numbered as a crossword's (fa.build), and the typed clues are what check
     it (typed_copy's gates): every light a clue of its number and direction, every clue a light, every count its
-    light's (but a printed_count_wrong row's), a linked clue's the sum of its lights in the order printed; else the page is held, naming them. A typed
-    .grid must equal the picture's (two typed alike where the reader reads none). Held too: a light one reading types
+    light's (but a printed_count_wrong row's), a linked clue's the sum of its lights in the order printed; else the page
+    is held, naming them. A Jumbo saved only in a newspaper edition is told by --editions ("page" the edition folder,
+    "leaf"): dated by the edition, its number checked the same way. A typed .grid must equal the picture's (two typed
+    alike where the reader reads none). Held too: a light one reading types
     twice, a label left on a clue's words, and a clue of the Concise's lists, which the page can print for the same lights.
 Under a preamble that says the print holds misprints (holds_misprints; preambles.json's row or a reader's note) no clue
 word is corrected: a line-end hyphen stands as typed, and a reader's word one letter off ours holds the page until a
@@ -6769,6 +6771,22 @@ def passed_over(gjr, light, clues, lists):
                for run in lists[0] if run and not reads_concise(gjr, run, lists) for n, words, _ in run if n == number)
 
 
+def edition_page(fa, d, leaf):
+    """(picture, date, None) of the page of the edition folder `d` told as leaf `leaf` (none told: its only leaf
+    picture), dated by the edition (fa.edition_date); else (None, None, why)."""
+    try:
+        leaves = sorted(d.glob("leaf_*.jpg"))
+    except OSError:
+        leaves = []
+    got = [p for p in leaves if leaf is None or int(p.stem.split("_")[1]) == leaf]
+    day = fa.edition_date(d)
+    if len(got) == 1 and day:
+        return got[0], day, None
+    said = "no page picture here" if not leaves else "the edition has no date" if not day else \
+        "which leaf holds the crossword is not known" if leaf is None else f"no picture of leaf {leaf}"
+    return None, None, f"held: {d.parent.name}/{d.name}: {said}"
+
+
 def looked_number(n, how, number, printed, looked):
     """(number, how) of a Jumbo page read as `n`. One number misprinted on another day's page puts the dated count off:
     a page looked at (--seen) that itself prints the number asked for (`printed`) keeps it, unless the page is known to
@@ -12386,31 +12404,42 @@ def main(argv=None):
 
     def jumbo_page(pid):
         """A Jumbo's one-page Gale PDF, which no edition ledger names: the page our Jumbo reader read the number off
-        (--editions "id", "page" = the PDF's name, where there are two)."""
+        (--editions "id", "page" = the PDF's name, where there are two). Or the page of a saved newspaper edition that
+        prints it (--editions "page" = the edition folder, "item/edition", and "leaf"), dated by the edition."""
         import gale_jumbo_read as gjr
         import gale_listener as gl
         import ocr_clues
         number, row = series_meta.parse_id(pid)[1], rows[pid]
-        if "jumbo" not in cache:
-            cache["jumbo"] = saved_pages(gjr)
         told = told_edition.get(pid)
-        found_ = [r for r in cache["jumbo"].get(number) or () if told in (None, r["file"])]
-        found_, where, why = reached_pages(saved_files, gjr, found_ or ([{"file": told}] if told else []))
-        if why:
-            row["result"] = why
-            return
-        if len(found_) != 1:
-            row["result"] = f"gate: {len(found_)} saved pages for the number"
-            return
-        path = where[found_[0]["file"]]
-        img, cite = gjr.gi.images(path)[0]
-        if not (cited := gjr.cite_of(cite)):
-            row["result"] = "gate: no Times citation on the page"
-            return
-        day, key = cited[1], gl.image_key(img)
+        edition = fa.CACHE / told if told and "/" in told else None
+        if edition:
+            picture, day, why = edition_page(fa, edition, told_leaf.get(pid))
+            if why:
+                row["result"] = why
+                return
+            img = gjr.gi.images(downloads.local_copy(picture))[0][0]
+            cited, name, leaf = (None, day), told, int(picture.stem.split("_")[1])
+        else:
+            if "jumbo" not in cache:
+                cache["jumbo"] = saved_pages(gjr)
+            found_ = [r for r in cache["jumbo"].get(number) or () if told in (None, r["file"])]
+            found_, where, why = reached_pages(saved_files, gjr, found_ or ([{"file": told}] if told else []))
+            if why:
+                row["result"] = why
+                return
+            if len(found_) != 1:
+                row["result"] = f"gate: {len(found_)} saved pages for the number"
+                return
+            path = where[found_[0]["file"]]
+            img, cite = gjr.gi.images(path)[0]
+            if not (cited := gjr.cite_of(cite)):
+                row["result"] = "gate: no Times citation on the page"
+                return
+            day, name = cited[1], path.name
+        key = gl.image_key(img)
         words = gl.page_words(img, key)
         # the number against the printed date, as the reader takes it: the citation's, the prize text's, the dated count
-        n, how = gjr.number_of(img, key, cited, words, name=path.name)
+        n, how = gjr.number_of(img, key, cited, words, name=name)
         if n is None:
             n, how = gjr.number_by_date(day)
         n, how = looked_number(n, how, number, gjr.number_in_text(ocr_clues.lines_of(words)), stem_of[pid] in seen)
@@ -12435,13 +12464,16 @@ def main(argv=None):
         if why:
             row["result"] = why + f" ({unread})" * bool(unread)
             return
-        puzzle, why = jumbo_puzzle(gjr, path, number, day, grid, clues, alike, page_ws, gl.line_height(page_ws))
+        puzzle, why = jumbo_puzzle(gjr, Path(name), number, day, grid, clues, alike, page_ws, gl.line_height(page_ws))
         if why := why or unwhole(fa, puzzle) or typed_forms.lay(puzzle, forms_of.get(pid)):
             row["result"] = why
             return
+        if edition:
+            with unlisted(fa):
+                puzzle["source"]["url"] = fa.page_url(edition, {"item": edition.parent.name}, leaf)
         gale_page(pid, gjr.TOOL, puzzle, {}, renumbered_by(pid, by, moved_clues(pid, clues)))
         if row["result"] == "filed":  # a whole row: the page is done, and the solution pages are looked for
-            gjr.append_row({"file": path.name, "number": number, "date": day.isoformat(), "numberFrom": how,
+            gjr.append_row({"file": name, "number": number, "date": day.isoformat(), "numberFrom": how,
                             "version": gjr.VERSION, "whole": True, "wrote": True, "typed": True})
 
     def marks_of(pid):

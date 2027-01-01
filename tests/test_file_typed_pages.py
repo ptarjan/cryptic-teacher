@@ -333,6 +333,22 @@ def test_two_saved_pages_of_one_number_are_told_apart_by_the_typed_date():
     assert typed.of_date(rows[:1], "1960-02-21") == rows[:1]
 
 
+def test_a_jumbo_told_by_edition_and_leaf_is_that_picture_dated_by_the_edition(tmp_path):
+    d = tmp_path / "NewsUK1998UKEnglish" / "1998-12-28_66395"
+    d.mkdir(parents=True)
+    fa = SimpleNamespace(edition_date=lambda folder: datetime.date.fromisoformat(folder.name[:10]))
+    assert typed.edition_page(fa, d, 34)[2].endswith("no page picture here")
+    for leaf in (15, 34):
+        (d / f"leaf_{leaf:04d}.jpg").write_bytes(b"")
+    assert typed.edition_page(fa, d, 34) == (d / "leaf_0034.jpg", datetime.date(1998, 12, 28), None)
+    assert typed.edition_page(fa, d, 39)[2].endswith("no picture of leaf 39")
+    assert typed.edition_page(fa, d, None)[2].endswith("which leaf holds the crossword is not known")
+    (d / "leaf_0015.jpg").unlink()
+    assert typed.edition_page(fa, d, None)[0] == d / "leaf_0034.jpg"
+    undated = SimpleNamespace(edition_date=lambda folder: None)
+    assert typed.edition_page(undated, d, 34)[2].endswith("the edition has no date")
+
+
 def mephisto(clues, reads):
     built = []
 

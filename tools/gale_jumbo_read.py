@@ -792,7 +792,8 @@ def request_page(number, why, store=STORE):
     leads the reads, as a hintRedo does for the archive's editions). The next read's row has no mark, so it closes the
     request. Returns the request ({"id", "filer": "jumbo", "source": the page's name, "why"}), or None when no page was
     read for the number or it is already asked and not read since."""
-    rows = [r for r in load_ledger(store).values() if r.get("number") == number and r.get("date")]
+    # a row naming an edition folder (file_typed_pages) is no saved page of ours to read again
+    rows = [r for r in load_ledger(store).values() if r.get("number") == number and r.get("date") and "/" not in r["file"]]
     if not rows:
         return None
     row = max(rows, key=lambda r: bool(r.get("whole")))
