@@ -1416,6 +1416,11 @@ def one_letter_faults(puzzle, lone):
     return out
 
 
+#: How a preamble says that each letter's number goes in a cell of its own, so that lettered cells which meet are no run (Listener 2444).
+VALUES_IN_CELLS = re.compile(r"(?i)\b(?:values|integers|numbers)\s+are\s+to\s+be\s+(?:entered|placed)\s+(?:in|at)\b[^.]*\bcells\b"
+                             r"|\bin\s+each\s+(?:[\w-]+\s+){0,4}(?:circle|cell)s?\b[^.]{0,20}?\bis\s+to\s+be\s+(?:placed|entered)\s+a\b[^.]*\b(?:integer|number)\b")
+
+
 def lone_faults(puzzle):
     """What is wrong with `oneSquareLights`: some light is one square, each shut on both sides along its direction (so it
     is the whole of that run), and the page's numbers are filed, which show that such a square is a light, or its preamble
@@ -1429,8 +1434,9 @@ def lone_faults(puzzle):
     if puzzle.get("lightPaths") == "listed":   # the clue names its square, which no side shuts (Listener 1652)
         return out
     numbered = {(x, y): str(label) for y, row in enumerate(puzzle["squareLabels"]) for x, label in enumerate(row) if label}
-    if lone and len(lone) == len(puzzle["entries"]) and numbered == {(e["position"]["x"], e["position"]["y"]): str(e.get("label") or e["number"]) for e in puzzle["entries"]}:
-        return out   # every light is one square and each square prints its own number or letter: none begins a longer run (Listeners 2146, 2444)
+    if lone and len(lone) == len(puzzle["entries"]) and numbered == {(e["position"]["x"], e["position"]["y"]): str(e.get("label") or e["number"]) for e in puzzle["entries"]} \
+            and (not any("label" in e for e in puzzle["entries"]) or VALUES_IN_CELLS.search(puzzle.get("preamble") or "")):
+        return out   # every light is one square and each prints its own number, or the letter whose value the page says goes in it: none begins a longer run (Listeners 2146, 2444)
     run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
     if (puzzle.get("board") or {}).get("shape") == "tiles":   # its cells lie apart or meet as the board says, not as squares do
         run = {(way, (y, x)) for way, (y, x) in lone if tiles.goes_on(puzzle, (x, y), way)}
