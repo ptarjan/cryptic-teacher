@@ -472,6 +472,7 @@ ACQUISITION_BY_SOURCE = {
     # The other papers' Gale pages (gale_inbox.OTHERS, tools/gale_fetch.py), whose
     # url is the document's link.gale.com permalink (gale_docs.PERMALINK); every
     # paper file_archive_org_puzzles.py's Gale Papers file needs its row.
+    ("times", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
     ("telegraph", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
     ("ftcryptic", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
     ("independent", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
