@@ -300,6 +300,7 @@ from apply_solution import (
     as_held,
     check_fill,
     check_geometry,
+    hint_proves,
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
@@ -2293,7 +2294,7 @@ def check_provenance(puzzle, flags):
     ourselves becoming indistinguishable from the setter's own answer key —
     which is a property of the corpus as a whole, and is only ever noticed if
     something sweeps the whole of it."""
-    for finding in provenance.check(puzzle):
+    for finding in provenance.check(puzzle, hint_proves):
         flags.append(("PROV", puzzle["id"], finding))
 
 

@@ -1519,6 +1519,10 @@ STANDS = {
     # person or a solve files and no read or join does. Every other puzzle takes the old path. Reasoned, not measured.
     "9edd72c0550719a0": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "b63883ccb3129dd8": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # provenance.check is handed apply_solution.hint_proves by puzzle_integrity, where disputed_square imported it: the same proof, asked of
+    # `solutions.disputed` alone, which no read or join writes. Reasoned, not measured.
+    "135a05c2dbfbfdfc": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "ca82fb0464e3bd17": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

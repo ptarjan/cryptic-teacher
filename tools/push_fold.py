@@ -171,12 +171,13 @@ def why_not(original, copy):
 
 def new_problems(base, commit, path):
     """What the puzzle at `path` has wrong in `commit` that it did not in `base`, by the checks a push goes through."""
+    import apply_solution
     import provenance
 
     checks = push_checks()
     return (checks.schema_problems(base, [path], commit) + checks.annotation_problems(base, [path], commit)
             + checks.date_problems(base, [path], commit)
-            + checks.puzzle_problems(base, [path], provenance.check, commit))
+            + checks.puzzle_problems(base, [path], lambda puzzle: provenance.check(puzzle, apply_solution.hint_proves), commit))
 
 
 def settle(base, tip, a, b, paths):

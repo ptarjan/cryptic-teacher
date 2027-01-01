@@ -640,6 +640,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
     if every line of it was taken and the file's provenance findings gain none. `squares` ({puzzle id: its
     `fullSquares`}) go in with them, each puzzle's as a row of its own; `get` fetches a slip's page in a test."""
+    import apply_solution
     squares = squares or {}
     rows = [*((pid, *SQUARES, f"{len(listed)} listed") for pid, listed in squares.items()), *rows]
     by_puzzle = {}
@@ -655,7 +656,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         lines = [r for r in items if r[1:3] != SQUARES]
         if pid in squares:
             puzzle[full_squares.KEY] = squares[pid]
-        before = set(provenance.check(puzzle))
+        before = set(provenance.check(puzzle, apply_solution.hint_proves))
         had = [key for key in ("hand", "workedOut") if (puzzle.get("solutions") or {}).get(key)]
         failed = False
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
@@ -687,7 +688,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         if why:
             out["refused"] += [(r, why) for r in items]
             continue
-        gained = set(provenance.check(puzzle)) - before
+        gained = set(provenance.check(puzzle, apply_solution.hint_proves)) - before
         if gained:
             out["refused"] += [(r, "provenance: " + "; ".join(sorted(gained))) for r in items]
             continue
@@ -1743,7 +1744,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if bad:
             out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
             continue
-        before = set(provenance.check(puzzle))
+        before = set(provenance.check(puzzle, apply_solution.hint_proves))
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)].replace("/", "")
@@ -1803,10 +1804,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             puzzle["solutions"]["workedOut"] = {**{lid: kept["by"] for lid in disputed_square.through(puzzle, (kept["x"], kept["y"]))}, **by}
         if figures:
             puzzle["solutions"]["figures"] = [{"x": x, "y": y, "read": "I"} for x, y in figures]
-        if kept and (why := disputed_square.fault(puzzle, kept)):    # asked here too: provenance.check reads no further in a file with no source
+        if kept and (why := disputed_square.fault(puzzle, kept, apply_solution.hint_proves)):    # asked here too: provenance.check reads no further in a file with no source
             out["refused"].append((pid, why))
             continue
-        gained = set(provenance.check(puzzle)) - before
+        gained = set(provenance.check(puzzle, apply_solution.hint_proves)) - before
         if gained:
             out["refused"].append((pid, "provenance: " + "; ".join(sorted(gained))))
             continue

@@ -14,6 +14,7 @@ import re
 import tempfile
 from pathlib import Path
 import _path  # puts tools/ on sys.path
+import apply_solution
 import disputed_square
 import file_archive_org_puzzles as archive
 import hand_answers as H
@@ -1131,7 +1132,11 @@ torn_marks = eric.get("solutions") or {}
 check("the file keeps each reading with its reader", [(r["by"], r["letter"], r["of"]) for r in (torn_marks.get("disputed") or {}).get("readings", [])]
       == [("d", "G", "square"), ("a", "C", "grid"), ("b", "G", "grid"), ("c", "G", "grid")])
 check("and marks each light through the square as worked out", torn_marks.get("workedOut") == {"1-across": "m", "2-down": "m"})
-check("which its evidence bears out", not any("disputed" in f or "workedOut" in f for f in provenance.check(eric)))
+check("which its evidence bears out", not any("disputed" in f or "workedOut" in f for f in provenance.check(eric, apply_solution.hint_proves)))
+unasked = [f for f in provenance.check(eric) if "disputed" in f]
+check("and which nobody takes without its proof", len(unasked) == 1 and "was not asked" in unasked[0])
+check("nor as unchanged where the annotation is another", not set(unasked) & {f for f in provenance.check(
+    {**eric, "solutions": {**torn_marks, "disputed": {**torn_marks["disputed"], "annotation": {}}}}) if "disputed" in f})
 check("a letter no reader gave is refused", "no reader read C" in disputed("GGO", readings=[]))
 check("one named only as an alternative is no reading", "no reader read C" in disputed("GGO"))
 check("a square the count settles is not in dispute", "leave none" in disputed("CCC", readings=[]))
@@ -1145,14 +1150,14 @@ cire["wordplay"]["parts"][0]["parts"][1]["gives"] = "IRA"
 check("so is an annotation that does not spell the answer", "does not prove ERIC" in disputed(annotation=cire))
 check("a light elsewhere is refused", "does not pass" in disputed(light="9-down"))
 check("a reading that makes a word too is refused", "EPIC stands too" in (disputed_square.fault(
-    eric, {**torn_marks["disputed"], "x": 1, "letter": "R", "readings": [{"by": "a", "letter": "R"}, {"by": "b", "letter": "P"}]}) or ""))
+    eric, {**torn_marks["disputed"], "x": 1, "letter": "R", "readings": [{"by": "a", "letter": "R"}, {"by": "b", "letter": "P"}]}, apply_solution.hint_proves) or ""))
 for what, change in (("an answer altered in the square", lambda p: p["entries"][0].update(solution="ERIG")),
                      ("a light not marked", lambda p: p["solutions"]["workedOut"].pop("2-down")),
                      ("a letter altered in the record", lambda p: p["solutions"]["disputed"].update(letter="G")),
                      ("readings that agree", lambda p: [r.update(letter="C") for r in p["solutions"]["disputed"]["readings"]])):
     bad = copy.deepcopy(eric)
     change(bad)
-    check(f"{what} is a fault", any("disputed" in f for f in provenance.check(bad)))
+    check(f"{what} is a fault", any("disputed" in f for f in provenance.check(bad, apply_solution.hint_proves)))
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

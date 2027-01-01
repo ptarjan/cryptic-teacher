@@ -1234,7 +1234,9 @@ def stamp(puzzle, tool):
 #
 # Called by puzzle_integrity.check_provenance. Returns findings as strings, the
 # shape every other check in that file returns.
-def check(puzzle):
+def check(puzzle, hint_proves=None):
+    """`hint_proves` is apply_solution's, which this layer may not import: with none handed in, a file with a disputed square
+    (solutions.disputed) is at fault, its proof not asked."""
     findings = []
     pid = puzzle.get("id")
     source = puzzle.get("source")
@@ -1330,7 +1332,7 @@ def check(puzzle):
         disputed = disputed_square.through(puzzle, (kept["x"], kept["y"]))
         if origin != "published":
             findings.append("solutions.disputed is a square of a printed answer key, and these answers are not one's")
-        elif why := disputed_square.fault(puzzle, kept):
+        elif why := disputed_square.fault(puzzle, kept, hint_proves):
             findings.append(f"solutions.disputed is not borne out: {why}")
         if left := sorted(set(disputed) - set(solutions.get("workedOut") or {})):
             findings.append(f"{', '.join(left)} run through the disputed square of the print, and solutions.workedOut does not mark them")
