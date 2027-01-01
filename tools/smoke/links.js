@@ -209,6 +209,8 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // are fixed words too: SELECT sits inside "selection" whatever the clue.
       ...[...appSrc.slice(appSrc.indexOf("const role = "), appSrc.indexOf("const chips = ", appSrc.indexOf("const role = ")))
         .matchAll(/return "([^"]*)"/g)].map(m => m[1]),
+      // The formula's last step and lead (formula.js): "→ grid entry (5)" is not a leak of DENT.
+      "grid entry",
       "minus", "inside", "with", "for", "moved", "made from", "letter", "letters", "definition", "answer"]
       .map(t => (t || "").replace(/[^A-Za-z]/g, "").toUpperCase()).filter(Boolean)
       // Longest first: a short piece ("definition", from the word list above)
@@ -260,6 +262,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
     assert(!spellsOut('<p class="muted">Nothing to tap in the clue for this step.</p>', ["CLUE"]) &&
       spellsOut('<p class="muted">Look for a clue.</p>', ["CLUE"]),
       "the app's fixed paragraphs are no leak of CLUE, and a paragraph it did not write is");
+    assert(!spellsOut('<span class="formula-word">then replacement → grid entry (5)</span>', ["DENT"]) &&
+      spellsOut('<span class="formula-word">a dent → grid entry (5)</span>', ["DENT"]),
+      "the formula's own \"grid entry\" is no leak of DENT, and the word itself is");
     assert(!spellsOut("<p><mark>to battle driven</mark></p>", ["RIVEN"], "to battle driven") &&
       spellsOut("<p>to battle driven: riven</p>", ["RIVEN"], "to battle driven") &&
       spellsOut("<p>driven</p>", ["RIVEN"], "to battle") && spellsOut("<p>riven</p>", ["RIVEN"], "all riven"),
