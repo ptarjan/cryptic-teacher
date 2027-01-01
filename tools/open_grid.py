@@ -109,7 +109,7 @@ BENT = ("touching", "own")
 #: The most paths, and the most steps to find them, that are listed for one line of a BENT page.
 BENT_MOST, BENT_STEPS = 400, 6000
 #: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
-TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips", "turns")
+TRACED = (None, "path", "points", "chess", "compass", "bends", *BENT, *RUNS, "quadrangle", "strips", "turns")
 #: The ways of a page whose diagram gives no line its place.
 EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined", "feet")
 #: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
@@ -585,7 +585,8 @@ def rows_traced(puzzle, words, paths):
         if not re.fullmatch(r"\d+,\d+( \d+,\d+)*", str(paths[cid])):
             out.append(f"{name}: its path is not squares as column,row with a space between: {str(paths[cid])[:40]!r}")
             continue
-        line, at = {**item, "solution": words[cid], "path": paths[cid]}, next(iter(first), None)
+        # A `bends` page's labels tell its clues apart, in no order of the squares (Listener 1430): no line starts at its label's.
+        line, at = {**item, "solution": words[cid], "path": paths[cid]}, None if way == "bends" else next(iter(first), None)
         if turned:
             run, word, why = turned_run(line, *turned[n][1:]) if all(turned[n]) else ([], [], "no number or no heading places it")
         elif way in STATED:
