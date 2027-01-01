@@ -3848,6 +3848,35 @@ def placed_alone(preamble, rows, numbers, clues):
         and numbers == {lights[int(k.split("-")[0]), k.split("-")[1]][0]: int(k.split("-")[0]) for k in named}
 
 
+def beside_perimeter_puzzle(fgl, laid, rows, lines, numbers, preamble):
+    """(the unsolved puzzle, {}, None) of a page whose loose clue `lines` and preamble account for its numbered lights, and
+    whose perimeter holds unclued entries of no number (unclued_counts.beside_perimeter, Listener 3612): its four sides are
+    `unnumbered`, and no line is theirs. Else (None, {}, why): the numbers run 1, 2, 3 ..., each on the start of one light off the
+    edge, and no light but the four whole sides is without one."""
+    import reconstruct_grid as rg
+    if laid["clues"] or [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)):
+        return None, {}, "unclued entries round the perimeter, and numbers or clues that are not its other lights'"
+    lights = rg.light_cells(rows)
+    sides = {lid: cells for lid, cells in lights.items() if cells[0][lid[1] == "down"] in (0, (len(rows[0]) if lid[1] == "down" else len(rows)) - 1)}
+    inner = {lid: cells for lid, cells in lights.items() if lid not in sides}
+    if len(sides) != 4 or any(len(cells) != len(rows[0] if way == "across" else rows) for (_, way), cells in sides.items()):
+        return None, {}, "the perimeter's unclued entries do not lie along four whole sides of the grid"
+    if sorted(cells[0] for cells in inner.values()) != sorted(numbers):
+        return None, {}, "the printed numbers are not each on the start of one light off the perimeter"
+    if why := unclued_counts.loose_misfit(preamble, lines, [len(cells) for cells in inner.values()]):
+        return None, {}, why
+    puzzle, last = fgl.build({**laid, "clues": {}}, rows), len(numbers)
+    under = {f"{n}-{way}": last + k for k, ((n, way), _) in enumerate(sorted(sides.items(), key=lambda s: (s[0][1], s[1][0])), 1)}
+    for e in puzzle["entries"]:
+        lid = held_copies.light_of(e)
+        number, way = lid.split("-")
+        e.update({"number": under.get(lid) or numbers[lights[int(number), way][0]], "clue": {"lines": []}, **({"unnumbered": True} if lid in under else {})})
+    puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
+    puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True,
+                   "offGrid": [dict(line) for line in lines]})
+    return puzzle, {}, None
+
+
 def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, seen=None, edges=None):
     """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose clue `lines` go where
     they fit, among lights it prints no number for: its numbers run 1, 2, 3 ... on light starts, each a clued light's, and
@@ -3864,6 +3893,8 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     lights = rg.light_cells(rows)
     if OVERLAPPING.search(preamble or "") and set(numbers) - {cells[0] for cells in lights.values()}:
         return overlapping_puzzle(fgl, laid, rows, lines, numbers, preamble)
+    if unclued_counts.beside_perimeter(preamble) is not None:
+        return beside_perimeter_puzzle(fgl, laid, rows, lines, numbers, preamble)
     if ([numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1))
             and not placed_alone(preamble, rows, numbers, clues)) \
             or set(numbers) - {cells[0] for cells in lights.values()}:

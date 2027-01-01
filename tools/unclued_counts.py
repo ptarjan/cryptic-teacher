@@ -111,10 +111,24 @@ def groups_said(text):
     return said[0] if len(said) == 1 and said[0][0] == said[0][1] + said[0][2] else None
 
 
+#: Unclued entries run round the edge, whose sides the page prints no number for, and others that stand among its numbered
+#: lights ("six unclued entries in the clockwise perimeter, together with the three other unclued entries", Listener 3612).
+PERIMETER_BESIDE = re.compile(rf"\b{COUNT}\s+un-?clued\s+{LIGHTS}\s+in\s+the\s+(?:clockwise\s+)?perimeter,?\s+together\s+with\s+(?:the\s+)?"
+                              rf"{COUNT}\s+other\s+un-?clued\s+{LIGHTS}\b", re.IGNORECASE)
+
+
+def beside_perimeter(preamble):
+    """How many of its numbered lights a PERIMETER_BESIDE `preamble` leaves unclued, or None."""
+    said = PERIMETER_BESIDE.search(" ".join(str(preamble or "").split()))
+    return number(said[2]) if said else None
+
+
 def unclued_said(text):
     """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
     if (total := counted_in_parts(text)) is not None:
         return total, None
+    if (beside := beside_perimeter(text)) is not None:
+        return beside, None
     counts = {number(next(g for g in m.groups() if g)) for m in unclued_matches(text)}
     if not counts and (ways := {m.group(2).lower(): number(m.group(1)) for m in WAY_COUNT.finditer(text)}):
         counts = {sum(ways.values())}
@@ -146,7 +160,10 @@ def lines_said(text, headings):
 def unclaimed_sizes(puzzle):
     """The lengths of the lights a page of loose clue lines has no clue for at a number: each `unnumbered` one, and each
     whose number is printed with no clue, but for a linked answer's further lights, which its leader's clue is for. A
-    light of `halvedLights` is two lines' lights and a square between them."""
+    light of `halvedLights` is two lines' lights and a square between them. Where the sides of the grid are what has no
+    number (beside_perimeter), they are its numbered lights."""
+    if beside_perimeter(puzzle.get("preamble")) is not None:
+        return [e["length"] for e in puzzle["entries"] if "unnumbered" not in e]
     tails = {k for e in puzzle["entries"] for k in e.get("group") or ()}
     halves = set(puzzle.get("halvedLights") or ())
     return [part for e in puzzle["entries"] if "unnumbered" in e or (e.get("clue") or {}).get("missing")
@@ -283,11 +300,35 @@ def as_said(preamble, lines):
     return [{**{k: v for k, v in line.items() if k != "clue"}, **said, "clue": line["clue"]} for line in lines] if said else lines
 
 
+#: The heading of a section of clue lines whose answers are all of one length ("7-LETTER WORDS", Listener 1190).
+HEADED_LONG = re.compile(rf"{COUNT}[\s-]+letter\s+words?\W*", re.IGNORECASE)
+
+
+def headed_sizes(lines):
+    """The length each of the clue `lines` has by the heading it stands under (HEADED_LONG), or [] where a line prints a
+    count of its own or stands under no such heading."""
+    out, size = [], None
+    for line in lines:
+        if line.get("heading"):
+            size = (said := HEADED_LONG.fullmatch(line["heading"].strip())) and number(said[1])
+        if not size or enumeration.counts((line.get("clue") or {}).get("enumeration") or ""):
+            return []
+        out.append(size)
+    return out
+
+
+def one_change(altered):
+    """How many letters every light is longer than the count printed for it, by the page's counts_altered row, where that
+    is one number for all of them (two fewer on Listener 3729); else None."""
+    rules = {rule for way in ("across", "down") for rule in altered[way]} if altered and altered["changed"] is altered["most"] is None else set()
+    return rules.pop() if len(rules) == 1 and isinstance(next(iter(rules)), int) else None
+
+
 def spare_twos(preamble, lines):
     """Whether a page may leave its runs of two squares with no clue and say nothing of them, so that its clue `lines` are
-    to account for every longer light: each line prints a count and none is 2, or the preamble counts the lights left
+    to account for every longer light: each line prints a count, or has one by its heading, and none is 2, or the preamble counts the lights left
     unclued by the columns at the grid's sides (EDGE_COLUMNS) and no line prints a count."""
-    counts = [sum(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) for line in lines]
+    counts = headed_sizes(lines) or [sum(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) for line in lines]
     return all(counts) and 2 not in counts or not any(counts) and bool(EDGE_COLUMNS.search(" ".join(str(preamble or "").split())))
 
 
@@ -557,7 +598,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     every line or on none, is the length of a light, all the lights where none is unclued, unless the preamble says it counts
     the word clued and another is entered (COUNTS_THE_CLUED). Where it speaks of unclued
     lights and gives no number, they are those left over, which the lines' own counts, each the length of a light, bear
-    out. `altered`, the page's counts_altered row, says how many of those counts are not their light's."""
+    out. `altered`, the page's counts_altered row, says how many of those counts are not their light's, or by how much
+    every one of them is off it (one_change)."""
     if lines and word_squares(preamble) and (all(line.get("bothWays") for line in lines) or all(line.get("noAnswer") for line in lines)):
         return squares_misfit(preamble, lines, sizes)
     if lines and all(line.get("noAnswer") for line in lines):
@@ -651,6 +693,10 @@ def loose_misfit(preamble, lines, sizes, altered=None):
         return "some clue lines print a count and some none, or beside one the preamble gives"
     if not size and OTHER_ENTERED.search(text) and COUNTS_THE_CLUED.search(text):
         return None
+    if not size and not any(counts):
+        counts = headed_sizes(lines) if len(lines) == len(answers) else []
+    if counts and (change := one_change(altered)):
+        counts, altered = [count + change for count in counts], None
     wanted = Counter([size] * (len(answers) * each) if size else filter(None, counts))
     if (odd := (wanted - Counter(sizes)).total()) and not (altered and odd <= (altered["changed"] or altered["most"] or len(answers))):
         return "the lengths of the lights with no clue are not the counts of the clue lines"

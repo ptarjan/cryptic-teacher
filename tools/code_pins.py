@@ -1399,6 +1399,10 @@ STANDS = {
     # board whose preamble has those words (Listener 3050) reads any different, and no scan does.
     "c98bbbf1b3a7cc7b": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "efac9df6cd1b5d64": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Three counts of loose clue lines (unclued_counts.headed_sizes, one_change, beside_perimeter): asked only of a typed page
+    # whose clues have no numbers, never of a scan.
+    "810066201028ea96": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "1fbdf7abf8ffdf8a": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

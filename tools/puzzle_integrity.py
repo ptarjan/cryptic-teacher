@@ -1451,7 +1451,14 @@ def no_number_faults(puzzle):
     lines = puzzle.get("offGrid") or []
     # in running text no light has a clue of its own, numbered or not
     running = puzzle.get("runningClues") is True and all(line.get("noAnswer") for line in lines)
-    if not by_letter:
+    beside = not by_letter and unclued_counts.beside_perimeter(puzzle.get("preamble")) is not None
+    if beside:      # the lines are its numbered lights', and its sides have no number (Listener 3612)
+        height, width = len(names), max(map(len, names))
+        out = [f"{entry_id(e)}: the perimeter's sides, and no other light, are `unnumbered`, and every clue is `lines`" for e in puzzle["entries"]
+               if (side := e["length"] == (width if e["direction"] == "across" else height)
+                   and (e["position"]["y"] in (0, height - 1) if e["direction"] == "across" else e["position"]["x"] in (0, width - 1)))
+               != ("unnumbered" in e) or "lines" not in (e.get("clue") or {})]
+    elif not by_letter:
         out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
                for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))
                and not left_out_of_a_line(e, lines)]
