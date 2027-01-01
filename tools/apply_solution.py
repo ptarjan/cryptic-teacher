@@ -1939,6 +1939,62 @@ def check_spelt(puzzle, fill, defs, froms, cells, rejects=None, skip=()):
     return problems
 
 
+def _spelt_back(words, size, clues):
+    """The strings of `size` letters that `words` spell read backwards: a known reversal indicator, with at most one word more
+    after it ("backward appearance"), has nothing but JOINS on one side, and every word on the other is a reading `clues`
+    clues or more use, one of JOINS, or stands for itself if of three letters or fewer ("An animal of": ASS + OF)."""
+    found = set()
+    for i in range(len(words)):
+        for j in range(i + 1, min(i + 4, len(words)) + 1):
+            if " ".join(words[i:j]).upper() not in _held_indicators("reversal"):
+                continue
+            for end in {j, min(j + 1, len(words))}:
+                for said, other in ((words[:i], words[end:]), (words[end:], words[:i])):
+                    if not said or not JOINS.issuperset(other):
+                        continue
+                    runs = [{""}, *(set() for _ in said)]     # runs[k]: the letters so far once said[:k] are read
+                    for k, word in enumerate(said):
+                        if word in JOINS:
+                            runs[k + 1] |= runs[k]
+                        pieces = [(k + 1, word.upper())] if len(word) <= 3 else []
+                        pieces += [(m, piece) for m in range(k + 1, min(k + 3, len(said)) + 1)
+                                   for piece, n in _held_readings().get(" ".join(said[k:m]).upper(), {}).items()
+                                   if n >= clues and piece.isalpha()]
+                        for m, piece in pieces:
+                            runs[m] |= {run + piece for run in runs[k] if len(run) + len(piece) <= size}
+                    found |= {run[::-1] for run in runs[-1] if len(run) == size}
+    return found
+
+
+def check_turned(puzzle, fill, defs, froms, rejects=None, skip=()):
+    """Altered lights whose word the clue does not give, as problems: the clue's words, every one used, spell another listed
+    word of its length backwards (_spelt_back), and no known reading of them spells the `froms` word so (RASSE, entered ASSE, for
+    "An animal of backward appearance is a civet", which is FOSSA, entered OSSA). Both may mean the definition, and the
+    alteration hides which is meant, so the crossings are not asked: one that disagrees with the rival may be wrong too, as
+    two were there. Over 28 year folders of Listener, Genius and Azed puzzles it fires on 2 of 875 altered answers with a
+    published key, and on 8 of 7,098 of a model's.
+    `rejects`, entry id -> the other words (the fill's "notListed"), lets such an answer stand."""
+    problems, froms = [], dict(froms)
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        whole, d = held_letters(puzzle, froms.get(eid) or "", normalise), _fold(defs.get(eid) or "")
+        text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
+        if (eid in skip or len(whole) < 4 or whole == held_letters(puzzle, fill.get(eid) or "", normalise) or entry.get("group")
+                or not d or d not in text):
+            continue
+        words = re.findall(r"[a-z]+", text.replace(d, " ", 1).replace("'", ""))
+        rivals = {w for w in _spelt_back(words, len(whole), CHARADE_CLUES) if w in wordplay._lexicon_words()} - {whole}
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        if rivals - kept and whole not in _spelt_back(words, len(whole), 1):
+            named = ", ".join(sorted(rivals))
+            problems.append(
+                f"{eid}: the clue's words, read backwards, spell {named}, and no such spelling of {whole} is known. Reparse it: a "
+                f"word that only fits the definition is not proved, and short words (\"of\", \"to\") can be letters of the wordplay. If "
+                f"{named} means the definition, alter that instead, and doubt any crossing it breaks, first those with no "
+                f'wordplay. If {whole} has full wordplay, keep it and add "notListed": "{",".join(sorted(rivals))}" to the entry')
+    return problems
+
+
 def check_propped(puzzle, fill, defs, cells, rejects=None, skip=()):
     """Two crossing answers that may both be wrong, as problems: the preamble defines both (neither is given a definition),
     no word list here nor _known_words has either, and another letter where they cross makes one of them a listed word that
@@ -2189,6 +2245,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known, undefined_cells(puzzle, defs, agreed, settled))
     rest += check_spelt(puzzle, fill, defs, froms, agreed, kept.get("notListed"), settled)
+    rest += check_turned(puzzle, fill, defs, froms, kept.get("notListed"), settled)
     rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     rest += check_propped(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos

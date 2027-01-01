@@ -227,6 +227,21 @@ check("nor does one that leaves a word of the clue over", not spelt("SUAA", "ASU
 check("notListed lets the answer stand", not spelt("SUAA", "ASUA", rejects={"15-across": "ASUM"}))
 check("a solve's checks ask it of an altered light", "the clue's words spell ASUM" in "".join(apply_solution.fill_problems(
     river, {"15-across": "SUAA"}, {"15-across": "Sudanese river"}, froms={"15-across": "ASUA"})[2]))
+# listener-3265 FOSSA, entered OSSA, answered RASSE, entered ASSE: another civet, which the clue's words do not spell.
+civet = {**bore, "preamble": "Answers lose or gain a letter at either end.", "entries": [
+    {**bore["entries"][0], "length": 4, "clue": {"text": "An animal of backward appearance is a civet."}}]}
+back = lambda ans, whole, puzzle=civet, d="a civet", **kw: apply_solution.check_turned(
+    puzzle, {"15-across": ans}, {"15-across": d}, {"15-across": whole} if whole else {}, **kw)
+check("an altered answer is refused where the clue spells another word backwards, named", "FOSSA" in "".join(back("ASSE", "RASSE")))
+check("the word the clue spells backwards passes", not back("OSSA", "FOSSA"))
+check("an answer given no from is not asked", not back("ASSE", None))
+check("nor does a clue with no reversal indicator fire", not back("ASSE", "RASSE", {
+    **civet, "entries": [{**civet["entries"][0], "clue": {"text": "An animal of curious appearance is a civet."}}]}))
+check("nor one that leaves words over", not back("ASSE", "RASSE", {
+    **civet, "entries": [{**civet["entries"][0], "clue": {"text": "An animal of backward appearance drinking water is a civet."}}]}))
+check("notListed lets the answer stand", not back("ASSE", "RASSE", rejects={"15-across": "FOSSA"}))
+check("a solve's checks ask it", "read backwards, spell FOSSA" in "".join(apply_solution.fill_problems(
+    civet, {"15-across": "ASSE"}, {"15-across": "a civet"}, froms={"15-across": "RASSE"})[2]))
 # listener-1109 EISSEN, right but given without its "from": the whole clue defines NESSIE, and nothing in it says reversed.
 ness = lambda ans, text="Topical pet-name for northern lacustrine monster", **kw: apply_solution.check_backwards(
     {**hw, "entries": [{**hw["entries"][0], "length": 6, "clue": {"text": text, "enumeration": "6"}}]},
