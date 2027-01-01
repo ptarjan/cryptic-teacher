@@ -217,6 +217,24 @@ def test_a_folder_with_a_barred_grid_alone_is_a_reading_of_the_grid(tmp_path):
     assert got == {"grid1": rows, "grid2": rows}
 
 
+def test_a_barred_typing_counts_for_a_page_s_grid_as_a_blocked_one_does():
+    rows, lengths = BARRED, typed.lengths_of(BARRED)
+    clues = {k: (f"Clue {k}", str(n)) for k, n in lengths.items()}
+    two, blank = {"a": rows, "b": rows}, ["." * len(rows[0])] * len(rows)
+    assert typed.typed_grid(None, two, clues) == (rows, None)
+    assert typed.typed_grid(blank, two, clues) == (rows, None)  # our reader missed the bars
+    assert typed.typed_grid(rows, two) == (rows, None)
+    for said, say in (({"a": rows}, clues), (two, None), (two, {**clues, "99-down": ("x", "3")})):
+        assert typed.typed_grid(None, said, say)[0] is None, say
+        assert typed.typed_grid(blank, said, say)[0] is None, say
+    lit = __import__("reconstruct_grid").light_cells(rows)
+    entries = [{"direction": way, "length": len(cells), "position": {"x": cells[0][1], "y": cells[0][0]}}
+               for (_, way), cells in lit.items()]
+    fa = SimpleNamespace(trove_solution_ocr=SimpleNamespace(puzzle_grid=lambda copy_: blank))
+    held_rows = typed.held_rows(fa, {"bars": True, "entries": entries})
+    assert typed.typed_grid(held_rows, {"a": rows}) == (held_rows, None)
+
+
 def test_a_typed_grid_is_ours_or_two_readers():
     off = ["#" + ROWS[0][1:], *ROWS[1:]]
     assert typed.typed_grid(ROWS, {"a": ROWS, "b": off}) == (ROWS, None) and typed.typed_grid(ROWS, {}) == (ROWS, None)

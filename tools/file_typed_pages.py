@@ -2091,7 +2091,10 @@ def typed_grid(ours, typed, clues=None):
     grid, or one of two, equals it, or the one that outvotes it (`clues`: a reader's); without ours, the one two readers typed alike and that passes what our reader asks of
     a picture's (trove_grid: its size, no lone cell, one patch, a cell and its half-turn partner alike). Patches apart pass
     where nothing else is wrong (walled); the page's clues must then fill every light."""
+    import reconstruct_grid as rg
     import trove_grid
+    if any(map(rg.barred, typed.values())):
+        return typed_barred_grid(ours, typed, clues)
     if ours:
         if typed and ours not in typed.values() and (rows := outvoted(ours, typed, clues)):
             return rows, None
@@ -2111,6 +2114,36 @@ def typed_grid(ours, typed, clues=None):
     if rows != [r[::-1] for r in rows[::-1]] and not (walled(rows) and mirrored(rows)) and not lopsided(rows, clues):
         return None, "held: the typed grid is not half-turn symmetric"
     return rows, None
+
+
+def typed_barred_grid(ours, typed, clues=None):
+    """typed_grid of a barred page's typings: `ours` where a typed grid has its lights, else the one two readers typed
+    alike that the clues bear out, as a Mephisto's must (typed_bars: every light clued and counted, half-turn symmetric)."""
+    import reconstruct_grid as rg
+
+    def lit(rows):
+        return len(rows), len(rows[0]), {(way, tuple(cells)) for (_, way), cells in rg.light_cells(rows).items()}
+
+    if ours and any(lit(g) == lit(ours) for g in typed.values()):
+        return ours, None
+    return typed_bars(typed, clues or {})
+
+
+def held_rows(fa, copy_):
+    """The held `copy_`'s grid as rows, a barred one's with a bar before and after each light that a white square adjoins."""
+    rows = fa.trove_solution_ocr.puzzle_grid(copy_)
+    if not copy_.get("bars"):
+        return rows
+    out = [list(row) for row in rows]
+    for e in copy_["entries"]:
+        dx, dy = (1, 0) if e["direction"] == "across" else (0, 1)
+        mark = "r" if dx else "b"
+        x, y = e["position"]["x"], e["position"]["y"]
+        for at in (-1, e["length"] - 1):  # the square before the light, and its last
+            a, b = x + dx * at, y + dy * at
+            if 0 <= a and 0 <= b and b + dy < len(out) and a + dx < len(out[0]) and "#" not in (rows[b][a], rows[b + dy][a + dx]):
+                out[b][a] = mark if out[b][a] in (".", mark) else "+"
+    return ["".join(row) for row in out]
 
 
 def square_parts(diagrams):
@@ -10746,8 +10779,8 @@ def main(argv=None):
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
-        grids = blocks_of(pid) if pid in grid_told else {**blocks_of(pid),
-                                                       **(typed_grids(args.looks, stem_of[pid]) if args.looks else {})}
+        grids = blocks_of(pid) if pid in grid_told else {**bar_typings(args.readings, {}, stem_of[pid]),
+                                                       **(bar_typings(args.looks, {}, stem_of[pid]) if args.looks else {})}
         from fetch_puzzle import puzzle_path
         series, number = series_meta.parse_id(pid)
         day, like = day_of[pid], None
@@ -10767,7 +10800,7 @@ def main(argv=None):
         # is not it, the page is read afresh, and the typed grid must then be our reader's picture of it (new_copy)
 
         def differs():
-            kept = fa.trove_solution_ocr.puzzle_grid(json.loads(copy_at.read_text()))
+            kept = held_rows(fa, json.loads(copy_at.read_text()))
             rows, why = typed_grid(kept, grids, said)
             return bool(why) or rows != kept
         if held_copy and moved_out(pid, renamed) and differs():
@@ -10789,7 +10822,7 @@ def main(argv=None):
             if copy_.get("number") != page[1]["number"] or (copy_.get("source") or {}).get("acquiredBy") != fa.TOOL:
                 row["result"] = "gate: the held copy is not the ledger verdict's puzzle"
                 return
-            _, why = typed_grid(fa.trove_solution_ocr.puzzle_grid(copy_), grids)
+            _, why = typed_grid(held_rows(fa, copy_), grids)
         else:
             known = not_elsewhere(ledger_of.get(pid) or {}, number, dated_of(series), lambda e: fa.edition_date(fa.CACHE / e))
             if stale:
