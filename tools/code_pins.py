@@ -1006,6 +1006,10 @@ STANDS = {
     # what laptop_ocr.read_key and join_key answered on the commit before it.
     "9fe468dbcdfc6ac5": "84bf0504df22f05b",  # the readKey: laptop_ocr.read_key, warm_first
     "c2fbbe14f5a7deaa": "a0d1f757c0daea63",  # file_gale_listener's join_key
+    # ocr_clues.strays and bled let stand a doubled word and "solution to puzzle" in a clue seen printed
+    # (source_rows.seen_print). No PRINTED_LETTERS row held either before the edit (every row run through strays and
+    # PAGE_TEXT), so no kept read changes.
+    "3f31a21736205375": "e7b6b0b09aecc584",  # the readKey: laptop_ocr.read_key, warm_first
 }
 
 

@@ -1227,6 +1227,15 @@ def seen_print(text):
     return quotes.straight(text or "") in _seen_texts()  # a row typed with a curly apostrophe is these words
 
 
+def unmatched_row(pid, light, text):
+    """What to add to a refusal of the clue `text` of `light` where its PRINTED_LETTERS row holds other words, else "":
+    a row matches letter for letter, as the filer writes the clue, and one spelled otherwise changes nothing."""
+    row = PRINTED_LETTERS.get((pid, light))
+    if not row or seen_print(text):
+        return ""
+    return f"; its printed_letters row does not match: the row has {row[0]!r}, the filer writes {text!r}"
+
+
 def see_print(pid, light, text, why):
     """Count clue `text` of `light` as seen printed for the rest of this run: the filer's row for a clue a reader and a
     closer look typed alike, written to PRINTED_LETTERS once the page files."""

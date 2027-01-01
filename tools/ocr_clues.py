@@ -3848,11 +3848,14 @@ def bled(text, printed=()):
         return f"holds a clue number and text: {text[m.start():m.end() + 12].strip()!r}"
     m = PAGE_TEXT.search(text)
     # A count in brackets before a capital is also how a setter cites another light's answer ("(13) Cat and rabbit"):
-    # the clue's own words where it was seen printed. PAGE_TEXT's other words stay the page's.
-    if m and m.group().startswith("("):
+    # the clue's own words where it was seen printed. So are "solution to ... puzzle" with no number after it, which a
+    # clue says of itself ("imagine solution to puzzle"). PAGE_TEXT's other words stay the page's.
+    if m and (m.group().startswith("(") or m.group().lower().startswith("solution")):
         import source_rows  # lazy, as above
         if source_rows.seen_print(text):
-            m = next((n for n in PAGE_TEXT.finditer(text) if not n.group().startswith("(")), None)
+            m = next((n for n in PAGE_TEXT.finditer(text) if not (
+                n.group().startswith("(")
+                or n.group().lower().startswith("solution") and not re.match(r"\W*(?:no\b|\d)", text[n.end():], re.IGNORECASE))), None)
     if m:
         return f"holds the page's text: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
     m = HEADING_IN.search(text)
@@ -4829,6 +4832,12 @@ def typed_apart(text):
 FIGURE = re.compile(r"[\u00a3$\u20ac]?\d[\d,.]*")
 
 
+def printed_so(text):
+    """Whether a crop was seen to print the clue `text` letter for letter (source_rows.seen_print)."""
+    import source_rows  # not at the top: source_rows' imports come back round to this module
+    return source_rows.seen_print(text)
+
+
 def strays(text):
     """[(k, why)] for each whitespace token `text.split()[k]` of a voted clue
     that no print has there:
@@ -4860,7 +4869,7 @@ def strays(text):
         a, b = bare[k - 1], bare[k]
         if a.isalpha() and len(a) > 1 and a.lower() == b.lower() and raw[k - 1] == a and raw[k].startswith(b) \
                 and not (k == 1 and a[0].isupper() and b.islower()) \
-                and (pair_count(f"{a.lower()} {a.lower()}") or 0) < DOUBLE_FLOOR:
+                and (pair_count(f"{a.lower()} {a.lower()}") or 0) < DOUBLE_FLOOR and not printed_so(text):
             out.append((k, "a word doubled"))
     spaced = {k for i, j, _ in spaced_runs(raw) for k in range(i, j)}
     seen = set()

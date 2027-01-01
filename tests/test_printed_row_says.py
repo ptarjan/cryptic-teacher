@@ -38,6 +38,11 @@ def test_a_row_spelled_otherwise_says_so():
     assert source_rows.unmatched_row("listener-9999", "6-down", "Made-up words, one way") == ""
     assert source_rows.unmatched_row("listener-9999", "7-down", "Anything") == ""
 
+def test_read_after_its_head_is_a_pointer():
+    clues = {"33-down": ("Read after 51.", None)}
+    assert file_typed_pages.points_at("33-down", "51-down", clues)
+    assert not file_typed_pages.points_at("33-down", "4-down", clues)
+
 
 if __name__ == "__main__":
     _calls.run(globals())

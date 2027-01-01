@@ -1022,7 +1022,7 @@ def word_count_as_printed(said, sources):
 
 def needs_look(text):
     """Why a guard refuses clue `text` for what a print can itself set (a number, a count in brackets or a square bracket
-    inside it or after its last word, a lone letter, a space before a comma), so that only a crop seen to print it passes it
+    inside it or after its last word, a lone letter, a word twice running, a space before a comma), so that only a crop seen to print it passes it
     (source_rows.seen_print); else None. A quotation's spaced comma is a lost dash, which the write mends."""
     import ocr_clues
     if punctuation.spaced_commas(text) and not punctuation.quotation(text):
@@ -1032,7 +1032,7 @@ def needs_look(text):
     lone = ocr_clues.lone_printed(text)
     cited = enumeration.citing_end(text)
     return ocr_clues.bled(text) or cited is not None and f"its words end in ({cited}), a light's number" or next((f"{why}: {raw!r}" for raw, why in ocr_clues.suspect(text)
-                                         if why == "a stray letter" and raw not in lone), None)
+                                         if why == "a word doubled" or why == "a stray letter" and raw not in lone), None)
 
 
 def slip_mended(text):
@@ -6227,7 +6227,9 @@ def unwhole(fa, puzzle, unclued=(), waived=None):
                 bad.setdefault(lid, "no clue")
         elif odd := fa.suspect(clue["text"], printed=clue.get("asPrinted") or ()):
             bad.setdefault(lid, f"a word no list knows: {odd}")
-    return f"held: {bad}"[:400]
+    notes = "".join(source_rows.unmatched_row(puzzle.get("id"), held_copies.light_of(e), (e.get("clue") or {}).get("text") or "")
+                    for e in puzzle["entries"] if held_copies.light_of(e) in bad)
+    return f"held: {bad}"[:400] + notes
 
 
 #: "<id>\t<readers>", a line a page filed from typed clues with no reading of ours.
@@ -7594,10 +7596,11 @@ def points_back(head, lights, clues):
 
 
 def points_at(light, head, clues):
-    """Whether the typed line of `light` is only a pointer to `head`: "See" its number, or "See below." ("above") where
+    """Whether the typed line of `light` is only a pointer to `head`: "See" or "Read after" its number
+    (Listener 463), or "See below." ("above") where
     `head` is the next (last) clue of the same list ("35 rev. See below." over "37 & 35 rev.": Listener 279)."""
     text = clues.get(light, ("",))[0].strip()
-    if m := POINTER.fullmatch(text):
+    if m := POINTER.fullmatch(text) or re.fullmatch(r"\(?read after (\d+)\.?\)?\.?", text, re.IGNORECASE):
         return m.group(1) == head.split("-")[0]
     if not (m := re.fullmatch(r"\(?see (below|above)\)?\.?", text, re.IGNORECASE)):
         return False
