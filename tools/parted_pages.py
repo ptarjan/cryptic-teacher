@@ -30,6 +30,7 @@ Every reader types the page's files alike:
                   "clues lettered": it prints one list for all its diagrams, all typed in the .loose, and a clue says its
                   diagram: "- [10(A)] the clue (5)", "- [11(A), 17(A), 24(B)] the clue (5,3,4)" for a linked one, "- [17(A)]
                   See 11(A)"; "- [9] the clue (9; 9)", a number alone, is a clue for each of them run together (lay_lettered).
+                  "- [9(A)] (5)", a count and no words, as printed, is a light with no clue, which keeps the count.
                   "clues in order": it prints a list for each diagram and way, "# I: ACROSS", and no number: a clue for some of its
                   rows (columns), "- the clue", in the order they stand in, and it does not say which have none.
                   "clues loose": the lines are named by no light. "clues not entered": they name rows, columns and diagonals
@@ -80,6 +81,8 @@ LINKED = re.compile(r"(?:(?:&|and\b|,)\s*\d+(?:\s+(?:across|down)\b)?\s*)+\.(?=\
 LINK = re.compile(r"(\d+)(?:\s+(across|down))?")
 #: A light's name on a page of one list whose clues say their diagram: "24(A)".
 LETTERED = re.compile(r"(\d+)\s*\(([^()]+)\)")
+#: a clue that is its count and nothing else: "(5)", "(4,2)"
+COUNT_ALONE = re.compile(r"\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)")
 
 
 def read_parts(path):
@@ -343,7 +346,8 @@ def lay_lettered(lines, parts, may, size):
     line whose label says its diagram ("10(A)") is that light's own clue, and one that names further lights ("11(A), 17(A), 24(B)")
     has them, of any diagram, as its "group"; such a light has no line of its own or only a pointer ("See 11(A)"), and may be in
     the group of more than one. A line with a number alone is a clue for each light of that number and way, run together; a
-    light of it may be a further light of a group too.
+    light of it may be a further light of a group too. A line that is a count alone ("9A (5)", the FT's Christmas 1986) is a
+    light the page prints no clue for: it keeps the count, which must fill it as a clue's does.
     `may`, `size`: as lay_listed has them."""
     own, items, heading, under, way, tails, silent, run = {}, [], None, None, None, [], set(), set()   # `under`: the heading last written to `items`
     named = {p["name"]: p for p in parts}
@@ -363,10 +367,15 @@ def lay_lettered(lines, parts, may, size):
         if "heading" in line:
             heading, way = line["heading"], grid_parts.heading_way(line["heading"])
         label, clue = line.get("label") or "", cited(line["clue"])
+        if not clue.get("enumeration") and (only := COUNT_ALONE.fullmatch((clue.get("text") or "").strip())):
+            clue = {**clue, "text": "", "enumeration": re.sub(r"\s", "", only[1])}   # a typed line has its count on its words
         line = {**line, "clue": clue}
         said, count = f"[{label}] of {heading!r}", length_of(clue)
         if not way or line.get("noAnswer"):
             return None, None, f"the clue {said} is under no heading that says its way, or has no answer"
+        wordless = not (clue.get("text") or "").strip()
+        if wordless and not (count and LETTERED.fullmatch(label.strip())):
+            return None, None, f"the clue {said} has no words, and is not a count alone at one light"
         if label.isdigit():
             lights = may.get((label, way)) or []
             # two answers' counts add up; or the page prints one count once, the length of every diagram's light alike
@@ -389,7 +398,7 @@ def lay_lettered(lines, parts, may, size):
             return None, None, f"two clues {said} for one light"
         if count and count != (held := sum(size[at] for at in group)):
             return None, None, f"the clue {said} counts {count} letters, its lights have {held}"
-        own[group[0]] = {**clue, **({"group": group} if len(group) > 1 else {})}
+        own[group[0]] = {**clue, **({"group": group} if len(group) > 1 else {}), **({"noCluePrinted": True} if wordless else {})}
         tails += [(said, at) for at in group[1:]]
     for said, at in tails:
         if at in own and ("group" in own[at] or not re.match(r"see \d", own[at].get("text") or "", re.I)):
@@ -610,6 +619,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     bare |= {ids[at] for clue in own.values() for at in clue.get("group", ()) if at not in own and at not in together}
     given = {ids[at]: {**clue, "group": [ids[a] for a in clue["group"]]} if "group" in clue else clue
              for at, clue in own.items()} | {lid: {"text": "", "noCluePrinted": True} for lid in bare}
+    bare |= {ids[at] for at, clue in own.items() if clue.get("noCluePrinted")}  # printed as a count alone (lay_lettered)
     puzzle = fgl.build({**laid, "clues": given}, rg.shut(rows, runs + framed), rows, runs)
     if boxed:
         puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells]} for cells in fgl.boxed_lights(rows, boxed)]

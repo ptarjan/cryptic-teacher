@@ -2,9 +2,13 @@
 """Two diagrams under one list of clues, each clue saying its light ("clues lettered", parted_pages.lay_lettered): made-up
 lines laid onto made-up lights, and the pointers such a page prints ("See 24(A), 6(B)")."""
 import sys
+import tempfile
+from pathlib import Path
 
 from _check import indented as check, fails
 import _path  # puts tools/ on sys.path
+import file_gale_listener
+import file_typed_pages
 import groups
 import parted_pages
 import puzzle_io
@@ -36,6 +40,38 @@ check("a label naming two lights links them across diagrams",
 check("a light with no clue holds the page", "lights with no clue" in (lay(line("1", "one", "7"), line("5(A)", "top", "5"))[2] or ""))
 own, items, why = lay(line("1", "one : two", "7"), line("5(A)", "part of 1(B)'s plan", "5"), line("5(B)", "bottom five", "5"))
 check("a word naming a light of the page is kept as printed", own["across", (2, 0)].get("asPrinted") == ["1(B)'s"])
+own, items, why = lay(line("1", "one : two", "7"), line("5(A)", "", "5"), line("5(B)", "bottom five", "5"))
+check("a count alone leaves its light with no clue, and keeps the count", why is None
+      and own["across", (2, 0)] == {"text": "", "enumeration": "5", "noCluePrinted": True}
+      and "noCluePrinted" not in own["across", (10, 0)])
+check("a count alone that does not fill its light holds the page",
+      "counts 6 letters, its lights have 5" in (lay(line("1", "one : two", "7"), line("5(A)", "", "6"), line("5(B)", "x", "5"))[2] or ""))
+check("a count alone still on its words is the count",
+      lay(line("1", "one : two", "7"), line("5(A)", "(5)"), line("5(B)", "x", "5"))[0]["across", (2, 0)]["enumeration"] == "5")
+for bad in (line("5(A)", ""), line("5", "", "5"), line("5(A), 5(B)", "", "10")):
+    check(f"[{bad['label']}] with no words is no count alone at one light",
+          "has no words" in (lay(line("1", "one : two", "7"), bad, line("5(B)", "x", "5"))[2] or ""))
+
+# a whole page of two diagrams of one row: 1 across of A has a clue, that of B a count alone
+GRID = ["...", "###", "..."]
+TOLD = {"parts": [{"name": "A", "x": 0, "y": 0, "cols": 3, "rows": 1}, {"name": "B", "x": 0, "y": 2, "cols": 3, "rows": 1}],
+        "white": True, "clues": "lettered", "unclued": [], "unnumbered": False, "keys": {}, "shut": set(), "idle": 0, "spans": []}
+page, bare, why = parted_pages.parted_page(file_gale_listener, {"number": 1, "name": "", "date": "2000-01-01", "source": {"url": ""}, "clues": {}},
+                                           [line("1(A)", "Vehicle in front", "3"), line("1(B)", "", "3")], TOLD, GRID,
+                                           {(0, 0): "1", (2, 0): "1"}, None)
+check("a page files the count of a light printed with no clue", why is None and bare == {"2-across"}
+      and [e["clue"] for e in page["entries"]] == [{"text": "Vehicle in front", "enumeration": "3"}, {"enumeration": "3", "missing": True}])
+
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "x.loose").write_text("# Across\n- [1(A)] Vehicle in front (3)\n- [1(B)] (3)\n")
+    check("a count alone is filed as its light's count", file_typed_pages.unfiled_lines(page, {"one": Path(tmp)}, "x") is None)
+    uncounted = {**page, "entries": [page["entries"][0], {**page["entries"][1], "clue": {"missing": True}}]}
+    check("a count alone that is not filed is a line lost",
+          "2 loose clues typed, 1 filed" in (file_typed_pages.unfiled_lines(uncounted, {"one": Path(tmp)}, "x") or ""))
+
+check("two known words either side of an equals sign are print", file_typed_pages.equated("added to painter=rose queen") == ["painter=rose"])
+for text in ("added to painter=rqse queen", "added to pain:ter queen", "two = one and one", "painter= rose"):
+    check(f"{text!r} has none", file_typed_pages.equated(text) == [])
 
 for text, n in (("See 24(A)", 1), ("see 24(A), 6(B), and 11(B)", 3), ("See 5 across", 1)):
     check(f"{text!r} points at {n}", groups.is_pointer(text) and puzzle_io.leaders_named(text) == n)

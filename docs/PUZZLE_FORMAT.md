@@ -109,6 +109,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - `"some"` is a part that prints a number in a few squares alone (Listener 1892): its lights are called as those of a part that prints `"nothing"`.
   - `"letters"` is a part where the page has already entered a letter of the answers in some squares (Listeners 1487, 1508, 1613): each is one capital in `squareLabels`, its lights
     are called as those of a part that prints `"nothing"`, and a solution with another letter in such a square is refused.
+  - Under "clues lettered", a line printed as a count and no words ("9A (5)", ftcryptic 6208) is a light the page prints no clue for:
+    its clue is `missing` with the `enumeration`, which must equal the light's length, or the page is held.
   - Typed as `<id>.parts` beside the page's `<id>.grid` and `<id>.numbers`, by two readers alike (`tools/parted_pages.py` says how each line is written).
   - Two puzzles side by side may print one line for a clue of each, "(9:9)" the counts either side of its colon (ftcryptic 9566): a shared line, `answers: 2`, as above. The one clue that "spans both grids" is no such line but the clue of its light in the first part, its `group` the like-named lights of every part. Typed "spans 1 across" beside "clues shared".
   An `offGrid` line with `halved: true` (Listener 2641) is for the two lights of its name, one in each part: its one answer is split into equal halves, either half in either, and its count is the whole answer's.

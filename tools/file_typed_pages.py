@@ -7789,7 +7789,8 @@ def unfiled_lines(puzzle, folders, stem, table=None):
     # so are a page's whose labels are its lights' squares (run_lights.puzzle_body), or say which way each goes (back_lights)
     if "numberedParts" in puzzle or puzzle.get("coordinateNames") or run_lights.laid(puzzle) \
             or back_lights.said(puzzle.get("preamble")):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
-        filed += sum(bool(e["clue"].get("text")) for e in puzzle["entries"])
+        # a line that is a count alone is its light's count (parted_pages.lay_lettered)
+        filed += sum(bool(e["clue"].get("text") or e["clue"].get("missing") and e["clue"].get("enumeration")) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")
                  if not (held_copies.TYPED.match(held_copies.apart(line)) or FIGURES_ONLY.match(line) or LIST_HEAD.match(line)
@@ -8306,6 +8307,15 @@ def keep_printed(puzzle, alike):
             [raw for raw, why in fa.suspect(text, printed=clue.get("asPrinted") or ()) if why == "not a word"]
         if 0 < len(gone) <= 2:
             clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *gone]))
+
+
+def equated(text):
+    """The tokens of a clue that are words the paper set either side of an equals sign with no space, each word known
+    ("to painter=rose queen"): the sign is print, where a mark of any other kind inside a word, or a part no list knows, is not."""
+    import ocr_clues
+    sides = lambda raw: raw.strip(ocr_clues.EDGE).split("=")
+    return [raw for raw in text.split() if len(sides(raw)) > 1
+            and all(len(w) > 1 and w.isalpha() and ocr_clues.is_word(w.lower()) for w in sides(raw))]
 
 
 def misnamed_tail(head, clues, cells):
@@ -11711,6 +11721,9 @@ def main(argv=None):
                     odd = [raw for raw, no in fa.suspect(clue["text"], printed=clue.get("asPrinted") or ()) if no == "not a word"]
                     if 0 < len(odd) <= 2:
                         clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *odd]))
+                for clue in (e["clue"] for e in (*asked["entries"], *filed_as["entries"])):
+                    if summed := equated(clue.get("text") or ""):
+                        clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *summed]))
             why = (mark_page(pid, filed_as) or lost_print(listed, typings, preamble) or unwhole(fa, asked, bare)
                    or loose_suspect(fa, filed_as))
         if why:
