@@ -279,6 +279,53 @@ def squares_misfit(preamble, lines, sizes):
     return "the clue lines are not one for each word of the word squares, each with its count, nor one for each square"
 
 
+#: A preamble whose every clue line is two clues or more, for the lights its label names (several): "All lights which follow directly on
+#: one another after a bar or bars are given a composite clue" (Listener 1063); "the clues to each set of four corresponding lights are
+#: embedded ... in one Proverb" (1036); "the across and down clues have been linked together" (2610); "Clues are presented in pairs,
+#: 12A with 1D" (2456); "Each verse contains both a definition ... of three required words" (2144).
+COMPOSITE = re.compile(r"\blights\s+which\s+follow\s+directly\s+on\s+one\s+another\s+after\s+a\s+bar\s+or\s+bars\s+are\s+given\s+a\s+composite\s+clue\b", re.IGNORECASE)
+SET_OF = re.compile(rf"\bclues\s+to\s+each\s+set\s+of\s+{COUNT}\s+corresponding\s+lights\s+are\s+embedded\b", re.IGNORECASE)
+LINKED_TWO = re.compile(r"\bacross\s+and\s+down\s+clues\s+have\s+been\s+linked\s+together\b|\bclues\s+are\s+presented\s+in\s+pairs,\s+\d+A\s+with\s+\d+D\b",
+                        re.IGNORECASE)
+VERSE_OF = re.compile(rf"\beach\s+verse\s+contains\s+both\s+a\s+definition\b[^.]*?\bof\s+{COUNT}\s+required\s+words\b", re.IGNORECASE)
+NOT_THEIR_ORDER = re.compile(r"\border\s+of\s+the\s+clues\s+is\s+not\s+necessarily\s+that\s+of\s+the\s+lights\b", re.IGNORECASE)
+#: "The letters of the unclued lights 18 and 27A" (Listener 1036), and a setter who never wrote the clues of one way: "when he awoke to
+#: complete the Downs he found that Ximenes had solved the puzzle without them" (2144).
+UNCLUED_NAMED = re.compile(r"\bunclued\s+lights\s+(\d{1,2}[AD]?(?:(?:,\s*|\s+and\s+)\d{1,2}[AD]?)*)\b", re.IGNORECASE)
+WITHOUT_THE_DOWNS = re.compile(r"\bto\s+complete\s+the\s+Downs\s+he\s+found\s+that\s+\w+\s+had\s+solved\s+the\s+puzzle\s+without\s+them\b", re.IGNORECASE)
+NAME_OF_LIGHT = re.compile(r"(\d{1,2})([AD]?)", re.IGNORECASE)
+
+
+def several(preamble):
+    """What `preamble` says of clue lines that are each two clues or more for the lights their label names, or None: {"many": how many
+    a line has, None where it does not say; "ways": whether the label is a number across and then one down; "either": whether which
+    clue is whose is left to the solver}."""
+    text = " ".join(str(preamble or "").split())
+    if COMPOSITE.search(text):
+        return {"many": None, "ways": False, "either": bool(NOT_THEIR_ORDER.search(text))}
+    if said := SET_OF.search(text) or VERSE_OF.search(text):
+        return {"many": number(said[1]), "ways": False, "either": False}
+    return {"many": 2, "ways": True, "either": False} if LINKED_TWO.search(text) else None
+
+
+def several_named(label, rule):
+    """[(number, letter)] the lights that the `label` of a line names under the `several` `rule`, "1, 6", "10D, 1A, 46, 20D", or "12 1",
+    whose letters are then "a" and "d", as the page prints none; or None."""
+    found = [NAME_OF_LIGHT.fullmatch(piece) for piece in re.split(r",\s*|\s+", (label or "").strip(" ."))]
+    if len(found) < 2 or not all(found) or rule["many"] not in (None, len(found)):
+        return None
+    return [(int(m[1]), letter if rule["ways"] else m[2].upper()) for m, letter in zip(found, "ad" if rule["ways"] else found)]
+
+
+def said_unclued(preamble, lights):
+    """The ids of `lights` ("18-down") that `preamble` names as unclued, or as the way its setter never clued (WITHOUT_THE_DOWNS)."""
+    text, out = " ".join(str(preamble or "").split()), set()
+    if said := UNCLUED_NAMED.search(text):
+        for n, letter in NAME_OF_LIGHT.findall(said[1]):
+            out |= {light for light in lights if light.split("-")[0] == n and light.split("-")[1][0].upper() in (letter.upper() or "AD")}
+    return out | {light for light in lights if light.endswith("-down") and WITHOUT_THE_DOWNS.search(text)}
+
+
 def as_said(preamble, lines):
     """`lines` with `answers: 2` on each, where the preamble says each of as many clues is an across light's and a down
     light's (ACROSS_AND_DOWN, SIDE_BY_SIDE) or a pair of answers' (SUCCESSIVE_PAIRS), `answers: 3`, where it has three (THREE_LESS_ONE), `bothWays`, where its word is one of a

@@ -912,5 +912,29 @@ def test_lines_that_name_some_of_the_lights():
     assert typed.loose_uncounted(page) is None and typed.loose_uncounted({**page, "unclued": []})
 
 
+def test_a_line_that_is_a_clue_for_each_light_it_names():
+    several, named, unclued = unclued_counts.several, unclued_counts.several_named, unclued_counts.said_unclued
+    barred = ("All lights which follow directly on one another after a bar or bars are given a composite clue. "
+              "The order of the clues is not necessarily that of the lights.")
+    assert several(barred) == {"many": None, "ways": False, "either": True}
+    assert several(barred.split(". ")[0] + ".")["either"] is False
+    fours = ("The clues to each set of four corresponding lights are embedded, in their order, in one Proverb. "
+             "The letters of the unclued lights 18 and 27A are to be found.")
+    assert several(fours) == {"many": 4, "ways": False, "either": False}
+    verses = ("Each verse contains both a definition and a subsidiary indication of three required words. But when he awoke to complete "
+              "the Downs he found that Ximenes had solved the puzzle without them.")
+    assert several(verses)["many"] == 3
+    linked = several("To save space the across and down clues have been linked together.")
+    assert linked == several("Clues are presented in pairs, 12A with 1D, and so on.") == {"many": 2, "ways": True, "either": False}
+    assert several("Each clue is of two lights.") is None and several(None) is None
+    assert named("11, 32.", several(barred)) == [(11, ""), (32, "")] and named("12 1", linked) == [(12, "a"), (1, "d")]
+    assert named("10D, 1A, 46, 20D", several(fours)) == [(10, "D"), (1, "A"), (46, ""), (20, "D")]
+    assert [named(label, several(fours)) for label in ("1, 2, 3", "1", "x, 2, 3, 4", None)] == [None] * 4
+    assert unclued(fours, {"18-down", "27-across", "27-down", "8-down"}) == {"18-down", "27-across"}
+    assert unclued(verses, {"1-across", "2-down"}) == {"2-down"} and unclued(barred, {"1-across"}) == set()
+    assert typed.label_lights({"label": "12 1"}, several=linked) == [[(12, "a", None)], [(1, "d", None)]]
+    assert typed.label_lights({"label": "12"}, several=linked) is None
+
+
 if __name__ == "__main__":
     _calls.run(globals())

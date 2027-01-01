@@ -793,6 +793,10 @@ the two parts of the count are their squares in some order. The other clues are 
 Where every numbered clue is two, for two lights a half-turn apart in either order (Listener 3197, `tools/paired_pages.py`), each is such a
 line: `{"label": "1, 42", "clue": {"text": "...", "enumeration": "4;4"}, "answers": 2, "among": ["1-across", "42-across"]}`, typed
 `A 1 (1, 42) the two clues (4;4)` in `<id>.txt`. Its lettered clues, in `<id>.loose`, are for squares that make no light.
+Where the preamble says every line is several clues, one for each light its label names in turn (Listener 1036, 2144, 2610;
+`unclued_counts.several`), the line has those `lights`: `{"label": "12 1", "clue": {"text": "...", "enumeration": "7; 8"}, "answers": 2,
+"lights": [["12-across"], ["1-down"]]}`; where it says the order of the clues need not be the lights' (Listener 1063), they are its
+`among`. A light the preamble says is unclued has the clue `{"missing": true}`. Typed `- [12 1] the clues (7; 8)` in `<id>.loose`.
 A line's `cells` are the squares its answer fills where they are no light of the grid (`tools/line_squares.py`): `[{"x": 0, "y": 2}, ...]`,
 one straight run. The page prints the line's `label` in the first of them; with `jumbled: true`, where the preamble says so, in the
 middle one, and the letters go in an order the solver finds (3197's A to N, printed in the row that no clue is for: `marked`, off two
