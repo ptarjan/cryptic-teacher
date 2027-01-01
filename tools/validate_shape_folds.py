@@ -674,13 +674,15 @@ def selection_of_one_letter(tree):
     """A selection with an indicator over a one-letter word (reg<not until the fourth>([a])
     in everyman-4155 15d MEAN): choosing letters of "a" changes nothing, so the indicator was
     hung on the wrong word (it belongs to "round"). Cross-references ("22's", "K2") are not
-    one-letter words."""
+    one-letter words, and nor is a clue's letter in brackets, "(d)", that gives its whole answer (Listener 1571)."""
     n = 0
     for node in _walk(tree):
         parts = node.get("parts") or []
         if node.get("op") in wordplay.SELECT and node.get("indicators") and not node.get("unchecked") \
                 and len(parts) == 1 and isinstance(parts[0], dict) and "op" not in parts[0] \
-                and not re.search(r"\d", str(parts[0].get("words") or "")):
+                and not re.search(r"\d", str(parts[0].get("words") or "")) \
+                and not (re.fullmatch(r"\([a-z]{1,2}\)", str(parts[0].get("words") or ""))
+                         and len(wordplay.letters(parts[0].get("gives"))) > 1):
             n += len(wordplay.letters(parts[0].get("words"))) == 1
     return n
 

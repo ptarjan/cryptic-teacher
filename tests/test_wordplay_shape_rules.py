@@ -219,6 +219,8 @@ mean = {"op": "charade", "parts": [{"words": "Everyman", "gives": "ME"}, {"op": 
 check("a selection with an indicator over a one-letter word is counted (MEAN)", 1, v.wrong_role_indicators(mean))
 check("a selection over a longer word is not", 0, v.wrong_role_indicators(
     {"op": "first", "indicators": [{"text": "primarily"}], "parts": [{"words": "Guard", "gives": "G"}]}))
+check("nor one over a clue's bracketed letter that gives its answer (Listener 1571)", 0, v.wrong_role_indicators(
+    {"op": "first", "indicators": [{"text": "the start of"}], "parts": [{"words": "(d)", "gives": "NUREMBERG"}]}))
 subst = {"op": "substitution", "unchecked": True, "gives": "GULES", "parts": [
     {"words": "Guard", "gives": "G"}, {"words": "holds sway", "gives": "RULES"}]}
 check("an unchecked substitution of one end letter the pieces compute is verified", 0, len(v.unverified_unchecked(subst)))
