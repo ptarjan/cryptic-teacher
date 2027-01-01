@@ -57,6 +57,25 @@ def test_the_lengths_of_answer_and_entry_go_back_into_the_words():
         assert puzzle["entries"][0]["clue"].get("pairedCount") is marked, text
 
 
+def test_the_score_of_the_last_guess_is_no_count():
+    says = "In this puzzle, every six-letter word is clued by four guess-words, each given its respective score."
+    guesses, plain = ("LATEST (4,2) GRAFTS (3,1) CRANED", "3,0"), ("Simple American machine", "8")
+    def read(preamble, clue):
+        said = {"opus": {"1-across": clue, "2-down": plain}}
+        typed.scores_not_counts(said, [says, preamble])
+        assert said["opus"]["2-down"] == plain
+        return said["opus"]["1-across"]
+    assert read(says, guesses) == ("LATEST (4,2) GRAFTS (3,1) CRANED (3,0)", None)
+    assert read("Every word is clued normally.", guesses) == guesses
+    for other in (("LATEST (4,2) GRAFT (3,1) CRANED", "3,0"), ("LATEST (4,2) GRAFTS (3,1) CRANED", "6"),
+                  ("LATEST (4,2) GRAFTS (3,1) CRANED", "7,0"), ("LATEST (4,2) grafts CRANED", "3,0"), ("CRANED", "3,0")):
+        assert read(says, other) == other, other
+    for preamble, marked in ((says, True), ("Another.", None)):
+        puzzle = {"preamble": preamble, "entries": [{"clue": {"text": "LATEST (4,2) CRANED (3,0)"}}]}
+        typed.totals_marked(puzzle)
+        assert puzzle["entries"][0]["clue"].get("pairedCount") is marked
+
+
 def test_a_digit_total_is_marked_so_the_writer_keeps_it():
     def marked(preamble, **clue):
         puzzle = {"preamble": preamble, "entries": [{"clue": clue}]}

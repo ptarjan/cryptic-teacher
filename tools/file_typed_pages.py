@@ -1688,6 +1688,29 @@ def totals_not_counts(readings, preambles, says=DIGIT_TOTALS):
         said.update({k: (f"{text} ({count})", None) for k, (text, count) in said.items() if count})
 
 
+#: The page's own word that a clue is guesses at its answer, each with its score ("clued by four guess-words, each given its
+#: respective score"), and such a clue, its last score taken for a count: "LATEST (4,2) GRAFTS (3,1) CRANED".
+GUESSES = re.compile(r"\bclued by [a-z]+ guess(?:es|-?words)\b[^.]*\bscores?\b")
+SCORED = re.compile(r"(?:[A-Z]+ \(\d, ?\d\) )+[A-Z]+")
+#: The same whole, as it is filed.
+SCORED_WHOLE = re.compile(rf"{SCORED.pattern} \(\d, ?\d\)")
+
+
+def scores_not_counts(readings, preambles):
+    """`readings` ({name: {light: (text, count)}}), changed in place: where the `preambles` all say a clue is guess-words each
+    with its score (GUESSES), the last score of a clue that is nothing else (SCORED) goes back into the words and is no count
+    (Listener 2897). The guesses of one clue must be of one length, and no score above it."""
+    if not preambles or not all(GUESSES.search(" ".join((p or "").split())) for p in preambles):
+        return
+    for said in readings.values():
+        for light, (text, count) in said.items():
+            whole = f"{text} ({count})"
+            if count and SCORED_WHOLE.fullmatch(whole):
+                size = {len(word) for word in re.findall(r"[A-Z]+", whole)}
+                if len(size) == 1 and all(int(n) <= min(size) for n in re.findall(r"\d", whole)):
+                    said[light] = whole, None
+
+
 def counting_others(preamble, forms, lists):
     """The lights whose clues count other words than their own (source_rows.ITALICS_COUNT_OTHERS), of a page whose typed `forms`
     (typed_forms.taken) put the whole clue in italics, its label ("(24, 41A)", unlabelled) aside; `lists`: each reader's
@@ -6740,9 +6763,10 @@ def seen_brackets(puzzle):
 
 def totals_marked(puzzle):
     """Mark `pairedCount` on each clue ending in a bracketed figure where the preamble says the closing bracket is the
-    answer's digit total (DIGIT_TOTALS), or its two figures the lengths of answer and entry (settled_grid.ANSWER_ENTRY): no
+    answer's digit total (DIGIT_TOTALS), or its two figures the lengths of answer and entry (settled_grid.ANSWER_ENTRY) or a guess's score (GUESSES): no
     writer then cuts it as a count left on the words (Listener 3652's "(2)")."""
-    for says, closing in ((DIGIT_TOTALS, r" \(\d\)$"), (settled_grid.ANSWER_ENTRY, r" \(\d+, ?\d+\)$")):
+    for says, closing in ((DIGIT_TOTALS, r" \(\d\)$"), (settled_grid.ANSWER_ENTRY, r" \(\d+, ?\d+\)$"),
+                          (GUESSES, rf"^{SCORED_WHOLE.pattern}$")):
         for e in puzzle["entries"] if says.search(puzzle.get("preamble") or "") else ():
             if "enumeration" not in (clue := e.get("clue") or {}) and re.search(closing, clue.get("text") or ""):
                 clue["pairedCount"] = True
@@ -12592,6 +12616,7 @@ def main(argv=None):
         for said in (readings, looks):
             told = [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]
             totals_not_counts(said, told)
+            scores_not_counts(said, told)
             if pid in grid_told:  # settled_grid.entry_counts has held the second number of each to its light
                 totals_not_counts(said, told, settled_grid.ANSWER_ENTRY)
         cited = cited_not_counts({**{("typed", n): c for n, c in readings.items()}, **{("look", n): c for n, c in looks.items()}},
@@ -12747,6 +12772,7 @@ def main(argv=None):
                                      forms_of.get(pid), lists)
             lists = [{k: (text, None if k in others else n) for k, (text, n) in clues.items()} for clues in lists]
             cited_not_counts({n: c or {} for n, c in enumerate(lists)}, line)
+            scores_not_counts(dict(enumerate(lists)), [told])
             seen_bare = set(seen_rows().get(pid) or ()) if pid in looked_twice() else set()  # two saw the page print no clue for it
             seen_bare |= unlisted_lights(pid, lists) if stem.startswith("mephisto-") else set()
             seen_bare |= set((told_of.get(pid) or {}).get("silent") or ())  # told so: a link's tail the page prints no line for
