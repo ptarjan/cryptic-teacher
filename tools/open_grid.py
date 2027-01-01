@@ -42,14 +42,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3220,6 +3220,69 @@ def snakes_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: What a `chain` page (Listener 1403) says of its one chain: the numbers of the squares it begins and ends at.
+CHAIN = re.compile(r"\bchain\s+beginning\s+at\s+square\s+(\d+),?\s+proceeding\s+clockwise,?\s+and\s+culminating\s+at\s+square\s+(\d+)", re.I)
+
+
+def chain_faults(puzzle):
+    """What is wrong with a `chain` page, solved or not: its preamble says CHAIN, so the chain is the one spiral that goes clockwise
+    from the first square it names, a corner, to the second. A line with a number is a light of the chain, and one named by two
+    squares, "3-2", runs straight from the first to the second. Once solved, the chain's answers fill the spiral one after
+    another, in an order the page does not give. So the proof (unproved) pays for that order, against the letters the other
+    lines, which the page lays, put in the chain."""
+    said = CHAIN.search(preamble_grants.stated(puzzle))
+    if not said:
+        return ["openGrid chain: the preamble does not say which squares the clockwise chain begins and ends at"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid chain: takes no `{odd[0]}`"]
+    size = cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    printed = {m["text"]: (m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("text")}
+    turn = {(0, 0): (1, 0), (cols - 1, 0): (0, 1), (cols - 1, rows - 1): (-1, 0), (0, rows - 1): (0, -1)}
+    start = printed.get(said[1])
+    spiral = next((run for run in spirals(size) if run[0] == start and run[1] == moved(start, turn[start])), None) if start in turn else None
+    if not spiral or printed.get(said[2]) != spiral[-1]:
+        return [f"openGrid chain: no clockwise spiral runs from the square numbered {said[1]} to the one numbered {said[2]}"]
+    chain, straight = [], []
+    for k, (_, item) in enumerate(off_grid(puzzle), 1):
+        label = (item.get("label") or "").strip()
+        if label.isdigit():
+            chain.append((k, int(label), item))
+            continue
+        ends = [printed.get(n) for n in label.split("-")]
+        if len(ends) != 2 or None in ends or ends[0] == ends[1] or (ends[0][0] != ends[1][0] and ends[0][1] != ends[1][1]
+                                                                  and abs(ends[1][0] - ends[0][0]) != abs(ends[1][1] - ends[0][1])):
+            return [f"openGrid chain: line {k}: its label is neither a number nor two numbered squares in one straight line"]
+        (x, y), (u, v) = ends
+        far = max(abs(u - x), abs(v - y))
+        straight.append((k, item, [(x + (u - x) // far * i, y + (v - y) // far * i) for i in range(far + 1)]))
+    if not straight or sorted(n for _, n, _ in chain) != list(range(1, len(chain) + 1)):
+        return ["openGrid chain: its lines are the chain's, numbered 1, 2, 3 ..., and those named by two squares"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for _, item in off_grid(puzzle)):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    runs_, out = {}, []
+    for k, item in [*((k, item) for k, _, item in chain), *((k, item) for k, item, _ in straight)]:
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        runs_[k] = run
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid chain: line {k}: {word or 'no answer'} does not read along its `path`")
+    out += [f"openGrid chain: line {k}: {item.get('solution')} does not run from the first square its label names to the second"
+            for k, item, run in straight if runs_[k] != run]
+    if out:
+        return out
+    where = {sq: i for i, sq in enumerate(spiral)}
+    order = sorted(chain, key=lambda one: where[runs_[one[0]][0]])
+    if [sq for k, _, _ in order for sq in runs_[k]] != spiral:
+        return ["openGrid chain: the chain's answers, one after another, do not fill the spiral clockwise"]
+    crossed = {sq for _, _, run in straight for sq in run}
+    words = [item["solution"] for _, _, item in chain]
+    own = [log2(sum(len(other) == len(item["solution"]) and all(a == b for a, b, sq in zip(other, item["solution"], runs_[k])
+                                                               if sq in crossed) for other in words)) for k, _, item in chain]
+    return unproved([f"{n} {item['solution']}" for _, n, item in chain], [runs_[k] for k, _, _ in chain],
+                    sum(log2(i) for i in range(2, len(chain) + 1)), own, [run for _, _, run in straight])
+
+
 #: What a `golf` page (Listener 4211) has to say, each with the words that say it.
 GOLF_WORDS = {
     "the greens are shown as circles": re.compile(r"\bgreens\s+are\s+shown\s+as\s+circles\b", re.I),
@@ -4362,6 +4425,8 @@ def faults(puzzle):
         return out or bishop_faults(puzzle)
     if way_of(puzzle) == "golf":
         return out or golf_faults(puzzle)
+    if way_of(puzzle) == "chain":
+        return out or chain_faults(puzzle)
     if way_of(puzzle) == "elbow":
         return out or elbow_faults(puzzle)
     if way_of(puzzle) == "superimposed":

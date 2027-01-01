@@ -2549,6 +2549,24 @@ def test_two_bishops_answer_each_clue_going_down_and_up():
         assert any(why in said for said in open_grid.faults(wrong)), why
 
 
+def test_a_chain_fills_one_clockwise_spiral_and_other_lines_join_numbered_squares():
+    """Listener 1403: the chain's order is the solver's, and the straight lines the page lays check it."""
+    def page(chain=(("ABC", "0,0 1,0 2,0"), ("DEF", "2,1 2,2 1,2"), ("GHI", "0,2 0,1 1,1")), **change):
+        marks = [{"x": x, "y": y, "text": n} for x, y, n in ((0, 0, "1"), (2, 0, "2"), (0, 2, "3"), (1, 1, "4"), (2, 2, "5"), (0, 1, "6"))]
+        lines = [*((str(n), word, path) for n, (word, path) in enumerate(chain, 1)),
+                 ("1-2", "ABC", "0,0 1,0 2,0"), ("6-4", "HI", "0,1 1,1"), ("3-5", "GFE", "0,2 1,2 2,2"), ("2-5", "CDE", "2,0 2,1 2,2")]
+        return {"preamble": "A chain beginning at square 1, proceeding clockwise, and culminating at square 4.", "openGrid": {"way": "chain"},
+                "dimensions": {"cols": 3, "rows": 3}, "marked": marks,
+                "offGrid": [{"label": n, "solution": word, "path": path} for n, word, path in lines],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "solution": word}
+                            for y, word in enumerate(("ABC", "HID", "GFE"))], **change}
+    assert open_grid.chain_faults(page()) == []
+    assert "does not say" in open_grid.chain_faults(page(preamble="A chain."))[0]
+    assert "no clockwise spiral" in open_grid.chain_faults(page(preamble="A chain beginning at square 1, proceeding clockwise, and "
+                                                                          "culminating at square 5."))[0]
+    assert any("does not fill the spiral" in why for why in open_grid.chain_faults(page(chain=(("ABC", "0,0 1,0 2,0"), ("DEF", "2,1 2,2 1,2")))))
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

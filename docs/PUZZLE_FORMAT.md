@@ -961,6 +961,11 @@ number is a hole, from beside the green before, straight or with one right-angle
 a line with a letter goes straight down that column. The preamble's count of squares on no hole must hold. Each line
 states its `path`.
 
+`{"way": "chain"}` (Listener 1403): the preamble has a chain begin at one numbered square, proceed clockwise and culminate
+at another, which is one spiral over the grid. The lines with a number are the chain's lights, in an order the page does not
+give, and fill it one after another. A line named by two squares (`3-2`) runs straight from the first to the second. The
+numbers are `marked`, and each line states its `path`.
+
 `{"way": "series"}` (Listener 3062): the preamble gives two starting pairs of series that add the previous two digits, and
 overlapping pairs of their digits name squares, read (x, y) and (y, x). The lines, in clue order, use up one of the four chains
 after another. The squares on no chain are as many as the preamble says. Each line states its `path`.

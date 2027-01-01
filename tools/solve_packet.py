@@ -338,6 +338,8 @@ OPEN_WAYS = {
                "other colour. Give the two end to end, the one going down first.",
     "series": "The lines take, in clue order, the squares that the preamble's digit series name in overlapping pairs, one chain "
               "after another. State each line's squares.",
+    "chain": "One clockwise spiral from the first numbered square to the middle holds the numbered lines' answers, end to end in an "
+             "order you find. A line named by two numbers runs straight from the first square to the second. State each line's squares.",
     "golf": "The grid is a golf course. A line with a number is a hole: from its tee (printed for 1 and 10, else beside the green "
             "before) straight or with one right-angle turn to a circled green, no two holes sharing a square. A line with a letter "
             "goes straight down that column. State each line's squares.",
