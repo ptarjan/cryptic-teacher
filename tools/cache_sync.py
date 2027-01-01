@@ -319,7 +319,8 @@ def land(zf, dest, dry=False, name=None, versions=None, artifact=None):
 
 def sync(name, dry=False):
     dest = CACHES[name]
-    if not (dest.parent / ".on-media-disk").exists() and not os.environ.get("CT_DOWNLOADS"):
+    # only a cache on the media disk has the marker beside it: jobs_root may be a local folder
+    if downloads.on_media(dest) and not os.environ.get("CT_DOWNLOADS") and not (dest.parent / ".on-media-disk").exists():
         print(f"{name}: {dest.parent} is not the media disk (unmounted?); nothing synced")
         return 1
     started = time.monotonic()
