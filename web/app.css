@@ -472,10 +472,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #grid .edge-line.thin { stroke-width: 1px; }
 #grid .edge-line.bar { stroke-width: 3px; }
 #grid .drawn-behind .dashed { stroke-dasharray: 7 5; }
-#grid :is(.drawn, .drawn-behind) :is(.f-black, .f-paper, .f-grey, .textured, text) { stroke: none; }
+#grid :is(.drawn, .drawn-behind) :is(.f-black, .f-paper, .f-grey, .f-tint, .textured, text) { stroke: none; }
 .f-black { fill: var(--cellfg); }
 .f-paper { fill: var(--cellbg); }
 .f-grey { fill: color-mix(in srgb, var(--cellbg) 72%, var(--cellfg)); }
+/* A pale shape printed on the squares: the shade of a shaded square, see-through so .hl and .sel still show. */
+.f-tint { fill: color-mix(in srgb, var(--cellfg) 18%, transparent); }
 #grid :is(.drawn, .drawn-behind) text { font-family: Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
 #grid .tile { stroke: var(--cellfg); }
 /* Art of more than plain lines stands on a sheet of the grid's paper, as wide as the art, so that its black is black in a

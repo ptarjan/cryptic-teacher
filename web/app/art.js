@@ -156,7 +156,7 @@ import { esc } from "./text.js";
   };
   // What draws one layer of art. `name` begins the ids of its textures, and `grain` makes them coarser on a grid whose
   // squares come out small on a phone.
-  function artist(name, grain = 1) {
+  function artist(name, grain = 1, off = "") {
     const tiles = new Map();
     const tile = (kind, angle = 45) => {
       const id = `${name}-${kind}${kind === "hatch" ? "-" + String(angle).replace(/[^\d]/g, "_") + (angle < 0 ? "n" : "") : ""}`;
@@ -175,19 +175,24 @@ import { esc } from "./text.js";
       const d = pathOf(it.lines), textured = s.fill in TEXTURES;
       const fill = !s.fill || part === "line" ? "" : `<path class="${textured ? "f-paper" : "f-" + s.fill}" d="${d}"/>` +
         (textured ? `<path class="textured" fill="${tile(s.fill, s.angle)}" d="${d}"/>` : "");
-      if (s.line === false || part === "fill") return fill;
+      // A `tint` is printed on the squares themselves: the whole shape is left off the `off` squares, printed white.
+      const kept = (svg) => (off && s.fill === "tint" ? `<g clip-path="url(#${name}-white)">${svg}</g>` : svg);
+      if (s.line === false || part === "fill") return kept(fill);
       const own = typeof s.width === "number";
       const drawn = (dd, dashed) => `<path class="${["edge-line", own ? "" : s.width || "", dashed ? "dashed" : ""].filter(Boolean).join(" ")}" d="${dd}"` +
         (own ? ` style="stroke-width:${f3(s.width * it.scale)}"` : ' vector-effect="non-scaling-stroke"') + "/>";
       const heads = s.arrow ? it.lines.map((l) => ({ closed: false, points: arrowHead(l.points) })) : [];
-      return fill + drawn(d, s.dashed) + (heads.length ? drawn(pathOf(heads)) : "");
+      return kept(fill + drawn(d, s.dashed) + (heads.length ? drawn(pathOf(heads)) : ""));
     }
     return {
       // `part`: "fill" or "line" alone, for a shape whose fill lies behind the squares and whose edge lies over them.
       draw: (s, part) => laid(s).map((it) => one(it, part)).join(""),
       // Paper over what a closed shape leaves outside it, for the corners its edge cuts off the squares.
       outside: (s) => `<path class="f-paper" fill-rule="evenodd" d="M-99-99H199V199H-99Z${laid(s).filter((it) => it.lines).map((it) => pathOf(it.lines)).join("")}"/>`,
-      defs: () => (tiles.size ? `<defs>${[...tiles.values()].join("")}</defs>` : ""),
+      defs: () => {
+        const white = off && `<clipPath id="${name}-white"><path clip-rule="evenodd" d="M-99-99H199V199H-99Z${off}"/></clipPath>`;
+        return tiles.size || white ? `<defs>${[...tiles.values()].join("")}${white}</defs>` : "";
+      },
     };
   }
 
@@ -271,7 +276,8 @@ import { esc } from "./text.js";
 
     const grain = grainOf(wide + both), svg = (cls, ink, inner) => (inner ? `<svg class="${cls}" viewBox="0 0 ${board ? wide.toFixed(3) : wide} ${board ? high.toFixed(3) : high}" ` +
       `preserveAspectRatio="none" aria-hidden="true">${ink ? ink.defs() : ""}${board ? `<g transform="translate(${from.map(f3).join(" ")})">${inner}</g>` : inner}</svg>` : "");
-    const under = artist(name + "-behind", grain), over = artist(name, grain);
+    const blanked = items.some((s) => s.fill === "tint") && p.blank ? cells(paper) + cells((x, y) => p.blank[y][x] === "s") : "";
+    const under = artist(name + "-behind", grain), over = artist(name, grain, blanked);
     // Where a shape's edge lies in front it cuts off the corners of the squares it crosses.
     const cut = (s, i) => {
       const lines = laid(s).flatMap((it) => it.lines || []);

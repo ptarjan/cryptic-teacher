@@ -7,8 +7,8 @@ const { pathToFileURL } = require("url");
 
 const STYLE = `svg{overflow:visible;fill:none;stroke:#000;stroke-width:2px}
 .edge-line{stroke-linejoin:round}.edge-line.thin{stroke-width:1px}.edge-line.bar{stroke-width:3px}.dashed{stroke-dasharray:7 5}
-.dot{stroke-width:7px;stroke-linecap:round}.f-black,.f-paper,.f-grey,.textured,text{stroke:none}.f-black,text{fill:#000}.f-paper{fill:#fff}
-.f-grey{fill:#bbb}.tile{stroke:#000}.slab{fill:#999;stroke:none}.rim{stroke-linecap:square}
+.dot{stroke-width:7px;stroke-linecap:round}.f-black,.f-paper,.f-grey,.f-tint,.textured,text{stroke:none}.f-black,text{fill:#000}.f-paper{fill:#fff}
+.f-grey{fill:#bbb}.f-tint{fill:#000;fill-opacity:.18}.tile{stroke:#000}.slab{fill:#999;stroke:none}.rim{stroke-linecap:square}
 text{font-family:Helvetica,Arial,sans-serif;font-weight:600;text-anchor:middle}.rule{stroke:#1669b5;stroke-width:1px;stroke-opacity:.35}
 .at{fill:#1669b5;font-size:11px;font-weight:400}.board-lines{stroke:#777;stroke-width:1px}.board-lines .thick{stroke:#000;stroke-width:3px}.board-lines text{font-size:.62px}`;
 const SQUARE = 40, EDGE = 30;

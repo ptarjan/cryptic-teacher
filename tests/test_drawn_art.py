@@ -122,6 +122,8 @@ for what, shape in (("a fill where there is no square", {**BOX, "points": [[4, 0
                     ("a heavy line outside", {"points": [[-1, -1], [7, -1]], "width": 0.5}),
                     ("a bar over the squares", {"points": [[0, 1.5], [4, 1.5]], "width": "bar"})):
     check(f"{what} passes", wrong(shape) == "")
+check("a tint may lie over letters, alone or in a group", wrong({"circle": [1.5, 1.5, 1.5], "fill": "tint"}) == ""
+      and wrong({"shapes": [{"circle": [1.5, 1.5, 1.5], "fill": "tint"}], "at": [0, 0]}) == "")
 flags = []
 puzzle_integrity.check_extra_cells({**puzzle({"grid": GRID, "drawn": [{**BOX, "fill": "grey"}]})}, flags)
 check("the puzzle checks ask", any("over the letter" in why for _, _, why in flags))
@@ -159,6 +161,8 @@ with tempfile.TemporaryDirectory() as tmp:
 # ---- the drawing laid beside the page
 svg = draw_art.drawing(MADE["glass"])
 check("a drawing has its squares, its rules and its art", svg.startswith("<svg") and svg.count('class="rule"') > 20 and "<pattern" in svg and "NaN" not in svg)
+tinted = draw_art.drawing({**puzzle({"grid": ["....", ".#..", "....", "...."], "drawn": [{"circle": [1.5, 1.5, 1.5], "fill": "tint"}]}), "blank": ["....", ".s..", "....", "...."]})
+check("a tint is drawn see-through and kept off the blank cells", 'class="f-tint"' in tinted and "clip-path=\"url(#art-white)" in tinted and 'H199V199H-99ZM1 1h1v1h-1Z"' in tinted)
 check("a board is drawn too", "board-lines" in draw_art.drawing(MADE["spider"]))
 with contextlib.redirect_stdout(io.StringIO()):
     try:

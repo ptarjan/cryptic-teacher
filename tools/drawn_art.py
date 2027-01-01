@@ -416,10 +416,10 @@ def faults(puzzle, white):
                 if at := next((at for x, y in points if (at := grid.square_at(x, y, 0.35))), None):
                     out.append(f"{name}: its edge runs through the letter of square {at}")
         else:
-            filled = [(ps, c) for one, lines, _ in parts if "fill" in one or {"words", "sign"} & set(one) for ps, c in lines if len(ps) > 2]
+            filled = [(ps, c) for one, lines, _ in parts if one.get("fill", "tint") != "tint" or {"words", "sign"} & set(one) for ps, c in lines if len(ps) > 2]
             if at := grid.under(filled):
                 out.append(f"{name}: a fill or words over the letter of {'a square' if at is True else f'square {at}'}: "
-                           "a shaded square is `marked`, and what lies behind the squares says so in `layer`")
+                           "a shaded square is `marked`, a pale shape under the letters is filled `tint`, and what lies behind the squares says so in `layer`")
         if layer != "behind":
             for one, lines, scale in parts:
                 if not isinstance(one.get("width"), str) and one.get("width", 0) * scale > BAR + 1e-9 \

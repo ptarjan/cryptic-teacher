@@ -2183,7 +2183,9 @@ tree.
     `circle` `[x, y, r]`; `ellipse` `[x, y, rx, ry]`, a fifth number turning it clockwise; `{"words": "MOTTO", "at": [x, y], "size": 0.5}`, the middle of
     the words and the height of a capital, `turn` them if they slope; `{"sign": "Goat", "at": [x, y], "size": 2}`, one of the app's own twelve outlines of the zodiac
     (`web/app/signs.js`; the names are in the schema); or `shapes`, a group in units of its own, put `at` a place, `turn`ed and `size`d as one.
-  - `fill` is `black`, `paper`, `grey`, `stipple`, `brick` or `hatch`, whose lines rise to the right by `angle` degrees (45 unless said). `width` is `thin`,
+  - `fill: "tint"` is a pale shape printed on the squares themselves, under the letters (Listener 4038's sixteen discs): the one fill that may lie over
+    the squares of lights. The app draws it see-through, in the shade of a `shaded` square, and leaves the whole shape off `blank` cells, which are printed white.
+  - `fill` is `black`, `paper`, `grey`, `stipple`, `brick`, `tint` or `hatch`, whose lines rise to the right by `angle` degrees (45 unless said). `width` is `thin`,
     `bar` or a number of squares; `"line": false` is a fill with no edge. A path left open is filled as if closed, and its open side has no edge.
   - `layer` is `behind` for a shape seen only where there is no square, as a black surround, and `both` for one whose fill is behind and whose edge lies in
     front, where the outline cuts corners off the squares (Listener 1850). Without it a shape lies over the squares. A letter and a number stand over all of it
