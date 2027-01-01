@@ -104,6 +104,20 @@ def test_a_count_that_is_neither_one_lights_nor_all_of_theirs_is_held():
     assert by_label(told)["5A left"]["clue"] == {"missing": True} and faults(told) == []
 
 
+def test_a_line_that_spans_the_diagrams_is_one_answer_linked_through_its_lights():
+    """ftcryptic 9566: two clues a line, each count its light's ("3:3"), and a 1 across that "spans both grids"."""
+    clues = {**SHARED, "1-across": ("one", "4,2"), "4-across": ("two", "3:3"), "5-across": ("three", "3:1-2")}
+    parts = HALF_PARTS + "clues shared\nspans 1 across\n"
+    p, why = page(HALVES.replace("......", "..r..."), HALF_NUMBERS, parts, clues=clues)
+    assert why is None and faults(p) == [], why
+    head, tail = by_label(p)["1A left"], by_label(p)["1A right"]
+    assert head["clue"]["group"] == [f"{e['number']}-across" for e in (head, tail)] and tail["clue"] == {"missing": True}
+    assert [(i["label"], i["answers"]) for i in p["offGrid"]] == [("4", 2), ("5", 2), ("1", 2), ("2", 2), ("3", 2)]
+    assert "runs through its lights" in page(HALVES.replace("......", "..r..."), HALF_NUMBERS, parts, clues={**clues, "1-across": ("one", "3")})[1]
+    assert "told to span" in page(HALVES.replace("......", "..r..."), HALF_NUMBERS, parts + "spans 9 across\n", clues=clues)[1]
+    assert "clues shared" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues each\nspans 1 across\n", clues=clues)[1]
+
+
 def test_a_halved_line_is_one_answer_over_the_two_lights_of_its_name():
     halved = {"1-across": ("one", "6"), "4-across": ("two", "6"), "5-across": ("three", "6"),
               "1-down": ("four", None), "2-down": ("five", "6"), "3-down": ("six", "6")}

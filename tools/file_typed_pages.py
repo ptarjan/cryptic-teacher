@@ -908,7 +908,10 @@ def linked_form(light, text):
 
 def bracketed_label(light, text):
     """`text` with the further numbers of a linked clue's label, typed bare after the line's own number ("1 & 4 English": "& 4
-    English"), in the form LABEL reads, "(1 & 4) English"; `text` itself where it opens with no "&" and number."""
+    English"), in the form LABEL reads, "(1 & 4) English", as is one whose bracket holds the further number alone ("1 (and 10D)
+    Child", Beelzebub 568); `text` itself where it opens with neither."""
+    if m := re.match(r"\(((?:and\b|&)\s*\d{1,2}[ADUB]?)\)\s*(?=\W*[^\W\d_])", text or ""):
+        return f"({light.split('-')[0]} {m.group(1)}) {text[m.end():]}"
     m = re.match(r"((?:&\s*\d{1,2}\s+)+)(?=\W*[^\W\d_])", text or "")
     return f"({light.split('-')[0]} {m.group(1).strip()}) {text[m.end():]}" if m else text
 
@@ -2117,15 +2120,15 @@ def outvoted(ours, typed, clues):
 TYPED_SIZES = (18,)
 
 
-def typed_grid(ours, typed, clues=None):
+def typed_grid(ours, typed, clues=None, facts=None):
     """(rows, None) of the page's grid, or (None, why): `ours` (our reader's of the picture, or None) where every typed
     grid, or one of two, equals it, or the one that outvotes it (`clues`: a reader's); without ours, the one two readers typed alike and that passes what our reader asks of
     a picture's (trove_grid: its size, no lone cell, one patch, a cell and its half-turn partner alike). Patches apart pass
-    where nothing else is wrong (walled); the page's clues must then fill every light."""
+    where nothing else is wrong (walled); the page's clues must then fill every light. `facts`: bar_facts of a barred page."""
     import reconstruct_grid as rg
     import trove_grid
     if any(map(rg.barred, typed.values())):
-        return typed_barred_grid(ours, typed, clues)
+        return typed_barred_grid(ours, typed, clues, **(facts or {}))
     if ours:
         if typed and ours not in typed.values() and (rows := outvoted(ours, typed, clues)):
             return rows, None
@@ -2147,9 +2150,24 @@ def typed_grid(ours, typed, clues=None):
     return rows, None
 
 
-def typed_barred_grid(ours, typed, clues=None):
+def bar_facts(pid, clues, further=(), settled=None):
+    """What is known of the barred page of `pid` beside its typed `clues` ({light: (text, count)}), for typed_barred_grid: the
+    lights seen printed with no count (uncounted_of) or with no clue (unprinted_clues.json), the clues `further` to the first at
+    a light ([{light: (text, count)}]), and the rows of its `settled` --grids line."""
+    clues = clues or {}
+    return {"pid": pid, "uncounted": uncounted_of(pid, clues), "silent": unlisted_lights(pid, [clues]), "further": further,
+            "settled": settled}
+
+
+def typed_barred_grid(ours, typed, clues=None, pid=None, uncounted=(), silent=(), further=(), settled=None):
     """typed_grid of a barred page's typings: `ours` where a typed grid has its lights, else the one two readers typed
-    alike that the clues bear out, as a Mephisto's must (typed_bars: every light clued and counted, half-turn symmetric)."""
+    alike that the clues bear out, as a Mephisto's must (typed_bars: every light clued and counted, half-turn symmetric).
+
+    A light only a `further` clue's label runs on into, its count the cells of them all, has no line of its own. Rows
+    `settled` by the page's --grids line stand where every typed grid is they: settled_grid.checked has held each clue and
+    count to its light under the numbers the page prints, which this would do again under the usual ones. Ones no half
+    turn maps onto themselves stand there where every clue has a count or points at another, as lopsided() asks of black
+    squares."""
     import reconstruct_grid as rg
 
     def lit(rows):
@@ -2157,7 +2175,16 @@ def typed_barred_grid(ours, typed, clues=None):
 
     if ours and any(lit(g) == lit(ours) for g in typed.values()):
         return ours, None
-    return typed_bars(typed, clues or {})
+    clues = clues or {}
+    if settled and typed and all(rows == settled for rows in typed.values()):
+        if half_turn_printed(pid, settled) or clues and all(barred_lights.length_of({"enumeration": n, "text": text}) or only_pointer(text) for text, n in clues.values()):
+            return settled, None
+        return None, "held: the typed grid is not half-turn symmetric, and a clue prints no count to bear it out"
+    lengths = lengths_of(next(iter(typed.values())))
+    heads = {light for second in further for light in second}
+    ends = {k for read in [clues, *({**clues, **second} for second in further)]
+            for head, group in label_groups(read, lengths)[1].items() if head in heads for k in group[1:]}
+    return typed_bars(typed, clues, uncounted, pid, silent={*silent, *ends} - set(clues))
 
 
 def held_rows(fa, copy_):
@@ -2605,6 +2632,7 @@ PERIMETER_WRITTEN = re.compile(
     r"|\bwords\s+\(in\s+perimeter,?\s+reading\s+(?:anti-?)?clockwise\b[^)]{0,40}\)\s+of\s+a\s+quotation\b"
     r"|\bperipheral\s+(?:mis)?quotation\b[^.]{0,90}?\bgives\b"
     r"|\bperimeter\s+(?:quotation|message|phrase)\s+runs\b"
+    r"|\brunning\s+(?:right\s+)?round\s+the\s+(?:[\w-]+\s+){0,5}perimeter,?\s+is\s+(?:[\w-]+\s+){1,3}quotation\b"
     r"|\bcomplete\s+the\s+perimeter\b", re.I)
 
 #: Every other light has a clue, by the page's word: no count of its unclued lights it states can be the whole of them.
@@ -5833,7 +5861,7 @@ def settled_numbering(copy_, line):
     return puzzle
 
 
-def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None):
+def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None, facts=None):
     """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
     clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}. `told`: a barred page's grid proven off its
     clue numbers and counts (--told "rows"), taken in place of any reading; told_bars then holds it to its checks.
@@ -5841,7 +5869,7 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None
     Sunday page files its Beelzebub by default and carries its Quixote (the paper's own series) beside it. A page of the
     Prize Crossword's folders files as a Beelzebub only under that puzzle's own heading (beelzebub_headed) and on a barred
     grid: both papers number alike, so the number and the day tell neither from the other.
-    `diagrams`: the parts of a page of several grids (diagrams_grid)."""
+    `diagrams`: the parts of a page of several grids (diagrams_grid). `facts`: bar_facts of the page."""
     if len(pages) != 1:
         return None, None, f"gate: {'two pages' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
     (edition, was, read_at, hit), = pages.values()
@@ -5869,7 +5897,7 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None, diagrams=None
         ours, told = own_grid(fa, d, leaf, typed), None
         if not ours:
             return None, None, "held: no block clear of the other series' title reads as the typed grid"
-    rows, why = (told, None) if told else diagrams_grid(ours, typed, diagrams) if diagrams else typed_grid(ours, typed, clues)
+    rows, why = (told, None) if told else diagrams_grid(ours, typed, diagrams) if diagrams else typed_grid(ours, typed, clues, facts)
     if why:
         return None, None, why
     paper = fa.paper_of(d)
@@ -6739,11 +6767,11 @@ def unslanted(text):
 
 
 def perimeter_unclued(rows, lights, blank, text):
-    """Whether the preamble `text` says the perimeter is unclued and the lights with no clue, `blank`, are the ones of
+    """Whether the preamble `text` says the perimeter is unclued, or what is written round it, and the lights with no clue, `blank`, are the ones of
     `lights` ({light: cells}) that lie wholly on the edge of the grid `rows`: every one of them, and no other."""
     last, end = len(rows) - 1, len(rows[0]) - 1
     edge = {k for k, cells in lights.items() if all(y in (0, last) or x in (0, end) for y, x in cells)}
-    return bool(edge) and set(blank) == edge and bool(UNCLUED_PERIMETER.search(text))
+    return bool(edge) and set(blank) == edge and bool(UNCLUED_PERIMETER.search(text) or PERIMETER_WRITTEN.search(text))
 
 
 def noted_preamble(note):
@@ -8961,6 +8989,21 @@ def slash_heads(folders, stem, into):
     return new
 
 
+def pointer_to_shared(light, line, lines):
+    """Whether the typed `line` is the one pointer among `lines`, all those at `light`, to exactly the further lights the
+    labels of the others name: Beelzebub 568 prints "1 See 10 down or 28 down" among its acrosses, and the clues "1 (and
+    10D) ..." and "1 (and 28D) ..." where 10 and 28 down fall. The links say all it does, so it is no clue of the light."""
+    def words_of(typed):
+        return bracketed_label(light, held_copies.COUNT.sub("", held_copies.TYPED.match(typed.strip()).group(3)).strip())
+    m = held_copies.SEE_LIST.fullmatch(words_of(line))
+    others = [labelled(light, words_of(k)) for k in lines if k != line]
+    if not m or len(others) < 2 or len(others) != len(lines) - 1 or not all(others):
+        return False
+    way = light.split("-")[1]
+    named = [f"{int(n)}-{held_copies.WAYS.get(w.lower(), way)}" for n, w in held_copies.SEE_NAMED.findall(m.group(1))]
+    return sorted(named) == sorted(k for tails in others for k in tails[1:])
+
+
 def split_shared(folders, stem, into):
     """(folders, {reader: {light: (text, count)}}) for a list that prints two clues at one light: two linked ones ("38,39."
     and "38,41.", or "16-29" and "16R-57") or a plain one and a linked one ("25." and "25-1-52."). Each reader's file is
@@ -8971,7 +9014,7 @@ def split_shared(folders, stem, into):
     links of their own ("3,4,16,10", "3,4,21,10" and "3,4,24,10": Guardian 20,514), beside the light's one plain clue or not
     ("7.", "7 26." and "7 5.": canberra-830806), one call takes the last linked one, and leaves the rest for the next. A
     reader who skipped one line of a pair that two others typed (ftcryptic-5715's 20 across) only lacks that line, as one
-    who skipped any clue does."""
+    who skipped any clue does. A pointer beside them to the lights they run on into goes too (pointer_to_shared)."""
     taken, kept, one_line, left = {}, {}, {}, {}
     for n, d in folders.items():
         path = d / f"{stem}.txt"
@@ -8988,7 +9031,11 @@ def split_shared(folders, stem, into):
             if len(where) < 2:
                 continue
             read = []
-            for k in where:
+            where = [k for k in where if not pointer_to_shared(light, lines[k], [lines[i] for i in where])]
+            out |= set(at[light]) - set(where)
+            for k in where:   # the line that stays is read by its label too
+                said = held_copies.TYPED.match(lines[k].strip()).group(3)
+                lines[k] = lines[k].replace(said, bracketed_label(light, said))
                 one = into / "line.txt"
                 one.parent.mkdir(parents=True, exist_ok=True)
                 one.write_text(lines[k] + "\n", encoding="utf-8")
@@ -11395,7 +11442,8 @@ def main(argv=None):
             if "shapes" not in cache:
                 cache["shapes"] = seen_shapes()
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
-                                            lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
+                                            lambda lights, bare, agreed: [] if told_all or agreed and perimeter_unclued(
+                                                line["rows"], lights, bare, unslanted(told)) else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
                                             story=running or all(story_typed(d, stem) or column_words.tried(line.get("rows"), loose_of(d / f"{stem}.loose")[0], told)
                                                       for d in pages[pid].values()),
@@ -11483,9 +11531,11 @@ def main(argv=None):
         # A held copy's grid can be the misread one (a cell, or the Quickie's beside the prize grid): where the typed grid
         # is not it, the page is read afresh, and the typed grid must then be our reader's picture of it (new_copy)
 
+        facts = bar_facts(pid, {k: (bracketed_label(k, t), n) for k, (t, n) in (said or {}).items()}, further, (grid_told.get(pid) or {}).get("rows"))
+
         def differs():
             kept = held_rows(fa, json.loads(copy_at.read_text()))
-            rows, why = typed_grid(kept, grids, said)
+            rows, why = typed_grid(kept, grids, said, facts)
             return bool(why) or rows != kept
         if held_copy and moved_out(pid, renamed) and differs():
             held_copy = False  # not this page's copy at all: read the page as one with none
@@ -11551,7 +11601,7 @@ def main(argv=None):
                         return
             parted, odd = parted_pages.layout([d / stem_of[pid] for d in pages[pid].values()])
             copy_, page, why = new_copy(fa, known, grids, said, (told_of.get(pid) or {}).get("rows"),
-                                       series, parted and parted[0]["parts"])
+                                       series, parted and parted[0]["parts"], facts)
             # readers who differ on the parts must not file it as one grid
             why = why or odd
             if not why and parted and (further or "rows" in (told_of.get(pid) or {})):

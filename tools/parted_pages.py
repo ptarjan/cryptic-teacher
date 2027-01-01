@@ -13,6 +13,8 @@ Every reader types the page's files alike:
                   bars are the solver's to find.
                   "paper white": the squares in no diagram are paper, not black squares.
                   "clues shared": a clue line clues every light of its name, one answer each ("answers").
+                  "spans 1 across", beside it: that line alone is one answer that runs through its like-named lights, the
+                  parts in the page's order, its count theirs together (ftcryptic 9566, whose 1 across "spans both grids").
                   "clues halved": a clue line is for the two lights of its name, and half its one answer goes in each,
                   either half in either ("halved"). A name with one light has an ordinary clue.
                   "clues dealt": a clue line is for the like-named light of every diagram, its one answer's letters dealt
@@ -81,8 +83,8 @@ LETTERED = re.compile(r"(\d+)\s*\(([^()]+)\)")
 
 
 def read_parts(path):
-    """What a reader's <id>.parts says: ({"parts", "white", "clues", "unclued" (a count, or labels), "unnumbered"}, None), or (None, why)."""
-    out = {"parts": [], "white": False, "clues": None, "unclued": [], "unnumbered": False, "keys": {}, "shut": set(), "idle": 0}
+    """What a reader's <id>.parts says: ({"parts", "white", "clues", "unclued" (a count, or labels), "unnumbered", "spans"}, None), or (None, why)."""
+    out = {"parts": [], "white": False, "clues": None, "unclued": [], "unnumbered": False, "keys": {}, "shut": set(), "idle": 0, "spans": []}
     for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
         if m := PART.fullmatch(line):
             x, y, cols, rows = map(int, m.groups()[:4])
@@ -104,6 +106,8 @@ def read_parts(path):
             out["shut"].add((int(m[1]), int(m[2])))
         elif (m := re.fullmatch(r"idle (\d+)", line)) and not out["idle"]:
             out["idle"] = int(m[1])
+        elif m := re.fullmatch(r"spans (\S+) (across|down)", line):
+            out["spans"].append((m[1], m[2]))
         elif line.startswith("unclued ") and not out["unclued"]:
             said = line[8:].strip()
             out["unclued"] = int(said) if said.isdigit() else [name.strip() for name in said.split(",")]
@@ -111,6 +115,8 @@ def read_parts(path):
             return None, f"no line of a .parts file: {line[:60]!r}"
     if (out["shut"] or out["idle"]) and out["keys"].get("solid") != "layers":
         return None, "a thick side (\"shut\") or idle runs, and no \"solid layers\""
+    if out["spans"] and out["clues"] != "shared":
+        return None, "a clue that \"spans\" its lights, and no \"clues shared\""
     return (out, None) if out["parts"] else (None, "a .parts file with no part")
 
 
@@ -200,6 +206,11 @@ def lay(lines, may, told, size):
                 return None, None, f"the clue {name} counts {count} letters, its light has {lengths[0]}"
             total[key], own[lights[0]] = 1, line["clue"]
             continue
+        if key in told["spans"]:
+            if len(lights) < 2 or spare or total[key] or count != sum(lengths):
+                return None, None, f"the clue {name} is not one answer that runs through its lights: counts {count}, lights {lengths}"
+            own[lights[0]], total[key] = {**line["clue"], "group": lights}, len(lights)
+            continue
         if how in ("halved", "dealt"):
             among = 2 if how == "halved" else len(told["parts"])
             if len(lights) != among or spare or total[key] or len(set(lengths)) > 1 or count and count != sum(lengths):
@@ -223,6 +234,8 @@ def lay(lines, may, told, size):
         else:
             add(rest)
             total[key] += 1
+    if lost := [" ".join(key) for key in told["spans"] if key not in total]:
+        return None, None, f"no clue {lost[0]}, which is told to span its lights"
     if heading:
         return None, None, f"the title {heading!r} stands over no line that is left"
     if how in ("loose", "not entered"):

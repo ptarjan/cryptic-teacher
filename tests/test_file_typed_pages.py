@@ -637,6 +637,45 @@ def test_a_typed_bar_grid_takes_a_light_the_page_prints_no_clue_for():
     assert other in typed.typed_bars(two, {k: v for k, v in left.items() if k != other}, silent={light})[1]
 
 
+def test_rows_the_grids_line_settled_stand_where_every_clue_is_counted_and_no_others():
+    """Beelzebub 100: bars no half turn maps onto themselves, unclued lights with no number, and counts "(6, two words)"."""
+    rows = ["r" + BARRED[0][1:], *BARRED[1:]]
+    grids, clues = {"a": rows, "b": rows}, {"1-across": ("x", "4"), "3-across": ("x (6, two words)", None), "9-down": ("See 1 across", None)}
+    assert not typed.half_turn_printed("beelzebub-9", rows)
+    facts = typed.bar_facts("beelzebub-9", clues, settled=rows)
+    assert typed.typed_grid(None, grids, clues, facts) == (rows, None)
+    assert typed.typed_grid(None, grids, clues)[0] is None
+    assert typed.typed_grid(None, {**grids, "b": BARRED}, clues, facts)[0] is None
+    bare = {**clues, "9-down": ("No count", None)}
+    assert "no count" in typed.typed_grid(None, grids, bare, typed.bar_facts("beelzebub-9", bare, settled=rows))[1]
+
+
+def test_a_light_only_linked_clues_of_one_head_run_on_into_has_no_line_of_its_own():
+    """Beelzebub 568: "1 (and 10D) ..." and "1 (and 28D) ...", counted over both lights, and no line at 10 or 28 down."""
+    import reconstruct_grid as rg
+    rows = BARRED
+    size = {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
+    head = next(k for k in size if k.endswith("across"))
+    one, two = [k for k in size if k.endswith("down") and k.split("-")[0] != head.split("-")[0]][:2]
+
+    def linked(tail):
+        return f"({head.split('-')[0]} and {tail.split('-')[0]}D) Some words", str(size[head] + size[tail])
+    clues = {k: ("x", str(n)) for k, n in size.items() if k not in (head, one, two)} | {head: linked(one)}
+    facts = typed.bar_facts("beelzebub-9", clues, [{head: linked(two)}])
+    assert typed.typed_grid(None, {"a": rows, "b": rows}, clues, facts) == (rows, None)
+    assert two in typed.typed_grid(None, {"a": rows, "b": rows}, clues, typed.bar_facts("beelzebub-9", clues))[1]
+
+
+def test_a_pointer_beside_two_linked_clues_names_their_further_lights_and_is_no_clue():
+    lines = ["A 1 (and 10D) Child wants it (9,4)", "A 1 (and 28D) Unusually drastic (9,4)"]
+    see = "A 1 See 10 down or 28 down"
+    assert typed.pointer_to_shared("1-across", see, [*lines, see])
+    assert not typed.pointer_to_shared("1-across", lines[0], [*lines, see])
+    assert not typed.pointer_to_shared("1-across", "A 1 See 10 down or 29 down", [*lines, "A 1 See 10 down or 29 down"])
+    assert not typed.pointer_to_shared("1-across", see, [lines[0], see])
+    assert typed.bracketed_label("1-across", "(and 10D) Child wants it") == "(1 and 10D) Child wants it"
+
+
 def test_the_counts_settle_the_grid_and_hold_a_picture_that_passes_with_another():
     import reconstruct_grid as rg
     rows = BARRED
@@ -5419,6 +5458,9 @@ def test_the_unclued_perimeter_is_the_lights_wholly_on_the_edge_and_no_other():
     for silent in (edge - {"1-down"}, edge | {"11-across"}):  # a clue at an edge light, or a clue lost inside the grid
         assert "does not count" in unclued_by(GRID_2021, silent, said)
     assert "does not count" in unclued_by(GRID_2021, edge, said.replace("unclued ", ""))
+    # Sunday Telegraph 358 says what is written round it
+    assert unclued_by(GRID_2021, edge, "Beginning at Square 1, and running right round the shaded band on the grid perimeter, is a seasonable "
+                      "quotation from \"The Oxen.\"") is None
 
 
 def test_a_curly_quote_is_no_difference_between_two_noted_preambles():
