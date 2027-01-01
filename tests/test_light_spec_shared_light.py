@@ -31,6 +31,17 @@ assert [lg[0] for lg in down] == [1, 45, 52, 54], [lg[0] for lg in down]
 assert [lg[0] for lg in across] == [1, 15, 60], [lg[0] for lg in across]
 assert any("shared" in n for n in notes), notes
 
+# book-26100: "19 & 21" FRAME OF MIND is across, "11 & 21" MARK MY WORDS down, where "21 See 11" is printed. Each list
+# has a 21 of its own, and the across one is not printed.
+rows = {"across": [{"number": "19,21", "clue": "Condition", "enumeration": "5,2,4"},
+                   {"number": "25", "clue": "After", "enumeration": "9"}],
+        "down": [{"number": "11,21", "clue": "Autobiography", "enumeration": "4,2,5"},
+                 {"number": "21", "clue": "See 11", "enumeration": None}]}
+across, down, notes, damage = light_spec.build_spec(rows)
+assert not damage, damage
+assert ([lg[0] for lg in across], [lg[0] for lg in down]) == ([19, 21, 25], [11, 21]), (across, down)
+assert across[1][3]["clue"] == "See 19" and down[1][3]["clue"] == "See 11", (across, down)
+
 # The Herald Crossword Book: "4, 16dn" is a down clue, and 16's own row lost its number: "see 4dn", or "see I3ac"
 # for 13 across. That row is the linked light's; a second one is not made.
 for head, row in (("4,16", "see 4dn"), ("13,6", "see I3dn")):

@@ -342,6 +342,15 @@ def build_spec(puzzle):
             # A light two linked groups share (Cyclops 147's 52 down, "15/52dn"
             # across and "45/52" down): the first group placed it, the second
             # names the same light, not a second one.
+            # Unless each group has one of its own: "19 & 21" heads across, "11 & 21" down, and down's 21 says
+            # "See 11" (a Telegraph Toughie): the across answer ends in an unprinted 21 across.
+            if number in slots and number not in sides and not any(lg[0] == number for lg in parsed[d]) \
+                    and any(lg[0] == number and lg[2] == "redirect" and (to := _points_to(lg)) != leader
+                            and (number, to) in {(n, h) for n, _, h in pending[od]} for lg in parsed[od]):
+                _insert_sorted(parsed[d], number, length, "linked", notes, d,
+                               {"clue": f"See {leader}", "enumeration": None, "synthesised": True})
+                notes.append(f"{d} {number}: ends {leader}'s answer; {od} {number} is another answer's, by its own 'See'")
+                continue
             if number in placed:
                 notes.append(f"{d} {number}: shared by the linked groups of {placed[number]} "
                              f"and {leader}; one light")
