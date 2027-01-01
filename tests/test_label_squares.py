@@ -110,7 +110,7 @@ refused("another key of the way", {**PAGE, "openGrid": {"way": "coordinates", "e
 refused("another way's page takes no words", {**PAGE, "openGrid": {"way": "either", "words": {"1": "CARE"}}}, "`words` are of")
 
 # the price of a line is what its label leaves open, and never less
-faults, (names, laid, own), (_, _, bits) = label_squares.laid_lines(
+faults, (names, laid, own), (_, _, (bits,)) = label_squares.laid_lines(
     solved(), lambda at, n: open_grid.runs("heading", at, n, (12, 12), True, None, PAGE["bars"]))
 cost = dict(zip((name.split()[1] for name in names), own))
 check("no fault in laying them", [], faults)
