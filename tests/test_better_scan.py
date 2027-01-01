@@ -2,7 +2,7 @@
 (tools/better_scan.py)."""
 import sys
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 from _check import quiet_args, fails
 
 import better_scan as S
@@ -42,7 +42,7 @@ def counted_apart():
     check(ledgers["cryptic"].claims[17233] == ("gale", "page-held"), "its neighbour is not")
     check(ledgers["telegraph"].claims["1942-04-11"] == ("none", "cut-scan"), "dated puzzle set aside")
     check(coverage_plans.outside("none", "cut-scan"), "outside the target")
-    sp = progress.split({"known": 10, "filed": 2, "hinted": 2, "solved": 2},
+    sp = progress.split([10, 0, 2, 2, 2],
                         {"gale/page-held": 5, "none/cut-scan": 3})
     check(sp.absent.get("cut-scan") == 3 and sum(sp.piles.values()) == 5, f"not in left: {sp}")
     html = page_progress.paper_bars({"cryptic": sp}, [0] * 6, "2027-01-01")
@@ -74,6 +74,11 @@ def ignored_once_filed():
     check(not left(f"{ITEM}/1985-05-10_594"), "nor is its page left unread")
 
 
+def other_reads_are_untouched():
+    reads = [{"rel": "TheGuardian1984UKEnglish/1800-01-01"}]
+    check(S.reads_wanted(reads) == reads, "a plan with none of their pages lists no scans")
+
+
 def the_list_loads():
     entries = S.load()
     check(entries and all(e.scans and e.day and e.reason for e in entries.values()), "every row names its scan")
@@ -82,5 +87,6 @@ def the_list_loads():
 counted_apart()
 returned_on_a_new_scan()
 ignored_once_filed()
+other_reads_are_untouched()
 the_list_loads()
 sys.exit(1 if fails else 0)

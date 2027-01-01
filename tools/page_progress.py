@@ -173,7 +173,7 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
 
     def cut(s):
         n = papers[s].absent.get("cut-scan")
-        return f'<p class="meta">{n:,} need{"s" if n == 1 else ""} a better scan</p>' if n else ""
+        return f'<p class="muted">{n:,} need{"s" if n == 1 else ""} a better scan</p>' if n else ""
     done = sorted((s for s in papers if s not in left), key=lambda s: -papers[s].hinted)
     rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>'
                    f'{kind_bar(papers[s].hinted, split_kinds(s, papers[s]))}'

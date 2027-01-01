@@ -110,6 +110,9 @@ def filed(entry):
 def reads_wanted(reads):
     """`reads` (the full pass's read units) without the pages of the puzzles set aside."""
     entries = load()
+    could = leaves_alone(entries, {}, lambda e: False)  # by the scans judged alone: no fewer than are set aside
+    if not any(could(u["rel"]) for u in reads):
+        return reads  # the scans held now are listed only for a read that could be one of theirs
     alone = leaves_alone(entries, held_scans(entries), filed)
     return [u for u in reads if not alone(u["rel"])]
 
