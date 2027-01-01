@@ -779,21 +779,39 @@ def redo_adds_nothing(old, new, reason=None):
     return bones(old) == bones(new)
 
 
-def apply_also(puzzle, annotations, errors=None, withheld=None):
+def apply_also(puzzle, annotations, errors=None, withheld=None, committed=None, relisted=(), only=None, held=None):
     """Write the annotation of each further clue of a light, keyed by its clue id
     ("22-across/2", groups.clue_id), in place: normalized as its light
     standing as that answer's leader (groups.as_leader); likewise that of each answer
-    off the grid (groups.line_clues). Others untouched. A clue whose wordplay does not check is left
+    off the grid (groups.line_clues). Others untouched, and so is every clue outside `only` (annotateOnly). A null
+    keeps a hint as a light's does (keep_on_null, against `committed`, committed_for_run, and `relisted`), its id
+    added to `held`: a run that answered null for the clues it was not asked for wiped 59 of the 60 hints of
+    listener-4269. A clue whose wordplay does not check is left
     as it was and named in `errors`. `withheld` (take_withheld's) is the clues the
     run will not annotate: a further clue, and a clue line, keeps the reason as its own `annotationWithheld`, as a
     light does, so it is not asked for again (ftcryptic-9794 20-across/2: the run withheld it three
     times, 12-10..13, and each time apply dropped the reason, the clue stayed due and was bought again)."""
     errors = [] if errors is None else errors
-    withheld = withheld or {}
+    withheld, committed = withheld or {}, committed or {}
+    held = [] if held is None else held
+
+    def kept(cid, item, now, was):
+        """keep_on_null for a further clue or a clue line, `now` and `was` its answer and clue as an entry."""
+        if not keep_on_null(now, was, relisted, withheld, cid):
+            return False
+        item["annotation"] = now["annotation"]
+        held.append(cid)
+        return True
+
     for cid, i, k, item in groups.also_clues(puzzle["entries"]):
-        if cid not in annotations:
+        if cid not in annotations or (only is not None and cid not in only):
             continue
         if annotations[cid] is None:
+            entry = puzzle["entries"][i]
+            was = committed.get(entry_id(entry)) or {}
+            was = groups.item_entry(was, k) if k < len(groups.further(was)) else {}
+            if kept(cid, item, groups.item_entry(entry, k), was):
+                continue
             item.pop("annotation", None)
             if cid in withheld:
                 item[WITHHELD] = withheld_note(entry=item if "clue" in item else {"clue": item}, **withheld[cid])
@@ -806,10 +824,13 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
                 item.pop(WITHHELD, None)
     # A clue entered off the grid (offGrid, "1-offgrid"): normalized on a
     # light of its own (groups.alone).
+    lines = dict(groups.off_grid(puzzle))
     for cid, item in groups.line_clues(puzzle):
-        if cid not in annotations:
+        if cid not in annotations or (only is not None and cid not in only):
             continue
         if annotations[cid] is None:
+            if kept(cid, item, line_answer(lines, cid), line_answer(committed, cid)):
+                continue
             item.pop("annotation", None)
             if cid in withheld:
                 item[WITHHELD] = withheld_note(entry=groups.line_entry(puzzle, cid), **withheld[cid])
@@ -820,6 +841,20 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
                 item["annotation"] = new
                 item.pop(WITHHELD, None)
                 move_alteration(item)
+
+
+def line_answer(lines, cid):
+    """The answer `cid` of groups.line_clues as keep_on_null compares it: its hint, the letters of its line (of each
+    line its `group` names) with its own, and its line's words. `lines`: {line id: offGrid item}. {} for none."""
+    line, _, nth = cid.partition("/")
+    item = lines.get(line)
+    more = (item or {}).get("alsoAnswers") or []
+    if item is None or nth and int(nth) - 2 >= len(more):
+        return {}
+    own = more[int(nth) - 2] if nth else item
+    letters = [(lines.get(x) or {}).get("solution") for x in item.get("group") or [line]]
+    return {"annotation": own.get("annotation"), "solution": (*letters, own.get("solution")),
+            "clue": {"text": (item.get("clue") or {}).get("text")}}
 
 
 #: The _ann file's field for a clue the run will not annotate: {"withheld": "<why>"}.
@@ -875,14 +910,15 @@ def committed_for_run(path):
     return was
 
 
-def keep_on_null(entry, was, relisted, withheld):
+def keep_on_null(entry, was, relisted, withheld, eid=None):
     """True when a null (or a key the run left out) for `entry` keeps the hint on file, putting the
     committed hint back when the file's is the run's own from an earlier apply. `was` is HEAD's
     entry. The one rule apply and annotate_check's preview share: a null never blanks a hint
     HEAD has for the same answer and clue, nor one listed for a redo (shape_queue), unless the run
     withholds the clue (`{"withheld": why}`, ids in `withheld`) or the file has no hint to keep.
-    A clue without a committed hint is the run's own, and it may still null it."""
-    eid = entry_id(entry)
+    A clue without a committed hint is the run's own, and it may still null it. `eid`: the clue's id, where `entry`
+    is a further clue or a clue line seen as one (apply_also)."""
+    eid = eid or entry_id(entry)
     if not entry.get("annotation") or eid in withheld:
         return False
     stands = (bool(was.get("annotation")) and was.get("solution") == entry.get("solution")
@@ -1119,7 +1155,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 if entry_id(entry) not in refused:
                     errors.append(f"{entry_id(entry)}: left blank with {', '.join(sorted(set(answered) & set(refused)))}")
         answered = []
-    apply_also(puzzle, annotations, errors, withheld)
+    apply_also(puzzle, annotations, errors, withheld, committed, relisted, only, held)
     for cid, item in groups.off_grid(puzzle):       # and so for a clue line, whose hint apply_also lands
         if cid in displaced and isinstance(annotations.get(cid), dict) and not item.get("annotation"):
             item["clue"], item["annotation"] = displaced[cid]

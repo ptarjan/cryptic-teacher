@@ -2400,7 +2400,8 @@ def preview(path, pending):
                     continue
                 e["annotation"] = new
                 move_alteration(e)
-        apply_also(puzzle, {k: None if k in withheld else v for k, v in ann.items()}, [], withheld)
+        apply_also(puzzle, {k: None if k in withheld else v for k, v in ann.items()}, [], withheld,
+                   committed, relisted, only)
         try:
             definitions.place_puzzle(puzzle)
         except ValueError as err:
