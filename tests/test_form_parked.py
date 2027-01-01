@@ -24,7 +24,8 @@ import scan_queue
 
 
 def parked_as(numbers):
-    """gale_listener.parked_numbers answering `numbers`; returns the real one."""
+    """gale_listener.parked_numbers answering `numbers`, with no puzzle set aside by hand; returns the real one."""
+    g.better_scan.by_hand = lambda series: set()
     real = g.parked_numbers
     g.parked_numbers = lambda: set(numbers)
     return real

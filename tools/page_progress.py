@@ -6,7 +6,7 @@ Part of tools/build_seo_pages.py, which imports every name here.
 import collections
 from datetime import datetime, timedelta
 
-import better_scan
+import set_aside
 import coverage_plans
 import progress  # the phase history /progress/ draws
 import puzzle_io
@@ -192,9 +192,9 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
 
 def aside_fold(splits, filed, entries=None):
     """The one closed fold saying why the puzzles set aside are, each reason with its count, the commonest first.
-    `filed` is the ids on the site, `entries` better_scan.load()'s answer."""
-    entries = better_scan.load() if entries is None else entries
-    why = collections.Counter(better_scan.said(e) for e in entries.values()
+    `filed` is the ids on the site, `entries` set_aside.load()'s answer."""
+    entries = set_aside.load() if entries is None else entries
+    why = collections.Counter(set_aside.said(e) for e in entries.values()
                               if e.id not in filed and any(map(splits[e.series].absent.get, ASIDE) if e.series in splits else ()))
     if not why:
         return ""
