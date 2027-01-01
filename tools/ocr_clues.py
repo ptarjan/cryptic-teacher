@@ -4815,13 +4815,15 @@ def typed_apart(text):
     """Whether `text` holds a stretch of lone letters that may be words typed letter by letter which spaced_joined()
     cannot close up (two spellings, two words run together, a letter wrong): SPACED_WORD of them or more in a row, all
     but the first in lower case, a vowel among them as in any word. A print's initials and lettered strings are capitals
-    ("R S V P"), shorter ("a b c") or spell nothing ("l x w x h")."""
+    ("R S V P"), shorter ("a b c"), spell nothing ("l x w x h") or are a list that commas part ("a, b, c, d, f or g?"):
+    a comma ends a stretch, as no word typed letter by letter has one inside it."""
     lone = []
     for token in [*(text or "").split(), ""]:
         letter = token.strip(EDGE)
         if len(letter) == 1 and letter.isalpha():
             lone.append(letter)
-            continue
+            if not token.endswith(","):
+                continue
         if len(lone) >= SPACED_WORD and all(map(str.islower, lone[1:])) and set("aeiouy") & set("".join(lone).lower()):
             return True
         lone = []

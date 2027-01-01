@@ -139,6 +139,8 @@ def test_a_word_typed_letter_by_letter_is_the_word_or_holds_the_puzzle():
     puzzle, why = held.typed_copy(None, copy_, {"1-across": ("They went a b o u t it", "9")})
     assert not puzzle and "letter by letter" in why
     assert not ocr_clues.typed_apart("The a b c of mathematics") and not ocr_clues.typed_apart("Outcome of l x w x h?")
+    assert not ocr_clues.typed_apart("a, b, c, d, f or g?")
+    assert ocr_clues.typed_apart("They went a b o u t, it") and ocr_clues.typed_apart("They went a, b o u t it")
 
 
 def test_a_linked_label_that_says_its_direction_in_a_word_leaves_none_of_it_in_the_clue():
