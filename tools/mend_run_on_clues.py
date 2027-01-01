@@ -417,6 +417,8 @@ def closed_range(text, enum, cells, count_from=None, others=None):
         return None
     if AS_LIGHT.match(tail):
         return None
+    if re.match(r"/(?=[A-Z][a-z])", tail):
+        return None  # a stroke straight after the count joins the clue's second part: "Swimming aid (3)/Attack (4)"
     if any(o.start() < m.start() for o, _ in found):
         raise Refused(f"another count stands before the count ({m.group(1)}) that fills the light")
     if tail.lstrip().startswith("(") and re.search(r"[A-Za-z]", tail):

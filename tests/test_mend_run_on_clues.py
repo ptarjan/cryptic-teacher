@@ -181,4 +181,8 @@ check("the row of a clue cut here prints the clue as mended, and no other row mo
 check("a row whose served text the mend gives back is dropped",
       M.moved_rows("p-1", {"4-down": OLD}, {"4-down": NEW}, {"p-1/4-down": [NEW, OLD, "why"]}) == {"p-1/4-down": None})
 
+# a stroke straight after a count joins the clue's second part: nothing is cut, though the first count fills the light
+check("a clue in two parts joined by a stroke is whole",
+      M.closed_range("Swimming aid (3)/Attack", "3", 3) is None)
+
 raise SystemExit(1 if fails else 0)

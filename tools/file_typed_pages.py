@@ -6552,10 +6552,10 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
         if rows and typed and (rows not in typed.values() or agreed and rows != agreed):
             rows, why = None, "our reader's grid is none of the typed"
         if rows:
-            read = full_counts(lengths_of(rows), clues, shortened and rows == agreed)[0]
+            read = full_counts(lengths_of(rows), clues, rows == agreed and shortened)[0]
             why = held_copies.misfit(lengths_of(rows), read, pid=pid, uncounted=uncounted)
             if not why:
-                return mephisto_built(gm, row, rows, clues, alike, shortened and rows == agreed)
+                return mephisto_built(gm, row, rows, clues, alike, rows == agreed and shortened)
             if wanted is None and (slip := one_number_off(lengths_of(rows), clues, pid, uncounted)):
                 if rows == agreed:
                     return moved(slip)
@@ -6569,7 +6569,8 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
             rows, why = typed_bars(typed, renumbered(told, checked), uncounted, pid, bool(sourced))
             return moved(slip) if rows else (None, why)
         rows, why = typed_bars(typed, checked, uncounted, pid, bool(sourced))
-        return mephisto_built(gm, row, rows, clues, alike, shortened and bool(agreed)) if rows else (None, why)
+        # `and` in this order: a COUNTS_ALTERED row goes on as its rules, not as the bare True of "shortened"
+        return mephisto_built(gm, row, rows, clues, alike, bool(agreed) and shortened) if rows else (None, why)
 
     def fitted(rows):
         return not held_copies.misfit({f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}, clues,
