@@ -178,6 +178,15 @@ def words(puzzle):
     return {w for shape in puzzle.get("drawn") or () for w in said(shape)}
 
 
+def named_beside(puzzle, name):
+    """Whether `name` is two or more of the art's words, each as it is printed or cut short with a full stop: "N. \u2660" of the
+    rows under NORTH, beside the spade (Listener 1262)."""
+    printed = {s["words"] for shape in puzzle.get("drawn") or () for s in (within(shape) if "shapes" in shape else [shape]) if "words" in s}
+    parts = name.split()
+    return len(parts) > 1 and all(part in printed or len(part) > 1 and part[-1] == "." and any(w.startswith(part[:-1]) for w in printed)
+                                  for part in parts)
+
+
 def is_plain(shape):
     """Whether a shape is a line, or a dot, of points and no more: the one form there was at first."""
     return "points" in shape and not {"closed", "fill", "angle", "width", "line", "layer", "mirror", "repeat"} & set(shape)

@@ -1688,9 +1688,10 @@ def board_faults(puzzle):
         return []
     cols, rows, names = size["cols"], size["rows"], puzzle.get("squareLabels")
     # a round page may list each light's squares by name (Listener 1780), and then no light follows a ring or a radius
-    listed = puzzle.get("lightPaths") == "listed" and board["shape"] == "round"
+    # and so may a page of cells its words name (Listener 1610)
+    listed = puzzle.get("lightPaths") == "listed" and (board["shape"] == "round" or board["shape"] == "tiles" and "squareNames" in puzzle)
     if not (listed or puzzle.get("lightPaths") == "line") or not names:
-        return ["board goes with lightPaths line and squareLabels, or a round one with lightPaths listed"]
+        return ["board goes with lightPaths line and squareLabels, or a round one, or one with squareNames, with lightPaths listed"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
     if board["shape"] == "tiles":
         return tiles.faults(puzzle)
@@ -1855,6 +1856,9 @@ def check_paths(puzzle, flags):
         bad("numbersInside is for squareLabels without lightPaths, or on a board of tiles")
     elif "numbersInside" in puzzle and tiled and (why := inside_fault(puzzle)):
         bad(why)
+    if "squareNames" in puzzle and (why := square_names_fault(puzzle)):
+        bad(why)
+        return
     for why in two_routes.faults(puzzle):
         bad(why)
     if "startHidden" in puzzle and way != "line":
@@ -1879,7 +1883,7 @@ def check_paths(puzzle, flags):
     if not {"board", "columnWords", "openGrid", "numberedLists"} & set(puzzle) and not squared and not capitals and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    names = puzzle.get("squareLabels")
+    names = puzzle.get("squareNames") or puzzle.get("squareLabels")
     board_round = (puzzle.get("board") or {}).get("shape") == "round"
     outside = {unicodedata.normalize("NFKC", word) for word in drawn_art.words(puzzle)} if "board" in puzzle else set()   # what the page prints beside its cells
     capitals = {word for word in outside if re.fullmatch("[A-Z]", word)}   # the one letter the page leaves out of a run of them (Listener 3187's F)
@@ -2026,7 +2030,8 @@ def check_paths(puzzle, flags):
                 continue   # a word named by its place in its ring: wrapped_faults
             if by_length:
                 continue   # its letter and its length are the light's name (length_faults)
-            if outside & set(re.findall(r"\w+", unicodedata.normalize("NFKC", name))) or [name] == left_out:
+            if outside & set(re.findall(r"\w+", unicodedata.normalize("NFKC", name))) or [name] == left_out \
+                    or board and drawn_art.named_beside(puzzle, e.get("label") or ""):
                 continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
             # On a board a light that takes one step over and over is a straight run too, whatever step that is.
             straight = groups.straight(squares) or board.get("shape") == "tiles" or (
@@ -2047,10 +2052,25 @@ def check_paths(puzzle, flags):
         elif not listed or not e.get("route"):
             bad(f"{eid}: a listed light has both its cells and its route")
         else:
-            said = route_names(e["route"])
+            said = re.split(r",\s*", e["route"]) if "squareNames" in puzzle else route_names(e["route"])   # a name may have a hyphen, "4-2L"
             held = [names[y][x] for x, y in squares]
             if said != held:
                 bad(f"{eid}: route {e['route']!r} is not its cells, which are {'-'.join(held)}")
+
+
+def square_names_fault(puzzle):
+    """What is wrong with `squareNames`, or None: names the page's words give its squares and print in none of them, one to
+    each square, which the lists of `listed` lights go by."""
+    names, size, board = puzzle["squareNames"], puzzle["dimensions"], puzzle.get("board") or {}
+    if puzzle.get("lightPaths") != "listed" or any(map(any, puzzle.get("squareLabels") or ())):
+        return "squareNames is for lightPaths listed, on a page that prints no name in a square"
+    if len(names) != size["rows"] or any(len(row) != size["cols"] for row in names):
+        return f"squareNames needs {size['rows']} rows of {size['cols']}"
+    has = set(tiles.corners(board, size["cols"], size["rows"])) if board.get("shape") == "tiles" else {
+        (x, y) for y in range(size["rows"]) for x in range(size["cols"])}
+    if odd := sorted(has ^ {(x, y) for y, row in enumerate(names) for x, name in enumerate(row) if name}):
+        return f"squareNames: {odd[0]} is a square with no name, or a name with no square"
+    return None
 
 
 def columns_fault(puzzle):
@@ -2074,6 +2094,8 @@ def check_grid(puzzle, flags):
     unforgivable = {off_board(e, dims.get("cols"), dims.get("rows"))
                     for e in puzzle.get("entries") or []} - {None}
     if "columnsOnly" in puzzle and (why := columns_fault(puzzle)):
+        flags.append(("GRID", pid, why))
+    if "cardHands" in puzzle and (why := tiles.hands_fault(puzzle)):
         flags.append(("GRID", pid, why))
     for problem in check_geometry(puzzle):
         if (pid, problem) in PUBLISHED_WRONG and problem not in unforgivable:

@@ -341,7 +341,8 @@ def faults(puzzle):
                                                if not numbered(puzzle, run)]
     apart = {who for who, run in paths[len(puzzle["entries"]):] if all(at in has for at in run) and (shaded_round(puzzle, has, run) or side_line(puzzle, has, run))}
     diagonal = {entry_id(e) for e in puzzle["entries"] if between_numbers(puzzle, e)}
-    for k, (who, run) in enumerate(paths if puzzle.get(square_values.KEY) != "card" else ()):   # cards lie apart, and a light may skip some
+    # cards lie apart, and a light may skip some; where the page lists each light's cells, its `route` says them, side by side or not
+    for k, (who, run) in enumerate(paths if puzzle.get(square_values.KEY) != "card" and puzzle.get("lightPaths") != "listed" else ()):
         if who in apart:
             continue   # shaded_round asks how its squares go on within each shaded area, and a side's only go along it
         if k >= len(puzzle["entries"]) and all(a in has and b in has and follows(board, has, a, b) for a, b in itertools.pairwise(run)):
@@ -359,3 +360,21 @@ def faults(puzzle):
     if len({frozenset(pair) for pair in bars}) < len(bars):
         out.append("one bar is given twice")
     return out
+
+
+def hand_runs(dealt):
+    """{(hand, suit 0-3): the squares of its row} of the four hands `cardHands` counts: North's suits are the top four rows, West's and
+    East's the next, side by side, and South's the last."""
+    first = {"North": (0, 0), "West": (0, 4), "East": (max(dealt["West"]), 4), "South": (0, 8)}
+    return {(hand, s): [(x + k, y + s) for k in range(many)] for hand, (x, y) in first.items() for s, many in enumerate(dealt[hand])}
+
+
+def hands_fault(puzzle):
+    """Why `cardHands` is not the diagram's, or None: thirteen cards to a hand and to a suit, and each row of them one light, with a clue or none."""
+    dealt = puzzle["cardHands"]
+    if any(sum(rows) != 13 for rows in dealt.values()) or any(sum(of) != 13 for of in zip(*dealt.values(), strict=True)):
+        return "cardHands: a hand or a suit has not thirteen cards"
+    lit = [groups.cells(e) for e in puzzle.get("entries") or []] + [[(c["x"], c["y"]) for c in u["cells"]] for u in puzzle.get("unclued") or []]
+    if sorted(lit) != sorted(hand_runs(dealt).values()):
+        return "cardHands: its lights are not the suits of the hands, one to a row"
+    return None

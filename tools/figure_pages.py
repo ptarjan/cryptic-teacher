@@ -7,7 +7,8 @@ four faces folded out; `patches`, regions between thick lines cut into spaces by
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
 `cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `hexagons`, upright
 columns of them, some grey; `masonry`, a wall with a hole; `lettered`, lettered
-cells that each hold a number; `magic`, magic squares of cards; `flower`, petals out from the centre and lights round some of its rings. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+cells that each hold a number; `magic`, magic squares of cards; `flower`, petals out from the centre and lights round some of its rings;
+`brain`, a hexagon of cells named from its middle column; `hands`, the four hands of a game of bridge. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -1605,6 +1606,138 @@ def magic(clues, preamble, spec, board, size, made):
     return {"numeric": True, "squaresHold": "card", "drawn": drawn, "entries": entries, "offGrid": items, "looseClues": True}
 
 
+# --- a hexagon of cells named from its middle column, on a circuit ---------------------------------------------------------
+
+#: How far apart the middles of neighbouring cells lie, and how big a cell is.
+APART, ROUND = 1.2, 0.5
+
+
+def letters_said(clue):
+    """(the clue as it is filed, how many letters its count says): a count with words in it, "6, hyphen" or "2 abbrevs., 2, 2", stays at
+    the end of the clue's own."""
+    text, count = clue
+    letters = total(re.sub(r"\b\d+ [a-z]+", "", count or ""))
+    return worded(clue) if not count or re.fullmatch(r"\d+(?:[,-]\s*\d+)*", count) else {"text": f"{text} ({count})"}, letters
+
+
+def brain_board(spec):
+    """`column`, the last number of the middle column, whose cells count up from 0 at the foot; `branches`, how far one goes out each way.
+    Cell n-k is the k-th of the branch that leaves cell n, going up and out."""
+    last, out = spec["column"], spec["branches"]
+    if not 0 < 2 * out < last:
+        raise Held(f"a column up to {last} has no branches of {out}")
+    names = {str(n): (out, last - n) for n in range(last + 1)}
+    lies = {str(n): (0, n * APART + {0: -0.15, last: 0.15}.get(n, 0)) for n in range(last + 1)}   # the two at the ends stand off a little
+    for k in range(1, out + 1):
+        for n in range(1, last - k):
+            for side, way in (("L", -1), ("R", 1)):
+                names[f"{n}-{k}{side}"] = out + way * k, last - n - (k + 1) // 2
+                lies[f"{n}-{k}{side}"] = way * k * APART * math.sqrt(3) / 2, (n + k / 2) * APART
+    at = {name: (round(x, 3), round(last * APART - y, 3)) for name, (x, y) in lies.items()}
+    return {"curves": [{"circle": [x, y, ROUND]} for x, y in at.values()], "cells": [{"at": list(names[name]), "in": list(at[name])} for name in names]}, \
+        [2 * out + 1, last + 1], {"names": names, "lies": at}
+
+
+def circuit(top, foot, side):
+    """What the page draws from the cell at `top` round to the one at `foot`, by a line down at `side`: a supply, and a switch left open."""
+    (x, high), (_, low) = top, foot
+    supply, hinge, far = x - 2.92 * APART, x - 3.33 * APART, x - 2.5 * APART
+    bend, small = 0.4, 0.12
+    wire = lambda *points: {"points": [[round(a, 3), round(b, 3)] for a, b in points], "width": "bar"}
+    turn = [(1 - math.sin(math.radians(a)), 1 - math.cos(math.radians(a))) for a in range(0, 91, 15)]   # from level to upright
+    ring = lambda a, b, r: {"circle": [round(a, 3), round(b, 3), r]}
+    return [wire((x - ROUND, high), (supply + ROUND, high)), ring(supply, high, ROUND),
+            {"words": "~", "at": [round(supply, 3), round(high, 3)], "size": 0.8},
+            wire((supply - ROUND, high), *((side + bend * a, high + bend * b) for a, b in turn),
+                 *((side + bend * a, low - bend * b) for a, b in reversed(turn)), (hinge - small, low)),
+            ring(hinge, low, small), wire((hinge + small * 0.7, low - small * 0.7), (hinge + 0.75, low - 0.6)),
+            ring(far, low, small), wire((far + small, low), (x - ROUND, low)),
+            {"words": "OUTPUT", "at": [round(x + 2.05, 3), round(high, 3)], "size": 0.5},
+            {"words": "INPUT", "at": [round(x + 1.75, 3), round(low, 3)], "size": 0.5}]
+
+
+def brain(clues, preamble, spec, board, size, made):
+    """Each clue is headed by the cells its answer goes in, "7, 4-2L, 8-3R: ..." (Listener 1610), by names the preamble gives them and the
+    page prints nowhere. `letters` are the clues' own, as they are printed."""
+    last, names = spec["column"], made["names"]
+    says(preamble, {"how many cells there are": rf"\b{len(names)}-cell\b",
+                    "how the middle column is numbered": rf"\bcells\s+in\s+the\s+central\s+column\s+are\s+numbered\s+0\s+to\s+{last}\s+from\s+Input\b",
+                    "how the branches are": r"\bbranches\s+at\s+60\W?\s+left\s+\(=\s?L\)\s+and\s+right\s+\(=\s?R\)\s+are\s+numbered\s+outwards\b",
+                    "that the clues list their cells": r"\bentered\s+in\s+(?:the\s+)?cells\s+listed\b"})
+    letters = spec["letters"]
+    same_names(clues, list(letters.lower()))
+    entries, used = [], set()
+    for n, letter in enumerate(letters, 1):
+        text, count = clues[letter.lower()]
+        route, colon, words = text.partition(":")
+        listed = re.split(r",\s*", route.strip())
+        if not colon or (odd := [name for name in listed if name not in names]):
+            raise Held(f"clue {letter} is not headed by cells of the board" + (f": {odd[0]!r}" if colon else ""))
+        if len(set(listed)) < len(listed):
+            raise Held(f"clue {letter} lists a cell twice")
+        clue, long = letters_said((words.strip(), count))
+        if long != len(listed):
+            raise Held(f"clue {letter} counts {long} letters, and lists {len(listed)} cells")
+        cells = [names[name] for name in listed]
+        used |= set(listed)
+        entries.append({**light(n, "across", cells, clue, label=letter, route=", ".join(listed)), "cells": [{"x": x, "y": y} for x, y in cells]})
+    if bare := sorted(set(names) - used):
+        raise Held(f"no clue lists the cells {bare[:5]}")
+    called = {cell: name for name, cell in names.items()}
+    lies = made["lies"]
+    return {"lightPaths": "listed", "entries": entries, "squareNames": [[called.get((x, y), "") for x in range(size[0])] for y in range(size[1])],
+            "drawn": circuit(lies[str(last)], lies["0"], lies["0"][0] - 6.04 * APART)}
+
+
+# --- the four hands of a game of bridge ------------------------------------------------------------------------------------
+
+SUITS = {"\u2660": "spades", "\u2665": "hearts", "\u2666": "diamonds", "\u2663": "clubs"}
+#: How wide and high a card's square is, and where each hand lies about the table.
+CARD = 0.8, 1.23
+HANDS = {"North": (4.85, 0), "West": (0, 4.75), "East": (11.1, 4.75), "South": (5.4, 10.45)}
+TABLE = (4.7, 5.42, 8.65, 9.2)
+
+
+def hands_board(spec):
+    """{hand: how many squares its row for each suit has, spades first}; a row of the grid is a suit of one hand, or of West's and East's."""
+    if set(spec) != set(HANDS) or any(len(rows) != 4 or min(rows) < 1 for rows in spec.values()):
+        raise Held("the row does not say how many cards of each suit each hand has")
+    runs = tiles.hand_runs(spec)
+    cells = {at: square(HANDS[hand][0] + k * CARD[0], HANDS[hand][1] + s * CARD[1], *CARD) for (hand, s), run in runs.items() for k, at in enumerate(run)}
+    return polygons(cells), [1 + max(x for x, _ in cells), 12], {"runs": runs}
+
+
+def hands(clues, preamble, spec, board, size, made):
+    """Four hands of cards, a square to each and a row to each suit (Listener 1262): every card stands for a letter, and a suit in rank order is a
+    word. A clue is named by its hand and suit, "N. \u2660"; the hands no clue is for are worked out."""
+    says(preamble, {"that the cards are letters": r"\bfifty-two\s+cards\b.*\bletter\s+values\b",
+                    "that the suits are words": r"\bcards\s+in\s+the\s+suits\s+held\s+by\s+North,\s+South,\s+East,?\s+and\s+West\s+form\s+words\b"})
+    runs, entries, clued = made["runs"], [], set()
+    at = {f"{hand[0]}. {suit}": (hand, s) for hand in HANDS for s, suit in enumerate(SUITS)}
+    for name, clue in clues.items():
+        label = made["labels"].get(name)
+        if label not in at or at[label] in clued:
+            raise Held(f"clue {name} is not named by a hand and a suit of its own: {label!r}")
+        clued.add(at[label])
+        said, long = letters_said(clue)
+        if long != len(runs[at[label]]):
+            raise Held(f"clue {label} counts {long} letters, and its row has {len(runs[at[label]])} squares")
+        entries.append(light(0, "across", runs[at[label]], said, label=label))
+    if odd := [hand for hand in HANDS if 0 < sum(h == hand for h, _ in clued) < 4]:
+        raise Held(f"some suits of {odd[0]} have a clue and some none")
+    mx, my = middle_of(board, *size)
+    put = lambda x, y: [round(x - mx, 3), round(y - my, 3)]
+    drawn = [{"words": hand.upper(), "at": put(left + 1.5 * CARD[0], top - 0.42), "size": 0.5} for hand, (left, top) in HANDS.items()]
+    drawn += [{"words": suit, "at": put(left - 0.5, top + (s + .5) * CARD[1]), "size": 0.8} for left, top in HANDS.values() for s, suit in enumerate(SUITS)]
+    x, y, u, v = TABLE
+    drawn.append({"points": [put(x, y), put(u, y), put(u, v), put(x, v), put(x, y)], "width": "bar"})
+    left = [{"cells": [{"x": x, "y": y} for x, y in run], "note": f"{hand}\u2019s {list(SUITS.values())[s]}"} for (hand, s), run in runs.items() if (hand, s) not in clued]
+    body = {"cardHands": spec, "entries": in_reading_order(entries, 0), "drawn": drawn, **({"unclued": left} if left else {})}
+    if why := tiles.hands_fault(body):
+        raise Held(why)
+    return body
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
@@ -1612,6 +1745,7 @@ FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clo
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
            "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered), "flower": (flower_board, flower),
+           "brain": (brain_board, brain), "hands": (hands_board, hands),
            "cards": (cards_board, cards), "carousel": (carousel_board, carousel), "magic": (magic_board, magic)}
 
 

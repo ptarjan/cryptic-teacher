@@ -438,6 +438,18 @@
    "description": "The diagram's lights are its columns alone, each named at its head (`edgeLabels`.top), and its rows are no lights; `bars` are what the page rules in the diagram and part no light (tools/puzzle_integrity.py columns_fault; Listeners 1679, 1776).",
    "const": true
   },
+  "cardHands": {
+   "description": "The diagram is the four hands of a deal at bridge, a square to each card and a light to each suit a hand holds, which cross nowhere: how many spades, hearts, diamonds and clubs each hand has (tools/tiles.py hands_fault; Listener 1262).",
+   "type": "object",
+   "required": ["North", "West", "East", "South"],
+   "additionalProperties": false,
+   "properties": {
+    "North": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 1}},
+    "West": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 1}},
+    "East": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 1}},
+    "South": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 1}}
+   }
+  },
   "lightPaths": {
    "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels`, or a `line` one `noNumbers` (tools/puzzle_integrity.py check_paths).",
    "enum": ["line", "listed"]
@@ -1107,6 +1119,12 @@
   },
   "squareLabels": {
    "description": "The squares' names as the paper gives them, a list per row with a string per column, \"\" for a square with none: shown in the grid instead of the numbers a grid's runs would give. On a plain grid that names lights by letters printed in their first squares, those letters: \"a\", or \"A a\" for an across light's and a down one's; a number with a half is printed so too, \"3½\" (tools/lettered.py).",
+   "type": "array",
+   "minItems": 1,
+   "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "squareNames": {
+   "description": "The names a page's words give its squares and print in none of them, a list per row with a string per column, \"\" where there is no square: what the `route` of a `listed` light goes by, its names parted by commas (tools/puzzle_integrity.py square_names_fault; Listener 1610).",
    "type": "array",
    "minItems": 1,
    "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}

@@ -802,5 +802,64 @@ check("the line no clue is for stays without one", by["f"]["clue"] == {"lines": 
 held("a line with no clue that the preamble does not name", page(dealt, said.replace("Column f", "Column e")), row, "gives no clue to")
 held("a clue for no line of the squares", page([k.replace("D-across", "Z-across") for k in dealt], said), row, "are not the same")
 held("a clue for one line of a small square", page([k.replace("G + H", "G") for k in dealt], said), row, "nor two that make it")
+def checked(body):
+    """What the checks of a filed puzzle's lights, grid and drawing say of a page."""
+    whole, found = {"id": "listener-9001", "title": "", **body}, []
+    pi.check_paths(whole, found)
+    pi.check_grid(whole, found)
+    return [why for _, _, why in found] + pi.drawn_art.faults(whole, {at for e in body["entries"] for at in cells(e)})
+
+
+# A hexagon of cells named from its middle column: each clue is headed by the cells of its answer.
+said = ("The diagram represents a 15-cell 'brain'. The cells in the central column are numbered 0 to 6 from Input; cells in the successive branches at "
+        "60° left (=L) and right (=R) are numbered outwards from the appropriate cell of the central column. Answers must be entered in cells listed.")
+row = {"brain": {"column": 6, "branches": 1, "letters": "ABC"}}
+LISTS = {"a": "0, 1-1L, 2, 3-1R, 6", "b": "1, 2-1L, 3, 4-1R, 4, 2-1R", "c": "5, 1-1R, 3-1L, 4-1L, 2"}
+COUNTS = {"a": "5", "b": "6, hyphen", "c": "2,3"}
+
+
+def brainy(**change):
+    lists = {**LISTS, **change}
+    return {"clues": {k: {"clue": f"{v}: Clue {k}", "enum": COUNTS[k]} for k, v in lists.items()}, "labels": {}, "preamble": said}
+
+
+body = passes("cells named from a middle column", brainy(), row)
+check("its lights, grid and drawing pass a filed puzzle's checks", checked(body) == [], checked(body))
+check("a clue has the cells it lists, by their names", body["entries"][0]["route"] == LISTS["a"] and cells(body["entries"][0]) == [(1, 6), (0, 4), (1, 4), (2, 2), (1, 0)],
+      cells(body["entries"][0]))
+check("a count with a word in it stays in the clue", body["entries"][1]["clue"] == {"text": "Clue b (6, hyphen)"}, body["entries"][1]["clue"])
+check("no name is printed in a cell", not any(name for line in body["squareLabels"] for name in line) and body["squareNames"][4] == ["1-1L", "2", "1-1R"])
+moved = copy.deepcopy(body)
+moved["squareNames"][4][0] = "1-1X"
+check("a list that is not of the squares' names is a fault", checked(moved) != [])
+check("names beside printed ones are a fault", checked({**body, "squareLabels": body["squareNames"]}) != [])
+check("names on lights that are not listed are a fault", checked({**body, "lightPaths": "line"}) != [])
+held("a cell the board has not", brainy(a="0, 1-1L, 2, 3-2R, 6"), row, "'3-2R'")
+held("a list shorter than its count", brainy(a="0, 1-1L, 2, 6"), row, "counts 5 letters")
+held("a cell in no list", brainy(a="0, 1-1L, 2, 3, 6"), row, "no clue lists the cells ['3-1R']")
+held("a hexagon of another size than the preamble's", brainy(), {"brain": {**row["brain"], "column": 7}}, "how many cells")
+
+# The four hands of a deal: a light to each suit of each hand, with clues to two of them.
+said = ("The fifty-two cards in a pack are given letter values. The letters of the cards in the suits held by North, South, East, and West form words.")
+DEAL = {"North": [3, 3, 2, 5], "West": [4, 3, 4, 2], "East": [4, 3, 3, 3], "South": [2, 4, 4, 3]}
+NAMED = {f"unnumbered-{k}": f"{hand}. {suit}" for k, (hand, suit) in enumerate(((h, s) for h in "NS" for s in "♠♥♦♣"), 1)}
+
+
+def bridge(labels=NAMED, **counts):
+    enums = dict(zip(labels, ("3", "3", "2", "5", "2", "4", "2 abbrevs., 2, 2", "3"))) | counts
+    return {"clues": {k: {"clue": f"Clue {k}", "enum": enums[k]} for k in labels}, "labels": labels, "preamble": said}
+
+
+body = passes("four hands of cards", bridge(), {"hands": DEAL})
+check("its lights, grid and drawing pass a filed puzzle's checks too", checked(body) == [], checked(body))
+check("each clue is for its suit of its hand", [(e["label"], e["length"]) for e in body["entries"]]
+      == list(zip(NAMED.values(), (3, 3, 2, 5, 2, 4, 4, 3))) and len(body["unclued"]) == 8, body["entries"])
+check("a count of abbreviations stays in the clue", body["entries"][6]["clue"] == {"text": "Clue unnumbered-7 (2 abbrevs., 2, 2)"}, body["entries"][6]["clue"])
+check("a label not printed beside the board is a fault", checked({**body, "entries": [{**body["entries"][0], "label": "X. ♠"}, *body["entries"][1:]]}) != [])
+check("hands that are not the diagram's are a fault", "not the suits" in str(tiles.hands_fault({**body, "cardHands": {**DEAL, "North": DEAL["South"], "South": DEAL["North"]}})))
+check("without the hands, lights that cross nothing are a fault", any("crossing nothing" in f for f in checked({k: v for k, v in body.items() if k != "cardHands"})))
+held("a hand of twelve cards", bridge(), {"hands": {**DEAL, "North": [3, 3, 2, 4]}}, "thirteen")
+held("a count that is not its suit's", bridge(**{"unnumbered-4": "4"}), {"hands": DEAL}, "has 5 squares")
+held("a clue named for no hand", bridge({**NAMED, "unnumbered-1": "N."}), {"hands": DEAL}, "not named by a hand")
 
 sys.exit(1 if fails else 0)
