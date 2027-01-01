@@ -2424,6 +2424,18 @@ def test_snakes_and_ladders_lines_follow_one_another_along_the_board():
     assert any("line 2: BC does not go by its `path`" in why for why in wrong), wrong
 
 
+def test_golf_holes_tee_off_beside_the_green_before():
+    """Listener 4211: the greens and two tees are printed, and each other tee touches the green before it."""
+    assert [(0, 0), (1, 0), (1, 1)] in list(open_grid.golf_holes([(0, 0)], 3, (2, 2), {(1, 1)}))
+    assert list(open_grid.golf_holes([(0, 0)], 3, (2, 2), {(1, 0)})) == []
+    said = ("The 18 greens are shown as circles. Each hole either runs straight to its green or is a dogleg having one 90-degree turn. "
+            "Tees (except 1 and 10) are horizontally or vertically adjacent to the preceding green. No hole runs diagonally and no "
+            "two share a cell.")
+    page = {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "openGrid": {"way": "golf"}, "marked": [], "entries": [], "offGrid": []}
+    assert any("does not mark the greens" in why for why in open_grid.golf_faults(page))
+    assert any("does not say" in why for why in open_grid.golf_faults({**page, "preamble": ""}))
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

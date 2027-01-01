@@ -942,6 +942,11 @@ along a snakes-and-ladders board from square 1, bottom left, rows alternately ri
 the one before. A line clued "Ladder-word" starts on the last square of the one before and goes straight up; a "Snake-word"
 starts there and goes a row down at each step, one column to either side. Each line states its `path`.
 
+`{"way": "golf"}` (Listener 4211): the greens are circles and the tees of 1 and 10 are numbered (`marked`). A line with a
+number is a hole, from beside the green before, straight or with one right-angle turn to a green, no two sharing a square;
+a line with a letter goes straight down that column. The preamble's count of squares on no hole must hold. Each line
+states its `path`.
+
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

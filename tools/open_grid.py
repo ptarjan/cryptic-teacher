@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -3167,6 +3167,97 @@ def snakes_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: What a `golf` page (Listener 4211) has to say, each with the words that say it.
+GOLF_WORDS = {
+    "the greens are shown as circles": re.compile(r"\bgreens\s+are\s+shown\s+as\s+circles\b", re.I),
+    "each hole runs straight or turns once": re.compile(r"\beach\s+hole\s+either\s+runs\s+straight\s+to\s+its\s+green\s+or\s+is\s+a\s+dogleg\s+"
+                                                        r"having\s+one\s+90-degree\s+turn\b", re.I),
+    "each tee touches the green before it": re.compile(r"\btees\s+\(except\s+1\s+and\s+10\)\s+are\s+horizontally\s+or\s+vertically\s+adjacent\s+"
+                                                       r"to\s+the\s+preceding\s+green\b", re.I),
+    "no two holes share a cell": re.compile(r"\bno\s+two\s+share\s+a\s+cell\b", re.I)}
+
+
+def golf_holes(begins, n, size, greens):
+    """Each way a `golf` hole of `n` squares goes from one of `begins`: straight, or with one right-angle turn, to one of `greens`."""
+    for start in begins:
+        for by in STEPS:
+            if by[0] and by[1]:
+                continue
+            for first in range(2, n + 1):
+                run = [(start[0] + by[0] * k, start[1] + by[1] * k) for k in range(first)]
+                turns = [(0, 0)] if first == n else [(by[1], by[0]), (-by[1], -by[0])]
+                for turn in turns:
+                    whole = run + [(run[-1][0] + turn[0] * k, run[-1][1] + turn[1] * k) for k in range(1, n - first + 1)]
+                    if all(inside(sq, size) for sq in whole) and whole[-1] in greens:
+                        yield whole
+
+
+def golf_faults(puzzle):
+    """What is wrong with a `golf` page, solved or not: its preamble says GOLF_WORDS, its greens are circled, and the tees of 1 and 10
+    are numbered. Once solved, each line with a number is a hole (golf_holes) from beside the green before, no two sharing a square,
+    and each line with a letter goes straight down its column. The preamble's count of squares no hole covers must hold. So the proof
+    (unproved) pays only for which way each hole, and which start each column's answer, took."""
+    preamble = preamble_grants.stated(puzzle)
+    if lost := [said for said, words in GOLF_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid golf: the preamble does not say that {lost[0]}"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid golf: takes no `{odd[0]}`"]
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    greens = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("circle")}
+    printed = {m["text"]: (m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("text")}
+    if not {"1", "10"} <= printed.keys() or not greens:
+        return ["openGrid golf: the diagram does not mark the greens and the tees of 1 and 10"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    holes, columns = {}, []
+    for k, item in enumerate(lines, 1):
+        word, label = item.get("solution") or "", (item.get("label") or "").strip()
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            return [f"openGrid golf: line {k}: {word or 'no answer'} does not read along its `path`"]
+        if label.isdigit() and int(label) not in holes:
+            holes[int(label)] = (k, word, run)
+        elif label[:1].isalpha():
+            columns.append((k, word, run, ord(label[0].lower()) - ord("a")))
+        else:
+            return [f"openGrid golf: line {k}: its label is neither a hole's number nor a column's letter"]
+    if sorted(holes) != list(range(1, len(greens) + 1)):
+        return [f"openGrid golf: the holes are not 1 to {len(greens)}, one for each green"]
+    out, called, laid, own = [], [], [], []
+    for n in sorted(holes):
+        k, word, run = holes[n]
+        if str(n) in ("1", "10"):
+            begins = [printed[str(n)]]
+        else:
+            green = holes[n - 1][2][-1]
+            begins = [sq for sq in (moved(green, by) for by in STEPS if not (by[0] and by[1])) if inside(sq, size)]
+        ways = {tuple(way) for way in golf_holes(begins, len(word), size, greens)}
+        if tuple(run) not in ways or (str(n) in printed and str(n) not in ("1", "10") and run[-1] != printed[str(n)]):
+            out.append(f"openGrid golf: hole {n}: {word} does not run from its tee to a green, straight or with one turn")
+            continue
+        called.append(f"line {k} {word}")
+        laid.append(run)
+        own.append(log2(len(ways)))
+    for k, word, run, x in columns:
+        if run != [(x, run[0][1] + i) for i in range(len(run))]:
+            out.append(f"openGrid golf: line {k}: {word} does not go straight down its column")
+            continue
+        called.append(f"line {k} {word}")
+        laid.append(run)
+        own.append(log2(size[1] - len(word) + 1))
+    if out:
+        return out
+    on_holes = [sq for _, _, run in holes.values() for sq in run]
+    if len(set(on_holes)) != len(on_holes) or len({run[-1] for _, _, run in holes.values()}) != len(holes):
+        out.append("openGrid golf: two holes share a square")
+    said = re.search(r"\bthere\s+are\s+(\d+)\s+cells\s+not\s+covered\s+by\s+hole\s+answers\b", preamble, re.I)
+    if said and len(letters.keys() - set(on_holes)) != int(said[1]):
+        out.append(f"openGrid golf: {len(letters.keys() - set(on_holes))} squares are on no hole, and the preamble says {said[1]}")
+    return out or unproved(called, laid, sum(own), own)
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -3856,6 +3947,8 @@ def faults(puzzle):
         return out or maze_faults(puzzle)
     if way_of(puzzle) == "snakes":
         return out or snakes_faults(puzzle)
+    if way_of(puzzle) == "golf":
+        return out or golf_faults(puzzle)
     if way_of(puzzle) == "elbow":
         return out or elbow_faults(puzzle)
     if way_of(puzzle) == "superimposed":
