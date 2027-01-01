@@ -31,6 +31,7 @@ import hexameters
 import index_marks
 import chess_lights
 import kept_letters
+import knight_tours
 import label_squares
 import preamble_grants
 import unclued_counts
@@ -46,14 +47,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY)
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY)
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY)
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY)
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -4314,6 +4315,16 @@ def chessboard_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+def tour_faults(puzzle):
+    """What is wrong with a `tours` page (knight_tours), solved or not. Once solved, every letter is read by both knights, and the proof
+    (unproved) pays for the ways each could have gone between his printed numbers."""
+    if (out := knight_tours.page_faults(puzzle, cube_laid)) or not all(e.get("solution") for e in puzzle["entries"]) \
+            or not any(item.get("solution") for _, item in off_grid(puzzle)):
+        return out
+    out, called, laid, own, total = knight_tours.laid(puzzle, {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}, cube_laid)
+    return out or unproved(called, laid, total, own)
+
+
 #: Listener 3086: each row and column of the diagram is three holes of one round of golf, each hole clued once a round.
 ROUNDS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
     r"\beach\s+line\s+of\s+the\s+diagram,\s*across\s+and\s+down,\s*represents\s+three\s+holes\s+in\s+correct\s+order\b",
@@ -5213,6 +5224,8 @@ def faults(puzzle):
         return out or chessmen_faults(puzzle)
     if way_of(puzzle) == chess_lights.WAY:
         return out or chessboard_faults(puzzle)
+    if way_of(puzzle) == knight_tours.WAY:
+        return out or tour_faults(puzzle)
     if way_of(puzzle) == "bricks":
         return out or brick_faults(puzzle)
     if way_of(puzzle) == "series":

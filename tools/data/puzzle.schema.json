@@ -530,6 +530,10 @@
       "centre": {
        "enum": ["first", "end", "any"]
       },
+      "centreIs": {
+       "description": "What the middle letter of every light is: the letter that labels its clue, where the preamble says so (Listener 3642).",
+       "const": "label"
+      },
       "centreIn": {
        "description": "How many lights, the preamble says, have one letter more, in their number's own square as `centre` says, where the page does not tell which (Listener 3691). Each is filed with the squares round its number alone, and a solved one of them takes its number's square and a `length` one longer.",
        "type": "integer",
@@ -602,7 +606,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["batches", "cardinal", "bishops", "chessboard", "courses", "pipes", "turns", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain"]
+       "enum": ["batches", "cardinal", "bishops", "chessboard", "courses", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain"]
       },
       "elided": {
        "description": "`feet` only: the letters that the lines lose by elision, as the word the preamble names (Listener 3320: CATO; tools/hexameters.py).",

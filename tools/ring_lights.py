@@ -2,7 +2,7 @@
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
-`sidesSpell`, `centres`, `centreIn`, `pair`, `beside`,
+`sidesSpell`, `centres`, `centreIn`, `centreIs`, `pair`, `beside`,
 `anticlockwise`, `told`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
@@ -338,6 +338,20 @@ WORD_SQUARE = re.compile(r"\bletters\s+in\s+the\s+(?:numbered\s+)?(?:squares|cel
                          r"(\d+)\s*(?:x|×|by)\s*(\d+)\s+word[\s-]square\b", re.I)
 
 
+#: "When completed, the numbered squares spell out an appropriate quotation" (Listener 2376): one light the page gives no clue for.
+QUOTATION = re.compile(r"\bthe\s+numbered\s+(?:squares|cells)\s+spell\s+out\s+an?\s+(?:\w+\s+)?(?:quotation|phrase|saying)\b", re.I)
+
+
+def quotation(puzzle):
+    """The `unclued` light over the numbered squares of `puzzle`, in number order, where its preamble says they spell a
+    quotation (QUOTATION) and they are numbered from 1 with none left out, else None."""
+    at = {puzzle["squareLabels"][y][x]: {"x": x, "y": y} for x, y in hubs(puzzle)}
+    names = [str(n) for n in range(1, len(at) + 1)]
+    if not QUOTATION.search(" ".join(str(puzzle.get("preamble") or "").split())) or not at or set(at) != set(names) or len(at) != len(hubs(puzzle)):
+        return None
+    return {"cells": [at[name] for name in names], "note": "The numbered squares, in order: a quotation"}
+
+
 def said(preamble, room):
     """{"numbersSpell" | "sidesSpell": the words `preamble` gives} of a page with `room` ({key: how many squares}) for them.
     Words of another number of letters can be no arrangement of those squares, so they are left out."""
@@ -380,6 +394,15 @@ def spell_faults(puzzle):
             letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
             if repeats(middles({entry_id(e): groups.cells(e) for e in puzzle["entries"]}, rule), letters):
                 out.append("startHidden.centres: two of the middle squares hold the same letter")
+    if "centreIs" in rule:
+        if rule["centreIs"] != "label" or rule.get("centre") != "any" or rule.get("squares") != "light" or not LABEL_CENTRE.search(printed):
+            out.append('startHidden.centreIs is "label", on a page whose preamble puts the letter that labels each clue at the centre of its light')
+        elif all(e.get("solution") for e in puzzle["entries"]):
+            lines = {entry_id(e): (e["clue"].get("lines") or [None])[0] for e in puzzle["entries"]}
+            held, why = labelled(puzzle, {entry_id(e): groups.cells(e) for e in puzzle["entries"]}, lines)
+            letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
+            out += why + [f"startHidden.centreIs: square {at} holds {letters.get(at)}, and its clue's label is {ch}"
+                          for at, ch in held.items() if letters.get(at) != ch]
     if bool(EQUAL_WAYS.search(printed)) != ("equalWays" in rule):
         out.append("startHidden.equalWays goes with a preamble that says an equal number of the answers go clockwise and anticlockwise, and with no other")
     elif "equalWays" in rule and ("way" in rule or "squares" in rule or "pair" in rule or len(puzzle["entries"]) % 2):
@@ -622,16 +645,40 @@ def repeats(squares, letters):
     return len(held) != len(set(held))
 
 
-def turn(puzzle, words):
+#: "THE letter used to label each clue ... should be placed in the isolated box at the centre of a 3 by 3 square" (Listener 3642).
+LABEL_CENTRE = re.compile(r"\bletters?\s+used\s+to\s+label\s+each\s+clue\b[^.]*\.\s+This\s+letter\s+should\s+be\s+(?:placed|entered)\s+in\s+the\s+"
+                          r"(?:isolated\s+)?(?:box|square|cell)\s+at\s+the\s+cent(?:re|er)\b", re.I)
+
+
+def labelled(puzzle, rings, lines):
+    """({square: letter}, []) of the middle squares of `rings`, each holding the letter that labels the clue its light answers
+    (`centreIs`). `lines`: {entry id: the number of its clue line}. Or ({}, why they are not known)."""
+    clues, out = puzzle.get("offGrid") or [], {}
+    for eid, squares in rings.items():
+        n = lines.get(eid)
+        label = clues[n - 1].get("label") if type(n) is int and 0 < n <= len(clues) else None
+        if not re.fullmatch(r"[A-Z]", str(label or "")):
+            return {}, [f"{eid}: its middle square takes the letter that labels its clue, and no such clue line is given"]
+        out[clockwise(squares, rule_of(puzzle))[-1]] = label
+    used = [lines[eid] for eid in rings]
+    return (out, []) if len(set(used)) == len(used) else ({}, ["startHidden.centreIs: one clue line is given for two lights"])
+
+
+def turn(puzzle, words, lines=None):
     """Put each light's `cells` in the order its answer in `words` ({entry id: letters}) is read, and return []; or
     change nothing and return why they cannot be. The words may answer an unclued light too ("1-unclued": what the
-    perimeter or the numbered squares read), which then settles the lights that fit more than one way."""
+    perimeter or the numbered squares read), which then settles the lights that fit more than one way. `lines`: each
+    light's clue line, where the clue's label is its middle letter."""
     rings = {entry_id(e): room(puzzle, e, words.get(entry_id(e)) or "") for e in puzzle["entries"]}
     if short := [eid for eid, squares in rings.items() if len(words.get(eid) or "") != len(squares)]:
         return [f"{', '.join(short)}: no answer of the light's length, and only the whole fill tells where each light starts"]
     rule, given = rule_of(puzzle), {}
     if "centreIn" in rule and (held := sum(centred(squares, rule) for squares in rings.values())) != rule["centreIn"]:
         return [f"{held} answers take the square their number is printed in, and the preamble says {rule['centreIn']} do"]
+    if "centreIs" in rule:
+        given, why = labelled(puzzle, rings, lines or {})
+        if why:
+            return why
     for uid, light in groups.unclued(puzzle):
         for at, ch in zip(groups.cells(light), words.get(uid) or light.get("solution") or ""):
             if given.setdefault(at, ch) != ch:

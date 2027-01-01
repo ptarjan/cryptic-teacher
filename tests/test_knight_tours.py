@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""The `tours` way of an open grid (knight_tours): two knights each go round the whole grid, and the answers of a list, one after
+another, are the letters of one tour. The board is one of six by six, with two tours that lie on themselves turned half round, made
+letters and words cut out of them; the cube has sides of two squares."""
+import sys
+
+import _path  # puts tools/ on sys.path
+import apply_solution
+import knight_tours
+import open_grid
+from _check import want_got_args as check, fails
+
+SAID = ("Two knights, starting where indicated at 1, make independent closed tours of the grid, each knight visiting each square once only. "
+        "The moves of each tour give 180 degree symmetry to the halves of the grid and consecutively spell out the answers to their "
+        "respective clues, finishing one move from the start.")
+SIX = {(x, y) for x in range(6) for y in range(6)}
+
+
+def symmetric(moves, turn, start, skip=0):
+    """A closed tour from `start` of which the second half is the first turned: the `skip`-th that a search by fewest ways on finds."""
+    half, found = len(moves) // 2, [skip]
+
+    def grow(path, used):
+        if len(path) == half:
+            if turn[start] in moves[path[-1]]:
+                found[0] -= 1
+                return path if found[0] < 0 else None
+            return None
+        for to in sorted(moves[path[-1]] - used, key=lambda sq: (len(moves[sq] - used), sq)):
+            if out := grow([*path, to], used | {to, turn[to]}):
+                return out
+        return None
+    first = grow([start], {start, turn[start]})
+    return first + [turn[sq] for sq in first]
+
+
+MOVES, TURNS = knight_tours.board(SIX, (6, 6), None)
+TOURS = [symmetric(MOVES, TURNS[0], (0, 0)), symmetric(MOVES, TURNS[0], (0, 0), 3)]
+BOARD = ["SATIRE", "OLENDU", "PCHAGM", "TIRNES", "BAOLWY", "FEDKIT"]
+CUT = (5, 4, 6, 3, 5, 4, 5, 4)
+
+
+def page(said=SAID, **changed):
+    """The unsolved page: each tour is cut into eight lines, whose first squares print their numbers."""
+    marks = {}
+    lines = []
+    for under, tour in zip(("", "\u0332"), TOURS):
+        at = 0
+        for n, size in enumerate(CUT, 1):
+            marks.setdefault(tour[at], []).append(f"{n}{under}")
+            lines.append({"label": f"{n}{under}", "clue": {"text": "A clue", "enumeration": str(size)}})
+            at += size
+    return {"id": "x-1", "preamble": said, "dimensions": {"cols": 6, "rows": 6}, "lightPaths": "line", "openGrid": {"way": "tours"},
+            "looseClues": True, "squareLabels": [[""] * 6] * 6, "entries": open_grid.row_entries(["." * 6] * 6), "offGrid": lines,
+            "marked": [{"x": x, "y": y, "text": " ".join(names)} for (x, y), names in sorted(marks.items())], **changed}
+
+
+def refusals(held=None, tours=TOURS, board=BOARD, answers=()):
+    """What is said of the page filled along `tours`, with the `answers` changed, {line: new}."""
+    held, fill, k = held or page(), {f"{n}-across": {"answer": row} for n, row in enumerate(board, 1)}, 0
+    for tour in tours:
+        at = 0
+        for size in CUT:
+            run, at, k = tour[at:at + size], at + size, k + 1
+            fill[f"{k}-offgrid"] = {"answer": dict(answers).get(k) or "".join(board[y][x] for x, y in run), "path": " ".join(f"{x},{y}" for x, y in run)}
+    return apply_solution.loose_fill(held, fill)[1]
+
+
+def refused(name, got, says):
+    check(f"refused: {name}", True, any(says in why for why in got) or got)
+
+
+check("the tours are two", True, set(map(frozenset, zip(TOURS[0], TOURS[0][1:]))) != set(map(frozenset, zip(TOURS[1], TOURS[1][1:]))))
+check("the page passes unsolved", [], open_grid.faults(page()))
+check("the right fill passes", [], refusals())
+refused("a wrong answer", refusals(answers={2: "ZZZZ"}), "line 2: ZZZZ does not read along")
+refused("a wrong letter, which the other knight reads too", refusals(board=["SATIRE", "OLENDU", "PCHAGM", "TIRNES", "BAOLWY", "FEDKIX"],
+                                                                   answers={k: "".join(BOARD[y][x] for x, y in TOURS[0][a:b]) for k, a, b in
+                                                                            ((1, 0, 5), (2, 5, 9), (3, 9, 15), (4, 15, 18), (5, 18, 23), (6, 23, 27), (7, 27, 32), (8, 32, 36))}),
+        "does not read along")
+refused("a tour run from a square that is not its number's", refusals(tours=[TOURS[0][1:] + TOURS[0][:1], TOURS[1]]), "does not start at its number")
+SWAPPED = [*TOURS[0][:2], TOURS[0][3], TOURS[0][2], *TOURS[0][4:]]
+refused("a step that is no knight's move", refusals(tours=[SWAPPED, TOURS[1]]), "no knight's move")
+TWICE = TOURS[0][:2] + TOURS[0][:1] + TOURS[0][3:]
+refused("a square come to twice", refusals(tours=[TWICE, TOURS[1]]), "knight 1")
+lone = next(move for move in ((a, b) for a in sorted(SIX) for b in sorted(MOVES[a])) if not any(
+    frozenset(move) in {frozenset(step) for step in zip(tour, tour[1:] + tour[:1])} for tour in TOURS))
+drawn = [{"points": [[x + .5, y + .5] for x, y in lone], "width": "thin"}]
+refused("a drawn move that neither knight makes", refusals(page(drawn=drawn)), "neither knight makes the move the page draws")
+made = [{"points": [[x + .5, y + .5] for x, y in TOURS[1][4:6]], "width": "thin"}]
+check("a drawn move of a tour passes", [], refusals(page(drawn=made)))
+
+for name, words in (("closed tours", "make independent closed tours"), ("every square", "each knight visiting each square once only"),
+                    ("the symmetry", "give 180 degree symmetry to"), ("the order", "consecutively spell out"), ("the end", "finishing one move from the start")):
+    refused(f"a preamble that does not say {name}", open_grid.faults(page(SAID.replace(words, "go"))), "the preamble does not say")
+held = page()
+refused("a number that no clue has", open_grid.faults({**held, "marked": [*held["marked"][:-1], {**held["marked"][-1], "text": held["marked"][-1]["text"] + " 9"}]}),
+        "a number that is not one clue's")
+refused("a clue whose number no square prints", open_grid.faults({**held, "marked": held["marked"][1:]}), "a number that is not one clue's")
+refused("a page with a list of one knight only", open_grid.faults({**held, "offGrid": held["offGrid"][:8]}), "its clues are not")
+refused("a tour page of a grid with no middle", open_grid.faults(page(dimensions={"cols": 6, "rows": 7})), "no full rectangle")
+
+# A cube: a knight's moves over its edges, and its three half-turns.
+NET = {(x, y) for x, y in ((1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (1, 3))}
+SIDE = 3
+squares = {(fx * SIDE + i, fy * SIDE + j) for fx, fy in NET for i in range(SIDE) for j in range(SIDE)}
+cube, turns = knight_tours.board(squares, (9, 12), open_grid.cube_laid(NET))
+check("a move on the cube goes back too", True, all(a in cube[b] for a in cube for b in cube[a]))
+check("a move inside a side is a move of the flat grid", True, (5, 4) in cube[3, 3] and (4, 5) in cube[3, 3] and (4, 4) not in cube[3, 3])
+check("a move over an edge the net shows whole", True, (4, 2) in cube[3, 4] and (5, 2) in cube[4, 4])
+check("a half-turn of the cube keeps every move", True, all({turn[b] for b in cube[a]} == cube[turn[a]] for turn in turns for a in cube))
+check("each half-turn undoes itself", True, all(turn[turn[sq]] == sq for turn in turns for sq in cube))
+check("a side goes to itself or to the opposite one", [(4, 4), (4, 10), (4, 10)], sorted(turn[4, 4] for turn in turns))
+
+check("the walks of one move", 2, knight_tours.walks(MOVES, [(0, 0), None]))
+check("the walks to a square and back", 1, knight_tours.walks(MOVES, [(0, 0), (1, 2), (0, 0)]))
+check("no walk to where no move goes", 0, knight_tours.walks(MOVES, [(0, 0), (1, 1)]))
+check("names, underlined", [(0, 1), (1, 1)], knight_tours.names("1 1\u0332", False))
+check("names, by the dash", [(0, 31), (1, 24)], knight_tours.names("31\u201324", True))
+check("a year is no name", None, knight_tours.names("19", True))
+
+sys.exit(1 if fails else 0)

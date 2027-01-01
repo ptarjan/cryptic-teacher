@@ -1294,6 +1294,10 @@ STANDS = {
     # `folds`, which a person files. So no read or join changes.
     "451548c080c8304d": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
     "e960ef9ecd27e965": "b0a92e553130a531",  # file_gale_listener's join_key
+    # Lights along a closed knight's tour (knight_tours), the label of a clue at its light's centre and a quotation in the numbered
+    # squares (ring_lights): asked only of a page whose preamble has those words. Reasoned, not measured on kept results.
+    "dd8fd795ac055dc6": "ee6c8e22f6924598",  # the readKey: laptop_ocr.read_key, warm_first
+    "3eda1f5edadb37c5": "b0a92e553130a531",  # file_gale_listener's join_key
 }
 
 

@@ -345,6 +345,9 @@ OPEN_WAYS = {
                   "Queen's Rook's file on the left. Each line starts on its man's own square and makes three of his moves, a pawn's first "
                   "of one square or two. Two different lines use every square. State each line's four squares, landings only, "
                   "and where the letters go in in another order than the answer's, the answer as `from`.",
+    "tours": "Two knights each go round every square that holds a letter once and come back to their start: the squares of one list's answers, one "
+             "after another, are one knight's tour, each answer starting at its printed number. The second half of a tour is its first half "
+             "turned half round, and on a cube its sides fold. State each line's squares.",
     "bricks": "Each brick's line gives its word as `from` and states the squares of its brick left to right, top to bottom. The "
               "lines for the rows follow, the first at the bottom.",
     "bishops": "Each clue has two answers, one for each bishop, each from a square that prints its number to the next pawn (a block) or "
@@ -714,7 +717,7 @@ def figure_board_lines(puzzle):
                    + (", but anticlockwise for " + ", ".join(rule["anticlockwise"]) if "anticlockwise" in rule
                       else "" if rule.get("way") == "clockwise" else " or anticlockwise") + ", from a square the page does not tell"
                    + (", but for " + ", ".join(rule["told"]) + ", which start at their first square and whose pos is the letter's place" if "told" in rule else "")
-                   + (", and one in the middle holds a letter of it" if "centre" in rule else "")
+                   + (", and one in the middle holds " + ("the letter that labels its clue" if "centreIs" in rule else "a letter of it") if "centre" in rule else "")
                    + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")
     if (puzzle.get("startHidden") or True) is not True and "centreIn" in puzzle["startHidden"]:
