@@ -1024,6 +1024,8 @@ def last_printed(series):
 #: 6391: the paper of 11 April 2007 runs Tuesday's No 6390 again, and that of 12 April prints No 6392 under a note
 #: saying so. 3182: the paper of 31 December 1996 apologises for having no crosswords the day before; 28 December
 #: printed 3181 and the 31st 3183.
+#: 688 was printed: the pages of 23 and 24 December 1988 misprint 689 and 690, and that of 27 December 691. By the
+#: run (687 is the 22nd, 691 the 28th) they are 688, 689 and 690, and are filed so.
 SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391}, "indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
