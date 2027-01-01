@@ -156,6 +156,7 @@ import byline
 import column_words
 import count_notes
 import cube
+import cuboid
 import damaged_print
 import downloads
 import drawn_art
@@ -11004,7 +11005,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     except ValueError as err:
         return None, f"held: {err}"
     way, own = ("", False) if said is True else (said.get("way", ""), "ownNames" in said)
-    own = own or way in ("cube", "tours", "chequers", "aslant", "doublemoves")    # lists naming a light printed the other way "16R" (open_grid.cube_faults), a knight's numbers (knight_tours), or two ends (open_grid.chequers_faults, aslant_faults)
+    own = own or way in ("cube", "cuboid", "tours", "chequers", "aslant", "doublemoves")    # lists naming a light printed the other way "16R" (open_grid.cube_faults), a knight's numbers (knight_tours), or two ends (open_grid.chequers_faults, aslant_faults)
     if "spareTwos" in (said if way else ()):
         said["spareTwos"] = " ".join(words.split()) or True
     lines = open_lines(clues) if settled is None else settled
@@ -13587,7 +13588,7 @@ def main(argv=None):
                             puzzle["preamble"] = preamble
                         if beside:
                             puzzle["figures"] = [typed_forms.as_printed(f, preamble or "") for f in beside]
-                        why = mark_page(pid, puzzle)
+                        why = mark_page(pid, puzzle) or cuboid.lay(puzzle)
                     if why:
                         row["result"] = why
                         return

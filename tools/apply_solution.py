@@ -77,11 +77,13 @@ from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import annex
 import annotation
+import built_grid
 import chess_lights
 import clash_numbers
 import clue_reads
 import clue_text
 import clues_only
+import cuboid
 import corroborate
 import cube
 import puzzle_paths
@@ -3148,12 +3150,18 @@ def loose_fill(puzzle, fill):
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
         # the whole answer says how it is laid, a brick's says by its lost letter which shape it takes, and a chess piece's gives the
         # letters whose order its clue tells (chess_lights.misordered); a cube's lettered line is the heart, or the rest, of it
-        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", "cube", chess_lights.WAY)
+        if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", "cube", cuboid.WAY, chess_lights.WAY)
                                                                    or index_marks.filed(puzzle)):
             item["alteration"] = {"from": as_held(puzzle, given["from"])}
     # A page that counts unclued entries keeps its paths, as nothing else says where those are.
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and not open_grid.unclued_said(puzzle) and (way := open_grid.proved_way(filled)):
         puzzle["openGrid"], filled["openGrid"] = {"way": way}, {"way": way}
+    # What the answers build is a strip with a half turn: its shape, and where each lies on it (built_grid.strip). Only the
+    # puzzle has them: in the copy judged here, the sheet's empty squares are not listed yet, so its grid is not whole.
+    if made := built_strip(puzzle, fill):
+        puzzle["openGrid"]["strip"] = made[0]
+        for (_, item), run in zip(groups.off_grid(puzzle), made[2]):
+            item["path"] = built_grid.path(run)
     # On a page whose lines read from their numbers, those that have none state their squares (open_grid.free_lines).
     stated = "openGrid" in puzzle and (open_grid.way_of(puzzle) in open_grid.STATED or bool(open_grid.free_lines(puzzle)))
     if stated:
@@ -3209,14 +3217,25 @@ def loose_fill(puzzle, fill):
     return judged, puzzle_integrity.loose_faults(filled)
 
 
+def built_strip(puzzle, fill):
+    """The strip that the answers of a grid the solver builds make (built_grid.strip), or None."""
+    if "openGrid" not in puzzle or not open_grid.option(puzzle, "built"):
+        return None
+    given = [v.get("answer") if isinstance(v := fill.get(cid), dict) else v for cid, _ in groups.off_grid(puzzle)]
+    return built_grid.strip([(as_held(puzzle, word or ""), way) for word, (_, way) in zip(given, open_grid.headings(puzzle))])
+
+
 def trace_rows(puzzle, fill):
-    """(`fill` with the rows of an `openGrid` page that it gives by its lines' traced paths alone, [why it cannot be]). A fill
-    that gives any row's letters is left as it is."""
+    """(`fill` with the rows of an `openGrid` page that it gives by its lines' traced paths alone, or by the answers that build a strip,
+    [why it cannot be]). A fill that gives any row's letters is left as it is."""
     given = {cid: v for cid, _ in groups.off_grid(puzzle) if isinstance(v := fill.get(cid), dict)} if "openGrid" in puzzle else {}
     paths = {cid: v["path"] for cid, v in given.items() if v.get("path")}
     named = {entry_id(e): e["number"] for e in puzzle["entries"]}
-    if not paths or any((v.get("answer") if isinstance(v, dict) else v) for eid in named if (v := fill.get(eid)) is not None):
+    made = built_strip(puzzle, fill)
+    if not (paths or made) or any((v.get("answer") if isinstance(v, dict) else v) for eid in named if (v := fill.get(eid)) is not None):
         return fill, []
+    if made:
+        return {**fill, **{entry_id(e): "/".join(made[1].get(sq, "") for sq in groups.cells(e)) for e in puzzle["entries"]}}, []
     rows, why = open_grid.rows_traced(puzzle, {cid: as_held(puzzle, v.get("answer") or "") for cid, v in given.items()}, paths)
     return ({**fill, **{eid: rows[n] for eid, n in named.items()}}, []) if rows else (fill, why)
 

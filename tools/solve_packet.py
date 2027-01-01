@@ -433,6 +433,8 @@ OPEN_WAYS = {
              "runs on to the next printed bar or the edge. Any other names the first and the last square of a path: its answer goes from the one "
              "to the other, a letter to a square, each step to a square that touches the last, aslant too, over bars and no square "
              "twice. The path between is yours to find, by the letters of the lights it crosses. Give each line's `path`, the straight ones too.",
+    "cuboid": "The diagram is the layers of a cuboid, front to back. A line's numbers fix its squares, and each line lists them: there is no path to "
+              "find. A Width answer loses one letter wherever it occurs: its `answer` is the letters that go in, and its `from` the whole word.",
     "cube": "The diagram is the net of a cube. Each numbered answer runs diagonally across one face from its number; a number with R in the list runs "
             "the other way, to end at it. The letters of each lettered answer go in the squares of its face that no diagonal crosses, in an order "
             "the solver finds: the one that makes words of the face's unclued lights across and down. Its `path` gives their squares in the "

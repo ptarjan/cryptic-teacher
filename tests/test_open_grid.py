@@ -9,6 +9,7 @@ from collections import Counter
 import _path  # puts tools/ on sys.path
 import apply_annotations
 import apply_solution
+import built_grid
 import file_typed_pages as typed
 import full_squares
 import groups
@@ -285,6 +286,44 @@ def test_a_grid_the_page_does_not_print_is_built_on_a_sheet_sized_by_its_clues()
     assert "RTA does not read across" in told(built(["TAR ", "OPE ", "DIN ", "    "], ["RTA", *answers[1:]]))
     assert "do not all touch" in told(built(["TAR ", "OPE ", "DIN ", "   S"], answers))
     assert "empty squares inside it: [(1, 1)]" in told(built(["TAR ", "O E ", "DIN ", "    "], ["TAR", "DIN", "DIN", "TA", "ODT", "NRE", "RE", "NR"]))
+
+
+def test_the_grid_a_solver_builds_may_be_a_strip_with_a_half_turn():
+    # two rows of six squares round the strip, three to a side: an across answer goes off the front on to the back, and a down one over the edge
+    answers = [("ABCD", "across"), ("EF", "across"), ("JKL", "across"), ("GHI", "across"), ("BKEH", "down"), ("DGAJ", "down")]
+    made = built_grid.strip(answers)
+    assert made and made[0] == {"long": 3, "deep": 2, "halfTurn": True} and [built_grid.path(run) for run in made[2]] == [
+        "0,0 1,0 2,0 0,2", "1,2 2,2", "0,1 1,1 2,1", "0,3 1,3 2,3", "1,0 1,1 1,2 1,3", "0,2 0,3 0,0 0,1"]
+    assert not built_grid.strip([*answers[:4], ("BKHE", "down"), answers[5]]), "a down answer that reads nowhere"
+    assert not built_grid.strip([*answers[:4], answers[5], answers[4]]), "down answers out of their order"
+    assert not built_grid.strip([*answers[:3], ("GH", "across"), *answers[4:]]), "a row not filled"
+    assert not built_grid.strip([("ABC", "across"), ("DEF", "across"), ("JKL", "across"), ("GHI", "across"), *answers[4:]]), "no answer goes round the end"
+    said = "Solvers will need to construct the grid, which is composed of squares touching along common sides. The three unclued across entries (fully checked six-letter words) are related."
+    heads = {0: "ACROSS", 4: "DOWN"}
+    page = {"dimensions": {"cols": 4, "rows": 4}, "preamble": said, "openGrid": {"way": "plain", "built": True}, "looseClues": True, "lightPaths": "line",
+            "squareLabels": [[""] * 4 for _ in range(4)], "entries": open_grid.row_entries(["...."] * 4),
+            "offGrid": [{**({"heading": heads[k]} if k in heads else {}), "clue": {"text": f"Clue {k}"}} for k in range(6)]}
+
+    def told(change, of):
+        puzzle = json.loads(json.dumps(of))
+        change(puzzle)
+        return " ".join(open_grid.faults(puzzle))
+    assert open_grid.faults(page) == []
+    assert "an unsolved page has none" in told(lambda p: p["openGrid"].update(strip=made[0]), page), "the shape is the solver's to find"
+    assert "only a solved `strip`" in told(lambda p: p["offGrid"][0].update(path="0,0 1,0 2,0 0,2"), page)
+    solved = filled(page, [[made[1].get((x, y), "") for x in range(4)] for y in range(4)], [word for word, _ in answers])
+    assert "does not read" in " ".join(open_grid.faults(solved)), "a flat grid does not hold them"
+    solved["openGrid"] = {**page["openGrid"], "strip": made[0]}
+    for item, run in zip(solved["offGrid"], made[2]):
+        item["path"] = built_grid.path(run)
+    assert open_grid.faults(solved) == [], open_grid.faults(solved)
+    assert "fill a strip of" in told(lambda p: p["openGrid"]["strip"].update(long=6), solved)
+    assert "line 1: its `path` is not where ABCD lies" in told(lambda p: p["offGrid"][0].update(path="0,0 1,0 2,0 0,1"), solved)
+    assert "line 6: its `path`" in told(lambda p: p["offGrid"][5].pop("path"), solved)
+    assert "do not fill one strip" in told(lambda p: p["offGrid"][4].update(solution="BKEA"), solved)
+    assert "squares that do not hold what the strip has" in told(lambda p: p["entries"][0].update(solution="ABX", split="A/B/X/"), solved)
+    # an unclued line that the preamble says is fully checked has a down line through each of its squares
+    assert "no down line crosses some squares of line 2" in told(lambda p: p["offGrid"][1]["clue"].update(text="Unclued"), solved)
 
 
 def test_an_answer_of_a_plain_page_that_wraps_goes_on_at_the_start_of_its_row_or_column():

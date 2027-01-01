@@ -36,6 +36,7 @@ import handed_turns
 import hexameters
 import index_marks
 import chess_lights
+import cuboid
 import kept_letters
 import knight_tours
 import label_squares
@@ -125,7 +126,7 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", cuboid.WAY, "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -166,7 +167,8 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
 #: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
 #: So too the names along the edges of a page that turns or mirrors each entry after its clue names a square (Listeners 2097, 2232).
-#: `built`: the page prints no grid at all and has the solver build one, so what is filed is a sheet to build on (tools/built_grid.py).
+#: `built`: the page prints no grid at all and has the solver build one, so what is filed is a sheet to build on (tools/built_grid.py);
+#: and on a solved one `strip`, the shape that its lines make of it.
 #: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
 #: two going to each (Listener 3841: a country with one choice of letter, its capital with the other). `aslant` (a count, not
 #: one of these): how many of a `heading` page's lines run diagonally from their numbers, each stating its `path`.
@@ -1170,14 +1172,15 @@ def plain_faults(puzzle):
     elif way in ("plain", "cyclic") and (lost := [k for k, (_, at) in enumerate(lines, 1) if not at]):
         out.append(f"openGrid {way}: lines in neither an Across nor a Down list: {lost[:5]}")
     if option(puzzle, "built"):
-        if more := sorted(set(puzzle["openGrid"]) - {"way", "built"}):
+        if more := sorted(set(puzzle["openGrid"]) - {"way", "built", "strip"}):
             return [*out, f"openGrid: a grid the solver builds takes no `{more[0]}`"]
         # a row of the sheet left wholly empty has no solution, only its squares listed as empty (puzzle_io.puzzle_is_solved)
         done = {(s["x"], s["y"]): "" for s in puzzle.get("fullSquares") or [] if s.get("empty")}
         done |= {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
         whole = any(e.get("solution") for e in entries) and all(sq in done for e in entries for sq in cells(e))
         return out + built_grid.faults(puzzle, [at for _, at in lines], done if whole else None,
-                                       [(item["solution"], at) for item, at in lines if item.get("solution") and not unlaid(item)])
+                                       [(item["solution"], at) for item, at in lines if item.get("solution") and not unlaid(item)],
+                                       [item.get("path") for item, _ in lines if not unlaid(item)])
     if "fault" in puzzle["openGrid"] and not out:
         return fault_faults(puzzle, not all(one.get("solution") for one in (*entries, *(item for item, _ in lines)))) if way == "either" else [
             f"openGrid {way}: takes no `fault`"]
@@ -2853,7 +2856,9 @@ UNCLUED_SHADED = re.compile(r"\bshade\s+the\s+un-?clued\s+answer\b", re.I)
 
 def unclued_said(puzzle):
     """How many unclued entries the preamble counts on a page whose lines state their paths, or one of clumps(), whose places a solve then
-    gives; or the 1 that a page whose lines `drift` has shaded; 0: none."""
+    gives; or the 1 that a page whose lines `drift` has shaded, or the 1 path round the edges of a cuboid; 0: none."""
+    if cuboid.filed(puzzle):
+        return 1
     said = UNCLUED if "openGrid" in puzzle and way_of(puzzle) in (None, "path") else UNCLUED_THEME if clumps(puzzle) else None
     found = {unclued_counts.number(m[1]) for m in said.finditer(preamble_grants.stated(puzzle))} if said else ()
     if isinstance(puzzle.get("openGrid"), dict) and "drift" in puzzle["openGrid"] and UNCLUED_SHADED.search(preamble_grants.stated(puzzle)):
@@ -6728,6 +6733,8 @@ def faults(puzzle):
         return out or row_faults(puzzle)
     if way_of(puzzle) == "cube":
         return out or cube_faults(puzzle)
+    if cuboid.filed(puzzle):
+        return out or cuboid.faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):
         return out or diagram_faults(puzzle)
     if handed_turns.filed(puzzle) and (why := handed_turns.faults(puzzle, [item for _, item in off_grid(puzzle)], {

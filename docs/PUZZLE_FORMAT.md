@@ -824,7 +824,7 @@ Where squares are named by the numbers printed in them (`tools/numbered_squares.
 numbers at their ends, beside the word squares' own words, `bothWays` (Listeners 916, 997); with "[4-7-10-2-1]" in one word square
 (Listeners 1064, 1236); and with numbers that open a clue, "92 18 154 ... Assassinated by Italian Fascists. (9)" (Listener 1007), where a light
 that has no clue has `"lines": []`.
-A line's `cells` are the squares its answer fills where they are no light of the grid (`tools/line_squares.py`): `[{"x": 0, "y": 2}, ...]`,
+A line's `cells` are the squares its answer fills where they are no light of the grid (`tools/line_squares.py`; on a `cuboid` page `tools/cuboid.py`): `[{"x": 0, "y": 2}, ...]`,
 one straight run. The page prints the line's `label` in the first of them; with `jumbled: true`, where the preamble says so, in the
 middle one, and the letters go in an order the solver finds (3197's A to N, printed in the row that no clue is for: `marked`, off two
 readings). No light names such a line; the app lights its squares
@@ -1020,10 +1020,17 @@ whose diagram prints no number, and whose answers run across or down for the sol
 and a solved line reads along a row or down a column; with `"wraps": true` one that goes over the right or the bottom edge goes on at
 the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. `{"way": "plain", "built": true}`
 is a page that prints no grid at all and has the solver build one (Listener 3713, "Solvers will need to construct the grid, which is composed of
-squares touching along common sides"). Its squares are a sheet to build on, a row for each across line and a column for each down one, and any
+squares touching along common sides"). Its squares are a sheet to build on, with as many rows and columns as the longer of its two lists has lines, and any
 other size is refused: the size, outline and bars of the grid are the answer's, and are never filed before it. It has no
 `bars`, black square or printed mark, and `barsToAdd` only where the preamble asks for bars (3713's are "not required"). A solved fill leaves the rest of the sheet empty, its squares touch in one piece with none empty inside, and a down
-answer goes on over the built grid's own edge, with no `wraps` (`tools/built_grid.py`). In `tools/data/listener_open_eye.tsv` it is `plain built`. `{"way": "either", "inwards": true}`
+answer goes on over the built grid's own edge, with no `wraps` (`tools/built_grid.py`).
+What 3713's answers build is no flat grid but a strip of 3 rows by 54 squares given a half turn and joined end to end. The page does not say so, so nothing filed before the solve
+does: the unsolved page is the blank sheet, and `strip` or a line's `path` on it is refused. `tools/apply_solution.py` works the shape out from the answers alone (`built_grid.strip`) and
+writes it with them: `"strip": {"long": 27, "deep": 3, "halfTurn": true}`, the squares along one side of the strip and its rows, and each line's `path`. It lies on
+the sheet cut open, at the top left: the rows of the front, then under them those of the back, so that an across line goes off the right end of a row of the front on to
+the same row of the back, and a down line over the edge to the other side in its own column. The check works `strip` and every `path` out again and refuses any other, answers
+that do not fill exactly one such strip, and, where the preamble says the unclued lines are fully checked, a square of theirs that no down line crosses.
+In `tools/data/listener_open_eye.tsv` it is `plain built`. `{"way": "either", "inwards": true}`
 is a page whose answers each begin at an edge and read away from it, leftwards from the right edge and upwards from the bottom one, each from an end
 of its own (Listener 3185, a bridge table with a hand at each side). Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
@@ -1393,6 +1400,13 @@ one of the names reads down a column of each of three groups, and that each clue
 ending at the end of one". Each solved line states its `path`, a row; its letters are held to its clue; and its order has to be the only one that reads an
 answer down a column of each group (`open_grid.row_faults`).
 
+`{"way": "cuboid"}` (Listener 4176): the layers of a cuboid, drawn side by side with `Layer 1 (front)` to `Layer 4 (back)` as `drawn` words over them, the numbers `marked` and
+`squareLabels` empty. The preamble says how each line lies, so its numbers fix its squares, and each line lists them as `cells`, before the solve too: a line under Width goes from its
+number straight across its layer; one named by two numbers, with `(5+4)` or `(4+5)` after its clue, goes up or down its layer from the number of the part of five, and through the layers from
+that of the part of four, front to back or back to front. `cuboid.lines` is the one place that works them out. The site lights a line's `cells` across the layers and types along them, and the check
+refuses any others, and a `path`. Solved, a Width line's `alteration.from` is its whole answer, entered without one letter wherever it occurs; the letters left out, in clue
+order, are as many words as the preamble says; and the words round the edges are the one `uncluedPaths`, which goes from square to touching square along the edges of the cuboid, reads in
+no other way there, and passes through every square that is in no line (`tools/cuboid.py`).
 `{"way": "cube"}` (Listeners 2165 and 2316): the net of a cube, its numbers `marked` and `squareLabels` empty. A numbered line is a diagonal across a face from its
 number, or to it under a label such as `16R`; the lettered line after them has its letters, in any order, in the face's other squares. Each
 solved line states its `path`. Letters along borders that meet when the cube folds have to be the same, and a lettered line's order has to make more

@@ -15,6 +15,7 @@ from pathlib import Path
 import arrowed_starts  # answers that lose a letter and begin at arrows; see tools/arrowed_starts.py
 import bridge_tricks  # answers altered by the card each is; see tools/bridge_tricks.py
 import count_leak
+import cuboid  # answers that lose a letter wherever it is; see tools/cuboid.py
 import dashes
 import enumeration  # a clue's printed letter counts; see tools/enumeration.py
 import groups  # linked answers; see tools/groups.py
@@ -586,12 +587,12 @@ def count_waived(puzzle, light, counts, *cells):
     """Whether the preamble lets the `counts` of `light` differ from `cells`: as its COUNTS_ALTERED row says where it has
     one, else for every light of a page whose words match COUNTS_STATED, for a clue whose count is of other words
     (counts_others), and for a clue line whose answer the card it is alters (bridge_tricks)
-    or that loses a letter of it (arrowed_starts)."""
+    or that loses a letter of it (arrowed_starts, cuboid)."""
     if ITALICS_COUNT_OTHERS.search((puzzle or {}).get("preamble") or ""):
         clue = next((e["clue"] for e in puzzle.get("entries") or () if f"{e['number']}-{e['direction']}" == light), {})
         if counts_others(puzzle["preamble"], clue.get("text"), clue.get("italics") or []):
             return True
-    if light.endswith("-offgrid") and (bridge_tricks.stated(puzzle) or arrowed_starts.stated(puzzle or {})):
+    if light.endswith("-offgrid") and (bridge_tricks.stated(puzzle) or arrowed_starts.stated(puzzle or {}) or cuboid.filed(puzzle or {})):
         return True     # line_miscount holds the answer the line is altered from to the count
     if counts_altered((puzzle or {}).get("id"), counts_said(puzzle)):
         return count_altered(puzzle, light, counts, *cells)

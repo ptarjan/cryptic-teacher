@@ -1509,6 +1509,11 @@ STANDS = {
     # hand_answers writes and no read or join does. Reasoned, not measured.
     "dfc3cef69e93c6d1": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "2c160ca3a77a892a": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # A cuboid in layers (cuboid, Listener 4176) and a built strip with a half turn (built_grid.strip, Listener 3713): open_grid, full_squares and
+    # source_rows ask for the first only where `openGrid` has that way, as one filed page does, and for the second only of a solved page that has
+    # its key. A read or a join writes neither. Reasoned, not measured.
+    "6361a009776a56af": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "328edd37beee0c92": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

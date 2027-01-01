@@ -237,6 +237,7 @@ import fleet  # ships to black out, whose names some clues lead to
 import full_squares
 import grid_halfturn
 import cube  # solid
+import cuboid  # an open grid in layers
 import annex  # a second grid beside the numbered one
 import grid_parts  # numberedParts
 import head_letters
@@ -2593,7 +2594,8 @@ def loose_faults(puzzle):
               for e in lit]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(more))}" for e, more in beside if more]
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items) + spread_faults(puzzle, items)
-    if any({"cells", "jumbled", "unseen"} & set(item) for item in items):
+    # a cuboid's lines lie where their numbers say, and open_grid.faults holds their squares to that
+    if not cuboid.filed(puzzle) and any({"cells", "jumbled", "unseen"} & set(item) for item in items):
         white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}
         held = entry_letters(puzzle)
         for light in puzzle.get("unclued") or []:   # a square only an unclued light covers is one too (Listener 1757's middles)

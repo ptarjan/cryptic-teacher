@@ -639,7 +639,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
+       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "coordinates", "bends", "walk", "cube", "cuboid", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
       },
       "arrowed": {
        "description": "`either` only, where the preamble has entry begin in the arrowed squares and each answer omit one letter (Listener 3647): the quotation, in words, that the squares under the dashed outline begin and the letters omitted, in clue order, end. Written with the printed solution (tools/arrowed_starts.py).",
@@ -676,8 +676,15 @@
        "const": true
       },
       "built": {
-       "description": "A `plain` page that prints no grid at all and has the solver build one (Listener 3713). Its squares are a sheet to build on, a row for each across line and a column for each down one, never the size, outline or bars of the grid in the solution (tools/built_grid.py).",
+       "description": "A `plain` page that prints no grid at all and has the solver build one (Listener 3713). Its squares are a sheet to build on, as many rows and columns as the longer of its two lists has lines, never the size, outline or bars of the grid in the solution (tools/built_grid.py).",
        "const": true
+      },
+      "strip": {
+       "description": "`built` only, in a solved puzzle: the solver's grid is a strip of `deep` rows given a half turn and joined end to end, `long` squares along its front and as many along its back (Listener 3713). Written with the solve, as the page does not say so; each line then has its `path` (tools/built_grid.py strip).",
+       "type": "object",
+       "required": ["long", "deep", "halfTurn"],
+       "additionalProperties": false,
+       "properties": {"long": {"type": "integer", "minimum": 1}, "deep": {"type": "integer", "minimum": 1}, "halfTurn": {"const": true}}
       },
       "barred": {
        "description": "A `plain` or `either` page that prints every bar and no number: each run of two squares or more between them is a light (tools/barred_lights.py; Listeners 773, 1334).",
@@ -1246,7 +1253,7 @@
    "description": "Who wrote the hints, in the order the runs happened: exact model ids, or tools/provenance.py ANNOTATORS. Present exactly when an entry has an annotation."
   },
   "uncluedPaths": {
-   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones), a `sixways` one with `partSquares` (3527's eight), the one shaded on a page with `drift` (3418), or an `uncluedChoices` page's two readings of each: each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
+   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones), a `sixways` one with `partSquares` (3527's eight), the one shaded on a page with `drift` (3418), a `cuboid` one's words round the edges (4176), or an `uncluedChoices` page's two readings of each: each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -2209,7 +2216,7 @@
       "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
      },
      "cells": {
-      "description": "`looseClues` only: the squares the line's answer fills, in a straight run that is no light of the grid (Listener 3179's \"b\" under Across, three squares from the one lettered b; tools/line_squares.py).",
+      "description": "`looseClues` only: the squares the line's answer fills, in a straight run that is no light of the grid (Listener 3179's \"b\" under Across, three squares from the one lettered b; tools/line_squares.py). On an `openGrid` page of way `cuboid`, those its numbers fix (Listener 4176; tools/cuboid.py lines).",
       "type": "array",
       "minItems": 2,
       "items": {
