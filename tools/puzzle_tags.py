@@ -338,6 +338,7 @@ KEY_TAGS = {
         "way": NO_TAG + "how one line runs where a page has two ways; its puzzle is `winding` by its openGrid",
         **dict.fromkeys(("starts", "ends"), NO_TAG + "a square a line's label names; its puzzle is `winding` by its openGrid"),
         **dict.fromkeys(("answers", "alsoAnswers"), "several-answers"),
+        "dealt": NO_TAG + "a line whose one answer's letters are dealt among the lights of its name; its puzzle is tagged by its parts",
         "halved": NO_TAG + "a line whose one answer is halved between the two lights of its name; its puzzle is tagged by its parts",
         "heading": "grouped-clues",
         "label": NO_TAG + "how a loose clue list is laid out",

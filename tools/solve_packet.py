@@ -535,7 +535,7 @@ def part_lines(puzzle):
         out.append("    (Each list is of one diagram, across its rows or down its columns, in the order they stand in, so the lines of a list go to "
                    "lights that follow one another. Which rows and columns have no clue is for you to find: give those the letters they "
                    "take and no \"line\".)")
-    out += [f"    line {k}: " + (f"{item['answers']} answers, one for each of " if (item := puzzle["offGrid"][k - 1]).get("answers") else "half its one answer in each of " if item.get("halved") else "for one of ")
+    out += [f"    line {k}: " + (f"{item['answers']} answers, one for each of " if (item := puzzle["offGrid"][k - 1]).get("answers") else "half its one answer in each of " if item.get("halved") else "its one answer's letters dealt among " if item.get("dealt") else "for one of ")
             + ", ".join(f"{entry_id(e)} [{e['label']}]" for e in lights) for k, lights in may.items()]
     if left := [p["name"] for p in grid_parts.open_parts(puzzle)]:
         out.append(f"  The page leaves the bars of {', '.join(left)} out, for you to find, so its lights below are its whole rows and "

@@ -2645,7 +2645,7 @@ def loose_fill(puzzle, fill):
         # a chain does not say where one of its words ends, so its lines' answers come from the fill
         mine = [e for e in lights.get(int(cid.split("-")[0])) or [] if "chain" not in e]
         words = [as_held(puzzle, (e.get("alteration") or {}).get("from") or e.get("solution") or "") for e in mine]
-        if words and all(words) and cid not in fill:
+        if words and all(words) and cid not in fill and not item.get("dealt"):   # dealt letters do not say their order
             said = fill.get(entry_id(mine[0]))
             fill[cid] = {"answer": "".join(words),
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}

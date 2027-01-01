@@ -102,6 +102,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - `"some"` is a part that prints a number in a few squares alone (Listener 1892): its lights are called as those of a part that prints `"nothing"`.
   - Typed as `<id>.parts` beside the page's `<id>.grid` and `<id>.numbers`, by two readers alike (`tools/parted_pages.py` says how each line is written).
   An `offGrid` line with `halved: true` (Listener 2641) is for the two lights of its name, one in each part: its one answer is split into equal halves, either half in either, and its count is the whole answer's.
+  An `offGrid` line with `dealt: true` (Listener 2657, 2420) is for the like-named light of every diagram: its one answer's letters are dealt among them by a rule the solver finds, equal numbers to each, each light keeping their order, and its count is the whole answer's.
 - `annex`: a second grid the page prints beside its numbered one, empty, with no number and no clue, for words the solver works out (Listener 2283's "annex words";
   `tools/annex.py` has the rules and the checks): `{name, x, y, cols, rows}`, its rectangle and the page's name for it. A diagram that prints a number, or has a clue to any of
   its lights, is one of the `numberedParts`; one that only the solver's pen is for, no word of it checked, is a `diagram` in `figures` with `fill`.
