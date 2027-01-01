@@ -174,16 +174,25 @@ CLOCK, INNER, OUTER = 6.318, 2.03, 3.03
 
 
 def clock_board(spec):
-    """Ring k is row k, `turn` degrees on from the one before it and from the top. Columns: its own cells clockwise from the one
-    outwards, then the two it shares with the ring after it. `lines` are the bearings of the short lines across ring 0."""
+    """Ring k is row k, at k + 1 o'clock, so 12 is at the top, and the rings' reading order is their hours'. Columns: the two it
+    shares with the ring before it, then its own cells clockwise from the one outwards. `lines` are the bearings of the short
+    lines across a ring before it is turned to its hour."""
     if spec.get("rings") != 12 or sorted(spec.get("lines") or ()) != [0, 105, 255]:
         raise Held("a `clock` is laid for 12 `rings` with `lines` across the first at 0, 105 and 255 degrees from the top")
-    on = lambda t, r=(INNER + OUTER) / 2: [round(r * math.sin(math.radians(t)), 3), round(-CLOCK - r * math.cos(math.radians(t)), 3)]
+    turn = math.radians(30)  # the first ring's hour
+
+    def hour(x, y):
+        return [round(x * math.cos(turn) - y * math.sin(turn), 3), round(x * math.sin(turn) + y * math.cos(turn), 3)]
+    on = lambda t: (((INNER + OUTER) / 2) * math.sin(math.radians(t)), -CLOCK - (INNER + OUTER) / 2 * math.cos(math.radians(t)))
+    end = lambda t, r: hour(r * math.sin(math.radians(t)), -CLOCK - r * math.cos(math.radians(t)))
     spin = {"times": 12, "turn": 30, "about": [0, 0]}
-    board = {"curves": [{"circle": [0, -CLOCK, r], "repeat": [spin]} for r in (OUTER, INNER)]
-             + [{"points": [on(t, INNER), on(t, OUTER)], "repeat": [spin]} for t in spec["lines"]],
-             "cells": [{"at": [x, 0], "in": on(t), "repeat": [{**spin, "at": [0, 1]}]} for x, t in enumerate((20, 86, 124, 180, 236, 274, 340, 55.3, 154.7))]}
-    lights = [[(0, k), (7, k), (1, k), (2, k), (8, k), (3, k), (8, (k - 1) % 12), (4, k), (5, k), (7, (k - 1) % 12), (6, k)] for k in range(12)]
+    # a cell shared with the ring before is the one shared with the ring after, an hour back: so it is not turned
+    places = [[round(v, 3) for v in on(t)] for t in (55.3, 154.7)] + [hour(*on(t)) for t in (20, 86, 124, 180, 236, 274, 340)]
+    board = {"curves": [{"circle": [*hour(0, -CLOCK), r], "repeat": [spin]} for r in (OUTER, INNER)]
+             + [{"points": [end(t, INNER), end(t, OUTER)], "repeat": [spin]} for t in spec["lines"]],
+             "cells": [{"at": [x, 0], "in": at, "repeat": [{**spin, "at": [0, 1]}]} for x, at in enumerate(places)]}
+    after = lambda k: (k + 1) % 12
+    lights = [[(2, k), (0, after(k)), (3, k), (4, k), (1, after(k)), (5, k), (1, k), (6, k), (7, k), (0, k), (8, k)] for k in range(12)]
     return board, [9, 12], {"lights": lights}
 
 

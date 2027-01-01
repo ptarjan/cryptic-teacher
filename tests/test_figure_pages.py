@@ -4,12 +4,14 @@
 #
 #     python3 tests/test_figure_pages.py
 import copy
+import math
 import re
 import sys
 
 import _path  # puts tools/ on sys.path
 from _check import detailed_below as check, fails
 
+import curves
 import draw_art
 import figure_pages
 import puzzle_integrity as pi
@@ -73,6 +75,10 @@ row = {"clock": {"rings": 12, "lines": [0, 105, 255]}}
 CLOCK = body = passes("a clock", page(names, said, ": a light"), row)
 check("each double clue goes among the twelve rings of eleven", [e["length"] for e in body["entries"]] == [11] * 12
       and [len(line["among"]) for line in body["offGrid"]] == [12] * 12)
+laid = curves.cells(body["board"])
+hubs = [[sum(axis) / len(e["cells"]) for axis in zip(*(curves.middle(laid[c["x"], c["y"]]) for c in e["cells"]))] for e in body["entries"]]
+check("the light numbered n is the ring at n o'clock, 12 at the top", [round(math.degrees(math.atan2(x, -y)) / 30) % 12 for x, y in hubs]
+      == [e["number"] % 12 for e in body["entries"]])
 held("a clue that is not double", page(names, said), row, "is not double")
 held("a clock short of a clue", page(names[1:], said, ": a light"), row, "11 clues")
 held("a clock of other lines", page(names, said, ": a light"), {"clock": {"rings": 12, "lines": [0, 90, 255]}}, "is laid for 12")
