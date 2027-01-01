@@ -10346,12 +10346,16 @@ def unlike_typed(typed, lines):
     return sorted((a - b) + (b - a))
 
 
-def named_starts(lines, edges):
+def named_starts(lines, edges, free=False):
     """(`lines` with the first square that each one's label names by the page's `edges` (`edgeLabels`) as its `starts`, and
-    the last, where it names two, as its `ends`, None), or (None, why it is held)."""
+    the last, where it names two, as its `ends`, None), or (None, why it is held). Where the list has clues of no light
+    (`free`, on a `folds` page), one with no label is left as it is."""
     import open_grid
     out = []
     for item in lines:
+        if free and "label" not in item:
+            out.append(item)
+            continue
         if not (at := open_grid.named_ends(edges, item.get("label"))):
             return None, f"held: a clue's name is no square, or two, by the names at the grid's edges: {item.get('label')!r}"
         named = {key: {"x": sq[0], "y": sq[1]} for key, sq in zip(("starts", "ends"), at) if sq}
@@ -10453,6 +10457,10 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         lines, why = own_ways(lines, {two[1].strip().casefold(): "up", two[2].strip().casefold(): "down"})
         if why:
             return None, why
+    if way == "folds":    # the figures after a clue count colours, as its preamble says (open_grid.FOLD_WORDS), so they are its words
+        lines = [{**item, "clue": {**{k: v for k, v in item["clue"].items() if k != "enumeration"},
+                                   "text": f"{item['clue']['text']} ({item['clue']['enumeration']})"}}
+                 if "enumeration" in item["clue"] else item for item in lines]
     if way == "own" and not two and any("heading" in item for item in lines):
         return None, "held: the page's row does not name the headings its two kinds of line stand under"
     # "6a" and "6b" are two clues of the one printed 6 (open_grid.starts)
@@ -10477,7 +10485,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         if any("label" in lines[i - 1] for i in untitled if i):
             return None, "held: the clues of the shapes follow the numbered ones under no title, so each reader types a .loose"
     if by_edge := bool(edges) and not printed and (way or None) in open_grid.NAMED and named != {None}:
-        lines, why = named_starts(lines, edges)
+        lines, why = named_starts(lines, edges, way == "folds")
         if why:
             return None, why
     # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set

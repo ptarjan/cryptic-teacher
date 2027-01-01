@@ -1125,6 +1125,10 @@ solved line states its `path`. Letters along borders that meet when the cube fol
 listed words of the face's unclued lights than any other, or as many in the one face that
 has the name the preamble excepts (`open_grid.cube_faults`). Where the preamble completes the faces with letters "heartlessly or heartily
 provided by the eight-letter solutions" (Listener 2316), a lettered line's `alteration.from` has eight letters and the line is the middle four or the rest.
+`{"way": "folds"}` (Listener 3124): the net of a cube whose lights run straight or aslant over its edges (`open_grid.fold_run`), as on the next face laid
+flat beside. Each clue of the lists Horizontal, Vertical and Diagonal names its first square by `edgeLabels` (`starts`), and the solver finds the
+direction. The "(2,7)" after a clue counts colours, so it stays in the clue's words and is no `enumeration`; the preamble gives the number of lights
+of each length. The six clues of the colours stand last, with no label. Each solved light states its `path` (`open_grid.fold_faults`).
 `{"way": "spiral"}` (Listener 3902): the clues are in two lists, `Along` with no numbers and `Athwart` with them, and the preamble says
 that the Along entries fill the whole grid. Those, end to end in the order of their clues, are one spiral over all its squares, which
 code checks. An Athwart answer goes straight in from the edge across the coils, one of two numbers ("1, 9") twice, and the numbers go

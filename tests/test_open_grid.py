@@ -1461,6 +1461,69 @@ def test_a_cube_may_take_the_heart_of_an_eight_letter_answer_or_the_rest():
         assert "line 5: ENLE is neither the heart" in " ".join(open_grid.faults({**page, "offGrid": odd}))
 
 
+def test_lights_run_on_over_the_folds_of_a_cube():
+    """Listener 3124: each clue names the square where its light starts, and the solver finds which way it runs."""
+    faces = {(1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (1, 3)}
+
+    def run(square, step, n):
+        return open_grid.fold_run(faces, 3, square, step, n)
+    assert run((5, 3), (1, 0), 2) == [(5, 3), (6, 3)]
+    assert run((8, 3), (1, 0), 5) == [(8, 3), (5, 11), (4, 11), (3, 11), (0, 3)]
+    assert run((3, 0), (0, -1), 3) == [(3, 0), (3, 11), (3, 10)]
+    assert run((5, 0), (1, 0), 3) == [(5, 0), (8, 3), (8, 4)]
+    assert run((5, 1), (1, 1), 3) == [(5, 1), (6, 3), (5, 4)]
+    assert run((7, 4), (1, -1), 3) is None      # a corner of the cube
+    said = ("The diagram represents a jumbled Rubik Cube. The six colours are clued in the order in which the faces must be read. The number of "
+            "different colours the light passes through and the sum of their values is given for each clue. Lights begin in the squares indicated, "
+            "their direction of entry must be decided by cross checking. Lights are 1, 2, 3 or 4 letters in length in the ratio (1:1:36:1).")
+    white = {(3 * a + i, 3 * b + j) for a, b in faces for i in range(3) for j in range(3)}
+    corners = [(3 * a, 3 * b) for a, b in sorted(faces)]
+    lights = ([("Horizontal", (x, y + j), (1, 0), 3) for x, y in corners for j in range(3)] + [("Horizontal", (4, 4), (1, 0), 1)]
+              + [("Vertical", (x + i, y), (0, 1), 3) for x, y in corners for i in range(3)]
+              + [("Diagonal", (4, 4), (1, -1), 2), ("Diagonal", (5, 1), (1, 1), 4)])
+    lines, under = [], None
+    for title, (x, y), step, n in lights:
+        label = f"{'abcdefghi'[x]}{y + 1}"
+        lines.append({**({"heading": title} if title != under else {}), "label": label, "starts": {"x": x, "y": y}, "clue": {"text": "x (1,7)"},
+                      "solution": "A" * n, "path": " ".join(f"{u},{v}" for u, v in run((x, y), step, n))})
+        under = title
+    colours = [{**({"heading": "The Colours"} if not k else {}), "clue": {"text": "x"}, "solution": "RED"} for k in range(6)]
+
+    def page(lines=(*lines, *colours), solved=True, **change):
+        entries = []
+        for y in range(12):
+            for x in range(9):
+                if (x, y) in white and (x - 1, y) not in white:
+                    n = next(u for u in range(x, 10) if (u, y) not in white) - x
+                    entries.append({"number": len(entries) + 1, "direction": "across", "position": {"x": x, "y": y}, "length": n,
+                                    "clue": {"lines": []}, **({"solution": "A" * n} if solved else {})})
+        return {"preamble": said, "dimensions": {"cols": 9, "rows": 12}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "folds"},
+                "edgeLabels": {"top": {"labels": [*"abcdefghi"]}, "left": {"labels": [str(n) for n in range(1, 13)]}},
+                "squareLabels": [[""] * 9 for _ in range(12)], "entries": entries,
+                "offGrid": [item if solved else {k: v for k, v in item.items() if k not in ("solution", "path")} for item in lines], **change}
+
+    def wrong(**change):
+        return " ".join(open_grid.faults(page(**change)))
+
+    def other(k, **change):
+        return [*lines[:k], {**lines[k], **change}, *lines[k + 1:], *colours]
+    assert wrong() == "" == wrong(solved=False)
+    for words in ("Rubik Cube", "in the squares indicated", "sum of their values"):
+        assert "the preamble does not say that" in wrong(solved=False, preamble=said.replace(words, ""))
+    assert "how many lights" in wrong(solved=False, preamble=said.replace("in the ratio", "about"))
+    assert "39 clues of lights, and the preamble counts 40" in wrong(solved=False, preamble=said.replace("1:36", "2:36"))
+    assert "5 clues of no light" in wrong(solved=False, lines=[*lines, *colours[:5]])
+    assert "count colours" in wrong(solved=False, lines=other(0, clue={"text": "x", "enumeration": "1,7"}))
+    assert "ends in two figures" in wrong(solved=False, lines=other(0, clue={"text": "x"}))
+    assert "do not make it the squares" in wrong(solved=False, lines=other(0, starts={"x": 4, "y": 4}))
+    assert "under none of the lists" in wrong(solved=False, lines=[*lines, *colours[:5], lines[1]])
+    assert "fewer squares than colours" in wrong(lines=other(0, clue={"text": "x (4,7)"}))
+    aslant = " ".join(f"{u},{v}" for u, v in run((0, 3), (1, 1), 3))
+    assert "no run from its square by a step of its list" in wrong(lines=other(0, path=aslant))
+    assert "the preamble says" in wrong(preamble=said.replace("(1:1:36:1)", "(1:2:35:1)"))
+    assert "takes no `ownNames`" in wrong(solved=False, openGrid={"way": "folds", "ownNames": True})
+
+
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():
     p = starred(*COLUMNS)
     p["offGrid"][8]["heading"] = "Set B"

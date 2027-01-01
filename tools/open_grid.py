@@ -44,14 +44,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY)
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY)
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY)
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "courses", "pipes", "turns", chess_lights.WAY)
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -119,7 +119,7 @@ WORD_KEY = "-word"
 #: What stands as such a name inside running text, right or not: capitals and figures both, about one hyphen ("3-0" is no name).
 CITE_LIKE = re.compile(r"(?<![\w-])(?=[A-Z\d-]*[A-Z])(?=[A-Z\d-]*\d)[A-Z\d]+-[A-Z\d]+(?![\w-])")
 #: The ways whose lines may have their first square, and their last, from the names along the grid's edges (`starts`, `ends`).
-NAMED = (None, "path", "compass", "mines", "points", "touching", "own", *RUNS)
+NAMED = (None, "path", "compass", "mines", "points", "touching", "own", "folds", *RUNS)
 
 
 #: A `cited` page's clues print the square of each letter of their answers, in order (Listeners 1495, 1522, 1539, 1653): the
@@ -4433,13 +4433,13 @@ CUBE_WORDS = {
 CUBE_NAME = re.compile(r"\ball lights, except the poet's name, are in chambers", re.I)
 
 
-def cube_edges(faces, side):
-    """The groups of squares that lie together when the net of `faces`, (column, row) of six squares of `side`, folds to a cube: each square on a
-    border with those of the other faces there. None where the net folds to no cube."""
+def cube_laid(faces):
+    """{face: (right, down, out)}, which way each of the six squares `faces`, (column, row), of a net points once it folds to a cube. None where it
+    folds to none."""
     def back(v):
         return tuple(-c for c in v)
     first = min(faces)
-    laid, todo = {first: ((1, 0, 0), (0, 1, 0), (0, 0, 1))}, [first]      # which way right, down and out of each face point
+    laid, todo = {first: ((1, 0, 0), (0, 1, 0), (0, 0, 1))}, [first]
     while todo:
         x, y = todo.pop()
         right, down, out = laid[x, y]
@@ -4448,7 +4448,13 @@ def cube_edges(faces, side):
             if at in faces and at not in laid:
                 laid[at] = turned_to
                 todo.append(at)
-    if len(faces) != 6 or len({out for _, _, out in laid.values()}) != 6:
+    return laid if len(faces) == 6 and len({out for _, _, out in laid.values()}) == 6 else None
+
+
+def cube_edges(faces, side):
+    """The groups of squares that lie together when the net of `faces`, (column, row) of six squares of `side`, folds to a cube: each square on a
+    border with those of the other faces there. None where the net folds to no cube."""
+    if not (laid := cube_laid(faces)):
         return None
     met, half = {}, side - 1
     for (x, y), (right, down, out) in laid.items():
@@ -4457,6 +4463,114 @@ def cube_edges(faces, side):
                 point = tuple((2 * i - half) * r + (2 * j - half) * d + half * o for r, d, o in zip(right, down, out))
                 met.setdefault(point, []).append((x * side + i, y * side + j))
     return list(met.values())
+
+
+def fold_run(faces, side, square, step, n):
+    """The `n` squares from `square` by the step (x, y), straight or aslant, that go on over the edges of the cube that the net folds to, as they would
+    with the next face laid flat beside this one. None where the run comes to a corner of the cube, beyond which no one face lies."""
+    laid, half = cube_laid(faces), side - 1
+    # a square is the face it is on, by the way that points out, and its middle from that face's own, in halves of a square
+    on = {(out, tuple((2 * i - half) * r + (2 * j - half) * d for r, d in zip(right, down))): (x * side + i, y * side + j)
+          for (x, y), (right, down, out) in laid.items() for i, j in product(range(side), repeat=2)}
+    out, at = next(place for place, sq in on.items() if sq == square)
+    right, down, _ = laid[square[0] // side, square[1] // side]
+    by, run = tuple(step[0] * r + step[1] * d for r, d in zip(right, down)), [square]
+    while len(run) < n:
+        at = tuple(a + 2 * b for a, b in zip(at, by))
+        over = [k for k in range(3) if abs(at[k]) > half]
+        if len(over) > 1:
+            return None
+        if over:
+            beyond = tuple((1 if at[k] > 0 else -1) if k == over[0] else 0 for k in range(3))
+            at = tuple(0 if k == over[0] else at[k] + half * out[k] for k in range(3))
+            by = tuple(b - e - o for b, e, o in zip(by, beyond, out))
+            out = beyond
+        run.append(on[out, at])
+    return run
+
+
+#: What a `folds` page (Listener 3124) has to say, each with the words that say it.
+FOLD_WORDS = {
+    "its diagram is a cube": re.compile(r"\bdiagram represents a (?:\w+ ){0,3}cube\b", re.I),
+    "its lights begin in the squares that the clues name, and the solver finds which way they run": re.compile(
+        r"\blights begin in the squares indicated, their direction of entry must be decided by cross[- ]checking\b", re.I),
+    "the two figures after a clue are no count of letters": re.compile(
+        r"\bnumber of different colours the light passes through and the sum of their values is given for each clue\b", re.I)}
+
+#: How many lights a `folds` page has of each length: "Lights are 1, 2, 3 or 4 letters in length in the ratio (1:11:23:6)".
+FOLD_LENGTHS = re.compile(r"\blights are ((?:\d+, )*\d+ or \d+) letters in length in the ratio \((\d+(?::\d+)+)\)", re.I)
+
+#: The clues of a `folds` page that are of no light: "The six colours are clued in the order in which the faces must be read".
+FOLD_COLOURS = re.compile(r"\bthe six colours are clued\b", re.I)
+
+#: The lists of a `folds` page, and the steps that a light of each sets out by.
+FOLD_STEPS = {"horizontal": ((1, 0), (-1, 0)), "vertical": ((0, 1), (0, -1)), "diagonal": ((1, 1), (1, -1), (-1, 1), (-1, -1))}
+
+#: The two figures that a `folds` page prints after a clue: how many colours its light passes through, and what they add to.
+FOLD_FIGURES = re.compile(r"\((\d+), ?(\d+)\)$")
+
+
+def fold_faults(puzzle):
+    """What is wrong with a `folds` page (Listener 3124), solved or not: its preamble says FOLD_WORDS, its squares are the net of a cube, each face full, and its
+    lists Horizontal, Vertical and Diagonal name by the page's `edgeLabels` the square where each light starts. Each clue ends in the count of its
+    light's colours and their sum, which is no enumeration, and there are as many as FOLD_LENGTHS adds to; the six clues of FOLD_COLOURS come last, in
+    a list of their own, with no square and no such figures. Once solved, each light's `path` is a run from its square by a step of its list, which goes on over
+    the cube's edges (fold_run), no shorter than its count of colours; there are as many of each length as the preamble says; and the lights prove themselves by
+    their crossings (unproved)."""
+    preamble = preamble_grants.stated(puzzle).replace("\u2019", "'")
+    if lost := [said for said, words in FOLD_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid folds: the preamble does not say that {lost[0]}"]
+    told = FOLD_LENGTHS.search(preamble)
+    wanted = dict(zip(map(int, re.findall(r"\d+", told[1])), map(int, told[2].split(":")))) if told else {}
+    if not told or len(wanted) != len(told[2].split(":")):
+        return ["openGrid folds: the preamble does not say how many lights there are of each length"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way"}):
+        return [f"openGrid folds: takes no `{odd[0]}`"]
+    if any(map(any, puzzle["squareLabels"])):
+        return ["openGrid folds: the squares where its lights start are named by the edges of the grid, and none prints a name"]
+    squares = {sq for e in puzzle["entries"] for sq in cells(e)}
+    side = gcd(puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    faces = {(x // side, y // side) for x, y in squares}
+    if not cube_laid(faces) or len(squares) != 6 * side * side:
+        return ["openGrid folds: its squares are no net of six full faces that folds to a cube"]
+    lines, under, lit, others = [item for _, item in off_grid(puzzle)], None, [], []
+    for k, item in enumerate(lines, 1):
+        under, text = (item.get("heading") or under or "").rstrip(":"), item["clue"].get("text") or ""
+        steps, figures = FOLD_STEPS.get(under.casefold()), FOLD_FIGURES.search(text)
+        if "enumeration" in item["clue"]:
+            return [f"openGrid folds: line {k}: the figures after its clue count colours, and are part of its words"]
+        if steps and (not square_of(item, "starts") or square_of(item, "ends") or not figures or others):
+            return [f"openGrid folds: line {k}: a clue under {under} names one square, where its light starts, and ends in two figures"]
+        if not steps and (figures or "label" in item or "path" in item):
+            return [f"openGrid folds: line {k}: a light stands under none of the lists Horizontal, Vertical and Diagonal"]
+        (lit if steps else others).append((k, item, steps, figures))
+    if len(lit) != sum(wanted.values()):
+        return [f"openGrid folds: {len(lit)} clues of lights, and the preamble counts {sum(wanted.values())}"]
+    if len(others) != (6 if FOLD_COLOURS.search(preamble) else 0):
+        return [f"openGrid folds: {len(others)} clues of no light, and the preamble says six colours are clued, or none"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid, own = [], [], [], []
+    for k, item, steps, figures in lit:
+        word, run = item.get("solution") or "", [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid folds: line {k}: {word or 'no answer'} does not read along its `path`")
+            continue
+        ways = {tuple(way) for step in steps if (way := fold_run(faces, side, square_of(item, "starts"), step, len(word)))}
+        if tuple(run) not in ways:
+            out.append(f"openGrid folds: line {k}: {word} is no run from its square by a step of its list")
+        elif len(word) < int(figures[1]):
+            out.append(f"openGrid folds: line {k}: {word} has fewer squares than colours")
+        else:
+            called.append(f"line {k} {word}")
+            laid.append(run)
+            own.append(log2(len(ways)))
+    if out:
+        return out
+    if (have := Counter(map(len, laid))) != Counter(wanted):
+        return [f"openGrid folds: its lights are of the lengths {dict(sorted(have.items()))}, and the preamble says {wanted}"]
+    return unproved(called, laid, sum(own), own)
 
 
 def cube_faults(puzzle):
@@ -5001,6 +5115,8 @@ def faults(puzzle):
         return out or series_faults(puzzle)
     if way_of(puzzle) == "bishops":
         return out or bishop_faults(puzzle)
+    if way_of(puzzle) == "folds":
+        return out or fold_faults(puzzle)
     if way_of(puzzle) == "golf":
         return out or golf_faults(puzzle)
     if way_of(puzzle) == "chain":

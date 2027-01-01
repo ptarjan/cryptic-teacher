@@ -369,6 +369,9 @@ OPEN_WAYS = {
             "stand still, the next letter in the same square, and every square but the central one is used exactly twice.",
     "rows": "Each answer fills a whole row of the grid, left to right, and the order of the rows is for you to find: one of the answers also reads down a "
             "column in each of the groups of columns the preamble names. The letters of each answer stand together in its clue, mixed.",
+    "folds": "The diagram is the net of a cube. Each light starts at the square its clue names by the letters and numbers at the edges, and runs "
+             "straight or diagonally, as its list says, going on over an edge of the folded cube to the next face. Which way it sets out is yours to find. The "
+             "two figures after a clue count its colours and their sum, not its letters. Give each light's `path`.",
     "cube": "The diagram is the net of a cube. Each numbered answer runs diagonally across one face from its number; a number with R in the list runs "
             "the other way, to end at it. The letters of each lettered answer go in the squares of its face that no diagonal crosses, in an order "
             "the solver finds: the one that makes words of the face's unclued lights across and down. Its `path` gives their squares in the "

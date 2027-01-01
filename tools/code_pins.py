@@ -1229,6 +1229,11 @@ STANDS = {
     # (puzzle_write._lay_typos): what is noted of a solve, asked of no page's reading or join. Reasoned, not measured.
     "a91ea7e4318ed7d3": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "41ce51a40bf64716": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # openGrid's way folds (open_grid.fold_faults, Listener 3124) and the filer's reading of such a list: asked only of a
+    # puzzle with that way, which a typed page alone files, after its page is read. So no kept read or join changes.
+    # Reasoned, not measured on kept results.
+    "c4e8ad8c3c6827df": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "0f2cb9d1ba4f8b0a": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 
