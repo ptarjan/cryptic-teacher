@@ -10289,12 +10289,12 @@ def coordinate_puzzle(fgl, reading, rows, numbers, lines):
     return {**puzzle, "squareLabels": names, "coordinateNames": True}, None
 
 
-def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edges=None):
+def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edges=None, looks=None):
     """(the unsolved puzzle, None) of a page whose readers typed its grid (`layout`, layout_of's): its answers go round
     their numbers (ring_puzzle), or run a way the solver finds (`told`, the page's row of OPEN_SEEN), or fill the grid's
     own lights, a clue under a light's number and list on that light and any other a line of `offGrid` (`looseClues`),
     where some lights have no printed number as unnumbered_puzzle files them (`seen`, the page's UNCLUED_SEEN rows); or (None, why it is held). `reading` is unread_reading's, with no clue;
-    `edges` the page's `edgeLabels`; `loose` the .loose lines of each reader who typed one, which stand for the page's unplaced clues. Held unless two
+    `edges` the page's `edgeLabels`; `looks` {name: preamble} of each closer look, one reading more of it (preamble_of); `loose` the .loose lines of each reader who typed one, which stand for the page's unplaced clues. Held unless two
     readers agree on the grid, the numbers and, by settled(), the words, and the lights are as many and as long as the
     clues and the preamble make (typed_fit, unclued_counts.loose_misfit)."""
     import unclued_counts
@@ -10317,7 +10317,7 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
     said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
-    preamble, _ = preamble_of(None, said)
+    preamble, _ = preamble_of(None, said, looks)
     if said and not preamble:
         return None, "held: the typed preambles do not agree"
     reading = {**reading, "preamble": preamble}
@@ -10476,6 +10476,11 @@ def file_lists(args):
     def answers(n):
         return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
 
+    def look_preambles(pid):
+        looks = {name: note_of(folder / f"{pid}.note.txt").get("preamble")
+                 for name, folder in looks_marked(looks_of.get(pid), args.looks, pid).items()}
+        return {name: text for name, text in looks.items() if text}
+
     def listed(number, typed, layout):
         solutions = [s["grid"] for a in answers(number + 2).values()
                      if (s := a.get("solution")) and str(s.get("number", "")).replace(",", "") == str(number)]
@@ -10485,10 +10490,8 @@ def file_lists(args):
             if why:
                 return None, why
             # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
-            looks = {name: note_of(folder / f"{pid}.note.txt").get("preamble")
-                     for name, folder in looks_marked(looks_of.get(pid), args.looks, pid).items()}
             return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions,
-                               shapes.get("edgeLabels"), {name: text for name, text in looks.items() if text})
+                               shapes.get("edgeLabels"), look_preambles(pid))
         puzzle, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
         printed, unread = figures_beside(args.lists, number, typed)
         edges, bad = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "edgeLabels"})
@@ -10532,7 +10535,8 @@ def file_lists(args):
                 return None, why or "held: the layers of a solid want each reader's .parts"
             layout = dict.fromkeys(typed, (told[1], parted_pages.numbers_in(told[0], told[2]), {}))
         puzzle, why = grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
-                           opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"), shapes.get("edgeLabels"))
+                           opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"), shapes.get("edgeLabels"),
+                           look_preambles(f"listener-{number}"))
         if not why and printed:
             puzzle["figures"] = [typed_forms.as_printed(f, puzzle.get("preamble") or "") for f in printed]
         if not why and layers:
