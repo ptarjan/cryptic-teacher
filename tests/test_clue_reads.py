@@ -182,6 +182,25 @@ check("a note the page prints in clear after a coded clue stays in clear", "", s
 for what, to in (("the note left out of the reading", "Show with sin"), ("the words before the note decoded wrong", "Shop with sin (anag.)")):
     check(f"refused: {what}", False, said(NOTED, reads(0, text=to)) == "")
 
+SAID = "bring part of each clue into juxtaposition with part of another"
+
+
+def lit(n, word, lines, text):
+    return {**entry(n, "", word), "clue": {"lines": lines, "reads": {"text": text}}}
+
+
+TORN = puzzle([lit(1, "TABBY", [1, 2], "Striped pet with a long tail"), lit(2, "OTTER", [2, 1], "River swimmer in the house")], words=SAID,
+              looseClues=True, offGrid=[{"clue": {"text": "Striped pet in the house", "enumeration": "5 5"}},
+                                        {"clue": {"text": "River swimmer with a long tail", "enumeration": "5 5"}}])
+check("each line's start and end make one light's clue each", "", said(TORN))
+for what, change, want in (
+        ("a part no line prints", reads(0, text="Striped cat with a long tail"), "is not a start or end"),
+        ("the same end of a line taken twice", reads(1, text="Striped pet with a long tail"), "no cut of the lines"),
+        ("a count that is not the light's", lambda p, e: p["offGrid"][0]["clue"].update(enumeration="4 5"), "is not a start or end")):
+    check(f"refused: {what}", True, want in said(TORN, change))
+check("refused where the grant's words do not say the clues are torn", True,
+      "neither the puzzle's clueCode" in said(TORN, lambda p, e: p["preambleGrants"][0].update(words="The clues are not as printed")))
+
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
 

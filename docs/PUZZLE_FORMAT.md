@@ -1617,7 +1617,10 @@ tree.
   779): the second part is printed at the end of the clue at `tailAt`, in the same list, each part is used once, and nothing
   printed is left over; a cut may fall inside a word ("Medes" and "Roley" are Medley and Roes). Rotated (Listener
   4243, "has had its words cyclically rotated", which the grant's `words` say): the printed words begun at another of them, with no `clueCode`
-  or `tailAt`; only this way may a loose clue line (`offGrid`) read otherwise. Valid only where
+  or `tailAt`; only this way may a loose clue line (`offGrid`) read otherwise. Torn (Listener 1741, "bring part of each clue into juxtaposition with part of another",
+  which the grant's `words` say): the light's `lines` names two loose lines, and `reads` is a start or end of one, then a start or end of the
+  other, each part counted the light's length by its line's number for it (the first number a start, the second an end); each line is
+  its start, one light's, and its end, another's. Valid only where
   `preambleGrants` gives the clue `clueReads`. The app lists the clue as printed, and each hint that quotes it shows
   what it reads as and how. A fill gives `"reads"` beside the answer, and `"clueCode"` beside the entries;
   `tools/apply_solution.py` works out `tailAt`. Its tag is `coded-clues`.

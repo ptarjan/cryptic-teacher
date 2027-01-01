@@ -15,7 +15,12 @@ stands only where `preambleGrants` gives the clue `clueReads`, and only where th
     first part is this clue's own, both are in one list, and what is left of the other clue is its own first part;
   * its words turned round ("has had its words cyclically rotated", Listener 4243), which the grant's own `words` say
     (rotated): `reads.text` is the printed words, each as printed, begun at another of them. A loose clue line (`offGrid`)
-    may read so too, and in neither other way.
+    may read so too, and in neither other way;
+  * put together from parts of two printed lines ("bring part of each clue into juxtaposition with part of another",
+    Listener 1741), which the grant's own `words` say (TORN): the light's `lines` names the two, `reads.text` is the
+    start or end of one and then the start or end of the other, each part counted the light's length by the number its
+    line gives for it (the first for a start, the second for an end), and each line is its start, one light's, and its
+    end, another's.
 
 A fill (tools/apply_solution.py) gives `"reads"` beside a clue's answer, and `"clueCode"` beside the entries; the number a
 second part is printed at is worked out (filed).
@@ -76,6 +81,74 @@ def turned(printed, reads):
     return any(own[n:] + own[:n] == said for n in range(1, len(own)))
 
 
+#: How a preamble says each printed line is a part of one clue and a part of another.
+TORN = re.compile(r"(?i)\bpart\s+of\s+each\s+clue\b[^.]{0,60}?\bpart\s+of\s+another\b")
+
+
+def torn_said(puzzle, i):
+    """Whether a clueReads grant of light `i` says its clues are parts of two printed lines (TORN)."""
+    return any(TORN.search(g.get("words") or "")
+               and preamble_grants.allows({**puzzle, "preambleGrants": [g]}, preamble_grants.CLUE_READS, i)
+               for g in puzzle.get("preambleGrants") or [])
+
+
+def _parts(text, lines, items, length):
+    """Each way `text` is a start or end of one of the two clue `lines` and then a start or end of the other, each part one
+    that its line counts `length` letters for: [((line, "start" or "end", its letters), the same of the other)]."""
+    plain, out = letters(text), []
+    for pair in (lines, lines[::-1]):
+        for n in range(1, len(plain)):
+            found = []
+            for k, part in zip(pair, (plain[:n], plain[n:])):
+                clue = items[k - 1].get("clue") or {}
+                whole, counts = letters(clue.get("text")), re.findall(r"\d+", clue.get("enumeration") or "")
+                found.append([(k, side, len(part)) for side, fits, at in (("start", whole.startswith(part), 0), ("end", whole.endswith(part), 1))
+                              if fits and len(part) < len(whole) and len(counts) == 2 and int(counts[at]) == length])
+            out += [(a, b) for a in found[0] for b in found[1]]
+    return out
+
+
+def torn_faults(puzzle, held):
+    """[(entry id, what is wrong)] of the `reads` {entry id: reads} of lights whose clues are parts of two lines."""
+    items = puzzle.get("offGrid") or []
+    ids = {entry_id(e): e for e in puzzle.get("entries") or []}
+    users = {}
+    for i, e in ids.items():
+        for k in (e.get("clue") or {}).get("lines") or []:
+            users.setdefault(k, []).append(i)
+    out, ways = [], {}
+    for i, reads in held.items():
+        a, b = lines = ids[i]["clue"]["lines"]
+        if a == b or any(not 1 <= k <= len(items) or len(users[k]) != 2 or not set(users[k]) <= held.keys() for k in lines):
+            out.append((i, f"lines {a} and {b}: each line is torn in two, so two lights name it, and each of them has its `{KEY}`"))
+        elif not (found := _parts(reads["text"], lines, items, ids[i]["length"])):
+            out.append((i, f"{reads['text']!r} is not a start or end of line {a} and one of line {b}, each counted {ids[i]['length']}"))
+        else:
+            ways[i] = found
+    if out:
+        return out
+    sizes = {k: len(letters(items[k - 1]["clue"].get("text"))) for k in users if 1 <= k <= len(items)}
+
+    def fit(left, used):
+        if not left:
+            return True
+        for pair in ways[left[0]]:
+            then = dict(used)
+            for k, side, n in pair:
+                other = then.get((k, "end" if side == "start" else "start"))
+                if (k, side) in then or other is not None and other + n != sizes[k]:
+                    break
+                then[k, side] = n
+            else:
+                if fit(left[1:], then):
+                    return True
+        return False
+
+    if not fit(sorted(ways, key=lambda i: len(ways[i])), {}):
+        return [("puzzle", f"no cut of the lines gives each its start to one light's `{KEY}` and the rest of it to another's")]
+    return []
+
+
 def _halves(own, reads, other):
     """[(first part, second part)] that make `reads` of the start of the print `own` and the end of the print `other`,
     something of each left over. A cut may fall inside a word (Listener 779's "Medes" and "Roley": Medley, Roes)."""
@@ -101,7 +174,9 @@ def problems(puzzle):
     others = [h for e in puzzle.get("entries") or [] for h in further(e)]
     out = [("puzzle", f"`{KEY}` is only for a clue printed at a light's own number")] if any(
         KEY in (h.get("clue") or {}) for h in others) else []
-    coded = [i for i, r in held.items() if "tailAt" not in r and not rotated(puzzle, i)]
+    torn = {i: r for i, r in held.items() if i not in lines and "tailAt" not in r
+            and len(ids[i]["clue"].get("lines") or []) == 2 and torn_said(puzzle, i)}
+    coded = [i for i, r in held.items() if "tailAt" not in r and not rotated(puzzle, i) and i not in torn]
     if code and not coded:
         out.append(("puzzle", f"{CODE}, but no clue `{KEY}` out of it"))
     if isinstance(code, dict) and len(coded) == 1:
@@ -112,6 +187,8 @@ def problems(puzzle):
         if not preamble_grants.allows(puzzle, preamble_grants.CLUE_READS, i):
             out.append((i, f"`{KEY}`, but the puzzle's preamble, as read in preambleGrants, does not say this clue is in code "
                            f"or in two places ({preamble_grants.CLUE_READS}): it is solved from the words printed"))
+        elif i in torn:
+            continue
         elif not at and rotated(puzzle, i):
             if not turned(own, reads["text"]):
                 out.append((i, f"{reads['text']!r} is not the words of {own!r} begun at another of them"))
@@ -131,6 +208,7 @@ def problems(puzzle):
             out.append((i, f"{reads['text']!r} is not the start of {own!r} and the end of {at}'s clue"))
         else:
             cuts[i] = cut
+    out += torn_faults(puzzle, torn) if torn else []
     for i in cuts:
         at = held[i]["tailAt"]
         if sharer := next((j for j in cuts if j != i and held[j]["tailAt"] == at), None):
@@ -154,7 +232,8 @@ def filed(puzzle, fill):
         if i not in ids or not isinstance(given, dict) or not given.get(KEY):
             continue
         clue, text, at = ids[i]["clue"], " ".join(str(given[KEY]).split()), given.get("tailAt")
-        if not at and not puzzle.get(CODE) and not i.endswith("-offgrid") and not rotated(puzzle, i):
+        two = isinstance(given.get("line"), list) and len(given["line"]) == 2 and torn_said(puzzle, i)
+        if not at and not puzzle.get(CODE) and not i.endswith("-offgrid") and not rotated(puzzle, i) and not two:
             homes = [j for j, e in ids.items() if j != i and j.partition("-")[2] == i.partition("-")[2]
                      and _halves(clue.get("text") or "", text, e["clue"].get("text") or "")]
             if len(homes) != 1:

@@ -2625,7 +2625,8 @@ def loose_fill(puzzle, fill):
         if (named := given.get("line")) is not None:
             if "lines" not in entry["clue"]:
                 return puzzle, [f"{entry_id(entry)}: has a clue of its own, so it names no line"]
-            entry["clue"] = {"lines": list(named) if isinstance(named, list) else [named]}
+            entry["clue"] = {"lines": list(named) if isinstance(named, list) else [named],
+                             **{k: v for k, v in entry["clue"].items() if k == clue_reads.KEY}}
             held["clue"] = dict(entry["clue"])
         held["solution"] = as_held(puzzle, given.get("answer") or "") or None
         if held["solution"] and "openGrid" in puzzle and full_squares.fill_finds(puzzle):      # a row with squares left empty
