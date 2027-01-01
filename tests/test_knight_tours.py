@@ -91,8 +91,34 @@ made = [{"points": [[x + .5, y + .5] for x, y in TOURS[1][4:6]], "width": "thin"
 check("a drawn move of a tour passes", [], refusals(page(drawn=made)))
 
 for name, words in (("closed tours", "make independent closed tours"), ("every square", "each knight visiting each square once only"),
-                    ("the symmetry", "give 180 degree symmetry to"), ("the order", "consecutively spell out"), ("the end", "finishing one move from the start")):
+                    ("the order", "consecutively spell out"), ("the end", "finishing one move from the start")):
     refused(f"a preamble that does not say {name}", open_grid.faults(page(SAID.replace(words, "go"))), "the preamble does not say")
+refused("a preamble that speaks of degrees and not of the half-turn", open_grid.faults(page(SAID.replace("180 degree", "90 degree"))), "half-turn")
+# One that says nothing of a turn passes, as 2579's, and its tours are then any closed ones: their price is that of the whole way round.
+SILENT = SAID.replace("give 180 degree symmetry to the halves of the grid and consecutively", "consecutively")
+check("a preamble silent about the symmetry is not refused", [], knight_tours.page_faults(page(SILENT), open_grid.cube_laid))
+
+
+def price(said):
+    """The bits of both tours of the right fill, on a page whose preamble is `said`."""
+    held, k = page(said), 0
+    for tour in TOURS:
+        at = 0
+        for size in CUT:
+            run, at = tour[at:at + size], at + size
+            held["offGrid"][k] |= {"solution": "".join(BOARD[y][x] for x, y in run), "path": " ".join(f"{x},{y}" for x, y in run)}
+            k += 1
+    faults, *_, total = knight_tours.laid(held, {(x, y): BOARD[y][x] for x, y in SIX}, open_grid.cube_laid)
+    return [] if faults else total
+
+
+def starts(tour):
+    """The square of each step of `tour` at which a line starts, None at the others."""
+    return [sq if at in {sum(CUT[:k]) for k in range(len(CUT))} else None for at, sq in enumerate(tour)]
+
+
+check("  and its tours are priced over the whole way round", sum(knight_tours.bits(MOVES, [], starts(tour)) for tour in TOURS), price(SILENT))
+check("  which is more than half of it, turned", True, price(SILENT) > price(SAID))
 
 # Pages whose two tours are one pattern (Listeners 2512, 2579, 2868): the second here is the first turned over, left to right.
 TWIN_SAID = {
