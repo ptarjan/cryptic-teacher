@@ -8,7 +8,7 @@ sums on the letters, one a term, and answers nothing (`noAnswer`). The last, "o*
 `answers(puzzle, held)` works that number out from the squares of a printed solution, as lettered_sums.py does, and `faults(puzzle)`
 holds a filed page to the same: every triad, and what the preamble says of the numbers' ends, of a number whose reverse is in the
 clues too, and of the one it calls a perfect square. A term the paper misprinted stays as printed in the clue, and is read here as
-the page's `paperErrorNote` quotes it: "“M — 2l + J” should read “M — 2I + J”".
+the page's `paperErrorNote` quotes it: "“M − 2l + J” should read “M − 2I + J”".
 """
 import re
 from fractions import Fraction
