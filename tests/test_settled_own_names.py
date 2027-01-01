@@ -9,7 +9,7 @@ from pathlib import Path
 
 import settled_grid as sg
 import typed_forms
-from _check import check, fails
+from _check import detailed as check, fails
 
 ROWS = ["....", ".#..", "...."]
 NAMES = [["a", 0, 1], ["B", 1, 0], ["7", 2, 3]]
