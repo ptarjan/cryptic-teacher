@@ -54,13 +54,20 @@ def order(name):
 
 
 def counted(lines):
-    """The labels that number a list of sums I, II, III ... in Roman, and so are no letter of the grid (Listener 1173): the longest run
-    of them from I on, of three lines or more with no answer of their own; an empty set for a list numbered otherwise."""
+    """The labels that number a list of sums I, II, III ... or i, ii, iii ... in Roman, and so are no letter of the grid (Listener
+    1173): the runs of them from I on, of three lines or more with no answer of their own, that stand first, a page with two lists
+    beginning again at I (Listener 3237's two sets); an empty set for a list numbered otherwise."""
     said = [line.get("label") for line in lines if line.get("noAnswer")]
-    n = 0
-    while n < len(said) and n < len(ROMANS) and said[n] == ROMANS[n]:
-        n += 1
-    return set(ROMANS[:n]) if n > 2 else set()
+    out, at = set(), 0
+    while at < len(said) and said[at] in ("I", "i"):
+        low, n = said[at] == "i", 0
+        while at + n < len(said) and n < len(ROMANS) and said[at + n] == (ROMANS[n].lower() if low else ROMANS[n]):
+            n += 1
+        if n < 3:
+            break
+        out.update(said[at:at + n])
+        at += n
+    return out
 
 
 def print_labels(rows, numbers):

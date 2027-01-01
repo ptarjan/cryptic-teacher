@@ -150,6 +150,15 @@ def test_a_list_numbered_in_roman_is_no_list_of_letters():
     assert lettered.counted(lines[1:]) == lettered.counted(lines[:2]) == lettered.counted([{"label": n} for n in ("I", "II", "III")]) == set()
 
 
+def test_two_lists_each_numbered_in_small_roman_are_no_lists_of_letters():
+    def said(*labels):
+        return [{"noAnswer": True, "label": name} for name in labels]
+    assert lettered.counted(said("i", "ii", "iii", "iv", "i", "ii", "iii", "b")) == {"i", "ii", "iii", "iv"}
+    assert lettered.counted(said("I", "II", "III", "i", "ii", "iii")) == {"I", "II", "III", "i", "ii", "iii"}
+    assert lettered.counted(said("b", "i", "ii", "iii")) == lettered.counted(said("i", "II", "III")) == set()
+    assert lettered.counted(said("i", "ii", "iii", "i", "v")) == {"i", "ii", "iii"}
+
+
 def test_sums_tied_to_no_light():
     lines = [{"noAnswer": True, "clue": {"text": f"A + BB + {n}f = {4900 + n}"}} for n in range(9)]
     puzzle, why = page(CASED, {}, lines)
