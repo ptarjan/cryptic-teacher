@@ -2589,6 +2589,8 @@ def check_rows_read(puzzle, fill, froms, cells, read=()):
     """A page of jumbles whose filled rows, or columns, read on as a text, as a problem that prints it: a jumble may put its
     unchecked letters in any order, and take O for 0, and only the text settles them (STATITS for STATIST before ICSPL, and
     EISTRB6 for E1STRB6 in "AT LEAST 220 X 110 MM", Listener 3507).
+    A jumble also reorders to agree with a wrong answer that crosses it, so the break may be that answer's (NRLAE and FARLO for
+    NALRE and FORLA, in "PERSONAL RECORD FOR LAST YEAR", to suit CROWS, a guess, for CAAWS).
     `froms`, entry id -> the answer as clued. `read`: the entry ids that say the text was read ("rowsRead"); any one lets
     the fill stand."""
     froms, said = dict(froms), []
@@ -2612,8 +2614,10 @@ def check_rows_read(puzzle, fill, froms, cells, read=()):
         if len(found) >= TEXT_WORDS:
             said.append(
                 f"the {name} read on from light to light as a text, with {', '.join(found)} in it: {text}. Read it all through. Where it "
-                f"breaks off, put the unchecked letters of the jumble there in the order the text wants, or reparse that clue; where "
-                f"it has a number, enter 1 and 0, not I and O. Once it all reads, or if it is no text, add "
+                f"breaks off, put the letters of the jumble there in the order the text wants. If that moves a letter another answer "
+                f"crosses, rejumble that answer to take it, or, if it has no such letter, it is the wrong word: reparse its clue for "
+                f"one with the letters the text gives it. If no order reads, reparse the clue of the jumble itself. Where the text "
+                f"has a number, enter 1 and 0, not I and O. Once it all reads, or if it is no text, add "
                 f'"rowsRead": true to one entry')
     return said
 

@@ -80,6 +80,9 @@ turned = {eid: held[::-1] for eid, (_, _, held) in lights.items()}
 said = reads(turned)
 check("jumbles whose rows read on as a text are refused, the text printed",
       len(said) == 1 and "AVAILABLE, OVERSEAS, PLOVERS, SENDERS" in said[0] and "".join(rows) in said[0])
+# listener-3507 CROWS, which is CAAWS, from AWACS: it held NRLAE and FARLO out of the order the text wants.
+check("the refusal doubts the answer that crosses a letter out of order",
+      "moves a letter another answer crosses" in said[0] and "it is the wrong word: reparse its clue" in said[0])
 check("rowsRead lets the fill stand", not reads(turned, read=["1-across"]))
 check("a page of few jumbles is not asked", not reads({"1-across": turned["1-across"]}))
 # book-30031 ALSO: the definition stands between the hidden letters and their indicator.
