@@ -1625,7 +1625,7 @@ def promote_with_parts(record, answers, **bounds):
         return None, {}, problems
     parts = puzzle.pop("_parts", {})
     # Said here, not by one builder: every jigsaw filer's answers may be cut at their squares.
-    if parts and (full := _counted_over(puzzle, parts, answers)):
+    if puzzle.get("cluesUnplaced") and (full := _counted_over(puzzle, parts, answers)):
         puzzle["preambleGrants"] = full
     puzzle["source"] = {**puzzle["source"], "acquiredOn": record["source"]["acquiredOn"]}
     # What a person or a check said of one clue stays on its entry: the words the paper prints odd (asPrinted), and
