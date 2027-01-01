@@ -2436,6 +2436,36 @@ def test_golf_holes_tee_off_beside_the_green_before():
     assert any("does not say" in why for why in open_grid.golf_faults({**page, "preamble": ""}))
 
 
+def test_a_line_that_crosses_an_offset_goes_on_a_row_lower_or_higher():
+    """Listener 3588: an answer that crosses the fault moves a row, and where answers clash they make a settlement between them."""
+    settle, cross = "Where solutions clash, a settlement must be reached", "Any solution crossing the line must be translated thematically"
+    names = sorted(open_grid.MEMBERS["settlements"])
+
+    def page(right=1, words=settle, bars=("r..",) * 23, lines=(), **change):
+        """Three columns, the line after the first: each name's two lines meet in its square of the middle column."""
+        given = [line for k, name in enumerate(names) for line in ((f"{2 * k + 1}", "X" + name[:4]), (f"{2 * k + 2}", name[4:] + "Y"))]
+        given = [*{**dict(given), **dict(lines)}.items()]
+        labels = [["", "", ""] for _ in range(23)]
+        for k in range(len(names)):
+            labels[2 * k][0], labels[2 * k + 1][1] = f"{2 * k + 1}", f"{2 * k + 2}"
+        return {"preamble": f"{settle}. {cross}.", "openGrid": {"way": "cardinal", "partSquares": words, "offset": {"words": cross, "after": 1, "right": right}},
+                "dimensions": {"cols": 3, "rows": 23}, "preambleGrants": [{"words": settle, "grants": ["fullSquares"]}], "squareLabels": labels,
+                "bars": list(bars), "offGrid": [{"label": n, "clue": {"text": "x", "enumeration": str(len(word))}, "solution": word} for n, word in given],
+                "entries": [], "lightPaths": "line", "looseClues": True, **change}
+    letters = {at: part for k, name in enumerate(names) for at, part in (((0, 2 * k), "X"), ((1, 2 * k + 1), name), ((2, 2 * k + 1), "Y"))}
+    assert open_grid.offset_page_faults(page()) == [] == open_grid.part_faults(page(), letters)
+    assert "XDEAT does not read from its number" in open_grid.part_faults(page(right=-1), letters)[0]
+    leftward = open_grid.offset_ray([(2, 5), (1, 5), (0, 5)], (-1, 0), (3, 23), {"after": 1, "right": 1})
+    assert leftward == [(2, 5), (1, 5), (0, 4)] and open_grid.offset_ray([(0, 5), (0, 6)], (0, 1), (3, 23), {"after": 1, "right": 1}) == [(0, 5), (0, 6)]
+    # each letter of a name is of one line: two that take one letter both, or one line that takes them all, settle nothing
+    shared = open_grid.part_faults(page(lines=[("2", names[0][3:] + "Y")]), letters)
+    assert "do not make between them" in shared[0], shared
+    assert "no member of the list" in open_grid.part_faults(page(), {**letters, (1, 1): "DEATHVALLEX"})[0]
+    assert "is not after column 1 in every row" in open_grid.offset_page_faults(page(bars=("r..",) * 22 + ("...",)))[0]
+    assert "are translated" in open_grid.offset_page_faults(page(preamble=settle))[0]
+    assert "goes on 1 row lower" in solve_packet.open_way(page())
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

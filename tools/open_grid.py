@@ -2671,17 +2671,69 @@ MEMBERS = {
         "WASHINGTON ADAMS JEFFERSON MADISON MONROE JACKSON VANBUREN HARRISON TYLER POLK TAYLOR FILLMORE PIERCE BUCHANAN LINCOLN JOHNSON "
         "GRANT HAYES GARFIELD ARTHUR CLEVELAND MCKINLEY ROOSEVELT TAFT WILSON HARDING COOLIDGE HOOVER TRUMAN EISENHOWER KENNEDY NIXON "
         "FORD CARTER REAGAN CLINTON BUSH".split()),      # to 2001, when Listener 3638 was printed
-    "planets": frozenset("SUN MERCURY VENUS EARTH MARS JUPITER SATURN URANUS NEPTUNE PLUTO".split())}
+    "planets": frozenset("SUN MERCURY VENUS EARTH MARS JUPITER SATURN URANUS NEPTUNE PLUTO".split()),
+    # near the San Andreas Fault, as the solution of Listener 3588 names them
+    "settlements": frozenset("SACRAMENTO SANFRANCISCO SANANDREAS STOCKTON MONTEREY FRESNO DEATHVALLEY SANTAMARIA LOSANGELES PALMSPRINGS".split())}
 #: From the Sun out, as "the relative positions of which can be confirmed with compasses" has them stand in the grid.
 ORBITS = "MERCURY VENUS EARTH MARS JUPITER SATURN URANUS NEPTUNE PLUTO".split()
-#: {the way of a page whose clues count letters: (what its preamble says of its full squares, the list they hold)}: Listeners 3638 and 3634.
+#: {the list: (the way of its page, whose clues count letters, what the preamble says of its full squares)}: Listeners 3638, 3634 and 3588.
 LISTED_SQUARES = {
-    "cardinal": (re.compile(
-        r"\bsquares\s+need\s+to\s+accommodate\s+several\s+letters,\s+comprising\s+all\s+members\s+\(no\s+duplicates\)\s+of\s+a\s+famous\s+list\b", re.I),
-        "presidents"),
-    "either": (re.compile(
-        r"\bdrawing\s+the\s+various\s+bodies,\s+the\s+relative\s+positions\s+of\s+which\s+can\s+be\s+confirmed\s+with\s+compasses\b", re.I),
-        "planets")}
+    "presidents": ("cardinal", re.compile(
+        r"\bsquares\s+need\s+to\s+accommodate\s+several\s+letters,\s+comprising\s+all\s+members\s+\(no\s+duplicates\)\s+of\s+a\s+famous\s+list\b", re.I)),
+    "planets": ("either", re.compile(
+        r"\bdrawing\s+the\s+various\s+bodies,\s+the\s+relative\s+positions\s+of\s+which\s+can\s+be\s+confirmed\s+with\s+compasses\b", re.I)),
+    "settlements": ("cardinal", re.compile(r"\bwhere\s+solutions\s+clash,\s+a\s+settlement\s+must\s+be\s+reached\b", re.I))}
+#: The lists whose names the lines through a square make between them, each letter taken by one line: SACRAL and PIMENTO make SACRAMENTO.
+SHARED_OUT = ("settlements",)
+
+
+def listed_squares(puzzle):
+    """The list of LISTED_SQUARES that the full squares of this page hold, by its way and the words of its `partSquares`, or None."""
+    words = takes_parts(puzzle) or ""
+    return next((name for name, (way, said) in LISTED_SQUARES.items() if way == way_of(puzzle) and said.search(words)), None)
+
+
+#: The words of a page whose lines go on in another row past a line down the grid (Listener 3588: an answer that crosses the San
+#: Andreas Fault goes on a row lower to the right, a row higher to the left).
+TRANSLATED = re.compile(r"\bcrossing\s+the\s+line\s+must\s+be\s+translated\b", re.I)
+
+
+def offset_of(puzzle):
+    """The `offset` of the page's `openGrid`, {"words", "after", "right"}, or None: a line that goes right out of the column before
+    `after`, across the line the page prints there, goes on `right` rows lower, and one that goes left over it as many rows higher."""
+    said = puzzle.get("openGrid")
+    return said.get("offset") if isinstance(said, dict) else None
+
+
+def offset_page_faults(puzzle):
+    """What is wrong with a page's `offset`, solved or not: the preamble says its words, and the line is printed the whole way down."""
+    if not (said := offset_of(puzzle)):
+        return []
+    if way_of(puzzle) != "cardinal" or not counts_letters_in_parts(puzzle) or said["words"] not in (puzzle.get("preamble") or "") \
+            or not TRANSLATED.search(said["words"]):
+        return ["openGrid: `offset` is of a `cardinal` page with `partSquares`, whose preamble says that answers that cross the line are translated"]
+    after, rows = said["after"], puzzle.get("bars") or []
+    if len(rows) != puzzle["dimensions"]["rows"] or not 0 < after < puzzle["dimensions"]["cols"] or any(
+            [x for x, mark in enumerate(row) if mark in "r+"] != [after - 1] for row in rows):
+        return [f"openGrid: `offset`: the one line the page prints down its grid is not after column {after} in every row"]
+    return []
+
+
+def counts_letters_in_parts(puzzle):
+    """Whether lines take parts of the page's full squares while its clues count letters, not squares (LISTED_SQUARES)."""
+    return bool(takes_parts(puzzle)) and not counts_squares(puzzle)
+
+
+def offset_ray(ray, by, size, offset):
+    """The squares a line that sets out along `ray` by steps `by` runs through where the page's `offset` moves it at each crossing."""
+    if not offset or not by[0]:
+        return ray
+    (cols, rows), down, out = size, 0, []
+    for k, (x, y) in enumerate(ray):
+        if k and min(ray[k - 1][0], x) == offset["after"] - 1 and max(ray[k - 1][0], x) == offset["after"]:
+            down += offset["right"] * by[0]
+        out.append((x % cols, (y + down) % rows))
+    return out
 
 
 def part_page_faults(puzzle):
@@ -2693,8 +2745,7 @@ def part_page_faults(puzzle):
     words, preamble, way = said["partSquares"], puzzle.get("preamble") or "", way_of(puzzle)
     if words in preamble and way == "cardinal" and counts_squares(puzzle):
         return []
-    told = LISTED_SQUARES.get(way)
-    if not words or words not in preamble or not told or not told[0].search(words):
+    if not words or words not in preamble or not listed_squares(puzzle):
         return ["openGrid: `partSquares` is of a `cardinal` page whose preamble says those words and counts squares, or of one whose words say "
                 "that its full squares hold a list"]
     return [] if full_squares.granted(puzzle) else [
@@ -2706,7 +2757,7 @@ def member_faults(puzzle, letters):
     of Listener 3634 further from the Sun's square in the order of their orbits."""
     held = {part: sq for sq, part in letters.items() if len(part) > 1}
     many = sum(len(part) > 1 for part in letters.values())
-    members = MEMBERS[LISTED_SQUARES[way_of(puzzle)][1]]
+    members = MEMBERS[listed_squares(puzzle)]
     if odd := sorted(held.keys() - members):
         return [f"openGrid: squares hold {', '.join(odd[:5])}, no member of the list the preamble speaks of"]
     if many != len(held) or len(held) != len(members):
@@ -3547,14 +3598,15 @@ def part_faults(puzzle, letters):
     preamble counts squares and says those words; each line reads from its number over just as many squares as its clue
     counts; and every letter of a full square is one some line takes. Two lines run
     through each full square; or one does, whose count and crossings leave no other way to cut it (cuts). Where the clues count
-    letters (Listener 3638) a line reads over any number of squares, and the full squares are proved by the list they hold (member_faults)."""
+    letters (Listener 3638) a line reads over any number of squares, and the full squares are proved by the list they hold (member_faults);
+    the lines through one of a list SHARED_OUT make its name between them. A line that crosses an `offset` goes on in another row."""
     size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
-    if why := part_page_faults(puzzle):
+    if why := part_page_faults(puzzle) + offset_page_faults(puzzle):
         return why
     squares = counts_squares(puzzle)
     if not squares and (why := member_faults(puzzle, letters)):
         return why
-    out, taken, laid, alone = [], {}, [], []
+    out, taken, laid, alone, shares = [], {}, [], [], {}
     for item, _ in headings(puzzle):
         if unlaid(item) or not (answer := item.get("solution")):
             continue
@@ -3563,7 +3615,8 @@ def part_faults(puzzle, letters):
         if squares and not count.isdigit():
             out.append(f"openGrid: {item['label']} {answer}: no count of its squares")
             continue
-        found = [way for ray in rays("cardinal", start[item["label"]][0], size, stops(puzzle))
+        found = [way for by, straight in zip([by for by in STEPS if not by[0] * by[1]], rays("cardinal", start[item["label"]][0], size, stops(puzzle)))
+                 for ray in [offset_ray(straight, by, size, offset_of(puzzle))]
                  for n in ([int(count)] if squares else range(1, len(answer) + 1)) if len(ray) >= n
                  for way in pieces_taken(letters, ray[:n], answer)]
         if not found:
@@ -3574,6 +3627,8 @@ def part_faults(puzzle, letters):
             alone += [([sq for sq, _, _ in way], answer) for way in found[:1]]
             for sq, k in {(sq, k) for way in found for sq, a, b in way if sq in sure for k in range(a, b)}:
                 taken.setdefault(sq, set()).add(k)
+            for sq in sure:
+                shares.setdefault(sq, []).append({(a, b) for way in found for at, a, b in way if at == sq})
     if out:
         return out
     through = Counter(sq for run in laid for sq in run)
@@ -3583,6 +3638,9 @@ def part_faults(puzzle, letters):
         elif squares and len(part) > 1 and through[x, y] < 2 and any(
                 cuts({sq: part for sq, part in letters.items() if through[sq] > 1}, run, answer) != 1 for run, answer in alone if (x, y) in run):
             out.append(f"openGrid: the square {x},{y} holds {part} by one line, which may be cut another way over its squares")
+        elif len(part) > 1 and listed_squares(puzzle) in SHARED_OUT and not any(
+                sorted(k for a, b in one for k in range(a, b)) == list(range(len(part))) for one in product(*shares[x, y]) if len(one) > 1):
+            out.append(f"openGrid: the square {x},{y} holds {part}, which the lines through it do not make between them, each letter by one of them")
     return out
 
 
@@ -3928,7 +3986,7 @@ def faults(puzzle):
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if isinstance(puzzle["openGrid"], dict) and "elided" in puzzle["openGrid"] and way_of(puzzle) != "feet":
         out.append("openGrid: `elided` is of a `feet` page")
-    if why := part_page_faults(puzzle) + two_fill_page_faults(puzzle) + apart_faults(puzzle):
+    if why := part_page_faults(puzzle) + offset_page_faults(puzzle) + two_fill_page_faults(puzzle) + apart_faults(puzzle):
         return out + why
     if way_of(puzzle) == "cited":
         out += cited_page_faults(puzzle)

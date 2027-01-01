@@ -969,6 +969,10 @@ STANDS = {
     # no reading already made changes.
     "c4968c1d9ef73bf0": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "567f9e80a535d318": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's `offset` and the full squares whose names several lines make (open_grid, Listener 3588): asked only of a puzzle with `partSquares`,
+    # which no reading writes. So no kept read or join changes. Reasoned, not measured on kept results.
+    "0da384b10400987e": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "759c92fa2f0c129e": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

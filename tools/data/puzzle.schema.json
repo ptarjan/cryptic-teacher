@@ -675,9 +675,35 @@
        "const": true
       },
       "partSquares": {
-       "description": "`cardinal` or `either`: the preamble's words for squares of several letters, of which each line may take only some, in a row. The clues count squares (Listener 3451: HOLY WAR and RAWHEAD cross at HOLYHEAD), or the words say that the squares hold a list (Listeners 3638 and 3634).",
+       "description": "`cardinal` or `either`: the preamble's words for squares of several letters, of which each line may take only some, in a row. The clues count squares (Listener 3451: HOLY WAR and RAWHEAD cross at HOLYHEAD), or the words say that the squares hold a list (Listeners 3638, 3634 and 3588).",
        "type": "string",
        "minLength": 1
+      },
+      "offset": {
+       "description": "`cardinal` with `partSquares`: a line that crosses the one line the page prints down its grid goes on in another row (Listener 3588, the San Andreas Fault). `words`: the preamble's for it; `after`: how many columns stand left of the line; `right`: how many rows lower a line going right goes on (higher, if below 0), one going left as many the other way.",
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "words",
+        "after",
+        "right"
+       ],
+       "properties": {
+        "words": {
+         "type": "string",
+         "minLength": 1
+        },
+        "after": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "right": {
+         "enum": [
+          -1,
+          1
+         ]
+        }
+       }
       },
       "apart": {
        "description": "The name of a second grid that the page gives the clues of and does not print, which the preamble has the solver construct from them (Listener 4230's \"Grid B\"). Its lines are `notEntered`, and their answers have to build one grid and no second (tools/open_grid.py apart_faults).",

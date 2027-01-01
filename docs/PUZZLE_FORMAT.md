@@ -755,7 +755,11 @@ over just as many squares as its clue counts, and each letter of a full square i
 words have to say that the full squares hold a list, and a `fullSquares` grant goes with them: all its members, each in one square
 (`open_grid.LISTED_SQUARES`, `member_faults`). Listener 3638 (`cardinal`) has "squares need to accommodate several letters, comprising all members (no duplicates) of
 a famous list"; 3634 (`either`) has "drawing the various bodies, the relative positions of which can be confirmed with compasses", where a line
-across and a line down make each name between them and the bodies stand further from the Sun in their order (`split_faults`). `"twoFills":
+across and a line down make each name between them and the bodies stand further from the Sun in their order (`split_faults`). Listener 3588
+(`cardinal`) has "Where solutions clash, a settlement must be reached": ten places by the San Andreas Fault, each made by the lines through its
+square, every letter taken by one of them (SACRAL and PIMENTO make SACRAMENTO; `SHARED_OUT`). Its `"offset": {"words": "Any solution crossing the
+line must be translated thematically", "after": 4, "right": 1}` is the fault: a line that goes right out of the fourth column goes on a row lower, one that
+goes left into it a row higher, over the one bar the page prints down every row there (`offset_page_faults`). `"twoFills":
 true` (`either`, Listener 1486: "There are two solutions; the 'design' is the same for each solution") is of a grid filled twice: each square that is not
 black holds two letters, the first solution's and then the second's, and each line has `answers: 2` and one of `alsoAnswers`, its `solution` the two end to
 end. The preamble has to say four things (`open_grid.TWO_FILLS`), and a solved grid is held to them: blacks symmetrical about the centre, and the lights

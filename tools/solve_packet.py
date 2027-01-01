@@ -463,6 +463,10 @@ def open_way(puzzle):
                  "RAWHEAD, both (4), meet at HOLYHEAD.") if open_grid.counts_squares(puzzle) else (
                  " A clue's count is of letters. The squares the preamble speaks of each hold a whole name of one list, every member once, and a "
                  "line through one may take only part of it, in a row: HOLY WAR and RAWHEAD would meet at HOLYHEAD.")
+    if (moved := open_grid.offset_of(puzzle)):
+        lower, higher = ("lower", "higher") if moved["right"] > 0 else ("higher", "lower")
+        said += (f" A line that goes right over the bar after column {moved['after']} goes on {abs(moved['right'])} row {lower}, and one that goes "
+                 f"left over it {abs(moved['right'])} row {higher}.")
     if open_grid.two_fills(puzzle):
         said += (" The grid is filled twice, with one pattern of blacks. Each square that is not black holds two letters, that of the first "
                  "solution and then that of the second, and a clue's answer is its two lights end to end, in that order. The clues follow the "
