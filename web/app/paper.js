@@ -48,7 +48,7 @@ import { refreshAll } from "./open.js";
   export function verifyPaper() {
     if (gridDone(lettersRight) && uncluedSolved()) { endPaper(); return; }
     let blank = 0;
-    forEachCell((c) => { if (!c.letter) blank++; });
+    forEachCell((c) => { if (!c.letter && !c.spare) blank++; });
     paperVerdict = S.P.id;
     announceVerdict(blank);
     refreshAll();

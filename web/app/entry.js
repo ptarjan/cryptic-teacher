@@ -341,11 +341,16 @@ import { signNote } from "./turned.js";
   // Squares whose shading our copy of the page does not settle (`marked`, "shaded": "unsure").
   const shadeNote = ({ marked }) => ((marked || []).some((m) => m.shaded === "unsure")
     ? ["A striped square may be shaded in the paper: our copy is too poor to be sure."] : []);
+  // The squares that hold a number, on a page where some lights, it does not say which, have a letter there too
+  // (`startHidden` `centreIn`): each can be typed in, and nothing told of it, whatever the grid's answer leaves empty.
+  export const spareHubs = (puz) => (puz.startHidden && puz.startHidden.centreIn
+    ? puz.squareLabels.flatMap((row, y) => row.flatMap((name, x) => (name ? [{ x, y }] : []))) : []);
   // Every square a solver can fill, as save keys: the lights, clued or not.
   function lightSquares(puz) {
     const sq = {};
     (puz.entries || []).forEach((e) => { for (let i = 0; i < e.length; i++) sq[squareOf(e, i)] = 1; });
     (puz.unclued || []).forEach((u) => u.cells.forEach(({ x, y }) => { sq[x + "," + y] = 1; }));
+    spareHubs(puz).forEach(({ x, y }) => { sq[x + "," + y] = 1; });
     return sq;
   }
   // A save is keyed by puzzle id, and an id can come to name a different grid (a book renumbered, a grid rebuilt),

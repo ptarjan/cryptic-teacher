@@ -2,7 +2,7 @@
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
-`sidesSpell`, `centres`, `pair`). An unsolved light's `cells` go clockwise from the top left,
+`sidesSpell`, `centres`, `centreIn`, `pair`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
 import math
@@ -10,6 +10,7 @@ import re
 from collections import Counter, defaultdict
 
 import curves
+import enumeration
 import groups
 from groups import entry_id
 
@@ -96,10 +97,11 @@ def round_it(puzzle, squares):
 
 
 def ring(x, y, rule=None, steps_round=ROUND):
-    """The squares of the light round a number printed at (x, y), clockwise from the top left, that square last."""
+    """The squares of the light round a number printed at (x, y), clockwise from the top left, that square last. Where only
+    some lights take it (`centreIn`), and nobody has found which, no light does."""
     rule = rule or {}
     taken = [d for d in ROUND if 0 in d] if rule.get("squares") == "compass" else steps_round
-    return [(x + dx, y + dy) for dx, dy in taken] + ([(x, y)] if "centre" in rule else [])
+    return [(x + dx, y + dy) for dx, dy in taken] + ([(x, y)] if "centre" in rule and "centreIn" not in rule else [])
 
 
 def printed_ring(at, rule, steps_round=ROUND):
@@ -125,6 +127,8 @@ def ways(squares, rule=None):
             return [squares]   # its start is told
         if not centred(squares, rule):
             rule = {k: v for k, v in rule.items() if k != "centre"}
+    if "centreIn" in rule and not centred(squares, rule):
+        rule = {k: v for k, v in rule.items() if k != "centre"}   # a light that leaves its number's square empty
     squares = clockwise(squares, rule)
     if rule.get("way") == "steps":
         return steps(squares)
@@ -155,6 +159,8 @@ def light_faults(puzzle, e, name):
     whole, squares = printed_ring(at, rule, about(puzzle)), groups.cells(e)
     if squares == whole and not e.get("solution"):
         return []
+    if "centreIn" in rule and at[0] in squares:
+        whole = [*whole, at[0]]
     if squares not in ways(whole, rule):
         return [f"its cells do not go once round the square {name!r} is printed in"]
     if not e.get("solution"):
@@ -177,18 +183,30 @@ def set_cells(e, squares):
         return   # a plain run states no cells
     e["cells"] = [{"x": x, "y": y} for x, y in squares]
     e["position"] = dict(e["cells"][0])
+    e["length"] = len(squares)   # which the answer settles where only some lights take their number's square (`centreIn`)
+
+
+def room(puzzle, e, word):
+    """The squares of light `e` that its answer `word` takes: its own, and on a page where only some lights take the square
+    their number is printed in (`centreIn`), that one too for an answer of one letter more."""
+    squares = groups.cells(e)
+    if "centreIn" not in rule_of(puzzle):
+        return squares
+    squares = unlaid(puzzle, e)
+    name = e.get("label") or str(e["number"])
+    return squares + ([at for at in hubs(puzzle) if puzzle["squareLabels"][at[1]][at[0]] == name] if len(word) == len(squares) + 1 else [])
 
 
 def settled(puzzle, eid, word):
     """`puzzle` with the unsolved light `eid` laid as `word` reads round it, the solved lights' letters agreeing, in a
     copy; `puzzle` itself where the light is solved, `word` does not fit or only one grid is not left."""
     entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
-    if "startHidden" not in puzzle or entry.get("solution") or len(word) != entry["length"]:
+    if "startHidden" not in puzzle or entry.get("solution") or len(word) != len(room(puzzle, entry, word)):
         return puzzle
     given = {at: ch for e in puzzle["entries"] if e.get("solution") for at, ch in zip(groups.cells(e), e["solution"])}
     for _, light in groups.unclued(puzzle):
         given.update(zip(groups.cells(light), light.get("solution") or ""))
-    found = placings({eid: groups.cells(entry)}, {eid: word}, rule_of(puzzle), given)
+    found = placings({eid: room(puzzle, entry, word)}, {eid: word}, rule_of(puzzle), given)
     if len(found) != 1:
         return puzzle
     set_cells(laid := dict(entry), found[0][eid])
@@ -268,6 +286,13 @@ def spell_faults(puzzle):
             letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
             if repeats(middles({entry_id(e): groups.cells(e) for e in puzzle["entries"]}, rule), letters):
                 out.append("startHidden.centres: two of the middle squares hold the same letter")
+    if "centreIn" in rule:
+        count, held = rule["centreIn"], sum(centred(groups.cells(e), rule) for e in puzzle["entries"])
+        if (type(count) is not int or not 0 < count < len(puzzle["entries"]) or "centre" not in rule or "squares" in rule
+                or count not in {int(w) if w.isdecimal() else enumeration.NUMBER_WORDS.get(w) for w in re.findall(r"\w+", printed.lower())}):
+            out.append("startHidden.centreIn is how many of the lights the preamble says take their number's own square, beside a `centre`")
+        elif held > count or held != count and all(e.get("solution") for e in puzzle["entries"]):
+            out.append(f"startHidden.centreIn: {held} lights take their number's own square, not {count}")
     if "pair" in rule and (set(rule) != {"pair"} or not re.search(r"\bfour-letter\b", printed, re.I)
                            or any(e["length"] != 8 for e in puzzle["entries"])):
         out.append("startHidden.pair is two answers of the preamble's four letters in a ring of eight, with nothing else said of it")
@@ -354,10 +379,12 @@ def turn(puzzle, words):
     """Put each light's `cells` in the order its answer in `words` ({entry id: letters}) is read, and return []; or
     change nothing and return why they cannot be. The words may answer an unclued light too ("1-unclued": what the
     perimeter or the numbered squares read), which then settles the lights that fit more than one way."""
-    rings = {entry_id(e): groups.cells(e) for e in puzzle["entries"]}
+    rings = {entry_id(e): room(puzzle, e, words.get(entry_id(e)) or "") for e in puzzle["entries"]}
     if short := [eid for eid, squares in rings.items() if len(words.get(eid) or "") != len(squares)]:
         return [f"{', '.join(short)}: no answer of the light's length, and only the whole fill tells where each light starts"]
     rule, given = rule_of(puzzle), {}
+    if "centreIn" in rule and (held := sum(centred(squares, rule) for squares in rings.values())) != rule["centreIn"]:
+        return [f"{held} answers take the square their number is printed in, and the preamble says {rule['centreIn']} do"]
     for uid, light in groups.unclued(puzzle):
         for at, ch in zip(groups.cells(light), words.get(uid) or light.get("solution") or ""):
             if given.setdefault(at, ch) != ch:

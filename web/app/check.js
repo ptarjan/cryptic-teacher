@@ -27,7 +27,7 @@ import { refreshAll } from "./open.js";
   export function sealArrivedProgress() {
     S.eventsSent = new Set();
     let filled = 0, total = 0;
-    forEachCell((c) => { if (c.printed) return; total++; if (c.letter) filled++; });
+    forEachCell((c) => { if (c.printed || c.spare) return; total++; if (c.letter) filled++; });
     if (filled) S.eventsSent.add("letter");
     if (total && filled * 2 >= total) S.eventsSent.add("half");
     if (S.entries.some(isEntrySolved)) S.eventsSent.add("entry");
@@ -38,7 +38,7 @@ import { refreshAll } from "./open.js";
   export function checkHalfFilled() {
     if (!S.entries.length || S.eventsSent.has("half")) return;
     let filled = 0, total = 0;
-    forEachCell((c) => { if (c.printed) return; total++; if (c.letter) filled++; });
+    forEachCell((c) => { if (c.printed || c.spare) return; total++; if (c.letter) filled++; });
     if (total && filled * 2 >= total) beacon("half");
   }
 

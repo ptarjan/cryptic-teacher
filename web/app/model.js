@@ -1,6 +1,6 @@
 // The grid and entries of the open puzzle, built from its file.
 import { S } from "./state.js";
-import { buildLeaderOf, entryId, expandEntries, fits, legsByClue, offGridEntries, partOf, placeOf, squareAt } from "./entry.js";
+import { buildLeaderOf, entryId, expandEntries, fits, legsByClue, offGridEntries, partOf, placeOf, spareHubs, squareAt } from "./entry.js";
 import { wayOf } from "./cube.js";
 import { refreshAll } from "./open.js";
 
@@ -51,6 +51,10 @@ import { refreshAll } from "./open.js";
       c.sol = c.sol || (u.solution ? partOf(u, i) : null);
       return c;
     }));
+    spareHubs(S.P).forEach(({ x, y }) => {
+      if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
+      S.cells[y][x].spare = true;   // no count of the squares to fill takes it in: most stay empty
+    });
     // Squares in no entry (boxed in on all sides) are printed white: only `marked` shades them. So is a light that reads
     // the whole grid (Listener 1223's rows): shading every square would tell none from another.
     const white = S.cells.flat().filter(Boolean).length;

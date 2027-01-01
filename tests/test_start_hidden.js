@@ -62,6 +62,18 @@ main(async () => {
   S.cur = { x: 1, y: 1, dir: "across" };
   check(walk(7, () => select.moveInEntry(1)) === "1,0 2,0 2,1 1,2 0,2 0,1 1,1", "typing takes all seven");
 
+  // Where only some lights, the page does not say which, take their number's square, a letter can be typed in every one.
+  S.P = { id: "listener-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", startHidden: { centre: "first", centreIn: 1 },
+    board: { shape: "hex" }, squareLabels: [["", "", ""], ["", "1", ""], ["", "", ""]],
+    entries: [{ ...light(1, six.slice(1), null), length: 6 }] };
+  const { gridPrint } = await app("entry"), print = gridPrint(S.P);
+  buildModel();
+  check(S.cells[1][1] && S.cells[1][1].spare && !S.cells[1][1].across, "the numbered square is there, and in no light");
+  check(select.walkCells(S.entries[0]).length === 6, "and the light is the six round it");
+  S.P = { ...S.P, entries: [{ ...light(1, six, "ABCDEFG"), length: 7 }] };
+  buildModel();
+  check(S.cells[1][1].spare && S.cells[1][1].sol === "A" && gridPrint(S.P) === print, "solved, a save of the unsolved grid still fits it");
+
   // Lights that go round cells of their own (`squares` "light"): four corners and a middle, four alone, and one in a row, whose start is told.
   const at = (list) => list.map(([x, y]) => ({ x, y })), own = (number, list) => ({ ...light(number, at(list), null), length: list.length });
   S.P = { id: "listener-1", dimensions: { rows: 3, cols: 6 }, lightPaths: "line", startHidden: { squares: "light", centre: "any" },

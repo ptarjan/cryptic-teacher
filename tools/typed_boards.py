@@ -154,7 +154,8 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: left, each from its top): a number, `.` a plain square, `#` a black one, `_` none. For `triangle` they are the corners
 #: where triangles meet, in lines across (without `columns`, upright lines): a number, or `_`. A number has a light round
 #: it, and a triangle is there where it touches a number. `sevens` is "all" where each number's own square takes a
-#: letter of its light too; `thick` lists the hexagons, [line, place in it] from 0, whose whole outline is thick; `unclued` lists the
+#: letter of its light too, or how many of them take the first letter of an answer of seven, where the page does not say
+#: which (Listener 3691); `thick` lists the hexagons, [line, place in it] from 0, whose whole outline is thick; `unclued` lists the
 #: numbers no clue leads to, and `italic` the clues printed in italics.
 #: Where the clues of a grid of hexagons are named by two numbers ("3-14"), each light runs straight from the one to the
 #: other and none goes round a number; "1-35 and 2-36" is one answer over two lights. `cuts` lists the pairs of numbers
@@ -362,6 +363,12 @@ def lights_between(clues, squares, numbers, columns):
     return sorted(entries, key=lambda e: (e["number"], e["direction"])), None
 
 
+def sevens_rule(grid):
+    """What `startHidden` says of the numbers' own squares in a six-sided `grid`, by its `sevens`: {} where they stay empty."""
+    sevens = grid.get("sevens")
+    return {"centre": "first", "centreIn": sevens} if type(sevens) is int else {"centre": "any"} if sevens else {}
+
+
 def lights_round(clues, squares, numbers, grid):
     """([entries], [lights no clue leads to], None) of a grid with a light round each number, or (None, None, why it is
     held)."""
@@ -370,7 +377,7 @@ def lights_round(clues, squares, numbers, grid):
         return None, None, f"held: the clues and the numbers in the grid are not the same: {sorted(odd)}"
     entries, unclued = [], []
     for k in sorted(numbers, key=int):
-        cells = number_rings.ring(*numbers[k], {"centre": "any"} if grid.get("sevens") else {}, number_rings.SIX)
+        cells = number_rings.ring(*numbers[k], sevens_rule(grid), number_rings.SIX)
         if off := [at for at in cells if at not in squares or squares[at] == "#"]:
             return None, None, f"held: there is no white square at {off[0]}, beside number {k}"
         if k in silent:
@@ -433,7 +440,7 @@ def six_sided_puzzle(clues, grid):
             e["clue"]["italics"] = [{"at": 0, "length": len(e["clue"]["text"])}]
     blank = ["".join("." if (x, y) in squares else "o" for x in range(cols)) for y in range(rows)]
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
-            **({} if straight else {"startHidden": {"centre": "any"} if grid.get("sevens") else True}),
+            **({} if straight else {"startHidden": sevens_rule(grid) or True}),
             "board": {**board, **({"bars": [[*a, *b] for a, b in sorted(bars)]} if bars else {})},
             **({"blank": blank} if any("o" in row for row in blank) else {}),
             "squareLabels": [[t if (t := squares.get((x, y), "")).isdigit() else "" for x in range(cols)]
