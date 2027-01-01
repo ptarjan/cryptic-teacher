@@ -1395,6 +1395,10 @@ STANDS = {
     # refused before, and an unsolved one reads as it did. No kept read or join changes. Reasoned, not measured.
     "4164a2b9840ab018": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "5b4645421660fe34": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # ring_lights gained the edge of a hexagon board and the check that a quotation the preamble puts round it is held; only a hexagon
+    # board whose preamble has those words (Listener 3050) reads any different, and no scan does.
+    "c98bbbf1b3a7cc7b": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "efac9df6cd1b5d64": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
