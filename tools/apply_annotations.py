@@ -838,9 +838,16 @@ def apply_also(puzzle, annotations, errors=None, withheld=None, committed=None, 
             view = groups.alone(puzzle, cid)       # with the preamble's grants, as the validator reads it
             new = landed(annotations[cid], view["entries"][0], view["entries"], cid, errors, view)
             if new is not None:
+                keep_line_spelling(new, view["entries"][0], line_answer(lines, cid), line_answer(committed, cid))
                 item["annotation"] = new
                 item.pop(WITHHELD, None)
                 move_alteration(item)
+
+
+def keep_line_spelling(new, entry, held, was):
+    """keep_spelling for the answer `entry` of a clue line: `held` and `was` are line_answer's now and as committed."""
+    same = was and was["solution"] == held.get("solution")
+    keep_spelling(new, entry, {"annotation": was["annotation"], "solution": entry.get("solution") or ""} if same else {})
 
 
 def line_answer(lines, cid):

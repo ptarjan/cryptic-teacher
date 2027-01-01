@@ -224,5 +224,17 @@ def test_any_other_light_or_line_is_as_it_was():
     assert groups.line_entry(puzzle, "1-offgrid") == groups.as_entry(puzzle, "1-offgrid")
 
 
+def test_a_line_answer_keeps_the_spelling_its_hint_left_out():
+    held = {"solution": ("EVORA", "EVORARATNO"), "annotation": None}
+    entry = {"solution": "EVORA", "clue": {"text": "A turncoat"}}
+    new = {}
+    apply_annotations.keep_line_spelling(new, entry, held, {**held, "annotation": {"spelling": "ÉVORA"}})
+    assert new == {"spelling": "ÉVORA"}
+    other = {}
+    apply_annotations.keep_line_spelling(other, {**entry, "solution": "PLAIN"}, held,
+                                         {"solution": ("OTHER",), "annotation": {"spelling": "ÉVORA"}})
+    assert other == {}
+
+
 if __name__ == "__main__":
     _calls.run(globals())
