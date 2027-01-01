@@ -792,18 +792,33 @@ def count_fits(pid, light, count, length):
     return sum(map(int, re.findall(r"\d+", meant))) == length
 
 
+def looked_counts(pid, lengths, clues, looks):
+    """`clues` ({light: (text, count)}) with each count that does not fill its light (`lengths`) replaced by the one a
+    strict majority of the closer looks at it ({name: {light: (text, count)}}), two at the least, give and that does."""
+    out = dict(clues)
+    for light, (text, count) in clues.items():
+        if light not in lengths or not count or count_fits(pid, light, count, lengths[light]):
+            continue
+        said = [n for look in (looks or {}).values() if (n := (look.get(light) or ("", None))[1])]
+        most, times = max(((n, said.count(n)) for n in said), key=lambda pair: pair[1], default=(None, 0))
+        if times > 1 and times * 2 > len(said) and count_fits(pid, light, most, lengths[light]):
+            out[light] = text, most
+    return out
+
+
 def mostly_countless(clues):
     """Whether the typed `clues` ({light: (text, count)}) print no count but, at most, ones for answers of several words."""
     return all(not count or re.search(r"\d\D+\d", count) for _, count in clues.values())
 
 
-def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=(), shown=None):
+def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=(), shown=None, looks=None):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
     show whether the paper prints counts, for a copy with none read (default: the copy). `unprinted`: lights the page prints
     no clue for, filed {"missing": true}; one the list prints as its number and count alone keeps the count, which fills
     its light or its group as any clue's does. `groups`: {leader: its group} the list's own labels say (label_groups).
-    `uncounted`: lights whose line the page prints with no count (misfit)."""
+    `uncounted`: lights whose line the page prints with no count (misfit). `looks`: the closer looks at single clues
+    (looked_counts)."""
     import enumeration
     import ocr_clues
     import puzzle_io
@@ -857,6 +872,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
         bare[k] = {**bare[k], "enumeration": str(lengths[k])}
         clues[k] = (clues[k][0], str(lengths[k]))
     clues = {k: v for k, v in clues.items() if k not in kept}
+    clues = looked_counts(copy_.get("id"), lengths, clues, looks)
     omitted = set() if countless else omitted_counts(clues, shown)
     if why := misfit(lengths, clues, countless, copy_.get("id"), uncounted, omitted):
         return None, why

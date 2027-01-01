@@ -5622,3 +5622,12 @@ if __name__ == "__main__":
 def test_a_weight_with_grouped_thousands_is_print():
     assert not ocr_clues.suspect("One who confiscates what weighs 1,000lbs?")
     assert ocr_clues.suspect("a 1,00lbs weight")
+
+
+def test_a_count_most_looks_give_and_the_light_takes_beats_a_typing_that_does_not_fit():
+    clues, lengths = {"23-down": ("Composer might be bigger when topless", "6")}, {"23-down": 5}
+    said = lambda *counts: {n: {"23-down": ("Composer", c)} for n, c in enumerate(counts)}
+    assert held.looked_counts("ftcryptic-1", lengths, clues, said("5", "6", "5"))["23-down"][1] == "5"
+    for looks in (said("5"), said("5", "6"), said("5", "5", "6", "6"), said("4", "4"), None):
+        assert held.looked_counts("ftcryptic-1", lengths, clues, looks) == clues
+    assert held.looked_counts("ftcryptic-1", {"23-down": 6}, clues, said("5", "5")) == clues

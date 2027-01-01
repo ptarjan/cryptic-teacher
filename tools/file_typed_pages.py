@@ -11257,7 +11257,8 @@ def main(argv=None):
         # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
         ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, {*unprinted, *ends}, groups, {*uncounted, *given},
-                                              lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())))
+                                              lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())),
+                                              looks=look_by.get(pid))
         if puzzle and not why:
             keep_printed(puzzle, alike)
             why = damaged_print.lay(puzzle, damage_of(pid))
