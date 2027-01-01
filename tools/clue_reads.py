@@ -108,9 +108,11 @@ def _parts(text, lines, items, length):
             found = []
             for k, part in zip(pair, (plain[:n], plain[n:])):
                 clue = items[k - 1].get("clue") or {}
-                whole, counts = letters(clue.get("text")), re.findall(r"\d+", clue.get("enumeration") or "")
+                # The enumeration prints one count for each part, and a count of several words ("3,2,6") is their sum.
+                whole, counts = letters(clue.get("text")), [sum(map(int, re.findall(r"\d+", c)))
+                                                          for c in str(clue.get("enumeration") or "").split()]
                 found.append([(k, side, len(part)) for side, fits, at in (("start", whole.startswith(part), 0), ("end", whole.endswith(part), 1))
-                              if fits and len(part) < len(whole) and len(counts) == 2 and int(counts[at]) == length])
+                              if fits and len(part) < len(whole) and len(counts) == 2 and counts[at] == length])
             out += [(a, b) for a in found[0] for b in found[1]]
     return out
 

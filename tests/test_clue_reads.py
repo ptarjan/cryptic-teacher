@@ -198,6 +198,8 @@ for what, change, want in (
         ("the same end of a line taken twice", reads(1, text="Striped pet with a long tail"), "no cut of the lines"),
         ("a count that is not the light's", lambda p, e: p["offGrid"][0]["clue"].update(enumeration="4 5"), "is not a start or end")):
     check(f"refused: {what}", True, want in said(TORN, change))
+check("a part's count of several words is their sum", "",
+      said(TORN, lambda p, e: p["offGrid"][0]["clue"].update(enumeration="3,2 1-4")))
 check("refused where the grant's words do not say the clues are torn", True,
       "neither the puzzle's clueCode" in said(TORN, lambda p, e: p["preambleGrants"][0].update(words="The clues are not as printed")))
 alone = lambda p: [w for w in puzzle_integrity.loose_faults(p) if "stands alone" in w]
