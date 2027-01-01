@@ -456,6 +456,16 @@ check("the one answer with no from under a heading that alters the others is ref
 check("a heading that alters none passes", not topped(set()))
 check("without the headings the page passes", not topped({"1-down"}, {**medley, "clueGroups": []}))
 check("notAltered lets it stand under a heading", not topped({"1-down"}, stand={"1-down"}))
+# listener-342 ROTCHE (TROCHE), answered ROTULE with no "from" on a page that asks for an anagram.
+promised = lambda said, froms=(), **kw: apply_solution.check_promised({"preamble": said, "entries": []}, froms, **kw)
+one_space = "NOTE.—In one space an anagram is required."
+check("a promised anagram that no answer is entered as is refused", "no answer gives a \"from\"" in "".join(promised(one_space)))
+check("so is a count of answers to be jumbled", promised("Ten answers must be jumbled before entry."))
+check("an answer with its from passes", not promised(one_space, {"27-across": "TROCHE"}))
+check("notAltered lets a fill with none stand", not promised(one_space, stand={"27-across"}))
+check("a clue that holds a jumble promises no altered answer", not promised(
+    "Each clue contains a definition of the answer and a consecutive jumble of its letters."))
+check("a page with no preamble passes", not promised(""))
 # listener-3265 TRIO (TRIOR), answered TRIE (TRIER): only 49-across, refused for its definition and left blank, held its E.
 juror = {"preamble": "The lights derive from the answers by either adding or deducting a top or tail.", "entries": [
     {"number": 37, "direction": "down", "position": {"x": 2, "y": 0}, "length": 4,

@@ -2413,6 +2413,28 @@ def _few_unaltered(puzzle, fill, froms, stand, held, where):
             f"\"notAltered\": true to it"]
 
 
+#: A preamble that says some answers go in as anagrams: "In one space an anagram is required", "Ten answers must be jumbled".
+#: A clue that holds a jumble of its answer is another device, so the words must be of what is entered.
+_SOME = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+|all|some|several)"
+JUMBLES_PROMISED = re.compile(
+    rf"(?i)\bin {_SOME} (?:spaces?|lights?|entr(?:y|ies)|cases?),? (?:an )?anagrams? (?:is|are|must be) (?:required|needed|entered)\b"
+    rf"|\b{_SOME}(?: of the)?(?: (?:other|across|down|grid|remaining))* (?:answers?|lights?|entr(?:y|ies)|solutions?) "
+    r"(?:must be|should be|are to be|is to be|have to be|has to be) (?:entered )?(?:in |as )?(?:an? )?(?:anagram|jumble)")
+
+
+def check_promised(puzzle, froms, stand=()):
+    """A fill that alters no answer though the preamble says some go in as anagrams (JUMBLES_PROMISED), as a problem: the light
+    meant was forced from its crossings (ROTULE for "Lozenge containing 18 ingredients", which is TROCHE entered as ROTCHE).
+    `stand`: the entry ids the fill says go in as clued (its "notAltered"); any one lets the fill stand."""
+    said = JUMBLES_PROMISED.search(preamble_grants.stated(puzzle) or "")
+    if not said or stand or any(dict(froms).values()):
+        return []
+    return [f"the preamble says {said[0]!r}, but no answer gives a \"from\", so none goes in as an anagram. Find the light meant: "
+            f"begin with the answers whose clue you could not parse in full. Which word means the definition but does not fit the "
+            f"crossings, and do its letters in another order fit them? Enter those letters as \"answer\" and that word as \"from\". If "
+            f"the preamble means something else, add \"notAltered\": true to one entry"]
+
+
 #: check_extra_letter asks when at least this many of a direction's altered answers are in no word list, and this share of
 #: them are a listed word and one letter more.
 MANY_UNLISTED, MOSTLY_EXTRA = 10, 0.85
@@ -3374,8 +3396,9 @@ def main():
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade
-    rest += check_unaltered(judged, fill, froms, {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")},
-                            {*aside, *unsolved})
+    as_clued = {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")}
+    rest += check_unaltered(judged, fill, froms, as_clued, {*aside, *unsolved})
+    rest += check_promised(judged, froms, as_clued) if not unsolved else []
     if squares and aside:
         rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
                     f"leaves {', '.join(sorted(aside))} blank")
