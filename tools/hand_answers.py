@@ -86,6 +86,8 @@ read off the note under the solution or worked out from the rule it states. Each
 printed (puzzle_integrity.check_alterations; with no steps, the answer is the entry, and only vouches for its letters), its clue's count is then the answer's, and an alteration the file holds on
 a light the print enters otherwise goes. Leave out a puzzle that alters its answers and has none of them here or in its file.
 
+A line of an open numerical that only relates numbers of its grid is marked `noAnswer` where the print makes it true (tools/grid_sums.py).
+
 A print that leaves out a bar of the puzzle's own grid is taken where data/solution_bars_missing.tsv names that side, on two readings of the
 puzzle's page that both have it (bars_left_out); a bar the print has and the puzzle lacks is refused always. The answers of clues with no light
 (`offGrid`) are not on the print: those filed stay, and a puzzle with one unanswered is refused. In --lines, where every clue line has its
@@ -138,6 +140,7 @@ import enumeration
 import file_blog_puzzles
 import full_squares
 import paired_letters
+import grid_sums
 import groups
 import numbered_places
 import numbered_visits
@@ -1170,6 +1173,13 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if why:
                 out["refused"].append((pid, why))
                 continue
+            # lines that only relate numbers of the grid, as the grid shows
+            stated, why = grid_sums.statements(puzzle, held)
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            for item in [item for cid, item in groups.off_grid(puzzle) if cid in stated]:
+                item["noAnswer"] = True
             # numbers in no light, each a sum on the lights'
             summed, why = lettered_sums.answers(puzzle, held)
             if why:

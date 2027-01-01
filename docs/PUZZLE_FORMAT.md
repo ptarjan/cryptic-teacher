@@ -604,7 +604,7 @@ entry but an `unclued` one, though another light prints a number in its first sq
 
 An item may then also hold `heading` (the title printed above it and the lines after it), `label` (its name as printed)
 and `noAnswer: true` (a sum, a line of verse: no answer of its own, so no `solution`; only in a `numeric` puzzle or on a
-line with no enumeration), and it may print no enumeration. A line's `solution` is the letters of the lights that name
+line with no enumeration; `hand_answers.py` marks an open numerical's "QZ = UV − 6" so where the printed grid makes it true, Listeners 1212, 1402), and it may print no enumeration. A line's `solution` is the letters of the lights that name
 it, an altered light's being its `alteration.from`; the file does not say which of two lights comes first. In a solved
 puzzle a light names every line that has an answer. `puzzle_integrity.check_loose` holds the file to this, refuses the
 keys without the flag, and refuses the flag where every light has its own clue, unless the lines are a list the page
