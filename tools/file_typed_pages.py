@@ -1580,11 +1580,11 @@ def lay_unprinted(pid, reading, clues, own, table=None):
 def ended_on(windows):
     """(a, b) -> whether our readers' lines of the page (`windows`: window_lines) show "a-" at a line's end and "a-b"
     inside none; None where a line shows "a-b" inside it, so that the hyphen is the print's own. With no line that shows
-    it False, and a hyphen between two words stays as typed."""
-    texts = [str(w[4]).strip().lower() for lines in windows for w in lines if len(w) >= 5]
-
+    it False, and a hyphen between two words stays as typed. A function giving `windows` is asked only where a hyphen
+    wants them: they are read off the saved page's picture."""
     def ended(a, b):
         a, b = a.lower(), b.lower()
+        texts = [str(w[4]).strip().lower() for lines in (windows() if callable(windows) else windows) for w in lines if len(w) >= 5]
         if any(re.search(rf"(?<![\w-]){a}-{b}(?![\w-])", t) for t in texts):
             return None
         return any(t.endswith(f"{a}-") for t in texts) and not any(f"{a}-{b}" in t for t in texts)
@@ -11167,12 +11167,10 @@ def main(argv=None):
             reading = {**reading, "clues": {}}
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
-        windows = []
 
+        @functools.cache
         def saved():
-            if not windows:
-                windows.extend(w for _, p in mine for w in saved_lines(gl, gl.image_key(gl.gi.images(p)[0][0])))
-            return windows
+            return [w for _, p in mine for w in saved_lines(gl, gl.image_key(gl.gi.images(p)[0][0]))]
 
         def prints(text):
             return any(printed_in(w, text) for w in saved())
@@ -11192,7 +11190,7 @@ def main(argv=None):
             got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number
         else:
             taken = split_page(pid)
-            if not (got := settle(pid, own, prints, alone, saved())):
+            if not (got := settle(pid, own, prints, alone, saved)):
                 return
         clues, by, alike, readers = got
         clues = paired_clues(clues)

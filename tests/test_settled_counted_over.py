@@ -8,7 +8,7 @@ import full_squares
 import settled_grid
 
 LIGHTS = {"1-across": [(0, 0), (0, 1), (0, 2)], "2-across": [(1, 0), (1, 1), (1, 2)]}
-LISTS = [{"1-across": ("one (3)", 3), "2-across": ("two (6)", 6)}] * 2
+LISTS = [{"1-across": ("one", "3"), "2-across": ("two", "6")}] * 2
 
 
 def test_counted_over_light_holds_no_bar():
@@ -17,7 +17,7 @@ def test_counted_over_light_holds_no_bar():
 
 
 def test_the_other_lights_are_still_held():
-    assert settled_grid.by_counts(LIGHTS, [{**LISTS[0], "1-across": ("one (4)", 4)}, LISTS[0]], misprinted={}, over=("2-across",))
+    assert settled_grid.by_counts(LIGHTS, [{**LISTS[0], "1-across": ("one", "4")}, LISTS[0]], misprinted={}, over=("2-across",))
 
 
 def test_halves_said_of_the_word():
