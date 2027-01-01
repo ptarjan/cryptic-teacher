@@ -516,7 +516,8 @@ def weighed(light, want, looks, typings, cut, ink, answer="", page="", models=No
     import quotes
     from puzzle_io import clue_words
     ended = lambda text: re.sub(r"(?<=\w)\{\?\}(?!\w)", "", text) if answer else text
-    split = lambda text: [w for w in map(clue_words, text.split()) if w]
+    # a gap gap_filled() left in a word is a letter no word has, or "si{?}en" would compare as "sien"
+    split = lambda text: [w for w in map(clue_words, MID_UNREAD.sub("\u01c2", text).split()) if w]
     said = {n: (ended(gap_filled(look[light][0], want[0])), look[light][1]) for n, look in looks.items() if light in look}
     said = {n: v for n, v in said.items() if v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")}
     if not answer and not want[1] and not any(n for of in (*looks.values(), *typings.values()) for _, n in of.values()):
