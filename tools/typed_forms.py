@@ -560,7 +560,13 @@ def read_figures(text):
             if not diagram_row(out[-1], line):
                 return None, f"not a row of a diagram: {line[:60]!r}"
         else:
-            out[-1]["rows"].append(["" if s == "." else s for s in line.split()])
+            squares = []
+            for word in line.split():
+                if out[-1]["kind"] == "box" and squares and not {word, squares[-1]} & {".", "-"}:
+                    squares[-1] += f" {word}"  # a box has no squares: words side by side are one print ("Theme word: .", Listener 4181)
+                else:
+                    squares.append(word)
+            out[-1]["rows"].append(["" if s == "." else s for s in squares])
     if not all(f.get("rows") or f.get("notes") or f.get("said") or f["kind"] == "sketch" for f in out):
         return None, "a figure with no squares"
     for figure in out:

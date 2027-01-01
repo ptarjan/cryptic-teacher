@@ -195,7 +195,8 @@ import { refreshGrid } from "./grid.js";
     const row = fig.rows[0], at = row.findIndex(Boolean);
     if (row.filter(Boolean).length > 1) {  // labels, each with its room in an equal part of the box
       return `<div class="grid-box labelled" role="group" aria-label="Box under the grid">` + row.map((text, x) => (text
-        ? `<label class="box-part"><span class="box-label">${esc(text)}</span>` : boxRoom(f, x, row[x - 1].replace(/:$/, "")) + "</label>")).join("") + `</div>`;
+        ? row.length === 3 && x === 2 ? `<span class="box-print">${esc(text)}</span>`  // "WRITER: ____ (2,7)": the count printed at the end
+          : `<label class="box-part"><span class="box-label">${esc(text)}</span>` : boxRoom(f, x, row[x - 1].replace(/:$/, "")) + "</label>")).join("") + `</div>`;
     }
     const wide = Math.max(1.2, 0.6 * (row[at] || "").length + 0.3); // of the print, in squares
     const before = fig.at && at === 1 ? ` style="flex: 0 0 calc(${100 * fig.at / S.P.dimensions.cols}% - var(--cellsize) * ${wide / 2})"` : "";

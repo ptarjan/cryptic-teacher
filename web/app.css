@@ -544,7 +544,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Two or three labels share the box equally, each with its room after it. */
 .box-part { flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding-left: 4px; }
 .box-label { flex: none; }
-.box-label, .box-part .box-room { color: var(--cellfg); font: 700 calc(var(--cellsize) * .45)/1.2 -apple-system, Helvetica, Arial, sans-serif; }
+.box-part + .box-print { flex: none; padding-right: 6px; }
+.box-label, .box-part + .box-print, .box-part .box-room { color: var(--cellfg); font: 700 calc(var(--cellsize) * .45)/1.2 -apple-system, Helvetica, Arial, sans-serif; }
 .box-part .box-room { align-self: stretch; }
 .box-room:focus { outline: 2px solid var(--sel); outline-offset: -3px; }
 /* A grid that is no rectangle (`board`, board.js): each square is put in its place and cut to its outline, and one

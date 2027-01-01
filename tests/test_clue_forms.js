@@ -159,6 +159,11 @@ main(async () => {
   const labels = element("grid").innerHTML;
   check((labels.match(/<label class="box-part"><span class="box-label">(Title|Setter):<\/span><input [^>]*aria-label="\1"[^>]*><\/label>/g) || []).length === 2
     && figureKeys().join() === "figure1.1.0-offgrid,figure1.3.0-offgrid", "a box of two labels has room after each: " + labels);
+  element("grid").innerHTML = "";
+  open({ ...PUZZLE, figures: [{ kind: "box", rows: [["WRITER:", "", "(2,7)"]] }] });
+  const counted = element("grid").innerHTML;
+  check(/<span class="box-label">WRITER:<\/span><input [^>]*><\/label><span class="box-print">\(2,7\)<\/span><\/div>/.test(counted)
+    && figureKeys().join() === "figure1.1.0-offgrid", "a box with a label and a count has room between them: " + counted);
   open({ ...PUZZLE, figures: undefined });
   check(element("figures-section").classList.contains("hidden") && !figureKeys().length, "a page with none shows nothing");
 });

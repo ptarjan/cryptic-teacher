@@ -11149,11 +11149,10 @@ def main(argv=None):
         if not (got := settle(pid, None, lambda text: any(same_words(text, w) for w in ours_))):
             return
         clues, by, alike, _ = got
-        typed = settled_grid.witnesses(grid_told[pid]) if pid in grid_told else {
-            n: g for n, d in pages[pid].items() if (g := grid_rows(d / f"{stem_of[pid]}.grid"))}
+        typed = settled_grid.witnesses(grid_told[pid]) if pid in grid_told else typed_grids(args.readings, stem_of[pid])
         with tempfile.TemporaryDirectory() as tmp:
             _, ours, unread = gjr.page_grid(img, Path(tmp) / "grid.png")
-        grid, why = typed_grid(ours, typed)
+        grid, why = typed_grid(ours, typed, clues)
         if not why and len(grid) not in gjr.JUMBO_SIZES:
             why = f"gate: the grid is {len(grid)}x{len(grid)}, not a Jumbo's"
         if why:

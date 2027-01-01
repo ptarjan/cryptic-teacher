@@ -2578,6 +2578,10 @@ def placed_faults(puzzle, figure):
     return out
 
 
+#: The count a box prints at its right end, "(2,7)" (Listener 4093).
+BOX_COUNT = re.compile(r"\(\d+(?:[,-]\d+)*\)")
+
+
 def figure_faults(puzzle):
     """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
     missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
@@ -2614,9 +2618,12 @@ def figure_faults(puzzle):
             if len(rows) == 1 and 1 < len(printed) <= 3 and "-" not in printed and rows[0] == [part for text in printed for part in (text, "")]:
                 if "at" in figure or "name" in figure:
                     out.append(f"{name}: the labels of a box divide it equally, with no place or heading of its own")
+            elif len(rows) == 1 and len(rows[0]) == 3 and len(printed) == 2 and not rows[0][1] and BOX_COUNT.fullmatch(rows[0][2]):
+                if "at" in figure:
+                    out.append(f"{name}: a label at the box's left end and a count at its right have no place to tell")
             elif len(rows) != 1 or "-" in rows[0] or len(printed) > 1 or "" not in rows[0] \
                     or len(rows[0]) > 1 + len(printed) and not (printed and rows[0] == rows[0][::-1] and len(rows[0]) <= 7):
-                out.append(f"{name}: a box is one row, room to write in on either side of the one thing printed in it, or after each of two or three labels")
+                out.append(f"{name}: a box is one row, room to write in on either side of the one thing printed in it, after each of two or three labels, or between a label and a count")
             if "edges" in figure:
                 out.append(f"{name}: a box has no edges to name")
             if "at" in figure and (not printed or wide and figure["at"] >= wide):
