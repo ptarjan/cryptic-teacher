@@ -6564,8 +6564,10 @@ def sums_marked(puzzle):
 
 def heads_unsaid(puzzle):
     """Take out of the end of the preamble the heads of a table of clues, "P Q X Y Z", which readers typed there and over the clues too
-    (`heading` "P; Q; X; Y; Z" of the first line, Listener 4088), with the word "Clues" the page prints above them."""
+    (`heading` "P; Q; X; Y; Z" of the first line, Listener 4088), with the word "Clues" the page prints above them, or that word alone (Listener 2039)."""
     lines, said = puzzle.get("offGrid") or ({},), puzzle.get("preamble") or ""
+    if m := re.search(r"(?<=[.!?])\s+(?i:clues)[:.]?$", said):
+        puzzle["preamble"] = said = said[:m.start()]
     heads = (lines[0].get("heading") or "").split("; ")
     if len(heads) > 1 and (m := re.search(rf"(?<=[.!?])(?: Clues)? {re.escape(' '.join(heads))}$", said)):
         puzzle["preamble"] = said[:m.start()]
@@ -11872,6 +11874,7 @@ def file_lists(args):
             puzzle = {**frame, **body}
             why = laid(pid, puzzle)
         if not why:
+            heads_unsaid(puzzle)
             letter_uses.mark(puzzle)
             why, wrote = write_checked(fgl.TOOL, "listener", puzzle, args.file, dated)
             if args.show:

@@ -626,6 +626,8 @@ def test_the_heads_of_a_table_of_clues_are_not_the_end_of_the_preamble():
     assert said("Write the total in the box. P Q", "P; Q") == said("Write the total in the box. Clues P Q", "P; Q") == "Write the total in the box."
     assert said("Write the total under P Q", "P; Q") == "Write the total under P Q"
     assert said("Write the total. P", "P") == "Write the total. P"
+    assert said("Ignore one accent. Clues", "KR") == said("Ignore one accent.\nCLUES", "KR") == "Ignore one accent."
+    assert said("Ignore one accent in the Clues", "KR") == "Ignore one accent in the Clues"
 
 
 def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
