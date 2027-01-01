@@ -4726,9 +4726,34 @@ def test_a_numbered_grid_takes_a_linked_clue_s_count_over_all_its_lights_and_a_p
     assert "count does not fit" in typed.numbered_fit(fgl, rows, clues, to_usual, "")
     assert typed.numbered_fit(fgl, rows, clues, to_usual, "", group) is None
     assert typed.numbered_fit(fgl, rows, {"7-across": ("Clue", "9")}, to_usual, "", group)
+    assert typed.numbered_fit(fgl, rows, {"7-across": ("Clue", "9")}, to_usual, "", group, {"7-across": 10}) is None
     six = {"7-across": ("Clue", "6")}
     assert typed.numbered_fit(fgl, rows, six, to_usual, "", proven={"7-across": 5}) is None
     assert typed.numbered_fit(fgl, rows, six, to_usual, "", proven={"9-across": 5})
+
+
+def test_a_linked_clue_s_misprinted_count_is_held_to_all_its_lights():
+    """Listener 1361's "41, 38. End in spring for instance (4)" over lights of 2 and 3, with "38. See 31 and 41"."""
+    clues = {"41-down": ("(41, 38) End in spring for instance", "4"), "38-down": ("See 31 and 41", None),
+             "38-across": ("A clue of its own", "7")}
+    cells = {"41-down": 2, "38-down": 3, "38-across": 7}
+    assert typed.resolved_tails("41-down", clues, cells) == ["38-down"]
+    for said in ("See 31 and 40", "A clue of its own"):  # pointers elsewhere, or words: either light
+        assert typed.resolved_tails("41-down", {**clues, "38-down": (said, None)}, cells) is None
+    clue = {"group": ["41-down", "38-down"], "enumeration": "4"}
+    assert typed.linked_off(clue, 5, cells) == "4"
+    assert typed.linked_off(clue, 2, cells) is None  # the head's squares alone
+    assert typed.linked_off({**clue, "group": ["41-down", "39-down"]}, 5, cells) is None
+    assert typed.linked_off({"enumeration": "4"}, 2, cells) is None
+
+
+def test_a_page_s_count_rows_wait_while_its_puzzle_has_the_grid_s_own_numbers():
+    rows = {("listener-0", "41-down"): ("4", "5", "a test's row"), ("listener-1", "41-down"): ("3", "5", "a test's row")}
+    with mock.patch.dict(typed.source_rows.PRINTED_COUNT_WRONG, rows):
+        with typed.counts_aside("listener-0"):
+            assert typed.source_rows.printed_count_wrong("listener-0", "41-down", "4") is None
+            assert typed.source_rows.printed_count_wrong("listener-1", "41-down", "3") == "5"
+        assert typed.source_rows.printed_count_wrong("listener-0", "41-down", "4") == "5"
 
 
 def test_a_linked_pointer_says_the_grids_number_in_the_join_and_the_printed_one_after():

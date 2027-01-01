@@ -2563,6 +2563,26 @@ BARS_LEFT_OUT = re.compile(r"\bknight's\s+moves?\b|\bthe\s+grid\s+is\s+the\s+cod
                            r"|\bsnakes\s+through\b", re.IGNORECASE)
 
 
+@contextlib.contextmanager
+def counts_aside(pid):
+    """The printed_count_wrong rows of page `pid`, which name its lights by their printed numbers, out of the table while its
+    puzzle stands under the grid's own: there "41-down" is another light (Listener 1361)."""
+    table = source_rows.PRINTED_COUNT_WRONG
+    rows = {key: table.pop(key) for key in [key for key in table if key[0] == pid]}
+    try:
+        yield
+    finally:
+        table.update(rows)
+
+
+def linked_off(clue, meant, cells):
+    """The printed count of a linked `clue` ({"group", "enumeration"}) that is a slip for `meant`, the squares of all its lights
+    in a grid two readers drew alike (settled_grid.by_counts' "off"), or None: a light outside `cells`, or squares that are
+    not `meant`, leave the clue to the checks that hold it."""
+    link = dict.fromkeys(clue.get("group") or ())
+    return clue.get("enumeration") if len(link) > 1 and set(link) <= set(cells) and sum(cells[k] for k in link) == meant else None
+
+
 def next_to_unmarked(rows, preamble=None):
     """Whether the typed barred grid `rows` carries at most three bars or blocks and the `preamble` does not say the
     lights run no usual way: a diagram typed blank, every light its full width or height. A grid of under 49 squares
@@ -2598,7 +2618,7 @@ def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
 def numbered_fit(fgl, rows, clues, to_usual, preamble, groups=None, proven=None, altered=None, boxed=frozenset()):
     """typed_fit for clues under their printed numbers (`to_usual`: to the grid's own). No count holds the grid where
     the preamble says counts differ from their lights (`altered`: its counts_altered row, checked before). A linked clue's count (`groups`: {head: its lights}) holds where
-    it is the cells of them all, and a count proven misprinted (`proven`: {light: its squares}) is taken as proven."""
+    it is the cells of them all, and a count proven misprinted (`proven`: {light: its squares, a linked clue's those of all its lights}) is tried as proven."""
     waived = altered or source_rows.counts_waived({"preamble": preamble})
     lengths = lengths_of(rows)
 
@@ -2606,7 +2626,7 @@ def numbered_fit(fgl, rows, clues, to_usual, preamble, groups=None, proven=None,
         if waived or not count:
             return None
         if light in (proven or {}):
-            return str(proven[light])
+            count = str(proven[light])
         group = (groups or {}).get(light)
         linked = group and sum(map(int, re.findall(r"\d+", count))) == sum(lengths.get(to_usual.get(k), 0) for k in group)
         return None if linked else count
@@ -8909,8 +8929,11 @@ def resolved_tails(head, clues, cells):
 
 def points_back(head, lights, clues):
     """[the light] the one of `lights` whose own typed line is "See" `head`'s number, or []: "(33, 29)" across with
-    "29. See 33." among the downs runs into 29 down, whichever way the head goes (Listener 369)."""
-    back = [k for k in lights if k != head and points_at(k, head, clues)]
+    "29. See 33." among the downs runs into 29 down, whichever way the head goes (Listener 369). Where none is, the one whose
+    line points at several clues and names the head's number: "38. See 31 and 41" down, under "41, 38" (Listener 1361)."""
+    back = [k for k in lights if k != head and points_at(k, head, clues)] or [
+        k for k in lights if k != head and held_copies.SEE_LIST.fullmatch(said := clues.get(k, ("",))[0].strip())
+        and held_copies.points_at(said, *head.split("-"))]
     return back if len(back) == 1 else []
 
 
@@ -14009,15 +14032,15 @@ def main(argv=None):
             return
         else:
             # counts off a grid two readers drew alike (settled_grid.by_counts): the paper's slips, filed as printed
-            # (a linked clue's too on a page of one-square lights, whose form counts all a link's lights: one_square_puzzle)
+            # (a linked clue's too, held to the squares of all its lights: Listener 1361's "41, 38D", printed (4) over 2 and 3)
             for light, meant in (off := grid_told.get(pid, {}).get("off") or {}).items():
                 link = laid["clues"].get(light, {}).get("group") or ()
-                if link and carried and set(link) <= set(cells) and sum(cells[k] for k in link) == meant \
-                        and typed and lone_clues([*typed.values()][0], carried[0], laid["clues"]):
-                    said_ = laid["clues"][light]["enumeration"]
+                if said_ := linked_off(laid["clues"].get(light, {}), meant, cells):
                     misprints.setdefault(pid, {})[light] = source_rows.PRINTED_COUNT_WRONG[pid, light] = (said_, str(meant), (
                         f"two readers drew the grid alike and give the lights of {light} {meant} squares, two typed the count "
                         f"{said_}, and all but {len(off)} of the page's counts fill their lights"))
+                    if not (carried and typed and lone_clues([*typed.values()][0], carried[0], laid["clues"])):
+                        proven[light] = meant
                 elif (said_ := laid["clues"].get(light, {}).get("enumeration")) and light in cells and not laid["clues"][light].get("group"):
                     misprints.setdefault(pid, {})[light] = source_rows.PRINTED_COUNT_WRONG[pid, light] = (said_, str(meant), (
                         f"two readers drew the grid alike and give {light} {cells[light]} squares, two typed the count {said_}, "
@@ -14449,8 +14472,9 @@ def main(argv=None):
             sought = set(seen["seen"]) if seen.get("twice") else set()
             if sought and numbered:
                 sought = {to_usual[k] for k in sought if k in to_usual} | set(blank)
-            puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
-                                                   seen["preambles"], left, refused, seen["runs"], preamble, later, sought)
+            with counts_aside(pid) if numbered else contextlib.nullcontext():  # `meant` holds the counts already
+                puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
+                                                       seen["preambles"], left, refused, seen["runs"], preamble, later, sought)
             if not why and numbered:
                 links = [[to_usual[k] for k in g] for g in groups.values()]
                 if verdict.get("flipped") or verdict.get("cites") \
