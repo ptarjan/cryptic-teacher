@@ -231,7 +231,10 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "36 entries, 45 crossings, 0 conflicts"
  },
  "board": {
   "shape": "tiles",
@@ -3527,10 +3530,48 @@
     "lines": [
      1
     ]
+   },
+   "solution": "SAT",
+   "alteration": {
+    "from": "TSA",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 2,
+   "direction": "across",
+   "position": {
+    "x": 0,
+    "y": 4
+   },
+   "length": 3,
+   "cells": [
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 2
+    }
+   ],
+   "clue": {
+    "lines": [
+     2
+    ]
+   },
+   "solution": "ALB"
+  },
+  {
+   "number": 3,
    "direction": "across",
    "position": {
     "x": 0,
@@ -3544,44 +3585,25 @@
     },
     {
      "x": 0,
-     "y": 4
-    },
-    {
-     "x": 0,
-     "y": 3
-    }
-   ],
-   "clue": {
-    "lines": [
-     2
-    ]
-   }
-  },
-  {
-   "number": 3,
-   "direction": "across",
-   "position": {
-    "x": 0,
-    "y": 1
-   },
-   "length": 3,
-   "cells": [
-    {
-     "x": 0,
      "y": 1
     },
     {
      "x": 1,
-     "y": 2
-    },
-    {
-     "x": 0,
      "y": 2
     }
    ],
    "clue": {
     "lines": [
      1
+    ]
+   },
+   "solution": "BAM",
+   "alteration": {
+    "from": "MBA",
+    "steps": [
+     {
+      "op": "move"
+     }
     ]
    }
   },
@@ -3611,6 +3633,15 @@
     "lines": [
      3
     ]
+   },
+   "solution": "RAM",
+   "alteration": {
+    "from": "RMA",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
@@ -3639,7 +3670,8 @@
     "lines": [
      4
     ]
-   }
+   },
+   "solution": "TOM"
   },
   {
    "number": 6,
@@ -3666,6 +3698,15 @@
    "clue": {
     "lines": [
      5
+    ]
+   },
+   "solution": "ART",
+   "alteration": {
+    "from": "TAR",
+    "steps": [
+     {
+      "op": "move"
+     }
     ]
    }
   },
@@ -3695,17 +3736,22 @@
     "lines": [
      6
     ]
-   }
+   },
+   "solution": "JAR"
   },
   {
    "number": 8,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 4
+    "x": 2,
+    "y": 5
    },
    "length": 3,
    "cells": [
+    {
+     "x": 2,
+     "y": 5
+    },
     {
      "x": 1,
      "y": 4
@@ -3713,15 +3759,20 @@
     {
      "x": 3,
      "y": 5
-    },
-    {
-     "x": 2,
-     "y": 5
     }
    ],
    "clue": {
     "lines": [
      7
+    ]
+   },
+   "solution": "JAB",
+   "alteration": {
+    "from": "BAJ",
+    "steps": [
+     {
+      "op": "reversal"
+     }
     ]
    }
   },
@@ -3751,6 +3802,15 @@
     "lines": [
      4
     ]
+   },
+   "solution": "CAB",
+   "alteration": {
+    "from": "BAC",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
@@ -3779,6 +3839,15 @@
     "lines": [
      5
     ]
+   },
+   "solution": "NAP",
+   "alteration": {
+    "from": "PAN",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
@@ -3786,10 +3855,14 @@
    "direction": "across",
    "position": {
     "x": 0,
-    "y": 7
+    "y": 8
    },
    "length": 3,
    "cells": [
+    {
+     "x": 0,
+     "y": 8
+    },
     {
      "x": 0,
      "y": 7
@@ -3797,15 +3870,20 @@
     {
      "x": 1,
      "y": 8
-    },
-    {
-     "x": 0,
-     "y": 8
     }
    ],
    "clue": {
     "lines": [
      6
+    ]
+   },
+   "solution": "NOG",
+   "alteration": {
+    "from": "GON",
+    "steps": [
+     {
+      "op": "reversal"
+     }
     ]
    }
   },
@@ -3813,15 +3891,11 @@
    "number": 12,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 8
+    "x": 1,
+    "y": 10
    },
    "length": 3,
    "cells": [
-    {
-     "x": 2,
-     "y": 8
-    },
     {
      "x": 1,
      "y": 10
@@ -3829,11 +3903,24 @@
     {
      "x": 1,
      "y": 8
+    },
+    {
+     "x": 2,
+     "y": 8
     }
    ],
    "clue": {
     "lines": [
      8
+    ]
+   },
+   "solution": "AGE",
+   "alteration": {
+    "from": "GEA",
+    "steps": [
+     {
+      "op": "move"
+     }
     ]
    }
   },
@@ -3863,10 +3950,48 @@
     "lines": [
      9
     ]
-   }
+   },
+   "solution": "ATE"
   },
   {
    "number": 14,
+   "direction": "across",
+   "position": {
+    "x": 3,
+    "y": 8
+   },
+   "length": 3,
+   "cells": [
+    {
+     "x": 3,
+     "y": 8
+    },
+    {
+     "x": 4,
+     "y": 8
+    },
+    {
+     "x": 2,
+     "y": 10
+    }
+   ],
+   "clue": {
+    "lines": [
+     10
+    ]
+   },
+   "solution": "THE",
+   "alteration": {
+    "from": "ETH",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   }
+  },
+  {
+   "number": 15,
    "direction": "across",
    "position": {
     "x": 4,
@@ -3880,38 +4005,10 @@
     },
     {
      "x": 2,
-     "y": 10
-    },
-    {
-     "x": 3,
-     "y": 8
-    }
-   ],
-   "clue": {
-    "lines": [
-     10
-    ]
-   }
-  },
-  {
-   "number": 15,
-   "direction": "across",
-   "position": {
-    "x": 2,
-    "y": 7
-   },
-   "length": 3,
-   "cells": [
-    {
-     "x": 2,
      "y": 7
     },
     {
      "x": 5,
-     "y": 8
-    },
-    {
-     "x": 4,
      "y": 8
     }
    ],
@@ -3919,21 +4016,26 @@
     "lines": [
      11
     ]
+   },
+   "solution": "HAM",
+   "alteration": {
+    "from": "HMA",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 16,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 9
+    "x": 3,
+    "y": 10
    },
    "length": 3,
    "cells": [
-    {
-     "x": 1,
-     "y": 9
-    },
     {
      "x": 3,
      "y": 10
@@ -3941,16 +4043,58 @@
     {
      "x": 5,
      "y": 8
+    },
+    {
+     "x": 1,
+     "y": 9
     }
    ],
    "clue": {
     "lines": [
      12
     ]
-   }
+   },
+   "solution": "EME"
   },
   {
    "number": 17,
+   "direction": "across",
+   "position": {
+    "x": 0,
+    "y": 12
+   },
+   "length": 3,
+   "cells": [
+    {
+     "x": 0,
+     "y": 12
+    },
+    {
+     "x": 0,
+     "y": 11
+    },
+    {
+     "x": 0,
+     "y": 13
+    }
+   ],
+   "clue": {
+    "lines": [
+     13
+    ]
+   },
+   "solution": "ILK",
+   "alteration": {
+    "from": "LIK",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   }
+  },
+  {
+   "number": 18,
    "direction": "across",
    "position": {
     "x": 0,
@@ -3964,44 +4108,25 @@
     },
     {
      "x": 0,
-     "y": 13
-    },
-    {
-     "x": 0,
-     "y": 12
-    }
-   ],
-   "clue": {
-    "lines": [
-     13
-    ]
-   }
-  },
-  {
-   "number": 18,
-   "direction": "across",
-   "position": {
-    "x": 0,
-    "y": 10
-   },
-   "length": 3,
-   "cells": [
-    {
-     "x": 0,
      "y": 10
     },
     {
      "x": 1,
-     "y": 11
-    },
-    {
-     "x": 0,
      "y": 11
     }
    ],
    "clue": {
     "lines": [
      9
+    ]
+   },
+   "solution": "LAP",
+   "alteration": {
+    "from": "PAL",
+    "steps": [
+     {
+      "op": "reversal"
+     }
     ]
    }
   },
@@ -4031,17 +4156,30 @@
     "lines": [
      14
     ]
+   },
+   "solution": "TOP",
+   "alteration": {
+    "from": "OPT",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 20,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 10
+    "x": 2,
+    "y": 11
    },
    "length": 3,
    "cells": [
+    {
+     "x": 2,
+     "y": 11
+    },
     {
      "x": 1,
      "y": 10
@@ -4049,15 +4187,20 @@
     {
      "x": 3,
      "y": 11
-    },
-    {
-     "x": 2,
-     "y": 11
     }
    ],
    "clue": {
     "lines": [
      15
+    ]
+   },
+   "solution": "TAT",
+   "alteration": {
+    "from": "ATT",
+    "steps": [
+     {
+      "op": "move"
+     }
     ]
    }
   },
@@ -4087,27 +4230,36 @@
     "lines": [
      12
     ]
+   },
+   "solution": "NIT",
+   "alteration": {
+    "from": "TIN",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
    "number": 22,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 10
+    "x": 4,
+    "y": 11
    },
    "length": 3,
    "cells": [
+    {
+     "x": 4,
+     "y": 11
+    },
     {
      "x": 2,
      "y": 10
     },
     {
      "x": 5,
-     "y": 11
-    },
-    {
-     "x": 4,
      "y": 11
     }
    ],
@@ -4116,7 +4268,8 @@
      15,
      18
     ]
-   }
+   },
+   "solution": "NET"
   },
   {
    "number": 23,
@@ -4144,17 +4297,30 @@
     "lines": [
      2
     ]
+   },
+   "solution": "RET",
+   "alteration": {
+    "from": "ERT",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 24,
    "direction": "across",
    "position": {
-    "x": 3,
-    "y": 10
+    "x": 6,
+    "y": 11
    },
    "length": 3,
    "cells": [
+    {
+     "x": 6,
+     "y": 11
+    },
     {
      "x": 3,
      "y": 10
@@ -4162,17 +4328,14 @@
     {
      "x": 7,
      "y": 11
-    },
-    {
-     "x": 6,
-     "y": 11
     }
    ],
    "clue": {
     "lines": [
      8
     ]
-   }
+   },
+   "solution": "RED"
   },
   {
    "number": 25,
@@ -4200,6 +4363,15 @@
     "lines": [
      3,
      20
+    ]
+   },
+   "solution": "HAD",
+   "alteration": {
+    "from": "DHA",
+    "steps": [
+     {
+      "op": "move"
+     }
     ]
    }
   },
@@ -4229,21 +4401,26 @@
     "lines": [
      16
     ]
+   },
+   "solution": "ASH",
+   "alteration": {
+    "from": "SHA",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 27,
    "direction": "across",
    "position": {
-    "x": 0,
-    "y": 13
+    "x": 1,
+    "y": 14
    },
    "length": 3,
    "cells": [
-    {
-     "x": 0,
-     "y": 13
-    },
     {
      "x": 1,
      "y": 14
@@ -4251,13 +4428,18 @@
     {
      "x": 0,
      "y": 14
+    },
+    {
+     "x": 0,
+     "y": 13
     }
    ],
    "clue": {
     "lines": [
      16
     ]
-   }
+   },
+   "solution": "YAK"
   },
   {
    "number": 28,
@@ -4285,17 +4467,22 @@
     "lines": [
      13
     ]
-   }
+   },
+   "solution": "BEY"
   },
   {
    "number": 29,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 13
+    "x": 2,
+    "y": 14
    },
    "length": 3,
    "cells": [
+    {
+     "x": 2,
+     "y": 14
+    },
     {
      "x": 1,
      "y": 13
@@ -4303,17 +4490,14 @@
     {
      "x": 3,
      "y": 14
-    },
-    {
-     "x": 2,
-     "y": 14
     }
    ],
    "clue": {
     "lines": [
      17
     ]
-   }
+   },
+   "solution": "BOT"
   },
   {
    "number": 30,
@@ -4341,17 +4525,30 @@
     "lines": [
      11
     ]
+   },
+   "solution": "SAT",
+   "alteration": {
+    "from": "AST",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 31,
    "direction": "across",
    "position": {
-    "x": 2,
-    "y": 13
+    "x": 4,
+    "y": 14
    },
    "length": 3,
    "cells": [
+    {
+     "x": 4,
+     "y": 14
+    },
     {
      "x": 2,
      "y": 13
@@ -4359,16 +4556,21 @@
     {
      "x": 5,
      "y": 14
-    },
-    {
-     "x": 4,
-     "y": 14
     }
    ],
    "clue": {
     "lines": [
      10,
      14
+    ]
+   },
+   "solution": "SIC",
+   "alteration": {
+    "from": "ICS",
+    "steps": [
+     {
+      "op": "move"
+     }
     ]
    }
   },
@@ -4398,21 +4600,26 @@
     "lines": [
      18
     ]
+   },
+   "solution": "ROC",
+   "alteration": {
+    "from": "COR",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
    "number": 33,
    "direction": "across",
    "position": {
-    "x": 3,
-    "y": 13
+    "x": 7,
+    "y": 14
    },
    "length": 3,
    "cells": [
-    {
-     "x": 3,
-     "y": 13
-    },
     {
      "x": 7,
      "y": 14
@@ -4420,6 +4627,10 @@
     {
      "x": 6,
      "y": 14
+    },
+    {
+     "x": 3,
+     "y": 13
     }
    ],
    "clue": {
@@ -4427,10 +4638,48 @@
      7,
      17
     ]
+   },
+   "solution": "ERE",
+   "alteration": {
+    "from": "REE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
    }
   },
   {
    "number": 34,
+   "direction": "across",
+   "position": {
+    "x": 4,
+    "y": 16
+   },
+   "length": 3,
+   "cells": [
+    {
+     "x": 4,
+     "y": 16
+    },
+    {
+     "x": 7,
+     "y": 14
+    },
+    {
+     "x": 8,
+     "y": 14
+    }
+   ],
+   "clue": {
+    "lines": [
+     19
+    ]
+   },
+   "solution": "HEM"
+  },
+  {
+   "number": 35,
    "direction": "across",
    "position": {
     "x": 8,
@@ -4444,46 +4693,19 @@
     },
     {
      "x": 4,
-     "y": 16
-    },
-    {
-     "x": 7,
-     "y": 14
-    }
-   ],
-   "clue": {
-    "lines": [
-     19
-    ]
-   }
-  },
-  {
-   "number": 35,
-   "direction": "across",
-   "position": {
-    "x": 4,
-    "y": 13
-   },
-   "length": 3,
-   "cells": [
-    {
-     "x": 4,
      "y": 13
     },
     {
      "x": 9,
      "y": 14
-    },
-    {
-     "x": 8,
-     "y": 14
     }
    ],
    "clue": {
     "lines": [
      19
     ]
-   }
+   },
+   "solution": "MAY"
   },
   {
    "number": 36,
@@ -4511,7 +4733,8 @@
     "lines": [
      20
     ]
-   }
+   },
+   "solution": "WHY"
   }
  ],
  "offGrid": [
@@ -4525,6 +4748,32 @@
    ],
    "clue": {
     "text": "A Tibetan cereal food."
+   },
+   "solution": "TSAMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Tibetan cereal food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Tibetan cereal food",
+       "at": 0,
+       "note": "a plain description with no trick: the flour of roasted barley, a staple in Tibet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here; the clue simply asks for the name of a staple of the high plateau.",
+     "definitionFit": "This is roasted barley flour, which Tibetans traditionally mix with buttered tea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -4537,6 +4786,34 @@
    ],
    "clue": {
     "text": "Grandpapa kept a watch at one end."
+   },
+   "solution": "ALBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grandpapa kept a watch at one end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grandpapa kept a watch at one end",
+       "at": 0,
+       "note": "a Victorian gentleman wore his pocket watch on the end of a chain across the waistcoat, and that chain is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sentence suggests an old man on lookout duty, but the watch is a timepiece. The chain is named after Queen Victoria's husband, who wore one.",
+     "definitionFit": "It is a short watch-chain of the Victorian age, with the timepiece hanging from one end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -4552,6 +4829,64 @@
    ],
    "clue": {
     "text": "A tail-less fish with an internal injury demonstrates righteousness underlying the law."
+   },
+   "solution": "DHARMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "righteousness underlying the law",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with an internal",
+       "at": 17,
+       "note": "something internal sits within, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tail-less",
+         "at": 2,
+         "note": "having no tail means the last letter is taken off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fish",
+         "at": 12,
+         "gives": "DAB",
+         "note": "a dab is a small flatfish"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "injury",
+       "at": 34,
+       "gives": "HARM",
+       "note": "harm is physical damage or hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounded fish with no tail turns out to be a model of moral rectitude.",
+     "walkthrough": "The fish is a dab, a small flatfish of the North Sea.",
+     "definitionFit": "In Hindu and Buddhist thought it is the moral order and right conduct on which law rests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -4564,6 +4899,42 @@
    ],
    "clue": {
     "text": "Metallic result of a confused fight."
+   },
+   "solution": "TOMBAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metallic result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 21,
+       "note": "confused means muddled, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fight",
+       "at": 30,
+       "gives": "COMBAT",
+       "note": "combat is fighting between opponents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled brawl ends with a clash of metal.",
+     "walkthrough": "The word to be rearranged is not printed: a synonym for 'fight' has to be found first.",
+     "definitionFit": "It is an alloy of copper and zinc, so a product made by mixing metals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fight"
+    }
    }
   },
   {
@@ -4576,6 +4947,57 @@
    ],
    "clue": {
     "text": "An ancient Greek loses his head and becomes involved with a wild horse."
+   },
+   "solution": "TARPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild horse",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes involved",
+       "at": 36,
+       "note": "involved can mean tangled or intricate, so letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses his head",
+         "at": 17,
+         "note": "losing the head means the first letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ancient Greek",
+         "at": 3,
+         "gives": "SPARTAN",
+         "note": "a Spartan was a citizen of the city-state of Sparta"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of classical times panics and gets mixed up with an untamed steed.",
+     "walkthrough": "'Loses his head' sounds like panic, but it is meant literally of the word's first letter.",
+     "definitionFit": "This is the small equine that once roamed the steppes of eastern Europe, now extinct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -4588,6 +5010,34 @@
    ],
    "clue": {
     "text": "Katl."
+   },
+   "solution": "JARGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Katl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Katl",
+       "at": 0,
+       "note": "this is not a word at all: it is 'talk' with its letters muddled, a picture of confused speech"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The nonsense word is itself the example: rearranged, it spells 'talk', so what is printed is talk that has been garbled.",
+     "definitionFit": "The clue shows garbled talk, and unintelligible speech is what this word first meant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Katl"
+    }
    }
   },
   {
@@ -4603,6 +5053,59 @@
    ],
    "clue": {
     "text": "A bee busy round a broken jar is a fitting subject for millet."
+   },
+   "solution": "BAJREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fitting subject for millet",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "busy round",
+       "at": 6,
+       "note": "being busy round a thing means moving about on every side of it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bee",
+       "at": 2,
+       "note": "the word is used for its own letters"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 19,
+         "note": "broken means no longer whole, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jar",
+         "at": 26,
+         "note": "the word is used for its own letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect buzzing about a smashed pot would make a good picture for a French painter.",
+     "walkthrough": "Jean-François Millet painted French peasant life, so 'subject for millet' hints at a canvas. The small m gives away the cereal.",
+     "definitionFit": "It is an Indian name for a kind of pearl millet, a cereal grown for its small seeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "millet"
+    }
    }
   },
   {
@@ -4615,6 +5118,28 @@
    ],
    "clue": {
     "text": "Dressed or harnessed."
+   },
+   "solution": "GEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed",
+      "at": 0,
+      "meaning": "clothed, as gear is an informal word for clothes"
+     },
+     {
+      "text": "harnessed",
+      "at": 11,
+      "meaning": "fitted with tackle, as gear is also the harness of a draught animal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same old verb serves for a person and a horse: each is fitted out with what it has to wear.",
+     "definitionFit": "Gear can be clothing or a horse's tackle, so the verb covers being clothed and being put in harness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -4627,6 +5152,32 @@
    ],
    "clue": {
     "text": "'Can burst joy's grape against his —— fine' (Keats)."
+   },
+   "solution": "PALATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Can burst joy's grape against his —— fine' (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'Can burst joy's grape against his —— fine' (Keats)",
+       "at": 0,
+       "note": "a quotation with a gap: the missing word is the part of the mouth against which a grape is pressed and tasted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Keats's 'Ode on Melancholy', where only he 'whose strenuous tongue' can do this may see Melancholy's shrine.",
+     "definitionFit": "It is the roof of the mouth, against which the tongue bursts the grape in the 'Ode on Melancholy'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -4642,6 +5193,12 @@
    ],
    "clue": {
     "text": "Itches for morality."
+   },
+   "solution": "ETHICS",
+   "annotationWithheld": {
+    "why": "Itches for morality: the letters of 'Itches' rearrange to ETHICS, defined by 'morality', but no word of the clue signals the anagram ('for' only links the two).",
+    "clue": "Itches for morality.",
+    "answer": "ETHICS"
    }
   },
   {
@@ -4654,6 +5211,32 @@
    ],
    "clue": {
     "text": "An allergic disease."
+   },
+   "solution": "ASTHMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An allergic disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An allergic disease",
+       "at": 0,
+       "note": "a plain description with no trick: a breathing complaint often set off by pollen, dust or animals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here; the clue is a bare description, and the crossing letters have to choose between this and ECZEMA.",
+     "definitionFit": "It is a chronic breathing condition that is often triggered by allergens such as pollen."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -4666,6 +5249,41 @@
    ],
    "clue": {
     "text": "To be met in to be met in. Isn't it sickening."
+   },
+   "solution": "EMETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isn't it sickening",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be met in",
+       "at": 0,
+       "note": "to be met in something is to be found there, so the letters lie inside the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be met in",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stammers about an encounter and finds the whole thing revolting.",
+     "walkthrough": "The repeated phrase looks like a printing slip, but the first is an instruction about the second.",
+     "definitionFit": "This alkaloid of ipecacuanha, usually spelt with a final E, causes vomiting, so it literally sickens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sickening"
+    }
    }
   },
   {
@@ -4678,6 +5296,32 @@
    ],
    "clue": {
     "text": "This is a Turkish Governor's province."
+   },
+   "solution": "BEYLIK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is a Turkish Governor's province",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is a Turkish Governor's province",
+       "at": 0,
+       "note": "a plain description with no trick: the territory ruled by an Ottoman provincial governor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Other Ottoman provinces fit the description, such as EYALET and VILAYET; this one is named after the governor's own title.",
+     "definitionFit": "A bey was an Ottoman governor, and this is the district under his rule."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -4693,6 +5337,34 @@
    ],
    "clue": {
     "text": "Eyes—right."
+   },
+   "solution": "OPTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eyes—right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eyes—right",
+       "at": 0,
+       "note": "the parade-ground order reads also as eyes put right, the business of lenses and spectacles"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "On parade this tells soldiers to turn their heads. Here it is about sight, and the word is also a humorous old term for the eyes themselves.",
+     "definitionFit": "The science of light and lenses corrects faulty sight, and the word is also used humorously for the eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -4708,6 +5380,12 @@
    ],
    "clue": {
     "text": "Is it possible that Spenserian N.C.O.s used this as a word of command?"
+   },
+   "solution": "ATTNET",
+   "annotationWithheld": {
+    "why": "Is it possible that Spenserian N.C.O.s used this as a word of command?: the answer is ATTENT (ATT + ENT), but light 22 is shared with CORNET (COR + NET) and holds one unaltered order only, so the line is filed as ATTNET.",
+    "clue": "Is it possible that Spenserian N.C.O.s used this as a word of command?",
+    "answer": "ATTNET"
    }
   },
   {
@@ -4720,6 +5398,40 @@
    ],
    "clue": {
     "text": "Kind of demigod attendant on Hindu mammon. A shaky business."
+   },
+   "solution": "YAKSHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of demigod attendant on Hindu mammon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "business",
+       "at": 51,
+       "note": "business in its old sense is a state of being busy, a bustle in which letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A shaky",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor deity waits on the god of riches, which sounds a risky line of work.",
+     "walkthrough": "'Mammon' stands for the god of wealth, here Kubera. 'Shaky' looks like the signal, but its letters are needed.",
+     "definitionFit": "These nature spirits of Indian myth serve Kubera, the god of wealth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaky"
+    }
    }
   },
   {
@@ -4735,6 +5447,62 @@
    ],
    "clue": {
     "text": "Alter a letter in a straw hat and manipulate it to make it sacred."
+   },
+   "solution": "BOTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacred",
+      "at": 59,
+      "note": "an adjective standing for the holy thing itself, a fig venerated by Buddhists"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manipulate it",
+       "at": 34,
+       "note": "to manipulate is to handle and work something, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "Alter a letter in",
+         "at": 0,
+         "note": "altering a letter means one is exchanged for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a straw hat",
+         "at": 18,
+         "gives": "BOATER",
+         "note": "a boater is a stiff flat-topped hat made of straw"
+        },
+        {
+         "gives": "A"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tampers with a summer hat until it becomes a holy relic.",
+     "walkthrough": "The clue does not say which letter changes or to what. The answer is two words, 2 and 4 letters long.",
+     "definitionFit": "The Buddha gained enlightenment beneath this fig at Buddh Gaya, so Buddhists hold it holy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -4750,6 +5518,34 @@
    ],
    "clue": {
     "text": "Takes some licking, on a hot day."
+   },
+   "solution": "CORNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes some licking, on a hot day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Takes some licking, on a hot day",
+       "at": 0,
+       "note": "to take some licking suggests being hard to beat, but here a tongue is really at work on something cold"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Takes some licking' usually means hard to beat. In Britain this is also the wafer cone that holds ice cream.",
+     "definitionFit": "An ice-cream cone is eaten with the tongue, and quickly when the weather is warm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "licking"
+    }
    }
   },
   {
@@ -4762,6 +5558,33 @@
    ],
    "clue": {
     "text": "Accidental injury? No, quite the reverse."
+   },
+   "solution": "MAYHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accidental injury? No, quite the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accidental injury? No, quite the reverse",
+       "at": 0,
+       "note": "the opposite of accidental harm is harm done on purpose, which the old law had a name for"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Reverse' looks like an instruction to turn letters round, but it only means the opposite: harm that was intended.",
+     "definitionFit": "In old law it is the crime of maiming someone deliberately, the opposite of an accident."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -4777,6 +5600,12 @@
    ],
    "clue": {
     "text": "Bird suitable as emblem for a cloth maker."
+   },
+   "solution": "WHYDHA",
+   "annotationWithheld": {
+    "why": "Bird suitable as emblem for a cloth maker: the answer is WHYDAH (WHY + DAH), a weaver-bird, but light 25 is shared with DHARMA (DHA + RMA) and holds one unaltered order only, so the line is filed as WHYDHA.",
+    "clue": "Bird suitable as emblem for a cloth maker.",
+    "answer": "WHYDHA"
    }
   }
  ]
