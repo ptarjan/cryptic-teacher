@@ -133,6 +133,28 @@ del unread["clueCode"], unread["entries"][0]["clue"]["reads"]
 check("a map is filed from a fill", ([], MAP), (clue_reads.filed(unread, {
     "clueCode": {a.lower(): b for a, b in MAP.items()}, "1-across": {"reads": "Cat"}, "2-across": {"reads": "Bat (ad)"}}), unread["clueCode"]))
 
+# Several ciphers, each clue printed by one of them (Listener 3302).
+ONE, TWO = {"A": "X", "B": "C", "C": "D", "T": "R", "O": "O"}, {"A": "E", "B": "C", "C": "K", "T": "S", "O": "O"}
+EVEN = ("Simple ciphers. One of the \"ciphers\" is trivial, leaving every letter of the alphabet unchanged. "
+        "Each cipher has been used on the same number of clues.")
+SHARED = {**puzzle([entry(1, "DXR", "TOM", "Cat"), entry(2, "CXR", "OWL", "Bat"), entry(3, "KES", "MOG", "Cat"), entry(4, "KOS", "BED", "Cot"),
+                    entry(5, "Dance", "HULA"), entry(6, "Tree", "ELM")], clueCode=[ONE, TWO]), "preamble": EVEN}
+
+
+def shared(change):
+    page = copy.deepcopy(SHARED)
+    change(page)
+    return str(clue_reads.problems(page))
+
+
+check("each clue read by one of two ciphers", [], clue_reads.problems(SHARED))
+check("a reading neither cipher prints", True, "by 0 of the 2" in shared(lambda p: p["entries"][0]["clue"]["reads"].update(text="Bat")))
+check("a reading both ciphers print", True, "by 2 of the 2" in shared(lambda p: p["entries"][0]["clue"].update(text="CO", reads={"text": "Bo"})))
+check("a cipher prints no two letters alike", True, "two letters alike" in shared(lambda p: p["clueCode"][0].update(E="X")))
+check("the clues are shared out evenly, those in clear too", True, "same number" in shared(lambda p: p["entries"].pop()))
+check("... only where the preamble says so", "[]", shared(lambda p: (p["entries"].pop(), p.update(preamble="Simple ciphers."))))
+check("several maps are filed from a fill", [ONE, TWO], (lambda p: (clue_reads.filed(p, {"clueCode": [ONE, TWO]}), p["clueCode"])[1])(copy.deepcopy(unread)))
+
 # "Each of the remaining across clues has had its words cyclically rotated" (Listener 4243), on a page whose clues are loose lines.
 TURNED = {**puzzle([], "Each across clue has had its words cyclically rotated"), "openGrid": True, "looseClues": True, "offGrid": [
     {"heading": "Across", "clue": {"text": "skirt, shorter for local Work", "enumeration": "3"}},

@@ -154,7 +154,7 @@ def preamble_lines(puzzle):
         out += ['The preamble says clues are not solved as printed. In the fill give each such answer "reads", the whole clue '
                 'put right, which its definition then quotes; for a code, also "clueCode" beside the entries: "WORD", the code word '
                 'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
-                'is printed as, {"A": "X", ...}. The '
+                'is printed as, {"A": "X", ...}, or a list of those where the page uses several ciphers. The '
                 "check holds each to what the page prints, letter for letter.", ""]
     out += entry_marks.told(puzzle) + clash_numbers.told(puzzle) + heading_code.told(puzzle) + clash_dots.told(puzzle) + arrow_squares.told(puzzle)
     entries = puzzle.get("entries") or []

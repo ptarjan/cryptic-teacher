@@ -1373,6 +1373,9 @@ STANDS = {
     # The one new row is of listener-1405.
     "a2579c0789a20987": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "a74cbaa3276d88e2": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Several ciphers in one clueCode (clue_reads.ciphers): asked only of a clueCode that is a list, which no filed puzzle has yet.
+    "7d11bb43499da970": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "53b4915c97e4fc88": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

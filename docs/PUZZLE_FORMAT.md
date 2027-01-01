@@ -1931,7 +1931,10 @@ tree.
   used in three ways, and each is proved from the print (`tools/clue_reads.py`). In code (Listener 1503): the puzzle's
   `clueCode` is the code word, and `reads.text` put into the code gives the printed letters exactly (a note "(anag.)" that the
   page prints in clear after a coded clue ends both); where one rule changes each
-  letter for another (Listener 3622) it is the letter each is printed as, `{"A": "X", "B": "C"}`, and two clues or more read by it. In two places (Listener
+  letter for another (Listener 3622) it is the letter each is printed as, `{"A": "X", "B": "C"}`, and two clues or more read by it. Where the page uses
+  several ciphers (Listener 3302), `clueCode` is a list of such maps: each clue with `reads` is printed by exactly one of them, each prints two clues or more and
+  no two letters alike, and where the preamble says "Each cipher has been used on the same number of clues" they do, the clues in clear
+  counted as another where it says one cipher leaves every letter unchanged. In two places (Listener
   779): the second part is printed at the end of the clue at `tailAt`, in the same list, each part is used once, and nothing
   printed is left over; a cut may fall inside a word ("Medes" and "Roley" are Medley and Roes). Rotated (Listener
   4243, "has had its words cyclically rotated", which the grant's `words` say): the printed words begun at another of them, with no `clueCode`
