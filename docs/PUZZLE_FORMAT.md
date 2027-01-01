@@ -1851,6 +1851,7 @@ tree.
   are read round from a later clue than the first (Listener 3404); `direction` is absent when both
   directions spell it; `printed: true` reads a misprint's wrong letters;
   `nth` (kind `alteration`) reads the first (1) or second (2) of each answer's two misprints (Listener 3571);
+  `each: true` (kind `alteration`) reads every letter of an answer changed in more than one square, where the preamble says that letters clash (Listener 4181);
   `last: true` (kind `clue`) reads the last letter of the word that the `hiddenLetter` begins (Listener 3519), and `fourth: true` its fourth (Listener 3911);
   `placement` is absent when the preamble only asks that it be read. `kind` is a list
   when the phrase reads clues of different devices (`["added", "spare", "misprint"]`, Listener 4180: a letter left out

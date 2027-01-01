@@ -277,9 +277,24 @@ def dropped_throughout(whole, left):
     return next((c for c in gone if whole.replace(c, "") == left), None)
 
 
+#: "across and down answers clash; one of the clashing letters must be entered ... and the other discarded" (Listener 4181): the
+#: preamble counts letters by the square, so one answer may give several and a message reads them all (`each`).
+CLASHES = re.compile(r"\bclash(?:es|ed|ing)?\b", re.I)
+
 #: "Each answer appears in the finished diagram with two misprints. ... the misprint pairs read in parallel (first
 #: misprints, second misprints)" (Listener 3571): each message is read off one of the two, so its item says which (`nth`).
 TWO_MISPRINTS = re.compile(r"\btwo\s+misprints\b|\bmisprint\s+pairs\b", re.I)
+
+
+def alteration_letters(entry, correct=False):
+    """Every letter of an entry's substituting `alteration`, in order: for each square where `from` and the solution
+    differ, the letter entered, or with `correct` the one `from` has there (Listener 4181: CANT entered CAKE discards
+    N and T). "" unless the two are one length."""
+    alt = entry.get("alteration")
+    if not isinstance(alt, dict) or not alt.get("from"):
+        return ""
+    a, b = letters(alt["from"]), letters(entry.get("solution"))
+    return "".join(x if correct else y for x, y in zip(a, b) if x != y) if len(a) == len(b) else ""
 
 
 def alteration_letter(entry, correct=False, nth=None):
@@ -410,7 +425,8 @@ def message_letters(puzzle, msg):
             square = altered_square(e)
             if square in squares:
                 again.append(len(got))
-            got.append(alteration_letter(e, bool(msg.get("correct")), msg.get("nth")))
+            run = msg.get("each") and alteration_letters(e, bool(msg.get("correct")))
+            got.append(run or alteration_letter(e, bool(msg.get("correct")), msg.get("nth")))
             if square:
                 squares.add(square)
             continue
@@ -535,6 +551,11 @@ def message_problems(puzzle):
             out.append(f"message {msg['text']!r}: `nth` (1 or 2) reads that one of each answer's two misprints, in clue order "
                        f"(`kind` alteration, without `both`), where the preamble says each answer has two")
             continue
+        if "each" in msg and (msg["each"] is not True or msg.get("kind") != ALTERATION or msg.get("both") or "nth" in msg
+                              or not CLASHES.search(preamble_grants.stated(puzzle))):
+            out.append(f"message {msg['text']!r}: `each` reads every letter of an answer changed in more than one square "
+                       f"(`kind` alteration, without `both` or `nth`), where the preamble says that letters clash")
+            continue
         got, complete = message_letters(puzzle, msg)
         want = letters(msg.get("text"))
         if not complete:
@@ -545,7 +566,8 @@ def message_problems(puzzle):
                        f"letters read {shown(got) or 'nothing'}, not {want}. "
                        + ("Each entry's `alteration` must drop, gain or change one letter, or drop one wherever it occurs; "
                           "`correct: true` reads the letter a misprinted entry should have, and `both: true` that one and the one entered, "
-                          "where the preamble says the pairs are read"
+                          "where the preamble says the pairs are read; where letters clash, `each: true` reads every letter of an answer "
+                          "changed in two squares"
                           if msg.get("kind") == ALTERATION else
                           "Each clue that gives a letter needs `hiddenLetter`, in clue order"))
     for e in puzzle["entries"]:
