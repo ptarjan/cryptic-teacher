@@ -1159,7 +1159,7 @@ def test_a_label_that_prints_each_square_of_a_line_leaves_nothing_to_choose():
         return {"preamble": "", "squareLabels": [[""] * 3 for _ in range(3)], "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line",
                 "looseClues": True, "openGrid": True, "edgeLabels": edges,
                 "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []},
-                             "solution": row} for y, row in enumerate(("/C/", "/T/", "/A/"))],
+                             "solution": ch, "split": f"/{ch}/"} for y, ch in enumerate("CTA")],
                 "offGrid": [{"label": label, "clue": {"text": "x"}, "solution": "CAT", "path": path}]}
     assert open_grid.printed_path(page(), page()["offGrid"][0]) == [(1, 0), (1, 2), (1, 1)]
     assert open_grid.printed_path(page(), page(label="B 1.3")["offGrid"][0]) is None        # a row short: the fill lays it
@@ -1406,7 +1406,7 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     assert set(solve_packet.OPEN_WAYS) == {*open_grid.WAYS, None}
     for way in (*open_grid.WAYS, None):
         said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
-        assert ('"path"' in said) == (way in (*open_grid.STATED, *open_grid.TRACED)) and ("must cross another" in said) == (
+        assert ('"path"' in said) == (way in (*open_grid.STATED, *open_grid.TRACED, "cited")) and ("must cross another" in said) == (
             way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "spiral"))       # its lines do not cross one another
 
 
