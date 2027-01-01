@@ -4124,6 +4124,20 @@ def test_a_linked_clue_beside_a_plain_one_is_taken_out_for_alsoleads():
     assert not typed.only_pointer("See the light & shade")
 
 
+def test_a_head_slash_tail_label_is_moved_to_its_head():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        folders = two_lines_at_a_light(root, "D 6 (1a/6) Redrawn frontier (10)", "A 19 (35/19) Statement (9)")
+        new = typed.slash_heads(folders, "listener-9", root / "out")
+        assert (new["m0"] / "listener-9.txt").read_text().splitlines()[:2] == [
+            "A 35 (35, 19A) Statement (9)", "A 1 (1, 6D) Redrawn frontier (10)"]
+        assert typed.head_label("35-across", "(35, 19A) Statement")[0] == {"35-across", "19-across"}
+        assert "(1a/6)" in (folders["m0"] / "listener-9.txt").read_text()  # the reading itself is untouched
+        # a second number that is not the line's own is no such label
+        other = two_lines_at_a_light(root, "D 6 (1a/7) Redrawn frontier (10)")
+        assert typed.slash_heads(other, "listener-9", root / "no") == other
+
+
 def test_two_readings_or_a_duplicate_at_a_light_still_hold_the_page():
     for first, second in (("A 1 Site of a spring (3)", "A 1 Site of a string (3)"),  # neither is labelled
                           ("A 1 (1,4) Shaped like a spade (5)", "A 1 (1,4) Shaped like a spare (5)"),  # one label twice

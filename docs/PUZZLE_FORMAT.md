@@ -1416,7 +1416,9 @@ tree.
   `<light>/<k+2>` ("28-across/2" is `alsoLeads[0]`), and the app lists it as the virtual lead
   `28-across~2` straight after the light's row. The other lights of those answers (11A, 20A, 23A, 29A)
   keep "See 28" as printed and carry no group or annotation. Never file the extra clue on the pointer
-  light: the paper printed it under the head, and a re-file could move it. A bare "See N" at a light that
+  light: the paper printed it under the head, and a re-file could move it. A page may
+  print such a clue at its tail's number instead, labelled "head/tail" (Beelzebub 800's "30/1" at 1-across);
+  the typed-page filer moves it to the head (`slash_heads`) and files it as above. A bare "See N" at a light that
   no group lists, when N's own group is already full, is a lost second clue (`POINTER_UNHELD`).
   Two clues printed on one number are this shape too: Listener 2136's "16-29" and "16R-57". The first is 16-across's own
   clue, the second its `alsoLeads` item, with `"label": "16R-57"`: what the page prints at that clue's number, where it

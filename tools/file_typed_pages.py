@@ -8242,6 +8242,38 @@ def two_links(light, texts):
     return len(texts) == 2 and all(head_label(light, t)[0] for t in texts) and second_of(light, texts) is not None
 
 
+#: A linked clue printed at its TAIL's number and labelled "head/tail" (Beelzebub 800's "30/1" at 1-across, "35a/10" at
+#: 10-down): the head is the first number, across or down by its letter, else as the light the clue is typed at.
+SLASH_HEAD = re.compile(r"^([AD]) (\d{1,2})\.? \((\d{1,2})([ad]?)/(\d{1,2})\)\s*(.*)$")
+
+
+def slash_heads(folders, stem, into):
+    """The folders with every SLASH_HEAD line of `stem` moved to its head light and relabelled "(head, tail)", the shared
+    head's form split_shared() reads; a reader with such a line gets a copy under `into`. Only a label whose second number
+    is the line's own."""
+    def moved(line):
+        m = SLASH_HEAD.match(line.strip())
+        if not m or int(m[5]) != int(m[2]):
+            return line
+        way = m[4].upper() or m[1]
+        return f"{way} {int(m[3])} ({int(m[3])}, {int(m[2])}{m[1]}) {m[6]}"
+
+    new = {}
+    for n, d in folders.items():
+        path = d / f"{stem}.txt"
+        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        out = [moved(line) for line in lines]
+        if out == lines:
+            new[n] = d
+            continue
+        new[n] = into / str(n)
+        new[n].mkdir(parents=True, exist_ok=True)
+        for f in d.glob(f"{stem}.*"):
+            (new[n] / f.name).write_bytes(f.read_bytes())
+        (new[n] / f"{stem}.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+    return new
+
+
 def split_shared(folders, stem, into):
     """(folders, {reader: {light: (text, count)}}) for a list that prints two clues at one light: two linked ones ("38,39."
     and "38,41.", or "16-29" and "16R-57") or a plain one and a linked one ("25." and "25-1-52."). Each reader's file is
@@ -11472,7 +11504,8 @@ def main(argv=None):
         """The lines split_shared() takes out of the page's readers, whose folders are left without them."""
         if "shared" not in cache:
             cache["shared"] = tempfile.TemporaryDirectory()
-        pages[pid], taken = split_shared(pages[pid], stem_of[pid], Path(cache["shared"].name) / pid)
+        into = Path(cache["shared"].name) / pid
+        pages[pid], taken = split_shared(slash_heads(pages[pid], stem_of[pid], into / "slash"), stem_of[pid], into)
         return taken
 
     def second_clues(pid, taken):
