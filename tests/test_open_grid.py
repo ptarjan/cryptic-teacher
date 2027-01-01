@@ -2329,11 +2329,6 @@ def test_a_square_of_an_open_grid_may_print_two_numbers(tmp_path):
     assert typed.numbers_of(path, pairs=True) is None
 
 
-if __name__ == "__main__":
-    import _calls
-    _calls.run(globals())
-
-
 def test_a_maze_line_goes_down_or_across_through_no_bar_to_a_dead_end():
     """Listener 2717: the bars are a maze's walls, and they leave so few walks that a bend is no free choice."""
     said = ("All lights are entered sideways and down through the maze, never up. All lights, except the way out, finish at a dead-end.")
@@ -2410,3 +2405,8 @@ def test_an_elbow_line_is_the_light_at_its_number_and_a_down_one():
     assert any("does not say that each answer is split" in why for why in open_grid.elbow_faults(page(preamble="")))
     wrong = open_grid.elbow_faults(page(laid=(("1", "CAOT", "0,0 1,0 0,1 1,1"),)))
     assert any("does not go by its `path`" in why for why in wrong), wrong
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
