@@ -743,14 +743,17 @@ def unprinted_lines(puzzle, shown=()):
     """The ids of the answered offGrid lines whose answer a printed solution does not show: no light holds it, its squares
     (`path`, `cells`) do not spell it, the grid does not (on_grid), the page's own numbers do not prove it (solutions.visits,
     solutions.placed), no person read it beside the grid (solutions.hand), and it is not in `shown`. Of a line
-    entered altered its squares do not show it: they hold what was entered, not the word the clue leads to."""
+    entered altered its squares do not show it: they hold what was entered, not the word the clue leads to. Nor do they where the
+    page sorts an answer's letters into diagrams (open_grid.sorted_count): each shows its own letters, and none how they mix."""
     lit, detail = groups.line_lights(puzzle), puzzle.get("solutions") or {}
     if "visits" in detail or "placed" in detail:
         return []
+    import open_grid    # here, for it reads source_rows, which imports puzzle_io, which imports this
+    mixed = "openGrid" in puzzle and open_grid.sorted_count(puzzle)
     return [cid for cid, item in groups.off_grid(puzzle)
             if item.get("solution") and cid not in hand_lights(puzzle) and not lit.get(int(cid.split("-")[0]))
-            and not on_grid(puzzle, item)
-            and (item.get("alteration") or not (cid in shown or item.get("path") or item.get("cells")))]
+            and (mixed or not on_grid(puzzle, item)
+                 and (item.get("alteration") or not (cid in shown or item.get("path") or item.get("cells"))))]
 
 
 def restored_lights(puzzle):

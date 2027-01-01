@@ -103,6 +103,10 @@ square in `solutions.figures` (tools/squares_in_turn.py). Where it says each clu
 the answer of each clue of an `openGrid` is its line as the grid has it. Where each clue prints the squares of its answer's letters
 (open_grid.cited_answers), the answers are read there, and --lines gives one only where a reference is a misprint.
 
+Where the preamble sorts the letters into diagrams by category (open_grid.sorted_count, Listener 2657), the print shows each diagram's letters
+and never how an answer mixes them. The answers are those of the model's kept fill (tools/kept_fill.py), filed only where it lays
+in every square the letter printed there by the page's rule (sorted_lines); `solutions.workedOut` says the words are the model's.
+
 Where the preamble has clashes "resolved symbolically" (tools/clash_symbols.py, Listener 3300), a square that shows a sign is `*` with no
 `multi`, the printed list of the words the signs stand for goes in the grid's `note`, and --altered gives, without steps, each answer
 that is in no word list.
@@ -168,6 +172,7 @@ import full_squares
 import paired_letters
 import grid_sums
 import groups
+import kept_fill
 import letter_uses
 import numbered_places
 import numbered_visits
@@ -1278,6 +1283,45 @@ def lines_entered(puzzle, answers, told, thick):
 DAY_BEFORE = re.compile(r"yesterday\W?s solution", re.IGNORECASE)
 
 
+def sorted_lines(puzzle, letters):
+    """({line id: (ANSWER, its `path`)}, None) of a page that sorts its letters into diagrams (open_grid.sorted_count), or (None, why):
+    the answers the file holds, or the fill a model's run left (kept_fill), where they lay in every square just the letter
+    printed there (`letters`, {square: letter}) by the page's rule (open_grid.faults). The print never shows how an answer's
+    letters mix from one diagram to the next, so the words stay the model's."""
+    asked, told = groups.off_grid(puzzle), {}
+    held = {cid: {"answer": item.get("solution"), "path": item.get("path")} for cid, item in asked}
+    if not all(h["answer"] and h["path"] for h in held.values()):
+        if not kept_fill.kept(puzzle["id"]):
+            return None, "its print shows each diagram's letters and not the answers, and no fill is kept that answers its clues as they are now"
+        try:
+            held = json.loads((kept_fill.folder() / f"{puzzle['id']}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None, "its kept fill cannot be read"
+    for cid, _ in asked:
+        line = held.get(cid)
+        if not isinstance(line, dict) or not line.get("answer") or not line.get("path"):
+            return None, f"{cid} has no answer and `path` in its kept fill, and the print shows only each diagram's letters"
+        told[cid] = line["answer"], line["path"]
+    laid = {}
+    for cid, (word, path) in told.items():
+        run = [tuple(map(int, at.split(","))) for at in path.split()]
+        if len(run) != len(word):
+            return None, f"{cid}: {word} has {len(word)} letters and its `path` {len(run)} squares"
+        for at, ch in zip(run, word):
+            laid.setdefault(at, set()).add(ch)
+    if off := [at for at in sorted({*laid, *letters}, key=lambda at: at[::-1]) if laid.get(at) != {letters.get(at)}]:
+        return None, f"{len(off)} squares are not printed as the fill lays them: " + ", ".join(
+            f"row {y + 1} column {x + 1} {letters.get((x, y))}, laid {'/'.join(sorted(laid.get((x, y)) or {'empty'}))}" for x, y in off[:6])
+    full = json.loads(json.dumps(puzzle))
+    for e in full["entries"]:
+        e["solution"] = "".join(letters[at] for at in squares(e))
+    for cid, item in groups.off_grid(full):
+        item["solution"], item["path"] = told[cid]
+    if bad := open_grid.faults(full):
+        return None, f"{len(bad)} faults in the fill, first: {bad[0]}"
+    return told, None
+
+
 def shared_lines(puzzle, answers):
     """{line id: its answer} of each clue line filed as its light's answer, or as those of several lights end to end (Listener 2534: four to a line), where the
     printed solution's `answers` {entry id: ANSWER} change one: its lights' new answers, in the order its filed answer has them. A line with a
@@ -1429,6 +1473,14 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             told, whole = {}, {cid: word for cid, (word, _) in cited.items()}
             paths = {cid: path for cid, (_, path) in cited.items()}
             altered_from = {cid: re.sub("[^A-Z]", "", name.upper()) for cid, name in names.items()}
+            fill_ = whole | fill_
+        elif "openGrid" in puzzle and open_grid.sorted_count(puzzle):       # the print shows each diagram's letters, and a model's fill the words
+            sorted_, why = sorted_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])})
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            told, solver = {}, solver or "unknown"
+            whole, paths = {cid: word for cid, (word, _) in sorted_.items()}, {cid: path for cid, (_, path) in sorted_.items()}
             fill_ = whole | fill_
         elif open_grid.two_fills(puzzle):       # the blacks leave a light for each clue, in the clues' order, with an answer in each fill
             whole = open_grid.two_fill_answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
@@ -1607,6 +1659,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                                  + (f"; {len(proved)} squares unread there and proved from their sums" if proved else "")
                                  + ("; the square of the 1 reads I there, and the preamble has the numbers in turn" if figures else "")
                                  + (f"; {len(puzzle[full_squares.KEY])} squares show a sign there, for the words its note lists" if clash_symbols.stated(puzzle) else "")
+                                 + ("; it shows each diagram's letters, as the kept fill lays them in every square, and the order they mix in "
+                                    "is the model's (solutions.workedOut)" if "openGrid" in puzzle and open_grid.sorted_count(puzzle) else "")
                                  + ("; the note beside it has the magic square place each clue's answer" if placed else "")
                                  + (f"; {spelled['agreed']} of the {spelled['solved']} lights solved from the clues read the same" if spelled else "")))
     return out

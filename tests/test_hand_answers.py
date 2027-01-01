@@ -519,6 +519,54 @@ wider = copy.deepcopy(told_squares)
 wider["offGrid"][0]["clue"] = {"text": "0000, 0100, 0200, 0101 Pet", "enumeration": "4"}
 check("the unlisted squares are the black ones of the print", "its blocks are not" in through(wider))
 
+# A page that sorts its letters into diagrams (Listener 2657): the print shows each diagram's letters, and the kept fill the words
+sorts = {"id": "times-1", "number": 1, "dimensions": {"cols": 5, "rows": 2}, "lightPaths": "line", "looseClues": True, "openGrid": {"ownNames": True},
+         "preamble": "The letters of the alphabet have been divided into two categories, labelled I and II. Letters in category I (which includes A) "
+                     "are to be entered in diagram I: similarly, those in category II (which includes B). The normal order of the letters in the "
+                     "lights, apart from this division, is preserved.",
+         "bars": ["....."] * 2, "squareLabels": [[""] * 5] * 2, "solutions": {"origin": "unsolved"},
+         "marked": [{"x": x + by, "y": y, "text": text} for by in (0, 3) for x, y, text in ((0, 0, "1"), (1, 0, "2"), (0, 1, "3"))],
+         "entries": [{"number": 2 * y + k + 1, "direction": "across", "position": {"x": 3 * k, "y": y}, "length": 2, "clue": {"lines": []}}
+                     for y in (0, 1) for k in (0, 1)],
+         "offGrid": [{**head, "label": label, "clue": {"text": "x", "enumeration": "4"}}
+                     for head, label in (({"heading": "Across"}, "1"), ({}, "3"), ({"heading": "Down"}, "1"), ({}, "2"))]}
+sorted_fill = dict(zip(("1-offgrid", "2-offgrid", "3-offgrid", "4-offgrid"), (
+    {"answer": "BACE", "path": "3,0 0,0 4,0 1,0"}, {"answer": "DIFO", "path": "3,1 0,1 4,1 1,1"},
+    {"answer": "BADI", "path": "3,0 0,0 3,1 0,1"}, {"answer": "CEFO", "path": "4,0 1,0 4,1 1,1"})))
+shows = {(x, y): ch for y, row in enumerate(("AE BC", "IO DF")) for x, ch in enumerate(row) if ch != " "}
+
+
+def by_print(letters=shows, fits=True, sure=-99, **change):
+    """sorted_lines of the page under `letters`, with a kept fill changed by `change`; None keeps no line."""
+    home = Path(tempfile.mkdtemp())
+    laid = {cid: line for cid, line in (sorted_fill | {f"{k[1:]}-offgrid": v for k, v in change.items()}).items() if line}
+    (home / "times-1.json").write_text(json.dumps(laid))
+    was = H.kept_fill.kept, H.kept_fill.folder, H.open_grid.SURE
+    H.kept_fill.kept, H.kept_fill.folder, H.open_grid.SURE = lambda pid: fits, lambda: home, sure
+    try:
+        return H.sorted_lines(copy.deepcopy(sorts), letters)
+    finally:
+        H.kept_fill.kept, H.kept_fill.folder, H.open_grid.SURE = was
+
+
+told_, why_ = by_print()
+check("a print that is square for square what the kept fill lays gives its answers", why_ is None and told_["1-offgrid"] == ("BACE", "3,0 0,0 4,0 1,0"))
+check("one square printed otherwise refuses them all", by_print({**shows, (1, 1): "U"}) == (
+    None, "1 squares are not printed as the fill lays them: row 2 column 2 U, laid O"))
+check("so does a square the fill lays two ways", "laid O/U" in by_print(l4={"answer": "CEFU", "path": "4,0 1,0 4,1 1,1"})[1])
+check("and letters out of their order, though each square is as printed", "faults in the fill" in by_print(
+    l1={"answer": "BECA", "path": "3,0 1,0 4,0 0,0"})[1])
+check("and a fill its crossings do not prove", "faults in the fill" in by_print(sure=20)[1])
+check("and a clue the fill leaves", "2-offgrid has no answer" in by_print(l2=None)[1])
+check("and a fill of other clues", "no fill is kept" in by_print(fits=False)[1])
+entered = copy.deepcopy(sorts)
+for e, word in zip(entered["entries"], ("AE", "BC", "IO", "DF")):
+    e["solution"] = word
+for item, line in zip(entered["offGrid"], sorted_fill.values()):
+    item["solution"], item["path"] = line["answer"], line["path"]
+check("the print shows none of the words", provenance.unprinted_lines(entered) == list(sorted_fill))
+check("and shows them where no letters are sorted", not provenance.unprinted_lines({**entered, "preamble": ""}))
+
 # A barred grid has no blocks: the thick lines read off the print must be its own, every one.
 own = ["r..", "..b", "..."]
 barred = {**copy.deepcopy(blank), "bars": own, "dimensions": {"cols": 3, "rows": 3}}
