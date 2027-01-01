@@ -936,5 +936,27 @@ def test_a_line_that_is_a_clue_for_each_light_it_names():
     assert typed.label_lights({"label": "12"}, several=linked) is None
 
 
+def test_the_lights_of_a_counted_perimeter_need_no_clue():
+    rows = ["...", ".#.", "..."]
+    lights = {"1-across": [(0, 0), (0, 1), (0, 2)], "2-down": [(0, 2), (1, 2), (2, 2)], "3-down": [(0, 1), (1, 1)]}
+    said = "Their names will appear in the {} letters of the perimeter."
+    assert unclued_counts.round_the_edge(said.format(8), rows, lights) == {"1-across", "2-down"}
+    assert unclued_counts.round_the_edge(said.format(9), rows, lights) == set()      # not the edge this grid has
+    assert unclued_counts.round_the_edge("The perimeter is a quotation.", rows, lights) == set()
+    assert unclued_counts.round_the_edge(None, rows, lights) == set()
+
+
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_lights_named_in_the_words_of_a_line():
+    """Listener 468's poem, whose names and letters are cut out and their lights printed in the gaps."""
+    gaps = {"many": None, "ways": False, "either": False, "within": "gaps"}
+    line = {"label": "26a-8a, 24a", "clue": {"text": "D51dTIN7dRTO"}}
+    assert unclued_counts.named_within(line, gaps) == ([[(26, "A"), (8, "A")], [(24, "A")], [(51, "D")], [(7, "D")]], None)
+    assert unclued_counts.named_within({"label": "The cat", "clue": {"text": ""}}, gaps) is None
+    counts = {**gaps, "within": "counts"}
+    line = {"clue": {"text": "As he was known to 30 52: 40", "enumeration": "3"}}
+    assert unclued_counts.named_within(line, counts) == ([[(40, "")]], [3])
+    assert unclued_counts.named_within({"clue": {"text": "No light here"}}, counts) is None

@@ -12,6 +12,7 @@ from collections import Counter
 import enumeration
 import groups
 import nets
+import numbered_squares
 
 #: The preamble's words for an answer whose letters are not in their order in the squares.
 JUMBLED = re.compile(r"\bjumbled\b", re.IGNORECASE)
@@ -80,7 +81,10 @@ def faults(puzzle, items, white, letters):
         if any((x, y) not in white for y, x in run):
             out.append(f"{name}: a square of its own is no white square of the grid")
         cube = on_a_cube(puzzle, item)
-        whole = cube or len(run) > 1 and about(puzzle, item)
+        listed = numbered_squares.run_of(puzzle.get("preamble"), numbered_squares.places(puzzle), item)   # squares named by the numbers in them
+        if listed and listed != run:
+            out.append(f"{name}: its squares are not those its numbers name")
+        whole = cube or listed == run or len(run) > 1 and about(puzzle, item)
         if "unseen" in item and not cube:
             out.append(f"{name}: unseen, but its squares are no cube of a page that leaves a face of each out")
             continue

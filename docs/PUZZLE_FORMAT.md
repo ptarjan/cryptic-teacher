@@ -101,7 +101,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   523), is that clue's `text`, with no key of its own: its `tools/data/printed_letters.json` row says it was seen printed so
   (`source_rows.figure_clue`), and without the row it is a count whose words were lost. `file_typed_pages.py` writes the row where a
   reader and a closer look (`--looks`) typed the line alike.
-- `repeatedLetters`: `["d"]`, the letters that `squareLabels` has in more squares than one, as the paper prints them where two lights are one number (Listener 995). Their lights go the same way and have one length and one solution (`lettered.repeat_faults`).
+- `repeatedLetters`: `["d"]`, the letters that `squareLabels` has in more squares than one, as the paper prints them where two lights are one number (Listener 995). Their lights go the same way and have one length and one solution (`lettered.repeat_faults`), or, where the preamble makes each clue an across clue and a down clue side by side (Listener 4260), are one each way, of one length, and the letter's one line has both for its `lights`.
 - `numbersInside`: `true` where the page prints some numbers past the first square of their lights, as its preamble says ("jumbled, starting in the numbered cell"). Beside `lightPaths` `line` it is only for a board of `tiles`, each light's name in one of its cells. `squareLabels` has every number where it is printed, each entry's number is in one of its squares, and `position` is still the light's first square (`puzzle_integrity.numbers_inside`).
 - `numberedParts`: the parts of a grid that is several diagrams, each printing names of its own for its lights (Listener 4075, either side of a central bar; `tools/grid_parts.py` has the rules and the checks): a `{name, x, y, cols, rows}` rectangle each, no square in two, every light in them. The other squares are black, or white paper (`blank`), where `squareLabels` holds what the page prints beside its diagrams: a heading over one, the name of each row and column. Two diagrams that touch have a bar between them, but where a light runs through both. `number` is the whole grid's sequence, `squareLabels` has the printed names, and every entry has a `label`: printed number, A or D, and its part's name, without the name where the light runs through two ("7A left", "1A").
   - A part prints the numbers 1, 2, 3 ... in reading order, unless its `prints` says `"names"`: numbers of another order (1 to 5 along the top and again down the side), or letters, a capital for an across light and a small one for a down light. A square with both is `"A a"`, and the lights are "A 1" and "a 1" of the part "1". A ring printed round its centre square marks that letter and is no bar (Listener 1717): `grid_parts.boxed` refuses it. `"nothing"` is a part with no name in any square: its lights are "C: row 2" and "C: column 4" ("C: row 2 no 2", the second of that row), or have the names printed beside every row, or above every column.
@@ -800,7 +800,15 @@ line: `{"label": "1, 42", "clue": {"text": "...", "enumeration": "4;4"}, "answer
 Where the preamble says every line is several clues, one for each light its label names in turn (Listener 1036, 2144, 2610;
 `unclued_counts.several`), the line has those `lights`: `{"label": "12 1", "clue": {"text": "...", "enumeration": "7; 8"}, "answers": 2,
 "lights": [["12-across"], ["1-down"]]}`; where it says the order of the clues need not be the lights' (Listener 1063), they are its
-`among`. A light the preamble says is unclued has the clue `{"missing": true}`. Typed `- [12 1] the clues (7; 8)` in `<id>.loose`.
+`among`. A light the preamble says is unclued has the clue `{"missing": true}`, and so has one round the edge where it says what fills
+the perimeter's squares and counts them (Listener 2456, which prints no number in some). Typed `- [12 1] the clues (7; 8)` in `<id>.loose`.
+A line may name lights in its words (`unclued_counts.named_within`), and has them in `lights` after its label's own: the page cuts names
+and letters out of a poem and prints their lights in the gaps, `"D51dTIN7dRTO"` (Listener 468), its label the names a line begins with.
+Where squares are named by the numbers printed in them (`tools/numbered_squares.py`), which `squareLabels` has wherever they stand, a line's
+`cells` are the squares of its numbers in their order, which need be no straight run. So it is with "[1-11]" and a diagonal "[4-25]" by the
+numbers at their ends, beside the word squares' own words, `bothWays` (Listeners 916, 997); with "[4-7-10-2-1]" in one word square
+(Listeners 1064, 1236); and with numbers that open a clue, "92 18 154 ... Assassinated by Italian Fascists. (9)" (Listener 1007), where a light
+that has no clue has `"lines": []`.
 A line's `cells` are the squares its answer fills where they are no light of the grid (`tools/line_squares.py`): `[{"x": 0, "y": 2}, ...]`,
 one straight run. The page prints the line's `label` in the first of them; with `jumbled: true`, where the preamble says so, in the
 middle one, and the letters go in an order the solver finds (3197's A to N, printed in the row that no clue is for: `marked`, off two
@@ -809,6 +817,7 @@ and types along them. On a page of the nets of cubes (Listeners 2419, 2524) they
 about it, `jumbled`, with `"unseen": 1`: a letter of the answer is on the face the page leaves out, so it has one more than its squares.
 A part of `numberedParts` with `prints: "squares"` has a letter in some squares, which its clue lines go by and its lights do not
 (Listener 3179's diagram I: "b)" under Across, "(3)", is the three squares from b). Its rows and columns are entries with `"lines": []`.
+So is each word square of a page with one clue for all its letters (Listener 1004): a part of one letter, whose line is `noAnswer`.
 A page's `.parts` needs no "clues" line for it where the `.loose` heads a list for each diagram ("# CLUES I", "# Across", ... "# CLUES II"). Two readers' labels
 that differ only by the bracket or full stop printed after them ("b)" and "b", "1." and "1") are one label, filed without it.
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers

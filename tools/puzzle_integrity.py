@@ -219,6 +219,7 @@ import column_words
 import chess_game
 import half_columns
 import jumping_lights
+import numbered_squares
 import word_squares
 import count_leak
 import count_notes
@@ -1379,6 +1380,8 @@ def page_numbers_fault(puzzle):
         y, x, down = e["position"]["y"], e["position"]["x"], e["direction"] == "down"
         far = at.get((y + (e["length"] - 1) * down, x + (e["length"] - 1) * (not down)))
         said |= {far} if far and e.get("label") == f"{e['number']}-{far}" else set()
+    if numbered_squares.said(puzzle.get("preamble")):   # a line whose letters go in the squares of the numbers before it (Listener 1007)
+        said |= {at.get((c["y"], c["x"])) for line in puzzle.get("offGrid") or () for c in line.get("cells") or ()}
     if lost := [at[c] for c in sorted(at) if c not in starts and at[c] not in said]:
         return f"squareLabels without lightPaths: numbers on no light's start that the preamble does not name: {lost}"
     return None
@@ -1818,7 +1821,7 @@ def check_paths(puzzle, flags):
     way = puzzle.get("lightPaths")
     halved = bool(half_columns.said(puzzle.get("preamble")))    # half_columns.faults has its lights from its edges, not from names of squares
     jumps = bool(jumping_lights.said(puzzle.get("preamble")))   # and jumping_lights.faults from the rows its lists name
-    squared = "lightsCrossBars" in puzzle and bool(word_squares.said(puzzle.get("preamble")))   # and word_squares.faults from its numbers
+    squared = "lightsCrossBars" in puzzle and bool(word_squares.said(puzzle.get("preamble")) or numbered_squares.said(puzzle.get("preamble")))   # and word_squares.faults from its numbers
     if puzzle.get("oneSquareLights") is not True and (one := [entry_id(e) for e in entries if len(e.get("cells") or "xx") == 1]):
         bad(f"{one[0]} lists one square: a page with such lights says oneSquareLights")
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
@@ -2408,6 +2411,19 @@ def named_faults(puzzle, items):
             continue
         if pairs and len(set(lights)) < len(lights):
             out.append(f"{name}: names one light twice")
+        if (rule := unclued_counts.several(puzzle.get("preamble"))) and rule.get("within"):
+            names, _ = unclued_counts.named_within(item, rule) or ([], None)
+            if [[n for n, _ in part] for part in names] != [[by_id[lid]["number"] for lid in answer] for answer in item["lights"]] \
+                    or any(way and ("across" if way in "AB" else "down") != by_id[lid]["direction"]
+                           for (_, way), lid in zip([one for part in names for one in part], lights)):
+                out.append(f"{name}: its words do not name its lights {', '.join(lights)}")
+            elif (back := [lid for (_, way), lid in zip([one for part in names for one in part], lights) if way in ("B", "U")]) != (item.get("backwards") or []):
+                out.append(f"{name}: backwards is {item.get('backwards')}, and its words have {back or 'none'} read so")
+            continue
+        if lettered.EACH_WAY.search(puzzle.get("preamble") or ""):   # "a" is the across light and the down one that print A (Listener 4260)
+            if {by_id[lid].get("label") for lid in lights} != {(item.get("label") or "").upper()} or sorted(by_id[lid]["direction"] for lid in lights) != ["across", "down"]:
+                out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
+            continue
         said = re.findall(r"\d+" if pairs else r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
         numbers = [str(by_id[lid]["number"]) for lid in lights]
         # "3-13" heads a line whose one answer is halved between lights 3 and 13; "67-66" is one light's own label.
@@ -2587,7 +2603,7 @@ def loose_faults(puzzle):
                 out.append(f"{name}: alsoAnswers, but the preamble does not say a clue gives two answers")
             if len({e.get("length") for e in lights}) > 1 or len(answer or "") % (1 + len(several)):
                 out.append(f"{name}: alsoAnswers, but its answers are not all of one length")
-        if item.get("bothWays") and (not unclued_counts.word_squares(puzzle.get("preamble")) or {"answers", "noAnswer", "notEntered", "dealt"} & set(item)):
+        if item.get("bothWays") and (not (unclued_counts.word_squares(puzzle.get("preamble")) or unclued_counts.SINGLE_SQUARE.search(puzzle.get("preamble") or "")) or {"answers", "noAnswer", "notEntered", "dealt"} & set(item)):
             out.append(f"{name}: bothWays is for the one answer of a line where the preamble counts word squares")
         if item.get("notEntered") and lights:
             out.append(f"{name}: notEntered, but {by} names it")

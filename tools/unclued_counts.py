@@ -266,6 +266,12 @@ WORD_SQUARES = re.compile(rf"\b{COUNT}\s+(?:{COUNT}-letter\s+)?word[\s-]squares\
 SQUARES_OF = re.compile(rf"\b{COUNT}\s+of\s+{COUNT}-letter\s+words", re.IGNORECASE)
 
 
+#: A diagram that is one word square, whose size is the grid's (Listeners 1064, 1236).
+SINGLE_SQUARE = re.compile(r"\bThe\s+diagram\s+represents\s+a\s+single\s+word[\s-]square\b", re.IGNORECASE)
+#: Words named by the numbers in their two end squares, which is all the page says of their lengths (916, 997).
+NAMED_BY_ENDS = re.compile(r"\bindicated\s+by\s+two\s+numbers\s+\(showing\s+the\s+beginning\s+and\s+the\s+end\s+of\s+the\s+word\b", re.IGNORECASE)
+
+
 def word_squares(preamble):
     """{letters: words read each way} in the word squares `preamble` counts by size, or None. A word square's words read the same
     across and down, so each goes in two lights."""
@@ -286,6 +292,8 @@ def squares_misfit(preamble, lines, sizes):
     counts = [enumeration.counts((line.get("clue") or {}).get("enumeration") or "") for line in lines]
     if all(line.get("bothWays") for line in lines) and Counter(c[0] for c in counts if len(c or ()) == 1) == words:
         return None
+    if all(line.get("bothWays") for line in lines) and not any(counts) and len(lines) == sum(words.values()) and NAMED_BY_ENDS.search(" ".join(str(preamble).split())):
+        return None
     if all(line.get("noAnswer") for line in lines) and len(lines) == sum(n // size for size, n in words.items()):
         return None
     return "the clue lines are not one for each word of the word squares, each with its count, nor one for each square"
@@ -305,14 +313,26 @@ NOT_THEIR_ORDER = re.compile(r"\border\s+of\s+the\s+clues\s+is\s+not\s+necessari
 #: complete the Downs he found that Ximenes had solved the puzzle without them" (2144).
 UNCLUED_NAMED = re.compile(r"\bunclued\s+lights\s+(\d{1,2}[AD]?(?:(?:,\s*|\s+and\s+)\d{1,2}[AD]?)*)\b", re.IGNORECASE)
 WITHOUT_THE_DOWNS = re.compile(r"\bto\s+complete\s+the\s+Downs\s+he\s+found\s+that\s+\w+\s+had\s+solved\s+the\s+puzzle\s+without\s+them\b", re.IGNORECASE)
+#: "their names ... will appear in the 42 letters of the perimeter" (Listener 2456)
+PERIMETER = re.compile(r"\bwill\s+appear\s+in\s+the\s+(\d{1,3})\s+letters\s+of\s+the\s+perimeter\b", re.IGNORECASE)
+#: "to commemorate the 5 of 20A, 23D" (2456): the three lights that no line names
+COMMEMORATED = re.compile(r"\bto\s+commemorate\s+the\s+(\d{1,2})\s+of\s+(\d{1,2}[AD](?:,\s*\d{1,2}[AD])*)", re.IGNORECASE)
+#: Lines whose own words name the lights that fill their gaps: a poem with some of its words cut out, "nineteen [lines] of his own, each
+#: preceded by its omitted names in their proper order" (Listener 468), and a page that only says what its letters mean (964).
+OMITTED_NAMES = re.compile(r"\beach\s+preceded\s+by\s+its\s+omitted\s+names\s+in\s+their\s+proper\s+order\b", re.IGNORECASE)
+FOUR_WAYS = re.compile(r"\bA\s?=\s?Across\W+B\s?=\s?Back\W+D\s?=\s?Down\W+U\s?=\s?Up\b")
+NAME_IN_TEXT = re.compile(r"(\d{1,2})\*?([adu])")
+COUNTED_NAMES = re.compile(r"((?:\b\d{1,2}[ABDU]?\s+)+)\((\d{1,2}(?:,\s*\d{1,2})*)\)")
 NAME_OF_LIGHT = re.compile(r"(\d{1,2})([AD]?)", re.IGNORECASE)
 
 
 def several(preamble):
     """What `preamble` says of clue lines that are each two clues or more for the lights their label names, or None: {"many": how many
     a line has, None where it does not say; "ways": whether the label is a number across and then one down; "either": whether which
-    clue is whose is left to the solver}."""
+    clue is whose is left to the solver}, with "within": "gaps" or "counts" where the words of the line name lights too (named_within)."""
     text = " ".join(str(preamble or "").split())
+    if within := "gaps" if OMITTED_NAMES.search(text) else "counts" if FOUR_WAYS.search(text) else None:
+        return {"many": None, "ways": False, "either": False, "within": within}
     if COMPOSITE.search(text):
         return {"many": None, "ways": False, "either": bool(NOT_THEIR_ORDER.search(text))}
     if said := SET_OF.search(text) or VERSE_OF.search(text):
@@ -329,13 +349,40 @@ def several_named(label, rule):
     return [(int(m[1]), letter if rule["ways"] else m[2].upper()) for m, letter in zip(found, "ad" if rule["ways"] else found)]
 
 
+def named_within(line, rule):
+    """([[(number, letter)] the lights an answer of `line` fills], [how many letters the page counts in each, or None]) for a line
+    whose words name lights (`rule`, several's "within"), the lights its label names first; or None. "gaps": label "26a-8a, 24a", a name over
+    two lights and one in a third, and "D51dTIN7dRTO" the letters cut out at 51 and 7 down. "counts": "30 52 (3, 5) and 3 (5)", each
+    name that a count follows, where "As he was known to 30 52: 40 (3)" only names 40."""
+    clue = line.get("clue") or {}
+    if rule["within"] == "gaps":
+        label = [[NAME_IN_TEXT.fullmatch(piece) for piece in part.split("-")] for part in re.split(r",\s*", (line.get("label") or "").strip(" ."))]
+        if not all(map(all, label)):
+            return None
+        return ([[(int(m[1]), m[2].upper()) for m in part] for part in label]
+                + [[(int(n), way.upper())] for n, way in NAME_IN_TEXT.findall(clue.get("text") or "")]), None
+    names, sizes = [], []
+    for said, counts in COUNTED_NAMES.findall(f"{clue.get('text') or ''} ({clue.get('enumeration') or ''})"):
+        names += [[(int(n), way)] for n, way in re.findall(r"(\d+)([ABDU]?)", said)]
+        sizes += map(int, counts.split(","))
+    return (names, sizes) if names and len(names) == len(sizes) else None
+
+
 def said_unclued(preamble, lights):
     """The ids of `lights` ("18-down") that `preamble` names as unclued, or as the way its setter never clued (WITHOUT_THE_DOWNS)."""
     text, out = " ".join(str(preamble or "").split()), set()
-    if said := UNCLUED_NAMED.search(text):
-        for n, letter in NAME_OF_LIGHT.findall(said[1]):
+    if said := UNCLUED_NAMED.search(text) or COMMEMORATED.search(text):
+        for n, letter in NAME_OF_LIGHT.findall(" ".join(said.groups())):
             out |= {light for light in lights if light.split("-")[0] == n and light.split("-")[1][0].upper() in (letter.upper() or "AD")}
     return out | {light for light in lights if light.endswith("-down") and WITHOUT_THE_DOWNS.search(text)}
+
+
+def round_the_edge(preamble, rows, lights):
+    """The names among `lights` ({name: its (y, x) squares}) of those whose squares are all on the edge of the grid `rows`, where the
+    `preamble` has as many letters "of the perimeter" filled by what no clue is for (Listener 2456) as the edge has open squares."""
+    said = PERIMETER.search(" ".join(str(preamble or "").split()))
+    edge = {(y, x) for y, row in enumerate(rows) for x, c in enumerate(row) if c != "#" and (y in (0, len(rows) - 1) or x in (0, len(row) - 1))}
+    return {k for k, cells in lights.items() if set(cells) <= edge} if said and int(said[1]) == len(edge) else set()
 
 
 def as_said(preamble, lines):
@@ -659,6 +706,11 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     lights and gives no number, they are those left over, which the lines' own counts, each the length of a light, bear
     out. `altered`, the page's counts_altered row, says how many of those counts are not their light's, or by how much
     every one of them is off it (one_change)."""
+    words = [line for line in lines if "cells" not in line]   # a diagonal, or a row of several words, is no word square's word
+    if words and SINGLE_SQUARE.search(str(preamble or "")) and all(line.get("bothWays") for line in words):
+        return None if [*sizes] == [len(words)] * 2 * len(words) else f"{len(words)} words of one word square, and lights of {sorted(sizes)}"
+    if len(words) < len(lines) and word_squares(preamble) and words:
+        return loose_misfit(preamble, words, sizes, altered)
     if lines and word_squares(preamble) and (all(line.get("bothWays") for line in lines) or all(line.get("noAnswer") for line in lines)):
         return squares_misfit(preamble, lines, sizes)
     if lines and all(line.get("noAnswer") for line in lines):

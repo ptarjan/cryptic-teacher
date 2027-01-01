@@ -179,15 +179,26 @@ def numbers(rows):
     return out
 
 
+#: A page whose every letter is of a light across and one down, which its one clue defines in either order (Listener 4260).
+EACH_WAY = re.compile(r"\bEach\s+clue\s+is\s+actually\s+an\s+across\s+clue\s+and\s+a\s+down\s+clue\s+side\s+by\s+side\b", re.IGNORECASE)
+
+
 def repeat_faults(puzzle, twice, lights):
     """What is wrong with the letters `twice` that stand in more squares than one. The paper prints one so where two lights are the
     same number, and a clue that cites it is of both (Listener 995, whose two lights d are each 35): `repeatedLetters` lists them, and
-    the lights of one go the same way, are as long, and have the same solution."""
+    the lights of one go the same way, are as long, and have the same solution. Where the preamble makes each clue one across
+    and one down (EACH_WAY), they are one each way, as long, with solutions of their own."""
     said, out = puzzle.get("repeatedLetters") or [], []
     if odd := sorted(set(twice) - set(said)):
         out.append(f"squareLabels prints {odd[0]!r} in two squares")
     if odd := sorted(set(said) - set(twice)):
         out.append(f"`repeatedLetters` has {odd[0]!r}, which squareLabels does not print twice")
+    if EACH_WAY.search(puzzle.get("preamble") or ""):
+        for name in sorted(set(said) & set(twice)):
+            ways = sorted((way, len(cells)) for way, cells in lights if name_of(puzzle["squareLabels"], *cells[0], way) == name)
+            if [way for way, _ in ways] != ["across", "down"] or ways[0][1] != ways[1][1]:
+                out.append(f"the lights {name!r} are not one across and one down, as long as each other")
+        return out
     for name in sorted(set(said) & set(twice)):
         if len({(way, len(cells)) for way, cells in lights if name_of(puzzle["squareLabels"], *cells[0], way) == name}) > 1:
             out.append(f"the lights {name!r} are not alike in way and length, so they are not one number")

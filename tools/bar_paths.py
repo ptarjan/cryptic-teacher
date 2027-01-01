@@ -5,6 +5,7 @@ closed corridor for it, and its words' counts, less the letters they share, fill
 import re
 
 import enumeration
+import numbered_squares
 import word_squares
 from unclued_counts import NUMBER_WORDS
 
@@ -90,6 +91,8 @@ def faults(puzzle, rows, lights):
         out.append("lightsCrossBars goes with lightPaths line")
     if word_squares.said(puzzle.get("preamble")):    # their outlines cut the lights where one overlaps another
         return out + word_squares.faults(puzzle, rows)
+    if numbered_squares.said(puzzle.get("preamble")) == "ends":
+        return out + numbered_squares.faults(puzzle, rows)
     if not RUN_AS_INDICATED.search(puzzle.get("preamble") or ""):
         out.append("lightsCrossBars, but the preamble does not say that lights run from their numbers as indicated")
     if CHAIN.search(puzzle.get("preamble") or ""):
