@@ -178,6 +178,7 @@ import paired_letters
 import grid_sums
 import groups
 import kept_fill
+import knight_tours
 import letter_uses
 import numbered_places
 import numbered_visits
@@ -1379,7 +1380,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
     its own must name; of a `columnWords` or `openGrid` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}):
     an open grid's are all the runs between the bars of its printed solution (lines_entered), or read along the squares the page's
-    increments lead to (open_grid.stepped_lines).
+    increments lead to (open_grid.stepped_lines), or along two knights' tours (knight_tours.lay).
     Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}}), `sources_of` --sources'
     ({number: {entry id: the entry whose clue it answers}}), by which each light is judged against the clue it answers."""
@@ -1528,6 +1529,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             elif open_grid.steps_by_edges(puzzle):      # its words step about the grid by the increments at its edges, and it has no bars
                 laid, why = open_grid.stepped_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told)
                 entered, paths = {cid: run for cid, (run, _) in (laid or {}).items()}, {cid: path for cid, (_, path) in (laid or {}).items()}
+            elif open_grid.way_of(puzzle) == knight_tours.WAY:     # each knight's answers go round the grid in the one way they can
+                laid, why = knight_tours.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told,
+                                             open_grid.cube_laid)
+                entered, paths = told, paths | (laid or {})
             else:
                 entered, why = lines_entered(puzzle, answers, told, thick)
             if why:

@@ -1442,6 +1442,10 @@ STANDS = {
     # validate_shape_ops), whole-puzzle and hint checks, and the edits the pin above names, which landed beside others and so moved on.
     "8433535d4bac2e65": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
     "5dbd37def12cf940": "41cec7d05018196a",  # file_gale_listener's join_key
+    # A third tour the preamble tells of, and lay(), which finds the knights' ways for a printed solution (Listeners 2512, 2579, 2868): asked
+    # only of a puzzle whose openGrid way is `tours`, 5 filed, and only once its letters are in: no kept read or join comes out otherwise
+    "4251b800ec8228ed": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
+    "4c13d1167f761897": "41cec7d05018196a",  # file_gale_listener's join_key
 }
 
 

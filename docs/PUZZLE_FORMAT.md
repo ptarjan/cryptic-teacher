@@ -1305,7 +1305,9 @@ and each line states its `path` from its number. Each tour has to visit every sq
 the same turned half round, and make the moves the page has `drawn`. Where the preamble says the diagram is an opened-out cube its
 sides fold, and the turn is the cube's, about the middles of each two opposite sides. A figure that is no clue's is the date the
 preamble says the knights miss, and its square stays empty. A page that says nothing of a half-turn is not held to one (2579), and where
-the two tours are said to be identical one has to be the other turned or turned over. The fill pays for the ways the knights could have gone between the numbers.
+the two tours are said to be identical one has to be the other turned or turned over. The fill pays for the ways the knights could have gone between the numbers. Moves the page draws are
+the knights' own, unless the preamble says they belong to a third closed tour and of how many squares (2868's quotation): then one such tour has to make them all.
+For a printed solution `hand_answers.py --lines` takes the answers and works the `path`s out (`knight_tours.lay`), and refuses answers that go round in no way or several.
 
 `{"way": "chessboard"}` (Listeners 1533, 2117, 2140; `chess_lights`): one line for each of the 32 men, under headings that name White
 and Black and labels that name the man ("QKtP", "Q.R.P"). Each line states its `path` of four squares, from the man's own square (White

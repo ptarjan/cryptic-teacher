@@ -219,6 +219,106 @@ def drawn_moves(puzzle):
                 yield mid, b
 
 
+#: A third tour that the preamble says the page draws moves of: of how many squares it is.
+OWN_TOUR = re.compile(r"\b(\d+)\s+letters\s+are\s+part\s+of\s+an?\s+(\d+)-letter\b.{0,80}?\binscribed\s+in\s+the\s+grid\s+on\s+its\s+own\s+independent"
+                      r"\s+closed\s+knight\s+tour\b", re.I)
+
+
+def own_tour_fault(puzzle, moves):
+    """What is wrong, or None, with the drawn moves of a page that says they are of a tour neither knight makes (2868's quotation): they touch
+    as many squares as it says, and a closed tour of the length it says makes them all and comes to no square twice."""
+    drawn, whole = map(int, OWN_TOUR.search(preamble_grants.stated(puzzle)).groups())
+    links = {}
+    for a, b in drawn_moves(puzzle):
+        links.setdefault(a, set()).add(b)
+        links.setdefault(b, set()).add(a)
+    if len(links) != drawn:
+        return f"the drawn moves touch {len(links)} squares, and the preamble says {drawn} letters"
+    ends = [sq for sq, to in links.items() if len(to) == 1]
+    if not ends or any(len(to) > 2 for to in links.values()) or any(b not in moves.get(a, ()) for a, to in links.items() for b in to):
+        return "the drawn moves are not pieces of one tour"
+    start = min(ends)
+
+    def closes(at, came, used, free):
+        """Whether the walk at `at` can go on, with `free` squares of no drawn move to come, and close."""
+        if on := links.get(at, set()) - {came}:
+            if came in links.get(at, ()) or at == start:     # inside a drawn piece: on along it
+                to = next(iter(on))
+                return to not in used and closes(to, at, used | {to}, free)
+            return any(to not in used and closes(to, at, used | {to}, free) for to in on)
+        if len(used) == whole and start in moves[at]:
+            return True
+        return any(to not in used and (to in ends or to not in links and free) and closes(to, at, used | {to}, free - (to not in links))
+                   for to in sorted(moves[at]))
+    return None if closes(start, None, frozenset({start}), whole - drawn) else f"no closed tour of {whole} squares makes all the drawn moves"
+
+
+def lay(puzzle, letters, told, cube_laid):
+    """({line id: its `path`}, None) where the answers `told` ({line id: ANSWER}) lie on the filled grid `letters` ({square: letter}) in one way
+    only, each knight's one after another from number to number round a closed tour of every square, or (None, why)."""
+    squares, sides, why = net(puzzle, cube_laid)
+    if why:
+        return None, why
+    moves, turns = board(squares, (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), sides)
+    turns = turns if TURNS.search(preamble_grants.stated(puzzle)) else []
+    called, at, _ = page(puzzle)
+    paths = {}
+    for knight in (0, 1):
+        own = [(f"{k}-offgrid", name) for k, name in enumerate(called, 1) if name and name[0] == knight]
+        text, pins = "", {}
+        for cid, name in own:
+            if name in at:
+                pins[len(text)] = at[name][0]
+            text += told[cid]
+        if len(text) != len(squares) or 0 not in pins:
+            return None, f"the answers of knight {knight + 1} have {len(text)} letters, and the grid {len(squares)} squares"
+        found = tours_of(text, pins, letters, moves, turns)
+        if found is None or len(found) != 1:
+            ways = "more ways than can be tried" if found is None else "several ways" if found else "no way"
+            return None, f"the answers of knight {knight + 1} go round the grid in {ways}"
+        step = 0
+        for cid, _ in own:
+            paths[cid] = " ".join(f"{x},{y}" for x, y in found[0][step:step + len(told[cid])])
+            step += len(told[cid])
+    return paths, None
+
+
+#: The most steps lay() tries for one knight.
+TRIES = 2_000_000
+
+
+def tours_of(text, pins, letters, moves, turns):
+    """The first two closed tours that spell `text` with the squares `pins` ({step: square}) at their steps, each half the other turned by one
+    of `turns` if there are any; None when TRIES steps do not settle it."""
+    taken, half = {sq: step for step, sq in pins.items()}, len(text) // 2
+    # the squares each step can have, from the step after it on: those a later pin can still be come to from
+    live = [None] * len(text)
+    after = {pins[0]}
+    for step in range(len(text) - 1, -1, -1):
+        live[step] = {sq for sq in moves if letters.get(sq) == text[step] and moves[sq] & after and taken.get(sq, step) == step
+                      and pins.get(step, sq) == sq}
+        after = live[step]
+    found, tries = [], 0
+    for turn in turns or [None]:
+        stack = [(0, pins[0])] if pins[0] in live[0] else []
+        tour, used = [], set()
+        while stack and len(found) < 2:
+            step, sq = stack.pop()
+            used.difference_update(tour[step:])
+            del tour[step:]
+            if (tries := tries + 1) > TRIES:
+                return None
+            tour.append(sq)
+            used.add(sq)
+            if step + 1 == len(text):
+                if tour not in found:
+                    found.append(list(tour))
+                continue
+            stack += [(step + 1, to) for to in sorted(moves[sq] & live[step + 1] - used)
+                      if not turn or (turn[to] not in used if step + 1 < half else to == turn[tour[step + 1 - half]])]
+    return found
+
+
 def laid(puzzle, letters, cube_laid):
     """(faults, the name of each line, its squares, its bits of choice, those of both tours) of a solved page whose grid holds `letters`,
     {square: letter}."""
@@ -265,7 +365,10 @@ def laid(puzzle, letters, cube_laid):
         if not any({frozenset(turned(sq, way, cols, rows) for sq in edge) for edge in one} == two for way in range(8 if cols == rows else 4)):
             out.append(f"openGrid {WAY}: the two tours are not one pattern turned or turned over, as the preamble says")
         total = min(first, second) + 4
-    if not out and (off := [move for move in drawn_moves(puzzle) if frozenset(move) not in made]):
+    if not out and OWN_TOUR.search(said):
+        if why := own_tour_fault(puzzle, moves):
+            out.append(f"openGrid {WAY}: {why}")
+    elif not out and (off := [move for move in drawn_moves(puzzle) if frozenset(move) not in made]):
         out.append("openGrid {}: neither knight makes the move the page draws, {},{} to {},{}".format(WAY, *off[0][0], *off[0][1]))
     for k, run in enumerate([] if out else runs):
         first = called[k][0]

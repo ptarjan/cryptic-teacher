@@ -66,6 +66,11 @@ def refusals(held=None, tours=TOURS, board=BOARD, answers=()):
     return apply_solution.loose_fill(held, fill)[1]
 
 
+def ways(found):
+    """How many ways round a search found, in words."""
+    return "not settled" if found is None else ("no way", "one way", "several ways")[len(found)]
+
+
 def refused(name, got, says):
     check(f"refused: {name}", True, any(says in why for why in got) or got)
 
@@ -89,6 +94,29 @@ drawn = [{"points": [[x + .5, y + .5] for x, y in lone], "width": "thin"}]
 refused("a drawn move that neither knight makes", refusals(page(drawn=drawn)), "neither knight makes the move the page draws")
 made = [{"points": [[x + .5, y + .5] for x, y in TOURS[1][4:6]], "width": "thin"}]
 check("a drawn move of a tour passes", [], refusals(page(drawn=made)))
+
+# A page that says its drawn moves are of a third closed tour, a quotation's (2868), is held to that one, and not to the knights'.
+OWN = SAID + " These {} letters are part of a {}-letter second leg of a couplet, which is inscribed in the grid on its own independent closed knight tour."
+check("a drawn move of a third tour the preamble tells of passes", [], refusals(page(OWN.format(2, 8), drawn=drawn)))
+refused("  one of more letters than the drawn moves touch", refusals(page(OWN.format(3, 8), drawn=drawn)), "the drawn moves touch 2 squares")
+refused("  one of an odd length, which no closed tour has", refusals(page(OWN.format(2, 7), drawn=drawn)), "no closed tour of 7 squares")
+fork = [{"points": [[x + .5, y + .5] for x, y in ((2, 2), to)], "width": "thin"} for to in ((0, 1), (0, 3), (1, 0))]
+refused("  three drawn moves from one square", refusals(page(OWN.format(4, 8), drawn=fork)), "not pieces of one tour")
+
+# The answers alone say how each knight went, where they go round in one way only.
+LETTERS = {(x, y): ch for y, row in enumerate(BOARD) for x, ch in enumerate(row)}
+WORDS, PATHS, k = {}, {}, 0
+for tour in TOURS:
+    at = 0
+    for size in CUT:
+        run, at, k = tour[at:at + size], at + size, k + 1
+        WORDS[f"{k}-offgrid"], PATHS[f"{k}-offgrid"] = "".join(LETTERS[sq] for sq in run), " ".join(f"{x},{y}" for x, y in run)
+check("the answers lie along the tours", (PATHS, None), knight_tours.lay(page(), LETTERS, WORDS, open_grid.cube_laid))
+check("one wrong letter: no way round", (None, "the answers of knight 1 go round the grid in no way"),
+      knight_tours.lay(page(), LETTERS, {**WORDS, "2-offgrid": "Z" + WORDS["2-offgrid"][1:]}, open_grid.cube_laid))
+check("a letter too few", "the answers of knight 2 have 35 letters, and the grid 36 squares",
+      knight_tours.lay(page(), LETTERS, {**WORDS, "16-offgrid": WORDS["16-offgrid"][1:]}, open_grid.cube_laid)[1])
+check("a word that could go two ways is not settled", "several ways", ways(knight_tours.tours_of("A" * 36, {0: (0, 0)}, dict.fromkeys(SIX, "A"), MOVES, TURNS)))
 
 for name, words in (("closed tours", "make independent closed tours"), ("every square", "each knight visiting each square once only"),
                     ("the order", "consecutively spell out"), ("the end", "finishing one move from the start")):
