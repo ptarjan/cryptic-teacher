@@ -13,6 +13,7 @@ assert "count does not fit" in held.misfit({"1-across": 12}, {"1-across": ("No c
 assert held.misfit({"1-across": 10}, {"1-across": ("Joined up (10, hyphen)", None)}) is None
 assert [held.worded_total(t) for t in ("x (12, three words, one hyphen)", "x (8, two words)", "x (9)")] == [12, 8, None]
 assert [held.worded_total(t) for t in ("x (8, two words, one hyphenated)", "x (9 \u2013 2 words)", "x (4-5)")] == [8, 9, None]
+assert [held.worded_total(t) for t in ("x (6 hyphenated)", "x (10 hyphen)", "x hyphenated (6 hyphenates)")] == [6, 10, None]  # Mephisto 1833 prints no comma
 pointed = ("x (12. Two words)", "x (9 Three words)", "x (7, two words.)", "x (10. Two words.)", "x (12. Two)")
 assert [held.worded_total(t) for t in pointed] == [12, 9, 7, 10, None]
 assert held.misfit({"1-across": 12}, {"1-across": ("Liquors (12. Two words)", None)}) is None

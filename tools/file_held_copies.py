@@ -412,8 +412,8 @@ def light_of(entry):
 
 
 #: A count in words enumeration.worded does not read, "(10, hyphen)", "(12, three words, one hyphen)",
-#: "(8, two words, one hyphenated)", "(9 \u2013 2 words)": its total.
-HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*(?:,[^()]*\bhyphen(?:s|ated)?|[\u2013\u2014-]\s*\d\s+words)\s*\)\s*$", re.IGNORECASE)
+#: "(8, two words, one hyphenated)", "(9 \u2013 2 words)", and with no comma "(6 hyphenated)" (Mephisto 1833): its total.
+HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*(?:,[^()]*\bhyphen(?:s|ated)?|\s(?:hyphen|hyphenated)|[\u2013\u2014-]\s*\d\s+words)\s*\)\s*$", re.IGNORECASE)
 #: "(4, hyphen, 4)": the two parts written out around the word. Its total.
 HYPHEN_PARTS = re.compile(r"\(\s*(\d{1,2})\s*,\s*hyphen\s*,\s*(\d{1,2})\s*\)\s*$", re.IGNORECASE)
 
