@@ -741,6 +741,9 @@ def own_alphabet(puzzle):
 #: A title that is the language the answers are in ("Greek", "A Greek Crossword", "Greek. Sophocles"), and nothing more:
 #: "It's (Nearly) All Greek To Me" (3156) and "Graeco-Roman" (461) are answered in A-Z. Latin is too, so it needs no key.
 ALPHABET_TITLED = re.compile(r"(?:A\s+)?(Greek)(?:\s+Crossword)?(?:\.\s+[A-Z][a-z]+)?\.?")
+#: A title that has the language's name among other words ("Greek Word-Ladder", Listener 664) says so only beside a preamble that prints
+#: words in its letters ("e.g., θαμνου, ὀμνυσα, ἀνεμος"), two or more: "Greek Tragedy" alone may be a theme.
+ALPHABET_NAMED = re.compile(r"\b(Greek)\b")
 #: A preamble that has such answers written in our letters after all (461: "Greek words should be written in Latin characters").
 IN_OUR_LETTERS = re.compile(r"(?i)\btransliterat|\b(?:Latin|Roman|English)\s+(?:characters?|letters?|alphabet|capitals)\b")
 
@@ -760,10 +763,14 @@ def blocks_stated(puzzle):
 
 
 def alphabet_titled(puzzle):
-    """The `alphabet` that a Listener's title says it is answered in (ALPHABET_TITLED), or None: where the preamble has the
-    answers in our letters, another flag says what a square holds, or an answer is filed in A-Z. A view has the title in `name`."""
+    """The `alphabet` that a Listener's title says it is answered in (ALPHABET_TITLED), or its title and the words its preamble
+    prints together (ALPHABET_NAMED), or None: where the preamble has the answers in our letters, another flag says what a square
+    holds, or an answer is filed in A-Z. A view has the title in `name`."""
     p = puzzle or {}
-    said = ALPHABET_TITLED.fullmatch(" ".join(str(p.get("title") or str(p.get("name") or "").rpartition(": ")[2]).split()))
+    title = " ".join(str(p.get("title") or str(p.get("name") or "").rpartition(": ")[2]).split())
+    said = ALPHABET_TITLED.fullmatch(title)
+    if not said and len(set(_GREEK_WORDS.findall(unicodedata.normalize("NFC", p.get("preamble") or "")))) > 1:
+        said = ALPHABET_NAMED.search(title)
     if not said or IN_OUR_LETTERS.search(p.get("preamble") or "") \
             or any(p.get(key) for key in ("numeric", "digits", "symbols", "lettersAsNumbers", "respelt")) \
             or any(re.search("[A-Z]", e.get("solution") or "") for e in p.get("entries") or []):
@@ -774,6 +781,7 @@ def alphabet_titled(puzzle):
 #: The letters of a Greek word that ours write with two, and a clue that names the letters of its answer: "\u03c4\u03b5\u03bc\u03b1\u03c7\u03bf-\u03b2\u03bb\u03b1\u03c3\u03c4\u03bf\u03c5 (anagram)."
 _TWO_OF_OURS = re.compile("[\u0398\u03a6\u03a7\u03a8]")
 _GREEK_WORD = re.compile("[\u0370-\u03ff\u1f00-\u1fff]{2}")
+_GREEK_WORDS = re.compile("[\u0370-\u03ff\u1f00-\u1fff]{2,}")
 _BARE_ANAGRAM = re.compile(r"([^()]+)\(anag(?:ram|\.)?\)\W*")
 
 

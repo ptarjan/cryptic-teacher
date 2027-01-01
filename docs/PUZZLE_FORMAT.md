@@ -427,7 +427,7 @@ A puzzle whose answers are written in another alphabet files `alphabet`: `"greek
 that alphabet's capitals only, without accents (`az_letters.ALPHABETS`), and every comparison of an answer drops the
 accents first (`source_rows.held_letters`). The app takes the letters from a keyboard set to that alphabet, or each from
 the Latin key in its place (`ALPHABETS` in `web/app/text.js`: A is Α, W and S are Σ). `puzzle_write.prepared` files it on a
-Listener whose title is the language and nothing more ("Greek", "A Greek Crossword", "Greek. Sophocles": `source_rows.alphabet_titled`), or one of whose clues is an anagram of a Greek word with
+Listener whose title is the language and nothing more ("Greek", "A Greek Crossword", "Greek. Sophocles": `source_rows.alphabet_titled`), or has its name among other words over a preamble that prints two words or more in its letters ("Greek Word-Ladder", Listener 664), or one of whose clues is an anagram of a Greek word with
 as many letters as the light has squares, and more in ours (Listener 274, titled "Latin": `alphabet_clued`), or every clue, of eight or more, is in Greek letters alone (Listener 1672, lines of Aeschylus with a gap), unless its
 preamble has the answers in our letters or one is filed so, and `check_alphabet` refuses such a page without it. Any other a person files before the
 fill, where the page settles it. Its hints are written and checked as any other's: the letters a piece gives are that alphabet's capitals

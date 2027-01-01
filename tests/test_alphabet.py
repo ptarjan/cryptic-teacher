@@ -69,12 +69,19 @@ same("a plain unclued light as before", unclued("YMM"), (0, 0))
 same("no small letters or accents", unclued("υμμ", alphabet="greek"), (1, 1))
 
 LIGHT = {"number": 1, "direction": "across"}
+LADDER = "Each rung has five of its letters in common with the next, e.g., θαμνου, ὀμνυσα, ἀνεμος. ι subscript need nowhere be assumed."
 # A Listener titled "Greek" is filed so, before a solve is spent on it.
 for title, preamble, answer, want in (
         ("Greek", "*Last letter missing. **Last two letters missing.", None, "greek"), ("A Greek Crossword", "", None, "greek"),
         ("Greek. Sophocles", "", "ΝΙΚΗ", "greek"), ("Latin", "", None, None), ("Greek", "", "NIKH", None),
         ("Greek", "Greek words should be written in Latin characters.", None, None), ("It’s (Nearly) All Greek To Me", "", None, None),
-        ("Graeco-Roman", "", None, None), ("Greek Tragedy", "", None, None), (None, "", None, None)):
+        ("Graeco-Roman", "", None, None), ("Greek Tragedy", "", None, None), (None, "", None, None),
+        # The title names the language among other words, and the preamble prints entries in its letters (Listener 664).
+        ("Greek Word-Ladder", LADDER, None, "greek"), ("Greek Word-Ladder", LADDER, "ΘΑΜΝΟΥ", "greek"),
+        ("Greek Word-Ladder", "Each rung has five of its letters in common with the next.", None, None),
+        ("Greek Word-Ladder", "Each rung, like θαμνου, has five letters in common with the next.", None, None),
+        ("Greek Word-Ladder", LADDER + " Answers are to be entered in English letters.", None, None),
+        ("Greek Word-Ladder", LADDER, "THAMNO", None), ("Word-Ladder", LADDER, None, None)):
     page = {"id": "listener-99999", "title": title, "preamble": preamble, "entries": [{**LIGHT, **({"solution": answer} if answer else {})}]}
     same(f"the alphabet of {title}, {preamble or 'no preamble'}, {answer}", source_rows.alphabet_titled(page), want)
     same(f"  and the check asks for it: {title}, {answer}", (flags(**page), flags(**page, **({"alphabet": want} if want else {}))), (int(bool(want)), 0))

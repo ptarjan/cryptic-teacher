@@ -1182,6 +1182,10 @@ STANDS = {
     # Reasoned, not measured on kept results. The keys named are those of master before the edit.
     "3c4408e0e03adbc4": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
     "90c685389f9e28e3": "223d20d32ff3a77d",  # file_gale_listener's join_key
+    # A Listener whose title has the word Greek among others and whose preamble prints two Greek words has its alphabet
+    # (source_rows.alphabet_titled): asked as a file is written or checked, of Listener 664's page alone. No scan read or join changes.
+    "9445f98bcd8a50a5": "09c9a233b61c8756",  # the readKey: laptop_ocr.read_key, warm_first
+    "526e9016ce9bc052": "223d20d32ff3a77d",  # file_gale_listener's join_key
 }
 
 
