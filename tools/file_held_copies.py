@@ -235,8 +235,24 @@ TYPED = re.compile(r"^([AD]) (\d{1,2})(?:\.?(?: |(?<=\.)(?=\())|(?=[&,]))\s*(.*\
 #: The full stop a typing sets after a clue's closing count.
 STOP_AFTER_COUNT = re.compile(r"(\(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\))\s*\.$")
 #: A side letter printed against the number, "12R. Subversion" typed "A 12R Subversion": the number is 12 and the letter
-#: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters).
-GLUED_SIDE = re.compile(r"^([AD] \d{1,2})R\.?(?= )")
+#: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters). "B" and "U" are set apart so
+#: only with the stop the page prints after them ("A 15B. Six-toed"), and stay in the clue's words as "R" does.
+GLUED_SIDE = re.compile(r"^([AD] \d{1,2})(R(?=\.? )|[BU](?=\. ))\.?")
+
+
+#: A link's label dashing its numbers, glued to the line's own and stopped: "A 36-39. Quadruped" (Listener 1958),
+#: "A 13A-57U." (1062), "D 26-7." (1685).
+DASHED_LINK = re.compile(r"^([AD]) (\d{1,2})([ADUBR]?)((?:-\d{1,2}[ADUBR]?)+)\.(?= )")
+
+
+def dashed(m):
+    """A DASHED_LINK set in brackets after the line's number, hyphens and letters as printed (file_typed_pages.CHAINED), or
+    the line as typed where a letter cannot be placed: the line's own of the other list ("D 4B-3B.", Listener 1113), or a
+    "B" among the downs, which CHAINED would read as across."""
+    way, number, letter, rest = m.groups()
+    if letter not in ("", "R", *{"A": "AB", "D": "DU"}[way]) or way == "D" and "B" in rest:
+        return m[0]
+    return f"{way} {number} ({number}{letter}{rest})"
 
 
 #: A star the page prints after a clue's count, "Very expensive strike (4)*" (Listener 3240), where other pages print it before
@@ -262,10 +278,10 @@ CHAINED_LINK = re.compile(r"^([AD]) (\d{1,2})((?:-\d{1,2}[AD])+)\.?(?= )")
 def apart(line):
     """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
     one set in brackets (SIDED_LINK), a link's comma typed as a stop set right (STOPPED_LINK) and a star printed after the
-    count set before the words (STAR_AFTER), and a label chained with hyphens set in brackets (CHAINED_LINK)."""
+    count set before the words (STAR_AFTER), and a label chained with hyphens set in brackets (CHAINED_LINK, DASHED_LINK)."""
     line = CHAINED_LINK.sub(lambda m: f"{m[1]} {m[2]} ({m[2]}{m[3].replace('-', ', ')})", line.strip())
-    line = STOPPED_LINK.sub(r"\1, ", line)
-    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))
+    line = STOPPED_LINK.sub(r"\1, ", DASHED_LINK.sub(dashed, line))
+    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 \2.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))
 
 
 #: A printed number typed alone, its line holding no words.
