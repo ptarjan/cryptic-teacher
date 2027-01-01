@@ -164,5 +164,28 @@ def test_a_cite_the_paper_misprinted_is_read_as_its_note_says():
     assert story_clues.mended("ran (3 Dn.)", "\u201c3 Dn.\u201d should read \u201c9 Dn.\u201d", starts) == "ran (3 Dn.)"
 
 
+def test_a_story_of_blanks_is_held_to_the_list_of_its_missing_words():
+    """The Listener No 135: a diary with ". . ." for each word, and "Missing words are in following order: 13, 14, 23 Ac., ...",
+    "30 rev. 42" and "12 22 18" each one blank of several lights."""
+    def why(order, lines=("A . . . met . . ., a . . . of . . .", "Then . . . slept.")):
+        return story_clues.blanks(f"A diary. Missing words are in following order: {order}.", lines, ROWS, AT)
+    good = "2, 1 Ac., 5 rev. 3, 4 Anag., 1 Dn"
+    assert why(good) == ""
+    assert story_clues.blanks("Missing words are in italics.", ["A . . ."], ROWS, AT) is None
+    assert why(good, ["A . . . only."]) == "1 blanks and 5 missing words listed"
+    assert why(good.replace("1 Ac.", "1")) == "1 is two lights"
+    assert why(good.replace("2,", "2 Ac.,")) == "2 Ac is no light"
+    assert why(good.replace("2,", "9,")) == "9 is no light"
+    assert why(good.replace("2,", "3,")) == "3-down listed twice"
+    assert why(good.replace("5 rev. 3", "5")) == "3-down not listed"
+    assert why(good.replace("4 Anag.", "4 Anag. and")) == "'4 Anag. and' is no list of lights"
+    # a light of two squares may be left out, one of three may not, numbered or not
+    short = "Missing words are in following order: 1 Dn., 2."
+    assert story_clues.blanks(short, [". . . and . . ."], ["..", "..", ".."], {(0, 0): 1, (0, 1): 2}) == ""
+    wide = ["...", "...", "..."]
+    at = {(0, 0): 1, (0, 1): 2, (0, 2): 3}
+    assert story_clues.blanks(short, [". . . and . . ."], wide, at) == "a light starts at (1, 0), which prints no number"
+
+
 if __name__ == "__main__":
     _calls.run(globals())

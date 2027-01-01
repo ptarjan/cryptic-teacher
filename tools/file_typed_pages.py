@@ -12243,6 +12243,8 @@ def main(argv=None):
         numbers = [v for d in dirs if (v := numbers_of(d / f"{stem}.numbers"))]
         if any(map(PLACED_ALONE.search, texts)):  # the lights it cites are its two placed clues, printed apart
             return None
+        if any(map(story_clues.MISSING.search, texts)):  # they are its list of the story's blanks (blank_page)
+            return None
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         over = counted_lights((shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares"))
@@ -12283,6 +12285,32 @@ def main(argv=None):
         if story["aslant"]:
             add_slants(puzzle, story["aslant"])
         return puzzle, None
+
+    def blank_page(pid, reading, lines):
+        """(the puzzle, None) of a page whose loose `lines` are a story with a blank for each answer, its instructions listing the
+        lights the blanks are (story_clues.blanks), or (None, why it is held); None for any other page."""
+        import file_gale_listener as fgl
+        import story_clues
+        dirs, stem = pages[pid], stem_of[pid]
+        said = {n: t for n, d in dirs.items() if (t := note_of(d / f"{stem}.note.txt").get("preamble"))}
+        if not any(map(story_clues.MISSING.search, said.values())):
+            return None
+        head = preamble_of(None, said)[0]
+        grids = [barred_rows(d / f"{stem}.grid") for d in dirs.values()]
+        numbers = [numbers_of(d / f"{stem}.numbers") for d in dirs.values()]
+        if len(said) < 2 or len(said) != len(dirs) or not head:
+            return None, "held: a story of blanks wants two readers who type the instructions alike"
+        if not grids[0] or not numbers[0] or any(g != grids[0] for g in grids) or any(n != numbers[0] for n in numbers):
+            return None, "held: a story of blanks wants two readers who type the grid and the numbers alike"
+        if told_of.get(pid):
+            return None, "held: a fault is told of a page whose clues are running text"
+        if why := story_clues.blanks(head, [line["clue"]["text"] for line in lines], grids[0], numbers[0]):
+            return None, f"held: a story of blanks: {why}"
+        lines = [{**{k: v for k, v in line.items() if k != "length"}, "noAnswer": True} for line in lines]
+        puzzle, why = running_puzzle(fgl, {**reading, "preamble": head}, grids[0], numbers[0], lines)
+        if puzzle:
+            puzzle["preamble"] = head
+        return puzzle, why
 
     def hidden_page(pid, reading, apart, notes, grids, numbers):
         """(the puzzle, None) of a page with no ordinary clues, its answers' letters hidden in the text typed apart
@@ -12375,6 +12403,13 @@ def main(argv=None):
         loose, why = loose_lines(pages[pid], looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]), stem_of[pid], args.one_reader)
         if why:
             row["result"] = why
+            return
+        if loose and (story := blank_page(pid, reading, loose)):
+            puzzle, why = story
+            if why := why or mark_page(pid, puzzle):
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, {}, {})
             return
         if (loose or by_letter) and not any((d / f"{stem_of[pid]}.txt").read_text(encoding="utf-8").strip() for d in pages[pid].values()):
             got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number

@@ -6,7 +6,7 @@ import re
 
 import reconstruct_grid as rg
 from column_words import number_said
-from light_cites import cites
+from light_cites import WAYS, cites
 
 #: Answers that are all entered with as many letters left out: their counts are that many more than their squares.
 LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecutive )?letters\b")
@@ -35,11 +35,47 @@ HIDDEN = re.compile(r"\bletters of (?:the )?successive answers\b[^:]{0,100}?\bmi
 #: A page whose lights are words of quoted verse, each replaced by its light's number, lettered or not.
 CONTAINED = re.compile(r"\bThe lights are contained in the following\b")
 SHARE = 0.6
+#: A page whose story has a blank for each answer, and the instructions' own list of the lights the blanks are, in their order:
+#: "Missing words are in following order: 13, 14, 23 Ac., ... 30 rev. 42, ... 12 22 18, ... 6 Anag.": a comma parts two blanks.
+MISSING = re.compile(r"\b[Mm]issing words are in (?:the )?following order:\s*([^:]+?)\.?\s*$")
+LISTED = re.compile(r"(\d{1,2})(?:\s?(Ac|Dn)\b\.?)?(?:\s?(?:rev|Anag)\b\.?)?(?:\s+|$)")
+BLANK = re.compile(r"\u2026|\.(?:\s?\.){2,3}")
 
 
 def words(text):
     """The letters and figures of `text`: what two typists of one text must share."""
     return re.sub(r"[\W_]+", "", text or "").lower()
+
+
+def blanks(head, lines, rows, at):
+    """None for instructions `head` that do not list the lights the blanks of the story `lines` are (MISSING). Else why the list
+    is not the page's, or "": each comma's part is one blank, each number in it one light of the grid (the way said where two
+    of three squares or more start there), and every light is listed once, save one of two squares, which a paper gives no clue."""
+    if not (said := MISSING.search(head or "")):
+        return None
+    starts, listed = {}, []
+    for (_, way), cells in rg.light_cells(rows).items():
+        if cells[0] in at:
+            starts.setdefault(at[cells[0]], {})[way] = len(cells)
+        elif len(cells) > 2:
+            return f"a light starts at {cells[0]}, which prints no number"
+    parts = [part.strip() for part in said[1].split(",")]
+    for part in parts:
+        if not part or LISTED.sub("", part):
+            return f"{part!r} is no list of lights"
+        for n, way in LISTED.findall(part):
+            ways = {w: size for w, size in starts.get(int(n), {}).items() if not way or w == WAYS[way.lower()]}
+            if len(ways) > 1:
+                ways = {w: size for w, size in ways.items() if size > 2}
+            if len(ways) != 1:
+                return f"{n} {way}".strip() + (" is two lights" if ways else " is no light")
+            listed.append(f"{n}-{min(ways)}")
+    if twice := sorted(k for k, n in collections.Counter(listed).items() if n > 1):
+        return f"{', '.join(twice)} listed twice"
+    if left := sorted({f"{n}-{way}" for n, ways in starts.items() for way, size in ways.items() if size > 2} - set(listed)):
+        return f"{', '.join(left)} not listed"
+    gaps = sum(len(BLANK.findall(line)) for line in lines)
+    return "" if gaps == len(parts) else f"{gaps} blanks and {len(parts)} missing words listed"
 
 
 def split(text):
