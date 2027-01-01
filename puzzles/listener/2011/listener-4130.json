@@ -28,6 +28,13 @@
    "words": "the 12 unclued entries"
   }
  ],
+ "messages": [
+  {
+   "text": "AN ARISTOCRACY IN A REPUBLIC IS",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 11
@@ -54,8 +61,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "38 entries, 95 crossings, 0 conflicts",
+  "reopened": {
+   "23-across": "TINT"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "UNKNOWN",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "CROWN",
+    "sure": 72,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TINT",
+    "sure": 66,
+    "flag": true
+   },
+   "27-down": {
+    "answer": "VENUS",
+    "sure": 88,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "CAR",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,6 +111,61 @@
    "clue": {
     "text": "Appetising blood orange heartlessly crushed",
     "enumeration": "4"
+   },
+   "solution": "GORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blood",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crushed",
+       "at": 36,
+       "note": "something crushed is broken up, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartlessly",
+         "at": 24,
+         "note": "without its heart: the two letters at the centre are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orange",
+         "at": 17
+        },
+        {
+         "gives": "AN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tempting blood orange is being squashed without mercy.",
+     "walkthrough": "'Blood orange' reads as one fruit, but the two words do separate jobs; 'Appetising' is the spare word.",
+     "definitionFit": "Both words name what is shed from a wound, especially once it has clotted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blood"
+    },
+    "removedWord": "Appetising",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 0
+    }
    }
   },
   {
@@ -80,7 +178,8 @@
    "length": 9,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "NIUDASLAN"
   },
   {
    "number": 11,
@@ -93,6 +192,36 @@
    "clue": {
     "text": "X = example of Rumsfeld's numinous statement",
     "enumeration": "7"
+   },
+   "solution": "UNKNOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "X",
+      "at": 0,
+      "meaning": "in algebra, the letter for a quantity still to be found"
+     },
+     {
+      "text": "example of Rumsfeld's numinous statement",
+      "at": 4,
+      "meaning": "the US Defense Secretary Donald Rumsfeld spoke in 2002 of things we know we do not know, and this is one of them"
+     }
+    ],
+    "explanation": {
+     "surface": "An equation sums up a politician's mystical pronouncement.",
+     "walkthrough": "'Numinous' is the spare word. Donald Rumsfeld, US Defense Secretary, famously sorted facts by whether we know that we know them.",
+     "definitionFit": "Algebra's x is a quantity not yet found, and Rumsfeld sorted facts into those we do and do not have."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "X"
+    },
+    "removedWord": "numinous",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 26
+    }
    }
   },
   {
@@ -106,6 +235,54 @@
    "clue": {
     "text": "Victoria and Albert see before them awe-inspiring volcanic outpouring",
     "enumeration": "4"
+   },
+   "solution": "LAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "volcanic outpouring",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before them",
+       "at": 24,
+       "note": "one piece stands in front of the other in the entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "see",
+       "at": 20,
+       "gives": "LA",
+       "note": "'la' is an old exclamation meaning look or behold"
+      },
+      {
+       "words": "Victoria and Albert",
+       "at": 0,
+       "gives": "VA",
+       "note": "V and A are the initials of the two names, as in London's V&A museum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The royal couple watch a spectacular eruption.",
+     "walkthrough": "'See' looks like the verb of the sentence, but it is an old cry of 'look!'. The spare word is 'awe-inspiring'.",
+     "definitionFit": "It is the molten rock that pours from an erupting volcano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    },
+    "removedWord": "awe-inspiring",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 36
+    }
    }
   },
   {
@@ -118,7 +295,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "OHNCI"
   },
   {
    "number": 14,
@@ -131,6 +309,74 @@
    "clue": {
     "text": "Branches closed — ruined without a penny that was remaining",
     "enumeration": "8"
+   },
+   "solution": "CLADODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Branches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "without has its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 18,
+         "note": "something ruined is wrecked, so the letters end up out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "closed",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 33,
+         "gives": "A"
+        },
+        {
+         "words": "penny that was",
+         "at": 35,
+         "gives": "D",
+         "note": "d was the sign for a penny in Britain's money before 1971"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank has shut its local offices, having gone bust.",
+     "walkthrough": "'Branches' looks like shops or banks; they belong to plants. 'Without' means outside, and 'remaining' is the spare word.",
+     "definitionFit": "In botany these are flattened stems that do the work of leaves, as on butcher's broom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Branches"
+    },
+    "removedWord": "remaining",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 50
+    }
    }
   },
   {
@@ -144,6 +390,64 @@
    "clue": {
     "text": "New Australian immigrant chose mostly chips",
     "enumeration": "6"
+   },
+   "solution": "NACHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chips",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "New",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "Australian",
+       "at": 4,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 31,
+         "note": "most of a word is wanted, so its last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chose",
+         "at": 25
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone just settled in Australia usually picked fries.",
+     "walkthrough": "'Immigrant' is the spare word, and its going breaks up the phrase 'New Australian'.",
+     "definitionFit": "These are tortilla crisps, the Mexican snack served with cheese or salsa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    },
+    "removedWord": "immigrant",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 15
+    }
    }
   },
   {
@@ -157,6 +461,35 @@
    "clue": {
     "text": "Honour sometimes swaggered",
     "enumeration": "5"
+   },
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honour",
+      "at": 0,
+      "meaning": "to reward or dignify someone, as a winner is with a title or garland"
+     },
+     {
+      "text": "swaggered",
+      "at": 17,
+      "meaning": "an archaic past participle of a verb meaning to boast, as a cock does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is an archaic verb form; today we would say 'crowed'. 'Sometimes' is the spare word.",
+     "definitionFit": "To dignify somebody with a title or prize is one sense; the other is an obsolete participle for having boasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swaggered"
+    },
+    "removedWord": "sometimes",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 7
+    }
    }
   },
   {
@@ -170,6 +503,65 @@
    "clue": {
     "text": "Rumour about Attorney General and government's rough treatment",
     "enumeration": "6"
+   },
+   "solution": "CRAGGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rough",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means surrounding, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rumour",
+       "at": 0,
+       "gives": "CRY",
+       "note": "a cry is an old word for a public report"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Attorney General",
+         "at": 13,
+         "gives": "AG",
+         "note": "AG is the abbreviation for the government's chief law officer"
+        },
+        {
+         "words": "government's",
+         "at": 34,
+         "gives": "G",
+         "note": "G is an abbreviation for government"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says ministers and their top lawyer are being treated badly.",
+     "walkthrough": "'Rough treatment' sounds like the definition, but 'treatment' is the spare word, leaving an adjective to match.",
+     "definitionFit": "Both describe a rugged, uneven surface such as a cliff or a weathered face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "removedWord": "treatment",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 53
+    }
    }
   },
   {
@@ -183,6 +575,47 @@
    "clue": {
     "text": "Scratch at Ayr — state races omitted",
     "enumeration": "4"
+   },
+   "solution": "RITT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scratch at Ayr",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "state",
+       "at": 17,
+       "gives": "RI",
+       "note": "RI is Rhode Island, one of the United States"
+      },
+      {
+       "words": "races",
+       "at": 23,
+       "gives": "TT",
+       "note": "the TT is the Tourist Trophy, the motorcycle races held on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner withdraws at a Scottish racecourse, and some events are cancelled.",
+     "walkthrough": "Ayr has a racecourse, but here it only signals a Scots word. 'Omitted' seems to order a deletion, yet it is the spare word.",
+     "definitionFit": "Ayr is in Scotland, so the word wanted is a Scots one, for scoring or cutting a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scratch"
+    },
+    "removedWord": "omitted",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 29
+    }
    }
   },
   {
@@ -195,7 +628,8 @@
    "length": 13,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ISDNRDHLEEOAD"
   },
   {
    "number": 23,
@@ -221,6 +655,67 @@
    "clue": {
     "text": "Tease local heads of locomotive engineering regarding vehicles for advanced system",
     "enumeration": "6"
+   },
+   "solution": "MAGLEV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advanced system",
+      "at": 67
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tease local",
+       "at": 0,
+       "gives": "MAG",
+       "note": "'local' points to dialect, where to mag is to tease"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heads of",
+         "at": 12,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "locomotive",
+         "at": 21
+        },
+        {
+         "words": "engineering",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "vehicles",
+       "at": 54,
+       "gives": "V",
+       "note": "V is an abbreviation for vehicles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is poking fun at a town's railway bosses about their futuristic trains.",
+     "walkthrough": "'Regarding' is the spare word. The whole clue hints at trains, so 'system' is a railway one.",
+     "definitionFit": "This is high-tech rail transport, in which magnets hold the train above its track."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heads"
+    },
+    "removedWord": "regarding",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 44
+    }
    }
   },
   {
@@ -234,6 +729,54 @@
    "clue": {
     "text": "Country loses ambulance unit — it used to circulate in its southern neighbour",
     "enumeration": "5"
+   },
+   "solution": "DMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it used to circulate in its southern neighbour",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 8,
+       "note": "to lose something is to have it taken away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "DENMARK",
+       "note": "Denmark is the Scandinavian kingdom north of Germany"
+      },
+      {
+       "words": "unit",
+       "at": 24,
+       "gives": "EN",
+       "note": "an en is a printer's unit, half the width of an em"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation is deprived of medical transport that once toured the land to its south.",
+     "walkthrough": "'Ambulance' is the spare word. 'It' is money, and 'its' goes back to the country in the wordplay, whose southern neighbour is Germany.",
+     "definitionFit": "This was Germany's currency until the euro replaced it in 2002."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "circulate"
+    },
+    "removedWord": "ambulance",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 14
+    }
    }
   },
   {
@@ -247,6 +790,50 @@
    "clue": {
     "text": "Old pie with complementary instructions on how to eat it, one hears",
     "enumeration": "6"
+   },
+   "solution": "CHEWET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old pie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHEWET",
+     "indicators": [
+      {
+       "text": "one hears",
+       "at": 58,
+       "note": "the words are taken as they strike the ear, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instructions on how to eat it",
+       "at": 27,
+       "gives": "CHEWIT",
+       "note": "to eat food you chew it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient pastry comes with free advice on tackling it.",
+     "walkthrough": "'Complementary' is the spare word.",
+     "definitionFit": "This was a small medieval pastry of chopped meat or fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Old"
+    },
+    "removedWord": "complementary",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 13
+    }
    }
   },
   {
@@ -260,6 +847,47 @@
    "clue": {
     "text": "Dainty old yachtsmen never like a chain",
     "enumeration": "8"
+   },
+   "solution": "CATENARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a chain",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dainty old",
+       "at": 0,
+       "gives": "CATE",
+       "note": "a cate is an archaic word for a delicacy, a dainty thing to eat"
+      },
+      {
+       "words": "never",
+       "at": 21,
+       "gives": "NARY",
+       "note": "nary is a dialect word meaning never or not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delicate elderly sailors dislike anchoring.",
+     "walkthrough": "'Dainty' is a noun here, a titbit. 'Like' seems to be a verb but means 'resembling'. 'Yachtsmen' is the spare word.",
+     "definitionFit": "The adjective describes the curve made by a cable hanging freely between two points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    },
+    "removedWord": "yachtsmen",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "Y",
+     "at": 11
+    }
    }
   },
   {
@@ -272,7 +900,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "NACNO"
   },
   {
    "number": 32,
@@ -285,6 +914,46 @@
    "clue": {
     "text": "Acting catty — indicative of nature",
     "enumeration": "4"
+   },
+   "solution": "AKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of nature",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Acting",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "catty",
+       "at": 7,
+       "gives": "KIN",
+       "note": "a catty is an Asian unit of weight, about 600 grams, also called a kin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being spiteful reveals what someone is really like.",
+     "walkthrough": "'Catty' looks like 'spiteful' but is a weight used in China and Japan. 'Indicative' is the spare word.",
+     "definitionFit": "Things that share the same character or kind are related in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catty"
+    },
+    "removedWord": "indicative",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 15
+    }
    }
   },
   {
@@ -298,6 +967,54 @@
    "clue": {
     "text": "Edmund's bird's naked breast… unique activity in chine follows",
     "enumeration": "7"
+   },
+   "solution": "TITMOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edmund's bird's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 55,
+       "note": "one piece comes directly after the other in the entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "breast",
+       "at": 22,
+       "gives": "TIT",
+       "note": "tit is a slang word for a breast"
+      },
+      {
+       "words": "unique activity in chine",
+       "at": 30,
+       "gives": "MOSE",
+       "note": "to 'mose in the chine' is a horse's illness in The Taming of the Shrew, the only place the verb is found"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend's pet shows a bare chest, then does something odd in a ravine.",
+     "walkthrough": "'Edmund' is the poet Edmund Spenser, whose old spellings Listener setters love. 'Naked' is the spare word.",
+     "definitionFit": "Spenser used this old spelling for the small garden songbird we now call a titmouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edmund's"
+    },
+    "removedWord": "naked",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 16
+    }
    }
   },
   {
@@ -310,7 +1027,8 @@
    "length": 9,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "RASTLPOUR"
   },
   {
    "number": 35,
@@ -323,6 +1041,55 @@
    "clue": {
     "text": "Amid pleas and yells — stop rowing!",
     "enumeration": "4"
+   },
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop rowing!",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Amid",
+       "at": 0,
+       "note": "amid means in the middle of, so the answer lies within these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleas and yells",
+       "at": 5,
+       "gives": "PLEASYELLS",
+       "note": "read without the spare word 'and', the two words run together"
+      },
+      {
+       "gives": "PL"
+      },
+      {
+       "gives": "ELLS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begs and shouts for a quarrel to end.",
+     "walkthrough": "The 'rowing' is done with oars, not raised voices. The spare word is 'and', which must go before the answer can be seen.",
+     "definitionFit": "It is the order given to a boat's crew to cease pulling on the oars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rowing"
+    },
+    "removedWord": "and",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 11
+    }
    }
   },
   {
@@ -335,7 +1102,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "GNONPITR"
   },
   {
    "number": 2,
@@ -348,6 +1116,73 @@
    "clue": {
     "text": "Plant has mixed reception in old college",
     "enumeration": "5"
+   },
+   "solution": "OSHAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece is placed inside the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old",
+         "at": 29,
+         "gives": "O"
+        },
+        {
+         "words": "college",
+         "at": 33,
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 10,
+         "note": "mixed things are stirred together, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory gets a lukewarm welcome at somebody's former university.",
+     "walkthrough": "'Mixed reception' reads as one phrase, but 'reception' is the spare word.",
+     "definitionFit": "It is the Persian perennial from whose stems gum ammoniac is obtained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    },
+    "removedWord": "reception",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 16
+    }
    }
   },
   {
@@ -361,6 +1196,61 @@
    "clue": {
     "text": "What befell the mountain T. Mann (echt English name) eventually composed?",
     "enumeration": "11"
+   },
+   "solution": "ENCHANTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What befell the mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 64,
+       "note": "to compose is to put together, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "T. Mann",
+       "at": 25,
+       "gives": "TMANN"
+      },
+      {
+       "words": "echt",
+       "at": 34
+      },
+      {
+       "words": "English",
+       "at": 39,
+       "gives": "E"
+      },
+      {
+       "words": "name",
+       "at": 47,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The author of a novel at last settles on its proper English title.",
+     "walkthrough": "Thomas Mann's 1924 novel Der Zauberberg is The Magic Mountain in English. 'Eventually' is the spare word.",
+     "definitionFit": "In Thomas Mann's novel the mountain is 'magic', so a spell must have been cast on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "composed"
+    },
+    "removedWord": "eventually",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 53
+    }
    }
   },
   {
@@ -373,7 +1263,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "NKIOGR"
   },
   {
    "number": 5,
@@ -385,7 +1276,8 @@
    "length": 11,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "UOLCYHMKRTO"
   },
   {
    "number": 6,
@@ -398,6 +1290,63 @@
    "clue": {
     "text": "Very small pointless war between Germany and France",
     "enumeration": "5"
+   },
+   "solution": "DWARF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 25,
+       "note": "one piece stands with the others on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Germany",
+         "at": 33,
+         "gives": "D",
+         "note": "D is the international vehicle code for Germany, from Deutschland"
+        },
+        {
+         "words": "France",
+         "at": 45,
+         "gives": "F",
+         "note": "F is the international vehicle code for France"
+        }
+       ]
+      },
+      {
+       "words": "war",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two neighbours fight a tiny and futile battle.",
+     "walkthrough": "'Pointless' is the spare word, not a request to drop a compass point.",
+     "definitionFit": "As an adjective it describes undersized kinds of plants, animals and stars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    },
+    "removedWord": "pointless",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "P",
+     "at": 11
+    }
    }
   },
   {
@@ -410,7 +1359,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ANDOU"
   },
   {
    "number": 8,
@@ -423,6 +1373,58 @@
    "clue": {
     "text": "Ella's worse, convulsing — unless drug is delivering benefits gradually",
     "enumeration": "11"
+   },
+   "solution": "SLOWRELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delivering benefits gradually",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "convulsing",
+         "at": 14,
+         "note": "something convulsing shakes violently, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ella's worse",
+         "at": 0,
+         "gives": "ELLASWORSE"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 34,
+       "gives": "E",
+       "note": "E is an abbreviation for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient is having fits and will decline without medicine that takes time to work.",
+     "walkthrough": "'Unless' is the spare word. The definition suits the medicine of the surface story, a capsule that acts over hours.",
+     "definitionFit": "It describes a capsule made to let its medicine out little by little."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivering"
+    },
+    "removedWord": "unless",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 27
+    }
    }
   },
   {
@@ -436,6 +1438,45 @@
    "clue": {
     "text": "Scriptures benefit a goddess;…",
     "enumeration": "6"
+   },
+   "solution": "AVESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scriptures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "words": "goddess",
+       "at": 21,
+       "gives": "VESTA",
+       "note": "Vesta was the Roman goddess of the hearth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holy books do a deity some good.",
+     "walkthrough": "'Benefit' is the spare word.",
+     "definitionFit": "These are the sacred writings of Zoroastrianism, the ancient Persian religion."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "removedWord": "benefit",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 11
+    }
    }
   },
   {
@@ -449,6 +1490,46 @@
    "clue": {
     "text": "…name Norse god (like poet's wasn't)",
     "enumeration": "3"
+   },
+   "solution": "NAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet's wasn't",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "name",
+       "at": 1,
+       "gives": "N"
+      },
+      {
+       "words": "Norse god",
+       "at": 6,
+       "gives": "AS",
+       "note": "an As is one of the Aesir, the gods of Norse myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reader is asked for a Scandinavian deity unlike one in verse.",
+     "walkthrough": "'Poet's' points to the archaic words of Edmund Spenser. 'Like' is the spare word.",
+     "definitionFit": "It is an old contraction of 'ne was', used by Spenser for 'was not'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poet's"
+    },
+    "removedWord": "like",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 17
+    }
    }
   },
   {
@@ -461,7 +1542,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ATDETONY"
   },
   {
    "number": 21,
@@ -474,6 +1556,64 @@
    "clue": {
     "text": "Lemur injured, jackdaw follows as if worried",
     "enumeration": "6"
+   },
+   "solution": "SIFAKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lemur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 23,
+       "note": "one piece comes after the other in the entry"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worried",
+         "at": 37,
+         "note": "a dog that worries a thing shakes it about, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as if",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "jackdaw",
+       "at": 15,
+       "gives": "KA",
+       "note": "ka, or kae, is a Scots word for a jackdaw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anxious-looking bird trails after a hurt animal.",
+     "walkthrough": "'Injured' looks like the anagram signal, but it is the spare word; 'worried' does that job.",
+     "definitionFit": "It is a long-tailed, leaping primate found only in Madagascar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    },
+    "removedWord": "injured",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 6
+    }
    }
   },
   {
@@ -486,7 +1626,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "EGHNOR"
   },
   {
    "number": 24,
@@ -498,7 +1639,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "UANTL"
   },
   {
    "number": 25,
@@ -511,6 +1653,54 @@
    "clue": {
     "text": "Sandy's tool contraptions are in ditch",
     "enumeration": "5"
+   },
+   "solution": "GRAIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sandy's tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ditch",
+       "at": 33,
+       "gives": "GRIP",
+       "note": "a grip is a small trench or drain"
+      },
+      {
+       "words": "are",
+       "at": 26,
+       "gives": "A",
+       "note": "a is an abbreviation for are, the metric unit of 100 square metres"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend's gadgets have been dumped by the roadside.",
+     "walkthrough": "'Sandy' is a typical Scotsman, so a Scots word is wanted. 'Are' is a measure of land, and 'contraptions' is the spare word.",
+     "definitionFit": "This is a Scots name for a pronged fork used for dung or potatoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    },
+    "removedWord": "contraptions",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 13
+    }
    }
   },
   {
@@ -524,6 +1714,35 @@
    "clue": {
     "text": "Copper investigates shell",
     "enumeration": "5"
+   },
+   "solution": "VENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copper",
+      "at": 0,
+      "meaning": "the alchemists named this metal after the planet and goddess they linked with it"
+     },
+     {
+      "text": "shell",
+      "at": 20,
+      "meaning": "a genus of bivalve molluscs, clams with ribbed or spiny cases"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Copper' looks like a police officer until the spare word 'investigates' goes; it is the metal.",
+     "definitionFit": "Alchemists used the goddess's name for the metal, and zoologists use it for a genus of clams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copper"
+    },
+    "removedWord": "investigates",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 7
+    }
    }
   },
   {
@@ -537,6 +1756,34 @@
    "clue": {
     "text": "Poet's chariot squashes Charles",
     "enumeration": "3"
+   },
+   "solution": "CAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet's chariot",
+      "at": 0,
+      "meaning": "in verse, a wheeled vehicle such as the sun god drives"
+     },
+     {
+      "text": "Charles",
+      "at": 24,
+      "meaning": "a shortening of the Latin name Carolus, as seen on old coins"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Squashes' is the spare word. The second half is an abbreviation of the Latin form of the name.",
+     "definitionFit": "In verse it is a triumphal or sun god's vehicle; it also abbreviates Carolus, the Latin form of the king's name."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "removedWord": "squashes",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 15
+    }
    }
   }
  ]
