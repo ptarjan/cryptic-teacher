@@ -141,4 +141,11 @@ check("a two-in-one page of answers is left alone",
       ftp.kind(page("TWO-IN-ONE CROSSWORD\nYesterday's Cryptic Solution\nACROSS\n", DEFINITIONS, "DOWN\n",
                     DEFINITIONS), "") != "not a cryptic")
 
+# A linked clue whose comma is lost names both lights; a second number that heads a clue of its own is left alone.
+check("two consecutive numbers with no comma are a linked clue's",
+      ftp.linked_commas("6 Bay (5, 3). 7 8 Lake with only a key? (10). 14 A stunner (10).")
+      == "6 Bay (5, 3). 7, 8 Lake with only a key? (10). 14 A stunner (10).")
+for kept in ("6 Bay (5). 7 8 Lake (10). 8 A stunner (4).", "6 Bay (5). 7 9 Lake (10)."):
+    check(f"stays as printed: {kept}", ftp.linked_commas(kept) == kept)
+
 sys.exit(1 if fails else 0)

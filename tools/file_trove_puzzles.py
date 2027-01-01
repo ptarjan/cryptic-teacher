@@ -1069,6 +1069,20 @@ def head_tail_end(text, start):
 SHORT_WAYS = {"ac": "across", "dn": "down"}
 
 
+#: Two numbers heading one clue with the comma between them lost, "7 8 Lake with only a key? (10)".
+LOST_COMMA = re.compile(r"(^\s*|\)\.?\s+)(\d{1,2}) (\d{1,2}) (?=[A-Z][a-z' ])")
+
+
+def linked_commas(text):
+    """A list's text with the comma back between a linked clue's two numbers: only consecutive numbers, and only
+    where the second heads no clue of its own in the list."""
+    def mended(m):
+        first, second = int(m.group(2)), int(m.group(3))
+        own = re.search(rf"(?:^\s*|\)\.?\s+){second}[.,]?\s", text)
+        return m.group(0) if second != first + 1 or own else f"{m.group(1)}{first}, {second} "
+    return LOST_COMMA.sub(mended, text)
+
+
 def clues(text, see=True, tails=False):
     """The clues of one list in printed order: [{"tokens": [number readings
     of each light it names], "text", "enums": {readings}, "see": n}].
@@ -1090,7 +1104,7 @@ def clues(text, see=True, tails=False):
                        rf"(?P<links>(?:(?:\s*(?:,|&|and)\s*|/)\d{{1,2}}(?:(?-i:[AD])\b|\s*(?:across|down|ac|dn))?)+)?)"
                        rf"(?:[.,*]?\s+(?=\S)|(?(links)(?:\s*[-\u2013\u2014]\s*(?=(?-i:[A-Z\"'\u2018\u201c]))|(?<!(?<!,)\b\d,\d)(?=(?-i:[A-Z][a-z])))|(?!)))",
                        re.IGNORECASE)
-    text = clue_text.mend_between_clues(text)
+    text = linked_commas(clue_text.mend_between_clues(text))
     # A count's brackets read as angles ("<6> 12 French") ran the two clues into one.
     text = re.sub(r"<\s?(\d{1,2}(?:\s?[,\-]\s?\d{1,2})*)\s?>", r"(\1)", text)
     # The initial of "O. Henry" read as a figure stands as a clue number inside the clue.
@@ -2142,6 +2156,23 @@ def vote_there(data, stage):
     return {}, pickle.dumps(VOTE_STAGES[stage](*pickle.loads(data)), protocol=4)
 
 
+def tail_pointers(laid):
+    """{light id: ("See N", None, None)} for each further light of a linked answer that the print gives no line of
+    its own."""
+    pointers = {}
+    # A light that ends two such answers and has no line of its own names both heads ("See 19 and 22").
+    heads = {}
+    for head, (_, enum, group) in laid.items():
+        number, way = head.split("-")
+        for tail in (group or [])[1:] if enum else []:
+            if tail not in laid:
+                heads.setdefault(tail, []).append(f"{number}" + ("" if tail.endswith(way) else f" {way}"))
+    for tail, named in heads.items():
+        named = list(dict.fromkeys(named))  # one answer may run through a light twice
+        pointers[tail] = (f"See {', '.join(named[:-1])} and {named[-1]}" if named[1:] else f"See {named[0]}", None, None)
+    return pointers
+
+
 def vote(d, laid, grid, zones=None):
     """(laid, why) with every clue's words put to our own readings of the
     page (ocr_clues.reconcile, Trove's text one voter among them). `why` is
@@ -2156,7 +2187,8 @@ def vote(d, laid, grid, zones=None):
     if not texts:
         return None, ("zones-not-fetched", "no reading of the page's clues to vote with (fetch_trove.py zones)")
     lengths = {f"{n}-{dr}": len(c) for (n, dr), c in rg.light_cells(grid).items()}
-    lost = sorted(set(lengths) - set(laid), key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
+    tails = tail_pointers(laid)
+    lost = sorted(set(lengths) - set(laid) - set(tails), key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
     if lost:
         return None, ("lights-without-clue", f"no clue for {', '.join(lost)}")
     images = [Image.open(p) for p in zone_images(d.name, zones or clue_zones(d))]
@@ -2180,7 +2212,8 @@ def vote(d, laid, grid, zones=None):
     if bad:
         return laid, ("suspect-words", "suspect words: " + "; ".join(
             f"{k} " + ", ".join(f"{w!r} ({why})" for w, why in v) for k, v in sorted(bad.items())))
-    return laid, None
+    # Added after the vote: no reading holds a line for a pointer the print never set.
+    return {**laid, **tails}, None
 
 
 # ------------------------------------------------------------ the puzzle
@@ -2459,8 +2492,9 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                  **{cause: "2026-12-27T12:15:00+00:00" for cause in ("no-grid", "clues-dont-parse")},
                  # A list's first 1 glued as I (list_start), a wrapped "down" above the DOWN heading (sections).
                  "clues-dont-parse": "2027-01-01T14:50:00+00:00",
-                 # A solution caption set in the middle of a list (sections), and definition puzzles (kind).
-                 **{cause: "2027-01-01T15:10:00+00:00"
+                 # A solution caption set in the middle of a list (sections), and definition puzzles (kind),
+                 # a linked head's lost comma (linked_commas) and its further lights at the vote.
+                 **{cause: "2027-01-01T15:30:00+00:00"
                     for cause in ("no-grid", "lights-without-clue", "clues-dont-parse")}}
 
 
@@ -2729,16 +2763,7 @@ def typed_vote(laid, grid, alike, unprinted=()):
         if not enum and (shut := enumeration.unclosed_count(text)) \
                 and sum(enumeration.counts(shut[1])) == sum(lengths.get(i, 0) for i in group or [lid]):
             laid[lid] = (*shut, group)
-    # A light that ends two such answers and has no line of its own names both heads ("See 19 and 22").
-    heads = {}
-    for head, (_, enum, group) in laid.items():
-        number, way = head.split("-")
-        for tail in (group or [])[1:] if enum else []:
-            if tail not in laid:
-                heads.setdefault(tail, []).append(f"{number}" + ("" if tail.endswith(way) else f" {way}"))
-    for tail, named in heads.items():
-        named = list(dict.fromkeys(named))  # one answer may run through a light twice
-        laid[tail] = (f"See {', '.join(named[:-1])} and {named[-1]}" if named[1:] else f"See {named[0]}", None, None)
+    laid.update(tail_pointers(laid))
     blank = {k for k in unprinted if k in lengths and k not in laid}
     lost = sorted(set(lengths) - set(laid) - blank, key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
     if lost:
