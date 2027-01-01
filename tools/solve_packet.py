@@ -743,6 +743,8 @@ def board_lines(puzzle):
            '"from": {"answer": "TAC", "from": "CAT", "definition": "Pet"}.']
     if "wraps" in board:
         out.append("Its radii WRAP: one runs on from the innermost ring to the outermost, and back, as its cells say.")
+    if "spiral" in board:
+        out.append("The rings are one SPIRAL: the last square of each runs on into the first of the ring inside it, and an across light goes on with it.")
     if "numberRing" in board:
         out.append("Outside row 0 the page has one more ring, for the numbers of the clues. It is no part of a fill: each light's "
                    '"line" says which number stands over it.')
@@ -768,7 +770,9 @@ def solid_lines(puzzle):
                 + (f" It is listed below as a down light under a number of ours, with its printed name: {entry_id(first)} is {first['label']}. "
                    "\"Down\" in a clue is never one of those." if first else ""), ""]
     if isinstance(puzzle.get("edgesMatch"), list):
-        return ["THE DIAGRAM FOLDS TO A SOLID: each two cells that meet over an edge of it hold the same letter, as the preamble says, and the check refuses "
+        said = "THE BOARD GOES ON OVER ITS EDGES, and each two cells either side of a thick line" if "seam" in puzzle["board"] else (
+            "THE DIAGRAM FOLDS TO A SOLID: each two cells that meet over an edge of it")
+        return [said + " hold the same letter, as the preamble says, and the check refuses "
                 "a fill where they do not. They are (column,row from 0): " + "; ".join(f"{x},{y} = {u},{v}" for (x, y), (u, v) in puzzle["edgesMatch"]), ""]
     if puzzle.get("solid") != "net":
         return []

@@ -39,18 +39,35 @@ def rule_of(puzzle):
     cells = curves.cells(board) if "curves" in board else {
         (c["at"][0] + on[0], c["at"][1] + on[1]): [lay(board["points"][n]) for n in c["corners"]]
         for c in board["cells"] for on, lay in curves.copies(c)}
-    return {**rule, LAID: {at: curves.middle(points) for at, points in cells.items()}}
+    return {**rule, LAID: {at: curves.middle(points) for at, points in cells.items()}, **({"seam": board["seam"]} if "seam" in board else {})}
 
 
 def _spots(squares, rule):
-    """Where each of `squares` lies: its column and row, or on a board of `curves` its middle on the page."""
+    """Where each of `squares` lies: its column and row, or on a board of `curves` its middle on the page. On one whose edges meet
+    (`seam`), the place a whole board over or back that is nearest the first of them."""
     laid = (rule or {}).get(LAID) or {}
-    return [laid[at] for at in squares] if laid and all(at in laid for at in squares) else squares
+    if not laid or not all(at in laid for at in squares):
+        return squares
+    spots = [laid[at] for at in squares]
+    if size := rule.get("seam"):
+        spots = [tuple(a - long * round((a - b) / long) for a, b, long in zip(spot, spots[0], size, strict=True)) for spot in spots]
+    return spots
+
+
+def _inside(spots):
+    """Of places on the page, those with others all round them: no half turn about one is empty of the rest."""
+    def open_(at):
+        turns = sorted(math.atan2(v - at[1], u - at[0]) for u, v in spots if (u, v) != at)
+        return max(b - a for a, b in zip(turns, [*turns[1:], turns[0] + 2 * math.pi], strict=True))
+    return [at for at in spots if open_(at) < math.pi - 0.05]
 
 
 def _middle(squares, rule):
-    """(the middle of `squares`, how near it one of them is the one inside the others)."""
+    """(the middle of `squares`, how near it one of them is the one inside the others). Where the lights of typed cells take their
+    number's own (`centre`), that is the one with the rest all round it, wherever the middle of an uneven ring falls."""
     spots = _spots(squares, rule)
+    if spots is not squares and "centre" in rule and len(spots) > 3 and len(inner := _inside(spots)) == 1:
+        return inner[0], 0.1
     return [sum(axis) / len(spots) for axis in zip(*spots)], 0 if spots is squares else 0.1
 
 

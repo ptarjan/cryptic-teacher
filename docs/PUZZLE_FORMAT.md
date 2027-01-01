@@ -144,7 +144,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     refused, and what the app's user types in one goes into the other. Such a square counts as checked. `edgesMatch: "bars"` is a page where the squares either side of a
     bar inside a face do too (Listener 1405: "The link between word and word and between face and face is by duplication of letters in adjoining squares").
     On a `tiles` `board` typed by its points that is the net of another solid, it is the list of the pairs of cells `[[x, y], [x, y]]` that meet once it is folded
-    (Listener 1757's dodecahedron), which the filer works out (`cube.solid_meetings`).
+    (Listener 1757's dodecahedron), which the filer works out (`cube.solid_meetings`), or that stand either side of a thick line
+    where the preamble says their letters are the same (Listener 1655's honeycomb, `seam`).
   - A net's lights may list their own squares (`lightPaths`): rings of a `startHidden` page, each round a square of its own (Listener 1405), or squares named by the
     letters along the edges (Listener 1740, `listed` with `edgeLabels`). The parts then say how the net folds and nothing of the lights' names. An `unclued` light through
     every square, "moving a square at a time", is held to squares that share a side on the cube, over its folded edges as well. Faces the page heads alike, "?", are named
@@ -2128,6 +2129,11 @@ tree.
     straight from spoke to spoke, the first spoke at the top (Listener 3460); every count of `rings` is a multiple of it. A square of
     a ring that is in no light is black. `sectors` is the names printed round the rim. `"arrow": true` prints an arrow outside
     the rim over the first segment, which then stands in the middle at the top (Listener 1556). A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
+    `"spiral": true` is a page whose rings are one spiral, as the groove of a record (Listeners 2892, 3055): the last square of each ring
+    runs on into the first of the ring inside it, the rows end to end are one line of squares from the outside in, and a light that
+    goes on over the top lists its `cells`. Its seen row has `numbers` and `bars` as any barred round grid, a bar before segment 1 being the end of
+    the ring outside it, and no `black`, `turned`, `sides`, `wraps` or `sectors`. In the numbered grid of any round page a black square ends the light
+    round its ring as a bar does (Listener 3018). A clue typed `13e` is clue 13: the letter is that of the light that says how its word goes in (Listener 3055).
     Where the lines of the rings do not meet, `"turned": [0, 1, 0, 2]` is how many columns past the top each ring's first line
     stands: with `rings` [16, 8] and `turned` [0, 1] the inner squares are held at 1, 3 ... 15, that at 15 running over the top.
     A ring may be cut finer than the one outside it (Listener 3656's [26, 26, 13, 13, 26, 26]): of two neighbours one count is a
@@ -2229,11 +2235,19 @@ tree.
       rows. Where a light has a letter more than the squares the page gives it, as it goes in the square for the solver to place, its `cells` are those the page gives,
       and its answer has an `alteration`: a fill gives `answer` as entered and the whole word as `from`.
       The rows and columns of such cells need not say which is beside which: a light that goes round (`startHidden`, `squares` `"light"`) is ordered by where its cells lie.
+      `"seam": [19.2, 19.2]` is such a board whose edges meet (Listener 1655, a honeycomb bent round both ways): how wide and how deep it is, in the units of
+      `points`. A light that goes round its cells may go on over an edge, and `edgesMatch` lists the cells either side of each thick line, which hold the
+      same. A grid whose two sides print a cell twice is typed with the cell once.
     - Two agreeing rows of `listener_boards_eye.tsv` hold the `board` as it is here; its lights are typed as those of a grid of squares.
       A page on one of the last five nets, or whose row has `headings`, `numbers` or `lights`, is filed from `--boards` in place of that
       (`tools/tiled_pages.py`): `<reader>/listener-<n>.json` has the `clues` and the `preamble`, a second and third list's names ending in `-2` and `-3`, and the row has beside
       the `board` its `size` (`[columns, rows]`), `headings` over the lists, and for a numbered grid `numbers` (`{"12": [x, y]}`), with `unclued` (a
       light's name, or its cells) and `lights` (`{"12-down": [[x, y], ...]}`) for one that does not run to the next bar. The lights of `pentagon`, `diamonds`, `isometric` and `circles` are the figure's own.
+      Three rows give no `board`, for `tools/reel_boards.py` works it out, every light going round its number: `"pinwheels": [3, 5, 5, 5, 3]` (Listener 2376),
+      the octagons in each row; `"halved": [7, 7]` with `headings` (Listener 2830), its numbered squares across and down, a light of 7, 8 or 9 letters for one
+      at a corner, at a side or inside, each heading saying how long its words are; `"honeycomb": [12, 12]` (Listener 1655), the columns and rows of squares
+      that are halved. `"embedded": true` beside a `net` of `crossed` also takes a preamble whose words go "in clockwise or anti-clockwise fashion" (Listener 3186).
+      A row may have the `preamble`, where the two typings of the page differ: the words two readers wrote alike.
 - `drawn` is the artwork the paper prints over the grid, behind it or beside it, decoration only: a list of shapes, drawn in its order, in
   squares from the grid's top left corner, x to the right and y down, fractions allowed, below 0 to the left or above. No shape runs more than ten squares
   outside the grid. The checks are `faults` in `tools/drawn_art.py`; the app draws it with `web/app/art.js`, in its own ink and paper, dark schemes too, and in print.

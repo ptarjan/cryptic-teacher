@@ -892,7 +892,7 @@
    "items": {"type": "string", "pattern": "^[t.]+$"}
   },
   "edgesMatch": {
-   "description": "On a `solid` that is a net, the page has the squares either side of each edge of the folded cube hold the same, as its preamble says. Which squares those are is worked out from how the parts lie (tools/cube.py meetings); black ones are left out. \"bars\": so do the squares either side of a bar inside a face (Listener 1405, whose words link so). On a `board` typed by its points, the net of another solid, the pairs of cells [[x, y], [x, y]] that meet once it is folded (a dodecahedron, Listener 1757; tools/cube.py board_faults).",
+   "description": "On a `solid` that is a net, the page has the squares either side of each edge of the folded cube hold the same, as its preamble says. Which squares those are is worked out from how the parts lie (tools/cube.py meetings); black ones are left out. \"bars\": so do the squares either side of a bar inside a face (Listener 1405, whose words link so). On a `board` typed by its points, the net of another solid, the pairs of cells [[x, y], [x, y]] that meet once it is folded (a dodecahedron, Listener 1757), or that lie either side of a thick line where the preamble says their letters are the same (Listener 1655; tools/cube.py board_faults).",
    "anyOf": [
     {"enum": [true, "bars"]},
     {
@@ -1329,6 +1329,14 @@
     },
     "wraps": {
      "description": "`round` only: a radius runs on from the innermost ring to the outermost, as the preamble says (Listener 1125); such a light has its `cells` (tools/puzzle_integrity.py wrapped_faults).",
+     "const": true
+    },
+    "seam": {
+     "description": "`tiles` typed by its `points`: how wide and how deep the board is, in their units, where it goes on over each edge to the opposite one (Listener 1655, a honeycomb bent round a cylinder each way): a light that goes round (`startHidden`) may have cells at both. Beside `edgesMatch`, the cells either side of a line.",
+     "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 1}
+    },
+    "spiral": {
+     "description": "`round` only: the rings are one spiral, as the groove of a record (Listener 2892): the last square of each runs on into the first of the ring inside it, and a light going on over the top has its `cells`.",
      "const": true
     },
     "sides": {

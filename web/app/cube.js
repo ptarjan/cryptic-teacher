@@ -86,5 +86,6 @@ import { S } from "./state.js";
       + "same square of each next diagram; the Page Down and Page Up keys go that way." : "",
     (puz.board || {}).third ? `Lights run three ways: across, down (down to the right) and ${puz.board.third.toLowerCase()} (up to the right). Tap a square again to change way.` : "",
     puz.throughBars ? "A thick stroke in a square's lower right corner is a bar between it and the next layer." : "",
-    puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded " + (Array.isArray(puz.edgesMatch) ? "solid" : "cube") + " too." : "",
+    (puz.board || {}).seam ? "The grid goes on over each edge to the opposite one. A letter typed beside a thick line goes into the cell over the line too."
+      : puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded " + (Array.isArray(puz.edgesMatch) ? "solid" : "cube") + " too." : "",
     puz.edgesMatch === "bars" ? "So does one typed beside a bar inside a face, into the square over the bar." : ""].filter(Boolean);

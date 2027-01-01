@@ -283,10 +283,21 @@ import { signNote } from "./turned.js";
   export const goesRound = (e) => !!S.P.startHidden && !!e.cells
     && (S.P.startHidden.squares !== "light" || (spotsOf(e).near ? e.cells.length > 2
       : e.cells.some((c) => c.x !== e.cells[0].x) && e.cells.some((c) => c.y !== e.cells[0].y)));
+  // The widest turn about one place with none of the others in it.
+  function widestGap(at, cells) {
+    const turns = cells.filter((c) => c !== at).map((c) => Math.atan2(c.v - at.v, c.u - at.u)).sort((a, b) => a - b);
+    return Math.max(...turns.map((a, i) => (i + 1 < turns.length ? turns[i + 1] : turns[0] + 2 * Math.PI) - a));
+  }
   // Where the squares of a light lie, { x, y, u, v }: their columns and rows, or, on a board of `curves`, whose rows and columns
   // say nothing of which is beside which, their middles on the page. `mid` is the middle of them all, and one so `near` it is inside the others.
   function spotsOf(e) {
     const { middle } = boardOf(S.P) || {}, cells = e.cells.map(({ x, y }) => { const [u, v] = middle ? middle(x, y) : [x, y]; return { x, y, u, v }; });
+    // On a board whose edges meet (`seam`), the place a whole board over or back that is nearest the first of them.
+    const seam = middle && S.P.board.seam, near = (a, b, long) => a - long * Math.round((a - b) / long), [{ u, v }] = cells;
+    if (seam) cells.forEach((c) => { c.u = near(c.u, u, seam[0]); c.v = near(c.v, v, seam[1]); });
+    // Where lights of typed cells take their number's own (`centre`), the one with the rest all round it is the middle of an uneven ring.
+    const inner = middle && S.P.startHidden.centre && cells.length > 3 ? cells.filter((c) => widestGap(c, cells) < Math.PI - 0.05) : [];
+    if (inner.length === 1) return { cells, mid: [inner[0].u, inner[0].v], near: 0.1 };
     return { cells, mid: ["u", "v"].map((k) => cells.reduce((sum, c) => sum + c[k], 0) / cells.length), near: middle ? 0.1 : 0 };
   }
   // How many of its squares go round: a square in the middle is on no side of the others.

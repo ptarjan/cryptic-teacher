@@ -20,22 +20,26 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
   // columns past the top each ring's first line stands. Under an `arrow` the first segment stands in the middle at the
   // top. A `numberRing` is one more ring outside row 0, row -1 here, and no row of the puzzle.
   // With `sides` each ring line runs straight from spoke to spoke, so many of them, the first at the top. `centre` is what the
-  // page has inside the innermost ring: how `deep` in radius, and its `fill`.
-  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow, sides, centre }) {
+  // page has inside the innermost ring: how `deep` in radius, and its `fill`. On a `spiral` each ring runs on into the
+  // one inside it, as the groove of a record does, and black fills what is left of the outer circle and the inner.
+  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow, sides, centre, spiral }) {
     const turn = 2 * Math.PI / cols;
     const from = arrow ? -turn / 2 : 0;
     const wide = Array.from({ length: rows }, (_, y) => (rings ? cols / rings[y] : 1));
     // The hole in the middle is as big as the narrowest square needs.
-    const hole = centre ? centre.deep : Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
+    const label = centre ? centre.deep : Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
+    const hole = label + (spiral ? 1 : 0);   // where the innermost ring begins
     if (numberRing) wide[-1] = 1;
     const rim = hole + rows + (numberRing ? 1 : 0);
     const mid = rim + (sectors.length || arrow ? NAME_ROOM : EDGE);
     const spoke = sides && Math.PI / sides;   // half the angle from one spoke to the next
     const point = (r, a) => {
+      if (spiral) r -= a / (2 * Math.PI);
       if (sides) r *= Math.cos(spoke) / Math.cos((a + 4 * Math.PI) % (2 * spoke) - spoke);
       return [mid + r * Math.sin(a), mid - r * Math.cos(a)];
     };
     const arc = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => point(r, a + (b - a) * i / n));
+    const circle = (r) => Array.from({ length: 97 }, (_, i) => point(r + i / 96, i * Math.PI / 48));   // of a spiral's page
     const first = (x, y) => {
       const past = (turned || [])[y] || 0;
       return (x - (x - past + cols) % wide[y] + cols) % cols;
@@ -46,7 +50,9 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
       // Where [columns clockwise from the top, rings in from row 0's outer edge] stands (`drawn`).
       place: (x, y) => point(hole + rows - y, from + x * turn),
       has: (x, y) => first(x, y) === x,
-      fills: centre && centre.deep ? [{ points: arc(hole, 0, 2 * Math.PI, 96), fill: centre.fill || "paper" }] : [],
+      fills: spiral ? [[hole + rows, hole + rows], [hole, label]].map(([winds, r]) => (
+        { points: [...arc(winds, 0, 2 * Math.PI, 96), ...circle(r).reverse()], fill: "black" }))
+        : centre && centre.deep ? [{ points: arc(hole, 0, 2 * Math.PI, 96), fill: centre.fill || "paper" }] : [],
       square(x, y) {
         const out = hole + rows - y, a = from + x * turn, b = a + wide[y] * turn, n = ARC * wide[y];
         const across = (out - 0.5) * (b - a), outline = { t: arc(out, a, b, n), r: [point(out, b), point(out - 1, b)],
@@ -64,6 +70,7 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
         };
       },
       step(x, y, dx, dy) {
+        if (dx && spiral) return [(x + dx + cols) % cols, y + Math.floor((x + dx) / cols)];
         if (dx) return [(x + dx * wide[y] + cols) % cols, y];
         return wide[y + dy] ? [first(x, y + dy), y + dy] : [x, y + dy];
       },

@@ -16,10 +16,13 @@ from collections import Counter
 
 import groups
 import nets
+import reel_boards
 import ring_lights
 import tiles
 
-READ_ONLY = {"headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron"}
+#: The boards of reel_boards.py, by the key a row types each as, and what `startHidden` says of its lights beside the way round.
+REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
+READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron"}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
 
@@ -92,13 +95,14 @@ def pentagons(clues, preamble, grid, cols, rows):
 
 def embedded(clues, preamble, grid, cols, rows):
     """A numbered square in each octagon of a `crossed` net, four hexagons about it: one letter of its word goes in the
-    square, which one the solver finds, and the rest clockwise round it (`startHidden`), as the preamble must say."""
+    square, which one the solver finds, and the rest clockwise round it, or either way (`startHidden`), as the preamble must say."""
     import ring_lights
-    if not re.search(r"\bwritten\s+clockwise\b", preamble, re.IGNORECASE):
+    either = re.search(r"\bentered\s+in\s+order\s+in\s+clockwise\s+or\s+anti-?clockwise\s+fashion\b", preamble, re.IGNORECASE)
+    if not either and not re.search(r"\bwritten\s+clockwise\b", preamble, re.IGNORECASE):
         raise Held("the preamble does not say the letters are written clockwise")
     wide, deep = cols // 2, rows // 2
     same_names(clues, [str(n) for n in range(1, wide * deep + 1)])
-    rule = {"squares": "compass", "centre": "any", "way": "clockwise"}
+    rule = {"squares": "compass", "centre": "any", **({} if either else {"way": "clockwise"})}
     entries, labels = [], [[""] * cols for _ in range(rows)]
     for n in range(1, wide * deep + 1):
         j, i = divmod(n - 1, wide)
@@ -109,6 +113,46 @@ def embedded(clues, preamble, grid, cols, rows):
     rule.update(ring_lights.said(preamble, {"sidesSpell": len(ring_lights.sides(laid))}))
     square = ring_lights.word_square(laid)
     return {"startHidden": rule, "squareLabels": labels, "entries": entries, **({"unclued": [square]} if square else {})}
+
+
+def reels(clues, preamble, grid, made):
+    """A light round each shape of a board of reel_boards.py (REELS), the cell its number is printed in the last of its cells. The clues are
+    known by the page's own names for the lights. `headings` are the titles over its lists, which each say how long their words are:
+    "Corners (7 letters)"."""
+    kind, lights = made["kind"], made["lights"]
+    same_names(clues, lights)
+    rule = round_rule(preamble, **REELS[kind])
+    cols, rows = made["size"]
+    laid = ring_lights.rule_of({"startHidden": rule, "board": made["board"]})
+    entries, labels = [], [[""] * cols for _ in range(rows)]
+    for n, (name, cells) in enumerate(lights.items(), 1):
+        entries.append(light(n, "across", ring_lights.clockwise(cells, laid), worded(clues[name]), **({} if name == str(n) else {"label": name})))
+        if name.isdigit():
+            x, y = cells[-1]
+            labels[y][x] = name
+    if odd := [name for name, cells in lights.items() if clues[name][1] and total(clues[name][1]) != len(cells)]:
+        raise Held(f"clue {odd[0]} counts {clues[odd[0]][1]} letters, and its light has {len(lights[odd[0]])} cells")
+    lists = []
+    for head in grid.get("headings") or ():
+        long = re.search(r"\((\d+) letters\)", head)
+        lists.append({"heading": head, "lights": [f"{n}-across" for n, name in
+                                                 sorted((n, name) for n, name in enumerate(lights, 1) if long and len(lights[name]) == int(long[1]))]})
+    if lists and sorted(len(g["lights"]) for g in lists) != sorted(Counter(map(len, lights.values())).values()):
+        raise Held("the headings do not say how long the words under each are, a length for each")
+    return {**({"clueGroups": lists} if lists else {}), "startHidden": rule, "squareLabels": labels, "entries": entries, **({"edgesMatch": made["met"]} if made.get("met") else {})}
+
+
+def reel_board(grid):
+    """{"kind", "board", "size", "lights", "met"} of a row that types one of REELS, or None."""
+    for kind in REELS:
+        if kind in grid:
+            try:
+                board, lights, *met = getattr(reel_boards, kind)(grid[kind])
+            except (ValueError, TypeError) as why:
+                raise Held(f"`{kind}`: {why}") from None
+            size = board.pop("size")
+            return {"kind": kind, "board": board, "size": size, "lights": lights, "met": met[0] if met else None}
+    return None
 
 
 def rounds(clues, preamble, grid, cols, rows, typed_labels):
@@ -144,7 +188,10 @@ def rounds(clues, preamble, grid, cols, rows, typed_labels):
 
 
 def without_headings(preamble, heads):
-    """`preamble` without the lines that are headings of the clue lists: one reader types them there, one with the clues."""
+    """`preamble` without the lines that are headings of the clue lists, or all of them in a row at its end: one reader types them
+    there, one with the clues."""
+    if heads:
+        preamble = preamble.removesuffix(" " + " ".join(heads))
     return "\n".join(line for line in preamble.split("\n") if line.strip().rstrip(":") not in heads)
 
 
@@ -351,7 +398,7 @@ FORMS = {"pentagon": pentagons, "diamonds": diamonds, "isometric": isometric, "c
 
 def takes(grid):
     """Whether a reading of a `tiles` board is filed here, its lights being the board's or its numbers', and not a square grid's."""
-    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron"} & set(grid))
+    return grid.get("net") in {"diamonds", "isometric", "circles", "shield", "dome"} or bool({"headings", "numbers", "lights", "embedded", "triangles", "rounds", "dodecahedron", *REELS} & set(grid))
 
 
 #: The one net of a dodecahedron the page prints, as (face, the way its next lies, next): 2 hangs under 1, 2 to 6 stand in a row with their
@@ -543,8 +590,8 @@ def triangles(clues, preamble, grid, labels):
 def tiled_puzzle(typed, grid):
     """(the attributes and entries of the page, None), or (None, why it is held). `typed` {reader: {"clues", "labels", "preamble"}}."""
     import file_typed_pages   # which imports typed_boards, which imports this module
-    said = {name: without_headings(t["preamble"], grid.get("rounds") or ()) for name, t in typed.items() if t.get("preamble")}
-    preamble, _ = file_typed_pages.preamble_of(None, said)
+    said = {name: without_headings(t["preamble"], grid.get("rounds") or grid.get("headings") or ()) for name, t in typed.items() if t.get("preamble")}
+    preamble = grid.get("preamble") or file_typed_pages.preamble_of(None, said)[0]
     if not preamble:
         return None, "held: the typed preambles do not agree, or none is typed"
     lists = [list(t["clues"]) for t in typed.values()]
@@ -564,7 +611,11 @@ def tiled_puzzle(typed, grid):
     made = triangle_board(grid["triangles"])[0] if "triangles" in grid else {}
     if "dodecahedron" in grid:
         made = dodecahedron_board((grid["dodecahedron"] or {}).get("ways") or {})[0]
-    grid = {**grid, **made}
+    try:
+        reel = reel_board(grid)
+    except Held as why:
+        return None, f"held: {why}"
+    grid = {**grid, **made, **({**reel["board"], "size": reel["size"]} if reel else {})}
     size = grid.get("size") or (SIZED[grid["net"]](grid) if grid.get("net") in SIZED else None)
     if not size:
         return None, "held: the row does not say the `size` of its grid, [columns, rows]"
@@ -579,6 +630,8 @@ def tiled_puzzle(typed, grid):
             body = triangles(clues, preamble, grid, labels)
         elif "dodecahedron" in grid:
             body = dodecahedron(clues, preamble, grid)
+        elif reel:
+            body = reels(clues, preamble, grid, reel)
         elif "rounds" in grid:
             body = rounds(clues, preamble, grid, cols, rows, [labels, *others])
         else:

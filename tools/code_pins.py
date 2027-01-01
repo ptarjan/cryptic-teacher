@@ -1155,6 +1155,10 @@ STANDS = {
     # preamble says so
     "064bcb8e5de8ff41": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
     "6d7720658d4e16dd": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
+    # Spirals, a ring cut by one black square, boards whose edges meet (seam) and nets with loose clues: asked only of a
+    # typed page whose grid reading has those keys, which no scan's has. Reasoned, not measured on kept results.
+    "4ca5b6510c2d871b": "10934f293394e477",  # the readKey: laptop_ocr.read_key, warm_first
+    "88b239ada5a340cc": "6a782a1b2cb42bb1",  # file_gale_listener's join_key
 }
 
 

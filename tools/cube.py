@@ -249,7 +249,8 @@ def alike(puzzle):
 
 #: A preamble that says the squares along the folded cube's edges hold the same.
 MATCH_SAID = re.compile(r"\bedges?\b[^.]*\b(?:same|match\w*|identical|coincide\w*|agree\w*)\b|\b(?:same|match\w*|identical|coincide\w*|agree\w*|duplicat\w*)\b[^.]*"
-                        r"\b(?:edges?|borders?|adjoining|adjacent)\b|\bborders?\b[^.]*\bsame\b", re.IGNORECASE)
+                        r"\b(?:edges?|borders?|adjoining|adjacent)\b|\bborders?\b[^.]*\bsame\b|"
+                        r"\bon\s+either\s+side\s+of\s+each\s+common\s+side\b[^.]*\bare\s+the\s+same\b", re.IGNORECASE)
 
 
 def net_faults(puzzle):
@@ -327,6 +328,6 @@ def _match_faults(puzzle):
 
 def unlike(puzzle, held):
     """[why] for each two meeting squares of `held` ({square (y, x): letters}) that hold different ones."""
-    return [f"squares {(a[1], a[0])} and {(b[1], b[0])} meet when the net is folded, or over a bar, and hold {held[a]} and {held[b]}"
+    return [f"squares {(a[1], a[0])} and {(b[1], b[0])} meet when the net is folded, or over a bar or a thick line, and hold {held[a]} and {held[b]}"
             for a, others in sorted(alike(puzzle).items()) for b in sorted(others)
             if a < b and a in held and b in held and held[a] != held[b]]

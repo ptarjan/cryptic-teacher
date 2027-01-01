@@ -1604,7 +1604,7 @@ def board_faults(puzzle):
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
     if board["shape"] == "tiles":
         return tiles.faults(puzzle)
-    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre", "wraps"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
+    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre", "wraps", "spiral"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
@@ -1638,6 +1638,9 @@ def board_faults(puzzle):
         out.append("a centre that is filled, and has no depth")
     if "wraps" in board:
         out += wrapped_faults(puzzle, lights)
+    spiral = "spiral" in board
+    if spiral and (set(board) - {"shape", "spiral", "centre"} or puzzle.get("drawn")):
+        out.append("a spiral has as many squares in each ring, and nothing drawn or printed round it")
 
     def held(x, y):
         return ring_lights.held(board, cols, x, y)
@@ -1661,7 +1664,9 @@ def board_faults(puzzle):
                 continue   # from the innermost ring on to the outermost
             if not (0 <= y < rows and 0 <= v < rows):
                 continue
-            if e["direction"] == "across" and (u, v) != ((held(x, y) + way * (cols // rings[y])) % cols, y):
+            if spiral and e["direction"] == "across" and y * cols + x + 1 == v * cols + u:
+                continue   # along the spiral, from one ring on into the next
+            if e["direction"] == "across" and (spiral or (u, v) != ((held(x, y) + way * (cols // rings[y])) % cols, y)):
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) is not the next square of its ring")
             if e["direction"] == "down" and v - y != 1:
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) does not go straight in")

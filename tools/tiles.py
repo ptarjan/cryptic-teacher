@@ -19,7 +19,7 @@ TOUCH = 0.02  # how far apart two typed sides may lie and still be one (web/app/
 #: The keys of each net beyond `shape`, `net` and `bars`, those it cannot do without first. "" is a board typed by corners, and
 #: "curves" one typed by the curves its cells lie between.
 KEYS = {"crossed": ((), ("numberSide", "rim")), "bricks": (("offsets",), ("width",)), "web": (("sides",), ()),
-        "skew": (("lean",), ()), "pentagon": ((), ()), "halves": ((), ("cut",)), "": (("points", "cells"), ()), "curves": (("curves", "cells"), ()), **nets.KEYS}
+        "skew": (("lean",), ()), "pentagon": ((), ()), "halves": ((), ("cut",)), "": (("points", "cells"), ("seam",)), "curves": (("curves", "cells"), ()), **nets.KEYS}
 HALVES = {"/": ([(0, 0), (1, 0), (0, 1)], [(1, 0), (1, 1), (0, 1)]),
           "\\": ([(0, 0), (1, 1), (0, 1)], [(0, 0), (1, 0), (1, 1)]),
           "down": ([(0, 0), (.5, 0), (.5, 1), (0, 1)], [(.5, 0), (1, 0), (1, 1), (.5, 1)]),
@@ -156,7 +156,13 @@ def size_fault(board, cols, rows):
 
 def follows(board, has, a, b, ring=False):
     """Whether cell `b` comes after `a` in a light: they share a side, or the net has a rule of its own (nets.steps). In a light
-    that goes round to where it began (`ring`) it is enough that they touch at a corner."""
+    that goes round to where it began (`ring`) it is enough that they touch at a corner, and it goes on over the board's edge to
+    the other where they meet (`seam`)."""
+    if ring and "seam" in board:
+        wide, deep = board["seam"]
+        rest = {k: v for k, v in board.items() if k != "seam"}
+        return any(follows(rest, {a: has[a], b: [(x + i * wide, y + j * deep) for x, y in has[b]]}, a, b, ring)
+                   for i in (0, -1, 1) for j in (0, -1, 1))
     own = nets.steps(a, b, board)
     if own is not None or shared(has[a], has[b]):
         return own is not False
@@ -173,6 +179,8 @@ def _typed_faults(board, cols, rows):
     if lost := sorted({n for n in used if n >= len(board["points"])}):
         return [f"no point {lost[0]} among {len(board['points'])}"]
     out = [f"point {n} is no cell's corner" for n in range(len(board["points"])) if n not in used]
+    if "seam" in board and any(abs(max(q[k] for q in board["points"]) - min(q[k] for q in board["points"]) - board["seam"][k]) > TOUCH for k in (0, 1)):
+        out.append("a board whose edges meet (`seam`) is as wide and as deep as it says")
     seen, cells = set(), typed(board)
     for (x, y), points in cells:
         if not (0 <= x < cols and 0 <= y < rows):

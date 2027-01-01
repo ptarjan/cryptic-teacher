@@ -72,6 +72,16 @@ main(async () => {
   check(linesOffered(S.P.entries[1], pair).length === 1 && !linesOffered(S.P.entries[1], S.P).length
     && offGridEntries(pair)[0].among.length === 2, "a light is told the clues it may answer");
 
+  // One spiral: each ring runs on into the next, and black fills what is left of the outer circle and the inner.
+  S.P = { id: "round-3", dimensions: { rows: 2, cols: 4 }, lightPaths: "line", board: { shape: "round", spiral: true, centre: { deep: 1 } },
+    squareLabels: [["1", "", "", ""], ["", "", "", ""]],
+    entries: [light(1, "across", at(0, 0), 8, [0, 1].flatMap((y) => [0, 1, 2, 3].map((x) => at(x, y))))] };
+  buildModel();
+  check(walk(3, 0, RIGHT, LEFT, LEFT) === "0,1 3,0 2,0" && walk(3, 1, RIGHT) === "edge" && walk(0, 0, LEFT) === "edge",
+        "right goes on along the spiral, to its end");
+  const groove = boardOf(S.P), from = (x, y) => Math.hypot(...groove.square(x, y).at.map((v) => v - groove.width / 2));
+  check(from(0, 0) > from(3, 0) && from(3, 0) > from(0, 1), "and winds in as it goes");
+
   S.P = { id: "diamond-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", board: { shape: "diamond" },
     bars: ["r..", "...", "..."], squareLabels: [["1", "", ""], ["", "", ""], ["", "", ""]],
     entries: [0, 1, 2].map((y) => light(y + 1, "across", at(0, y), 3)) };
