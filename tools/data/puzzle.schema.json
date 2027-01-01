@@ -674,6 +674,14 @@
        "description": "An `edge` page whose clues stand under the row or column their answers begin in: one that does not fit goes on at the start of the next row or column (Listener 4175), with `wraps` from the last to the first too.",
        "const": true
       },
+      "barsCounted": {
+       "description": "An `edge` page whose solver adds bars to those printed, each label saying how many its row or column has in all and whether it is entered in reverse, `b [6] (rev)`; the counts of a line fill it (Listener 3372).",
+       "const": true
+      },
+      "crosses": {
+       "description": "An `edge` page whose first list names no line: a clue for each two diagonal strokes `drawn` across each other, with a word along each (Listener 3372).",
+       "const": true
+      },
       "fault": {
        "description": "An `either` page whose clues are of another grid, a row deeper, that breaks along one column (from 0), the part left of it going up a row (Listener 4122). `words`: the preamble's for it; `pairs`: the letters of that column in each row before the break, one or two; `spells`: the phrase whose last word is the first letters of the pairs and one letter more.",
        "type": "object",

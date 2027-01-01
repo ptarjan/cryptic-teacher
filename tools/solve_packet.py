@@ -506,6 +506,11 @@ def edge_said(puzzle):
                        if "rowClash" in said else []),
                      *(["In the squares the preamble says have clashes the across and the down answer put different letters: write both there, as \"A/BC/D\"."]
                        if "clashes" in said else []),
+                     *(["The number in square brackets after a line's name is how many bars its row or column has, those printed among them. Its counts are of "
+                        "the parts that fill it from end to end: give all its letters, for a line marked (rev) from its last square to its first."]
+                       if "barsCounted" in said else []),
+                     *(["The clues of the first list name no line: each has two answers, one along each of two strokes that cross. Give the longer, then the shorter, run together."]
+                       if "crosses" in said else []),
                      *parts, "Where one line has several answers, give them run together as they stand in the grid."])
 
 

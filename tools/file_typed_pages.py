@@ -4332,7 +4332,7 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
 
 #: A line of a reader's .loose file: "- [b] the clue (6)", "= the line" or "# a title"; "- <4-across> the clue (5)" for
 #: one the page prints under 4 Across's clue.
-LOOSE = re.compile(r"^([-=#])\s*(?:<(\d+-(?:across|down))>\s*)?(?:\[([^\]]+)\]\s*)?(.+)$")
+LOOSE = re.compile(r"^([-=#])\s*(?:<(\d+-(?:across|down))>\s*)?(?:\[((?:[^\[\]]|\[\d+\])+|[^\]]+)\]\s*)?(.+)$")    # a label may have a figure in brackets of its own, "[b [6] (rev)]" (Listener 3372)
 
 
 #: A title over the lists of one diagram of several, by its number: "CLUES I".
@@ -7874,7 +7874,7 @@ def bars_printed(way, squares_named, barred):
     """Whether the bars typed of a page with no light's clue are its print and stay on it: its `way` is one that prints them, or its
     clues name squares and nothing says its bars are the solver's (`barred`)."""
     import open_grid
-    return way in open_grid.PRINTED_BARS or squares_named and not barred
+    return way in open_grid.PRINTED_BARS or "bars-counted" in way.split() or squares_named and not barred
 
 
 def lowered_as_typed(preamble, said):

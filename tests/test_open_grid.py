@@ -564,6 +564,29 @@ def test_each_row_has_one_square_where_its_answers_clash_and_both_letters_go_in(
     assert "takes several letters" in full_squares._left_empty({**grant, "openGrid": {"way": "edge", "order": "any", "wraps": True}}, laid)[1]
 
 
+def test_a_label_counts_the_bars_of_its_line_and_says_whether_it_is_entered_in_reverse():
+    """Listener 3372: the printed bars stand beside those to add, and the first clues are to strokes drawn across each other."""
+    loose = [{"label": "(i)", "clue": {"text": "Two words"}},
+             *({"label": f"{name} [{n}]{rev}", "clue": {"text": name, "enumeration": count}} for name, n, rev, count in (
+                 ("1", 0, "", "3"), ("2", 1, " (rev)", "2;1"), ("3", 0, "", "3"), ("a", 1, "", "1;2"), ("b", 0, "", "3"), ("c", 1, " (rev)", "2;1")))]
+    assert typed.bars_printed("edge printed bars-counted", False, True)
+    body, why = typed.open_puzzle(["r..", "...", ".r."], {}, {}, "Add bars.", ("Add bars", "edge printed bars-counted crosses"), settled=loose)
+    assert why is None and body["bars"] == ["r..", "...", ".r."]
+    p = {"dimensions": {"cols": 3, "rows": 3}, **body, "barsToAdd": True, "preamble": "Add bars.",
+         "edgeLabels": {"top": {"labels": ["1", "2", "3"]}, "left": {"labels": ["a", "b", "c"]}},
+         "drawn": [{"points": [[0.5, 0.5], [2.5, 2.5]]}, {"points": [[2.25, 0.75], [0.75, 2.25]]}]}
+    assert open_grid.faults(p) == []
+    rows, right = ["ABC", "DEF", "GHI"], ["AEIGEC", "ADG", "HEB", "CFI", "ABC", "DEF", "IHG"]
+    assert open_grid.faults(filled(p, rows, right)) == []
+    assert "BEH does not fill BEH in reverse" in open_grid.faults(filled(p, rows, [*right[:2], "BEH", *right[3:]]))[0]
+    assert "do not read along the strokes" in open_grid.faults(filled(p, rows, ["AEICEF", *right[1:]]))[0]
+    changed = lambda k, **more: {**p, "offGrid": [{**line, **more} if i == k else line for i, line in enumerate(p["offGrid"])]}
+    assert "counts 0 bars, and 1 are printed" in open_grid.faults(changed(4, label="a [0]"))[0]
+    assert "come to 2, and its line has 3" in open_grid.faults(changed(5, clue={"text": "b", "enumeration": "2"}))[0]
+    assert "says no count of bars" in open_grid.faults(changed(5, label="b"))[0]
+    assert "two strokes `drawn` across each other" in open_grid.faults({**p, "drawn": p["drawn"][:1]})[0]
+
+
 def test_an_edge_page_counts_the_squares_where_its_answers_clash():
     """Listener 4252: "seven blank cells and three cells containing clashes", an across answer reading one letter of each clash and a down one the other."""
     words = "have two blank cells and two cells containing clashes"

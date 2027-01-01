@@ -1037,6 +1037,10 @@ whose across list names no row, each answer reading along any of them, beside a 
 rows) each list is read in, for a page of two diagrams (Listener 3045), filed as one grid with black squares between them. In a
 solved puzzle the answers of one name read in their line and share no square (`open_grid.edge_faults`), and where the preamble says each of its
 clues yields a line of entries (Listener 3160) a line's answer is its whole row or column (`open_grid.whole_lines`); the app lights the whole line.
+`"barsCounted": true` is a page where the solver adds bars to those printed (`barsToAdd` beside `bars`) and each label says how many its row or
+column has in all, and whether it is entered in reverse, "b [6] (rev)"; the counts of a line's parts fill it, and so does its `solution` (Listener 3372).
+`"crosses": true` beside it is a first list that names no line, a clue for each two diagonal strokes `drawn` across each other, whose `solution` is the word along
+the longer and then the one along the shorter (`open_grid.cross_faults`). Their words in `listener_open_eye.tsv` are `bars-counted` and `crosses`.
 `"rowClash": {"words": ..., "reads": ...}` is a page each of whose rows has one square where its across and its down answers put
 different letters, both written there (Listener 4019), beside a `fullSquares` grant: `words` is the preamble's for it and `reads` what those
 letters say along the rows. A solved one has one such square a row, the same turned half round, and every row and column is its answers
