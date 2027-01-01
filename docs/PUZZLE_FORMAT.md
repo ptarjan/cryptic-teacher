@@ -662,6 +662,10 @@ listed after its clue ("(11, 8, 19, 4, 11)", Listener 1536), the item has `"spre
 for each letter. Each light is listed as often as it has squares, and in a solved puzzle the lines' letters are the
 lights' (`puzzle_integrity.spread_faults`). The radii cross nothing, and a light the lines give a letter for each
 square counts as checked (`groups.crossing_nothing`). The reading of the grid says `"spread": true`.
+A round page cut into named sectors, each with its squares lettered alike, may clue a sector's lights in one paragraph under the letters
+each fills ("A: bpfmek chqaldn goij", (6;7;4), Listener 2746). Each run of letters is then a `listed` light whose `route` has the sector before every letter ("Ab Ap Af"),
+as `squareLabels` has, `board.sectors` names the sectors, and each paragraph is a line with that many `answers`, which its lights name. Its seen row has
+`"sectors": ["C", "B", ...]`, `"coded": ["abcd", "efgh", ...]` (one sector's letters, ring by ring from the outermost in), and may have `headings` and `hub`, the word in the middle.
 
 Where a round number puzzle prints its clues for the squares two lights share, and none for a light ("A3 k", Listener
 4010), each is a `noAnswer` line labelled as printed. The reading of the grid says `"crossings": true`, and each line's

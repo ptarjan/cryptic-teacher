@@ -195,5 +195,43 @@ def test_a_count_that_ends_in_its_words_stays_in_the_clue():
     assert file_typed_pages.in_the_words(("A familiar pair", "25")) == ("A familiar pair", "25")
 
 
+def coded_page(**changed):
+    """Two sectors of five lettered squares, two lights to each, and one clue with no number; its second reader typed the
+    headings of the lists after the preamble."""
+    clues = {"n": {"clue": "Crazed animal in a hurry", "enum": "3;2"}, "s": {"clue": "Stop it going up", "enum": "2;3"},
+             "unnumbered-1": {"clue": "Fastens", "enum": "4"}}
+    page = {"clues": clues, "labels": {"n": "N: eab cd", "s": "S: da bec"}, "preamble": "Answers go in letter by letter."}
+    grid = {"rings": [4, 4, 2], "sectors": ["N", "S"], "coded": ["ab", "cd", "e"], "bars": {"0": [1, 3]},
+            "headings": ["HALVES", "RING 2"], "hub": "SUN", **changed}
+    return {"one": page, "two": {**page, "preamble": page["preamble"] + " HALVES RING 2"}}, grid
+
+
+def test_lights_spelled_out_by_the_letters_of_one_sector():
+    typed, grid = coded_page()
+    body, why = typed_boards.board_puzzle(typed, [grid, grid])
+    assert why is None, why
+    assert body["lightPaths"] == "listed" and body["preamble"] == "Answers go in letter by letter."
+    assert body["squareLabels"] == [["Na", "Nb", "Sa", "Sb"], ["Nc", "Nd", "Sc", "Sd"], ["Ne", "", "Se", ""]]
+    assert [(e["route"], e["clue"]["lines"]) for e in body["entries"]] == [("Ne Na Nb", [1]), ("Nc Nd", [1]), ("Sd Sa", [2]), ("Sb Se Sc", [2])]
+    assert body["entries"][0]["cells"] == [{"x": 0, "y": 2}, {"x": 0, "y": 0}, {"x": 1, "y": 0}]
+    assert [(line.get("heading"), line.get("label"), line.get("answers")) for line in body["offGrid"]] == [
+        ("HALVES", "N", 2), (None, "S", 2), ("RING 2", None, None)]
+    assert body["bars"][0] == ".r.r" and [len(u["cells"]) for u in body["unclued"]] == [4, 4, 2]
+
+
+def test_coded_lights_that_do_not_fill_their_sector_are_held():
+    for changed, said in (({"coded": ["ab", "cd", "a"]}, "a letter for each square"), ({"sectors": ["N", "E"]}, "sector E"),
+                          ({"headings": ["HALVES"]}, "`headings` are two"), ({"wraps": True}, "says nothing of wraps")):
+        typed, grid = coded_page(**changed)
+        body, why = typed_boards.board_puzzle(typed, [grid, grid])
+        assert body is None and said in why, why
+    for reader, labels, said in (("one", {"n": "N: eab ca", "s": "S: da bec"}, "sector N one list"), (None, {"n": "N: eab ca", "s": "S: da bec"}, "fill each"),
+                                 (None, {"n": "N: ea bcd", "s": "S: da bec"}, "clue N counts")):
+        typed, grid = coded_page()
+        typed = {name: {**t, "labels": labels} if reader in (None, name) else t for name, t in typed.items()}
+        body, why = typed_boards.board_puzzle(typed, [grid, grid])
+        assert body is None and said in why, why
+
+
 if __name__ == "__main__":
     _calls.run(globals())

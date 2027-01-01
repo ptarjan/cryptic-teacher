@@ -227,11 +227,12 @@ def ring_puzzle(rows, numbers, clues, rule, preamble=None):
 #: but where the board or its row says the lights itself, tools/tiled_pages.py files the page from --boards.
 #:
 #: A round grid whose clues each list their squares says `rings`, `black` and `listed`, the letters of its sectors
-#: clockwise from the top, or what its rings and sectors are called (listed_round).
+#: clockwise from the top, or what its rings and sectors are called (listed_round). One whose lights are spelled out by the
+#: letters of one sector's squares says `rings`, `sectors` and `coded` (coded_round).
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
               "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings",
-              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists", "listed", "spiral"}
+              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists", "listed", "spiral", "coded", "hub"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -615,6 +616,76 @@ def listed_round(typed, grid):
     return ({**body, "board": {"shape": "round", "rings": rings}} if body else None), why
 
 
+def coded_round(typed, grid):
+    """(the attributes and entries of a page with a round grid cut into named sectors, each with its squares lettered alike,
+    None), or (None, why it is held). `sectors` has the sectors' names, clockwise from the top, and `coded` the letters of
+    one sector's squares, a string for each ring from the outermost in. A lettered clue is a sector's: its label lists, a
+    string of those letters to each, the squares its answers fill, and its words clue them all (Listener 2746's "A: bpfmek
+    chqaldn goij", 6;7;4). Each string is a light and each such clue a line with that many `answers`. A clue with no number
+    is a line that no light names, and every ring is a light the page clues nowhere. `headings` are two, over the sectors'
+    clues and over those with no number, and a reader may have typed them after the preamble; `hub` is the word in the middle."""
+    rings, sectors, coded = grid["rings"], grid.get("sectors") or [], grid["coded"]
+    if extra := sorted(set(grid) - {"rings", "sectors", "coded", "bars", "centre", "headings", "hub", "clues", "preamble", "doc"}):
+        return None, f"held: a `coded` round grid says nothing of {extra[0]}"
+    letters, cols = "".join(coded), rings[0]
+    if not sectors or len(set(sectors)) != len(sectors) or len(set(letters)) != len(letters) or [len(ring) * len(sectors) for ring in coded] != rings:
+        return None, "held: `coded` is a letter for each square of one of the `sectors`, ring by ring from the outermost in"
+    codes = {}
+    for name, t in typed.items():
+        for k, label in (t.get("labels") or {}).items():
+            said = re.fullmatch(r"(\w+)\s*[:.]?\s+([a-z]+(?:\s+[a-z]+)*)", label or "")
+            if said and said[1] in sectors and said[1].lower() == k.lower():
+                codes.setdefault(said[1], {})[name] = said[2].split()
+    if odd := [s for s in sectors if len(codes.get(s, ())) != len(typed) or len(set(map(tuple, codes[s].values()))) != 1]:
+        return None, f"held: the readers do not give sector {odd[0]} one list of its lights' squares"
+    codes = {s: next(iter(said.values())) for s, said in codes.items()}
+    if odd := [s for s in sectors if sorted("".join(codes[s])) != sorted(letters)]:
+        return None, f"held: the lights of sector {odd[0]} do not fill each of its squares once"
+    heads = grid.get("headings") or []
+    if heads and (len(heads) != 2 or not all(heads)):
+        return None, "held: `headings` are two, over the sectors' clues and over those with no number"
+    last = re.compile(r"\s+" + r"\s+".join(map(re.escape, " ".join(heads).split())) + r"\s*$") if heads else None
+    typed = {name: {**t, "preamble": last.sub("", t["preamble"])} if last and t.get("preamble") else t for name, t in typed.items()}
+    bare = {name: {**t, "labels": {k: v for k, v in (t.get("labels") or {}).items() if k.upper() not in codes}} for name, t in typed.items()}
+    clues, preamble, why = board_words(bare, {k: v for k, v in grid.items() if k not in ("coded", "sectors", "headings", "hub")})
+    if why:
+        return None, why
+    keys = {k.upper(): k for k in clues if not k.startswith("unnumbered-")}
+    if set(keys) != set(sectors) or None in clues.values():
+        return None, f"held: the clues are not one for each sector and some with no number: {sorted(set(keys) ^ set(sectors))}"
+    apiece, wide = cols // len(sectors), [cols // n for n in rings]
+    at = {letter: (i * wide[y], y) for y, ring in enumerate(coded) for i, letter in enumerate(ring)}
+    names = [["" if x % wide[y] else sectors[x // apiece] + coded[y][x % apiece // wide[y]] for x in range(cols)] for y in range(len(rings))]
+    entries, lines = [], []
+    for sector in sorted(sectors):
+        text, count = clues[keys[sector]]
+        if enumeration.counts(count or "") != [len(code) for code in codes[sector]]:
+            return None, f"held: clue {sector} counts {count}, and lists squares for {[len(code) for code in codes[sector]]}"
+        lines.append({"label": sector, "answers": len(codes[sector]), "clue": {"text": text, "enumeration": count}})
+        for code in codes[sector]:
+            cells = [{"x": sectors.index(sector) * apiece + at[c][0], "y": at[c][1]} for c in code]
+            entries.append({"number": len(entries) + 1, "direction": "across", "route": " ".join(sector + c for c in code), "position": cells[0],
+                            "length": len(cells), "cells": cells, "clue": {"lines": [len(lines)]}, "solution": None})
+    loose = [{"clue": {"text": text, **({"enumeration": count} if count else {})}}
+              for _, (text, count) in sorted(((k, c) for k, c in clues.items() if k.startswith("unnumbered-")), key=lambda kc: int(kc[0].split("-")[1]))]
+    if heads and not loose:
+        return None, "held: `headings` has one for clues with no number, and none is typed"
+    for of, head in zip((lines, loose), heads):
+        of[0] = {"heading": head, **of[0]}
+    bars = [["."] * cols for _ in rings]
+    for y, thick in (grid.get("bars") or {}).items():
+        for number in thick:
+            if (number - 1) % wide[int(y)]:
+                return None, f"held: no square of ring {y} begins at segment {number}"
+            bars[int(y)][(number - 1 - wide[int(y)]) % cols] = "r"
+    return {"dimensions": {"cols": cols, "rows": len(rings)}, "lightPaths": "listed", "looseClues": True,
+            "board": {"shape": "round", **({"rings": rings} if set(wide) != {1} else {}), "sectors": sectors, **({"centre": grid["centre"]} if "centre" in grid else {})},
+            **({"bars": ["".join(row) for row in bars]} if grid.get("bars") else {}), "squareLabels": names, "entries": entries, "offGrid": lines + loose,
+            **({"drawn": [{"words": grid["hub"], "at": [0, 0], "size": 0.6}]} if grid.get("hub") else {}),
+            "unclued": [{"cells": [{"x": x, "y": y} for x in range(0, cols, wide[y])]} for y in range(len(rings))],
+            **({"preamble": preamble} if preamble else {})}, None
+
+
 def board_puzzle(typed, readings, told=None):
     """(the attributes and entries of a page whose grid is no rectangle, None), or (None, why it is held). `typed`: its
     readers' whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'."""
@@ -626,6 +697,8 @@ def board_puzzle(typed, readings, told=None):
     grid = readings[0]
     if "listed" in grid:
         return listed_round(typed, grid)
+    if "coded" in grid:
+        return coded_round(typed, grid)
     if grid.get("shape") == "tiles" and tiled_pages.takes(grid):
         return tiled_pages.tiled_puzzle(typed, grid)
     if grid.get("shape") == "tiles":
