@@ -6,6 +6,7 @@
 import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import contextlib
 import copy
 import hashlib
 import json
@@ -272,7 +273,20 @@ check("a grid no model solved is refused", bool(H.correct_model(p, [("times-1", 
 
 # --grids: a solution grid typed by readers is taken whole, or not at all.
 archive.held_file = lambda *a, **k: None    # no neighbours here
+# The made-up grids below hold no words (OXE, WYA), so the word check is stubbed; a test of that check takes real_words().
+flagged_real = archive.flagged_lights
 archive.flagged_lights = lambda answers, enums, entries: [k for k, a in answers.items() if a == "TEB"]
+
+
+@contextlib.contextmanager
+def real_words():
+    stub, archive.flagged_lights = archive.flagged_lights, flagged_real
+    try:
+        yield
+    finally:
+        archive.flagged_lights = stub
+
+
 blank = puzzle()
 for e in blank["entries"]:
     e["solution"] = None
@@ -849,8 +863,9 @@ def agreed(word):
                            altered={"1-across": {"from": word, "steps": [{"op": "substitution"}]}})
 
 
-check("a word a dictionary attests in the list of extra words passes", agreed("YEASAY")[2] is None and agreed("YEASAY")[0]["1-across"] == "YEASTY")
-check("one letter off a word, in no list, is still refused", "no word, and one letter off one: 1-across" in (agreed("YEASPY")[2] or ""))
+with real_words():
+    check("a word a dictionary attests in the list of extra words passes", agreed("YEASAY")[2] is None and agreed("YEASAY")[0]["1-across"] == "YEASTY")
+    check("one letter off a word, in no list, is still refused", "no word, and one letter off one: 1-across" in (agreed("YEASPY")[2] or ""))
 check("an answer with no steps files no alteration", altered({"1-down": {"from": "COW"}})[0] is None
       and "alteration" not in altered({"1-down": {"from": "COW"}})[1][1])
 check("and is refused where the print enters another", "enters otherwise" in altered({"1-down": {"from": "OWC"}})[0])
@@ -1122,7 +1137,8 @@ check("one named only as an alternative is no reading", "no reader read C" in di
 check("a square the count settles is not in dispute", "leave none" in disputed("CCC", readings=[]))
 check("a second open square is refused", "leave" in disputed(row2="###?"))
 check("another square than the open one is refused", "leave" in disputed(column=3))
-check("a letter that makes no word is refused", "1-across ERIG" in disputed(letter="G"))
+with real_words():
+    check("a letter that makes no word is refused", "1-across ERIG" in disputed(letter="G"))
 check("a light whose clue says nothing of the letter is refused", "does not prove CAT" in disputed(light="2-down"))
 cire = copy.deepcopy(IRE)
 cire["wordplay"]["parts"][0]["parts"][1]["gives"] = "IRA"

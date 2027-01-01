@@ -2075,7 +2075,8 @@ def test_a_piece_shows_no_order_so_its_answer_is_marked_worked_out():
     page = pentominoes()
     lines = {cid: "sum" for cid, _ in groups.off_grid(page)}
     assert provenance.unprinted_lines(page) == list(lines)
-    said = lambda marks: [f for f in provenance.check({**page, "solutions": {"origin": "published", **marks}}) if "workedOut" in f]
+    # with no source block the check stops before it reads the solutions, and it asks an id and number of its series
+    said = lambda marks: [f for f in provenance.check({**page, "id": "listener-3685", "number": 3685, "source": {}, "solutions": {"origin": "published", **marks}}) if "workedOut" in f]
     assert said({}) and not said({"workedOut": lines})
 
 
