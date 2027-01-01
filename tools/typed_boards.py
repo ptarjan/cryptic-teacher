@@ -632,7 +632,7 @@ def round_puzzle(clues, grid):
                               or (n == k) != (clues[n] is not None and not clues[n][0].startswith("See "))]:
         return None, f"held: {bad[0]} is not one answer over lights of its own, clued at the first alone"
     for first, rest in linked.items():
-        clues |= {n: (f"See {first}", None) for n in rest}
+        clues |= {n: clues[n] or (f"See {first}", None) for n in rest}
     bars, inner = [["."] * cols for _ in rings], grid.get("inner") or {}
     for y, at in (grid.get("bars") or {}).items():
         for number in at:

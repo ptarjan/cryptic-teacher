@@ -355,6 +355,9 @@ check("one answer over two lights is clued at the first", why is None and by_id[
       and by_id["8-across"]["clue"]["text"] == "See 7", why)
 check("and is held where both lights have a clue of their own", "one answer over lights" in (round_page(
     {**OUTWARD, "unclued": []}, **clued, **{"8": ("Another", None)})[1] or ""))
+body, why = round_page({**OUTWARD, "unclued": []}, **clued, **{"8": ("See Circular 7.", None)})
+check("a page's own pointer at the other light is the words it keeps", why is None
+      and [e["clue"]["text"] for e in body["entries"] if e["number"] == 8] == ["See Circular 7."], why)
 body, why = round_page({"rings": [6] * 3, "sectors": ["I", "II"], "bars": {"0": [1]}, "unclued": [1, 2],
                         "lights": {"1": [0, 0, "across", 6], **{str(100 + n): [n, 0, "down", 3] for n in range(6)}},
                         "groups": [["I", [100, 101, 102], ["I", "I-2", "I-3"]], ["II", [103, 104, 105], ["II", "II-2", "II-3"]]]},
