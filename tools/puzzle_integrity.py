@@ -2534,6 +2534,7 @@ def loose_faults(puzzle):
         if "alteration" in item and "openGrid" not in puzzle:
             out.append(f"{groups.line_name(puzzle, k)}: alteration, which is its light's: a line has one of its own on an openGrid only")
         answer, name = item.get("solution"), groups.line_name(puzzle, k)
+        several_along = bool(answer and not lights and item.get("answers", 1) > 1 and open_grid.parts_along(runs, answer, item["answers"]))
         if item.get("notEntered") and (item.get("noAnswer") or "answers" in item):
             out.append(f"{name}: notEntered is one answer that no light holds, so neither noAnswer nor answers")
         if several := item.get("alsoAnswers"):
@@ -2558,11 +2559,12 @@ def loose_faults(puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and lit and not lights and k not in circling and not item.get("notEntered") and "spread" not in item and not {"openGrid", "columnWords"} & set(puzzle) \
                 and "cells" not in item and not {"placed", "visits"} & set(puzzle.get("solutions") or {}) and not (answer and any(open_grid.along(run, answer) for run in runs)) \
+                and not several_along \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))
-        if solved and "lights" not in item and item.get("answers", len(lights)) != len(lights) \
+        if solved and "lights" not in item and not several_along and item.get("answers", len(lights)) != len(lights) \
                 and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) in ("bishops", "isosceles")) and not lights):    # (open_grid lays every answer)
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]

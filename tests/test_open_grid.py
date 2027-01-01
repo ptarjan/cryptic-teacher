@@ -2592,6 +2592,19 @@ def test_an_open_chain_holds_its_lines_letters():
     assert puzzle_integrity.loose_faults({**ring, "board": {"shape": "round"}}) == []
 
 
+def test_a_rings_line_holds_its_several_answers_joined():
+    runs = [("TUGCAT", 0), ("ENVOI", 1)]
+    p = {"lightPaths": "line", "looseClues": True, "board": {"shape": "round"}, "solutions": {"origin": "printed"},
+         "entries": [{"number": n + 1, "direction": "across", "position": {"x": 0, "y": n}, "length": len(run), "unnumbered": True,
+                      "chain": "open", "clue": {"lines": []}, "solution": run} for run, n in runs],
+         "offGrid": [{"label": "1", "answers": 3, "clue": {"text": "Pet tower ends"}, "solution": "CATTUGENVOI"}]}
+    assert puzzle_integrity.loose_faults(p) == []
+    for answers, solution in ((2, "CATTUGENVOI"), (3, "CATTUGENVOY"), (4, "CATTUGENVOI"), (3, "CATTUGDOG")):
+        line = {**p["offGrid"][0], "answers": answers, "solution": solution}
+        assert puzzle_integrity.loose_faults({**p, "offGrid": [line]}), (answers, solution)
+    assert not open_grid.parts_along(["CATONE"], "CATON", 2), "a piece of two letters proves nothing"
+
+
 def strode(*lines):
     """SQUARE with the lines `lines` (number, its square, "across" or "down", its length), each read in strides of its number."""
     p = {"dimensions": {"cols": 5, "rows": 5}, "lightPaths": "line", "openGrid": {"way": "strides"}, "looseClues": True,

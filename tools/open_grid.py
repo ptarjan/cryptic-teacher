@@ -684,6 +684,15 @@ def along(letters, answer):
         all(letters[(at + by * i) % n] == ch for i, ch in enumerate(answer)) for by in (1, 2, -1, -2) for at in range(n))
 
 
+def parts_along(runs, answer, count):
+    """Whether `answer` is `count` words joined, each of three letters or more and read along one of the chains `runs`
+    (Listener 3995: a ring's paragraph clues several words, and no light is numbered for one)."""
+    if count == 1:
+        return len(answer) >= 3 and any(along(run, answer) for run in runs)
+    return any(parts_along(runs, answer[:n], 1) and parts_along(runs, answer[n:], count - 1)
+               for n in range(3, len(answer) - 3 * (count - 1) + 1))
+
+
 def unlaid(item):
     """Whether the line has no path in the grid: nothing answers it (`noAnswer`), or its answer is never entered
     (`notEntered`; Listener 2361's block-capital answers, which say where the clues after them stand)."""

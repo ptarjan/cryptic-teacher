@@ -714,7 +714,8 @@ contain ... one unclued member of a set reading inwards and the jumbled answers 
 group `among`, its `answers`, and `"spare": 1`, how many of those lights it has no clue for. The preamble must count both parts
 (`unclued_counts.groups_said`), and every radius be of one such group. The words round its rings, a paragraph to a ring, lie in `open`
 chains, one to each run of squares, each in the way the preamble says that ring reads ("Rings 3 and 5 read clockwise, rings 2 and 4
-anticlockwise"); a ring's line has no `answers`, as the page does not say how many. The places with no square are `blank`, and a radius
+anticlockwise"); a ring's line has no `answers`, as the page does not say how many, until the puzzle is solved:
+then `answers` counts its words and `solution` holds them joined in the clue's order, each read along one of those chains (`open_grid.parts_along`). The places with no square are `blank`, and a radius
 starts at the first square its segment has. Its seen row has `"paragraphs": true`, `rings`, `black` (those places), `headings` and `centre`.
 
 Where a round number puzzle prints its clues for the squares two lights share, and none for a light ("A3 k", Listener
