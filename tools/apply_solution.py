@@ -1617,6 +1617,29 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+#: A gap with an ending printed hard against it, "she ——'d", "a ——ed ox": the answer is what stands before the ending.
+GAP_ENDING = re.compile(r"(?:[\u2013\u2014]+|-{2,}|_{2,}|\.{2,}|\u2026)((?:['\u2019]d|ed|er|est)\b)")
+
+
+def check_gap_ending(puzzle, fill, rejects=None, skip=()):
+    """Answers that do not join the ending printed after the clue's gap, as problems: a word in E has dropped it before
+    'd, ed, er or est (PAUSE for "And at every close she ——'d", which is BLUSH: "pause'd" is no spelling). 62 year
+    folders of Listener, Times, Telegraph, Guardian and Azed puzzles have 13 such clues with an unaltered answer; it fires on none.
+    `rejects`, entry id -> the ending (the fill's "notJoined"), lets such an answer stand. A linked answer is not asked."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid, answer = entry_id(entry), held_letters(puzzle, fill.get(entry_id(entry)) or "", normalise)
+        m = GAP_ENDING.search(entry["clue"].get("text") or "")
+        if not m or eid in skip or entry.get("group") or eid in (rejects or {}) or not answer.endswith("E"):
+            continue
+        problems.append(
+            f"{eid}: the clue prints {m[1]!r} straight after its gap, and {answer} does not join it: {answer}{m[1].upper()} is no "
+            f"spelling, as a word loses its E there. Reparse it: which word, with {m[1]!r} added as printed, completes the line? "
+            f"Doubt the answers that cross it too, if they are gaps filled by sense alone. If the page does print the ending so "
+            f'after {answer}, keep it and add "notJoined": "{m[1]}" to the entry')
+    return problems
+
+
 def _anagram_fodder(answer, text):
     """The consecutive words of `text` that spell the letters of `answer` in another order, all of them or all but
     one or two that are initials of other words there ("first in pool, finishes" = SNIPEFISH), or None."""
@@ -2114,7 +2137,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase": {entry id: words}}, its "answerIsThis" (this_clue.KEY) and its "removedWord".
+    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase" | "notJoined": {entry id: words}}, its "answerIsThis" (this_clue.KEY) and its "removedWord".
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
     blank itself (unsolved_lights).
@@ -2155,6 +2178,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_unchecked(puzzle, fill, cells, kept.get("notPhrase"), {
         *provenance.printed_answers(puzzle), *({entry_id(e) for e in puzzle["entries"]} - set(asked) if asked is not None else ())})
     rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
+    rest += check_gap_ending(puzzle, fill, kept.get("notJoined"), known)
     rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
@@ -2903,7 +2927,7 @@ def main():
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notSound": unsounded, "notListed": unlisted, "notCut": uncut, "notPhrase": unphrased,
               **{key: {eid: v[key] for eid, v in raw.items() if isinstance(v, dict) and v.get(key)}
-                 for key in (this_clue.KEY, "removedWord")}},
+                 for key in (this_clue.KEY, "removedWord", "notJoined")}},
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade

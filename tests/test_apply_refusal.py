@@ -127,6 +127,20 @@ check("notSwap lets the answer before a change of sides stand", not sided(
     "CEREBRATED", "Thought", rejects={"15-across": "CELEBRATED"}))
 check("a clue that changes no side does not fire", not sided("CEREBRATED", "Thought", puzzle={
     **side, "entries": [{**side["entries"][0], "clue": {"text": "Thought to be famous on one side"}}]}))
+# listener-313 BLUSH, answered PAUSE: the ending printed after the gap joins no word in E.
+gap = {**hw, "entries": [{**{k: v for k, v in hw["entries"][0].items() if k != "solution"}, "length": 5, "position": {"x": 0, "y": 0},
+                          "direction": "across", "clue": {"text": "'And at every close she ——'d to hear the one lov'd name'."}}]}
+joins = lambda ans, text=None, **kw: apply_solution.check_gap_ending(
+    {**gap, "entries": [{**gap["entries"][0], "clue": {"text": text}}]} if text else gap, {"15-across": ans}, **kw)
+check("a word in E before a printed 'd is refused", "PAUSE'D is no spelling" in "".join(joins("PAUSE")))
+check("a word that joins the ending passes", not joins("BLUSH"))
+check("so is one before a printed ed", bool(joins("RAISE", "Than a ——ed ox and hatred therewith")))
+check("an ending apart from the gap does not fire", not joins("RAISE", "To —— Ed is hard"))
+check("nor does a plural's s", not joins("RAISE", "The breed of the ——s is as old as creation"))
+check("notJoined lets the answer stand", not joins("PAUSE", rejects={"15-across": "'d"}))
+for kept, fires in ((None, True), ({"notJoined": {"15-across": "'d"}}, False)):
+    check(f"a solve's checks ask it, notJoined given: {not fires}", fires == ("straight after its gap" in "".join(
+        apply_solution.fill_problems(gap, {"15-across": "PAUSE"}, {"15-across": "close"}, kept=kept)[2])))
 # timesjumbo-1228 SNIPEFISH, answered SPINEFISH: an unlisted compound whose anagram makes another in the unchecked cells.
 snipe = {**hw, "entries": [{**hw["entries"][0], "length": 9, "position": {"x": 0, "y": 0}, "direction": "across",
                             "clue": {"text": "Swimmer, first in pool, finishes exercises", "enumeration": "9"}}]}
