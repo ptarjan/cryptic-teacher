@@ -2226,12 +2226,14 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
 
 
 #: check_doubled asks when at least this many of a direction's answers lose two letters, and this share of them a doubled one.
-MANY_CUT, MOSTLY_DOUBLED = 10, 0.85
+#: Low enough that several wrong answers, each propping up the next where they cross, do not hide the rule: Listener 3402's fill
+#: kept it in 20 of 24. At 0.7 it fires on 0 of 32,789 correct altered answers (1,346 Listener and Genius puzzles), at 0.6 on 4.
+MANY_CUT, MOSTLY_DOUBLED = 10, 0.7
 
 
 def check_doubled(puzzle, fill, froms, cells, rejects=None, skip=()):
-    """Answers that break the rule their fellows keep, as problems: nearly every answer of a direction that loses two letters
-    loses a doubled one (CHOPPER entered CHOER, DEKKO entered DEO), and each that loses two others is asked (PETTIFOGGERY entered
+    """Answers that break the rule their fellows keep, as problems: most answers of a direction that lose two letters
+    lose a doubled one (CHOPPER entered CHOER, DEKKO entered DEO), and each that loses two others is asked (PETTIFOGGERY entered
     PETFOGGERY, which is PEIFOGGERY). The preamble may say no more than "two letters subtracted". The entries that lose a
     double and fit every crossing are named.
     `froms`, entry id -> the answer as clued. `rejects`, entry id -> the answer itself (the fill's "notCut"), lets it stand."""

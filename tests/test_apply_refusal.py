@@ -364,6 +364,13 @@ said = doubled("HUSHSH", cells={(i, 1): {"1-across": 1, f"{i}-down": 1} for i in
 check("a right word whose double one crossing bars is told to reparse that crossing",
       len(said) == 1 and "HUSUSH does, but 3-down will not cross it" in said[0] and "reparse 3-down" in said[0])
 pairs[1], pair_lights[0] = ["PETTIFOGGERY", "PETFOGGERY"], {**pair_lights[0], "length": 10}
+# listener-3402 EITDY, answered EDTIY: its jumble only followed NOD (NODDY), which is HAI; the wrong acrosses hid each other.
+right = pairs[7], pairs[9]
+pairs[7], pairs[9] = ["RAGGEDY", "RAGEY"], ["NODDY", "NOD"]
+said = doubled(cells={(i, 9): {"9-across": 1, f"{i}-down": 1} for i in range(3)})
+check("three wrong answers of eleven do not hide the rule, and the light crossing one is named",
+      len(said) == 3 and any("9-across: NOD does not" in s and "reparse 2-down" in s for s in said))
+pairs[7], pairs[9] = right
 check("a few fellows make no rule of doubles", not doubled(few=6))
 check("notCut lets the answer stand against its fellows", not doubled(rejects={"1-across": "PETFOGGERY"}))
 check("an answer this run does not give is not asked for its double", not doubled(skip={"1-across"}))
