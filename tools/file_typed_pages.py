@@ -6055,6 +6055,17 @@ def totals_marked(puzzle):
                 clue["pairedCount"] = True
 
 
+def words_marked(puzzle):
+    """Mark `pairedCount` on each clue to two words, each with its own count (enumeration.WORD_BY_WORD), whose light the
+    page's own rule makes of what the words have in common (source_rows.COUNTS_ALTERED): Listener 1210's "gymnast (7);
+    concur (5)." over a light of three."""
+    for e in puzzle["entries"]:
+        clue = e.get("clue") or {}
+        two = "enumeration" not in clue and enumeration.WORD_BY_WORD.search(clue.get("text") or "")
+        if two and source_rows.count_altered(puzzle, held_copies.light_of(e), list(map(int, two.groups())), e.get("length")):
+            clue["pairedCount"] = True
+
+
 def typist(reader):
     """The model a reader's folder is named for ("opus", "sonnet" of "sonnet56marks"), or None."""
     m = re.match(r"(?:look )?(opus|sonnet|haiku|fable)(?![a-z])", str(reader).casefold())
@@ -8365,6 +8376,17 @@ def second_answers(preamble, lights, blank):
     return bool(ONE_ACROSS_ONE_DOWN.search(" ".join(str(preamble or "").split()))) and set(blank) == down and 2 * len(down) == len(lights)
 
 
+#: What all the lights one way together are, the words said of them as a whole ("Across lights: These, in order, form a
+#: proverb and a quotation", Listener 1210): none of them has a clue.
+ORDERED_WAY = re.compile(r"\b(across|down)\s+lights:?\s+these,?\s+in\s+order,?\s+(?:form|make|spell|give)\b", re.IGNORECASE)
+
+
+def ordered_way(preamble, lights, blank):
+    """Whether the lights `blank` are all those one way, and no other, which the `preamble` says make one text (ORDERED_WAY)."""
+    ways = {m[1].lower() for m in ORDERED_WAY.finditer(" ".join(str(preamble or "").split()))}
+    return len(ways) == 1 and set(blank) == {k for k in lights if k.split("-")[1] in ways}
+
+
 def unsaid(preamble, lights, bare, agreed):
     """Those of the lights `bare`, which no clue is typed for, that the `preamble` does not account for: it says what one
     of them is (told_of_light), or names or counts them (accounts_for), or, over a grid two readers drew alike
@@ -8389,7 +8411,8 @@ def accounts_for(preamble, blank, lights, runs=()):
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
     listed = plain_lights(text)
-    if blank and (clued_above(listed, lights) == set(blank) or second_answers(text, lights, blank)):
+    if blank and (clued_above(listed, lights) == set(blank) or second_answers(text, lights, blank)
+                  or ordered_way(text, lights, blank)):
         return True
     for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)
@@ -8993,6 +9016,7 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
         puzzle["preamble"] = preamble
     if later:  # or by what the paper said later (later_note)
         puzzle["solutionNote"] = later
+    words_marked(puzzle)
     return puzzle, verdict, unwhole(fgl.fa, puzzle, unclued)
 
 

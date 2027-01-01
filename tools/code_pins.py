@@ -1114,6 +1114,10 @@ STANDS = {
     # (Listener 3746): the filer's reading of typed pages, no scan key's.
     "585ce1169acec99d": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
     "5bf65ae76b1c810c": "dc1ad6bb114312df",  # file_gale_listener's join_key
+    # Two words of one clue, each with its count, kept on the words where the page's own rule makes its light of them, and
+    # the lights one way that form a text (Listener 1210): a form only a clue the typed-page filer marks has, no scan's.
+    "75ae5836c041cf5c": "dd3267d0ad15d4f3",  # the readKey: laptop_ocr.read_key, warm_first
+    "d13f8d63fa03cd41": "d70555c8bb528fdb",  # file_gale_listener's join_key
 }
 
 

@@ -672,6 +672,11 @@ def check_shape(puzzle, today, flags):
         # did not build its clue with enumeration.clue().
         if bare or whole:
             pass
+        # Two words with a count each, kept on the words, belong to a page whose lights are what the two have in common.
+        elif ((two := enumeration.word_by_word(e["clue"], {e.get("length"), group_total}))
+              and not count_altered(puzzle, eid, list(two), e.get("length"))):
+            flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} counts two words, and no rule of the page "
+                          f"(source_rows.COUNTS_ALTERED) makes its light of them"))
         elif (not enumeration.two_answers_kept(e["clue"], {e.get("length"), group_total})
               and enumeration.unsplit(e["clue"], {e.get("length"), group_total})):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in its "

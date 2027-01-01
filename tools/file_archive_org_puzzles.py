@@ -24899,7 +24899,10 @@ def faults(puzzle):
         count = source_rows.printed_count_wrong(puzzle.get("id"), lid(e), said) or said
         if count != said and source_rows.count_altered(puzzle, lid(e), enumeration.counts(count), cells):
             count = str(cells)
-        why = ocr_clues.fault(clue.get("text"), count, cells, clue.get("asPrinted") or ()) \
+        text, two = clue.get("text"), enumeration.word_by_word(clue, {cells})
+        if two and source_rows.count_altered(puzzle, lid(e), list(two), cells):  # the second word's own count, no light's
+            text = text[:text.rindex("(")].rstrip()
+        why = ocr_clues.fault(text, count, cells, clue.get("asPrinted") or ()) \
             or count_spliced(clue.get("text"), said)
         if why:
             out[lid(e)] = why

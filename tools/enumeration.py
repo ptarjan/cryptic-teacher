@@ -223,7 +223,8 @@ def disagrees(clue, totals=()):
     hide which; the write gate refuses it. A year or quantity above
     JUNK_LIMIT is the clue's own words."""
     m = _tail(clue.get("text") or "")
-    if not (m and m.group(1) and m.group(2).strip()) or two_counts(clue) or either_or_kept(clue, totals):
+    if not (m and m.group(1) and m.group(2).strip()) or two_counts(clue) or either_or_kept(clue, totals) \
+            or word_by_word(clue, totals):
         return None
     # a count that closes a quotation is the quoted words': ... the clue "Tide of sentiment (4)"
     before, marks = (clue.get("text") or "")[:m.start()], m.group(2).strip()
@@ -532,6 +533,19 @@ def two_answers_kept(clue, totals=()):
     return bool(clue.get("pairedCount") and "enumeration" not in clue and one_of_two(clue.get("text"), totals))
 
 
+#: Two words clued one after the other, each closed by its own count: "gymnast (7); concur (5)." (Listener 1210).
+WORD_BY_WORD = re.compile(r"^[^();]*[^\W\d_][^();]*\((\d{1,2})\);[^();]*[^\W\d_][^();]*\((\d{1,2})\)\.?$")
+
+
+def word_by_word(clue, totals=()):
+    """The counts of the two words a clue clues one after the other (WORD_BY_WORD), kept on its words in the stored form,
+    `pairedCount` and no `enumeration`, when the light or its group (`totals`) is no longer than either word; else (). Only a
+    page that says its lights are what two words have in common has them (source_rows.count_altered's "common")."""
+    m = clue.get("pairedCount") and "enumeration" not in clue and WORD_BY_WORD.search(clue.get("text") or "")
+    two = tuple(map(int, m.groups())) if m else ()
+    return two if two and any(0 < n <= min(two) for n in set(totals) - {None}) else ()
+
+
 def figure_kept(clue, totals=()):
     """True when the clue is marked `pairedCount` with no `enumeration` and ends in one bracketed digit that is the length
     of neither its light nor its group (`totals`): the print means something else by it, such as the answer's digit total
@@ -583,7 +597,7 @@ def unsplit(clue, totals=()):
     linked group's, or the stored enumeration's (`totals`): "Set meal (5,1'4)"
     over "5,5". A bracket whose numbers are no such total is the clue's own
     words ("... (1917)", "... (500)") and stays."""
-    if (either_or_kept(clue, totals) or figure_kept(clue, totals)
+    if (either_or_kept(clue, totals) or figure_kept(clue, totals) or word_by_word(clue, totals)
             or totals and bracketed_pointer(clue.get("text"), totals)):
         return False
     m = _tail(clue.get("text") or "")
