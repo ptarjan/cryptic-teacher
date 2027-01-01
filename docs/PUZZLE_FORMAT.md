@@ -893,6 +893,12 @@ degrees past the top, a letter outside each for the cards from there to the midd
 the sectors an arrow stands before. With `spiral` the rings are the turns of one path in to the middle and a light round may run on into the next turn, and `top` prints "Top" where the path begins
 (Listener 3014). A clue typed with an asterisk beside its letter has it before its words.
 
+`magic` `{"squares": [{"below": "β", "at": [0, 0], "across": ["D", "E", null, ...], "down": ["d", "e", ...], "arrows": ["D3", "D4"]}, ...]}`, a pack dealt into
+magic squares (Listener 3187): the big one first and the smaller ones side by side in the rows of the grid under it, `at` where each one's top left corner stands. `across` are the
+letters beside the rows, null for one the page leaves out (the clues name it), `down` those over the columns and `arrows` the diagonals, from the top left and from the bottom left. Every clue
+is an `offGrid` line that names its `lights` by their letters, a line of the big square or two of the small ones, `"label": "A + D¹"`; the diagonals are `across` lights. A line of the big square that
+no clue is for is the one the preamble names, and has `"lines": []`.
+
 `openGrid` is for a page that prints where an answer starts, or less, and leaves the way it runs to the solver (Listener
 2055's lines run left, right, up or down and on at the opposite edge), so that no light can be filed. It goes with
 `lightPaths: "line"`, `squareLabels` and `looseClues`: the entries are the runs of open squares along the rows, which hold

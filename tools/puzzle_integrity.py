@@ -195,6 +195,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import timedelta
 from itertools import permutations, zip_longest
@@ -1879,7 +1880,9 @@ def check_paths(puzzle, flags):
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
     board_round = (puzzle.get("board") or {}).get("shape") == "round"
-    outside = drawn_art.words(puzzle) if "board" in puzzle else set()   # what the page prints beside its cells
+    outside = {unicodedata.normalize("NFKC", word) for word in drawn_art.words(puzzle)} if "board" in puzzle else set()   # what the page prints beside its cells
+    capitals = {word for word in outside if re.fullmatch("[A-Z]", word)}   # the one letter the page leaves out of a run of them (Listener 3187's F)
+    left_out = [c for c in map(chr, range(ord(min(capitals)), ord(max(capitals)))) if c not in capitals] if capitals else []
     if puzzle.get("looseClues") and (sides := puzzle.get("edgeLabels")) and any(
             light_squares(sides, line.get("label") or "", line.get("clue", {}).get("text") or "")
             for line in puzzle.get("offGrid") or [] if "starts" not in line):   # only where it starts and ends, not how it goes
@@ -2022,7 +2025,7 @@ def check_paths(puzzle, flags):
                 continue   # a word named by its place in its ring: wrapped_faults
             if by_length:
                 continue   # its letter and its length are the light's name (length_faults)
-            if outside & set(re.findall(r"\w+", name)):
+            if outside & set(re.findall(r"\w+", unicodedata.normalize("NFKC", name))) or [name] == left_out:
                 continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
             # On a board a light that takes one step over and over is a straight run too, whatever step that is.
             straight = groups.straight(squares) or board.get("shape") == "tiles" or (
@@ -2441,7 +2444,10 @@ def named_faults(puzzle, items):
         numbers = [str(by_id[lid]["number"]) for lid in lights]
         # "3-13" heads a line whose one answer is halved between lights 3 and 13; "67-66" is one light's own label.
         # A couplet's "iv" is the column its lights are in, which jumping_lights.faults has to be theirs.
-        if said != numbers and re.findall(r"\d+", item.get("label") or "") != numbers and not jumping_lights.said(puzzle.get("preamble")):
+        own = [by_id[lid].get("label") for lid in lights]   # "A + D\u00b9" is the lights so lettered (Listener 3187)
+        if all(own) and re.split(r"\s*\+\s*", item.get("label") or "") == own:
+            pass
+        elif said != numbers and re.findall(r"\d+", item.get("label") or "") != numbers and not jumping_lights.said(puzzle.get("preamble")):
             out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
         elif pairs or "backwards" in item:
             marked = groups.marked_in({**item, "group": lights}) or set()

@@ -7,7 +7,7 @@ four faces folded out; `patches`, regions between thick lines cut into spaces by
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
 `cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `hexagons`, upright
 columns of them, some grey; `masonry`, a wall with a hole; `lettered`, lettered
-cells that each hold a number; `flower`, petals out from the centre and lights round some of its rings. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+cells that each hold a number; `magic`, magic squares of cards; `flower`, petals out from the centre and lights round some of its rings. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -1520,6 +1520,91 @@ def carousel(clues, preamble, spec, board, size, made):
     return {"numeric": True, "squaresHold": "card", "squareLabels": labels, "drawn": made["drawn"], "entries": in_reading_order(entries, 0)}
 
 
+# --- magic squares of cards, each line of them lettered -------------------------------------------------------------------
+
+#: The raised figures of a diagonal's name in a clue ("D\u00b9") and the lowered ones beside the board.
+RAISED, LOWERED = (str.maketrans("0123456789", said) for said in ("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089"))
+
+
+def magic_board(spec):
+    """`squares`, each {"below": the letter under it, "at": [x, y] its top left corner, "across": the letters beside its rows, null for
+    one the page leaves out, "down": those over its columns, "arrows": the diagonals' names, from the top left and the bottom left}.
+    The biggest comes first, and the others stand under it in the grid, side by side."""
+    first, *rest = spec["squares"]
+    wide, lines, cells, x0 = len(first["down"]), {}, {}, 0
+    if sum(len(q["down"]) for q in rest) > wide or len({len(q["down"]) for q in rest}) > 1:
+        raise Held("the smaller squares do not stand side by side under the first")
+    for q in spec["squares"]:
+        side, (left, top) = len(q["down"]), q["at"]
+        if len(q["across"]) != side or len(q["arrows"]) != 2:
+            raise Held(f"{q['below']} is no square with two diagonals")
+        over = 0 if q is first else wide
+        at = {(x, y): (x0 + x, over + y) for y in range(side) for x in range(side)}
+        cells.update({at[x, y]: square(left + x, top + y) for x, y in at})
+        for way, names in (("across", q["across"]), ("down", q["down"])):
+            lines.update({name or f"row {k + 1} of {q['below']}": (way, [at[(n, k) if way == "across" else (k, n)] for n in range(side)]) for k, name in enumerate(names)})
+        lines[q["arrows"][0].translate(RAISED)] = ("diagonal", [at[n, n] for n in range(side)])
+        lines[q["arrows"][1].translate(RAISED)] = ("diagonal", [at[n, side - 1 - n] for n in range(side)])
+        x0 += 0 if q is first else side
+    if len(lines) != sum(2 * len(q["down"]) + 2 for q in spec["squares"]):
+        raise Held("two lines of the squares have one name")
+    return polygons(cells), [wide, wide + len(rest[0]["down"]) if rest else wide], {"lines": lines}
+
+
+def magic(clues, preamble, spec, board, size, made):
+    """A pack dealt into magic squares (Listener 3187). A clue's word is as long as a line of the big square, so it is for one of those or
+    for two lines of the small ones together, "A + D\u00b9", and a line may serve in two. The words' letters stand for the ranks
+    (`square_values.ranks_as_letters`). The one line of the big square that no clue is for is the one the preamble names, and a row whose
+    letter the page leaves out has the letter that the clues do."""
+    wide = size[0]
+    says(preamble, {"that a card's rank and suit go in its cell": r"\bshow\s+the\s+ranks\s+and\s+suits\s+of\s+the\s+52\s+cards\b",
+                    "that a letter stands for each rank": square_values.RANKS_AS_LETTERS,
+                    "that lines of the smaller squares are coupled": r"\bcouplings\s+of\s+the\s+rows,\s+columns,?\s+and\s+diagonals\s+of\s+the\s+smaller\s+squares\b",
+                    "which way a diagonal runs": r"\bDiagonals\s+read\s+in\s+the\s+direction\s+of\s+the\s+arrows\b"})
+    named = {k: re.sub(r"-(?:across|down)$", "", k).split(" + ") for k in clues}
+    lines, bare = dict(made["lines"]), [name for name in made["lines"] if name.startswith("row ")]
+    if extra := sorted({n for of in named.values() for n in of} - set(lines)) + bare:
+        letters = [name for name in spec["squares"][0]["across"] if name]
+        if len(bare) != 1 or len(extra) != 2 or sorted([*letters, extra[0]]) != [chr(ord(min(letters)) + k) for k in range(wide)] \
+                or sorted([*letters, extra[0]]).index(extra[0]) != spec["squares"][0]["across"].index(None):
+            raise Held(f"the clues and the lines of the squares are not the same: {extra[:6]}")
+        lines = {extra[0] if name == bare[0] else name: line for name, line in lines.items()}
+    for k, of in named.items():
+        way = (re.search(r"-(across|down)$", k) or [None, "diagonal"])[1]
+        if sum(len(lines[n][1]) for n in of) != wide or lines[of[0]][0] != way or len(of) > 2:
+            raise Held(f"{k} is for no line of {wide} cards, nor two that make it")
+    used = Counter(n for of in named.values() for n in of)
+    idle = [n for n, (_, cells) in lines.items() if len(cells) == wide and n not in used]
+    said = re.findall(r"\bNo\s+clue\s+is\s+given\s+to\s+(?:Column|Row)\s+(\w)\b", preamble)
+    if idle != said:
+        raise Held(f"the preamble gives no clue to {said}, and the page to {idle}")
+    order, entries = list(named.values()), []
+    for n, name in enumerate([name for name in lines if name in used or name in idle], 1):
+        way, cells = lines[name]
+        entries.append(light(n, "across" if way == "diagonal" else way, cells, {"lines": [k for k, of in enumerate(order, 1) if name in of]}, label=name))
+    ids = {e["label"]: f"{e['number']}-{e['direction']}" for e in entries}
+    items, over = [], None
+    for (k, of), clue in zip(named.items(), clues.values()):
+        way, shared = lines[of[0]][0].title(), [ids[n] for n in of if used[n] > 1]
+        items.append({**({"heading": way} if way != over else {}), "label": " + ".join(of), "clue": worded(clue), "lights": [[ids[n] for n in of]],
+                      **({"shared": shared} if shared else {})})
+        over = way
+    u, v = middle_of(board, *size)
+    drawn = []
+    word = lambda text, x, y, high: drawn.append({"words": text, "at": [round(x - u, 3), round(y - v, 3)], "size": high})
+    for q in spec["squares"]:
+        (left, top), side = q["at"], len(q["down"])
+        for k, (row, column) in enumerate(zip(q["across"], q["down"])):
+            if row:
+                word(row, left - .4, top + k + .5, 0.5)
+            word(column, left + k + .5, top - .35, 0.5)
+        for name, y, down in zip(q["arrows"], (top, top + side), (-1, 1)):
+            word(name.translate(LOWERED), left - .8, y + .85 * down, 0.45)
+            drawn.append({"points": [[round(left - .55 - u, 3), round(y + .55 * down - v, 3)], [round(left - .04 - u, 3), round(y + .04 * down - v, 3)]], "arrow": True})
+        word(q["below"], left + side / 2, top + side + .4, 0.55)
+    return {"numeric": True, "squaresHold": "card", "drawn": drawn, "entries": entries, "offGrid": items, "looseClues": True}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
@@ -1527,7 +1612,7 @@ FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clo
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
            "wall": (wall_board, wall), "masonry": (masonry_board, masonry), "lettered": (lettered_board, lettered), "flower": (flower_board, flower),
-           "cards": (cards_board, cards), "carousel": (carousel_board, carousel)}
+           "cards": (cards_board, cards), "carousel": (carousel_board, carousel), "magic": (magic_board, magic)}
 
 
 def board_of(grid):

@@ -758,4 +758,23 @@ body = passes("a pack dealt down a winding path", page("ABCDEFGHIJ", said), woun
 by = {e["label"]: e for e in body["entries"]}
 check("a light round runs on into the next turn", cells(by["H"]) == [(4, 0), (0, 1)], cells(by["H"]))
 
+# A pack dealt into magic squares (Listener 3187): a clue for a line of the big one, or for two lines of the small ones.
+said = ("Each rank is represented by a different letter. All clues lead to four-letter words, hence the couplings of the rows, columns, and diagonals of the "
+        "smaller squares. No clue is given to Column f. Diagonals read in the direction of the arrows. The diagram should show the ranks and suits of the 52 cards.")
+row = {"magic": {"squares": [{"below": "\u03b2", "at": [0, 0], "across": ["C", None, "E", "F"], "down": [*"cdef"], "arrows": ["D3", "D4"]},
+                             {"below": "\u03b1", "at": [-1, 6], "across": ["A", "B"], "down": [*"ab"], "arrows": ["D1", "D2"]},
+                             {"below": "\u03b3", "at": [3, 6], "across": ["G", "H"], "down": [*"gh"], "arrows": ["D5", "D6"]}]}}
+dealt = ["A + D\u00b9-across", "B + G-across", "C-across", "D-across", "E-across", "F-across", "G + H-across", "a + b-down", "b + g-down", "c-down", "d-down", "e-down",
+         "h + D\u2076-down", "D\u00b3", "D\u2074"]
+body = passes("a pack dealt into magic squares", page(dealt, said), row)
+by, lines = {e["label"]: e for e in body["entries"]}, {o["label"]: o for o in body["offGrid"]}
+check("a clue for two lines names both, in order", lines["A + D\u00b9"]["lights"] == [[groups.entry_id(by["A"]), groups.entry_id(by["D\u00b9"])]], lines["A + D\u00b9"])
+check("a line in two clues is shared by them", lines["B + G"]["shared"] == [groups.entry_id(by["G"])] and len(by["G"]["clue"]["lines"]) == 2, lines["B + G"])
+check("a diagonal runs the way of its arrow", cells(by["D\u2074"]) == [(0, 3), (1, 2), (2, 1), (3, 0)], cells(by["D\u2074"]))
+check("a row whose letter the page leaves out has the clues'", cells(by["D"]) == [(x, 1) for x in range(4)] and not any(d.get("words") == "D" for d in body["drawn"]), by["D"])
+check("the line no clue is for stays without one", by["f"]["clue"] == {"lines": []}, by["f"])
+held("a line with no clue that the preamble does not name", page(dealt, said.replace("Column f", "Column e")), row, "gives no clue to")
+held("a clue for no line of the squares", page([k.replace("D-across", "Z-across") for k in dealt], said), row, "are not the same")
+held("a clue for one line of a small square", page([k.replace("G + H", "G") for k in dealt], said), row, "nor two that make it")
+
 sys.exit(1 if fails else 0)
