@@ -4416,11 +4416,17 @@ def walk_faults(puzzle):
     return out
 
 
-#: What a `cube` page (Listener 2165) has to say, each with the words that say it.
+#: The words of a `cube` page whose lettered clues have answers of eight letters (Listener 2316), each of which gives its face its heart, the four
+#: in the middle, or the four about it.
+CUBE_HEARTS = re.compile(r"\bfaces of the spread-eagled cube are completed by the letters heartlessly or heartily provided by the eight-letter "
+                         r"solutions to the appropriate lettered clues\b", re.I)
+
+#: What a `cube` page (Listeners 2165 and 2316) has to say, each with the words that say it.
 CUBE_WORDS = {
-    "the numbered clues' lights are the diagonal ones": re.compile(r"\bnumbered clues relate to the diagonal lights\b", re.I),
+    "the numbered clues' lights are the diagonal ones": re.compile(r"\bnumbered clues relate to (?:the )?diagonal lights\b", re.I),
     "a lettered clue's letters complete each face of the spread cube": re.compile(
-        r"\bcomplete each face of the spread-eagled cube\b.*?\bmust use the letters of the\b.*?\brelevant lettered clue\b", re.I | re.S),
+        r"\bcomplete each face of the spread-eagled cube\b.*?\bmust use the letters of the\b.*?\brelevant lettered clue\b|" + CUBE_HEARTS.pattern,
+        re.I | re.S),
     "neighbouring faces have the same letters along their borders": re.compile(r"\badjacent border letters of neighbouring faces are the same\b", re.I)}
 
 #: The one light of a `cube` page that no list of words need hold: "All lights, except the poet's name, are in Chambers's".
@@ -4460,7 +4466,8 @@ def cube_faults(puzzle):
     the face that no diagonal crosses, in the order of its letters; and squares that the folded cube brings together hold one letter. The
     diagonals prove themselves by their crossings (unproved). Nothing crosses a lettered line but the page's unclued lights across and down, so its
     letters have to make more listed words of those than any other order of them would. Another order may make as many in one face alone, where a light
-    is the name that the preamble excepts (CUBE_NAME)."""
+    is the name that the preamble excepts (CUBE_NAME). Where the preamble says CUBE_HEARTS, the word that a lettered line comes from (`alteration.from`)
+    has eight letters, and the line is its heart or the rest of it."""
     preamble = preamble_grants.stated(puzzle).replace("\u2019", "'")
     if lost := [said for said, words in CUBE_WORDS.items() if not words.search(preamble)]:
         return [f"openGrid cube: the preamble does not say that {lost[0]}"]
@@ -4506,6 +4513,9 @@ def cube_faults(puzzle):
             out.append(f"openGrid cube: line {k}: {word or 'no answer'} does not read along its `path`")
         elif label.isalpha():
             jumbled.append((k, word, run, face))
+            whole = re.sub(r"[^A-Z]", "", ((item.get("alteration") or {}).get("from") or "").upper())
+            if CUBE_HEARTS.search(preamble) and (len(whole) != 8 or word not in (whole[2:6], whole[:2] + whole[6:])):
+                out.append(f"openGrid cube: line {k}: {word} is neither the heart of an eight-letter answer nor the rest of one")
         else:
             x, y = at[label.rstrip("R")]
             ways = [[(x + i * dx, y + i * dy) for i in range(len(word))] for dx, dy in product((1, -1), repeat=2)]

@@ -1221,6 +1221,10 @@ STANDS = {
     # preamble says so, once every word is known, which no scan's reading is. Reasoned, not measured.
     "bc4e22ec550ccaf5": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "91726e6e75302b3e": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # openGrid's way `cube` on a page worded as Listener 2316: asked only of a puzzle with that way, which a typed page
+    # alone files, after its page is read. So no kept read or join changes. Reasoned, not measured on kept results.
+    "632b05b532e4351c": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "9f19d0ba0aaeebfb": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

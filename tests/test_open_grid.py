@@ -1427,6 +1427,40 @@ def test_a_cube_has_the_same_letters_where_its_faces_meet():
     assert sorted(Counter(map(len, groups)).items()) == [(2, 36), (3, 8)]
 
 
+def test_a_cube_may_take_the_heart_of_an_eight_letter_answer_or_the_rest():
+    """Listener 2316, as its solution was printed: each face is completed by letters heartlessly or heartily provided."""
+    said = ("Numbered clues relate to diagonal lights; each clues two eight-letter words (three hyphenated) and the light is a word which is common to both. "
+            "The faces of the spread-eagled cube are completed by the letters heartlessly or heartily provided by the eight-letter solutions to the "
+            "appropriate lettered clues. Adjacent border letters of neighbouring faces are the same.")
+    faces = [((1, 0), ".M.G. FEELS .R.A. MEINT .L.S.", "ENCIRCLE", "ENLE"), ((0, 1), ".F.M. GREET .E.E. KENTS .D.S.", "RECREATE", "RETE"),
+             ((1, 1), ".L.S. TEEMS .A.A. SPILT .S.T.", "COMPLETE", "MPLE"), ((2, 1), ".T.S. SWEPT .A.E. TIRES .N.D.", "WINDPIPE", "WIPE"),
+             ((1, 2), ".S.T. SHEWN .E.E. DREAD .D.K.", "WHEATEAR", "WHAR"), ((1, 3), ".D.K. KEIRS .N.E. GIANT .M.G.", "RESTRAIN", "REIN")]
+    letters = {(5 * a + i, 5 * b + j): ch for (a, b), rows, *_ in faces for j, row in enumerate(rows.split()) for i, ch in enumerate(row) if ch != "."}
+    marked, lines = [], []
+    for k, ((a, b), _, whole, word) in enumerate(faces):
+        for n, ((i, j), dx) in enumerate((((1, 0), 1), ((3, 0), -1), ((0, 1), 1), ((4, 1), -1)), 4 * k + 1):
+            run = [(5 * a + i + dx * m, 5 * b + j + m) for m in range(4)]
+            marked.append({"x": run[0][0], "y": run[0][1], "text": str(n)})
+            lines.append({"label": str(n), "clue": {"text": "x"}, "solution": "".join(letters[sq] for sq in run), "path": " ".join(f"{x},{y}" for x, y in run)})
+        held, run = {(5 * a + i, 5 * b + j): letters[5 * a + i, 5 * b + j] for i in (1, 3) for j in (1, 3)}, []
+        for ch in word:
+            run.append(next(sq for sq, have in held.items() if have == ch and sq not in run))
+        lines.append({"label": "ABCDEF"[k], "clue": {"text": "x"}, "solution": word, "path": " ".join(f"{x},{y}" for x, y in run),
+                      "alteration": {"from": whole, "steps": [{"op": "deletion"}]}})
+    entries = []
+    for x, y in sorted(letters, key=lambda sq: sq[::-1]):
+        if (x - 1, y) not in letters:
+            run = "".join(letters[u, y] for u in range(x, next(u for u in range(x, 16) if (u, y) not in letters)))
+            entries.append({"number": len(entries) + 1, "direction": "across", "position": {"x": x, "y": y}, "length": len(run), "clue": {"lines": []}, "solution": run})
+    page = {"preamble": said, "dimensions": {"cols": 15, "rows": 20}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "cube"},
+            "squareLabels": [[""] * 15 for _ in range(20)], "marked": marked, "entries": entries, "offGrid": lines}
+    assert open_grid.faults(page) == []
+    assert "does not say that a lettered clue's letters" in " ".join(open_grid.faults({**page, "preamble": said.replace("heartlessly or heartily ", "")}))
+    for whole in ("ENLECIRC", "ENLE"):
+        odd = [*lines[:4], {**lines[4], "alteration": {"from": whole, "steps": [{"op": "deletion"}]}}, *lines[5:]]
+        assert "line 5: ENLE is neither the heart" in " ".join(open_grid.faults({**page, "offGrid": odd}))
+
+
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():
     p = starred(*COLUMNS)
     p["offGrid"][8]["heading"] = "Set B"

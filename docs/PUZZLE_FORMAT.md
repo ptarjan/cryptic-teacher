@@ -1117,11 +1117,12 @@ one of the names reads down a column of each of three groups, and that each clue
 ending at the end of one". Each solved line states its `path`, a row; its letters are held to its clue; and its order has to be the only one that reads an
 answer down a column of each group (`open_grid.row_faults`).
 
-`{"way": "cube"}` (Listener 2165): the net of a cube, its numbers `marked` and `squareLabels` empty. A numbered line is a diagonal across a face from its
+`{"way": "cube"}` (Listeners 2165 and 2316): the net of a cube, its numbers `marked` and `squareLabels` empty. A numbered line is a diagonal across a face from its
 number, or to it under a label such as `16R`; the lettered line after them has its letters, in any order, in the face's other squares. Each
 solved line states its `path`. Letters along borders that meet when the cube folds have to be the same, and a lettered line's order has to make more
 listed words of the face's unclued lights than any other, or as many in the one face that
-has the name the preamble excepts (`open_grid.cube_faults`).
+has the name the preamble excepts (`open_grid.cube_faults`). Where the preamble completes the faces with letters "heartlessly or heartily
+provided by the eight-letter solutions" (Listener 2316), a lettered line's `alteration.from` has eight letters and the line is the middle four or the rest.
 `{"way": "spiral"}` (Listener 3902): the clues are in two lists, `Along` with no numbers and `Athwart` with them, and the preamble says
 that the Along entries fill the whole grid. Those, end to end in the order of their clues, are one spiral over all its squares, which
 code checks. An Athwart answer goes straight in from the edge across the coils, one of two numbers ("1, 9") twice, and the numbers go
