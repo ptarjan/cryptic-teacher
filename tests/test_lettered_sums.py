@@ -95,6 +95,12 @@ def test_put_right():
         rows[down] = ("AC", "EC", "why")
         check("with both it is put right", H.put_right(page, held) == ({**held, (0, 0): "E"}, None))
         check("a print that is not the word the row quotes is left", H.put_right(page, {**held, (0, 0): "D"})[0][0, 0] == "D")
+        rows.pop(down)
+        two = {"id": "listener-1", "entries": [{**light(1, "1", 0, "x"), "length": 3}]}
+        typed = {(0, 0): "AC", (1, 0): "", (2, 0): "CB"}
+        rows[across] = ("AC//CB", "AO//CB", "why")
+        check("two letters a square are put right a square at a time", H.put_right(two, typed) == ({**typed, (0, 0): "AO"}, None))
+        check("and only where every square is as the row quotes it", H.put_right(two, {**typed, (2, 0): "CD"})[0][0, 0] == "AC")
     finally:
         rows.pop(across, None)
         rows.pop(down, None)

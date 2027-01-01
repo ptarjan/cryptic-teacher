@@ -73,6 +73,19 @@ same("small or accented letters are not the grid's", bare_faults("ισεριυ",
 same("A-Z as ever", (bare_faults("ISERIU", "ISERIA"), bare_faults("ISE-IU", "ISERIA")), (0, 1))
 
 
+print("a row of a grid that takes several letters a square is given cut, a part a square")
+
+
+def cut_faults(served, corrected, split="AN//CO"):
+    puzzle = {"entries": [{"number": 1, "direction": "across", "length": 3, "solution": split.replace("/", ""), "split": split}]}
+    return len(row_problems("x-1", "1-across", (served, corrected, "a note long enough to be taken for the evidence a row needs"), puzzle))
+
+
+same("the same squares, one letter put right", cut_faults("AN//CC", "AN//CO"), 0)
+same("not the squares the entry holds", cut_faults("AN//CC", "AN//CU") > 0, True)
+same("nor another cut of the same letters", cut_faults("A/NC/C", "A/NC/O") > 0, True)
+
+
 print("the correction happens, and only where the table says")
 
 

@@ -35,15 +35,18 @@ def row_problems(pid, eid, row, puzzle):
     if entry is None:
         return [f"{pid} {eid}: no such entry"]
     out = []
-    if entry.get("solution") != corrected:
-        out.append(f"{pid} {eid}: stored {entry.get('solution')!r}, table corrects to {corrected!r}")
+    # A light whose squares hold several letters is given cut, a part a square, as its `split` is (Listener 1571).
+    stored = entry.get("split" if "/" in corrected else "solution")
+    if stored != corrected:
+        out.append(f"{pid} {eid}: stored {stored!r}, table corrects to {corrected!r}")
     if served == corrected:
         out.append(f"{pid} {eid}: corrects {served!r} to itself")
-    if len(served) != len(corrected) or len(corrected) != entry["length"]:
+    parts = [[len(part) for part in word.split("/")] if "/" in word else [1] * len(word) for word in (served, corrected)]
+    if parts[0] != parts[1] or len(parts[1]) != entry["length"]:
         out.append(f"{pid} {eid}: {served}/{corrected} against a light of {entry['length']}")
     # A puzzle answered in another alphabet (Listener 274, Greek) holds its capitals and no letter of ours.
     bare = (lambda w: source_rows.is_grid_answer(w, puzzle)) if source_rows.own_alphabet(puzzle) else source_rows.is_bare_letters
-    if not (bare(served) and bare(corrected)):
+    if not all(bare(word.replace("/", "")) for word in (served, corrected)):
         out.append(f"{pid} {eid}: {served}/{corrected} is not bare letters")
     if len(why) < 40:
         out.append(f"{pid} {eid}: the note is not evidence")

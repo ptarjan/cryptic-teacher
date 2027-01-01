@@ -119,7 +119,8 @@ An unanswered Listener printed in figures throughout is filed as `numeric` by it
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
 (tools/lettered_sums.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
 `solutions.workedOut`. A misprint of the solution itself is put right by its rows in source_answer_wrong, one for each light through the
-square, and by nothing else (put_right).
+square, and by nothing else (put_right). Where squares hold several letters the row's two answers are given cut, a part a square
+("AN/NE//CC").
 
 A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
 lights (tools/proved_squares.py, which works them out and refuses any that leaves a choice or could fit by luck). It is never counted as
@@ -529,15 +530,17 @@ def in_figures(puzzle, readings):
 
 def put_right(puzzle, letters):
     """(`letters`, {(x, y): letter}, with the print's own misprints put right, None), or (None, why). A misprint is one a row of
-    source_answer_wrong gives with its evidence: each light through the square needs a row, whose served word is the one typed."""
+    source_answer_wrong gives with its evidence: each light through the square needs a row, whose served word is the one typed. A row
+    of a light whose squares hold several letters gives both words cut, a part a square ("AN/NE//CC", "" a black)."""
     fixed, lights = {}, {}
     for e in puzzle["entries"]:
         at, eid = squares(e), entry_id(e)
         for c in at:
             lights.setdefault(c, set()).add(eid)
         served, corrected = (source_rows.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) or ("", ""))[:2]
-        if served and "".join(letters.get(c, "?") for c in at) == served:
-            for c, was, now in zip(at, served, corrected):
+        cut = (lambda word: word.split("/")) if "/" in served else list
+        if served and [letters.get(c, "?") for c in at] == cut(served):
+            for c, was, now in zip(at, cut(served), cut(corrected)):
                 if was != now:
                     fixed.setdefault(c, {})[eid] = now
     for (x, y), said in fixed.items():
