@@ -856,7 +856,8 @@ one in turn, right first, not past an edge, and `{"way": "diagonal"}` along any 
 (Listener 2951). `"stops": true` beside `cardinal` or `straight` is a page whose lines end at an edge (Listener 3273: as rooks and bishops
 move). `{"ownNames": true}`, with no `way`, is a page that says none and whose list names its clues otherwise than the
 diagram does (Listener 2015, under the chess pieces that move; 3086, whose list has the numbers of a round twice): what the diagram prints is `marked`,
-`squareLabels` are empty and a solved line states its `path`. A square of an open grid may print two numbers, `"2 26"` (4269) or `"6/7"` (3009), each a line's start; on an `ownNames` page that is the `text` of the square's mark. `{"way": "heading"}` is a page of ordinary lights that prints their numbers and no bars (Listener 4062): a line runs right
+`squareLabels` are empty and a solved line states its `path`. Where the squares print nothing, its names are those along the edges (`edgeLabels`),
+and the page turns or mirrors each entry after the clue names its first square (Listeners 2097, 2232: "E7"), so the line has no `starts`. A square of an open grid may print two numbers, `"2 26"` (4269) or `"6/7"` (3009), each a line's start; on an `ownNames` page that is the `text` of the square's mark. `{"way": "heading"}` is a page of ordinary lights that prints their numbers and no bars (Listener 4062): a line runs right
 from its number in the Across list and down in the Down one, or whichever of the two the solve finds where the list has no such headings
 (Listener 3841, whose two clues at 22 go one each way), past no edge and through no bar the page does print, and where it stops is the
 solver's to find. Its clue's count is of what it enters (digits, in 4062), not of squares: `cardinal`, `straight` and `heading`

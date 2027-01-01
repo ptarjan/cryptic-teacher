@@ -84,6 +84,7 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
 #: `labelled`: a line's label is the numbers of its two squares, and what goes there is a form of the name clued (tools/index_marks.py).
 #: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
 #: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
+#: So too the names along the edges of a page that turns or mirrors each entry after its clue names a square (Listeners 2097, 2232).
 #: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
 #: two going to each (Listener 3841: a country with one choice of letter, its capital with the other). `aslant` (a count, not
 #: one of these): how many of a `heading` page's lines run diagonally from their numbers, each stating its `path`.
@@ -5777,8 +5778,9 @@ def faults(puzzle):
         return [*out, "openGrid: a block, and nothing else, has its layers in numberedParts"]
     if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
         out.append(f"openGrid {way}: takes no `{odd[0]}`")
-    if option(puzzle, "ownNames") and (any(map(any, names)) or not puzzle.get("marked") or same_names(
-            (item.get("label") for _, item in off_grid(puzzle)), (name for m in puzzle["marked"] for name in two_numbers(m.get("text") or "")))):
+    # a page that prints nothing in its squares has names along its edges, and its lines go in away from the squares they name
+    if option(puzzle, "ownNames") and (any(map(any, names)) or not (puzzle.get("marked") or puzzle.get("edgeLabels")) or same_names(
+            (item.get("label") for _, item in off_grid(puzzle)), (name for m in puzzle.get("marked") or [] for name in two_numbers(m.get("text") or "")))):
         out.append("openGrid: `ownNames` is of a list whose names are not the numbers and letters that the diagram prints, each once, which are `marked`")
     loose = free_lines(puzzle)
     if puzzle.get("uncluedPaths") and not unclued_said(puzzle) and not choice_said(puzzle):

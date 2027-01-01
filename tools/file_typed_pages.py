@@ -10828,7 +10828,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         untitled = [i for i, item in enumerate(lines) if "label" not in item and "heading" not in item]
         if any("label" in lines[i - 1] for i in untitled if i):
             return None, "held: the clues of the shapes follow the numbered ones under no title, so each reader types a .loose"
-    if by_edge := bool(edges) and not printed and (way or None) in open_grid.NAMED and named != {None}:
+    if by_edge := bool(edges) and not printed and not own and (way or None) in open_grid.NAMED and named != {None}:
         lines, why = named_starts(lines, edges, way == "folds")
         if why:
             return None, why
@@ -10836,7 +10836,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     # its discs, typed as rows: open_grid.faults holds them to it. Those of a `cited` page name the squares of their letters
     # (open_grid.cited_page_faults), so its diagram need print no number (Listener 1586)
     counted = way == "either" and [n for _, n in sorted(numbers.items())] == list(range(1, len(rows) * len(rows[0]) + 1))
-    if own and (not printed or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
+    if own and (not (printed or edges) or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
         return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
     unplaced = own or way in ("plain", "either", "edge", "sum") and not counted
     bare = by_edge or unplaced or way in ("cyclic", "dial", "cited") and not printed or named == {None} and (way == "string" or not printed)

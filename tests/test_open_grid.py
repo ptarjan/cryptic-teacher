@@ -2676,6 +2676,13 @@ def test_a_list_may_name_its_clues_otherwise_than_the_diagram():
     assert filed("1", "1", "2")[1] is None    # which 1 the diagram's is, the list does not say
     assert "`own-names` is of a list" in filed("1", "2")[1]
     assert "`own-names` is of a list" in filed("1", "2", printed={})[1]
+    # a page that turns each entry after its clue names a square by the edges: no line starts where its name says
+    edges = {"top": {"labels": ["1", "2", "3"]}, "left": {"labels": ["A", "B"]}}
+    lines = [{"label": n, "clue": {"text": f"Clue {n}"}} for n in ("A1", "2B")]
+    body, why = typed.open_puzzle(rows, {}, {}, said, told, [lines, lines], edges)
+    assert why is None and body["openGrid"] == {"ownNames": True} and not any("starts" in item for item in body["offGrid"]), why
+    turned = {"dimensions": {"cols": 3, "rows": 2}, **body}
+    assert open_grid.faults({**turned, "edgeLabels": edges}) == [] and any("ownNames" in f for f in open_grid.faults(turned))
 
 
 def test_a_square_of_an_open_grid_may_print_two_numbers(tmp_path):
