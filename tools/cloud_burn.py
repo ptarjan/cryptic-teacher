@@ -726,6 +726,7 @@ class Whose:
         self.pictures, self.cut = picture_setting(), cut_files()
         self.tries = {}   # {id: [how often it was sent since it last landed or changed, when last]}
         self.refused = set()   # the ids whose last result did not pass here
+        self.taken_back = withdrawals()
         for r in log_rows():
             if self.now - r["at"] < WEEK_S:
                 if r["event"] == "sent":
@@ -742,6 +743,15 @@ class Whose:
         n, last = self.tries.get(pid, (0, 0))
         return n >= TRIES and self.now - last < REST_DAY_S
 
+    def withdrew(self, pid):
+        """Whether the last run on `pid` took its own work back and nothing has changed since (failed_inputs.due). The
+        plan leaves such a one out of a new queue, but a batch's puzzles stay in the queue they were lent from: 87 were
+        sent again unchanged in the two days to 2027-01-01, and 70 of them were withdrawn again."""
+        if pid not in self.taken_back:
+            return False
+        import failed_inputs
+        return not failed_inputs.due("annotate", pid, self.taken_back[pid])
+
     def _read(self):
         try:
             return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now and v[2:3] == [RULE] and v[1] != TOO_FEW}
@@ -753,6 +763,8 @@ class Whose:
         # A run at home that was stopped has its record here, and its conversation is resumed there.
         if (self.runs / f"{pid}.sid").exists() or (RESUME_DIR / f"ct-prereset-{pid}.resume").exists():
             return BEGUN
+        if self.withdrew(pid):
+            return WITHDREW
         import corroborate
         import kept_fill
         if (pid in self.refused or kept_fill.kept(pid)) and corroborate.may_have_post(pid):
@@ -797,6 +809,16 @@ class Whose:
         if self.new:
             with locked():   # a pick and the gate's answer may write side by side
                 _replace(root() / "home_only.json", json.dumps({**self._read(), **self.new}))
+
+
+def withdrawals():
+    """{id: its record} of the failure ledger's withdrawn runs, read as they are: failed_inputs.load() would write to it."""
+    import failed_inputs
+    try:
+        records = json.loads(failed_inputs.LEDGER.read_text()).get("annotate", {})
+        return {pid: rec for pid, rec in records.items() if "puzzle" in rec and failed_inputs.withdrawn("annotate", rec)}
+    except (OSError, ValueError, AttributeError):
+        return {}
 
 
 def resting(now):
@@ -971,6 +993,7 @@ def pick_many(batch, most, size, queue):
 
 
 RESTING = f"sent {TRIES} times or more this week with nothing landed: the cloud's again a day after the last"
+WITHDREW = "its last run withdrew its work, and the puzzle is as it was: queued again when it changes or is cleared"
 
 
 def count(queue):
@@ -990,7 +1013,7 @@ def said_why(own, queued, unread):
     mark = root() / "home-why"
     if mark.exists() and time.time() - mark.stat().st_mtime < 3600:
         return ""
-    whys = collections.Counter(w for w in own.values() if w != RESTING)
+    whys = collections.Counter(w for w in own.values() if w not in (RESTING, WITHDREW))
     _replace(mark, "")
     return (f"cloud: {sum(whys.values())} of {queued} ready puzzles are home's" + (f", {unread} not read yet" if unread else "")
             + "".join(f"; {n}: {why}" for why, n in whys.most_common()))
@@ -1069,7 +1092,7 @@ def home(queue, now=None):
 #: The word beside an id that is home's (cloud_lane.sh cloud_answered). One with no such reason that takes a session to
 #: itself is "whole". What rests leaves the burn's queue: a burn on older code starts it here, as it did.
 #: "waits": a step of the lane's own (`posts`, `cut`) makes it ready, for the cloud as a rule, so no run is spent on it here.
-KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting", POST_GIVES: "waits", NOT_CUT: "waits", BEHIND: "waits"}
+KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting", WITHDREW: "resting", POST_GIVES: "waits", NOT_CUT: "waits", BEHIND: "waits"}
 
 
 # --- sending --------------------------------------------------------------------

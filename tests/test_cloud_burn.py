@@ -75,6 +75,9 @@ class Case(unittest.TestCase):
         self.addCleanup(env.stop)
         os.environ.pop("CT_BURN_RUNS", None)
         cb.root().mkdir()
+        ledger = mock.patch.object(failed_inputs, "LEDGER", self.dir / "failed_inputs.json")
+        ledger.start()
+        self.addCleanup(ledger.stop)
         # No puzzle here is on file: file_mark must not list the real folders for it.
         unfiled = mock.patch.object(puzzle_paths, "find_listed", lambda pid: None)
         unfiled.start()
@@ -1341,6 +1344,20 @@ class Poll(Origin):
         cb.poll(now=now + cb.SILENT_S + 5)
         self.assertEqual(self.freed(), ["times-2"])
         self.assertTrue(cb.batches()["batch-a"]["closed"])
+
+    def test_a_withdrawn_puzzle_is_not_sent_again_until_it_changes_or_is_cleared(self):
+        ids = ["times-1", "times-2", "times-3"]
+        rows = {"times-1": {"reason": failed_inputs.WITHDRAWN + " no clean parse", "puzzle": "as it is"},
+                "times-2": {"reason": failed_inputs.WITHDRAWN + " no clean parse", "puzzle": "as it was"},
+                "times-3": {"reason": "annotate_check.py: 1-down refused", "puzzle": "as it is"}}
+        failed_inputs.LEDGER.write_text(json.dumps({"annotate": rows}))
+        with mock.patch.object(failed_inputs, "input_hash", lambda pid, held=None: "as it is"):
+            self.assertEqual(self.home(ids)[2], {"times-1": cb.WITHDREW})
+            self.assertEqual(cb.KINDS[cb.WITHDREW], "resting")   # so it leaves the burn's queue
+            self.assertEqual(self.pick("batch-a", 3, ids), ["times-2", "times-3"])
+            del rows["times-1"]
+            failed_inputs.LEDGER.write_text(json.dumps({"annotate": rows}))
+            self.assertEqual(self.pick("batch-b", 3, ids), ["times-1"])
 
     def test_what_a_limit_left_undone_is_the_clouds_again(self):
         for n in range(cb.TRIES + 1):
