@@ -549,6 +549,38 @@ def shaded_middles(clues, squares, placed, bars, grid):
             "offGrid": [{"label": name, "among": among[size(name)], "clue": words(name)} for name in left]}, None
 
 
+def lettered_middles(clues, squares):
+    """(the attributes and entries of a grid of hexagons whose lights, each round a shaded one, hold the answers to lettered clues, None), or
+    (None, why it is held). Each numbered clue is for one of them, most print no number, and its own answer is not entered (ring_lights.LETTERED_ANSWERS)."""
+    numbered, lettered = sorted((name for name in clues if name.isdigit()), key=int), [name for name in clues if re.fullmatch("[a-z]", name)]
+    middles = {at: token for at, token in squares.items() if token != "."}
+    if len({*numbered, *lettered}) != len(clues) or not len(numbered) == len(lettered) == len(middles) or numbered != [str(k) for k in range(1, len(numbered) + 1)]:
+        return None, f"held: {len(numbered)} numbered clues and {len(lettered)} lettered ones for {len(middles)} shaded squares"
+    printed = {token: at for at, token in middles.items() if token != "*"}
+    if astray := set(printed) - set(numbered) or len(printed) != sum(token != "*" for token in middles.values()):
+        return None, f"held: these printed numbers are not each one clue's: {astray}"
+    rounds = {at: [(at[0] + dx, at[1] + dy) for dx, dy in number_rings.SIX] for at in middles}
+    if off := [at for at, cells in rounds.items() if any(squares.get(c) != "." for c in cells)]:
+        return None, f"held: the shaded square at {off[0]} has not six white ones round it"
+    if odd := [name for name, (_, count) in clues.items() if count and str(count) != str(len(number_rings.SIX))]:
+        return None, f"held: these answers do not go round a hexagon: {odd}"
+    bare = sorted((at for at, token in middles.items() if token == "*"), key=lambda at: at[::-1])
+    entries = []
+    for number, at, more in [(int(name), printed[name], {}) for name in sorted(printed, key=int)] + [
+            (max(map(int, printed), default=0) + n, at, {"unnumbered": True}) for n, at in enumerate(bare, 1)]:
+        cells = number_rings.clockwise(rounds[at])
+        entries.append({"number": number, "direction": "across", "position": {"x": cells[0][0], "y": cells[0][1]}, "length": len(cells),
+                        "cells": [{"x": x, "y": y} for x, y in cells], "clue": {"lines": []}, "solution": None, **more})
+    def words(name):
+        text, count = clues[name]
+        return {"text": text, **({"enumeration": count} if count else {})}
+    among = [f"{e['number']}-across" for e in entries]
+    return {"startHidden": {"squares": "light"}, "marked": [{"x": x, "y": y, "shaded": True} for x, y in sorted(middles, key=lambda at: at[::-1])],
+            "looseClues": True, "entries": entries,
+            "offGrid": [{"label": name, "notEntered": True, "clue": words(name)} for name in numbered]
+            + [{"label": name, "among": among, "clue": words(name)} for name in sorted(lettered)]}, None
+
+
 def on_page(places, squares, columns):
     """Where the middles of hexagons at `places` lie, from the centre of the whole board (web/app/board.js `hex`)."""
     def middle(at):
@@ -573,7 +605,7 @@ def word_squares(entry, bars):
     return {**entry, "cells": cells, "length": len(cells), "position": dict(cells[0])}
 
 
-def six_sided_puzzle(clues, grid):
+def six_sided_puzzle(clues, grid, preamble=None):
     """(the attributes and entries of a page with a grid of hexagons or triangles, None), or (None, why it is held)."""
     squares, placed = six_sided_squares(grid)
     numbers = {token: at for at, token in squares.items() if token.isdigit()}
@@ -600,7 +632,7 @@ def six_sided_puzzle(clues, grid):
         bars.add(tuple(sorted(((x, y), (u, v)))))
     page = {}
     if middles:
-        page, why = shaded_middles(clues, squares, placed, bars, grid)
+        page, why = lettered_middles(clues, squares) if number_rings.LETTERED_ANSWERS.search(preamble or "") else shaded_middles(clues, squares, placed, bars, grid)
         if why:
             return None, why
         entries = page.pop("entries")
@@ -914,7 +946,7 @@ def board_puzzle(typed, readings, told=None, pid=None):
         if "shape" not in grid and grid.get("lists") and not why:   # a star beside a list's number goes with the clue's words
             keyed = next(iter(round_keys(typed, grid)[0].values()))
             grid = {**grid, "starred": {light for light, mark in keyed.values() if mark and re.fullmatch(r"\*+\d+", mark)}}
-        body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
+        body, why = (None, why) if why else six_sided_puzzle(clues, grid, preamble) if "shape" in grid else round_puzzle(clues, grid)
     if why:
         return None, why
     if number_rings.outside_faults(page := {**body, "preamble": preamble or ""}):

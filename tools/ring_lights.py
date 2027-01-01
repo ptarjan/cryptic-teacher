@@ -253,7 +253,14 @@ def shaded_faults(puzzle):
 
 
 #: A board of hexagons with a quotation round its edge: "an appropriate quotation plus its author's name will appear around the outside of the diagram".
-OUTSIDE = re.compile(r"\bquotation\b[^.]*\b(?:will\s+)?appears?\s+(?:a)?round\s+the\s+(?:outside|edge)\s+of\s+the\s+(?:diagram|grid)\b", re.I)
+#: Or "Running clockwise around the outside of the diagram will appear an appropriate quotation" (Listener 2877).
+OUTSIDE = re.compile(r"\bquotation\b[^.]*\b(?:will\s+)?appears?\s+(?:a)?round\s+the\s+(?:outside|edge)\s+of\s+the\s+(?:diagram|grid)\b"
+                     r"|\b(?:a)?round\s+the\s+(?:outside|edge)\s+of\s+the\s+(?:diagram|grid)\s+(?:will\s+)?appears?\b[^.:;]*\bquotation\b", re.I)
+
+#: A page with two lists of clues where the answer to a numbered one is never entered: changed in one letter and put in another
+#: order it answers a lettered clue, and that word goes round the number (Listener 2877).
+LETTERED_ANSWERS = re.compile(r"\banswer\s+to\s+each\s+numbered\s+clue\b[^.]*\bone\s+letter\s+changed\b[^.]*\bsatisfies\s+one\s+of\s+the\s+lettered"
+                              r"\s+clues\.\s+This\s+second\s+word\s+is\s+to\s+be\s+entered\b[^.]*\bnumber\s+of\s+the\s+first\s+clue\b", re.I)
 
 
 def outline(board):
@@ -307,6 +314,20 @@ def outside_faults(puzzle):
     if round_it is None or any(groups.cells(light) == round_it for light in puzzle.get("unclued") or []):
         return []
     return ["the preamble puts a quotation round the outside of the diagram, and no unclued light is that edge, clockwise from the left end of the top row"]
+
+
+def lettered_faults(puzzle):
+    """What is wrong with the clue lines of a page of LETTERED_ANSWERS: as many numbered lines as lettered ones and as lights, each
+    numbered answer `notEntered`, and each lettered one `among` all the lights, as which goes round which number is the solver's."""
+    if not LETTERED_ANSWERS.search(puzzle.get("preamble") or ""):
+        return []
+    lights, lines = [entry_id(e) for e in puzzle["entries"]], puzzle.get("offGrid") or []
+    numbered = [item for item in lines if (item.get("label") or "").isdigit()]
+    lettered = [item for item in lines if item not in numbered]
+    if [item["label"] for item in numbered] != [str(k) for k in range(1, len(lights) + 1)] or len(lettered) != len(lights):
+        return [f"{len(numbered)} numbered clues and {len(lettered)} lettered ones for {len(lights)} lights"]
+    return [f"clue {item.get('label')}: the answer to a numbered clue is `notEntered`, and a lettered clue's is `among` every light" for item in lines
+            if (item.get("notEntered") is not True if item in numbered else "notEntered" in item or set(item.get("among") or ()) != set(lights))]
 
 
 def light_faults(puzzle, e, name):

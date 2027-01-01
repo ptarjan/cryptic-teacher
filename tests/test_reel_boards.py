@@ -281,6 +281,32 @@ def test_paragraphs_the_preamble_does_not_explain_are_held():
         assert body is None and why_not in why, why
 
 
+# Two lists of clues: each numbered answer, changed, is a lettered one, which goes round a shaded hexagon whose number may not be printed (Listener 2877).
+CHANGED = {"shape": "hex", "lines": [[2, ". . . . ."], [1, ". * . 2 . ."], [2, ". . . . ."]]}
+CHANGED_SAYS = ("The answer to each numbered clue must be anagrammatised, and one letter changed, to give another six-letter word which satisfies one of "
+                "the lettered clues. This second word is to be entered in the diagram at the position given by the number of the first clue. Running "
+                "clockwise around the outside of the diagram will appear an appropriate quotation.")
+CHANGED_CLUES = {name: ("A clue", None) for name in ("1", "2", "a", "b")}
+
+
+def test_lettered_answers_round_numbers():
+    body, why = typed_boards.six_sided_puzzle(CHANGED_CLUES, CHANGED, CHANGED_SAYS)
+    assert why is None, why
+    assert [(e["number"], e.get("unnumbered")) for e in body["entries"]] == [(2, None), (3, True)]
+    page = {**body, "preamble": CHANGED_SAYS}
+    assert ring_lights.lettered_faults(page) == [] and ring_lights.outside_faults(page)
+    assert ring_lights.outside_faults(ring_lights.with_outside(page, page)) == []
+    assert puzzle_integrity.NOT_ENTERED.search(CHANGED_SAYS) and puzzle_integrity.no_number_faults(page) == []
+    lines = page["offGrid"]
+    assert "notEntered" in ring_lights.lettered_faults({**page, "offGrid": [{**lines[0], "notEntered": False}, *lines[1:]]})[0]
+    assert "lettered ones" in ring_lights.lettered_faults({**page, "offGrid": lines[:-1]})[0]
+    for clues, grid, why_not in (({k: v for k, v in CHANGED_CLUES.items() if k != "b"}, CHANGED, "lettered ones"),
+                                 ({**CHANGED_CLUES, "a": ("A clue", "7")}, CHANGED, "do not go round"),
+                                 (CHANGED_CLUES, {**CHANGED, "lines": [[2, ". . . . ."], [1, ". * . 9 . ."], [2, ". . . . ."]]}, "not each one clue's")):
+        body, why = typed_boards.six_sided_puzzle(clues, grid, CHANGED_SAYS)
+        assert body is None and why_not in why, why
+
+
 # Lights round shaded hexagons: one numbered with its start drawn, one with no number that a thick side cuts, and one with none (Listener 3050).
 SHADED = {"shape": "hex", "lines": [[2, ". . . . . ."], [1, ". 2 . * . * ."], [2, ". . . . . ."]], "bars": [[1, 3, 0, 2]], "shortRings": True,
           "starts": {"2": [2, 1, "anticlockwise"]}}

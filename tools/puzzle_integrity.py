@@ -1494,6 +1494,8 @@ def no_number_faults(puzzle):
     lines = puzzle.get("offGrid") or []
     # in running text no light has a clue of its own, numbered or not
     running = puzzle.get("runningClues") is True and all(line.get("noAnswer") for line in lines)
+    # nor where a numbered clue's answer is changed to a lettered one's, which its light holds (Listener 2877)
+    running = running or bool(ring_lights.LETTERED_ANSWERS.search(puzzle.get("preamble") or ""))
     beside = not by_letter and unclued_counts.beside_perimeter(puzzle.get("preamble")) is not None
     if beside:      # the lines are its numbered lights', and its sides have no number (Listener 3612)
         height, width = len(names), max(map(len, names))
@@ -2360,7 +2362,7 @@ NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|(?:requ
                          r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
                          r"|\blights\b[^.]*\bmerely\s+indicate\b[^.]*\bnot\s+their\s+exact\s+location\b"
                          r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b"
-                         r"|" + CLUED_UNENTERED.pattern, re.I)
+                         r"|" + CLUED_UNENTERED.pattern + r"|" + ring_lights.LETTERED_ANSWERS.pattern, re.I)
 
 
 def holds_in_order(word, answer):
@@ -2569,7 +2571,7 @@ def loose_faults(puzzle):
             for k, item in enumerate(items, 1) if item.get("after", None) not in {None, *clued}]
     runs = [e["solution"] for e in lit if e.get("chain") == "open" and e.get("solution")]
     solved, circling = puzzle_is_solved(puzzle), ring_lights.worded(puzzle)[0]
-    out += ring_lights.worded_faults(puzzle) + groups.across_count_faults(puzzle)
+    out += ring_lights.worded_faults(puzzle) + ring_lights.lettered_faults(puzzle) + groups.across_count_faults(puzzle)
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
                                                      if not item.get("noAnswer") and not item.get("solution")]):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
