@@ -23,7 +23,7 @@ A count the print has lost wholly or partly is `damagedCount`, the bracket as pr
 import re
 import unicodedata
 
-from groups import entry_id
+from groups import entry_id, is_pointer
 
 #: One lost letter. No filed puzzle prints it; a white square (Nation 1601's "X \u25a1") is a clue's own sign.
 MARK = "\u25af"
@@ -68,17 +68,38 @@ def lost_in(text):
 
 def marked(text, places):
     """`text` as typed with the marks of `places` (a clue's `damagedClues`) for its {?}s; `text` itself where there are
-    not as many of one as of the other."""
+    not as many of one as of the other. A pointer is put whole, as `places` restore it ("{?}ee 2 down" is "See 2 down"):
+    the tests of a pointer read its words, which the marks would hide, and lay() marks it again."""
     if len(UNREAD.findall(text or "")) != len(places):
         return text
+    if all(restored(place) for place in places):
+        left = iter(places)
+        if is_pointer(whole := UNREAD.sub(lambda _: next(left)["restored"], text), counted=True):
+            return whole
     left = iter(places)
     return UNREAD.sub(lambda _: MARK * next(left)["lost"], text)
+
+
+def remarked(text, places):
+    """A pointer that marked() put whole, with the marks of its `places` again, each where its restored letters
+    stand. Any other text as it is, and so one that has them in two places (the lost e of "See"), which lay() then holds."""
+    if MARK in text or not all(restored(place) for place in places) or not is_pointer(text, counted=True):
+        return text
+    out, at = "", 0
+    for place in places:
+        if text.count(place["restored"], at) != 1:
+            return text
+        found = text.index(place["restored"], at)
+        out, at = out + text[at:found] + MARK * place["lost"], found + place["lost"]
+    return out + text[at:]
 
 
 def lay(puzzle, places):
     """Put `places` ({"3-down": [{"lost": 1}]}) on the clues they name as `damaged`; why the page is held, or None."""
     clues = {entry_id(e): e.get("clue") or {} for e in puzzle["entries"]}
     for light, said in places.items():
+        if text := clues.get(light, {}).get("text"):
+            clues[light]["text"] = remarked(text, said)
         if lost_in(clues.get(light, {}).get("text")) != [place["lost"] for place in said]:
             return f"held: the damage told of {light} is not where its readers typed {{?}}"
         clues[light]["damaged"] = said
