@@ -3709,6 +3709,21 @@ STANDING = ("CROSSWORD RULES.\u2014(1) Entries should be on the diagram. (2) Clu
             "decision is final.")
 
 
+def test_the_standing_rules_alone_make_an_unnumbered_run_of_two_no_light():
+    # Listener 466: the page's own rule 2 says words of two letters normally get no clue. Its numbers run without a gap, and the
+    # two-square lights it does clue (34 and 36 down) are numbered. So a run of two with no number and no clue is none it asks for
+    with tempfile.TemporaryDirectory() as d:
+        note = Path(d) / "listener-466.note.txt"
+        note.write_text(f"title: Analysis\nsetter: Proton\npreamble: {STANDING}\n", encoding="utf-8")
+        assert typed.note_of(note) == {"title": "Analysis", "setter": "Proton"}
+        note.write_text(f"title: Analysis\npreamble: Two lights are unclued. {STANDING}\n", encoding="utf-8")
+        assert typed.note_of(note)["preamble"] == "Two lights are unclued."
+    grid, at = ["...", ".r.", "..."], {(0, 0): 1, (0, 1): 2, (0, 2): 3, (2, 0): 4}
+    keys = ["1-across", "4-across", "1-down", "2-down", "3-down"]
+    assert typed.idle_twos(grid, at, keys, [""], none=True) == [("across", ((1, 0), (1, 1)))]
+    assert typed.idle_twos(grid, at, keys, ["Two lights are unclued."]) == []
+
+
 def test_the_standing_rules_and_pointers_to_other_pages_are_no_preamble():
     own = "Unclued lights are rivers."
     with tempfile.TemporaryDirectory() as tmp:
