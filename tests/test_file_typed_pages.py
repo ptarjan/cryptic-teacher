@@ -2437,6 +2437,20 @@ def test_a_typed_count_printed_wrong_is_fitted_by_its_row_and_filed_as_typed():
         del source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")]
 
 
+def test_a_link_whose_printed_count_is_one_light_s_is_read_by_its_row():
+    import source_rows
+    clues = {"29-across": ("(29, 30) The gifted crowd.", "7"), "6-down": ("A clue", "7")}
+    assert typed.meant_links("telegraph-0", clues) == (clues, {})
+    source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "29-across")] = ("7", "7,7", "test")
+    source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")] = ("7", "6", "test")
+    try:
+        meant, printed = typed.meant_links("telegraph-0", clues)
+        assert meant == {**clues, "29-across": (clues["29-across"][0], "7,7")} and printed == {"29-across": "7"}
+    finally:
+        del source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "29-across")]
+        del source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")]
+
+
 def test_a_jumbo_takes_the_cryptic_clues_and_none_of_the_concise_s():
     import gale_jumbo_read as gjr
     grid = ["." * 23 if r % 2 == 0 else ".#" * 11 + "." for r in range(23)]

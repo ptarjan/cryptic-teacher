@@ -5585,6 +5585,13 @@ def meant_typed(pid, clues):
     return {k: (text, meant[k]["enumeration"]) for k, (text, _) in clues.items()}, printed
 
 
+def meant_links(pid, clues):
+    """meant_typed for the clues with a LABEL alone, before their links are read: a link is told by the count that fills
+    its lights, and "29, 30 The gifted crowd. (7)" over two of seven (Sunday Times 1,147) means "7,7"."""
+    meant, printed = meant_typed(pid, {k: v for k, v in clues.items() if labelled(k, v[0])})
+    return {**clues, **{k: meant[k] for k in printed}}, printed
+
+
 def printed_line(light, was):
     """(the light a reader types the printed line `was` of a CLUE_NUMBER_WRONG row under, the words and count after its
     number), or None for a line that opens on no number. The line stands in the row's own list ("22 Words (7)"), or in the
@@ -11793,6 +11800,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
+        clues, link_counts = meant_links(pid, clues)
         clues = relabelled_links(split_link_counts(slashed_counts(clues, lengths), lengths), lengths)
         link_shared_heads(copy_, clues, further)
         clues, groups = link_groups(copy_, clues, {*(unprinted_table().get(pid) or ())} - set(clues))
@@ -11820,6 +11828,7 @@ def main(argv=None):
                 clues[head] = unlabelled(head, clues[head][0])[0], clues[head][1]  # the group says what the label did
         # a count the paper printed wrong (its row) is filed as printed, held to its light by the count it means
         meant, misprinted = meant_typed(pid, clues)
+        misprinted = {**link_counts, **misprinted}
         uncounted = uncounted_of(pid, meant) | {k for k, (text, count) in meant.items() if not count and k in lengths
                                                 and source_rows.figure_clue(pid, k, text, {lengths[k]})}
         seconds, given = [], set()
