@@ -138,6 +138,13 @@ const listing = () => listed || (listed = T.FULL
       // The leader of such lines is withheld against the whole answer, theirs too (tools/groups.py _joined).
       const joined = (item) => !item.group ? item : { ...item,
         solution: item.group.map((id) => puz.offGrid[parseInt(id, 10) - 1].solution || "").join("") };
+      // A torn line, a scrap of two clues, owes no hint: each light's `reads` is what is hinted (tools/clue_reads.py
+      // torn_lines, asked only where a line has none).
+      let torn;
+      const isTorn = (k) => puz.entries.some((e) => e.clue.lines) && (torn = torn || new Set(JSON.parse(
+        require("child_process").execFileSync("python3", ["-c", "import json, sys; sys.path.insert(0, 'tools'); "
+          + "import clue_reads; print(json.dumps(sorted(clue_reads.torn_lines(json.load(sys.stdin)))))"],
+        { cwd: ROOT, input: JSON.stringify(puz), encoding: "utf8" })))).has(k);
       // A line with further answers (alsoAnswers) holds them end to end, all of one length, each with its own hint
       // (tools/groups.py line_entry).
       const answersOf = (item) => {
@@ -151,7 +158,7 @@ const listing = () => listed || (listed = T.FULL
           !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
         && (puz.offGrid || []).every((item, i) => item.noAnswer
           || answersOf(joined(item)).every((a) => a.annotation || withheldStands(a))
-          || carriedLines.has(`${i + 1}-offgrid`))),
+          || carriedLines.has(`${i + 1}-offgrid`) || isTorn(i + 1))),
         `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
     }
   });
