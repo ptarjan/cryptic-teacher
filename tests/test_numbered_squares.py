@@ -77,3 +77,8 @@ def test_a_single_word_square_has_a_clue_to_each_word():
     assert puzzle["offGrid"][3]["cells"] == [{"x": 2, "y": 0}, {"x": 1, "y": 0}, {"x": 0, "y": 0}]
     assert ns.puzzle_of(built(rows), rows, lines[1:], numbers, SINGLE)[1]
     assert unclued_counts.SINGLE_SQUARE.search(SINGLE)
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

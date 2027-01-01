@@ -946,10 +946,6 @@ def test_the_lights_of_a_counted_perimeter_need_no_clue():
     assert unclued_counts.round_the_edge(None, rows, lights) == set()
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_lights_named_in_the_words_of_a_line():
     """Listener 468's poem, whose names and letters are cut out and their lights printed in the gaps."""
     gaps = {"many": None, "ways": False, "either": False, "within": "gaps"}
@@ -960,3 +956,7 @@ def test_lights_named_in_the_words_of_a_line():
     line = {"clue": {"text": "As he was known to 30 52: 40", "enumeration": "3"}}
     assert unclued_counts.named_within(line, counts) == ([[(40, "")]], [3])
     assert unclued_counts.named_within({"clue": {"text": "No light here"}}, counts) is None
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
