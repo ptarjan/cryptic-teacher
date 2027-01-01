@@ -182,6 +182,8 @@ def source_entry(entry, puzzle):
     for e in (puzzle or {}).get("entries") or []:
         if entry_id(e) == sid:
             return e
+    if line := groups.source_lines(puzzle or {}).get(sid):
+        return line
     import wordplay
     raise wordplay.WordplayError(f"wordplaySource {sid!r} is no entry of the puzzle")
 

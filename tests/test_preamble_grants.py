@@ -313,6 +313,22 @@ own = {"definitions": [{"text": "Captain", "at": 22}], "wordplay": {"op": "chara
     {"words": "hello", "at": 8, "gives": "AH"}, {"words": "Sailor", "at": 14, "gives": "AB"}]}}
 same("only one side is the partner's", VW.stored_link_words(own["wordplay"], {**own, **marks}, lead), ["Perhaps"])
 
+# Listener 1430: the clues take no light (offGrid), and each line's second sentence is the clue to the next one.
+import annotation
+import groups
+CHAINED = "Port, and the next, A literal omission."
+chain = {"id": "t-4", "preamble": RT, "preambleGrants": [{"grants": ["partnerClue"], "words": RTG["words"]}], "entries": [], "offGrid": [
+    {"label": "1", "clue": {"text": CHAINED}, "solution": "BRISTOL"},
+    {"label": "2", "clue": {"text": "Poee poee."}, "solution": "LIPOGRAM", "wordplaySource": "1-offgrid",
+     "annotation": {"definitions": [{"text": "Poee", "at": 0}],
+                    "wordplay": {"words": "A literal omission", "at": CHAINED.index("A literal"), "gives": "LIPOGRAM"}}}]}
+filed = [(CHAINED.index("A literal"), "A literal omission")]
+same("a clue line's partner words are the ones the next line quotes", G.partner_spans(chain, "1-offgrid"), filed)
+view = groups.alone(chain, "1-offgrid")
+same("the same on the line's own light", G.partner_spans(view, "1-across"), filed)
+same("and the next line finds its source there", annotation.wordplay_clue(groups.alone(chain, "2-offgrid")["entries"][0],
+                                                                       groups.alone(chain, "2-offgrid"))[0], CHAINED)
+
 # definitionAnywhere (Listener 1246): a flagged entry's definition may sit in the middle of its clue, no other's.
 ANY = ("Every numbered clue contains a clue to the light itself and clues to each of two different anagrams or "
        "pseudo-anagrams of the light, though not necessarily in this order.")

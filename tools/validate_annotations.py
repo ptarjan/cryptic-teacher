@@ -904,7 +904,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                                            for at, t in annotation.held_definitions(e, {"entries": puzzle["entries"]})]}
         if e.get("wordplaySource"):
             try:
-                wc, kept = annotation.wordplay_clue(e, {"entries": puzzle["entries"]})
+                wc, kept = annotation.wordplay_clue(
+                    e, {"entries": puzzle["entries"], groups.SOURCE_LINES: groups.source_lines(puzzle)})
             except wordplay.WordplayError as err:
                 errors.append(f"{tag}: {err}")
                 wc, kept = clue, []

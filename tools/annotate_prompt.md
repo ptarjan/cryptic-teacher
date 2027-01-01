@@ -250,6 +250,10 @@ own entry are left out of the wp. Across the puzzle the sources are a permutatio
 builds exactly one entry. Beside the entry ids, give `"wordplaySwap": {"within": "initial"}` (`length`,
 or `any`) naming the group the preamble finds the wordplay in.
 
+A preamble whose each clue also holds the clue to another answer, where the answers are clue lines ("1-offgrid"):
+on the line so clued, whose wordplay is printed in that other line, write `"wordplaySource": "1-offgrid"` (the other
+line's id) and quote its `wp` from it; no `wordplaySwap`.
+
 A preamble that puts a definition in another clue (Listener 2310's bluffs: "the definition belongs to another word of the
 same length elsewhere in the diagram"): the `wp` is the entry's own clue's, but its `def` is words of the clue where
 that definition is printed. Write `"definitionSource": "24-across"` (that entry's id) in the object; the `def` is then

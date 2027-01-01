@@ -752,6 +752,16 @@ def as_entry(puzzle, cid):
     return {"number": k, "direction": OFF_GRID, "length": length, **item}
 
 
+#: What an `alone` copy keeps of the puzzle it was cut from: every clue line as an entry, and which line it shows.
+SOURCE_LINES, LINE_ID = "_sourceLines", "_lineId"
+
+
+def source_lines(puzzle):
+    """{id: the `offGrid` line seen as an entry} of a puzzle, or of an `alone` copy of it: where a `wordplaySource`
+    that names a line, not a light, is looked up."""
+    return puzzle.get(SOURCE_LINES) or {cid: as_entry(puzzle, cid) for cid, _ in off_grid(puzzle)}
+
+
 def alone(puzzle, cid):
     """A copy of puzzle whose one entry is the answer `cid` of line_clues on a
     light of its own (position 0,0 of a grid just its size): what a check
@@ -762,7 +772,8 @@ def alone(puzzle, cid):
     e = {**line_entry(puzzle, cid), "direction": "across", "position": {"x": 0, "y": 0}}
     grants = [{k: v for k, v in g.items() if k != "clues"} for g in preamble_grants.of_entry(puzzle, cid)]
     return {**{k: v for k, v in puzzle.items() if k != "offGrid"}, **({"preambleGrants": grants} if "preambleGrants" in puzzle else {}),
-            "dimensions": {"cols": max(e["length"], 1), "rows": 1}, "entries": [e]}
+            "dimensions": {"cols": max(e["length"], 1), "rows": 1}, "entries": [e],
+            SOURCE_LINES: source_lines(puzzle), LINE_ID: cid}
 
 
 def leaders(entries):

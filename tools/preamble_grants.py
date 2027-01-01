@@ -648,15 +648,21 @@ def partner_spans(puzzle, eid):
     this clue; any other stray word of it stays a link word."""
     if not allows(puzzle, PARTNER_CLUE, eid):
         return []
-    clue = next(((e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or [] if entry_id(e) == eid), "")
+    entries, lines = puzzle.get("entries") or [], groups.source_lines(puzzle)
+    # A clue of no light (`offGrid`) files its partner the same way; an `alone` copy of one has a made-up id for it.
+    names = {eid}
+    if puzzle.get(groups.LINE_ID) and entries and entry_id(entries[0]) == eid:
+        names.add(puzzle[groups.LINE_ID])
+    held = next((e for e in entries if entry_id(e) == eid), lines.get(eid) or {})
+    clue = (held.get("clue") or {}).get("text") or ""
     flat = "".join(ch for ch in clue.lower() if ch.isalnum())
 
     def key(s):
         return "".join(ch for ch in str(s).lower() if ch.isalnum())
     out = []
-    for e in puzzle.get("entries") or []:
+    for e in [*entries, *lines.values()]:
         ann = e.get("annotation") or {}
-        if e.get("wordplaySource") != eid or entry_id(e) == eid:
+        if e.get("wordplaySource") not in names or entry_id(e) in names:
             continue
         found = [(d.get("at"), d.get("text")) for d in ann.get("definitions") or [] if isinstance(d, dict)]
         stack = [ann.get("wordplay")]
