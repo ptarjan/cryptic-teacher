@@ -1022,8 +1022,9 @@ def last_printed(series):
 #: independent 2522: 17 November 1994 prints No 2521 and 18 November No 2523. 3574: 31 March 1998 prints No 3572, the
 #: paper of 1 April runs that puzzle and heading again, 2 April prints 3573 and 3 April 3575.
 #: 6391: the paper of 11 April 2007 runs Tuesday's No 6390 again, and that of 12 April prints No 6392 under a note
-#: saying so.
-SKIPPED_NUMBERS = {"independent": {2522, 3574, 6391}, "indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
+#: saying so. 3182: the paper of 31 December 1996 apologises for having no crosswords the day before; 28 December
+#: printed 3181 and the 31st 3183.
+SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391}, "indysunday": {171, 172, 274, 1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
