@@ -133,6 +133,14 @@ SUMMED = "Clues give the total of the answer, each letter being represented by i
 same("a letter's order alone, as in a sum, states no digits", source_rows.digits_stated({"preamble": SUMMED}), False)
 same("without the wording, one figure stands for one letter",
      pi.alteration_ops({"preamble": PRE})["letterValue"]("NAZ", "14126"), False)
+ENCODED = ("Answers to the clues are to be encoded before entry in the diagram using A=1, B=2, . . . up to Z=26.",
+           "Each answer must be encoded using A = 1, B = 2 \u2026 Z = 26 before entry.",
+           "The answers are converted to figures using A=1, B=2, etc, to Z=26.")
+same("an encoding by A=1 to Z=26 states digits", [source_rows.digits_stated({"preamble": t}) for t in ENCODED], [True] * 3)
+same("and each letter is its position, two figures from J",
+     [pi.alteration_ops({"preamble": t})["letterValue"]("NAZ", "14126") for t in ENCODED], [True] * 3)
+same("letter values that are only summed state no digits", source_rows.digits_stated(
+    {"preamble": "Each clue's number is the total of its answer, using A=1, B=2, . . . Z=26."}), False)
 
 # Every letter as its number in the alphabet, in Roman numerals (listener-1833) or to a base (listener-2404).
 
