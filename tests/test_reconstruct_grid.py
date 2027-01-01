@@ -278,7 +278,7 @@ def group1():
     print("LISTENER_1199_BROKEN", repr(R.conventions_broken(R.grid_of(read_puzzle_file(ragman)))))
     # Two halves of seven columns with a black one between, the Christmas puzzle of 1946.
     halved_grid = next(p for p in puzzle_files() if p.name == "sundaytimes-1147.json")
-    print("SUNDAYTIMES_1147_BROKEN", repr(R.conventions_broken(R.grid_of(read_puzzle_file(halved_grid)))))
+    print("SUNDAYTIMES_1147_BROKEN", repr(R.conventions_broken(R.grid_of(read_puzzle_file(halved_grid)), symmetry=False)))
     print("NO_TWO_BARE_ROWS", gap_row)
     print("NO_TWO_BARE_COLS", gap_col)
     print("HAS_A_TWO_CELL_LIGHT", short)
