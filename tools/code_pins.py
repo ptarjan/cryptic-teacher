@@ -1310,6 +1310,10 @@ STANDS = {
     # preamble with those words on a page of loose lines, which only the typed-page filer makes. Reasoned, not measured on kept results.
     "63a3cd2b80d1a6d3": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "214cdd703a44e27c": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # Clashes that name their square's column and row (preamble_grants.COORDINATES) and an answer at another word's heart (this_clue):
+    # asked only of a preamble with those words, or of a solve's fill. Reasoned, not measured on kept results.
+    "0ebf0962c840b9c2": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "69b7da6d1ec781d8": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
