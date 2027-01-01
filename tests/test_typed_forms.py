@@ -212,6 +212,8 @@ check("italic letters may follow a fraction sign", typed_forms.notation("If \u00
 check("... and so typed with its count inside them", typed_forms.notation("_Who, me (5)_", False) == typed_forms.notation("_Who, me_ (5)", False)
       and typed_forms.notation("In a pickle (10) (_2 words_)", False)[0] == "In a pickle (10) (2 words)")
 check("a line end stands before a quote mark that opens the next line", typed_forms.placed_ends("He said 'Go on'", [4]) == [7])
+plain, ends, _ = typed_forms.notation("no \u2014\u2014: / \u2014\u2014, / It's \u2014\u2014! // You", True)
+check("a line of a rhyme that is one blank keeps both its ends", typed_forms.placed_ends(plain, ends) == [6, 10, 19, 19])
 moved = puzzle()
 clue(moved, "3-down")["clue"]["text"] = "Poet wrote badly"
 _, forms, _ = page(*[{".txt": "## verse\n" + line("3-down", "", "Poet / wrote")}] * 2)

@@ -157,6 +157,10 @@ def squashed(text):
     return "".join(ch for ch in (text or "").lower() if ch.isalnum())
 
 
+#: What a place in a clue is counted by: its letters and digits, and each blank ("\u2014\u2014") a rhyme leaves for a word.
+COUNTED = re.compile("\u2014{2,}|[^\\W_]")
+
+
 def uncounted(text):
     """`text` without its line ends and the count after its last word, but for one that belongs to a light it cites."""
     text = held_copies.RUN_ON.sub(r" \2 \1", " ".join(LINE_END.sub(" ", text).split()))
@@ -167,9 +171,9 @@ def uncounted(text):
 
 
 def left(text):
-    """How many letters and digits `text` still has before its count: where a place in a clue is, whatever label or quote
+    """How many letters, digits and blanks `text` still has before its count: where a place in a clue is, whatever label or quote
     mark the filing takes off its front."""
-    return len(squashed(uncounted(text)))
+    return len(COUNTED.findall(uncounted(text)))
 
 
 def notation(text, verse):
@@ -177,7 +181,7 @@ def notation(text, verse):
     italics)."""
     text = ITALIC_COUNT.sub(r"\1_\2", text)
     plain = " ".join(ITALIC.sub(r"\1", LINE_END.sub(" ", text) if verse else text).split())
-    left_at = (lambda t: len(squashed(t))) if held_copies.CITED_COUNTS.match(plain) else left
+    left_at = (lambda t: len(COUNTED.findall(t))) if held_copies.CITED_COUNTS.match(plain) else left
     ends = [left_at(text[m.end():]) for m in LINE_END.finditer(text) for _ in m[1]] if verse else []
     italics = [(left_at(text[m.start(1):]), left_at(text[m.end(1):])) for m in ITALIC.finditer(text)]
     return plain, ends, italics
@@ -891,12 +895,9 @@ def names_typed(forms):
 
 
 def letter_at(text, count):
-    """Where in `text` its last `count` letters and digits begin; its length for none."""
-    at = len(text)
-    while count and at:
-        at -= 1
-        count -= text[at].isalnum()
-    return at
+    """Where in `text` its last `count` letters, digits and blanks begin; its length for none."""
+    starts = [m.start() for m in COUNTED.finditer(text)]
+    return len(text) if not count else starts[-count] if count <= len(starts) else 0
 
 
 def placed_ends(text, ends):
@@ -912,7 +913,7 @@ def placed_italics(text, spans):
         a, b = letter_at(text, start), letter_at(text, end)
         while b > a and not text[b - 1].isalnum():
             b -= 1
-        if start == len(squashed(text)) and not end:
+        if start == len(COUNTED.findall(text)) and not end:
             a, b = 0, len(text)
         out.append({"at": a, "length": b - a})
     return out
@@ -965,7 +966,7 @@ def lay(puzzle, forms):
             continue
         text = item["clue"].get("text") or ""
         typed = forms["words"].get(where, ())
-        if typed and not any(t.endswith(squashed(text)) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(squashed(text)):
+        if typed and not any(t.endswith(squashed(text)) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(COUNTED.findall(text)):
             return f"held: the {what} typed at {where} do not fit its words as filed"
         item["clue"]["breaks" if what == "ends" else what] = (placed_ends if what == "ends" else placed_italics)(text, value)
     if why := printed_halves(puzzle):
