@@ -888,6 +888,58 @@ def dial(clues, preamble, spec, board, size, made):
                         for k, (name, (way, cells)) in enumerate(lights.items(), 1)]}
 
 
+# --- a brick wall: a word round each long brick, and plants along, up and across it --------------------------------------
+
+def wall_board(spec):
+    """`courses`, from the top: the bricks of each from the left, ["the number in it" or "", how wide it is]."""
+    cells, numbers, courses = {}, {}, spec["courses"]
+    for y, course in enumerate(courses):
+        step, left = 2 if len(course) <= len(courses[0]) // 2 else 1, 0
+        for k, (number, wide) in enumerate(course):
+            cells[k * step, y] = [(left, y), (left + wide, y), (left + wide, y + 1), (left, y + 1)]
+            left += wide
+            if number:
+                numbers[number] = (k * step, y)
+        if left != len(courses[0]):
+            raise Held(f"course {y + 1} of the wall is {left:g} wide, and the first {len(courses[0])}")
+    if list(numbers) != [str(n) for n in range(1, len(numbers) + 1)]:
+        raise Held("the bricks are not numbered from 1 in the order of their courses")
+    return polygons(cells), [len(courses[0]), len(courses)], {"cells": cells, "numbers": numbers}
+
+
+def wall(clues, preamble, spec, board, size, made):
+    """A clue's word fills its numbered brick and the bricks that touch that above and below, in no order the page gives. The climber
+    goes up the left end, five plants go on from its foot round the other sides, and one goes across each course of long bricks."""
+    rounds = r"\bFive\s+more\b.*\bfrom\s+left\s+to\s+right\s+along\s+the\s+bottom\b.*\bclimb\s+the\s+far\s+end\s+and\s+run\s+back\s+across\s+the\s+top\s+\(([\d,\s]+)\)"
+    says(preamble, {"where the climber goes": r"\bplant\s+\(\d+\b[^)]*\)\s+climbs\s+the\s+wall\s+from\s+A\s+to\s+B\b", "where the five plants go": rounds,
+                    "that a plant goes across each course of long bricks": r"\bseven-letter\s+plants\s+run\s+across\s+the\s+stretchers\b",
+                    "that a clue's word is grouped round its brick": r"\bwords\s+grouped\s+round\s+the\s+stretchers\b"})
+    cells, numbers, last = made["cells"], made["numbers"], size[1] - 1
+    same_names(clues, list(numbers))
+    span = lambda at: (cells[at][0][0], cells[at][1][0])
+    near = {n: [at, *(b for b in cells if abs(b[1] - at[1]) == 1 and span(b)[0] < span(at)[1] and span(at)[0] < span(b)[1])] for n, at in numbers.items()}
+    if wrong := [n for n, group in near.items() if len(group) not in (5, 7)]:
+        raise Held(f"bricks {', '.join(wrong)} do not touch four or six others")
+    course = lambda y: sorted(at for at in cells if at[1] == y)
+    climb = [course(y)[0] for y in range(last, -1, -1)]
+    about = [*course(last)[1:], *(course(y)[-1] for y in range(last - 1, 0, -1)), *course(0)[:0:-1]]
+    first, lengths = re.search(r"\((\d+)", preamble), [int(n) for n in re.search(rounds, preamble, re.IGNORECASE | re.DOTALL)[1].split(",")]
+    if int(first[1]) != len(climb) or sum(lengths) != len(about):
+        raise Held(f"the climber has {len(climb)} bricks and the five plants {len(about)}, and the preamble gives them ({first[1]}) and {lengths}")
+    runs = [(climb, f"The climbing plant ({first[1]}), from A up to B")]
+    for k, long in enumerate(lengths):
+        runs.append((about[sum(lengths[:k]):][:long], f"A flowering plant ({long}), number {k + 1} of five along the bottom, up the far end and back across the top"))
+    runs += [(course(y), "A plant across the stretchers, from the climber's letter") for y in sorted({y for _, y in numbers.values()})]
+    rule = {"squares": "light", "centre": "any", "way": "any"}
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for n, (x, y) in numbers.items():
+        labels[y][x] = n
+    u, v = middle_of(board, *size)
+    return {"startHidden": rule, "squareLabels": labels, "entries": [round_light(int(n), group, worded(clues[n]), rule, board) for n, group in near.items()],
+            "unclued": [{"cells": [{"x": x, "y": y} for x, y in run], "note": note} for run, note in runs],
+            "drawn": [{"words": name, "at": [round(-u - 0.5, 3), round(y - v, 3)], "size": 0.7} for name, y in (("B", 0.5), ("A", last + 0.5))]}
+
+
 # --- cards on a table, some lying over others ----------------------------------------------------------------------------
 
 #: Where a light's letter stands by its first card: which way out from the middle of the card.
@@ -1128,6 +1180,7 @@ FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clo
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids),
+           "wall": (wall_board, wall),
            "cards": (cards_board, cards)}
 
 

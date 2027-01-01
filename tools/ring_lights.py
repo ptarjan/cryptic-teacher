@@ -126,6 +126,13 @@ def round_it(puzzle, squares):
     return clockwise(squares, rule)[:-1] if centred(squares, rule) else clockwise(squares, rule)
 
 
+def round_centre(puzzle, squares):
+    """Whether a light is the cell it ends in and those that touch it, letters in `any` order (the long brick of Listener 1676 and the
+    bricks above and below): they need not touch one another."""
+    rule = rule_of(puzzle)
+    return rule.get("way") == "any" and rule.get("squares") == "light" and "centre" in rule and centred(squares, rule) and clockwise(squares, rule)[-1] == squares[-1]
+
+
 def ring(x, y, rule=None, steps_round=ROUND):
     """The squares of the light round a number printed at (x, y), clockwise from the top left, that square last. Where only
     some lights take it (`centreIn`), and nobody has found which, no light does."""

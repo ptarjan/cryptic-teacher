@@ -440,6 +440,27 @@ held("a dial whose clues name a letter it lacks", page([n + part for part in (""
 held("a dial whose preamble does not say what is clued", page([n + part for part in ("", "-2") for n in dealt], "Roman numerals refer to radial lights and letters to circular lights."),
      {"dial": DIAL}, "first clues")
 
+# A wall of bricks: three courses of one-wide bricks with two of long ones between them.
+COURSES = [[["", 1]] * 6, [["1", 2.5], ["2", 2], ["3", 1.5]], [["", 1]] * 6, [["4", 2.5], ["5", 2], ["6", 1.5]], [["", 1]] * 6]
+CLIMBS = ("A plant (5, two words) climbs the wall from A to B. Five more flowering plants run from left to right along the bottom of the wall, climb the far end "
+          "and run back across the top (2, 3, 3, 3, 2). A further two seven-letter plants run across the stretchers. Clues are given to words grouped round the stretchers.")
+numbered = [str(n) for n in range(1, 7)]
+body = passes("a wall of bricks", page(numbered, CLIMBS), {"wall": {"courses": COURSES}})
+check("a word fills its long brick and all that touch it, that one last", [(len(cells(e)), cells(e)[-1]) for e in body["entries"]]
+      == [(7, (0, 1)), (7, (2, 1)), (5, (4, 1)), (7, (0, 3)), (7, (2, 3)), (5, (4, 3))], body["entries"])
+runs = [[(c["x"], c["y"]) for c in u["cells"]] for u in body["unclued"]]
+check("the climber goes up the left end, and the rest on round from its foot", runs[0] == [(0, y) for y in (4, 3, 2, 1, 0)]
+      and sum(runs[1:6], []) == [*((x, 4) for x in range(1, 6)), (4, 3), (5, 2), (4, 1), *((x, 0) for x in range(5, 0, -1))], runs)
+apart = copy.deepcopy(body)
+apart["unclued"][0]["cells"][1:3] = [{"x": 5, "y": 2}, {"x": 0, "y": 2}]
+check("a run that leaves the brick it is on is refused", "share no side" in " ".join(tiles.faults(apart)), tiles.faults(apart))
+far = copy.deepcopy(body)
+far["entries"][0]["cells"] = ring_lights.clockwise([(0, 1), (0, 0), (1, 0), (2, 0), (0, 2), (1, 2), (3, 2)], ring_lights.rule_of(far))
+far["entries"][0]["cells"] = [{"x": x, "y": y} for x, y in far["entries"][0]["cells"]]
+check("a brick that does not touch the word's own is refused", "share no side" in " ".join(tiles.faults(far)), tiles.faults(far))
+held("plants of another length than the wall", page(numbered, CLIMBS.replace("3, 3, 3", "3, 4, 3")), {"wall": {"courses": COURSES}}, "the five plants 13")
+held("a course shorter than the wall", page(numbered, CLIMBS), {"wall": {"courses": [COURSES[0], COURSES[1][:2], *COURSES[2:]]}}, "course 2 of the wall is 4.5 wide")
+
 # A dashed line with a width in squares has its dashes in squares: shorter than any side, with gaps between.
 svg = draw_art.drawing({"id": "listener-9001", "dimensions": {"cols": 2, "rows": 2}, "entries": [],
                         "drawn": [{"points": [[0, 1], [2, 1]], "dashed": True, "width": 0.1}]})

@@ -341,11 +341,14 @@ def faults(puzzle):
                                                if not numbered(puzzle, run)]
     apart = {who for who, run in paths[len(puzzle["entries"]):] if all(at in has for at in run) and (shaded_round(puzzle, has, run) or side_line(puzzle, has, run))}
     diagonal = {entry_id(e) for e in puzzle["entries"] if between_numbers(puzzle, e)}
-    for who, run in paths if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
+    for k, (who, run) in enumerate(paths if puzzle.get(square_values.KEY) != "card" else ()):   # cards lie apart, and a light may skip some
         if who in apart:
             continue   # shaded_round asks how its squares go on within each shaded area, and a side's only go along it
+        if k >= len(puzzle["entries"]) and all(a in has and b in has and follows(board, has, a, b) for a, b in itertools.pairwise(run)):
+            continue   # the lights go round, and this one that has no clue goes on from cell to cell
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
-        out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
+        steps = [(run[-1], at) for at in run[:-1]] if about and ring_lights.round_centre(puzzle, run) else itertools.pairwise([*about, about[0]] if about else run)
+        out += [f"{who}: {a} to {b} share no side" for a, b in steps
                 if a in has and b in has and not follows(board, has, a, b, bool(about) or who in diagonal) and not nets.cubes_apart(puzzle, a, b) and not nets.folded_apart(puzzle, a, b)]
     names = nets.named(board, cols, rows)
     out += [f"{entry_id(e)}: its label is the board's own light {e['label']}, and its cells are not"
