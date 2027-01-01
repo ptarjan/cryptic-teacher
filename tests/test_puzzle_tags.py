@@ -163,7 +163,7 @@ for level, held in keys.items():
 NEW_TAGS = {"loose-clues", "several-answers", "shaped-grid", "winding", "full-squares", "overlapping", "altered",
             "letter-tricks", "symbols", "other-alphabet", "off-grid"}
 # A key that only details another's form (a light's `cells` under `lightPaths`) is not read on its own.
-DETAILS = {("entry", "cells"), ("entry", "chain"), ("entry", "route"), ("entry", "split"),
+DETAILS = {("entry", "cells"), ("entry", "otherCells"), ("entry", "chain"), ("entry", "route"), ("entry", "split"),
            ("clue", "lines"), ("puzzle", "startHidden"), ("puzzle", "chessGame")}
 for level, table in pt.KEY_TAGS.items():
     for key, tag in table.items():

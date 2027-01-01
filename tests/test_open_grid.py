@@ -1795,7 +1795,7 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     for way in (*open_grid.WAYS, None):
         said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
         assert ('"path"' in said) == (way in (*open_grid.STATED, *open_grid.TRACED, "cited")) and ("must cross another" in said) == (
-            way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "spiral"))       # its lines do not cross one another
+            way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral"))       # its lines do not cross one another
 
 
 def stairs(way, rows=("CATX", "XROE", "XXWS")):
@@ -2654,7 +2654,7 @@ def test_an_open_chain_holds_its_lines_letters():
 
 
 def test_a_rings_line_holds_its_several_answers_joined():
-    runs = [("TUGCAT", 0), ("ENVOI", 1)]
+    runs = [("TUGCATX", 0), ("ENVOI", 1)]       # a ring: with no X it would read CATTUG as one word
     p = {"lightPaths": "line", "looseClues": True, "board": {"shape": "round"}, "solutions": {"origin": "printed"},
          "entries": [{"number": n + 1, "direction": "across", "position": {"x": 0, "y": n}, "length": len(run), "unnumbered": True,
                       "chain": "open", "clue": {"lines": []}, "solution": run} for run, n in runs],
