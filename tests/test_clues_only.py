@@ -351,6 +351,11 @@ if not clues_only.junk_in_clue({"clues": {"down": [{"clue": _figure}]}}):
 if why := clues_only.junk_in_clue({"clues": {"down": [{"clue": {**_figure, "asPrinted": ["1"]}}]}}):
     fails.append(f"junk_in_clue refused a number asPrinted keeps: {why}")
 
+# An "&" among a perimeter's words takes one square and counts as "and", where the preamble uses ampersands.
+_ring = {"preamble": "Around the perimeter, clockwise from the top left, go (3,3,3). Two ampersands are used."}
+if (got := clues_only.perimeter(_ring, {"perimeter": "PAT & HIS"})) != ("PAT&HIS", None):
+    fails.append(f"perimeter lost an ampersand: {got}")
+
 # keep_grid: a re-read of the page states no grid, and must not take away the one proved for the record
 _rec = lambda text, n, **more: {"dimensions": {"cols": 3, "rows": 3}, "clues": {"across": [{"clue": {"text": text}, "length": n}], "down": []}, **more}
 _held = _rec("old words", 3, grid=["...", "#.#", "..."], bars=["x"])

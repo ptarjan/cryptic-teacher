@@ -2573,8 +2573,7 @@ def promote_jigsaw(record, fill):
                              "the file lists them, and \"perimeter\" beside it, the words a perimetrical "
                              "jigsaw's edge reads")]
     given = fill["unplaced"]
-    answers = {"unplaced": [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
-                            for v in given]}
+    answers = {"unplaced": [entered_letters(record, v) for v in given]}
     if fill.get("perimeter"):
         answers["perimeter"] = fill["perimeter"]
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
@@ -2605,7 +2604,7 @@ def promote_jigsaw(record, fill):
         v = by_id.get(entry_id(e))
         frm = held_letters(record, v["from"], normalise) if isinstance(v, dict) and v.get("from") else None
         if frm:
-            entered = held_letters(record, v["answer"], normalise)
+            entered = entered_letters(record, v)
             e["alteration"], why = altered(puzzle, entry_id(e), frm, entered,
                                            [held_letters(record, w, normalise) for w in v.get("via") or []])
             if why:

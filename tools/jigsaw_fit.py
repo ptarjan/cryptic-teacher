@@ -366,7 +366,8 @@ def fit(words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES, ring=None):
 
     `ring` (a perimetrical jigsaw) is what reads clockwise round the edge from
     the top left: the grid must show it, which also settles which way is across."""
-    words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
+    # "&" takes a square of its own where the preamble uses ampersands (book-9085).
+    words = ["".join(ch for ch in w.upper() if ch.isalpha() or ch == "&") for w in words]
     if not words or not all(words):
         return None, None, "an answer is missing"
     longest = max(cols, rows)

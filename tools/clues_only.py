@@ -1257,15 +1257,18 @@ def perimeter(record, answers):
     """(letters, None), what a perimetrical jigsaw's edge reads clockwise from the top left corner, as the
     answers' "perimeter" gives it in words; (None, None) when they give none; (None, why) when the preamble
     says no such thing, or its counts ("(3,4,2,5,3,4) 'Ay, 6, but ...' (3,4)") are not the words' lengths."""
-    words = re.sub(r"[^A-Z ]", "", (answers.get("perimeter") or "").upper()).split()
+    said = record.get("preamble") or ""
+    # Where the preamble uses ampersands, an "&" among the words takes one square and counts as "and".
+    signs = "&" if re.search(r"\bampersands\b", said, re.I) else ""
+    words = re.sub(rf"[^A-Z{signs} ]", "", (answers.get("perimeter") or "").upper()).split()
     if not words:
         return None, None
-    said = record.get("preamble") or ""
     if not all(re.search(sign, said, re.I) for sign in (r"\bperimeter\b", r"\bclockwise\b", r"\btop left\b")):
         return None, "the preamble does not start a line of words round the perimeter clockwise from the top left"
     counts = [int(n) for group in re.findall(r"\((\d+(?:,\s*\d+)*)\)", said) for n in group.split(",")]
-    if counts != [len(w) for w in words]:
-        return None, f"the perimeter's words are {','.join(str(len(w)) for w in words)}; the preamble counts {counts}"
+    lengths = [len(w.replace("&", "AND")) for w in words]
+    if counts != lengths:
+        return None, f"the perimeter's words are {','.join(map(str, lengths))}; the preamble counts {counts}"
     return "".join(words), None
 
 
@@ -1312,7 +1315,7 @@ def fit_jigsaw(record, answers):
     if len(given) != len(lights):
         return None, None, [f"{len(given)} answers for {len(lights)} jigsaw clues"]
     off = [(n, light, word) for n, (light, word) in enumerate(zip(lights, given), 1)
-           if light.get("length") and light["length"] != len(word)]
+           if light.get("length") and light["length"] != len(word.replace("&", "AND"))]
     # A misprinted count is excused only where the grid's lights prove there is one, and no more often.
     if off and len(off) != misprinted_counts(record):
         n, light, word = off[0]
@@ -1385,6 +1388,7 @@ def _jigsaw_build(record, answers):
     tools/apply_solution.py, which pops it before anything is written."""
     import series
     from file_penguin_puzzle import build
+    from groups import entry_id
     entries, parts, problems = fit_jigsaw(record, answers)
     if problems:
         return None, problems
@@ -1392,10 +1396,18 @@ def _jigsaw_build(record, answers):
     identifier = next(b["identifier"] for b in series.BOOKS.values()
                       if b["book_index"] == index)
     dims = record["dimensions"]
+    # An "&" square counts as "and", so that light's count is not its squares: build cuts no words from it.
+    signs = {(e["number"], e["direction"]): e["enumeration"] for e in entries if "&" in parts[entry_id(e)][1]}
+    for e in entries:
+        if (e["number"], e["direction"]) in signs:
+            e["enumeration"] = None
     puzzle = build({"book_number": position, "setter": record.get("setter"),
                     "puzzle": {"dimensions": {"cols": dims["cols"], "rows": dims["rows"]},
                                "entries": entries}},
                    identifier, "unsolved", unsolved=True)
+    for e in puzzle["entries"]:
+        if count := signs.get((e["number"], e["direction"])):
+            e["clue"]["enumeration"] = count
     puzzle["cluesUnplaced"] = True
     if record.get("preamble"):
         puzzle["preamble"] = record["preamble"]
