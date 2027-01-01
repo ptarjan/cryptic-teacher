@@ -413,7 +413,7 @@ check("a word of five letters is no cube's", any("a face unseen for 5 letters" i
 faces = dict(zip([(1, 1), (1, 0), (2, 1), (1, 2), (0, 1)], "TLSAC"))
 check("the faces hold five of its six letters in any order", not said(cube(solution="CASTLE"), faces) and said(cube(solution="CASTLE"), {**faces, (1, 1): "S"}))
 check("a face unseen is a cube's alone", any("are no cube" in f for f in said([{**body["offGrid"][0], "cells": body["offGrid"][0]["cells"][:3]}])))
-check("a page that says nothing of nets is refused", "nets of cubes" in (tiled(words, "Cubes.", block)[1] or ""))
+check("a page that says nothing of nets is refused", "nets of cubes" in (tiled(words, "The cubes are stacked.", block)[1] or ""))
 check("a cube with no clue is refused", "not the same" in (tiled({k: c for k, c in words.items() if k != "4"}, netted, block)[1] or ""))
 
 # Three words to a clue round a triangle whose place the page does not say (Listener 1777).
