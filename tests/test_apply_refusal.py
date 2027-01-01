@@ -49,6 +49,12 @@ check("Spooner's own wordplay is no definition", "sits in the middle" in "".join
     sp("Butterflies for a fool who mends a boot, said Spooner"), {"15-across": "boot"})))
 check("nor are words with more than Spooner after them", "sits in the middle" in "".join(apply_solution.check_definitions(
     sp("A fool for butterflies said Spooner mends boots"), {"15-across": "butterflies"})))
+# listener-3402 MUU-MUU: the count "(6,hyphen)", kept in the clue's words, is no words after the definition.
+for count in ("(6,hyphen)", "(6, hyphened)", "(6, hyphenated)", "(6, two words)"):
+    check(f"a definition before the count {count} ends the clue", not apply_solution.check_definitions(
+        sp(f"Upper-class in character, M first to undo dress. {count}"), {"15-across": "dress"}))
+check("a hyphen in the clue's own words is no count", "sits in the middle" in "".join(apply_solution.check_definitions(
+    sp("Upper-class in character, M first to undo dress with six hyphen marks"), {"15-across": "dress"})))
 # book-30031 ALSO: the definition stands between the hidden letters and their indicator.
 hid = sp("Cathedral songsters too taken in")
 check("a mid-clue definition beside its hidden answer passes", not apply_solution.check_definitions(
