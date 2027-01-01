@@ -244,7 +244,8 @@ check("a solve's checks ask it", "read backwards, spell FOSSA" in "".join(apply_
     civet, {"15-across": "ASSE"}, {"15-across": "a civet"}, froms={"15-across": "RASSE"})[2]))
 # listener-3367 DECANI (South), entered DNCANI, given up as WATUSI, a dance: the definition is the first half of a name.
 south = {**hw, "preamble": "", "entries": [{**hw["entries"][0], "length": 6, "position": {"x": 0, "y": 0}, "direction": "across",
-                                            "clue": {"text": "South Island follows crazy dance", "enumeration": "6"}}]}
+                                            "clue": {"text": "South Island follows crazy dance", "enumeration": "6"},
+                                            "solution": ""}]}      # the paper's own answer there would settle the light
 misprints = {**south, "preamble": "Answers appear in the diagram with a misprint of exactly one letter."}
 crossed = lambda letters: {(i, 0): {"b": c} for i, c in enumerate(letters) if c != "."}
 mixed = lambda ans, letters, puzzle=south, **kw: apply_solution.check_mixed(

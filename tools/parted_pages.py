@@ -331,7 +331,7 @@ def lay_lettered(lines, parts, may, size):
     the group of more than one. A line with a number alone is a clue for each light of that number and way, run together; a
     light of it may be a further light of a group too.
     `may`, `size`: as lay_listed has them."""
-    own, items, heading, way, tails, silent, run = {}, [], None, None, [], set(), set()
+    own, items, heading, under, way, tails, silent, run = {}, [], None, None, None, [], set(), set()   # `under`: the heading last written to `items`
     named = {p["name"]: p for p in parts}
 
     def light(number, name, first):
