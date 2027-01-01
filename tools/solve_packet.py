@@ -495,8 +495,14 @@ def open_way(puzzle):
     if open_grid.takes_parts(puzzle):
         said += (" A clue's count is of squares. Some hold several letters, of which each line through one takes some, in a row: HOLY WAR and "
                  "RAWHEAD, both (4), meet at HOLYHEAD.") if open_grid.counts_squares(puzzle) else (
+                 " A clue's count is of letters. Each answer to a starred clue, one whose text begins with *, has two or more letters in a row in "
+                 "one full square, the same square as another starred answer, and no other answer runs through a full square. The unclued "
+                 "entries run straight too, any of the six ways, and have one letter in each full square.") if open_grid.clumps(puzzle) else (
                  " A clue's count is of letters. The squares the preamble speaks of each hold a whole name of one list, every member once, and a "
                  "line through one may take only part of it, in a row: HOLY WAR and RAWHEAD would meet at HOLYHEAD.")
+    if isinstance(puzzle["openGrid"], dict) and (below := puzzle["openGrid"].get("drift")):
+        said += (f" In the first {below['after']} rows an answer across keeps to one row. Below them it goes one column right at each letter, in "
+                 "the same row or the next one up or down, and never back over the line. An answer down keeps to its column, over the line too.")
     if (moved := open_grid.offset_of(puzzle)):
         lower, higher = ("lower", "higher") if moved["right"] > 0 else ("higher", "lower")
         said += (f" A line that goes right over the bar after column {moved['after']} goes on {abs(moved['right'])} row {lower}, and one that goes "

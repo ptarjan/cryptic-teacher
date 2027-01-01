@@ -711,9 +711,28 @@
        "const": true
       },
       "partSquares": {
-       "description": "`cardinal` or `either`: the preamble's words for squares of several letters, of which each line may take only some, in a row. The clues count squares (Listener 3451: HOLY WAR and RAWHEAD cross at HOLYHEAD), or the words say that the squares hold a list (Listeners 3638, 3634 and 3588).",
+       "description": "`cardinal`, `either` or `sixways`: the preamble's words for squares of several letters, of which each line may take only some, in a row. The clues count squares (Listener 3451: HOLY WAR and RAWHEAD cross at HOLYHEAD), or the words say that the squares hold a list (Listeners 3638, 3634 and 3588), or that each starred answer puts some consecutive letters in one of them, which the submitted diagram does not show (Listener 3527, whose `uncluedPaths` give the letter that it does).",
        "type": "string",
        "minLength": 1
+      },
+      "drift": {
+       "description": "`plain` only: below the one line the page prints across its grid, an answer that reads across may go up or down one row at each letter (Listener 3418). `words`: the preamble's for it; `after`: how many rows stand above the line.",
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "words",
+        "after"
+       ],
+       "properties": {
+        "words": {
+         "type": "string",
+         "minLength": 1
+        },
+        "after": {
+         "type": "integer",
+         "minimum": 1
+        }
+       }
       },
       "offset": {
        "description": "`cardinal` with `partSquares`: a line that crosses the one line the page prints down its grid goes on in another row (Listener 3588, the San Andreas Fault). `words`: the preamble's for it; `after`: how many columns stand left of the line; `right`: how many rows lower a line going right goes on (higher, if below 0), one going left as many the other way.",
@@ -1055,7 +1074,7 @@
    "description": "Who wrote the hints, in the order the runs happened: exact model ids, or tools/provenance.py ANNOTATORS. Present exactly when an entry has an annotation."
   },
   "uncluedPaths": {
-   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones), or an `uncluedChoices` page's two readings of each: each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
+   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones), a `sixways` one with `partSquares` (3527's eight), the one shaded on a page with `drift` (3418), or an `uncluedChoices` page's two readings of each: each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
    "type": "array",
    "minItems": 1,
    "items": {

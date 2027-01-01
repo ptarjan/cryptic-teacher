@@ -737,6 +737,76 @@ def forced_overlap(puzzle):
     return None
 
 
+#: A `plain` page whose lines across, below a line the page prints, go up or down a row as they run: "Below the line, answers reading
+#: across may drift gently up and down" (Listener 3418).
+DRIFTS = re.compile(r"\bbelow\s+the\s+line\b[^.;]{0,40}\bacross\b[^.;]{0,20}\bdrift\b", re.I)
+#: What such a page says of its lines together: the clues are in the order of the squares their answers start at, and the whole
+#: lay-out is its own mirror image.
+START_ORDER = re.compile(r"\bclues\s+are\s+given\s+in\s+normal\s+order\b[^.;]*\bstarting\s+points\b", re.I)
+MIRRORED = re.compile(r"\barrangement\s+of\s+answers\s+is\s+symmetrical\s+about\s+a\s+central\s+vertical\s+axis\b", re.I)
+
+
+def drift_page_faults(puzzle):
+    """What is wrong with a page's `drift`, {"words", "after"}, solved or not: the preamble says those words, and the one line the page
+    prints in its grid runs the whole way across under the first `after` rows."""
+    said = puzzle["openGrid"]["drift"]
+    if way_of(puzzle) != "plain" or said["words"] not in (puzzle.get("preamble") or "") or not DRIFTS.search(said["words"]):
+        return ["openGrid: `drift` is of a `plain` page whose preamble says that answers across drift up and down below the line"]
+    (cols, rows), after = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), said["after"]
+    if not 0 < after < rows or puzzle.get("bars") != ["b" * cols if y == after - 1 else "." * cols for y in range(rows)]:
+        return [f"openGrid: `drift`: the one line the page prints across its grid is not under row {after}"]
+    return []
+
+
+def drift_runs(letters, answer, to, after):
+    """The ways `answer` lies in the `letters` of a page whose lines drift `after` so many rows, each the squares of its letters: down a column,
+    over the line, which is no bar; or across, along one row above the line, and below it a column on at each letter and in the same row or the next
+    one up or down, never over the line."""
+    found = [[sq] for sq, part in letters.items() if part == answer[0]]
+    for ch in answer[1:]:
+        found = [[*run, (x + dx, y + dy)] for run in found for x, y in run[-1:]
+                 for dx, dy in ([(0, 1)] if to == "down" else [(1, 0)] if y < after else [(1, -1), (1, 0), (1, 1)])
+                 if letters.get((x + dx, y + dy)) == ch and (to == "down" or (y + dy < after) == (y < after))]
+    return found
+
+
+def drift_faults(puzzle, letters, lines):
+    """What is wrong with the solved `lines` [(line, its list)] of a page whose lines `drift`: each lies somewhere in the grid (drift_runs),
+    and once all are solved some line runs through every square, and they stand in order and mirror one another where the preamble
+    says so (START_ORDER, MIRRORED)."""
+    after, cols = puzzle["openGrid"]["drift"]["after"], puzzle["dimensions"]["cols"]
+    laid = [(k, item["solution"], to, drift_runs(letters, item["solution"], to, after))
+            for k, (item, to) in enumerate(lines, 1) if item.get("solution") and not unlaid(item)]
+    if out := [f"openGrid: line {k}: {answer} does not read {to} in the grid" for k, answer, to, runs in laid if not runs]:
+        return out
+    if not all(item.get("solution") for item, _ in lines):
+        return []
+    out, preamble = [], preamble_grants.stated(puzzle)
+    if bare := sorted(set(letters) - {sq for *_, runs in laid for run in runs for sq in run}, key=lambda sq: sq[::-1]):
+        out.append(f"openGrid: squares no line runs through: {bare[:5]}")
+    if START_ORDER.search(preamble):
+        last = {}
+        for k, answer, to, runs in laid:
+            later = [run[0][::-1] for run in runs if run[0][::-1] > last.get(to, (-1, -1))]
+            if not later:
+                out.append(f"openGrid: line {k}: {answer} starts before the {to} line above it in the list, and the clues are in the order of their starts")
+                break
+            last[to] = min(later)
+    given = puzzle.get("uncluedPaths") or []
+    if len(given) != unclued_said(puzzle):
+        out.append(f"openGrid: {len(given)} unclued answers with their paths, and the preamble has {unclued_said(puzzle)} shaded")
+    clued = {answer for _, answer, _, _ in laid}
+    for item in given:
+        run = [tuple(map(int, square.split(","))) for square in item["path"].split()]
+        if item["solution"] in clued or run not in drift_runs(letters, item["solution"], "across", after):
+            out.append(f"openGrid: unclued {item['solution']}: " + ("a clue has it" if item["solution"] in clued else "its path is not one it reads across in the grid"))
+    if MIRRORED.search(preamble):
+        shapes = {(to, frozenset(run)) for _, _, to, runs in laid for run in runs}
+        out += [f"openGrid: line {k}: {answer} has no answer opposite it, and the arrangement is symmetrical" for k, answer, to, runs in laid
+                if not any((to, frozenset((cols - 1 - x, y) for x, y in run)) in shapes for run in runs)]
+    return out
+
+
 def plain_faults(puzzle):
     """What is wrong with an `openGrid` whose way is one of EMPTY: no square prints a line's name (the names the list has are
     its own, "3" or "K", and say nothing of where a line starts; what else a square prints is `marked`), each line is
@@ -753,6 +823,8 @@ def plain_faults(puzzle):
         return hexameters.faults(puzzle)
     if odd := [name for name in ("wraps", "barred") if option(puzzle, name) and way not in OPTIONS[name]]:
         return [f"openGrid {way}: takes no `{odd[0]}`"]
+    if "drift" in puzzle["openGrid"] and (why := drift_page_faults(puzzle)):
+        return why
     if "spareTwos" in puzzle["openGrid"] and not option(puzzle, "barred"):
         out.append("openGrid: `spareTwos` is of a page whose bars mark every light (`barred`)")
     if "ignored" in puzzle["openGrid"] and (way not in ("plain", "either") or ignored_said(puzzle) != puzzle["openGrid"]["ignored"]):
@@ -795,6 +867,8 @@ def plain_faults(puzzle):
         return out + split_faults(puzzle, letters)
     if two_fills(puzzle):
         return out + two_fill_faults(puzzle, letters)
+    if "drift" in puzzle["openGrid"]:
+        return out + drift_faults(puzzle, letters, lines)
     runs = lines_of(puzzle, letters)
     lines = [(item, at) for item, at in lines if not item.get("solution") or kept_letters.entered(puzzle, item["solution"])]
     laid = [item.get("solution") for item, _ in lines if not unlaid(item)]     # what is in the grid to run through it
@@ -2037,11 +2111,20 @@ def unproved(names, laid, total, own, beside=()):
 #: (Listener 3398).
 UNCLUED = re.compile(rf"\b{unclued_counts.COUNT}\s+(?:[a-z]+\s+){{0,2}}un-?clued\s+{unclued_counts.LIGHTS}\b", re.I)
 
+#: The same of a page of clumps(): "eight unclued thematically related entries" (Listener 3527).
+UNCLUED_THEME = re.compile(rf"\b{unclued_counts.COUNT}\s+un-?clued\s+(?:[a-z]+\s+){{0,2}}{unclued_counts.LIGHTS}\b", re.I)
+
+#: "should shade the unclued answer that is the puzzle's subject" (Listener 3418).
+UNCLUED_SHADED = re.compile(r"\bshade\s+the\s+un-?clued\s+answer\b", re.I)
+
 
 def unclued_said(puzzle):
-    """How many unclued entries the preamble counts on a page whose lines state their paths, whose places a solve then gives; 0: none."""
-    found = {unclued_counts.number(m[1]) for m in UNCLUED.finditer(preamble_grants.stated(puzzle))} \
-        if "openGrid" in puzzle and way_of(puzzle) in (None, "path") else ()
+    """How many unclued entries the preamble counts on a page whose lines state their paths, or one of clumps(), whose places a solve then
+    gives; or the 1 that a page whose lines `drift` has shaded; 0: none."""
+    said = UNCLUED if "openGrid" in puzzle and way_of(puzzle) in (None, "path") else UNCLUED_THEME if clumps(puzzle) else None
+    found = {unclued_counts.number(m[1]) for m in said.finditer(preamble_grants.stated(puzzle))} if said else ()
+    if "drift" in puzzle.get("openGrid", ()) and UNCLUED_SHADED.search(preamble_grants.stated(puzzle)):
+        return 1
     return found.pop() if len(found) == 1 else 0
 
 
@@ -2738,6 +2821,58 @@ LISTED_SQUARES = {
 SHARED_OUT = ("settlements",)
 
 
+#: The words of a page whose starred answers each put a run of their letters in one square, which the submitted diagram then does
+#: not show: "Two or more consecutive letters in the solutions to starred clues must temporarily be clumped into a single cell" (Listener 3527).
+CLUMPED = re.compile(r"\bconsecutive\s+letters\s+in\s+the\s+solutions\s+to\s+starred\s+clues\s+must\s+temporarily\s+be\s+clumped\s+into\s+a\s+single\s+(?:cell|square)\b", re.I)
+
+
+def clumps(puzzle):
+    """Whether the full squares of a `sixways` page are the clumps of its starred answers, by the words of its `partSquares` (CLUMPED)."""
+    return way_of(puzzle) == "sixways" and bool(CLUMPED.search(takes_parts(puzzle) or ""))
+
+
+def submitted(puzzle, letters):
+    """(the submitted diagram of a solved page of clumps(), {square: its one letter}, or None; what is wrong with it). Its full squares take
+    the letters that the unclued entries, `uncluedPaths`, have there: each entry runs straight on over the sides of the hexagons, spells
+    its word with the single letters as they stand, and no two give one square different letters; and every full square is in one."""
+    given, many, size = puzzle.get("uncluedPaths") or [], unclued_said(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    if len(given) != many:
+        return None, [f"openGrid: {len(given)} unclued entries with their paths, and the preamble counts {many}"]
+    out, last, seen = [], {sq: part for sq, part in letters.items() if len(part) == 1}, []
+    for item in given:
+        run, word, why = stated_path(puzzle, item, None)
+        if not why and ({(b[0] - a[0], b[1] - a[1]) for a, b in zip(run, run[1:])} - set(ring_lights.SIX) or run not in [
+                ray[:len(run)] for ray in rays("sixways", run[0], size, True)]):
+            why = "its path is not straight on, one of the six ways"
+        if not why and set(run) in seen:
+            why = "its squares are another entry's"
+        if not why and (off := [sq for sq, ch in zip(run, word) if last.setdefault(sq, ch) != ch or sq not in letters]):
+            why = f"{off[0][0]},{off[0][1]} holds {last[off[0]]}"
+        seen.append(set(run))
+        out += [f"openGrid: unclued {item['solution']}: {why}"] if why else []
+    if not out and (bare := sorted(set(letters) - set(last))):
+        out.append(f"openGrid: squares of several letters that no unclued entry runs through, so nothing gives the one submitted there: {bare[:5]}")
+    return (None, out) if out else (last, [])
+
+
+def clump_faults(puzzle, letters, lines):
+    """What is wrong with the clumps of a page of clumps() whose solved `lines` [(line, the ways it reads, as pieces_taken has them)]
+    read from their numbers: a starred line takes two or more letters of just one full square and an unstarred line none of any, two lines or more
+    take letters of each full square, and the unclued entries give each its one letter in the submitted diagram."""
+    out, through = [], Counter()
+    for item, found in lines:
+        star = (item["clue"].get("text") or "").lstrip().startswith("*")
+        fit = [clumped for way in found for clumped in [[(sq, b - a) for sq, a, b in way if len(letters[sq]) > 1]]
+               if (len(clumped) == 1 and clumped[0][1] > 1 if star else not clumped)]
+        if not fit:
+            out.append(f"openGrid: {item['label']}: {item['solution']} is " + ("starred, and does not take two or more letters of just one full square"
+                                                                              if star else "not starred, and runs through a full square"))
+        through.update({sq for clumped in fit for sq, _ in clumped})
+    if thin := sorted(sq for sq, part in letters.items() if len(part) > 1 and through[sq] < 2):
+        out.append(f"openGrid: full squares that fewer than two starred lines take letters of: {thin[:5]}")
+    return out or submitted(puzzle, letters)[1]
+
+
 def listed_squares(puzzle):
     """The list of LISTED_SQUARES that the full squares of this page hold, by its way and the words of its `partSquares`, or None."""
     words = takes_parts(puzzle) or ""
@@ -2789,16 +2924,16 @@ def offset_ray(ray, by, size, offset):
 
 def part_page_faults(puzzle):
     """What is wrong with a page's `partSquares`, solved or not: they are words of its preamble, which a `fullSquares` grant rests on,
-    and that preamble counts squares (`cardinal`) or says what its full squares hold (LISTED_SQUARES)."""
+    and that preamble counts squares (`cardinal`) or says what its full squares hold (LISTED_SQUARES, or clumps())."""
     said = puzzle.get("openGrid")
     if not isinstance(said, dict) or "partSquares" not in said:
         return []
     words, preamble, way = said["partSquares"], puzzle.get("preamble") or "", way_of(puzzle)
     if words in preamble and way == "cardinal" and counts_squares(puzzle):
         return []
-    if not words or words not in preamble or not listed_squares(puzzle):
+    if not words or words not in preamble or not (listed_squares(puzzle) or clumps(puzzle)):
         return ["openGrid: `partSquares` is of a `cardinal` page whose preamble says those words and counts squares, or of one whose words say "
-                "that its full squares hold a list"]
+                "that its full squares hold a list, or of a `sixways` one whose words say that starred answers are clumped in them"]
     return [] if full_squares.granted(puzzle) else [
         "openGrid: `partSquares` goes with a `fullSquares` grant in `preambleGrants`"]
 
@@ -4297,19 +4432,22 @@ def cuts(known, run, answer):
 
 
 def part_faults(puzzle, letters):
-    """What is wrong with the solved lines of a `cardinal` page whose lines take parts of its full squares (takes_parts): its
+    """What is wrong with the solved lines of a `cardinal` or `sixways` page whose lines take parts of its full squares (takes_parts): its
     preamble counts squares and says those words; each line reads from its number over just as many squares as its clue
     counts; and every letter of a full square is one some line takes. Two lines run
     through each full square; or one does, whose count and crossings leave no other way to cut it (cuts). Where the clues count
     letters (Listener 3638) a line reads over any number of squares, and the full squares are proved by the list they hold (member_faults);
-    the lines through one of a list SHARED_OUT make its name between them. A line that crosses an `offset` goes on in another row."""
+    the lines through one of a list SHARED_OUT make its name between them, and those of clumps() by clump_faults. A line that crosses an
+    `offset` goes on in another row."""
     size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
     if why := part_page_faults(puzzle) + offset_page_faults(puzzle):
         return why
     squares = counts_squares(puzzle)
-    if not squares and (why := member_faults(puzzle, letters)):
+    if not squares and not clumps(puzzle) and (why := member_faults(puzzle, letters)):
         return why
-    out, taken, laid, alone, shares = [], {}, [], [], {}
+    way_on = way_of(puzzle)
+    steps = ring_lights.SIX if way_on == "sixways" else [by for by in STEPS if not by[0] * by[1]]
+    out, taken, laid, alone, shares, read = [], {}, [], [], {}, []
     for item, _ in headings(puzzle):
         if unlaid(item) or not (answer := item.get("solution")):
             continue
@@ -4318,13 +4456,14 @@ def part_faults(puzzle, letters):
         if squares and not count.isdigit():
             out.append(f"openGrid: {item['label']} {answer}: no count of its squares")
             continue
-        found = [way for by, straight in zip([by for by in STEPS if not by[0] * by[1]], rays("cardinal", start[item["label"]][0], size, stops(puzzle)))
+        found = [way for by, straight in zip(steps, rays(way_on, start[item["label"]][0], size, stops(puzzle) or way_on == "sixways"))
                  for ray in [offset_ray(straight, by, size, offset_of(puzzle))]
                  for n in ([int(count)] if squares else range(1, len(answer) + 1)) if len(ray) >= n
                  for way in pieces_taken(letters, ray[:n], answer)]
         if not found:
             out.append(f"openGrid: {item['label']}: {answer} does not read from its number" + (f" over {count} squares" if squares else " in the grid"))
         else:       # a line that reads two ways shows only the squares of both
+            read.append((item, found))
             sure = set.intersection(*({sq for sq, _, _ in way} for way in found))
             laid.append(sure)
             alone += [([sq for sq, _, _ in way], answer) for way in found[:1]]
@@ -4344,7 +4483,7 @@ def part_faults(puzzle, letters):
         elif len(part) > 1 and listed_squares(puzzle) in SHARED_OUT and not any(
                 sorted(k for a, b in one for k in range(a, b)) == list(range(len(part))) for one in product(*shares[x, y]) if len(one) > 1):
             out.append(f"openGrid: the square {x},{y} holds {part}, which the lines through it do not make between them, each letter by one of them")
-    return out
+    return out or (clump_faults(puzzle, letters, read) if clumps(puzzle) else [])
 
 
 #: The count of the unclued entries an `uncluedChoices` page's doubles lie in: "three unclued grid entries".
@@ -4815,7 +4954,7 @@ def faults(puzzle):
         return stride_faults(puzzle, letters)
     if way in CROSSED:
         return crossed_faults(puzzle, letters)
-    if way in ("heading", "armorial") or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(
+    if way in ("heading", "armorial") or clumps(puzzle) or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(
             len(part) != 1 for part in letters.values()):
         return laid_faults(puzzle, letters)
     if way == "value":

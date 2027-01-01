@@ -778,7 +778,11 @@ are not entered, and the clue counts the squares its line occupies: one it comes
 "used at least twice". `{"way": "chess"}` (Listener 1242) is a board of numbered squares whose lines are named by a chess piece and
 the numbers of their first and last squares, "K. 1-26" or "R. 2-13": the line goes from numbered square to numbered square by
 that piece's moves, king or rook, and the lines use every square exactly twice. `{"way": "sixways"}` (Listener 3527) is a `hex` `board` whose
-lines each run straight from their number in any of its six directions, never past an edge: the entries are its rows. `{"way": "strips"}` (Listener 3341) is a `board` of
+lines each run straight from their number in any of its six directions, never past an edge: the entries are its rows. Its `"partSquares":
+"Two or more consecutive letters in the solutions to starred clues must temporarily be clumped into a single cell"` has each line whose clue
+starts with * take two letters or more of just one full square, and no other line run through any. The submitted diagram has one letter in each
+of those squares, and the eight unclued entries give it: they are filed as `uncluedPaths`, straight lines like the rest, which agree where they meet
+and between them run through every full square (`open_grid.clump_faults`, `submitted`). `{"way": "strips"}` (Listener 3341) is a `board` of
 triangles whose lines each run from their number along one of the three strips through it, either way: the entries are the
 level strips, top to bottom, each with its `cells`. Where such a page has several diagrams made of the same pieces, each numbered on
 its own (Listener 3095), `diagrams` lists them, `[{"heading": "Diagram A", "rows": 12}, ...]`: one above the other in the grid, each
@@ -805,7 +809,11 @@ and a solved line reads along a row or down a column; with `"wraps": true` one t
 the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
 on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
-(Listener 4003). `"barred": true`, on a `plain` or `either` page, says that the page prints every bar, so that each run of two squares or
+(Listener 4003). `"drift": {"words": "Below the line, answers reading across may drift gently up and down", "after": 7}` (Listener 3418, `plain`)
+says that under the line printed below the first seven rows, an answer across goes at each letter into the same row or the next one up or down. No answer
+across goes over the line, and the answers down run through it. Once all are solved, some answer runs through every square, and where the preamble says so
+the answers start in the order of their clues and the arrangement is its own mirror image; the unclued answer it has shaded is filed with
+its squares as `uncluedPaths` (`open_grid.drift_faults`). `"barred": true`, on a `plain` or `either` page, says that the page prints every bar, so that each run of two squares or
 more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
 the runs' lengths, each list for its own way. A count the paper printed wrong is held to them as its row of `source_rows.PRINTED_COUNT_WRONG`
 reads it ("listener-773/3-offgrid"). Where the preamble has the solver ignore some clues for filling the grid, and does not say which, `"ignored": 1` is its count

@@ -1130,6 +1130,11 @@ STANDS = {
     # 3642): only the typed-page filer asks; no scan's. Reasoned, not measured on kept results. The keys named are master's before it.
     "31b24894eae913a7": "8fd7641b87b61fb5",  # the readKey: laptop_ocr.read_key, warm_first
     "a5ddbeaec09eec92": "8f0fccbe76051e87",  # file_gale_listener's join_key
+    # Answers that drift below a printed line, and starred ones clumped in a hexagon (Listeners 3418, 3527), and master's edits
+    # since the last pin (a ladder's tagged rungs, letters in any order round a number, the quotation quiz): each needs its own
+    # page's words or key, which no scan's page has. Reasoned, not measured on kept results. The keys named are those the results stand under.
+    "c85468b334a80736": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "425e3a1642a1a8cd": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 
