@@ -1234,6 +1234,10 @@ STANDS = {
     # Reasoned, not measured on kept results.
     "c4e8ad8c3c6827df": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "0f2cb9d1ba4f8b0a": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # openGrid's way `batches` and squares that hold "1 to 36" (Listener 1219): asked only of an open grid whose preamble says
+    # a magic square with its clues in batches, a row each. No scan read or join changes. Reasoned, not measured on kept results.
+    "cf583e4da7afe3de": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "3cb91b6c2639d0db": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 
