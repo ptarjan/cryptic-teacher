@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1257,21 +1258,74 @@
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "charade",
      "parts": [
       {
-       "words": "Settled? No I'm tossing in bed endlessly",
-       "note": "surface reading: someone asked if they are comfortable says they keep turning over all night; setter's reading: the speaker is a person who habitually cannot sleep"
+       "words": "Settled",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone settled at home is in"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 24,
+         "note": "in says that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 31,
+           "note": "endlessly means without an end, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bed",
+           "at": 27,
+           "gives": "SACK",
+           "note": "the sack is informal for bed, as in 'hit the sack'"
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "tossing",
+           "at": 16,
+           "note": "tossing means throwing about, so letters are thrown into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "No I'm",
+           "at": 9
+          }
+         ]
+        }
+       ]
       }
      ]
     },
+    "andLit": true,
     "explanation": {
      "surface": "Asked whether they have settled down, a restless sleeper complains of endless turning.",
-     "walkthrough": "The whole clue is the reply of a chronic poor sleeper; no wordplay was found to build the letters, so it is read as a cryptic definition.",
-     "definitionFit": "An insomniac is a person who regularly cannot get to sleep, and so lies restless through the night."
+     "walkthrough": "The clue works twice: every word takes part in the wordplay, and the whole reads as the reply of a chronic poor sleeper.",
+     "definitionFit": "This is a person who regularly cannot get to sleep, and so lies restless through the night."
     },
     "features": {
-     "aptDefinition": true
+     "aptDefinition": true,
+     "misdirectedWord": "Settled"
     }
    }
   },
