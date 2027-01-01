@@ -1627,11 +1627,14 @@ def line_end_hyphens(text, is_word, compound, ended=None):
     ("vege-table"): where `is_word` has the whole word and the corpus's clues print it hyphenated never, or in a stray
     case (STRAY_HYPHEN). `compound(a, b)`: (hyphenated, closed) counts. `ended(a, b)`: whether the page shows that hyphen at
     a line's end: one between two words that no line shows there is the print's ("Pot-herb") and stays. Where a half is
-    no word ("docu-ment") no line need show it, as where our reader boxed none of the lines. Any other hyphen stands as
-    typed."""
+    no word ("docu-ment") no line need show it, as where our reader boxed none of the lines; but None, a line that shows
+    the hyphen inside it, keeps it whatever the halves are ("midi-nette"). Any other hyphen stands as typed."""
     def join(m):
         a, b = m.groups()
-        if not is_word(a + b) or ended and is_word(a) and is_word(b) and not ended(a, b):
+        if not is_word(a + b):
+            return m.group()
+        shown = ended(a, b) if ended else True
+        if shown is None or not shown and is_word(a) and is_word(b):
             return m.group()
         hyphenated, closed = compound(a, b)
         return a + b if hyphenated * STRAY_HYPHEN <= closed else m.group()

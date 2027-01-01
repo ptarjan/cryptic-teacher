@@ -31,6 +31,23 @@ def test_a_shortened_words_stop_before_a_comma_is_print():
     assert punctuation.mended("By the water., perhaps") == "By the water, perhaps"
 
 
+def test_a_hyphen_inside_a_printed_line_stays_though_a_half_is_no_word():
+    import clue_text
+    import file_typed_pages
+    word, compound = lambda w: w.lower() in {"midinette", "midi", "document"}, lambda a, b: (0, 0)
+    join = lambda text, *lines: clue_text.line_end_hyphens(
+        text, word, compound, file_typed_pages.ended_on([[[0, 0, 1, 1, line] for line in lines]]))
+    assert join("Town (midi-nette ?)", "16. Town (midi-nette ?) (4)") == "Town (midi-nette ?)"
+    assert join("Old docu-ment", "4. Old docu-", "ment (4)") == "Old document"
+
+
+def test_a_measures_stop_before_a_comma_is_print():
+    import punctuation
+    for text in ("rather less than 1/100 sq. in., approximately", "It is 6 in., say", "Takes 3 cu. yds., perhaps", "5 cwt.: a load"):
+        assert punctuation.faults(text) == [] and punctuation.mended(text) == text
+    assert punctuation.mended("Come in., perhaps") == "Come in, perhaps"
+
+
 def test_a_closer_looks_hyphen_goes_before_a_spaced_one():
     import file_typed_pages
     typed, look = "Village name, of Anglo \u2014 Saxon origin", "Village name, of Anglo-Saxon origin"

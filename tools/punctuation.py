@@ -70,8 +70,18 @@ SHORTENED = {"ac", "dn", "al", "jnr", "snr", "rd", "lb", "lbs", "oz", "macb", "j
              "sept", "oct", "nov"}
 
 
-def _shortened(word):
-    """Whether `word` keeps its stop before a comma or colon: an abbreviation, or a numeral of a play or king ("Henry IV., Pt. I.")."""
+#: A measure's short form that is also a word, or a slip of one, without its figure: print's only after a figure or a
+#: "sq." or "cu." ("1/100 sq. in., approximately", "6 in., say"; not "come in., perhaps").
+MEASURES = {"in", "ins", "yd", "yds", "mi", "mls", "gal", "gall", "gals", "cwt", "hr", "hrs", "mins", "sec", "secs",
+            "cm", "mm", "km", "kg", "gm", "gms", "ml", "qt", "qts", "pts", "fl", "cu", "chs", "fur"}
+MEASURED = re.compile(r"(?:\d|[\u00bc-\u00be]|\b(?:sq|cu|fl)\.)\s?$", re.I)
+
+
+def _shortened(word, before=""):
+    """Whether `word` keeps its stop before a comma or colon: an abbreviation, a measure after its figure (`before`: the
+    text up to the word), or a numeral of a play or king ("Henry IV., Pt. I.")."""
+    if word.lower() in MEASURES and MEASURED.search(before):
+        return True
     return word.lower() in ABBREVIATIONS | SHORTENED or re.fullmatch(r"(?=[IVX]{2})X{0,3}(?:IX|IV|V?I{0,3})", word) is not None
 
 
@@ -135,7 +145,7 @@ def faults(text, capitals=True):
     for m in TWO_APOSTROPHES.finditer(text):
         out.append((m.start(), "two apostrophes for a double quote", text[max(0, m.start() - 8):m.end() + 8]))
     for m in TWO_MARKS.finditer(text):
-        if m[1] and _shortened(m[1]):
+        if m[1] and _shortened(m[1], text[:m.start()]):
             continue
         out.append((m.start(), "two marks in a row", text[max(0, m.start() - 8):m.end() + 8]))
     for m in SPACED_COMMA.finditer(text):
@@ -258,7 +268,7 @@ def _edits(text):
         s = m.group()
         glued = m.end() + (1 if m[1] else 0) < len(text) and text[m.end() + (1 if m[1] else 0)].isalnum()
         if m[1]:
-            if not _shortened(m[1]) and not glued:
+            if not _shortened(m[1], text[:m.start()]) and not glued:
                 out.append((m.end() - 1, m.end(), ""))
         elif s[0] == s[1]:
             out.append((m.start() + 1, m.end(), " " if glued else ""))

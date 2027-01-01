@@ -28,6 +28,8 @@ a word or quote after it. Left alone:
     gross'", "like smiling --\""): a blank for the quotation's missing words;
   - a dash closed up on a one-letter word ("b— off", "b-- off", "I—I",
     "—k off"): a bowdlerised word or a stammer.
+  - a minus sign ("−") in a sum, a clue that holds a figure or "=" and no word
+    of four letters ("= (r − 3)⁵ − (r − 4)⁵").
 A blank printed " — " between words ("Thus — doth make") is already the
 house form, so no rule has to tell it from a dash.
 
@@ -116,9 +118,14 @@ def _gap(m, text):
     return not (left and (not text[after].isalnum() or _one_letter(text, after, 1)))
 
 
+def _is_sum(text):
+    """Whether `text` is a number puzzle's sum, where "−" is a minus and no dash."""
+    return bool(re.search(r"[\d=]", text)) and not re.search(r"[^\W\d_]{4}", text)
+
+
 def _dash_spans(text):
     return [(m.start(), m.end(), HOUSE) for m in _DASH.finditer(text)
-            if _gap(m, text) and m.group(0) != HOUSE]
+            if _gap(m, text) and m.group(0) != HOUSE and not (m.group("d") == "\u2212" and _is_sum(text))]
 
 
 def mapped(text):

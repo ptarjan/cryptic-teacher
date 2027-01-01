@@ -1570,11 +1570,14 @@ def lay_unprinted(pid, reading, clues, own, table=None):
 
 def ended_on(windows):
     """(a, b) -> whether our readers' lines of the page (`windows`: window_lines) show "a-" at a line's end and "a-b"
-    inside none. With no line that shows it the hyphen stays as typed."""
+    inside none; None where a line shows "a-b" inside it, so that the hyphen is the print's own. With no line that shows
+    it False, and a hyphen between two words stays as typed."""
     texts = [str(w[4]).strip().lower() for lines in windows for w in lines if len(w) >= 5]
 
     def ended(a, b):
         a, b = a.lower(), b.lower()
+        if any(re.search(rf"(?<![\w-]){a}-{b}(?![\w-])", t) for t in texts):
+            return None
         return any(t.endswith(f"{a}-") for t in texts) and not any(f"{a}-{b}" in t for t in texts)
     return ended
 
@@ -11134,7 +11137,7 @@ def main(argv=None):
             got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number
         else:
             taken = split_page(pid)
-            if not (got := settle(pid, own, prints, alone)):
+            if not (got := settle(pid, own, prints, alone, saved())):
                 return
         clues, by, alike, readers = got
         clues = paired_clues(clues)
