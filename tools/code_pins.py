@@ -965,6 +965,10 @@ STANDS = {
     # is read. So no kept read or join changes. Reasoned, not measured on kept results.
     "cde88613e12d05de": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "c3f78a6eb75cc871": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # A numerical's figures above nine (highFigures, Listener 1547 and 4321): no puzzle on file had the key, so
+    # no reading already made changes.
+    "c4968c1d9ef73bf0": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "567f9e80a535d318": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

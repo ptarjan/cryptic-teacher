@@ -47,6 +47,8 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
   // puzzle files `digits: true`. Anything else is refused, so a stray key is never a wrong
   // square.
   const isNumeric = () => !!(S.P && S.P.numeric);
+  // The figures above nine a numerical's squares hold too (`highFigures`): "A-F" or "X", else "".
+  export const highFigures = () => (isNumeric() && ["A-F", "X"].includes(S.P.highFigures) ? S.P.highFigures : "");
   export const hasDigits = () => !!(S.P && S.P.digits === true);
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.
@@ -93,7 +95,7 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
   // and a Latin letter becomes its key's.
   const inAlphabet = (s) => (hasOwnKeys() ? asKeyed(s) : hasMarks() ? asSaid(s) : mixed() ? asPrinted(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
     .replace(/[A-Z]/g, (c) => ownAlphabet().keys[c] || ""));
-  const squareClass = () => (hasOwnKeys() ? keyClass() : isNumeric() ? "0-9" : ownAlphabet() ? ownAlphabet().letters
+  const squareClass = () => (hasOwnKeys() ? keyClass() : isNumeric() ? "0-9" + highFigures() : ownAlphabet() ? ownAlphabet().letters
     : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : "") + alphabetKeys().join(""));
   export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(inAlphabet(k));
   // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the

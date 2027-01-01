@@ -292,6 +292,7 @@ KEY_TAGS = {
         "printed": "letters-given",
         "numeric": "numerical",
         "squaresHold": NO_TAG + "a kind of numerical, which has a tag",
+        "highFigures": NO_TAG + "a kind of numerical, which has a tag",
         "sums": NO_TAG + "a way its clues are read; three puzzles of one setter, and one more",
         "digits": "symbols",
         "figuresAsLetters": "symbols",

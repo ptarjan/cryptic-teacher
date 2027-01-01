@@ -609,7 +609,7 @@ def typed_grid(puzzle, grids):
     if why:
         return None, why
     figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle) or based_lights.stated(puzzle)
-    own = "" if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
+    own = source_rows.high_figures(puzzle) if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
     minus = "-" if source_rows.symbols_waived(puzzle) else ""
     sign = clash_symbols.SIGN if clash_symbols.stated(puzzle) else ""
     if any(re.search(f"[^{own}{'0-9' if figures else ''}#?{sign}{minus}]", ch) for r in rows for ch in r):

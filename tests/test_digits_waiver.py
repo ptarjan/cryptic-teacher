@@ -127,6 +127,35 @@ same("nor clues whose filed answers are words", sums_flags(ALGEBRA, solution="WO
 same("seven clues are too few to say", sums_flags(ALGEBRA[:7]), 0)
 same("another series is not measured, so not refused", sums_flags(ALGEBRA, pid="cryptic-99999"), 0)
 
+# Figures above nine in a numerical (`highFigures`), on the preamble's own words.
+HEX = {"preamble": "Entries are distinct hexadecimal values (a digit being any of 0-9 or A-F).", "numeric": True,
+       "highFigures": "A-F", "entries": [entry(1, "1AF", 0, 0)]}
+TEN = {"preamble": "The eleven unchecked figures comprise two each of 1, 8 and X.", "numeric": True,
+       "highFigures": "X", "entries": [entry(1, "1X8", 0, 0)]}
+
+
+def high_flags(base, **kw):
+    out = []
+    puzzle_integrity.check_high_figures(with_(**{**base, **kw}), out)
+    return len(out)
+
+
+for base, held, other in ((HEX, "1AF", "1X8"), (TEN, "1X8", "1AF")):
+    same(f"{held}: the words allow it", high_flags(base), 0)
+    same(f"{held} is as the grid holds it", source_rows.is_grid_answer(held, with_(**base)), True)
+    same(f"{other} is not", source_rows.is_grid_answer(other, with_(**base)), False)
+    same(f"{held} is kept whole", apply_solution.as_held(with_(**base), held.lower()), held)
+    same("refused without the words", high_flags(base, preamble="Every entry is a number."), 1)
+    same("refused outside a numerical", high_flags(base, numeric=False), 1)
+    same("refused where no answer holds one", high_flags(base, entries=[entry(1, "123", 0, 0)]), 1)
+    same("not while unsolved", high_flags(base, entries=[{**entry(1, "123", 0, 0), "solution": ""}]), 0)
+    same("refused beside squares of two digits", high_flags(base, squaresHold="two digits"), 1)
+same("the other kind is refused", high_flags(HEX, highFigures="X"), 1)
+same("so is a kind unknown", high_flags(HEX, highFigures="A-Z"), 1)
+same("a plain numerical takes no letter", source_rows.is_grid_answer("1AF", with_(numeric=True)), False)
+same("the app adds them to a square's digits",
+     'isNumeric() ? "0-9" + highFigures() :' in open("web/app/text.js").read(), True)
+
 # The app takes digits only under the same condition
 APP_RULE = """
 const src = require("./tools/app_src.js").read(".");

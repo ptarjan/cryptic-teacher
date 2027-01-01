@@ -185,6 +185,28 @@ NOT_A_CARD = re.compile(r"[^0-9ACDHJKQS]")   # square_values
 NOT_A_TERM = re.compile(r"[^0-9X-]")
 
 
+#: The figures above nine a numerical's squares hold (`highFigures`), by the preamble's words for them: hexadecimal
+#: ("a digit being any of 0-9 or A-F", Listener 4321), and ten as X ("The eleven unchecked figures comprise two each of
+#: 1, 8 and X", Listener 1547).
+HIGH_FIGURES = {
+    "A-F": re.compile(r"\b0\s*[-\u2013]\s*9\s*(?:,|or|and)\s*A\s*[-\u2013]\s*F\b"),
+    "X": re.compile(r"\bfigures\s+(?:comprise|are|include)\b[^.;]*\bX\b"),
+}
+
+
+def high_figures(puzzle):
+    """The figures above nine that a square of this numerical may hold, as a regex range ("A-F", "X"), or ""."""
+    p = puzzle or {}
+    kind = p.get("highFigures")
+    return kind if p.get("numeric") is True and kind in HIGH_FIGURES else ""
+
+
+def high_figures_stated(puzzle):
+    """The kind of HIGH_FIGURES the preamble states, or None where it states none or both."""
+    said = [kind for kind, words in HIGH_FIGURES.items() if words.search((puzzle or {}).get("preamble") or "")]
+    return said[0] if len(said) == 1 else None
+
+
 NOT_LETTER_OR_DIGIT = re.compile(r"[^A-Z0-9]")
 
 
@@ -739,14 +761,14 @@ def mixed_letters(puzzle, text):
 
 def grid_alphabet(puzzle=None):
     """The characters a solution may hold in `puzzle`, as a regex of the
-    forbidden ones: those of ranks and suits (squares that hold cards), figures, X and a minus (terms in x), 0-9 only (numerical), another alphabet's letters
+    forbidden ones: those of ranks and suits (squares that hold cards), figures, X and a minus (terms in x), 0-9 only (numerical; and its high_figures), another alphabet's letters
     (own_alphabet), A-Z and 0-9 (digits waived by a preamble), else A-Z."""
     if (puzzle or {}).get("squaresHold") == "card":
         return NOT_A_CARD
     if (puzzle or {}).get("squaresHold") == "terms in x":
         return NOT_A_TERM
     if (puzzle or {}).get("numeric") is True:
-        return NOT_A_DIGIT
+        return re.compile(f"[^0-9{high_figures(puzzle)}]") if high_figures(puzzle) else NOT_A_DIGIT
     if own_alphabet(puzzle):
         return re.compile(f"[^{own_alphabet(puzzle)}]")
     if mixed_alphabet(puzzle):

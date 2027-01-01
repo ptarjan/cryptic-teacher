@@ -1,6 +1,6 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
-import { esc, preambleHTML, squareChars } from "./text.js";
+import { esc, highFigures, preambleHTML, squareChars } from "./text.js";
 import { wholeWord } from "./blocks.js";
 import { clueKeys, entryId, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
 import { partHolds } from "./parts.js";
@@ -213,6 +213,7 @@ import { squaresHold } from "./values.js";
     box.maxLength = counted ? Math.max(e.length, given.length) : UNCOUNTED_MAX;
     box.size = counted ? e.length : 8;
     if (S.P.numeric) box.setAttribute("inputmode", "numeric");
+    if (highFigures()) box.setAttribute("inputmode", "text");
     box.autocomplete = "off";
     box.spellcheck = false;
     box.setAttribute("autocapitalize", "characters");

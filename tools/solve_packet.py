@@ -650,6 +650,8 @@ def figure_board_lines(puzzle):
         out.append(f"ENTERED UPSIDE-DOWN: the alphabet is {puzzle['turnedAlphabet']['letters']}. A light entered upside-down is read from its other end, and turned over "
                    f"these letters change places: {' '.join(puzzle['turnedAlphabet']['turns'])}; any other stays itself. Letters given for squares are those seen with the page upright. "
                    "Give such a light as its squares read so, with the word as \"from\".")
+    if high := source_rows.high_figures(puzzle):
+        out.append(f"FIGURES ABOVE NINE: a square holds one of 0-9 or {high}. Give an answer in those figures, as it is entered.")
     if puzzle.get("squaresHold"):
         out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
                                            if puzzle["squaresHold"] == "card" else "ONE TERM OF AN EXPRESSION IN x, WITH ITS SIGN: give a light's terms with a stroke between two, the power after the x, \"8X4/4X3/-2X/13\" for 8x^4 + 4x^3 - 2x + 13."

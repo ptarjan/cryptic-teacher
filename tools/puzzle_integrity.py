@@ -277,7 +277,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
+from source_rows import HIGH_FIGURES, PRINTED_COUNT_WRONG, high_figures, high_figures_stated, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, misskipped, skipped_lines, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -3655,6 +3655,26 @@ def check_numeric(puzzle, flags):
         flags.append(("SHAPE", puzzle.get("id"), "every answer is a number: file numeric: true"))
 
 
+def check_high_figures(puzzle, flags):
+    """`highFigures` (a numerical's squares also hold A-F, or X for ten) is the kind its preamble states, goes with
+    `numeric`, and in a solved puzzle some answer holds such a figure."""
+    if "highFigures" not in puzzle:
+        return
+    pid, kind = puzzle.get("id"), puzzle["highFigures"]
+    entries = puzzle.get("entries") or []
+    if kind not in HIGH_FIGURES:
+        flags.append(("SHAPE", pid, f"highFigures is one of {', '.join(HIGH_FIGURES)}, never {kind!r}"))
+    elif puzzle.get("numeric") is not True:
+        flags.append(("SHAPE", pid, "highFigures: only a numerical's squares hold figures above nine, so file numeric: true"))
+    elif "squaresHold" in puzzle:
+        flags.append(("SHAPE", pid, "highFigures beside squaresHold: a square holds one figure or one value, not both"))
+    elif high_figures_stated(puzzle) != kind:
+        flags.append(("SHAPE", pid, f"highFigures: the preamble does not say its figures run to {kind}"))
+    elif entries and all(e.get("solution") for e in entries) \
+            and not any(re.search(f"[{high_figures(puzzle)}]", e["solution"]) for e in entries):
+        flags.append(("SHAPE", pid, "highFigures: no answer holds a figure above nine: drop the flag"))
+
+
 def lone_symbols(puzzle):
     """The squares whose symbol two crossing answers do not both give: [(x, y)], for a puzzle of plain lights."""
     given = {}
@@ -3832,6 +3852,7 @@ def check_puzzle(puzzle, today, flags):
     check_figures_as_letters(puzzle, flags)
     check_letters_as_numbers(puzzle, flags)
     check_numeric(puzzle, flags)
+    check_high_figures(puzzle, flags)
     check_symbols(puzzle, flags)
     check_alphabet(puzzle, flags)
     check_respelt(puzzle, flags)

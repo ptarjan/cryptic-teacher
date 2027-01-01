@@ -41,7 +41,7 @@ from puzzle_io import (
 from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
-    clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
+    clue_rivals, corrected_clue, high_figures_stated, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
     alphabet_clued, alphabet_titled, numbers_stated, put_back, refresh_rows, set_back_lights, source_clue, source_row)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -250,6 +250,9 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # its preamble is on it, whichever reader filed it, and no hint run gets it.
     if series_meta.of(puzzle) == "listener" and (number_clues(puzzle) or numbers_stated(puzzle)):
         puzzle["numeric"] = True
+    # And the figures above nine its preamble says its squares hold.
+    if puzzle.get("numeric") is True and "squaresHold" not in puzzle and (high := high_figures_stated(puzzle)):
+        puzzle["highFigures"] = high
     # So with one whose title is the language it is answered in ("Greek"), or one of whose clues proves it.
     if series_meta.of(puzzle) == "listener" and "alphabet" not in puzzle and (named := alphabet_titled(puzzle) or alphabet_clued(puzzle)):
         puzzle["alphabet"] = named

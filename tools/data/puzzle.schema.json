@@ -1682,6 +1682,10 @@
    "description": "Every answer is a number, one digit to a square (a numerical: Listener No 111). Solutions are 0-9, not A-Z (fetch_puzzle.is_grid_answer); app.js types digits into the grid and raises a phone's number pad; puzzle_tags tags it `numerical`; puzzle_style calls it straight, so the hint queue takes it last and its ladder has no wordplay rungs.",
    "const": true
   },
+  "highFigures": {
+   "description": "A numerical whose squares also hold figures above nine, as its preamble says: A-F (hexadecimal, Listener 4321) or X for ten (Listener 1547). Set by puzzle_write.prepared from the preamble; refused without `numeric`, without the words, or where no answer of a solved puzzle holds one (puzzle_integrity.check_high_figures).",
+   "enum": ["A-F", "X"]
+  },
   "squaresHold": {
    "description": "Every square holds one value of several characters, and two lights that cross there the same one: a playing card, its rank and suit (\"10H\"), or a number of two digits, `00 to 99` where one of a single digit has a 0 before it (\"07\"), or `1 to 22`, a number of one digit or two entered as it is, or `terms in x`, a term of an algebraic expression with its sign (\"-2X\", \"8X4\"). Beside `numeric`; each solved light's `split` cuts it, \"AS/10H\" (tools/square_values.py). The app takes the whole value in a square, with keys under the grid for a card.",
    "enum": ["card", "two digits", "00 to 99", "1 to 22", "terms in x"]

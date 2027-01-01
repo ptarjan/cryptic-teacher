@@ -1,7 +1,7 @@
 // Opening a puzzle: its address, its heading and the first draw.
 import { S } from "./state.js";
 import { $, isTouchPrimary } from "./dom.js";
-import { esc, hasFlats, puzzleDate, preambleHTML, preambleReportHTML, paperErrorNoteHTML, stepsHTML } from "./text.js";
+import { esc, hasFlats, highFigures, puzzleDate, preambleHTML, preambleReportHTML, paperErrorNoteHTML, stepsHTML } from "./text.js";
 import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { loadHints } from "./hints.js";
@@ -167,6 +167,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     S.P = puzzle;
     // A phone raises its number pad for a numerical puzzle, its letters otherwise.
     $("kbd").setAttribute("inputmode", S.P.numeric ? "numeric" : "text");
+    if (highFigures()) $("kbd").setAttribute("inputmode", "text");   // the number pad has no A-F or X
     if (hasOwnKeys()) $("kbd").setAttribute("inputmode", "none");   // cards and terms have keys of their own under the grid (showKeys)
     S.meta = BY_ID[id] || { annotated: false };
     rowFlags();

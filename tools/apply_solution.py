@@ -69,7 +69,7 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, mixed_alphabet, mixed_letters, own_alphabet, respelt, said_letters,
+from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, high_figures, mixed_alphabet, mixed_letters, own_alphabet, respelt, said_letters,
                          symbols_stated, symbols_waived)
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
@@ -138,6 +138,8 @@ def as_held(puzzle, answer):
         return said_letters(answer)
     if digits_waived(puzzle) and symbols_waived(puzzle) and clash_numbers.stated(puzzle):
         answer = str(answer).replace("/", "")    # between squares, never a sign, on a page of numbers of two digits
+    if high_figures(puzzle):
+        return re.sub(f"[^0-9{high_figures(puzzle)}]", "", str(answer).upper())
     return normalise(answer, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle))
 
 
