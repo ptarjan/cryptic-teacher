@@ -2709,6 +2709,23 @@ def test_the_leaf_is_the_one_the_typed_picture_was_cut_from():
         assert typed.cut_leaf(leaves, t / "gone.jpg") is None
 
 
+def test_a_count_inside_a_clue_the_page_ends_on_none_is_its_own_words():
+    import interleaved
+
+    def marked(pid, text, count=None):
+        p = {"id": pid, "entries": [
+            {"number": 15, "direction": "down", "length": 3, "clue": {"text": "Vehicle (3) which,"}},
+            {"number": 16, "direction": "down", "length": 3, "clue": {"text": text, **({"enumeration": count} if count else {})}}]}
+        typed.printed_repeats(p, {}, {"opus": None, "sonnet": None})
+        return p["entries"][1]["clue"].get("printedReference")
+    own = "if this colour (3), is found in Yorkshire"
+    assert interleaved.interleaved_clues({"16-down": own})
+    assert marked("telegraph-4286", own)
+    assert not marked("telegraph-4285", own)  # no row
+    assert not marked("telegraph-4286", own, "3")  # a count at the line's end
+    assert not marked("telegraph-4286", "if this colour (3) Found in Yorkshire")  # a second clue run in
+
+
 #: A light whose clue no one typed: the list is not whole, so no clue is known for a line of its own (typed.standing).
 UNTYPED = {"number": 40, "direction": "down", "length": 3, "clue": {"text": ""}}
 

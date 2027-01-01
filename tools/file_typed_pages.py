@@ -5724,7 +5724,8 @@ def printed_repeats(puzzle, by, readers):
     Mark `printedReference`, on a look, on a clue whose numbers each name a light by number and direction ("Just fancy a
     composite 20D as a bogy"): the write gate reads any other number inside a clue as a neighbour's. And, look or none, on
     a clue standing() knows whose brackets and figures are its own words (interleaved.figures_stand); such a figure
-    before a capital ("25 Franc gold") is kept in its `asPrinted`, as ocr_clues.bled asks."""
+    before a capital ("25 Franc gold") is kept in its `asPrinted`, as ocr_clues.bled asks. So with a clue that an
+    uncounted_clues.json row names, which holds its count in its words ("if this colour (3), is found in Yorkshire")."""
     import ocr_clues
     import interleaved
     import puzzle_integrity
@@ -5741,6 +5742,7 @@ def printed_repeats(puzzle, by, readers):
         return len(names & set(readers)) >= min(2, len(readers)) and names - set(readers)
     texts = {k: entries[k]["clue"]["text"] for k in words}
     stand = standing(puzzle)
+    countless_rows = uncounted_of(puzzle.get("id"), {k: (t, entries[k]["clue"].get("enumeration")) for k, t in texts.items()})
     run_in = {a for pair in pairs for a, b in itertools.permutations(pair)
               if interleaved.line_run_in(texts[a], texts[b], b.split("-")[0], a.split("-")[0])}
     for pair in pairs:
@@ -5753,6 +5755,8 @@ def printed_repeats(puzzle, by, readers):
             clue["printedReference"] = True
         if interleaved.NOTE_THEN_STOP.match(texts[light]) and interleaved.figures_stand(light, texts):
             clue["printedReference"] = True     # every reader's clue opens on its count of words, "(two words). Caused ..."
+        if light in countless_rows and interleaved.figures_stand(light, texts):
+            clue["printedReference"] = True     # the row says the line ends on no count: "colour (3), is found" holds its own
         if light in stand and re.search(r"\(|\d", texts[light]) and interleaved.figures_stand(light, texts):
             if "stray mark" in interleaved.interleaved_clues({light: texts[light]}).get(light, ""):  # "20D as a" wants the look
                 clue["printedReference"] = True
