@@ -2139,7 +2139,7 @@ NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|(?:requ
                          r"|" + CLUED_UNENTERED.pattern, re.I)
 
 
-def in_order(word, answer):
+def holds_in_order(word, answer):
     """Whether `word`'s letters stand in `answer` in `word`'s order, not of need side by side."""
     rest = iter(answer)
     return all(letter in rest for letter in word)
@@ -2356,7 +2356,7 @@ def loose_faults(puzzle):
         if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')
             continue
         if item.get("dealt"):   # its lights take its letters in turn, not one after another
-            if answer and (sorted(answer) != sorted("".join(words)) or not all(in_order(word, answer) for word in words)):
+            if answer and (sorted(answer) != sorted("".join(words)) or not all(holds_in_order(word, answer) for word in words)):
                 out.append(f"{name}: solution {answer}, but its letters are not those of {' + '.join(words)} dealt in order")
             continue
         # The file does not say which of two lights comes first.
