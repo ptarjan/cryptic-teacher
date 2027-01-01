@@ -152,6 +152,8 @@ main(async () => {
         && html.includes('<div class="edge edge-top caption outer">NORTH</div>')
         && html.includes('<div class="edge edge-left"><span>A</span><span>B</span></div>') && !/edge-(right|bottom)/.test(html),
     "labels and a caption stand along the sides that have them, after the squares: " + html);
+  draw({ edgeLabels: { top: { labels: ["10(3)", "", ""] }, left: { labels: ["10(1)", "8(4)"] } } });
+  check(element("grid").innerHTML.includes('<span class="long">10(1)</span><span>8(4)</span>'), "a label longer than the room beside a row is said to be long");
   // The last square is in no light: with a text it is white and holds it, and its bars are drawn.
   const given = draw({ bars: [".rb", ".r."], marked: [{ x: 2, y: 1, text: "K" }] });
   const box = element("grid").children[5];

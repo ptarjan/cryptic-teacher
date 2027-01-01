@@ -512,6 +512,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   font: 600 11px/14px Helvetica, Arial, sans-serif;
 }
 .edge span { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+/* A label longer than the 14px beside a row ("10(1)", Listener 1929) runs up it. */
+.edge:is(.edge-left, .edge-right) span.long { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; }
 .edge.caption { justify-content: center; letter-spacing: .1em; white-space: nowrap; }
 .edge.captions span { white-space: nowrap; }
 .edge.captions:is(.edge-left, .edge-right) span { writing-mode: vertical-rl; }

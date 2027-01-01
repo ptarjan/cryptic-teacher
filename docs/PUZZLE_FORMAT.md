@@ -785,7 +785,7 @@ entered (Listener 3286), a line whose whole answer (`alteration.from`) has one p
 just so, is held to the choice of that word and not to its bends (`tools/entry_instructions.py`). A square no line runs through is left empty
 (`fullSquares`), which needs no grant. `{"way": "cited"}` is a page whose every clue prints the square of each letter of
 its answer, in order, before or after its words, and says so (`open_grid.CITES_SAID`; Listeners 1495, 1522, 1539, 1653):
-two letters, the names of the column and row along the edges (`edgeLabels`), or four figures, two of the column and two
+two letters, the names of the column and row along the edges (`edgeLabels`; "Gb" where the rows have small ones, Listener 1586), or four figures, two of the column and two
 of the row, from 0. Nothing is chosen, so there is no path to prove: `apply_solution.py` writes each line's `path` from
 its clue, and a letter must stand where its reference says (`open_grid.cited_faults`). A reference that names no square
 is a misprint (1522's "CF"): the fill's `path` gives that one square, which keeps the half that does name one. The
@@ -933,7 +933,8 @@ the preamble's words for it, or, with no row, for one whose preamble and heading
 `edge any across=0,0,9,9 down=10,0,9,9`, `edge any unclued-across=6 unclued-down=b,d,n`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
 `cardinal stops unprinted`, `heading unprinted`, `plain wraps` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
-list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.
+list has headings of its own; for `plain`, `either`, `sum` and `own-names` the `.numbers` become `marked` text. There a square may
+print signs that name no clue ("†", "162½", "31-24"), and more than one thing, a line each (`typed_forms.signs_of`).
 
 `"uncluedChoices": true` beside `heading` is a page whose unclued entries read two ways through squares of two letters
 (Listener 3841: a country with one choice of letter, its capital with the other): `uncluedPaths` lists both readings of
@@ -2008,8 +2009,9 @@ tree.
   (`tools/puzzle_integrity.py` `check_extra_cells`).
 - `marked` lists the squares `{x, y}` the paper marks, each once; the app
   and its print view draw them. With none of the keys below the square is printed
-  outlined or heavily ruled: `{"x": 0, "y": 0}`. `text` is the one to three
-  characters printed inside it (an asterisk, a letter naming the square):
+  outlined or heavily ruled: `{"x": 0, "y": 0}`. `text` is what is
+  printed inside it, one to five characters (an asterisk, a letter naming the square, "162½"), or up to three short things with a
+  space between ("1 1̲", the numbers of two lists, Listener 2407):
   `{"x": 1, "y": 0, "text": "*"}`. It is never an answer letter; answers come only
   from entries, and a letter the setter gives the solver is `printed`.
   A square with `text` may be in no light, where bars or the grid's edge shut it in on

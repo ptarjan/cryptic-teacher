@@ -1118,6 +1118,11 @@ STANDS = {
     # the lights one way that form a text (Listener 1210): a form only a clue the typed-page filer marks has, no scan's.
     "75ae5836c041cf5c": "dd3267d0ad15d4f3",  # the readKey: laptop_ocr.read_key, warm_first
     "d13f8d63fa03cd41": "d70555c8bb528fdb",  # file_gale_listener's join_key
+    # Signs and several numbers in a square of an open grid, and a cited page's small row letters (Listeners 1049, 2407,
+    # 1586): only the typed-page filer asks; no scan's. Reasoned, not measured on kept results. The keys named are those
+    # the results stand under.
+    "36225ed02294bd4d": "98395c743562dfd6",  # the readKey: laptop_ocr.read_key, warm_first
+    "0751c83e59d8ce03": "dc1ad6bb114312df",  # file_gale_listener's join_key
 }
 
 

@@ -124,12 +124,13 @@ CITES_SAID = re.compile(
     r"\banswers\s+to\s+(?:the\s+)?clues\s+are\s+to\s+be\s+entered\s+in\s+(?:the\s+)?squares\s+listed\b"
     r"|\bin\s+the\s+clues(?:\s+which\s+follow|\s+below)?,?\s+(?:e\.g\.,?\s+)?"
     r"(?:a\s+square\s+is\s+denoted\s+by\s+two\s+letters\b|(?-i:[A-Z]{2})\s+(?:is|would\s+be)\s+the\s+(?:square|letter)\b)"
-    r"|\beach\s+word\s+is\s+clued\s+by\s+its\s+individual\s+letters\b", re.I)
+    r"|\beach\s+word\s+is\s+clued\s+by\s+its\s+individual\s+letters\b"
+    r"|\bentering\s+the\s+individual\s+letters\s+of\s+each\s+light\s+in\s+accordance\s+with\s+the\s+biliteral\s+indication\b", re.I)
 #: And that the squares no clue names hold nothing.
 UNLISTED_BLACK = re.compile(r"\bsquares\s+not\s+listed\s+are\s+to\s+be\s+blacked\s+(?:in|out)\b", re.I)
 #: One reference to a square, and the list of them that a clue of such a page begins or ends with: two letters, the names
-#: of its column and row along the edges (`edgeLabels`), or four figures, two of the column and two of the row, from 0.
-REF = r"(?:[A-Z]{2}|\d{4})"
+#: of its column and row along the edges (`edgeLabels`; "Gb", Listener 1586, whose rows have small ones), or four figures, two of the column and two of the row, from 0.
+REF = r"(?:[A-Z]{2}|[A-Z][a-z]|\d{4})"
 REFS = rf"{REF}(?:\s*[,;.]\s*{REF})+"
 
 

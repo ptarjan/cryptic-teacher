@@ -204,6 +204,24 @@ def _corners_of(path):
 TWO_NAMES = re.compile(r"([A-Za-z]|\d+)([,/])([A-Za-z]|\d+)")
 
 
+def signs_of(path):
+    """{(row, col): what it prints} of a reader's <id>.numbers for an open grid whose squares print signs that are no number or
+    letter, for what each says and not as a clue's name ("\u2020", Listener 1049; "162\u00bd", 2023; "31-24", 2428; an underlined "1\u0332",
+    2407), or None where there is none, or a line is not one sign and its square. A square that prints more than one thing has a
+    line for each, all different, held in order with a space between: "10\u0332 18 S"."""
+    held, strange = {}, False
+    for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
+        words = line.split()
+        if len(words) != 3 or not all(w.isdigit() for w in words[1:]):
+            return None
+        here = held.setdefault((int(words[1]), int(words[2])), [])
+        if words[0] in here or len(here) == 3 or len(words[0]) > 5:
+            return None
+        here.append(words[0])
+        strange |= not (words[0].isdigit() or lettered.NAME.fullmatch(words[0]) or TWO_NAMES.fullmatch(words[0]))
+    return {at: " ".join(sorted(here, key=lettered.order)) for at, here in held.items()} if strange else None
+
+
 def numbers_of(path, pairs=False):
     """{(row, col): number} of a reader's <id>.numbers ("number row col" a line, 0-based: the numbers the page prints in
     its cells), or None where there is none or a line is not three whole numbers naming a cell once. A letter the page prints
@@ -212,9 +230,11 @@ def numbers_of(path, pairs=False):
     names of a row and a column that begin there (open_grid.CORNER), for an `edge` page alone. A number line written twice (a
     square that prints "1" at each top corner, Listener 3320) counts once, and only where the reader's <id>.squares beside it
     puts that number in as many different places of the square. `pairs`, for an open grid's page alone: a square may print
-    two names (TWO_NAMES), held as "1 16" and "6/7"."""
+    two names (TWO_NAMES), held as "1 16" and "6/7", and where it prints signs, all it prints is as signs_of holds it."""
     if not path.exists():
         return None
+    if pairs and (said := signs_of(path)):
+        return said
     out, times = {}, {}
     for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
         words = line.split()

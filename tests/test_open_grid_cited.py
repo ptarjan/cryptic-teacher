@@ -54,6 +54,17 @@ def test_a_list_parted_by_full_stops_may_stand_in_brackets():
     assert open_grid.CITES_SAID.search("(Each word is clued by its individual letters, e.g., GT would mean the centre square.)")
 
 
+def test_the_rows_may_have_small_letters():
+    """Listener 1586: "Gb" is column G and row b."""
+    p = page()
+    p["preamble"] = ("It is achieved by entering the individual letters of each light in accordance with the biliteral indication "
+                     "and the direction of the arrows.")
+    p["edgeLabels"]["right"]["labels"] = list("xyz")
+    for item, text in zip(p["offGrid"], ("Pet (Ax, Bx, Dx)", "Farm animal (Ax, By)")):
+        item["clue"]["text"] = text
+    assert open_grid.cited_page_faults(p) == [] and open_grid.cited_path(p, p["offGrid"][0]) == "0,0 1,0 3,0"
+
+
 def test_a_letter_must_stand_where_its_reference_says():
     assert "not in the squares its clue prints" in faults(lambda p: p["offGrid"][0].update(path="0,0 1,0 2,0"))
     assert "does not hold letters [3]" in faults(lambda p: p["offGrid"][0].update(solution="CAB"))

@@ -25,7 +25,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     return SIDES.filter((side) => edges[side]).map((side) => {
       const { labels, caption, captions } = edges[side];
       const named = (text, cls) => (text ? `<div class="edge edge-${side} ${cls}${labels ? " outer" : ""}">${text}</div>` : "");
-      return (labels ? `<div class="edge edge-${side}">${labels.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : "") +
+      return (labels ? `<div class="edge edge-${side}">${labels.map((l) => `<span${l.length > 4 ? ' class="long"' : ""}>${esc(l)}</span>`).join("")}</div>` : "") +
         named(esc(caption || ""), "caption") + named((captions || []).map((c) => `<span>${esc(c)}</span>`).join(""), "captions");
     }).join("");
   }
