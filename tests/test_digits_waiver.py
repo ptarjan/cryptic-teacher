@@ -151,7 +151,10 @@ for base, held, other in ((HEX, "1AF", "1X8"), (TEN, "1X8", "1AF")):
     same("not while unsolved", high_flags(base, entries=[{**entry(1, "123", 0, 0), "solution": ""}]), 0)
     same("refused beside squares of two digits", high_flags(base, squaresHold="two digits"), 1)
 same("the other kind is refused", high_flags(HEX, highFigures="X"), 1)
-same("so is a kind unknown", high_flags(HEX, highFigures="A-Z"), 1)
+same("so is a kind unknown", high_flags(HEX, highFigures="A-Q"), 1)
+same("so are all letters where the words give none", high_flags(HEX, highFigures="A-Z"), 1)
+same("a clue's letter among the digits is allowed where the words enter it", high_flags(
+    {**HEX, "preamble": "The clue letter must be entered in the correct grey cell.", "highFigures": "A-Z", "entries": [entry(1, "1T4", 0, 0)]}), 0)
 same("a plain numerical takes no letter", source_rows.is_grid_answer("1AF", with_(numeric=True)), False)
 same("the app adds them to a square's digits",
      'isNumeric() ? "0-9" + highFigures() :' in open("web/app/text.js").read(), True)

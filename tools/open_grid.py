@@ -18,7 +18,7 @@ that two lines share against the choices made."""
 import re
 from collections import Counter
 from itertools import groupby, permutations, product
-from math import comb, factorial, gcd, log2, prod
+from math import atan2, comb, dist, factorial, gcd, log2, pi, prod, sqrt
 from operator import add, mul
 
 import barred_lights
@@ -40,6 +40,7 @@ from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
 import source_rows
+import tiles
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
@@ -115,14 +116,14 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "arms", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "arms", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The label of a row or column that says how many bars it has, and whether it is entered in reverse (`barsCounted`): "b [6] (rev)".
 BARS_COUNTED = re.compile(r"(\S+) \[(\d+)\]( \(rev\))?")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
@@ -2876,6 +2877,101 @@ def pentomino_faults(puzzle, lines, letters):
         out.append(f"openGrid: the digits are not the same in both mirrors: {odd[:3]}")
     if (said := DIFFERENT_DIGITS.search(puzzle["preamble"])) and len(held := {ch for ch in letters.values() if ch}) != number(said[1]):
         out.append(f"openGrid: the preamble counts {said[1]} different digits, and the grid has {len(held)}")
+    return out
+
+
+#: What an `arms` page says (Listener 3529): each clue is a triangle with a vertex in a grey cell of a board of hexagons, and its two other
+#: sides are numbers written in straight lines out from there.
+ARMS_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\btriangle\s+with\s+one\s+vertex\s+at\s+a\s+grey\s+cell\b",
+    r"\b60\s*(?:deg|\u00b0)\s*\(if\s+the\s+grey\s+cell\s+is\s+on\s+the\s+periphery\s+of\s+the\s+diagram\)\s*or\s+120\s*(?:deg|\u00b0)\s*\(if\s+not\)",
+    r"\bhcf\s+less\s+than\s+9\s+in\s+each\s+case\b", r"\beach\s+arm\s+terminates\s+at\s+a\s+grey\s+cell\s+or\s+on\s+the\s+periphery\b",
+    r"\bfrom\s+the\s+first\s+arm\s+to\s+the\s+second\s+is\s+always\s+clockwise\b", r"\bJust\s+one\s+white\s+cell\s+is\s+double-checked\b",
+    r"\bcompleted\s+diagram\s+exhibits\s+120\s*(?:deg|\u00b0)\s*symmetry\b"))
+
+
+def hexagon_steps(puzzle):
+    """{cell: the cell beyond each of its six sides, clockwise, or None past the edge} of a board of regular hexagons, or None."""
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    corners = tiles.corners(puzzle.get("board") or {}, *size) if (puzzle.get("board") or {}).get("shape") == "tiles" else {}
+    if not corners or any(len(points) != 6 for points in corners.values()):
+        return None
+    edges = {}
+    for cell, points in corners.items():
+        for a, b in zip(points, [*points[1:], points[0]]):
+            edges.setdefault(frozenset((tuple(a), tuple(b))), []).append(cell)
+    middle = {cell: [sum(q[k] for q in points) / 6 for k in (0, 1)] for cell, points in corners.items()}
+    out = {}
+    for cell, points in corners.items():
+        sides = []
+        for a, b in zip(points, [*points[1:], points[0]]):
+            way = atan2((a[1] + b[1]) / 2 - middle[cell][1], (a[0] + b[0]) / 2 - middle[cell][0])
+            sides.append((round(way / (pi / 3) * 2) % 12, next((c for c in edges[frozenset((tuple(a), tuple(b)))] if c != cell), None)))
+        out[cell] = [on for _, on in sorted(sides, key=lambda side: side[0])]
+    return out
+
+
+def arms_faults(puzzle):
+    """What is wrong with an `arms` page, solved or not (Listener 3529). Each line's label is a letter that one grey cell takes; its clue is the
+    side of a triangle opposite that cell; and its answer is the other two sides, each written outwards from there in a straight line of white cells
+    as far as a grey cell or the edge, the second 60 degrees clockwise of the first where the grey cell is on the edge and 120 elsewhere.
+    Those, a grid every crossing of which agrees, one cell in three arms and the same pattern after a turn of 120 degrees prove a fill
+    but for turning it: three turns of it are as good."""
+    preamble, lines = puzzle.get("preamble") or "", [item for _, item in off_grid(puzzle)]
+    if not all(words.search(preamble) for words in ARMS_WORDS):
+        return ["openGrid arms: the preamble does not say how the arms of each clue's triangle run from its grey cell"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid arms: takes no `{odd[0]}`"]
+    if not (beyond := hexagon_steps(puzzle)):
+        return ["openGrid arms: the board is of hexagons"]
+    grey = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("shaded")}
+    labels = [item.get("label") or "" for item in lines]
+    if len(set(labels)) != len(labels) or not all(re.fullmatch("[A-Z]", name) for name in labels) or len(labels) > len(grey):
+        return ["openGrid arms: each clue has a letter of its own, and the diagram a grey cell for it"]
+    if odd := [item["label"] for item in lines if not re.fullmatch(r"[1-9]\d*", item["clue"].get("text") or "") or not re.fullmatch(
+            r"\d+,\s*\d+", item["clue"].get("enumeration") or "")]:
+        return [f"openGrid arms: a clue is a length and the digits of two others: {odd[:5]}"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not all(item.get("solution") for item in lines):
+        return []
+    held, out, uses = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}, [], Counter()
+
+    def arm(cell, way):
+        run = []
+        while (cell := beyond[cell][way]) and cell not in grey:
+            run.append(cell)
+        return run
+
+    for item in lines:
+        name, word = f"openGrid arms: {item['label']} {item['solution']}", item["solution"]
+        long, short = map(int, item["clue"]["enumeration"].split(","))
+        if len(at := [cell for cell in grey if held.get(cell) == item["label"]]) != 1:
+            out.append(f"{name}: its letter is in {len(at)} grey cells")
+            continue
+        rim = None in beyond[at[0]]
+        ways = [(arm(at[0], k), arm(at[0], (k + (1 if rim else 2)) % 6)) for k in range(6)]
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not any([len(a), len(b)] == [long, short] and a + b == run for a, b in ways):
+            out.append(f"{name}: its `path` is no two whole arms of its grey cell, the second clockwise of the first")
+        elif [held.get(sq) for sq in run] != list(word):
+            out.append(f"{name} does not read along its `path`")
+        elif "0" in (word[0], word[long]) or (a := int(word[:long])) ** 2 + (b := int(word[long:])) ** 2 + (-a * b if rim else a * b) != int(
+                item["clue"]["text"]) ** 2 or gcd(a, b) >= 9:
+            out.append(f"{name}: the arms do not make a triangle whose other side is {item['clue']['text']}")
+        uses.update(run)
+    if out:
+        return out
+    filled = {sq for sq, ch in held.items() if ch}
+    if bare := sorted(filled - set(uses) - {sq for sq in grey if held[sq] in labels}):
+        return [f"openGrid arms: no clue fills {bare[0][0]},{bare[0][1]}"]
+    if (many := sum(n == 3 for n in uses.values())) != 1 or max(uses.values()) > 3:
+        out.append(f"openGrid arms: the preamble has one cell in three arms, and {many} are")
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    middle = {cell: [sum(q[k] for q in points) / 6 for k in (0, 1)] for cell, points in tiles.corners(puzzle["board"], *size).items()}
+    hub = [sum(q[k] for q in middle.values()) / len(middle) for k in (0, 1)]
+    spun = [(hub[0] - dx / 2 - dy * sqrt(3) / 2, hub[1] + dx * sqrt(3) / 2 - dy / 2) for cell in filled
+            for dx, dy in [(middle[cell][0] - hub[0], middle[cell][1] - hub[1])]]
+    if not all(any(dist(q, middle[cell]) < 0.05 for cell in filled) for q in spun):
+        out.append("openGrid arms: the filled cells are not the same after a turn of 120 degrees")
     return out
 
 
@@ -6032,6 +6128,10 @@ def faults(puzzle):
         return out or chequers_faults(puzzle)
     if way_of(puzzle) == chess_lights.DOUBLE:
         return out or doublemoves_faults(puzzle)
+
+
+    if way_of(puzzle) == "arms":
+        return out or arms_faults(puzzle)
     if way_of(puzzle) == "aslant":
         return out or aslant_faults(puzzle)
     if way_of(puzzle) == "pipes":

@@ -189,8 +189,9 @@ NOT_A_HALF = re.compile(r"[^0-9½]")
 
 #: The figures above nine a numerical's squares hold (`highFigures`), by the preamble's words for them: hexadecimal
 #: ("a digit being any of 0-9 or A-F", Listener 4321), and ten as X ("The eleven unchecked figures comprise two each of
-#: 1, 8 and X", Listener 1547).
+#: 1, 8 and X", Listener 1547). Where "The clue letter must be entered" too (Listener 3529), any letter.
 HIGH_FIGURES = {
+    "A-Z": re.compile(r"\bThe\s+clue\s+letter\s+must\s+be\s+entered\s+in\s+the\s+correct\s+grey\s+cell\b", re.I),
     "A-F": re.compile(r"\b0\s*[-\u2013]\s*9\s*(?:,|or|and)\s*A\s*[-\u2013]\s*F\b"),
     "X": re.compile(r"\bfigures\s+(?:comprise|are|include)\b[^.;]*\bX\b"),
 }

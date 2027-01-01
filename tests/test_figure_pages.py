@@ -18,6 +18,7 @@ import draw_art
 import figure_pages
 import grid_parts
 import groups
+import open_grid
 import puzzle_integrity as pi
 import ring_lights
 import tiled_pages
@@ -647,5 +648,39 @@ check("and so is a line given another grid's columns", pi.among_faults(body, [*l
 held("a clue under the wrong title", sixfold([*titles[:-1], "Grid 1"]), row, "under each title")
 held("a page whose count of columns is not the grid's", sixfold(titles, said.replace("the two clued", "the three clued")), row, "what the 3 columns")
 held("a page whose rows are numbered out of order", sixfold(titles), {"grids": {"side": 3, "rows": [["3", "4"], ["1", "2"]]}}, "do not run from 1")
+
+# A board of hexagons (Listener 3529): each clue a triangle whose other two sides run out from a grey cell.
+said = """Each clue involves a triangle with one vertex at a grey cell. The angle there is 60\u00b0 (if the grey cell is on the periphery of the diagram) or 120\u00b0 (if not), \
+with hcf less than 9 in each case. Each arm terminates at a grey cell or on the periphery, and the turn from the first arm to the second is always clockwise.
+Just one white cell is double-checked. The completed diagram exhibits 120\u00b0 symmetry.
+EXAMPLES
+X 7 (1,1)
+Then the two might be 8 and 3, and the clue could be entered as shown."""
+typed = {**page("abc", said), "clues": {k: {"clue": "14", "enum": "1,2"} for k in "abc"}}
+row = {"hexagons": {"columns": [2, 3, 2], "tops": [1, 0, 1], "grey": [[2, 1], [1, 2], [3, 2]], "examples": [["X", ["SE", "8"], ["S", "3"]]]}}
+body = passes("numbers out from grey hexagons", typed, row)
+check("the example is drawn where the page works it out", [(f["kind"], len(f["lines"]), [w["text"] for w in f["words"]]) for f in body["figures"]] == [("sketch", 3, ["X", "8", "3"])])
+check("only the board's cells are squares", [e["length"] for e in body["entries"]] == [2, 3, 2])
+
+
+def arms(rows=("A6", "61B", "C6"), paths=("2,0 1,1 1,2", "1,2 1,1 0,1", "0,1 1,1 2,0"), words=("616",) * 3, **more):
+    whole = {"id": "listener-9001", "title": "", **copy.deepcopy(body), **more}
+    for e, letters in zip(whole["entries"], rows):
+        e["solution"] = letters
+    for item, path, word in zip(whole["offGrid"], paths, words):
+        item.update(solution=word, path=path)
+    return " / ".join(open_grid.arms_faults(whole))
+
+
+check("a right fill passes", arms() == "", arms())
+for name, why, change in (
+        ("a letter in no grey cell", "its letter is in 0 grey cells", {"rows": ("16", "61B", "C6")}),
+        ("arms the wrong way round", "is no two whole arms", {"paths": ("1,1 1,2 0,1", "1,2 1,1 0,1", "0,1 1,1 2,0")}),
+        ("digits that are not the grid's", "does not read along", {"words": ("626", "616", "616")}),
+        ("sides of no such triangle", "do not make a triangle", {"rows": ("A6", "62B", "C6"), "words": ("626",) * 3}),
+        ("a preamble that says no rule", "does not say how the arms", {"preamble": "Solve."})):
+    check(f"{name} is a fault", why in arms(**change), arms(**change))
+held("a page that does not work out the example", {**typed, "preamble": said.replace("8 and 3", "8 and 5")}, row, "does not work out the example X")
+held("a grey cell off the board", typed, {"hexagons": {**row["hexagons"], "grey": [[1, 3]]}}, "none of the board's")
 
 sys.exit(1 if fails else 0)

@@ -63,8 +63,8 @@ import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
   // puzzle files `digits: true`. Anything else is refused, so a stray key is never a wrong
   // square.
   const isNumeric = () => !!(S.P && S.P.numeric);
-  // The figures above nine a numerical's squares hold too (`highFigures`): "A-F" or "X", else "".
-  export const highFigures = () => (isNumeric() && ["A-F", "X"].includes(S.P.highFigures) ? S.P.highFigures : "");
+  // The figures above nine a numerical's squares hold too (`highFigures`): "A-F", "X" or "A-Z", else "".
+  export const highFigures = () => (isNumeric() && ["A-F", "X", "A-Z"].includes(S.P.highFigures) ? S.P.highFigures : "");
   export const hasDigits = () => !!(S.P && S.P.digits === true);
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.

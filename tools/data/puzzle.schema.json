@@ -627,7 +627,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
+       "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "centred", "strides", "knights", "spiral", "joined", "feet", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
       },
       "elided": {
        "description": "`feet` only: the letters that the lines lose by elision, as the word the preamble names (Listener 3320: CATO; tools/hexameters.py).",
@@ -1953,8 +1953,8 @@
    "const": true
   },
   "highFigures": {
-   "description": "A numerical whose squares also hold figures above nine, as its preamble says: A-F (hexadecimal, Listener 4321) or X for ten (Listener 1547). Set by puzzle_write.prepared from the preamble; refused without `numeric`, without the words, or where no answer of a solved puzzle holds one (puzzle_integrity.check_high_figures).",
-   "enum": ["A-F", "X"]
+   "description": "A numerical whose squares also hold figures above nine, as its preamble says: A-F (hexadecimal, Listener 4321) or X for ten (Listener 1547), or the letters of its clues too, A-Z (Listener 3529). Set by puzzle_write.prepared from the preamble; refused without `numeric`, without the words, or where no answer of a solved puzzle holds one (puzzle_integrity.check_high_figures).",
+   "enum": ["A-F", "X", "A-Z"]
   },
   "squaresHold": {
    "description": "Every square holds one value of several characters, and two lights that cross there the same one: a playing card, its rank and suit (\"10H\"), or a number of two digits, `00 to 99` where one of a single digit has a 0 before it (\"07\"), or `1 to 20`, `1 to 22` or `1 to 36`, a number of one digit or two entered as it is, or `terms in x`, a term of an algebraic expression with its sign (\"-2X\", \"8X4\"), or `halves`, a whole number or one with a half (\"106½\", tools/square_sums.py). Beside `numeric`; each solved light's `split` cuts it, \"AS/10H\" (tools/square_values.py). The app takes the whole value in a square, with keys under the grid for a card, a term or a half.",

@@ -5,7 +5,8 @@ A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says 
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
-`cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `lettered`, lettered
+`cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `hexagons`, upright
+columns of them, some grey; `lettered`, lettered
 cells that each hold a number. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
@@ -1286,12 +1287,70 @@ def lettered(clues, preamble, spec, board, size, made):
             "offGrid": [{"label": name, "noAnswer": True, "clue": worded(clue)} for name, clue in clues.items()]}
 
 
+#: The way a straight line of hexagons goes, in columns and halves of a hexagon.
+HEXAGON_WAYS = {"N": (0, -2), "NE": (1, -1), "SE": (1, 1), "S": (0, 2), "SW": (-1, 1), "NW": (-1, -1)}
+
+
+def hexagon(column, half):
+    """The corners, clockwise, of a hexagon one high in an upright `column`, its middle `half` halves of one down."""
+    x, y, s = column * math.sqrt(3) / 2, half / 2, 1 / math.sqrt(3)
+    return [(x - s / 2, y - .5), (x + s / 2, y - .5), (x + s, y), (x + s / 2, y + .5), (x - s / 2, y + .5), (x - s, y)]
+
+
+def hexagons_board(spec):
+    """`columns`, how many hexagons stand in each; `tops`, the halves of one each begins below the highest; `grey`, [column, place from the top]."""
+    columns, tops = spec["columns"], spec["tops"]
+    if len(columns) != len(tops) or any((a - b) % 2 == 0 for a, b in zip(tops, tops[1:])):
+        raise Held("each column of hexagons begins an odd number of halves above or below the last")
+    first = min(top - c for c, top in enumerate(tops))   # a row of squares is a line of hexagons down to the right, each touching the next
+    at = {(c, k): (c, (top + 2 * k - c - first) // 2) for c, (many, top) in enumerate(zip(columns, tops)) for k in range(many)}
+    cells = {at[c, k]: hexagon(c, tops[c] + 2 * k) for c, k in sorted(at, key=lambda held: at[held][::-1])}
+    if missing := [[c, k] for c, k in spec["grey"] if (c - 1, k - 1) not in at]:
+        raise Held(f"the grey hexagon {missing[0]} is none of the board's")
+    grey = [at[c - 1, k - 1] for c, k in spec["grey"]]
+    if len(set(grey)) != len(grey):
+        raise Held("a grey hexagon is listed twice")
+    return polygons(cells), [len(columns), 1 + max(y for _, y in cells)], {"cells": list(cells), "grey": sorted(grey, key=lambda at: at[::-1])}
+
+
+def chain_sketch(example, after):
+    """The `sketch` of a worked example: the letter in its grey cell, and the digits of each arm outwards from it."""
+    letter, *arms = example
+    held = {(0, 0): letter}
+    for way, digits in arms:
+        for n, digit in enumerate(digits, 1):
+            held[HEXAGON_WAYS[way][0] * n, HEXAGON_WAYS[way][1] * n] = digit
+    points = [q for at in held for q in hexagon(*at)]
+    left, top = (min(q[k] for q in points) for k in (0, 1))
+    put = lambda x, y: [round(x - left, 3), round(y - top, 3)]
+    return {"kind": "sketch", "after": after, "size": [round(max(q[0] for q in points) - left, 3), round(max(q[1] for q in points) - top, 3)],
+            "lines": [{"points": [put(*q) for q in (*hexagon(*at), hexagon(*at)[0])]} for at in held],
+            "words": [{"at": put(at[0] * math.sqrt(3) / 2, at[1] / 2), "text": text} for at, text in held.items()]}
+
+
+def hexagons(clues, preamble, spec, board, size, made):
+    """Numbers outwards from the grey cells of a board of hexagons (Listener 3529): open_grid's way `arms` says and checks the rule."""
+    import open_grid
+    shown = {}
+    for example in spec["examples"]:
+        said = [m for m in re.finditer(rf"\b{re.escape(example[0])}\s+\d+\s*\([\d, ]+\)(?!\S)", preamble)]
+        ends = said and re.search(r"[^.]*\bcould\s+be\s+entered\s+as\s+shown\.", preamble[said[0].end():])
+        if len(said) != 1 or not ends or not all(re.search(rf"\b{digits}\b", preamble[said[0].end():][:ends.end()]) for _, digits in example[1:]):
+            raise Held(f"the preamble does not work out the example {example[0]}")
+        after = re.search(r"(?:\S+\s+){0,14}\S+$", ends[0].strip())[0]
+        shown[example[0]] = chain_sketch(example, after)
+    rows = ["".join("." if (x, y) in set(made["cells"]) else "#" for x in range(size[0])) for y in range(size[1])]
+    return {"numeric": True, "openGrid": {"way": "arms"}, "looseClues": True, "entries": open_grid.row_entries(rows),
+            "marked": [{"x": x, "y": y, "shaded": True} for x, y in made["grey"]], "figures": list(shown.values()),
+            "offGrid": [{"label": name.upper(), "clue": worded(clue)} for name, clue in clues.items()]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
-           "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids),
+           "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids), "hexagons": (hexagons_board, hexagons),
            "wall": (wall_board, wall), "lettered": (lettered_board, lettered),
            "cards": (cards_board, cards)}
 
