@@ -1010,6 +1010,10 @@ STANDS = {
     # (source_rows.seen_print). No PRINTED_LETTERS row held either before the edit (every row run through strays and
     # PAGE_TEXT), so no kept read changes.
     "3f31a21736205375": "e7b6b0b09aecc584",  # the readKey: laptop_ocr.read_key, warm_first
+    # Forms of five Listeners a solve withdrew (1612, 1832, 3146, 3498, 3571): each acts only on a page that has the
+    # sentence or the lines it reads. Keys named are those of master before the edit.
+    "621fae3155775921": "e7b6b0b09aecc584",  # the readKey: laptop_ocr.read_key, warm_first
+    "7fda6d18b4e4e670": "e392ad1e81e492b6",  # file_gale_listener's join_key
 }
 
 

@@ -514,9 +514,19 @@ def misskipped(count, answer, whole):
 LETTER_NUMBERED = re.compile(r"(?i)\bnumber\s+after\s+the\s+length\s+in\s+brackets\s+indicates\s+one\s+letter\s+of\s+the\s+answer\b")
 
 
+#: How a preamble says "(7,9)" counts two words, the one the clue's wordplay makes and the longer one it goes into, the
+#: second being the word entered (Listener 1832).
+OUTER_COMPOSITE = re.compile(r"(?i)\brespectively\s+relate\s+to\s+the\s+number\s+of\s+letters\s+in\s+the\s+relevant\s+"
+                             r"\W*outer\W+and\W+composite\W+words\b")
+
+
 def length_alone(puzzle, printed):
     """The answer's length out of a `printed` "8;5" whose second number the preamble says names one of its letters
-    (LETTER_NUMBERED), which must be one it has; else None."""
+    (LETTER_NUMBERED), which must be one it has, or out of a "7,9" that counts the outer word and then the composite word
+    entered (OUTER_COMPOSITE); else None."""
+    two = re.fullmatch(r"(\d+),(\d+)", printed or "")
+    if two and int(two[1]) < int(two[2]) and OUTER_COMPOSITE.search((puzzle or {}).get("preamble") or ""):
+        return two[2]
     said = re.fullmatch(r"([\d,\-]+);(\d+)", printed or "")
     if said and LETTER_NUMBERED.search((puzzle or {}).get("preamble") or "") \
             and 1 <= int(said[2]) <= sum(enumeration.counts(said[1])):

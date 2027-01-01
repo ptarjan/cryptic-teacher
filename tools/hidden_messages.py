@@ -277,19 +277,29 @@ def dropped_throughout(whole, left):
     return next((c for c in gone if whole.replace(c, "") == left), None)
 
 
-def alteration_letter(entry, correct=False):
+#: "Each answer appears in the finished diagram with two misprints. ... the misprint pairs read in parallel (first
+#: misprints, second misprints)" (Listener 3571): each message is read off one of the two, so its item says which (`nth`).
+TWO_MISPRINTS = re.compile(r"\btwo\s+misprints\b|\bmisprint\s+pairs\b", re.I)
+
+
+def alteration_letter(entry, correct=False, nth=None):
     """The one letter an entry's `alteration` drops (from is longer than the
     solution), once or wherever it occurs (listener-3268: BEEEATERS entered BATRS
     gives E, and none may be left), gains (the solution is longer) or substitutes
     (the two are the same length and differ in one place: the letter entered, or
-    with `correct` the one `from` has there), or None."""
+    with `correct` the one `from` has there), or None. With `nth` (1 or 2) the two differ in two places, and it is
+    the nth of those."""
     alt = entry.get("alteration")
     if not isinstance(alt, dict) or not alt.get("from"):
         return None
     a, b = letters(alt["from"]), letters(entry.get("solution"))
     if len(a) == len(b):
         diff = [x if correct else y for x, y in zip(a, b) if x != y]
+        if nth:
+            return diff[nth - 1] if len(diff) == 2 else None
         return diff[0] if len(diff) == 1 else None
+    if nth:
+        return None
     if len(a) > len(b) + 1:
         return dropped_throughout(a, b)
     long, short = (a, b) if len(a) > len(b) else (b, a)
@@ -388,7 +398,8 @@ def message_letters(puzzle, msg):
         import open_grid    # it imports what imports this module
         under = {f"{k}-{groups.OFF_GRID}": at for k, (_, at) in enumerate(open_grid.headings(puzzle), 1)}
     for e in clue_order(puzzle, msg.get("from"), lines):
-        if entry_id(e) in continuations or e["clue"].get("missing"):
+        # a light whose clue is lost still shows its two misprints, by its answer and the letters entered
+        if entry_id(e) in continuations or e["clue"].get("missing") and not (msg.get("nth") and e.get("alteration")):
             continue
         if msg.get("direction") and under.get(entry_id(e), e["direction"]) != msg["direction"]:
             continue
@@ -399,7 +410,7 @@ def message_letters(puzzle, msg):
             square = altered_square(e)
             if square in squares:
                 again.append(len(got))
-            got.append(alteration_letter(e, bool(msg.get("correct"))))
+            got.append(alteration_letter(e, bool(msg.get("correct")), msg.get("nth")))
             if square:
                 squares.add(square)
             continue
@@ -518,6 +529,11 @@ def message_problems(puzzle):
         if msg.get("both") and not READS_BOTH.search(preamble_grants.stated(puzzle)):
             out.append(f"message {msg['text']!r}: `both`, but the preamble does not say that the two letters involved in each "
                        f"misprint are read")
+            continue
+        if "nth" in msg and (msg["nth"] not in (1, 2) or msg.get("kind") != ALTERATION or msg.get("order") != "clues"
+                             or msg.get("both") or not TWO_MISPRINTS.search(preamble_grants.stated(puzzle))):
+            out.append(f"message {msg['text']!r}: `nth` (1 or 2) reads that one of each answer's two misprints, in clue order "
+                       f"(`kind` alteration, without `both`), where the preamble says each answer has two")
             continue
         got, complete = message_letters(puzzle, msg)
         want = letters(msg.get("text"))

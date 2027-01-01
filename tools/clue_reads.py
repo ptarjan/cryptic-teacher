@@ -99,6 +99,12 @@ def is_torn(puzzle, e):
             and torn_said(puzzle, entry_id(e)))
 
 
+def torn_lines(puzzle):
+    """The `offGrid` lines that are scraps of two clues (is_torn): each light's `reads` is the clue that is hinted, so a
+    scrap, which defines neither of the answers whose clues it joins, is owed no hint of its own (Listener 1612)."""
+    return {k for e in puzzle.get("entries") or [] if is_torn(puzzle, e) for k in e["clue"]["lines"]}
+
+
 def _parts(text, lines, items, length):
     """Each way `text` is a start or end of one of the two clue `lines` and then a start or end of the other, each part one
     that its line counts `length` letters for: [((line, "start" or "end", its letters), the same of the other)]."""

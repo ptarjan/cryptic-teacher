@@ -10,6 +10,7 @@ import annotation
 import apply_solution
 import clue_reads
 import definitions
+import groups
 import preamble_grants
 import puzzle_integrity
 import puzzle_tags
@@ -205,6 +206,9 @@ check("refused where the grant's words do not say the clues are torn", True,
 alone = lambda p: [w for w in puzzle_integrity.loose_faults(p) if "stands alone" in w]
 check("a torn light's reads stands beside its lines", [], alone(TORN))
 check("no other reads does", 2, len(alone({**TORN, "preambleGrants": []})))
+
+check("a torn line is owed no hint of its own", [], groups.line_clues(TORN))
+check("a line no torn light reads is owed one", 2, len(groups.line_clues({**TORN, "preambleGrants": []})))
 
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))

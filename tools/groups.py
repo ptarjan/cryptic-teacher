@@ -527,8 +527,9 @@ def clue_holders(puzzle):
 def line_clues(puzzle):
     """[(id, the item that carries the hint)] for each answer owed a hint off the grid: off_grid's items, each followed by
     the further answers its whole clue leads to (`alsoAnswers`), "3-offgrid/2" the second of line 3. A line another
-    line's `group` carries on (line_leader_of) owes none of its own."""
-    carried = line_leader_of(puzzle)
+    line's `group` carries on (line_leader_of) owes none of its own, and a torn one (clue_reads.torn_lines) none at all."""
+    from clue_reads import torn_lines  # clue_reads reads this module
+    carried = {*line_leader_of(puzzle), *(f"{k}-{OFF_GRID}" for k in torn_lines(puzzle))}
     return [x for cid, item in off_grid(puzzle) if cid not in carried
             for x in [(cid, item), *((f"{cid}/{n}", more) for n, more in enumerate(item.get("alsoAnswers") or [], 2))]]
 

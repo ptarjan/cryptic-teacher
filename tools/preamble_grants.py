@@ -118,13 +118,21 @@ BY_COUNTS = "counts"
 #: One light over its count alone may be a misprint.
 MOST_MISPRINTS = 1
 
+#: "The clues for the eight six-letter words in the grid each include a definition and a letter mixture which begins at the
+#: beginning or ends at the ending of a word in the clue" (Listener 3146): the mixture is placed, not the definition, which
+#: may then sit in the middle. The words of that length say which clues they are, where there are as many as counted.
+MIXED_CLUES = re.compile(rf"\bThe clues for the {COUNT} (?P<length>[a-z]+)-letter (?:words|answers)\b[^.]{{0,40}}?"
+                         r"\beach include a definition and a letter mixture\b", re.I)
+
 #: "Surprises are in store" (Listener 4268): a covered clue prints letters to be struck out before it is read, a
 #: `hiddenLetter` of kind `spare`. A person files it where the preamble leaves that to the solver; one that says so in words
 #: needs no grant (hidden_messages.device_kinds), and the reader is not asked for it.
 SPARE_LETTERS = "spareLetters"
 #: "Each clue contains either a single letter or a group of consecutive letters that must be removed before solving" (Listener 4189): every
 #: clue prints such letters, in words hidden_messages.device_kinds does not read, as only the first of each group spells anything.
-SPARE_STATED = re.compile(r"\bEach clue contains (?:either )?a single letter or (?:a )?group of consecutive letters (?:that|which) must be removed before solving\b", re.I)
+#: "characters must be exiled from clues (alternately in pairs and singly) before they can be solved" (Listener 3498) says the same.
+SPARE_STATED = re.compile(r"\bEach clue contains (?:either )?a single letter or (?:a )?group of consecutive letters (?:that|which) must be removed before solving\b"
+                          r"|\b(?:letters|characters) must be (?:exiled|removed) from (?:the )?clues\b[^.]{0,80}?\bbefore they can be solved\b", re.I)
 
 #: "Ten clues have no definitions" (Listener 3298), "Seven clues lack a definition" (4311): so many clues, which it does not say. A
 #: reader left the sentence out of 3298's reading, so code grants it where the reading has no `noDefinition` of its own.
@@ -530,6 +538,17 @@ def counted_undefined(puzzle):
     return {"grants": [NO_DEFINITION], **({"clues": [said["way"].lower()]} if said["way"] else {}), "count": count, "words": said[0]} if count else None
 
 
+def mixed_clues(puzzle):
+    """The `definitionAnywhere` grant that the preamble's own words make by MIXED_CLUES, naming the lights of the length
+    they give, or None where those are not as many as counted."""
+    said = MIXED_CLUES.search(stated(puzzle))
+    if not said:
+        return None
+    count, length = (int(w) if w.isdigit() else NUMBER_WORDS.get(w.lower()) for w in (said[1], said["length"]))
+    ids = [entry_id(e) for e in puzzle.get("entries") or [] if e.get("length") == length]
+    return {"grants": [DEFINITION_ANYWHERE], "clues": ids, "words": said[0]} if ids and len(ids) == count else None
+
+
 def haves(puzzle):
     """(how many answers have the group of letters that takes one square, how many have not) by the preamble (HAVES), or None."""
     said = HAVES.search(stated(puzzle))
@@ -553,7 +572,7 @@ def with_squares_read(puzzle, grants):
     and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash)
     or a move made in the completed grid (moved_after).
     A `definitionAnywhere` of clues told apart by their place in the list is counted (by_place).
-    Beside them, `spareLetters` where the preamble says it of every clue (SPARE_STATED), and `noDefinition` where it counts the
+    Beside them, `definitionAnywhere` for the clues of mixed_clues where the reader granted it to none, `spareLetters` where the preamble says it of every clue (SPARE_STATED), and `noDefinition` where it counts the
     clues with none (counted_undefined) and the reader granted that to no clue."""
     import entry_method    # both import this module
     import left_blank
@@ -564,6 +583,8 @@ def with_squares_read(puzzle, grants):
     grants = by_place(puzzle, [g for g in grants if not (bare_clash(g) or moved_after(puzzle, g))])
     if (spare := SPARE_STATED.search(stated(puzzle))) and not any(SPARE_LETTERS in (g.get("grants") or ()) for g in grants):
         grants.append({"grants": [SPARE_LETTERS], "words": spare[0]})
+    if (mixed := mixed_clues(puzzle)) and not any(DEFINITION_ANYWHERE in (g.get("grants") or ()) for g in grants):
+        grants.append(mixed)
     if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
         grants.append(none)
     if not (said or entry_method.stated(puzzle)):
