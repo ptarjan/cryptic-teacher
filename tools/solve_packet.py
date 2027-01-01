@@ -590,6 +590,14 @@ def from_numbers(puzzle):
         if "starts" not in item and not item.get("noAnswer") and not any(item is one for one in loose))
 
 
+def among_said(item):
+    """How many of the lights it is `among` a clue line's answers go in."""
+    answers = item.get("answers", 1)
+    if "spare" in item:
+        return f"{answers} (an answer in each, the page having no clue for {item['spare']})"
+    return "each" if answers == len(item["among"]) > 1 else "one"
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
@@ -648,7 +656,7 @@ def line_lines(puzzle):
                       f"each in a light of its own" if item.get("alsoAnswers") else "")
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
-                   + (f" -- goes in {'each' if item.get('answers', 1) == len(item['among']) > 1 else 'one'} of {', '.join(item['among'])}" if item.get("among") else "")
+                   + (f" -- goes in {among_said(item)} of {', '.join(item['among'])}" if item.get("among") else "")
                    + (f" -- its {len(item['lights'])} answers go, in this order, at "
                       f"{'; '.join(' then '.join(turned(item, lid) for lid in answer) for answer in item['lights'])} (the page says so: name no \"line\")"
                       if item.get("lights") else f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))

@@ -669,6 +669,14 @@ each fills ("A: bpfmek chqaldn goij", (6;7;4), Listener 2746). Each run of lette
 as `squareLabels` has, `board.sectors` names the sectors, and each paragraph is a line with that many `answers`, which its lights name. Its seen row has
 `"sectors": ["C", "B", ...]`, `"coded": ["abcd", "efgh", ...]` (one sector's letters, ring by ring from the outermost in), and may have `headings` and `hub`, the word in the middle.
 
+A round page may clue its radii in groups, one paragraph to each, and leave some of each group unclued ("groups of three radial entries
+contain ... one unclued member of a set reading inwards and the jumbled answers to two clues", Listener 3995). Each paragraph is a line with the
+group `among`, its `answers`, and `"spare": 1`, how many of those lights it has no clue for. The preamble must count both parts
+(`unclued_counts.groups_said`), and every radius be of one such group. The words round its rings, a paragraph to a ring, lie in `open`
+chains, one to each run of squares, each in the way the preamble says that ring reads ("Rings 3 and 5 read clockwise, rings 2 and 4
+anticlockwise"); a ring's line has no `answers`, as the page does not say how many. The places with no square are `blank`, and a radius
+starts at the first square its segment has. Its seen row has `"paragraphs": true`, `rings`, `black` (those places), `headings` and `centre`.
+
 Where a round number puzzle prints its clues for the squares two lights share, and none for a light ("A3 k", Listener
 4010), each is a `noAnswer` line labelled as printed. The reading of the grid says `"crossings": true`, and each line's
 two lights must cross. The radii's numbers are printed outside the rim: each radius has its number as its `label`, and the numbers

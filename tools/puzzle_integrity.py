@@ -1434,6 +1434,12 @@ def no_number_faults(puzzle):
                and not left_out_of_a_line(e, lines)]
     if by_letter:
         pass    # lettered.faults has asked that no letter names them
+    elif any("spare" in line for line in lines):
+        # Every radius is of one group, clued or spare, and the words round the rings lie in open chains.
+        grouped = Counter(lid for line in lines for lid in line.get("among") or ())
+        whole = {entry_id(e) for e in flagged if e.get("chain") != "open"}
+        if set(grouped) != whole or set(grouped.values()) != {1}:
+            out.append(f"{', '.join(sorted(set(grouped) ^ whole) or [lid for lid, n in grouped.items() if n > 1])}: not in one group of the lines with a `spare` light")
     elif "board" in puzzle:
         # Clue lines for a ring's words answer no light.
         # On a round grid the preamble may count the radii its segments leave unclued (Listener 3731's ten).
@@ -2237,7 +2243,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled", "bothWays")
+LINE_KEYS = ("after", "alteration", "among", "spread", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled", "bothWays", "spare")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram").
@@ -2346,13 +2352,18 @@ def among_faults(puzzle, items):
         while more := {n for n, other in sets.items() if n not in near and set(other) & held}:
             near |= more
             held.update(*(sets[n] for n in more))
-        answers = sum(items[n - 1].get("answers", 1) for n in near)
+        answers = sum(items[n - 1].get("answers", 1) + items[n - 1].get("spare", 0) for n in near)
         if any(set(sets[n]) != set(lights) for n in near) and (puzzle.get("board") or {}).get("net") != "isometric" or answers != len(held):
             out.append(f"{name}: the lines that share its lights {', '.join(lights)} have {answers} answers, not one for each of {len(held)}")
         if {"lights", "noAnswer", "notEntered"} & set(items[k - 1]) or items[k - 1].get("answers", 1) > len(lights):
             out.append(f"{name}: a line `among` lights has its answers in those lights, one in each")
         out += [f"{lid}: names line {n}, and not one of those the page gives it" for lid in lights
                 for n in ((by_id.get(lid) or {}).get("clue") or {}).get("lines") or () if n not in sharing]
+    # Lights of a group that its paragraph does not clue (Listener 3995): the preamble counts both parts of every group.
+    said = unclued_counts.groups_said(puzzle.get("preamble"))
+    out += [f"{groups.line_name(puzzle, k)}: `spare` is the lights the line has no clue for, and the preamble says {said or 'nothing'} of them"
+            for k, item in enumerate(items, 1) if ("spare" in item or said and "among" in item)
+            and (len(item.get("among") or ()), item.get("spare"), item.get("answers")) != said]
     return out + [f"{lid}: names line {k}, which the page gives to {', '.join(lights)}" for k, lights in sets.items()
                   for lid, e in by_id.items() if lid not in lights and k in ((e.get("clue") or {}).get("lines") or ())]
 

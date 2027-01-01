@@ -1238,6 +1238,10 @@ STANDS = {
     # a magic square with its clues in batches, a row each. No scan read or join changes. Reasoned, not measured on kept results.
     "cf583e4da7afe3de": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "3cb91b6c2639d0db": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # A line's `spare` and groups_said judge a typed page whose row says `paragraphs` (Listener 3995), and a round board has no
+    # square where `blank` says so: no scanned page has a round board or such lines. Reasoned, not measured.
+    "f9255179817ce4ec": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "06d6b7ac9b8542d8": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

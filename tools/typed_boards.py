@@ -13,6 +13,7 @@ import enumeration
 import ring_lights as number_rings
 import tiled_pages
 import tiles
+import unclued_counts
 
 #: A preamble whose answers go round their numbers (`startHidden`): about each number, in the block of nine it is the
 #: middle of, or in the squares it is printed in.
@@ -232,7 +233,7 @@ def ring_puzzle(rows, numbers, clues, rule, preamble=None):
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
               "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings", "openRings",
-              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists", "listed", "spiral", "coded", "hub"}
+              "ringClues", "names", "groups", "shaded", "sectors", "wraps", "linked", "spread", "crossings", "lists", "listed", "spiral", "coded", "hub", "paragraphs"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
@@ -686,6 +687,90 @@ def coded_round(typed, grid):
             **({"preamble": preamble} if preamble else {})}, None
 
 
+#: Which way the words of each ring run, in the preamble's own words, its rings counted from the outermost: "Rings 3 and 5
+#: read clockwise, rings 2 and 4 anticlockwise" (Listener 3995).
+RING_WAYS = re.compile(r"\brings?\s+(\d+(?:(?:,\s*|,?\s+and\s+)\d+)*)\s+(?:(?:is|are)\s+)?(?:(?:read|run)s?\s+)?(anti-?clockwise|clockwise)\b", re.IGNORECASE)
+
+
+def ring_ways(text):
+    """{ring: whether its words run clockwise} by the preamble `text`, and {} where it says it of one ring twice."""
+    said = [(int(n), m[2].lower() == "clockwise") for m in RING_WAYS.finditer(text or "") for n in re.findall(r"\d+", m[1])]
+    return dict(said) if len(dict(said)) == len(said) else {}
+
+
+def paragraph_round(typed, grid):
+    """(the attributes and entries of a round page whose clues run together in paragraphs, None), or (None, why it is held):
+    `paragraphs` is true (Listener 3995). `black` are the places with no square, so a radius starts at the first square its
+    segment has, and the words of a ring lie in the runs between them. The preamble says the rest. The radii go in groups of
+    so many, clockwise from the top (unclued_counts.groups_said): paragraph <n> clues all of group n but the unclued, so its
+    line has the group `among`, its `answers`, and as `spare` the lights it has no clue for. And it says which rings hold
+    clued words and which way each runs (ring_ways): paragraph <r>-2 is ring r's, whose every run of two squares or more is
+    an open chain, a whole ring from the top. How many answers a ring's paragraph has the page leaves open, and so does its
+    line. `headings` are two, over the groups' paragraphs and the rings'. A group's number is drawn outside the rim, over its
+    middle segment."""
+    if extra := sorted(set(grid) - {"rings", "black", "paragraphs", "centre", "headings", "clues", "preamble", "doc"}):
+        return None, f"held: a round grid clued in `paragraphs` says nothing of {extra[0]}"
+    rings, heads = grid["rings"], grid.get("headings") or []
+    cols, rows = rings[0], len(rings)
+    if any(cols % n for n in rings):
+        return None, f"held: rings {rings} do not share the segments of the outer one"
+    wide, shape = [cols // n for n in rings], {"shape": "round", "rings": rings}
+    black = {int(y): set(at) for y, at in (grid.get("black") or {}).items()}
+    if bad := [(y, n) for y, at in sorted(black.items()) for n in sorted(at) if not (0 <= y < rows and 0 < n <= cols) or (n - 1) % wide[y]]:
+        return None, f"held: no square of ring {bad[0][0]} begins at segment {bad[0][1]}"
+    if len(heads) != 2 or not all(heads):
+        return None, "held: `headings` are two, over the groups' paragraphs and the rings'"
+    clues, preamble, why = board_words(typed, {k: v for k, v in grid.items() if k not in ("paragraphs", "headings")})
+    if why:
+        return None, why
+    if not (group := unclued_counts.groups_said(preamble)):
+        return None, "held: the preamble does not say how many radii a paragraph's group has, and how many of them it clues"
+    size, spare, answers = group
+    if not (ways := ring_ways(preamble)) or any(not 0 < ring <= rows for ring in ways):
+        return None, "held: the preamble does not say which way the words of each ring run"
+    numbers = [str(n) for n in range(1, cols // size + 1)]
+    if cols % size or set(clues) != {*numbers, *(f"{ring}-2" for ring in ways)} or not all(clues.values()):
+        return None, f"held: the paragraphs are not one for each {size} radii and one for each of rings {sorted(ways)}: {sorted(clues)}"
+    held = [[number_rings.held(shape, cols, x, y) for y in range(rows)] for x in range(cols)]
+    white = [[held[x][y] + 1 not in black.get(y, ()) for y in range(rows)] for x in range(cols)]
+    tops = [column.index(True) if True in column else rows for column in white]
+    if gap := [x + 1 for x, top in enumerate(tops) if rows - top < 2 or not all(white[x][top:])]:
+        return None, f"held: segment {gap[0]} is no radius of two squares or more that runs unbroken to the middle"
+    radii = [[{"x": held[x][y], "y": y} for y in range(top, rows)] for x, top in enumerate(tops)]
+    words = [light["cells"][::1 if clockwise else -1] for ring, clockwise in ways.items()
+             for light in ring_lights(["."] * cols, ring - 1, wide[ring - 1], cols, black.get(ring - 1, ()), 0, black.get(ring - 1, ()))
+             if len(light["cells"]) > 1]
+    # the page numbers no square: the words round the rings take the first numbers of ours, and the radii the rest, each in reading order
+    entries, ids = [], {}
+    for way, run in [*(("across", cells) for cells in sorted(words, key=lambda cells: (cells[0]["y"], cells[0]["x"]))),
+                     *(("down", radii[x]) for x in sorted(range(cols), key=lambda x: (tops[x], x)))]:
+        first, number = run[0], len(entries) + 1
+        plain = all(c == ({"x": first["x"] + i, "y": first["y"]} if way == "across" else {"x": first["x"], "y": first["y"] + i}) for i, c in enumerate(run))
+        if way == "down":
+            ids[first["x"]] = f"{number}-down"
+        entries.append({"number": number, "direction": way, "unnumbered": True, **({"chain": "open"} if way == "across" else {}), "position": first,
+                        "length": len(run), **({} if plain else {"cells": run}), "clue": {"lines": []}, "solution": None})
+
+    def worded(key):
+        text, count = clues[key]
+        return {"text": text, **({"enumeration": count} if count else {})}
+    lines = [{"label": n, "answers": answers, "among": [ids[x] for x in range(i * size, (i + 1) * size)], "spare": spare, "clue": worded(n)}
+             for i, n in enumerate(numbers)]
+    round_lines = [{"label": str(ring), "clue": worded(f"{ring}-2")} for ring in sorted(ways)]
+    for of, head in zip((lines, round_lines), heads):
+        of[0] = {"heading": head, **of[0]}
+    body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "looseClues": True,
+            "board": {**shape, **({"centre": grid["centre"]} if "centre" in grid else {})},
+            **({"blank": ["".join("." if white[x][y] else "o" for x in range(cols)) for y in range(rows)]} if any(black.values()) else {}),
+            "squareLabels": [[""] * cols for _ in rings], "entries": entries, "offGrid": lines + round_lines,
+            **({"preamble": preamble} if preamble else {})}
+    hole, middles = drawn_art.Grid(body, ()).hole, [i * size + size // 2 for i in range(len(numbers))]
+    # just outside the first square its segment has, where the page's rim steps in
+    at = [(hole + rows - tops[x] + 0.45, (x + 0.5) * 2 * math.pi / cols) for x in middles]
+    return {**body, "drawn": [{"words": n, "at": [round(r * math.sin(a), 2), round(-r * math.cos(a), 2)], "size": 0.5}
+                              for n, (r, a) in zip(numbers, at)]}, None
+
+
 def board_puzzle(typed, readings, told=None):
     """(the attributes and entries of a page whose grid is no rectangle, None), or (None, why it is held). `typed`: its
     readers' whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'."""
@@ -699,6 +784,8 @@ def board_puzzle(typed, readings, told=None):
         return listed_round(typed, grid)
     if "coded" in grid:
         return coded_round(typed, grid)
+    if "paragraphs" in grid:
+        return paragraph_round(typed, grid)
     if grid.get("shape") == "tiles" and tiled_pages.takes(grid):
         return tiled_pages.tiled_puzzle(typed, grid)
     if grid.get("shape") == "tiles":

@@ -98,6 +98,19 @@ INDEX_LIGHTS = re.compile(r"\bthe\s+indexing\s+row\s+and\s+column\s+(?:\([^()]*\
 EDGE_COLUMNS = re.compile(r"\bthe\s+un-?clued\s+columns\s+(?:constituting|forming)\s+(?:[^\s.;,]+\s+){1,4}edges\b", re.IGNORECASE)
 
 
+#: Radii that share a paragraph, some of them unclued: "groups of three radial entries contain, in no particular order, one
+#: unclued member of a set reading inwards and the jumbled answers to two clues" (Listener 3995).
+GROUPS = re.compile(rf"\bgroups\s+of\s+{COUNT}\s+radial\s+{LIGHTS}\s+contain\b[^.;]{{0,40}}?\b{COUNT}\s+un-?clued\b"
+                    rf"[^.;]{{0,60}}?\banswers\s+to\s+{COUNT}\s+clues\b", re.IGNORECASE)
+
+
+def groups_said(text):
+    """(how many radii each group has, how many of them are unclued, how many its paragraph clues) by the preamble
+    `text`, or None where it does not say so once or its two parts are not the whole."""
+    said = [tuple(map(number, m.groups())) for m in GROUPS.finditer(text or "")]
+    return said[0] if len(said) == 1 and said[0][0] == said[0][1] + said[0][2] else None
+
+
 def unclued_said(text):
     """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
     if (total := counted_in_parts(text)) is not None:

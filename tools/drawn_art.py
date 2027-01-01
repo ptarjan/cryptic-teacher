@@ -224,7 +224,7 @@ class Grid:
 
     def __init__(self, puzzle, white):
         self.cols, self.rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-        self.white, self.board, self.hole = white, puzzle.get("board"), 0
+        self.white, self.board, self.hole, self.blank = white, puzzle.get("board"), 0, puzzle.get("blank")
         shape = (self.board or {}).get("shape")
         half = math.sqrt(3) / 2
         if shape == "round":    # board.js, `round`: the hole, the rings, and the room for what is printed round them
@@ -270,7 +270,11 @@ class Grid:
             return (c, r) if (c, r) in self.white and inset <= x - c <= 1 - inset and inset <= y - r <= 1 - inset else None
         if self.board["shape"] == "round":
             r = math.hypot(x, y) / self.straight(math.atan2(x, -y))
-            return True if self.hole + inset < r < self.hole + self.rows - inset else None
+            if not self.hole + inset < r < self.hole + self.rows - inset:
+                return None
+            # no letter stands where the paper prints no square (`blank`), well inside that place or not
+            row, turn = self.rows - 1 - int(r - self.hole), math.atan2(x, -y) / (2 * math.pi) % 1
+            return None if self.blank and self.blank[row][int(turn * self.cols) % self.cols] == "o" else True
         if self.board["shape"] == "tiles":
             at = x + self.middle[0], y + self.middle[1]
             return True if any(tiles.depth(self.cells[cell], *at) > inset for cell in self.white if cell in self.cells) else None

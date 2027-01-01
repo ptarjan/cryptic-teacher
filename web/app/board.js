@@ -22,7 +22,7 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
   // With `sides` each ring line runs straight from spoke to spoke, so many of them, the first at the top. `centre` is what the
   // page has inside the innermost ring: how `deep` in radius, and its `fill`. On a `spiral` each ring runs on into the
   // one inside it, as the groove of a record does, and black fills what is left of the outer circle and the inner.
-  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow, sides, centre, spiral }) {
+  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow, sides, centre, spiral }, { blank } = {}) {
     const turn = 2 * Math.PI / cols;
     const from = arrow ? -turn / 2 : 0;
     const wide = Array.from({ length: rows }, (_, y) => (rings ? cols / rings[y] : 1));
@@ -49,7 +49,7 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
       outer: numberRing ? -1 : 0,
       // Where [columns clockwise from the top, rings in from row 0's outer edge] stands (`drawn`).
       place: (x, y) => point(hole + rows - y, from + x * turn),
-      has: (x, y) => first(x, y) === x,
+      has: (x, y) => first(x, y) === x && !(blank && y >= 0 && blank[y][x] === "o"),
       fills: spiral ? [[hole + rows, hole + rows], [hole, label]].map(([winds, r]) => (
         { points: [...arc(winds, 0, 2 * Math.PI, 96), ...circle(r).reverse()], fill: "black" }))
         : centre && centre.deep ? [{ points: arc(hole, 0, 2 * Math.PI, 96), fill: centre.fill || "paper" }] : [],

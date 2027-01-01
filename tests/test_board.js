@@ -149,6 +149,8 @@ main(async () => {
   const disc = boardOf(ringed({ centre: { deep: 1, fill: "black" } }));
   check(Math.abs(disc.width - 6) < 0.2 && disc.fills[0].fill === "black", "a centre one ring deep is a disc that size");
   check(/class="fill black"/.test(boardLines(disc, ringed({}), disc.has)), "and is drawn");
+  const broken = boardOf({ ...ringed({}), blank: [".o....", "......"] });
+  check(!broken.has(1, 0) && broken.has(2, 0) && broken.has(0, 1), "a ring may want a square, and the page has nothing there");
   const web = boardOf(ringed({ sides: 3 })), [p, q, r] = [0, 1, 2].map((x) => web.square(x, 0).sides.t).map((t) => t[0]);
   check(Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) < 1e-9, "with `sides` a ring line is straight from spoke to spoke");
 

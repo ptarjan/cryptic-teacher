@@ -233,5 +233,53 @@ def test_coded_lights_that_do_not_fill_their_sector_are_held():
         assert body is None and said in why, why
 
 
+def paragraph_page(said=None, **changed):
+    """Two groups of three radii over three rings, the outermost with four squares and a word of two round each side."""
+    words = ("Groups of three radial entries contain, in no particular order, one unclued member of a set reading inwards and the "
+             "jumbled answers to two clues. Ring 1 reads clockwise, ring 2 anticlockwise.")
+    clues = {"1": {"clue": "Sit up. Run off", "enum": None}, "2": {"clue": "Eat in. Go by", "enum": None},
+             "1-2": {"clue": "Not out", "enum": None}, "2-2": {"clue": "A bird and a fish", "enum": None}}
+    page = {"clues": clues, "labels": {}, "preamble": said or words}
+    grid = {"rings": [6, 6, 2], "black": {"0": [3, 6]}, "paragraphs": True, "headings": ["RADIALS", "RINGS"], **changed}
+    return {"one": page, "two": page}, grid
+
+
+def test_groups_of_radii_clued_by_the_paragraph():
+    typed, grid = paragraph_page()
+    body, why = typed_boards.board_puzzle(typed, [grid, grid])
+    assert why is None, why
+    assert body["blank"] == ["..o..o", "......", "......"]
+    rings = [e for e in body["entries"] if e["direction"] == "across"]
+    assert [(e["position"]["x"], e["length"], e["chain"]) for e in rings] == [(0, 2, "open"), (3, 2, "open"), (5, 6, "open")]
+    assert [c["x"] for c in rings[2]["cells"]] == [5, 4, 3, 2, 1, 0]
+    radii = {(e["position"]["x"], e["position"]["y"]): e for e in body["entries"] if e["direction"] == "down"}
+    assert sorted(radii) == [(0, 0), (1, 0), (2, 1), (3, 0), (4, 0), (5, 1)] and radii[2, 1]["cells"] == [{"x": 2, "y": 1}, {"x": 0, "y": 2}]
+    first = [f"{radii[at]['number']}-down" for at in ((0, 0), (1, 0), (2, 1))]
+    assert [(x.get("heading"), x["label"], x.get("answers"), x.get("spare")) for x in body["offGrid"]] == [
+        ("RADIALS", "1", 2, 1), (None, "2", 2, 1), ("RINGS", "1", None, None), (None, "2", None, None)]
+    assert body["offGrid"][0]["among"] == first and [d["words"] for d in body["drawn"]] == ["1", "2"]
+    assert puzzle_integrity.among_faults(body, body["offGrid"]) == [] and puzzle_integrity.no_number_faults(body) == []
+    silent = {**body, "preamble": "Solve the clues."}
+    assert "the preamble says nothing" in str(puzzle_integrity.among_faults(silent, body["offGrid"]))
+    three = [{**body["offGrid"][0], "spare": 2}, *body["offGrid"][1:]]
+    assert "not one for each of 3" in str(puzzle_integrity.among_faults(body, three))
+    bare = [{k: v for k, v in line.items() if k != "spare"} for line in body["offGrid"]]
+    assert "not one for each of 3" in str(puzzle_integrity.among_faults(body, bare))
+    lost = {**body, "entries": [*body["entries"], {**body["entries"][-1], "number": 99}]}
+    assert "not in one group" in str(puzzle_integrity.no_number_faults(lost))
+
+
+def test_paragraphs_the_preamble_does_not_explain_are_held():
+    ways = "Ring 1 reads clockwise, ring 2 anticlockwise."
+    groups = "Groups of three radial entries contain one unclued word and the jumbled answers to two clues."
+    for said, changed, why_not in ((ways, {}, "how many radii"), (groups, {}, "which way"), (groups.replace("three", "four") + ways, {}, "how many radii"),
+                                   (groups + "Ring 1 reads clockwise, ring 3 anticlockwise.", {}, "paragraphs are not one"),
+                                   (None, {"headings": ["RADIALS"]}, "`headings` are two"), (None, {"bars": {"0": [1]}}, "says nothing of bars"),
+                                   (None, {"black": {"1": [3]}}, "segment 3 is no radius"), (None, {"black": {"2": [2]}}, "begins at segment 2")):
+        typed, grid = paragraph_page(said, **changed)
+        body, why = typed_boards.board_puzzle(typed, [grid, grid])
+        assert body is None and why_not in why, why
+
+
 if __name__ == "__main__":
     _calls.run(globals())
