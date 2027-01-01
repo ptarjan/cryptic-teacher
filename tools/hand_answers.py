@@ -176,6 +176,7 @@ import index_marks
 import based_lights
 import clash_symbols
 import column_words
+import disputed_square
 import enumeration
 import file_blog_puzzles
 import fleet
@@ -1063,12 +1064,14 @@ def vouched(puzzle, spelled, altered):
     return out
 
 
-def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None, proofs=None, proved=None, figures=None):
+def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None, proofs=None, proved=None, figures=None,
+                  disputed=None, kept=None):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
     typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words.
     An answer that jumps a square left empty is given cut, a part a square ("T/A/B//A/R/D").
     An `unclued` light's answer is there by its id (groups.unclued). Squares `proofs` prove (proved_squares) go into `proved`, {(x, y): letter},
-    and the square of a 1 typed as I (squares_in_turn) into the list `figures`."""
+    and the square of a 1 typed as I (squares_in_turn) into the list `figures`. The one square `disputed` settles (disputed_square)
+    has its record put into `kept`."""
     import file_archive_org_puzzles as archive
     if str(day) <= str(puzzle.get("date") or "9999"):
         return None, [], f"the page of {day} is no later than the puzzle ({puzzle.get('date')})"
@@ -1149,6 +1152,16 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
             open_ = []
         if proved is not None:
             proved.update(by_sum)
+    if disputed:    # one square no count of the readers settles
+        at = disputed.get("column", 0) - 1, disputed.get("row", 0) - 1
+        if len(open_) != 1 or list(unread) != [at]:
+            return None, sorted(typed), (f"--disputed settles the one letter the readers leave open, row {disputed.get('row')} column "
+                                         f"{disputed.get('column')}, and they leave {', '.join(open_[:6]) or 'none'}")
+        found, why = disputed_square.record(disputed, {reader: rows[at[1]][at[0]] for reader, rows in typed.items()})
+        if why := why or disputed_square.readers_fault(found):
+            return None, sorted(typed), why
+        letters[at], open_ = found["letter"], []
+        kept.update(found)
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
@@ -1415,7 +1428,8 @@ def plain_numbers(grids):
             for g in grids]
 
 
-def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None, typed=None, sources_of=None):
+def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None, typed=None, sources_of=None,
+                disputed_of=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
@@ -1425,7 +1439,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     (open_grid.lay_pentominoes), where --bars may name sides `unread`.
     Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}}), `sources_of` --sources'
-    ({number: {entry id: the entry whose clue it answers}}), by which each light is judged against the clue it answers."""
+    ({number: {entry id: the entry whose clue it answers}}), by which each light is judged against the clue it answers.
+    `disputed_of` is --disputed's ({number: the square, as tools/disputed_square.py has it})."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -1491,7 +1506,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in garden_walk.trees(puzzle))]
         if arrowed_starts.stated(puzzle) and not puzzle.get(full_squares.KEY):      # the star the page prints is in no answer
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for x, y in sorted(arrowed_starts.given(puzzle))]
-        answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
+        answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [],
+                                              (disputed_of or {}).get(str(puzzle["number"])), kept := {})
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
         spelled = None if why else named_by_letters(puzzle, readings)[1]
         named = None if why or all(typed_grid(puzzle, readings[r])[0] for r in readers) else spelled
@@ -1765,8 +1781,14 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         by = {cid: "sum" if cid in summed else solver or marked.get(cid) for cid in unshown}
         if by := {cid: who for cid, who in by.items() if who}:      # one nobody is known to have worked out is refused below
             puzzle["solutions"]["workedOut"] = by
+        if kept:    # the letter is no reader's word, so no answer through it is the print's
+            puzzle["solutions"][disputed_square.KEY] = kept
+            puzzle["solutions"]["workedOut"] = {**{lid: kept["by"] for lid in disputed_square.through(puzzle, (kept["x"], kept["y"]))}, **by}
         if figures:
             puzzle["solutions"]["figures"] = [{"x": x, "y": y, "read": "I"} for x, y in figures]
+        if kept and (why := disputed_square.fault(puzzle, kept)):    # asked here too: provenance.check reads no further in a file with no source
+            out["refused"].append((pid, why))
+            continue
         gained = set(provenance.check(puzzle)) - before
         if gained:
             out["refused"].append((pid, "provenance: " + "; ".join(sorted(gained))))
@@ -1783,6 +1805,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                                  f"typed alike by {', '.join(readers)}{', on the bars of the puzzle' if thick and 'bars' in puzzle and not bars_fault(puzzle, thick) else ''}"
                                  + ("; its number is blurred, and it is named by its letters" if named else "")
                                  + (f"; {len(proved)} squares unread there and proved from their {'clashing answers' if clashing else 'sums'}" if proved else "")
+                                 + (f"; row {kept['y'] + 1} column {kept['x'] + 1} is disputed there, and {kept['letter']} by {kept['light']}'s clue" if kept else "")
                                  + ("; the square of the 1 reads I there, and the preamble has the numbers in turn" if figures else "")
                                  + (f"; {len(puzzle[full_squares.KEY])} squares show a sign there, for the words its note lists" if clash_symbols.stated(puzzle) else "")
                                  + ("; it shows each diagram's letters, as the kept fill lays them in every square, and the order they mix in "
@@ -1828,6 +1851,8 @@ def main(argv=None):
                                       "must say that clues are misplaced (a clueElsewhere grant)")
     ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
                                      '{number: {entry id: {"is": sum, or the letters entered, "why": how the clue says it}}} (tools/proved_squares.py)')
+    ap.add_argument("--disputed", help="--grids: a JSON file of the one square of a solution its readers cannot agree on, every reading of it, "
+                                       "and the clue that settles it, {number: {...}} (tools/disputed_square.py)")
     args = ap.parse_args(argv)
     if args.solutions:
         if args.grids or args.pages or args.file or args.squares or args.model or args.blog_post or args.replace or args.turn:
@@ -1846,7 +1871,8 @@ def main(argv=None):
                           json.loads(Path(args.altered).read_text()) if args.altered else None,
                           json.loads(Path(args.lines).read_text()) if args.lines else None,
                           json.loads(Path(args.proofs).read_text()) if args.proofs else None,
-                          sources_of=json.loads(Path(args.sources).read_text()) if args.sources else None)
+                          sources_of=json.loads(Path(args.sources).read_text()) if args.sources else None,
+                          disputed_of=json.loads(Path(args.disputed).read_text()) if args.disputed else None)
         return report(got, args.apply)
     text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text() if args.file else ""
     try:

@@ -3892,7 +3892,37 @@
      "type": "object",
      "minProperties": 1,
      "additionalProperties": {"type": "string", "minLength": 1},
-     "description": "offGrid line id -> who worked out its answer, which the printed solution does not show: the model that solved it from its clue, or `sum`, its clue's sum on the printed lights (tools/lettered_sums.py) or squares (tools/square_sums.py), or `unknown`, a model whose name was not kept. Every such line is listed. Of a line entered altered, the word it is altered `from`."
+     "description": "offGrid line id -> who worked out its answer, which the printed solution does not show: the model that solved it from its clue, or `sum`, its clue's sum on the printed lights (tools/lettered_sums.py) or squares (tools/square_sums.py), or `unknown`, a model whose name was not kept. Every such line is listed. Of a line entered altered, the word it is altered `from`. And the id of each light or line through the `disputed` square, whose letter no print settled."
+    },
+    "disputed": {
+     "type": "object",
+     "required": ["x", "y", "letter", "light", "by", "readings", "annotation", "why"],
+     "additionalProperties": false,
+     "properties": {
+      "x": {"type": "integer", "minimum": 0},
+      "y": {"type": "integer", "minimum": 0},
+      "letter": {"type": "string", "pattern": "^[A-Z]+$"},
+      "light": {"type": "string", "minLength": 1},
+      "by": {"type": "string", "minLength": 1},
+      "readings": {
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "type": "object",
+        "required": ["by", "letter", "of"],
+        "additionalProperties": false,
+        "properties": {
+         "by": {"type": "string", "minLength": 1},
+         "letter": {"type": "string", "pattern": "^([A-Z]+|\\?)$"},
+         "alternative": {"type": "string", "pattern": "^[A-Z]+$"},
+         "of": {"enum": ["square", "grid"]}
+        }
+       }
+      },
+      "annotation": {"$ref": "#/$defs/annotation"},
+      "why": {"type": "string", "minLength": 1}
+     },
+     "description": "The one square of the printed solution whose letter its readers cannot agree on: every reading, by the reader, `of` the square alone or the whole grid; the letter used; the `light` whose own clue needs it, with the `annotation` that proves its answer; who worked it out, and why (tools/disputed_square.py). Never a letter read in print."
     },
     "visits": {
      "type": "object",

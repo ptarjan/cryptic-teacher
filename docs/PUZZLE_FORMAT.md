@@ -2919,6 +2919,12 @@ Other fields:
   `pentominoes` page: a piece shows its digits in no order, and the number is the `sum` its clue gives on the printed letter values (Listener 3685). `tools/hand_answers.py --grids`
   writes it over a model's solve, from `provenance.unprinted_lines`, and `provenance.check` refuses a key with such a line unmarked. `unknown` is a model whose name
   was not kept (Listeners 2140, 2361, 3367).
+- `solutions.disputed` is the one square of the printed solution whose letter its readers cannot agree on (Listeners 1981, 2232 and 2242):
+  `x` and `y`, `readings` (each `by` a reader, `of` the `square` alone or the whole `grid`, its `letter`, `?` for none, and any
+  `alternative` it named), the `letter` used, the `light` whose own clue needs it, the `annotation` that proves that answer, `by` whom it was
+  worked out, and `why`. It is no letter read in print, and every light and clue line through it is in `solutions.workedOut`.
+  `tools/hand_answers.py --grids --disputed` writes it only where a reader gave the letter, another gave a different one, every other square is
+  settled, and no other letter a reader gave makes a word of that light; `provenance.check` asks the same of the file each time (`tools/disputed_square.py`).
 - A puzzle whose preamble has clashes "resolved symbolically within the squares" prints a sign in each such square (Listener 3300's crossed
   swords, for battles). Its `fullSquares` item `holds` the word the sign stands for, and the two answers' `split` parts there, put one
   after the other, spell it (IVRY: MAR/RY across, MISL/IV/E down). No two squares hold the same word (`tools/clash_symbols.py`).

@@ -13,6 +13,7 @@ import re
 import tempfile
 from pathlib import Path
 import _path  # puts tools/ on sys.path
+import disputed_square
 import file_archive_org_puzzles as archive
 import hand_answers as H
 import proved_squares
@@ -1080,6 +1081,62 @@ check("both letters are in the square", towns.get("fullSquares") == [{"x": 2, "y
 check("each answer keeps its own", [e["solution"] for e in towns.get("entries", [])] == ["CAT", "SON"])
 check("the file says the print does not show them", (towns.get("solutions", {}).get("proved") or {}).get("squares") == [{"x": 2, "y": 0, "letter": "TS"}])
 check("and nothing in its evidence is at odds", not any("proved" in f for f in provenance.check(towns)))
+
+# One square of the print its readers cannot agree on, settled by a light's own clue: ERIC across, C or G, and CAT down from it
+SAID = "Cold anger makes him turn tail"
+torn_print = {"id": "times-1", "number": 1, "date": "2000-01-01", "dimensions": {"cols": 4, "rows": 3}, "solutions": {"origin": "unsolved"}, "source": puzzle()["source"],
+              "entries": [{**entry(1, "across", 0, 0, "ERIC", ""), "clue": {"text": SAID, "enumeration": "4"}},
+                          {**entry(2, "down", 3, 0, "CAT", ""), "clue": {"text": "A pet", "enumeration": "3"}}]}
+IRE = {"definitions": [{"text": "him", "at": 17, "note": "the clue says only that a male is wanted"}], "wordplay": {
+    "op": "reversal", "indicators": [{"text": "turn tail", "at": 21, "note": "to turn tail is to face the other way"}],
+    "parts": [{"op": "charade", "parts": [{"words": "Cold", "at": 0, "gives": "C", "note": "C is the abbreviation for cold, as on a tap"},
+                                          {"words": "anger", "at": 5, "gives": "IRE", "note": "ire is anger"}]}]}}
+OPEN = {"row": 1, "column": 4, "letter": "C", "light": "1-across", "by": "m", "annotation": IRE, "why": "the tail of the letter is faint",
+        "readings": [{"by": "d", "letter": "G", "alternative": "C"}]}
+
+
+def disputed(said="CGG", put=None, row2="###A", **other):
+    """What apply_grids says of `torn_print`'s solution with each reader's letter of `said` in its last square, settled by OPEN with `other`."""
+    d = Path(tempfile.mkdtemp())
+    (d / "times-1.json").write_text(json.dumps(torn_print))
+    find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
+    writer, H.write_puzzle_file = H.write_puzzle_file, lambda path, puzzle: (put if put is not None else {}).update(puzzle)
+    try:
+        got = H.apply_grids(None, [("times-1", "2000-01-02", "https://x.org/")], True, disputed_of={"1": {**OPEN, **other}} if other != {"none": 1} else None,
+                            typed={"times-1": {r: [{**sheet(("ERI" + ch, row2, "###T"))[0]}] for r, ch in zip("abc", said)}})
+    finally:
+        H.puzzle_paths.find, H.write_puzzle_file = find, writer
+    return got["refused"][0][1] if got["refused"] else "filed"
+
+
+eric = {}
+check("a square the readers leave open files nothing by itself", disputed(none=1) != "filed")
+check("a light's own clue settles it", disputed(put=eric) == "filed" and [e["solution"] for e in eric["entries"]] == ["ERIC", "CAT"])
+torn_marks = eric.get("solutions") or {}
+check("the file keeps each reading with its reader", [(r["by"], r["letter"], r["of"]) for r in (torn_marks.get("disputed") or {}).get("readings", [])]
+      == [("d", "G", "square"), ("a", "C", "grid"), ("b", "G", "grid"), ("c", "G", "grid")])
+check("and marks each light through the square as worked out", torn_marks.get("workedOut") == {"1-across": "m", "2-down": "m"})
+check("which its evidence bears out", not any("disputed" in f or "workedOut" in f for f in provenance.check(eric)))
+check("a letter no reader gave is refused", "no reader read C" in disputed("GGO", readings=[]))
+check("one named only as an alternative is no reading", "no reader read C" in disputed("GGO"))
+check("a square the count settles is not in dispute", "leave none" in disputed("CCC", readings=[]))
+check("a second open square is refused", "leave" in disputed(row2="###?"))
+check("another square than the open one is refused", "leave" in disputed(column=3))
+check("a letter that makes no word is refused", "1-across ERIG" in disputed(letter="G"))
+check("a light whose clue says nothing of the letter is refused", "does not prove CAT" in disputed(light="2-down"))
+cire = copy.deepcopy(IRE)
+cire["wordplay"]["parts"][0]["parts"][1]["gives"] = "IRA"
+check("so is an annotation that does not spell the answer", "does not prove ERIC" in disputed(annotation=cire))
+check("a light elsewhere is refused", "does not pass" in disputed(light="9-down"))
+check("a reading that makes a word too is refused", "EPIC stands too" in (disputed_square.fault(
+    eric, {**torn_marks["disputed"], "x": 1, "letter": "R", "readings": [{"by": "a", "letter": "R"}, {"by": "b", "letter": "P"}]}) or ""))
+for what, change in (("an answer altered in the square", lambda p: p["entries"][0].update(solution="ERIG")),
+                     ("a light not marked", lambda p: p["solutions"]["workedOut"].pop("2-down")),
+                     ("a letter altered in the record", lambda p: p["solutions"]["disputed"].update(letter="G")),
+                     ("readings that agree", lambda p: [r.update(letter="C") for r in p["solutions"]["disputed"]["readings"]])):
+    bad = copy.deepcopy(eric)
+    change(bad)
+    check(f"{what} is a fault", any("disputed" in f for f in provenance.check(bad)))
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

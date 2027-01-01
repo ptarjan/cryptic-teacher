@@ -78,6 +78,7 @@ import sys
 from urllib.parse import urlparse
 
 import puzzle_schema
+import disputed_square
 import groups
 from groups import cells, clue_holders, entry_id
 import series as series_table
@@ -1172,6 +1173,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # The squares the print leaves unread, proved from their lights' sums (proved_squares.py)
     if origin == "published" and (puzzle.get("solutions") or {}).get("proved"):
         solutions["proved"] = puzzle["solutions"]["proved"]
+    # The square of the print its readers cannot agree on, and every reading of it (disputed_square.py)
+    if origin == "published" and (puzzle.get("solutions") or {}).get(disputed_square.KEY):
+        solutions[disputed_square.KEY] = puzzle["solutions"][disputed_square.KEY]
     # The square of a figure 1 the print shows as I (squares_in_turn.py)
     if origin == "published" and (puzzle.get("solutions") or {}).get("figures"):
         solutions["figures"] = puzzle["solutions"]["figures"]
@@ -1315,11 +1319,21 @@ def check(puzzle):
     if origin == "published" and (left := [cid for cid in unprinted_lines(puzzle) if cid not in (solutions.get("workedOut") or {})]):
         findings.append(f"{len(left)} offGrid answers the printed solution does not show ({', '.join(left[:3])}) are filed as its own: "
                         f"solutions.workedOut names who worked each out, or solutions.hand says it was read in print")
+    disputed = {}
+    if disputed_square.KEY in solutions:
+        kept = solutions[disputed_square.KEY]
+        disputed = disputed_square.through(puzzle, (kept["x"], kept["y"]))
+        if origin != "published":
+            findings.append("solutions.disputed is a square of a printed answer key, and these answers are not one's")
+        elif why := disputed_square.fault(puzzle, kept):
+            findings.append(f"solutions.disputed is not borne out: {why}")
+        if left := sorted(set(disputed) - set(solutions.get("workedOut") or {})):
+            findings.append(f"{', '.join(left)} run through the disputed square of the print, and solutions.workedOut does not mark them")
     if "workedOut" in solutions:
-        unshown, listed = unprinted_lines(puzzle), solutions["workedOut"]
-        if origin != "published" or not isinstance(listed, dict) or not listed or not set(listed) <= set(unshown):
+        unshown, listed = {*unprinted_lines(puzzle), *disputed}, solutions["workedOut"]
+        if origin != "published" or not isinstance(listed, dict) or not listed or not set(listed) <= unshown:
             findings.append(f"solutions.workedOut is {listed!r}: it lists answered offGrid lines of a published answer key whose "
-                            f"answer neither the grid, a path nor a `hand` mark shows, each with who worked it out")
+                            f"answer neither the grid, a path nor a `hand` mark shows, and the lights through a `disputed` square, each with who worked it out")
     if "figures" in solutions and origin != "published":
         findings.append("solutions.figures lists what a printed answer key shows, and these answers are not one's")
     if "restored" in solutions:
