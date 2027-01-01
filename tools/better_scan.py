@@ -80,7 +80,7 @@ def load(path=LIST):
 def said(entry):
     """The one plain sentence /progress/ gives for `entry`."""
     if entry.why:
-        return entry.why
+        return entry.why[:1].upper() + entry.why[1:]
     if entry.reason == BY_HAND:
         return WHY["by-hand"]
     return WHY[next((cause for words, cause in SAID if words in entry.reason), "no-page")]
