@@ -121,9 +121,10 @@ Where the preamble has increments along the grid's edges lead from each letter t
 line, as the clue has it, and needs no --bars: each is read along the squares that its label, its list's heading (Addition or Subtraction) and
 the increments give, backwards where the label has R, and every square of the solution must be on a line (open_grid.stepped_lines).
 
-Where the preamble alone says which squares an open page's lights take, along a closed chain with a down run for each number or turned by
-their first letters (tools/page_rules.py, Listeners 2107 and 2097), --lines gives the answer of every line but those that say "See 18.",
-and each is read along the squares its label and the preamble give.
+Where the preamble alone says which squares an open page's lights take, along a closed chain with a down run for each number, turned by
+their first letters, displaced at the bars or circling (tools/page_rules.py, Listeners 2107, 2097, 1981 and 2154), --lines gives the answer of
+every line but those that say "See 18.", and each is read along the squares its label and the preamble give. Where lights circle, an across
+line's two answers are given end to end, and "by" is the model that worked out the answers of the jumbled lights.
 
 Where some lights hold another clue's answer, unchanged (Listener 2644: "1 across was clued by 7 down"), --sources gives each such light the
 clue it answers, as the printed solution lists them, each clue once. The preamble must grant `clueElsewhere`.
@@ -1534,6 +1535,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             fill_ = {lid: {"answer": word} for lid, word in (answers | told).items()}
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
+            if page_rules.circled(puzzle) is not None:
+                solver = told.pop("by", None) or solver
             told = {**page_rules.leaders(puzzle, told), **told} if page_rules.stated(puzzle) else told
             if set(told) != asked:
                 out["refused"].append((pid, "--lines does not give an answer for each clue line of an open grid, and for nothing else"))
@@ -1544,7 +1547,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 entered, paths = told, paths | (laid or {})
             elif page_rules.stated(puzzle):      # its preamble says which squares each label's answer takes
                 laid, why = page_rules.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told)
-                entered, paths = told, paths | (laid or {})
+                held = {f"{x},{y}": ch for e in puzzle["entries"] for (x, y), ch in zip(squares(e), answers[entry_id(e)])}
+                entered, paths = {cid: "".join(map(held.get, path.split())) for cid, path in (laid or {}).items()}, paths | (laid or {})
             elif open_grid.steps_by_edges(puzzle):      # its words step about the grid by the increments at its edges, and it has no bars
                 laid, why = open_grid.stepped_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told)
                 entered, paths = {cid: run for cid, (run, _) in (laid or {}).items()}, {cid: path for cid, (_, path) in (laid or {}).items()}
@@ -1647,7 +1651,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if told and "openGrid" in puzzle:
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:
-                    item["alteration"] = {"from": fill_[cid]["from"], "steps": [
+                    item["alteration"] = {"from": fill_[cid]["from"], "steps": page_rules.steps(told[cid], fill_[cid]["answer"]) if page_rules.stated(puzzle) else [
                         {"op": "symbol" if unannounced_signs.sign(puzzle) in fill_[cid]["answer"] and unannounced_signs.KEY in puzzle else "reversal"}]}
         for cid, item in groups.off_grid(puzzle):
             if cid in shared:

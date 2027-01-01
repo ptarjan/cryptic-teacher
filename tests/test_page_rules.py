@@ -92,6 +92,86 @@ def test_turned_refused():
     check("a rule that leaves letters out is no such page", not P.stated(turned(rule=RULE.replace("T – Z", "U – Z"))[0]))
 
 
-for test in (test_chain, test_chain_refused, test_turned, test_turned_refused):
+PAVED = ("All clues are normal. Lights commence from the number indicated and run horizontally or vertically as indicated. However, when a bar is reached the light "
+         "may then be displaced by a line (horizontal lights) or column (vertical lights) until a further bar is reached and so on until the end of the light. "
+         "All lights are displaced at least once.")
+STEPPED = ("ABGH", "EFCD", "AF", "BE", "CH", "DG")
+
+
+def lined(labels, heads):
+    """The clue lines so labelled, under the headings `heads` {where a list starts: its heading}."""
+    return [{**({"heading": heads[k]} if k in heads else {}), "label": name, "clue": {"text": "Word"}} for k, name in enumerate(labels)]
+
+
+def displaced(rows=("ABCD", "EFGH"), lights=STEPPED, **change):
+    """Two rows with a bar down the middle and one between them: two across lights that change rows at it, and four down that change columns."""
+    return ({"preamble": PAVED, "openGrid": OWN, "dimensions": {"cols": 4, "rows": 2}, "bars": ["b+bb", ".r.."],
+             "marked": [{"x": k, "y": 0, "text": str(k + 1)} for k in range(4)] + [{"x": 0, "y": 1, "text": "5"}],
+             "offGrid": lined("151234", {0: "Across", 2: "Down"}), **change},
+            letters(rows), {f"{k}-offgrid": w for k, w in enumerate(lights, 1)})
+
+
+def test_displaced():
+    check("the page displaces its lights", P.stated(displaced()[0]) and P.displaced(displaced()[0]))
+    check("each light changes lines at a bar", P.lay(*displaced()) == ({
+        "1-offgrid": "0,0 1,0 2,1 3,1", "2-offgrid": "0,1 1,1 2,0 3,0", "3-offgrid": "0,0 1,1", "4-offgrid": "1,0 0,1",
+        "5-offgrid": "2,0 3,1", "6-offgrid": "3,0 2,1"}, None))
+
+
+def test_displaced_refused():
+    def why(first=None, **kw):
+        return P.lay(*displaced(**({"lights": (first, *STEPPED[1:])} if first else {}), **kw))[1] or ""
+    check("an altered answer", "1-offgrid: ABGX does not read from 1" in why("ABGX"))
+    check("one never displaced", "1-offgrid: ABCD does not read from 1" in why("ABCD"))
+    check("one that stops inside a run", "1-offgrid: ABG does not read from 1" in why("ABG"))
+    check("one that changes lines at no bar", "1-offgrid: AFGH does not read from 1" in why("AFGH"))
+    check("one that reads two ways", "4-offgrid: BE reads from 2 in more ways" in why(rows=("ABCD", "EFEH"), lights=("ABEH", "EFCD", "AF", "BE", "CH", "DE")))
+    check("two lights in one square", "in two down lights" in why(lights=("ABGH", "EFCD", "AF", "BE", "CF", "DG")))
+    check("a run in no light", "in no across light" in why(lights=("ABGH", *STEPPED[2:]), offGrid=lined("11234", {0: "Across", 1: "Down"})))
+    check("a number inside a run", "no one number that starts a run" in why(marked=[{"x": 1, "y": 0, "text": "1"}]))
+    check("with no bars it is no such page", not P.stated({k: v for k, v in displaced()[0].items() if k != "bars"}))
+    check("nor where some are not displaced", not P.stated(displaced(preamble=PAVED.replace("All lights are", "Some lights are"))[0]))
+
+
+DEALT = ("one group read continuously from the left hand to the right hand margin, the other group starting from an unspecified square in the line again read "
+         "continuously circling round to the starting point. Down clues are normal, but the lights also circle, and with the exception of 1 rev. and 2 are jumbled.")
+ROUND = ("CATATC", "OWEEOW", "NIPIPN", "SLYLYS", "CSNO", "AW", "TYPE", "LI")
+
+
+def circled(change=None, rows=("CAT", "OWE", "NIP", "SLY"), **kw):
+    """Four rows of two answers each, over four down lights: 1 and 3 go on over the foot to a bar, 2 stops at 4, and 4 at the foot above 2."""
+    return ({"preamble": DEALT, "openGrid": OWN, "dimensions": {"cols": 3, "rows": 4}, "bars": ["b.b", "...", "...", "..."],
+             "edgeLabels": {"left": {"labels": list("ABCD")}}, "marked": [
+                 {"x": x, "y": y, "text": name} for name, x, y in (("1", 0, 1), ("2", 1, 0), ("3", 2, 1), ("4", 1, 2))],
+             "offGrid": lined("ABCD1234", {0: "Across", 4: "Down"}), **kw},
+            letters(rows), {**{f"{k}-offgrid": w for k, w in enumerate(ROUND, 1)}, **(change or {})})
+
+
+def test_circled():
+    check("the page circles its lights", P.stated(circled()[0]) and P.circled(circled()[0]) == {"1": True, "2": False})
+    paths, why = P.lay(*circled())
+    check("a row is read twice, and a down light goes on over the foot", why is None and paths["1-offgrid"] == "0,0 1,0 2,0 1,0 2,0 0,0"
+          and [paths[f"{k}-offgrid"] for k in (5, 6, 7, 8)] == ["0,1 0,2 0,3 0,0", "1,0 1,1", "2,1 2,2 2,3 2,0", "1,2 1,3"])
+    check("how an answer came to be its run", (P.steps("CSNO", "ONSC"), P.steps("TYPE", "PETY")) == ([{"op": "reversal"}], [{"op": "anagram"}]))
+
+
+def test_circled_refused():
+    def why(change=None, **kw):
+        return P.lay(*circled(change, **kw))[1] or ""
+    check("an altered first answer", "1-offgrid: COT does not read from margin" in why({"1-offgrid": "COTATC"}))
+    check("an altered second answer", "1-offgrid: TAC does not read round" in why({"1-offgrid": "CATTAC"}))
+    check("a second answer that is the first", "1-offgrid: CAT does not read round" in why({"1-offgrid": "CATCAT"}))
+    check("one answer alone", "1-offgrid" in why({"1-offgrid": "CAT"}))
+    check("an altered jumble", "7-offgrid: EPYT is no jumble of TAPE" in why({"7-offgrid": "TAPE"}))
+    check("a light the preamble has jumbled, and is not", "8-offgrid: IL is no jumble of IL" in why({"8-offgrid": "IL"}))
+    check("one it has as it is, and is jumbled", "has 2 as it is" in why({"6-offgrid": "WA"}))
+    check("one it has reversed, and is not", "has 1 reversed" in why({"5-offgrid": "ONSC"}))
+    check("a square in no down light", "each square once" in why({"7-offgrid": "PE"}, bars=["b.b", "...", "..b", "..."]))
+    check("a number with no clue", "one for each number" in why(offGrid=lined("ABCD123", {0: "Across", 4: "Down"})))
+    check("a row with no clue", "one for each letter" in why(offGrid=lined("ABC1234", {0: "Across", 3: "Down"})))
+    check("with another sentence it is no such page", not P.stated(circled(preamble=DEALT.replace("circling round", "going on"))[0]))
+
+
+for test in (test_chain, test_chain_refused, test_turned, test_turned_refused, test_displaced, test_displaced_refused, test_circled, test_circled_refused):
     test()
 sys.exit(1 if fails else 0)

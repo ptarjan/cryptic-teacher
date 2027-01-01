@@ -1,7 +1,7 @@
 """Open pages whose preamble alone says which squares each clue's light takes, filed from their printed solutions.
 
 Such a page's squares show no light of their own, so the printed grid cannot say which run answers which clue (`openGrid`, its names
-its own). The preamble does, in one of two ways:
+its own). The preamble does, in one of four ways:
 
 - a chain (Listener 2107): "The across lights form a continuous chain of 39 words, each of which begins with the last two letters of its
   predecessor", written along the rows, each running on into the next and the last into the first. The words of --lines make that
@@ -11,9 +11,16 @@ its own). The preamble does, in one of two ways:
 - turned lights (Listeners 2097 and 2232): a label names the square and the way a light would take, "E7" along row E and "7E" down column
   7, and its first letter says how it is then turned or reflected about the middle of the diagram ("Initial letter A-D: quarter turn
   anti-clockwise"). The preamble's own examples must come out as it says, and the squares in one light only be as many as it says.
+- displaced lights (Listener 1981): each starts at its number and runs along its row or column, and "when a bar is reached the light may then
+  be displaced by a line", so it is whole runs between bars, one after another, each in the same line as the last or the next one to
+  either side. "All lights are displaced at least once", and every run of two squares or more is in one light each way.
+- circled lights (Listener 2154): an across line has two answers, the first from margin to margin and the second from some square on and
+  round to it again. A down light runs from its number, on over the foot of its column, to a bar or to the next number, and is jumbled
+  unless the preamble excepts it ("with the exception of 3, 10, 16 rev. and 19 are jumbled").
 
 `stated(puzzle)`: whether the page is one of these. `leaders(puzzle, told)`: the answers of its "See 18." lines.
-`lay(puzzle, letters, told)`: each line's `path`, along which the printed `letters` read its answer.
+`lay(puzzle, letters, told)`: each line's `path`, along which the printed `letters` read its answer, or a circled page's jumble of it.
+`steps(word, run)`: how an answer came to be entered as another `run` of letters.
 """
 import re
 from collections import Counter
@@ -39,6 +46,15 @@ WAYS = {"upwards": (0, -1), "downwards": (0, 1), "forwards": (1, 0), "backwards"
 #: How many squares the preamble says are in one light only
 UNCHECKED = re.compile(r"\b(?:there\s+are\s+(no)\s+unchecked\s+letters|only\s+" + COUNT + r"\s+letters?\s+(?:is|are)\s+unchecked)\b", re.I)
 
+DISPLACED = re.compile(r"\blights\s+commence\s+from\s+the\s+number\s+indicated\b.{0,80}?\bwhen\s+a\s+bar\s+is\s+reached\s+the\s+light\s+may\s+then\s+be\s+"
+                       r"displaced\s+by\s+a\s+line\s+\(horizontal\s+lights\)\s+or\s+column\s+\(vertical\s+lights\)\s+until\s+a\s+further\s+bar\s+is\s+reached\b"
+                       r".{0,60}?\ball\s+lights\s+are\s+displaced\s+at\s+least\s+once\b", re.I | re.S)
+
+CIRCLED = re.compile(r"\bone\s+group\s+read\s+continuously\s+from\s+the\s+left\s+hand\s+to\s+the\s+right\s+hand\s+margin,\s+the\s+other\s+group\s+starting\s+from\s+an\s+"
+                     r"unspecified\s+square\s+in\s+the\s+line\s+again\s+read\s+continuously\s+circling\s+round\s+to\s+the\s+starting\s+point\b", re.I)
+#: "the lights also circle, and with the exception of 3, 10, 16 rev. and 19 are jumbled"
+JUMBLED = re.compile(r"\blights\s+also\s+circle,\s+and\s+with\s+the\s+exception\s+of\s+((?:\d+(?:\s+rev\.)?(?:,\s*|\s+and\s+|\s+))+)are\s+jumbled\b", re.I)
+
 
 def chained(puzzle):
     """How many words the preamble says make the closed chain along the rows, or None."""
@@ -54,9 +70,31 @@ def turned(puzzle):
     return dict(out) if [ch for ch, _ in out] == [chr(k) for k in range(65, 91)] else None
 
 
+def displaced(puzzle):
+    """Whether the preamble has each light displaced to the next line at one bar or more."""
+    return bool(puzzle.get("bars") and DISPLACED.search(puzzle.get("preamble") or ""))
+
+
+def circled(puzzle):
+    """{number: whether it is reversed} of the down lights that are not jumbled where the preamble has every light circle, else None."""
+    said = puzzle.get("preamble") or ""
+    found = JUMBLED.search(said) if puzzle.get("bars") and CIRCLED.search(said) else None
+    return {n: bool(back) for n, back in re.findall(r"(\d+)(\s+rev\.)?", found[1], re.I)} if found else None
+
+
+def way_of(puzzle):
+    """What lays the lights of `puzzle` by the rule its preamble gives, or None."""
+    return next((lays for states, lays in ((chained, chain_paths), (turned, turned_paths), (displaced, displaced_paths), (circled, circled_paths)) if states(puzzle)), None)
+
+
 def stated(puzzle):
     """Whether `puzzle` is a page of one of these rules."""
-    return puzzle.get("openGrid") == {"ownNames": True} and bool(chained(puzzle) or turned(puzzle))
+    return puzzle.get("openGrid") == {"ownNames": True} and bool(way_of(puzzle))
+
+
+def steps(word, run):
+    """The steps of the `alteration` that makes an answer `word` the letters `run` along its squares."""
+    return [{"op": "reversal" if run == word[::-1] else "anagram"}]
 
 
 def leaders(puzzle, told):
@@ -76,10 +114,10 @@ def lay(puzzle, letters, told):
     """({line id: its `path`}, None) of the answers `told` {line id: ANSWER}, one for each line, on a stated() page whose printed
     solution holds `letters` {square: letter}; or (None, why)."""
     lines = [(f"{k}-offgrid", item) for k, item in enumerate(puzzle["offGrid"], 1)]
-    laid, why = (chain_paths if chained(puzzle) else turned_paths)(puzzle, letters, told, lines)
+    laid, why = way_of(puzzle)(puzzle, letters, told, lines)
     if why:
         return None, why
-    for cid, run in laid.items():
+    for cid, run in laid.items() if circled(puzzle) is None else ():     # a circled page's own rule says which lights are jumbled
         if (held := "".join(letters.get(sq, "?") for sq in run)) != told[cid]:
             return None, f"{cid}: {told[cid]} does not read along its squares in the printed solution, which hold {held}"
     return {cid: " ".join(f"{x},{y}" for x, y in run) for cid, run in laid.items()}, None
@@ -221,4 +259,105 @@ def turned_paths(puzzle, letters, told, lines):
     once = [sq for sq in letters if uses[sq] < 2]
     if said and ([sq for sq in once if not uses[sq]] or len(once) != (0 if said[1] else number(said[2]))):
         return None, f"the preamble says \"{said[0]}\", and {len(once)} squares are in fewer than two lights: {sorted(once)[:5]}"
+    return out, None
+
+
+def headed(lines):
+    """[(line id, its line, whether it is a down light)] of a page whose lists are headed Across and Down, or None where one is headed otherwise."""
+    head, out = None, []
+    for cid, item in lines:
+        head = (item.get("heading") or head or "").lower()
+        out.append((cid, item, head == "down"))
+        if head not in ("across", "down"):
+            return None
+    return out
+
+
+def numbered(puzzle):
+    """{printed number: [its squares]}."""
+    out = {}
+    for m in puzzle.get("marked") or ():
+        out.setdefault(m.get("text"), []).append((m["x"], m["y"]))
+    return out
+
+
+def displaced_paths(puzzle, letters, told, lines):
+    """({line id: its squares}, None) on a page of displaced lights, or (None, why)."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if not (named := headed(lines)):
+        return None, "the page's lists are not headed Across and Down"
+    runs = {}       # {(whether down, its first square): its squares}
+    for down, lasts, sides in ((False, cols - 1, "r+"), (True, rows - 1, "b+")):
+        for line in range(cols if down else rows):
+            run = []
+            for k in range(lasts + 1):
+                run.append(x_y := (line, k) if down else (k, line))
+                if k == lasts or puzzle["bars"][x_y[1]][x_y[0]] in sides:
+                    runs[down, run[0]] = run
+                    run = []
+    at, out = numbered(puzzle), {}
+    for cid, item, down in named:
+        if len(starts := at.get(item.get("label"), ())) != 1 or (down, starts[0]) not in runs:
+            return None, f"{cid}: {item.get('label')!r} is no one number that starts a run between bars"
+        found = []
+
+        def go_on(path, moved):
+            held = "".join(letters.get(sq, "?") for sq in path)
+            if not told[cid].startswith(held) or held == told[cid]:
+                if held == told[cid] and moved:
+                    found.append(path)
+                return
+            x, y = path[-1]
+            for side in (0, 1, -1):
+                to = (x + side, y + 1) if down else (x + 1, y + side)
+                if (down, to) in runs:
+                    go_on(path + runs[down, to], moved or bool(side))
+        go_on(runs[down, starts[0]], False)
+        if len(found) != 1:
+            return None, (f"{cid}: {told[cid]} does not read from {item['label']} in the printed solution, displaced at a bar or more" if not found
+                          else f"{cid}: {told[cid]} reads from {item['label']} in more ways than one")
+        out[cid] = found[0]
+    uses = Counter((down, sq) for cid, _, down in named for sq in out[cid])
+    if twice := sorted(key for key, n in uses.items() if n > 1):
+        return None, f"square {twice[0][1]} is in two {'down' if twice[0][0] else 'across'} lights"
+    if left := sorted(key for key, run in runs.items() if len(run) > 1 and (key[0], run[0]) not in uses):
+        return None, f"the run at {left[0][1]} is in no {'down' if left[0][0] else 'across'} light"
+    return out, None
+
+
+def circled_paths(puzzle, letters, told, lines):
+    """({line id: its squares}, None) on a page of circled lights, or (None, why): an across line's are its row, twice over."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if not (named := headed(lines)):
+        return None, "the page's lists are not headed Across and Down"
+    names, at, plain = ((puzzle.get("edgeLabels") or {}).get("left") or {}).get("labels") or [], numbered(puzzle), circled(puzzle)
+    if [item.get("label") for _, item, down in named if not down] != names or len(names) != rows:
+        return None, "the across lines are not one for each letter beside the rows"
+    numbers = [item.get("label") for _, item, down in named if down]
+    if sorted(numbers) != sorted(at) or any(len(squares) != 1 for squares in at.values()) or not plain.keys() <= set(numbers):
+        return None, "the down lines are not one for each number the diagram prints once"
+    starts, out = {squares[0] for squares in at.values()}, {}
+    for cid, item, down in named:
+        word = told[cid]
+        if not down:
+            row = [(x, names.index(item["label"])) for x in range(cols)]
+            held = "".join(letters.get(sq, "?") for sq in row)
+            if len(word) != 2 * cols or word[:cols] != held:
+                return None, f"{cid}: {word[:cols]} does not read from margin to margin in the printed solution, which holds {held}"
+            turns = [k for k in range(1, cols) if held[k:] + held[:k] == word[cols:]]
+            if len(turns) != 1:
+                return None, f"{cid}: {word[cols:]} does not read round the row in one way from another square of it, which holds {held}"
+            out[cid] = row + row[turns[0]:] + row[:turns[0]]
+            continue
+        run = list(at[item["label"]])
+        while puzzle["bars"][run[-1][1]][run[-1][0]] not in "b+" and (to := (run[-1][0], (run[-1][1] + 1) % rows)) not in starts:
+            run.append(to)
+        held, back = "".join(letters.get(sq, "?") for sq in run), plain.get(item["label"])
+        if back is not None and held != (word[::-1] if back else word):
+            return None, f"{cid}: the preamble has {item['label']} {'reversed' if back else 'as it is'}, and {word} does not read so in {held}"
+        if back is None and (held == word or sorted(held) != sorted(word)):
+            return None, f"{cid}: {held} is no jumble of {word}"
+        out[cid] = run
+    if Counter(sq for cid, _, down in named if down for sq in out[cid]) != Counter((x, y) for x in range(cols) for y in range(rows)):
+        return None, "the down lights do not take each square once"
     return out, None
