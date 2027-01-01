@@ -21,8 +21,12 @@ LIST = ROOT / "tools" / "data" / "better_scan.tsv"
 #: The reason of a puzzle set aside for work by hand, not for a better scan.
 BY_HAND = "needs work by hand"
 
+#: How the reason ends of a puzzle no scan held shows: its issue, or its page of it, was found nowhere.
+ELSEWHERE = ": needs another source"
+
 #: One row of LIST: `day` is the puzzle's print date, `scans` the scans judged: a Gale document's id, or another
 #: archive.org edition ("<item>/<edition>"). A BY_HAND row names none.
+#: One ending ELSEWHERE may name none, where no edition of its day is held: any scan of it then ends the setting aside.
 Entry = collections.namedtuple("Entry", "id series reason day scans")
 
 

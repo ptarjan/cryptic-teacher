@@ -140,8 +140,9 @@ def by_hand_is_not_read_again_but_still_filed():
 
 def the_list_loads():
     entries = S.load()
-    check(entries and all(e.day and e.reason and (e.scans or e.reason == S.BY_HAND) for e in entries.values()),
-          "every row names its scan, or needs work by hand")
+    check(entries and all(e.day and e.reason and (e.scans or e.reason == S.BY_HAND or e.reason.endswith(S.ELSEWHERE))
+                          for e in entries.values()),
+          "every row names its scan, or needs work by hand or another source")
     check(S.by_hand("listener", listed(old, hand)) == {933}, "its numbers")
     parked = set(json.loads(scan_queue.FORM_PARKED.read_text(encoding="utf-8")))
     check(not parked & {e.id for e in entries.values() if e.reason == S.BY_HAND}, "one parked for its form is not here")
