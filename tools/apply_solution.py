@@ -92,6 +92,7 @@ import enumeration
 import sharded_table
 import definitions
 import full_squares
+import half_columns
 import preamble_grants
 import preamble_rows
 import puzzle_schema
@@ -202,6 +203,8 @@ def check_geometry(puzzle):
       * checked cells are at least MIN_CHECKED_RATIO of the grid, the floor
         grid_fill applies to a grid we author ourselves. Imported rather than
         restated: one number, whether the grid arrived from a paper or from us.
+        Let off: a round page of radii alone, and a page whose clues each fill
+        half a column, its grid typed alike by two readers (half_columns.read_alike)
 
     A puzzle with `lightPaths` is asked these of its lights turned back into
     plain runs (groups.unturned); where one bends or jumps the rules about runs
@@ -213,7 +216,7 @@ def check_geometry(puzzle):
     model-solve gate has to settle whether the grid is real BEFORE it weighs a
     fill against it — a fill checked against an incoherent grid proves nothing.
     """
-    problems = []
+    problems, filed = [], puzzle
     dims = puzzle.get("dimensions") or {}
     cols, rows = dims.get("cols"), dims.get("rows")
     if not cols or not rows:
@@ -342,7 +345,7 @@ def check_geometry(puzzle):
         ratio = checked / len(lights_at)
         # A round page of radii alone is checked by its circles, and it is the page that says how few of them hold words.
         spokes = (puzzle.get("board") or {}).get("shape") == "round" and all(e["direction"] == "down" for e in placed)
-        if ratio < MIN_CHECKED_RATIO and not spokes:
+        if ratio < MIN_CHECKED_RATIO and not spokes and not half_columns.read_alike(filed):
             problems.append(f"only {ratio:.0%} of the {len(lights_at)} cells are "
                             f"checked, under the {MIN_CHECKED_RATIO:.0%} a grid needs")
     return problems

@@ -48,8 +48,8 @@ import itertools
 import json
 import re
 from itertools import combinations
-from pathlib import Path
 
+import half_columns
 import lettered
 import paired_pages
 import unclued_counts
@@ -57,7 +57,7 @@ from grid_lights import alone
 
 WAYS = ("across", "down")
 METHODS = ("counts", "picture", "solution", "readings")
-RECORD = Path(__file__).resolve().parent / "data" / "settled_grids.tsv"
+RECORD = half_columns.SETTLED
 #: The least share of sides a measured picture must have as the rows do: below it the lattice lies on something else.
 ALIKE = 0.95
 #: The largest share of a page's counts that may be off lights two readers drew alike: more, and it is the grid that is wrong.

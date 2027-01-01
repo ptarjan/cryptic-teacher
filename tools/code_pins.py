@@ -1527,6 +1527,11 @@ STANDS = {
     # reaches through figure_faults alone, for a page with both `drawn` words and a box under its grid. Reasoned, not measured.
     "659d97c931a75a73": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
     "561246486f5bddfd": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    # half_columns.read_alike: apply_solution.check_geometry lets a page of half-columns (Listener 1711) off the share of
+    # crossed squares where two readers' typings of its grid are on record and alike. settled_grid takes its record's path
+    # from there, the same file. Reasoned: only a page whose preamble says half-column is asked, and none has been filed.
+    "65f1e1618570bc94": "b43115edca77cfd8",  # the readKey: laptop_ocr.read_key, warm_first
+    "354dee3384b079a1": "fbe86225abc1efbc",  # file_gale_listener's join_key
 }
 
 

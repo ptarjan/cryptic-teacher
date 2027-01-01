@@ -4,14 +4,22 @@ apposite half-column in the frame; clues 1-32 to the upper half (lines 1-9), and
 The numbers along the top are the upper half-columns', those along the bottom the lower ones', and those at the left the lines'. A
 half-column is a light of all its open squares, the line both halves share among them. The lines the preamble tells of are
 `unclued`. A wrong page is refused: the numbers at each edge have to be those the preamble names, in order, and the counts
-each clue prints have to fill its half-column, which a black square shortens."""
+each clue prints have to fill its half-column, which a black square shortens.
+
+Only the lines the preamble tells of cross such lights, so the page is let off the share of crossed squares a grid needs
+(apply_solution.check_geometry), and only where two readers' typings of the grid are on record and are this one (read_alike)."""
+import hashlib
 import re
+from pathlib import Path
 
 import enumeration
 
 SAYS = re.compile(r"\bEach clue applies to its apposite half-column in the frame; clues (\d+)-(\d+) to the upper half \(lines (\d+)-(\d+)\), "
                   r"and clues (\d+)-(\d+) to the lower half \(lines (\d+)-(\d+)\)")
 LINES = re.compile(r"(?<=[.!?] )Lines? (\d+)(?: and (\d+))? (?!is shared\b)")
+
+#: The grids settled from evidence, which settled_grid.record writes: puzzle, method, share alike, by whom, the files and their hashes, the words.
+SETTLED = Path(__file__).resolve().parent / "data" / "settled_grids.tsv"
 
 
 def said(preamble):
@@ -64,3 +72,17 @@ def faults(puzzle, rows):
     if not why and any(squares(body[key]) != squares(puzzle.get(key)) for key in body):
         why = "the lights are not the half-columns and the lines the preamble tells of"
     return [f"half-columns: {why}"] if why else []
+
+
+def read_alike(puzzle, table=None):
+    """Whether `puzzle` is a right page of half-columns whose grid two readers typed alike: every line SETTLED has of it is two
+    `readings`, and the hash of each one's .grid file is that of the puzzle's own squares."""
+    if not said(puzzle.get("preamble")) or "bars" in puzzle:
+        return False
+    white = {(c["x"], c["y"]) for e in puzzle["entries"] for c in e.get("cells") or ()}
+    wide, high = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    rows = ["".join(".#"[(x, y) not in white] for x in range(wide)) for y in range(high)]
+    own = hashlib.sha256("".join(f"{row}\n" for row in rows).encode()).hexdigest()[:16]
+    lines = [line.split("\t") for line in (table or SETTLED).read_text(encoding="utf-8").splitlines()]
+    held = [(line[1], [proof.split()[-1] for proof in line[4].split(", ")]) for line in lines if line[0] == puzzle.get("id")]
+    return bool(held) and all(one == ("readings", [own, own]) for one in held) and not faults(puzzle, rows)
