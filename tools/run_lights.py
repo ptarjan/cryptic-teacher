@@ -160,9 +160,12 @@ def puzzle_body(lines, edges, rows, preamble, drawn=None):
 
 
 def shared(entries):
-    """Whether two of `entries` in one direction have a square in common and neither lies inside the other."""
-    held = [(e["direction"], {(c["x"], c["y"]) for c in e["cells"]}) for e in entries]
-    return any(way == other and a & b and a - b and b - a for k, (way, a) in enumerate(held) for other, b in held[k + 1:])
+    """Whether two of `entries` along one row, or one column, have a square in common and neither lies inside the other. A run
+    aslant crosses the lights it meets, whatever its `direction` says."""
+    rows = [{(c["x"], c["y"]) for c in e["cells"]} for e in entries]
+    held = [(k, next(iter(a))[k], a) for a in rows for k in (0, 1) if len({c[k] for c in a}) == 1]
+    return any(line[:2] == other[:2] and line[2] & other[2] and line[2] - other[2] and other[2] - line[2]
+               for n, line in enumerate(held) for other in held[n + 1:])
 
 
 def light(number, cells, label, clue):
