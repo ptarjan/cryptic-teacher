@@ -1479,6 +1479,10 @@ STANDS = {
     # of it. Reasoned, not measured.
     "ef8b3b9f158091a8": "9ba6207795d4beb2",  # the readKey: laptop_ocr.read_key, warm_first
     "ad053a2223d565ef": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # Answers that begin at arrows and lose a letter (arrowed_starts, Listener 3647): asked only of an open grid whose preamble says all five
+    # of its sentences, which no other page does, and that page's read and join were filed before. Reasoned, not measured.
+    "57a93b5001efe676": "9ba6207795d4beb2",  # the readKey: laptop_ocr.read_key, warm_first
+    "8782dce63308c955": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

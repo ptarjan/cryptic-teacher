@@ -641,6 +641,11 @@
       "way": {
        "enum": ["batches", "cardinal", "bishops", "isosceles", "chessboard", "courses", "interlock", "pipes", "turns", "tours", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "games", "coordinates", "bends", "walk", "cube", "folds", "cited", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "kings", "chequers", "aslant", "doublemoves"]
       },
+      "arrowed": {
+       "description": "`either` only, where the preamble has entry begin in the arrowed squares and each answer omit one letter (Listener 3647): the quotation, in words, that the squares under the dashed outline begin and the letters omitted, in clue order, end. Written with the printed solution (tools/arrowed_starts.py).",
+       "type": "string",
+       "pattern": "^[A-Z]+( [A-Z]+)+$"
+      },
       "handed": {
        "description": "An answer turns left after each L and right after each R (Listener 3633). Written with the printed solution, as the page leaves the rule to the solver, and alone; each line states its `path` (tools/handed_turns.py).",
        "const": true

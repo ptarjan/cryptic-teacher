@@ -23,6 +23,7 @@ from math import atan2, comb, dist, factorial, gcd, isqrt, log2, pi, prod, sqrt
 from operator import add, mul
 
 import barred_lights
+import arrowed_starts
 import batched_rows
 import built_grid
 import entry_instructions
@@ -6514,6 +6515,8 @@ def faults(puzzle):
                    "with `labelled`")
     if says_first_last(puzzle):
         out.append("openGrid: the preamble says the clues name the squares of their first and last figures: the way is `cited`, with `firstLast`")
+    if arrowed_starts.filed(puzzle):
+        return out or arrowed_starts.faults(puzzle, arrowed_starts.grid_letters(puzzle, parts))
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     if way_of(puzzle) == label_squares.WAY:

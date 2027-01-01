@@ -20,6 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 import arrow_squares
+import arrowed_starts
 import element_symbols
 import enumeration
 import paired_squares
@@ -255,7 +256,8 @@ def problems(puzzle):
     if KEY not in puzzle:
         return out
     squares = puzzle[KEY]
-    meant = [s for s in squares if "slip" not in s]
+    given = arrowed_starts.given(puzzle)      # a star the page prints itself is not one of those its preamble counts
+    meant = [s for s in squares if "slip" not in s and not (s.get("empty") and (s["x"], s["y"]) in given)]
     grants = granted(puzzle)
     printed = prefilled(puzzle)
     unsaid = [s for s in meant if (s["x"], s["y"]) not in printed]

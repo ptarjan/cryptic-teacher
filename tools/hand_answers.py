@@ -169,6 +169,7 @@ from pathlib import Path
 import added_blocks
 import annotation
 import answer_typo
+import arrowed_starts
 import batched_rows
 import index_marks
 import based_lights
@@ -890,6 +891,8 @@ def typed_squares(puzzle, grid):
         rows, multi, why = as_said(puzzle, rows, multi)
         if why:
             return None, why
+    if arrowed_starts.stated(puzzle):
+        return arrowed_starts.typed(puzzle, rows, multi)
     if not multi:
         return rows, None
     if unannounced_signs.KEY in puzzle:
@@ -959,7 +962,7 @@ def typed_grid(puzzle, grids):
     else:
         want = archive.trove_solution_ocr.puzzle_grid(puzzle)
     # drawn blank, and printed black in the solution
-    if black := left_empty(puzzle) if added_blocks.printed(puzzle) else open_grid.blacked(puzzle):
+    if black := left_empty(puzzle) if added_blocks.printed(puzzle) or arrowed_starts.stated(puzzle) else open_grid.blacked(puzzle):
         want = ["".join("#" if (x, y) in black else ch for x, ch in enumerate(row)) for y, row in enumerate(want)]
     if ["".join("#" if ch == "#" else "." for ch in r) for r in rows] != want:
         off = [f"row {i + 1}" for i, w in enumerate(want)
@@ -1441,6 +1444,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if added_blocks.printed(puzzle) and not puzzle.get(full_squares.KEY):    # the solver's blocks are those its solution prints
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in added_blocks.blacks(
                 puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
+        if arrowed_starts.stated(puzzle) and not puzzle.get(full_squares.KEY):      # the star the page prints is in no answer
+            puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for x, y in sorted(arrowed_starts.given(puzzle))]
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
         spelled = None if why else named_by_letters(puzzle, readings)[1]
@@ -1546,10 +1551,19 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if page_rules.circled(puzzle) is not None:
                 solver = told.pop("by", None) or solver
             told = {**page_rules.leaders(puzzle, told), **told} if page_rules.stated(puzzle) else told
+            if arrowed_starts.stated(puzzle):       # the print shows what goes in, and whoever read the clues put each lost letter back
+                quotation, solver = told.pop("quotation", ""), told.pop("by", None) or solver
             if set(told) != asked:
                 out["refused"].append((pid, "--lines does not give an answer for each clue line of an open grid, and for nothing else"))
                 continue
-            if open_grid.barred_track(puzzle):      # its links overlap round the bars' one track: no run between bars is an answer
+            if arrowed_starts.stated(puzzle):       # its arrows say where each answer starts, and the quotation which letter it loses
+                laid, why = arrowed_starts.lay(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
+                    squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])},
+                                               {cid: told[cid] for cid, _ in groups.off_grid(puzzle)}, quotation)
+                entered = {cid: run for cid, (run, _) in (laid or {}).items()}
+                if not why:
+                    puzzle["openGrid"][arrowed_starts.KEY] = quotation
+            elif open_grid.barred_track(puzzle):      # its links overlap round the bars' one track: no run between bars is an answer
                 laid, why = open_grid.track_lines(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])},
                                                   {cid: told[cid] for cid, _ in groups.off_grid(puzzle)})
                 entered, paths = told, paths | (laid or {})
@@ -1659,7 +1673,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if told and "openGrid" in puzzle:
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:
-                    item["alteration"] = {"from": fill_[cid]["from"], "steps": page_rules.steps(told[cid], fill_[cid]["answer"]) if page_rules.stated(puzzle) else [
+                    item["alteration"] = arrowed_starts.alteration(told[cid]) if arrowed_starts.stated(puzzle) else {"from": fill_[cid]["from"], "steps": page_rules.steps(told[cid], fill_[cid]["answer"]) if page_rules.stated(puzzle) else [
                         {"op": "symbol" if unannounced_signs.sign(puzzle) in fill_[cid]["answer"] and unannounced_signs.KEY in puzzle else "reversal"}]}
         for cid, item in groups.off_grid(puzzle):
             if cid in shared:

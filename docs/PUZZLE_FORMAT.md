@@ -1302,6 +1302,13 @@ off across along the rows, then those set off down. Each solved line states its 
 side past each end is crossed by no line, and where the preamble says the bars are symmetrical, the uncrossed sides are
 (`tools/handed_turns.py`; the filer lays the lines out on the bars printed on the solution, `handed_turns.lay`).
 
+`{"way": "either", "arrowed": "BEING A STAR HAS MADE ..."}` (Listener 3647): the clues are in sets, one for each row and column, and a
+set's answers begin at its arrows (`drawn` lines with `arrow`), in clue order. Each answer loses one letter wherever it stands, so a
+solved line's `solution` is the letters that go in and its `alteration.from` the answer, which the clue counts. The key is the whole
+quotation, in capitals, and is written only with the printed solution: the squares under the page's dashed outline begin it and the
+letters lost, in clue order, end it. A star square is a full square holding `STAR`, which an answer takes whole, or two share as
+`ST` and `AR`; the star that the page prints itself (`marked`) is listed as `empty` (`tools/arrowed_starts.py`).
+
 `{"way": "series"}` (Listener 3062): the preamble gives two starting pairs of series that add the previous two digits, and
 overlapping pairs of their digits name squares, read (x, y) and (y, x). The lines, in clue order, use up one of the four chains
 after another. The squares on no chain are as many as the preamble says. Each line states its `path`.
