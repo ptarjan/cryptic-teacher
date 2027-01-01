@@ -2514,10 +2514,15 @@ def crossed_faults(puzzle, letters):
     mines, met = {sq for sq, ch in letters.items() if not ch}, Counter()
     clash = {sq: held for sq, held in letters.items() if len(held) > 1} if conflicts(puzzle) else {}
     dashed, lists = dashed_square(puzzle) if way == "knights" else None, {id(item): list_ for item, list_ in headings(puzzle)}
+    printed = []        # of each line, on a page of free paths, whether its label prints its squares (printed_path)
     for name, item, squares in zip(names, lines, start):
         at = next(iter(squares), None)
         if stated:
             run, word, why = stated_path(puzzle, item, at)
+            page = None if way else printed_path(puzzle, item)
+            if not why and page and [tuple(sq) for sq in run] != page:
+                why = "does not run through the squares its label prints"
+            printed.append(bool(page))
             if way == "mines":
                 off, bumps, turns = (why, [], 0) if why else mined(run, mines, size)
                 why = off
@@ -2565,6 +2570,13 @@ def crossed_faults(puzzle, letters):
     if way == "snooker" and sorted(sq for one in laid for sq, ch in one.items() if len(ch) > 1) != sorted(holes):
         out.append(f"openGrid: {sum(len(ch) > 1 for one in laid for ch in one.values())} shots end in a pocket, and the page says six, "
                    "one in each")
+    beside = []
+    if any(printed) and len(laid) == len(lines) and not clash:     # the page laid these: no choice to price
+        beside = [one for one, page in zip(laid, printed) if page]
+        names, lines, start, laid, told, own, guessed = ([one for one, page in zip(some, printed) if not page]
+                                                         for some in (names, lines, start, laid, told, own, guessed))
+        if not lines:
+            return out
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
     if way in (None, "path") and entry_instructions.stated(puzzle):     # a line whose answer spells its path chose no bend
         own = [bits if (said := entry_instructions.bits(puzzle, item, run)) is None else min(bits, said)
@@ -2582,7 +2594,7 @@ def crossed_faults(puzzle, letters):
     if clash:       # which squares conflict is the fill's choice, and only lines that put one letter there agree
         total += log2(comb(len(letters), len(clash)))
         laid = [{(sq, ch) if sq in clash else sq: ch for sq, ch in one.items()} for one in laid]
-    return out + unproved(names, laid, total, own)
+    return out + unproved(names, laid, total, own, beside)
 
 
 def placings(letters, square, lines, puzzle):
@@ -3219,33 +3231,24 @@ def laid_faults(puzzle, letters):
         out.append(f"openGrid: squares of several letters that no line runs through to show it: {bare[:5]}")
     if out or not any("path" in item for item in loose):
         return out
-    names, told, chosen = [], [], []
+    names, told = [], []
     for item in loose:
         run, word, why = stated_path(puzzle, item, None)
         if not why and any(letters.get(sq) != ch for sq, ch in zip(run, word)):
             why = "does not read along its path"
-        name = f"{item.get('label') or 'a line'} {item['solution']}"
-        page = printed_path(puzzle, item)
-        if not why and page and [tuple(sq) for sq in run] != page:
-            why = "does not run through the squares its label prints"
+        names.append(f"{item.get('label') or 'a line'} {item['solution']}")
+        told.append((run, word, next(iter(run), None)))
         if why:
-            out.append(f"openGrid: {name}: {why}")
-        elif page:
-            laid.append(run)        # the page laid it: no choice to price, and its crossings check the others
-        else:
-            chosen.append(item)
-            names.append(name)
-            told.append((run, word, next(iter(run), None)))
-    loose = chosen
-    if out or not loose:        # nothing the fill chose: nothing to prove
+            out.append(f"openGrid: {names[-1]}: {why}")
+    if out:
         return out
     # lists the page enters by methods of their own (SETS_APART) are priced one by one
     lists = [[id(item) for item in items] for _, items in loose_lists(puzzle)] if SETS_APART.search(preamble_grants.stated(puzzle)) else [
         [id(item) for item in loose]]
-    priced = [path_choices(mine, size) for ids in lists if (mine := [line for item, line in zip(loose, told) if id(item) in ids])]
+    priced = [path_choices([line for item, line in zip(loose, told) if id(item) in ids], size) for ids in lists]
     total, own = sum(bits for bits, _ in priced), [bits for _, each in priced for bits in each]
     # which mark each starts at: a choice of them all together, but of one line alone, told where every other starts, none is left
-    marks = {id(item) for item in starred(puzzle)[0]} & {id(item) for item in loose}
+    marks = {id(item) for item in starred(puzzle)[0]}
     where = [0 if id(item) in marks else log2(len(letters)) for item in loose]      # any other line, at any square
     total += log2(factorial(len(marks))) + log2(len(letters)) * (len(loose) - len(marks))
     return unproved(names, [run for run, _, _ in told], total, [bits + more for bits, more in zip(own, where)], laid)
