@@ -594,6 +594,22 @@ for what, text, d, ans, passes in (
         ("no \"this\"", defence.replace("this", "an"), "an old defence", "GREAVE", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans}))
     check(f"a mid-clue definition of an answer deprived of letters: {what}", ("sits in the middle" in said) != passes)
+# listener-3526 PLACENTA + POLLOCK, entered PLACENTHCK: two clues run together, whose definitions meet mid-clue.
+bridge = "Can't leap off Baby's Bridge to smother fish \u2014 cut back and use a grapple"
+for what, text, d, frm, passes in (
+        ("proves it", bridge, "Baby's Bridge to smother", "PLACENTAPOLLOCK", True),
+        ("the anagram in the second clue", "Use a grapple, cut back fish Baby's Bridge can't leap off", "Baby's Bridge", "POLLOCKPLACENTA", True),
+        ("the definition that no anagram is beside", bridge, "fish", "PLACENTAPOLLOCK", False),
+        ("a definition cut short", bridge, "Bridge to smother", "PLACENTAPOLLOCK", False),
+        ("no indicator", bridge.replace("off", "zinc"), "Baby's Bridge to smother", "PLACENTAPOLLOCK", False),
+        ("other letters", bridge.replace("leap", "jump"), "Baby's Bridge to smother", "PLACENTAPOLLOCK", False),
+        ("the rest no word", bridge, "Baby's Bridge to smother", "PLACENTAPOLLOXK", False),
+        ("an unaltered light", bridge, "Baby's Bridge to smother", None, False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": frm or "PLACENTAPOLLOCK"},
+                                                    froms={"15-across": frm} if frm else ()))
+    check(f"a mid-clue definition where two clues are run together: {what}", ("sits in the middle" in said) != passes)
+    check(f"... and the refusal of an altered light says which to state: {what}",
+          ("two clues run together" in said) == bool(frm and not passes))
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
 import lesson_checks
 real_indicators = lesson_checks._anagram_indicators

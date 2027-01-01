@@ -1077,6 +1077,26 @@ def _lost_beside(answer, before, after):
                for lost, uses in held.items() if 20 * uses >= sum(held.values()) for i in range(len(answer) + 1))
 
 
+def _joined_beside(joined, text, d, spots):
+    """Whether the clue is two clues run together, to two words that `joined` (an altered light's answer before its change) holds
+    end to end, and the definition `d` is the one of its anagram: known words both, one of them six letters or more and made of
+    all the clue's words between its own end and `d` but for a known anagram indicator and links ("Can't leap off Baby's Bridge to
+    smother | fish - cut back and use a grapple" = PLACENTA + POLLOCK, Listener 3526). Both definitions may meet mid-clue then."""
+    lexicon = wordplay._lexicon_words()
+    known = [(joined[:k], joined[k:]) for k in range(3, len(joined) - 2)
+             if joined[:k] in lexicon and joined[k:] in lexicon]
+    for at in spots if known else ():
+        for side, word_at in ((text[:at], 0), (text[at + len(d):], 1)):
+            words = re.findall(r"[a-z]+", side.replace("'", ""))
+            for i, j in itertools.combinations(range(len(words) + 1), 2):
+                run = "".join(words[i:j]).upper()
+                rest = [r for r in (_less_links(words[:i]), _less_links(words[j:])) if r]
+                if (len(run) >= 6 and len(rest) == 1 and " ".join(rest[0]).upper() in _held_indicators("anagram")
+                        and any(run != pair[word_at] and sorted(run) == sorted(pair[word_at]) for pair in known)):
+                    return True
+    return False
+
+
 #: "3 down this hurry years": a clue that opens on another light and goes on to "this", which stands where the answer does.
 SENTENCE_OF = re.compile(r"\s*(\d+)\s*(across|down|ac|dn|a|d)\b\.?\s*this\s*", re.IGNORECASE)
 #: How many clues must have used a definition for the answer before it is taken as one here.
@@ -1390,7 +1410,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
     it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
-    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside), or puts them inside one (_filled_beside), says a word becomes it by losing letters (_lost_beside) or names its own kind (_kind_said), or where the hint on file
+    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside), or puts them inside one (_filled_beside), says a word becomes it by losing letters (_lost_beside) or names its own kind (_kind_said), is two clues to an altered light's two words (_joined_beside), or where the hint on file
     proves the answer and files that definition (hint_proves), or "this" and the definition stand where the answer does in a sentence about another
     light, and the crossings leave no other answer (said_in_place).
 
@@ -1517,7 +1537,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
                     f"verbatim from the clue, wherever it sits in it ({misplaced_owed(puzzle)})")
         elif (_at_an_end(text, d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise))
-              or _past_spoken_label(entry["clue"].get("text", ""), d)):
+              or _past_spoken_label(entry["clue"].get("text", ""), d)
+              or froms.get(eid) and _joined_beside(held_letters(puzzle, froms[eid], normalise), text, d, spots)):
             pass
         elif definition_anywhere(puzzle, eid):
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
@@ -1546,7 +1567,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                    if any(this_clue.THIS.search(text[:i]) for i in spots) else "")
                 + (". If the clue says what is left of the answer once it loses letters (\"If beheaded this room would measure very little\"), "
                    "give that wordplay with the lost letters bare: \"answerIsThis\": \"C +<If beheaded> [measure very little]ELL\""
-                   if eid not in (this or {}) and this_clue.LOSES_WORDS.search(clue) else ""))
+                   if eid not in (this or {}) and this_clue.LOSES_WORDS.search(clue) else "")
+                + (". If the clue is two clues run together, to two words, state the definition that reaches an end of the clue, "
+                   "or the one beside its word's anagram" if froms.get(eid) else ""))
     if traded and asked is None and len(printed_in) == len(traded) and all(printed_in.values()):
         partners = {i: {j for j in at if i in printed_in[j]} for i, at in printed_in.items()}
         problems += [f"{i}: its definition is in the clue of {' or '.join(sorted(printed_in[i]))}, whose own is not in the clue of {i}: "
