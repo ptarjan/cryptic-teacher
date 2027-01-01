@@ -37,8 +37,28 @@
   "model": "opus",
   "date": "2026-12-31",
   "check": "28 entries, 48 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "3-down": {
+    "answer": "SCRAPE",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BROWNCOW",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "LOOS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "symbols": true,
  "entries": [
   {
@@ -53,7 +73,40 @@
     "text": "Disinfectant may be no help",
     "enumeration": "6"
    },
-   "solution": "PHENOL"
+   "solution": "PHENOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disinfectant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 13,
+       "note": "may be suggests another possible form, so the letters can be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no help",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle of germ-killer might turn out to be useless.",
+     "walkthrough": "'May be' looks like idle doubt about the product, but it is an instruction to the solver.",
+     "definitionFit": "Also called carbolic acid, this chemical was the pioneering antiseptic of Victorian surgery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
+   }
   },
   {
    "number": 2,
@@ -67,7 +120,58 @@
     "text": "East window contains New Testament article",
     "enumeration": "8"
    },
-   "solution": "ORIENTAL"
+   "solution": "ORIENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "East",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 12,
+       "note": "contains means holds inside, so one piece has other letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "window",
+       "at": 5,
+       "gives": "ORIEL",
+       "note": "an oriel is a bay window projecting from an upper storey"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New Testament",
+         "at": 21,
+         "gives": "NT"
+        },
+        {
+         "words": "article",
+         "at": 35,
+         "gives": "A",
+         "note": "A is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church's east window displays a passage from the Christian scriptures.",
+     "walkthrough": "'East window' sounds like the stained glass behind a church altar; cut the phrase after its first word. The article is the grammatical kind.",
+     "definitionFit": "East is used as an adjective, describing things from Asia, as in 'the East' meaning the Orient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 3,
@@ -81,7 +185,29 @@
     "text": "Economical way to peel when in trouble",
     "enumeration": "6"
    },
-   "solution": "SCRAPE"
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Economical way to peel",
+      "at": 0,
+      "meaning": "rubbing the skin off a new potato or carrot with a blade wastes less than paring it"
+     },
+     {
+      "text": "trouble",
+      "at": 31,
+      "meaning": "an awkward predicament, as in getting into one through mischief"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one kitchen tip for hard times; split it before 'when' and each part means the same word.",
+     "definitionFit": "Rubbing off only the thinnest skin of a vegetable is thrifty, and the same word is informal for a predicament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,7 +221,46 @@
     "text": "Do what Caesar did to Gaul, in strict English?",
     "enumeration": "7"
    },
-   "solution": "TRISECT"
+   "solution": "TRISECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do what Caesar did to Gaul, in strict English?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Do what Caesar did to Gaul",
+       "at": 0,
+       "note": "Caesar split Gaul up, so the letters are to be broken apart and regrouped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strict",
+       "at": 31
+      },
+      {
+       "words": "English",
+       "at": 38,
+       "gives": "E"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Latin master demands an exact translation of the opening of Caesar's Gallic War.",
+     "walkthrough": "Caesar's Gallic War opens by saying that all Gaul is divided into three parts. The same words tell the solver to break something up, so the whole clue serves as both definition and wordplay.",
+     "definitionFit": "Caesar's book famously begins with Gaul divided into three parts, and this is the precise verb for cutting something into three."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "strict"
+    }
+   }
   },
   {
    "number": 5,
@@ -109,7 +274,60 @@
     "text": "Novelist, coloured one, in singular spirits",
     "enumeration": "8"
    },
-   "solution": "MEREDITH"
+   "solution": "MEREDITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novelist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in means inside, so some letters are placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singular spirits",
+       "at": 27,
+       "gives": "METH",
+       "note": "meths is short for methylated spirits; made singular, it drops its final S"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "coloured",
+         "at": 10,
+         "gives": "RED",
+         "note": "red is an example of a colour"
+        },
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of colour is in an unusually good mood.",
+     "walkthrough": "'Singular spirits' suggests a remarkable mood, but 'singular' is the grammatical term and the spirits are the purple-dyed fuel.",
+     "definitionFit": "George, the Victorian author of The Egoist and The Ordeal of Richard Feverel, wrote fiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +351,66 @@
      }
     ]
    },
-   "solution": "ASITIS"
+   "solution": "ASITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the circumstances",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the South",
+       "at": 28,
+       "note": "in an answer written downwards, south is lower, so the next piece comes below"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 5,
+         "note": "round means surrounding, so one piece goes about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Isle",
+         "at": 0,
+         "gives": "AIT",
+         "note": "an ait is a small island in a river, especially the Thames"
+        },
+        {
+         "words": "the South",
+         "at": 11,
+         "gives": "S",
+         "note": "S is the abbreviation for south"
+        }
+       ]
+      },
+      {
+       "words": "isle",
+       "at": 23,
+       "gives": "IS",
+       "note": "IS is the map abbreviation for an island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sorting out the geography of two southern islands.",
+     "walkthrough": "The clue is for a down answer, so a piece lying to the south is written lower down. The two islands are spelt differently.",
+     "definitionFit": "Both phrases mean taking the situation with its present facts, without any change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circumstances"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +424,39 @@
     "text": "Unique and maybe unchosen",
     "enumeration": "8"
    },
-   "solution": "NONESUCH"
+   "solution": "NONESUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unique",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 11,
+       "note": "maybe suggests one possibility among several, so the letters can take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unchosen",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something one of a kind might still be left unpicked.",
+     "definitionFit": "An old word for a person or thing without equal, and as an adjective it means unrivalled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maybe"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +470,39 @@
     "text": "God has some authority",
     "enumeration": "4"
    },
-   "solution": "THOR"
+   "solution": "THOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 8,
+       "note": "some means only a part is wanted, so look at a stretch of letters within a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "authority",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity holds a certain amount of power.",
+     "definitionFit": "He is the hammer-wielding Norse deity of thunder, after whom Thursday is named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +522,48 @@
      }
     ]
    },
-   "solution": "CORNERSHOP"
+   "solution": "CORNERSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local store",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grain",
+       "at": 16,
+       "gives": "CORN",
+       "note": "corn is a general word for cereal grain"
+      },
+      {
+       "words": "queen's",
+       "at": 26,
+       "gives": "ERS",
+       "note": "ER is Elizabeth Regina, the late British queen, and the possessive adds an S"
+      },
+      {
+       "words": "beer plant",
+       "at": 34,
+       "gives": "HOP",
+       "note": "the hop is the climbing plant that flavours beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neighbourhood warehouse supplies cereal and the royal brewery.",
+     "walkthrough": "'Beer plant' looks like a royal brewery; the plant is one that grows.",
+     "definitionFit": "In Britain this is the small neighbourhood grocer's, often found where two streets meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +577,70 @@
     "text": "Girl with a broken leg getting an opening",
     "enumeration": "6"
    },
-   "solution": "ANGELA"
+   "solution": "ANGELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 23,
+       "note": "getting means receiving, so one piece is joined on to another"
+      },
+      {
+       "text": "opening",
+       "at": 34,
+       "note": "an opening is a beginning, so this piece comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 31
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "broken",
+           "at": 12,
+           "note": "broken means in bits, so the letters are put together in a new arrangement"
+          }
+         ],
+         "parts": [
+          {
+           "words": "leg",
+           "at": 19
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured young woman is offered a job or a lucky chance.",
+     "walkthrough": "'Getting an opening' sounds like landing a job; here it tells you how the answer begins.",
+     "definitionFit": "A woman's name, borne for example by the writer Carter and the actress Lansbury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +660,75 @@
      }
     ]
    },
-   "solution": "SWEETPEA"
+   "solution": "SWEETPEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in means inside, so some letters are placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water",
+       "at": 36,
+       "gives": "SEA",
+       "note": "the sea is a large body of water"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "very small",
+         "at": 8,
+         "gives": "WEE",
+         "note": "wee is a Scottish word for tiny"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leave",
+           "at": 23,
+           "note": "to leave is to go away, so something departs from a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tip",
+           "at": 29
+          },
+          {
+           "words": "1",
+           "at": 21,
+           "gives": "I",
+           "note": "the figure 1 is written as the Roman numeral I"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drops a small gratuity into the water beside a tiny bloom.",
+     "walkthrough": "The tip looks like a gratuity left by 'I', but the figure 1 itself is what does the leaving.",
+     "definitionFit": "It is a fragrant climbing garden plant with pastel blooms, a favourite at English flower shows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +742,39 @@
     "text": "Silly person he has to dress",
     "enumeration": "6"
    },
-   "solution": "CLOTHE"
+   "solution": "CLOTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dress",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silly person",
+       "at": 0,
+       "gives": "CLOT",
+       "note": "a clot is British slang for a fool"
+      },
+      {
+       "words": "he",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish man is obliged to put his clothes on.",
+     "walkthrough": "'He has to dress' wants to be read as one statement; only its last word is the definition.",
+     "definitionFit": "Both verbs mean to put garments on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +794,40 @@
      }
     ]
    },
-   "solution": "CRIESOUT"
+   "solution": "CRIESOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrieks",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "change is an instruction to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is to cure",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new approach is going to put an end to all the screaming.",
+     "walkthrough": "'Change' looks like a noun and the subject of the sentence; it is a command to the solver.",
+     "definitionFit": "Both are present-tense verbs for making a loud, shrill noise, as from pain or alarm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +841,52 @@
     "text": "Never going back to sea? Be retired and give benediction",
     "enumeration": "7"
    },
-   "solution": "EBBLESS"
+   "solution": "EBBLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Never going back to sea?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 28,
+         "note": "retired means withdrawn or gone back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "give benediction",
+       "at": 40,
+       "gives": "BLESS",
+       "note": "to bless is to call down divine favour on someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old sailor is urged to settle ashore and take up holy orders.",
+     "walkthrough": "The sailor is a decoy: what goes back to sea is the tide.",
+     "definitionFit": "A tide that always stayed in would never flow back out to sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +906,30 @@
      }
     ]
    },
-   "solution": "BROWNCOW"
+   "solution": "BROWNCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coloured animal",
+      "at": 0,
+      "meaning": "a farm beast described by the colour of its coat"
+     },
+     {
+      "text": "maybe questioned as to present method",
+      "at": 17,
+      "meaning": "the old elocution phrase begins 'How now', which asks about method (how) at present (now)"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "British elocution pupils practised their vowels on a phrase addressed to this animal. It opens 'How now', literally a question about the present method.",
+     "definitionFit": "It is a farm beast of a particular colour, and the one addressed by 'How now' in the elocution exercise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "method"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +940,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "QC entertains novel boy and French gendeman to low-fat drink",
+    "text": "QC entertains novel boy and French gentleman to low-fat drink",
     "enumeration": "4,4",
     "separators": [
      {
@@ -303,7 +949,60 @@
      }
     ]
    },
-   "solution": "SKIMMILK"
+   "solution": "SKIMMILK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low-fat drink",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entertains",
+       "at": 3,
+       "note": "to entertain is to have someone in as a guest, so one piece takes others inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "QC",
+       "at": 0,
+       "gives": "SILK",
+       "note": "a silk is a Queen's Counsel, a senior British barrister who wears a silk gown"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "novel boy",
+         "at": 14,
+         "gives": "KIM",
+         "note": "Kim is the boy hero of Rudyard Kipling's novel of that name"
+        },
+        {
+         "words": "French gentleman",
+         "at": 28,
+         "gives": "M",
+         "note": "M is the abbreviation for Monsieur"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister treats an unusual lad and a Frenchman to a healthy beverage.",
+     "walkthrough": "'Novel boy' is not an unusual lad but a boy in a novel, by Kipling.",
+     "definitionFit": "It has had the cream removed, leaving very little fat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,6 +1024,41 @@
       "op": "symbol"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pitman, perhaps",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of small stature",
+       "at": 7,
+       "gives": "SHORT",
+       "note": "short describes someone who is not tall"
+      },
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little labourer probably has a job down the mine.",
+     "walkthrough": "The pitman looks like a coal miner, but Sir Isaac Pitman devised a system for taking rapid dictation. The preamble's ampersand replaces the last three letters in the grid.",
+     "definitionFit": "Isaac Pitman's is one well-known system of rapid writing, used by secretaries; 'perhaps' marks it as an example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pitman"
+    }
    }
   },
   {
@@ -345,7 +1079,47 @@
      }
     ]
    },
-   "solution": "ROLLCALL"
+   "solution": "ROLLCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reading of names",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "in an answer written downwards, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some food",
+       "at": 26,
+       "gives": "ROLL",
+       "note": "a roll is a small individual loaf of bread"
+      },
+      {
+       "words": "a visit",
+       "at": 39,
+       "gives": "CALL",
+       "note": "a call is a short visit, as paid by a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going through the guest list hints that a meal will be served during the trip.",
+     "definitionFit": "It is the reading aloud of a list, as at school or in the army, to check who is present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reading"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1133,40 @@
     "text": "Breach I made in Jewish style",
     "enumeration": "7"
    },
-   "solution": "HEBRAIC"
+   "solution": "HEBRAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Jewish style",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 9,
+       "note": "made means constructed, so the letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Breach I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to breaking a rule in a traditional Jewish manner.",
+     "walkthrough": "'I made' reads as a confession, but the two words belong to different parts of the wordplay.",
+     "definitionFit": "The adjective describes what is characteristic of the Hebrews, their language or their culture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1180,41 @@
     "text": "Wrong river in France may have a pretty shell",
     "enumeration": "8"
    },
-   "solution": "TORTOISE"
+   "solution": "TORTOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may have a pretty shell",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wrong",
+       "at": 0,
+       "gives": "TORT",
+       "note": "a tort is a civil wrong in law"
+      },
+      {
+       "words": "river in France",
+       "at": 6,
+       "gives": "OISE",
+       "note": "the Oise is a tributary of the Seine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wrong French river could still yield an attractive seashell.",
+     "walkthrough": "'Wrong' looks like an adjective for the river, but it is a noun from the law.",
+     "definitionFit": "The creature carries a domed, patterned shell, whose name is also given to mottled combs and cats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wrong"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,6 +1236,41 @@
       "op": "symbol"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "M",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "apostrophising",
+       "at": 2,
+       "gives": "THOU",
+       "note": "to apostrophise is to address someone directly, and thou is the old form of address"
+      },
+      {
+       "words": "George",
+       "at": 17,
+       "gives": "SAND",
+       "note": "George Sand was the pen name of a French woman novelist, the lover of Chopin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the secret service is punctuating, or addressing, somebody called George.",
+     "walkthrough": "M suggests the spy chief in James Bond, and 'apostrophising' suggests punctuation; it is really speaking to an absent person. The preamble's ampersand replaces the last three letters in the grid.",
+     "definitionFit": "M is the Roman numeral for ten times a hundred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "apostrophising"
+    }
    }
   },
   {
@@ -409,7 +1285,40 @@
     "text": "Witch-mother of Svengali lit her own candle",
     "enumeration": "6"
    },
-   "solution": "LILITH"
+   "solution": "LILITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Witch-mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 13,
+       "note": "of means belonging to, so look for a run of letters within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Svengali lit her own candle",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sinister hypnotist's mother, a sorceress, provides her own light.",
+     "walkthrough": "Svengali, the hypnotist in George du Maurier's Trilby, is a decoy: the witch-mother belongs to Jewish legend.",
+     "definitionFit": "In Jewish folklore she is Adam's first wife, a night demon and the mother of demons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lit"
+    }
+   }
   },
   {
    "number": 22,
@@ -423,7 +1332,56 @@
     "text": "A lake in Russia or a beast in Los Angeles",
     "enumeration": "6"
    },
-   "solution": "LADOGA"
+   "solution": "LADOGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lake in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means inside, so some letters are placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Los Angeles",
+       "at": 31,
+       "gives": "LA",
+       "note": "LA is the common abbreviation for the Californian city"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20
+        },
+        {
+         "words": "beast",
+         "at": 22,
+         "gives": "DOG",
+         "note": "a dog is an example of a beast"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It might be Russian water or a Californian monster.",
+     "definitionFit": "Lying near St Petersburg, it is the largest lake in Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1401,12 @@
      }
     ]
    },
-   "solution": "TENBOB"
+   "solution": "TENBOB",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Half a sovereign, not the start of 8?'. 'Half a sovereign' defines the answer (ten shillings), but 'not the start of 8' cannot be explained: it gives no letters, no grid entry numbered 8 fits it, and '8' may be a misread character; no scan or web copy was found.",
+    "clue": "Half a sovereign, not the start of 8?",
+    "answer": "TENBOB"
+   }
   },
   {
    "number": 24,
@@ -457,7 +1420,41 @@
     "text": "Grass at home, first of two",
     "enumeration": "8"
    },
-   "solution": "INFORMER"
+   "solution": "INFORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 6,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "first of two",
+       "at": 15,
+       "gives": "FORMER",
+       "note": "the former is the first of two things mentioned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The lawn at one's own house is the better of a pair.",
+     "walkthrough": "'Grass at home' suggests a lawn, but grass is British slang for someone who tells the police.",
+     "definitionFit": "In British slang, a grass is someone who betrays criminals to the police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grass"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1468,41 @@
     "text": "Choral side of French: have I the power?",
     "enumeration": "6"
    },
-   "solution": "DECANI"
+   "solution": "DECANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choral side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 12,
+       "gives": "DE",
+       "note": "de is the French word for 'of'"
+      },
+      {
+       "words": "have I the power",
+       "at": 23,
+       "gives": "CANI",
+       "note": "having the power to do something is being able to, so the question is 'can I?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir argues over who controls its French section.",
+     "walkthrough": "A cathedral choir sits in two facing halves, named in Latin after the dean and the cantor.",
+     "definitionFit": "In a cathedral choir, it is the half that sits on the dean's side, opposite cantoris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 26,
@@ -485,7 +1516,46 @@
     "text": "Communicating in Old English requires disposal of property, telescoped",
     "enumeration": "10"
    },
-   "solution": "HOUSELLING"
+   "solution": "HOUSELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Communicating in Old English",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "telescoped",
+       "at": 60,
+       "note": "telescoped means collapsed into itself, so a repeated pair of letters is written once"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disposal of property",
+       "at": 38,
+       "gives": "HOUSESELLING",
+       "note": "house-selling is what an estate agent does"
+      },
+      {
+       "gives": "SE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Speaking Anglo-Saxon apparently calls for a quick property sale.",
+     "walkthrough": "'Communicating' is not talking but giving Holy Communion, and the word for it is an archaic one.",
+     "definitionFit": "To housel was an old term for administering the Eucharist, so the communicating is the church kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Communicating"
+    }
+   }
   },
   {
    "number": 27,
@@ -499,7 +1569,30 @@
     "text": "Latrines in Flanders",
     "enumeration": "4"
    },
-   "solution": "LOOS"
+   "solution": "LOOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latrines",
+      "at": 0,
+      "meaning": "an informal British word for lavatories, in the plural"
+     },
+     {
+      "text": "in Flanders",
+      "at": 9,
+      "meaning": "a town in French Flanders, the scene of a 1915 battle in the First World War"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase about the trenches. The second half stands for a place, a French mining town where the British fought in 1915.",
+     "definitionFit": "British slang for toilets is also the name of a battlefield town near Lens, in French Flanders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flanders"
+    }
+   }
   }
  ]
 }
