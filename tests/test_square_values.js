@@ -37,6 +37,8 @@ const PUZZLES = {
   { squaresHold: "two digits", looseClues: true, squareLabels: [["A", "C"], ["B", "D"]], offGrid: [{ noAnswer: true, clue: { text: "2A = B" } }] }),
   // Numbers of one digit or two, each as it is, in squares that ordinary lights run through.
   mixed: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 22", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "7/12/21")] },
+  // The same up to 100, the one number of three digits.
+  hundred: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 100", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "100/10/93")] },
   // Terms of expressions in x, each with its sign.
   terms: { id: "test-1", dimensions: { cols: 4, rows: 1 }, numeric: true, squaresHold: "terms in x", entries: [light(1, "across", FOURTEEN.slice(0, 4), "8X4/-12X2/-2X/13")] },
   // Whole numbers and halves, which a page's clues name by their column and row.
@@ -108,6 +110,13 @@ const LOOKS = {
       says("a number that can have no second digit is done at one, 1 and 2 wait for theirs, and 27 begins again: " + typed.join(" ")));
     const said = await ev(`[["7", "12", "21"], ["7", "1", "21"], ["7", "12", ""]].map((row) => { row.forEach((v, x) => { S.cells[0][x].letter = v; S.cells[0][x].wrong = false; }); return checked(); })`);
     assert(said[0].startsWith("All 3") && said[1].startsWith("1 wrong") && said[2].startsWith("All 2 letters in the grid correct so far") && said[2].includes("1 square still blank"), says("a check takes 1 for a number, not for half of 12: " + said.join("|")));
+  },
+  async hundred(ev, says) {
+    await ev(READY);
+    const typed = await ev(`(S.cur = { x: 0, y: 0, dir: "across" }, ["1", "0", "0", "9", "3"].map((k) => { type(k); return S.cells[0].map((c) => c.letter || "").join("/"); }))`);
+    assert(typed.join(" ") === "1// 10// 100// 100/9/ 100/93/", says("10 waits for a third digit and 93 does not: " + typed.join(" ")));
+    const said = await ev(`[["100", "10", "93"], ["10", "10", "93"]].map((row) => { row.forEach((v, x) => { S.cells[0][x].letter = v; S.cells[0][x].wrong = false; }); return checked(); })`);
+    assert(said[0].startsWith("All 3") && said[1].startsWith("1 wrong"), says("a check takes 100 for a number: " + said.join("|")));
   },
   async terms(ev, says, width, media) {
     await ev(READY);

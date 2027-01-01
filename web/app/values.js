@@ -21,7 +21,7 @@ import { S } from "./state.js";
 
   // Whether a number may be of one digit, entered with a 0 before it.
   const fromNought = () => squaresHold() === "00 to 99";
-  // The last number where they go from 1, each as it is ("1 to 22", "1 to 36"), else 0: 1 and 2 are whole and may yet have a second digit.
+  // The last number where they go from 1, each as it is ("1 to 22", "1 to 100"), else 0: 1 and 2 are whole and may yet have a second digit.
   const last = () => Number((/^1 to (\d+)$/.exec(squaresHold()) || [])[1]) || 0;
   // A term, or the start of one: a sign, a number of one digit or two, x and its power.
   const TERM = /^-?([1-9]\d?)?(X[2-9]?)?$/;
@@ -29,7 +29,7 @@ import { S } from "./state.js";
   const HALVES_VALUE = /^(([1-9]\d{0,2})?\u00bd|[1-9]\d{0,2})$/;
   const cardRank = (value) => value.replace(/[CDHS]$/, "");
   // Whether a square's value is whole: until then the cursor stays in it, and a check calls it blank if what is there is right.
-  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsHalves() ? HALVES_VALUE.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? /^[1-9]\d?$/.test(value) && Number(value) <= last() : value.length > 1);
+  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsHalves() ? HALVES_VALUE.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? /^[1-9]\d*$/.test(value) && Number(value) <= last() : value.length > 1);
   // Whether nothing more can be typed in it.
   const fullValue = (value) => (holdsTerms() ? /X\d$/.test(value) : holdsHalves() ? /\u00bd$/.test(value) : wholeValue(value)) && !(last() && Number(value) * 10 <= last());
   // A number once `ch` is typed after it: a stop waits for its 5, and a fourth figure begins another number.

@@ -414,9 +414,9 @@ Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is
 it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
 Where every square takes one value of several characters, the puzzle has `squaresHold` beside `numeric` (`tools/square_values.py`): `"card"`, a playing card, its rank
 and its suit, C, D, H or S ("Solvers should insert the rank and suit of each card", Listeners 2052, 2374, 2813), or `"two digits"`, a number (Listener 2341), or `"00 to 99"`, one
-that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 20"`, which may stand on an `ownNames` page (Listener 1537), or `"1 to 36"` (Listener 1219), or `"terms in x"`, a term of an algebraic
+that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 20"`, which may stand on an `ownNames` page (Listener 1537), or `"1 to 36"` (Listener 1219), or `"1 to 70"`, `"1 to 99"` or `"1 to 100"` (Listeners 1905, 2444, 2084), or `"terms in x"`, a term of an algebraic
 expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822), or `"halves"`, a whole number below a thousand or one with a half, `"106½"`, `"47"`, `"½"` (Listener 2023). A fill always cuts these
-last five with strokes. Its clues are sums, so
+last eight with strokes. Its clues are sums, so
 it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
 and lights that cross give the whole value alike; a fill gives the strokes, or none. The app takes the rank and the suit in either order, by keys of its
 own under the grid, and a check asks for both; a half has a key too, and may be typed ".5". Nothing works the sums out but those of `"halves"`.
@@ -855,8 +855,14 @@ clock patience (Listeners 1667, 1744, 1823): the ring from the outside and the h
 The word-chain that goes round to the centre is the `unclued` rings.
 
 `cardiagram` `{"size": [across, down], "strip": ["10D", ...]}`, a pack laid out in rows and numbered row by row, each card a light of one letter with its own clue, and under it
-a row of boxes, the card the page prints over each in `strip` (Listener 2146). The boxes are `unclued`. Where every light is one square and each square prints its own number, no light is
+a row of boxes, the card the page prints over each in `strip` (Listener 2146). The boxes are `unclued`. Where every light is one square and each square prints its own number or letter, no light is
 part of a longer run, and `oneSquareLights` needs no bars between them.
+
+`lettered`, lettered cells that each hold a different number up to what the preamble says (`squaresHold` `"1 to 70"`, ...), and whose clues are relations of the letters, each a
+`noAnswer` line. Either `{"circles": {"A": [x, y, radius], ...}, "joins": [["A", "c", "b", "J"], ...], "thick": [...]}`, whole circles joined by strokes, each `joins` the letters along one
+straight line and `thick` those drawn heavy (Listeners 1905, 2084), a small circle about one square wide; or `{"rings", "parts", "cells": {"A": [ring in from 0, part clockwise from 1]}, "paths":
+[{"style", "through": ["hub", "X", ...]}], "apart"}`, rings cut in equal parts round a black hub, the first part's middle at the top, with curves drawn through the middles of cells,
+`dashed`, `dotted`, `dash-dot` or of `crosses`, and `apart` the letters that have no cell (Listener 2444). An underlined letter is its letter and U+0332, a name of its own.
 
 `grids` `{"side": 6, "rows": [["1", "2", ...], ["5", ...]]}`, square grids in rows of three, with the numbers beside each row of grids (Listener 3605). The clues are `looseClues` under the page's own
 titles: each of the three under "Row 1" is `among` that row of the three grids, and each of those under "Grid 1" `among` the columns of that grid, with `spare`, on every one of them, how many

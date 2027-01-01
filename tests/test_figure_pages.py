@@ -599,6 +599,29 @@ held("a card printed over two boxes", page("123456", said), {"cardiagram": {**ro
 held("boxes that are not as many as the preamble says", page("123456", said), {"cardiagram": {**row["cardiagram"], "strip": ["10D", "5H", "KC"]}}, "has 3 squares")
 held("cards the page does not say are lights", page("123456", said.replace("numbered light", "playing card")), row, "each card is a light")
 
+# Lettered cells that each hold a number, the clues relations of the letters: circles joined by strokes, and the parts of rings.
+def relations(clues, top="positive integer not greater than 70", labels=()):
+    return {"clues": {k: {"clue": v, "enum": None} for k, v in clues.items()}, "labels": dict(labels), "preamble": f"In each circle is to be placed a different {top}."}
+
+
+under = "a\u0332"
+row = {"lettered": {"circles": {"A": [1, 1, .8], "b": [3, 1, .5], under: [1, 3, .5]}, "joins": [["A", "b"], ["A", under]], "thick": [["A", under]]}}
+typed = relations({"A": f"b, {under};", under: "A, b."}, labels={})
+other = relations({"A": f"b, {under}", "a": "A, b"}, labels={"a": under})
+body, why = lay(typed, row, other)
+check("a letter keyed by itself or by its label is one clue, whatever stop ends it", why is None and [o["label"] for o in body["offGrid"]] == ["A", under], why)
+check("each circle is a light of one square that says its letter", [(cells(e), e["label"]) for e in body["entries"]] == [([(0, 0)], "A"), ([(1, 0)], "b"), ([(2, 0)], under)]
+      and body["squaresHold"] == "1 to 70" and pi.lone_faults(body) == [], body)
+check("the strokes run from rim to rim, the thick ones apart", [(d["width"], d["path"]) for d in body["drawn"]] == [("thin", "M1.80 1.00L2.50 1.00"), ("bar", "M1.00 1.80L1.00 2.50")], body["drawn"])
+held("a clue of a letter with no circle", relations({"A": "b, c"}), row, "no relation of the cells' letters")
+held("numbers up to what no square holds", relations({"A": "b, b"}, "positive integer not greater than 64"), row, "1 to 64")
+held("letters not said to differ", {**typed, "preamble": "Place integers."}, row, "different number")
+rings = {"lettered": {"rings": 2, "parts": 3, "cells": {n: [k // 3, k % 3 + 1] for k, n in enumerate("ABCDEF")}, "apart": ["T"],
+                      "paths": [{"style": style, "through": ["A", "E", "hub"]} for style in ("dashed", "dotted", "dash-dot", "crosses")]}}
+body = passes("the parts of rings", relations({"1": "A = 2B", "2": "T = F + A"}, "integer less than 100"), rings)
+check("rings cut in parts show each is a light by its letter", pi.lone_faults(body) == [] and body["squaresHold"] == "1 to 99" and len(body["drawn"]) == 5, body["drawn"])
+held("a clue of a letter the row does not say stands apart", relations({"1": "A = 2U"}, "integer less than 100"), rings, "no relation")
+
 # Two rows of three grids: the clues under a row's number are for the three grids, those under a grid's title for its columns.
 said = ("In rows 1-4, solvers must determine in which grid to enter the answers. The other two rows contain a quotation.\n"
         "In each of grids 1-6, solvers must determine in which columns to enter one thematic word and the two clued answers.")

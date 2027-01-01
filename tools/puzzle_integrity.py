@@ -1429,8 +1429,8 @@ def lone_faults(puzzle):
     if puzzle.get("lightPaths") == "listed":   # the clue names its square, which no side shuts (Listener 1652)
         return out
     numbered = {(x, y): str(label) for y, row in enumerate(puzzle["squareLabels"]) for x, label in enumerate(row) if label}
-    if lone and len(lone) == len(puzzle["entries"]) and numbered == {(e["position"]["x"], e["position"]["y"]): str(e["number"]) for e in puzzle["entries"]}:
-        return out   # every light is one square and each square prints its own number: none begins a longer run (Listener 2146)
+    if lone and len(lone) == len(puzzle["entries"]) and numbered == {(e["position"]["x"], e["position"]["y"]): str(e.get("label") or e["number"]) for e in puzzle["entries"]}:
+        return out   # every light is one square and each square prints its own number or letter: none begins a longer run (Listeners 2146, 2444)
     run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
     if (puzzle.get("board") or {}).get("shape") == "tiles":   # its cells lie apart or meet as the board says, not as squares do
         run = {(way, (y, x)) for way, (y, x) in lone if tiles.goes_on(puzzle, (x, y), way)}

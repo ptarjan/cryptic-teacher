@@ -125,6 +125,10 @@ refuses("a number past 22", TWENTYTWO, "23 is no number from 1 to 22", held(0, s
 THIRTYSIX = solved({**SUMS, "squaresHold": "1 to 36"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "36"})
 check("a page of 1 to 36 takes its numbers alike", faults(THIRTYSIX) == [] and "FROM 1 TO 36" in "\n".join(solve_packet.figure_board_lines(THIRTYSIX)), faults(THIRTYSIX))
 refuses("a number past 36", THIRTYSIX, "37 is no number from 1 to 36", held(0, solution="37", split="37"))
+for top in (70, 99, 100):
+    upto = solved({**SUMS, "squaresHold": f"1 to {top}"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": str(top)})
+    check(f"a page of 1 to {top} takes its numbers alike", faults(upto) == [] and f"FROM 1 TO {top}" in "\n".join(solve_packet.figure_board_lines(upto)), faults(upto))
+    refuses(f"a number past {top}", upto, f"{top + 1} is no number from 1 to {top}", held(0, solution=str(top + 1), split=str(top + 1)))
 TWENTY = solved({**SUMS, "squaresHold": "1 to 20"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "20"})
 check("a page of 1 to 20 takes its numbers alike", faults(TWENTY) == [] and "FROM 1 TO 20" in "\n".join(solve_packet.figure_board_lines(TWENTY)), faults(TWENTY))
 refuses("a number past 20", TWENTY, "21 is no number from 1 to 20", held(0, solution="21", split="21"))

@@ -5,7 +5,8 @@ A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says 
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
 pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience;
-`cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+`cards`, playing cards dealt on a table; `cardiagram`, numbered cards over a row of boxes; `grids`, square grids in rows of three; `lettered`, lettered
+cells that each hold a number. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -17,6 +18,7 @@ import football
 import groups
 import nets
 import ring_lights
+import square_values
 import tiles
 import two_routes
 import unclued_counts
@@ -1174,13 +1176,123 @@ def grids(clues, preamble, spec, board, size, made):
             "unclued": [{"cells": [{"x": x, "y": y} for x in range(size[0])], "note": "Part of the quotation"} for y in bare]}
 
 
+# --- lettered cells that each hold a number ---------------------------------------------------------------------------
+
+def bands(spec):
+    """(the curves, {name: a point well inside its cell}, the drawn shapes) of `rings` rings, each cut in as many equal parts round a black
+    hub, one part's middle at the top: `cells` is {name: [ring in from 0, part clockwise from 1]}, and each of `paths` runs on through its `through`."""
+    rings, count, wide = spec["rings"], spec["parts"], 0.9
+    far = {name: (rings - ring) * wide for name, (ring, _) in spec["cells"].items()}   # a cell's middle
+    place = lambda out, turn: [round(out * math.sin(math.radians(turn)), 3), round(-out * math.cos(math.radians(turn)), 3)]
+    half = 180 / count
+    lines = [{"circle": [0, 0, round((k + .5) * wide, 3)]} for k in range(rings + 1)]
+    lines.append({"points": [place(.5 * wide, half), place((rings + .5) * wide, half)], "repeat": [{"times": count, "turn": 360 / count, "about": [0, 0]}]})
+    drawn = [{"circle": [0, 0, .5 * wide], "fill": "black"}]
+    for path in spec.get("paths") or ():
+        stops = [(0, None) if name == "hub" else (far[name], (spec["cells"][name][1] - 1) * 360 / count) for name in path["through"]]
+        known = [turn for _, turn in stops if turn is not None]
+        turns = [known[0]]
+        for turn in known[1:]:
+            turns.append(turns[-1] + (turn - turns[-1] + 180) % 360 - 180)
+        if stops[0][1] is None:
+            turns.insert(0, 2 * turns[0] - turns[1])
+        if stops[-1][1] is None:
+            turns.append(2 * turns[-1] - turns[-2])
+        out = [d for d, _ in stops]
+        fine = []
+        for k in range(len(out) - 1):   # a smooth way through the middles, in turn and distance
+            a, b, c, d = out[max(k - 1, 0)], out[k], out[k + 1], out[min(k + 2, len(out) - 1)]
+            for t in (i / 60 for i in range(60)):
+                off = b + (c - a) * t / 2 + (2 * a - 5 * b + 4 * c - d) * t * t / 2 + (3 * b - a - 3 * c + d) * t ** 3 / 2
+                fine.append(place(off, turns[k] + (turns[k + 1] - turns[k]) * t))
+        fine = [q for q in fine if math.hypot(*q) > .5 * wide]
+        drawn.append({"path": dashes(fine, path["style"]), "width": 0.05})
+    return lines, {name: place(far[name], (part - 1) * 360 / count) for name, (_, part) in spec["cells"].items()}, drawn
+
+
+#: The strokes of each kind of line, [length, gap after it] in squares; a cross has two strokes across each other.
+STROKES = {"dashed": [(.28, .14)], "dotted": [(.05, .13)], "dash-dot": [(.3, .1), (.05, .1)], "crosses": [(0, .2)]}
+
+
+def dashes(line, style):
+    """An SVG path of the strokes of a broken line."""
+    at, walked = [0.0], 0.0
+    for a, b in itertools.pairwise(line):
+        walked += math.dist(a, b)
+        at.append(walked)
+
+    def point(s):
+        k = next((k for k in range(1, len(at)) if at[k] >= s), len(at) - 1)
+        t = (s - at[k - 1]) / ((at[k] - at[k - 1]) or 1)
+        return [line[k - 1][i] + (line[k][i] - line[k - 1][i]) * t for i in (0, 1)]
+    out, s, strokes = [], 0.0, itertools.cycle(STROKES[style])
+    while s < walked:
+        long, gap = next(strokes)
+        if style == "crosses":
+            x, y = point(s)
+            out += [[(x - .05, y - .05), (x + .05, y + .05)], [(x - .05, y + .05), (x + .05, y - .05)]]
+        else:
+            out.append([point(s), point(min(s + long, walked))])
+        s += long + gap
+    return " ".join(f"M{a[0]:.2f} {a[1]:.2f}L{b[0]:.2f} {b[1]:.2f}" for a, b in out)
+
+
+def lettered_typing(t):
+    """A reader's typing with each clue under its letter as the page prints it, an underlined letter its own name, and without the stop or
+    semicolon that ends it in the page's list."""
+    labels = t.get("labels") or {}
+    return {**t, "labels": {}, "clues": {labels.get(k) or k: {**c, "clue": (c.get("clue") or "").strip().rstrip(";.")} for k, c in t["clues"].items()}}
+
+
+def lettered_board(spec):
+    """Cells that each have a letter and hold a number: `circles`, {name: [x, y, radius]}, with the `joins` between them, each the names along
+    one straight stroke, and those drawn `thick`; or the parts of rings (`bands`)."""
+    if "circles" in spec:
+        at = spec["circles"]
+        lines, inside = [{"circle": at[name]} for name in at], {name: at[name][:2] for name in at}
+        parts = {}
+        for run in spec["joins"]:
+            for pair in itertools.pairwise(run):
+                (ax, ay, ar), (bx, by, br) = (at[name] for name in pair)
+                far = math.dist((ax, ay), (bx, by))
+                ends = [(ax + (bx - ax) * ar / far, ay + (by - ay) * ar / far), (bx - (bx - ax) * br / far, by - (by - ay) * br / far)]
+                thick = any(set(pair) <= set(other) for other in spec.get("thick") or ())
+                parts.setdefault(thick, []).append("M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in ends))
+        drawn = [{"path": " ".join(path), "width": "bar" if thick else "thin"} for thick, path in sorted(parts.items())]
+    else:
+        lines, inside, drawn = bands(spec)
+    cols = next(n for n in range(math.isqrt(len(inside) - 1) + 1, len(inside) + 1) if len(inside) % n == 0)
+    cells = [{"at": [n % cols, n // cols], "in": q} for n, q in enumerate(inside.values())]
+    return {"curves": lines, "cells": cells}, [cols, len(inside) // cols], {"names": list(inside), "drawn": drawn}
+
+
+def lettered(clues, preamble, spec, board, size, made):
+    """A number in each lettered cell, its clues relations of the letters, none of them for a light (Listeners 1905, 2084, 2444)."""
+    top = re.search(r"\binteger\s+not\s+greater\s+than\s+(\d+)|\bnumber,\s+not\s+greater\s+than\s+(\d+)|\binteger\s+less\s+than\s+(\d+)", preamble)
+    if not top or not re.search(r"\bdifferent\s+(?:positive\s+)?(?:integer|number)\b", preamble):
+        raise Held("the preamble does not say that each letter is a different number, and up to what")
+    holds = f"1 to {int(top[1] or top[2] or 0) or int(top[3]) - 1}"
+    if holds not in square_values.VALUES:
+        raise Held(f"no square holds a number from {holds} (tools/square_values.py)")
+    names, (cols, rows) = made["names"], size
+    known = {*names, *(spec.get("apart") or ())}   # a letter that has no cell, its number a total
+    for name, (text, count) in clues.items():
+        said = set(re.findall("[A-Za-z]\u0332?", text)) | ({name} if "=" not in text else set())
+        if count or not said or said - known:
+            raise Held(f"clue {name} is no relation of the cells' letters")
+    return {"numeric": True, "squaresHold": holds, "oneSquareLights": True, "looseClues": True, "drawn": made["drawn"],
+            "squareLabels": [names[y * cols:(y + 1) * cols] for y in range(rows)],
+            "entries": [light(n + 1, "across", [(n % cols, n // cols)], {"lines": []}, label=name) for n, name in enumerate(names)],
+            "offGrid": [{"label": name, "noAnswer": True, "clue": worded(clue)} for name, clue in clues.items()]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
            "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
            "dial": (dial_board, dial), "cardiagram": (cardiagram_board, cardiagram), "grids": (grids_board, grids),
-           "wall": (wall_board, wall),
+           "wall": (wall_board, wall), "lettered": (lettered_board, lettered),
            "cards": (cards_board, cards)}
 
 

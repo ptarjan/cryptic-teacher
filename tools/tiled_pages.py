@@ -33,7 +33,7 @@ import tiles
 #: The boards of reel_boards.py, by the key a row types each as, and what `startHidden` says of its lights beside the way round.
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
 #: The figures of figure_pages.py, by the key a row names each by.
-FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches", "football", "globe", "hexagram", "dial", "wall", "cards", "cardiagram", "grids")
+FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches", "football", "globe", "hexagram", "dial", "wall", "cards", "cardiagram", "grids", "lettered")
 READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", "boxes", "ways", "circles", "cubes", "icosahedron", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}
@@ -757,6 +757,8 @@ def tiled_puzzle(typed, grid, pid=None):
         typed = {name: figure_pages.globe_typing(t) for name, t in typed.items()}
     if "cards" in grid:
         typed = {name: figure_pages.cards_typing(t) for name, t in typed.items()}
+    if "lettered" in grid:
+        typed = {name: figure_pages.lettered_typing(t) for name, t in typed.items()}
     said = {name: without_headings(t["preamble"], grid.get("rounds") or grid.get("headings") or ()) for name, t in typed.items() if t.get("preamble")}
     preamble = grid.get("preamble") or file_typed_pages.preamble_of(None, said)[0]
     if not preamble:
