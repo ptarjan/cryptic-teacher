@@ -29,8 +29,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "36 entries, 86 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "FLIGHTS",
+    "sure": 93,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "NEWS",
+    "sure": 93,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "CALLER",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "IMAGES",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +71,30 @@
    "clue": {
     "text": "Flies — and what flies make?",
     "enumeration": "7"
+   },
+   "solution": "FLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flies",
+      "at": 0,
+      "meaning": "a verb used by wildfowlers: birds passing over in flocks"
+     },
+     {
+      "text": "what flies make",
+      "at": 12,
+      "meaning": "the journeys a winged insect takes through the air"
+     }
+    ],
+    "explanation": {
+     "surface": "Insects are on show, and we are asked what they produce.",
+     "walkthrough": "The first 'Flies' looks like a plural insect but works as a verb, a wildfowling term for birds moving in flocks.",
+     "definitionFit": "Wildfowl passing over in flocks are said to do this, and it is also the noun for an insect's trips through the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flies"
+    }
    }
   },
   {
@@ -56,6 +108,40 @@
    "clue": {
     "text": "Daisy — for one — is left or, if not, badly treated",
     "enumeration": "6"
+   },
+   "solution": "FLORET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daisy — for one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if not, badly treated",
+       "at": 30,
+       "note": "bad treatment knocks things about, so the letters end up in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left or",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Daisy has been abandoned, or else mistreated.",
+     "walkthrough": "'Daisy' looks like a girl's name, but she is a flower. The fodder is 'left or', with no comma.",
+     "definitionFit": "Each tiny flower making up the head of a composite plant such as this one has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Daisy"
+    }
    }
   },
   {
@@ -69,6 +155,48 @@
    "clue": {
     "text": "One coming in after the proper time must be woolly!",
     "enumeration": "6"
+   },
+   "solution": "LANATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woolly",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 4,
+       "note": "coming in is entering, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "after the proper time",
+       "at": 14,
+       "gives": "LATE",
+       "note": "late means after the due time"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anybody who turns up behind schedule is bound to be muddled.",
+     "walkthrough": "'Woolly' suggests muddled thinking, but it is meant literally.",
+     "definitionFit": "It is a botanist's adjective for leaves covered with soft, fleecy hairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "woolly"
+    }
    }
   },
   {
@@ -82,6 +210,58 @@
    "clue": {
     "text": "No real chemist — not a good one anyhow — is concerned with alchemy",
     "enumeration": "10"
+   },
+   "solution": "HERMETICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is concerned with alchemy",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyhow",
+       "at": 33,
+       "note": "anyhow means in a careless fashion, so the letters fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 18,
+         "note": "not rules something out, so it is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real chemist",
+         "at": 3
+        },
+        {
+         "words": "a good one",
+         "at": 22,
+         "gives": "S",
+         "note": "a good person is a saint, abbreviated to S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An incompetent scientist is dabbling in turning lead into gold.",
+     "walkthrough": "'No' at the start only reinforces the later 'not': both say the 'good one', a saint, is missing.",
+     "definitionFit": "Alchemists revered the legendary Hermes Trismegistus, and the adjective for their art comes from him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -95,6 +275,41 @@
    "clue": {
     "text": "Three to one in France is three in one here",
     "enumeration": "6"
+   },
+   "solution": "TRIUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "three in one here",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Three",
+       "at": 0,
+       "gives": "TRI",
+       "note": "tri is the prefix meaning three"
+      },
+      {
+       "words": "one in France",
+       "at": 9,
+       "gives": "UNE",
+       "note": "une is the French feminine word for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French result of three goals to one is being reported.",
+     "walkthrough": "'Three to one' looks like a score or betting odds.",
+     "definitionFit": "It describes the Christian Trinity: a trio of persons forming a single God."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -108,6 +323,50 @@
    "clue": {
     "text": "It's deplorable and it's iniquitous — but he is cruel",
     "enumeration": "6"
+   },
+   "solution": "SADIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is cruel",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deplorable",
+       "at": 5,
+       "gives": "SAD",
+       "note": "sad can mean deplorable, as in a sad state of affairs"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "iniquitous",
+         "at": 25,
+         "note": "iniquitous means wicked or wrong, so the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's conduct is being condemned as shameful and wicked.",
+     "definitionFit": "Such a person takes pleasure in inflicting pain on others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iniquitous"
+    }
    }
   },
   {
@@ -121,6 +380,40 @@
    "clue": {
     "text": "This was antique — so I can't make it now",
     "enumeration": "5"
+   },
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This was antique",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it now",
+       "at": 30,
+       "note": "to make something is to construct it, so the letters are built into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can't",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody regrets that an old-fashioned piece can no longer be produced.",
+     "walkthrough": "'Was' matters in the definition: it points to a spelling no longer used in that sense.",
+     "definitionFit": "It is an archaic spelling of the adjective for something very old, hence the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -134,6 +427,33 @@
    "clue": {
     "text": "Report of something one had not heard before",
     "enumeration": "4"
+   },
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report of something one had not heard before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Report of something one had not heard before",
+       "at": 0,
+       "note": "a report may be a bang, but here it is information that is fresh to whoever receives it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unfamiliar bang is ringing in someone's ears.",
+     "definitionFit": "Fresh information about recent events is, by its nature, a report one has not already received."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
    }
   },
   {
@@ -147,6 +467,60 @@
    "clue": {
     "text": "You want light? That's unfortunate — you sound to need me",
     "enumeration": "6"
+   },
+   "solution": "ILLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You want light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unfortunate",
+       "at": 23,
+       "gives": "ILL",
+       "note": "ill can mean unlucky, as in ill fortune"
+      },
+      {
+       "op": "homophone",
+       "spelt": "U",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 41,
+         "note": "sound tells you to take a word by ear, not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 37,
+         "gives": "YOU",
+         "note": "the pronoun, to be taken by ear"
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 55,
+       "gives": "ME",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker in the dark offers to help a person who cannot see.",
+     "walkthrough": "The definition is an instruction of sorts: what someone wanting light would ask you to do.",
+     "definitionFit": "It is a poetic verb for making things bright, which is what someone in the dark wants done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -160,6 +534,30 @@
    "clue": {
     "text": "He rings up on the telephone when he's fresh!",
     "enumeration": "6"
+   },
+   "solution": "CALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He rings up on the telephone",
+      "at": 0,
+      "meaning": "a person who makes a phone call"
+     },
+     {
+      "text": "fresh",
+      "at": 39,
+      "meaning": "a Scots and northern English adjective used of cool air or newly caught fish"
+     }
+    ],
+    "explanation": {
+     "surface": "A man gets cheeky whenever he makes a phone call.",
+     "walkthrough": "'Fresh' suggests cheeky, but here it is a dialect adjective, especially Scots, for fish just caught.",
+     "definitionFit": "One sense is a person on the phone; the other is a Scots word for cool, or newly caught."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    }
    }
   },
   {
@@ -173,6 +571,40 @@
    "clue": {
     "text": "When a business collapses it shows it's a failure",
     "enumeration": "5"
+   },
+   "solution": "LAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a failure",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it shows",
+       "at": 26,
+       "note": "showing is putting on view, so the clue's own words display the letters in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "When a business collapses",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company going under is proof that it did not succeed.",
+     "walkthrough": "'Collapses' looks like an anagram signal, but nothing needs rearranging.",
+     "definitionFit": "A slip or falling-off, such as a moment's loss of memory or standards, is one kind of failing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collapses"
+    }
    }
   },
   {
@@ -186,6 +618,41 @@
    "clue": {
     "text": "In a harangue one has to speak at length",
     "enumeration": "8"
+   },
+   "solution": "PERORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to speak at length",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In a",
+       "at": 0,
+       "gives": "PER",
+       "note": "per means in a or for each, as in miles per hour"
+      },
+      {
+       "words": "harangue",
+       "at": 5,
+       "gives": "ORATE",
+       "note": "to harangue is to orate, or make a speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anybody delivering a tirade is obliged to go on for a long time.",
+     "walkthrough": "'Harangue' reads as a noun on the surface but gives its piece as a verb.",
+     "definitionFit": "It means to make a long formal speech, or to bring one to its rhetorical conclusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harangue"
+    }
    }
   },
   {
@@ -199,6 +666,40 @@
    "clue": {
     "text": "A small room — one in the inner part of a temple",
     "enumeration": "5"
+   },
+   "solution": "CELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the inner part of a temple",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A small room",
+       "at": 0,
+       "gives": "CELL",
+       "note": "a cell is a little room, as in a monastery or prison"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "A",
+       "note": "one is the indefinite article a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny chamber lies deep within a place of worship.",
+     "definitionFit": "It is the architectural term for the enclosed inner chamber of a classical sanctuary, where the god's statue stood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -212,6 +713,41 @@
    "clue": {
     "text": "A married woman will have issue out of gaol",
     "enumeration": "9"
+   },
+   "solution": "BRIDEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaol",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A married woman",
+       "at": 0,
+       "gives": "BRIDE",
+       "note": "a bride is a woman newly married"
+      },
+      {
+       "words": "issue",
+       "at": 26,
+       "gives": "WELL",
+       "note": "to issue is to well, or pour forth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wife is going to give birth after her release from prison.",
+     "walkthrough": "'Issue' suggests children, but here it is a verb for liquid pouring out. 'Gaol' is the older British spelling of jail.",
+     "definitionFit": "It was a London house of correction, and its name became a general word for any prison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -225,6 +761,50 @@
    "clue": {
     "text": "Effective end to weakness is due to the science of power",
     "enumeration": "10"
+   },
+   "solution": "ENERGETICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the science of power",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Effective",
+       "at": 0,
+       "gives": "ENERGETIC",
+       "note": "energetic can mean active and forceful in producing results"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end to",
+         "at": 10,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weakness",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Physics has found a cure for feebleness.",
+     "definitionFit": "It is the branch of physics dealing with how work and heat are produced and transformed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -238,6 +818,40 @@
    "clue": {
     "text": "For a reporter to publicise this is very unusual",
     "enumeration": "4"
+   },
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very unusual",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to publicise",
+       "at": 15,
+       "note": "to publicise is to bring into the open, so the letters are revealed within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "For a reporter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist would hardly ever give this story any publicity.",
+     "walkthrough": "'Publicise' tempts you towards AIR and a sound-alike, but nothing in the clue needs to be heard.",
+     "definitionFit": "Something seldom met with is out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "publicise"
+    }
    }
   },
   {
@@ -251,6 +865,50 @@
    "clue": {
     "text": "A vital mixture which is required at the time of washing",
     "enumeration": "8"
+   },
+   "solution": "LAVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "washing",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 8,
+         "note": "a mixture is a blend, so the letters are stirred together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A vital",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "at the time of",
+       "at": 34,
+       "gives": "ON",
+       "note": "on can mean at the time of, as in on arrival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some essential blend of soaps is needed on laundry day.",
+     "definitionFit": "It is a formal word for the act of cleansing with water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vital"
+    }
    }
   },
   {
@@ -264,6 +922,47 @@
    "clue": {
     "text": "This spell begins with a direction previously mentioned",
     "enumeration": "10"
+   },
+   "solution": "OPENSESAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This spell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "begins",
+       "at": 11,
+       "gives": "OPEN",
+       "note": "to begin is to open, as a play may; the clue uses the verb in the form that fits its sentence"
+      },
+      {
+       "words": "a direction",
+       "at": 23,
+       "gives": "SE",
+       "note": "SE is the abbreviation for south-east"
+      },
+      {
+       "words": "previously mentioned",
+       "at": 35,
+       "gives": "SAME",
+       "note": "the same is the person or thing just referred to, as in legal language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magic formula starts with an instruction that was given earlier.",
+     "walkthrough": "'Direction' looks like an instruction but is a compass point.",
+     "definitionFit": "It is the magic phrase that moves the door of the robbers' cave in the tale of Ali Baba."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -277,6 +976,48 @@
    "clue": {
     "text": "Smooth and round back in a wig",
     "enumeration": "6"
+   },
+   "solution": "TERETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smooth and round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in tells you that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wig",
+       "at": 25,
+       "gives": "TETE",
+       "note": "a tete is an old word for a woman's elaborate wig or dressed hair"
+      },
+      {
+       "words": "back",
+       "at": 17,
+       "gives": "RE",
+       "note": "re is a prefix meaning back, as in return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hairpiece is sleek and curved at the rear.",
+     "walkthrough": "'Back' looks like a reversal signal, but it is a meaning to be translated.",
+     "definitionFit": "It is a botanist's adjective for a stem that is cylindrical, tapering and without ridges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -290,6 +1031,46 @@
    "clue": {
     "text": "Was finding and keeping it — however briefly — right throughout?",
     "enumeration": "6"
+   },
+   "solution": "TROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was finding and keeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it — however briefly",
+       "at": 24,
+       "gives": "T",
+       "note": "it is cut to 't in old or poetic contractions such as 'twas"
+      },
+      {
+       "words": "right",
+       "at": 47,
+       "gives": "R"
+      },
+      {
+       "words": "throughout",
+       "at": 53,
+       "gives": "OVER",
+       "note": "over can mean all through, as in over the weekend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether holding on to a find, even for a moment, was always proper.",
+     "walkthrough": "'Was' signals an old legal sense: the word later named the court action to recover the value of goods wrongly kept.",
+     "definitionFit": "In law it originally meant coming upon goods and holding on to them without buying them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -303,6 +1084,51 @@
    "clue": {
     "text": "Though capable of combining with radicals — I'd turn morose",
     "enumeration": "6"
+   },
+   "solution": "DIACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though capable of combining with radicals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 48,
+         "note": "to turn is to go about and face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 44
+        }
+       ]
+      },
+      {
+       "words": "morose",
+       "at": 53,
+       "gives": "ACID",
+       "note": "a morose manner is a sour or acid one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who could team up with political extremists would become gloomy.",
+     "walkthrough": "'Radicals' are chemical groups, not political extremists.",
+     "definitionFit": "In chemistry it describes a base able to unite with two hydrogen-bearing radicals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "radicals"
+    }
    }
   },
   {
@@ -316,6 +1142,40 @@
    "clue": {
     "text": "Ends which are sad — the result is anyhow",
     "enumeration": "6"
+   },
+   "solution": "DEATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result is anyhow",
+       "at": 25,
+       "note": "anyhow means in a haphazard manner, so the letters come out in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sad — the",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unhappy conclusions come about whatever one does.",
+     "walkthrough": "The fodder runs across the dash, which the surface uses to keep its two words apart.",
+     "definitionFit": "These are the final moments of lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anyhow"
+    }
    }
   },
   {
@@ -329,6 +1189,35 @@
    "clue": {
     "text": "Board which was aboard!",
     "enumeration": "6"
+   },
+   "solution": "INSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN SHIP",
+     "parts": [
+      {
+       "words": "was aboard",
+       "at": 12,
+       "note": "someone aboard is within a seagoing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plank was carried on a vessel.",
+     "walkthrough": "'Board' looks like a plank but is a verb. The word is an old one, found in Shakespeare.",
+     "definitionFit": "It is an obsolete verb for putting or going on to a vessel, as passengers do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
    }
   },
   {
@@ -342,6 +1231,53 @@
    "clue": {
     "text": "The English get strung up? That's mean!",
     "enumeration": "6"
+   },
+   "solution": "DENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 23,
+         "note": "in a down clue up means climbing the grid, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strung",
+         "at": 16,
+         "gives": "TONED",
+         "note": "strung can mean toned, braced to a certain tension"
+        }
+       ]
+      },
+      {
+       "words": "The English",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hanging the people of England would be a nasty thing to do.",
+     "walkthrough": "'Strung up' looks like one phrase about hanging; split it, and only 'up' is an instruction. 'Mean' is a verb.",
+     "definitionFit": "To stand for or signify something is to mean it, as a symbol does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
@@ -355,6 +1291,40 @@
    "clue": {
     "text": "South African lizard which is also found in Guiana",
     "enumeration": "6"
+   },
+   "solution": "IGUANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "South African lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 35,
+       "note": "what is found in a word is got by searching its letters and setting them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Guiana",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reptile from one continent turns up on another too.",
+     "walkthrough": "The animal is best known from South America, but dictionaries record the name for a monitor lizard in South Africa.",
+     "definitionFit": "The name of the large American reptile is also applied in South Africa to a monitor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -368,6 +1338,29 @@
    "clue": {
     "text": "Pictures as seen in mirrors",
     "enumeration": "6"
+   },
+   "solution": "IMAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictures",
+      "at": 0,
+      "meaning": "likenesses, whether painted, carved or photographed"
+     },
+     {
+      "text": "seen in mirrors",
+      "at": 12,
+      "meaning": "the reflections that appear in a looking-glass"
+     }
+    ],
+    "explanation": {
+     "surface": "Paintings are being viewed by way of their reflections.",
+     "definitionFit": "Painted or photographed likenesses share this name with the reflections in a looking-glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pictures"
+    }
    }
   },
   {
@@ -381,6 +1374,58 @@
    "clue": {
     "text": "Purely intellectual — nice too, lacking nothing that needs changing",
     "enumeration": "6"
+   },
+   "solution": "NOETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purely intellectual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that needs changing",
+       "at": 48,
+       "note": "changing means altering, so the order of the letters must be altered"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking",
+         "at": 32,
+         "note": "to lack something is to be without it, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice too",
+         "at": 22
+        },
+        {
+         "words": "nothing",
+         "at": 40,
+         "gives": "O",
+         "note": "nothing is nought, which looks like the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cerebral and pleasant person has everything and should stay as they are.",
+     "walkthrough": "'Lacking nothing' sounds like having everything, but here nothing is the very thing that goes missing.",
+     "definitionFit": "From the Greek for mind, it describes what belongs to or arises from reason alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -394,6 +1439,49 @@
    "clue": {
     "text": "This is a short dagger or a kind of lance",
     "enumeration": "6"
+   },
+   "solution": "ANLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is a short dagger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "kind of",
+         "at": 28,
+         "note": "a kind of something is a variety of it, so the letters appear in a varied form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lance",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapons expert hesitates between a stabbing blade and a spear.",
+     "walkthrough": "'Lance' looks like a second description of the weapon, but it is there for its letters.",
+     "definitionFit": "It is a medieval two-edged weapon with a tapering blade, worn at the belt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lance"
+    }
    }
   },
   {
@@ -407,6 +1495,66 @@
    "clue": {
     "text": "It's perhaps ten to one against mortar being used to make a drawer!",
     "enumeration": "10"
+   },
+   "solution": "ENTICEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drawer",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 24,
+       "note": "against can mean right next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 5,
+         "note": "perhaps suggests other possibilities, so the letters may be taken in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 13,
+         "note": "the word itself is the material to be worked on"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "mortar",
+       "at": 32,
+       "gives": "CEMENT",
+       "note": "cement is a bonding material, used loosely for the mortar between bricks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The odds are that no builder would use mortar for a piece of furniture.",
+     "walkthrough": "'Ten to one against' looks like betting odds, and 'drawer' like furniture; here a drawer is something that draws.",
+     "definitionFit": "A lure draws people in, so it can be called something that draws."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
    }
   },
   {
@@ -420,6 +1568,50 @@
    "clue": {
     "text": "The front of a cuff is removed to make a bow",
     "enumeration": "4"
+   },
+   "solution": "LOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bow",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The front of",
+       "at": 0,
+       "note": "the front of a word is its opening letter"
+      },
+      {
+       "text": "is removed",
+       "at": 20,
+       "note": "what is removed is taken away from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cuff",
+       "at": 13,
+       "gives": "CLOUT",
+       "note": "a clout is a blow with the hand, as a cuff is"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor cuts away part of a sleeve to make a decorative knot.",
+     "walkthrough": "The sleeve and the ribbon are both decoys: the 'cuff' is a slap and the 'bow' is a bending of the body.",
+     "definitionFit": "It is an old word, chiefly a verb, for bending low or making an obeisance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cuff"
+    }
    }
   },
   {
@@ -433,6 +1625,12 @@
    "clue": {
     "text": "This line makes a sound impression",
     "enumeration": "4"
+   },
+   "solution": "NIEL",
+   "annotationWithheld": {
+    "why": "This line makes a sound impression: 'line' rearranged fits every crossing as NIEL, but no meaning of 'a sound impression' or 'impression' could be confirmed for that word, so the definition is unproved",
+    "clue": "This line makes a sound impression",
+    "answer": "NIEL"
    }
   },
   {
@@ -446,6 +1644,47 @@
    "clue": {
     "text": "God — with reason — is divine",
     "enumeration": "9"
+   },
+   "solution": "THEOLOGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divine",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "with joins one thing to another, so the pieces sit together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "God",
+       "at": 0,
+       "gives": "THEO",
+       "note": "theo is the combining form meaning god, from Greek"
+      },
+      {
+       "words": "reason",
+       "at": 11,
+       "gives": "LOGIC",
+       "note": "logic is the science or use of reasoning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity who is also rational is worthy of worship.",
+     "definitionFit": "It is an adjective for matters relating to the study of God and religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
    }
   },
   {
@@ -459,6 +1698,48 @@
    "clue": {
     "text": "It's an imposition — taking in the Italian — it causes depression",
     "enumeration": "5"
+   },
+   "solution": "HILUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depression",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 21,
+       "note": "taking something in is admitting it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an imposition",
+       "at": 5,
+       "gives": "HUM",
+       "note": "hum is an old slang word for a hoax or imposture"
+      },
+      {
+       "words": "the Italian",
+       "at": 31,
+       "gives": "IL",
+       "note": "il is an Italian word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Giving a home to the man from Italy is a burden that lowers the spirits.",
+     "walkthrough": "'Imposition' suggests a tax but means a trick, and 'depression' is a physical dent rather than low spirits.",
+     "definitionFit": "It is the scar on a seed where its stalk was attached, or a small hollow where vessels enter an organ."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -472,6 +1753,44 @@
    "clue": {
     "text": "He's a dogged type — he sounds as if he's Chinese",
     "enumeration": "5"
+   },
+   "solution": "CYNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a dogged type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CYNIC",
+     "indicators": [
+      {
+       "text": "he sounds as if",
+       "at": 21,
+       "note": "what he sounds like is judged by ear, so the word is taken as spoken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chinese",
+       "at": 42,
+       "gives": "SINIC",
+       "note": "Sinic is an adjective for things Chinese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A persistent man has an accent suggesting he comes from China.",
+     "walkthrough": "'Dogged' has nothing to do with persistence: the philosophers' name comes from the Greek for dog-like.",
+     "definitionFit": "The ancient Greek school of sneering philosophers took its name from a word meaning dog-like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dogged"
+    }
    }
   },
   {
@@ -485,6 +1804,50 @@
    "clue": {
     "text": "A drop of rain at the end of June may lead to a flood",
     "enumeration": "5"
+   },
+   "solution": "SPATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flood",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A drop of rain",
+       "at": 0,
+       "gives": "SPAT",
+       "note": "a spat can be a large drop of rain, a sense kin to spatter"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at the end of",
+         "at": 15,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "June",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One bit of summer rain could be enough to swamp the land.",
+     "definitionFit": "A river in this state is swollen and overflowing after heavy rain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -498,6 +1861,49 @@
    "clue": {
     "text": "Where to eat in Germany and what in France — the solution is alcoholic!",
     "enumeration": "7"
+   },
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the solution is alcoholic",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 24,
+       "note": "and adds one thing to another, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where to eat in Germany",
+       "at": 0,
+       "gives": "ESSEN",
+       "note": "essen is German for to eat, and Essen is also a city there, which answers 'where'"
+      },
+      {
+       "words": "what in France",
+       "at": 28,
+       "gives": "CE",
+       "note": "ce is the French word used for what in ce que and ce qui"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist wondering about meals on the Continent decides to have a drink instead.",
+     "walkthrough": "'Solution' is a liquid, not the way out of a difficulty.",
+     "definitionFit": "In pharmacy and perfumery it is a concentrated extract dissolved in spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
    }
   }
  ]
