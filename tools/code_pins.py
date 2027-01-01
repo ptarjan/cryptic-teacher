@@ -1376,6 +1376,11 @@ STANDS = {
     # Several ciphers in one clueCode (clue_reads.ciphers): asked only of a clueCode that is a list, which no filed puzzle has yet.
     "7d11bb43499da970": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "53b4915c97e4fc88": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # chess_game.faults holds the lights of a puzzle that says chessGame or whose preamble says its clues are a game's men (Listener 3486), and
+    # boilerplate.scraps takes three or more chess moves in a row for no clue lines. No other kept page is known to print a game.
+    # Reasoned, not measured on kept results.
+    "7ad937cf9309710d": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "4efbe598b2e2a6be": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
