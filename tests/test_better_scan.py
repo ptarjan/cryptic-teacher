@@ -54,8 +54,8 @@ def counted_apart():
                         {"gale/page-held": 5, "none/cut-scan": 3})
     check(sp.absent.get("cut-scan") == 3 and sum(sp.piles.values()) == 5, f"not in left: {sp}")
     html = page_progress.paper_bars({"cryptic": sp}, [0] * 6, "2027-01-01")
-    check("5 left" in html and "3 need a better scan" in html, html)
-    check("better scan" not in page_progress.paper_bars(
+    check("5 left" in html and "3 set aside" in html, html)
+    check("set aside" not in page_progress.paper_bars(
         {"cryptic": progress.Split(1, {"read": 2}, {})}, [0] * 6, "2027-01-01"), "nothing for a paper with none")
     outside = page_progress.outside_section({"cryptic": sp})
     check(outside == "", f"not said a second time: {outside}")
@@ -111,8 +111,30 @@ def a_books_puzzle_is_counted_by_its_position():
 def by_hand_has_its_own_line():
     sp = progress.split([1210, 0, 2, 2, 2], {"gale/page-held": 5, "none/by-hand": 1201, "none/cut-scan": 2})
     html = page_progress.paper_bars({"listener": sp}, [0] * 6, "2027-01-01")
-    check("5 left" in html and "1,201 set aside" in html and "2 need a better scan" in html, html)
+    check("5 left" in html and "1,203 set aside" in html and html.count("set aside") == 1, html)
     check(page_progress.outside_section({"listener": sp}) == "", "not said a second time")
+
+
+def by_hand_with_a_scan_ends_on_a_new_one():
+    seen = hand._replace(scans=frozenset({"AA1"}))
+    rows = [{"number": 933, "file": "GALE_AA1.pdf"}, {"number": 933, "file": "GALE_BB2 (2).pdf"}]
+    held = lambda some: S.held_scans(listed(seen), editions={}, pages={}, fetched={}, read=set(), listened=some)
+    check(S.waiting(listed(seen), held(rows[:1])) == [seen], "the judged page leaves it set aside")
+    check(S.waiting(listed(seen), held(rows)) == [], "another page of its number ends it")
+
+
+def the_reasons_are_in_one_fold():
+    sp = progress.split([10, 0, 2, 2, 2], {"gale/page-held": 5, "none/cut-scan": 3})
+    why = S.WHY["grid"]
+    rows = listed(gale, old._replace(series="telegraph", id="telegraph-1", why=why),
+                  old._replace(series="telegraph", id="telegraph-2", why=why), hand)
+    html = page_progress.aside_fold({"telegraph": sp}, set(), rows)
+    check(html.count("<details") == 1 and "<details open" not in html, f"one closed fold: {html}")
+    check(f"<b>2</b> {why}" in html and S.WHY["cut"] in html, f"each reason with its count: {html}")
+    check(S.WHY["by-hand"] not in html, "a paper with none counted says nothing")
+    check("<b>1</b> " + why in page_progress.aside_fold({"telegraph": sp}, {"telegraph-1"}, rows), "not a filed one")
+    check(page_progress.aside_fold({}, set(), rows) == "", "no fold with none set aside")
+    check(S.said(hand) == S.WHY["by-hand"] and S.said(gale) == S.WHY["cut"], "a row with no why says its reason")
 
 
 def by_hand_is_not_read_again_but_still_filed():
@@ -143,6 +165,11 @@ def the_list_loads():
     check(entries and all(e.day and e.reason and (e.scans or e.reason == S.BY_HAND or e.reason.endswith(S.ELSEWHERE))
                           for e in entries.values()),
           "every row names its scan, or needs work by hand or another source")
+    check(all(len(s.split()) <= 12 for s in S.WHY.values()), "each fixed sentence short")
+    check(not [e.why for e in entries.values() if len(e.why.split()) > 20 or ".py" in e.why or ".pdf" in e.why],
+          "every why is a short plain sentence")
+    raw = [s.split("\t") for s in S.LIST.read_text(encoding="utf-8").splitlines() if s and not s.startswith("#")]
+    check(all(r[3] for r in raw if r[1] == S.BY_HAND), "a by-hand row names its scans, or says it has none")
     check(S.by_hand("listener", listed(old, hand)) == {933}, "its numbers")
     parked = set(json.loads(scan_queue.FORM_PARKED.read_text(encoding="utf-8")))
     check(not parked & {e.id for e in entries.values() if e.reason == S.BY_HAND}, "one parked for its form is not here")
@@ -155,6 +182,8 @@ other_reads_are_untouched()
 by_hand_is_counted_apart_until_filed()
 a_books_puzzle_is_counted_by_its_position()
 by_hand_has_its_own_line()
+the_reasons_are_in_one_fold()
+by_hand_with_a_scan_ends_on_a_new_one()
 by_hand_is_not_read_again_but_still_filed()
 the_list_loads()
 sys.exit(1 if fails else 0)

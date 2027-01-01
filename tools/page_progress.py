@@ -6,6 +6,7 @@ Part of tools/build_seo_pages.py, which imports every name here.
 import collections
 from datetime import datetime, timedelta
 
+import better_scan
 import coverage_plans
 import progress  # the phase history /progress/ draws
 import puzzle_io
@@ -160,7 +161,8 @@ def pile_list(series, sp, wait, today, moved=None, trends=None):
 
 
 #: What a paper's row says of its puzzles set aside (tools/better_scan.py), by pile.
-ASIDE = {"cut-scan": lambda n: f"{n:,} need{'s' if n == 1 else ''} a better scan", "by-hand": lambda n: f"{n:,} set aside"}
+#: The piles set aside, said as one line under their paper, their reasons in one fold (aside_fold).
+ASIDE = ("cut-scan", "by-hand")
 
 
 def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
@@ -176,7 +178,8 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
                   key=lambda s: -sum(papers[s].piles.values()))
 
     def aside(s):
-        return "".join(f'<p class="hl">{said(n)}</p>' for key, said in ASIDE.items() if (n := papers[s].absent.get(key)))
+        n = sum(papers[s].absent.get(key, 0) for key in ASIDE)
+        return f'<p class="hl">{n:,} set aside</p>' if n else ""
     done = sorted((s for s in papers if s not in left), key=lambda s: -papers[s].hinted)
     rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>'
                    f'{kind_bar(papers[s].hinted, split_kinds(s, papers[s]))}'
@@ -185,6 +188,18 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
     return (f'<div class="hbars papers">{rows}</div>'
             + (f'<p>Finished: {", ".join(map(name, done))}. Every puzzle of theirs with a known free copy is done.</p>'
                if done else ""))
+
+
+def aside_fold(splits, filed, entries=None):
+    """The one closed fold saying why the puzzles set aside are, each reason with its count, the commonest first.
+    `filed` is the ids on the site, `entries` better_scan.load()'s answer."""
+    entries = better_scan.load() if entries is None else entries
+    why = collections.Counter(better_scan.said(e) for e in entries.values()
+                              if e.id not in filed and any(map(splits[e.series].absent.get, ASIDE) if e.series in splits else ()))
+    if not why:
+        return ""
+    rows = "".join(f"<li><b>{n:,}</b> {esc(text)}</li>" for text, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0])))
+    return f'<details><summary>Set aside for later: why</summary><ul class="piles">{rows}</ul></details>'
 
 
 def outside_section(splits):
@@ -277,6 +292,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
             left_table(kinds, wait, today, Trends(nights, by_kind, counts.get("at"))), recount_note(today),
             "<h2>By paper</h2>", f'<p>Open a paper to see its piles.<span id="piles-age" data-from="{LIVE_PILES}"></span></p>',
             paper_bars(splits, wait, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at"))),
+            aside_fold(splits, {p.get("id") for p in idx["puzzles"]}),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
             (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week.</p>'),
