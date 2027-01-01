@@ -337,7 +337,8 @@ _ZERO = r"(?:(?:may|can)\s+)?(?:begins?|starts?|commences?)\s+with\s+(?:an?\s+)?
 #: with a zero", 4281; "no clue answer or grid entry starts with a zero", 4295; "statements about the numbers 1 to 45 are also true of their respective lights", 3407),
 #: or that lights named together are one number ("Numbers written thus: 4A.56A are to be read as one number", 937),
 #: or calls the lights by their letters numbers ("None of the numbers A, B, C .. a, b, c ... starts with a zero", 3303),
-#: or that the answers are numbers of so many digits ("The answers are numbers of from one to five digits", 1049).
+#: or that the answers, or the lights, are numbers of so many digits ("The answers are numbers of from one to five digits", 1049;
+#: "Each of the lights A, B, etc., is a number of two digits", 1328).
 NUMBERS_STATED = re.compile(
     r"(?i)(?<!not )\b(?:every|each|all(?:\s+the)?)\s+(?:numbers?\s+entered|" + _ENTRY + r")"
     r"(?:\s+in(?:to)?\s+the\s+(?:grid|diagram))?\s+(?:is|are|consists?\s+of)\s+"
@@ -348,6 +349,7 @@ NUMBERS_STATED = re.compile(
     r"|\bno\s+(?:(?:clue\s+)?answer\s+or\s+)?" + _ENTRY + r"(?:\s+or\s+[^.;]{1,40}?)?\s+" + _ZERO +
     r"|\ball\s+(?:the\s+)?" + _ENTRY + r"\s+are\s+different\s*(?:[;,]|\band\b|[;,]\s*and\b)\s*none\s+(?:of\s+them\s+)?" + _ZERO +
     r"|\bstatements\s+about\s+the\s+numbers\b[^.]{0,30}?\btrue\s+of\s+(?:the|their)\s+(?:respective\s+)?" + _ENTRY +
+    r"|\beach\s+of\s+the\s+lights(?:\s+(?:[A-Z],\s+)+etc\.,)?\s+is\s+a\s+number\s+of\s+\w+\s+digits\b"
     r"|\bthe\s+answers\s+are\s+(?:all\s+)?numbers\s+of\s+from\s+\w+\s+to\s+\w+\s+digits\b"
     r"|\bnone\s+of\s+the\s+numbers\s+A,\s+B,\s+C[\s.,]*a,\s+b,\s+c[\s.,]*" + _ZERO +
     r"|\bnumbers\s+written\s+thus\W{1,3}\d+[A-Z]\s?\.\s?\d+[A-Z]\W{1,3}are\s+to\s+be\s+read\s+as\s+one\s+number\b")
@@ -1448,7 +1450,7 @@ def mend_left_counts(puzzle, generator=None):
         totals = left_count_totals(puzzle, e)
         text = clue.get("text") or ""
         at = puzzle.get("id"), entry_id(e)
-        if enumeration.ends_uncounted(*at, text):
+        if enumeration.ends_uncounted(*at, text) or enumeration.ends_on_function(text, puzzle.get("preamble")):
             continue
         cut = enumeration.left_count(text, totals, at)
         words = text if cut is None else cut

@@ -1410,6 +1410,9 @@ STANDS = {
     # hints_complete, index_build): what the site says of a puzzle, no reading of a page. Reasoned, not measured on kept results.
     "3da3911c13971aeb": "6cee5f9eae3e77b1",  # the readKey: laptop_ocr.read_key, warm_first
     "4391ae2ed82e9086": "3dcbb18a717d2520",  # file_gale_listener's join_key
+    # only reads pages whose preamble names a function or lights by their end letters
+    "9d2a0a6224f54855": "2bf7a348bf25580e",  # the readKey: laptop_ocr.read_key, warm_first
+    "390a3664a8c4bd12": "4e0dffff793807eb",  # file_gale_listener's join_key
 }
 
 

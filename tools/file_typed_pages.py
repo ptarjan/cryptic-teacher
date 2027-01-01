@@ -159,6 +159,7 @@ import cube
 import damaged_print
 import downloads
 import drawn_art
+import end_letters
 import enumeration
 import errata
 import fa_papers
@@ -4169,6 +4170,20 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     `letters`: the (`printed`, `marked`) squares seen on a page whose alphabet stands in its grid (inserts); `marks` the marked
     ones of any page; `others` the lights whose clues count other words (counting_others)."""
     import reconstruct_grid as rg
+    if by_letter and end_letters.said(preamble):
+        import ocr_clues
+        whole = [t for n in notes.values() if (t := n.get("preamble"))]
+        if len(typed) < 2 or len(carried) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or any(v != carried[0] for v in carried[1:]) \
+                or len(whole) < 2 or not all(map(end_letters.said, whole)):
+            return None, {}, "held: lights named by the letters of their ends want two readers who type the grid, the letters and the preamble's rule alike"
+        if laid["clues"] or not loose:
+            return None, {}, "held: lights named by the letters of their ends: every clue is a line of the .loose"
+        rows = [*typed.values()][0]
+        puzzle, why = end_letters.puzzle_of(fgl.build({**laid, "clues": {}}, rows), rows, loose, carried[0], preamble)
+        for clue in (e["clue"] for e in (puzzle or {}).get("entries") or ()):
+            if source_rows.seen_print(clue["text"]) and (odd := [raw for raw, _ in ocr_clues.suspect(clue["text"])]):
+                clue["asPrinted"] = odd     # a sum's own marks, in a clue a row says was seen printed so
+        return puzzle, {}, f"held: lights named by the letters of their ends: {why}" if why else None
     if by_letter and (said := numbered_squares.by_letters(preamble)):
         whole = [t for n in notes.values() if (t := n.get("preamble"))]
         if len(typed) < 2 or len(carried) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or any(v != carried[0] for v in carried[1:]) \
@@ -6863,13 +6878,17 @@ def figures_for_names(puzzle):
     in a number puzzle whose lights go by letters, "b reversed" and "√(g reversed)" name lights. A letter that no light
     goes by stays as it is, and so does every clue of a puzzle of words."""
     names = {e["label"] for e in puzzle["entries"] if re.fullmatch(r"[^\W\d_]['′]?", e.get("label") or "")}
+    if end_letters.said(puzzle.get("preamble")):    # its clues name their lights' two squares by the letters in them
+        names |= {name for row in puzzle.get("squareLabels") or () for name in row if name}
     # puzzle_write marks a puzzle of sums `numeric` only as it files it, so the sums themselves are asked too
-    if not names or puzzle.get("numeric") is not True and not source_rows.number_clues(puzzle):
+    if not names or puzzle.get("numeric") is not True and not source_rows.number_clues(puzzle) and not source_rows.numbers_stated(puzzle):
         return puzzle
 
     def figure(m):
         return f"{m[1]}{m[3]}2{re.sub('[²³⁴]', '', m[5])}" if m[4] in names else m[0]
     def figured(clue):  # a token kept `asPrinted` has its figure too, or it is no longer the one the text holds
+        if source_rows.seen_print(clue["text"]):    # its row has the words as printed
+            return clue
         out = {**clue, "text": LETTER_WORD.sub(figure, clue["text"])}
         if "asPrinted" in clue:
             out["asPrinted"] = [LETTER_WORD.sub(figure, t) for t in clue["asPrinted"]]
@@ -8162,7 +8181,8 @@ def unfiled_lines(puzzle, folders, stem, table=None):
     # a `coordinateNames` page's lines are typed loose, each name its own light's (coordinate_puzzle)
     # so are a page's whose labels are its lights' squares (run_lights.puzzle_body), or say which way each goes (back_lights)
     if "numberedParts" in puzzle or puzzle.get("coordinateNames") or run_lights.laid(puzzle) \
-            or back_lights.said(puzzle.get("preamble")) or ring_lights.JOIN_LOSES.search(puzzle.get("preamble") or ""):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
+            or back_lights.said(puzzle.get("preamble")) or end_letters.said(puzzle.get("preamble")) \
+            or ring_lights.JOIN_LOSES.search(puzzle.get("preamble") or ""):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
         # a line that is a count alone is its light's count (parted_pages.lay_lettered)
         filed += sum(bool(e["clue"].get("text") or e["clue"].get("missing") and e["clue"].get("enumeration")) for e in puzzle["entries"])
         filed += sum(len(e.get("alsoClued") or ()) for e in puzzle["entries"])

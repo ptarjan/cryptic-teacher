@@ -166,6 +166,9 @@ def mapping(puzzle):
     a minus ("Cube \u2212 D", Listener 1472), which the text alone does not tell from a dash."""
     if puzzle.get("numeric") is not True:
         return mapped
+    import end_letters  # lazy: it reads the groups, which come after this module
+    if end_letters.said(puzzle.get("preamble")):
+        return mapped   # "a \u2014 b" there is a light's two ends, and no sum
 
     def in_numbers(text):
         out, at = mapped(text)

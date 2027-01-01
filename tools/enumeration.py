@@ -235,6 +235,11 @@ def disagrees(clue, totals=()):
     # the light
     if marks == "." and before.rstrip().endswith(('"', "\u201d")) and sum(counts(clue.get("enumeration") or "")) in totals:
         return None
+    # a bracket of a sum that closes after the figures, in a clue seen printed: "\u221a[1 + F (10, 1)]" (Listener 1328)
+    if marks == "]" and before.count("[") > before.count("]"):
+        import source_rows  # lazy, as bracketed_pointer takes it
+        if source_rows.seen_print(clue.get("text")):
+            return None
     total = sum(counts(m.group(1)))
     if total > JUNK_LIMIT or total in _own(clue, totals):
         return None
@@ -651,6 +656,17 @@ def ends_uncounted(pid, light, text, table=None):
     the line too, is read as ever. left_count, source_rows.mend_left_counts and puzzle_integrity's SHAPE check all ask here."""
     line = quoted_line(((uncounted_lines() if table is None else table).get(pid) or {}).get(light))
     return bool(line) and " ".join((text or "").split()) == " ".join(line.split())
+
+
+#: A preamble that names a function of two or more numbers: "F (x, y) is a function of x and y" (Listener 1328).
+_FUNCTION = re.compile(r"\b([A-Za-z]) ?\([a-z](?:, ?[a-z])+\) is a function of\b")
+
+
+def ends_on_function(text, preamble):
+    """Whether clue `text` ends on a value of the function `preamble` names, "F (6, 1)": the bracket holds the numbers
+    the function is of, and no count."""
+    named = _FUNCTION.search(" ".join((preamble or "").split()))
+    return bool(named and re.search(rf"(?<!\w){named[1]} ?\(\d+(?:, ?\d+)+\)[\])]*$", text or ""))
 
 
 def left_count(text, totals=(), at=(None, None)):

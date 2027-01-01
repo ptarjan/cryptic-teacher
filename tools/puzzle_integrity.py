@@ -217,6 +217,7 @@ import back_lights
 import bar_paths
 import column_words
 import chess_game
+import end_letters
 import half_columns
 import jumping_lights
 import numbered_squares
@@ -683,7 +684,8 @@ def check_shape(puzzle, today, flags):
         group_total = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
         # one bracketed figure seen printed as this light's whole clue, or a list of nothing else: words, and no count
         bare = figures or figure_clue(pid, eid, clue, {e.get("length"), group_total})
-        whole = not e["clue"].get("enumeration") and enumeration.ends_uncounted(pid, eid, clue)  # its last bracket is another light's
+        whole = not e["clue"].get("enumeration") and (enumeration.ends_uncounted(pid, eid, clue)  # its last bracket is another light's
+                                                      or enumeration.ends_on_function(clue, puzzle.get("preamble")))
         if not missing and not has_words(clue) and not bare and "lines" not in e["clue"]:   # (check_loose's to judge)
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled
@@ -1830,6 +1832,7 @@ def check_paths(puzzle, flags):
                 *bar_paths.faults(puzzle, "lightsCrossBars" in puzzle and grid_of(puzzle),
                                   [[(y, x) for x, y in groups.cells(e)] for e in entries]),
                 *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
+                *end_letters.faults(puzzle),
                 *(half_columns.faults(puzzle, grid_of(puzzle)) if halved else ()),
                 *jumping_lights.faults(puzzle, jumps and grid_of(puzzle)),
                 *chess_game.faults(puzzle, "chessGame" in puzzle and grid_of(puzzle)),
@@ -2022,6 +2025,8 @@ def check_paths(puzzle, flags):
                 ends = [sq for sq in (squares[0], squares[-1]) if sq[1] == 0]
             if puzzle.get("numbersInside"):
                 ends = squares
+            if end_letters.said(puzzle.get("preamble")):
+                continue   # a name from the clue list, its light given by the letters of its ends (end_letters.faults)
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")

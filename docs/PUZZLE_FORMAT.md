@@ -85,6 +85,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     its name as `label`, "B2", "B3", "u4", a `number` of ours and no `cells`. Lights of one letter then lie along each other (`lettered.measured`). An entry is filed for each name
     that a clue has or uses; squares in none of them are an `unclued` light.
   - A number printed with a half, "3½" (Listener 2478), is such a name too: `squareLabels` has it in its square and each light that starts there has it as its `label`,
+  - A preamble that gives each light's place "by the reference letter of its first and last digits respectively" (Listener 1328; `tools/end_letters.py`) makes each clue line a light
+    from the one square to the other along a row, a column or a diagonal: `squareLabels` has the letters, `label` the light's own name from the clue list, and its clue opens with the two letters as printed, "d — c F (6, 1)".
 - `coordinateNames`: `true` where the page names each light's first square by its row's letter (A, B, ... with no I) and its column's number, `G6`, and prints those names for numbers (tag `lettered`'s numbering group; Listener 3542). Each entry's `label` is its first square's name and `squareLabels` has each name in its square; the numbers are ours, in reading order (`tools/lettered.py`). A light another clue names and no line clues is `{"missing": true}`.
 - Where the preamble says "U is 'up', B 'back'" (Listener 1914) the clues printed "1B" and "1U" are for lights that run back (`across`) and up (`down`) from
   that number's square to the first bar, the edge or the next printed number, whose square they share. Each has its `cells` in that order, its number, and the
