@@ -34,7 +34,7 @@ TIMES = {None: 1, "twice": 2, "three times": 3}
 #: The values the note beside the solution gives: "a 7, b 11, f23," or "K=2, E=3;"
 VALUE = re.compile(r"(?<![\w/])([A-Za-z]) ?=? ?(\d+)(?=[,.;\n]|$)")
 #: A light named in a sum, its number in letters: "aA", "(n+p)A", "(tv)D"
-LIGHT = re.compile(r"(?:([a-z])|\(([a-z](?:\s*\+?\s*[a-z])*)\))([AD])")
+LIGHT = re.compile(r"(?:([a-z])|\(([a-z](?:\s*(?:\+\s*)?[a-z])*)\))([AD])")
 
 
 def stated(puzzle):

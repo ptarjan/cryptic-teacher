@@ -17,8 +17,8 @@
     if (!badge.closest("a")) return "";
     var c = badge.classList, word = badge.textContent.trim().toLowerCase();
     if (c.contains("unrated")) return root + "difficulty/#unrated";
-    if (c.contains("diff")) return root + "difficulty/" + word + "/";
-    if (c.contains("joy")) return root + "enjoyment/" + word + "/";
+    if (c.contains("diff")) return root + "difficulty/" + encodeURIComponent(word) + "/";
+    if (c.contains("joy")) return root + "enjoyment/" + encodeURIComponent(word) + "/";
     return "";
   }
   function show(badge) {
