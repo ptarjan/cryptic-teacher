@@ -1540,12 +1540,16 @@ def test_lights_run_on_over_the_folds_of_a_cube():
     lights = ([("Horizontal", (x, y + j), (1, 0), 3) for x, y in corners for j in range(3)] + [("Horizontal", (4, 4), (1, 0), 1)]
               + [("Vertical", (x + i, y), (0, 1), 3) for x, y in corners for i in range(3)]
               + [("Diagonal", (4, 4), (1, -1), 2), ("Diagonal", (5, 1), (1, 1), 4)])
-    lines, under = [], None
-    for title, (x, y), step, n in lights:
-        label = f"{'abcdefghi'[x]}{y + 1}"
-        lines.append({**({"heading": title} if title != under else {}), "label": label, "starts": {"x": x, "y": y}, "clue": {"text": "x (1,7)"},
-                      "solution": "A" * n, "path": " ".join(f"{u},{v}" for u, v in run((x, y), step, n))})
-        under = title
+
+    def listed(lights):
+        lines, under = [], None
+        for title, (x, y), step, n in lights:
+            label = f"{'abcdefghi'[x]}{y + 1}"
+            lines.append({**({"heading": title} if title != under else {}), "label": label, "starts": {"x": x, "y": y}, "clue": {"text": "x (1,7)"},
+                          "solution": "A" * n, "path": " ".join(f"{u},{v}" for u, v in run((x, y), step, n))})
+            under = title
+        return lines
+    lines = listed(lights)
     colours = [{**({"heading": "The Colours"} if not k else {}), "clue": {"text": "x"}, "solution": "RED"} for k in range(6)]
 
     def page(lines=(*lines, *colours), solved=True, **change):
@@ -1567,6 +1571,10 @@ def test_lights_run_on_over_the_folds_of_a_cube():
     def other(k, **change):
         return [*lines[:k], {**lines[k], **change}, *lines[k + 1:], *colours]
     assert wrong() == "" == wrong(solved=False)
+    # a light of one square lies where its clue says, so no other need cross it; any longer light still has to be crossed
+    moved = {("Horizontal", (3, 4)): (4, 3), ("Vertical", (4, 3)): (3, 4), ("Diagonal", (4, 4)): (1, 4)}
+    alone = listed([(title, moved.get((title, at), at), step, n) for title, at, step, n in lights])
+    assert wrong(lines=[*alone, *colours]) == ""
     for words in ("Rubik Cube", "in the squares indicated", "sum of their values"):
         assert "the preamble does not say that" in wrong(solved=False, preamble=said.replace(words, ""))
     assert "how many lights" in wrong(solved=False, preamble=said.replace("in the ratio", "about"))

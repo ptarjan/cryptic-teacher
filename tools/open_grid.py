@@ -4626,7 +4626,7 @@ def fold_faults(puzzle):
     light's colours and their sum, which is no enumeration, and there are as many as FOLD_LENGTHS adds to; the six clues of FOLD_COLOURS come last, in
     a list of their own, with no square and no such figures. Once solved, each light's `path` is a run from its square by a step of its list, which goes on over
     the cube's edges (fold_run), no shorter than its count of colours; there are as many of each length as the preamble says; and the lights prove themselves by
-    their crossings (unproved)."""
+    their crossings (unproved). A light of one square is left out of that proof: its place is the square that its clue names, so it took no choice."""
     preamble = preamble_grants.stated(puzzle).replace("\u2019", "'")
     if lost := [said for said, words in FOLD_WORDS.items() if not words.search(preamble)]:
         return [f"openGrid folds: the preamble does not say that {lost[0]}"]
@@ -4661,7 +4661,7 @@ def fold_faults(puzzle):
     if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
         return []
     letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
-    out, called, laid, own = [], [], [], []
+    out, called, laid, own, lengths = [], [], [], [], Counter()
     for k, item, steps, figures in lit:
         word, run = item.get("solution") or "", [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
         if not word or [letters.get(sq) for sq in run] != list(word):
@@ -4673,13 +4673,15 @@ def fold_faults(puzzle):
         elif len(word) < int(figures[1]):
             out.append(f"openGrid folds: line {k}: {word} has fewer squares than colours")
         else:
-            called.append(f"line {k} {word}")
-            laid.append(run)
-            own.append(log2(len(ways)))
+            lengths[len(run)] += 1
+            if run != [square_of(item, "starts")]:
+                called.append(f"line {k} {word}")
+                laid.append(run)
+                own.append(log2(len(ways)))
     if out:
         return out
-    if (have := Counter(map(len, laid))) != Counter(wanted):
-        return [f"openGrid folds: its lights are of the lengths {dict(sorted(have.items()))}, and the preamble says {wanted}"]
+    if lengths != Counter(wanted):
+        return [f"openGrid folds: its lights are of the lengths {dict(sorted(lengths.items()))}, and the preamble says {wanted}"]
     return unproved(called, laid, sum(own), own)
 
 

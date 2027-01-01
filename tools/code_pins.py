@@ -1327,6 +1327,10 @@ STANDS = {
     # board whose preamble has those words, in a check of the filed puzzle. Reasoned, not measured on kept results.
     "0045961ddd0949aa": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "e85bf9d537e16205": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # A light of one square on the folded net is left out of the crossing proof, as its clue names its square (open_grid.fold_faults, Listener
+    # 3124): asked only of a solved `folds` page. Reasoned, not measured on kept results.
+    "c6a86f203d1a22de": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "510fe8dbabf737ef": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 
