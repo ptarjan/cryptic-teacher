@@ -1451,6 +1451,11 @@ STANDS = {
     # once a clue line is `notEntered` or the page is solved, which a read or a join writes on no page.
     "968e3b7404121148": "41ad9019a9088a30",  # the readKey: laptop_ocr.read_key, warm_first
     "4b4efafeb2f1032e": "41cec7d05018196a",  # file_gale_listener's join_key
+    # A wholly empty row held as no `solution` and a stroke at every letter's edge (full_squares.bare, answered,
+    # as_filled; Listener 2761): each changed check takes its old path unless the puzzle holds `fullSquares` or an entry's
+    # `split`, which no scanned page's reading has. So no read or join changes. Reasoned, not measured.
+    "34d819a678b643bd": "81dc258d91e29f85",  # the readKey: laptop_ocr.read_key, warm_first
+    "b66bff8ef65d2860": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 
