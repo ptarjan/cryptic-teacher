@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Answers altered twice before entry, by steps that only a message the clues spell names (Listener 3519, "Fair Play": SWINGS ENTERED AS
 ANAGRAMS ROUNDABOUTS BACK TO FRONT): the `twoSteps` grant, its count, its letters lost and gained, and its messages' words."""
+import copy
+import json
+import pathlib
+
 import _path  # puts tools/ on sys.path
 import apply_solution
 import bridge_tricks
@@ -143,5 +147,34 @@ check("a letter added is a letter doubled", 2, len(bridge_tricks.faults(hand(car
 check("nothing is asked of an unsolved hand", [], bridge_tricks.faults(hand(WON, {"clue": {"text": "Card"}}, GONE, PLAIN)))
 check("its counts are of the answers clued", [True, False], [source_rows.count_waived(p, "1-offgrid", [6], 7)
                                                              for p in (hand(WON), {**hand(WON), "preamble": "Clues are normal."})])
+
+# the other hand of bridge: S, H, D or C added for each card's suit, A, K, Q or J for an honour, and the grid the table (Listener 3376)
+DEAL = json.loads((pathlib.Path(__file__).parent.parent / "puzzles/listener/1996/listener-3376.json").read_text(encoding="utf-8"))
+
+
+def dealt(**words):
+    """The deal's faults with lines' words changed: l2="..." for clue line 2, r1="..." for the grid's first row."""
+    puzzle = copy.deepcopy(DEAL)
+    for key, word in words.items():
+        (puzzle["offGrid"] if key[0] == "l" else puzzle["entries"])[int(key[1:]) - 1]["solution"] = word
+    return bridge_tricks.faults(puzzle)
+
+
+def refused(words, faults):
+    return any(words in fault for fault in faults)
+
+
+check("the whole deal is sound", [], dealt())
+check("a suit with fourteen cards, and one not followed", [True, True],
+      [refused(words, dealt(l2="DAFRESH")) for words in ("thirteen cards of each suit", "East plays D on S, and has S later")])
+check("a king played twice", True, refused("one ace, king, queen and jack", dealt(l5="KQUECNA")))
+check("a letter added at the end elsewhere than 4(a)", True, refused("only 4(a) has", dealt(l10="AURAES")))
+check("a letter added that is no card's", 1, len(dealt(l35="EATHEX")))
+check("two suits' letters on one card", 1, len(dealt(l24="SNHOT")))
+check("a row that is not its two players' words", True, refused("do not fill their line", dealt(r1="CEARDSHSERFAX")))
+led = copy.deepcopy(DEAL)
+led["offGrid"][8]["heading"] = "Trick 3 (East)"
+check("a trick led by one who did not win the last", True, refused("trick 3 is led by East, and trick 2 was won by West", bridge_tricks.faults(led)))
+check("its counts are of the answers clued too", True, source_rows.count_waived(DEAL, "1-offgrid", [5], 6))
 
 raise SystemExit(1 if fails else 0)

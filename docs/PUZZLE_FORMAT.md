@@ -726,7 +726,7 @@ lights. Where it prints one count and each of its lights is that long, the count
 Where the preamble says "Numbers in brackets refer to the length of the entry at the across number" (Listener 3746: `groups.across_counted`, no key),
 a line's `label` is the number of an across light that names it, the count is that light's squares, and nothing is counted of the line's own answers.
 Where the clue lines are the cards of a hand of bridge and the preamble alters an answer by its card ("if a card is a discard ... one letter must be
-discarded", "the winning card in each trick must have one letter doubled", a winning trump both; Listener 3185: `bridge_tricks.stated`, no key), a
+discarded", "the winning card in each trick must have one letter doubled", a winning trump both; Listener 3185: `bridge_tricks.stated`, no key; or "to each answer the letter S,H,D or C must be added", with A, K, Q or J for an honour: Listener 3376, whose 52 lines must then be a whole pack, led and followed as bridge is, and fill the grid as the table), a
 line's count is of its answer as clued, its `alteration`'s `from`. A solved hand has one doubled letter in each trick of four lines, which a `heading`
 starts, and its discarded letters are those of the phrase the preamble prints. A trump that does both goes by a `twoSteps` grant, `["deletion", "insertion"]`.
 Where the preamble says each clue is two, one answer "to be entered at the across number given and the other as an intersecting down"
