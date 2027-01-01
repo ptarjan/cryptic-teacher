@@ -4249,6 +4249,28 @@ def test_a_sum_is_one_sum_however_its_signs_are_spaced():
     assert read("Way in / out", "Way in/out", "-") is None      # words, whose spaces say something
 
 
+def test_a_stroke_read_as_one_or_as_a_letter_is_what_the_page_s_count_of_unclued_lights_makes_it():
+    """Listener 1552 prints "k + l + i = C", which most readers typed with the figure one."""
+    def read(*sums, count="One light is unclued.", names="C i k l J"):
+        with tempfile.TemporaryDirectory() as tmp:
+            for who, line in enumerate(sums):
+                (folder := Path(tmp) / str(who)).mkdir()
+                (folder / "x.loose").write_text("".join(f"= {one}\n" for one in line.split("; ")))
+                (folder / "x.numbers").write_text("".join(f"{name} 0 {at}\n" for at, name in enumerate(names.split())))
+                (folder / "x.note.txt").write_text(f"preamble: The lights are words. {count}\n")
+            lines, why = typed.loose_lines({str(n): Path(tmp) / str(n) for n in range(len(sums))}, {}, "x")
+            return lines[0]["clue"]["text"] if lines else why
+
+    one, el = "k + 1 + i = C", "k + l + i = C"
+    assert read(one, one, el) == read(el, one) == el                          # J alone is left
+    assert read(one, one, el, count="Two lights are unclued.") == one         # J and l are
+    assert "0 of their readings" in read(one, one, el, count="Three lights are unclued.")
+    assert "2 of their readings" in read(f"{one}; k = 2l", f"{el}; k = 2l")   # l is named elsewhere: the count says nothing
+    assert "differ" in read(one, el, count="Some lights are unclued.")        # no count: a tie as ever
+    assert "differ" in read(one, "k + j + i = C")                             # no stroke
+    assert "differ" in read(one, el, names="1 2 3 4 5")                       # lights the page numbers
+
+
 def test_a_label_with_or_without_the_mark_printed_after_it_is_one_label():
     """Listener 3179 prints "b)" and "1.": one reader typed the mark and one did not."""
     def read(a, b):

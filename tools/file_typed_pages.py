@@ -4701,7 +4701,48 @@ def loose_lines(folders, looks, stem, one_reader=False):
         return None, None
     if len(said) < 2 and not one_reader:
         return None, "held: one reader typed the loose clues"
-    return settle_lines(said, looked, one_reader)
+    at = [numbers_of(folder / f"{stem}.numbers") for folder in folders.values()]
+    told = [note_of(folder / f"{stem}.note.txt").get("preamble", "") for folder in folders.values()]
+    said, why = ones_or_els(said, at, told)
+    return (None, why) if why else settle_lines(said, looked, one_reader)
+
+
+#: The signs one stroke of print may be: the figure one, a small l and a capital I.
+STROKE = re.compile(r"[1lI]")
+
+
+def ones_or_els(said, squares, preambles):
+    """(the sums `said` ({reader: lines}) with each stroke two readers took for different signs (STROKE: "k + 1 + i", "k + l + i",
+    Listener 1552) as the page's own count has it, None), or (None, why). Where the page names its lights by single letters
+    (`squares`, each reader's numbers_of, alike) and every reader's preamble counts its unclued lights alike, one of the
+    readings typed is taken, whatever the votes, when it alone leaves as many letters in no sum. None or two that do hold
+    the page. Any other page's lines, or any other difference, come back as they were."""
+    lists = list(said.values())
+    counts = {tuple(unclued_counts.number(next(g for g in m.groups() if g)) for m in unclued_counts.unclued_matches(p)) for p in preambles}
+    if (len({len(lines) for lines in lists}) > 1 or not squares or not squares[0] or any(s != squares[0] for s in squares)
+            or len(counts) != 1 or len({*(only := next(iter(counts)))}) != 1 or any(WAY_COUNT.search(p) for p in preambles)):
+        return said, None
+    names = {name for cell in squares[0].values() for name in str(cell).split()}
+    if not all(re.fullmatch("[A-Za-z]", name) for name in names) or not all(line.get("noAnswer") for lines in lists for line in lines):
+        return said, None
+    text = lambda line: SUM_SPACES.sub(r"\1", line["clue"]["text"])
+    typed = [sorted({text(line) for line in lines if not line.get("unread")}) for lines in zip(*lists, strict=True)]
+    strokes = [k for k, ways in enumerate(typed) if len(ways) > 1 and len({STROKE.sub("1", way) for way in ways}) == 1]
+    if not strokes:
+        return said, None
+    if any(len(ways) != 1 for k, ways in enumerate(typed) if k not in strokes) or len(strokes) > 6:
+        return said, None  # another line is unsettled, and the letters it names with it
+    fits = []
+    for ways in itertools.product(*typed):
+        used = {c for way in ways for c in re.findall("[A-Za-z]", way)}
+        if used <= names and len(names - used) == only[0]:
+            fits.append(ways)
+    where = [k + 1 for k in strokes]
+    if len(fits) != 1:
+        return None, (f"held: the readers differ on 1, l or I in the sums {where}, and {len(fits)} of their readings leave "
+                      f"{only[0]} of the page's lights in no sum, as its preamble counts")
+    took = {k: next(line for lines in lists for line in [lines[k]] if not line.get("unread") and text(line) == fits[0][k]) for k in strokes}
+    return {who: [took.get(k, line) for k, line in enumerate(lines)] for who, lines in said.items()}, None
 
 
 def settle_lines(said, looked=False, one_reader=False):
