@@ -17,8 +17,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "EDGE",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "COMBER",
+    "sure": 96,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "HANDSOME",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LANCER",
+    "sure": 92,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "COLLECTION",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "TRAINERS",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "DETAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "SAGE",
+    "sure": 95,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SORT",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,6 +84,46 @@
    "clue": {
     "text": "Dance performed by girl with orchestra",
     "enumeration": "8"
+   },
+   "solution": "SARABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 24,
+       "note": "with joins one piece to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 19,
+       "gives": "SARA",
+       "note": "Sara is a girl's name"
+      },
+      {
+       "words": "orchestra",
+       "at": 29,
+       "gives": "BAND",
+       "note": "an orchestra is a large band of musicians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman takes the floor while musicians play.",
+     "definitionFit": "It is a slow, stately Spanish step in triple time, often found as a movement in Baroque suites."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -44,6 +137,29 @@
    "clue": {
     "text": "The advantage of keenness",
     "enumeration": "4"
+   },
+   "solution": "EDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The advantage",
+      "at": 0,
+      "meaning": "a slight lead over a rival, as a competitor may have"
+     },
+     {
+      "text": "keenness",
+      "at": 17,
+      "meaning": "sharpness, as of a blade or of a voice"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Keenness' suggests enthusiasm, but here it is the sharpness of a knife.",
+     "definitionFit": "A competitor slightly ahead of rivals has this, and a sharp knife has it too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keenness"
+    }
    }
   },
   {
@@ -57,6 +173,31 @@
    "clue": {
     "text": "One arranging hair to produce a wave",
     "enumeration": "6"
+   },
+   "solution": "COMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One arranging hair",
+      "at": 0,
+      "meaning": "a person tidying hair with a toothed implement"
+     },
+     {
+      "text": "a wave",
+      "at": 30,
+      "meaning": "a long curling wave that rolls in from the sea"
+     }
+    ],
+    "explanation": {
+     "surface": "A hairdresser is giving a customer a curly style.",
+     "walkthrough": "The wave looks like a hairstyle, but it is one rolling in from the sea.",
+     "definitionFit": "A person tidying locks could be called this, and so is a long curling breaker at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wave"
+    }
    }
   },
   {
@@ -70,6 +211,59 @@
    "clue": {
     "text": "Deputy may get oriental support in time",
     "enumeration": "8"
+   },
+   "solution": "DELEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deputy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 35,
+       "gives": "DATE",
+       "note": "a date is a particular point in time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "oriental",
+         "at": 15,
+         "gives": "E",
+         "note": "E is the abbreviation for east or eastern, which is what oriental means"
+        },
+        {
+         "words": "support",
+         "at": 24,
+         "gives": "LEG",
+         "note": "a leg is a support, as of a table or chair"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stand-in could eventually win backing from the Far East.",
+     "walkthrough": "'In time' reads as 'eventually', but the two words do separate jobs.",
+     "definitionFit": "It is a person sent to act or vote on behalf of others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -83,6 +277,48 @@
    "clue": {
     "text": "Dramatist getting head to desert",
     "enumeration": "10"
+   },
+   "solution": "WILDERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "desert",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 10,
+       "note": "getting means acquiring, so one piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dramatist",
+       "at": 0,
+       "gives": "WILDER",
+       "note": "Thornton Wilder was the American playwright who wrote Our Town"
+      },
+      {
+       "words": "head",
+       "at": 18,
+       "gives": "NESS",
+       "note": "a ness is a headland, as in many coastal place names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright persuades the boss to run away.",
+     "walkthrough": "'Desert' looks like a verb, to run away, but it is a noun; the 'head' is one on the coast.",
+     "definitionFit": "Each is a wild, uninhabited and uncultivated region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
    }
   },
   {
@@ -96,6 +332,48 @@
    "clue": {
     "text": "Lease-holder getting letter about shelter",
     "enumeration": "6"
+   },
+   "solution": "LESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lease-holder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shelter",
+       "at": 34,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      },
+      {
+       "words": "letter",
+       "at": 21,
+       "gives": "ESS",
+       "note": "ess is the spelt-out name of the letter S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant receives some post concerning his accommodation.",
+     "walkthrough": "The order is unusual: the letter is the thing being surrounded, as if the clue said 'letter, about it shelter'.",
+     "definitionFit": "It is the legal term for a tenant, the person to whom property is let."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -109,6 +387,29 @@
    "clue": {
     "text": "Good-looking liberal",
     "enumeration": "8"
+   },
+   "solution": "HANDSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good-looking",
+      "at": 0,
+      "meaning": "attractive in appearance, said especially of a man"
+     },
+     {
+      "text": "liberal",
+      "at": 13,
+      "meaning": "generous in size, as a large sum or a big tip may be"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Liberal' suggests a politician, but the sense wanted is generous, as in a big tip or profit.",
+     "definitionFit": "It can mean attractive in appearance, and it can also mean generous, as of a sizeable reward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liberal"
+    }
    }
   },
   {
@@ -122,6 +423,43 @@
    "clue": {
     "text": "Join forces with some outspoken listeners",
     "enumeration": "6"
+   },
+   "solution": "ENLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 17,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outspoken listeners",
+       "at": 22,
+       "gives": "ENLIST",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You team up with a few people who hear things and say what they think.",
+     "walkthrough": "'Join forces' reads as 'team up', but the forces are the army, navy and air force.",
+     "definitionFit": "To sign up for the army or navy is to become a member of the armed services."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forces"
+    }
    }
   },
   {
@@ -135,6 +473,51 @@
    "clue": {
     "text": "Went out on old tide perhaps",
     "enumeration": "6"
+   },
+   "solution": "EXITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 12,
+       "gives": "EX",
+       "note": "ex- is the prefix for something former, as in ex-wife"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 21,
+         "note": "perhaps hints at uncertainty, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tide",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sailed away on a tide that had already turned.",
+     "walkthrough": "The phrase 'old tide' belongs together only on the surface; each word does a different job.",
+     "definitionFit": "Somebody who left a room or building went out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -148,6 +531,40 @@
    "clue": {
     "text": "Had a telling part in making appointment",
     "enumeration": "4"
+   },
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appointment",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part in",
+       "at": 14,
+       "note": "a part in something is a section of it, so a run of letters is lifted from the phrase"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Had a telling",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was influential in choosing a person for a job.",
+     "walkthrough": "'Had a telling part' sounds like being influential; 'telling' is there only for its letters.",
+     "definitionFit": "An arrangement to meet someone at a fixed time is called this, as in a lunch engagement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -161,6 +578,41 @@
    "clue": {
     "text": "Idle senseless talk causing Scandinavian hero to depart hurriedly",
     "enumeration": "10"
+   },
+   "solution": "BALDERDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle senseless talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scandinavian hero",
+       "at": 28,
+       "gives": "BALDER",
+       "note": "Balder is the Norse god, son of Odin, killed by a dart of mistletoe"
+      },
+      {
+       "words": "depart hurriedly",
+       "at": 49,
+       "gives": "DASH",
+       "note": "to dash is to leave in a rush, as in 'I must dash'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Norse warrior is so bored by pointless chatter that he rushes away.",
+     "walkthrough": "Balder is strictly a god of Norse myth, rather than a mortal hero.",
+     "definitionFit": "It is an old word for nonsense or foolish chatter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -174,6 +626,31 @@
    "clue": {
     "text": "Doctor for instance in a cavalry regiment",
     "enumeration": "6"
+   },
+   "solution": "LANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doctor for instance",
+      "at": 0,
+      "meaning": "a doctor is an example of someone who cuts open a boil to drain it"
+     },
+     {
+      "text": "in a cavalry regiment",
+      "at": 20,
+      "meaning": "describes a mounted soldier who carried a long spear"
+     }
+    ],
+    "explanation": {
+     "surface": "A medical officer is serving with the mounted troops.",
+     "walkthrough": "The doctor is not serving with the regiment: the first half turns on a medical verb, to open a boil with a surgical blade.",
+     "definitionFit": "A medic who opens boils with a surgical blade could be called this, and so is a horse soldier armed with a spear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Doctor"
+    }
    }
   },
   {
@@ -187,6 +664,28 @@
    "clue": {
     "text": "Gathering of contributions for fashion display?",
     "enumeration": "10"
+   },
+   "solution": "COLLECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gathering of contributions",
+      "at": 0,
+      "meaning": "money taken up from a group, as when the plate goes round in church"
+     },
+     {
+      "text": "fashion display",
+      "at": 31,
+      "meaning": "the range of new clothes a designer shows each season"
+     }
+    ],
+    "explanation": {
+     "surface": "Donations are being sought to pay for a catwalk show.",
+     "definitionFit": "Passing the plate round in church is one, and a designer's new season range on the catwalk is another."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -200,6 +699,51 @@
    "clue": {
     "text": "Has changed to fresh type of leather",
     "enumeration": "8"
+   },
+   "solution": "SHAGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of leather",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 4,
+         "note": "changed means altered, so the letters take up a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Has",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "fresh",
+       "at": 15,
+       "gives": "GREEN",
+       "note": "green can mean fresh or unseasoned, as of newly cut wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has switched to a new kind of hide.",
+     "walkthrough": "'Has changed' reads as one verb, but the first word is there only for its letters.",
+     "definitionFit": "It is untanned hide with a rough grainy surface, often dyed, or the skin of a shark or ray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Has"
+    }
    }
   },
   {
@@ -213,6 +757,41 @@
    "clue": {
     "text": "Swell finding girl unpunctual",
     "enumeration": "6"
+   },
+   "solution": "DILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 14,
+       "gives": "DI",
+       "note": "Di is a girl's name, short for Diana"
+      },
+      {
+       "words": "unpunctual",
+       "at": 19,
+       "gives": "LATE",
+       "note": "someone unpunctual is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashionable gentleman discovers that his girlfriend is not on time.",
+     "walkthrough": "'Swell' looks like a noun for a dandy, but it is a verb here.",
+     "definitionFit": "To widen or expand, as the pupils of the eyes do in the dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swell"
+    }
    }
   },
   {
@@ -226,6 +805,28 @@
    "clue": {
     "text": "Footwear for athletic coaches",
     "enumeration": "8"
+   },
+   "solution": "TRAINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footwear",
+      "at": 0,
+      "meaning": "the British name for soft sports shoes, which Americans call sneakers"
+     },
+     {
+      "text": "athletic coaches",
+      "at": 13,
+      "meaning": "people who prepare sportsmen and sportswomen for competition"
+     }
+    ],
+    "explanation": {
+     "surface": "Shoes are being supplied to the people who coach a sports team.",
+     "definitionFit": "British sports shoes, known as sneakers in America, share their name with people who prepare athletes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -239,6 +840,52 @@
    "clue": {
     "text": "Frenchman for example about to abandon faith?",
     "enumeration": "6"
+   },
+   "solution": "RENEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abandon faith",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Frenchman",
+       "at": 0,
+       "gives": "RENE",
+       "note": "René is a French man's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 22,
+         "note": "about can mean turned round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 10,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from France is on the point of giving up his religion.",
+     "walkthrough": "'About to' reads as 'on the point of', but only 'about' does any work in the wordplay.",
+     "definitionFit": "To go back on a promise or commitment is to break faith, and an old sense is to desert one's religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -252,6 +899,42 @@
    "clue": {
     "text": "Pull out a slice of melon gateau",
     "enumeration": "8"
+   },
+   "solution": "ELONGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pull out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a slice of",
+       "at": 9,
+       "note": "a slice of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "melon gateau",
+       "at": 20,
+       "gives": "ELONGATE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone helps themselves to a piece of fruit cake.",
+     "walkthrough": "'Pull out' suggests extracting something, but here it means to draw out to a greater length.",
+     "definitionFit": "To stretch something is to draw it out and make it longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slice"
+    }
    }
   },
   {
@@ -265,6 +948,47 @@
    "clue": {
     "text": "Modern woman having point to stick to",
     "enumeration": "6"
+   },
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to stick to",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Modern",
+       "at": 0,
+       "gives": "AD",
+       "note": "AD marks the years of the present era, so it can stand for modern"
+      },
+      {
+       "words": "woman",
+       "at": 7,
+       "gives": "HER",
+       "note": "her is a pronoun for a woman"
+      },
+      {
+       "words": "point",
+       "at": 20,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of today has an argument she will not give up.",
+     "walkthrough": "The point is one on the compass, not one in an argument.",
+     "definitionFit": "Glue or a loyal follower will cling firmly to something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -284,6 +1008,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carte blanche",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "liberate",
+       "at": 24,
+       "gives": "FREE",
+       "note": "to liberate is to free"
+      },
+      {
+       "words": "the worker",
+       "at": 33,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in farmhand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has full authority to release an employee.",
+     "definitionFit": "Carte blanche, French for a blank paper, is complete liberty to act as you choose."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -297,6 +1054,59 @@
    "clue": {
     "text": "Revelled in providing rubbish about one journalist",
     "enumeration": "6"
+   },
+   "solution": "RIOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revelled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 30,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rubbish",
+         "at": 22,
+         "gives": "ROT",
+         "note": "rot is a word for nonsense or rubbish"
+        },
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "journalist",
+       "at": 40,
+       "gives": "ED",
+       "note": "ed is the abbreviation for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody took delight in spreading nonsense concerning a reporter.",
+     "walkthrough": "'Revelled in' reads as 'took delight in', but the definition is the first word alone, in the sense of wild merrymaking.",
+     "definitionFit": "An old sense of the verb is to indulge in wild, noisy merrymaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -310,6 +1120,48 @@
    "clue": {
     "text": "Psychic powers included in dowry given by tyrant",
     "enumeration": "6"
+   },
+   "solution": "DESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tyrant",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 15,
+       "note": "included in means contained by, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dowry",
+       "at": 27,
+       "gives": "DOT",
+       "note": "a dot is a dowry, a word taken from French"
+      },
+      {
+       "words": "Psychic powers",
+       "at": 0,
+       "gives": "ESP",
+       "note": "ESP is the abbreviation for extrasensory perception"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel ruler hands over a bride's portion that comes with second sight.",
+     "walkthrough": "The unfamiliar word is the one for a dowry: it comes from French and looks like a mere spot.",
+     "definitionFit": "Each is a ruler who wields absolute power cruelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -323,6 +1175,30 @@
    "clue": {
     "text": "Item required by small military body",
     "enumeration": "6"
+   },
+   "solution": "DETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Item",
+      "at": 0,
+      "meaning": "a single small point or particular, one of many"
+     },
+     {
+      "text": "small military body",
+      "at": 17,
+      "meaning": "a few soldiers picked out for a special duty"
+     }
+    ],
+    "explanation": {
+     "surface": "A little troop of soldiers needs a piece of equipment.",
+     "walkthrough": "'Item' looks like a piece of kit, but it is a particular, as in a story or a plan.",
+     "definitionFit": "A particular in a plan is one, and so is a handful of soldiers given a special duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Item"
+    }
    }
   },
   {
@@ -334,8 +1210,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "Happy abut gin-tippling in military group",
+    "text": "Happy about gin-tippling in military group",
     "enumeration": "10"
+   },
+   "solution": "CONTINGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "military group",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Happy",
+       "at": 0,
+       "gives": "CONTENT",
+       "note": "content means happy or satisfied"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tippling",
+         "at": 16,
+         "note": "tippling is drinking, and a drinker may be unsteady, so the letters reel about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are cheerful about drinking spirits together.",
+     "walkthrough": "'Happy about' reads as 'pleased with', but 'about' is doing a separate job.",
+     "definitionFit": "It is a body of troops sent to form part of a larger force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -349,6 +1277,30 @@
    "clue": {
     "text": "Wise man made to look green",
     "enumeration": "4"
+   },
+   "solution": "SAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise man",
+      "at": 0,
+      "meaning": "a person respected for deep wisdom, often an old philosopher"
+     },
+     {
+      "text": "made to look green",
+      "at": 9,
+      "meaning": "coloured a soft greyish green, like the leaves of the kitchen herb"
+     }
+    ],
+    "explanation": {
+     "surface": "A clever fellow is made to seem naive, or perhaps envious.",
+     "walkthrough": "'Green' suggests naive or envious, but it is simply the colour.",
+     "definitionFit": "A venerable philosopher is one, and the herb of the same name lends it to a greyish-green shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -362,6 +1314,29 @@
    "clue": {
     "text": "Deal with class",
     "enumeration": "4"
+   },
+   "solution": "SORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deal with",
+      "at": 0,
+      "meaning": "to settle or put right, as a person may do to a problem"
+     },
+     {
+      "text": "class",
+      "at": 10,
+      "meaning": "a kind or category of thing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Deal with class' sounds like managing pupils or behaving stylishly, but 'class' is simply a category.",
+     "definitionFit": "To settle a problem is to do this to it, and a kind or category is also one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -375,6 +1350,61 @@
    "clue": {
     "text": "First decide route-plan, then find alternative way",
     "enumeration": "6"
+   },
+   "solution": "DETOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alternative way",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First",
+         "at": 0,
+         "note": "first asks for the opening letter of the word that comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decide",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "plan",
+         "at": 19,
+         "note": "to plan is to arrange, so the letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "route",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller settles on an itinerary and then looks for a different road.",
+     "walkthrough": "The hyphen in 'route-plan' ties together two words that do separate jobs.",
+     "definitionFit": "It is a roundabout road taken when the usual one is closed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
    }
   },
   {
@@ -388,6 +1418,58 @@
    "clue": {
     "text": "Group-leader in Eastern chieftain's territory having to go abroad",
     "enumeration": "8"
+   },
+   "solution": "EMIGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go abroad",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eastern chieftain's territory",
+       "at": 16,
+       "gives": "EMIRATE",
+       "note": "an emirate is the land ruled by an emir, a Muslim chieftain"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 6,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Group",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a party in an emir's lands is obliged to leave the country.",
+     "walkthrough": "'Group-leader' looks like a person, but only a letter is wanted.",
+     "definitionFit": "To leave your own country and settle in another is to move abroad for good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   }
  ]
