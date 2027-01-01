@@ -47,7 +47,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -4375,6 +4375,66 @@ def bishop_faults(puzzle):
     return out
 
 
+#: Listener 1777: each clue gives three words, which go in as the base and the two sides of a triangle.
+ISOSCELES_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\bthree\s+words\b[^.]*\bthe\s+base\s+and\s+two\s+sides\s+of\s+an\s+isosceles\s+triangle\b",
+    r"\bstanding\s+on\s+its\s+base\s+or\s+inverted\b", r"\bbase\s+words\s+are\s+to\s+be\s+entered\s+reading\s+from\s+left\s+to\s+right\b",
+    r"\bsides\s+of\s+the\s+triangle\s+must\s+run\s+from\s+apex\s+to\s+base\b", r"\bclue\s+number\s+appears\s+at\s+the\s+apex\b"))
+
+
+def triangle(apex, side, down):
+    """The squares of a base, a left and a right side of `side` squares each, whose sides leave `apex` a square aslant at a time, going
+    `down` (1) or up (-1): the base joins their ends, and the three are one list, the base first."""
+    x, y = apex
+    return [*((x + i, y + down * (side - 1)) for i in range(1 - side, side)),
+            *((x + to * i, y + down * i) for to in (-1, 1) for i in range(side))]
+
+
+def isosceles_faults(puzzle):
+    """What is wrong with an `isosceles` page, solved or not: its preamble says ISOSCELES_WORDS, each clue has three answers and a
+    number of its own, and each number the diagram prints is a clue's. The page does not say where a triangle whose number it leaves
+    out goes, nor which way up any stands, so an unsolved page states neither. A line's solution is its base and then its two sides, the
+    left one first. Once all is solved each reads round a triangle with its printed number, if any, at the apex; the triangles use
+    every square; and the squares they share are more than chance would give (unproved)."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in ISOSCELES_WORDS):
+        return ["openGrid isosceles: the preamble does not say that three words make a triangle, either way up, with the clue number at its apex"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way"}):
+        return [f"openGrid isosceles: takes no `{odd[0]}`"]
+    lines = puzzle.get("offGrid") or []
+    names = [item.get("label") for item in lines]
+    if odd := [k for k, item in enumerate(lines, 1) if item.get("answers") != 3 or "alsoAnswers" in item]:
+        return [f"openGrid isosceles: each clue gives three words, so `answers` 3 and no `alsoAnswers`: lines {odd[:5]}"]
+    if None in names or len(set(names)) < len(names):
+        return ["openGrid isosceles: each clue has a number of its own"]
+    squares = {sq for e in puzzle["entries"] for sq in cells(e)}
+    printed = {name: (x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, name in enumerate(row) if name}
+    if odd := sorted(set(printed) - set(names)):
+        return [f"openGrid isosceles: printed numbers with no clue: {odd[:5]}"]
+    out = []
+    if odd := [item["label"] for item in lines if (word := item.get("solution")) and (len(word) % 4 != 3 or len(word) < 7)]:
+        return [f"openGrid isosceles: a base is one short of its two sides together, so these solutions are no triangle: {odd[:5]}"]
+    if not all("solution" in item for item in (*lines, *puzzle["entries"])):
+        return out
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    laid, own = [], []
+    for item in lines:
+        word, side = item["solution"], (len(item["solution"]) + 1) // 4
+        apexes = [printed[item["label"]]] if item["label"] in printed else sorted(squares - set(printed.values()))
+        open_ones = [run for at in apexes for down in (1, -1) if squares.issuperset(run := triangle(at, side, down))]
+        if not (reads := [run for run in open_ones if all(letters[sq] == ch for sq, ch in zip(run, word))]):
+            out.append(f"openGrid isosceles: {item['label']}: {word} does not read round a triangle"
+                       + (" from its number" if item["label"] in printed else ""))
+            continue
+        laid.append(set(reads[0]))
+        own.append(log2(len(open_ones)))
+    if out:
+        return out
+    if odd := sorted(squares - set().union(*laid)):
+        return [f"openGrid isosceles: squares on no triangle, and the preamble fills them all: {odd[:5]}"]
+    return unproved(names, laid, sum(own), own)
+
+
 #: Listener 2015: a back row of chessmen crosses an elongated board, one word a move, to the like squares at the other end.
 CHESSMEN_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
     r"\bback\s+row\s+of\s+a\s+set\s+of\s+white\s+chessmen\b", r"\bmoves\s+in\s+the\s+orthodox\s+fashion\b",
@@ -5591,6 +5651,8 @@ def faults(puzzle):
         return out or series_faults(puzzle)
     if way_of(puzzle) == "bishops":
         return out or bishop_faults(puzzle)
+    if way_of(puzzle) == "isosceles":
+        return out or isosceles_faults(puzzle)
     if way_of(puzzle) == "folds":
         return out or fold_faults(puzzle)
     if way_of(puzzle) == "kings":

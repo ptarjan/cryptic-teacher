@@ -354,6 +354,10 @@ OPEN_WAYS = {
              "turned half round, and on a cube its sides fold. State each line's squares.",
     "bricks": "Each brick's line gives its word as `from` and states the squares of its brick left to right, top to bottom. The "
               "lines for the rows follow, the first at the bottom.",
+    "isosceles": "Each clue gives three words of one triangle whose number is at its apex: two sides of one length, each running from the "
+                 "apex aslant, a square at a time, and a base read left to right that joins their ends, so one letter short of both together. "
+                 "It stands either way up, and the triangles use every square. The diagram prints only some of the numbers. Give each line's "
+                 "answer as the base, the left side and the right side end to end.",
     "bishops": "Each clue has two answers, one for each bishop, each from a square that prints its number to the next pawn (a block) or "
                "the edge, diagonally to the side its list's heading says: one bishop always goes down, the other always up, on the "
                "other colour. Give the two end to end, the one going down first.",

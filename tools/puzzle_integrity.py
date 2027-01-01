@@ -2537,7 +2537,7 @@ def loose_faults(puzzle):
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))
         if solved and "lights" not in item and item.get("answers", len(lights)) != len(lights) \
-                and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) == "bishops") and not lights):    # (open_grid lays both answers)
+                and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) in ("bishops", "isosceles")) and not lights):    # (open_grid lays every answer)
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
         if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')

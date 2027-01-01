@@ -20,6 +20,7 @@ import puzzle_schema
 import drawn_art
 import groups
 import line_squares
+import open_grid
 import tiled_pages
 import tiles
 
@@ -414,5 +415,30 @@ check("the faces hold five of its six letters in any order", not said(cube(solut
 check("a face unseen is a cube's alone", any("are no cube" in f for f in said([{**body["offGrid"][0], "cells": body["offGrid"][0]["cells"][:3]}])))
 check("a page that says nothing of nets is refused", "nets of cubes" in (tiled(words, "Cubes.", block)[1] or ""))
 check("a cube with no clue is refused", "not the same" in (tiled({k: c for k, c in words.items() if k != "4"}, netted, block)[1] or ""))
+
+# Three words to a clue round a triangle whose place the page does not say (Listener 1777).
+triangular = ("Each clue contains definitions of three words which are to represent the base and two sides of an isosceles triangle. These are to be entered "
+              "in the form of an isosceles triangle standing on its base or inverted. The base words are to be entered reading from left to right, the sides of the "
+              "triangle must run from apex to base, and the clue number appears at the apex.")
+def triangles_page(words=(), names=("1", "2"), **more):
+    grid = ("SOG", "NOT")
+    return {"preamble": triangular, "dimensions": {"cols": 3, "rows": 2}, "openGrid": {"way": "isosceles"}, "looseClues": True,
+            "squareLabels": [["", names[0], ""], ["", names[1], ""]],
+            "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "clue": {"lines": []}, "solution": grid[y] if words else None} for y in (0, 1)],
+            "offGrid": [{"label": n, "clue": {"text": "x"}, "answers": 3, **({"solution": words[int(n) - 1]} if words else {})} for n in "12"], **more}
+iso = open_grid.isosceles_faults
+if (unsolved := triangles_page()):
+    for e in unsolved["entries"]:
+        del e["solution"]
+check("an unsolved page of triangles states no place for them", iso(unsolved) == [], iso(unsolved))
+check("nor need the diagram print every number", iso({**unsolved, "squareLabels": [["", "1", ""], ["", "", ""]]}) == [])
+solved = iso(triangles_page(("NOTONOT", "SOGOSOG")))
+check("a base and two sides read from the apex, either way up, though two of them agree too little to prove a fill", all("too few to prove a fill" in f for f in solved), solved)
+for what, page, held in (("words that go round no triangle", triangles_page(("NOTOTON", "SOGOSOG")), "does not read round a triangle from its number"),
+                         ("a solution of a length no triangle has", triangles_page(("NOTON", "SOGOSOG")), "are no triangle"),
+                         ("a page that does not say so", {**unsolved, "preamble": "Three words."}, "does not say that three words"),
+                         ("a printed number with no clue", {**unsolved, "squareLabels": [["", "9", ""], ["", "", ""]]}, "printed numbers with no clue"),
+                         ("a clue not said to have three answers", {**unsolved, "offGrid": [{"label": "1", "clue": {"text": "x"}}]}, "`answers` 3")):
+    check(f"{what} is refused", any(held in f for f in iso(page)), iso(page))
 
 sys.exit(1 if fails else 0)

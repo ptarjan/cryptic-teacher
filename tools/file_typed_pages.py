@@ -10794,7 +10794,9 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
         named = {re.sub(r"(?<=\d)[a-z*]$", "", item.get("label") or "") or None
                  for item in lines if not any(item is one for one in loose_ones)}
     # the list has the numbers the diagram leaves out, or the diagram those of a clue's further answers
-    unprinted = open_grid.option({"openGrid": said}, "unprinted")
+    unprinted = open_grid.option({"openGrid": said}, "unprinted") or way == "isosceles"
+    if way == "isosceles":    # three words to a clue (open_grid.isosceles_faults)
+        lines = [{**{k: v for k, v in item.items() if k != "clue"}, "answers": 3, "clue": item["clue"]} for item in lines]
     listed = {n for n in named if n and n.isdigit() and n not in printed} if unprinted else set()
     unlisted = {*printed} - named if unprinted or way == "heading" and any(
         ";" in (item["clue"].get("enumeration") or "") for item in lines) else set()
@@ -11416,7 +11418,14 @@ def file_lists(args):
     def look_preambles(pid):
         looks = {name: note_of(folder / f"{pid}.note.txt").get("preamble")
                  for name, folder in looks_marked(looks_of.get(pid), args.looks, pid).items()}
-        return {name: text for name, text in looks.items() if text}
+        looks = {name: {"preamble": text} for name, text in looks.items() if text}
+        return {name: look["preamble"] for name, look in untabled(pid, looks)[0].items()}
+
+    def untabled(pid, typed):
+        """The readers' answers without the cells of the page's `preambleTable`, and why its two rows do not say one, or None."""
+        tables = seen_shapes().get(pid, {}).get("preambleTable")
+        agreed, why = shape_values({"preambleTable": tables}) if tables else ({}, None)
+        return (typed, why) if why or not tables else (untabled_answers(typed, agreed["preambleTable"]), None)
 
     def listed(number, typed, layout):
         solutions = [s["grid"] for a in answers(number + 2).values()
@@ -11578,11 +11587,9 @@ def file_lists(args):
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
                  for p in sorted(args.boards.glob(f"*/listener-{number}.json"))}
-        if tables := outlined.get(f"listener-{number}", {}).get("preambleTable"):
-            agreed, why = shape_values({"preambleTable": tables})
-            if why:
-                return None, why
-            typed = untabled_answers(typed, agreed["preambleTable"])
+        typed, why = untabled(f"listener-{number}", typed)
+        if why:
+            return None, why
         return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"), f"listener-{number}")
     for number in args.listed:
         pid = f"listener-{number}"
@@ -11593,7 +11600,7 @@ def file_lists(args):
             elif args.lists and any(args.lists.glob(f"{pid}.*.edges")):
                 typed, (margin, why) = answers(number), margin_of(args.lists, number)
             elif args.lists:
-                typed = answers(number)
+                typed, why = untabled(pid, answers(number))
                 # a grid typed in parts whose squares a row names is the frame of listed lights (parts_listed), not their layout
                 framed = pid in naming and any(args.lists.glob(f"{pid}.*.parts"))
                 layout = {} if framed else layout_of(args.lists, number, typed, opened[pid][1] if pid in opened else None)

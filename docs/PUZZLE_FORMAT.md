@@ -1178,6 +1178,12 @@ the other up, from the two squares that print its number, to the side the list's
 the entries) or the edge. Each line has `answers: 2` and one of `alsoAnswers`, its `solution` the two end to end, the one going
 down first. The page places every move, so no line states a `path`.
 
+`{"way": "isosceles"}` (Listener 1777): "Each clue contains definitions of three words which are to represent the base and two sides
+of an isosceles triangle", which stands "on its base or inverted", with the clue's number at the apex. The diagram prints a few of
+the numbers, and the page does not say where the other triangles go or which way up any stands, so nothing unsolved states it. Each
+line has `answers: 3`, and its `solution` is the base and then the left and the right side, each side read from the apex. Solved, every line
+reads round such a triangle and the triangles use every square (`open_grid.isosceles_faults`).
+
 `{"way": "chessmen"}` (Listener 2015): the preamble stands a back row of chessmen on the top row of an elongated board, and
 each word is a move, starting on the last letter of the one before, to a square of its kind in the bottom row. The lines for the
 top and bottom rows come first, and the rest stand under the headings KR, KKt, KB, K, Q, QB, QKt and QR. Each line states
