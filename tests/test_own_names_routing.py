@@ -9,7 +9,7 @@ import file_typed_pages as typed
 import lettered
 import open_grid
 import puzzle_integrity
-from _check import check, fails
+from _check import detailed_below as check, fails
 
 OWN, BARS = ("words of the page", "own-names"), ("words of the page", sorted(open_grid.PRINTED_BARS)[0])
 LINES = [{"clue": {"text": "a + B = 7"}}]
