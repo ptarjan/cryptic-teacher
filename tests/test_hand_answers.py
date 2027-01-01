@@ -377,6 +377,17 @@ for name, lines in (("a line with no light", {"1-across": 1}), ("a line named tw
                     ("a line the page has not", {"1-across": 1, "2-down": 2, "1-down": 3})):
     check(f"{name} is refused", "--lines does not name" in through(spare, lines))
 
+# Several lights answer one clue line (Listener 2534): the print's answers make the line's anew, in the order it is filed in
+several = {"entries": [{"number": n, "direction": "across", "clue": {"lines": [1]}, "solution": w} for n, w in ((1, "CAT"), (2, "DELAMARE"))],
+           "offGrid": [{"answers": 2, "clue": {"text": "x"}, "solution": "DELAMARECAT"}]}
+prints = {"1-across": "CAT", "2-across": "DELAWARE"}
+check("a line's answer is rebuilt from its lights", H.shared_lines(several, prints) == {"1-offgrid": "DELAWARECAT"})
+check("one the print leaves alone stays", H.shared_lines(several, {**prints, "2-across": "DELAMARE"}) == {})
+several["offGrid"][0]["solution"] = "DELAMAREDOG"
+check("one that was never its lights' is not made up", H.shared_lines(several, prints) == {})
+several["offGrid"][0].update(solution="DELAMARECAT", annotation={"wordplay": {}})
+check("nor one with a hint of the old answer", H.shared_lines(several, prints) == {})
+
 # An open grid's clues name no light: the bars of its printed solution cut it into runs, one to each clue line
 cut = {"id": "times-1", "number": 1, "preamble": "Direction sometimes necessitates reversal of answers.", "dimensions": {"cols": 3, "rows": 2}, "openGrid": {"way": "either"}, "entries": [
     {"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 3} for n in (1, 2)]}

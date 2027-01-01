@@ -127,6 +127,7 @@ import collections
 import csv
 import datetime
 import hashlib
+import itertools
 import json
 import re
 import sys
@@ -1050,6 +1051,23 @@ def lines_entered(puzzle, answers, told, thick):
 DAY_BEFORE = re.compile(r"yesterday\W?s solution", re.IGNORECASE)
 
 
+def shared_lines(puzzle, answers):
+    """{line id: its answer} of each clue line filed as the answers of several lights end to end (Listener 2534: four to a line), where the
+    printed solution's `answers` {entry id: ANSWER} change one: its lights' new answers, in the order its filed answer has them. A line with a
+    hint is left as it is, for its hint is of the old answer; so is one whose filed answer is not its lights' as they were filed."""
+    out = {}
+    for k, (cid, item) in enumerate(groups.off_grid(puzzle), 1):
+        lights = [e for e in puzzle["entries"] if k in ((e.get("clue") or {}).get("lines") or ())]
+        was, now = [e.get("solution") or "" for e in lights], [answers[entry_id(e)].replace("/", "") for e in lights]
+        if not 1 < len(lights) < 7 or not all(was) or was == now or "annotation" in item or any(a.get("annotation") for a in item.get("alsoAnswers") or ()):
+            continue
+        orders = {"".join(now[n] for n in order) for order in itertools.permutations(range(len(lights)))
+                  if "".join(was[n] for n in order) == item.get("solution")}
+        if len(orders) == 1:
+            out[cid] = orders.pop()
+    return out
+
+
 def printed_list(path):
     """(pages, {puzzle id: {reader: grids}}, [(puzzle id, why)] refused) of --solutions' TSV, as apply_grids takes them."""
     pages, typed, refused = [], {}, []
@@ -1111,6 +1129,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
         if in_figures(puzzle, readings):
             puzzle = {**puzzle, "numeric": True}
+        if open_grid.two_fills(puzzle) and not puzzle.get(full_squares.KEY):    # the solver fills in the blacks its solution prints
+            puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in open_grid.two_fill_blacks(
+                puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine, proofs, proved, figures := [])
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
         spelled = None if why else named_by_letters(puzzle, readings)[1]
@@ -1129,7 +1150,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
         if clash_symbols.stated(puzzle):    # each square holds the whole word, a part of it in each answer
             puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
-        words, placed, visits, visited, summed = None, {}, None, {}, {}
+        words, placed, visits, visited, summed, shared = None, {}, None, {}, {}, {}
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
@@ -1151,6 +1172,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in black)]
             told, whole = {}, {cid: word for cid, (word, _) in cited.items()}
             paths = {cid: path for cid, (_, path) in cited.items()}
+            fill_ = whole | fill_
+        elif open_grid.two_fills(puzzle):       # the blacks leave a light for each clue, in the clues' order, with an answer in each fill
+            whole = open_grid.two_fill_answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
+                squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])})
             fill_ = whole | fill_
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
@@ -1202,7 +1227,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             whole |= placed | visited | summed
             altered_from = {cid: item["alteration"]["from"] for cid, item in groups.off_grid(puzzle)
                             if (item.get("alteration") or {}).get("from") and whole.get(cid, item.get("solution")) == item.get("solution")}
-            fill_ = whole | {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | fill_
+            shared = shared_lines(puzzle, answers)
+            fill_ = whole | {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | shared | fill_
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
             k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()},
@@ -1227,6 +1253,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 item.pop("alteration", None)
                 if "from" in fill_[cid]:
                     item["alteration"] = {"from": fill_[cid]["from"], "steps": [{"op": "reversal"}]}
+        for cid, item in groups.off_grid(puzzle):
+            if cid in shared:
+                item["solution"] = shared[cid]
         for lid, src in (paired_letters.sources(puzzle) if paired_letters.stated(puzzle) else {}).items():   # clues moved round
             light = next(e for e in puzzle["entries"] if entry_id(e) == lid)
             for key in ("wordplaySource", "definitionSource"):

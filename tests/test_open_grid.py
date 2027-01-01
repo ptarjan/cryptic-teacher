@@ -1221,6 +1221,22 @@ def test_two_fills_of_one_grid_put_a_letter_each_in_every_square():
     del once["offGrid"][1]["alsoAnswers"]
     assert any("lines [2]" in why for why in open_grid.faults(once))
 
+    both = page(preamble=said.replace("bottom right and top left", "top left and bottom right").replace(" and finishing with those down", ", and all have something in common"))
+    assert open_grid.faults(both) == []
+
+
+def test_the_blacks_of_two_fills_are_read_off_the_printed_solution():
+    """Listener 1530: the grid is printed blank, and its solution's blacks place both answers of every clue."""
+    page = {"openGrid": {"way": "either", "twoFills": True}, "dimensions": {"cols": 3, "rows": 3}, "offGrid": [{"clue": {"text": "x"}} for _ in range(4)]}
+    grid = ["***", "*#*", "***"]
+    assert open_grid.two_fill_blacks(page, [grid, grid]) == {(1, 1)}
+    assert open_grid.two_fill_blacks(page, [grid, ["***", "***", "***"]]) == set()          # two readers see other blacks
+    assert open_grid.two_fill_blacks(page, [["#**", "***", "***"]] * 2) == set()            # not symmetrical
+    assert open_grid.two_fill_blacks({**page, "offGrid": page["offGrid"][:3]}, [grid] * 2) == set()    # a light without a clue
+    assert open_grid.two_fill_blacks({**page, "openGrid": {"way": "either"}}, [grid] * 2) == set()
+    held = dict(zip([(x, y) for y in range(3) for x in range(3)], ["CD", "AO", "TG", "OI", "", "II", "TG", "EU", "NN"]))
+    assert open_grid.two_fill_answers(page, held) == {"1-offgrid": "CATDOG", "2-offgrid": "TENGUN", "3-offgrid": "COTDIG", "4-offgrid": "TINGIN"}
+
 
 def test_each_answer_fills_a_row_in_the_one_order_that_reads_answers_down():
     """Listener 1604: the list gives no order, and three columns that read answers leave one."""

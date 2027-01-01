@@ -192,7 +192,10 @@ def cited_path(puzzle, item):
 
 
 def blacked(puzzle):
-    """The squares a `cited` page has the solver black in, those no clue lists (UNLISTED_BLACK), or an empty set; the grid is printed blank."""
+    """The squares a `cited` page has the solver black in, those no clue lists (UNLISTED_BLACK), or an empty set; the grid is printed blank.
+    Of a page of `twoFills`, whose grid is printed blank too, those listed as empty (two_fill_blacks reads them off its solution)."""
+    if two_fills(puzzle):
+        return {(s["x"], s["y"]) for s in puzzle.get(full_squares.KEY) or () if s.get("empty")}
     if not ("openGrid" in puzzle and way_of(puzzle) == "cited" and UNLISTED_BLACK.search(puzzle.get("preamble") or "")):
         return set()
     named = [sq for _, item in off_grid(puzzle) for sq in squares_said(puzzle, item)]
@@ -3070,10 +3073,10 @@ TWO_FILLS = {
     "there are two solutions, of one design": re.compile(
         r"\bthere\s+are\s+two\s+solutions;\s+the\s+\W*design\W*\s+is\s+the\s+same\s+for\s+each\s+solution\b", re.I),
     "the letters of each solution go in a half of their own in every square": re.compile(
-        r"\bthe\s+letters\s+of\s+the\s+lights\s+of\s+each\s+solution\s+are\s+to\s+be\s+entered\s+respectively\s+on\s+the\s+bottom\s+right\s+"
-        r"and\s+top\s+left\s+of\s+the\s+diagonals\s+of\s+the\s+squares\b", re.I),
+        r"\bthe\s+letters\s+of\s+the\s+lights\s+of\s+each\s+solution\s+are\s+to\s+be\s+entered\s+respectively\s+on\s+the\s+"
+        r"(?:bottom\s+right\s+and\s+top\s+left|top\s+left\s+and\s+bottom\s+right)\s+of\s+the\s+diagonals\s+of\s+the\s+squares\b", re.I),
     "the clues follow the lights, those across first": re.compile(
-        r"\bthe\s+clues\s+are\s+in\s+sequence,\s+starting\s+with\s+those\s+across\s+and\s+finishing\s+with\s+those\s+down\b", re.I),
+        r"\bthe\s+clues\s+are\s+in\s+sequence,?\s+starting\s+with\s+those\s+across\b", re.I),
     "the blacks are symmetrical": re.compile(r"\bis\s+symmetrical\s+about\s+the\s+centre\b", re.I)}
 
 
@@ -3096,6 +3099,26 @@ def two_fill_page_faults(puzzle):
     if odd := [k for k, (item, _) in enumerate(headings(puzzle), 1) if item.get("answers") != 2 or len(item.get("alsoAnswers") or ()) != 1]:
         return [f"openGrid: of two fills each clue has an answer in each, so `answers` 2 and one of `alsoAnswers`: lines {odd[:5]}"]
     return []
+
+
+def two_fill_blacks(puzzle, grids):
+    """The (x, y) of the squares black in every one of `grids` (each a reader's rows, "#" a black), the printed solution of a page of
+    `twoFills`, which prints none: the solver fills them in. Empty where they are not symmetrical or leave other than a light a clue."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    dark = {frozenset((x, y) for y, row in enumerate(grid) for x, ch in enumerate(row) if ch == "#") for grid in grids}
+    if not two_fills(puzzle) or len(dark) != 1:
+        return set()
+    black = set(dark.pop())
+    if {(cols - 1 - x, rows - 1 - y) for x, y in black} != black or len(lights_in_sequence((cols, rows), black)) != len(off_grid(puzzle)):
+        return set()
+    return black
+
+
+def two_fill_answers(puzzle, held):
+    """{line id: its two answers end to end} of a page of `twoFills` whose squares hold `held` ({(x, y): both letters, "" a black})."""
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    lights = lights_in_sequence(size, {at for at, part in held.items() if not part})
+    return {cid: "".join(held[at][n] for n in (0, 1) for at in light) for (cid, _), light in zip(off_grid(puzzle), lights)}
 
 
 def lights_in_sequence(size, black):

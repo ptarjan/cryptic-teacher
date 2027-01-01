@@ -860,7 +860,7 @@ goes left into it a row higher, over the one bar the page prints down every row 
 true` (`either`, Listener 1486: "There are two solutions; the 'design' is the same for each solution") is of a grid filled twice: each square that is not
 black holds two letters, the first solution's and then the second's, and each line has `answers: 2` and one of `alsoAnswers`, its `solution` the two end to
 end. The preamble has to say four things (`open_grid.TWO_FILLS`), and a solved grid is held to them: blacks symmetrical about the centre, and the lights
-they leave, those across and then those down, are the clues' answers in their order, in both fills (`two_fill_faults`). `"starred":
+they leave, those across and then those down, are the clues' answers in their order, in both fills (`two_fill_faults`). `hand_answers --grids` reads the blacks off the printed solution, and each clue's two answers by them. `"starred":
 {"heading": "Thematic clues: Set 1", "mark": "*", "words": "Asterisks indicate the starting points for the Set 1 answers"}` beside `heading`
 (Listener 4059) has each line of that list, which have no number, start at a square of its own that prints that mark (`marked`), so its proof pays for which mark and
 not for any square; and where the preamble has its "sets with different methods of entry", the paths of each list are priced apart
