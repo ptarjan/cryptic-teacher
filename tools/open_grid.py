@@ -772,8 +772,8 @@ UNUSED = re.compile(r"\bunused\s+(?:cells?|squares?)\b[^.;]{0,40}\b(?:black|shad
                     r"\bblacken\s+(?:all\s+)?(?:the\s+)?(?:unfilled|unused)\s+(?:cells|squares)\b", re.I)
 
 #: A page whose finished diagram looks the same upside down: "the final diagram is symmetrical, appearing the same when rotated through
-#: 180 degrees" (Listener 3502).
-HALF_TURN = re.compile(r"\b(?:diagram|grid|pattern)\b[^.;]{0,60}\bsymmetrical\b[^.;]{0,60}\brotated\s+through\s+180\b", re.I)
+#: 180 degrees" (Listener 3502), "the grid looks the same if turned through 180 degrees" (ftcryptic-8340).
+HALF_TURN = re.compile(r"\b(?:diagram|grid|pattern)\s+looks\s+the\s+same\s+(?:if|when)\s+(?:turned|rotated)\s+through\s+180\b|\b(?:diagram|grid|pattern)\b[^.;]{0,60}\bsymmetrical\b[^.;]{0,60}\brotated\s+through\s+180\b", re.I)
 
 
 def unpaired(puzzle, letters):

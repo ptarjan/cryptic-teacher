@@ -2481,7 +2481,8 @@ tree.
 - `noPreamble`: `true` where the paper printed no preamble at all, and `preamble` is absent (Listener 3094, "Top Row"). It lets such a page have `barsToAdd`, on the
   ground of its printed solution's bars. We write no preamble in its place; `paperErrorNote` says what the page does print.
 - `blocksToAdd`: `true` where the page has the solver black out squares of its grid and its preamble speaks of them (`added_blocks_faults`,
-  Listener 856). The app has a "draw blocks" key: a tap blacks out a square or makes it white again, saved with the grid and checked
+  Listener 856). A daily's carte blanche (ftcryptic-8340: numbered clues, a diagram with no block or number) is an `openGrid` of way `plain`
+  with it, each line's number its `label` (`file_typed_pages.daily_open`). The app has a "draw blocks" key: a tap blacks out a square or makes it white again, saved with the grid and checked
   by nothing. In an `openGrid` they are the squares a solve leaves empty (`fullSquares`, which then needs no grant), and no solved
   line runs over one. Where the preamble has the "unused" squares blacked out (Listener 4278), a solved `plain` or `either` page holds no
   letter that no line reads through (`open_grid.unread_letters`), and where its diagram "appears the same when rotated through 180

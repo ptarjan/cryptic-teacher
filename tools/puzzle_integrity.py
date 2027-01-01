@@ -2945,7 +2945,8 @@ ADDS_BARS = re.compile(rf"\bbars?\b[^.;]{{0,90}}{_NOT_ASKED}|\bgrid\s+pattern\b[
 #: A preamble that speaks of squares for the solver to black out: "the stops are blacked-out squares", "the blocked cells lie
 #: symmetrically", "add the missing blocks", "complete the columns using bars and black squares", "solvers may present blank cells
 #: however they see fit" (Listener 4311).
-ADDS_BLOCKS = re.compile(rf"\b(?:present|show|mark|indicate)\s+(?:the\s+)?(?:blank|unused)\s+(?:cells?|squares?)\b|\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"
+#: "invited to fill in the blanks as well as the answers" (ftcryptic-8340): a blank square of a diagram is a black one.
+ADDS_BLOCKS = re.compile(rf"\bfill\s+in\s+the\s+blanks\s+as\s+well\s+as\s+the\s+answers\b|\b(?:present|show|mark|indicate)\s+(?:the\s+)?(?:blank|unused)\s+(?:cells?|squares?)\b|\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"
                          rf"\bblocks?\b[^.;]{{0,90}}{_ADDED})|{_ADDED})\w*\b[^.;]{{0,90}}\bblocks?\b|"
                          rf"(?:{_ADDED})|\bcomplet|\bus(?=e|ing))\w*\b[^.;]{{0,90}}\bblack\s+squares?\b", re.IGNORECASE)
 

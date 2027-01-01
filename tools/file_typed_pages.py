@@ -10860,6 +10860,28 @@ def fitted_lengths(preamble):
     return [sum(map(str.isalpha, part)) for run in re.findall(r"_([^_]+)_", preamble) for part in run.split("/")]
 
 
+def daily_open(copy_, folders, looks, stem, told):
+    """(the puzzle of a daily page whose diagram prints no block or number, a carte blanche (ftcryptic-8340), None), or (None,
+    why it is held); None where a reader typed a clue by number in `<stem>.txt` or none typed a loose line. `told`, the page's
+    row of OPEN_SEEN. The lines under Across and Down keep their printed numbers as labels; two readers must type them and the
+    preamble alike, and every grid typed is all white (`copy_`)."""
+    if not any((d / f"{stem}.loose").exists() for d in folders.values()) \
+            or any(any(map(str.strip, typed_lines(d / f"{stem}.txt"))) for d in folders.values()):
+        return None
+    lines, why = loose_lines(folders, looks, stem)
+    if why or not lines:
+        return (None, why) if why else None
+    notes = [{n: p for n, d in dirs.items() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))} for dirs in (folders, looks)]
+    preamble = preamble_of(None, *notes)[0] if sum(map(len, notes)) >= 2 else None
+    if not preamble:
+        return None, "held: a page of a blank diagram wants its preamble typed alike by two"
+    cols, rows = copy_["dimensions"]["cols"], copy_["dimensions"]["rows"]
+    if sum(e["length"] for e in copy_["entries"] if e["direction"] == "across") != cols * rows:
+        return None, "held: a blank diagram, and the typed grid prints a block"
+    body, why = open_puzzle(["." * cols] * rows, {}, {}, preamble, told, settled=lines)
+    return (None, why) if why else ({**copy_, **body, "preamble": preamble}, None)
+
+
 def daily_loose(copy_, folders, looks, stem):
     """(the puzzle of a daily page that numbers none of its clues, each one a loose line, on the grid of `copy_`, None), or
     (None, why it is held); None where no reader typed a loose line, or one typed a clue by number. Two readers must type
@@ -11924,9 +11946,12 @@ def main(argv=None):
                 gale_page(pid, fa.TOOL, puzzle, own, {})
             return
         seen_notes = looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid])  # a look may hold the note alone
-        if unnumbered_page := daily_loose(copy_, pages[pid], seen_notes, stem_of[pid]):
+        opened = seen_open().get(pid)
+        if unnumbered_page := daily_open(copy_, pages[pid], seen_notes, stem_of[pid], opened) if opened else \
+                daily_loose(copy_, pages[pid], seen_notes, stem_of[pid]):
             puzzle, why = unnumbered_page
-            why = why or typed_heading(puzzle, pages[pid], stem_of[pid], seen_notes) or loose_suspect(fa, puzzle)
+            why = why or typed_heading(puzzle, pages[pid], stem_of[pid], seen_notes) or (mark_page(pid, puzzle) if opened else None) \
+                or loose_suspect(fa, puzzle)
             if why:
                 row["result"] = why
             else:

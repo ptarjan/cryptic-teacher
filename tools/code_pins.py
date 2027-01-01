@@ -1314,6 +1314,11 @@ STANDS = {
     # asked only of a preamble with those words, or of a solve's fill. Reasoned, not measured on kept results.
     "0ebf0962c840b9c2": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "69b7da6d1ec781d8": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # A daily page of a blank diagram (daily_open, and the words ADDS_BLOCKS and HALF_TURN take, ftcryptic-8340), and a story that
+    # cites the numbers of a diagram (barred_lights.marked_faults, full_squares, Listener 1790): asked only of a typed page or a
+    # preamble with those words. No scan read or join changes. Reasoned, not measured on kept results.
+    "31216f703cc8acc4": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "c0fbfd1fa91da345": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

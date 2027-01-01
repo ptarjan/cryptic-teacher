@@ -772,6 +772,31 @@ def test_a_square_the_solver_blacks_out_stops_an_answer():
     assert "no answer runs over it" in "\n".join(solve_packet.line_lines(p))
 
 
+def test_a_daily_page_of_a_blank_diagram(tmp_path):
+    """ftcryptic-8340, a carte blanche: numbered lines with no count, and no block or number printed."""
+    said = "Solvers are invited to fill in the blanks as well as the answers; the grid looks the same if turned through 180 degrees."
+    told = ("Solvers are invited to fill in the blanks as well as the answers", "plain")
+    grid = {"id": "ftcryptic-1", "dimensions": {"cols": 3, "rows": 3}, "entries": [
+        {"number": n, "direction": "across", "position": {"x": 0, "y": y}, "length": 3} for y, n in enumerate((1, 4, 5))]}
+    folders = {n: tmp_path / n for n in ("one", "two")}
+    for folder in folders.values():
+        folder.mkdir()
+        (folder / "x.txt").write_text("\n")
+        (folder / "x.loose").write_text("# ACROSS\n- [1] Pet\n- [3] Spoil\n# DOWN\n- [1] Taxi\n- [2] Stretch\n")
+        (folder / "x.note.txt").write_text(f"preamble: {said}\n")
+    p, why = typed.daily_open(grid, folders, {}, "x", told)
+    assert why is None, why
+    p["blocksToAdd"] = True
+    assert p["openGrid"] == {"way": "plain"} and p["preamble"] == said and [i["label"] for i in p["offGrid"]] == ["1", "3", "1", "2"]
+    assert open_grid.faults(p) == [] and puzzle_integrity.added_blocks_faults(p) == [] and open_grid.HALF_TURN.search(said)
+    short = {**grid, "entries": [{**grid["entries"][0], "length": 2}, *grid["entries"][1:]]}
+    assert "prints a block" in typed.daily_open(short, folders, {}, "x", told)[1]
+    (folders["two"] / "x.loose").write_text("# ACROSS\n- [1] Pat\n- [3] Spoil\n# DOWN\n- [1] Taxi\n- [2] Stretch\n")
+    assert typed.daily_open(grid, folders, {}, "x", told)[0] is None
+    (folders["one"] / "x.txt").write_text("A 1 Pet (3)\n")
+    assert typed.daily_open(grid, folders, {}, "x", told) is None
+
+
 def test_the_preamble_says_by_itself_that_squares_are_blacked_out():
     import puzzle_integrity
     import source_rows
