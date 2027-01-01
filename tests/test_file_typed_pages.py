@@ -1011,6 +1011,10 @@ def test_a_count_in_words_is_held_to_its_light():
     assert typed.worded_misfit(puzzle((5, 6, "x (13, four words)"), (13, 7, "See 5."))) is None
     for text in ("x (8, two words)", "x (10, hyphen)", "x (12, three words, one hyphen)"):
         assert "does not fill" in typed.worded_misfit(puzzle((5, 9, text))), text
+    # on a page whose counts are of whole words, several letters to a square, a count may be over its light and not under it
+    whole = {"preambleGrants": [{"grants": ["fullSquares"], "why": "counts", "lights": {"1-across": 12, "2-down": 11}}]}
+    assert typed.worded_misfit({**puzzle((34, 9, "x (15, hyphen)")), **whole}) is None
+    assert "does not fill" in typed.worded_misfit({**puzzle((34, 9, "x (8, hyphen)")), **whole})
 
 
 def test_two_readers_labels_link_lights_of_a_list_with_no_counts():

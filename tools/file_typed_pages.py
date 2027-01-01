@@ -6589,8 +6589,11 @@ def worded_misfit(puzzle):
     """Why a count in words ("(13, two words)", "(10, hyphen)") does not fill its light, or None. Such a count stays on
     the text with no `enumeration`, so no other length check reads it. Its lights are the clue's own, its group's, or its
     own and those reading "See <its number>". A preamble that waives the count (source_rows.count_waived) or a
-    printed_count_wrong row for the light stands."""
+    printed_count_wrong row for the light stands. So does a count over its light on a page whose other counts are of whole
+    words, several letters to a square (lay_counted; Listener 2242's "(15, hyphen)" over nine squares)."""
+    import preamble_grants
     length = {held_copies.light_of(e): e.get("length") or 0 for e in puzzle["entries"]}
+    whole = any(g.get("why") == preamble_grants.BY_COUNTS for g in puzzle.get("preambleGrants") or ())
     out = []
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
@@ -6601,7 +6604,7 @@ def worded_misfit(puzzle):
                  if re.match(rf"\s*see\s+{e['number']}\b", (t.get("clue") or {}).get("text") or "", re.IGNORECASE)]
         cells = {length[light], sum(length.get(g, 0) for g in e.get("group") or [light]),
                  length[light] + sum(length[t] for t in tails if t != light)}
-        if total not in cells and not source_rows.count_waived(puzzle, light, [total], *cells):
+        if total not in cells and not (whole and total > max(cells)) and not source_rows.count_waived(puzzle, light, [total], *cells):
             out.append(f"{light} ({total}, in words, over {length[light]} squares)")
     return f"a count in words does not fill its light: {', '.join(out)}" if out else None
 
