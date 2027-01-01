@@ -328,6 +328,8 @@ RUNG_LADDER = re.compile(r"\brungs?\b.{0,60}?\b(?:\w+)\s+of\s+its\s+(\w+)\s+lett
 #: Listener 2212).
 RUNG_SIZED = re.compile(r"\b(\w+)-letter\s+word\s+ladder\s+each\s+rung\s+has\s+\w+\s+of\s+its\s+letters\s+in\s+common"
                         r"\s+with\s+the\s+next\b", re.I)
+#: The same with the words' length left out, which is then a letter more ("each rung has five of its letters", Listener 664).
+RUNG_SHORT = re.compile(r"\beach\s+rung\s+has\s+(\w+)\s+of\s+its\s+letters\s+in\s+common\s+with\s+the\s+next\b", re.I)
 #: A ladder printed as a numbered series (Listener 885): only its odd-numbered lines say where a word is entered, the
 #: first and last being one word. Read with RUNG_WORDS, the words' length, and RUNG_ENTERED, how many the diagram holds.
 RUNG_SERIES = re.compile(r"\bseries\s+of\s+(\d+)\s+clues,\s+the\s+even-numbered\s+lead\s+to\s+answers\s+that\s+are\s+not\s+"
@@ -339,6 +341,9 @@ RUNG_ENTERED = re.compile(r"\bthe\s+(\d+)\s+answers\s+that\s+must\s+be\s+entered
 RUNGS_HELD = re.compile(r"\bof\s+the\s+([\w-]+)\s+in\s+the\s+diagram,\s+clues\s+are\s+given\s+for\s+the\s+([\w-]+)\b", re.I)
 #: The light a ladder's line names first: "1d.", "26A.", "12 ac."; in a series the number alone may name it ("13:").
 RUNG_PLACE = re.compile(r"^\s*(\d{1,2})\s*(ac|dn|[ad])\b\.?", re.I)
+#: A rung's own number and its light bracketed as one name: "[(3) 26a] How Theseus wished" (Listener 664). On such a page a light
+#: that a clue's words begin with ("[(64)] 50A was ...") is cited, not its place.
+RUNG_TAGGED = re.compile(r"\(\d+\)\s+(\d{1,2})\s*(ac|dn|[ad])\.?", re.I)
 SERIES_PLACE = re.compile(r"^\s*(\d{1,2})(?:\s*(ac|dn|[ad])\b)?\s*(?:[.:]|$)", re.I)
 
 
@@ -350,13 +355,18 @@ def ladder_of(preamble):
         words = RUNG_WORDS.search(text)
         return (number(words[1]), True) if words and number(words[1]) and RUNG_ENTERED.search(text) else None
     m = RUNG_LADDER.search(text) or RUNG_SIZED.search(text)
+    if not m and (m := RUNG_SHORT.search(text)) and number(m[1]):
+        return number(m[1]) + 1, False
     return (number(m[1]), False) if m and (number(m[1]) or 0) > 2 else None
 
 
-def rung_place(line, series=False):
+def rung_place(line, series=False, tagged=False):
     """(number, "across", "down" or, in a series, None) of the light a ladder's `line` starts by naming, and whether that
-    name is all it says; None where it names none."""
+    name is all it says; None where it names none. `tagged`: the page's names are RUNG_TAGGED's."""
     text = (line.get("clue") or {}).get("text") or ""
+    if tagged:
+        m = RUNG_TAGGED.fullmatch(line.get("label") or text)
+        return ((int(m[1]), {"a": "across", "d": "down"}[m[2][0].lower()]), "label" not in line) if m else None
     if not (m := (SERIES_PLACE if series else RUNG_PLACE).match(text)):
         return None
     way = {"a": "across", "d": "down"}[m[2][0].lower()] if m[2] else None
@@ -368,9 +378,10 @@ def ladder_marks(series, lines):
     numbered 1 to its end, or an odd-numbered line of one names no light."""
     if series and [line.get("label") for line in lines] != [str(k) for k in range(1, len(lines) + 1)]:
         return None
+    tagged = not series and any(RUNG_TAGGED.fullmatch(line.get("label") or "") for line in lines)
     out = []
     for k, line in enumerate(lines, 1):
-        place = None if series and not k % 2 else rung_place(line, series)
+        place = None if series and not k % 2 else rung_place(line, series, tagged)
         if series and k % 2 and not place:
             return None
         out.append((place and place[0], bool(place and place[1]), place is None))

@@ -4184,6 +4184,8 @@ def loose_of(path, part=False):
             # a diagram's own title with its first list's under it: "CLUES I", "Across" (Listener 3179)
             heading = f"{heading}: {text}" if heading and DIAGRAM_TITLE.search(heading) else text
             continue
+        # a ladder's line that is its bracketed name alone ("[(1) 18d]", Listener 664)
+        text = re.sub(r"^\[(\(\d+\) [^\]\s]+)\]$", r"\1", text) if not label else text
         words, count = enumeration.split(text)
         clue = {"text": words, "enumeration": count} if kind == "-" and count and words else {"text": text}
         at += 1
@@ -4278,6 +4280,51 @@ def clues_elsewhere(dirs, looks, stem, unsaid, lights, bare, agreed):
     return unsaid(lights, bare, agreed) if bare else []
 
 
+#: A name a reader typed at the start of a loose line and not in square brackets: "7", "7.", "1, 2", "(2)".
+BARE_LABEL = re.compile(r"(\(\d+\)|\d+(?:, \d+)*)\.? +(?=\S)")
+
+
+def one_form(said):
+    """`said` ({reader: its clue lines}) with what only the way of typing parts put one way: the bare names of one reader's lines
+    ("1, 2 Unknown") as labels, where another typed each of those names in square brackets; a lone title "CLUES" over the
+    whole list, which one left out; a " / " at a line's end on the page, which the others typed as a space; and a clue typed
+    as two lines, where two others or more have it as one. No word of a clue is changed, and lines that differ in any other way still differ."""
+    words = lambda line: line["clue"]["text"]
+    named = [[line.get("label") for line in lines] for lines in said.values() if all(line.get("label") for line in lines)]
+    out = {}
+    for name, lines in said.items():
+        found = [BARE_LABEL.match(words(line)) for line in lines]
+        if lines and all(found) and not any("label" in line for line in lines) and [m[1] for m in found] in named:
+            lines = [{**line, "label": m[1], "clue": {**line["clue"], "text": words(line)[m.end():]}} for line, m in zip(lines, found)]
+        out[name] = lines
+    titles = {name: lines[0].get("heading") or "" for name, lines in out.items() if lines}
+    for name, title in titles.items():
+        # alone over the list, or typed before the first part's own title
+        rest = re.sub(r"^CLUES(?:: |$)", "", title)
+        if rest != title and rest in [other for who, other in titles.items() if who != name]:
+            first = {key: v for key, v in out[name][0].items() if key != "heading"}
+            out[name] = [{**({"heading": rest} if rest else {}), **first}, *out[name][1:]]
+    for name, lines in out.items():
+        others = [other for who, other in out.items() if who != name]
+        if len(others) > 1 and len({len(other) for other in others}) == 1 and len(lines) > len(others[0]):
+            joined = []
+            for line in lines:
+                k = len(joined) - 1
+                whole = joined and not {"label", "heading", "noAnswer"} & {*line} and " ".join((words(joined[k]), words(line)))
+                if whole and k < len(others[0]) and "enumeration" not in joined[k]["clue"] and all(words(other[k]) == whole for other in others):
+                    joined[k] = {**joined[k], "clue": {**line["clue"], "text": whole}}
+                else:
+                    joined.append(line)
+            out[name] = joined
+    if len({len(lines) for lines in out.values()}) == 1:
+        for name, lines in out.items():
+            out[name] = [{**line, "clue": {**line["clue"], "text": flat}}
+                         if (flat := words(line).replace(" / ", " ")) != words(line)
+                         and any(words(other[k]) == flat for who, other in out.items() if who != name) else line
+                         for k, line in enumerate(lines)]
+    return out
+
+
 def loose_lines(folders, looks, stem, one_reader=False):
     """(page `stem`'s clue lines, None), or (None, why): each line as two of the readers' files (`folders`, {name: folder};
     `looks`, a closer look's) hold it, letter for letter, or with `one_reader` as the only one does. (None, None) where no
@@ -4294,6 +4341,13 @@ def loose_lines(folders, looks, stem, one_reader=False):
         return None, None
     if len(said) < 2 and not one_reader:
         return None, "held: one reader typed the loose clues"
+    return settle_lines(said, looked, one_reader)
+
+
+def settle_lines(said, looked=False, one_reader=False):
+    """loose_lines' answer of the clue lines `said` ({reader: lines}, a closer look's under "look ..."), `looked` being whether
+    the page had a closer look."""
+    said = one_form(said)
     # a closer look at a line or two of the list has its say on those lines alone
     bare = lambda line: re.sub(r"[^\w]+", " ", line["clue"]["text"]).split()
     votes, most = collections.defaultdict(list), max(map(len, said.values()))
@@ -9985,6 +10039,45 @@ def row_way(preamble, lines, rows, numbers):
     return found[0] if borne else None
 
 
+#: The words of a page whose list gives no clue its place, so that the page has to bear itself out by its own total
+#: (own_list): (the words, how the total is made).
+OWN_LISTS = (
+    (re.compile(r"\bcorrectly supplied with the numbers 1 to (?P<last>\d+), some of which are already in place\b"), "given"),
+    (re.compile(r"\bOne letter from the missing word in each clue must be transferred to one of the blank squares; "
+                r"the (?P<printed>\w+) numbered squares correspond to clues of the same number\b"), "each"),
+    (re.compile(r"\bin what form the names to which the clues lead are to be inserted into the diagram\b"), "pairs"),
+)
+
+
+def own_list(preamble, lines, rows, numbers):
+    """(the preamble's words, "own-names") of a page whose clues each fill a square or more that the page leaves the solver to
+    find (OWN_LISTS), which needs no row of OPEN_SEEN, or None. No count is there to hold the list to the grid, so its clues, the
+    open squares and the printed numbers have to make one total.
+    `given`: the numbers 1 to the last the preamble names are as many as the open squares, those printed are among them,
+    each once, and every other has one unnamed clue. `each`: the clues are numbered 1 to the count of the open squares, and as many
+    numbers are printed as the preamble says, each a clue's. `pairs`: every open square prints its number, 1 to their count, and
+    each clue names two, so that each number is named by two clues."""
+    text = " ".join((preamble or "").split())
+    found = [(m, way) for words, way in OWN_LISTS if (m := words.search(text))]
+    if len(found) != 1 or any(line.get("noAnswer") for line in lines):
+        return None
+    m, way = found[0]
+    squares = {(y, x) for y, row in enumerate(rows) for x, mark in enumerate(row) if mark != "#"}
+    printed = sorted(int(n) for n in numbers.values()) if all(str(n).isdigit() for n in numbers.values()) else []
+    every = list(range(1, len(squares) + 1))
+    names = [line.get("label") for line in lines]
+    if not printed or not {*numbers} <= squares or len({*printed}) != len(printed) or not {*printed} <= {*every}:
+        return None
+    if way == "given":
+        borne = int(m["last"]) == len(squares) == len(lines) + len(printed) and not any(names)
+    elif way == "each":
+        borne = names == [str(n) for n in every] and unclued_counts.number(m["printed"]) == len(printed)
+    else:
+        pairs = [re.fullmatch(r"(\d+), (\d+)", name or "") for name in names]
+        borne = printed == every and all(pairs) and sorted(int(n) for pair in pairs for n in pair.groups()) == sorted(every * 2)
+    return (m[0], "own-names") if borne else None
+
+
 def down_runs(column):
     """The (first, past the last) rows of each run of open squares down `column`, cut at blocks and at bars below."""
     out, start = [], None
@@ -10760,16 +10853,35 @@ def file_lists(args):
             puzzle["figures"] = [typed_forms.as_printed(f, puzzle.get("preamble") or "") for f in printed]
         return (None, unread) if unread else (puzzle, why)
 
+    def lines_of(number, typed):
+        """([each reader's .loose lines, those of them that typed any], None), or (None, why): where the typings are not alike,
+        each as settle_lines makes them one, a closer look's beside them; where they stay unlike, as they are typed."""
+        read = {name: loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)}
+        if bad := next((bad for _, bad in read.values() if bad), None):
+            return None, f"held: .loose: {bad}"
+        said = {name: lines for name, (lines, _) in read.items() if lines}
+        if len(said) < 2 or all(lines == next(iter(said.values())) for lines in said.values()):
+            return [*said.values()], None
+        pid = f"listener-{number}"
+        closer = {f"look {name}": loose_of(folder / f"{pid}.loose")[0]
+                  for name, folder in looks_marked(looks_of.get(pid), args.looks, pid).items()} if args.looks else {}
+        closer = {name: lines for name, lines in closer.items() if lines}
+        one, _ = settle_lines({**said, **closer}, bool(closer))
+        return [one] * len(said) if one else [*said.values()], None
+
     def by_row(number, typed, layout):
-        """row_way's of a page, where every reader's typing has it."""
-        ways = {row_way(typed[name].get("preamble"), loose_of(args.lists / f"listener-{number}.{name}.loose")[0] or [],
-                        *layout.get(name, ((), {}))[:2]) for name in typed}
+        """row_way's or own_list's of a page, where every reader's typing has it."""
+        read = lines_of(number, typed)[0] or []
+        if len(read) < len(typed):
+            read = [[]] * len(typed)
+        ways = {row_way(*page) or own_list(*page) for page in (
+            (typed[name].get("preamble"), lines, *layout.get(name, ((), {}))[:2]) for name, lines in zip(sorted(typed), read))}
         return ways.pop() if len(typed) > 1 and len(ways) == 1 else None
 
     def gridded(number, typed, layout, reading):
-        read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]
-        if bad := next((bad for _, bad in read if bad), None):
-            return None, f"held: .loose: {bad}"
+        read, bad = lines_of(number, typed)
+        if bad:
+            return None, bad
         # the layers of a solid print headings too, which their own reader takes (parted_pages.layout)
         layers = opened.get(f"listener-{number}", ("", ""))[1] == "block"
         # numbers_of has none for a file with a line it cannot read, which a page that names its own lines would file without
@@ -10785,14 +10897,14 @@ def file_lists(args):
         if why:
             return None, why
         # with a .loose typed, the clues are one list that names no light (Listener 3862), not clues named by their squares
-        if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened and not any(lines for lines, _ in read):
+        if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened and not read:
             return edge_puzzle(fgl, reading, typed, layout, shapes)
         if layers:
             told, why = parted_pages.layout([args.lists / f"listener-{number}.{name}" for name in sorted(typed)])
             if not told:
                 return None, why or "held: the layers of a solid want each reader's .parts"
             layout = dict.fromkeys(typed, (told[1], parted_pages.numbers_in(told[0], told[2]), {}))
-        puzzle, why = grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
+        puzzle, why = grid_puzzle(fgl, reading, typed, layout, read,
                            opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"), shapes.get("edgeLabels"),
                            look_preambles(f"listener-{number}"))
         if not why and printed:
