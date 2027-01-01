@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -2972,6 +2972,82 @@ def boustrophedon_faults(puzzle):
     return unproved(called, laid, total, own)
 
 
+#: A `superimposed` page (Listener 1857, 2148): two puzzles share each row and column, and the page says which clue of a pair
+#: starts it and between which squares each diagonal runs.
+SUPERIMPOSED = {
+    "one puzzle is superimposed on the other": re.compile(r"\bsuperimposed\s+on\s+the\s+other\s+so\s+that\s+every\s+square\b", re.I),
+    "the first of each pair of clues starts its line or column": re.compile(
+        r"\bfirst\s+of\s+each\s+pair\s+of\s+clues\s+leads\s+to\s+the\s+light\s+which\s+begins\s+in\s+the\s+first\s+square\s+of\s+the\s+"
+        r"line\s+or\s+column\b", re.I),
+    "the diagonal clues give the squares they start and finish in": re.compile(
+        r"\bdiagonal\s+clues,\s+indicated\s+by\s+the\s+co-?ordinates\s+of\s+the\s+squares\s+in\s+which\s+they\b[^.]{0,30}?\bstart\s+and\s+"
+        r"finish\b", re.I),
+}
+
+
+def superimposed_faults(puzzle):
+    """What is wrong with a `superimposed` page, solved or not: its preamble says SUPERIMPOSED and its `edgeLabels` letter the rows
+    (left) and columns (top). A line labelled with one of those letters is one of the two of that row or column; one labelled
+    "ej-an" runs straight from the square in row e, column j to that in row a, column n. Once solved, each line's `path` goes
+    forward along its row or column, the two of a letter take every square of it between them, the first listed its first square,
+    and a diagonal's `path` is the one its label gives. So the proof (unproved) pays only for how each pair shares its squares."""
+    said = preamble_grants.stated(puzzle)
+    if lost := [what for what, words in SUPERIMPOSED.items() if not words.search(said)]:
+        return [f"openGrid superimposed: the preamble does not say that {lost[0]}"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid superimposed: takes no `{odd[0]}`"]
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    edges = puzzle.get("edgeLabels") or {}
+    rows, columns = (((edges.get(side) or {}).get("labels") or []) for side in ("left", "top"))
+    if (len(columns), len(rows)) != size:
+        return ["openGrid superimposed: `edgeLabels` letter each row at the left and each column at the top"]
+    whole = {name: [(x, y) for x in range(size[0])] for y, name in enumerate(rows)}
+    whole.update({name: [(x, y) for y in range(size[1])] for x, name in enumerate(columns)})
+    lines = [item for _, item in off_grid(puzzle)]
+    pairs, slants, out = {}, {}, []
+    for k, item in enumerate(lines, 1):
+        label = item.get("label") or ""
+        ends = re.fullmatch(r"(\w)(\w)-(\w)(\w)", label)
+        if label in whole:
+            pairs.setdefault(label, []).append(k)
+        elif ends and {ends[1], ends[3]} <= set(rows) and {ends[2], ends[4]} <= set(columns):
+            (x, y), (u, v) = [(columns.index(ends[c]), rows.index(ends[r])) for r, c in ((1, 2), (3, 4))]
+            if abs(u - x) != abs(v - y) or x == u:
+                out.append(f"openGrid superimposed: line {k}: {label} is not a diagonal of the grid")
+            else:
+                n = abs(u - x)
+                slants[k] = [(x + (u - x) // n * i, y + (v - y) // n * i) for i in range(n + 1)]
+        else:
+            out.append(f"openGrid superimposed: line {k}: its label {label!r} names no row, column or diagonal")
+    out += [f"openGrid superimposed: {name}: a row or column has two lines" for name in whole if len(pairs.get(name, ())) != 2]
+    if out or not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return out
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    runs = {}
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if not word or len(run) != len(word) or [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid superimposed: line {k}: {word or 'no answer'} does not read along its `path`")
+        runs[k] = run
+    out += [f"openGrid superimposed: line {k}: its `path` is not the diagonal its label gives" for k, run in slants.items() if runs[k] != run]
+    total, own, laid, called = 0.0, [], [], []
+    for name, (first, second) in pairs.items():
+        along = whole[name]
+        a, b = runs[first], runs[second]
+        if sorted(a + b) != along or a != sorted(a) or b != sorted(b) or a[:1] != along[:1]:
+            out.append(f"openGrid superimposed: {name}: its two lines do not go forward and share its squares between them, the "
+                       "first listed from the first square")
+            continue
+        bits = log2(comb(len(along) - 1, len(a) - 1))
+        total += bits
+        for k, run in ((first, a), (second, b)):
+            own.append(bits)
+            laid.append(run)
+            called.append(f"line {k} {lines[k - 1]['solution']}")
+    return out or unproved(called, laid, total, own, beside=list(slants.values()))
+
+
 def maze_faults(puzzle):
     """What is wrong with a `maze` page (Listener 2717), solved or not: its preamble says MAZE_WORDS and its diagram has bars, the maze's walls.
     Once solved, each line's `path` is one of maze_walks from its number's square, and reads its answer; at most one line, the way out, goes no
@@ -3659,6 +3735,8 @@ def faults(puzzle):
         return out or bend_faults(puzzle)
     if way_of(puzzle) == "maze":
         return out or maze_faults(puzzle)
+    if way_of(puzzle) == "superimposed":
+        return out or superimposed_faults(puzzle)
     if way_of(puzzle) == "boustrophedon":
         return out or boustrophedon_faults(puzzle)
     if way_of(puzzle) == "walk":

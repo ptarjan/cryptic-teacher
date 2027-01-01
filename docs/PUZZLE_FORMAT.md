@@ -928,6 +928,11 @@ paper misprints a line's count, its row of `tools/data/printed_count_wrong.json`
 style, later switching to across", which the preamble has to say. Each solved line's `path` is a stretch of one track (down and up the columns from
 the left, then along the rows from where they end, first leftwards) that begins after the line before it ends. The proof pays only for the squares
 skipped between lines (`open_grid.boustrophedon_faults`).
+`{"way": "superimposed"}` (Listener 1857, 2148): two puzzles "superimposed on the other so that every square in the diagram contains a
+letter", where "the first of each pair of clues leads to the light which begins in the first square of the line or column" and "diagonal clues,
+indicated by the co-ordinates of the squares in which they (respectively) start and finish". `edgeLabels` letter the rows (left) and columns (top).
+Each solved line states its `path`: the two lines of a letter go forward and share its squares between them; a label "ej-an" runs from row e,
+column j to row a, column n. The proof pays only for how each pair shares (`open_grid.superimposed_faults`).
 `{"way": "walk"}` (Listener 2614): a path from each corner, one alone of them to the X of the central square, across or down from square to touching square, retracing where it
 likes. The preamble has to say that, that it stands still twice, and that each square but the central one is covered exactly twice. Every number is
 printed, and each solved line states its `path`; code joins the lines of each path into one walk, counts the two stand-stills and the visits, and has

@@ -318,6 +318,9 @@ OPEN_WAYS = {
     "boustrophedon": "The answers go in the clues' order along one track: down the first column, up the next and so on to the last, then "
             "along the rows from where the columns end, first leftwards, then rightwards. Each answer starts after the one before ends, "
             "with at most a few squares skipped. State each line's squares.",
+    "superimposed": "Two puzzles share the grid. A row or column letter has two answers that go forward along that row or column and "
+                    "take every square of it between them, the first listed from its first square. A label such as ej-an runs straight from "
+                    "row e, column j to row a, column n. State each line's squares.",
     "walk": "The list is four paths, each from a corner. The answers of a path, end to end, are one walk, a letter to a square, across or down from "
             "square to touching square and back over squares where it likes: each answer starts in its numbered square, which touches the last "
             "square of the one before. One path alone ends on the central square, whose letter is X. In all four walks together two steps "

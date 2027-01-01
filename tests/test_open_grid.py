@@ -2369,3 +2369,26 @@ def test_a_boustrophedon_line_follows_the_line_before_along_one_track():
     wrong = open_grid.boustrophedon_faults(page(laid=(("CT", "0,0 1,1"), ("TA", "1,1 1,0"))))
     assert any("does not go by its `path` along the track" in why for why in wrong), wrong
     assert not [why for why in open_grid.boustrophedon_faults(page()) if "openGrid boustrophedon" in why]
+
+
+def test_superimposed_lines_share_their_rows_between_them():
+    """Listener 1857, 2148: two puzzles in one grid, each row and column shared by two answers."""
+    said = ("One is superimposed on the other so that every square in the diagram contains a letter. The first of each pair of clues "
+            "leads to the light which begins in the first square of the line or column in question. Further assistance is given by the "
+            "diagonal clues, indicated by the co-ordinates of the squares in which they (respectively) start and finish.")
+    laid = (("a", "C", "0,0"), ("a", "A", "1,0"), ("b", "O", "0,1"), ("b", "T", "1,1"), ("c", "C", "0,0"), ("c", "O", "0,1"),
+            ("d", "A", "1,0"), ("d", "T", "1,1"), ("ac-bd", "CT", "0,0 1,1"))
+
+    def page(lines=laid, **change):
+        return {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "superimposed"}, "edgeLabels": {"left": {"labels": ["a", "b"]}, "top": {"labels": ["c", "d"]}},
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("CA", "OT"))],
+                "offGrid": [{"label": k, "clue": {"text": "x"}, "solution": word, "path": path} for k, word, path in lines], **change}
+
+    assert any("does not say that one puzzle is superimposed" in why for why in open_grid.superimposed_faults(page(preamble="")))
+    swapped = [laid[1], laid[0], *laid[2:]]
+    assert any("do not go forward and share its squares" in why for why in open_grid.superimposed_faults(page(swapped)))
+    slant = [*laid[:-1], ("ac-bd", "CO", "0,0 0,1")]
+    assert any("not the diagonal its label gives" in why for why in open_grid.superimposed_faults(page(slant)))
+    assert not [why for why in open_grid.superimposed_faults(page()) if "openGrid superimposed" in why]
