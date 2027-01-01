@@ -126,6 +126,7 @@ with CT_DOWNLOADS=<the local copy of the scans>. A page's lone reader is held un
     python3 tools/file_typed_pages.py --readings typed --numbers typed/numbers.tsv --out typed.jsonl [--file]
 """
 import argparse
+import back_lights
 import collections
 import contextlib
 import copy
@@ -4075,6 +4076,17 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
         rows = [*typed.values()][0]
         puzzle, why = column_words.puzzle_of(fgl.build({**laid, "clues": {}}, rows), rows, loose, next(iter(filter(None, carried)), {}), preamble)
         return puzzle, {}, f"held: words down the columns: {why}" if why else None
+    if back_lights.said(preamble):      # before `counted`'s forms: its numbers stand where its lights end and turn
+        if len(typed) < 2 or len(carried) < 2 or any(g != [*typed.values()][0] for g in typed.values()) or any(v != carried[0] for v in carried[1:]) \
+                or len(whole) < 2 or not all(map(back_lights.said, whole)):
+            return None, {}, "held: lights back and up want two readers who type the grid, the numbers and the preamble's key alike"
+        if laid["clues"] or not loose:
+            return None, {}, "held: lights back and up: every clue is a line of the .loose, the numbered ones first"
+        rows = [*typed.values()][0]
+        puzzle, why = back_lights.puzzle_of(fgl.build({**laid, "clues": {}}, rows), rows, loose, carried[0], preamble)
+        if puzzle:      # two readers typed these lines alike: a word the paper misspelt is kept as at any light
+            keep_printed(puzzle, {held_copies.light_of(e) for e in puzzle["entries"] if "label" in e})
+        return puzzle, {}, f"held: lights back and up: {why}" if why else None
     if not (parted or counted or note or opposite or lone or alphabet or paired):
         return None
     if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
@@ -7774,8 +7786,9 @@ def unfiled_lines(puzzle, folders, stem, table=None):
         return m and f"{m[2]}-{'across' if m[1] == 'A' else 'down'}" in silent
     lost, filed = [], len(puzzle.get("offGrid") or ())
     # a `coordinateNames` page's lines are typed loose, each name its own light's (coordinate_puzzle)
-    # so are a page's whose labels are its lights' squares (run_lights.puzzle_body)
-    if "numberedParts" in puzzle or puzzle.get("coordinateNames") or run_lights.laid(puzzle):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
+    # so are a page's whose labels are its lights' squares (run_lights.puzzle_body), or say which way each goes (back_lights)
+    if "numberedParts" in puzzle or puzzle.get("coordinateNames") or run_lights.laid(puzzle) \
+            or back_lights.said(puzzle.get("preamble")):  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
         filed += sum(bool(e["clue"].get("text")) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")

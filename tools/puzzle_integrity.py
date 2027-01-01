@@ -212,6 +212,7 @@ import note_entry  # answers entered as the notes they name
 import clash_numbers  # letters that clash give way to their difference
 import clue_reads
 import clue_text
+import back_lights
 import bar_paths
 import column_words
 import half_columns
@@ -1765,6 +1766,7 @@ def check_paths(puzzle, flags):
                 *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
                 *(half_columns.faults(puzzle, grid_of(puzzle)) if halved else ()),
                 *jumping_lights.faults(puzzle, jumps and grid_of(puzzle)),
+                *(back_lights.faults(puzzle, grid_of(puzzle)) if back_lights.said(puzzle.get("preamble")) else ()),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):

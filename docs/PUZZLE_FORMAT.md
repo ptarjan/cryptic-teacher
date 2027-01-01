@@ -84,6 +84,10 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     that a clue has or uses; squares in none of them are an `unclued` light.
   - A number printed with a half, "3½" (Listener 2478), is such a name too: `squareLabels` has it in its square and each light that starts there has it as its `label`,
 - `coordinateNames`: `true` where the page names each light's first square by its row's letter (A, B, ... with no I) and its column's number, `G6`, and prints those names for numbers (tag `lettered`'s numbering group; Listener 3542). Each entry's `label` is its first square's name and `squareLabels` has each name in its square; the numbers are ours, in reading order (`tools/lettered.py`). A light another clue names and no line clues is `{"missing": true}`.
+- Where the preamble says "U is 'up', B 'back'" (Listener 1914) the clues printed "1B" and "1U" are for lights that run back (`across`) and up (`down`) from
+  that number's square to the first bar, the edge or the next printed number, whose square they share. Each has its `cells` in that order, its number, and the
+  printed name as `label`; `squareLabels` has the numbers. The puzzle is `sharedLights`. The grid's other runs are `unnumbered`, with `looseClues`. Two readers type the grid, the numbers and
+  those words of the preamble alike; `tools/back_lights.py` works the lights out and holds the count and lengths the preamble gives.
 - `numberedAlone`: the lights whose numbers alone the page prints, each the number the grid's runs give it, where its preamble says only those clues are in their places (Listeners 1521, 1563). `squareLabels` holds just those numbers, and the other lights are `unnumbered`.
 - `halvedLights`: with `looseClues`, unclued lights each of which two clue lines fill but for the square between them (Listeners 1521, 1563, whose eleven-letter border lights are two blocks' five-letter words and a letter). The count of lines against lights reads each as two.
     beside a `number` of ours after the last whole one, which nobody is shown. Every other light keeps its printed number and has no `label`. The lists go in the printed order,

@@ -1258,6 +1258,10 @@ STANDS = {
     # says a magic square with two letters to each square. No scan read or join changes. Reasoned, not measured on kept results.
     "874ece8abf302f2d": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "fa34e09f49beda24": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # Lights that run back and up from their numbers (back_lights, Listener 1914): asked only of a typed page whose preamble has
+    # those words. Reasoned, not measured on kept results.
+    "0d747f0718e1f9d6": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "ca5dbe5ab5ec9b90": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 
