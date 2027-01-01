@@ -43,6 +43,20 @@ def test_a_figure_that_is_a_digit_total_is_no_count():
     assert said["opus"] == {"9-down": ("K + L (1)", None), "10-down": ("M + N (j)", None)}
 
 
+def test_the_lengths_of_answer_and_entry_go_back_into_the_words():
+    says = ("The first number in brackets is the number of digits in the clue answer; the second number is the length of the "
+            "grid entry.")
+    said = {"opus": {"1-across": ("26", "4,4"), "2-down": ("7", None)}}
+    typed.totals_not_counts(said, [says, "Another preamble."], typed.settled_grid.ANSWER_ENTRY)
+    assert said["opus"]["1-across"] == ("26", "4,4")
+    typed.totals_not_counts(said, [says, says], typed.settled_grid.ANSWER_ENTRY)
+    assert said["opus"] == {"1-across": ("26 (4,4)", None), "2-down": ("7", None)}
+    for preamble, text, marked in ((says, "26 (4,4)", True), (says, "26 (4)", None), ("Another.", "26 (4,4)", None)):
+        puzzle = {"preamble": preamble, "entries": [{"clue": {"text": text}}]}
+        typed.totals_marked(puzzle)
+        assert puzzle["entries"][0]["clue"].get("pairedCount") is marked, text
+
+
 def test_a_digit_total_is_marked_so_the_writer_keeps_it():
     def marked(preamble, **clue):
         puzzle = {"preamble": preamble, "entries": [{"clue": clue}]}

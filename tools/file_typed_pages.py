@@ -1678,10 +1678,11 @@ def counts_unseen(pid, readings, looks, table=None):
 DIGIT_TOTALS = re.compile(r"\bSDT \(given in parentheses\)")
 
 
-def totals_not_counts(readings, preambles):
-    """`readings` ({name: {light: (text, count)}}), changed in place: where the `preambles` all say a clue's closing bracket
-    is its answer's digit total, a figure typed there goes back into the words and is no count (Listener 3652)."""
-    if not preambles or not all(DIGIT_TOTALS.search(p or "") for p in preambles):
+def totals_not_counts(readings, preambles, says=DIGIT_TOTALS):
+    """`readings` ({name: {light: (text, count)}}), changed in place: where the `preambles` all say (`says`) a clue's closing
+    bracket is no length of its light, as its answer's digit total is not, what is typed there goes back into the words and is
+    no count (Listener 3652)."""
+    if not preambles or not all(says.search(p or "") for p in preambles):
         return
     for said in readings.values():
         said.update({k: (f"{text} ({count})", None) for k, (text, count) in said.items() if count})
@@ -6739,10 +6740,11 @@ def seen_brackets(puzzle):
 
 def totals_marked(puzzle):
     """Mark `pairedCount` on each clue ending in a bracketed figure where the preamble says the closing bracket is the
-    answer's digit total (DIGIT_TOTALS): no writer then cuts it as a count left on the words (Listener 3652's "(2)")."""
-    if DIGIT_TOTALS.search(puzzle.get("preamble") or ""):
-        for e in puzzle["entries"]:
-            if "enumeration" not in (clue := e.get("clue") or {}) and re.search(r" \(\d\)$", clue.get("text") or ""):
+    answer's digit total (DIGIT_TOTALS), or its two figures the lengths of answer and entry (settled_grid.ANSWER_ENTRY): no
+    writer then cuts it as a count left on the words (Listener 3652's "(2)")."""
+    for says, closing in ((DIGIT_TOTALS, r" \(\d\)$"), (settled_grid.ANSWER_ENTRY, r" \(\d+, ?\d+\)$")):
+        for e in puzzle["entries"] if says.search(puzzle.get("preamble") or "") else ():
+            if "enumeration" not in (clue := e.get("clue") or {}) and re.search(closing, clue.get("text") or ""):
                 clue["pairedCount"] = True
 
 
@@ -8202,8 +8204,9 @@ def without_box_print(texts, figures):
 
 
 #: The heading over the clue lists, in the capitals the paper sets it in, where a typist ran it into the preamble: after a stop
-#: and before a sentence or the text's end, "... 31, 32. OTHER CLUES" (Listener 115). In a sentence of its own it is a word.
-LIST_HEADING = re.compile(r"""(?:^|(?<=[.!?:;)'"\u2019\u201d]))\s*\b(?:OTHER )?CLUES\b(?=\s+['"\u2018\u201c]?[A-Z]|\s*$)""")
+#: and before a sentence or the text's end, "... 31, 32. OTHER CLUES" (Listener 115), "SIX-DIGIT ANSWERS" (Listener 3619). In
+#: a sentence of its own it is a word.
+LIST_HEADING = re.compile(r"""(?:^|(?<=[.!?:;)'"\u2019\u201d]))\s*\b(?:(?:OTHER |[A-Z]+-[A-Z]+ )?CLUES|[A-Z]+-[A-Z]+ ANSWERS)\b(?=\s+['"\u2018\u201c]?[A-Z]|\s*$)""")
 #: The paper's word of its next puzzle, under this one's preamble: "The next Crossword will be a ... one." (Listener 108).
 NEXT_PUZZLE = re.compile(r"""(?:(?<=[.!?])|(?<=[.!?]['"\u2019\u201d]))\s+The next [Cc]rossword will be [^.!?]+\.\s*$""")
 
@@ -12587,7 +12590,10 @@ def main(argv=None):
             said.update(last_variation(pid, said))
         counts_unseen(pid, readings, looks)
         for said in (readings, looks):
-            totals_not_counts(said, [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()])
+            told = [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]
+            totals_not_counts(said, told)
+            if pid in grid_told:  # settled_grid.entry_counts has held the second number of each to its light
+                totals_not_counts(said, told, settled_grid.ANSWER_ENTRY)
         cited = cited_not_counts({**{("typed", n): c for n, c in readings.items()}, **{("look", n): c for n, c in looks.items()}},
                                  settled_lines.get(pid))
         if row["series"] == "nation":
@@ -12703,9 +12709,8 @@ def main(argv=None):
         if not all(texts) or any(settled_grid.rows_in(d / f"{stem}.grid") != line.get("rows") for d in dirs) or any(
                 {cell: str(n) for cell, n in v.items()} != at for v in numbers):
             return False
-        said = [" ".join(story_clues.words(t)) for t in texts]
-        if len(lists) != len(said) or not all(" ".join(story_clues.words(clue)) in text
-                                              for clues, text in zip(lists, said) for clue, _ in clues.values()):
+        if len(lists) != len(texts) or not all(story_clues.quoted(clue, text)
+                                               for clues, text in zip(lists, texts) for clue, _ in clues.values()):
             return False
         found = story_clues.read(texts, [barred_rows(d / f"{stem}.grid") for d in dirs], numbers, note=paper_notes.of(pid))
         return bool(found) and not found[1]

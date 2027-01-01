@@ -60,6 +60,17 @@ def words(text):
     return re.sub(r"[\W_]+", "", text or "").lower()
 
 
+#: A cite's count, "fell from 30A (2) at Paddington".
+CITE_COUNT = re.compile(r"\(\d{1,2}(?:[,-] ?\d{1,2})*\)")
+
+
+def quoted(clue, text):
+    """Whether the typed `clue` is a stretch of the running `text`, word for word. A typist who cuts a clue sets its count after
+    it, so the bracketed counts of both are out: read() has held each of them, where the text prints it, to the grid."""
+    said, whole = (words(CITE_COUNT.sub(" ", t or "")) for t in (clue, text))
+    return bool(said) and said in whole
+
+
 def blanks(head, lines, rows, at):
     """None for instructions `head` that do not list the lights the blanks of the story `lines` are (MISSING). Else why the list
     is not the page's, or "": each comma's part is one blank, each number in it one light of the grid (the way said where two

@@ -76,6 +76,23 @@ NOTED = re.compile(r"\(\s*(\d{1,2})\s*,\s*(?:(?:one|two|three|four|five|six|[2-8
                    r"(?:,\s*with\s+hyphen)?|hyphen(?:ed|ated)?)\s*\)$")
 
 
+#: The page's own word that a clue's two closing numbers are the length of its answer and then of what is entered (Listener 4308).
+ANSWER_ENTRY = re.compile(
+    r"(?i)\bfirst\s+(?:number|figure)\s+in\s+(?:brackets|parentheses)\s+(?:is|gives|shows|indicates)\s+the\s+"
+    r"(?:length\s+of|number\s+of\s+(?:digits|letters)\s+in)\s+the\s+(?:clue\s+|clue['\u2019]s\s+)?(?:answer|solution)\W+"
+    r"(?:and\s+|while\s+)?the\s+second(?:\s+(?:number|figure))?\s+(?:(?:is|gives|shows|indicates)\s+)?the\s+"
+    r"(?:length\s+of|number\s+of\s+(?:digits|letters)\s+in)\s+the\s+(?:grid\s+|diagram\s+)?entry\b")
+
+
+def entry_counts(lists, lights):
+    """(the typed `lists` with each clue's count the second of its two numbers, None), or (None, why not): on an ANSWER_ENTRY
+    page every clue must print two numbers, the second of them the squares of its light in `lights`. No misprint is let by."""
+    pairs = [{k: re.fullmatch(r"\d+,(\d+)", str(count or "").replace(" ", "")) for k, (_, count) in clues.items()} for clues in lists]
+    if odd := sorted({k for pair in pairs for k, m in pair.items() if not m or int(m[1]) != len(lights.get(k, ()))}):
+        return None, f"the second number of its count is not the length of the entry in {odd[:6]}"
+    return [{k: (text, pair[k][1]) for k, (text, _) in clues.items()} for clues, pair in zip(lists, pairs)], None
+
+
 def printed_total(clue):
     """The squares a typed clue (text, count) prints, 0 where it prints none."""
     text, count = clue
@@ -533,7 +550,9 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         second = second_lines(lights, lists, preamble, len(rows[0])) if alike else None
         whole = {k: [*at, *(second or {}).get(k, ())] for k, at in lights.items()
                  if not any(at == tail for tail in (second or {}).values())}
-        why = by_counts(whole, lists, shift, off if alike else None, tails_of, unsaid, over)
+        if ANSWER_ENTRY.search(preamble or ""):
+            lists, why = entry_counts(lists, lights)
+        why = why or by_counts(whole, lists, shift, off if alike else None, tails_of, unsaid, over)
     if why or method == "counts" or alike and method == "readings":
         pass
     elif method == "picture":

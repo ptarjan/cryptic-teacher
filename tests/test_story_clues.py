@@ -258,5 +258,14 @@ def test_a_key_at_the_foot_stays_in_the_story():
     assert found["story"].endswith("U = Up.") and not found["preamble"].endswith("U = Up."), found
 
 
+def test_a_clue_cut_from_the_story_is_a_quotation_whose_count_stands_after_it():
+    """The Listener No 1079: "fell to the ground from 30A (2) at Paddington." is typed "... from 30A at Paddington. (2)"."""
+    story = "The Toff fell to the ground from 30A (2) at Paddington. Though 22D (1) 3 (1), there was 35A (1) on her coat."
+    for clue in ("fell to the ground from 30A at Paddington.", "Though 22D 3 (1)", "Though 22D (1) 3 (1),", "35A (1) on her coat."):
+        assert story_clues.quoted(clue, story), clue
+    for clue in ("fell to the ground from 31A at Paddington.", "fell from 30A at Paddington.", "Though 22D there was", "(2)", "", None):
+        assert not story_clues.quoted(clue, story), clue
+
+
 if __name__ == "__main__":
     _calls.run(globals())

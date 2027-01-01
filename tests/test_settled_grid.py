@@ -58,6 +58,20 @@ with tempfile.TemporaryDirectory() as tmp:
     check("it counts as itself and its evidence", list(sg.witnesses(got).values()), [ROWS, ROWS])
     sg.record(got, at / "table.tsv")
     check("the record is kept", (at / "table.tsv").read_text(), "listener-1\tcounts\t1.0000\topus\tthe typed clue lists\tseen\n")
+
+    two = ("Each clue gives a sum. The first number in brackets is the number of digits in the clue answer; the second number "
+           "is the length of the grid entry. No entry begins with zero.")
+    both = {k: (text, f"{int(n) + 1},{n}") for k, (text, n) in CLUES.items()}
+    some = sorted(both)[0]
+    check("a second number the page says is the entry's holds the light", sg.checked(counts, [both, both], (), two)[1], None)
+    check("without that word two numbers are one length", "does not fill" in (sg.checked(counts, [both, both])[1] or ""), True)
+    for said in (f"{both[some][1]}1", CLUES[some][1], None, both[some][1].split(",")[0] + ",2,3"):
+        off = {**both, some: ("a clue", said)}
+        check(f"a count of {said} there holds nothing", f"not the length of the entry in ['{some}']" in
+              (sg.checked(counts, [off, off], (), two)[1] or ""), True)
+    for other in ("The first number in brackets is the length of the answer; the second number is its page.",
+                  "The second number is the length of the grid entry."):
+        check("another word of two numbers is no such page", sg.ANSWER_ENTRY.search(other), None)
     first = next(k for k, cells in sg.lights_named(ROWS, {}).items() if len(cells) == 5)
     worded = {**CLUES, first: ("a clue (5, two words)", "")}
     check("a count in words holds its light", sg.checked(counts, [worded, worded])[1], None)
