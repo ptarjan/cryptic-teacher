@@ -4707,6 +4707,9 @@ def test_a_gale_page_takes_its_own_address_not_the_editions_first():
             {"leaf": 0, "file": "GALE_FQ4201006764.pdf"}, {"leaf": 1, "file": "GALE_FQ4201006817.pdf"}, {"leaf": 2}]}))
         assert typed.page_address(fa, d, "e", 1) == url.replace("FQ4201006764", "FQ4201006817")
         assert typed.page_address(fa, d, "e", 0) == typed.page_address(fa, d, "e", 2) == url
+        # and so does the OCR filer's address of the leaf (Telegraph 10987's page, added to another's edition)
+        assert fa.page_url(d, {"item": "x"}, 1) == url.replace("FQ4201006764", "FQ4201006817")
+        assert fa.page_url(d, {"item": "x"}, 0) == url
 
 
 def test_a_typists_remark_on_a_clue_is_no_preamble():

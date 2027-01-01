@@ -5367,16 +5367,11 @@ def tls_copy(gts, fa, path, number, day, typed, clues=None):
 
 def page_address(fa, d, edition, leaf):
     """The address of leaf `leaf` of edition directory `d`, as fa.page_url gives it: read here, for that asks the media
-    disk's manifest, which a local copy lacks. A Gale edition's pages.json "url" is its first page's document, so where
-    the page list names the one PDF of this leaf (GALE_<document>.pdf), the address is that document's."""
+    disk's manifest, which a local copy lacks."""
     pages = json.loads((d / "pages.json").read_text())
     if not (url := pages.get("url")):
         return fa.PAGE_URL.format(edition=edition, leaf=leaf)
-    docs = {m.group(1) for p in pages.get("crossword_pages", ()) if p.get("leaf") == leaf
-            and (m := re.fullmatch(r"GALE_([A-Z]+\d+)\.pdf", str(p.get("file"))))}
-    if len(docs) == 1 and (shown := fa.GALE_DOC.search(url)):
-        return url[:shown.start(1)] + docs.pop() + url[shown.end(1):]
-    return url
+    return fa.leaf_address(url, fa.leaf_documents(pages), leaf)
 
 
 #: A line that names an earlier puzzle: "Winners of Beelzebub Prize Crossword No 216", "Solution to ...".

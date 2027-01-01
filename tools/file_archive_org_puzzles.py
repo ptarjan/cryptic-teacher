@@ -427,15 +427,32 @@ LEAF_URL = "https://archive.org/details/{edition}/page/leaf{leaf}/mode/1up"
 
 
 #: {edition dir as text: (its input_hash, pages.json's "url", its "edition")} of
-#: pages_facts: on the media disk the two facts stand while the edition's
+#: pages_facts: on the media disk the facts stand while the edition's
 #: files do, so a plan (filed_number asks page_url of every title it judges,
 #: two reads of pages.json each, ~3 ms a Samba read: ~17 s of an FT plan)
 #: reads none again; save_likely and load_likely keep it between processes too.
 _PAGES_FACTS = {}
 
 
+def leaf_documents(pages):
+    """{str(leaf): document} of pages.json `pages`: each leaf the page list gives one PDF's name (GALE_<document>.pdf)."""
+    named = {}
+    for p in pages.get("crossword_pages") or ():
+        if m := re.fullmatch(r"GALE_([A-Z]+\d+)\.pdf", str(p.get("file"))):
+            named.setdefault(str(p.get("leaf")), set()).add(m[1])
+    return {leaf: docs.pop() for leaf, docs in named.items() if len(docs) == 1}
+
+
+def leaf_address(url, documents, leaf):
+    """`url`, a Gale edition's pages.json "url", as leaf `leaf`'s address: the url is the first page's document, and a
+    page added since (gale_inbox.merge_edition) is another, which `documents` (leaf_documents) names."""
+    shown = GALE_DOC.search(url)
+    doc = documents.get(str(leaf))
+    return url[:shown.start(1)] + doc + url[shown.end(1):] if shown and doc else url
+
+
 def pages_facts(d):
-    """(url, edition) of edition directory `d`'s pages.json ("url" and
+    """(url, edition, leaf_documents) of edition directory `d`'s pages.json ("url" and
     "edition", None when absent). For an edition on the media disk, read once
     while its input_hash stands (a pages.json is only ever replaced, which
     moves the manifest's hash when its size does: the PLAN_FULL caveat of any
@@ -448,13 +465,14 @@ def pages_facts(d):
         except OSError:
             files = None
         seen = _PAGES_FACTS.get(k)
-        if files is not None and seen is not None and seen[0] == files:
-            return seen[1], seen[2]
+        if files is not None and seen is not None and seen[0] == files and len(seen) == 4:
+            return seen[1], seen[2], seen[3]
     pages = json.loads((Path(d) / "pages.json").read_text())
+    facts = pages.get("url"), pages.get("edition"), leaf_documents(pages)
     if files is not None:
-        _PAGES_FACTS[k] = (files, pages.get("url"), pages.get("edition"))
+        _PAGES_FACTS[k] = (files, *facts)
         _LIKELY_MOVED.append(True)
-    return pages.get("url"), pages.get("edition")
+    return facts
 
 
 def edition_of(d, found):
@@ -467,10 +485,10 @@ def edition_of(d, found):
 
 def page_url(d, found, leaf):
     """Where a reader opens leaf `leaf` of edition directory `d`: the
-    pages.json "url" of a page that is not archive.org's (a Gale page), else
-    archive.org's PAGE_URL."""
-    url = pages_facts(d)[0]
-    return url or PAGE_URL.format(edition=edition_of(d, found), leaf=leaf)
+    pages.json "url" of a page that is not archive.org's (a Gale page: that
+    leaf's document, leaf_address), else archive.org's PAGE_URL."""
+    url, _, documents = pages_facts(d)
+    return leaf_address(url, documents, leaf) if url else PAGE_URL.format(edition=edition_of(d, found), leaf=leaf)
 
 
 #: The vertical gap, in pixels at TYPICAL_LINE high text (3 1/3 lines), that ends a column (at_line()).
