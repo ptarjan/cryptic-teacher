@@ -215,6 +215,7 @@ import clue_text
 import bar_paths
 import column_words
 import half_columns
+import jumping_lights
 import word_squares
 import count_leak
 import count_notes
@@ -1751,6 +1752,7 @@ def check_paths(puzzle, flags):
 
     way = puzzle.get("lightPaths")
     halved = bool(half_columns.said(puzzle.get("preamble")))    # half_columns.faults has its lights from its edges, not from names of squares
+    jumps = bool(jumping_lights.said(puzzle.get("preamble")))   # and jumping_lights.faults from the rows its lists name
     squared = "lightsCrossBars" in puzzle and bool(word_squares.said(puzzle.get("preamble")))   # and word_squares.faults from its numbers
     if puzzle.get("oneSquareLights") is not True and (one := [entry_id(e) for e in entries if len(e.get("cells") or "xx") == 1]):
         bad(f"{one[0]} lists one square: a page with such lights says oneSquareLights")
@@ -1761,6 +1763,7 @@ def check_paths(puzzle, flags):
                                   [[(y, x) for x, y in groups.cells(e)] for e in entries]),
                 *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
                 *(half_columns.faults(puzzle, grid_of(puzzle)) if halved else ()),
+                *jumping_lights.faults(puzzle, jumps and grid_of(puzzle)),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
@@ -1797,7 +1800,7 @@ def check_paths(puzzle, flags):
     unprinted = way == "line" and puzzle.get("noNumbers") is True and names is None
     edges = puzzle.get("edgeLabels") if way == "listed" and puzzle.get("noNumbers") is True and names is None else None
     if edges:
-        for e in () if halved else entries:
+        for e in () if halved or jumps else entries:
             # Its squares are named by its route, else by its label: straight runs by their ends, or square by square.
             key = "route" if "route" in e else "label"
             said = e.get(key) or ""
@@ -2321,7 +2324,8 @@ def named_faults(puzzle, items):
         said = re.findall(r"\d+" if pairs else r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
         numbers = [str(by_id[lid]["number"]) for lid in lights]
         # "3-13" heads a line whose one answer is halved between lights 3 and 13; "67-66" is one light's own label.
-        if said != numbers and re.findall(r"\d+", item.get("label") or "") != numbers:
+        # A couplet's "iv" is the column its lights are in, which jumping_lights.faults has to be theirs.
+        if said != numbers and re.findall(r"\d+", item.get("label") or "") != numbers and not jumping_lights.said(puzzle.get("preamble")):
             out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
         elif pairs or "backwards" in item:
             marked = groups.marked_in({**item, "group": lights}) or set()

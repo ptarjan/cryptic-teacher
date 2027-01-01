@@ -287,6 +287,7 @@ KEY_TAGS = {
         "uncluedPaths": NO_TAG + "where a solve found the unclued entries the preamble counts, which the page does not place",
         "annex": NO_TAG + "its rows are unclued lights, which have a tag",
         "inserts": NO_TAG + "its alphabet is letters given and its lists are loose clues, which have tags",
+        "frameBars": NO_TAG + "a bar on the frame, where an across light that runs on to the next row ends",
         "columnWords": NO_TAG + "only how many clued words lie in some columns; its clues are loose ones, which have a tag",
         "numberedLists": NO_TAG + "only how the page numbers its lights",
         "board": "shaped-grid",

@@ -74,7 +74,7 @@ import { squaresHold } from "./values.js";
     $("clues-down-section").classList.toggle("hidden", oneList);
     // The rows of a grid whose lights the solver traces (`openGrid`) have no clue to list.
     // Nor have the squares of a page that only names each of them (`squaresHold`): its sums stand first.
-    $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid || (!!squaresHold() && !!S.P.looseClues && S.P.entries.every((e) => e.length === 1)));
+    $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid || (!!squaresHold() && !!S.P.looseClues && S.P.entries.every((e) => e.length === 1)) || oneList && !headed && S.P.entries.every(atItsLine));
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
     $("offgrid-section").classList.toggle("loose", !!S.P.looseClues && !S.P.offGrid.every((o) => o.lights) && !S.P.entries.some((e) => clueText(e)));
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";
@@ -85,10 +85,10 @@ import { squaresHold } from "./values.js";
       // A light of a grid in parts with neither number nor clue has nothing to list.
       const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)) && !(e.unnumbered && S.P.numberedParts))
         : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
-        : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid) : [])
         // A light whose only clue is a line that names it is listed there, as on the page.
+        : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid && !atItsLine(e)) : [])
         // Those of a page headed by letters (`headLetters`) have neither number nor clue: the grid alone shows them.
-        : S.entries.filter((e) => e.direction === dir && !(S.P.headLetters && e.unnumbered) && !((e.clue.lines || []).length && linesNaming(e, S.P).length));
+        : S.entries.filter((e) => e.direction === dir && !(S.P.headLetters && e.unnumbered) && !atItsLine(e));
       // The lights of one printed block (`block`) stand together, under the first.
       list.filter((e) => e.block).forEach((e) => {
         const rest = e.block.slice(1).map((id) => S.byId[id]).filter((o) => list.includes(o));
@@ -175,6 +175,7 @@ import { squaresHold } from "./values.js";
   // A clue line as printed, its name before its words.
   const clueLineHTML = (o) => (o.label ? `<span class="clue-num">${esc(o.label)}</span>` : "")
     + `<span class="clue-text">${plainClueHTML(o)}</span>` + lineEnds(o);
+  const atItsLine = (e) => (e.clue.lines || []).length > 0 && linesNaming(e, S.P).length > 0;
   // The lines a light answers, once it is right: until then the page never says which they are, but where a line's own
   // label names the light. A light with a clue of its own may be named by a line as well.
   const listed = (lines) => lines.map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ");

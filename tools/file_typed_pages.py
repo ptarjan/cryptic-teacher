@@ -180,6 +180,7 @@ import renamed_ids
 import run_lights
 import word_squares
 import half_columns
+import jumping_lights
 import saved_scans
 import settled_grid
 import source_rows
@@ -9512,7 +9513,7 @@ def dotted_rows(readings, cols, rows):
 
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
-#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers or leaves bars or black squares to the solver, a table inside its preamble, and
+#: arrows drawn over the grid, labels along its edges, the bars on its frame (`frameBars`), that it prints no entry numbers or leaves bars or black squares to the solver, a table inside its preamble, and
 #: the letters it prints in the grid's squares (`printed`); which bars are dashed (`dashedBars`); that every answer is a number (`numeric`) where neither its clues nor its
 #: preamble show it (source_rows.number_clues, numbers_stated); or that its rows of squares are octagons and small squares (`board`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
@@ -9528,7 +9529,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "boldClues", "clueLabels", "damagedClues", "dashedBars", "digits", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "boldClues", "clueLabels", "damagedClues", "dashedBars", "digits", "drawn", "edgeLabels", "finish", "frameBars", "fullSquares", "italicClues", "noNumbers", "numeric",
                              "preambleTable", "printed", "squaresHold", "steps", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
@@ -11232,6 +11233,28 @@ def file_lists(args):
             return None, "held: the readers of the clues and of the edges differ on the grid, or it prints a number"
         return half_columns.puzzle_of(fgl.build({**reading, "preamble": preamble}, margin[0]), margin[0], margin[2], lines[0], preamble)
 
+    def jumping(number, typed, layout, reading):
+        """(the puzzle, None) of a page whose down lights jump between listed rows (jumping_lights), or (None, why): the couplets as
+        the readers and the closer looks typed them, and its edges and its frame's bars as two readers saw them."""
+        pid, grids = f"listener-{number}", [rows for rows, _, _ in layout.values() if rows]
+        preamble, _ = preamble_of(None, {name: t["preamble"] for name, t in typed.items()}, look_preambles(pid))
+        if not preamble or len(grids) < 2 or any(rows != grids[0] for rows in grids) or any(numbers for _, numbers, _ in layout.values()):
+            return None, "held: the readers differ on the preamble or the grid, or it prints a number"
+        files = {name: args.lists / f"{pid}.{name}.loose" for name in sorted(typed)}
+        files.update({f"look {name}": folder / f"{pid}.loose" for name, folder in
+                      (looks_marked(looks_of.get(pid), args.looks, pid) if args.looks else {}).items()})
+        read = {name: jumping_lights.couplets(path.read_text(encoding="utf-8")) for name, path in files.items() if path.exists()}
+        if bad := next((f"{name}: {why}" for name, (_, why) in read.items() if why), None):
+            return None, f"held: .loose: {bad}"
+        page, why = jumping_lights.agreed({name: couplets for name, (couplets, _) in read.items()})
+        shapes, unseen = shape_values(outlined.get(pid, {}))
+        if why or unseen:
+            return None, unseen or f"held: .loose: {why}"
+        puzzle, why = jumping_lights.puzzle_of(fgl.build({**reading, "preamble": preamble}, grids[0]), grids[0], shapes.pop("frameBars", None),
+                                               shapes.pop("edgeLabels", {}), page, preamble)
+        why = why or lay_shapes(puzzle, shapes)
+        return (None, why) if why else (puzzle, None)
+
     def laid(pid, puzzle):
         """Put on a page of listed or typed lights what its readers saw of its shape, its marks and its clue headings; why
         it is held, or None. The names at its edges are on it already."""
@@ -11290,7 +11313,8 @@ def file_lists(args):
                            columns_puzzle(fgl, reading, typed, columns, looks))
             why = why or laid(pid, puzzle)
         elif not why and by_grid:
-            puzzle, why = gridded(number, typed, layout, reading)
+            jumps = typed and all(jumping_lights.said(t.get("preamble")) for t in typed.values())
+            puzzle, why = (jumping if jumps else gridded)(number, typed, layout, reading)
         elif not why:
             frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
             puzzle = {**frame, **body}

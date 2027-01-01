@@ -2343,6 +2343,11 @@ tree.
   - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units. Beside `curves` every shape is in the units, and from the origin, of those. Cells typed by their `points` are no such case: what is drawn on them, but for a plain line, is measured from the centre of the board.
   - The art takes its room from the squares, on a phone a quarter of their size at most; what is then too wide is reached by a sideways scroll, the grid showing first (Listener 3564's loose piece of shell).
     On a side that has `edgeLabels` too, begin it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
+- `frameBars`: `{"right": [5, 11]}`, the rows (from 1) whose last square has a bar on the grid's own right-hand frame, which `bars` cannot say. Only for a page
+  whose across lights run on from row to row (`tools/jumping_lights.py`, Listener 2266: "Down lights appear in jumping-cracker form"): all its `unclued`
+  lights are one walk through the grid in reading order, the last square before the first, cut at every bar, as many as the preamble counts. Its `down` lights
+  have `cells`, in the rows their `label` lists in order ("i 3, 15, 12, 4, 9, 1 (6)", i being the column's name in `edgeLabels`); a column's three lists
+  name every row once. A couplet is two `offGrid` lines: the first, `"answers": 3`, names the three lights of its column (`lights`), and the second is `noAnswer`.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
   for each column or row (three characters at most, or a Roman numeral of four, "VIII") and `""` for none, and its `caption`, printed outside them:

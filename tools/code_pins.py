@@ -1250,6 +1250,10 @@ STANDS = {
     # explains in what form its names are inserted, when the puzzle is written. No scan read or join changes. Reasoned, not measured on kept results.
     "820c824465040710": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "f18dbba2111f7bb5": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # Jumping lights (jumping_lights, frameBars): a form of its own for one page (Listener 2266); no other page reads or
+    # files otherwise.
+    "db6ce846929bde37": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "79d878680176dd81": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

@@ -248,6 +248,11 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
         if (y === rows.length - 1 && "b+".includes(ch) && S.cells[0][x]) S.cells[0][x].el.classList.add("bar-t");
       });
     }));
+    // A bar on the grid's own right-hand frame, where a light that runs on from row to row ends (`frameBars`, rows from 1).
+    ((S.P.frameBars || {}).right || []).forEach((row) => {
+      const c = (S.cells[row - 1] || []).at(-1);
+      if (c) c.el.classList.add("bar-r");
+    });
     // Word-separator marks. A barred grid has none, as a thick line there would read as a bar.
     if (!S.P.bars) S.entries.forEach((e) => {
       // A virtual lead's squares are its base's; an off-grid clue has none; a listed path has no one edge to mark.

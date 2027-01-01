@@ -1011,6 +1011,13 @@
    "minItems": 1,
    "items": {"type": "string"}
   },
+  "frameBars": {
+   "description": "The rows (from 1) whose last square has a bar on the grid's own right-hand frame, where a light that runs on from row to row ends (Listener 2266; tools/jumping_lights.py).",
+   "type": "object",
+   "required": ["right"],
+   "additionalProperties": false,
+   "properties": {"right": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}}
+  },
   "halvedLights": {
    "description": "Unclued lights each of which two of the loose clue lines fill but for the square between them (Listeners 1521, 1563: the lights bordering the grid).",
    "type": "array",
