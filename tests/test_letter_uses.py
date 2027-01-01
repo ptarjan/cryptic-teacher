@@ -47,5 +47,51 @@ def test_a_wrong_page_is_refused():
     assert letter_uses.faults(puzzle)
 
 
+def given():
+    """SOS, whose words give it a letter each, the clue of the middle square's number that square's."""
+    puzzle = page("2", "2", None, preamble="One letter from the missing word in each clue must be transferred to one of the blank squares; the "
+                  "numbered squares correspond to clues of the same number. " + SAID)
+    for n, item in enumerate(puzzle["offGrid"], 1):
+        item["label"] = str(n)
+    puzzle["marked"] = [{"x": 1, "y": 0, "text": "3"}]
+    letter_uses.mark(puzzle)
+    return puzzle
+
+
+HELD = {(0, 0): "S", (1, 0): "O", (2, 0): "S"}
+
+
+def test_each_word_gives_a_letter_used_as_often_as_its_clue_says():
+    words = {"1-offgrid": "SICK", "2-offgrid": "BUS", "3-offgrid": "TOP"}
+    puzzle = given()
+    assert letter_uses.moves(puzzle) and not letter_uses.moves(page("2", "2"))
+    assert letter_uses.moved_fault(puzzle, HELD, words) is None
+    for cid, word in (("1-offgrid", "TOP"), ("3-offgrid", "SICK"), ("3-offgrid", "TIP"), ("3-offgrid", "")):
+        assert letter_uses.moved_fault(puzzle, HELD, {**words, cid: word}), (cid, word)
+    assert letter_uses.moved_fault(puzzle, HELD, {k: words[k] for k in list(words)[:2]})
+    assert letter_uses.moved_fault(puzzle, {**HELD, (3, 0): "A"}, words)            # a square more than there are words
+    puzzle["marked"] = [{"x": 0, "y": 0, "text": "3"}]
+    assert letter_uses.moved_fault(puzzle, HELD, words)                             # TOP has nothing for the numbered square
+    puzzle["marked"] = []
+    assert letter_uses.moved_fault(puzzle, {(0, 0): "S", (1, 0): "S", (2, 0): "S"}, words)
+
+
+def test_two_words_do_not_share_a_square():
+    puzzle = page(None, None, preamble=given()["preamble"])
+    held = {(0, 0): "A", (1, 0): "B"}
+    assert letter_uses.moved_fault(puzzle, held, {"1-offgrid": "CAB", "2-offgrid": "ART"}) is None
+    assert letter_uses.moved_fault(puzzle, held, {"1-offgrid": "ACT", "2-offgrid": "ART"})
+
+
+def test_a_filed_page_is_held_to_it():
+    puzzle = given()
+    puzzle["entries"][0]["solution"] = "SOS"
+    for item, word in zip(puzzle["offGrid"], ("SICK", "BUS", "TOP")):
+        item["solution"] = word
+    assert not letter_uses.faults(puzzle)
+    puzzle["offGrid"][2]["solution"] = "TIP"
+    assert letter_uses.faults(puzzle)
+
+
 if __name__ == "__main__":
     _calls.run(globals())

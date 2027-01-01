@@ -146,6 +146,7 @@ import full_squares
 import paired_letters
 import grid_sums
 import groups
+import letter_uses
 import numbered_places
 import numbered_visits
 import lettered_sums
@@ -1173,6 +1174,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
     its own must name; of a `columnWords` or `openGrid` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}):
     an open grid's are all the runs between the bars of its printed solution (lines_entered).
+    Where each clue's word gives one letter to one square, the words printed beside the solution go by those letters (letter_uses.moved_fault).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}})."""
     import apply_solution
     out = {"done": [], "refused": []}
@@ -1246,6 +1248,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         elif open_grid.two_fills(puzzle):       # the blacks leave a light for each clue, in the clues' order, with an answer in each fill
             whole = open_grid.two_fill_answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
                 squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])})
+            fill_ = whole | fill_
+        elif told and letter_uses.moves(puzzle):        # each line's word gives one letter to one square, and no run of squares
+            if why := letter_uses.moved_fault(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told):
+                out["refused"].append((pid, why))
+                continue
+            told, whole = {}, told
             fill_ = whole | fill_
         elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
             asked = {cid for cid, _ in groups.off_grid(puzzle)}
