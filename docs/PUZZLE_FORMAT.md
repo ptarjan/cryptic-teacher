@@ -1231,6 +1231,10 @@ after another; `28-41 and 28-41` goes over the same light twice. The numbers are
 hole beginning beside the end of the one before. The barred diagram prints each line's number in two squares (`marked`), and a solved
 line's `path` is two whole lights, one from each (`open_grid.courses_faults`).
 
+`{"way": "interlock"}` (Listener 2834): the lights form a chain, alternately across and down, each interlocking with the next and the
+last with the first, and each clue is two, for an across light and the down one that crosses it. The barred diagram prints no number, and
+has as many lights each way as there are clues. A solved line's `path` is its two whole lights (`open_grid.interlock_faults`).
+
 `{"way": "pipes"}` (Listener 3009): three pipes run from inlets in the top edge to outlets in the bottom one, twice through every
 square, and each letter of the alphabet stands for one of three ways they run there. The clues are in three lists, a pipe's each. Each
 solved line states its `path`, and the proof pays only for which way each letter stands for (`open_grid.pipes_faults`).

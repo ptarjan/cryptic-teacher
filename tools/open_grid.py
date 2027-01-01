@@ -116,14 +116,14 @@ def aslant_faults(puzzle):
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "arms", "masonry", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "arms", "masonry", "interlock", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, chess_lights.DOUBLE, knight_tours.WAY, "kings")
 #: The label of a row or column that says how many bars it has, and whether it is entered in reverse (`barsCounted`): "b [6] (rev)".
 BARS_COUNTED = re.compile(r"(\S+) \[(\d+)\]( \(rev\))?")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
@@ -4187,6 +4187,55 @@ def courses_faults(puzzle):
     return out or unproved(called, laid, sum(own), own)
 
 
+#: An `interlock` page (Listener 2834): its barred diagram prints no number, and its lights are one closed chain, two to a clue.
+INTERLOCK_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
+    r"\blights\s+form\s+a\s+chain\s+of\s+words,\s+alternately\s+across\s+and\s+down,\s+such\s+that\s+each\s+interlocks\s+with\s+the\s+next\s+and\s+the\s+"
+    r"last\s+word\s+interlocks\s+with\s+the\s+first\b", r"\beach\s+clue\s+is\s+really\s+two\s+clues\b"))
+
+
+def interlock_faults(puzzle):
+    """What is wrong with an `interlock` page, solved or not: its preamble says INTERLOCK_WORDS, and its bars make as many lights across,
+    and as many down, as there are clues. Once solved, each line's `path` is an across light and then a down one that crosses it, the
+    across light crossing the down one of the line before and the first line's that of the last, and each light serves one line. So
+    the proof (unproved) pays for which two lights of the answer's length, among those that carry the chain on, each line takes."""
+    preamble = preamble_grants.stated(puzzle)
+    if not all(words.search(preamble) for words in INTERLOCK_WORDS):
+        return ["openGrid interlock: the preamble does not say that the lights are a closed chain, across and down by turns, two to a clue"]
+    if not puzzle.get("bars"):
+        return ["openGrid interlock: the diagram has no bars to bound its lights"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid interlock: takes no `{odd[0]}`"]
+    size, lines = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), [item for _, item in off_grid(puzzle)]
+    across, down = (bar_runs(size, puzzle["bars"], way) for way in (False, True))
+    if not len(across) == len(down) == len(lines):
+        return [f"openGrid interlock: {len(lines)} clues for {len(across)} lights across and {len(down)} down"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid, own, took = [], [], [], [], []
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        pairs = [(a, d) for a in across for d in down if len(a) + len(d) == len(word) and set(a) & set(d)]
+        pair = next(((a, d) for a, d in pairs if a + d == run), None)
+        if not pair or [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid interlock: line {k}: {word or 'no answer'} does not read along its `path`, a whole light across and then a "
+                       "whole one down that crosses it")
+            continue
+        if k > 1 and not out:
+            pairs = [(a, d) for a, d in pairs if set(a) & set(took[-1][1])]
+        took.append(pair)
+        called.append(f"line {k} {word}")
+        laid.append(run)
+        own.append(log2(len(pairs) or 1))
+    if not out:
+        out = [f"openGrid interlock: line {k}: its light across does not cross the down one of the line before"
+               for k, ((a, _), (_, d)) in enumerate(zip(took, [took[-1], *took]), 1) if not set(a) & set(d)]
+    if not out and len({light[0] for light, _ in took}) + len({light[0] for _, light in took}) < 2 * len(lines):
+        out.append("openGrid interlock: each light serves one line")
+    return out or unproved(called, laid, sum(own), own)
+
+
 #: A `pipes` page (Listener 3009): three pipes run through every square twice, and the letter in a square says how they run there.
 PIPES_WORDS = tuple(re.compile(said, re.I | re.S) for said in (
     r"\bthree\s+pipes\b.{0,60}\benter\s+at\s+the\s+top\s+and\s+leave\s+at\s+the\s+bottom\b",
@@ -6205,6 +6254,8 @@ def faults(puzzle):
         return out or doublemoves_faults(puzzle)
 
 
+    if way_of(puzzle) == "interlock":
+        return out or interlock_faults(puzzle)
     if way_of(puzzle) == "masonry":
         return out or masonry_faults(puzzle)
     if way_of(puzzle) == "arms":

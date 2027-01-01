@@ -399,6 +399,9 @@ OPEN_WAYS = {
     "courses": "Each clue is two clues, one to a golf course. The light of each is a whole light between bars from a square that prints "
                "its number, and both begin beside the ends of the two lights before. Answer a line with its two lights as they are "
                "entered, one after the other, and state each line's squares.",
+    "interlock": "The bars bound every light, and the lights are one closed chain, across and down by turns, each crossing the next and the last the "
+                 "first. Each clue is two clues side by side, for a light across and then the down one that crosses it. Answer a line with "
+                 "both, one after the other, and state each line's squares.",
     "pipes": "Each list is one pipe, its answers end to end from an inlet at the top to an outlet at the bottom. The letter in a square fixes "
              "which of the three ways both pieces of pipe there run, the same for that letter everywhere; a pipe that leaves the edge comes "
              "back by the next side along it. Every square is passed exactly twice. State each line's squares.",

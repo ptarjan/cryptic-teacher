@@ -2874,6 +2874,29 @@ def test_an_elbow_line_is_the_light_at_its_number_and_a_down_one():
     assert any("does not go by its `path`" in why for why in wrong), wrong
 
 
+def test_an_interlock_line_is_an_across_light_and_a_down_one_that_crosses_it():
+    """Listener 2834: the lights are one closed chain, two to a clue, and the page prints no number."""
+    said = ("The lights form a chain of words, alternately across and down, such that each interlocks with the next and the last word "
+            "interlocks with the first. Each clue is really two clues, placed side by side.")
+
+    def page(laid=(("1", "CAAO", "0,0 1,0 1,0 1,1"), ("2", "TOCT", "0,1 1,1 0,0 0,1")), **change):
+        return {"preamble": said, "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line", "looseClues": True,
+                "openGrid": {"way": "interlock"}, "bars": ["..", ".."],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 2, "clue": {"lines": []},
+                             "solution": row} for y, row in enumerate(("CA", "TO"))],
+                "offGrid": [{"label": k, "clue": {"text": "x"}, "solution": word, "path": path} for k, word, path in laid], **change}
+
+    def why(**change):
+        return " / ".join(open_grid.interlock_faults(page(**change)))
+
+    assert "closed chain" in why(preamble="") and "no bars" in why(bars=None)
+    assert "takes no" in why(openGrid={"way": "interlock", "unprinted": True})
+    assert "2 clues for 1 lights across and 2 down" in why(bars=["r.", ".."])
+    assert "does not read along its `path`" in why(laid=(("1", "CAOT", "0,0 1,0 1,0 1,1"), ("2", "TOCT", "0,1 1,1 0,0 0,1")))
+    assert "each light serves one line" in why(laid=(("1", "CAAO", "0,0 1,0 1,0 1,1"), ("2", "CAAO", "0,0 1,0 1,0 1,1")))
+    assert "serves" not in why(laid=(("1", "CAAO", "0,0 1,0 1,0 1,1"), ("2", "TOCT", "0,1 1,1 0,0 0,1")))
+
+
 def test_snakes_and_ladders_lines_follow_one_another_along_the_board():
     """Listener 2313: the board fixes where every throw lands; only a snake chooses a side."""
     assert open_grid.snakes_track((2, 2)) == [(0, 1), (1, 1), (1, 0), (0, 0)]
