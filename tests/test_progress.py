@@ -325,6 +325,14 @@ html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5), counts={})
 want = "As of 14:05 on 9 Oct."
 assert want in html, re.search(r"As of[^<]*", html).group(0)
 assert P.load(path)["2026-10-09"]["times"][2:5] == [4, 3, 2], "the build never writes the history"
+# Number puzzles count as finished, and the page says how many of those shown with answers have no hints.
+assert "number puzzle" not in html
+idx3 = {"puzzles": [*idx2["puzzles"],
+                    {**idx2["puzzles"][0], "id": "times-n", "number": 98, "annotated": False, "numeric": True},
+                    {**idx2["puzzles"][0], "id": "times-u", "number": 99, "annotated": False, "numeric": True,
+                     "hasSolutions": False}]}
+said = B.progress_page(idx3, now=datetime(2026, 10, 9, 14, 5), counts={})
+assert "1 number puzzle is counted as finished but shown with answers and no hints." in said, said
 # The page draws last night's piles: known 40, 10 filed, 4 pages unread, 16 with a copy that is not
 # finished, 10 with no free copy, which are told apart from the target and never dropped.
 night["2026-10-09"]["times"] = [30, 3, 4, 3, 2, 30, 4, 20]

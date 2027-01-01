@@ -30,7 +30,7 @@ import solver_pick  # the "Solvers' pick" mark: clues two or more commenters nam
 import style_profile  # its bands, which the views in an index row depend on
 import whole_set  # one pass over the set at a time
 from json_merge import write_atomic  # every puzzle file's layout, written whole or not at all
-from puzzle_io import clue_coverage, puzzle_is_solved, read_puzzle_view, unannotated_clues
+from puzzle_io import clue_coverage, puzzle_is_annotated, puzzle_is_solved, read_puzzle_view, unannotated_clues
 from puzzle_paths import puzzle_files, shim_path
 from shims import COMPACT, has_blog_hints, shim_text, with_blog_facts
 from source_rows import SOURCE_ANSWER_WRONG
@@ -65,7 +65,7 @@ def index_row(path):
     else:
         shim.write_bytes(data)
     missing = len(unannotated_clues(p))
-    annotated = not missing
+    annotated = puzzle_is_annotated(p)
     browser = with_blog_facts(p)
     blog = browser["blog"]["name"] if not annotated and has_blog_hints(browser) else None
     coverage = clue_coverage(p)
@@ -130,7 +130,7 @@ def index_row(path):
         # digits): the annotation pickers leave it out, since wordplay reads an
         # answer as A-Z only (wordplay.letters), so no hint can be checked.
         **({"numeric": True} if p.get("numeric") is True else {}),
-        # Likewise only on a quotation quiz (puzzle_io.takes_no_hints): progress.index_counts counts it complete.
+        # Likewise only on a quotation quiz. progress.index_counts counts both complete (puzzle_io.takes_no_hints).
         **({"quotations": True} if p.get("quotations") is True else {}),
         # Clue coverage, written ONLY where some clue is unreadable: absent
         # means every entry carries a clue, which is nearly every puzzle. The

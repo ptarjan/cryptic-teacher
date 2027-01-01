@@ -66,7 +66,8 @@ MOVING = {"queue", "join", "line"}
 
 def kinds_left(left):
     """{id: kind} of `left`, {why the index row alone keeps a puzzle out of the queue (prereset_plan.row_hold): [ids]}.
-    A quotation quiz is in no pile, as it is complete without hints (puzzle_io.hints_complete)."""
+    A quotation quiz is in no pile, as it is complete without hints (puzzle_io.hints_complete); so is a number puzzle
+    once solved, which of_hints leaves out."""
     import prereset_plan as plan
     says = {plan.NUMERICAL: "numbers", plan.NO_PREAMBLE: "intro", plan.TOO_FEW_CLUES: "clueless"}
     return {i: says.get(why, "notready") for why, ids in left.items() if why != plan.QUIZ for i in ids}
@@ -196,7 +197,9 @@ def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved
         pile = "hints" if fact["row"].get("hasSolutions") else "answers"
         out[f"{fact['row']['series']}/{pile}"][pid] = kind(pid, fact, pile)
     for pid, why in left.items():
-        out[f"{pid.rsplit('-', 1)[0]}/{'hints' if solved(pid) else 'answers'}"][pid] = why
+        done = solved(pid)
+        if not (done and why == "numbers"):   # solved, it is finished (puzzle_io.hints_complete)
+            out[f"{pid.rsplit('-', 1)[0]}/{'hints' if done else 'answers'}"][pid] = why
     state["joining"], state["looked"] = joins, now
     return dict(out), at
 

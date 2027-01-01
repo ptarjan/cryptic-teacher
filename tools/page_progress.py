@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 
 import coverage_plans
 import progress  # the phase history /progress/ draws
+import puzzle_io
 from coverage_plans import PLANS
 from page_html import BASE, asset, esc, site_url, static_page
 from page_lists import listings, series_name, series_path
@@ -250,6 +251,9 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
         here = f"{todo:,} of the {held:,} puzzles on the site still need hints."
         if done_by(site, today) != NO_DATE:
             here += f" They should all have them by about {done_by(site, today)}."
+    numbers = sum(1 for p in idx["puzzles"] if p.get("hasSolutions") and puzzle_io.number_puzzle(p))
+    answers_only = (f'<p class="muted small-note">{numbers:,} number puzzle{" is" if numbers == 1 else "s are"} counted '
+                    'as finished but shown with answers and no hints.</p>') if numbers else ""
     title = "Progress: what\u2019s left to do"
     desc = (f"{stages[0]:,} of the {target:,} cryptic crosswords in our target have full hints on "
             "Cryptic Teacher: what is left, and what is being done about it.")
@@ -258,7 +262,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     page_ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
                "url": canonical, "description": desc, "isAccessibleForFree": True}
     body = [f"<h1>{title}</h1>",
-            f'<p class="takeaway">{lead}</p>',
+            f'<p class="takeaway">{lead}</p>', answers_only,
             f'<div class="hbars">{kind_bar(stages[0], kinds)}</div>',
             "<h2>What\u2019s left</h2>", news(nights, counts.get("at")), left_chart(nights),
             left_table(kinds, wait, today, Trends(nights, by_kind, counts.get("at"))), recount_note(today),

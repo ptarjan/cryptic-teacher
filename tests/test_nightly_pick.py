@@ -76,8 +76,15 @@ check("and is complete without one, though no hint is shown for it",
 unmarked = {k: v for k, v in quiz.items() if k != "quotations"}
 check("the same quotation unmarked is not complete", not puzzle_io.hints_complete(unmarked) and annotate_check.unhinted(unmarked) == {"1-across"})
 solved = {"series": "listener", "hasSolutions": True, "annotated": False}
-check("the progress page counts a quiz's row done, and no other unhinted row",
-      progress.index_counts([{**solved, "quotations": True}, solved, {**solved, "numeric": True}]) == {"listener": [3, 3, 1]})
+check("the progress page counts a quiz's and a number puzzle's row done, and no other unhinted row",
+      progress.index_counts([{**solved, "quotations": True}, solved, {**solved, "numeric": True}]) == {"listener": [3, 3, 2]})
+# A number puzzle whose clues are all loose lines leaves no clue waiting, and is still never annotated.
+loose = {**numerical, "entries": [{**numerical["entries"][0], "clue": {"text": ""}}]}
+check("a numerical with no clue to hint is not annotated, so it says answers only",
+      not puzzle_io.unannotated_clues(loose) and not puzzle_io.puzzle_is_annotated(loose), puzzle_io.unannotated_clues(loose))
+check("and is finished for the progress page once solved", puzzle_io.hints_complete(loose))
+check("an unsolved one stays in the answers pile",
+      progress.index_counts([{**solved, "hasSolutions": False, "numeric": True}]) == {"listener": [1, 0, 0]})
 
 
 def quotation_flags(puzzle):

@@ -422,8 +422,10 @@ def puzzle_is_annotated(puzzle):
     model or human, can write a ladder for it. Counting one against its puzzle
     marks that puzzle permanently un-annotated, which buys a full annotation
     run on it every night, for ever, to solve the clues that were already done.
+
+    A number puzzle is never annotated (number_puzzle), though its clues may all be loose lines no hint waits on.
     """
-    return not unannotated_clues(puzzle)
+    return not number_puzzle(puzzle) and not unannotated_clues(puzzle)
 
 
 def puzzle_is_solved(puzzle):
@@ -453,19 +455,26 @@ def takes_no_hints(puzzle):
     numerical (`numeric`), whose answers are numbers and whose clues are arithmetic, with no definition or wordplay
     for an annotation to hold; or a quotation quiz (`quotations`), whose clues are quotations with a word left out.
     Every picker and annotate_check's --unhinted and --nothing-due ask here."""
-    return puzzle.get("numeric") is True or quotation_quiz(puzzle)
+    return number_puzzle(puzzle) or quotation_quiz(puzzle)
+
+
+def number_puzzle(puzzle):
+    """Whether `puzzle` (a file or its index row) is marked `numeric`: it is shown with its answers, where held, and
+    never with hints."""
+    return puzzle.get("numeric") is True
 
 
 def quotation_quiz(puzzle):
     """Whether `puzzle` (a file or its index row) is marked `quotations` (puzzle_integrity.check_quotations): it is
-    complete with no hint, and the progress page counts it so (hints_complete)."""
+    complete with no hint."""
     return puzzle.get("quotations") is True
 
 
 def hints_complete(puzzle):
-    """Whether the progress page counts a puzzle file as hinted: every clue that can hold a hint has one
-    (puzzle_is_annotated, the index's `annotated`), or no clue of it can (quotation_quiz)."""
-    return quotation_quiz(puzzle) or puzzle_is_annotated(puzzle)
+    """Whether the progress page counts a puzzle (a file, or for takes_no_hints its index row) as finished once
+    solved: it is owed no hint (takes_no_hints), or every clue that can hold one has one (puzzle_is_annotated, the
+    index's `annotated`)."""
+    return takes_no_hints(puzzle) or puzzle_is_annotated(puzzle)
 
 
 def unannotated(puzzle, every=False):

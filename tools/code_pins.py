@@ -1406,6 +1406,10 @@ STANDS = {
     # Listener 3628 joined rings is a new form, tried before the layout
     "3c60679fb25771ca": "55c48ec7c0fffcc9",  # the readKey: laptop_ocr.read_key, warm_first
     "635f898f13a3d0b7": "9c64a043ecd0ef5d",  # file_gale_listener's join_key
+    # A number puzzle is never annotated and is complete without hints (puzzle_io.number_puzzle, puzzle_is_annotated,
+    # hints_complete, index_build): what the site says of a puzzle, no reading of a page. Reasoned, not measured on kept results.
+    "3da3911c13971aeb": "6cee5f9eae3e77b1",  # the readKey: laptop_ocr.read_key, warm_first
+    "4391ae2ed82e9086": "3dcbb18a717d2520",  # file_gale_listener's join_key
 }
 
 
