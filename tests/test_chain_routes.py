@@ -25,6 +25,9 @@ def test_a_way_letter_seen_by_a_closer_look_is_typed():
     typings = {"a": {"12-across": ("The law of the cloister", "3")}}
     assert file_typed_pages.ways_untyped(typings, "R = reversed")
     assert file_typed_pages.ways_untyped(typings, "R = reversed", {"12-across": "12R"}) is None
+    assert file_typed_pages.ways_untyped(typings, "R = reversed", {"12-across": "12.R"}) is None
+    assert file_typed_pages.turned_lights({"12-across": "12.R"}, ["12-across"], "R=reversed.") == ({"12-across"}, None)
+    assert file_typed_pages.turned_lights({"12-across": "12. Run"}, ["12-across"], "R=reversed.") == (set(), None)
 
 
 if __name__ == "__main__":

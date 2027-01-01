@@ -51,6 +51,12 @@ def test_words_run_together_into_the_longer_ones_named():
               "thirteen-letter words.")
     assert unclued_counts.loose_misfit(shared, lines(*[0] * 50), [5] * 39 + [10] * 2 + [9] * 2 + [13]) is None
 
+def test_an_indexing_row_and_column_have_no_clue():
+    said = "The indexing row and column (shaded) comprise the 26 letters of the alphabet in an order to be determined."
+    assert unclued_counts.unclued_said(said) == (2, None)
+    assert unclued_counts.unclued_said("Two letters give the row and column of each clash.") == (0, None)
+    assert unclued_counts.unclued_said(f"Four lights are unclued. {said}") == (4, None)
+
 
 if __name__ == "__main__":
     _calls.run(globals())

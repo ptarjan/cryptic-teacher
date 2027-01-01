@@ -89,6 +89,10 @@ UNCLUED_LONG = re.compile(rf"\b(?:those|{LIGHTS})\s+of\s+{COUNT}(?:,\s+{COUNT})?
 IN_EACH = re.compile(rf"\beach\s+(?:segment|sector)\s+I\s*[-\u2013]\s*([IVX]+)\s+contains\s+{COUNT}\s+un-?clued\s+(?:thematic\s+)?{LIGHTS}\b", re.IGNORECASE)
 ROMAN = dict(zip("I II III IV V VI VII VIII IX X XI XII".split(), range(1, 13)))
 
+#: A row and a column of the grid that only name its squares, so neither has a clue ("The indexing row and column (shaded)
+#: comprise the 26 letters of the alphabet in an order to be determined", Listener 4263).
+INDEX_LIGHTS = re.compile(r"\bthe\s+indexing\s+row\s+and\s+column\s+(?:\([^()]*\)\s+)?comprise\b", re.IGNORECASE)
+
 
 def unclued_said(text):
     """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
@@ -105,6 +109,8 @@ def unclued_said(text):
         return len(one), None
     if not counts and re.search(r"\bun-?clued\b", text, re.IGNORECASE):
         return None, UNCOUNTED
+    if not counts and INDEX_LIGHTS.search(text):
+        return 2, None
     return counts.pop() if counts else 0, None
 
 

@@ -82,7 +82,7 @@ for way, passes in (("down", True), ("across", False)):
     check(f"one label at a light across and one {way}", any("one label" in why for why in said) != passes)
 
 # A stop or a way letter may stand between a light's number and "anag." (Listeners 396 and 422), and no other word.
-for said, passes in (("2. anag.", True), ("2B anag.", True), ("2. over", False), ("2. 9 anag.", False)):
+for said, passes in (("2. anag.", True), ("2B anag.", True), ("2.R", True), ("2.X", False), ("2. over", False), ("2. 9 anag.", False)):
     p = copy.deepcopy(LINE)
     for n, e in enumerate(p["entries"], 1):
         e["label"] = said if n == 2 else str(n)

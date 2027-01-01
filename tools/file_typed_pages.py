@@ -2878,7 +2878,8 @@ def closed_marks(clues):
 #: A light a printed label marks as entered backwards, "25B" across and "30U" up, where the page heads its clues
 #: "B: across reversed. U: down reversed" (Listeners 446 478 499): each such mark in a label turns its own light.
 #: "R", reversed whichever way the light runs ("22R", "10 (R)"), turns one only where the preamble says what it means.
-TURNED = re.compile(r"\b(\d+)(?:([BUR])\b|\s?\(([BUR])\))")
+#: The number's own stop may stand before the letter ("19.R", Listener 1322).
+TURNED = re.compile(r"\b(\d+)(?:\.?([BUR])\b|\s?\(([BUR])\))")
 R_REVERSED = re.compile(r"\bR\b\W{0,3}(?:=|:|means|for|stands\s+for|indicates|denotes)?\W{0,3}reversed\b", re.I)
 
 
@@ -2926,7 +2927,7 @@ def marked_back(puzzle):
     marks = {"across": "R" * bool(KEYED_BACK.search(said))}
     marks["down"] = marks["across"] + "U" * bool(KEYED_UP.search(said))
     return {held_copies.light_of(e) for e in puzzle["entries"] if (keyed := marks[e["direction"]])
-            and re.match(rf"\W*{e['number']}[{keyed}]\b", e.get("label") or "")}
+            and re.match(rf"\W*{e['number']}\.?[{keyed}]\b", e.get("label") or "")}
 
 
 def label_clues(puzzle, labels):
@@ -6061,11 +6062,14 @@ def cut_preamble(said, filed):
 def wall_off(puzzle):
     """Mark `uncrossed` each light of `puzzle` with a clue, its own or its group's, that the typed grid shuts off from every
     other light. One with no clue is so only where the page was seen to number it (listener_puzzle), or a clue's link names
-    it ("40, 44.")."""
+    it ("40, 44."), or they are one across and one down and the preamble speaks of "the indexing row and column" (4263)."""
     import groups
+    import unclued_counts
     linked = {k for e in puzzle["entries"] for k in [*(e.get("group") or ()), *(e["clue"].get("text") and e["clue"].get("group") or ())]}
     if not puzzle.get("lightPaths"):
         alone = groups.crossing_nothing(puzzle, puzzle["entries"])
+        if unclued_counts.INDEX_LIGHTS.search(puzzle.get("preamble") or "") and sorted(k.split("-")[1] for k in alone) == ["across", "down"]:
+            linked |= set(alone)
         for e in puzzle["entries"]:
             if (e["clue"].get("text") or held_copies.light_of(e) in linked) and held_copies.light_of(e) in alone:
                 e["uncrossed"] = True
@@ -7211,7 +7215,7 @@ def ways_untyped(typings, preamble, names=None):
     texts = [*(names or {}).values()] + [text for typing in typings.values() for text, _ in typing.values()
              if text and not re.fullmatch(r"\W*see\s+[\dABDRU\s,&().-]+", text, re.IGNORECASE)]
     bare = sorted(key for key in {m[1] for m in WAY_KEY.finditer(preamble or "")}
-                  if not any(re.search(rf"(?:^\W*|[\d,(]\s*\(?){key}\b(?!['’])", text) for text in texts))
+                  if not any(re.search(rf"(?:^\W*|\d\.|[\d,(]\s*\(?){key}\b(?!['’])", text) for text in texts))
     return f"held: print is lost: the preamble says what {bare} at a clue means, and no typed clue has it" \
         if texts and bare else None
 
@@ -11449,7 +11453,9 @@ def main(argv=None):
             return
         typings = {n: unended(typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
         # the clues split_page() took out are typed ones too: No 2136's one "R" after a number is on its second at 16
-        labels = typed_forms.names_typed(forms_of.get(pid))
+        # and two closer looks' `clueLabels` are printed labels, "19.R" at a placed clue beside loose ones (Listener 1322)
+        labels = {**((shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}),
+                  **typed_forms.names_typed(forms_of.get(pid))}
         if why := ways_untyped({**typings, "second": second}, preamble, labels) or signs_untyped(saved(), typings, preamble, labels):
             row["result"] = why
             return

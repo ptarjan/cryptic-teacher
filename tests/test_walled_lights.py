@@ -76,5 +76,16 @@ def test_the_mark_is_held_to_the_grid(tmp_path, monkeypatch):
     assert len(said) == 1 and said[0].startswith(groups.entry_id(p["entries"][0])) and "nothing crosses" in said[0], said
 
 
+def test_an_indexing_row_and_column_the_preamble_names_are_walled_off():
+    def light(n, x, y, way, size):
+        return {"number": n, "position": {"x": x, "y": y}, "direction": way, "length": size, "clue": {"missing": True}}
+    said = "The indexing row and column (shaded) comprise the 26 letters of the alphabet."   # Listener 4263
+    for text, more, want in ((said, [], 2), ("Two lights have no clue.", [], 0), (said, [light(9, 5, 5, "across", 2)], 0)):
+        p = {"dimensions": {"cols": 7, "rows": 7}, "preamble": text, "entries": [
+            light(1, 1, 0, "across", 3), light(2, 0, 1, "down", 3), light(3, 1, 1, "across", 3), light(3, 1, 1, "down", 3), *more]}
+        typed.wall_off(p)
+        assert len(walled(p)) == want
+
+
 if __name__ == "__main__":
     _calls.run(globals())

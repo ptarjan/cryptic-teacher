@@ -1794,8 +1794,9 @@ def check_paths(puzzle, flags):
             # What the page adds to the light's own number is no name: "20 rev.", or the lights it is linked to, "27-33",
             # "36 rev. & 8 Dn.". Another number is one of those, or the label is wrong.
             linked = r"(?: .+|-\d+)" if e.get("group") else " .+"
-            # A stop or a way letter may stand between the number and the word for its treatment, "28. anag.", "32B anag.".
-            if re.fullmatch(rf"{e['number']}(?:\.|[BRU]) (?:anag|rev)\.?", label):
+            # A stop or a way letter may stand between the number and the word for its treatment, "28. anag.", "32B anag.",
+            # and a stop before the way letter itself, "19.R" (Listener 1322).
+            if re.fullmatch(rf"{e['number']}(?:(?:\.|[BRU]) (?:anag|rev)\.?|\.[BRU])", label):
                 name = str(e["number"])
             if e.get("label") and (headed_link(e) or re.fullmatch(f"{e['number']}{linked}", label)
                                    and set(re.findall(r"\d+", label)) <= {str(e["number"]), *(lid.split("-")[0] for lid in e.get("group") or [])}):
