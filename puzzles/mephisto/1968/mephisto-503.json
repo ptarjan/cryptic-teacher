@@ -29,8 +29,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "36 entries, 82 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "FAIRISH",
+    "sure": 88,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ORE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LURCHER",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "BEGEM",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ARISE",
+    "sure": 87,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "STREAMS",
+    "sure": 88,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "FEED",
+    "sure": 95,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "TERM",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +91,40 @@
    "clue": {
     "text": "It's not natural for a cousin to be extremely wicked",
     "enumeration": "10"
+   },
+   "solution": "FACINOROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extremely wicked",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's not natural",
+       "at": 0,
+       "note": "something not natural is out of its normal state, so the letters leave their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for a cousin",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family scandal: a relative whose villainy goes against nature.",
+     "walkthrough": "The adjective is rare today; it comes from the Latin for a crime and was used of atrocious villains.",
+     "definitionFit": "Atrocious, criminal villainy is what this old literary adjective describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "natural"
+    }
    }
   },
   {
@@ -56,6 +138,30 @@
    "clue": {
     "text": "Somewhat beautiful — but pretty — drunk!",
     "enumeration": "7"
+   },
+   "solution": "FAIRISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat beautiful",
+      "at": 0,
+      "meaning": "fair means beautiful, and the ending -ish means somewhat"
+     },
+     {
+      "text": "pretty — drunk",
+      "at": 25,
+      "meaning": "an old slang use for someone moderately tipsy"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pretty' looks like another word for attractive, but it means 'rather', going with 'drunk'.",
+     "definitionFit": "With fair in its sense of lovely, the suffix tones it down; old slang also used the word for being rather tipsy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pretty"
+    }
    }
   },
   {
@@ -69,6 +175,48 @@
    "clue": {
     "text": "One about to pass the night — as an outsider",
     "enumeration": "5"
+   },
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an outsider",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      },
+      {
+       "words": "pass the night",
+       "at": 13,
+       "gives": "LIE",
+       "note": "to lie can mean to lodge or sleep somewhere, an old sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stranger with no home here is preparing to sleep in the place.",
+     "walkthrough": "'About to' looks like 'on the point of', but 'about' is a separate instruction.",
+     "definitionFit": "A foreigner or stranger is somebody who does not belong to the place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -82,6 +230,69 @@
    "clue": {
     "text": "Thought seriously — with large measure of scorn — then misdealt",
     "enumeration": "12"
+   },
+   "solution": "CONTEMPLATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought seriously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "large measure of",
+         "at": 25,
+         "note": "a large measure of something is most of it but not all, so the end is cut"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scorn",
+         "at": 42,
+         "gives": "CONTEMPT",
+         "note": "contempt is scorn or disdain"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "then",
+         "at": 50,
+         "note": "cards misdealt are given out in the wrong order, so letters are put in the wrong order too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "misdealt",
+         "at": 55,
+         "gives": "DEALT",
+         "note": "the word splits as mis- and dealt, the second part giving the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player pondered, full of disdain, and then botched the deal.",
+     "walkthrough": "'Misdealt' has to be split: 'mis-' says that the rest of the word goes wrong.",
+     "definitionFit": "To have pondered deeply is to have considered a matter at length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "misdealt"
+    }
    }
   },
   {
@@ -96,6 +307,45 @@
     "text": "Forward loses lead and so gets superseded",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "OLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "superseded",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses lead",
+       "at": 8,
+       "note": "the lead is what comes first, so the opening letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Forward",
+       "at": 0,
+       "gives": "BOLD",
+       "note": "bold can mean forward in the sense of cheeky or presumptuous"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A striker throws away an advantage and is dropped for another player.",
+     "walkthrough": "'Forward' suggests a footballer; it describes an impudent manner.",
+     "definitionFit": "Something replaced by a newer version is out of date, like a previous model."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forward"
+    }
    }
   },
   {
@@ -109,6 +359,29 @@
    "clue": {
     "text": "Mineral aggregate from which Scandinavian coin is minted",
     "enumeration": "3"
+   },
+   "solution": "ORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral aggregate",
+      "at": 0,
+      "meaning": "rock from which metal can be extracted"
+     },
+     {
+      "text": "Scandinavian coin",
+      "at": 29,
+      "meaning": "a hundredth of a krona or krone, a small unit of money in Sweden, Denmark and Norway"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Scandinavian unit is normally written with an accent or a slashed first letter, which crosswords ignore.",
+     "definitionFit": "Metal-bearing rock is mined for its contents, and the same letters name a small unit of Nordic money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minted"
+    }
    }
   },
   {
@@ -122,6 +395,42 @@
    "clue": {
     "text": "Form of protection that has never been penetrated by an Amazon",
     "enumeration": "12"
+   },
+   "solution": "SHIELDMAIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Amazon",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Form of protection",
+       "at": 0,
+       "gives": "SHIELD",
+       "note": "a shield is armour carried to ward off blows"
+      },
+      {
+       "words": "that has never been penetrated",
+       "at": 19,
+       "gives": "MAIDEN",
+       "note": "maiden can mean virgin, and is also used of a fortress never captured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suit of armour has resisted every attack by a female warrior.",
+     "walkthrough": "'Maiden' is used of a castle that has never been taken, which suits the military picture.",
+     "definitionFit": "Both are women who fight as warriors, one from Norse legend and the other from Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "penetrated"
+    }
    }
   },
   {
@@ -135,6 +444,48 @@
    "clue": {
     "text": "When grouped in threes others leave every second",
     "enumeration": "7"
+   },
+   "solution": "TERNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grouped in threes",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 30,
+       "note": "to leave is to go away, so some letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "every second",
+       "at": 36,
+       "gives": "ALTERNATE",
+       "note": "alternate means every second one, as in alternate days"
+      },
+      {
+       "words": "others",
+       "at": 23,
+       "gives": "AL",
+       "note": "al. is the abbreviation for others, from Latin, as in et al."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who are in trios watch the rest of the crowd depart once a second.",
+     "walkthrough": "'Second' is the ordinal, not a unit of time.",
+     "definitionFit": "Botanists use this adjective for leaves that grow in sets of three leaflets, such as clover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -148,6 +499,45 @@
    "clue": {
     "text": "Rocky edge on a mountain which has a steep point",
     "enumeration": "5"
+   },
+   "solution": "ARETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rocky edge on a mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 35
+      },
+      {
+       "words": "steep",
+       "at": 37,
+       "gives": "RET",
+       "note": "to ret flax is to soak it, so that the fibres loosen"
+      },
+      {
+       "words": "point",
+       "at": 43,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber studies a jagged ridge rising to a sharp summit.",
+     "walkthrough": "'Steep' looks like a slope; it is the verb meaning to soak.",
+     "definitionFit": "It is a sharp mountain ridge, a French word that climbers borrowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steep"
+    }
    }
   },
   {
@@ -161,6 +551,53 @@
    "clue": {
     "text": "This is bitter beer (or stout) with nothing in it",
     "enumeration": "4"
+   },
+   "solution": "ALOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is bitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 31,
+       "note": "with says that the first item has something added to it"
+      },
+      {
+       "text": "in it",
+       "at": 44,
+       "note": "in it says that one part is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer (or stout)",
+       "at": 15,
+       "gives": "ALE",
+       "note": "ale is a general word for beer, stout included"
+      },
+      {
+       "words": "nothing",
+       "at": 36,
+       "gives": "O",
+       "note": "O is the figure nought, meaning nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker complains about a pint of bitter that turns out to be empty.",
+     "walkthrough": "'Bitter beer' looks like a British pub order; separate the words and bitter is a taste, not a drink.",
+     "definitionFit": "The juice of this plant is a proverbially sharp-tasting purgative drug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bitter"
+    }
    }
   },
   {
@@ -174,6 +611,41 @@
    "clue": {
     "text": "You may find it agrees — but it will make you fat!",
     "enumeration": "6"
+   },
+   "solution": "GREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fat",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it will make you",
+       "at": 29,
+       "note": "the phrase says that the letters can be made up into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agrees",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish goes down well but ruins your waistline.",
+     "walkthrough": "'Fat' reads as an adjective about your figure; it is the noun, the stuff in the frying pan.",
+     "definitionFit": "Melted animal lard or a thick lubricant is an oily substance of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fat"
+    }
    }
   },
   {
@@ -187,6 +659,30 @@
    "clue": {
     "text": "He lies in wait with a cross-bred hound",
     "enumeration": "7"
+   },
+   "solution": "LURCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He lies in wait",
+      "at": 0,
+      "meaning": "a person who lurks, watching for a chance"
+     },
+     {
+      "text": "a cross-bred hound",
+      "at": 21,
+      "meaning": "a dog bred from a greyhound and another breed, long favoured by poachers"
+     }
+    ],
+    "explanation": {
+     "surface": "An ambusher crouches in hiding with his mongrel beside him.",
+     "walkthrough": "The older sense, a prowler or petty thief, is the less familiar half.",
+     "definitionFit": "An old word for a prowler or petty thief also names the poacher's dog, part greyhound and part collie or terrier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lies"
+    }
    }
   },
   {
@@ -200,6 +696,45 @@
    "clue": {
     "text": "Blond Germanic type largely seen in the North of France",
     "enumeration": "4"
+   },
+   "solution": "NORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the North of France",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "largely",
+       "at": 20,
+       "note": "largely means for the most part, so the end of a word is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blond Germanic type",
+       "at": 0,
+       "gives": "NORDIC",
+       "note": "Nordic describes the tall, fair physical type of northern Europe"
+      },
+      {
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fair-haired people are mostly found in one region of France.",
+     "walkthrough": "The definition is exact: it is both the French word for that compass point and the name of a department around Lille.",
+     "definitionFit": "The department around Lille, up by the Belgian border, bears the French word for that compass point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "largely"
+    }
    }
   },
   {
@@ -213,6 +748,49 @@
    "clue": {
     "text": "Live Long in Harmony before being put on the stage",
     "enumeration": "5"
+   },
+   "solution": "ORPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live Long in Harmony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "being put on",
+       "at": 28,
+       "note": "in a down clue, one part put on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 21,
+       "gives": "OR",
+       "note": "or is an old word for before, as in 'or ever'"
+      },
+      {
+       "words": "the stage",
+       "at": 41,
+       "gives": "PIN",
+       "note": "pin had an old sense of a degree, step or stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two performers enjoy many peaceful years together until they appear in the theatre.",
+     "walkthrough": "Livelong is a plant name. 'In Harmony' recalls the custom of setting its sprigs in pairs on Midsummer Eve to see whether lovers would agree.",
+     "definitionFit": "Livelong is another name for this purple-flowered stonecrop, which stays fresh long after it is picked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Live"
+    }
    }
   },
   {
@@ -226,6 +804,41 @@
    "clue": {
     "text": "… ask some of the French to forbear — he's a relation",
     "enumeration": "6"
+   },
+   "solution": "DESIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ask",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some of the French",
+       "at": 6,
+       "gives": "DE",
+       "note": "de is a French word for 'of' or 'some'"
+      },
+      {
+       "words": "forbear — he's a relation",
+       "at": 28,
+       "gives": "SIRE",
+       "note": "a forbear is an ancestor, and a sire is a father or forefather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody requests that certain French people hold back, because the man is family.",
+     "walkthrough": "'Forbear' looks like a verb, to hold back; the words after the dash show that it is the noun, an ancestor.",
+     "definitionFit": "In formal use, to request something of a person, as in 'the king desires your presence'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forbear"
+    }
    }
   },
   {
@@ -239,6 +852,66 @@
    "clue": {
     "text": "Cut made by me in periodical payment to effect economy",
     "enumeration": "12"
+   },
+   "solution": "RETRENCHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to effect economy",
+      "at": 37,
+      "note": "the clue gives a purpose where the answer is a noun: the cutting of costs done to save money"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in tells you that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "periodical payment",
+       "at": 18,
+       "gives": "RENT",
+       "note": "rent is paid at regular intervals"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "made by",
+         "at": 4,
+         "note": "made by sets the two parts next to each other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cut",
+         "at": 0,
+         "gives": "TRENCH",
+         "note": "to trench is to cut or dig a furrow"
+        },
+        {
+         "words": "me",
+         "at": 12,
+         "gives": "ME"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody trims a regular payment to save money.",
+     "walkthrough": "The whole clue also hints at the meaning, since trimming a regular outlay is a typical saving.",
+     "definitionFit": "Cutting down on spending is a measure taken to save money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -252,6 +925,48 @@
    "clue": {
     "text": "As a general rule this is able and willing to participate",
     "enumeration": "5"
+   },
+   "solution": "CANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general rule",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 31,
+       "note": "and joins one part to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "able",
+       "at": 26,
+       "gives": "CAN",
+       "note": "can means is able to"
+      },
+      {
+       "words": "willing to participate",
+       "at": 35,
+       "gives": "ON",
+       "note": "to be on for something is to be ready to join in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the time, this person is ready to take part.",
+     "walkthrough": "'As a general rule' reads as 'usually'; only the last two words of it define, as a noun.",
+     "definitionFit": "It is a law or principle accepted as a standard, originally one laid down by the Church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -265,6 +980,33 @@
    "clue": {
     "text": "Stud with precious stones?",
     "enumeration": "5"
+   },
+   "solution": "BEGEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stud with precious stones?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stud with precious stones?",
+       "at": 0,
+       "note": "stud looks like a noun, a jewelled fastener or a wealthy breeder's stables, but it is a verb, to decorate all over"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The prefix be- means 'cover with', as in bedeck and bejewel.",
+     "definitionFit": "To cover something with jewels is to set it all over with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stud"
+    }
    }
   },
   {
@@ -278,6 +1020,58 @@
    "clue": {
     "text": "A girl to take out -one called Daphne",
     "enumeration": "5"
+   },
+   "solution": "AGILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "called Daphne",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to take out",
+         "at": 7,
+         "note": "to take out tells you that something is removed; take is also what R stands for on a prescription, from the Latin recipe"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 2
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man looks for a date, and her name is Daphne.",
+     "walkthrough": "'Take' works as the old prescription sign R (recipe, Latin for 'take'), which is what goes 'out'. Daphne is a botanical name here.",
+     "definitionFit": "This is eaglewood, a fragrant Asian timber whose tree belongs to the daphne family of plants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Daphne"
+    }
    }
   },
   {
@@ -291,6 +1085,45 @@
    "clue": {
     "text": "Japanese guitar played in a mess? That's most unusual",
     "enumeration": "7"
+   },
+   "solution": "SAMISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japanese guitar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "played",
+       "at": 16,
+       "note": "played suggests that the letters are toyed with and moved about"
+      },
+      {
+       "text": "That's most unusual",
+       "at": 34,
+       "note": "something most unusual is out of its ordinary arrangement, so the letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a mess",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician performs on an exotic instrument amid surprising squalor.",
+     "walkthrough": "The instrument is more often spelt with SH at the start today; dictionaries list both forms.",
+     "definitionFit": "It is a three-stringed, long-necked instrument plucked by geisha and in kabuki theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
    }
   },
   {
@@ -304,6 +1137,43 @@
    "clue": {
     "text": "Falls due to what sounds like a trip",
     "enumeration": "7"
+   },
+   "solution": "ACCRUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falls due",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ACCRUES",
+     "indicators": [
+      {
+       "text": "what sounds like",
+       "at": 13,
+       "note": "what sounds like tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a trip",
+       "at": 30,
+       "gives": "ACRUISE",
+       "note": "a cruise is a voyage taken for pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes a tumble after apparently catching a foot.",
+     "walkthrough": "'Falls' and 'trip' suggest an accident; they belong to finance and travel.",
+     "definitionFit": "Interest or a debt that builds up over time becomes payable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Falls"
+    }
    }
   },
   {
@@ -317,6 +1187,40 @@
    "clue": {
     "text": "Beats up — less when properly organised",
     "enumeration": "6"
+   },
+   "solution": "PULSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when properly organised",
+       "at": 16,
+       "note": "organising means putting things into a new and proper arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "up — less",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gangs carry out fewer assaults if they are well run.",
+     "walkthrough": "'Beats up' looks like one violent phrase; cut it after the first word.",
+     "definitionFit": "They are the regular throbs of the heart, felt at the wrist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beats"
+    }
    }
   },
   {
@@ -330,6 +1234,29 @@
    "clue": {
     "text": "Naturally a tower has to come into view",
     "enumeration": "5"
+   },
+   "solution": "ARISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally a tower has to",
+      "at": 0,
+      "meaning": "whatever is tall must go upwards, by its very nature"
+     },
+     {
+      "text": "come into view",
+      "at": 25,
+      "meaning": "to appear or present itself"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is a playful observation: soaring is what a tall building does.",
+     "definitionFit": "To tower is to soar upwards, and something that emerges is starting to be seen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tower"
+    }
    }
   },
   {
@@ -343,6 +1270,29 @@
    "clue": {
     "text": "Waves may be seen in rivers like these",
     "enumeration": "7"
+   },
+   "solution": "STREAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waves",
+      "at": 0,
+      "meaning": "floats or flutters in the wind, as a flag or long hair does"
+     },
+     {
+      "text": "rivers like these",
+      "at": 21,
+      "meaning": "smaller flowing waters, such as brooks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Waves' looks like ripples on the water; it is a verb, what a flag does in a breeze.",
+     "definitionFit": "A flag flying in the wind does this, and the noun covers brooks and other running water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Waves"
+    }
    }
   },
   {
@@ -356,6 +1306,72 @@
    "clue": {
     "text": "An epicure with an extraordinary urge to swallow not eat meat",
     "enumeration": "7"
+   },
+   "solution": "GOURMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An epicure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallow",
+       "at": 41,
+       "note": "to swallow something is to take it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "extraordinary",
+         "at": 19,
+         "note": "extraordinary means out of the normal order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "urge to",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 49,
+         "note": "not tells you to leave something out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 57
+        },
+        {
+         "words": "eat",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy diner has an odd compulsion to gulp down food other than meat.",
+     "walkthrough": "'To' belongs with 'urge' in the letters to be rearranged, and 'not eat meat' is an instruction rather than a vegetarian's rule.",
+     "definitionFit": "Both are connoisseurs of fine food and wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -369,6 +1385,42 @@
    "clue": {
     "text": "Shoots and brings down a leaping leopard",
     "enumeration": "5"
+   },
+   "solution": "STOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoots and brings down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "leaping",
+       "at": 25,
+       "note": "leaping suggests upward movement, so in a down clue the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leopard",
+       "at": 33,
+       "gives": "SPOTS",
+       "note": "spots are the animal's proverbial feature, the ones it cannot change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter fells a big cat in the middle of its spring.",
+     "walkthrough": "The animal stands loosely for its markings, as in the proverb about a leopard that cannot change them.",
+     "definitionFit": "A hunter's bullet that halts a charging animal does this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaping"
+    }
    }
   },
   {
@@ -382,6 +1434,45 @@
    "clue": {
     "text": "Form of bluff which is almost skilful",
     "enumeration": "5"
+   },
+   "solution": "CLEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of bluff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 23,
+       "note": "almost means not quite all, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skilful",
+       "at": 30,
+       "gives": "CLEVER",
+       "note": "clever can mean skilful or adroit"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poker player's deception is not quite expert.",
+     "walkthrough": "'Bluff' suggests deceit at cards; here it is the landscape feature, a steep bank.",
+     "definitionFit": "It is an old variant of 'cliff', and a bluff is a steep headland or bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bluff"
+    }
    }
   },
   {
@@ -395,6 +1486,42 @@
    "clue": {
     "text": "In this plain there's nothing green",
     "enumeration": "5"
+   },
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 22,
+       "gives": "O",
+       "note": "O is the figure nought, meaning nothing"
+      },
+      {
+       "words": "green",
+       "at": 30,
+       "gives": "VERT",
+       "note": "vert is the heraldic word for green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barren stretch of flat land has no vegetation.",
+     "walkthrough": "'Plain' looks like open country, but it is an adjective.",
+     "definitionFit": "Something open to view and not concealed is easy to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
    }
   },
   {
@@ -408,6 +1535,41 @@
    "clue": {
     "text": "This is written across a letter to make it capable of being sent on",
     "enumeration": "12"
+   },
+   "solution": "TRANSMISSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capable of being sent on",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "written across",
+       "at": 8,
+       "gives": "TRANS",
+       "note": "trans is the Latin word for across, used as a prefix"
+      },
+      {
+       "words": "a letter",
+       "at": 23,
+       "gives": "MISSIVE",
+       "note": "a missive is a letter that is sent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scrawls a new address over an envelope so that the post can forward it.",
+     "walkthrough": "'Letter' is the kind that goes in the post, not one of the alphabet.",
+     "definitionFit": "The adjective describes something that can be passed along or conveyed from one place to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -421,6 +1583,54 @@
    "clue": {
     "text": "A country which must be nameless which makes an emphatic protest",
     "enumeration": "6"
+   },
+   "solution": "OUTCRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an emphatic protest",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "which makes",
+       "at": 33,
+       "note": "which makes says that the letters are made up into something new"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "must be nameless",
+         "at": 16,
+         "note": "nameless means without a name, and N is the abbreviation for name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "country",
+         "at": 2
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unidentified nation lodges a strong diplomatic complaint.",
+     "definitionFit": "A loud public show of anger is a forceful objection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nameless"
+    }
    }
   },
   {
@@ -434,6 +1644,44 @@
    "clue": {
     "text": "You can hear the wind blow",
     "enumeration": "3"
+   },
+   "solution": "RAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blow",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAP",
+     "indicators": [
+      {
+       "text": "You can hear",
+       "at": 0,
+       "note": "what you can hear is judged by the ear, whatever the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wind",
+       "at": 13,
+       "gives": "WRAP",
+       "note": "to wrap is to wind something round, as with a scarf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gale is audible outside.",
+     "walkthrough": "'Wind' rhymes with 'kind' here, and 'blow' is a noun.",
+     "definitionFit": "A sharp knock on the knuckles or a door is a quick hit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -447,6 +1695,29 @@
    "clue": {
     "text": "The sort of pasture which is hired",
     "enumeration": "4"
+   },
+   "solution": "FEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of pasture",
+      "at": 0,
+      "meaning": "grazing or fodder for animals"
+     },
+     {
+      "text": "hired",
+      "at": 29,
+      "meaning": "paid a fee, an old verb whose past tense can be written with or without an apostrophe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To fee was to hire, especially in Scotland, where farm servants were taken on at feeing markets.",
+     "definitionFit": "Pasture is food for grazing cattle, and a servant who was fee'd had been engaged for wages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hired"
+    }
    }
   },
   {
@@ -460,6 +1731,40 @@
    "clue": {
     "text": "Low land covered with water in the East of England",
     "enumeration": "3"
+   },
+   "solution": "FEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low land covered with water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that the letters are to be found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the East of England",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marshy region lies near the North Sea coast.",
+     "walkthrough": "The whole clue also describes the answer: this kind of marsh is typical of Cambridgeshire and Lincolnshire, in eastern England.",
+     "definitionFit": "It is a marsh, flat ground that is wholly or partly flooded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "East"
+    }
    }
   },
   {
@@ -473,6 +1778,48 @@
    "clue": {
     "text": "Lords appear to take a lot of time",
     "enumeration": "7"
+   },
+   "solution": "PEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lords",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 13,
+       "note": "to take something is to have it added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appear",
+       "at": 6,
+       "gives": "PEER",
+       "note": "to peer can mean to come into view, an old sense"
+      },
+      {
+       "words": "a lot of time",
+       "at": 21,
+       "gives": "AGE",
+       "note": "an age is a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the upper house seem slow in getting through their business.",
+     "walkthrough": "'Peer' as 'appear' is a separate verb from the noble one, though the spelling matches.",
+     "definitionFit": "It is the collective word for the titled nobility of Britain, who sat in the upper house of Parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appear"
+    }
    }
   },
   {
@@ -486,6 +1833,29 @@
    "clue": {
     "text": "… to call time!",
     "enumeration": "4"
+   },
+   "solution": "TERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call",
+      "at": 5,
+      "meaning": "to name or give a title to"
+     },
+     {
+      "text": "time",
+      "at": 10,
+      "meaning": "a fixed period, such as part of the school year"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Call time' is what a British publican does at closing; here the two words are separate.",
+     "definitionFit": "To name something is to apply a word to it, and a school or prison period is a limited stretch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -499,6 +1869,41 @@
    "clue": {
     "text": "Hangers-on have to be maintained by workers",
     "enumeration": "10"
+   },
+   "solution": "DEPENDANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hangers-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "have to be maintained",
+       "at": 11,
+       "gives": "DEPEND",
+       "note": "to depend is to rely on somebody else for support"
+      },
+      {
+       "words": "workers",
+       "at": 36,
+       "gives": "ANTS",
+       "note": "ants are a standard crossword example of workers, from the worker caste in a colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idle parasites live off the labour of ordinary working people.",
+     "walkthrough": "The first part shares its root with the whole, so the definition and the wordplay lean on one idea.",
+     "definitionFit": "They are people who rely on someone else for support, and the Latin root means hanging from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "workers"
+    }
    }
   }
  ]
