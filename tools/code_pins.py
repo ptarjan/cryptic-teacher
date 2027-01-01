@@ -1271,6 +1271,10 @@ STANDS = {
     # preamble has those words, and the check for an empty row reads a light's own squares. Reasoned, not measured on kept results.
     "01628c4050a8cc1b": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "cd35f65d0ef9e19b": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # A puzzle of loose clue lines whose preamble says each clue is two, one answer at its across number and one as an intersecting down
+    # (Listener 3746): only the typed-page filer makes one, and no scan read or join does. Reasoned, not measured on kept results.
+    "a969bcc9a814237c": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "27a54613cd35dbca": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

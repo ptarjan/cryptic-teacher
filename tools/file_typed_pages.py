@@ -8631,16 +8631,11 @@ def second_parts(preamble, clues, lights, bare):
     return left if min(over) >= 0 and over[1] == 0 and free[2] <= over[2] and all(over[n] == free[n] for n in long) else set()
 
 
-#: Every clue two, the number it has being the light of one answer, and the other's left to the solver to find (Listener 3746).
-ONE_ACROSS_ONE_DOWN = re.compile(r"\beach\s+clue\s+is\s+(?:actually\s+|really\s+)?two\s+clues\b.*\bone\s+answer\s+is\s+to\s+be\s+entered\s+at\s+"
-                                 r"the\s+across\s+number\s+given\s+and\s+the\s+other\s+as\s+an\s+intersecting\s+down\b", re.IGNORECASE)
-
-
 def second_answers(preamble, lights, blank):
     """Whether the lights `blank` are those of the second answers of a page that gives each clue the number of its first
-    (ONE_ACROSS_ONE_DOWN): all the down lights and no other, and as many as the across lights, each of which has a clue."""
+    (paired_pages.ONE_ACROSS_ONE_DOWN): all the down lights and no other, and as many as the across lights, each of which has a clue."""
     down = {k for k in lights if k.endswith("-down")}
-    return bool(ONE_ACROSS_ONE_DOWN.search(" ".join(str(preamble or "").split()))) and set(blank) == down and 2 * len(down) == len(lights)
+    return paired_pages.crossing_said(preamble) and set(blank) == down and 2 * len(down) == len(lights)
 
 
 #: What all the lights one way together are, the words said of them as a whole ("Across lights: These, in order, form a
@@ -12261,6 +12256,7 @@ def main(argv=None):
             return
         for printed, light in slips:
             by = renumbered({"clueNumber": {"printed": printed, "light": light}}, by)
+        puzzle = paired_pages.crossed(puzzle)
         gale_page(pid, gm.TOOL, puzzle, {}, by)
         if args.file and rows[pid].get("result") == "filed":
             for printed, light in slips:

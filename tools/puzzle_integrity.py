@@ -249,6 +249,7 @@ import lettered  # squareLabels with letters
 import magic_square
 import numbered_lists  # numberedLists
 import ocr_clues
+import paired_pages  # clues that are two each
 import paper_notes
 import preamble_grants
 import preamble_rows
@@ -2448,7 +2449,7 @@ def loose_faults(puzzle):
             white.update(run)
             held.update({at: ch for at, ch in zip(run, letters) if not held.get(at)} if len(letters) == len(run) else {})
         out += line_squares.faults(puzzle, items, white, numbered_places.lettered(puzzle, held))
-    out += open_grid.faults(puzzle) + head_letters.faults(puzzle)
+    out += open_grid.faults(puzzle) + head_letters.faults(puzzle) + paired_pages.crossing_faults(puzzle)
     if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
         out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)
     clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}

@@ -7,6 +7,7 @@ and no number, and each answer goes in jumbled, down the squares centred on its 
 import re
 
 import enumeration
+import groups
 import line_squares
 import unclued_counts
 from grid_lights import light_cells
@@ -18,6 +19,48 @@ SIZE = re.compile(r"\blettered\s+clues\s+are\s+all\s+of\s+(\w+)\s+letters\b", re
 CENTRED = re.compile(r"\bjumbled\s+form\s+vertically\s+in\s+the\s+(\w+)\s+consecutive\s+squares\s+of\s+which\s+the\s+appropriate\s+"
                      r"lettered\s+square\s+is\s+the\s+central\s+one\b", re.IGNORECASE)
 LABEL = re.compile(r"\((\d+),\s*(\d+)\)\s*(\S.*)")
+
+
+#: Every clue two, the number it has being the light of one answer, and the other's left to the solver to find (Listener 3746).
+ONE_ACROSS_ONE_DOWN = re.compile(r"\beach\s+clue\s+is\s+(?:actually\s+|really\s+)?two\s+clues\b.*\bone\s+answer\s+is\s+to\s+be\s+entered\s+at\s+"
+                                 r"the\s+across\s+number\s+given\s+and\s+the\s+other\s+as\s+an\s+intersecting\s+down\b", re.IGNORECASE)
+
+
+def crossing_said(preamble):
+    """Whether the preamble says each clue is two, one for the across light of its number and one for a down that crosses it."""
+    return bool(ONE_ACROSS_ONE_DOWN.search(" ".join(str(preamble or "").split())))
+
+
+def crossed(puzzle):
+    """`puzzle`, its clues all at the across lights and its down lights with none, as such a page's `looseClues`: a line for each across
+    light, which names it, with `answers: 2`, and each down naming no line until it is solved. Any other puzzle is given back as it is."""
+    entries = puzzle.get("entries") or []
+    across, down = ([e for e in entries if e["direction"] == way] for way in ("across", "down"))
+    if puzzle.get("looseClues") or puzzle.get("offGrid") or not across or len(across) != len(down) or not crossing_said(puzzle.get("preamble")) \
+            or not all((e.get("clue") or {}).get("text") for e in across) or any(e.get("clue") != {"missing": True} for e in down):
+        return puzzle
+    at = {id(e): k for k, e in enumerate(across, 1)}
+    return {**puzzle, "looseClues": True,
+            "offGrid": [{"label": str(e["number"]), "answers": 2, "clue": e["clue"]} for e in across],
+            "entries": [{**e, "clue": {"lines": [at[id(e)]] if id(e) in at else []}} for e in entries]}
+
+
+def crossing_faults(puzzle):
+    """What is wrong with the lines of a `looseClues` puzzle whose preamble says that (crossing_said): each has `answers: 2` and is named by
+    the across light it is labelled with, and by no other light but one down that crosses it, the one its second answer is found to fill."""
+    if not puzzle.get("looseClues") or not crossing_said(puzzle.get("preamble")):
+        return []
+    out, named = [], groups.line_lights(puzzle)
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        lights = named.get(k, [])
+        across, down = ([e for e in lights if e["direction"] == way] for way in ("across", "down"))
+        if item.get("answers") != 2:
+            out.append(f"clue line {k}: the preamble says each clue is two, so it has answers: 2")
+        if [str(e["number"]) for e in across] != [item.get("label")]:
+            out.append(f"clue line {k}: labelled {item.get('label')!r}, but not named by the across light of that number alone")
+        elif len(down) > 1 or any(not set(groups.cells(e)) & set(groups.cells(across[0])) for e in down):
+            out.append(f"clue line {k}: its second answer is one down light that crosses {item['label']} across")
+    return out
 
 
 def unfolded(clues, lights):

@@ -78,5 +78,43 @@ def test_the_settled_grid_holds_each_half_to_its_own_light():
     assert paired_pages.unfolded(typed, lights)["1-across"][1] == "3;4", "a count that fits neither light stays, and is refused"
 
 
+CROSSED = ("Each clue is really two clues side by side. One answer is to be entered at the across number given and the other as an "
+           "intersecting down.")
+
+
+def crossing(preamble=CROSSED):
+    """A grid of two across and two down lights, every clue at an across number."""
+    lights = [(1, "across", 0, 0), (3, "across", 0, 2), (1, "down", 0, 0), (2, "down", 2, 0)]
+    return {"preamble": preamble, "entries": [
+        {"number": n, "direction": way, "position": {"x": x, "y": y}, "length": 3,
+         "clue": {"text": f"Thing and thing {n}", "enumeration": "3"} if way == "across" else {"missing": True}} for n, way, x, y in lights]}
+
+
+def test_two_clues_at_an_across_number_are_a_line_with_two_answers():
+    puzzle = paired_pages.crossed(crossing())
+    assert puzzle["looseClues"] and [(line["label"], line["answers"]) for line in puzzle["offGrid"]] == [("1", 2), ("3", 2)]
+    assert [e["clue"] for e in puzzle["entries"]] == [{"lines": [1]}, {"lines": [2]}, {"lines": []}, {"lines": []}]
+    assert not paired_pages.crossing_faults(puzzle) and paired_pages.crossed(puzzle) is puzzle
+    # a page that does not say so, and one with a down clued, stay as they are
+    other, clued = crossing("Each clue is really two clues side by side."), crossing()
+    clued["entries"][2]["clue"] = {"text": "Thing", "enumeration": "3"}
+    assert paired_pages.crossed(other) is other and paired_pages.crossed(clued) is clued
+
+
+def test_the_second_answer_is_one_down_that_crosses_its_across():
+    puzzle = paired_pages.crossed(crossing())
+    down, other = puzzle["entries"][2:]
+    down["clue"] = {"lines": [1]}
+    assert not paired_pages.crossing_faults(puzzle)
+    other["clue"] = {"lines": [1]}
+    assert "one down light" in paired_pages.crossing_faults(puzzle)[0]
+    other["clue"], down["position"] = {"lines": []}, {"x": 0, "y": 1}
+    assert "crosses 1 across" in paired_pages.crossing_faults(puzzle)[0]
+    down["clue"] = {"lines": []}
+    del puzzle["offGrid"][0]["answers"]
+    puzzle["offGrid"][1]["label"] = "2"
+    assert len(paired_pages.crossing_faults(puzzle)) == 2
+
+
 if __name__ == "__main__":
     _calls.run(globals())
