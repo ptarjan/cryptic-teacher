@@ -209,7 +209,8 @@ def as_said(preamble, lines):
 def untallied(preamble, lines, lights):
     """Why the page itself does not bear out the `lights` ([(number, way, length)]) of a grid that no clue is numbered for,
     or None. It does where it says how many lights it has and the grid has them, each way or under each number; or where
-    every one of the clue `lines` prints a count, and the counts are the lengths of the lights."""
+    every one of the clue `lines` prints a count, and the counts are the lengths of the lights; or where its words and the
+    longer words they make are the lights (words_make_longer)."""
     text = " ".join(str(preamble or "").split())
     if said := ACROSS_AND_DOWN.search(text):
         ways = [sum(way == each for _, way, _ in lights) for each in ("across", "down")]
@@ -221,6 +222,8 @@ def untallied(preamble, lines, lights):
     counts = [enumeration.counts((line.get("clue") or {}).get("enumeration") or "") for line in lines]
     if counts and all(counts):
         return loose_misfit(preamble, lines, [size for _, _, size in lights])
+    if words_make_longer(text, len(lines), [size for _, _, size in lights]):
+        return None
     return "no clue has a light's number, and nothing the page says counts its lights"
 
 
