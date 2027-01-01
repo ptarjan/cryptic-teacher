@@ -33,33 +33,6 @@
     "down"
    ],
    "words": "The letters of the word (B) are to be deleted, in their normal order, from the word(s) (A), leaving four letters in each case"
-  },
-  {
-   "grants": [
-    "reversal"
-   ],
-   "clues": [
-    "1-down",
-    "4-down",
-    "6-down",
-    "7-down",
-    "8-down",
-    "9-down",
-    "11-down",
-    "12-down",
-    "14-down",
-    "15-down",
-    "16-down",
-    "17-down",
-    "18-down",
-    "19-down",
-    "20-down",
-    "21-down",
-    "27-down",
-    "31-down",
-    "35-down"
-   ],
-   "words": "These letters are to be inserted along a radius, from centre to circumference; except when R follows the number of the clue, then the direction is reversed"
   }
  ],
  "looseClues": true,
@@ -240,7 +213,123 @@
   "origin": "model",
   "model": "unknown",
   "date": "2026-12-31",
-  "check": "37 entries, 36 crossings, 0 conflicts"
+  "check": "37 entries, 36 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "1-down",
+    "was": "ETOA",
+    "now": "AOTE",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "4-down",
+    "was": "TEOC",
+    "now": "COET",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "6-down",
+    "was": "EPOP",
+    "now": "POPE",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "7-down",
+    "was": "EMMI",
+    "now": "IMME",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "8-down",
+    "was": "REYD",
+    "now": "DYER",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "9-down",
+    "was": "GTMB",
+    "now": "BMTG",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "11-down",
+    "was": "VRNI",
+    "now": "INRV",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "12-down",
+    "was": "EODN",
+    "now": "NDOE",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "14-down",
+    "was": "NGOD",
+    "now": "DOGN",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "15-down",
+    "was": "DHMI",
+    "now": "IMHD",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "16-down",
+    "was": "ATED",
+    "now": "DETA",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "17-down",
+    "was": "LHAR",
+    "now": "RAHL",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "18-down",
+    "was": "LIKI",
+    "now": "IKIL",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "19-down",
+    "was": "TSIS",
+    "now": "SIST",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "20-down",
+    "was": "HLNE",
+    "now": "ENLH",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "21-down",
+    "was": "AOGJ",
+    "now": "JGOA",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "27-down",
+    "was": "TEOG",
+    "now": "GOET",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "31-down",
+    "was": "LMRS",
+    "now": "SRML",
+    "date": "2026-12-31"
+   },
+   {
+    "entry": "35-down",
+    "was": "TFEO",
+    "now": "OEFT",
+    "date": "2026-12-31"
+   }
+  ]
  },
  "annotatedBy": [
   "claude-sonnet-5-6"
@@ -708,23 +797,38 @@
    "direction": "down",
    "position": {
     "x": 35,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 35,
+     "y": 3
+    },
+    {
+     "x": 35,
+     "y": 2
+    },
+    {
+     "x": 35,
+     "y": 1
+    },
+    {
+     "x": 35,
+     "y": 0
+    }
+   ],
+   "label": "1",
    "clue": {
     "text": "Indeclinable noun used by P.T. instructor",
     "enumeration": "6"
    },
-   "solution": "ETOA",
+   "solution": "AOTE",
    "alteration": {
     "from": "APTOTE",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "AOTE"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -738,22 +842,16 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "APTOTE"
-        },
-        {
-         "words": "P.T.",
-         "at": 26,
-         "gives": "PT",
-         "note": "PT is the abbreviation for physical training"
-        }
-       ],
-       "device": true
+       "gives": "APTOTE"
+      },
+      {
+       "words": "P.T.",
+       "at": 26,
+       "gives": "PT",
+       "note": "PT is the abbreviation for physical training"
       }
      ],
      "device": true
@@ -893,23 +991,38 @@
    "direction": "down",
    "position": {
     "x": 2,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 0
+    }
+   ],
+   "label": "4",
    "clue": {
     "text": "Fondle the black cat on the S.S. Bounty",
     "enumeration": "6"
    },
-   "solution": "TEOC",
+   "solution": "COET",
    "alteration": {
     "from": "COSSET",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "COET"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -922,22 +1035,16 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "COSSET"
-        },
-        {
-         "words": "S.S.",
-         "at": 28,
-         "gives": "SS",
-         "note": "SS is the abbreviation for steamship"
-        }
-       ],
-       "device": true
+       "gives": "COSSET"
+      },
+      {
+       "words": "S.S.",
+       "at": 28,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
       }
      ],
      "device": true
@@ -1013,23 +1120,33 @@
    "direction": "down",
    "position": {
     "x": 4,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "label": "6",
    "clue": {
     "text": "This poet half a Trollope title shows",
     "enumeration": "4"
    },
-   "solution": "EPOP",
-   "alteration": {
-    "from": "POPE",
-    "steps": [
-     {
-      "op": "reversal"
-     }
-    ],
-    "builds": "entered"
-   },
+   "solution": "POPE",
    "annotation": {
     "definitions": [
      {
@@ -1039,28 +1156,22 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
-     "parts": [
+     "op": "first",
+     "indicators": [
       {
-       "op": "first",
-       "indicators": [
-        {
-         "text": "half",
-         "at": 10,
-         "note": "a half means only four of the eight letters are wanted, the opening four"
-        }
-       ],
-       "parts": [
-        {
-         "words": "a Trollope title",
-         "at": 15,
-         "gives": "POPENJOY",
-         "note": "Anthony Trollope wrote the novel 'Is He Popenjoy?' in 1878"
-        }
-       ]
+       "text": "half",
+       "at": 10,
+       "note": "a half means only four of the eight letters are wanted, the opening four"
       }
      ],
-     "device": true
+     "parts": [
+      {
+       "words": "a Trollope title",
+       "at": 15,
+       "gives": "POPENJOY",
+       "note": "Anthony Trollope wrote the novel 'Is He Popenjoy?' in 1878"
+      }
+     ]
     },
     "explanation": {
      "surface": "A poet turns up in the name of a Victorian novel.",
@@ -1078,23 +1189,38 @@
    "direction": "down",
    "position": {
     "x": 5,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 0
+    }
+   ],
+   "label": "7",
    "clue": {
     "text": "Though torn to shreds, the silk still glistened",
     "enumeration": "9"
    },
-   "solution": "EMMI",
+   "solution": "IMME",
    "alteration": {
     "from": "SHIMMERED",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "IMME"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1108,25 +1234,19 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
+       "gives": "SHIMMERED"
+      },
+      {
+       "op": "hidden",
        "parts": [
         {
-         "gives": "SHIMMERED"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "Though torn to shreds, the silk still",
-           "at": 0,
-           "gives": "SHRED",
-           "note": "the run is the first five letters of the third word, a single torn strip"
-          }
-         ],
-         "device": true
+         "words": "Though torn to shreds, the silk still",
+         "at": 0,
+         "gives": "SHRED",
+         "note": "the run is the first five letters of the third word, a single torn strip"
         }
        ],
        "device": true
@@ -1149,23 +1269,33 @@
    "direction": "down",
    "position": {
     "x": 6,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 6,
+     "y": 3
+    },
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 0
+    }
+   ],
+   "label": "8",
    "clue": {
     "text": "This one can change the colour of your clothes",
     "enumeration": "4"
    },
-   "solution": "REYD",
-   "alteration": {
-    "from": "DYER",
-    "steps": [
-     {
-      "op": "reversal"
-     }
-    ],
-    "builds": "entered"
-   },
+   "solution": "DYER",
    "annotation": {
     "definitions": [
      {
@@ -1195,23 +1325,38 @@
    "direction": "down",
    "position": {
     "x": 7,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 7,
+     "y": 3
+    },
+    {
+     "x": 7,
+     "y": 2
+    },
+    {
+     "x": 7,
+     "y": 1
+    },
+    {
+     "x": 7,
+     "y": 0
+    }
+   ],
+   "label": "9",
    "clue": {
     "text": "Beer-froth flavour is good in Aran",
     "enumeration": "4,4"
    },
-   "solution": "GTMB",
+   "solution": "BMTG",
    "alteration": {
     "from": "BARMTANG",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "BMTG"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1225,21 +1370,15 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "BARMTANG"
-        },
-        {
-         "words": "Aran",
-         "at": 30,
-         "note": "the islands off the west of Ireland supply their own four letters"
-        }
-       ],
-       "device": true
+       "gives": "BARMTANG"
+      },
+      {
+       "words": "Aran",
+       "at": 30,
+       "note": "the islands off the west of Ireland supply their own four letters"
       }
      ],
      "device": true
@@ -1316,23 +1455,38 @@
    "direction": "down",
    "position": {
     "x": 9,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 9,
+     "y": 3
+    },
+    {
+     "x": 9,
+     "y": 2
+    },
+    {
+     "x": 9,
+     "y": 1
+    },
+    {
+     "x": 9,
+     "y": 0
+    }
+   ],
+   "label": "11",
    "clue": {
     "text": "Invite all comers in the period between two acts",
     "enumeration": "8"
    },
-   "solution": "VRNI",
+   "solution": "INRV",
    "alteration": {
     "from": "INTERVAL",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "INRV"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1346,25 +1500,19 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
+       "gives": "INTERVAL"
+      },
+      {
+       "op": "hidden",
        "parts": [
         {
-         "gives": "INTERVAL"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "Invite all",
-           "at": 0,
-           "gives": "TEAL",
-           "note": "the run crosses the join of the two words and names a small duck"
-          }
-         ],
-         "device": true
+         "words": "Invite all",
+         "at": 0,
+         "gives": "TEAL",
+         "note": "the run crosses the join of the two words and names a small duck"
         }
        ],
        "device": true
@@ -1387,23 +1535,38 @@
    "direction": "down",
    "position": {
     "x": 10,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 10,
+     "y": 3
+    },
+    {
+     "x": 10,
+     "y": 2
+    },
+    {
+     "x": 10,
+     "y": 1
+    },
+    {
+     "x": 10,
+     "y": 0
+    }
+   ],
+   "label": "12",
    "clue": {
     "text": "Converse with the person to whom the bill is assigned",
     "enumeration": "8"
    },
-   "solution": "EODN",
+   "solution": "NDOE",
    "alteration": {
     "from": "ENDORSEE",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "NDOE"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1417,25 +1580,19 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
+       "gives": "ENDORSEE"
+      },
+      {
+       "op": "hidden",
        "parts": [
         {
-         "gives": "ENDORSEE"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "Converse",
-           "at": 0,
-           "gives": "ERSE",
-           "note": "the last four letters name the Gaelic language"
-          }
-         ],
-         "device": true
+         "words": "Converse",
+         "at": 0,
+         "gives": "ERSE",
+         "note": "the last four letters name the Gaelic language"
         }
        ],
        "device": true
@@ -1514,23 +1671,38 @@
    "direction": "down",
    "position": {
     "x": 12,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 12,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 2
+    },
+    {
+     "x": 12,
+     "y": 1
+    },
+    {
+     "x": 12,
+     "y": 0
+    }
+   ],
+   "label": "14",
    "clue": {
     "text": "Constantly following the tracks of the gig",
     "enumeration": "7"
    },
-   "solution": "NGOD",
+   "solution": "DOGN",
    "alteration": {
     "from": "DOGGING",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "DOGN"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1544,20 +1716,14 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "DOGGING"
-        },
-        {
-         "words": "gig",
-         "at": 39
-        }
-       ],
-       "device": true
+       "gives": "DOGGING"
+      },
+      {
+       "words": "gig",
+       "at": 39
       }
      ],
      "device": true
@@ -1578,23 +1744,38 @@
    "direction": "down",
    "position": {
     "x": 13,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 13,
+     "y": 3
+    },
+    {
+     "x": 13,
+     "y": 2
+    },
+    {
+     "x": 13,
+     "y": 1
+    },
+    {
+     "x": 13,
+     "y": 0
+    }
+   ],
+   "label": "15",
    "clue": {
     "text": "He had no peace until tried by his peers",
     "enumeration": "9"
    },
-   "solution": "DHMI",
+   "solution": "IMHD",
    "alteration": {
     "from": "IMPEACHED",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "IMHD"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1608,20 +1789,14 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "IMPEACHED"
-        },
-        {
-         "words": "peace",
-         "at": 10
-        }
-       ],
-       "device": true
+       "gives": "IMPEACHED"
+      },
+      {
+       "words": "peace",
+       "at": 10
       }
      ],
      "device": true
@@ -1642,23 +1817,38 @@
    "direction": "down",
    "position": {
     "x": 14,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 14,
+     "y": 3
+    },
+    {
+     "x": 14,
+     "y": 2
+    },
+    {
+     "x": 14,
+     "y": 1
+    },
+    {
+     "x": 14,
+     "y": 0
+    }
+   ],
+   "label": "16",
    "clue": {
     "text": "A nobleman is capable of being indicated by some sign",
     "enumeration": "9"
    },
-   "solution": "ATED",
+   "solution": "DETA",
    "alteration": {
     "from": "DENOTABLE",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "DETA"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1672,25 +1862,19 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
+       "gives": "DENOTABLE"
+      },
+      {
+       "op": "hidden",
        "parts": [
         {
-         "gives": "DENOTABLE"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "nobleman",
-           "at": 2,
-           "gives": "NOBLE",
-           "note": "the first five letters are an adjective meaning lordly"
-          }
-         ],
-         "device": true
+         "words": "nobleman",
+         "at": 2,
+         "gives": "NOBLE",
+         "note": "the first five letters are an adjective meaning lordly"
         }
        ],
        "device": true
@@ -1713,23 +1897,38 @@
    "direction": "down",
    "position": {
     "x": 15,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 15,
+     "y": 3
+    },
+    {
+     "x": 15,
+     "y": 2
+    },
+    {
+     "x": 15,
+     "y": 1
+    },
+    {
+     "x": 15,
+     "y": 0
+    }
+   ],
+   "label": "17",
    "clue": {
     "text": "An over-hasty fellow this, missing his foot-hold",
     "enumeration": "8"
    },
-   "solution": "LHAR",
+   "solution": "RAHL",
    "alteration": {
     "from": "RASHLING",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "RAHL"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1743,25 +1942,19 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
+       "gives": "RASHLING"
+      },
+      {
+       "op": "hidden",
        "parts": [
         {
-         "gives": "RASHLING"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "missing",
-           "at": 27,
-           "gives": "SING",
-           "note": "the last four letters are a verb, to make music with the voice"
-          }
-         ],
-         "device": true
+         "words": "missing",
+         "at": 27,
+         "gives": "SING",
+         "note": "the last four letters are a verb, to make music with the voice"
         }
        ],
        "device": true
@@ -1785,23 +1978,38 @@
    "direction": "down",
    "position": {
     "x": 16,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 16,
+     "y": 3
+    },
+    {
+     "x": 16,
+     "y": 2
+    },
+    {
+     "x": 16,
+     "y": 1
+    },
+    {
+     "x": 16,
+     "y": 0
+    }
+   ],
+   "label": "18",
    "clue": {
     "text": "Ships do, to indicate surrender. Terms arranged at Stresa",
     "enumeration": "6,4"
    },
-   "solution": "LIKI",
+   "solution": "IKIL",
    "alteration": {
     "from": "STRIKESAIL",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "IKIL"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1815,21 +2023,15 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "STRIKESAIL"
-        },
-        {
-         "words": "Stresa",
-         "at": 51,
-         "note": "the Italian lakeside town where Britain, France and Italy met in 1935"
-        }
-       ],
-       "device": true
+       "gives": "STRIKESAIL"
+      },
+      {
+       "words": "Stresa",
+       "at": 51,
+       "note": "the Italian lakeside town where Britain, France and Italy met in 1935"
       }
      ],
      "device": true
@@ -1850,23 +2052,38 @@
    "direction": "down",
    "position": {
     "x": 17,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 17,
+     "y": 3
+    },
+    {
+     "x": 17,
+     "y": 2
+    },
+    {
+     "x": 17,
+     "y": 1
+    },
+    {
+     "x": 17,
+     "y": 0
+    }
+   ],
+   "label": "19",
    "clue": {
     "text": "A 'broken reed' who maintained opposition to the end",
     "enumeration": "8"
    },
-   "solution": "TSIS",
+   "solution": "SIST",
    "alteration": {
     "from": "RESISTED",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "SIST"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1880,20 +2097,14 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "RESISTED"
-        },
-        {
-         "words": "reed",
-         "at": 10
-        }
-       ],
-       "device": true
+       "gives": "RESISTED"
+      },
+      {
+       "words": "reed",
+       "at": 10
       }
      ],
      "device": true
@@ -1914,23 +2125,38 @@
    "direction": "down",
    "position": {
     "x": 18,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 18,
+     "y": 3
+    },
+    {
+     "x": 18,
+     "y": 2
+    },
+    {
+     "x": 18,
+     "y": 1
+    },
+    {
+     "x": 18,
+     "y": 0
+    }
+   ],
+   "label": "20",
    "clue": {
     "text": "Do American 'G.I.s' really speak our language?",
     "enumeration": "7"
    },
-   "solution": "HLNE",
+   "solution": "ENLH",
    "alteration": {
     "from": "ENGLISH",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "ENLH"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -1944,22 +2170,16 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "ENGLISH"
-        },
-        {
-         "words": "G.I.s",
-         "at": 13,
-         "gives": "GIS",
-         "note": "GIs are American private soldiers"
-        }
-       ],
-       "device": true
+       "gives": "ENGLISH"
+      },
+      {
+       "words": "G.I.s",
+       "at": 13,
+       "gives": "GIS",
+       "note": "GIs are American private soldiers"
       }
      ],
      "device": true
@@ -1980,23 +2200,38 @@
    "direction": "down",
    "position": {
     "x": 19,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 19,
+     "y": 3
+    },
+    {
+     "x": 19,
+     "y": 2
+    },
+    {
+     "x": 19,
+     "y": 1
+    },
+    {
+     "x": 19,
+     "y": 0
+    }
+   ],
+   "label": "21",
    "clue": {
     "text": "It is a lively dance to the shepherd's pipe",
     "enumeration": "3,3"
    },
-   "solution": "AOGJ",
+   "solution": "JGOA",
    "alteration": {
     "from": "JIGOAT",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "JGOA"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -2010,20 +2245,14 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "JIGOAT"
-        },
-        {
-         "words": "It",
-         "at": 0
-        }
-       ],
-       "device": true
+       "gives": "JIGOAT"
+      },
+      {
+       "words": "It",
+       "at": 0
       }
      ],
      "device": true
@@ -2351,23 +2580,38 @@
    "direction": "down",
    "position": {
     "x": 25,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 25,
+     "y": 3
+    },
+    {
+     "x": 25,
+     "y": 2
+    },
+    {
+     "x": 25,
+     "y": 1
+    },
+    {
+     "x": 25,
+     "y": 0
+    }
+   ],
+   "label": "27",
    "clue": {
     "text": "What a mouthful he said! Scribble it down. (A soft pencil helps)",
     "enumeration": "6"
    },
-   "solution": "TEOG",
+   "solution": "GOET",
    "alteration": {
     "from": "GOBBET",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "GOET"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -2381,25 +2625,19 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
+       "gives": "GOBBET"
+      },
+      {
+       "op": "hidden",
        "parts": [
         {
-         "gives": "GOBBET"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "Scribble",
-           "at": 25,
-           "gives": "BB",
-           "note": "the double letter in the middle is the mark on a soft pencil"
-          }
-         ],
-         "device": true
+         "words": "Scribble",
+         "at": 25,
+         "gives": "BB",
+         "note": "the double letter in the middle is the mark on a soft pencil"
         }
        ],
        "device": true
@@ -2596,23 +2834,38 @@
    "direction": "down",
    "position": {
     "x": 29,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 29,
+     "y": 3
+    },
+    {
+     "x": 29,
+     "y": 2
+    },
+    {
+     "x": 29,
+     "y": 1
+    },
+    {
+     "x": 29,
+     "y": 0
+    }
+   ],
+   "label": "31",
    "clue": {
     "text": "The lion must be tame to eat straw like the ox",
     "enumeration": "8"
    },
-   "solution": "LMRS",
+   "solution": "SRML",
    "alteration": {
     "from": "STRAMMEL",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "SRML"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -2626,20 +2879,14 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "gives": "STRAMMEL"
-        },
-        {
-         "words": "tame",
-         "at": 17
-        }
-       ],
-       "device": true
+       "gives": "STRAMMEL"
+      },
+      {
+       "words": "tame",
+       "at": 17
       }
      ],
      "device": true
@@ -2849,23 +3096,38 @@
    "direction": "down",
    "position": {
     "x": 33,
-    "y": 0
+    "y": 3
    },
    "length": 4,
+   "cells": [
+    {
+     "x": 33,
+     "y": 3
+    },
+    {
+     "x": 33,
+     "y": 2
+    },
+    {
+     "x": 33,
+     "y": 1
+    },
+    {
+     "x": 33,
+     "y": 0
+    }
+   ],
+   "label": "35",
    "clue": {
     "text": "Both free to be raised by the rampant lion",
     "enumeration": "8"
    },
-   "solution": "TFEO",
+   "solution": "OEFT",
    "alteration": {
     "from": "FOREFEET",
     "steps": [
      {
-      "op": "deletion",
-      "gives": "OEFT"
-     },
-     {
-      "op": "reversal"
+      "op": "deletion"
      }
     ],
     "builds": "entered"
@@ -2879,23 +3141,17 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "deletion",
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "Both",
-         "at": 0,
-         "gives": "FOREFEET",
-         "note": "a pair is meant: the two limbs at the front of a four-legged animal"
-        },
-        {
-         "words": "free",
-         "at": 5
-        }
-       ],
-       "device": true
+       "words": "Both",
+       "at": 0,
+       "gives": "FOREFEET",
+       "note": "a pair is meant: the two limbs at the front of a four-legged animal"
+      },
+      {
+       "words": "free",
+       "at": 5
       }
      ],
      "device": true
