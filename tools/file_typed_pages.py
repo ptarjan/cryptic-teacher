@@ -11634,6 +11634,21 @@ def daily_loose(copy_, folders, looks, stem):
     return {**copy_, "entries": entries, "preamble": preamble, "looseClues": True, "offGrid": lines}, None
 
 
+def unlabelled_jigsaw(puzzle, generator):
+    """(clues-only record, None) of daily_loose's `puzzle` where its clues, printed with no number, letter or title, go
+    wherever they will (`anywhere`, independent-7811) and are the grid's lights one for one by their counts, or (None, why).
+    None where they are not: a looseClues page, as where a line has a label or the preamble enters words of its own."""
+    import clues_only
+    lines, lights = puzzle["offGrid"], sorted(e["length"] for e in puzzle["entries"])
+    if not anywhere(puzzle.get("preamble")) or any(set(line) != {"clue"} for line in lines):
+        return None
+    clues = [(line["clue"]["text"], line["clue"].get("enumeration")) for line in lines]
+    if sorted(sum(enumeration.counts(count or "")) for _, count in clues) != lights:
+        return None
+    record, problems = clues_only.from_jigsaw(puzzle, clues, puzzle["preamble"], generator, blank_diagram(puzzle))
+    return (None, f"gate: {problems}"[:300]) if problems else (record, None)
+
+
 def lone_numbers(rows, numbers):
     """The `numbers` ({(y, x): number}) printed at no light's first square in the grid `rows`: each a light of that one square."""
     import reconstruct_grid as rg
@@ -12734,6 +12749,10 @@ def main(argv=None):
                 or loose_suspect(fa, puzzle)
             if why:
                 row["result"] = why
+            elif not opened and (jigsaw := unlabelled_jigsaw(puzzle, fa.TOOL)):
+                if set(forms_of.get(pid) or ()) - {"words"}:
+                    jigsaw = None, "held: a jigsaw of unlabelled clues typed with a form its record does not lay"
+                file_jigsaw(pid, *jigsaw)
             else:
                 gale_page(pid, fa.TOOL, puzzle, own, {})
             return

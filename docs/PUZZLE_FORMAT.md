@@ -678,7 +678,8 @@ with no definitions, and that is all it gets, as the queues pass it over and it 
 digit in a square that no other light crosses is not seen there, so the solver works the clues out by program first
 (Listener 3407: 27 statements true of the numbers 1 to 45, read in base 9, and of their 41 lights). A fill (`tools/apply_solution.py`) names a light's line as `"line": 3`; `tools/file_typed_pages.py`
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
-jigsaw's (`cluesUnplaced`).
+jigsaw's (`cluesUnplaced`): `tools/file_typed_pages.py` takes them so where the preamble sends the answers wherever they
+will go and no line has a label or title (`unlabelled_jigsaw`, independent-7811).
 
 Where the preamble says that answers go "some into one space and some into two" (`unclued_counts.ONE_OR_TWO`, ftcryptic-6655), each
 line prints its count, and the lights with no clue are those counts, each whole in one light or split over two.
