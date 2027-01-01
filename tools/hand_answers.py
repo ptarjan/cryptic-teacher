@@ -142,6 +142,7 @@ from pathlib import Path
 
 import added_blocks
 import answer_typo
+import batched_rows
 import based_lights
 import clash_symbols
 import column_words
@@ -163,6 +164,7 @@ import puzzle_integrity
 import puzzle_paths
 import puzzle_write
 import source_rows
+import square_values
 import squares_in_turn
 import web_clue_proof
 from puzzle_write import write_puzzle_file
@@ -788,7 +790,8 @@ def as_said(puzzle, rows, multi):
 
 def typed_squares(puzzle, grid):
     """(the rows of a reader's `grid`, each square's print, None), or (None, why). A square of several characters is typed `*` and
-    said in `multi` ([[row, column, "10"], ...], from 1); only a puzzle whose preamble grants `fullSquares` may have one."""
+    said in `multi` ([[row, column, "10"], ...], from 1); only a puzzle whose preamble grants `fullSquares`, or whose
+    every square holds a value (`squaresHold`), may have one."""
     rows, multi = [str(r).upper() for r in grid.get("grid") or ()], grid.get("multi") or []
     if source_rows.respelt(puzzle):
         rows, multi, why = as_said(puzzle, rows, multi)
@@ -796,7 +799,7 @@ def typed_squares(puzzle, grid):
             return None, why
     if not multi:
         return rows, None
-    if not full_squares.granted(puzzle):
+    if not full_squares.granted(puzzle) and square_values.KEY not in puzzle:
         return None, "a square typed with several characters, and the preamble is not read to say so (preambleGrants, `fullSquares`)"
     rows = [list(r) for r in rows]
     stars = {(y, x) for y, row in enumerate(rows, 1) for x, ch in enumerate(row, 1) if ch == "*"}
@@ -1251,8 +1254,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             continue
         if based_lights.stated(puzzle):
             puzzle["digits"], mine = True, {**based_lights.words(puzzle, answers), **mine}
-        if many := {c: part for e in puzzle["entries"] if "/" in answers[entry_id(e)]
-                    for c, part in zip(squares(e), answers[entry_id(e)].split("/")) if len(part) > 1}:
+        if square_values.KEY not in puzzle and (many := {c: part for e in puzzle["entries"] if "/" in answers[entry_id(e)]
+                    for c, part in zip(squares(e), answers[entry_id(e)].split("/")) if len(part) > 1}):
             puzzle[full_squares.KEY] = [s for s in puzzle.get(full_squares.KEY) or () if (s["x"], s["y"]) not in many] + [
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
         if clash_symbols.stated(puzzle):    # each square holds the whole word, a part of it in each answer
@@ -1283,6 +1286,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         elif open_grid.two_fills(puzzle):       # the blacks leave a light for each clue, in the clues' order, with an answer in each fill
             whole = open_grid.two_fill_answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
                 squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])})
+            fill_ = whole | fill_
+        elif told and open_grid.way_of(puzzle) == batched_rows.WAY:    # each line's number, which its row of the print has to hold
+            if set(told) != (asked := {cid for cid, _ in groups.off_grid(puzzle)}):
+                out["refused"].append((pid, f"--lines gives {len(told)} numbers, and the page has {len(asked)} clues, a number each"))
+                continue
+            told, whole = {}, {cid: str(number) for cid, number in told.items()}
             fill_ = whole | fill_
         elif told and letter_uses.moves(puzzle):        # each line's word gives one letter to one square, and no run of squares
             if why := letter_uses.moved_fault(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told):

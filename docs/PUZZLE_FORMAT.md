@@ -385,8 +385,8 @@ Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is
 it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
 Where every square takes one value of several characters, the puzzle has `squaresHold` beside `numeric` (`tools/square_values.py`): `"card"`, a playing card, its rank
 and its suit, C, D, H or S ("Solvers should insert the rank and suit of each card", Listeners 2052, 2374, 2813), or `"two digits"`, a number (Listener 2341), or `"00 to 99"`, one
-that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"terms in x"`, a term of an algebraic
-expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822). A fill always cuts these last two with strokes. Its clues are sums, so
+that may be of a single digit and then has a 0 before it, "07" (Listener 3671), or `"1 to 22"`, one entered as it is, of one digit or two (Listener 3652), or `"1 to 36"` (Listener 1219), or `"terms in x"`, a term of an algebraic
+expression with its sign, the power straight after the x: `"13"`, `"-2X"`, `"8X4"` for 8x to the fourth (Listener 822). A fill always cuts these last three with strokes. Its clues are sums, so
 it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
 and lights that cross give the whole value alike; a fill gives the strokes, or none. The app takes the rank and the suit in either order, by keys of its
 own under the grid, and a check asks for both. Nothing works the sums out.
@@ -1113,6 +1113,10 @@ the letters that agree at second visits pay for every walk from one number to th
 has to say both. The lines of the lists headed "Grid B Across" and "Grid B Down" are `notEntered`, and no others are. Solved, those answers have to build
 one square grid and no second, each list in the order of its lights, every square in one (`open_grid.built_grids`). How the two grids are joined in
 the final solution is no part of the file.
+
+`{"way": "batches"}` (Listener 1219): a magic square whose clues come in batches, one to a row ("Row A"). Each clue leads to a number of its row that the page
+does not print, and only the sums say which square it goes in. The preamble says all of it, so `tools/batched_rows.py` gives the puzzle the way, `numeric` and
+`squaresHold` as it is written, and holds its answers to the sums, the printed numbers and the batches.
 
 `{"way": "rows"}` (Listener 1604): each answer fills a whole row of a square with no black, in an order the list does not give. The preamble has to say that
 one of the names reads down a column of each of three groups, and that each clue has "an anagram of the full name beginning at the beginning of a word or

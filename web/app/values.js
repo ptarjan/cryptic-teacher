@@ -19,22 +19,22 @@ import { S } from "./state.js";
 
   // Whether a number may be of one digit, entered with a 0 before it.
   const fromNought = () => squaresHold() === "00 to 99";
-  // Whether numbers go from 1 to 22, each as it is: 1 and 2 are whole and may yet have a second digit.
-  const toTwentyTwo = () => squaresHold() === "1 to 22";
+  // The last number where they go from 1, each as it is ("1 to 22", "1 to 36"), else 0: 1 and 2 are whole and may yet have a second digit.
+  const last = () => Number((/^1 to (\d+)$/.exec(squaresHold()) || [])[1]) || 0;
   // A term, or the start of one: a sign, a number of one digit or two, x and its power.
   const TERM = /^-?([1-9]\d?)?(X[2-9]?)?$/;
   const cardRank = (value) => value.replace(/[CDHS]$/, "");
   // Whether a square's value is whole: until then the cursor stays in it, and a check calls it blank if what is there is right.
-  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : toTwentyTwo() ? /^([1-9]|1[0-9]|2[0-2])$/.test(value) : value.length > 1);
+  const wholeValue = (value) => (holdsTerms() ? TERM.test(value) && /[\dX]$/.test(value) : holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : last() ? /^[1-9]\d?$/.test(value) && Number(value) <= last() : value.length > 1);
   // Whether nothing more can be typed in it.
-  const fullValue = (value) => (holdsTerms() ? /X\d$/.test(value) : wholeValue(value)) && !(toTwentyTwo() && /^[12]$/.test(value));
+  const fullValue = (value) => (holdsTerms() ? /X\d$/.test(value) : wholeValue(value)) && !(last() && Number(value) * 10 <= last());
   // What a square that holds `was` holds once `ch` is typed, and whether that is all of it, and whether the square was full `over` which it goes; null where a square takes one letter. A
   // rank and a suit go in either order. A rank typed over a whole card begins a new one, a suit changes it. A 1 waits for its 0, and is an ace before a suit.
   export function valueWith(was, ch) {
     if (!squaresHold()) return null;
     let letter = was;
     if (holdsTerms()) letter = !fullValue(was) && TERM.test(was + ch) ? was + ch : ch === "0" ? was : ch;
-    else if (toTwentyTwo()) letter = !fullValue(was) && wholeValue(was + ch) ? was + ch : ch === "0" ? was : ch;
+    else if (last()) letter = !fullValue(was) && wholeValue(was + ch) ? was + ch : ch === "0" ? was : ch;
     else if (!holdsCards()) letter = was.length === 1 ? was + ch : ch === "0" && !fromNought() ? was : ch;
     else if (SUITS[ch]) letter = (cardRank(was) === "1" ? "A" : cardRank(was)) + ch;
     else {
@@ -54,4 +54,4 @@ import { S } from "./state.js";
     .filter(Boolean).map((part) => `<b>${part}${/\d|[A-Z]/.test(part) ? "" : "\ufe0e"}</b>`).join(""));
   export const valueNote = () => (holdsCards() ? ["Each square takes a playing card, its rank and its suit. The keys under the grid type both."]
     : holdsTerms() ? ["Each square takes one term with its sign, such as 13, \u22122x or 8x\u2074. Type a power after its x; the arrow keys, or a tap, go on from a term without one."]
-    : squaresHold() ? [fromNought() ? "Each square takes a number from 00 to 99: one of a single digit has a 0 before it." : toTwentyTwo() ? "Each square takes a number from 1 to 22." : "Each square takes a number of two digits."] : []);
+    : squaresHold() ? [fromNought() ? "Each square takes a number from 00 to 99: one of a single digit has a 0 before it." : last() ? `Each square takes a number from 1 to ${last()}.` : "Each square takes a number of two digits."] : []);

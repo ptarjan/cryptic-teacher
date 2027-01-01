@@ -122,6 +122,9 @@ check("a filed answer is laid as its split cuts it", full_squares.laid(ROW, ROW[
 check("and another answer as its own strokes do", full_squares.laid(ROW, ROW["entries"][0], "1/12", str) == ["1", "12"])
 check("numbers all of one digit are cut in the file too", apply_solution.with_split(ROW, light(1, "across", (0, 0), (1, 0)), "8/9").get("split") == "8/9")
 refuses("a number past 22", TWENTYTWO, "23 is no number from 1 to 22", held(0, solution="23", split="23"))
+THIRTYSIX = solved({**SUMS, "squaresHold": "1 to 36"}, {"1-across": "7", "2-across": "14", "3-across": "1", "4-across": "36"})
+check("a page of 1 to 36 takes its numbers alike", faults(THIRTYSIX) == [] and "FROM 1 TO 36" in "\n".join(solve_packet.figure_board_lines(THIRTYSIX)), faults(THIRTYSIX))
+refuses("a number past 36", THIRTYSIX, "37 is no number from 1 to 36", held(0, solution="37", split="37"))
 refuses("nought where numbers begin at 1", TWENTYTWO, "0 is no number from 1 to 22", held(0, solution="0", split="0"))
 refuses("a 0 before a number entered as it is", TWENTYTWO, "07 is no number from 1 to 22", held(0, solution="07", split="07"))
 #: A plain square of four: no card board, no names at the squares, and each light has its own clue.

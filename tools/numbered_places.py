@@ -50,10 +50,10 @@ def lettered(puzzle, held):
         at: letters.get(int(said), said) if at in squares[0] and (said or "").isdecimal() else said for at, said in held.items()}
 
 
-def magic_fault(numbers, broken):
+def magic_fault(numbers, broken, square="grid I"):
     """Why `numbers`, row by row, are no magic square of 1 to their count (`broken`: its broken diagonals count too), or None."""
     if sorted(numbers) != list(range(1, len(numbers) + 1)):
-        return f"grid I does not hold 1 to {len(numbers)}, each once"
+        return f"{square} does not hold 1 to {len(numbers)}, each once"
     n = round(len(numbers) ** 0.5)
     at = [numbers[k * n:k * n + n] for k in range(n)]
     lines = {f"row {k + 1}": at[k] for k in range(n)} | {f"column {k + 1}": [row[k] for row in at] for k in range(n)}
@@ -62,7 +62,7 @@ def magic_fault(numbers, broken):
         lines[f"the rising diagonal to column {(n - 1 + k) % n + 1}"] = [at[y][(n - 1 + k - y) % n] for y in range(n)]
     want = sum(numbers) // n
     off = [f"{name} adds up to {sum(line)}" for name, line in lines.items() if sum(line) != want]
-    return f"grid I is no magic square of {want}: {', '.join(off)}" if off else None
+    return f"{square} is no magic square of {want}: {', '.join(off)}" if off else None
 
 
 def answers(puzzle, held, words):

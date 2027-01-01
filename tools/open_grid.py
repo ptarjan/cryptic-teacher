@@ -22,6 +22,7 @@ from math import comb, factorial, gcd, log2, prod
 from operator import add, mul
 
 import barred_lights
+import batched_rows
 import entry_instructions
 import enumeration
 import full_squares
@@ -44,7 +45,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY)
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "chain", "courses", "pipes", "turns", chess_lights.WAY)
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -5097,6 +5098,8 @@ def faults(puzzle):
         return out + plain_faults(puzzle)
     if way_of(puzzle) == label_squares.WAY:
         return out or coordinate_faults(puzzle)
+    if way_of(puzzle) == batched_rows.WAY:
+        return out or batched_rows.faults(puzzle)
     if way_of(puzzle) == "bends":
         return out or bend_faults(puzzle)
     if way_of(puzzle) == "maze":

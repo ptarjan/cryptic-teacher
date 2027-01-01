@@ -210,6 +210,8 @@ def preamble_lines(puzzle):
 
 #: What an `openGrid`'s way (tools/open_grid.py) asks of a line's answer in the grid.
 OPEN_WAYS = {
+    "batches": "The grid is a magic square: its numbers go once each, and every row, column and diagonal has one sum. Each clue leads to one of "
+               "the numbers of the row its batch is headed with, but not one printed there, and no clue says which square: the sums do.",
     "cited": "Each clue prints the square of every letter of its answer, in order, as the preamble names them: the letters go in "
              "those squares, and each row holds what lands in it, a square with nothing in it left empty (\"A/B//C\"). Give a line a "
              "\"path\" (column,row from 0 of each letter) only where one of its references is a misprint that names no square.",
@@ -734,8 +736,8 @@ def figure_board_lines(puzzle):
     if puzzle.get("squaresHold"):
         out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
                                            if puzzle["squaresHold"] == "card" else "ONE TERM OF AN EXPRESSION IN x, WITH ITS SIGN: give a light's terms with a stroke between two, the power after the x, \"8X4/4X3/-2X/13\" for 8x^4 + 4x^3 - 2x + 13."
-                                           if puzzle["squaresHold"] == "terms in x" else "A NUMBER FROM 1 TO 22: give a light's numbers with a stroke between two, \"7/18/2\"."
-                                           if puzzle["squaresHold"] == "1 to 22" else "A NUMBER OF TWO DIGITS: give a light's numbers with a stroke between two, \"37/52\"."
+                                           if puzzle["squaresHold"] == "terms in x" else f"A NUMBER FROM {puzzle['squaresHold'].upper()}: give a light's numbers with a stroke between two, \"7/18/2\"."
+                                           if puzzle["squaresHold"].startswith("1 to ") else "A NUMBER OF TWO DIGITS: give a light's numbers with a stroke between two, \"37/52\"."
                                            + (" One of a single digit has a 0 before it: \"07/52\"." if puzzle["squaresHold"] == "00 to 99" else "")))
     if puzzle.get("noClueList"):
         out.append("THE PAGE PRINTS NO CLUE: the preamble says what every light holds. A light that goes round (\"k-unclued\") is given clockwise "
