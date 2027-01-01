@@ -15,7 +15,10 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "published",
+  "hand": {
+   "25-down": "2027-01-01"
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5",
@@ -1048,10 +1051,47 @@
     "text": "This, if rice, is cleansing",
     "enumeration": "4"
    },
-   "solution": "BENT",
-   "annotationWithheld": {
-    "why": "'This, if rice, is cleansing': the wordplay needs DENT (DENT + IF RICE = DENTIFRICE) but the answer is held as BENT",
-    "clue": "This, if rice, is cleansing"
+   "solution": "DENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, if rice, is cleansing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "'this' stands for the missing opening letters, which are what remains when the rest is set aside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cleansing",
+       "at": 18,
+       "gives": "DENTIFRICE",
+       "note": "a powder or paste that cleans, used at the washbasin"
+      },
+      {
+       "words": "if rice",
+       "at": 6
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone claims that rice has cleaning powers.",
+     "walkthrough": "There is no separate definition of this answer: 'this' stands for it, and the clue says what it makes with 'if rice' written after it. The word itself means a small hollow.",
+     "definitionFit": "Followed by the letters of 'if rice', a small hollow becomes an old word for toothpaste, which cleans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rice"
+    }
    }
   },
   {

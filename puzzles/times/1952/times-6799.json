@@ -15,7 +15,10 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "published",
+  "hand": {
+   "25-down": "2027-01-01"
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5",
@@ -250,9 +253,47 @@
     "enumeration": "4"
    },
    "solution": "SITE",
-   "annotationWithheld": {
-    "why": "Clue '25 on this lives on another' defines PARASITE split across 25 and 5, but the file has no group for the pair and 25 is held as BARA where the wordplay needs PARA",
-    "clue": "25 on this lives on another"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "25 on this lives on another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on this",
+       "at": 3,
+       "note": "in a down column, one thing on another sits above it, so this answer is what stays underneath when the top part is lifted off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lives on another",
+       "at": 11,
+       "gives": "PARASITE",
+       "note": "something that lives on another creature, feeding off its host"
+      },
+      {
+       "words": "25",
+       "at": 0,
+       "gives": "PARA",
+       "note": "the answer to 25-down, whose own clue only points back here"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A numbered lodger seems to be settled in someone else's house.",
+     "walkthrough": "There is no separate definition of this answer: 'this' stands for it, and the clue says what 25-down makes when placed on top of it. The word itself means a place or plot.",
+     "definitionFit": "With the 25-down letters in front, a plot of ground becomes a creature that feeds off its host."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lives"
+    }
    }
   },
   {
@@ -520,7 +561,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "A bashful, wan or just very wan",
+    "text": "A bashful, wan … or just very wan",
     "enumeration": "4,4",
     "separators": [
      {
@@ -534,7 +575,7 @@
     "definitions": [
      {
       "text": "just very wan",
-      "at": 18
+      "at": 20
      }
     ],
     "wordplay": {
@@ -1200,7 +1241,7 @@
    "clue": {
     "text": "See 5"
    },
-   "solution": "BARA",
+   "solution": "PARA",
    "annotation": {
     "seeClue": "5-down"
    }

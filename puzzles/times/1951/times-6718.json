@@ -15,7 +15,11 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "published",
+  "hand": {
+   "18-down": "2027-01-01",
+   "26-across": "2027-01-01"
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5",
@@ -930,10 +934,42 @@
     "text": "Politician among the condiments",
     "enumeration": "7"
    },
-   "solution": "CRUMBLE",
-   "annotationWithheld": {
-    "why": "Politician among the condiments (7): the wordplay is MP inside CRUET, giving CRUMPET, but the answer as held is CRUMBLE, three letters off, so no parse produces it",
-    "clue": "Politician among the condiments"
+   "solution": "CRUMPET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 11,
+       "note": "among means in the middle of, so one piece is set inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the condiments",
+       "at": 17,
+       "gives": "CRUET",
+       "note": "a cruet is the stand or set that holds salt, pepper, oil and vinegar at table"
+      },
+      {
+       "words": "Politician",
+       "at": 0,
+       "gives": "MP",
+       "note": "MP is the abbreviation for Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elected member is found sitting between the salt and the pepper.",
+     "walkthrough": "No word of the clue defines the answer, as old Times clues sometimes allowed; it is a toasted teacake full of holes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Politician"
+    }
    }
   },
   {
@@ -1241,10 +1277,34 @@
     "text": "Price of cogitation in this wise",
     "enumeration": "5"
    },
-   "solution": "BENNY",
-   "annotationWithheld": {
-    "why": "Price of cogitation in this wise (5): the clue gives PENNY (a penny for your thoughts), but the answer as held is BENNY, and its crossing 18-down is held as CRUMBLE with B, so the typo fix is refused",
-    "clue": "Price of cogitation in this wise"
+   "solution": "PENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Price of cogitation in this wise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Price of cogitation in this wise",
+       "at": 0,
+       "note": "a proverbial offer names what one pays for somebody's thoughts, and the same coin goes before 'wise' to describe a person careful with small sums"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thinking done in this manner comes at a cost.",
+     "walkthrough": "'In this wise' looks like the old phrase for 'in this way', but 'wise' is also the second half of an expression about thrift.",
+     "definitionFit": "The coin is what is proverbially offered for your thoughts, and it joins 'wise' in the saying that ends 'pound foolish'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wise"
+    }
    }
   },
   {
