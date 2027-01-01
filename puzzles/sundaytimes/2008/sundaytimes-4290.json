@@ -15,10 +15,18 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "writeup",
+  "blog": "timesforthetimes",
+  "url": "https://timesforthetimes.co.uk/st-4290-sun-17-aug-butterfly-nuts",
+  "date": "2008-08-26",
+  "check": "1 of 28 entries read from the write-up, every crossing agreeing; 27 already in the file",
+  "graded": {
+   "12-down": "timesforthetimes"
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
  ],
  "entries": [
   {
@@ -618,11 +626,57 @@
      }
     ]
    },
-   "solution": "REDRDDIIAAS",
-   "annotationWithheld": {
-    "why": "Clue 'Butterflies by dam sail right over from flushing (3,8)' parses as RED plus an anagram giving RED ADMIRALS, but the stored solution is the scrambled REDRDDIIAAS, too far off for answerTypo; the stored answer needs correcting.",
-    "clue": "Butterflies by dam sail right over from flushing",
-    "answer": "REDRDDIIAAS"
+   "solution": "REDADMIRALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butterflies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flushing",
+       "at": 40,
+       "gives": "RED",
+       "note": "someone flushing is turning red"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 30,
+         "note": "turned over, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dam sail",
+         "at": 15,
+         "gives": "DAMSAIL",
+         "note": "these words supply the letters"
+        },
+        {
+         "words": "right",
+         "at": 24,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insects are seen as water pours over a weir and a boat.",
+     "walkthrough": "'flushing' suggests rushing water but simply gives RED.",
+     "definitionFit": "Red admirals are well-known black butterflies with red bands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flushing"
+    }
    }
   },
   {
