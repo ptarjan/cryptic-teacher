@@ -17,8 +17,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "DIRECT",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ACUPUNCTURE",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CONSTITUTIONAL",
+    "sure": 99,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "VICE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,6 +59,29 @@
    "clue": {
     "text": "Straight order",
     "enumeration": "6"
+   },
+   "solution": "DIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straight",
+      "at": 0,
+      "meaning": "going by the shortest route, without detours"
+     },
+     {
+      "text": "order",
+      "at": 9,
+      "meaning": "to command or instruct someone to do something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Straight order' looks like one brisk command; split it and each word is a clue by itself.",
+     "definitionFit": "A straight route has no detours, and to order someone to do a thing is to instruct them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -42,8 +93,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "Found of dunderhead at the back",
+    "text": "Fond of dunderhead at the back",
     "enumeration": "4"
+   },
+   "solution": "DAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fond of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 14,
+         "note": "split it as 'dunder head': the head, or first letter, of dunder is D"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dunder",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "at the back",
+       "at": 19,
+       "gives": "AFT",
+       "note": "aft means towards the stern, the back of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a soft spot for the dunce in the last row.",
+     "walkthrough": "'Dunderhead' must be cut in two to give its letter. The definition is the informal sense, usually followed by 'about'.",
+     "definitionFit": "To be crazy about a person or thing is to be very fond of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dunderhead"
+    }
    }
   },
   {
@@ -57,6 +153,61 @@
    "clue": {
     "text": "Hoarse and raw, we hear, when in our care",
     "enumeration": "7"
+   },
+   "solution": "RAUCOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoarse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 25,
+       "note": "when joins the two parts, one following the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "RAU",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 16,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raw",
+         "at": 11,
+         "gives": "RAW",
+         "note": "raw is the clue's own word, and the sound is what counts"
+        }
+       ]
+      },
+      {
+       "words": "in our care",
+       "at": 30,
+       "gives": "COUS",
+       "note": "on an envelope, c/o us means care of us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Patients being looked after by us have sore throats.",
+     "walkthrough": "'In our care' is an address on an envelope: 'c/o' is the abbreviation for 'care of'.",
+     "definitionFit": "A harsh, rough voice is a hoarse one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "care"
+    }
    }
   },
   {
@@ -70,6 +221,47 @@
    "clue": {
     "text": "Tea-carrier is breaking into a brisk trot",
     "enumeration": "8"
+   },
+   "solution": "CANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tea-carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking into",
+       "at": 15,
+       "note": "breaking into means forcing a way inside, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a brisk trot",
+       "at": 29,
+       "gives": "CANTER",
+       "note": "a canter is a horse's pace, faster than a trot"
+      },
+      {
+       "words": "is",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant with the refreshments starts to run.",
+     "walkthrough": "The tea-carrier is an object rather than a servant.",
+     "definitionFit": "This lidded metal container is where tea is kept, so it carries tea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tea-carrier"
+    }
    }
   },
   {
@@ -83,6 +275,64 @@
    "clue": {
     "text": "When one vanishes, magicians conjure up a composer",
     "enumeration": "8"
+   },
+   "solution": "MASCAGNI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a composer",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "conjure up",
+       "at": 29,
+       "note": "to conjure up is to produce something new by magic, so the letters are remade"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "When",
+         "at": 0,
+         "note": "When sets the condition: the loss must happen before anything else is done"
+        },
+        {
+         "text": "vanishes",
+         "at": 9,
+         "note": "something that vanishes disappears from view, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "magicians",
+         "at": 19
+        },
+        {
+         "words": "one",
+         "at": 5,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magic act in which one performer disappears and the rest summon a musician.",
+     "walkthrough": "The word 'magicians' holds two copies of the letter that goes, and only one of them leaves.",
+     "definitionFit": "Pietro Mascagni was the Italian who wrote the opera Cavalleria Rusticana."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -96,6 +346,34 @@
    "clue": {
     "text": "Oriental needlework?",
     "enumeration": "11"
+   },
+   "solution": "ACUPUNCTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental needlework",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oriental needlework",
+       "at": 0,
+       "note": "the needles here go into people, not cloth, in a treatment from China"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Needlework' suggests embroidery, perhaps on silk; think of a medical practitioner at work.",
+     "definitionFit": "This traditional Chinese therapy is work done with needles, pushed into the patient's skin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needlework"
+    }
    }
   },
   {
@@ -109,6 +387,40 @@
    "clue": {
     "text": "Frank may — and did",
     "enumeration": "6"
+   },
+   "solution": "CANDID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "may",
+       "at": 6,
+       "gives": "CAN",
+       "note": "can and may both express permission, as in 'you may go'"
+      },
+      {
+       "words": "did",
+       "at": 16,
+       "gives": "DID"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank has permission to do something, and has already done it.",
+     "walkthrough": "'Frank' looks like a man's name because it opens the clue with a capital letter.",
+     "definitionFit": "A person who is open and honest in speech is frank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
    }
   },
   {
@@ -122,6 +434,46 @@
    "clue": {
     "text": "Extracted information by force from impoverished journalist",
     "enumeration": "7"
+   },
+   "solution": "GLEANED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extracted information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "force",
+       "at": 25,
+       "gives": "G",
+       "note": "G is the symbol for the force of gravity, as in g-force"
+      },
+      {
+       "words": "impoverished",
+       "at": 36,
+       "gives": "LEAN",
+       "note": "lean means meagre or poor, as in lean years"
+      },
+      {
+       "words": "journalist",
+       "at": 49,
+       "gives": "ED",
+       "note": "ed is the abbreviation for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless reporter is roughed up until they reveal what they know.",
+     "definitionFit": "Someone who picked up facts bit by bit from various sources extracted information."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -135,6 +487,64 @@
    "clue": {
     "text": "13 ac points out fish packed in ice",
     "enumeration": "9"
+   },
+   "solution": "INSOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "13 ac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "packed in",
+       "at": 22,
+       "note": "packed in means stowed inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ice",
+       "at": 32
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 13,
+         "note": "out means on the outside here, so one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "points",
+         "at": 6,
+         "gives": "NN",
+         "note": "N is the abbreviation for north, a compass point, and the plural calls for two"
+        },
+        {
+         "words": "fish",
+         "at": 17,
+         "gives": "SOLE",
+         "note": "a sole is an edible flatfish"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something indicates a catch that has been kept chilled.",
+     "walkthrough": "'Points out' reads as one verb; split it into compass points and the word that says where they go.",
+     "definitionFit": "The answer at 13 across is a word for insubordination, and rude cheek towards a superior is just that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -148,6 +558,53 @@
    "clue": {
     "text": "Disease 10 treated with facility",
     "enumeration": "6"
+   },
+   "solution": "FLUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with facility",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Disease",
+       "at": 0,
+       "gives": "FLU",
+       "note": "flu, short for influenza, is a viral illness"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treated",
+         "at": 11,
+         "note": "treated means worked on or processed, so the letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "10",
+         "at": 8,
+         "gives": "TEN",
+         "note": "the figure is to be spelt out as a word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten patients with an illness are cared for at a clinic.",
+     "walkthrough": "'10' looks like a pointer to the answer at 10 across, but it is only the number; 'facility' is ease, not a building.",
+     "definitionFit": "Someone who speaks a language with ease and no hesitation has facility in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "facility"
+    }
    }
   },
   {
@@ -161,6 +618,48 @@
    "clue": {
     "text": "Shot in the dark about pub and what's served there",
     "enumeration": "8"
+   },
+   "solution": "GUINNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's served there",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shot in the dark",
+       "at": 0,
+       "gives": "GUESS",
+       "note": "a shot in the dark is a wild estimate"
+      },
+      {
+       "words": "pub",
+       "at": 23,
+       "gives": "INN",
+       "note": "an inn is a public house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is gunfire at night near a bar and the drinks it sells.",
+     "walkthrough": "'There' points back to the pub, so the definition is something to drink.",
+     "definitionFit": "This Irish stout is a beer poured in pubs everywhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shot"
+    }
    }
   },
   {
@@ -174,6 +673,29 @@
    "clue": {
     "text": "Legal walk",
     "enumeration": "14"
+   },
+   "solution": "CONSTITUTIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal",
+      "at": 0,
+      "meaning": "permitted by the basic law of a state"
+     },
+     {
+      "text": "walk",
+      "at": 6,
+      "meaning": "a regular stroll taken for the good of one's health"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is a rather old-fashioned noun for a stroll that keeps the body, or 'constitution', in good order.",
+     "definitionFit": "An act allowed under a nation's founding law is legal, and a regular stroll for one's health is a walk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "walk"
+    }
    }
   },
   {
@@ -187,6 +709,64 @@
    "clue": {
     "text": "I'm a writer without copper, with debts and without money",
     "enumeration": "11"
+   },
+   "solution": "IMPECUNIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without money",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 13,
+         "pick": 1,
+         "note": "without has an old sense of outside, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a writer",
+         "at": 4,
+         "gives": "PEN",
+         "note": "a pen is an instrument that writes"
+        },
+        {
+         "words": "copper",
+         "at": 21,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        }
+       ]
+      },
+      {
+       "words": "debts",
+       "at": 34,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay, so they stand for debts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling author complains of having no coins, only bills to pay.",
+     "walkthrough": "'Without' appears twice: the first means 'outside', the second has its usual sense.",
+     "definitionFit": "A person who is penniless has no money at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -200,6 +780,40 @@
    "clue": {
     "text": "Press cited outrageous insubordination",
     "enumeration": "10"
+   },
+   "solution": "DISRESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insubordination",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "outrageous",
+       "at": 12,
+       "note": "outrageous means wild and unrestrained, so the letters run riot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Press cited",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers reported a shocking case of defiance of authority.",
+     "walkthrough": "'Outrageous' seems to describe the insubordination, but it works on the two words before it.",
+     "definitionFit": "Insubordination is a refusal to show proper regard for those in authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outrageous"
+    }
    }
   },
   {
@@ -213,6 +827,60 @@
    "clue": {
     "text": "Ruin mounting redeemed by gallery",
     "enumeration": "9"
+   },
+   "solution": "DEVASTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounting",
+         "at": 5,
+         "note": "mounting means climbing, so in a down entry the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "redeemed",
+         "at": 14,
+         "gives": "SAVED",
+         "note": "to redeem someone is to save them, as from sin"
+        }
+       ]
+      },
+      {
+       "words": "gallery",
+       "at": 26,
+       "gives": "TATE",
+       "note": "the Tate is a famous British art gallery, in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Growing decay is made good by an art museum.",
+     "walkthrough": "'Ruin' looks like a noun described by 'mounting', but it is a verb.",
+     "definitionFit": "To lay waste to a place is to ruin it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounting"
+    }
    }
   },
   {
@@ -226,6 +894,42 @@
    "clue": {
     "text": "God of Love — and Noise?",
     "enumeration": "4"
+   },
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 7,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      },
+      {
+       "words": "Noise",
+       "at": 18,
+       "gives": "DIN",
+       "note": "a din is a loud, unpleasant noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity looks after romance and also, surprisingly, racket.",
+     "walkthrough": "'God of Love' suggests Eros or Amor, who also have four letters; but the love is a tennis score and the god is Norse.",
+     "definitionFit": "He is the chief deity of Norse mythology, the one-eyed father of Thor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -239,6 +943,53 @@
    "clue": {
     "text": "Violent criminal to beat up monarchs",
     "enumeration": "8"
+   },
+   "solution": "MURDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violent criminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 25,
+         "note": "up means the letters climb, so in a down entry they are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beat",
+         "at": 20,
+         "gives": "DRUM",
+         "note": "to drum is to beat out a rhythm"
+        }
+       ]
+      },
+      {
+       "words": "monarchs",
+       "at": 28,
+       "gives": "ERER",
+       "note": "ER is the cipher of Queen Elizabeth, Elizabeth Regina, and the plural calls for two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug plans to assault kings and queens.",
+     "walkthrough": "'Beat up' reads as one verb for an assault; separate the two words.",
+     "definitionFit": "A person who unlawfully kills another has committed a crime of violence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
    }
   },
   {
@@ -252,6 +1003,34 @@
    "clue": {
     "text": "Evil grip of deputy",
     "enumeration": "4"
+   },
+   "solution": "VICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evil",
+      "at": 0,
+      "meaning": "wickedness or moral corruption"
+     },
+     {
+      "text": "grip",
+      "at": 5,
+      "meaning": "a tool with jaws that hold work firmly on a bench"
+     },
+     {
+      "text": "deputy",
+      "at": 13,
+      "meaning": "a stand-in, as in the title of a president's second-in-command"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "There are three definitions here, not two. The tool is spelt this way in Britain and Australia; Americans spell it with an S.",
+     "definitionFit": "Wickedness is evil, a workbench clamp is a grip, and the prefix for a president's second-in-command marks a deputy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grip"
+    }
    }
   },
   {
@@ -265,6 +1044,59 @@
    "clue": {
     "text": "Laugh at officer back in a dull job",
     "enumeration": "7"
+   },
+   "solution": "CHORTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laugh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dull job",
+       "at": 25,
+       "gives": "CHORE",
+       "note": "a chore is a tedious task, often a household one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "officer",
+         "at": 9,
+         "gives": "LT",
+         "note": "Lt is the abbreviation for lieutenant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mocks a military man who has returned to boring work.",
+     "definitionFit": "To chuckle with glee is to laugh; Lewis Carroll coined the word in Through the Looking-Glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -278,6 +1110,55 @@
    "clue": {
     "text": "A c-copper amulet, perhaps, may make a pile",
     "enumeration": "10"
+   },
+   "solution": "ACCUMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a pile",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "c-copper",
+       "at": 2,
+       "gives": "CCU",
+       "note": "Cu is the chemical symbol for copper, and the stammer repeats its first letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 19,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amulet",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stammerer hopes a metal lucky charm will bring in a fortune.",
+     "walkthrough": "The stammer is not decoration: it supplies an extra letter.",
+     "definitionFit": "To gather things until they form a heap is to build up a pile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pile"
+    }
    }
   },
   {
@@ -291,6 +1172,49 @@
    "clue": {
     "text": "Girl goes to The Third Man with another",
     "enumeration": "7"
+   },
+   "solution": "ANNABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 5,
+       "note": "goes to means moves up to, so one part is placed next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "The Third Man",
+       "at": 13,
+       "gives": "ABEL",
+       "note": "in the Bible, Abel was the third man on earth, after Adam and his brother Cain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends go to see the famous Orson Welles film.",
+     "walkthrough": "'The Third Man' looks like the 1949 film; think of Genesis instead. 'Another' refers back to the clue's first word.",
+     "definitionFit": "'Another' means another girl, and this is a second female name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Third"
+    }
    }
   },
   {
@@ -304,6 +1228,39 @@
    "clue": {
     "text": "Fungus cultivated from a cigar",
     "enumeration": "6"
+   },
+   "solution": "AGARIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fungus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cultivated",
+       "at": 7,
+       "note": "cultivated means worked, as soil is, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cigar",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mould is being grown on a smoker's leftover.",
+     "definitionFit": "It is a type of mushroom with gills, such as the fly variety with its red cap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cultivated"
+    }
    }
   },
   {
@@ -323,6 +1280,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOTGUNWEDDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "white on this occasion",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn out",
+       "at": 20,
+       "note": "to turn out is to end up a certain way, so the letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "G-gown's hue didn't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stammering onlooker notices that the bride's dress is the wrong colour.",
+     "walkthrough": "The whole clue adds to the definition: traditionally white stands for a virgin bride, and this bride is pregnant, so her dress was not white.",
+     "definitionFit": "Would the bride wear white at a marriage forced by her pregnancy? The question mark casts doubt on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occasion"
+    }
    }
   },
   {
@@ -336,6 +1328,55 @@
    "clue": {
     "text": "Looking up some very basic accommodation?",
     "enumeration": "4"
+   },
+   "solution": "BYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accommodation",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Looking up",
+       "at": 0,
+       "note": "Looking up says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 11,
+         "note": "some says the answer is a run of letters hidden inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very basic",
+         "at": 16,
+         "gives": "ERYB",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is searching a directory for cheap and simple lodgings.",
+     "walkthrough": "The words 'very basic' also suit the definition, since the lodgers are cattle.",
+     "definitionFit": "A cowshed is a shelter for cattle, so it is housing of a simple kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Looking"
+    }
    }
   },
   {
@@ -352,6 +1393,40 @@
     "asPrinted": [
      "rationer"
     ]
+   },
+   "solution": "ANTERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Previous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replaced",
+       "at": 18,
+       "note": "replaced can be read as placed again, so the letters take new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rationer",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person who used to dole out supplies has been succeeded by someone else.",
+     "walkthrough": "'Previous' seems to describe the rationer; it stands alone as the definition.",
+     "definitionFit": "Something that comes before in time or position is previous to what follows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "replaced"
+    }
    }
   },
   {
@@ -365,6 +1440,41 @@
    "clue": {
     "text": "Nosh alongside the unclean",
     "enumeration": "6"
+   },
+   "solution": "GRUBBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unclean",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nosh",
+       "at": 0,
+       "gives": "GRUB",
+       "note": "nosh and grub are both informal words for food"
+      },
+      {
+       "words": "alongside",
+       "at": 5,
+       "gives": "BY",
+       "note": "by can mean next to, as in a house by the river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone eats a meal next to people who have not washed.",
+     "walkthrough": "'The unclean' reads as a group of people, but the definition is just the adjective.",
+     "definitionFit": "Grimy hands or clothes that need a wash are unclean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alongside"
+    }
    }
   },
   {
@@ -378,6 +1488,48 @@
    "clue": {
     "text": "Drill cut out without hesitation",
     "enumeration": "8"
+   },
+   "solution": "EXERCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without has an old sense of outside, so one piece is on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut out",
+       "at": 6,
+       "gives": "EXCISE",
+       "note": "to excise is to remove by cutting, as a surgeon does"
+      },
+      {
+       "words": "hesitation",
+       "at": 22,
+       "gives": "ER",
+       "note": "er is a sound made by a speaker who pauses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hole is bored boldly with a power tool.",
+     "walkthrough": "'Without hesitation' suggests taking a pause away; here 'without' is the opposite of 'within'.",
+     "definitionFit": "A drill is a repeated task done for training or practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -391,6 +1543,44 @@
    "clue": {
     "text": "Mesh almost toasted",
     "enumeration": "6"
+   },
+   "solution": "GRILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mesh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 5,
+       "note": "almost means not quite all, so the word stops one letter short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toasted",
+       "at": 12,
+       "gives": "GRILLED",
+       "note": "grilled means cooked under direct heat, as toast is"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of netting was nearly browned by the heat.",
+     "definitionFit": "A screen of metal bars or wires, as on a car's front, is a kind of mesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toasted"
+    }
    }
   }
  ]

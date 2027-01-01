@@ -17,8 +17,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "26 entries, 45 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "CAREER",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ENSEMBLE",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "NONSENSE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DIVINER",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,6 +59,41 @@
    "clue": {
     "text": "Whence fir-cone?",
     "enumeration": "7"
+   },
+   "solution": "CONIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence fir-cone?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Whence",
+       "at": 0,
+       "note": "whence means from what source, so these letters come out of some other arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fir-cone",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody wonders where the thing on the forest floor fell from.",
+     "walkthrough": "The whole clue is both definition and wordplay: the same words ask for the tree and for a word that yields the letters of 'fir-cone'.",
+     "definitionFit": "A fir is a tree that bears its seeds in cones, so this is where a fir-cone comes from."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Whence"
+    }
    }
   },
   {
@@ -44,6 +107,73 @@
    "clue": {
     "text": "Not altogether idle, a French governor embraces a Russian composer",
     "enumeration": "8"
+   },
+   "solution": "GLAZUNOV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Russian composer",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 39,
+       "note": "to embrace is to put your arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "governor",
+       "at": 30,
+       "gives": "GOV"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Not altogether",
+           "at": 0,
+           "note": "not altogether means not completely, so the word is left incomplete"
+          }
+         ],
+         "parts": [
+          {
+           "words": "idle",
+           "at": 15,
+           "gives": "LAZY",
+           "note": "lazy means idle"
+          },
+          {
+           "gives": "Y"
+          }
+         ]
+        },
+        {
+         "words": "a French",
+         "at": 21,
+         "gives": "UN",
+         "note": "un is French for a"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairly busy colonial ruler from France hugs a musician from Moscow.",
+     "walkthrough": "'A French governor' looks like one person; 'a French' is the French word for 'a', and the governor stands apart.",
+     "definitionFit": "Alexander, who lived from 1865 to 1936, wrote the ballet The Seasons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -57,6 +187,29 @@
    "clue": {
     "text": "Rush one's life's work",
     "enumeration": "6"
+   },
+   "solution": "CAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rush",
+      "at": 0,
+      "meaning": "to move fast and out of control, as a runaway car does"
+     },
+     {
+      "text": "one's life's work",
+      "at": 5,
+      "meaning": "the job or profession a person follows over the years"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as an order to hurry a great project; cut it after the first word and each part defines the same word.",
+     "definitionFit": "As a verb it means to hurtle along, and as a noun it is a person's long-term profession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rush"
+    }
    }
   },
   {
@@ -76,6 +229,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ILLSPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like many a youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nuisances",
+       "at": 19,
+       "gives": "ILLS",
+       "note": "ills are troubles or annoyances"
+      },
+      {
+       "words": "locked up",
+       "at": 33,
+       "gives": "PENT",
+       "note": "pent means shut in, as in pent-up anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troublemakers are put behind bars, as happens to plenty of teenagers.",
+     "walkthrough": "The definition rests on a stock phrase about wasted early years: a 'youth' here is a time of life, not a young person.",
+     "definitionFit": "A misspent youth is often described with this word, meaning that the time was wasted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "youth"
+    }
    }
   },
   {
@@ -89,6 +277,42 @@
    "clue": {
     "text": "Manet's controversial detail of flower",
     "enumeration": "6"
+   },
+   "solution": "STAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detail of flower",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "controversial",
+       "at": 8,
+       "note": "controversial means in dispute, so the order of the letters is unsettled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manet's",
+       "at": 0,
+       "gives": "MANETS",
+       "note": "the painter's name is used as printed, with its s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small part of a French painter's floral picture has caused an argument.",
+     "walkthrough": "The clue looks like art criticism, with 'detail' as part of a painting; the definition is plain botany.",
+     "definitionFit": "It is the pollen-bearing part of a bloom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "detail"
+    }
    }
   },
   {
@@ -102,6 +326,53 @@
    "clue": {
     "text": "Party coming up to terminal weight",
     "enumeration": "7"
+   },
+   "solution": "BALLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weight",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 6,
+         "note": "coming up in a down entry means the letters climb, so they are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Party",
+         "at": 0,
+         "gives": "LAB",
+         "note": "Lab is short for Labour, a British political party"
+        }
+       ]
+      },
+      {
+       "words": "terminal",
+       "at": 19,
+       "gives": "LAST",
+       "note": "terminal means final or last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebration is approaching for somebody whose size has become fatal.",
+     "walkthrough": "'Terminal' is an adjective meaning 'final' here, not a building or an illness.",
+     "definitionFit": "It is heavy material carried low in a ship to keep it steady."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Party"
+    }
    }
   },
   {
@@ -121,6 +392,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POLLTAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Universal charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaches",
+       "at": 35,
+       "note": "to breach is to break into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the peace",
+       "at": 44,
+       "gives": "PAX",
+       "note": "pax is the Latin word for peace"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ludicrous",
+         "at": 20,
+         "note": "ludicrous means absurd or crazy, so the letters are put into a silly order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toll",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absurd number of casualties from a worldwide accusation disturbs the calm.",
+     "walkthrough": "The charge is a British one: Mrs Thatcher's government levied it around 1990 at a flat rate on nearly every adult, and it led to riots.",
+     "definitionFit": "This was a flat levy demanded of every adult, so the charge fell on everybody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -140,6 +463,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLATCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern headgear",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "spoonerism",
+     "indicators": [
+      {
+       "text": "Spooner's",
+       "at": 0,
+       "note": "Dr Spooner was famous for swapping the opening sounds of neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pet's",
+       "at": 10,
+       "gives": "CAT",
+       "note": "the pet is a cat"
+      },
+      {
+       "words": "access",
+       "at": 16,
+       "gives": "FLAP",
+       "note": "a flap in the door is how a pet gets in and out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Reverend Spooner's animal has got at some hats from the north.",
+     "walkthrough": "The definition leans on a British stereotype: this soft tweed hat is the traditional wear of working men in the north of England.",
+     "definitionFit": "It is the soft, peaked tweed hat that popular cliche puts on men from the north of England."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "access"
+    }
    }
   },
   {
@@ -159,6 +524,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CENTRALLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tunnel under City",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give one thing to another is to join them together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 5,
+       "gives": "CENT",
+       "note": "a cent is a small coin"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 32,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sappers",
+         "at": 24,
+         "gives": "RE",
+         "note": "the Royal Engineers, RE, are the British Army's sappers"
+        },
+        {
+         "words": "exhausted",
+         "at": 14,
+         "gives": "ALLIN",
+         "note": "all in is an informal way to say exhausted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fund some tired military engineers who are going to dig beneath the town.",
+     "walkthrough": "'About to tunnel' looks like one phrase; split it after 'about'. The City, with its capital letter, is London's financial district.",
+     "definitionFit": "This Underground route in London runs beneath the City at stations such as Bank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tunnel"
+    }
    }
   },
   {
@@ -172,6 +597,70 @@
    "clue": {
     "text": "Two dozen hearts in line to peter out",
     "enumeration": "6"
+   },
+   "solution": "FIZZLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peter out",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 20,
+       "gives": "FILE",
+       "note": "a file is a line of people or things"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Two",
+         "at": 0,
+         "note": "two asks for the same thing to be given a second time"
+        }
+       ],
+       "parts": [
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "hearts",
+           "at": 10,
+           "note": "the heart of a word is its centre, so only the middle letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dozen",
+           "at": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A queue of twenty-four hearts gradually dwindles away.",
+     "walkthrough": "'Two dozen' reads as twenty-four; it is two copies of the heart of the word 'dozen'.",
+     "definitionFit": "Both mean to fade away feebly after a promising start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dozen"
+    }
    }
   },
   {
@@ -185,6 +674,30 @@
    "clue": {
     "text": "Musicians' Union",
     "enumeration": "8"
+   },
+   "solution": "ENSEMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musicians'",
+      "at": 0,
+      "meaning": "a group of players who perform together"
+     },
+     {
+      "text": "Union",
+      "at": 11,
+      "meaning": "the parts of something taken as one whole"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "As one phrase it suggests a trade union for players. Each half also works alone: a group of players, and a whole made by uniting its parts.",
+     "definitionFit": "A band of players goes by this name, and so does any set of parts united as a whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Union"
+    }
    }
   },
   {
@@ -198,6 +711,48 @@
    "clue": {
     "text": "Observed in 1611?",
     "enumeration": "4"
+   },
+   "solution": "SEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says to look inside a longer run of letters, here at its exact centre"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1611",
+       "at": 12,
+       "gives": "NONSENSEENSEMBLE",
+       "note": "read as 16 and 11, two entries in this grid, with their answers written one after the other"
+      },
+      {
+       "gives": "NONSEN"
+      },
+      {
+       "gives": "SEMBLE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was noticed in the year the King James Bible came out.",
+     "walkthrough": "1611 looks like a date, the year of the King James Bible. Split it into two clue numbers, 16 and 11, and look across the join of their answers: the wanted word is hidden there, with six letters on each side.",
+     "definitionFit": "Both are past participles for something noticed with the eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1611"
+    }
    }
   },
   {
@@ -211,6 +766,57 @@
    "clue": {
     "text": "Migrate or nest (twice) in the state of Denmark?",
     "enumeration": "10"
+   },
+   "solution": "ROTTENNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the state of Denmark",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Migrate",
+       "at": 0,
+       "note": "to migrate is to move from place to place, so the letters change their positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 8
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "(twice)",
+         "at": 16,
+         "note": "twice asks for the same word to be used a second time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nest",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should birds fly off, or raise two broods among the Danes?",
+     "walkthrough": "The definition needs Hamlet, where Marcellus says 'Something is rotten in the state of Denmark'.",
+     "definitionFit": "Marcellus in Hamlet says something has gone bad there, so decay is that country's condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -224,6 +830,59 @@
    "clue": {
     "text": "The night before last, in the circle, seemed interminable",
     "enumeration": "11"
+   },
+   "solution": "EVERLASTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seemed interminable",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The night before",
+       "at": 0,
+       "gives": "EVE",
+       "note": "an eve is the night before a special day"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the circle",
+         "at": 26,
+         "gives": "RING",
+         "note": "a ring is a circle"
+        },
+        {
+         "words": "last",
+         "at": 17,
+         "gives": "LAST",
+         "note": "this word is used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two evenings ago, among our set of friends, time really dragged.",
+     "walkthrough": "'The night before last' wants to be one phrase, two nights ago; cut it before 'last'. The definition is loose, since 'seemed' adds a verb the answer lacks.",
+     "definitionFit": "Something that seemed interminable went on as though it had no end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -243,6 +902,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RATSTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meagre lock",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for breaking",
+       "at": 10,
+       "note": "something for breaking is to be smashed up, so its letters come apart and are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sat trial",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burglar took the stand over forcing a flimsy door fastening.",
+     "walkthrough": "The 'lock' is of hair, not on a door.",
+     "definitionFit": "This is a name for a thin, lank strand of hair, from its likeness to a rodent's rear end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -256,6 +950,29 @@
    "clue": {
     "text": "Stuff Lear produced such volumes of?",
     "enumeration": "8"
+   },
+   "solution": "NONSENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuff",
+      "at": 0,
+      "meaning": "a word for rubbish or silly talk, as in the phrase 'stuff and ...'"
+     },
+     {
+      "text": "Lear produced such volumes of",
+      "at": 6,
+      "meaning": "Edward Lear published several books of comic, absurd verse"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lear' suggests Shakespeare's king, but it is Edward Lear, who wrote The Owl and the Pussy-Cat and popularised limericks.",
+     "definitionFit": "It is rubbish or silly talk, and also the kind of absurd verse that filled Edward Lear's books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lear"
+    }
    }
   },
   {
@@ -269,6 +986,56 @@
    "clue": {
     "text": "Fit foreign aunt's unfinished drink",
     "enumeration": "7"
+   },
+   "solution": "TANTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 19,
+         "note": "unfinished means the end is missing, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "foreign aunt's",
+         "at": 4,
+         "gives": "TANTE",
+         "note": "tante is French, and also German, for aunt"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 30,
+       "gives": "RUM",
+       "note": "rum is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be worthy of the glass that an overseas relative has left.",
+     "walkthrough": "'Fit' looks like a verb or an adjective; it is a noun, an outburst.",
+     "definitionFit": "Both are words for a sudden outburst of bad temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fit"
+    }
    }
   },
   {
@@ -282,6 +1049,30 @@
    "clue": {
     "text": "\"Nearer, my God, to Thee,\" I guess",
     "enumeration": "7"
+   },
+   "solution": "DIVINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Nearer, my God, to Thee,\"",
+      "at": 0,
+      "meaning": "someone closer to God could be called more godlike"
+     },
+     {
+      "text": "I guess",
+      "at": 27,
+      "meaning": "the speaker is a person who guesses or foretells"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The quotation is a Victorian hymn, said to have been played as the Titanic sank. The first half needs a comparative, 'more godlike'.",
+     "definitionFit": "Being closer to God is being more godlike, and a person who guesses is a kind of soothsayer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nearer"
+    }
    }
   },
   {
@@ -295,6 +1086,58 @@
    "clue": {
     "text": "An archer enters farewell dance",
     "enumeration": "10"
+   },
+   "solution": "TARANTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 10,
+       "note": "to enter is to go in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farewell",
+       "at": 17,
+       "gives": "TARA",
+       "note": "ta-ra is an informal British goodbye"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "An",
+         "at": 0,
+         "gives": "AN",
+         "note": "this word is used just as it stands"
+        },
+        {
+         "words": "archer",
+         "at": 3,
+         "gives": "TELL",
+         "note": "William Tell is the Swiss bowman who shot an apple off his son's head"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowman makes his entrance at the last ball.",
+     "definitionFit": "It is a fast, whirling folk step from southern Italy, once said to cure a spider's bite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "farewell"
+    }
    }
   },
   {
@@ -308,6 +1151,49 @@
    "clue": {
     "text": "The way in, yes? Who cares?",
     "enumeration": "6"
+   },
+   "solution": "APATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who cares?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yes",
+       "at": 12,
+       "gives": "AY",
+       "note": "ay is another spelling of aye, meaning yes"
+      },
+      {
+       "words": "The way",
+       "at": 0,
+       "gives": "PATH",
+       "note": "a path is a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor checks that this is the entrance and gets a shrug in reply.",
+     "walkthrough": "'The way in' looks like an entrance; 'in' goes with 'yes' instead.",
+     "definitionFit": "'Who cares?' is what a person with no interest or concern would say."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -321,6 +1207,59 @@
    "clue": {
     "text": "Assertion lifting rule on eggs",
     "enumeration": "6"
+   },
+   "solution": "AVOWAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assertion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "lifting",
+       "at": 10,
+       "note": "lifting in a down entry means raising, so the letters are read from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 23,
+         "note": "on joins one piece on to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule",
+         "at": 18,
+         "gives": "LAW",
+         "note": "a law is a rule"
+        },
+        {
+         "words": "eggs",
+         "at": 26,
+         "gives": "OVA",
+         "note": "ova are egg cells in Latin and biology"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is claimed that the egg regulations are being scrapped.",
+     "definitionFit": "Both are an open declaration that something is so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lifting"
+    }
    }
   },
   {
@@ -334,6 +1273,60 @@
    "clue": {
     "text": "Green supporter coming back about one",
     "enumeration": "4"
+   },
+   "solution": "NAIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 16,
+         "note": "coming back means returning, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "supporter",
+         "at": 6,
+         "gives": "FAN",
+         "note": "a fan is a supporter of a team"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 34,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An environmentalist is changing their mind over one of the policies.",
+     "walkthrough": "'Green supporter' suggests an ecology voter; here the colour describes someone inexperienced.",
+     "definitionFit": "Both describe a person who is inexperienced and too trusting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
@@ -347,6 +1340,59 @@
    "clue": {
     "text": "Make reductions all round: snare one with wiles",
     "enumeration": "8"
+   },
+   "solution": "STRAITEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make reductions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "all round",
+       "at": 16,
+       "note": "turning all round faces the other way, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "snare",
+         "at": 27,
+         "gives": "NET",
+         "note": "a net is a snare for catching animals"
+        },
+        {
+         "words": "one",
+         "at": 33,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "wiles",
+         "at": 42,
+         "gives": "ARTS",
+         "note": "arts can mean cunning tricks, as in the black arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cut every price, and trap a customer with cunning.",
+     "walkthrough": "'All round' seems to finish the phrase before it, but it belongs to what follows the colon.",
+     "definitionFit": "An old sense of the verb is to narrow or restrict, and so to lessen; it survives in 'straitened circumstances'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -360,6 +1406,41 @@
    "clue": {
     "text": "A snare devised by 25",
     "enumeration": "6"
+   },
+   "solution": "ONEGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "devised by 25",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "ONE",
+       "note": "a can stand for a single one"
+      },
+      {
+       "words": "snare",
+       "at": 2,
+       "gives": "GIN",
+       "note": "a gin is a trap for catching animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person at 25 has invented a trap.",
+     "walkthrough": "25 is the entry at 25 across; solve that first and the definition points to a character of that writer's.",
+     "definitionFit": "Eugene, the bored hero of a famous Russian verse novel, was invented by the author at 25 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snare"
+    }
    }
   },
   {
@@ -373,6 +1454,48 @@
    "clue": {
     "text": "Writer for the family press, originally",
     "enumeration": "7"
+   },
+   "solution": "PUSHKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "originally",
+       "at": 29,
+       "note": "originally means at the start, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "press",
+       "at": 22,
+       "gives": "PUSH",
+       "note": "to press a button is to push it"
+      },
+      {
+       "words": "the family",
+       "at": 11,
+       "gives": "KIN",
+       "note": "kin are your family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author first worked for the newspapers his relatives owned.",
+     "walkthrough": "'The family press' sounds like a newspaper business; 'press' is a verb here. 'Originally' often asks for a first letter, but here it says which piece leads.",
+     "definitionFit": "Alexander, the Russian poet and novelist, is the author wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
    }
   },
   {
@@ -386,6 +1509,49 @@
    "clue": {
     "text": "Poison-swallowing woman becomes keener",
     "enumeration": "7"
+   },
+   "solution": "BANSHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keener",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 7,
+       "note": "to swallow something is to take it inside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poison",
+       "at": 0,
+       "gives": "BANE",
+       "note": "bane is an old word for poison, as in wolfsbane"
+      },
+      {
+       "words": "woman",
+       "at": 18,
+       "gives": "SHE",
+       "note": "she is the pronoun for a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady who drinks something toxic gets more enthusiastic.",
+     "walkthrough": "'Keener' looks like 'more eager'; it is a noun, someone who keens, or wails for the dead.",
+     "definitionFit": "To keen is to wail for the dead, and this spirit of Irish legend wails to warn of a death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keener"
+    }
    }
   }
  ]
