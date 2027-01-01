@@ -2636,6 +2636,31 @@ def check_promised(puzzle, froms, stand=()):
             f"the preamble means something else, add \"notAltered\": true to one entry"]
 
 
+#: A clue whose bracket says its own light goes in as a jumble: "A peony (letters mixed).", "(mixed) Interesting." A bare
+#: "(mixed)" after the words may be an anagram indicator, and "(11 with mixed 40)" is of other lights, so neither counts.
+LETTERS_MIXED = re.compile(r"(?i)\(\s*(?:the )?letters (?:mixed|jumbled|scrambled)\b[^()]*\)|^\s*\((?:mixed|jumbled)\b[^()]*\)")
+
+
+def check_said_mixed(puzzle, fill, froms, stand=(), skip=()):
+    """Answers given no `from` where the clue says the letters are mixed (LETTERS_MIXED) and they go in as no listed word, as
+    problems: nothing shows they are a jumble of anything (ONSILEIU for "A peony (letters mixed)", which is ONSELEIN, from
+    SELENION; its wrong I and the one in ABICICRA held each other up). In the Listeners of 1930-39 it fires on none of the 8 such
+    answers the paper's key gives, each of which has its `from`, and on 3 of the 4 a model filled, which have none.
+    `stand`: the entry ids the fill says go in as clued (its "notAltered"). `skip`: those not asked."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer = held_letters(puzzle, fill.get(eid) or "", normalise)
+        said = LETTERS_MIXED.search(entry["clue"].get("text") or "")
+        if said and answer and eid not in stand and eid not in skip and not dict(froms).get(eid) and answer not in wordplay._lexicon_words():
+            problems.append(
+                f"{eid}: the clue says {said[0]!r}, but {answer} gives no \"from\", so nothing shows it is a jumble of a word. Which word "
+                f"does the rest of the clue define, and has it just these letters, less any the clue says are missing? If so add it as "
+                f"\"from\". If no word has them, a crossing letter is wrong: find the word first, then reparse the crossing answers whose "
+                f"letters it lacks. If the clue means something else, add \"notAltered\": true to the entry")
+    return problems
+
+
 #: check_extra_letter asks when at least this many of a direction's altered answers are in no word list, and this share of
 #: them are a listed word and one letter more.
 MANY_UNLISTED, MOSTLY_EXTRA = 10, 0.85
@@ -3692,6 +3717,7 @@ def main():
     as_clued = {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")}
     rest += check_unaltered(judged, fill, froms, as_clued, {*aside, *unsolved})
     rest += check_promised(judged, froms, as_clued) if not unsolved else []
+    rest += check_said_mixed(judged, fill, froms, as_clued, {*aside, *unsolved, *provenance.printed_answers(puzzle)})
     rest += check_rows_read(judged, fill, froms, cells, [eid for eid, v in raw.items() if isinstance(v, dict) and v.get("rowsRead")])
     # asked of the puzzle itself: the copy judged has each line's words on its light, as if the page tied them
     rest += check_traded(puzzle, fill, froms, {eid: v["notTraded"] for eid, v in raw.items() if isinstance(v, dict) and v.get("notTraded")})

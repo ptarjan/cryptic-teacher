@@ -536,6 +536,17 @@ check("so is a count of answers to be jumbled", promised("Ten answers must be ju
 check("so is a count of the lights just named (Listener 3689)", promised("Six-letter radials read inwards, but eight of these must be stirred before entry."))
 check("an answer with its from passes", not promised(one_space, {"27-across": "TROCHE"}))
 check("notAltered lets a fill with none stand", not promised(one_space, stand={"27-across"}))
+# listener-49 ONSELEIN (SELENION), answered ONSILEIU, a jumble of no word, across the equally wrong ABICICRA.
+mixed_clue = lambda text, answer="ONSILEIU", froms=(), **kw: apply_solution.check_said_mixed(
+    {"entries": [{"number": 46, "direction": "across", "length": len(answer), "clue": {"text": text}}]}, {"46-across": answer}, froms, **kw)
+peony = "A peony (letters mixed)."
+check("a jumble the clue states is refused with no from", "gives no \"from\"" in "".join(mixed_clue(peony)))
+check("so is one whose clue opens with the word", mixed_clue("(mixed) Patagonian deity (Shaks.).", "SEBESOT"))
+check("the jumble with its from passes", not mixed_clue(peony, "ONSELEIN", {"46-across": "SELENION"}))
+check("notAltered lets the jumble stand", not mixed_clue(peony, stand={"46-across"}))
+check("a light left blank is not asked about its jumble", not mixed_clue(peony, skip={"46-across"}))
+check("a mixture of other lights is not one of this", not mixed_clue("(11 with mixed 40) Aries usually figures in them.", "ZODIACX"))
+check("nor is a bare indicator after the words", not mixed_clue("Here doctor's order short is met (mixed).", "UUM"))
 check("a clue that holds a jumble promises no altered answer", not promised(
     "Each clue contains a definition of the answer and a consecutive jumble of its letters."))
 check("a page with no preamble passes", not promised(""))
