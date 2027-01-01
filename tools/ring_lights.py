@@ -196,6 +196,35 @@ def read_so(squares, whole, rule):
     return squares in ways(whole, rule)
 
 
+#: Words that go round squares of their own, and how many words and letters the preamble gives each part: "Each face has to bear
+#: four four-lettered words arranged clockwise round the lightly shaded squares" (Listener 1405).
+ROUND_SHADED = re.compile(r"\beach\s+face\b[^.]*?\b([a-z]+)\s+([a-z]+)-letter(?:ed)?\s+words\s+arranged\s+clockwise\s+round\s+the\s+"
+                          r"(?:\w+\s+)?shaded\s+squares\b", re.IGNORECASE)
+
+
+def ringed(puzzle):
+    """{(x, y)} of the squares a light goes round and none goes through, on a page whose lights print no middle (`squares`
+    "light", no `centre`): the one square that the light's four, or eight, are all beside."""
+    rule, out = rule_of(puzzle), set()
+    if rule.get("squares") != "light" or "centre" in rule:
+        return out
+    for e in puzzle["entries"]:
+        at = groups.cells(e)
+        x, y = (sum(c[k] for c in at) // len(at) for k in (0, 1))
+        if set(at) in (set(ring(x, y)), set(ring(x, y, {"squares": "compass"}))):
+            out.add((x, y))
+    return out - {at for e in puzzle["entries"] for at in groups.cells(e)}
+
+
+def shaded_faults(puzzle):
+    """What is wrong where the preamble has the words go round the shaded squares: those are the middles of the lights, each and no other."""
+    if not ROUND_SHADED.search(puzzle.get("preamble") or ""):
+        return []
+    shaded, inside = {(m["x"], m["y"]) for m in puzzle.get("marked") or () if m.get("shaded")}, ringed(puzzle)
+    return [*(f"the preamble's words go round the shaded squares, and ({x}, {y}) is shaded with no light round it" for x, y in sorted(shaded - inside)),
+            *(f"the preamble's words go round the shaded squares, and ({x}, {y}), which a light goes round, is not shaded" for x, y in sorted(inside - shaded))]
+
+
 def light_faults(puzzle, e, name):
     """What is wrong with the squares of light `e`, whose printed number is `name`."""
     rule = rule_of(puzzle)

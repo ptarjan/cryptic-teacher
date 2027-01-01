@@ -6549,8 +6549,10 @@ def blank_line(puzzle, solid=()):
                 return f"held: no white cell in {what} {bare[0] + 1} of the cube"
         return None
     for axis, way, what, n in (("y", "down", "row", size["rows"]), ("x", "across", "column", size["cols"])):
-        lit = {e["position"][axis] + i for e in puzzle["entries"]
-               for i in range(e["length"] if e["direction"] == way else 1)}
+        # a light that lists its squares crosses the lines they are on, wherever its run from the first would have gone
+        lit = {c[axis] for e in puzzle["entries"] for c in e.get("cells") or ()}
+        lit |= {e["position"][axis] + i for e in puzzle["entries"] if not e.get("cells")
+                for i in range(e["length"] if e["direction"] == way else 1)}
         lit |= {c[axis] for light in puzzle.get("unclued") or () for c in light["cells"]}
         # the paper between or beside the diagrams of a grid in parts (numberedParts) is no part of any
         off = set(range(n)) if "numberedParts" in puzzle else annex.beyond(puzzle, axis)
@@ -12758,7 +12760,7 @@ def main(argv=None):
             return
         if parted:
             puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble, typed_forms.names_typed(forms_of.get(pid)),
-                                                          fgl.boxed_seen(pid))
+                                                          fgl.boxed_seen(pid), white)
             why = why and f"held: a grid in parts: {why}"
             if not why and (second or told):
                 why = "held: a grid in parts: a second clue at a light, or a fault told of the page, would be lost"

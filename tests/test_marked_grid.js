@@ -159,4 +159,9 @@ main(async () => {
   const box = element("grid").children[5];
   check(box.className.split(" ").includes("given") && !wears(box, "block") && given.last.includes(">K<") && !S.cells[1][2],
     "a printed letter in a square of no light is drawn, and nothing is typed there: " + box.className);
+  // So is a shaded one with nothing printed in it: the words of Listener 1405 go round such squares.
+  draw({ marked: [{ x: 2, y: 1, shaded: true }] });
+  const hollow = element("grid").children[5];
+  check(wears(hollow, "given") && wears(hollow, "shaded") && !wears(hollow, "block") && !hollow.innerHTML && !S.cells[1][2],
+    "a shaded square of no light is drawn shaded and empty: " + hollow.className);
 });

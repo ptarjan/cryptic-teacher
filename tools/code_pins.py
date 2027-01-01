@@ -1267,6 +1267,10 @@ STANDS = {
     # measured on kept results.
     "eea09d74306bf7c4": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
     "2f9a3eb98aacf14e": "60ee618e91e476d7",  # file_gale_listener's join_key
+    # Words round the shaded squares of a cube's net (ring_lights.ROUND_SHADED, Listener 1405): asked only of a typed page whose
+    # preamble has those words, and the check for an empty row reads a light's own squares. Reasoned, not measured on kept results.
+    "01628c4050a8cc1b": "b22c4cc87b63d312",  # the readKey: laptop_ocr.read_key, warm_first
+    "cd35f65d0ef9e19b": "60ee618e91e476d7",  # file_gale_listener's join_key
 }
 
 

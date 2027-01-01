@@ -2133,6 +2133,9 @@ tree.
   from entries, and a letter the setter gives the solver is `printed`.
   A square with `text` may be in no light, where bars or the grid's edge shut it in on
   all four sides (`shut_in`): it is drawn white and nothing is typed in it.
+  So may a `shaded` square that a light goes round, on a page whose lights print no number of theirs (`startHidden` `squares` `"light"`, Listener 1405):
+  it is drawn shaded and nothing is typed in it. Where the preamble has the words go "clockwise round the shaded squares", each light's
+  middle is a shaded square and no other square is one (`ring_lights.shaded_faults`).
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
   `"shaded": "unsure"` is one that may be shaded, where our picture of the page is too poor to say (Listener 3499): the app
   stripes it and says so. A reader types it `12 shaded?` in `tools/data/listener_marks_eye.tsv`, and a square one reader is

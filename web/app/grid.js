@@ -37,7 +37,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
 
   // Whether the puzzle in front has something to show at a square: a light's, or one with a print of its own (`blank` ruled in squares, `marked`, `startHidden`).
   const shown = (x, y) => !!(S.cells[y] && S.cells[y][x]) || !!(S.P.blank && S.P.blank[y][x] === "s")
-    || (S.P.marked || []).some((m) => m.text && !m.black && m.x === x && m.y === y) || !!((S.P.startHidden || (S.P.board && S.P.board.shape === "hex")) && S.P.squareLabels[y][x]);
+    || (S.P.marked || []).some((m) => (m.text || m.shaded) && !m.black && m.x === x && m.y === y) || !!((S.P.startHidden || (S.P.board && S.P.board.shape === "hex")) && S.P.squareLabels[y][x]);
 
   // What is marked in one square: a text, a line across it, a circle, a dot in the top right corner or the bottom left. Drawn as SVG, not a background, so
   // that it prints.
@@ -143,11 +143,12 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
           // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
           if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
-          // A white square in no light, shut in by bars, for what the page prints in it: there is nothing to type there.
-          const given = (S.P.marked || []).find((m) => m.text && !m.black && m.x === x && m.y === y);
+          // A white square in no light, shut in by bars, for what the page prints in it, or a shaded one that a light goes round: there is
+          // nothing to type there.
+          const given = (S.P.marked || []).find((m) => (m.text || m.shaded) && !m.black && m.x === x && m.y === y);
           if (given) {
             div.className = "cell given" + shadeClass(given.shaded);
-            div.innerHTML = `<span class="mark">${esc(given.text)}</span>`;
+            if (given.text) div.innerHTML = `<span class="mark">${esc(given.text)}</span>`;
             boxes[[x, y]] = div;
           }
           // The number a light goes round (`startHidden`) stands in a square of its own; a tap on it picks the light.

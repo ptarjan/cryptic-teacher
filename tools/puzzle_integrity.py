@@ -3006,7 +3006,8 @@ def check_extra_cells(puzzle, flags):
     """The squares that are not entries' own: `unclued` lights and `printed`
     letters; the `marked` squares, each a white one unless it says it is
     `black`, and then a black one with a `text`, or one in no light that is shut
-    in on all four sides (shut_in), for its `text`; and the `dotted` line
+    in on all four sides (shut_in), for its `text`, or a shaded one that a light
+    goes round (ring_lights.ringed); and the `dotted` line
     (dotted_faults). An unclued light lies on the board, one letter per square, no
     square twice, and agrees with every answered entry it crosses; one with
     no solution is unsolved, and only its squares are checked. One of a single
@@ -3056,7 +3057,8 @@ def check_extra_cells(puzzle, flags):
                 flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a black square"))
             if "text" not in m or {"shaded", "stroke", "circle", "dots"} & set(m):
                 flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
-        elif not inside or at not in letters and not ("text" in m and shut_in(puzzle, *at)):
+        elif not inside or at not in letters and not ("text" in m and shut_in(puzzle, *at)) and not (
+                set(m) == {"x", "y", "shaded"} and at in ring_lights.ringed(puzzle)):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
         if "split" in m and ("stroke" not in m or at not in letters or "text" in m):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is split, and has no stroke, no light or a text"))
@@ -3069,6 +3071,7 @@ def check_extra_cells(puzzle, flags):
         seen.add(at)
         if "text" in m and not str(m["text"] or "").strip():
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
+    flags.extend(("CELLS", pid, why) for why in ring_lights.shaded_faults(puzzle))
     if "dashedBars" in puzzle:
         flags.extend(("CELLS", pid, why) for why in dashed_faults(puzzle))
     if "dotted" in puzzle:

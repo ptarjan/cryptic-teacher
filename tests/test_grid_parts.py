@@ -31,7 +31,7 @@ THREE = "part 0 0 3 3 one | names\npart 4 0 3 3 two | names\npart 8 0 3 3 three 
 SPLIT = "# ACROSS\n" + "".join(f"- [{n}] p{n} : q{n} : r{n}\n" for n in "ABC") + "# DOWN\n" + "".join(f"- [{n}] p{n} : q{n} : r{n}\n" for n in "abc")
 
 
-def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second=None, boxed=frozenset()):
+def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second=None, boxed=frozenset(), blank=()):
     """(the puzzle, why) of a page two readers typed so; `second` {ending: text} is what the second one typed otherwise."""
     with tempfile.TemporaryDirectory() as tmp:
         stems = [Path(tmp, reader) for reader in "ab"]
@@ -48,7 +48,7 @@ def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second
         return None, why
     laid = {"id": "listener-9999", "number": 9999, "name": "Made up", "date": "2000-01-01", "source": {"url": "u"},
             "clues": {k: {"text": text, "enumeration": count} for k, (text, count) in (clues or {}).items()}}
-    puzzle, _, why = parted_pages.parted_page(fgl, laid, items or [], *got, preamble, boxed=boxed)
+    puzzle, _, why = parted_pages.parted_page(fgl, laid, items or [], *got, preamble, boxed=boxed, blank=blank)
     return puzzle, why
 
 
@@ -583,6 +583,53 @@ def test_a_frame_in_the_middle_of_a_part_is_in_no_light():
     unseen, why = page(FRAMED, "", parts, loose=loose)
     assert not why and len(unseen["entries"]) == 4 + 4 + 8 and "unclued" not in unseen
     assert "in a light" in page(FRAMED, "", parts, loose=loose, boxed=inside | {(0, 0)})[1]
+
+
+ROUND_SHADED = ("Each face has to bear four four-lettered words arranged clockwise round the lightly shaded squares. The link between word"
+                " and word and between face and face is by duplication of letters in adjoining squares.")
+
+
+def ringed_net(**changed):
+    """Listener 1405's net: four words round shaded squares on each face, and a hole of two squares by two in its middle."""
+    face = ["#.##.#", "..+b..", "#+.rb#", "#rb+.#", "..r...", "#.##.#"]
+    at = [(0, 0), (0, 6), (6, 6), (12, 6), (18, 6), (0, 12)]
+    grid, blank = [["#"] * 24 for _ in range(18)], [["o"] * 24 for _ in range(18)]
+    for x, y in at:
+        for j, i in ((j, i) for j in range(6) for i in range(6)):
+            grid[y + j][x + i], blank[y + j][x + i] = face[j][i], "s" if {i, j} <= {2, 3} else "."
+    asked = {"grid": "\n".join(map("".join, grid)) + "\n", "numbers": "", "preamble": ROUND_SHADED, "blank": list(map("".join, blank)),
+             "parts": "".join(f"part {x} {y} 6 6 F{n} | nothing\n" for n, (x, y) in enumerate(at, 1))
+             + "paper white\nclues loose\nsolid net\nedges and bars match\n",
+             "loose": "".join(f"- [{n}] Made up\n" for n in range(1, 25)), **changed}
+    return page(**asked)
+
+
+def test_words_go_round_the_shaded_squares_of_a_net():
+    p, why = ringed_net()
+    assert not why and len(p["entries"]) == len(p["offGrid"]) == 24, why
+    first = p["entries"][0]
+    assert [(c["x"], c["y"]) for c in first["cells"]] == [(1, 0), (2, 1), (1, 2), (0, 1)] and first["unnumbered"]
+    assert p["startHidden"] == {"squares": "light", "way": "clockwise"} and p["solid"] == "net" and p["edgesMatch"] == "bars"
+    # the shaded squares are the lights' middles: each of them, and no others
+    p["marked"] = [{"x": x + i, "y": y + j, "shaded": True} for q in p["numberedParts"] for x, y in [(q["x"], q["y"])] for j in (1, 4) for i in (1, 4)]
+    assert faults(p) == []
+    for marked, needle in ((p["marked"][1:], "(1, 1), which a light goes round, is not shaded"),
+                           ([*p["marked"], {"x": 1, "y": 0, "shaded": True}], "(1, 0) is shaded with no light round it"),
+                           ([*p["marked"], {"x": 2, "y": 2, "shaded": True}], "marked square (2, 2) is not a white square"),
+                           ([*p["marked"][1:], {"x": 1, "y": 1, "circle": True}], "marked square (1, 1) is not a white square")):
+        assert any(needle in why for why in faults({**p, "marked": marked})), (needle, faults({**p, "marked": marked}))
+    # a row is crossed by the squares the lights list, and by no others
+    assert typed.blank_line(p) is None
+    assert typed.blank_line({**p, "entries": p["entries"][1:]}) is None
+    assert "no white cell in row 1 " in typed.blank_line({**p, "entries": [e for e in p["entries"] if e["position"]["y"] > 0]})
+    for changed, needle in (
+            ({"blank": ()}, "no light goes through the open squares"),
+            ({"blank": ["s" * 24] * 18}, "seen to hold no letter, and in a light"),
+            ({"loose": "- [1] Made up\n"}, "not one for each of the 24 rings"),
+            ({"preamble": ROUND_SHADED.replace("four four", "three four")}, "the preamble gives it 3 words"),
+            ({"preamble": ROUND_SHADED.replace("four-lettered", "five-lettered")}, "words of 5 letters")):
+        p, why = ringed_net(**changed)
+        assert p is None and needle in why, (needle, why)
 
 
 if __name__ == "__main__":

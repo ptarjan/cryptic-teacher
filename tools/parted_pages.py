@@ -42,7 +42,9 @@ Every reader types the page's files alike:
                   those that share a name have none, and the page does not say which (no line then has "answers").
                   "unclued unnumbered": the lights whose first square prints no number have no clue (with "clues listed").
                   "solid net": the diagrams are the six faces of a cube laid out flat, and "edges match": the preamble has the
-                  squares either side of each edge of the folded cube hold the same ("edges and bars match": of each bar in a face too). "| some" after a name: a part that prints
+                  squares either side of each edge of the folded cube hold the same ("edges and bars match": of each bar in a face too).
+                  A net whose preamble has its words go "clockwise round the shaded squares" has a light round each such square
+                  (ringed_page): the shaded square is open in the .grid, and "clues loose". "| some" after a name: a part that prints
                   a number in a few squares. "| letters": a part where the page has entered letters of the answers in some squares (<id>.numbers has them).
                   "solid layers": the diagrams are the layers of a cube in order, and lights run through them too
                   (layered_page). No "clues" line then; "shut 2 0" is a thick side between the square in row 2, column 0 of the
@@ -66,6 +68,7 @@ import enumeration
 import grid_parts
 import groups
 import line_squares
+import ring_lights
 from barred_lights import length_of
 from grid_lights import read_grid
 
@@ -541,10 +544,61 @@ def squares_named(told, rows, names, lines, typed):
     return {**told, "parts": parts, "clues": "squares"}, items, None
 
 
-def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxed=frozenset()):
+#: The numbers a preamble spells out, in order.
+WORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+
+
+def ringed_middles(rows, parts):
+    """[(x, y)] of the squares with an open square on each of their four sides, all in the one part, and a bar on none."""
+    def side(x, y, sign):
+        return rows[y][x] in (sign, "+")
+    out = []
+    for p in parts:
+        for y in range(p["y"] + 1, p["y"] + p["rows"] - 1):
+            for x in range(p["x"] + 1, p["x"] + p["cols"] - 1):
+                if all(rows[v][u] != "#" for u, v in ((x, y), *ring_lights.ring(x, y, {"squares": "compass"}))) and not (
+                        side(x, y, "r") or side(x, y, "b") or side(x - 1, y, "r") or side(x, y - 1, "b")):
+                    out.append((x, y))
+    return sorted(out, key=lambda at: at[::-1])
+
+
+def ringed_page(fgl, laid, loose, told, rows, keys, preamble, shut):
+    """(the unsolved puzzle, {}, None) of a net whose words go clockwise round its shaded squares (ring_lights.ROUND_SHADED), or (None, (), why).
+    Its clues are named by no light, one for each; a square in no light is a shaded one or one of `shut`, {(y, x)}:
+    those seen boxed in, and those the page's agreed `blank` says hold no letter."""
+    many, long = (WORDS.index(n) + 1 if (n := said.lower()) in WORDS else 0 for said in ring_lights.ROUND_SHADED.search(preamble).groups())
+    if told["keys"].get("solid") != "net" or told["clues"] != "loose" or laid["clues"] or told["unclued"]:
+        return None, (), "words round the shaded squares want \"solid net\", \"clues loose\" and no clue at a light"
+    if long != 4:
+        return None, (), f"words of {long or 'no'} letters, and a shaded square has four squares beside it"
+    middles = ringed_middles(rows, told["parts"])
+    for p in told["parts"]:
+        if (n := sum(grid_parts.holds(p, y, x) for x, y in middles)) != many:
+            return None, (), f"{n} squares of {p['name']} have a ring of open ones, and the preamble gives it {many} words"
+    rings = [ring_lights.ring(x, y, {"squares": "compass"}) for x, y in middles]
+    lit = [at for ring in rings for at in ring]
+    if len(set(lit)) != len(lit) or set(lit) & set(middles):
+        return None, (), "two rings share a square, or one goes through a shaded square"
+    open_ = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"}
+    if stray := sorted(open_ - set(lit) - set(middles) - {(x, y) for y, x in shut}):
+        return None, (), f"no light goes through the open squares {stray[:4]}"
+    if both := sorted(set(lit) & {(x, y) for y, x in shut}):
+        return None, (), f"seen to hold no letter, and in a light: {both[:3]}"
+    if sum(line.get("answers", 1) for line in loose if not line.get("noAnswer")) != len(rings):
+        return None, (), f"the clue lines are not one for each of the {len(rings)} rings"
+    bars = [row.replace("#", ".") for row in rows]
+    entries = [{"number": n, "direction": "across", "position": {"x": ring[0][0], "y": ring[0][1]}, "length": long, "unnumbered": True,
+                "cells": [{"x": x, "y": y} for x, y in ring], "clue": {"lines": []}, "solution": None} for n, ring in enumerate(rings, 1)]
+    return {**fgl.build(laid, ["." * len(rows[0])] * len(rows)), **keys, "lightPaths": "line", "startHidden": {"squares": "light", "way": "clockwise"},
+            **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}), "entries": entries, "preamble": preamble,
+            "looseClues": True, "offGrid": loose}, {}, None
+
+
+def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxed=frozenset(), blank=()):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page of several diagrams, or (None, (), why). `laid`: the
     reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s;
-    `boxed` the squares seen framed on the page and in no light (fgl.boxed_seen), filed as unclued ones."""
+    `boxed` the squares seen framed on the page and in no light (fgl.boxed_seen), filed as unclued ones; `blank` the
+    rows of the page's agreed `blank`, whose "s" squares hold no letter (ringed_page)."""
     import reconstruct_grid as rg
     if told["keys"].get("solid") == "layers":
         return layered_page(fgl, laid, loose, told, rows, names, preamble, called or {}, boxed)
@@ -557,6 +611,9 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     keys, why = frame(rows, names, told)
     if why:
         return None, (), why
+    if ring_lights.ROUND_SHADED.search(preamble or ""):
+        no_letter = {(y, x) for y, row in enumerate(blank or ()) for x, ch in enumerate(row) if ch == "s"}
+        return ringed_page(fgl, laid, loose, told, rows, keys, preamble, {*boxed, *no_letter})
     size = {"cols": len(rows[0]), "rows": len(rows)}
     shape = {**keys, "dimensions": size, "entries": []}
     lines = printed_lines(laid["clues"], loose)
