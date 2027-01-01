@@ -3525,6 +3525,43 @@ def lines_by_edge(puzzle, edges):
     return None
 
 
+#: A preamble whose lights of one row or column share their end squares, with no bar between ("The third and fifth columns and
+#: rows each contain three overlapping entries", Listener 4321), and a light as such a page's clue lines name it, "7ac".
+OVERLAPPING = re.compile(r"\bcontains?\s+(?:[a-z]+|\d+)\s+overlapping\s+entries\b", re.IGNORECASE)
+NAMED_LIGHT = re.compile(r"\b(\d+)\s*(ac|dn)\b")
+
+
+def overlapping_puzzle(fgl, laid, rows, lines, numbers, preamble):
+    """(the unsolved `sharedLights` puzzle, {}, None) of an OVERLAPPING page with no clue of a light's own: its clue `lines`
+    name every light ("7ac"), and one that starts inside a run of open squares ends the light before it there, in the
+    square they share. Else (None, {}, why): every printed number starts a light the lines name, every run starts one, and all are of one length."""
+    import reconstruct_grid as rg
+    if laid["clues"]:
+        return None, {}, "overlapping entries, and clues of the lights' own"
+    at = {n: cell for cell, n in numbers.items()}
+    if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)):
+        return None, {}, "the printed numbers do not run 1, 2, 3 ... in reading order"
+    named = {(int(n), {"ac": "across", "dn": "down"}[way]) for line in lines for n, way in NAMED_LIGHT.findall(line["clue"]["text"])}
+    if odd := sorted({n for n, _ in named} ^ set(at)):
+        return None, {}, f"numbers the clue lines do not name, or the grid does not print: {odd}"
+    left, lights = set(named), {}
+    for (_, way), cells in rg.light_cells(rows).items():
+        heads = [k for k, cell in enumerate(cells) if (numbers.get(cell), way) in named]
+        if not heads or heads[0]:
+            return None, {}, f"the {way} run from {cells[0]} starts no light the clue lines name"
+        for k, end in zip(heads, [*heads[1:], len(cells) - 1]):
+            light = numbers[cells[k]], way
+            left.discard(light)
+            lights[light] = cells[k:end + 1]
+    if left or len({len(cells) for cells in lights.values()}) != 1:
+        return None, {}, f"lights of more than one length, or named and in no run: {sorted(left)}"
+    puzzle = fgl.build({**laid, "clues": {}}, rows)
+    puzzle["entries"] = [{"number": n, "direction": way, "position": {"x": cells[0][1], "y": cells[0][0]}, "length": len(cells),
+                          "clue": {"lines": []}, "solution": None} for (n, way), cells in sorted(lights.items(), key=lambda kv: (kv[0][1], kv[0][0]))]
+    puzzle.update({"preamble": preamble, "sharedLights": True, "looseClues": True, "offGrid": [dict(line) for line in lines]})
+    return puzzle, {}, None
+
+
 def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, seen=None, edges=None):
     """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose clue `lines` go where
     they fit, among lights it prints no number for: its numbers run 1, 2, 3 ... on light starts, each a clued light's, and
@@ -3539,6 +3576,8 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
     lines = counting_answers(lines, preamble)
     clues, given, usual, rest = laid["clues"], {}, {}, []
     lights = rg.light_cells(rows)
+    if OVERLAPPING.search(preamble or "") and set(numbers) - {cells[0] for cells in lights.values()}:
+        return overlapping_puzzle(fgl, laid, rows, lines, numbers, preamble)
     if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)) \
             or set(numbers) - {cells[0] for cells in lights.values()}:
         return None, {}, "the printed numbers do not run 1, 2, 3 ... each on a light's start"
@@ -3837,7 +3876,8 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
             why = (next(filter(None, (unclued_counts.loose_misfit(t, loose, sizes) for t in told)), None)
                    or numbered_fit(fgl, rows, {k: (c.get("text"), c.get("enumeration")) for k, c in laid["clues"].items()},
                                    to_usual, preamble,
-                                   groups={k: c["group"] for k, c in laid["clues"].items() if c.get("group")})
+                                   groups={k: c["group"] for k, c in laid["clues"].items() if c.get("group")},
+                                   boxed=fgl.boxed_seen(pid))
                    or unlike_ours(ours, rows, carried[0])[1])
     return puzzle, own, f"held: {re.sub('^(held|gate): ', '', why)}" if why else None
 
