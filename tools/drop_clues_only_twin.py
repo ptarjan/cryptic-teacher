@@ -116,7 +116,7 @@ def replayed(parent, commit, tree):
                       "--", "clues_only").split()
     out = []
     for path in added:
-        _, series, name = Path(path).parts
+        name, series = Path(path).name, Path(path).parent.name
         filed = [p for p in gitio.out("ls-tree", "-r", "--name-only", tree, "--", f"puzzles/{series}/").split()
                  if Path(p).name == name]
         if not filed:
