@@ -11,6 +11,7 @@ import sys
 import _calls
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import cube
+import file_typed_pages
 import puzzle_integrity
 import reel_boards
 import ring_lights
@@ -175,6 +176,23 @@ def test_a_number_with_a_small_letter():
     assert typed_boards.MARKED_NUMBER.fullmatch("13e")[1] == "13"
     for name in ("13ee", "e13", "13E"):
         assert not typed_boards.MARKED_NUMBER.fullmatch(name), name
+
+
+def test_a_table_beside_a_paragraph_is_no_difference_between_readers():
+    table = {"after": "as below.", "rows": [list("BOXIN"), list("GDAYC")], "boxed": True}
+    before, after = "Use a square, as below. BOXIN GDAYC Accents are ignored.", "Use a square, as below. Accents are ignored. B O X I N G D A Y C"
+    answers = {"one": {"preamble": before}, "two": {"preamble": after}, "three": {"clues": {}}}
+    out = file_typed_pages.untabled_answers(answers, table)
+    assert {out[name]["preamble"] for name in ("one", "two")} == {"Use a square, as below. Accents are ignored."}, out
+    assert out["three"] is answers["three"] and answers["one"]["preamble"] == before
+    other = {"preamble": "Use a square, as below. BOXIN GDAYS"}
+    assert file_typed_pages.untabled_answers({"one": other}, table)["one"] is other, "words that are not the table's stay"
+
+
+def test_a_count_that_ends_in_its_words_stays_in_the_clue():
+    for count in ("25: 4 words", "5, two words"):
+        assert file_typed_pages.in_the_words(("A familiar pair", count)) == (f"A familiar pair ({count})", None)
+    assert file_typed_pages.in_the_words(("A familiar pair", "25")) == ("A familiar pair", "25")
 
 
 if __name__ == "__main__":

@@ -1007,8 +1007,8 @@ def one_letter_apart(a, b):
                for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes())
 
 
-#: A number of words one reader keeps in the clue and one gives as its count, "(two words)", "(5, two words)" or "(2 words, 5)".
-WORDS_AS_COUNT = re.compile(r"(?:\d{1,2}\s*,\s*)?(?:two|three|four|five|six|seven|eight|[2-8]) words(?:\s*,\s*\d{1,2})?", re.IGNORECASE)
+#: A number of words one reader keeps in the clue and one gives as its count, "(two words)", "(5, two words)", "(2 words, 5)" or "(25: 4 words)".
+WORDS_AS_COUNT = re.compile(r"(?:\d{1,2}\s*[,:]\s*)?(?:two|three|four|five|six|seven|eight|[2-8]) words(?:\s*,\s*\d{1,2})?", re.IGNORECASE)
 
 
 def in_the_words(said):
@@ -9518,6 +9518,20 @@ def shape_values(readings):
     return out, None
 
 
+def untabled_answers(typed, table):
+    """The readers' answers `typed` ({name: answer}) with the cells of `table`, the page's `preambleTable` (one or a list),
+    taken out of each preamble that has them run on: readers put a boxed table before or after the paragraph beside it."""
+    import puzzle_integrity
+    out = {}
+    for name, answer in typed.items():
+        said = answer.get("preamble") or ""
+        for one in typed_forms.preamble_tables(table):
+            if run := puzzle_integrity.table_run(said, one):
+                said = f"{said[:run[0]].rstrip()} {said[run[1]:].lstrip()}".strip()
+        out[name] = answer if said == (answer.get("preamble") or "") else {**answer, "preamble": said}
+    return out
+
+
 def off_blank(puzzle):
     """Take the squares of the puzzle's `blank` out of its `unclued` lights and its `unnumberedRuns`: the grid's bars make a
     run of a hole the page prints white (Listener 4038), and it holds no letter. What is left of a light either side of a
@@ -11145,6 +11159,11 @@ def file_lists(args):
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
                  for p in sorted(args.boards.glob(f"*/listener-{number}.json"))}
+        if tables := outlined.get(f"listener-{number}", {}).get("preambleTable"):
+            agreed, why = shape_values({"preambleTable": tables})
+            if why:
+                return None, why
+            typed = untabled_answers(typed, agreed["preambleTable"])
         return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"))
     for number in args.listed:
         pid = f"listener-{number}"
@@ -11186,8 +11205,7 @@ def file_lists(args):
         elif not why:
             frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
             puzzle = {**frame, **body}
-            if args.lists:
-                why = laid(pid, puzzle)
+            why = laid(pid, puzzle)
         if not why:
             letter_uses.mark(puzzle)
             why, wrote = write_checked(fgl.TOOL, "listener", puzzle, args.file, dated)
