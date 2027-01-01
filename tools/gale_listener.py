@@ -95,7 +95,7 @@ HOME = Path(os.path.expanduser("~/.cache/gale_listener"))
 #: document (plan): each download of a document is stamped anew, so its
 #: copies hash apart. (Until 10-23 this was ~/.cache/gale_listener/files on
 #: the Mac, which the desktop's queue could not see: it planned no page.)
-SAVED = downloads.GALE_CROSSWORDS / "Listener"
+SAVED = downloads.page_folder(downloads.GALE_CROSSWORDS / "Listener")
 FETCHED = "Fetched"
 #: The Saturday Times' Listener pages (1991-2014, No 3,090 on), which
 #: tools/gale_fetch.py keeps apart from the magazine's (its

@@ -23,7 +23,7 @@ import filing
 from puzzle_io import puzzle_is_solved, read_puzzle_file
 from groups import entry_id
 
-CACHE = downloads.ROOT / "tls"
+CACHE = downloads.page_folder(downloads.ROOT / "tls")
 GENERATOR = "tools/tls_puzzles.py"  # the filer whose files these are (acquiredBy is kept)
 SOLUTION_LAG = 4
 LETTERS = re.compile(r"^[A-Z ]+$")

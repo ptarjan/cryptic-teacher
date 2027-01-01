@@ -110,6 +110,7 @@ import urllib.request
 from pathlib import Path
 
 import dir_cache
+import downloads
 import gale_docs
 import gale_log
 import hot_reload
@@ -219,9 +220,12 @@ ASIDE = "Set aside"
 FETCHED_DIR = f"{INBOX}/Fetched"
 #: The Listener's folder under GALE_ROOT.
 LISTENER = "Listener"
+#: The Listener's folder: on the media disk, or where this machine keeps it (local_config page_folders).
+LISTENER_DIR = (str(_kept) if (_kept := downloads.page_folder(downloads.GALE_CROSSWORDS / LISTENER)) !=
+                downloads.GALE_CROSSWORDS / LISTENER else f"{GALE_ROOT}/{LISTENER}")
 #: The Saturday Times' Listener articles (1991-2014): kept only, not laid out
 #: as an edition or a magazine page.
-TIMES_LISTENER_DIR = f"{GALE_ROOT}/{LISTENER}/Times/Fetched"
+TIMES_LISTENER_DIR = f"{LISTENER_DIR}/Times/Fetched"
 #: The Times Jumbo cryptic pages (gale_jumbo, 1997-2014): kept only, one
 #: GALE_<docId>.pdf each, for the desktop's reader.
 TIMES_JUMBO_DIR = f"{GALE_ROOT}/TimesJumbo/Fetched"
@@ -523,7 +527,9 @@ def fetched_dir(prod, kind=None, day=None):
         return FETCHED_DIR
     if kind == gale_docs.INDA_PRIZE_KIND:
         return f"{GALE_ROOT}/{gale_inbox.PRIZE.folder}/Fetched"
-    folder = LISTENER if prod == "LSNR" else (gale_inbox.other_of(prod, day) if day else gale_inbox.OTHERS[prod]).folder
+    if prod == "LSNR":
+        return f"{LISTENER_DIR}/Fetched"
+    folder = (gale_inbox.other_of(prod, day) if day else gale_inbox.OTHERS[prod]).folder
     return f"{GALE_ROOT}/{folder}/Fetched"
 
 

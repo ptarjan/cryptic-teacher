@@ -11,6 +11,10 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # downloads.page_folder / PAGE_FOLDERS (local_config page_folders): which copy of a file is opened on a machine that keeps
+    # some media folders itself, never what is in it. Reasoned: with no page_folders every path is what it was.
+    "bce8b4e928349a51": "9fe468dbcdfc6ac5",  # the readKey: laptop_ocr.read_key, warm_first
+    "6e26433b31aeca50": "c2fbbe14f5a7deaa",  # file_gale_listener's join_key
     # unclued_counts.loose_misfit counts the lights of five Listener pages by their preambles' own words (double clues but for
     # the perimeter, a quotation round the grid, answers entered as one letter, torn clues). Each needs a whole sentence of its page, and
     # only pages of loose clues come here. Reasoned, not measured on kept results.

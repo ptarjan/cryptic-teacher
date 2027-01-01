@@ -55,7 +55,7 @@ from groups import entry_id
 
 SERIES = "tls"
 CATEGORY = "TLS Crossword"
-CACHE = downloads.ROOT / "tls"
+CACHE = downloads.page_folder(downloads.ROOT / "tls")
 GENERATOR = "tools/tls_puzzles.py"
 LISTING = ("https://www.the-tls.com/wp-json/wp/v2/tls_articles?article_category=95&per_page=10"
            "&_fields=id,date,link,title,content")

@@ -22,7 +22,7 @@ import downloads
 import filing
 from groups import entry_id
 
-CACHE = downloads.ROOT / "tls"
+CACHE = downloads.page_folder(downloads.ROOT / "tls")
 GENERATOR = "tools/tls_puzzles.py"  # the filer whose files these are (acquiredBy is kept)
 SOLUTION_LAG = 4
 SCALE = 2

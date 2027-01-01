@@ -52,6 +52,28 @@ GALE_CROSSWORDS = ROOT.parent / "Gale crosswords"
 #: Where the Gale jobs' own small state is written and read back (the checklist page, the Mephisto docs.json):
 #: the local disk where jobs_root is set, so a job run every minute leaves the media drive alone.
 GALE_STATE = GALE_CROSSWORDS if JOBS_ROOT == ROOT or local_config.get("mac_host") else JOBS_ROOT / "gale"
+#: local_config page_folders: folders of the media disk kept on this machine, each a local directory
+#: whose path ends with the folder's own from the media disk's root. A folder this module or its
+#: reader names through page_folder is read and written there; a page file under any of them is read
+#: from there, else from the cache, else from the desktop's copy, and never from the media disk.
+PAGE_FOLDERS = [] if os.environ.get("CT_DOWNLOADS") else local_config.get("page_folders")
+
+
+def _in_page_folders(path):
+    """(the page_folders entry holding the media disk's `path`, `path` under it), else None."""
+    media, path = Path(os.path.abspath(ROOT.parent)), Path(os.path.abspath(path))
+    for entry in PAGE_FOLDERS:
+        parts = Path(entry).parts
+        starts = [i for i, part in enumerate(parts) if part in (ROOT.name, GALE_CROSSWORDS.name)]
+        if starts and path.is_relative_to(at := media.joinpath(*parts[starts[-1]:])):
+            return Path(entry), path.relative_to(at)
+    return None
+
+
+def page_folder(folder):
+    """Where the media folder `folder` is read and written: its own page_folders entry, else `folder`."""
+    at = _in_page_folders(folder) if PAGE_FOLDERS else None
+    return at[0] if at and not at[1].parts else folder
 #: The Gale docId in a puzzle's source.url: "docId=GALE%7CCS52504471" (a Times page) or ".../apps/doc/FQ4202731560/INDA"
 #: (the other archives' permalink); the page is GALE_<docId>.pdf in its paper's Fetched folder.
 GALE_DOC_ID = re.compile(r"(?:docId=GALE(?:%7C|\|)|/apps/doc/)([A-Z]{2}(?:[A-Z]{4})?\d{8,12})", re.IGNORECASE)
@@ -172,6 +194,14 @@ class MediaMissing(OSError):
 
     def __init__(self, path):
         super().__init__(errno.EHOSTDOWN, f"{ROOT}/.on-media-disk is missing: the media disk is not mounted", os.fspath(path))
+
+
+class PageWaiting(MediaMissing):
+    """A page file of a page_folders folder that neither this machine nor the desktop's copy can give now. A
+    MediaMissing, so its unit is deferred and tried again; the media disk is not read in its place."""
+
+    def __init__(self, path, why):
+        OSError.__init__(self, errno.EHOSTDOWN, f"page waiting: {why}", os.fspath(path))
 
 
 def lists_marker(root):
@@ -633,12 +663,48 @@ def _settle(src, dst, want):
     os.chmod(dst, SETTLED_MODE)
 
 
+def _page_file(src, here, dst):
+    """The page file `src` of a page_folders folder: `here` (its file in that folder), else its cached copy `dst`,
+    else the desktop's copy, cached. Never read off the media disk: PageWaiting where none of them can give it."""
+    for have in (here, dst):
+        try:
+            if have.stat().st_size:
+                if have == dst:
+                    os.utime(dst, ns=(time.time_ns(), dst.stat().st_mtime_ns))    # used now (_make_room)
+                return have
+        except FileNotFoundError:
+            pass
+    import tarfile
+
+    import saved_scans      # here: it imports this module
+    name = Path(os.path.abspath(src)).relative_to(os.path.abspath(ROOT.parent)).as_posix()
+    failed = _DESKTOP["failed"]
+    if failed is not None and time.monotonic() - failed < DESKTOP_RETRY:
+        raise PageWaiting(src, "the desktop could not be asked a moment ago")
+    try:
+        data = saved_scans.from_desktop([name], seconds=DESKTOP_SECONDS).get(name)
+    except (OSError, tarfile.TarError) as e:
+        _DESKTOP["failed"] = time.monotonic()
+        raise PageWaiting(src, f"the desktop can't be asked ({e})") from e
+    if not data:
+        os.stat(src)    # FileNotFoundError: there is no such page, rather than one to wait for
+        raise PageWaiting(src, "the desktop's copy has no such file")
+    if not _make_room(len(data)):
+        raise PageWaiting(src, "no room to keep it")
+    _put(dst, [data], time.time_ns())
+    os.chmod(dst, SETTLED_MODE)
+    _keeping(len(data))
+    return dst
+
+
 def _kept(src):
     """The current local copy of the media file `src`, made if need be; None when there is no room
     to keep one. FileNotFoundError when `src` is not there. A settled copy (_settle) is returned
     with nothing asked of the media disk; a new copy of a write-once file comes from the desktop's
     copy where it has it (_from_desktop)."""
     dst = _copy_path(src)
+    if PAGE_FOLDERS and Path(src).suffix.lower() in PAGE_SUFFIXES and (at := _in_page_folders(src)):
+        return _page_file(src, at[0] / at[1], dst)
     try:
         have = dst.stat()
     except FileNotFoundError:
@@ -671,7 +737,7 @@ def prefetch(srcs):
     wanted = []
     for src in srcs:
         dst = _copy_path(src)
-        if not on_media(src) or not _write_once(src) or dst.exists():
+        if not on_media(src) or not _write_once(src) or dst.exists() or PAGE_FOLDERS and _in_page_folders(src):
             continue
         try:
             wanted.append((src, dst, os.stat(src)))
@@ -762,6 +828,13 @@ def _defer_on_media_missing(prev):
             except Exception:
                 pass
             os._exit(DEFERRED_RC)
+        if isinstance(value, PageWaiting):
+            print(f"deferred: {value.strerror} ({value.filename})", file=sys.stderr, flush=True)
+            try:
+                sys.stdout.flush()
+            except Exception:
+                pass
+            os._exit(DEFERRED_RC)
         if isinstance(value, MediaMissing) or (isinstance(value, OSError) and media_down(value)):
             where = getattr(value, "filename", None) or ROOT
             print(f"deferred: media disk not mounted ({where}) -- {STOP_NOW}", file=sys.stderr, flush=True)
@@ -845,30 +918,30 @@ GALE_LEDGER = ledger("filed-gale.jsonl")
 ARCHIVE_ORG_SOURCE = JOBS_ROOT / "archiveorg-source"
 # Trove (National Library of Australia) articles, <article id>/, and the
 # clue-column crops of each scan (tools/fetch_trove.py).
-TROVE = ROOT / "trove"
-TROVE_CLUES = ROOT / "trove-clues"
+TROVE = page_folder(ROOT / "trove")
+TROVE_CLUES = page_folder(ROOT / "trove-clues")
 # Borrowed and public archive.org book text, <identifier>.txt
 # (tools/borrow_book_texts.py, tools/acquire_book.py).
-IA_BOOKS = ROOT / "ia-books"
+IA_BOOKS = page_folder(ROOT / "ia-books")
 # A book leaf that reprints a held puzzle: <held id>/<identifier>-<position>.txt.
-BOOK_REPRINTS = ROOT / "book-reprints"
+BOOK_REPRINTS = page_folder(ROOT / "book-reprints")
 # tools/acquire_book.py's per-book report and public text layer.
-IA_ACQUIRE = ROOT / "ia-acquire"
+IA_ACQUIRE = page_folder(ROOT / "ia-acquire")
 # The standing source-discovery job's ledger (probes.jsonl), found.json, leads.jsonl and saved
 # pages (tools/source_discovery.py, tools/source_probes.py). About 16 MB, locked and appended to all
 # through a run, so it stays on the local disk and off the media share.
 SOURCE_DISCOVERY = Path.home() / ".cache" / "source-discovery"
 # YouTube solve-along subtitles, <channel>/subs/*.vtt (tools/ctc_transcripts.py).
-YOUTUBE = ROOT / "youtube"
+YOUTUBE = page_folder(ROOT / "youtube")
 FT_PDF = JOBS_ROOT / "ft-pdf"
-GENIUS = ROOT / "genius"
+GENIUS = page_folder(ROOT / "genius")
 #: anagrammer.com's dated clue/answer pages, gzipped, <id>/<date>.html.gz, with manifest.jsonl and lists/
 #: (tools/fetch_anagrammer.py).
-ANAGRAMMER = ROOT / "anagrammer"
+ANAGRAMMER = page_folder(ROOT / "anagrammer")
 #: The Cryptonite clue dataset, cryptonite.zip, its jsonl files and the parse of them (tools/file_cryptonite.py).
-CRYPTONITE = ROOT / "cryptonite"
-LISTENER = ROOT / "listener"
-ANDLIT_AZED = ROOT / "andlit-azed"
+CRYPTONITE = page_folder(ROOT / "cryptonite")
+LISTENER = page_folder(ROOT / "listener")
+ANDLIT_AZED = page_folder(ROOT / "andlit-azed")
 TELEGRAPH = JOBS_ROOT / "telegraph-source"
 TIMES_FEED = JOBS_ROOT / "times-feed"
 TIMES_LISTING = JOBS_ROOT / "times-listing"
@@ -878,18 +951,18 @@ GEORGEHO = JOBS_ROOT / "georgeho"
 # times-for-the-times' old LiveJournal posts the WordPress blog never got,
 # html/<post id>.html, and their parsed.jsonl/grids.jsonl
 # (tools/file_livejournal_puzzles.py).
-LIVEJOURNAL = ROOT / "livejournal"
+LIVEJOURNAL = page_folder(ROOT / "livejournal")
 # The Nation's puzzle pages, html/<slug>.html, and the sitemap's list of them
 # (tools/fetch_nation.py).
-NATION = ROOT / "nation"
+NATION = page_folder(ROOT / "nation")
 # archive.org scans of The Nation 1943-2011 (collection pub_nation) and of the Azed
 # reprints in SUNDAY (Digital Library of India): <item>/leaf_NNNN.jpg + djvu.txt, for
 # image reading (tools/scan_fetch.py).
 NATION_SCANS = ROOT / "nation-scans"
-AZED_SCANS = ROOT / "azed-scans"
+AZED_SCANS = page_folder(ROOT / "azed-scans")
 # Wayback snapshots of private-eye.co.uk's crossword page, <timestamp>.html,
 # and the CDX listing of them (tools/privateeye_wayback.py).
-PRIVATE_EYE_WAYBACK = ROOT / "privateeye-wayback"
+PRIVATE_EYE_WAYBACK = page_folder(ROOT / "privateeye-wayback")
 # tools/cross_validate.py's per-source report, <source>.jsonl.
 CROSS_VALIDATE = JOBS_ROOT / "cross-validate"
 # Blog posts fetched ahead of an annotate run, in blog_post.py's shape

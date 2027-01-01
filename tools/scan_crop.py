@@ -552,7 +552,7 @@ def gale_pdf(puzzle):
         names.append(f"{puzzle['date']} GALE_{doc}.pdf")  # gale_listener saves a day's page under its date
     for folder in folders:
         for name in names:
-            path = downloads.GALE_CROSSWORDS / folder / "Fetched" / name
+            path = downloads.page_folder(downloads.GALE_CROSSWORDS / folder) / "Fetched" / name
             try:
                 if path.is_file():
                     return path
@@ -844,7 +844,7 @@ def source_held(pid, cache=None, local=None):
                 return (cache / marker["edition"] / name).is_file()
             series = pid.rsplit("-", 1)[0]
             folders = [GALE_FOLDERS[series]] if series in GALE_FOLDERS else list(dict.fromkeys(GALE_FOLDERS.values()))
-            return any((downloads.GALE_CROSSWORDS / f / "Fetched" / name).is_file() for f in folders)
+            return any((downloads.page_folder(downloads.GALE_CROSSWORDS / f) / "Fetched" / name).is_file() for f in folders)
         held = json.loads((d / f"{pid}.json").read_text())  # a reading's window of a leaf (_reading_crop)
         return (cache / held["edition"] / f"leaf_{held['leaf']:04d}.jpg").is_file()
     except (OSError, ValueError, KeyError, TypeError):

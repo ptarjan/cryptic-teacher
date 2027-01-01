@@ -30,6 +30,11 @@ pile_feed is the desktop's folder of its reader's daily event files, "D:/..." (t
 desktop_media_copy is the desktop's copy of the media disk, "<container>:<folder>" (tools/saved_scans.py copies a scan
 this machine lacks from it, and downloads asks it for a page before the media disk).
 
+page_folders says where page files are (downloads.PAGE_FOLDERS): the folders of the media disk this machine keeps on
+its own disk, each a local directory whose path ends with the folder's own from the media disk's root
+(".../cryptic-setter-data/listener", ".../Gale crosswords/Listener"). Their page files are never read off the media
+disk: what the folder and the cache lack is fetched from desktop_media_copy, and waits while that can't be asked.
+
 media_copies_gb is the gigabytes of media files this machine keeps on its own disk (downloads.local_copy): a copy
 goes only to make room, and a settled page or Trove article is not asked of the media disk again. 0 keeps the
 small, day-long cache.
@@ -67,6 +72,7 @@ DEFAULTS = {
     "pile_feed": "",
     "desktop_media_copy": "",
     "media_copies_gb": 0,
+    "page_folders": [],
     "ledger_root": "",
     "desktop_ledger_mirror": "",
     "small_footprint": False,
