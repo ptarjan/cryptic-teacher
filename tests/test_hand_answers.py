@@ -376,6 +376,18 @@ check("where every clue line has its light, the lights left over have none (List
 for name, lines in (("a line with no light", {"1-across": 1}), ("a line named twice", {"1-across": 1, "2-down": 1}),
                     ("a line the page has not", {"1-across": 1, "2-down": 2, "1-down": 3})):
     check(f"{name} is refused", "--lines does not name" in through(spare, lines))
+both = copy.deepcopy(spare)
+both["offGrid"][0]["bothWays"] = True
+check("a line read both ways in its word square has an across and a down light (Listener 1068)",
+      H.lines_fault(both, {"1-across": 1, "1-down": 1, "2-down": 2}) is None)
+check("any other line has one", H.lines_fault(spare, {"1-across": 1, "1-down": 1, "2-down": 2}))
+check("and it has neither one alone nor two the same way", H.lines_fault(both, {"1-across": 1, "2-down": 2})
+      and H.lines_fault(both, {"1-down": 1, "2-down": 1, "1-across": 2}))
+
+# A square no clue answers and the print fills, as the centres of a solid's faces, is read as the print has it
+centred = {**blank, "unclued": [{"number": 9, "direction": "across", "position": {"x": 1, "y": 1}, "length": 1}]}
+check("an unclued square's letter is read (Listener 1757)", H.typed_grid(centred, sheet(("CAT", "OXE", "W#A")))[1] is None)
+check("and no block is taken there", H.typed_grid(centred, sheet())[1] is not None)
 
 # Several lights answer one clue line (Listener 2534): the print's answers make the line's anew, in the order it is filed in
 several = {"entries": [{"number": n, "direction": "across", "clue": {"lines": [1]}, "solution": w} for n, w in ((1, "CAT"), (2, "DELAMARE"))],

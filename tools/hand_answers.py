@@ -776,7 +776,8 @@ def typed_grid(puzzle, grids):
         dark = sorted({(y + 1, x + 1) for e in puzzle["entries"] for x, y in squares(e) if rows[y][x] == "#"}
                       - {(y + 1, x + 1) for x, y in left_empty(puzzle)})
         return (None, f"a block typed in a light, row and column {dark[0]}") if dark else (rows, None)
-    if any(e.get("cells") for e in puzzle["entries"]):    # a light that runs from layer to layer, or bends
+    # a light that runs from layer to layer, or bends, or squares the print fills and no clue answers (a solid's centres, Listener 1757)
+    if puzzle.get("unclued") or any(e.get("cells") for e in puzzle["entries"]):
         lit = lit_squares(puzzle)
         want = ["".join("." if (x, y) in lit else "#" for x in range(puzzle["dimensions"]["cols"]))
                 for y in range(puzzle["dimensions"]["rows"])]
@@ -1034,6 +1035,21 @@ def alter(puzzle, was, altered):
     return "; ".join(why for _, _, why in flags) or None
 
 
+def lines_fault(puzzle, told):
+    """Why `told` ({entry id: clue line}) does not give the lights of a loose-clued `puzzle` their lines, or None: each light without a clue
+    of its own names one line, and no two the same. Where every line has its light, the lights left over have no clue. A line whose word is
+    read both ways in its word square (`bothWays`, Listener 1068) has two lights, one across and one down."""
+    lined = {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})}
+    items = {int(cid.split("-")[0]): item for cid, item in groups.off_grid(puzzle)}
+    of = {}
+    for lid, line in told.items():
+        of.setdefault(line, []).append(lid.split("-")[1])
+    alone = all(sorted(ways) == ["across", "down"] if (items.get(line) or {}).get("bothWays") else len(ways) == 1 for line, ways in of.items())
+    whole = set(told) == lined and set(of) <= set(items) or set(told) < lined and set(of) == set(items)
+    return None if puzzle.get("looseClues") and whole and alone else \
+        "--lines does not name one clue line of its own for each light of a loose-clued puzzle"
+
+
 #: A preamble whose outer squares no clue answers.
 UNCLUED_RIM = re.compile(r"\bunclued\s+perimeter\b", re.I)
 #: One that has some answers entered from their far end.
@@ -1212,11 +1228,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             fill_ = {lid: {"answer": word} for lid, word in answers.items()} | {
                 cid: {"answer": run, **({"from": told[cid]} if run != told[cid] else {})} for cid, run in entered.items()}
         elif told:
-            # A light with a clue of its own answers no line. Where every line has its light, the lights left over have no clue.
-            lined = {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})}
-            lines = {int(cid.split("-")[0]) for cid, _ in groups.off_grid(puzzle)}
-            if not (set(told) == lined and set(told.values()) <= lines or set(told) < lined and set(told.values()) == lines) or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
-                out["refused"].append((pid, "--lines does not name one clue line of its own for each light of a loose-clued puzzle"))
+            if why := lines_fault(puzzle, told):
+                out["refused"].append((pid, why))
                 continue
             fill_ = {lid: {"answer": word, **({"line": told[lid]} if lid in told else {}),
                            **({"from": mine[lid]["from"]} if lid in mine else {})} for lid, word in answers.items()}
