@@ -305,6 +305,10 @@ OPEN_WAYS = {
                "from square to touching square, aslant too, none twice and never over a square a letter is printed in, and ends in a "
                "square touching the next number, or on that number where no clue has it. A line whose label names two lights (1A/40D: 1 across and 40 down, between the "
                "bars) has half of its answer in each, either half first. No path is asked for.",
+    "bends": "Each answer starts in a numbered square, runs straight in one of the eight directions, turns once, and runs straight on to end in a "
+             "numbered square, over no square twice. The preamble gives the first clue's start. The answers make one chain: each starts in the square where "
+             "the one before it ends. The list is not in the chain's order, and its own numbers are not the squares'. Every number "
+             "is the start or the finish of some answer.",
     "spiral": "The Along answers, end to end in the order of their clues, are one spiral over the whole grid, from a corner in to the "
               "middle or out from there. Each Athwart number goes straight in from the edge across the coils, as far as its answer has "
               "letters and no further than where the spiral turns to run beside it; an answer with two numbers goes on at the second. The "

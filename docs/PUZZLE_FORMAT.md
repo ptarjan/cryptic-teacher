@@ -886,6 +886,11 @@ and U a down one, as the preamble has to say, and a first number with no letter 
 the solver's bars as `solvedBars` beside `way`, in the form of `bars`; the lights between them, numbered as usual, have the printed numbers, are each
 named by a clue, and hold the parts of every answer (`barred_lights.joined_faults`).
 
+`{"way": "bends"}` (Listener 1430): "every light changes direction once and only once", "Numbers in the diagram indicate where lights start and
+finish", and "The last letter of each light is the initial letter of the next one"; the preamble has to say all three, and at which number the first clue
+begins. The list is in no order, so a line's `label` says nothing of its start, and each solved line states its `path`: two straight runs, from a
+number to a number. The lines make one chain from the first, every number is an end of one and every letter on one; the proof pays for the chain's
+order and for each line's choice of bent ways from where the one before ends (`open_grid.bend_faults`).
 `{"way": "spiral"}` (Listener 3902): the clues are in two lists, `Along` with no numbers and `Athwart` with them, and the preamble says
 that the Along entries fill the whole grid. Those, end to end in the order of their clues, are one spiral over all its squares, which
 code checks. An Athwart answer goes straight in from the edge across the coils, one of two numbers ("1, 9") twice, and the numbers go

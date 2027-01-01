@@ -1149,6 +1149,41 @@ def test_two_lines_make_each_body_between_them():
     assert "`partSquares` is of" in open_grid.part_page_faults(page(openGrid={"way": "cardinal", "partSquares": words}))[0]
 
 
+def test_each_light_bends_once_and_ends_where_the_next_begins():
+    """Listener 1430: a chain of lights from number to number, each with one bend, in a list of no order."""
+    said = ("Every light changes direction once and only once. The last letter of each light is the initial letter of the next one. Numbers in the "
+            "diagram indicate where lights start and finish. Clues are not in order, except the first one which begins at square 1.")
+    laid = [("CAT", "0,0 1,0 2,1"), ("ELK", "1,2 0,1 1,1"), ("TOE", "2,1 2,2 1,2")]
+
+    def page(laid=laid, rows=((0, "CA"), (0, "LKT"), (1, "EO")), **change):
+        return {"preamble": said, "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "bends"},
+                "squareLabels": [["1", "", ""], ["", "4", "2"], ["", "3", ""]],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": x, "y": y}, "length": len(row), "clue": {"lines": []},
+                             **({"solution": row} if laid else {})} for y, (x, row) in enumerate(rows)],
+                "offGrid": [{"label": str(k), "clue": {"text": "x"}, "solution": word, "path": path} for k, (word, path) in enumerate(laid, 1)]
+                or [{"label": "1", "clue": {"text": "x"}}], **change}
+
+    def wrong(p):
+        return [why for why in open_grid.faults(p) if "openGrid bends" in why]
+    assert open_grid.faults(page(laid=())) == [] == wrong(page())
+    assert any("too few to prove" in why for why in open_grid.faults(page()))       # three short words prove nothing
+    for words in ("once and only once", "start and finish", "the initial letter of"):
+        assert "the preamble does not say that" in wrong(page(laid=(), preamble=said.replace(words, "")))[0]
+    assert "at which printed number" in wrong(page(laid=(), preamble=said.replace("square 1", "square 9")))[0]
+    assert "takes no `stops`" in "".join(open_grid.faults(page(laid=(), openGrid={"way": "bends", "stops": True})))
+    assert "starts at 2, and the preamble has it start at 1" in wrong(page(laid=[laid[2], laid[0], laid[1]]))[0]
+    assert "no one chain" in wrong(page(laid=laid[:2]))[0]
+    assert "with one bend" in wrong(page(laid=[laid[0], ("KTO", "1,1 2,1 2,2"), laid[2]]))[0]       # it ends at no number
+    assert "does not read along" in wrong(page(laid=[laid[0], ("EEK", laid[1][1]), laid[2]]))[0]
+    assert "no line runs through 2,0" in wrong(page(rows=((0, "CAB"), (0, "LKT"), (1, "EO"))))[0]
+    assert "no line starts or finishes at 5" in wrong(page(squareLabels=[["1", "5", ""], ["", "4", "2"], ["", "3", ""]]))[0]
+    size = (3, 3)
+    assert sorted(open_grid.bent_once((0, 0), 3, {(2, 1)}, size)) == [[(0, 0), (1, 0), (2, 1)], [(0, 0), (1, 1), (2, 1)]]
+    assert open_grid.bent_once((0, 0), 3, {(2, 2)}, size) == []       # straight on is no bend
+    assert open_grid.one_trail([(1, 2), (2, 1), (1, 3)], 1) and not open_grid.one_trail([(1, 2), (3, 4)], 1)
+    assert not open_grid.one_trail([(1, 2), (3, 4), (4, 3)], 1)
+
+
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():
     p = starred(*COLUMNS)
     p["offGrid"][8]["heading"] = "Set B"

@@ -939,6 +939,10 @@ STANDS = {
     # "6,-3" is taken, which was refused before. So no kept read or join changes. Reasoned, not measured on kept results.
     "2c11ec2bc7b70469": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "123139a691035ce1": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # openGrid's way `bends` (open_grid.bend_faults, listener-1430): asked only of a puzzle with that way, which a typed page alone files, after
+    # its page is read. So no kept read or join changes. Reasoned, not measured on kept results.
+    "901ebf51445c852c": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "54e91dd4ec380d9e": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

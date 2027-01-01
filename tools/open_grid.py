@@ -41,14 +41,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", label_squares.WAY)
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", label_squares.WAY, "bends")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral", "bends")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -2627,6 +2627,94 @@ def split_faults(puzzle, letters):
                 for one in taken.get(((x, y), 0), ()) for other in taken.get(((x, y), 1), ()))]
 
 
+#: What a `bends` page says of its lights (Listener 1430), each of which the proof of its fill rests on.
+BEND_WORDS = {
+    "each light bends once": re.compile(r"\bevery\s+light\s+changes\s+direction\s+once\s+and\s+only\s+once\b", re.I),
+    "its numbers are where lights start and finish": re.compile(
+        r"\bnumbers\s+in\s+the\s+diagram\s+indicate\s+where\s+lights\s+start\s+and\s+finish\b", re.I),
+    "each light ends on the first letter of the next": re.compile(
+        r"\bthe\s+last\s+letter\s+of\s+each\s+light\s+is\s+the\s+initial\s+letter\s+of\s+the\s+next\s+one\b", re.I)}
+#: And the one square it gives: where its first clue's light starts.
+BEND_FIRST = re.compile(r"\bclues\s+are\s+not\s+in\s+order,\s+except\s+the\s+first\s+one\s+which\s+begins\s+at\s+square\s+(\d+)\b", re.I)
+
+
+def bent_once(start, n, ends, size):
+    """Each way `n` letters run from the square `start`, straight in one of the eight directions and then straight in another, over no square
+    twice, to one of the squares `ends`."""
+    out = []
+    for first in STEPS:
+        for then in STEPS:
+            for at in range(1, n - 1) if first != then else ():
+                run = [start]
+                for k in range(1, n):
+                    run.append(moved(run[-1], first if k <= at else then))
+                if run[-1] in ends and len(set(run)) == n and all(inside(sq, size) for sq in run):
+                    out.append(run)
+    return out
+
+
+def one_trail(steps, start):
+    """Whether the `steps` [(from, to)], each taken once, can be walked one after another from `start`."""
+    if not steps:
+        return True
+    over = Counter(a for a, _ in steps)
+    over.subtract(b for _, b in steps)
+    met, todo = {start}, [start]
+    while todo:
+        here = todo.pop()
+        new = {b for a, b in steps if a == here} - met
+        met |= new
+        todo += new
+    uneven = {sq: n for sq, n in over.items() if n}
+    return all(a in met for a, _ in steps) and (not uneven or uneven.get(start) == 1 and sorted(uneven.values()) == [-1, 1])
+
+
+def bend_faults(puzzle):
+    """What is wrong with a `bends` page (Listener 1430), solved or not: its preamble says BEND_WORDS, and at which printed number its first
+    clue's light starts. Once solved, each line's `path` is one of bent_once between two numbers; the lines make one chain from the first, each
+    starting in the square where the one before ends; every number is an end of a line and every letter on one. The list's order says nothing of
+    the chain, so the proof (unproved) pays for it, and for which of its bent ways each line took from where the one before left it."""
+    preamble, names = preamble_grants.stated(puzzle), puzzle["squareLabels"]
+    if lost := [said for said, words in BEND_WORDS.items() if not words.search(preamble)]:
+        return [f"openGrid bends: the preamble does not say that {lost[0]}"]
+    if isinstance(puzzle["openGrid"], dict) and (odd := sorted(set(puzzle["openGrid"]) - {"way"})):
+        return [f"openGrid bends: takes no `{odd[0]}`"]
+    ends = {(x, y): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
+    first = BEND_FIRST.search(preamble)
+    begin = [sq for sq, name in ends.items() if first and name == first[1]]
+    if len(begin) != 1:
+        return ["openGrid bends: the preamble does not say at which printed number the first clue's light starts"]
+    lines = [item for _, item in off_grid(puzzle)]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for item in lines):
+        return []
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid, own = [], [], [], []
+    for k, item in enumerate(lines, 1):
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        ways = bent_once(run[0], len(word), ends, size) if run and run[0] in ends else []
+        if run not in ways:
+            out.append(f"openGrid bends: line {k}: {word or 'no answer'} does not run from a number to a number with one bend, by its `path`")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid bends: line {k}: {word} does not read along its `path`")
+        else:
+            called.append(f"line {k} {word}")
+            laid.append(run)
+            own.append(log2(len(ways)))
+    if out:
+        return out
+    if laid[0][0] != begin[0]:
+        out.append(f"openGrid bends: the first line starts at {ends[laid[0][0]]}, and the preamble has it start at {first[1]}")
+    if not one_trail([(run[0], run[-1]) for run in laid[1:]], laid[0][-1]):
+        out.append("openGrid bends: the lines make no one chain from the first, each starting where the one before ends")
+    if spare := [name for sq, name in ends.items() if not any(sq in (run[0], run[-1]) for run in laid)]:
+        out.append(f"openGrid bends: no line starts or finishes at {', '.join(spare[:5])}")
+    if bare := sorted(letters.keys() - {sq for run in laid for sq in run}):
+        out.append(f"openGrid bends: no line runs through {bare[0][0]},{bare[0][1]}, whose letter nothing shows")
+    return out or unproved(called, laid, sum(own) + log2(factorial(len(laid) - 1)), own)
+
+
 def pieces_taken(letters, run, answer):
     """How `answer` reads along just the squares `run`, each time as [(square, from, to)], the letters it takes of each: the one
     of a square of one letter, and one or more in a row of a square of several."""
@@ -2903,6 +2991,8 @@ def faults(puzzle):
         return out + plain_faults(puzzle)
     if way_of(puzzle) == label_squares.WAY:
         return out or coordinate_faults(puzzle)
+    if way_of(puzzle) == "bends":
+        return out or bend_faults(puzzle)
     if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):
         return out or diagram_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
