@@ -1360,6 +1360,9 @@ STANDS = {
     # a headed list's answers are held to go end to end round its circles; no scan reads that rule
     "06a58af7f179e293": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
     "00bc99524310bf11": "e5856e5e5eb60375",  # file_gale_listener's join_key
+    # two answers of a line are held to read apart in order of number; no scan reads that rule
+    "0d42ad50ab204fc6": "8f6697c3e48c19ff",  # the readKey: laptop_ocr.read_key, warm_first
+    "d35f840c953031b6": "e5856e5e5eb60375",  # file_gale_listener's join_key
 }
 
 

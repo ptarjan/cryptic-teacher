@@ -961,6 +961,9 @@ Where it says "the answers are clued in ... successive pairs" and each clue has 
 Where the preamble says that every clue is "two clues side by side to two intersecting lights" (Listener 2778: `open_grid.crossed_pairs`,
 no key), a line's `solution` is its two answers end to end as the clue has them, cut by the two counts it prints, one annotation does for
 both, and one of them reads across and the other down through a square they share.
+Where the preamble says "the answers are clued in numerically successive pairs" (Listener 3575: `open_grid.successive_pairs`, an `either` page that prints no
+count and no number), a line's `solution` is its two answers, that of the lower number first: some cut leaves two words that each read across or down, every
+answer of the list begins later in reading order than the one before, and in a diagram of "180-degree symmetry" the lights are the same turned.
 `{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042), but for a
 top row and a left column that `bars` cut off along their whole length (3683), whose squares are typed as the grid's, `#` where
 they would meet; where the preamble grants `fullSquares`, a square may take two letters that lines read both ways: a line

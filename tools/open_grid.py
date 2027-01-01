@@ -827,6 +827,45 @@ def pair_fault(puzzle, letters, item):
         f"{answer[:counts[0]]} and {answer[counts[0]:]} do not read one across and one down through a square they share")
 
 
+#: The lights of the finished diagram are the same upside down (Listener 3575).
+SAME_TURNED = re.compile(r"\b(?:the )?(?:diagram|grid) has 180(?:-degree|\s?°| degrees?(?: of)?)(?: rotational)? symmetry\b", re.I)
+
+
+def successive_pairs(puzzle):
+    """Whether each line of an `either` page clues two answers whose numbers follow one another, the page printing no count and no
+    number (unclued_counts.SUCCESSIVE_PAIRS)."""
+    return way_of(puzzle) == "either" and bool(unclued_counts.SUCCESSIVE_PAIRS.search(preamble_grants.stated(puzzle)))
+
+
+def successive_faults(puzzle, letters, items):
+    """What is wrong with the solved lines of a successive_pairs() page. Each solution is its two answers, that of the lower number first,
+    and the cut is where both read across or down; through the whole list each answer begins later in reading order than the one
+    before it, as numbers do. Of a diagram the same upside down, every answer's squares turned are some answer's."""
+    def places(word):
+        return [tuple((x + k * dx, y + k * dy) for k in range(len(word))) for dx, dy in ((1, 0), (0, 1)) for (x, y) in letters
+                if all(letters.get((x + k * dx, y + k * dy)) == ch for k, ch in enumerate(word))]
+
+    def later(one, other):
+        return one[0][::-1] < other[0][::-1]
+
+    pairs = [(k, item["solution"], [(a, b) for cut in range(2, len(item["solution"]) - 1) for a in places(item["solution"][:cut])
+                                    for b in places(item["solution"][cut:]) if later(a, b)])
+             for k, item in enumerate(items, 1) if item.get("solution") and not unlaid(item)]
+    if bare := [f"openGrid: line {k}: {answer} is not two answers, the lower number first, that each read across or down in the grid"
+                for k, answer, found in pairs if not found]:
+        return bare
+    laid = {()}     # every way the lines so far can lie
+    for k, answer, found in pairs:
+        laid = {(*before, a, b) for before in laid for a, b in found if not before or later(before[-1], a)}
+        if not laid:
+            return [f"openGrid: line {k}: the two answers in {answer} do not begin after those of the lines before, so the pairs are not in order of number"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if len(pairs) < len(items) or not SAME_TURNED.search(puzzle.get("preamble") or "") or any(
+            {tuple((cols - 1 - x, rows - 1 - y) for x, y in reversed(light)) for light in lights} == set(lights) for lights in laid):
+        return []
+    return ["openGrid: the page's diagram is the same upside down, and the answers' lights are not"]
+
+
 def ignored_said(puzzle):
     """How many clues the preamble has the solver ignore for filling the grid (IGNORED), or None."""
     said = IGNORED.search(preamble_grants.stated(puzzle))
@@ -1014,6 +1053,8 @@ def plain_faults(puzzle):
     if crossed_pairs(puzzle):
         return out + [f"openGrid: line {k}: {why}" for k, (item, _) in enumerate(lines, 1)
                       if item.get("solution") and not unlaid(item) and (why := pair_fault(puzzle, letters, item))]
+    if successive_pairs(puzzle):
+        return out + successive_faults(puzzle, letters, [item for item, _ in lines])
     if option(puzzle, "inwards"):
         return out + inward_faults(puzzle, letters, [item for item, _ in lines])
     unread = [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"

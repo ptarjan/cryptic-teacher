@@ -32,4 +32,22 @@ same("counts that are not its parts'", [fault("CATSSEA", c) for c in ("4,4", "7"
 page = {**copy.deepcopy(PAGE), "offGrid": [{"label": "a", "solution": "CATSSEA", "clue": {"text": "Some words", "enumeration": "4,3"}}]}
 read = [[why for why in open_grid.faults(p) if "line 1" in why] for p in (page, {**page, "preamble": ""})]
 same("the page's check", read, [[], ["openGrid: line 1: CATSSEA does not read across or down in the grid"]])
+
+# Listener 3575: a line's two answers stand apart, and no count says where one ends.
+PAIRED = {**PAGE, "preamble": "THE diagram has 180-degree symmetry and the answers are clued in numerically successive pairs. Each clue comprises "
+          "non-overlapping definitions of each word in the pair (either coming first).",
+          "entries": [{**e, "clue": {"lines": []}} for e in PAGE["entries"]]}
+
+
+def paired(*answers, **changes):
+    return open_grid.faults({**copy.deepcopy(PAIRED), **changes, "offGrid": [{"solution": a, "clue": {"text": "Some words"}} for a in answers]})
+
+
+same("only where the preamble pairs the answers", [open_grid.successive_pairs(p) for p in (PAIRED, PAGE)], [True, False])
+same("two words apart, each across or down, then the next pair", paired("CATSSEA", "XEXAOWLX", preamble=PAIRED["preamble"][36:]), [])
+same("a word that does not read", "line 1: CATSSET is not two answers" in str(paired("CATSSET")), True)
+same("the later number first", "line 1: SEACATS is not two answers" in str(paired("SEACATS")), True)
+same("pairs out of order", "line 2: the two answers in CATSSEA do not begin after" in str(paired("XEXAOWLX", "CATSSEA")), True)
+same("lights that differ upside down", paired("CATSSEA"), ["openGrid: the page's diagram is the same upside down, and the answers' lights are not"])
+same("lights the same upside down", paired("CATSOWLX"), [])
 sys.exit(1 if fails else 0)
