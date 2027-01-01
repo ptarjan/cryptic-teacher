@@ -904,6 +904,13 @@
    "additionalProperties": false,
    "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
   },
+  "repeatedLetters": {
+   "description": "The letters that the page prints in more squares than one of `squareLabels`, because their lights are the same number (Listener 995): each such light has the letter as its `label`, and they are alike in way, length and solution (tools/lettered.py repeat_faults).",
+   "type": "array",
+   "minItems": 1,
+   "uniqueItems": true,
+   "items": {"type": "string", "pattern": "^\\S{1,2}$"}
+  },
   "numbersInside": {
    "description": "The page prints some clue numbers past the first square of their lights, because the answer starts there and is entered in another order: each entry's number is in one of its squares, and `squareLabels` has every number where it is printed (tools/puzzle_integrity.py numbers_inside).",
    "const": true
@@ -1652,7 +1659,7 @@
    "items": {"$ref": "#/$defs/drawnShape"}
   },
   "edgeLabels": {
-   "description": "What the paper prints along the grid's edges: for each side it prints anything on, `labels`, one for each column (top, bottom) or row (left, right), \"\" for none, and `caption`, the side's own name, printed outside them, or `captions`, the names of the equal parts it is divided in (\"Section C\" over the left half, \"Section D\" over the right). Decoration only: clues that name squares by them hold their own `cells` (tools/puzzle_integrity.py edge_faults).",
+   "description": "What the paper prints along the grid's edges: for each side it prints anything on, `labels`, one for each column (top, bottom) or row (left, right), \"\" for none, and `caption`, the side's own name, printed outside them, or `captions`, the names of the equal parts it is divided in (\"Section C\" over the left half, \"Section D\" over the right). `atSquares` is true where each label stands on the first square its column or row prints, past the holes (`blank`) at the grid's edge (Listener 1537). Decoration only: clues that name squares by them hold their own `cells` (tools/puzzle_integrity.py edge_faults).",
    "type": "object",
    "minProperties": 1,
    "additionalProperties": false,
@@ -1662,6 +1669,7 @@
      "minProperties": 1,
      "additionalProperties": false,
      "properties": {
+      "atSquares": {"const": true},
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(\\S{0,3}|[IVX]{4}|\\d{1,2}\\(\\d\\))$"}},
       "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
       "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
@@ -1672,6 +1680,7 @@
      "minProperties": 1,
      "additionalProperties": false,
      "properties": {
+      "atSquares": {"const": true},
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(\\S{0,3}|[IVX]{4}|\\d{1,2}\\(\\d\\))$"}},
       "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
       "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
@@ -1682,6 +1691,7 @@
      "minProperties": 1,
      "additionalProperties": false,
      "properties": {
+      "atSquares": {"const": true},
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(\\S{0,3}|[IVX]{4}|\\d{1,2}\\(\\d\\))$"}},
       "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
       "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
@@ -1692,6 +1702,7 @@
      "minProperties": 1,
      "additionalProperties": false,
      "properties": {
+      "atSquares": {"const": true},
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(\\S{0,3}|[IVX]{4}|\\d{1,2}\\(\\d\\))$"}},
       "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
       "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}

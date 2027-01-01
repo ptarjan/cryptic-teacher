@@ -253,7 +253,7 @@ KEY_TAGS = {
                          "source", "solutions", "annotatedBy"), _BOOKKEEPING),
         **dict.fromkeys(("dimensions", "entries"), _PLAIN),
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
-        **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "lightsCrossBars", "squareLabels",
+        **dict.fromkeys(("noNumbers", "numbersInside", "repeatedLetters", "numberedParts", "oneSquareLights", "lightsCrossBars", "squareLabels",
                          "unnumberedRuns", "solid", "headLetters", "coordinateNames",
                          "numberedAlone", "halvedLights", "columnsOnly"), _NUMBERING),
         **dict.fromkeys(("marked", "dotted", "dashedBars", "unruled", "blank", "drawn"), _DECORATION),

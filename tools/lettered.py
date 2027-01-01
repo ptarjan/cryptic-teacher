@@ -179,6 +179,23 @@ def numbers(rows):
     return out
 
 
+def repeat_faults(puzzle, twice, lights):
+    """What is wrong with the letters `twice` that stand in more squares than one. The paper prints one so where two lights are the
+    same number, and a clue that cites it is of both (Listener 995, whose two lights d are each 35): `repeatedLetters` lists them, and
+    the lights of one go the same way, are as long, and have the same solution."""
+    said, out = puzzle.get("repeatedLetters") or [], []
+    if odd := sorted(set(twice) - set(said)):
+        out.append(f"squareLabels prints {odd[0]!r} in two squares")
+    if odd := sorted(set(said) - set(twice)):
+        out.append(f"`repeatedLetters` has {odd[0]!r}, which squareLabels does not print twice")
+    for name in sorted(set(said) & set(twice)):
+        if len({(way, len(cells)) for way, cells in lights if name_of(puzzle["squareLabels"], *cells[0], way) == name}) > 1:
+            out.append(f"the lights {name!r} are not alike in way and length, so they are not one number")
+        if len({e["solution"] for e in puzzle["entries"] if e.get("label") == name and e.get("solution")}) > 1:
+            out.append(f"the lights {name!r} have different solutions")
+    return out
+
+
 def faults(puzzle, lights):
     """What is wrong with the letters printed in a puzzle's squares and the labels taken from them. `lights`: [(way, [(y, x)])]
     of its grid's lights, those of one square (`oneSquareLights`) too, but for those listed as unnumbered or unclued. An entry that
@@ -200,8 +217,7 @@ def faults(puzzle, lights):
     every = [name for row in rows for text in row for name in names(text)]
     if stray := [name for name in every if HALF.fullmatch(name) and int(name[:-1]) > len(said)]:
         out.append(f"squareLabels prints {stray[0]!r}, and no number {stray[0][:-1]}")
-    if twice := sorted({name for name in every if every.count(name) > 1}):
-        out.append(f"squareLabels prints {twice[0]!r} in two squares")
+    out += repeat_faults(puzzle, sorted({name for name in every if every.count(name) > 1}), lights)
     starts = [cells[0] for _, cells in lights]
     if both := [names(rows[y][x])[0] for y, x in starts if starts.count((y, x)) == 2 and cased(rows)
                 and len(names(rows[y][x])) == 1 and GREEK.fullmatch(names(rows[y][x])[0])]:

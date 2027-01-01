@@ -2862,7 +2862,20 @@ def edge_faults(puzzle):
             out.append(f"the {side} edge has captions for {len(printed['captions'])} equal parts of {many} squares, and no other caption")
         if labels is not None and (len(labels) != many or not any(labels)):
             out.append(f"the {side} edge has {len([x for x in labels if x])} labels in a list of {len(labels)} for {many} squares")
+        elif "atSquares" in printed and not any(name and deep for name, deep in zip(labels or (), label_depths(puzzle, side))):
+            out.append(f"the {side} edge has `atSquares`, and no label of it stands at a square in from the grid's edge")
     return out
+
+
+def label_depths(puzzle, side):
+    """How many squares in from the `side` edge each of its labels stands: 0, or with `atSquares` the holes (`blank`) the page leaves
+    between that edge and the first square it prints in the label's column or row."""
+    size, blank, down = puzzle["dimensions"], puzzle.get("blank"), side in ("top", "bottom")
+    many, deep = (size["cols"], size["rows"]) if down else (size["rows"], size["cols"])
+    if not blank or "atSquares" not in (puzzle["edgeLabels"].get(side) or {}):
+        return [0] * many
+    lines = [[blank[j][i] if down else blank[i][j] for j in range(deep)] for i in range(many)]
+    return [next((j for j, ch in enumerate(line if side in ("top", "left") else line[::-1]) if ch not in "os"), 0) for line in lines]
 
 
 def shut_in(puzzle, x, y):
