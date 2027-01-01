@@ -391,7 +391,10 @@ mediæval weapon"). `{"in": "squares"}`: a clue is the product of the numbers in
 for BB922). `{"in": "product"}`: a clue is the product of the values of its answer's letters, A=1 to Z=26 (Listener 861, "345,600" for
 HEPATIC). `{"in": "total"}`: a clue is those values added up (Listener 1207, "24" for CAT), which that page prints at the
 ends of its rows and columns with no list of clues, each total the clue of its light; Listeners 1068, 1119 and 1171 list them as clues, "66." for UPON. On Listener 1317 the clues name no light (`looseClues`): the filer sets
-`sums` itself, and `letter_sums.loose_faults` proves each filed answer, and their order where "the lights have been clued in alphabetical order". Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
+`sums` itself, and `letter_sums.loose_faults` proves each filed answer, and their order where "the lights have been clued in alphabetical order".
+Listener 1236 prints each total in letters ("= KF"), as in "a problem in multiplication (the letters represent numbers)" in its preamble. Solved, it has
+`"key": "?DHBEGCAFK"`, the letters that stand for 0 to 9 and `?` for a figure with none, which a fill works out (`letter_sums.found_key`);
+`coded_faults` proves each total and the multiplication by it, and refuses a key on the unsolved page. Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
 "5 * (? + 14) = AQDSP")`: `?` is the answer, `5D` another light's, a word in capitals its number. The check works the equation out exactly. It
 has to be true of this answer and of none within 60 of it; each number and light in it is one the clue names, and each word is printed there or named in the note. In
 `squares` the left side is the light's squares in order and the right the clue, in `product` the values of the answer's letters in order and the clue without its commas, and in both a `cryptic` hint is refused. Type `sum`; no definition where
@@ -686,7 +689,10 @@ Where the preamble says some answers are not for entry (Listener 1146's word lad
 the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light
 names it. The key is refused where the printed preamble does not say so. Where the preamble says those answers, split in twos, give the
 places of the others (Listener 2361), each pair of letters is a column and a row by `edgeLabels`, the lines printed after the
-answer must start in the squares it names, and those starts are not counted as the solver's choice (`open_grid.split_starts`). So too where the preamble gives the clues to
+answer must start in the squares it names, and those starts are not counted as the solver's choice (`open_grid.split_starts`).
+Where some clues "are redundant, save that their solutions accord with the theme" and the solver finds which (Listener 3403), no line of the unsolved
+page has the key. A fill gives those answers with no `path`, which marks them, and `tools/stowaways.py` holds them to the preamble: as many as the
+theme word's letters, whose second letters spell it, and of the other clues as many altered as not. So too where the preamble gives the clues to
 the shorter of two words and enters the longer unclued (Listener 3454), or enters a synonym and an antonym of each word clued
 (Listener 1583): every line is `notEntered`, and the unclued lights
 stay entries with `"clue": {"lines": []}`. A preamble may say it only by its lights: it
@@ -1998,7 +2004,8 @@ tree.
 - `overlap` (entry level) is the number of squares a light's two answers share, where one clue leads to both: Azed
   2196's 1 across is OVERSHOT and HOTCHPOT, `"solution": "OVERSHOTCHPOT"`, `"overlap": 3`, under the printed count
   `8,8`. The checker wants exactly two counts there, each longer than the overlap, filling the light together. A light
-  without the key is held to its count as ever.
+  without the key is held to its count as ever. On a `looseClues` page the light names, alone, a line of two `answers`, and that
+  line's count is read: Listener 3577's 10 across, `"lines": [1]` and `"overlap": 2`, is ENLACE and CEMENTITE, `6,9` in 13 squares.
 - `otherCells` (entry level) is the second way a light may run, its squares in order as `cells` is the first, where the preamble
   says numbers "will suffice to show the running of the words" and two ways of the printed count pass the numbers that name the word
   (Listeners 1339, 1380). Unsolved, `cells` is the earlier in reading order, which claims nothing. A fill is laid whichever way the

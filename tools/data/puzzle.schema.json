@@ -2116,14 +2116,14 @@
    }
   },
   "sums": {
-   "description": "The clues are sums on the answers, as `words` of the preamble say (tools/letter_sums.py). `in` \"letters\": a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408). `in` \"squares\": a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023). `in` \"product\": a clue is the product of the values of its answer's letters, A=1 to Z=26 (Listener 861). `in` \"total\": those values added up (Listener 1207). `in` \"order\": a clue numbers its answer's letters in the order of the alphabet (Listener 660). `in` \"code\": a clue is a sum in base 16 whose digits are letters, `key` the sixteen that stand for 0 to F (Listener 2878). The wordplay of such a clue is the op `sum`, an equation that is worked out and has to be true.",
+   "description": "The clues are sums on the answers, as `words` of the preamble say (tools/letter_sums.py). `in` \"letters\": a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408). `in` \"squares\": a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023). `in` \"product\": a clue is the product of the values of its answer's letters, A=1 to Z=26 (Listener 861). `in` \"total\": those values added up (Listener 1207); where the clues print the totals in letters, `key` is the ten that stand for 0 to 9, `?` for a figure the page has no letter for (Listener 1236). `in` \"order\": a clue numbers its answer's letters in the order of the alphabet (Listener 660). `in` \"code\": a clue is a sum in base 16 whose digits are letters, `key` the sixteen that stand for 0 to F (Listener 2878). The wordplay of such a clue is the op `sum`, an equation that is worked out and has to be true.",
    "type": "object",
    "required": ["in", "words"],
    "additionalProperties": false,
    "properties": {
     "in": {"enum": ["letters", "squares", "product", "total", "order", "code"]},
     "words": {"type": "string", "minLength": 8},
-    "key": {"type": "string", "pattern": "^[A-Z]{16}$"}
+    "key": {"type": "string", "pattern": "^(?:[A-Z]{16}|[A-Z?]{10})$"}
    }
   },
   "symbols": {
@@ -2245,7 +2245,7 @@
      "among": {"description": "`looseClues` only: the few lights the page says the line's answer goes in one of, which one being the solver's to find (Listener 4221's pairs of clues, each pair for two radii side by side). The lines that share lights have as many answers as those lights (tools/puzzle_integrity.py among_faults). With `answers`, one goes in each of so many of them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}},
      "spread": {"description": "`looseClues` only: the lights the line's answer goes in, a letter to each, as the list printed after its clue says (Listener 1536). Every such light is listed as often as it has squares (tools/puzzle_integrity.py spread_faults).", "type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}},
      "notEntered": {
-      "description": "`looseClues` only: the line has an answer, but the page's preamble says it is not for entry (Listener 1146's bridges between the words of a ladder), so no light names it.",
+      "description": "`looseClues` only: the line has an answer, but the page's preamble says it is not for entry (Listener 1146's bridges between the words of a ladder), so no light names it. Where the preamble leaves it to the solver which lines those are (Listener 3403's redundant clues), the fill sets it and the unsolved file has none.",
       "const": true
      },
      "bothWays": {

@@ -1514,6 +1514,11 @@ STANDS = {
     # its key. A read or a join writes neither. Reasoned, not measured.
     "6361a009776a56af": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
     "328edd37beee0c92": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
+    # Clues whose answers go in no square (stowaways, Listener 3403), a total printed in letters (letter_sums.coded, 1236) and `overlap` on a light
+    # that names its clue line (3577): the first needs two whole sentences of its preamble, the second `sums`, and the third `overlap`, which a
+    # person or a solve files and no read or join does. Every other puzzle takes the old path. Reasoned, not measured.
+    "9edd72c0550719a0": "b37a2bf7454f7798",  # the readKey: laptop_ocr.read_key, warm_first
+    "b63883ccb3129dd8": "e39d6d7ce5bf5b92",  # file_gale_listener's join_key
 }
 
 

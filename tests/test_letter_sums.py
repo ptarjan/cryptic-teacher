@@ -164,6 +164,35 @@ for what, more in (("words the preamble lacks", {"sums": {"in": "letters", "word
                    ("words that say no sum", {"sums": {"in": "squares", "words": WORDS}}), ("a numerical", {"numeric": True})):
     check(f"refused: {what}", 1, len(sums.page_faults({**LETTERS, **more})))
 
+# Totals printed in letters, and a multiplication in the same ones that proves what each stands for (Listener 1236).
+CODING = "the resulting number represents the sum of the positional numbers of its letters (A = 1, B = 2 - - - Z = 26)"
+SUM = "Below is a problem in multiplication (the letters represent numbers). A B C D / E F C / E E D C C / G F F F F / H K E E E / B G A A E E C"
+IN_CODE = (("= KF = 1D", "TRUST"), ("= AE = 2D", "RULER"), ("= GB = 3D", "ULNAE"), ("= CE = 4D", "SEATS"), ("= FD = 5D", "TRESS"), ("= CD", "EULER"))
+
+
+def in_code(lines=IN_CODE, key="?DHBEGCAFK", preamble=f"When a light has been evaluated {CODING}. {SUM} _Note_ one stands for a number."):
+    return {"id": "listener-1236", "dimensions": {"cols": 5, "rows": 5}, "preamble": preamble, "looseClues": True, "entries": [],
+            "sums": {"in": "total", "words": CODING, **({"key": key} if key else {})},
+            "offGrid": [{"clue": {"text": clue}, **({"solution": answer} if answer else {})} for clue, answer in lines]}
+
+
+check("the key is worked out", ("?DHBEGCAFK", None), sums.found_key(in_code(key=None)))
+check("totals and multiplication true by it", [], sums.page_faults(in_code()))
+check("unsolved, with no key", [], sums.page_faults(in_code([(clue, "") for clue, _ in IN_CODE], key=None)))
+check("a key before the answers", ["sums: `key` is for the solver to find, and the page has no answers yet"],
+      sums.page_faults(in_code([(clue, "") for clue, _ in IN_CODE])))
+check("two figures changed about", True, "sums: the letters of TRUST come to 98, and its clue KF is 89 by `key`" in sums.page_faults(in_code(key="?DHBEGCAKF")))
+check("a letter in no clue changed about", ["sums: the page's multiplication is not true by `key`"], sums.page_faults(in_code(key="HD?BEGCAFK")))
+for what, key in (("one letter twice", "KDHBEGCAFK"), ("none", None), ("nine", "DHBEGCAFK")):
+    check(f"a key that is no code: {what}", True, "ten letters, all different" in sums.page_faults(in_code(key=key))[0])
+check("a letter left out", ["sums: `key` has no figure for H"], sums.page_faults(in_code(key="?D?BEGCAFK")))
+OTHER = (("= KF = 1D", "TRUSS"), *IN_CODE[1:])
+check("an answer of another total", True, "sums: the letters of TRUSS come to 97, and its clue KF is 98 by `key`" in sums.page_faults(in_code(OTHER)))
+check("a letter of two figures", (None, True), (sums.found_key(in_code(OTHER))[0], "in one total and" in sums.found_key(in_code(OTHER))[1]))
+check("a page with no multiplication in letters has no such key", True, "sums: `key` is the code of a puzzle in code" in
+      sums.page_faults(in_code(preamble=f"When a light has been evaluated {CODING}.")))
+check("totals in figures take none", ["sums: `key` is the code of a puzzle in code"], sums.page_faults({**LOOSE, "sums": {**LOOSE["sums"], "key": "?DHBEGCAFK"}}))
+
 if fails:
     raise SystemExit(len(fails))
 print("all sums checked")

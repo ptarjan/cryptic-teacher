@@ -42,6 +42,7 @@ import knight_tours
 import label_squares
 import lettered_sums
 import page_rules
+import stowaways
 import preamble_grants
 import unclued_counts
 from unclued_counts import COUNT, NUMBER_WORDS, number
@@ -3861,7 +3862,7 @@ def crossed_faults(puzzle, letters):
         return out
     out += conflict_faults(clash, laid)
     uses = Counter(sq for one in laid for sq in one)
-    if bare := sorted(sq for sq, ch in letters.items() if ch and sq not in run_through):
+    if bare := sorted(sq for sq, ch in letters.items() if ch and sq not in run_through and sq not in stowaways.unclued(puzzle)):
         out.append(f"openGrid: no line runs through these squares, so leave them empty: {bare[:5]}")
     passed = Counter(sq for run, _, _ in told for sq in run)  # a line may come back to a square
     if way == "mines" and (thin := sorted(sq for sq, ch in letters.items() if ch and uses[sq] < 2)) or (
@@ -3901,7 +3902,7 @@ def crossed_faults(puzzle, letters):
         if wrong or puzzle.get("uncluedPaths") or len(places) != len(lines):
             return [*out, *(wrong or ["openGrid: the preamble has answers say where every line starts, and one has no such start"])]
         free = [bits for _, bits in places.values()]
-    if ruled := page_rules.laid_bits(puzzle, letters):      # the preamble's rule gave every path, and is held to them: what it left open is the choice
+    if ruled := page_rules.laid_bits(puzzle, letters) or stowaways.laid_bits(puzzle):      # the preamble's rule gave every path, and is held to them: what it left open is the choice
         bits, why = ruled
         if why:
             return [*out, f"openGrid: {why}"]

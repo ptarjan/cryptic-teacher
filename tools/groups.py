@@ -813,7 +813,8 @@ def off_grid_count(puzzle, cid):
     not all of what is printed (source_rows.meant_count). A line that says it has several `answers` and prints one count
     is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198),
     or where each answer is the whole clue's (`alsoAnswers`), whose count is then every answer's. The count of a word that
-    goes in no light (word_pairs) is none of the line's, and nor is one that the preamble says is of its across light (ACROSS_COUNTED)."""
+    goes in no light (word_pairs) is none of the line's, and nor is one that the preamble says is of its across light (ACROSS_COUNTED).
+    Two answers written on one light with squares in common (`overlap`) have those letters once."""
     import enumeration
     from source_rows import meant_count
     if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"].get("way") in UNCOUNTED:
@@ -826,7 +827,10 @@ def off_grid_count(puzzle, cid):
         return 0
     said = item["clue"].get("enumeration")
     count = sum(enumeration.counts(meant_count(puzzle, cid, said) or said))
-    lights = [e.get("length") for e in line_lights(puzzle).get(k) or []]
+    named = line_lights(puzzle).get(k) or []
+    if len(named) == 1 and "overlap" in named[0]:
+        return count - named[0]["overlap"]
+    lights = [e.get("length") for e in named]
     # in a grid of parts a line may leave open how many of its like-numbered lights it clues: those that name it count
     many = item.get("answers") or "numberedParts" in puzzle and len(lights)
     if many and (item.get("alsoAnswers") or lights == [count] * many):

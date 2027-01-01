@@ -10,6 +10,9 @@ letters backwards. solve() tries every word of the lexicon for `@` and every who
 
 `sums.in` "total" (Listeners 1207, 1068, 1119, 1171, 1317): the same, added up. 1207 prints each row's and column's totals at its end,
 the others a list of clues ("66." for UPON), which on 1317 name no light (`looseClues`): loose_faults() works out each answer there.
+1236 prints its totals in letters, one a figure, and "a problem in multiplication (the letters represent numbers)" in the same letters.
+Solved, `sums.key` is the ten that stand for 0 to 9, `?` for a figure it has no letter for: found_key() works it out from the answers
+and the multiplication, and coded_faults() proves every total and the multiplication by it.
 
 `sums.in` "order" (Listener 660): a clue gives each letter of its answer its place among them all in the order of the alphabet,
 equal letters from left to right: NAPOLEON is 4-1-8-6-3-2-7-5.
@@ -21,6 +24,7 @@ A hint of any is `sum([the clue's words], "the equation")`, and faults() proves 
 hint as well: page_faults() works out each clue."""
 import re
 from fractions import Fraction
+from itertools import permutations
 from math import isqrt, prod
 
 import az_letters
@@ -35,6 +39,7 @@ SAID = {"letters": re.compile(r"(?i)\bA\s*=\s*1\b.*\bZ\s*=\s*0\b.*\bscale of (?:
                               re.DOTALL),
         "total": re.compile(r"(?i)(?:\bare the numerical totals of the letters in each word\b"
                             r"|\beach word is clued by a number, which is the sum of the positional numbers of its letters in the alphabet\b"
+                            r"|\bthe resulting number represents the sum of the positional numbers of its letters\b"
                             r"|\blights have been clued by summation\b)"
                             r".*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL),
         "order": re.compile(r"(?i)\beach letter in a word is given a number representing its relative position in the alphabet\b"),
@@ -365,6 +370,84 @@ def answers(puzzle):
     return {groups.entry_id(e): az_letters.letters(e["solution"]) for e in puzzle["entries"] if e.get("solution")}
 
 
+#: A multiplication printed in the letters that the totals are (Listener 1236), its rows parted by strokes.
+PROBLEM = re.compile(r"\ba problem in multiplication \(the letters represent numbers\)\.?\s*((?:[A-Z] )*[A-Z](?: ?/ ?(?:[A-Z] ?)*[A-Z])+)(?![A-Za-z])")
+#: A clue that is such a total, and the down light that is the same word.
+CODED = re.compile(r"=\s*([A-Z]{2,3})(?:\s*=\s*\d+D)?")
+
+
+def problem(puzzle):
+    """The rows of the multiplication a page prints in letters, [] for none: the two numbers, what each figure of the second makes
+    from its last on, and the product."""
+    said = PROBLEM.search(" ".join(str(puzzle.get("preamble") or "").split()))
+    return [row.replace(" ", "") for row in said[1].split("/")] if said else []
+
+
+def coded(puzzle):
+    """[(the total's letters, the answer's or "")] of a page whose every clue is a total in the letters of its multiplication, else []."""
+    if (puzzle.get(KEY) or {}).get("in") != "total" or not problem(puzzle):
+        return []
+    found = [(CODED.fullmatch(((item.get("clue") or {}).get("text") or "").strip()), az_letters.letters(item.get("solution") or ""))
+             for item in puzzle.get("offGrid") or ()]
+    return [(m[1], word) for m, word in found] if all(m for m, _ in found) else []
+
+
+def multiplies(rows, figures):
+    """Whether the multiplication `rows` is true where each letter is its figure in `figures`, and none begins with nought."""
+    if any(figures[row[0]] == 0 for row in rows):
+        return False
+    top, by, *parts, made = (int("".join(str(figures[ch]) for ch in row)) for row in rows)
+    return parts == [top * int(ch) for ch in reversed(str(by))] and made == top * by
+
+
+def found_key(puzzle):
+    """(the `key` of a coded() page, None), or (None, why): the totals of its answers give their letters, and the multiplication the rest."""
+    figures, rows = {}, problem(puzzle)
+    for clue, answer in coded(puzzle):
+        made = str(total(answer))
+        if len(made) != len(clue):
+            return None, f"the letters of {answer or 'no answer'} come to {made}, and its clue is {clue}"
+        for ch, n in zip(clue, map(int, made)):
+            if figures.setdefault(ch, n) != n:
+                return None, f"{ch} is {figures[ch]} in one total and {n} in {clue}, the {made} of {answer}"
+    if len(set(figures.values())) != len(figures):
+        return None, f"two letters stand for one figure: {figures}"
+    rest, free = sorted(set("".join(rows)) - set(figures)), sorted(set(range(10)) - set(figures.values()))
+    ways = [way for more in permutations(free, len(rest)) if multiplies(rows, way := {**figures, **dict(zip(rest, more))})]
+    if len(ways) != 1:
+        return None, f"the page's multiplication is true in {len(ways)} ways with {figures}"
+    return "".join(next((ch for ch, n in ways[0].items() if n == k), "?") for k in range(10)), None
+
+
+def coded_faults(puzzle):
+    """What is wrong with the key of a coded() page: filed before its answers, one that is not ten different letters or `?`, a total or
+    the multiplication that is not true by it."""
+    lines, key = coded(puzzle), puzzle[KEY].get("key")
+    if not all(answer for _, answer in lines):
+        return [f"{KEY}: `key` is for the solver to find, and the page has no answers yet"] if key else []
+    used = [ch for ch in str(key) if ch != "?"]
+    if not re.fullmatch(r"[A-Z?]{10}", str(key)) or len(set(used)) != len(used):
+        return [f"{KEY}: its `key` is ten letters, all different, for 0 to 9, `?` for a figure with none, never {key!r}"]
+    if lost := sorted(set("".join([*problem(puzzle), *(clue for clue, _ in lines)])) - set(used)):
+        return [f"{KEY}: `key` has no figure for {', '.join(lost)}"]
+    return [f"{KEY}: the letters of {answer} come to {total(answer)}, and its clue {clue} is {made} by `key`"
+            for clue, answer in lines if total(answer) != (made := int("".join(str(key.index(ch)) for ch in clue)))] + (
+        [] if multiplies(problem(puzzle), {ch: key.index(ch) for ch in used}) else [f"{KEY}: the page's multiplication is not true by `key`"])
+
+
+def figured(puzzle, clue):
+    """The total a clue prints: in figures as it stands, and in letters by the page's `key`."""
+    said, key = CODED.fullmatch(clue.strip()), (puzzle.get(KEY) or {}).get("key") or ""
+    if puzzle[KEY]["in"] != "total" or not said or not coded(puzzle) or set(said[1]) - set(key):
+        return clue
+    return "".join(str(key.index(ch)) for ch in said[1])
+
+
+def total(word):
+    """The values of a word's letters added up, A=1 ... Z=26."""
+    return sum(value(ch) or 26 for ch in word)
+
+
 #: What a preamble says of a list whose answers, not its clues, are in the order of the alphabet (Listener 1317).
 ALPHABETICAL = re.compile(r"(?i)\blights have been clued in alphabetical order\b")
 
@@ -372,8 +455,6 @@ ALPHABETICAL = re.compile(r"(?i)\blights have been clued in alphabetical order\b
 def loose_faults(puzzle):
     """What is wrong with the answers of a "total" page whose clues name no light: each comes to its clue, and they stand in the order of
     the alphabet where the preamble says so."""
-    def total(word):
-        return sum(value(ch) or 26 for ch in word)
     lines = [((item.get("clue") or {}).get("text") or "", az_letters.letters(item["solution"]))
              for item in puzzle.get("offGrid") or () if item.get("solution")]
     out = [f"{KEY}: the letters of {answer} come to {total(answer)}, and its clue is {clue}" for clue, answer in lines
@@ -398,6 +479,8 @@ def page_faults(puzzle):
         out.append(f"{KEY} beside numeric: such a puzzle takes no hints")
     if said["in"] == "total":
         out += loose_faults(puzzle)
+    if coded(puzzle):
+        return out + coded_faults(puzzle)
     if said["in"] not in OF_CLUE:
         return out + ([f"{KEY}: `key` is the code of a puzzle in code"] if "key" in said else [])
     held = answers(puzzle)
@@ -428,7 +511,7 @@ def faults(puzzle, entry, tree):
         if puzzle[KEY]["in"] == "squares":
             return _squares_faults(sum_, clue, answer)
         if puzzle[KEY]["in"] in OF_LETTERS:
-            return _letters_faults(puzzle[KEY]["in"], sum_, clue, az_letters.letters(answer))
+            return _letters_faults(puzzle[KEY]["in"], sum_, figured(puzzle, clue), az_letters.letters(answer))
         words = {**answers(puzzle), "?": az_letters.letters(answer)}
         if ("?",) not in leaves(sum_):
             raise SumError("the equation has no ?, the answer of this light")
@@ -496,6 +579,13 @@ def told(puzzle):
         return ('each clue is the product of the values of its answer\'s letters, A=1 to Z=26. Its `wp` is sum([345,600], "8 * 5 * 16 * 1 * 20 * 9 * 3 = '
                 '345600"), the letters in order, and `def` is null: never cd(). The note says how the clue is read; the walkthrough, how the factors '
                 "of the number and the crossings settle the word")
+    if coded(puzzle):
+        key = puzzle[KEY].get("key")
+        return ("each clue is the total of the values of its answer's letters, A=1 to Z=26, in letters that each stand for one figure, as in "
+                "the preamble's multiplication" + (f": 0 to 9 are {key}, `?` a figure with no letter" if key else "")
+                + '. Its `wp` is sum([the whole clue], "3 + 1 + 20 = 24"), the letters of the answer in order and the total in figures, and '
+                "`def` is null: never cd(). The note says what the clue's letters stand for; the walkthrough, how the total and the "
+                "crossings settle the word")
     if puzzle[KEY]["in"] == "total":
         return ('each clue is the total of the values of its answer\'s letters, A=1 to Z=26. Its `wp` is '
                 'sum([24], "3 + 1 + 20 = 24"), the letters in order, and `def` is null: never cd(). The note says how the clue is read; the '

@@ -108,7 +108,9 @@ import ring_lights
 import this_clue
 import two_routes
 import shared_signs
+import letter_sums
 import square_values
+import stowaways
 import groups
 import heading_code
 import listed_routes
@@ -3151,7 +3153,7 @@ def loose_fill(puzzle, fill):
         # the whole answer says how it is laid, a brick's says by its lost letter which shape it takes, and a chess piece's gives the
         # letters whose order its clue tells (chess_lights.misordered); a cube's lettered line is the heart, or the rest, of it
         if isinstance(given, dict) and given.get("from") and (entry_instructions.stated(puzzle) or open_grid.way_of(puzzle) in ("bricks", "cube", cuboid.WAY, chess_lights.WAY)
-                                                                   or index_marks.filed(puzzle)):
+                                                                   or index_marks.filed(puzzle) or stowaways.stated(puzzle)):
             item["alteration"] = {"from": as_held(puzzle, given["from"])}
     # A page that counts unclued entries keeps its paths, as nothing else says where those are.
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and not open_grid.unclued_said(puzzle) and (way := open_grid.proved_way(filled)):
@@ -3171,6 +3173,14 @@ def loose_fill(puzzle, fill):
                 item.pop("out", None)
                 if past := open_grid.left_out(puzzle, {**item, "solution": as_held(puzzle, given.get("answer") or "")}):
                     item["out"] = past
+    for held in (puzzle, filled):       # the clues that the solver finds to be redundant
+        stowaways.mark(held, fill)
+    # What stands for each digit of totals printed in letters is worked out from the answers and the page's own multiplication.
+    if (lines := letter_sums.coded(filled)) and all(answer for _, answer in lines):
+        key, why = letter_sums.found_key(filled)
+        if why:
+            return puzzle, [f"{letter_sums.KEY}: {why}"]
+        puzzle[letter_sums.KEY] = filled[letter_sums.KEY] = {**puzzle[letter_sums.KEY], "key": key}
     # The word that a pair of answers makes, and the squares of a down answer that is moved (open_grid.paired, moved_lines).
     for key, name in (("entered", "pairs"), ("path", "moved")):
         for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)) if open_grid.option(puzzle, name) else ():
@@ -3213,7 +3223,8 @@ def loose_fill(puzzle, fill):
         lines = e["clue"].get("lines") or []
         if len(lines) == 1 and len(lights[lines[0]]) == 1 and 1 <= lines[0] <= len(puzzle["offGrid"]) \
                 and not puzzle["offGrid"][lines[0] - 1].get("noAnswer"):
-            e["clue"] = puzzle["offGrid"][lines[0] - 1]["clue"]
+            # (two answers that overlap on it are shorter than their line's count, which reads that off the light that names it)
+            e["clue"] = {**puzzle["offGrid"][lines[0] - 1]["clue"], **({"lines": lines} if "overlap" in e else {})}
     return judged, puzzle_integrity.loose_faults(filled)
 
 

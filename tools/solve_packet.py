@@ -53,6 +53,7 @@ from groups import entry_id
 import source_rows
 import square_values
 import step_lists
+import stowaways
 import third_way
 import two_routes
 from provenance import model_partial, partial_lights, printed_answers
@@ -710,6 +711,7 @@ def line_lines(puzzle):
            + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
            + (f" {UNCLUED_PATHS.format(many=many)}" if (many := open_grid.unclued_said(puzzle)) else "")
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
+           + (f" {stowaways.told(puzzle)}" if stowaways.stated(puzzle) else "")
            + (f" {ROWS_FROM_PATHS if way in open_grid.STATED else GIVE_TRACED}" if way in open_grid.TRACED and not (
                way in open_grid.LINED and full_squares.fill_finds(puzzle)) else "")
            + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "pentominoes", "spiral", "arms", "masonry") else "")

@@ -277,6 +277,7 @@ import clash_dots  # a dot where two entries clash
 import paired_letters  # letters entered as those a hidden phrase puts above them
 import shared_signs  # sharedSigns
 import square_sums
+import stowaways  # clues whose answers go nowhere
 import unannounced_signs  # unannouncedSigns
 import square_values  # squaresHold
 import clash_symbols  # squares with a sign for the word two clashing answers make
@@ -1000,13 +1001,21 @@ def check_unsolved_counts(puzzle, flags):
 
 def overlap_faults(puzzle):
     """What is wrong with the `overlap` lights, each two answers sharing that many squares under one clue: the count is
-    the two answers', each longer than what they share, and together they fill the light."""
-    out = []
+    the two answers', each longer than what they share, and together they fill the light. The clue is the light's own, or the one
+    line of a `looseClues` page that it alone names, which the page says has two `answers` (Listener 3577)."""
+    out, named = [], groups.line_lights(puzzle)
     for e in puzzle.get("entries") or []:
         if "overlap" not in e:
             continue
         eid, shared = entry_id(e), e["overlap"]
-        printed = (e.get("clue") or {}).get("enumeration")
+        clue = e.get("clue") or {}
+        if "lines" in clue:
+            lines = [k for k in clue["lines"] if 1 <= k <= len(puzzle.get("offGrid") or [])]
+            if len(lines) != 1 or len(named[lines[0]]) != 1 or puzzle["offGrid"][lines[0] - 1].get("answers") != 2:
+                out.append(f"{eid}: overlap, but it does not name, alone, one clue line of two answers")
+                continue
+            clue = puzzle["offGrid"][lines[0] - 1]["clue"]
+        printed = clue.get("enumeration")
         pair = enumeration.counts(printed)
         out += [f"{eid}: overlap beside {key}" for key in ("group", "alsoLeads", "alteration", "chain", "split") if key in e]
         if len(pair) != 2:
@@ -2603,7 +2612,7 @@ def loose_faults(puzzle):
             white.update(run)
             held.update({at: ch for at, ch in zip(run, letters) if not held.get(at)} if len(letters) == len(run) else {})
         out += line_squares.faults(puzzle, items, white, numbered_places.lettered(puzzle, held))
-    out += open_grid.faults(puzzle) + head_letters.faults(puzzle) + paired_pages.crossing_faults(puzzle)
+    out += open_grid.faults(puzzle) + stowaways.faults(puzzle) + head_letters.faults(puzzle) + paired_pages.crossing_faults(puzzle)
     if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
         out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)
     clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}
@@ -2624,7 +2633,7 @@ def loose_faults(puzzle):
             and not (all(item.get("notEntered") for item in items)
                      and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])) \
             and not grid_parts.outside(puzzle) and not grid_parts.keywords_apart(puzzle) and not open_grid.apart_said(puzzle) \
-            and not fleet.stated(puzzle) \
+            and not fleet.stated(puzzle) and not stowaways.stated(puzzle) \
             and puzzle.get(square_values.KEY) != square_sums.KIND:    # each such line is a sum, worked out (square_sums.faults)
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     ways = [key and key[1] for key in grid_parts.line_keys(items)]
@@ -2670,7 +2679,8 @@ def loose_faults(puzzle):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))
-        if solved and "lights" not in item and not several_along and item.get("answers", len(lights)) != len(lights) \
+        shared = len(lights) == 1 and item.get("answers") == 2 and "overlap" in lights[0]     # both on it (overlap_faults)
+        if solved and "lights" not in item and not several_along and not shared and item.get("answers", len(lights)) != len(lights) \
                 and not ((open_grid.two_fills(puzzle) or open_grid.way_of(puzzle) in ("bishops", "isosceles")
                          or "openGrid" in puzzle and page_rules.circled(puzzle) is not None) and not lights):    # (open_grid lays every answer)
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
