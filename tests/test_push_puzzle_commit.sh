@@ -216,6 +216,26 @@ git cat-file -e origin/master:clues_only/bk/bk-1.json 2>/dev/null &&
 [ "$(clue_of origin/master 1a)" = "Fish's tale" ] || { echo "FAIL: reverse: 1a did not take the re-read"; rc=1; }
 [ "$(clue_of origin/master 4a)" = "Odd shrub" ] || { echo "FAIL: reverse: 4a lost the annotator's fix"; rc=1; }
 
+# A reader whose tree never saw the puzzle adds a clues-only file for it (book-26100, 01-01): no conflict, and the
+# filed puzzle stands alone. What else the commit holds goes out.
+race_setup
+g rm -q clues_only/bk/bk-1.json && g commit -qm "No bk-1 yet" && git push -q origin HEAD:master
+g -C "$tmp/other" fetch -q origin master && g -C "$tmp/other" reset -q --hard origin/master
+mkdir -p "$tmp/other/puzzles/bk/2009"
+promoted "$tmp/other/puzzles/bk/2009/bk-1.json" "1a=Fish’s tale"
+sed -i 's/^   "number"/   "position": {"x": 0, "y": 0},\n   "length": 4,\n&/' "$tmp/other/puzzles/bk/2009/bk-1.json"
+g -C "$tmp/other" add puzzles/bk && g -C "$tmp/other" commit -qm "File bk-1" && g -C "$tmp/other" push -q origin HEAD:master
+mkdir -p clues_only/bk
+reread clues_only/bk/bk-1.json
+sed 's/bk-1/bk-2/' clues_only/bk/bk-1.json >clues_only/bk/bk-2.json
+g add clues_only/bk && g commit -qm "Read bk (so far)" -- clues_only/bk
+"$push" 2>"$tmp/race.err" || { echo "FAIL: a late reading of a filed puzzle was refused:"; cat "$tmp/race.err"; rc=1; }
+git fetch -q origin master
+git cat-file -e origin/master:clues_only/bk/bk-1.json 2>/dev/null &&
+  { echo "FAIL: a late reading left a clues-only copy of a filed puzzle"; cat "$tmp/race.err"; rc=1; }
+git cat-file -e origin/master:clues_only/bk/bk-2.json 2>/dev/null ||
+  { echo "FAIL: the reading beside a filed puzzle's was lost"; cat "$tmp/race.err"; rc=1; }
+
 # An annotation whose puzzle origin changed in a field the commit also touched
 # (10-13: genius files re-dated / given setters on master while the burn
 # annotated them) is re-applied onto origin's file, not refused: origin's

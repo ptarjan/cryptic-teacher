@@ -142,9 +142,24 @@ hold_drops() {
   return 3
 }
 
+# without_filed <parent> <onto> <commit> <tree>: <tree> without the clues-only copies <commit> adds of puzzles filed
+# since its tree was made (tools/drop_clues_only_twin.py --replayed): they conflict with nothing.
+without_filed() {
+  local named twins=()
+  [ -n "$(git diff-tree -r --no-renames --diff-filter=A --name-only "$1" "$3" -- clues_only)" ] || { echo "$4"; return 0; }
+  named=$(python3 "$here/drop_clues_only_twin.py" --replayed "$1" "$3" "$4") || {
+    echo "push_puzzle_commit: drop_clues_only_twin.py --replayed failed for $(git log -1 --format=%s "$3")" >&2; return 1; }
+  [ -n "$named" ] || { echo "$4"; return 0; }
+  mapfile -t twins <<<"$named"
+  echo "push_puzzle_commit: left out ${twins[*]} of $(git log -1 --format=%s "$3"): the puzzle is filed" >&2
+  onto_side "$4" "$2" "${twins[@]}"
+}
+
 # batch_commit <parent> <prev> <commit, followed> <tree> <commit>: the batch's tip with <commit> replayed as <tree>.
 batch_commit() {
-  hold_drops "$1" "$2" "$3" "$4"
+  local tree
+  tree=$(without_filed "$1" "$2" "$3" "$4") || return 1
+  hold_drops "$1" "$2" "$3" "$tree"
   [ $? = 1 ] && return 1
   if [ -z "$HELD_TREE" ] || [ "$HELD_TREE" = "$(git rev-parse "$2^{tree}")" ]; then echo "$2"; return 0; fi
   make_commit "$HELD_TREE" "$2" "$5"
@@ -824,6 +839,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
        sleep "$attempt"; continue ;;
   esac
   if [ "$tree" != "$(git rev-parse "$onto^{tree}")" ]; then
+    tree=$(without_filed "$from" "$onto" "$change" "$tree") || exit 1
     hold_drops "$from" "$onto" "$change" "$tree"; rc=$?
     [ "$rc" = 1 ] && exit 1
     if [ "$rc" = "$CONFLICT" ]; then

@@ -279,10 +279,10 @@ check("not where the lists' counts differ", sg.second_lines(FIRST, [*LISTS, {"1-
 check("not from short of the right edge", sg.second_lines(FIRST, LISTS, SAYS, 6), None)
 check("not to a run three rows down", sg.second_lines({**FIRST, "r1-across": [(3, 0), (3, 1)]}, LISTS, SAYS, 5), None)
 
-WRAPPED = {"id": "times-1", "dimensions": {"cols": 5, "rows": 3}, "lightPaths": "line", "preamble": SAYS,
-           "squareLabels": [["", "", "1", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]],
+WRAPPED = {"id": "times-1", "dimensions": {"cols": 5, "rows": 5}, "lightPaths": "line", "preamble": SAYS,
+           "squareLabels": [["", "", "1", "", ""], *([""] * 5 for _ in range(4))],
            "entries": [{"number": 1, "direction": "across", "position": {"x": 2, "y": 0}, "length": 5,
-                        "cells": [{"x": x, "y": y} for x, y in ((2, 0), (3, 0), (4, 0), (0, 1), (1, 1))],
+                        "cells": [{"x": x, "y": y} for x, y in ((2, 0), (3, 0), (4, 0), (0, 2), (1, 2))],
                         "clue": {"text": "Liar !", "enumeration": "3,2"}}]}
 
 

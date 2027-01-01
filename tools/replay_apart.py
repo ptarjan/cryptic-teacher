@@ -9,7 +9,8 @@ its own replay takes a dozen processes a commit, minutes for a batch on a loaded
 
 It answers only where that replay would have nothing to settle, and gives the same commits. Exits 3, printing nothing,
 where a commit conflicts, where OLD..TIP takes out a puzzle (tools/drop_credit.py looks at the whole of master for
-those), or where what came since moved or took out a file the chain changes (tools/follow_renames.py).
+those), where what came since moved or took out a file the chain changes (tools/follow_renames.py), or where
+it filed a puzzle the chain adds a clues-only copy of (tools/drop_clues_only_twin.py --replayed).
 """
 import os
 import subprocess
@@ -94,6 +95,9 @@ def replay(old, new, tip):
     if any(letter == "D" and path.startswith("puzzles/") for paths in each.values() for path, letter in paths.items()):
         raise NotApart
     if any(theirs.get(path) == "D" for path in ours):
+        raise NotApart
+    filed = {path.rsplit("/", 1)[-1] for path in theirs if path.startswith("puzzles/")}
+    if any(path.startswith("clues_only/") and path.rsplit("/", 1)[-1] in filed for path in ours):
         raise NotApart
     apart = not ours & theirs.keys()
     trees = bulk(old, new, chain) if apart else {}

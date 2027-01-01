@@ -5,6 +5,8 @@
     python3 tools/drop_clues_only_twin.py --all      # every id held both ways
     python3 tools/drop_clues_only_twin.py --force puzzles/<series>/<year>/<id>.json
                                                      # drop it though it holds more
+    python3 tools/drop_clues_only_twin.py --replayed PARENT COMMIT TREE
+                                                     # the readings a push leaves out
 
 One id, one state (tools/clues_only.py): a puzzle filed under puzzles/ leaves
 clues_only/<series>/<id>.json. tools/commit_puzzles.sh and tools/push_checked.sh
@@ -19,6 +21,12 @@ the puzzle and staged before the twin goes; --force drops a twin whose clue text
 differs, but still keeps one whose blog answers fit no entry. The conflict resolver
 (tools/resolve_promotion_conflict.py) carries re-read clue text for a racing
 write; this is the plain case, and a difference is for a person to judge.
+
+--replayed, for tools/push_puzzle_commit.sh: a book read in a tree from before a
+puzzle was filed adds a clues-only copy of it that conflicts with nothing
+(book-26100, 01-01). Prints each clues_only file COMMIT adds whose puzzle TREE,
+COMMIT replayed on master, holds with its grid. The filed puzzle stands. A
+reading with a blog answer the puzzle lacks is not printed.
 """
 from __future__ import annotations
 
@@ -27,6 +35,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import json_merge
 import puzzle_schema
 
@@ -101,7 +110,29 @@ def merge(puzzle, twin):
     return changed, unplaced
 
 
+def replayed(parent, commit, tree):
+    """The clues_only files `commit` adds whose puzzle `tree` holds with its grid, nothing of the reading lost."""
+    added = gitio.out("diff-tree", "-r", "--no-renames", "--diff-filter=A", "--name-only", parent, commit,
+                      "--", "clues_only").split()
+    out = []
+    for path in added:
+        _, series, name = Path(path).parts
+        filed = [p for p in gitio.out("ls-tree", "-r", "--name-only", tree, "--", f"puzzles/{series}/").split()
+                 if Path(p).name == name]
+        if not filed:
+            continue
+        puzzle, reading = (json.loads(gitio.out("cat-file", "-p", f"{rev}:{p}"))
+                           for rev, p in ((tree, filed[0]), (commit, path)))
+        entries = puzzle.get("entries") or []
+        if entries and all(e.get("position") and e.get("length") for e in entries) and merge(puzzle, reading) == (False, []):
+            out.append(path)
+    return out
+
+
 def main(argv):
+    if argv[:1] == ["--replayed"]:
+        print(*replayed(*argv[1:]), sep="\n")
+        return 0
     force = "--force" in argv
     argv = [a for a in argv if a != "--force"]
     if argv == ["--all"]:
