@@ -829,7 +829,8 @@ two pairs, and is checked against the ball itself (`tools/football.py`); a solve
 clockwise, `inner` its side to the pole, `outer` on the rim, the same on both maps), its `marks`, `hub` and `shaded` by ring and cell, and its `turn`, how many sixths
 of a cell past the top cell 1 begins. Two paragraphs hide the anagrams of the lights from pole to pole, so those are `unnumbered` and share two `offGrid` lines. Lights the page does not number take ours after its last, in reading order, and an `offGrid` clue line names its light
 in `among`. A light labelled by the two printed numbers at its ends (`"2-14"`) may run aslant. `hexagram` `{"rings", "numbers", "star"}`, a hexagon of six wedges cut in
-rings (Listeners 1214, 1272, 1426): each number's wedge, ring from the outside and cell clockwise, and where the asterisk stands. A clue is named by the numbers its word passes (`"25-37-47"`);
+rings (Listeners 1214, 1272, 1426): each number's wedge, ring from the outside and cell clockwise, and where the asterisk stands. A clue is named by the numbers its word passes (`"25-37-47"`); `dial` `{"starts", "pile", "below"}`, the cards of a game of
+clock patience (Listeners 1667, 1744, 1823): the ring from the outside and the hour of each lettered cell, the words beside the cards in the middle, and whether XIII stands under them;
 the word goes from one to the next the shortest way, round their ring where both stand in one, and the page is held where two such ways are left or the count is not that many cells.
 The word-chain that goes round to the centre is the `unclued` rings.
 

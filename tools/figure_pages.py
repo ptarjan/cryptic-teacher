@@ -4,7 +4,7 @@ A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says 
 `wheels`, circles that overlap in a square lattice; `stars`, six points round each number; `clock`, a ring of rings; `lattice`,
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
 four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones; `football`, the net of a ball of
-pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+pentagons and hexagons (tools/football.py); `hexagram`, a hexagon of six wedges cut in rings; `dial`, the cards of a game of clock patience. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -829,11 +829,65 @@ def hexagram(clues, preamble, spec, board, size, made):
                         for y in range(size[1])]}
 
 
+# --- clock patience: a dial of cards, and a pile in the middle of it ---------------------------------------------------
+
+ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII")
+#: How deep a ring of the dial is, how far from its middle the innermost begins, and a card of the pile, across and down.
+DEEP, HUB, PILED = 1.1, 2.9, (1.7, 0.95)
+
+
+def dial_board(spec):
+    """`starts` {"A": [ring from the outside, hour], ...}: the cells with a letter, each after a thick line; `pile`: the words beside the
+    cards in the middle, [words, "left" or "right", which card], and `"below"` where XIII stands under them."""
+    starts, rings = spec["starts"], 4
+    if any(not (1 <= ring <= rings and 1 <= hour <= 12) for ring, hour in starts.values()) or len({tuple(at) for at in starts.values()}) != len(starts):
+        raise Held("a letter of the dial stands in no cell of its own")
+    rim, (wide, high) = HUB + rings * DEEP, PILED
+    on = lambda far, turn: [round(far * math.sin(math.radians(turn)), 3), round(-far * math.cos(math.radians(turn)), 3)]
+    spin = {"times": 12, "turn": 30, "about": [0, 0]}
+    side, top = wide / 2, -high * 2
+    board = {"curves": [{"circle": [0, 0, round(HUB + k * DEEP, 3)]} for k in range(rings + 1)] + [{"points": [on(HUB, 15), on(rim, 15)], "repeat": [spin]}]
+             + [{"points": [[-side, top], [side, top], [side, -top], [-side, -top], [-side, top]]}]
+             + [{"points": [[-side, round(top + k * high, 3)], [side, round(top + k * high, 3)]]} for k in (1, 2, 3)],
+             "cells": [{"at": [0, k], "in": on(rim - (k + .5) * DEEP, 30), "repeat": [{**spin, "at": [1, 0]}]} for k in range(rings)]
+             + [{"at": [12, k], "in": [0, round(top + (k + .5) * high, 3)]} for k in range(4)],
+             "bars": [[(hour - 2) % 12, ring - 1, hour - 1, ring - 1] for ring, hour in starts.values()]}
+    drawn = [{"words": ROMAN[k], "at": on(rim + 0.8, 30 * (k + 1)), "size": 0.6} for k in range(12)]
+    drawn.append({"words": ROMAN[12], "at": [0, round(-top + .45 if spec.get("below") else top - .45, 3)], "size": 0.6})
+    for words, way, card in spec["pile"]:
+        for k, one in enumerate(words.split("\n")):
+            drawn.append({"words": one, "at": [round((side + .1 + .094 * len(one)) * (-1 if way == "left" else 1), 3), round(top + (card - .5) * high + .4 * k, 3)], "size": 0.27})
+    return board, [13, rings], {"drawn": drawn}
+
+
+def dial(clues, preamble, spec, board, size, made):
+    """The pack dealt round the clock: four cards at each hour and four in the middle are the Roman numerals' lights, and the cards from
+    one thick line to the next in a ring a letter's. Each light is clued by its cards' ranks and, in the second list, by their suits."""
+    says(preamble, {"that the numerals are the radial lights": r"\bRoman\s+numerals\s+refer\s+to\s+radial\s+lights\s+and\s+letters\s+to\s+circular\s+lights\b",
+                    "what the first clues are of": r"\bSection\s+I\s+concerns\s+only\s+the\s+pip-values\b", "what the second are of": r"\bSection\s+II\s+concerns\s+only\s+the\s+suits\b",
+                    "that a cell takes a card": r"\binsert\s+both\s+the\s+rank\s+and\s+(?:the\s+)?suit\s+of\s+each\s+card\b"})
+    lights = {name: ("down", [(k, y) for y in range(4)]) for k, name in enumerate(ROMAN)}
+    first = {(ring, hour): name for name, (ring, hour) in spec["starts"].items()}
+    for (ring, hour), name in sorted(first.items(), key=lambda at: at[1]):
+        long = next(n for n in range(1, 13) if (ring, (hour - 1 + n) % 12 + 1) in first)
+        if long != 4:
+            raise Held(f"light {name} has {long} cells from one thick line to the next, and a light is of four cards")
+        lights[name] = ("across", [((hour - 1 + n) % 12, ring - 1) for n in range(long)])
+    same_names(clues, [name + part for part in ("", "-2") for name in lights])
+    labels = [[""] * size[0] for _ in range(size[1])]
+    for (ring, hour), name in first.items():
+        labels[ring - 1][hour - 1] = name
+    return {"numeric": True, "squaresHold": "card", "squareLabels": labels, "drawn": made["drawn"],
+            "entries": [light(k, way, cells, worded(clues[name]), label=name, alsoClued=[worded(clues[f"{name}-2"])])
+                        for k, (name, (way, cells)) in enumerate(lights.items(), 1)]}
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
            "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
            "patches": (patches_board, patches), "football": (football_board, soccer),
-           "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram)}
+           "globe": (globe_board, globe), "hexagram": (hexagram_board, hexagram),
+           "dial": (dial_board, dial)}
 
 
 def board_of(grid):

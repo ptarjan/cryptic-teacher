@@ -396,6 +396,22 @@ held("a count that is not the cells", chained("1-3", count="4"), {"hexagram": HE
 held("a name that is no number of the hexagon", chained("1-7"), {"hexagram": HEXAGRAM}, "not named by")
 held("a chain that begins elsewhere", chained("1-2"), {"hexagram": star}, "does not begin in the first cell")
 
+PATIENCE = ("Roman numerals refer to radial lights and letters to circular lights. Section I concerns only the pip-values of the cards, and "
+            "Section II concerns only the suits. Insert both the rank and suit of each card.")
+DIAL = {"starts": {"A": [1, 1], "B": [1, 5], "C": [1, 9]}, "pile": [["Top", "left", 1]]}
+dealt = [*figure_pages.ROMAN, "A", "B", "C"]
+cards = page([n + part for part in ("", "-2") for n in dealt], PATIENCE)
+body = passes("a game of clock patience", cards, {"dial": DIAL})
+by_name = {e["label"]: e for e in body["entries"]}
+check("a letter's four cards go on round the ring, and a numeral's stand at its hour", cells(by_name["C"]) == [(8, 0), (9, 0), (10, 0), (11, 0)]
+      and cells(by_name["XIII"]) == [(12, 0), (12, 1), (12, 2), (12, 3)] and len(by_name) == 16)
+check("a light has its clue of each section", (by_name["A"]["clue"]["text"], by_name["A"]["alsoClued"][0]["text"]) == ("Clue A", "Clue A-2"), by_name["A"])
+held("a letter of three cards", cards, {"dial": {**DIAL, "starts": {**DIAL["starts"], "B": [1, 4]}}}, "has 3 cells")
+held("two letters in one cell", cards, {"dial": {**DIAL, "starts": {**DIAL["starts"], "B": [1, 1]}}}, "no cell of its own")
+held("a dial whose clues name a letter it lacks", page([n + part for part in ("", "-2") for n in [*dealt, "D"]], PATIENCE), {"dial": DIAL}, "D")
+held("a dial whose preamble does not say what is clued", page([n + part for part in ("", "-2") for n in dealt], "Roman numerals refer to radial lights and letters to circular lights."),
+     {"dial": DIAL}, "first clues")
+
 # A dashed line with a width in squares has its dashes in squares: shorter than any side, with gaps between.
 svg = draw_art.drawing({"id": "listener-9001", "dimensions": {"cols": 2, "rows": 2}, "entries": [],
                         "drawn": [{"points": [[0, 1], [2, 1]], "dashed": True, "width": 0.1}]})
