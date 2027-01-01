@@ -192,6 +192,17 @@ check("a word alike both ways counts for either", ring_lights.equal([{"clockwise
 halves = {"startHidden": {"equalWays": True}, "preamble": EQUAL, "entries": [
     {"number": n, "direction": "across", "length": 8, "cells": [{"x": x, "y": y} for x, y in one[0][str(n)]], "solution": pair[str(n)]} for n in (1, 2)]}
 check("half each way passes", ring_lights.spell_faults(halves) == [], ring_lights.spell_faults(halves))
+last = copy.deepcopy(halves)
+last["entries"][1]["solution"] = None
+last["entries"].append({"number": 3, "direction": "across", "length": 8, "cells": [{"x": x, "y": y} for x, y in ring_lights.ring(6, 6)], "solution": None})
+last["unclued"] = [{"cells": [{"x": x, "y": y} for x, y in ring_lights.ring(6, 6)[2:5]], "solution": "CBA"}]
+check("with others blank a light is laid by its crossings alone", ring_lights.settled(last, "3-across", "ABCDEFGH")["entries"][2]["cells"][:3] == [
+    {"x": x, "y": y} for x, y in ring_lights.ring(6, 6)[4:1:-1]])
+del last["entries"][2]
+last["unclued"] = [{"cells": [{"x": x, "y": y} for (x, y), ch in zip(one[0]["2"], pair["2"]) if ch not in "VG"], "solution": "EETATE"}]
+laid = ring_lights.settled(last, "2-across", pair["2"])
+check("the last light blank is laid by the count of them all", laid is not last
+      and ring_lights.spell_faults({**laid, "entries": [laid["entries"][0], {**laid["entries"][1], "solution": pair["2"]}]}) == [])
 over = copy.deepcopy(halves)
 ring_lights.set_cells(over["entries"][1], next(w["2"] for w in both if w != one[0]))
 for name, puzzle, says in (("more one way", over, "more of the answers go one way"),

@@ -263,7 +263,15 @@ def settled(puzzle, eid, word):
     given = {at: ch for e in puzzle["entries"] if e.get("solution") for at, ch in zip(groups.cells(e), e["solution"])}
     for _, light in groups.unclued(puzzle):
         given.update(zip(groups.cells(light), light.get("solution") or ""))
-    found = placings({eid: room(puzzle, entry, word)}, {eid: word}, rule_of(puzzle), given, same=one_of(puzzle))
+    rule, rings, words = rule_of(puzzle), {eid: room(puzzle, entry, word)}, {eid: word}
+    if "equalWays" in rule:     # a count over every light: asked once this is the last, and of them all
+        others = {entry_id(e): e for e in puzzle["entries"] if e is not entry}
+        if all(e.get("solution") for e in others.values()):
+            rings.update({other: groups.cells(e) for other, e in others.items()})
+            words.update({other: e["solution"] for other, e in others.items()})
+        else:
+            rule = {k: v for k, v in rule.items() if k != "equalWays"}
+    found = placings(rings, words, rule, given, same=one_of(puzzle))
     if len(found) != 1:
         return puzzle
     set_cells(laid := dict(entry), found[0][eid])
