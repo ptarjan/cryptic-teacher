@@ -197,6 +197,9 @@ groups.join_shared(joined, [({"lights": [(1, "across"), (3, "down")], "clue": "S
                               "enumeration": "3,2"}, None)])
 check("item filed", [i["group"] for i in joined["entries"][0]["alsoLeads"]], [["1-across", "3-down"]])
 check("stand-in read See 1 across (it runs the other way from its head)", joined["entries"][2]["clue"]["text"], "See 1 across")
+groups.join_shared(joined, [({"lights": [(1, "across"), (3, "down")], "clue": "Second lead (3,2)",
+                              "enumeration": "3,2"}, None)])
+check("a copy that already holds the clue does not hold it twice", len(joined["entries"][0]["alsoLeads"]), 1)
 
 print("POINTER_UNHELD: a pointer no group lists, at a light whose group already fills its count")
 import see_clue

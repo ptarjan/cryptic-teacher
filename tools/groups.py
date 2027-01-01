@@ -484,9 +484,14 @@ def join_shared(puzzle, shared):
     says more than its lights ("16R-57"). The item's group starts on that light. A light
     that only that clue reaches was laid as "-" and now reads "See N", with
     the direction when it is not the head's. Any other
-    tail (one the paper printed as "See N") is left as it is."""
+    tail (one the paper printed as "See N") is left as it is.
+
+    `shared` is the whole of what the page prints at those heads: items an earlier reading of the page laid there (the
+    machine's copy the typed clues go into: nation-648's 1 down) give way to it, and are not listed twice."""
     import enumeration
     by_id = {entry_id(e): e for e in puzzle["entries"]}
+    for head in {f"{c['lights'][0][0]}-{c['lights'][0][1]}" for c, _ in shared}:
+        by_id[head].pop("alsoLeads", None)
     for c, _ in shared:
         (n, way), ids = c["lights"][0], [f"{x}-{d}" for x, d in c["lights"]]
         lead = by_id[ids[0]]
