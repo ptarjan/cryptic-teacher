@@ -554,5 +554,12 @@ def test_a_label_naming_a_light_twice_links_it_twice_where_the_count_does():
     assert typed.overlinked({"25-across": group}, clues) == ["17-across"]
 
 
+
+def test_a_full_stop_after_a_count_is_no_word_of_the_clue(tmp_path):
+    (path := tmp_path / "x.txt").write_text(
+        "D 22 Was Buller one? (7).\nD 21 A really magnificent b (6).\nD 5 Stories of a forest (10, 5).\n", encoding="utf-8")
+    assert held.typed_clues([path]) == ({"22-down": ("Was Buller one?", "7"), "21-down": ("A really magnificent b", "6"),
+                                         "5-down": ("Stories of a forest", "10,5")}, None)
+
 if __name__ == "__main__":
     _calls.run(globals())

@@ -231,6 +231,8 @@ def right_edge(fa, edition, verdict, hit):
 
 #: A typed clue line: "A 1 the clue (4, 3)"; a stop the print sets after the number, "D 3. (rev.). Cunning", is no word.
 TYPED = re.compile(r"^([AD]) (\d{1,2})(?:\.?(?: |(?<=\.)(?=\())|(?=[&,]))\s*(.*\S)\s*$")
+#: The full stop a typing sets after a clue's closing count.
+STOP_AFTER_COUNT = re.compile(r"(\(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\))\s*\.$")
 #: A side letter printed against the number, "12R. Subversion" typed "A 12R Subversion": the number is 12 and the letter
 #: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters).
 GLUED_SIDE = re.compile(r"^([AD] \d{1,2})R\.?(?= )")
@@ -352,6 +354,7 @@ def typed_clues(paths, moved=None):
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
             said = re.sub(r"(\(\d{1,2}(?:[,-]\d{1,2})*)\s*,\s*\)$", r"\1)", said)  # "(5,)", a comma with no number after it
+            said = STOP_AFTER_COUNT.sub(r"\1", said)  # "(7).": the stop after a count is the list's, no word of the clue
             if to := TO_LINK.match(said):  # the two answers' counts are one bracket, parted by ";" as filed ones are
                 said = f"{to[1]}, {to[2]} " + re.sub(r"(?<=\d)\s*:(?=[^()]*\)\s*$)", ";", said[to.end():])
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
