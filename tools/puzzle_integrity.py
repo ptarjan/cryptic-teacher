@@ -1391,15 +1391,36 @@ def lone_lights(puzzle):
     return [(e["direction"], (e["position"]["y"], e["position"]["x"])) for e in puzzle["entries"] if e.get("length") == 1]
 
 
+#: How a preamble says an answer goes into the grid as one letter.
+ONE_LETTER_ENTRY = re.compile(r"(?i)\breplaced\s+by\s+a\s+single-letter\s+(?:grid\s+)?entry\b")
+
+
+def one_letter_faults(puzzle, lone):
+    """What is wrong with the one-square lights of a page with no printed numbers (Listener 3655): the preamble says how many
+    answers are entered as one letter, and its lights of one square are as many, each loose, and are every square shut on
+    all four sides."""
+    said = [g.get("count") for g in puzzle.get("preambleGrants") or [] if ONE_LETTER_ENTRY.search(g.get("words") or "")]
+    if puzzle.get("looseClues") is not True or not said:
+        return ["oneSquareLights needs the page's numbers, squareLabels"]
+    out = [] if said == [len(lone)] else [f"{len(lone)} one-square lights, and the preamble says {said} answers are entered as one letter"]
+    grid = grid_of(puzzle)
+    inside = {tuple(cell) for cells in light_cells(grid).values() for cell in cells}
+    shut = {(y, x) for y, row in enumerate(grid) for x, ch in enumerate(row) if ch != "#"} - inside
+    if sorted(at for _, at in lone) != sorted(shut):
+        out.append("the one-square lights are not the squares shut on all four sides, one to each")
+    return out
+
+
 def lone_faults(puzzle):
     """What is wrong with `oneSquareLights`: some light is one square, each shut on both sides along its direction (so it
-    is the whole of that run), and the page's numbers are filed, which alone show that such a square is a light."""
+    is the whole of that run), and the page's numbers are filed, which show that such a square is a light, or its preamble
+    says how many there are (one_letter_faults)."""
     if puzzle.get("oneSquareLights") is not True:
         return []
     lone = lone_lights(puzzle)
     out = [] if lone else ["oneSquareLights, but no light is one square"]
     if "squareLabels" not in puzzle:
-        return [*out, "oneSquareLights needs the page's numbers, squareLabels"]
+        return [*out, *one_letter_faults(puzzle, lone)]
     if puzzle.get("lightPaths") == "listed":   # the clue names its square, which no side shuts (Listener 1652)
         return out
     run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
@@ -2158,6 +2179,10 @@ def check_numbering(puzzle, flags):
             flags.append(("NUMBER", pid, why))
             return
         derived = sorted(lights_from_grid(grid_of(puzzle)))
+        if lone := lone_lights(puzzle):     # no page numbers (one_letter_faults): a square alone takes a number of ours too
+            lit = [(cells[0], d, len(cells)) for (_, d), cells in light_cells(grid_of(puzzle)).items()] + [(cell, d, 1) for d, cell in lone]
+            at = {start: k for k, start in enumerate(sorted({start for start, _, _ in lit}), 1)}
+            derived = sorted((at[start], d, size) for start, d, size in lit)
         # A file that names its unnumbered runs names them all: "unclued" alone does not stand in for one it leaves out.
         if derived != stored and "unnumberedRuns" not in puzzle and unclued_unnumbered(puzzle) == stored:
             return

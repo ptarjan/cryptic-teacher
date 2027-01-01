@@ -2605,6 +2605,26 @@ def test_a_rings_line_holds_its_several_answers_joined():
     assert not open_grid.parts_along(["CATONE"], "CATON", 2), "a piece of two letters proves nothing"
 
 
+def test_one_letter_entries_of_a_page_with_no_numbers():
+    words = "answers to one further clue must be replaced by a single-letter grid entry"
+
+    def light(n, way, x, y, size):
+        return {"number": n, "direction": way, "position": {"x": x, "y": y}, "length": size, "clue": {"lines": []}}
+    p = {"id": "x-1", "looseClues": True, "oneSquareLights": True, "preamble": words, "dimensions": {"cols": 3, "rows": 2},
+         "bars": ["b..", "r.."],
+         "preambleGrants": [{"grants": ["replacedWord"], "count": 1, "words": words}],
+         "entries": [light(1, "across", 0, 0, 3), light(4, "across", 0, 1, 1), light(5, "across", 1, 1, 2),
+                     light(2, "down", 1, 0, 2), light(3, "down", 2, 0, 2)]}
+    assert puzzle_integrity.lone_faults(p) == []
+    flags = []
+    puzzle_integrity.check_numbering(p, flags)
+    assert flags == [], flags
+    assert puzzle_integrity.lone_faults({**p, "preambleGrants": []}), "nothing says an answer is one letter"
+    assert puzzle_integrity.lone_faults({**p, "preambleGrants": [{**p["preambleGrants"][0], "count": 2}]}), "the page says two"
+    puzzle_integrity.check_numbering({**p, "entries": [{**e, "number": 6} if e["length"] == 1 else e for e in p["entries"]]}, flags)
+    assert flags, "a number out of reading order"
+
+
 def strode(*lines):
     """SQUARE with the lines `lines` (number, its square, "across" or "down", its length), each read in strides of its number."""
     p = {"dimensions": {"cols": 5, "rows": 5}, "lightPaths": "line", "openGrid": {"way": "strides"}, "looseClues": True,
