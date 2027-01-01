@@ -4450,6 +4450,41 @@ def test_a_numbered_list_that_goes_anywhere_is_a_jigsaw_record():
         assert typed.jigsaw_record(copy, wrong, said, "tools/x.py")[0] is None
 
 
+def test_a_daily_page_lettered_by_clue_is_a_jigsaw_record():
+    """ftcryptic-7827's "Alphabetical Jigsaw": clues A on, two counts under one letter, no number, a blank diagram."""
+    said = "Method: Solve the clues and fit the solutions into the diagram jigsaw-wise, wherever they will go."
+    rows = [".......", ".#.#.#.", ".......", ".#.#.#.", "......."]
+    lights = [*(("across", 0, y, 7) for y in (0, 2, 4)), *(("down", x, 0, 5) for x in (0, 2, 4, 6))]
+    copy = {"id": "ftcryptic-1", "number": 1, "series": "ftcryptic", "name": "No 1", "date": "1992-04-18",
+            "dimensions": {"cols": 7, "rows": 5}, "source": {"url": "https://example.org/1"},
+            "entries": [{"number": n, "direction": way, "length": size, "position": {"x": x, "y": y}}
+                        for n, (way, x, y, size) in enumerate(lights, 1)]}
+    lines = ["[A] First (7)", "[B] Second (7); third (5)", "[C] Fourth (3,4)", "[D] Fifth (5)", "[E] Sixth (5)", "[F] Seventh (5)"]
+
+    def read(*typed_by, preamble=said, numbered=""):
+        with tempfile.TemporaryDirectory() as scratch:
+            folders = {}
+            for n, by in enumerate(typed_by):
+                folders[f"r{n}"] = d = Path(scratch) / f"r{n}"
+                d.mkdir()
+                (d / "x.loose").write_text("".join(f"- {line}\n" for line in by), encoding="utf-8")
+                (d / "x.note.txt").write_text(f"preamble: {preamble}\n", encoding="utf-8")
+                (d / "x.txt").write_text(numbered, encoding="utf-8")
+            return typed.daily_lettered(copy, folders, {}, "x", "tools/file_archive_org_puzzles.py")
+
+    record, why = read(lines, lines)
+    assert why is None and record["cluesUnplaced"] and record["grid"] == rows, why
+    assert [c["length"] for c in record["clues"]["unplaced"]] == [7, 7, 5, 7, 5, 5, 5]
+    assert [c["clue"]["text"] for c in record["clues"]["unplaced"]][1:3] == ["(B) Second", "(B) third"]  # the ";" parts the two
+    # a count that leaves the lights unfilled, or fills them by another length's loss, is refused
+    assert "40 letters" in read(*[[*lines[:-1], "[F] Seventh (4)"]] * 2)[1]
+    assert "not the lengths" in read(*[["[A] First (6)", *lines[1:-1], "[F] Seventh (6)"]] * 2)[1]
+    assert "differ" in read(lines, [*lines[:-1], "[F] Seventh (6)"])[1]
+    # no rule that they go anywhere, or a clue typed by number: some other form's page
+    assert read(lines, lines, preamble="Clues are in alphabetical order.") is None
+    assert read(lines, lines, numbered="ACROSS\n1 A clue (7)\n") is None
+
+
 def test_a_shared_head_s_group_takes_a_tail_with_a_clue_of_its_own():
     """ftcryptic-5715: "20, 22" (4,10) over 22 across's own clue (10), and "20, 26, 24D" (4,5,4)."""
     def copy():

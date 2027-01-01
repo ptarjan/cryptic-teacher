@@ -4292,7 +4292,8 @@ def lettered_clues(paths):
     for label, line in read[0]:
         at = 0
         for count in LETTERED_COUNT.finditer(line):
-            if not (said := line[at:count.start()].strip()):
+            said = line[at:count.start()].strip()
+            if not (said := said.removeprefix(";").strip() if at else said):  # "… (5); … (10)": the mark parts two clues
                 return None, f"held: clue {label} prints a count over no words"
             space = "" if re.match(clue_text.RUNS_ON, said) else " "
             out.append((f"({label}){space}{said}", count.group(1)))
@@ -4327,10 +4328,41 @@ def jigsaw_record(copy_, clues, preamble, generator):
     counts = sorted(sum(enumeration.counts(clues[k][1])) if clues[k][1] else 0 for k in order)
     if counts != sorted(e["length"] for e in copy_["entries"]):
         return None, "held: a jigsaw's counts are not the lengths of the grid's lights"
+    record, problems = clues_only.from_jigsaw(copy_, [clues[k] for k in order], preamble, generator, blank_diagram(copy_))
+    return (None, f"gate: {problems}"[:300]) if problems else (record, None)
+
+
+def blank_diagram(copy_):
+    """The rows of the blank diagram `copy_`'s entries stand on, "." a light's square and "#" a block."""
     size = copy_["dimensions"]
     white = {cell for e in copy_["entries"] for cell in as_cells(e)}
-    grid = ["".join("." if (x, y) in white else "#" for x in range(size["cols"])) for y in range(size["rows"])]
-    record, problems = clues_only.from_jigsaw(copy_, [clues[k] for k in order], preamble, generator, grid)
+    return ["".join("." if (x, y) in white else "#" for x in range(size["cols"])) for y in range(size["rows"])]
+
+
+def daily_lettered(copy_, folders, looks, stem, generator):
+    """(clues-only record, None) of a daily page whose clues are listed by letter, A on, to go wherever they will in the
+    blank diagram of `copy_` (the "Alphabetical Jigsaw" of ftcryptic-7827), or (None, why it is held); None where a reader
+    typed a clue by number, no list is by letter, or no preamble two readers typed alike says so.
+
+    A letter's clue may print two counts, each its own clue (lettered_clues). Where the clues are as many as the lights
+    their counts must be the lights' lengths; where a linked answer takes two, the counts must fill the lights."""
+    import clues_only
+    paths = [p for d in (*folders.values(), *looks.values()) if (p := d / f"{stem}.loose").exists()]
+    if not paths or any(any(map(str.strip, typed_lines(d / f"{stem}.txt"))) for d in folders.values()):
+        return None
+    notes = [{n: p for n, d in dirs.items() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))} for dirs in (folders, looks)]
+    preamble = preamble_of(None, *notes)[0] if sum(map(len, notes)) >= 2 else None
+    if not anywhere(preamble):
+        return None
+    clues, why = lettered_clues(paths)
+    if why or not clues:
+        return (None, why) if why else None
+    grid, lights = blank_diagram(copy_), sorted(e["length"] for e in copy_["entries"])
+    if why := lettered_fill(clues, grid):
+        return None, why
+    if len(clues) == len(lights) and sorted(sum(enumeration.counts(count)) for _, count in clues) != lights:
+        return None, "held: a jigsaw's counts are not the lengths of the grid's lights"
+    record, problems = clues_only.from_jigsaw(copy_, clues, preamble, generator, grid)
     return (None, f"gate: {problems}"[:300]) if problems else (record, None)
 
 
@@ -11862,6 +11894,19 @@ def main(argv=None):
             return
         gale_page(pid, fa.TOOL, filed_as, {}, by)
 
+    def file_jigsaw(pid, record, why):
+        """Row `pid`'s result for a jigsaw's clues-only `record`, filed with --file, or for `why` it is held."""
+        import clues_only
+        import puzzle_schema
+        row = rows[pid]
+        if why := why or puzzle_schema.validate_clues_only(record):
+            row["result"] = why if isinstance(why, str) else f"gate: {why}"[:300]
+            return
+        shown[pid] = record
+        if args.file:
+            clues_only.write(record)
+        row["result"] = "filed" if args.file else "files"
+
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
@@ -11998,6 +12043,9 @@ def main(argv=None):
             return
         seen_notes = looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid])  # a look may hold the note alone
         opened = seen_open().get(pid)
+        if not opened and (by_letter := daily_lettered(copy_, pages[pid], seen_notes, stem_of[pid], fa.TOOL)):
+            file_jigsaw(pid, *by_letter)
+            return
         if unnumbered_page := daily_open(copy_, pages[pid], seen_notes, stem_of[pid], opened) if opened else \
                 daily_loose(copy_, pages[pid], seen_notes, stem_of[pid]):
             puzzle, why = unnumbered_page
@@ -12017,16 +12065,7 @@ def main(argv=None):
         # beside numbered clues, only the loose lines go where they will (ftcryptic-6655): lay_loose's page, not a jigsaw
         beside = any((d / f"{stem_of[pid]}.loose").exists() for d in pages[pid].values())
         if not beside and len(told[0]) + len(told[1]) >= 2 and (preamble := preamble_of(None, *told)[0]) and anywhere(preamble):
-            import clues_only
-            import puzzle_schema
-            record, why = jigsaw_record(copy_, clues, preamble, fa.TOOL)
-            if why := why or puzzle_schema.validate_clues_only(record):
-                row["result"] = why if isinstance(why, str) else f"gate: {why}"[:300]
-                return
-            shown[pid] = record
-            if args.file:
-                clues_only.write(record)
-            row["result"] = "filed" if args.file else "files"
+            file_jigsaw(pid, *jigsaw_record(copy_, clues, preamble, fa.TOOL))
             return
         clues = meant_pointers(pid, moved_clues(pid, clues))
         by = renumbered_by(pid, by, clues)
@@ -13398,7 +13437,6 @@ def main(argv=None):
         import clues_only
         import file_trove_puzzles as ftp
         import preamble_rows
-        import puzzle_schema
         row, grids = rows[pid], blocks_of(pid)
         drawn, why = typed_grid(None, grids) if grids else (None, "no typed grid")
         if why := (why if not drawn else lettered_fill(clues, drawn)):
@@ -13424,14 +13462,9 @@ def main(argv=None):
                 "name": f"{name} ({paper})" if paper else name, "date": day.isoformat(),
                 "source": {"url": ftp.ARTICLE.format(row["edition"])}}
         record, problems = clues_only.from_jigsaw(meta, clues, preamble, ftp.TOOL, drawn)
-        if problems := problems or puzzle_schema.validate_clues_only(record):
-            row["result"] = f"gate: {problems}"[:300]
-            return
-        row["date"] = meta["date"]
-        shown[pid] = record
-        if args.file:
-            clues_only.write(record)
-        row["result"] = "filed" if args.file else "files"
+        file_jigsaw(pid, record, problems)
+        if record and pid in shown:
+            row["date"] = meta["date"]
 
     def canberra_page(pid):
         """A Trove article (--editions "id", "page" = the article) filed by file_trove_puzzles.consider with the typed
