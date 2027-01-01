@@ -275,6 +275,7 @@ KEY_TAGS = {
         "mirrorFill": NO_TAG + "only ever beside a jigsaw",
         "looseClues": "loose-clues",
         "clueCode": "coded-clues",
+        "chessGame": "winding",
         "sharedLights": "overlapping",
         "lightPaths": "winding",
         "startHidden": "winding",

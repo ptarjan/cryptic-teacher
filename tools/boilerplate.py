@@ -73,6 +73,8 @@ OPENING = re.compile(
 #: A list that counts its kinds ("of which 3 are French, 2 Hungarian, 1 American, 4 British", listener-1112): no number in it
 #: opens a clue.
 COUNTED = re.compile(r"\bof (?:which|these|whom),? \d+ (?:are|is) \w+(?:,? (?:and )?\d+ [A-Z]\w+)+(?! [a-z])")
+#: The moves of a chess game, three in a row or more ("2 c4 g5 3 Bd3 dxe4 4 Bxe4 Bg7", Listener 3486): no number in it opens a clue.
+MOVES = re.compile(r"(?:(?<![\w.,])[1-9]\d?(?: [KQRBN]?[a-h]?x?[a-h]?[1-8]\+?){1,2}(?:\s+|$)){3,}")
 #: A clue's count, "(7)" or "(3,4)".
 COUNT = re.compile(r"\(\d{1,2}(?:\s?[,–-]\s?\d{1,2})*\)")
 
@@ -80,7 +82,7 @@ COUNT = re.compile(r"\(\d{1,2}(?:\s?[,–-]\s?\d{1,2})*\)")
 def scraps(text):
     """Whether `text` holds clue lines, not a note: a clue's opening, and a second one or a clue's count beside it. A note
     naming clues ("7, 12 and 23 are of a kind", "at 29 Across") opens none."""
-    text = COUNTED.sub(" ", text or "")
+    text = MOVES.sub(" ", COUNTED.sub(" ", text or ""))
     openings = len(OPENING.findall(text))
     return bool(openings) and openings + len(COUNT.findall(text)) >= 2
 

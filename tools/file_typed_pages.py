@@ -183,6 +183,7 @@ import reader_env
 import renamed_ids
 import run_lights
 import word_squares
+import chess_game
 import half_columns
 import jumping_lights
 import saved_scans
@@ -11389,8 +11390,9 @@ def file_lists(args):
         why = why or lay_shapes(puzzle, shapes)
         return (None, why) if why else (puzzle, None)
 
-    def halved(number, typed, reading, margin):
-        """(the puzzle, None) of a page whose clues each fill half a column (half_columns), or (None, why): `margin` (margin_of) is the
+    def edged(form, number, typed, reading, margin):
+        """(the puzzle, None) of a page whose clues each fill half a column (`form` half_columns) or follow a man of a printed chess game
+        (chess_game), or (None, why): `margin` (margin_of) is the
         grid and its edges as two readers saw them, and the grid of each reader of the clues is the same."""
         lines, why = lines_of(number, typed)
         preamble, _ = preamble_of(None, {name: t["preamble"] for name, t in typed.items()}, look_preambles(f"listener-{number}"))
@@ -11399,7 +11401,7 @@ def file_lists(args):
             return None, why or "held: the readers differ on the preamble or the clue lines, or one alone typed them"
         if any(rows != margin[0] for rows in grids) or margin[1]:
             return None, "held: the readers of the clues and of the edges differ on the grid, or it prints a number"
-        return half_columns.puzzle_of(fgl.build({**reading, "preamble": preamble}, margin[0]), margin[0], margin[2], lines[0], preamble)
+        return form.puzzle_of(fgl.build({**reading, "preamble": preamble}, margin[0]), margin[0], margin[2], lines[0], preamble)
 
     def jumping(number, typed, layout, reading):
         """(the puzzle, None) of a page whose down lights jump between listed rows (jumping_lights), or (None, why): the couplets as
@@ -11495,7 +11497,8 @@ def file_lists(args):
         if not why and (margin or columns):
             looks = {p.name.split(".")[1]: json.loads(p.read_text(encoding="utf-8"))
                      for p in sorted(args.lists.glob(f"{pid}.*.look"))}
-            puzzle, why = (halved(number, typed, reading, margin) if margin and all(half_columns.said(t.get("preamble")) for t in typed.values()) else
+            form = next((form for form in (half_columns, chess_game) if all(form.said(t.get("preamble")) for t in typed.values())), None)
+            puzzle, why = (edged(form, number, typed, reading, margin) if margin and form else
                            margin_puzzle(fgl, reading, typed, margin, looks) if margin else
                            columns_puzzle(fgl, reading, typed, columns, looks))
             why = why or laid(pid, puzzle)
