@@ -164,7 +164,9 @@ from unclued_counts import COUNT, number as counted
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 
-LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid)\s+(?P<word>[A-Za-z][A-Za-z '/>\-]*)$", re.I)
+#: Every letter a puzzle of some alphabet is answered in, A-Z and the others'; `fill` holds each puzzle to its own.
+LETTERS = "A-Z" + "".join(source_rows.ALPHABETS.values())
+LINE = re.compile(rf"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid)\s+(?P<word>[{LETTERS}][{LETTERS} '/>\-]*)$", re.I)
 
 
 def parse(text):
@@ -178,7 +180,7 @@ def parse(text):
         if not m:
             raise ValueError(f"line {n}: {raw!r} is not '<puzzle id> <light> <ANSWER>'")
         d = {"a": "across", "d": "down"}.get(m["dir"].lower(), m["dir"].lower())
-        out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z/>]" if d == "offgrid" else r"[^A-Z/]", "", m["word"].upper())))
+        out.append((m["id"].lower(), int(m["num"]), d, re.sub(rf"[^{LETTERS}/{'>' if d == 'offgrid' else ''}]", "", m["word"].upper())))
     return out
 
 
@@ -198,6 +200,8 @@ def mark_hand(puzzle, lid, today=None):
     """Mark the answer `lid` read off the paper by hand: the print's, on a file that may have had none."""
     solutions = puzzle.setdefault("solutions", {})
     solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
+    if (worked := solutions.get("workedOut")) and worked.pop(lid, None) is not None and not worked:    # read in print now
+        del solutions["workedOut"]
     if solutions.get("origin") == "unsolved":
         solutions["origin"] = "published"  # the print's answers are now the file's first
 
@@ -214,10 +218,34 @@ def stated_length(preamble):
     return said.pop() if len(said) == 1 else None
 
 
+#: A word ladder whose preamble says how many letters a rung keeps from the one before: "each rung has five of its letters in common
+#: with the next" (Listener 664).
+RUNG_KEEPS = re.compile(rf"\beach\s+rung\s+has\s+{COUNT}\s+of\s+its\s+letters\s+in\s+common\s+with\s+the\s+next\b", re.IGNORECASE)
+
+
+def rungs(puzzle):
+    """[the word of each clue line, its light's or its own, in the list's order] of a word ladder (RUNG_KEEPS); [] on any other page,
+    and where a rung has no word yet."""
+    if not RUNG_KEEPS.search(puzzle.get("preamble") or ""):
+        return []
+    lights = groups.line_lights(puzzle)
+    words = [(lights[n][0] if lights.get(n) else item).get("solution") or "" for n, item in enumerate(puzzle.get("offGrid") or (), 1)]
+    return words if all(words) else []
+
+
+def rung_fault(puzzle):
+    """The two neighbours on a word ladder that do not keep just as many letters as its preamble says, as a refusal; None if all do."""
+    words = rungs(puzzle)
+    keeps = words and counted(RUNG_KEEPS.search(puzzle["preamble"])[1])
+    return next((f"rungs {n} and {n + 1}, {a} and {b}, do not have just {keeps} letters in common" for n, (a, b) in
+                 enumerate(itertools.pairwise(words), 1) if (collections.Counter(a) & collections.Counter(b)).total() != keeps), None)
+
+
 def fill_off_grid(puzzle, number, word, replace=False, today=None):
     """Answer clue line `number` of `offGrid`, whose word the paper prints beside its solution as it goes in no light
     (Listener 1583), and mark it hand; the refusal as a string, else None. It crosses nothing, so the count its clue
-    prints is all that holds it, or the length the preamble gives every word; a line with neither is refused."""
+    prints is all that holds it, or the length the preamble gives every word; a line with neither is refused. A word ladder's
+    is as long as the other rungs, and its neighbours hold it (rung_fault, once every line of the run is in)."""
     lid = f"{number}-{groups.OFF_GRID}"
     item = dict(groups.off_grid(puzzle)).get(lid)
     if item is None:
@@ -234,7 +262,7 @@ def fill_off_grid(puzzle, number, word, replace=False, today=None):
         return f"{puzzle['id']} holds a model's solve: a line's answer goes in with a reading only on a file without one"
     # a count that withholds its breaks, "(12, two words)", stays in the clue's text: its total counts all the same
     count = groups.off_grid_count(puzzle, lid) or (enumeration.worded((item.get("clue") or {}).get("text")) or (0, None))[0] \
-        or stated_length(puzzle.get("preamble"))
+        or stated_length(puzzle.get("preamble")) or (len(rungs(puzzle)[number - 2]) if rungs(puzzle) else None)
     if len(answer or word) != count:
         return f"{lid} counts {count}, {answer or word} is {len(answer or word)}" if count else \
             f"{lid} prints no count, and nothing else holds an answer that goes in no light"
@@ -261,6 +289,9 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     crossings to agree with (apply has checked the new words against each other).
     `blog` is the name of the write-up the word was read from (--blog-post): the light is marked
     solutions.graded with it, not hand, and a mark an earlier run gave it goes."""
+    own = source_rows.own_alphabet(puzzle) or "A-Z"
+    if re.search(rf"[^{own}/>]", word):
+        return f"{word} is not in the letters {puzzle['id']} is answered in"
     if direction == groups.OFF_GRID:
         return "a write-up's answer to a clue that goes in no light is not filed here" if blog else \
             fill_off_grid(puzzle, number, word, replace, today)
@@ -555,7 +586,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         if pid in squares:
             puzzle[full_squares.KEY] = squares[pid]
         before = set(provenance.check(puzzle))
-        had_hand = bool(provenance.hand_lights(puzzle))
+        had = [key for key in ("hand", "workedOut") if (puzzle.get("solutions") or {}).get(key)]
         failed = False
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         together = {(r[1], r[2]) for r in lines} if replace else set()
@@ -578,7 +609,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
             out["refused"] += [(r, "another line of its puzzle was refused") for r in items
                                if not any(r == x[0] for x in out["refused"])]
             continue
-        why = post and writeup_detail(puzzle, post)
+        why = post and writeup_detail(puzzle, post) or any(r[2] == groups.OFF_GRID for r in lines) and rung_fault(puzzle)
         if not why and full_squares.KEY in puzzle:
             why = squares_fault(puzzle) or "; ".join(
                 said for s in squares.get(pid) or () if "slip" in s for said in [slip_unproved(s, get)] if said)
@@ -592,9 +623,9 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
         changed = {entry_id(e) for e in puzzle["entries"] if e.get("solution") != was[entry_id(e)]}
         answer_typo.drop_stale_linked(puzzle, changed)
         if write:
-            if had_hand and "hand" not in puzzle["solutions"]:
+            for key in had:
                 # The write path keeps a file's marks a writer leaves out; an empty one says they went (and is pruned).
-                puzzle["solutions"]["hand"] = {}
+                puzzle["solutions"].setdefault(key, {})
             try:
                 write_puzzle_file(path, puzzle)
             except puzzle_integrity.RefusedWrite as err:
@@ -1091,14 +1122,14 @@ DAY_BEFORE = re.compile(r"yesterday\W?s solution", re.IGNORECASE)
 
 
 def shared_lines(puzzle, answers):
-    """{line id: its answer} of each clue line filed as the answers of several lights end to end (Listener 2534: four to a line), where the
+    """{line id: its answer} of each clue line filed as its light's answer, or as those of several lights end to end (Listener 2534: four to a line), where the
     printed solution's `answers` {entry id: ANSWER} change one: its lights' new answers, in the order its filed answer has them. A line with a
     hint is left as it is, for its hint is of the old answer; so is one whose filed answer is not its lights' as they were filed."""
     out = {}
-    for k, (cid, item) in enumerate(groups.off_grid(puzzle), 1):
-        lights = [e for e in puzzle["entries"] if k in ((e.get("clue") or {}).get("lines") or ())]
+    for cid, item in groups.off_grid(puzzle):
+        lights = [e for e in puzzle["entries"] if int(cid.split("-")[0]) in ((e.get("clue") or {}).get("lines") or ())]
         was, now = [e.get("solution") or "" for e in lights], [answers[entry_id(e)].replace("/", "") for e in lights]
-        if not 1 < len(lights) < 7 or not all(was) or was == now or "annotation" in item or any(a.get("annotation") for a in item.get("alsoAnswers") or ()):
+        if not 0 < len(lights) < 7 or not all(was) or was == now or "annotation" in item or any(a.get("annotation") for a in item.get("alsoAnswers") or ()):
             continue
         orders = {"".join(now[n] for n in order) for order in itertools.permutations(range(len(lights)))
                   if "".join(was[n] for n in order) == item.get("solution")}

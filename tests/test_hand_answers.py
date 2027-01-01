@@ -62,6 +62,21 @@ for said, length in (("All answers are nine letters long; those to down clues mu
                      ("All the words are four-lettered except the last.", None), ("All the words are four-lettered, but for the first.", None), ("All words are in Chambers. Four-letter words are clued.", None),
                      ("All the words are four-lettered. All answers are six letters long.", None), (None, None)):
     check(f"a stated length: {said}", H.stated_length(said) == length)
+# A word ladder's rungs off the grid: as long as the others, and held by their neighbours
+ladder = {**puzzle(), "alphabet": "greek", "looseClues": True, "preamble": "Each rung has two of its letters in common with the next.",
+          "offGrid": [{"clue": {"text": "(1) 1a"}, "noAnswer": True}, {"clue": {"text": "b"}, "solution": "ΝΑΟ"}, {"clue": {"text": "c"}, "solution": "ΝΟΥ"}],
+          "solutions": {"origin": "published", "workedOut": {"2-offgrid": "m", "3-offgrid": "m"}}}
+ladder["entries"] = [{**entry(1, "across", 0, 0, "ΝΑΙ", "ΝΑΙ"), "clue": {"lines": [1]}}]
+check("a ladder's rungs in order, a light's with the rest", H.rungs(ladder) == ["ΝΑΙ", "ΝΑΟ", "ΝΟΥ"] and H.rung_fault(ladder) is None)
+check("a Greek answer is parsed", H.parse("listener-664 2-offgrid ναυ") == [("listener-664", 2, "offgrid", "ΝΑΥ")])
+check("a rung read in print goes in by the others' length, no longer worked out", H.fill(ladder, 2, "offgrid", "ΝΑΥ", True, "2026-11-06") is None
+      and ladder["solutions"] == {"origin": "published", "workedOut": {"3-offgrid": "m"}, "hand": {"2-offgrid": "2026-11-06"}} and not H.rung_fault(ladder))
+check("one of another length does not", "counts 3" in H.fill(ladder, 3, "offgrid", "ΝΑΥΣ", True))
+check("nor one in our letters", "not in the letters" in H.fill(ladder, 3, "offgrid", "NAO", True))
+check("nor a Greek one in a plain puzzle", "not in the letters" in off(1, "ΝΑΟ"))
+check("a rung its neighbour does not hold is a fault", H.fill(ladder, 3, "offgrid", "ΠΑΣ", True) is None
+      and H.rung_fault(ladder) == "rungs 2 and 3, ΝΑΥ and ΠΑΣ, do not have just 2 letters in common" and "workedOut" not in ladder["solutions"])
+check("no other page is a ladder", H.rungs({**ladder, "preamble": "Each rung is a word."}) == [] and H.rung_fault(loose) is None)
 check("and one of no line the puzzle has", "no clue line 3-offgrid" in off(3, "GOAT"))
 check("a write-up files none", "write-up" in off(1, "DOG", blog="x"))
 check("nor does a run over a model's solve", "model" in off(1, "DOG", {**loose, "solutions": {"origin": "model", "model": "m"}}))
@@ -395,6 +410,9 @@ several = {"entries": [{"number": n, "direction": "across", "clue": {"lines": [1
 prints = {"1-across": "CAT", "2-across": "DELAWARE"}
 check("a line's answer is rebuilt from its lights", H.shared_lines(several, prints) == {"1-offgrid": "DELAWARECAT"})
 check("one the print leaves alone stays", H.shared_lines(several, {**prints, "2-across": "DELAMARE"}) == {})
+alone = {"entries": several["entries"][:1], "offGrid": [{"clue": {"text": "See 1"}, "noAnswer": True}, {"clue": {"text": "x"}, "solution": "CAT"}]}
+alone["entries"] = [{**alone["entries"][0], "clue": {"lines": [2]}}]
+check("a line with one light follows it, counted with the lines that ask for nothing", H.shared_lines(alone, {"1-across": "COT"}) == {"2-offgrid": "COT"})
 several["offGrid"][0]["solution"] = "DELAMAREDOG"
 check("one that was never its lights' is not made up", H.shared_lines(several, prints) == {})
 several["offGrid"][0].update(solution="DELAMARECAT", annotation={"wordplay": {}})

@@ -18,6 +18,7 @@ import annotation
 import apply_solution
 import az_letters
 import find_answer_leaks
+import hand_answers
 import puzzle_integrity
 import puzzle_schema
 import reopen_answers
@@ -67,6 +68,14 @@ same("... but no letters of ours", unclued("YMM", alphabet="greek"), (0, 1))
 same("... and no Greek in a plain puzzle's", unclued("ΥΜΜ"), (0, 1))
 same("a plain unclued light as before", unclued("YMM"), (0, 0))
 same("no small letters or accents", unclued("υμμ", alphabet="greek"), (1, 1))
+
+# A printed solution in Greek is filed only where the puzzle says it is answered so.
+def printed(rows, **more):
+    barred = {"id": "x", "number": 7, "dimensions": {"cols": 3, "rows": 2}, "bars": {}, "entries": [], **more}
+    return hand_answers.typed_grid(barred, [{"number": 7, "caption": "Solution of No. 7", "grid": rows}])[0]
+same("Greek squares in a puzzle answered in Greek", printed(["ΝΑΙ", "ΟΥΧ"], alphabet="greek"), ["ΝΑΙ", "ΟΥΧ"])
+same("... not without the key", printed(["ΝΑΙ", "ΟΥΧ"]), None)
+same("... nor ours with it", (printed(["NAI", "OUX"], alphabet="greek"), printed(["NAI", "OUX"])), (None, ["NAI", "OUX"]))
 
 LIGHT = {"number": 1, "direction": "across"}
 LADDER = "Each rung has five of its letters in common with the next, e.g., θαμνου, ὀμνυσα, ἀνεμος. ι subscript need nowhere be assumed."
