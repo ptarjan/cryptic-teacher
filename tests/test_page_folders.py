@@ -6,7 +6,9 @@
 #
 # tools/downloads.py's PAGE_FOLDERS, page_folder and local_copy. The media disk and this machine's folder are
 # temp folders, the desktop a stand-in for saved_scans.from_desktop.
+import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -84,4 +86,16 @@ other = ROOT / "other" / "leaf_1.jpg"
 other.parent.mkdir(parents=True)
 other.write_bytes(b"on the media disk")
 check("a page under no entry is read as before", reads(other) == b"on the media disk")
+# The folder constants are set at import, so a second process reads them off a config that lists the folders.
+listed = {name: str(TMP / "here" / "cryptic-setter-data" / folder)
+          for name, folder in (("NATION_SCANS", "nation-scans"), ("BLOG_PREFETCH", "blog-prefetch"))}
+config = TMP / "listed.json"
+config.write_text(json.dumps({"media_root": str(TMP / "media"), "page_folders": list(listed.values())}))
+env = {k: v for k, v in os.environ.items() if k != "CT_DOWNLOADS"} | {"CT_LOCAL_CONFIG": str(config)}
+seen = json.loads(subprocess.run(
+    [sys.executable, "-c", "import json, sys; sys.path.insert(0, sys.argv[1]); import downloads; "
+     "print(json.dumps({n: str(getattr(downloads, n)) for n in sys.argv[2:]}))",
+     str(Path(downloads.__file__).parent), *listed], env=env, capture_output=True, text=True, check=True).stdout)
+for name, here in listed.items():
+    check(f"{name} is kept where page_folders lists it", seen[name] == here)
 sys.exit(1 if fails else 0)

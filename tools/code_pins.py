@@ -1014,6 +1014,10 @@ STANDS = {
     # sentence or the lines it reads. Keys named are those of master before the edit.
     "621fae3155775921": "e7b6b0b09aecc584",  # the readKey: laptop_ocr.read_key, warm_first
     "7fda6d18b4e4e670": "e392ad1e81e492b6",  # file_gale_listener's join_key
+    # downloads.NATION_SCANS and BLOG_PREFETCH read through page_folder: which copy of a file is opened on a machine that
+    # keeps those folders itself, never what is in it. Reasoned: with no page_folders every path is what it was. The
+    # join_key does not move.
+    "266ac67f189d336c": "e7b6b0b09aecc584",  # the readKey: laptop_ocr.read_key, warm_first
 }
 
 

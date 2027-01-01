@@ -958,7 +958,7 @@ NATION = page_folder(ROOT / "nation")
 # archive.org scans of The Nation 1943-2011 (collection pub_nation) and of the Azed
 # reprints in SUNDAY (Digital Library of India): <item>/leaf_NNNN.jpg + djvu.txt, for
 # image reading (tools/scan_fetch.py).
-NATION_SCANS = ROOT / "nation-scans"
+NATION_SCANS = page_folder(ROOT / "nation-scans")
 AZED_SCANS = page_folder(ROOT / "azed-scans")
 # Wayback snapshots of private-eye.co.uk's crossword page, <timestamp>.html,
 # and the CDX listing of them (tools/privateeye_wayback.py).
@@ -967,7 +967,7 @@ PRIVATE_EYE_WAYBACK = page_folder(ROOT / "privateeye-wayback")
 CROSS_VALIDATE = JOBS_ROOT / "cross-validate"
 # Blog posts fetched ahead of an annotate run, in blog_post.py's shape
 # (tools/blog_prefetch.py).
-BLOG_PREFETCH = ROOT / "blog-prefetch"
+BLOG_PREFETCH = page_folder(ROOT / "blog-prefetch")
 
 # Paths these folders were downloaded to before ROOT held them, each left a
 # symlink to its folder here for a job started on code that still names it.
