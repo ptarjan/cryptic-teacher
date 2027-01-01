@@ -1071,6 +1071,20 @@ def on_heads(looks, readings):
     return out
 
 
+def off_shared(looks, further):
+    """`looks` ({name: {light: (text, count)}}) without the lines read under the tail of a clue split_shared() took out
+    (`further`, [{head: (text, count)}]) in that clue's own words and count: they are it, and no clue of the tail's (Times
+    2,482's "27, 31. P.M. (4, 8)", looked at under 31 across). Any other line stays, to differ from the readers."""
+    def words(text):
+        return text[m.end():] if (m := LABEL.match(text or "")) else text or ""
+
+    def told(light, text, count):
+        return any(light in head_label(head, said)[0] - {head} and enumeration.counts(n) == enumeration.counts(count)
+                   and same_words(words(said), words(text))
+                   for clues in further for head, (said, n) in clues.items() if n and count)
+    return {name: {light: line for light, line in lines.items() if not told(light, *line)} for name, lines in looks.items()}
+
+
 def backed(read, seen):
     """The one reading that a look of `seen` ({name: (text, count)}) shares with a reader of `read` or another look, as
     {name: (text, count)} of all who read it so; {} where no look shares one, or two looks back different readings."""
@@ -12238,6 +12252,7 @@ def main(argv=None):
     typed_by = {}  # {a Nation page: its readings, their labels in (settled drops those)}
 
     look_by = {}  # the same of the closer looks
+    shared_of = {}  # {pid: [{head: (text, count)}]}, the lines split_page() took out of each reader
     read_by = {}  # {page: {reader: its lines}}, as settle() weighed them, for greek_alike
 
     def seen_of(pid, attribute):
@@ -12335,6 +12350,7 @@ def main(argv=None):
             if why := needs_look(text) or slip_mended(text):
                 source_rows.see_print(pid, light, text, f"a reader and a closer look at the clue typed it alike ({why})")
                 witnessed.setdefault(pid, {})[text] = why
+        looks = off_shared(looks, shared_of.get(pid, ()))
         read_by[pid], look_by[pid] = readings, looks
         if not misprinted:  # where the paper misprints on purpose, the odd word may be the print's
             models, why = look_models(looks_of.get(stem_of[pid], {}), stem_of[pid])
@@ -14124,6 +14140,7 @@ def main(argv=None):
         if "shared" not in cache:
             cache["shared"] = tempfile.TemporaryDirectory()
         pages[pid], taken = split_shared(pages[pid], stem_of[pid], Path(cache["shared"].name) / pid)
+        shared_of.setdefault(pid, []).extend(taken.values())
         return taken
 
     def second_clues(pid, taken):

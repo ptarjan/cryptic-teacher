@@ -4483,6 +4483,15 @@ def test_a_line_one_reader_set_at_its_tail_goes_to_the_head_another_set_it_at():
         assert typed.slash_heads(alone, "listener-9", root / "no") == alone
 
 
+def test_a_look_at_a_shared_clue_under_its_tail_is_no_clue_of_the_tail():
+    further = [{"27-across": ("(27, 31) P.M. (two words)", "4, 8")}]
+    for line, stays in ((("P.M. (two words)", "4,8"), False), (("(27, 31) P.M. (two words)", "4,8"), False),
+                        (("P.M. (two words)", "4,6"), True), (("A.M. (two words)", "4,8"), True), (("P.M. (two words)", None), True)):
+        assert typed.off_shared({"eye": {"31-across": line}}, further) == {"eye": {"31-across": line} if stays else {}}, line
+    other = {"eye": {"25-across": ("P.M. (two words)", "4,8")}}  # a light the label does not name
+    assert typed.off_shared(other, further) == other
+
+
 def test_a_line_that_stands_for_several_is_typed_out():
     assert typed.parted_lines("D 11 (11 and 14) See 5", ["D 11 (11 and 14) See 5"]) == ["D 11 See 5", "D 14 See 5"]
     for line, lines in (("D 11 (11, 14) See 5", ["D 14 Its own (4)"]), ("D 11 (11, 14) See 5 stars (4)", []),
