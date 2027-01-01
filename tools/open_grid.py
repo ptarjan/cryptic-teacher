@@ -77,9 +77,12 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
 CHOICE_SAID = re.compile(r"\bwith one choice of letter\b.*?\bwith the other choice of letter\b", re.I | re.S)
 #: `overlaps`: the page's own numbers and counts lay two lines of one list over one square (forced_overlap).
 #: What an `ignored` page says of the clues whose answers are not in the grid, which the solver is to find (Listener 4137; 3969:
-#: "After filling the grid, two answers will be left over").
+#: "After filling the grid, two answers will be left over"; 3130: "Five definitionless clues (see below) that interrupt the order do
+#: not lead to across or down lights and should be ignored during the construction of the grid pattern").
 IGNORED = re.compile(rf"\b{COUNT} (?:of the (?:remaining |other )?clues (?:must|should|is to|are to) be ignored for the purposes? of filling"
-                     r"|answers (?:will be|are) left over)\b", re.I)
+                     r"|answers (?:will be|are) left over"
+                     r"|(?:[a-z]+ )?clues\b[^.;]{0,60} do not lead to across or down lights and (?:must|should|are to) be ignored during the "
+                     r"construction of the grid(?: pattern)?)\b", re.I)
 #: Morse code, the letters alone.
 MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..").split(), strict=True))

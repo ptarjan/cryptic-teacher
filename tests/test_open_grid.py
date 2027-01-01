@@ -2011,6 +2011,11 @@ def test_the_preamble_counts_the_answers_left_out_of_the_grid():
     assert open_grid.faults(p) == []
     assert "does not read" in open_grid.faults({**p, "openGrid": {"way": "either"}})[0]
     assert open_grid.faults({**p, "preamble": "After filling the grid, one answer is lost; 1 answers are left over."}) == []    # Listener 3969's words
+    told = ("1 definitionless clues (see below) that interrupt the order do not lead to across or down lights and should be ignored during "
+            "the construction of the grid pattern.")       # Listener 3130's words
+    assert open_grid.faults({**p, "preamble": told}) == []
+    assert "`ignored` is the count" in open_grid.faults({**p, "preamble": told.replace("1 def", "Five def")})[0]
+    assert "`ignored` is the count" in open_grid.faults({**p, "preamble": told.replace("do not lead to across or down lights and ", "")})[0]
     assert "`ignored` is the count" in open_grid.faults({**p, "preamble": "Another."})[0]
     p["offGrid"][2]["solution"] = "GE"      # all of them read: none is left out
     assert "1 of the answers left out of the grid, and 0 do not read" in open_grid.faults(p)[0]
