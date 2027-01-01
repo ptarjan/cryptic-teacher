@@ -145,9 +145,17 @@ def plan_key(source, cause):
     return BUCKETS.get((source, cause)) or SOURCES.get(source)
 
 
+#: The papers whose read pages SCANS finishes. Every other paper's leftovers are SITE's; SCANS still reads
+#: new pages ("read") for all of them.
+SCANS_PAPERS = ("listener", "canberra", "telegraph")
+
+
 def plan(series, key):
     """The Plan of pile `key` of `series`; KeyError when it has none."""
-    return PAPER.get((series, key)) or PLANS[key]
+    found = PAPER.get((series, key)) or PLANS[key]
+    if found.stage == "reread" and found.owner == SCANS and series not in SCANS_PAPERS:
+        return found._replace(owner=SITE)
+    return found
 
 
 def outside(source, cause):

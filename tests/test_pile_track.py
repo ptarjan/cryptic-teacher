@@ -143,17 +143,17 @@ assert pt.statuses(state, T + 120 * MIN) == {"azed/copy": "dark"}
 assert not heard(state, T + 120 * MIN)
 assert "no record" in heard(state, T + 25 * 60 * MIN)[0][1]
 # The reader's piles never alarm while its feed never wrote or is down; a feed that stopped is told once.
-state = fresh(times__reread=8)
-assert pt.statuses(state, T + 48 * 60 * MIN) == {"times/reread": "dark"}
+state = fresh(telegraph__reread=8)
+assert pt.statuses(state, T + 48 * 60 * MIN) == {"telegraph/reread": "dark"}
 assert not heard(state, T + 48 * 60 * MIN)
-pt.record(state, {}, {"at": T, "paper": "times", "action": "queue", "until": None, "feed": True})
+pt.record(state, {}, {"at": T, "paper": "telegraph", "action": "queue", "until": None, "feed": True})
 assert [r for r, _ in heard(state, T + 61 * MIN)] == [pt.SITE]
 assert not heard(state, T + 90 * MIN)
 # Back up, it says nothing of what was read while it was down: only an hour of it silent on a pile is idle.
 for at in (85, 140, 146):
-    pt.record(state, {}, {"at": T + at * MIN, "paper": "times", "action": "queue", "until": None, "feed": True})
-assert pt.statuses(state, T + 90 * MIN) == {"times/reread": "dark"}
-assert pt.statuses(state, T + 146 * MIN) == {"times/reread": "idle"}
+    pt.record(state, {}, {"at": T + at * MIN, "paper": "telegraph", "action": "queue", "until": None, "feed": True})
+assert pt.statuses(state, T + 90 * MIN) == {"telegraph/reread": "dark"}
+assert pt.statuses(state, T + 146 * MIN) == {"telegraph/reread": "idle"}
 assert [r for r, _ in heard(state, T + 146 * MIN)] == [coverage_plans.SCANS]
 
 # What the page gets holds times and sizes only.
@@ -163,10 +163,10 @@ assert pt.public(state, T + 4000) == {"at": T + 4000, "piles": {"ftcryptic": {"o
     "is": "wait", "work": T, "done": T, "until": T + 9000}}}}
 
 # A wait nobody has checked for three hours is asked about, whatever its end: one wake a room, the largest first.
-state = fresh(azed__copy=57, book__book=900, nation__form=3, times__reread=8)
+state = fresh(azed__copy=57, book__book=900, nation__form=3, telegraph__reread=8)
 for paper, pile in (("azed", "copy"), ("book", "book"), ("nation", "form")):
     pt.record(state, {}, {"at": T, "paper": paper, "pile": pile, "action": "wait", "until": T + 9000 * MIN, "why": f"{paper} why"})
-pt.record(state, {}, {"at": T, "paper": "times", "action": "queue", "until": T + 9000 * MIN, "feed": True})
+pt.record(state, {}, {"at": T, "paper": "telegraph", "action": "queue", "until": T + 9000 * MIN, "feed": True})
 for pile in state["piles"].values():
     pile["work"] = pile["done"] = T - 9000 * MIN
 # The silent feed was told of already, so only the unchecked waits are heard.

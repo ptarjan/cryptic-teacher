@@ -28,6 +28,8 @@ assert not out & {("andlit", "form"), ("andlit", "ocr-blank"),
 # A measured book is as long as it was measured, whatever a read numbered; an unmeasured one as long as proven.
 assert coverage.book_length(240, 300, 215, {292: {}, None: {}}, {214}) == 240
 assert coverage.book_length(None, 100, 90, {104: {}, None: {}}, {7}) == 104 and coverage.book_length(None, None, 0, {}, set()) == 0
+assert [cp.plan(s, k).owner for s, k in (("listener", "reread"), ("mephisto", "reread"), ("mephisto", "read"))] == [
+    cp.SCANS, cp.SITE, cp.SCANS], "a small paper's leftovers are the site room's"
 for plan in (*cp.PLANS.values(), *cp.PAPER.values()):
     assert plan.owner in cp.OWNERS and plan.owner not in plan.text, plan
     assert plan.stage in page.STAGES and plan.state in cp.STATES and plan.text.endswith("."), plan
