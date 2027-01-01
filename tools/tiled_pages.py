@@ -313,7 +313,7 @@ def boxes(clues, preamble, grid, cols, rows):
         if count or "=" not in text or not known & set(re.findall(r"[A-Za-z]", text)):
             raise Held(f"clue {name} is no sum of the boxes' letters")
     places = [(n % cols, n // cols) for n in range(room)]
-    return {"lightPaths": "listed", "numeric": True, "squaresHold": "two digits", "oneSquareLights": True, "looseClues": True,
+    return {"numeric": True, "squaresHold": "two digits", "oneSquareLights": True, "looseClues": True,
             "squareLabels": [names[y * cols:(y + 1) * cols] for y in range(rows)],
             **({"figures": grid["boxes"]["figures"]} if grid["boxes"].get("figures") else {}),
             "entries": [light(n, "across", [at], {"lines": []}, label=name) for n, (name, at) in enumerate(zip(names, places, strict=True), 1)],

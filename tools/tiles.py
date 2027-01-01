@@ -170,6 +170,17 @@ def follows(board, has, a, b, ring=False):
     return ring and any(depth(two, x, y) >= -TOUCH for one, two in ((has[a], has[b]), (has[b], has[a])) for x, y in one)
 
 
+def goes_on(puzzle, at, way):
+    """Whether cell `at` has one before or after it along its row (`way` "across") or its column, which it shares a side with and no
+    bar shuts off: a light of that one cell would be part of a longer run."""
+    board, size, (x, y) = puzzle["board"], puzzle["dimensions"], at
+    blank = puzzle.get("blank") or ()
+    has = {(u, v): q for (u, v), q in corners(board, size["cols"], size["rows"]).items() if not (blank and blank[v][u] == "o")}
+    shut = {frozenset(((a, b), (c, d))) for a, b, c, d in board.get("bars") or ()}
+    near = [(x - 1, y), (x + 1, y)] if way == "across" else [(x, y - 1), (x, y + 1)]
+    return at in has and any(to in has and frozenset((at, to)) not in shut and follows(board, has, *sorted((at, to))) for to in near)
+
+
 def _typed_faults(board, cols, rows):
     """What is wrong with cells typed corner by corner."""
     if any("corners" not in cell or "in" in cell for cell in board["cells"]):

@@ -368,5 +368,13 @@ fours = {name: ("A clue", "4") for name in radial}
 check("rounds of cells owe a number where the row names no ways", "no number is typed" in (tiled(fours, cut, {k: v for k, v in spokes.items() if k != "ways"})[1] or "")
       and tiled(fours, cut, spokes)[1] is None)
 
-sys.exit(1 if fails else 0)
+# The boxes of a table are lights of one square each: they may lie apart or have a bar between them, and not meet.
+met = ruled_board(2, 1, boxes={"names": ["A", "B"]})
+apart = {**met, "curves": [{"points": [[x + a, b] for a, b in ((.1, .1), (.9, .1), (.9, .9), (.1, .9), (.1, .1))]} for x in (0, 1)]}
+for what, grid, long in (("boxes that lie apart are lights of one square", apart, 0), ("boxes with a bar between them are too", {**met, "bars": [[0, 0, 1, 0]]}, 0),
+                         ("boxes that share a side are one longer run", met, 2)):
+    body, why = tiled(sums, two, grid)
+    said = [] if why else pi.lone_faults(body)
+    check(what, not why and len([f for f in said if "part of a longer run" in f]) == long and len(said) == long, (why, said))
 
+sys.exit(1 if fails else 0)

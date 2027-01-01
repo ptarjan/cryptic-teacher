@@ -1378,6 +1378,8 @@ def lone_faults(puzzle):
     if puzzle.get("lightPaths") == "listed":   # the clue names its square, which no side shuts (Listener 1652)
         return out
     run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
+    if (puzzle.get("board") or {}).get("shape") == "tiles":   # its cells lie apart or meet as the board says, not as squares do
+        run = {(way, (y, x)) for way, (y, x) in lone if tiles.goes_on(puzzle, (x, y), way)}
     return out + [f"the one-square {way} light at row {y + 1}, column {x + 1} is part of a longer run"
                   for way, (y, x) in lone if (way, (y, x)) in run]
 
