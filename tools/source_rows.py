@@ -1285,6 +1285,26 @@ PRINTED_COUNT_WRONG = load_source_table("printed_count_wrong")
 # row; it lets the check of the numbering against the page (andlit_azed.assemble) pass that one cell.
 DIAGRAM_NUMBER_WRONG = load_source_table("diagram_number_wrong")
 
+
+@functools.lru_cache(maxsize=None)
+def _skips(path):
+    out = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines()[1:]:
+        pid, number, before, after, looked = line.split("\t")
+        if not int(before) + 1 == int(number) == int(after) - 1 or not looked.strip():
+            raise ValueError(f"skipped_numbers.tsv: {pid} is not shown to skip {number}")
+        out.setdefault(pid, set()).add(int(number))
+    return out
+
+
+def skipped_numbers(pid, numbers, starts, path=Path(__file__).resolve().parent / "data" / "skipped_numbers.tsv"):
+    """The numbers the diagram of `pid` was seen to leave out (Listener 43 prints 10, then 12), or an empty set: only where
+    `numbers` ({(y, x): number}) stand in just the squares where its lights start (`starts`), so that no light has lost one,
+    and has the number either side of each."""
+    gone, held = _skips(path).get(pid, set()), set(numbers.values())
+    whole = set(numbers) == set(starts) and not gone & held and all({n - 1, n + 1} <= held for n in gone)
+    return gone if whole else set()
+
 # The bars a diagram prints wrong: {(puzzle id, "r<row>c<column>", from 1): (the cell's bars as printed, as they belong,
 # why)}, each a grid letter: "r" a bar on its right, "b" below, "+" both, "." neither. A bar shapes the lights, so a row
 # needs the paper's own proof (its printed solution grid, or its numbering). A row whose two cells are alike, bar and all,

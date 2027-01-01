@@ -142,7 +142,10 @@ letters' values typed in the grid's `note`, to its sum.
 Where the solver blacks out a fleet of ships and a clue leads "either to the light or to the name of the ship" (tools/fleet.py, Listener
 1919), the blocks are those the solution prints, and --lines gives the answer of every line and "by", the model that worked the names out.
 
-An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). Radials a preamble has read in and out
+An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). One marked
+`numeric` whose preamble speaks of words and whose print is letters throughout loses the mark (in_letters). Of a page of clues tied to no one
+light, a line that names its squares, and a word square's word, are read off the print (read_lines). Where each answer runs along two arms
+out from the grey cell of its letter (`openGrid` `arms`), --lines gives every answer and open_grid.lay_arms finds its arms. Radials a preamble has read in and out
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
 (tools/lettered_sums.py); so is a clue line that is a sum on the squares of a magic square of whole numbers and halves, whose halves are
 typed `h` in `multi` ("106h", tools/square_sums.py). So is the number that ends a page's triads (tools/root_triads.py). What the print does not show, a model's answers to clues no light holds among them, is listed in
@@ -181,6 +184,7 @@ import based_lights
 import clash_symbols
 import clumped_print
 import column_words
+import dashes
 import disputed_square
 import enumeration
 import file_blog_puzzles
@@ -650,6 +654,37 @@ def in_figures(puzzle, readings):
     shown = ["".join(str(r) for r in g.get("grid") or ()) for g in grids]
     return (puzzle["id"].startswith("listener-") and not puzzle.get("numeric") and len(shown) > 1
             and not any(e.get("solution") for e in puzzle["entries"]) and all(re.fullmatch(r"[#?]*[0-9][0-9#?]*", s) for s in shown))
+
+
+def in_letters(puzzle, readings):
+    """Whether the print shows an unanswered Listener to be of words though its file is marked `numeric`, as one is whose clues are sums on
+    the letters of its words (Listener 916): its preamble speaks of words and of no numbers in the grid, and every reader of its number, two
+    or more, typed letters and no figure."""
+    grids = [g for of in readings.values() for g in of if str(g.get("number")) == str(puzzle["number"])]
+    shown = ["".join(str(r) for r in g.get("grid") or ()) for g in grids]
+    return (puzzle["id"].startswith("listener-") and puzzle.get("numeric") is True and square_values.KEY not in puzzle and len(shown) > 1
+            and not any(e.get("solution") for e in puzzle["entries"]) and bool(re.search(r"\bwords?\b", puzzle.get("preamble") or "", re.I))
+            and not source_rows.numbers_stated(puzzle) and all(re.fullmatch(r"[#?]*[A-Za-z][A-Za-z#?]*", s) for s in shown))
+
+
+def read_lines(puzzle, held):
+    """{cid: answer} of each unanswered line of a `looseClues` page that the print `held` itself shows: a line that names its squares
+    (`cells`), and a word square's word (`bothWays`), where the light across and the light down that are its own hold the same."""
+    out = {}
+    if not puzzle.get("looseClues") or "openGrid" in puzzle:
+        return out
+    for cid, item in groups.off_grid(puzzle):
+        k = int(cid.split("-")[0])
+        if any(item.get(key) for key in ("solution", "notEntered", "alteration")):
+            continue
+        if item.get("bothWays"):
+            lights = [e for e in puzzle["entries"] if k in ((e.get("clue") or {}).get("lines") or ())]
+            words = {"".join(held[at] for at in squares(e)) for e in lights}
+            if sorted(e["direction"] for e in lights) == ["across", "down"] and len(words) == 1:
+                out[cid] = words.pop()
+        elif item.get("cells") and all((c["x"], c["y"]) in held for c in item["cells"]):
+            out[cid] = "".join(held[c["x"], c["y"]] for c in item["cells"])
+    return out
 
 
 def put_right(puzzle, letters):
@@ -1618,8 +1653,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             out["refused"].append((pid, why))
             continue
         plain_file, solver = puzzle, provenance.solution_detail(puzzle).get("model")
+        if in_letters(puzzle, readings):
+            plain_file = puzzle = {k: v for k, v in puzzle.items() if k != "numeric"}
         if in_figures(puzzle, readings):
-            puzzle = {**puzzle, "numeric": True}
+            puzzle = dashes.normalise({**puzzle, "numeric": True})       # its dashes are now minus signs (Listener 942)
         if open_grid.two_fills(puzzle) and not puzzle.get(full_squares.KEY):    # the solver fills in the blacks its solution prints
             puzzle[full_squares.KEY] = [{"x": x, "y": y, "empty": True} for y, x in sorted((y, x) for x, y in open_grid.two_fill_blacks(
                 puzzle, [[str(row) for row in g.get("grid") or ()] for grids in readings.values() for g in grids]))]
@@ -1782,6 +1819,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 laid, why = garden_walk.lay(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(
                     squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)]) if ch}, told)
                 entered, paths = told, paths | (laid or {})
+            elif open_grid.way_of(puzzle) == "arms":      # each answer runs along two arms out from the grey cell of its own letter
+                laid, why = open_grid.lay_arms(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(
+                    squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}, told)
+                entered, paths = told, paths | (laid or {})
             elif pentominoes:     # each answer's digits fill the piece its clue has, wherever the outlines put it
                 laid, why = open_grid.lay_pentominoes(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}, told, thick)
                 entered, paths = told, paths | (laid or {})
@@ -1848,7 +1889,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 if (cid := f"{k}-{groups.OFF_GRID}") in squared:
                     item["noAnswer" if squared[cid] is None else "notEntered"] = True
             summed |= {cid: answer for cid, answer in squared.items() if answer is not None}
-            whole |= placed | visited | summed
+            whole |= read_lines(puzzle, held) | placed | visited | summed
             altered_from = {cid: item["alteration"]["from"] for cid, item in groups.off_grid(puzzle)
                             if (item.get("alteration") or {}).get("from") and whole.get(cid, item.get("solution")) == item.get("solution")}
             shared = shared_lines(puzzle, answers)

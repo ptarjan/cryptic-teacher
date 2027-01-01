@@ -1679,6 +1679,42 @@ def last_variation(pid, clues, table=None):
     return out
 
 
+def quoted_lines(pid, clues, alike, table=None):
+    """The lights of `clues` ({light: (text, count)}) among `alike` whose whole line, to the letter, is the one their row of
+    uncounted_clues.json quotes as seen on the page, and that end on its last variation's count (last_variation): the counts in
+    it are the print's."""
+    if table is None:
+        path = Path(__file__).parent / "data" / "uncounted_clues.json"
+        table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return [light for light, seen in (table.get(pid) or {}).items()
+            if light in alike and clues.get(light) == (enumeration.quoted_line(seen), None) and re.search(r"\(\d+\)$", clues[light][0])]
+
+
+#: The one-letter words of a language that are no word of English: a clue in it may hold them, and no other lone letter.
+LONE_WORDS = {"Italian": frozenset("eoiaèéòàEOIAÈÉÒÀ")}
+
+
+def foreign_lines(pid, clues, preambles, table=None):
+    """The lights of `clues` ({light: (text, count)}) whose only fault is a one-letter word of the language the page's clues are
+    in (LONE_WORDS), where a row of tools/data/clue_language.tsv names that language in words every one of `preambles` prints
+    ("An Italian crossword", Listener 167). ValueError for a row whose quote does not name its language."""
+    import ocr_clues
+    if table is None:
+        table = Path(__file__).resolve().parent / "data" / "clue_language.tsv"
+    for line in Path(table).read_text(encoding="utf-8").splitlines()[1:]:
+        named, language, quote, looked = line.split("\t")
+        if language not in LONE_WORDS or language not in quote or not looked.strip():
+            raise ValueError(f"clue_language.tsv: {named} is not shown to be in {language}")
+        if named != pid:
+            continue
+        if not preambles or not all(squashed(quote) in squashed(p or "") for p in preambles):
+            return []
+        fault = lambda raw, why: why == "a stray letter" and raw.strip(ocr_clues.EDGE) in LONE_WORDS[language]
+        return [light for light, (text, _) in clues.items()
+                if (odd := ocr_clues.suspect(text)) and all(fault(*one) for one in odd) and not ocr_clues.bled(text)]
+    return []
+
+
 def uncounted_of(pid, clues, table=None):
     """The lights of `clues` ({light: (text, count)}) whose line the page of `pid` prints with no count, an unclued light's
     "Themeword" or "See across clues" in a paper that counts its other clues: named in tools/data/uncounted_clues.json
@@ -3180,7 +3216,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
-    if not rg.in_order(numbers, (page or {}).get("bare") or ()):
+    skips = source_rows.skipped_numbers((page or {}).get("pid"), numbers, {cells[0] for cells in lights.values()})
+    if not rg.in_order(numbers, (page or {}).get("bare") or (), skips):
         return None, None, f"the printed numbers do not run 1 to {len(numbers)} in reading order"
     cell = {n: c for c, n in numbers.items()}
     to_usual, off = {}, []
@@ -8768,12 +8805,30 @@ SIGN = r"\s*(?:[\[(]?\s*([BUR])(?![A-Za-z'\u2019])\s*[\])]*)?[\s\])]*(\*{0,4})[.
 STAR_NOTE = re.compile(r"^\W*\*{1,4}\s*([A-Z][^*]*\b(?:letters?|omitted|missing|reversed|misprint\w*|unelided)\b[^*]{0,60})$")
 
 
-def signs_untyped(windows, typings, preamble, names=None):
+#: A heading line over one puzzle of a page: "No. 47-(Overseas) Canada".
+NUMBER_HEADING = re.compile(r"^\W*No\.?\s*(\d{1,2}[,.]?\d{3}|\d{1,4})\b", re.IGNORECASE)
+
+
+def elsewhere_note(lines, note, number):
+    """Whether the line `note` of one window (`lines`: [x0, y0, x1, y1, text, ...]) stands under another puzzle's clues: in its own
+    column the nearest heading above it (NUMBER_HEADING) is of another number, and the heading of `number` stands below it (Listener
+    47's page ends No. 46 first, with its "*One letter missing"). With either heading unread it is this puzzle's."""
+    if number is None:
+        return False
+    heads = [(line[1], int(re.sub(r"\D", "", m[1]))) for line in lines
+             if len(line) > 4 and (m := NUMBER_HEADING.match(str(line[4]))) and min(line[2], note[2]) > max(line[0], note[0])]
+    above = [head for head in heads if head[0] < note[1]]
+    return bool(above) and max(above)[1] != int(number) and all(n != int(number) for _, n in above) \
+        and any(y > note[1] and n == int(number) for y, n in heads)
+
+
+def signs_untyped(windows, typings, preamble, names=None, own=None):
     """Why the `typings` ({reader: {light: (text, count)}}) left out marks the page prints, or None. The `windows` (saved_lines:
     our own readings of the scan) show a way letter, a star or "anag." between a clue's number and its words (SIGN), or a star's
     footnote (STAR_NOTE), and no typed clue, name of one (`names`, typed_forms.names_typed) or `preamble` has it. Readers who all
     left the marks off (Nos 378, 417, 443, 560, 718) leave no difference to see; <id>.marks files of closer looks put them on.
-    Two windows have to read the same mark, and more of them than read the clue bare: one alone may be dirt."""
+    Two windows have to read the same mark, and more of them than read the clue bare: one alone may be dirt. A footnote that
+    stands under another puzzle than No `own` is that one's (elsewhere_note)."""
     pages = [" ".join(str(w[4]) for w in lines if len(w) > 4) for lines in windows]
     typed, missed = {}, {}
     for typing in typings.values():
@@ -8793,7 +8848,8 @@ def signs_untyped(windows, typings, preamble, names=None):
             if marks.count(mark) > 1 and 2 * len(marks) > len(reads) and not re.search(has.format(mark), carrier):
                 missed[light] = f"{missed.get(light, number)}{' ' if at == 3 else ''}{mark}"
     said = squashed(" ".join([preamble or "", *(t for texts in typed.values() for t in texts)]))
-    notes = [{squashed(m[1]): m[1].strip() for w in lines if len(w) > 4 and (m := STAR_NOTE.match(str(w[4])))} for lines in windows]
+    notes = [{squashed(m[1]): m[1].strip() for w in lines if len(w) > 4 and (m := STAR_NOTE.match(str(w[4])))
+              and not elsewhere_note(lines, w, own)} for lines in windows]
     lost = {key: text for one in notes for key, text in one.items() if key not in said and sum(key in other for other in notes) > 1}
     why = [f"{name} {found}" for name, found in (
         ("the page prints marks at clues that nobody typed, these at least:", [missed[k] for k in sorted(missed, key=lambda k: (k.split("-")[1], int(k.split("-")[0])))]),
@@ -11104,15 +11160,25 @@ def headed_preamble(preamble, headings):
 HEADED = re.compile(r"\s*([^:;]*[^:;\s])\s*:\s*(\d+[ad]?(?:\s*,\s*\d+[ad]?)*)\s*")
 
 
-def headed_groups(text, lights):
+def misprinted(pid):
+    """{the light page `pid` prints a clue at: the light the clue is of} of its clue_number_wrong rows ("23-down": "28-down")."""
+    out = {}
+    for (page, light), seen in source_rows.CLUE_NUMBER_WRONG.items():
+        if page == pid and (number := re.match(r"\d+", seen[0])):
+            out[f"{number[0]}-{light.split('-')[1]}"] = light
+    return out
+
+
+def headed_groups(text, lights, moved=None):
     """(the `clueGroups` a headings text lists, None), (None, why the page is held), or (None, None) for a text that lists
     no clues. `lights` are the puzzle's light ids. A number that starts two of them takes the way its letter says ("26d"),
     or the one its heading does ("THEMATIC ACROSS"). A heading with a colon or an example printed under it, or a group with a
-    `foot`, is typed as JSON, a group each, `lights` the same list of numbers (Listener 1852)."""
+    `foot`, is typed as JSON, a group each, `lights` the same list of numbers (Listener 1852). A number no light starts at is
+    that of the clue the page prints under it by mistake, where `moved` (misprinted) has it (Listener 3088's "23")."""
     if text.startswith("["):
         out = []
         for group in json.loads(text):
-            one, why = headed_groups(f"X: {group['lights']}", lights)
+            one, why = headed_groups(f"X: {group['lights']}", lights, moved)
             if why or not one:
                 return None, why or f"held: the typed heading {group['heading']!r} lists no lights"
             out.append({**group, "lights": one[0]["lights"]})
@@ -11130,6 +11196,7 @@ def headed_groups(text, lights):
             number = ref.rstrip("ad")
             meant = {"a": {"across"}, "d": {"down"}}.get(ref[len(number):]) or (ways if len(ways) == 1 else {"across", "down"})
             ids = [i for i in (f"{number}-across", f"{number}-down") if i in lights and i.split("-")[1] in meant]
+            ids = ids or [moved[i] for i in (f"{number}-{way}" for way in sorted(meant)) if i in (moved or {}) and moved[i] in lights]
             if len(ids) != 1:
                 return None, f"held: the typed heading {m.group(1)!r} lists {ref}, which is {'two lights' if ids else 'no light'}"
             listed += ids
@@ -12844,7 +12911,7 @@ def file_lists(args):
         if not why and pid in headings:
             _, why = headed_preamble(puzzle.get("preamble") or "-", headings[pid])
             if not why:
-                listed, why = headed_groups(headings[pid][0], {held_copies.light_of(e) for e in puzzle["entries"]})
+                listed, why = headed_groups(headings[pid][0], {held_copies.light_of(e) for e in puzzle["entries"]}, misprinted(pid))
                 shapes.update({"clueGroups": listed} if listed else {})
         return why or (lay_shapes(puzzle, shapes) if shapes else None)
 
@@ -13165,6 +13232,14 @@ def main(argv=None):
             text, why = clues[light][0], "a bracketed number naming another clue, typed alike before the clue's own count"
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
+        for light in quoted_lines(pid, clues, alike) if not lines else ():  # "Theme-word A (8). Variations: 29 (8) and 2D (7)"
+            text, why = clues[light][0], "the whole line, its counts with it, typed alike and quoted from the page in uncounted_clues.json"
+            source_rows.see_print(pid, light, text, why)
+            witnessed.setdefault(pid, {})[text] = why
+        for light in foreign_lines(pid, clues, [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]) if not lines else ():
+            text, why = clues[light][0], "the page's clues are in the language its clue_language.tsv row names, and its lone letters are words of it"
+            source_rows.see_print(pid, light, text, why)
+            witnessed.setdefault(pid, {})[text] = why
         for light in letters_typed_twice(clues, alike, readings) if not lines else ():
             source_rows.see_print(pid, light, clues[light][0], LETTER_TWICE)
             witnessed.setdefault(pid, {})[clues[light][0]] = LETTER_TWICE
@@ -13242,6 +13317,7 @@ def main(argv=None):
                 grid_told[pid], rows[pid]["grid"] = {**got, "parts": set()}, " ".join(got["row"][1:])
         elif line and not why:
             lists, why = typed_lists(pages[pid], stem, moved_of(pid))
+            lists = lists and [last_variation(pid, clues) for clues in lists]
         running = bool(line and not why and not diagrams and not named) and running_text(pid, stem, line, lists)
         if running:
             lists = [{} for _ in lists]
@@ -14041,7 +14117,7 @@ def main(argv=None):
             agreed, why = headed_preamble(puzzle.get("preamble"), headings)
             if why:
                 return why
-            listed, why = headed_groups(headings[0], {held_copies.light_of(e) for e in puzzle["entries"]})
+            listed, why = headed_groups(headings[0], {held_copies.light_of(e) for e in puzzle["entries"]}, misprinted(pid))
             if why:
                 return why
             puzzle.update({"clueGroups": listed} if listed else {"preamble": agreed})
@@ -14482,7 +14558,7 @@ def main(argv=None):
         # and two closer looks' `clueLabels` are printed labels, "19.R" at a placed clue beside loose ones (Listener 1322)
         labels = {**((shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}),
                   **typed_forms.names_typed(forms_of.get(pid))}
-        if why := ways_untyped({**typings, "second": second}, preamble, labels) or signs_untyped(saved(), typings, preamble, labels):
+        if why := ways_untyped({**typings, "second": second}, preamble, labels) or signs_untyped(saved(), typings, preamble, labels, number):
             row["result"] = why
             return
         # a number both readers typed that no clue starts at, where another clue says what its light is for
@@ -14796,7 +14872,7 @@ def main(argv=None):
             seen["bare"], seen["parts"] = {c[0] for _, c in named}, grid_told.get(pid, {}).get("parts")
             idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none, seen["seen"],
                                  seen["texts"])}
-            seen["lone"] = grid_told.get(pid, {}).get("lone")
+            seen["lone"], seen["pid"] = grid_told.get(pid, {}).get("lone"), pid
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}

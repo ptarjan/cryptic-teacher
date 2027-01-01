@@ -1207,13 +1207,14 @@ def barred(grid):
     return any(c in "rb+" for row in grid for c in row)
 
 
-def in_order(numbers, bare=()):
+def in_order(numbers, bare=(), skipped=()):
     """Whether the printed `numbers` ({(y, x): number}) run 1, 2, 3 ... in reading order. One may be left out where a run the page
-    prints no number for starts (`bare`: first squares) between the squares of the numbers either side of it (Listener 222)."""
+    prints no number for starts (`bare`: first squares) between the squares of the numbers either side of it (Listener 222), and so
+    may a number of `skipped`, which the diagram was seen to print nowhere (source_rows.skipped_numbers)."""
     last, before = 0, (-1, -1)
     for cell in sorted(numbers):
         n = numbers[cell]
-        if not isinstance(n, int) or n <= last or n - last - 1 > len({at for at in bare if before < at < cell} - set(numbers)):
+        if not isinstance(n, int) or n <= last or len(set(range(last + 1, n)) - set(skipped)) > len({at for at in bare if before < at < cell} - set(numbers)):
             return False
         last, before = n, cell
     return True

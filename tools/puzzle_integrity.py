@@ -1428,6 +1428,13 @@ def idle_fault(puzzle):
     return None
 
 
+def skipped_by(puzzle, at):
+    """source_rows.skipped_numbers of `puzzle`, whose page prints the numbers `at` ({(y, x): name})."""
+    import source_rows
+    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()}
+    return source_rows.skipped_numbers(puzzle.get("id"), {c: int(n) for c, n in at.items()}, starts)
+
+
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
@@ -1452,7 +1459,7 @@ def page_numbers_fault(puzzle):
         runs = {f"{n}-{way}": (cells[0], str(n)) for (n, way), cells in light_cells(grid_of(puzzle)).items()}
         if not all(k in runs for k in puzzle["numberedAlone"]) or at != dict(runs[k] for k in puzzle["numberedAlone"]):
             return "numberedAlone, and squareLabels are not those lights' numbers in the grid"
-    elif not all(map(str.isdigit, at.values())) or not (in_order({c: int(n) for c, n in at.items()}, bare)
+    elif not all(map(str.isdigit, at.values())) or not (in_order({c: int(n) for c, n in at.items()}, bare, skipped_by(puzzle, at))
                                                         or scattered_numbers({c: int(n) for c, n in at.items()}, clueless_numbers(puzzle))):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):

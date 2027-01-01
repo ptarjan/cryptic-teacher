@@ -4,12 +4,17 @@
 tools/data/shared_pages.tsv names each such page: the file, the number its ledger row gives, the second number, the heading the page
 prints over the second puzzle, and who saw it. The ledger row stays the first number's. A row counts only where its heading prints its
 number and the ledger still has the page under the first; a page that prints one puzzle alone belongs in the ledger under that one,
-never here."""
+never here.
+
+tools/data/double_issues.tsv names the two Listeners of a double issue on two pages (3035 and 3036, "21/28 DECEMBER 1989"): each
+number with its page's file, heading and footer. Each heading prints its number, and both footers print the one double date."""
+import datetime
 import functools
 import re
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parent / "data" / "shared_pages.tsv"
+ISSUES = TABLE.with_name("double_issues.tsv")
 
 
 def prints(text, number):
@@ -30,9 +35,29 @@ def rows(path=TABLE):
     return out
 
 
-def together(one, other, path=TABLE):
-    """Whether the ids `one` and `other` are the two Listeners one page of the table prints, and so of one issue and one date."""
-    return {one, other} in [{f"listener-{n}" for n in pair} for pair in rows(path).values()]
+@functools.cache
+def issues(path=ISSUES):
+    """{(first number, second number): the day their issue is dated} of the double issues; ValueError for a row whose headings do not
+    print its numbers, or whose two footers do not print one double date that opens on its day and ends a week on."""
+    out = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines()[1:]:
+        day, first, file_a, head_a, foot_a, second, file_b, head_b, foot_b, looked = line.split("\t")
+        opens = datetime.date.fromisoformat(day)
+        ends = opens + datetime.timedelta(days=7)
+        dated = re.compile(rf"(?<!\d){opens.day}\s*/\s*{ends.day}\s+{ends:%B}\s+{ends.year}(?!\d)", re.IGNORECASE)
+        if not (prints(head_a, int(first)) and prints(head_b, int(second)) and int(second) == int(first) + 1 and file_a != file_b
+                and dated.search(foot_a) and dated.search(foot_b) and looked.strip()):
+            raise ValueError(f"{Path(path).name}: {first} and {second} are not shown to be of one issue")
+        out[int(first), int(second)] = opens
+    return out
+
+
+def together(one, other, day=None, path=TABLE, double=ISSUES):
+    """Whether the ids `one` and `other` are the two Listeners one page of the table prints, and so of one issue and one date; or
+    those of two pages of the double issue of `day` (a date, or its YYYY-MM-DD)."""
+    pair = {one, other}
+    return pair in [{f"listener-{n}" for n in two} for two in rows(path).values()] \
+        or day is not None and pair in [{f"listener-{n}" for n in two} for two, dated in issues(double).items() if f"{dated}" == f"{day}"]
 
 
 def numbers(row, path=TABLE):

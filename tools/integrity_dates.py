@@ -42,8 +42,8 @@ def day_refusal(pid, day, first):
     """Why `pid` may not be filed on `day` (YYYY-MM-DD): "date already filed as <first>", when another puzzle of its
     series, `first`, holds that day. None when it may: a paper prints one puzzle a day, so a second
     number is a misread one, but for a puzzle whose own paper says it printed it out of order on that very day,
-    and one printed on `first`'s own page (shared_pages.together)."""
-    if first == pid or shared_pages.together(first, pid) or is_out_of_order(pid, Day.fromisoformat(day)):
+    and one printed on `first`'s own page or in its double issue (shared_pages.together)."""
+    if first == pid or shared_pages.together(first, pid, Day.fromisoformat(day)) or is_out_of_order(pid, Day.fromisoformat(day)):
         return None
     return f"date already filed as {first}"
 
@@ -95,9 +95,9 @@ def filed_jumbo(pid, day):
 
 def shares_day(below, above, jumbo):
     """May `below` and `above`, each (number, day, id), have one date? Only a jumbo and the ordinary puzzle numbered
-    next after it, or the two numbered puzzles of one page (shared_pages.together). `jumbo(id, day)` says whether a puzzle is one, asked only of a pair that could."""
+    next after it, or the two numbered puzzles of one page or double issue (shared_pages.together). `jumbo(id, day)` says whether a puzzle is one, asked only of a pair that could."""
     (a, da, first), (b, db, second) = below, above
-    if da == db and b == a + 1 and shared_pages.together(first, second):
+    if da == db and b == a + 1 and shared_pages.together(first, second, da):
         return True
     if da != db or b != a + 1 or series_meta.parse_id(first)[0] not in ORDINARY_ROWS:
         return False
@@ -243,6 +243,8 @@ def order_flags(day, pid, below, above, jumbo=filed_jumbo):
         if "numberIsDate" in series_meta.meta(series_meta.parse_id(pid)[0]):  # a date's two puzzles share it
             here, there = (series_meta.place(*series_meta.parse_id(who))[0] for who in (pid, other))
             return here == there
+        if f"{day}" == f"{(first or second)[1]}" and shared_pages.together(pid, other, day):
+            return True  # the two Listeners of one page or double issue, seen so
         if series_meta.parse_id((first or second)[2])[0] not in ORDINARY_ROWS:
             return False
         here = (series_meta.parse_id(pid)[1], day, pid)

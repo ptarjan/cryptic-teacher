@@ -1069,7 +1069,9 @@ def lay(puzzle, forms):
             continue
         text = item["clue"].get("text") or ""
         typed = forms["words"].get(where, ())
-        if typed and not any(t.endswith(squashed(text)) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(COUNTED.findall(text)):
+        # a line's last count, read off as the light's own, is back in its words (file_typed_pages.last_variation, Listener 2628)
+        ends = (squashed(text), squashed(re.sub(r"\s*\(\d+\)$", "", text)))
+        if typed and not any(t.endswith(ends) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(COUNTED.findall(text)):
             return f"held: the {what} typed at {where} do not fit its words as filed"
         item["clue"]["breaks" if what == "ends" else what] = (placed_ends if what == "ends" else placed_italics)(text, value)
     if why := printed_halves(puzzle):

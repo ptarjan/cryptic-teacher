@@ -3456,7 +3456,7 @@ def arms_faults(puzzle):
     if out:
         return out
     filled = {sq for sq, ch in held.items() if ch}
-    if bare := sorted(filled - set(uses) - {sq for sq in grey if held[sq] in labels}):
+    if bare := sorted(filled - set(uses) - {sq for sq in grey if re.fullmatch("[A-Z]", held[sq])}):     # the print letters every grey cell
         return [f"openGrid arms: no clue fills {bare[0][0]},{bare[0][1]}"]
     if (many := sum(n == 3 for n in uses.values())) != 1 or max(uses.values()) > 3:
         out.append(f"openGrid arms: the preamble has one cell in three arms, and {many} are")
@@ -3468,6 +3468,36 @@ def arms_faults(puzzle):
     if not all(any(dist(q, middle[cell]) < 0.05 for cell in filled) for q in spun):
         out.append("openGrid arms: the filled cells are not the same after a turn of 120 degrees")
     return out
+
+
+def lay_arms(puzzle, held, told):
+    """({cid: the squares of its two arms, as a `path`}, None) for an `arms` page of hexagons or squares whose cells hold `held`, each line's answer
+    `told` being the one that two whole arms of its own grey cell read, the second clockwise of the first; or (None, why)."""
+    if beyond := hexagon_steps(puzzle):
+        turn = {cell: 1 if None in sides else 2 for cell, sides in beyond.items()}
+    else:
+        beyond = {(x, y): [on if on in held else None for on in ((x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1))] for x, y in held}
+        turn = dict.fromkeys(beyond, 1)
+    grey = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("shaded")}
+    at, laid = {**held, **{(p["x"], p["y"]): p["letter"] for p in puzzle.get("printed") or []}}, {}
+
+    def arm(cell, way):
+        run = []
+        while (cell := beyond[cell][way]) and cell not in grey:
+            run.append(cell)
+        return run
+
+    for cid, item in off_grid(puzzle):
+        starts = [cell for cell in grey if at.get(cell) == item.get("label")]
+        if len(starts) != 1:
+            return None, f"{cid}: its letter {item.get('label')} is in {len(starts)} grey cells"
+        sides = len(beyond[starts[0]])
+        runs = [arm(starts[0], k) + arm(starts[0], (k + turn[starts[0]]) % sides) for k in range(sides)]
+        runs = [run for run in runs if "".join(held.get(cell) or "?" for cell in run) == told[cid]]
+        if len(runs) != 1:
+            return None, f"{cid}: {told[cid]} is read on {len(runs)} pairs of arms of the cell {item['label']}"
+        laid[cid] = " ".join(f"{x},{y}" for x, y in runs[0])
+    return laid, None
 
 
 #: What a `spiral` page says of its first list (Listener 3902).

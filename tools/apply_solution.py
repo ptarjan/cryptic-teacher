@@ -69,7 +69,7 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, high_figures, mixed_alphabet, mixed_letters, own_alphabet, punctuated,
+from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, high_figures, is_sum, mixed_alphabet, mixed_letters, no_prose, own_alphabet, punctuated,
                          punctuation_squares, respelt, said_letters, symbols_stated, symbols_waived)
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
@@ -434,11 +434,15 @@ def figures_throughout(puzzle, fill, froms=None):
     """Whether the fill shows a Listener to be a numerical its clues and preamble do not (source_rows.number_clues):
     every light has an answer, each is bare figures of its light's length, every crossing agrees, and none is made
     from a word (`froms`) or a letter's number (`letterValue`). One slip among words leaves the rest in letters, so
-    it never looks like this (Listener 1023: bare letters of algebra beside seven sums)."""
+    it never looks like this (Listener 1023: bare letters of algebra beside seven sums). Fewer than eight lights are too few
+    to show that alone, so each must also have a clue in no prose, half of them sums (Listener 942's six)."""
     import puzzle_integrity
     entries = puzzle.get("entries") or []
-    if (puzzle_integrity.series_meta.of(puzzle) != "listener" or puzzle.get("numeric") is True or len(entries) < 8
-            or froms or puzzle.get("letterValue")):
+    if (puzzle_integrity.series_meta.of(puzzle) != "listener" or puzzle.get("numeric") is True or froms or puzzle.get("letterValue")):
+        return False
+    texts = [((e.get("clue") or {}).get("text") or "").strip() for e in entries]
+    if len(entries) < 8 and not (texts and all(t and no_prose(t) for t in texts)
+                                 and 2 * sum(map(is_sum, texts)) >= len(texts)):
         return False
     bare = {entry_id(e): str(fill.get(entry_id(e)) or "") for e in entries}
     if not all(re.fullmatch("[0-9]+", a) for a in bare.values()):
