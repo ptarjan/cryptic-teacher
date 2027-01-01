@@ -44,6 +44,24 @@
    "words": "combine the clue words in each case into a single anagram"
   }
  ],
+ "clueCode": {
+  "A": "G",
+  "B": "P",
+  "C": "T",
+  "D": "Z",
+  "E": "H",
+  "I": "Q",
+  "K": "C",
+  "L": "V",
+  "M": "I",
+  "N": "B",
+  "O": "R",
+  "P": "M",
+  "R": "E",
+  "S": "U",
+  "T": "X",
+  "U": "D"
+ },
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -198,8 +216,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "32 entries, 87 crossings, 0 conflicts",
+  "looked": {
+   "17-across": {
+    "answer": "CAR",
+    "sure": 88,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "NAMBYPAMBY",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SERENDIPITY",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "HYBRID",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "TEIL",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -211,9 +262,34 @@
    "length": 5,
    "clue": {
     "text": "mvhgu = 53",
+    "reads": {
+     "text": "pleas = 53"
+    },
     "asPrinted": [
      "mvhgu"
     ]
+   },
+   "solution": "LAPSE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "pleas",
+       "at": 0
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Entreaties are added up as though they were a sum.",
+     "walkthrough": "The paper prints this in code, one letter for another; the sums in the coded clues fix the key. Once decoded, its letters are rearranged.",
+     "definitionFit": "A lapse is a slip or a small failure of memory or conduct."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -227,6 +303,43 @@
    "clue": {
     "text": "In accordance with a general rule the first and last terms of a certain series are the same. Rewrite the series in the same cyclic order so that the last three terms may be the greatest.",
     "printedRepeat": true
+   },
+   "solution": "IMMAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the last three terms may be the greatest",
+      "at": 145
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "Rewrite the series in the same cyclic order so that",
+       "at": 93,
+       "note": "keeping the cyclic order means letters leave one end and rejoin at the other, as if written round a ring"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In accordance with a general rule the first and last terms of a certain series are the same",
+       "at": 0,
+       "gives": "MAXIM",
+       "note": "a maxim is a general rule, and the word begins and ends with the same letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A textbook asks for a rotating sequence of numbers to be put in a new position.",
+     "walkthrough": "'Series' is a run of letters, and its 'terms' are the letters themselves. The entry is a rotated word, not one in a dictionary.",
+     "definitionFit": "The entry finishes with the three letters MAX, short for maximum, the greatest there is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "series"
+    }
    }
   },
   {
@@ -239,10 +352,39 @@
    "length": 11,
    "clue": {
     "text": "uchqb = 58 thbuhe = 64",
+    "reads": {
+     "text": "skein = 58 censer = 64"
+    },
     "asPrinted": [
      "uchqb",
      "thbuhe"
     ]
+   },
+   "solution": "SNICKERSNEE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "skein",
+       "at": 0
+      },
+      {
+       "words": "censer",
+       "at": 11
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A coil of yarn and an incense burner are given values in a sum.",
+     "walkthrough": "Both words come out of the letter code, and the preamble asks for one anagram of the two together.",
+     "definitionFit": "A snickersnee is an old word for a large knife, or for a fight with knives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -292,6 +434,75 @@
      "bdefij",
      "c"
     ]
+   },
+   "solution": "ETSAGREEAGVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bdefij = no class",
+      "at": 102
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Determine a series a, b, c …",
+       "at": 0,
+       "note": "the letters found have to be put in alphabetical order of their labels, which rearranges them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "such that",
+         "at": 30,
+         "note": "one set of labels must fit every word at once, so a letter the words share is written only once"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "efgib = 1st class",
+           "at": 40,
+           "gives": "GREAT",
+           "note": "something first class is great"
+          },
+          {
+           "words": "lkafdjh = 2nd class",
+           "at": 59,
+           "gives": "AVERAGE",
+           "note": "second class here means middling or average"
+          },
+          {
+           "words": "cbahfijg = 3rd class",
+           "at": 80,
+           "gives": "STEERAGE",
+           "note": "steerage was the cheapest way to travel by ship"
+          }
+         ]
+        },
+        {
+         "gives": "REATERGE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student sorts algebraic expressions into degrees of honours.",
+     "walkthrough": "The entry is a string of letters, not a word. 'No class' is the check: labels b, d, e, f, i, j spell TAGRAG, the rabble.",
+     "definitionFit": "Taken in the order bdefij, the letters entered spell 'tagrag', meaning the rabble, people of no social standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -304,10 +515,39 @@
    "length": 12,
    "clue": {
     "text": "zhxgqv = 51 vqbbhx = 74",
+    "reads": {
+     "text": "detail = 51 linnet = 74"
+    },
     "asPrinted": [
      "zhxgqv",
      "vqbbhx"
     ]
+   },
+   "solution": "LITTLEENDIAN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "detail",
+       "at": 0
+      },
+      {
+       "words": "linnet",
+       "at": 12
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A small item and a songbird are totted up.",
+     "walkthrough": "In Gulliver's Travels, Lilliputians quarrel over which end of a boiled egg to break; these are the ones who favour the smaller.",
+     "definitionFit": "A little-endian is one of the Lilliputians in Swift's satire who break their eggs at the smaller end."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +579,68 @@
      "dhfeagbci",
      "abcdefgh."
     ]
+   },
+   "solution": "MNKGOLYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abcdefgh",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "find",
+       "at": 50,
+       "note": "the letters have been met in two jumbled orders and must be set out afresh in label order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "may catch",
+         "at": 12,
+         "note": "the catcher's letters all turn up again in the catch, so the repeats are counted once, and the label i is not asked for"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "If a ahbdef",
+           "at": 0,
+           "gives": "MONGOL",
+           "note": "a Mongol could well be fishing in the region round this Siberian lake"
+          },
+          {
+           "words": "a dhfeagbci in Lake Baikal",
+           "at": 22,
+           "gives": "GOLOMYNKA",
+           "note": "the golomynka is an oily fish found only in Lake Baikal in Siberia"
+          }
+         ]
+        },
+        {
+         "gives": "MONGOLA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is out fishing on a deep Siberian lake.",
+     "walkthrough": "The entry is a string of letters, not a word: each labelled letter is found from the fisherman and the fish, then written in label order.",
+     "definitionFit": "The entry simply lists the values of the eight labels in their alphabetical order, as the question demands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ahbdef"
+    }
    }
   },
   {
@@ -351,10 +653,39 @@
    "length": 8,
    "clue": {
     "text": "vgbz = 31 egth = 27",
+    "reads": {
+     "text": "land = 31 race = 27"
+    },
     "asPrinted": [
      "vgbz",
      "egth"
     ]
+   },
+   "solution": "CALENDAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "land",
+       "at": 0
+      },
+      {
+       "words": "race",
+       "at": 10
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Territory and a contest are weighed against each other in figures.",
+     "walkthrough": "Two decoded words share a single anagram here.",
+     "definitionFit": "A calendar is a table of the days and months of the year."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -396,6 +727,35 @@
      "z",
      "y"
     ]
+   },
+   "solution": "CAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If x, y, z be the means of one type of progression, find a value for xyz, such that y = its limiting term",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If x, y, z be the means of one type of progression, find a value for xyz, such that y = its limiting term",
+       "at": 0,
+       "note": "progression is movement along the road, not a run of numbers, and the limiting term is the article that goes before a noun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is set a question on arithmetic or geometric progressions.",
+     "walkthrough": "In grammar an article limits its noun, so the middle letter y is 'a', the article this noun takes.",
+     "definitionFit": "Motoring is one way of moving forward, and this vehicle is the means of doing it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "progression"
+    }
    }
   },
   {
@@ -408,6 +768,12 @@
    "length": 6,
    "clue": {
     "text": "Find the index of the power of a function from any one of three concurrent straight lines."
+   },
+   "solution": "DIADEM",
+   "annotationWithheld": {
+    "why": "Find the index of the power of a function from any one of three concurrent straight lines: the answer fits as a sign of royal power, but no sound parse found for 'from any one of three concurrent straight lines' (perhaps MEDIAN, which does not give the letters)",
+    "clue": "Find the index of the power of a function from any one of three concurrent straight lines.",
+    "answer": "DIADEM"
    }
   },
   {
@@ -429,6 +795,35 @@
     "asPrinted": [
      "x"
     ]
+   },
+   "solution": "NAMBYPAMBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solve the equation: x = 'Dimply darling, sweetly smiling'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solve the equation: x = 'Dimply darling, sweetly smiling'",
+       "at": 0,
+       "note": "the quoted line is a sample of sugary nursery verse, and the unknown is the name for writing of that kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An algebra problem has a sentimental endearment on one side.",
+     "walkthrough": "The term began as a nickname for Ambrose Philips, an 18th-century poet mocked for his cooing verses to children.",
+     "definitionFit": "The quoted line is a specimen of insipid, sentimental verse, which is what this term describes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "equation"
+    }
    }
   },
   {
@@ -441,6 +836,75 @@
    "length": 10,
    "clue": {
     "text": "A geometrical figure is at the same time EFCDE and EDBEFGHB. If IAJ form one extremity, prove that the figure is ABCDEFGHIJ."
+   },
+   "solution": "ORBICULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A geometrical figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "prove that the figure is ABCDEFGHIJ",
+       "at": 88,
+       "note": "the letters found must be set out in the order of their labels, which rearranges them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is at the same time",
+         "at": 21,
+         "note": "both descriptions use one set of labels together, so a letter that comes up again is counted only once"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "EFCDE",
+           "at": 41,
+           "gives": "CUBIC",
+           "note": "cubic describes one geometrical shape, and its first and last letters match as the labels require"
+          },
+          {
+           "words": "EDBEFGHB",
+           "at": 51,
+           "gives": "CIRCULAR",
+           "note": "circular describes another shape, with its letters repeating where the labels do"
+          }
+         ]
+        },
+        {
+         "gives": "CUICCR"
+        }
+       ]
+      },
+      {
+       "words": "IAJ form one extremity",
+       "at": 64,
+       "gives": "TOE",
+       "note": "a toe is at the extremity of the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry pupil must prove something about a many-cornered shape.",
+     "walkthrough": "The capitals look like corners of a diagram; each one stands for a letter of a word.",
+     "definitionFit": "The word is an adjective for something rounded, such as a disc or a sphere, so it describes a shape in geometry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "extremity"
+    }
    }
   },
   {
@@ -453,9 +917,34 @@
    "length": 7,
    "clue": {
     "text": "urmghxe = 94",
+    "reads": {
+     "text": "sopaetr = 94"
+    },
     "asPrinted": [
      "urmghxe"
     ]
+   },
+   "solution": "ESPARTO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "sopaetr",
+       "at": 0
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An unknown quantity is given the value ninety-four.",
+     "walkthrough": "The code gives a string that is no word as held, but its seven letters rearrange all the same. Seaport uses them too; the crossing letters rule it out.",
+     "definitionFit": "Esparto is a tough grass of Spain and North Africa, used to make paper and rope."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -497,6 +986,57 @@
      "dcba,",
      "abcde"
     ]
+   },
+   "solution": "NEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take pugilistic action",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "and dedcba — 1 is dcba, show that abcde is",
+       "at": 17,
+       "note": "the labels are shared by every word in the question, so letters that come up again are counted once"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "If bcda",
+         "at": 0,
+         "gives": "EVEN",
+         "note": "even can mean flat, the same as the word it is equated with"
+        },
+        {
+         "words": "ebcde",
+         "at": 10,
+         "gives": "LEVEL",
+         "note": "level means flat, and its first and last letters match as the labels do"
+        }
+       ]
+      },
+      {
+       "gives": "EVEL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil has to prove an algebraic identity that ends in a fist fight.",
+     "walkthrough": "The other equation is a check: 'dedcba' is ELEVEN, and eleven minus one is ten, an even number.",
+     "definitionFit": "It is a dialect verb meaning to beat with the fists, which is what a boxer does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -510,6 +1050,43 @@
    "clue": {
     "text": "Given roots of positive value in the form of a series, it is required to rewrite the series in the same cyclic order, so that the first and last terms may be negative.",
     "printedRepeat": true
+   },
+   "solution": "NSONIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the first and last terms may be negative",
+      "at": 126
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "in the form of a series, it is required to rewrite the series in the same cyclic order, so that",
+       "at": 30,
+       "note": "keeping the cyclic order means letters leave one end and rejoin at the other, as if written round a ring"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Given roots of positive value",
+       "at": 0,
+       "gives": "ONIONS",
+       "note": "onions are loosely roots, and good to eat, so they have a positive value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An algebra question deals with the roots of an equation and their signs.",
+     "walkthrough": "These roots grow in the vegetable garden. The entry is a rotated word, not one in a dictionary.",
+     "definitionFit": "The first and last letters entered are N and O, which together say no, a negative."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roots"
+    }
    }
   },
   {
@@ -522,10 +1099,39 @@
    "length": 11,
    "clue": {
     "text": "zdvvhe = 72 xqxgb = 64",
+    "reads": {
+     "text": "duller = 72 titan = 64"
+    },
     "asPrinted": [
      "zdvvhe",
      "xqxgb"
     ]
+   },
+   "solution": "TRUNDLETAIL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "duller",
+       "at": 0
+      },
+      {
+       "words": "titan",
+       "at": 12
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A less bright thing and a giant are put into one sum.",
+     "walkthrough": "King Lear has the word, in Edgar's list of dogs: 'Or bobtail tike or trundle-tail'.",
+     "definitionFit": "A trundle-tail is an old word for a dog with a curly tail."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -538,11 +1144,44 @@
    "length": 12,
    "clue": {
     "text": "egi = 32 ugx = 40 gutqgb = 47",
+    "reads": {
+     "text": "ram = 32 sat = 40 ascian = 47"
+    },
     "asPrinted": [
      "egi",
      "ugx",
      "gutqgb"
     ]
+   },
+   "solution": "ANTIMACASSAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "ram",
+       "at": 0
+      },
+      {
+       "words": "sat",
+       "at": 9
+      },
+      {
+       "words": "ascian",
+       "at": 18
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A sheep took a seat beside a dweller in the tropics.",
+     "walkthrough": "An Ascian is someone living in the tropics, who casts no shadow when the sun is overhead.",
+     "definitionFit": "An antimacassar is a cloth laid over a chair back to keep hair oil off it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -555,10 +1194,39 @@
    "length": 6,
    "clue": {
     "text": "vrm = 43 uqx = 48",
+    "reads": {
+     "text": "lop = 43 sit = 48"
+    },
     "asPrinted": [
      "vrm",
      "uqx"
     ]
+   },
+   "solution": "PISTOL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "lop",
+       "at": 0
+      },
+      {
+       "words": "sit",
+       "at": 9
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Cutting off a branch and taking a seat are each given a number.",
+     "walkthrough": "'Pilots' and 'spoilt' use the same letters; the crossing letters settle it.",
+     "definitionFit": "A pistol is a small gun fired with one hand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -571,10 +1239,39 @@
    "length": 12,
    "clue": {
     "text": "xgexgb = 74 uteqph = 56",
+    "reads": {
+     "text": "tartan = 74 scribe = 56"
+    },
     "asPrinted": [
      "xgexgb",
      "uteqph"
     ]
+   },
+   "solution": "SCATTERBRAIN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "tartan",
+       "at": 0
+      },
+      {
+       "words": "scribe",
+       "at": 12
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Highland cloth and a copyist are added together.",
+     "walkthrough": "Two decoded words share a single anagram here.",
+     "definitionFit": "A scatterbrain is a person who cannot keep their mind on anything."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -587,6 +1284,35 @@
    "length": 11,
    "clue": {
     "text": "Required a power to discover by chance or by sagacity what is not sought."
+   },
+   "solution": "SERENDIPITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Required a power to discover by chance or by sagacity what is not sought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Required a power to discover by chance or by sagacity what is not sought",
+       "at": 0,
+       "note": "power looks mathematical, but here it is a gift or faculty that a lucky person has"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An examiner wants a number raised to some power.",
+     "walkthrough": "Horace Walpole coined the word in 1754 from a fairy tale whose heroes kept making discoveries 'by accidents and sagacity'.",
+     "definitionFit": "It is the knack of making happy finds without looking for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
    }
   },
   {
@@ -612,6 +1338,46 @@
     "asPrinted": [
      "abcdef,"
     ]
+   },
+   "solution": "UREEKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find a value for abcdef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "such that cabdef",
+       "at": 25,
+       "note": "the label c stands before a and b here, so one letter has to go from the front to third place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Q.E.F.",
+       "at": 44,
+       "gives": "EUREKA",
+       "note": "Q.E.F. ends a geometrical construction that has been done, so it stands for a cry of success: I have found it"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry exercise ends with the traditional Latin initials.",
+     "walkthrough": "Q.E.F. is 'quod erat faciendum', which was to be done. The entry is a string of letters, not a word.",
+     "definitionFit": "The entry simply lists the values of the six labels in their alphabetical order, as the question demands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "value"
+    }
    }
   },
   {
@@ -665,6 +1431,61 @@
      "x,",
      "z."
     ]
+   },
+   "solution": "ISENGRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If x = the fox's uncle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "find x, given that x = y + z",
+       "at": 96,
+       "note": "the plus sign puts the second part straight after the first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "y = an indeterminate",
+         "at": 24,
+         "note": "indeterminate means not fixed, so the letters are in no settled order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ratio",
+         "at": 45,
+         "gives": "SINE",
+         "note": "the sine of an angle is a ratio of two sides of a triangle"
+        }
+       ]
+      },
+      {
+       "words": "z may be applied to an expression of x",
+       "at": 56,
+       "gives": "GRIM",
+       "note": "the expression is the look on a face, and a wolf's may well be called grim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Algebra is brought to bear on the family of a fox.",
+     "walkthrough": "In the medieval tales of Reynard the Fox, the wolf is called his uncle.",
+     "definitionFit": "This is the wolf in the beast epic of Reynard, who addresses him as uncle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -678,6 +1499,63 @@
    "clue": {
     "text": "If seven letters are required for the exhibition of a faint resemblance, arrange six of them in the form of a vehicle for the exhibition of a strong resemblance.",
     "printedRepeat": true
+   },
+   "solution": "MEGILP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a vehicle for the exhibition of a strong resemblance",
+      "at": 108
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrange",
+       "at": 73,
+       "note": "to arrange things is to put them in a new order"
+      },
+      {
+       "text": "in the form of",
+       "at": 93,
+       "note": "being put into another form means the order changes"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "six of them",
+         "at": 81,
+         "note": "only six of the seven are wanted, so one is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If seven letters are required for the exhibition of a faint resemblance",
+         "at": 0,
+         "gives": "GLIMPSE",
+         "note": "a glimpse can mean a faint trace or slight resemblance, and the word has seven letters"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carriage is built out of letters to show off a likeness.",
+     "walkthrough": "'Vehicle' is a painter's term for the medium in which colours are mixed.",
+     "definitionFit": "Megilp is an oil-painting medium, so it carries the colours in which a portrait, a good likeness, is shown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vehicle"
+    }
    }
   },
   {
@@ -718,6 +1596,58 @@
      "(x",
      "y)"
     ]
+   },
+   "solution": "XOANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fallen idol",
+      "at": 104
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in terms of",
+       "at": 92,
+       "note": "the same letters are to be expressed another way, in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "give the value of (x + y) — x",
+         "at": 62,
+         "note": "the minus sign takes x away again, and x is the person speaking, who says I"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If x = a person speaking, and y = with a recognisable accent",
+         "at": 0,
+         "gives": "OXONIAN",
+         "note": "an Oxonian is an Oxford person, known for the Oxford accent"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker with a strong accent turns up in an algebra problem.",
+     "walkthrough": "The sum looks as if it cancels to y, but x is first the whole speaker and then only the word a speaker uses for himself or herself.",
+     "definitionFit": "A xoanon is a primitive wooden image of a god, said to have dropped from heaven."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fallen"
+    }
    }
   },
   {
@@ -730,10 +1660,39 @@
    "length": 8,
    "clue": {
     "text": "phge = 26 vrgz = 32",
+    "reads": {
+     "text": "bear = 26 load = 32"
+    },
     "asPrinted": [
      "phge",
      "vrgz"
     ]
+   },
+   "solution": "ADORABLE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "bear",
+       "at": 0
+      },
+      {
+       "words": "load",
+       "at": 10
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Carrying a burden is turned into arithmetic.",
+     "walkthrough": "Two decoded words share a single anagram here.",
+     "definitionFit": "Adorable describes someone or something charming and easy to love."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -746,6 +1705,46 @@
    "length": 4,
    "clue": {
     "text": "A favourite seat is known to accommodate a family of nine persons. If the first two places and the last can be occupied by a parent only, what part of the seat can be occupied by one member of the family only?"
+   },
+   "solution": "LICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what part of the seat can be occupied by one member of the family only?",
+      "at": 138
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "If the first two places and the last can be occupied by a parent only",
+       "at": 67,
+       "note": "those three letters spell a mother bird, a parent, and they are set aside from the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A favourite seat is known to accommodate a family of nine persons",
+       "at": 0,
+       "gives": "HELICON",
+       "note": "Mount Helicon in Greece was the favourite home of the nine Muses"
+      },
+      {
+       "gives": "HEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family of nine squabbles over who sits where on the sofa.",
+     "walkthrough": "The nine persons are the sisters of Greek myth who inspired the arts. The entry is a run of letters, not a word.",
+     "definitionFit": "The four letters left can be rearranged to name just one of the Muses, Clio, the Muse of history."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
    }
   },
   {
@@ -782,6 +1781,46 @@
      "e"
     ],
     "printedRepeat": true
+   },
+   "solution": "YUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "find the value of abcd, neglecting any value e may have",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "of abdc = ebcd",
+       "at": 11,
+       "note": "the labels c and d stand in swapped places here, so one letter has to cross over the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If the log",
+       "at": 0,
+       "gives": "YULE",
+       "note": "the Yule log is the one traditionally burnt on the hearth at Christmas"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil has to work out a logarithm.",
+     "walkthrough": "The log is firewood, so it equals 'ebcd', FUEL, which shares its last three letters with the entry. The entry is not a word.",
+     "definitionFit": "The entry simply lists the values of the four labels in order, leaving out the fifth one, e."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "log"
+    }
    }
   },
   {
@@ -794,6 +1833,35 @@
    "length": 6,
    "clue": {
     "text": "An evolutionary process produces two roots of unlike nature. By continuing the process a third root may be evolved, containing elements of both. Determine its nature."
+   },
+   "solution": "HYBRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An evolutionary process produces two roots of unlike nature. By continuing the process a third root may be evolved, containing elements of both. Determine its nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An evolutionary process produces two roots of unlike nature. By continuing the process a third root may be evolved, containing elements of both. Determine its nature",
+       "at": 0,
+       "note": "evolution is the mathematician's word for extracting roots, but here it is the naturalist's, and two different stocks are crossed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil extracts the square and cube roots of a number.",
+     "walkthrough": "The roots belong to plants, not numbers.",
+     "definitionFit": "Offspring of two different species or varieties is a cross, with features of each parent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roots"
+    }
    }
   },
   {
@@ -820,6 +1888,63 @@
      "abcddef,",
      "abcdef."
     ]
+   },
+   "solution": "MOELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find abcdef",
+      "at": 104
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a kind of filling, abcddef, is observed",
+       "at": 63,
+       "note": "the label d comes twice in the word for the filling but only once in what is asked for, so one of the pair goes"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "are separated by",
+         "at": 26,
+         "note": "when two halves are separated, something else stands between them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If two halves of a sphere",
+         "at": 0,
+         "gives": "MOON",
+         "note": "the moon is a sphere, and its name splits into two equal halves"
+        },
+        {
+         "words": "a certain distance",
+         "at": 43,
+         "gives": "ELL",
+         "note": "an ell is an old measure of length, 45 inches in England"
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solid is sliced in half and the gap is packed with something.",
+     "walkthrough": "The filling is 'moellon', rubble used to fill the inside of a wall. The entry is that word with its double letter made single.",
+     "definitionFit": "The entry simply lists the values of the six labels, each written once, as the question demands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "filling"
+    }
    }
   },
   {
@@ -861,6 +1986,12 @@
      "dba,"
     ],
     "printedRepeat": true
+   },
+   "solution": "NAEY",
+   "annotationWithheld": {
+    "why": "If bd = bdc = dcb = dba, find the value of abcd: AY = AYE = YEA suits the first three, but the fourth term then reads YAN, which is not shown to mean the same, so the parse is unproved",
+    "clue": "If bd = bdc = dcb = dba, find the value of abcd.",
+    "answer": "NAEY"
    }
   },
   {
@@ -887,6 +2018,43 @@
      "cde."
     ],
     "printedRepeat": true
+   },
+   "solution": "MOPIU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ab = cde",
+      "at": 96
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "rewrite S in the same cyclic order, so that",
+       "at": 52,
+       "note": "keeping the cyclic order means letters leave one end and rejoin at the other, as if written round a ring"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If a series (S) = such stuff as dreams are made of",
+       "at": 0,
+       "gives": "OPIUM",
+       "note": "opium is a drug that brings on dreams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prospero's famous line finds its way into an algebra paper.",
+     "walkthrough": "'We are such stuff as dreams are made on' is from The Tempest; the stuff here is a drug. The entry is a rotated word, not one in a dictionary.",
+     "definitionFit": "The first two letters, mo, are an old word for more, and the last three, più, are the Italian for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -917,6 +2085,48 @@
      "xyz",
      "xabcdyz"
     ]
+   },
+   "solution": "UNST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "find abcd",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "xabcdyz",
+       "at": 25,
+       "note": "the labels x, y and z stand round the four that are wanted, so those three are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a saint",
+       "at": 35,
+       "gives": "DUNSTAN",
+       "note": "Dunstan was a tenth-century Archbishop of Canterbury"
+      },
+      {
+       "words": "If xyz = a coal-box",
+       "at": 0,
+       "gives": "DAN",
+       "note": "a dan is a small truck or sledge used in coal mines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An equation pairs a holy person with something that holds fuel.",
+     "walkthrough": "'Hod' is the coal-box that comes to mind first, but no saint fits round it. Unst is also an island in Shetland, though the clue does not say so.",
+     "definitionFit": "The entry simply lists the values of the four labels in order, as the question demands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coal-box"
+    }
    }
   },
   {
@@ -939,6 +2149,35 @@
       "length": 4
      }
     ]
+   },
+   "solution": "TEIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the product of abcd = turpentine, find abcd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the product of abcd = turpentine, find abcd",
+       "at": 0,
+       "note": "a product here is not the result of multiplying but what a tree yields"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four numbers multiplied together come to a tin of paint thinner.",
+     "walkthrough": "The turpentine tree appears under this name in the King James Bible, at Isaiah 6:13.",
+     "definitionFit": "It is an old name for the terebinth, a tree whose resin is a source of turpentine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "product"
+    }
    }
   }
  ]
