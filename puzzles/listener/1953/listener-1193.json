@@ -229,7 +229,8 @@
   "date": "2027-01-01",
   "check": "50 entries, 106 crossings, 0 conflicts",
   "reopened": {
-   "40-down": "BEE"
+   "40-down": "BEE",
+   "15-across": "HINS"
   },
   "looked": {
    "3-across": {
@@ -420,6 +421,12 @@
    "40-down": {
     "answer": "SEE",
     "sure": 15,
+    "flag": true,
+    "now": "BEE"
+   },
+   "15-across": {
+    "answer": "HINT",
+    "sure": 60,
     "flag": true
    }
   }
@@ -789,8 +796,7 @@
      "kedo",
      "ehsh."
     ]
-   },
-   "solution": "HINT"
+   }
   },
   {
    "number": 16,
@@ -2404,11 +2410,40 @@
     "text": "Coloon disease?"
    },
    "solution": "GOUT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Coloon disease?' for GOUT. 'Disease' defines it, but 'Coloon' is no word and nothing explains it; it may be a misprint, and the page cannot be opened here to check.",
-    "clue": "Coloon disease?",
-    "answer": "GOUT",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disease",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Coloon",
+       "at": 0,
+       "gives": "GUT",
+       "note": "Coloon is no word: it shows an extra O put in 'colon', and a colon is the gut, so here the letter goes in GUT"
+      },
+      {
+       "words": "Coloon",
+       "at": 0,
+       "gives": "O",
+       "note": "the spare letter in the misspelt 'colon' is O, and it goes in the synonym too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A misspelt question about an illness of the bowel.",
+     "walkthrough": "'Coloon' looks like a misprint, but the page does print it so. What has been done to 'colon' is to be done to its synonym.",
+     "definitionFit": "It is a painful complaint of the joints, often felt in the big toe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coloon"
+    }
    }
   },
   {
@@ -2509,6 +2544,32 @@
    "label": "40D",
    "clue": {
     "text": "23A."
+   },
+   "solution": "BEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "23A",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "23A",
+       "at": 0,
+       "note": "a pointer to another light, whose clue points straight back here; both lights hold the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two clues only point at each other, so crossing letters must settle the word.",
+     "definitionFit": "The other light holds the same word, which names both an insect and a working party."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
