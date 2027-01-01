@@ -37,7 +37,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-01",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "COMEDY",
+   "1-down": "CONCLUDE",
+   "2-down": "METRICATE",
+   "3-down": "DIAL",
+   "4-across": "SEAPOWER",
+   "5-down": "EXCEEDED",
+   "6-down": "PRIZEFIGHT",
+   "7-down": "WARTS",
+   "9-down": "FLOAT",
+   "10-across": "NETBALL",
+   "11-across": "CHIRRUP",
+   "12-across": "LAID",
+   "13-across": "PADEREWSKI",
+   "14-down": "DESHABILLE",
+   "15-across": "DIAPER",
+   "16-across": "DELIVER",
+   "17-down": "EPISCOPAL",
+   "18-down": "INCREDIT",
+   "19-down": "STRESSED",
+   "20-across": "METHANE",
+   "21-across": "SHRIFT",
+   "22-down": "ADORED",
+   "23-down": "STRAW",
+   "24-across": "DELIBERATE",
+   "25-down": "LEVIS",
+   "26-across": "ACHE",
+   "27-down": "GRIT",
+   "28-across": "REVILED",
+   "29-across": "APROPOS",
+   "30-across": "DESSERTS",
+   "31-across": "STOLID"
+  },
   "hand": {
    "4-across": "2027-01-01",
    "7-down": "2027-01-01",
@@ -47,6 +83,9 @@
    "28-across": "2027-01-01"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +99,56 @@
     "text": "Arrive for a short day's play",
     "enumeration": "6"
    },
-   "solution": "COMEDY"
+   "solution": "COMEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arrive",
+       "at": 0,
+       "gives": "COME",
+       "note": "to arrive is to get here"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 13,
+         "note": "something short is lacking part of its length, so a letter goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day's",
+         "at": 19,
+         "gives": "DAY",
+         "note": "the word is used as it stands, without its possessive 's"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up at the theatre for a matinee.",
+     "walkthrough": "'Short' drops the middle letter here, not the last one as it more often does.",
+     "definitionFit": "One kind of stage work, written to make an audience laugh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +162,29 @@
     "text": "Deduce finally?",
     "enumeration": "8"
    },
-   "solution": "CONCLUDE"
+   "solution": "CONCLUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deduce",
+      "at": 0,
+      "meaning": "to work something out from the evidence"
+     },
+     {
+      "text": "finally?",
+      "at": 7,
+      "meaning": "a speaker's signal that the last point is coming, when 'to' is put in front of the answer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark admits that the second half is loose: 'finally' matches the answer only with 'to' before it, as in winding up a speech.",
+     "definitionFit": "To reach a judgment by reasoning, and also to bring a speech or event to its end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +198,40 @@
     "text": "Convert from imperial or mere Attic?",
     "enumeration": "9"
    },
-   "solution": "METRICATE"
+   "solution": "METRICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convert from imperial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 22,
+       "note": "or offers an alternative, so the same letters are to be taken in another version"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mere Attic",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must change from the style of an empire to that of plain Athens.",
+     "walkthrough": "'Imperial' suggests Rome beside 'Attic' Greece, but it is the British system of feet, pounds and pints.",
+     "definitionFit": "To change feet, pounds and pints into metres, kilograms and litres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imperial"
+    }
+   }
   },
   {
    "number": 3,
@@ -122,7 +265,31 @@
      }
     ]
    },
-   "solution": "SEAPOWER"
+   "solution": "SEAPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traditional British attribute",
+      "at": 0,
+      "meaning": "naval strength, for which Britain was long renowned"
+     },
+     {
+      "text": "between batter and station?",
+      "at": 30,
+      "meaning": "the letters that join these two words into the name of a famous London landmark with four tall chimneys"
+     }
+    ],
+    "explanation": {
+     "surface": "A national characteristic is found somewhere between a cricketer and a railway stop.",
+     "walkthrough": "Write 'batter' and 'station' with a gap and think of a riverside building in south London that once generated electricity.",
+     "definitionFit": "Britain's navy long ruled the waves, and the same letters complete the name of Battersea's old electricity works."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "station"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +303,81 @@
     "text": "Forged deed about unknown upturn of Common Market went beyond",
     "enumeration": "8"
    },
-   "solution": "EXCEEDED"
+   "solution": "EXCEEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "went beyond",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Forged",
+         "at": 0,
+         "note": "forged means hammered into a new shape, as metal is, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deed",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "unknown",
+         "at": 18,
+         "gives": "X",
+         "note": "X stands for an unknown quantity in algebra"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "upturn of",
+           "at": 26,
+           "note": "in a down entry an upturn makes letters read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Common Market",
+           "at": 36,
+           "gives": "EEC",
+           "note": "the everyday name for the European Economic Community, forerunner of the EU"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fake document about a surprise boom in European trade overstepped the mark.",
+     "walkthrough": "'Upturn' suggests an economic recovery, but here it is a literal instruction for a down light.",
+     "definitionFit": "Passed a limit, as a driver does with the speed limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upturn"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +397,42 @@
      }
     ]
    },
-   "solution": "PRIZEFIGHT"
+   "solution": "PRIZEFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the ring",
+      "at": 18,
+      "note": "says where the event takes place, so it describes the answer and does not name it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Use lever",
+       "at": 0,
+       "gives": "PRIZE",
+       "note": "to force something open or up with a bar; also spelt with an S"
+      },
+      {
+       "words": "a scrap",
+       "at": 10,
+       "gives": "FIGHT",
+       "note": "an informal word for a brawl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is to apply a crowbar to a bit of waste in a circle.",
+     "walkthrough": "'A scrap' suggests a leftover bit, especially beside a lever; it is the punching kind, and it also helps 'in the ring' to define the whole.",
+     "definitionFit": "A professional boxing match, fought for money between the ropes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scrap"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +459,8 @@
    "clue": {
     "enumeration": "6",
     "missing": true
-   }
+   },
+   "solution": "REPAID"
   },
   {
    "number": 9,
@@ -197,7 +474,30 @@
     "text": "Spare change for the milkman?",
     "enumeration": "5"
    },
-   "solution": "FLOAT"
+   "solution": "FLOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spare change",
+      "at": 0,
+      "meaning": "the coins a shop or stall keeps in the till at the start of the day"
+     },
+     {
+      "text": "for the milkman?",
+      "at": 13,
+      "meaning": "the slow electric vehicle used for doorstep deliveries in Britain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "British milkmen traditionally made their rounds in a low, open-sided electric vehicle, which shares its name with a trader's starting cash.",
+     "definitionFit": "A cash reserve kept for giving customers their coins back, and a dairy's delivery vehicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +511,53 @@
     "text": "A number return to dance for a game",
     "enumeration": "7"
    },
-   "solution": "NETBALL"
+   "solution": "NETBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a game",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 9,
+         "note": "to return is to go back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A number",
+         "at": 0,
+         "gives": "TEN",
+         "note": "a small round figure, the count of fingers on two hands"
+        }
+       ]
+      },
+      {
+       "words": "dance",
+       "at": 19,
+       "gives": "BALL",
+       "note": "a formal social evening spent waltzing and the like"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people come back to the floor to dance for sport.",
+     "walkthrough": "'A number' suggests a group of people or an anaesthetic; here it is simply a figure.",
+     "definitionFit": "A seven-a-side team sport related to basketball, popular in British schools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +571,44 @@
     "text": "Bird-song: lengthen the sound to give consolation",
     "enumeration": "7"
    },
-   "solution": "CHIRRUP"
+   "solution": "CHIRRUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird-song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHIRRUP",
+     "indicators": [
+      {
+       "text": "lengthen the sound to",
+       "at": 11,
+       "note": "the clue asks you to listen, and to draw out a vowel until other words are heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "give consolation",
+       "at": 33,
+       "gives": "CHEERUP",
+       "note": "to comfort someone who is sad, in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird should sing for longer to comfort its listeners.",
+     "walkthrough": "The match is deliberately inexact: the answer has a short first vowel, and stretching it gives the phrase for consoling.",
+     "definitionFit": "The lively twittering noise that small birds make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lengthen"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +636,58 @@
     "text": "Musician and statesman were kids wandering after father",
     "enumeration": "10"
    },
-   "solution": "PADEREWSKI"
+   "solution": "PADEREWSKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musician and statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 43,
+       "note": "after says that one part follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 49,
+       "gives": "PA",
+       "note": "an informal family word for a male parent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 33,
+         "note": "wandering means straying from place to place, so the letters leave their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "were kids",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous man's children trailed along behind their dad.",
+     "walkthrough": "He was a concert pianist who became prime minister of Poland in 1919.",
+     "definitionFit": "Ignacy Jan, the celebrated Polish pianist, was also his country's prime minister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kids"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +701,65 @@
     "text": "Heads turned by Bill: 'e's hardly a thing to wear",
     "enumeration": "10"
    },
-   "solution": "DESHABILLE"
+   "solution": "DESHABILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hardly a thing to wear",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 13,
+       "note": "by means next to, so two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 6,
+         "note": "turned can mean changed or spun about, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Heads",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "Bill",
+       "at": 16,
+       "gives": "BILL",
+       "note": "the name is used exactly as it is written"
+      },
+      {
+       "words": "'e's",
+       "at": 22,
+       "gives": "E",
+       "note": "a Cockney 'he' has dropped its H, and the 's is 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone stares at Bill, who has almost nothing on.",
+     "walkthrough": "Here 'Bill' really is just his name, letters and all. The answer, borrowed from French, is a noun for being half-clothed.",
+     "definitionFit": "The state of being only partly or carelessly dressed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Heads"
+    }
+   }
   },
   {
    "number": 15,
@@ -309,7 +801,41 @@
     "text": "Coal pipes used in church",
     "enumeration": "9"
    },
-   "solution": "EPISCOPAL"
+   "solution": "EPISCOPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 19,
+      "note": "read it as describing something, as in 'church government'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "used",
+       "at": 11,
+       "note": "used means put to work, so the letters are employed to make something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coal pipes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place of worship is heated by solid fuel and plumbing.",
+     "walkthrough": "'Church' must be read as an adjective, as in 'church affairs'.",
+     "definitionFit": "Relating to bishops, or to an Anglican body such as the one in Scotland or the USA."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +855,41 @@
      }
     ]
    },
-   "solution": "INCREDIT"
+   "solution": "INCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not overdrawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 20,
+       "gives": "IN",
+       "note": "currently popular or trendy"
+      },
+      {
+       "words": "believe",
+       "at": 35,
+       "gives": "CREDIT",
+       "note": "to accept a story as true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the trend to think that something has not been exaggerated.",
+     "walkthrough": "'Overdrawn' can mean exaggerated, but here it is about a bank account.",
+     "definitionFit": "Having money in the bank instead of owing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overdrawn"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +917,36 @@
     "text": "Macbeth's expression of surprise at the witches' news? It's a gas",
     "enumeration": "7"
    },
-   "solution": "METHANE"
+   "solution": "METHANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gas",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ME THANE",
+     "parts": [
+      {
+       "words": "Macbeth's expression of surprise at the witches' news",
+       "at": 0,
+       "note": "the witches greet him with the Scottish title of Cawdor, and he might gasp that he can hardly be the one to hold it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Macbeth finds the witches' prophecy a real laugh.",
+     "walkthrough": "In Shakespeare's play the witches hail Macbeth by a Scottish noble title he does not yet know he has been given.",
+     "definitionFit": "The main component of natural gas, and the firedamp of coal mines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gas"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +960,43 @@
     "text": "Be quiet and the quarrel will probably be short",
     "enumeration": "6"
    },
-   "solution": "SHRIFT"
+   "solution": "SHRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will probably be short",
+      "at": 25,
+      "note": "a description of the word by the company it keeps, not a synonym"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "a hushing noise that tells someone to stop talking"
+      },
+      {
+       "words": "the quarrel",
+       "at": 13,
+       "gives": "RIFT",
+       "note": "a falling-out that leaves a breach between people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say nothing and the argument should soon be over.",
+     "walkthrough": "The definition works by a set phrase: today the word is hardly met except after 'short', meaning curt treatment.",
+     "definitionFit": "The old word for confession survives mainly in the idiom for brusque, unsympathetic treatment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1010,41 @@
     "text": "Was very fond of trouble, the far left !",
     "enumeration": "6"
    },
-   "solution": "ADORED"
+   "solution": "ADORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was very fond of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trouble",
+       "at": 17,
+       "gives": "ADO",
+       "note": "fuss or bother, as in Shakespeare's 'Much ... About Nothing'"
+      },
+      {
+       "words": "the far left",
+       "at": 26,
+       "gives": "RED",
+       "note": "the colour linked with communists and revolutionary socialists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone relished making mischief, as extreme socialists do.",
+     "walkthrough": "The definition stops at 'of', which the surface runs straight on into 'trouble'.",
+     "definitionFit": "Loved deeply, or even worshipped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1072,29 @@
     "text": "Consider on purpose",
     "enumeration": "10"
    },
-   "solution": "DELIBERATE"
+   "solution": "DELIBERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consider",
+      "at": 0,
+      "meaning": "a verb: to weigh something up at length, as a jury does"
+     },
+     {
+      "text": "on purpose",
+      "at": 9,
+      "meaning": "describes an act that was intended, not accidental"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are said differently: the verb ends like 'rate', the adjective like 'rut'.",
+     "definitionFit": "As a verb it is to ponder carefully; as an adjective it is intentional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purpose"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1108,30 @@
     "text": "Ancient Priest's trousers?",
     "enumeration": "5"
    },
-   "solution": "LEVIS"
+   "solution": "LEVIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient Priest's",
+      "at": 0,
+      "meaning": "belonging to the son of Jacob whose tribe supplied Israel's priesthood"
+     },
+     {
+      "text": "trousers?",
+      "at": 17,
+      "meaning": "a famous American brand of blue denim jeans"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In the Bible the tribe descended from this son of Jacob served as priests. Put an apostrophe before the last letter and both halves fit.",
+     "definitionFit": "The biblical father of the priestly tribe, in the possessive, looks just like the jeans brand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Priest's"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1145,41 @@
     "text": "Bill's a man to suffer",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, shortened to two letters"
+      },
+      {
+       "words": "a man",
+       "at": 7,
+       "gives": "HE",
+       "note": "the pronoun for a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill is a fellow destined for hardship.",
+     "walkthrough": "'Bill' looks like a name, but the capital only comes from starting the sentence: it is the kind you pay.",
+     "definitionFit": "To have a dull, continuous pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1193,30 @@
     "text": "Perseverance is something to do with teeth",
     "enumeration": "4"
    },
-   "solution": "GRIT"
+   "solution": "GRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perseverance",
+      "at": 0,
+      "meaning": "courage and determination to keep going"
+     },
+     {
+      "text": "something to do with teeth",
+      "at": 16,
+      "meaning": "to clench them, as people do in the face of difficulty"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Something to do with teeth' means an action you can perform with them, not a dental matter.",
+     "definitionFit": "Firmness of character, and the verb for clenching one's jaw in determination."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 28,
@@ -483,7 +1244,45 @@
     "text": "A support to the over-large is relevant",
     "enumeration": "7"
    },
-   "solution": "APROPOS"
+   "solution": "APROPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relevant",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "support",
+       "at": 2,
+       "gives": "PROP",
+       "note": "something that holds a thing up, such as a pole"
+      },
+      {
+       "words": "over-large",
+       "at": 17,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize, used of clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Helping people of generous size is a pertinent matter.",
+     "walkthrough": "OS for 'outsize' is a clothing-label abbreviation that British setters use often.",
+     "definitionFit": "From the French for 'to the purpose': pertinent to the matter in hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 30,
@@ -511,7 +1310,45 @@
     "text": "Unemotional point to cover",
     "enumeration": "6"
    },
-   "solution": "STOLID"
+   "solution": "STOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unemotional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point",
+       "at": 12,
+       "gives": "S",
+       "note": "a compass point, here south"
+      },
+      {
+       "words": "to",
+       "at": 18
+      },
+      {
+       "words": "cover",
+       "at": 21,
+       "gives": "LID",
+       "note": "the top that closes a pot or box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detached argument needs to be dealt with.",
+     "walkthrough": "'To' looks like a joining word, but its letters are needed in the answer.",
+     "definitionFit": "Showing little feeling, and not easily stirred or excited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   }
  ]
 }
