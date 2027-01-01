@@ -35,7 +35,8 @@ JUNK_LIMIT = 60
 #: The stored form (the schema's `enumeration` pattern): marks unspaced,
 #: dashes as "-", apostrophes as "'", a lone space or " and " between counts. One mark stands between two counts, but
 #: for a dash printed directly after a comma, "(4, 3, 4, 3, 6,\u20143, 5)" (nation-274): "6,-3", whose comma is the word break.
-FORM = re.compile(r"\d+(?:(?:,-|[,\-.;:/']| | and )\d+)*")
+#: A plus parts the lights of a linked clue ("7+7", Independent 6310); _PRINTED reads none off a line, a sum being words.
+FORM = re.compile(r"\d+(?:(?:,-|[,\-.;:/'+]| | and )\d+)*")
 
 
 #: A count that says the answer breaks without saying where, after the

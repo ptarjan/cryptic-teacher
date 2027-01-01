@@ -123,7 +123,8 @@ check("the long dash is read off the printed line",
 check("its counts add up", (enumeration.counts(NATION_274), sum(enumeration.counts(NATION_274))),
       ([4, 3, 4, 3, 6, 3, 5, 6, 6, 8, 5], 53))
 check("the schema and the stored form take it", [bool(re.fullmatch(p, NATION_274)) for p in PATTERNS], [True, True])
-for doubled in ("6--3", "6-,3", "6,,3", "6,.3", "6,--3", "6.-3", "6;-3", "6'-3", ",-3", "6,-"):
+check("a plus between the lights of a linked clue is stored as printed", [bool(re.fullmatch(p, "7+7")) for p in PATTERNS], [True, True])
+for doubled in ("6--3", "6-,3", "6,,3", "6,.3", "6,--3", "6.-3", "6;-3", "6+-3", "6++3", "6'-3", ",-3", "6,-"):
     check(f"{doubled} is still refused", [bool(re.fullmatch(p, doubled)) for p in PATTERNS], [False, False])
     check(f"{doubled} is no typed clue's count", bool(enumeration.COUNT.fullmatch(f"({doubled})")), False)
 check("separators() takes the comma alone", separators(NATION_274, [14, 6, 3, 30]),

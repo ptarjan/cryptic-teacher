@@ -823,6 +823,11 @@ def mostly_countless(clues):
     return all(not count or re.search(r"\d\D+\d", count) for _, count in clues.values())
 
 
+def figureless(clues):
+    """Whether no line of the typed `clues` ({light: (text, count)}) ends in a figure, a count worded or not."""
+    return not any(n or COUNT_LEFT.search(t) or worded_total(t) or WORDS_NOTE.search(t) for t, n in clues.values())
+
+
 def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=(), shown=None, looks=None):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
@@ -845,8 +850,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
     like = like or copy_
     # A list with not one figure at the end of a line prints none, whatever its paper did in other weeks.
     drawn_from = lambda text, length: count_of(text, like, length) or {"enumeration": str(length), "countFrom": "grid"}
-    countless = mostly_countless(clues) and (count_of("", like, 0) is not None or not any(
-        n or COUNT_LEFT.search(t) or worded_total(t) or WORDS_NOTE.search(t) for t, n in clues.values()))
+    countless = mostly_countless(clues) and (count_of("", like, 0) is not None or figureless(clues))
     bare = {k: count_of(text, like, lengths[k]) if count_of("", like, 0) is not None else drawn_from(text, lengths[k])
             for k, (text, count) in clues.items() if k in lengths and not count} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}

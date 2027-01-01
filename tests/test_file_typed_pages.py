@@ -5653,10 +5653,47 @@ def test_a_linked_clue_with_a_count_for_each_answer_counts_them_all():
     text = "(1, 10) A contraption (6, 7) and an order (4, 5) familiar to 14"
     clues = {"1-across": (text, None), "10-across": ("See 1A.", None)}
     assert typed.split_link_counts(clues, cells)["1-across"] == (text, "6,7,4,5")
-    # counts that do not fill the lights, and a line that ends in its own count, are left
+    # counts that do not fill the lights, and a line that counts them all at its end, are left
     assert typed.split_link_counts(clues, {**cells, "10-across": 8}) == clues
-    ends = {**clues, "1-across": (text, "7")}
-    assert typed.split_link_counts(ends, cells) == ends
+    for count in ("7", "13,9"):
+        ends = {**clues, "1-across": (text, count)}
+        assert typed.split_link_counts(ends, cells) == ends
+    # the last count ends the line: a typing took it off as the whole, and the words keep it (Times 1,847)
+    cells = {"28-across": 4, "29-across": 7}
+    clues = {"28-across": ("(28, 29) Brother voyagers in 9 (4) and", "7")}
+    assert typed.split_link_counts(clues, cells) == {"28-across": ("(28, 29) Brother voyagers in 9 (4) and (7)", "4,7")}
+    assert typed.split_link_counts(clues, {**cells, "28-across": 5}) == clues
+
+
+def test_a_light_two_linked_clues_share_ends_both():
+    cells = {"17-across": 4, "18-across": 5, "19-across": 3, "20-across": 5, "22-across": 4}
+    clues = {"17-across": ("(17, 19, 20) Rescue joiner", "4,3,5"), "18-across": ("See 22", None),
+             "19-across": ("See 17 or 22", None), "22-across": ("(22, 19, 18) Bartok gets involved with Sand", "4,3,5")}
+    copy_ = {"entries": [{"number": int(k.split("-")[0]), "direction": "across", "length": n, "clue": {}} for k, n in cells.items()]}
+    laid, groups = typed.link_groups(copy_, clues)
+    assert groups == {"17-across": ["17-across", "19-across", "20-across"], "22-across": ["22-across", "19-across", "18-across"]}
+    import file_archive_org_puzzles as fa
+    puzzle, why = held.typed_copy(fa, copy_, laid, groups=groups)
+    assert why is None and [e.get("group") for e in puzzle["entries"]] == [
+        groups["17-across"], None, None, None, groups["22-across"]]
+
+
+def test_a_walled_grid_asks_no_count_the_page_does_not_print():
+    walled = [r[:4] + "#" + r[5:] for r in ROWS]
+    lights = {"1-across": 4, "3-across": 4}
+    def copy_():
+        return {"entries": [{"number": int(k.split("-")[0]), "direction": "across", "length": n} for k, n in lights.items()]}
+    bare = {"1-across": ("Fish", None), "3-across": ("Fowl", None)}
+    assert typed.unclued_of_walled(walled, copy_(), bare) == []  # Times 574 prints no count at all
+    assert typed.unclued_of_walled(walled, copy_(), {**bare, "3-across": ("", None)}) == ["3-across"]
+    assert typed.unclued_of_walled(walled, copy_(), {"1-across": ("Fish", None)}) == ["3-across"]
+    some = {"1-across": ("Fish", "4"), "3-across": ("See 1 and 2.", None)}
+    assert typed.unclued_of_walled(walled, copy_(), some) == ["3-across"]
+    assert typed.unclued_of_walled(walled, copy_(), some, (), {"3-across"}) == []  # its row says the line has none
+    # one count for two lights, no line for the second (Times 1,881)
+    linked = copy_()
+    laid, _ = typed.link_groups(linked, {"1-across": ("(1, 3) Dance", "8")})
+    assert typed.unclued_of_walled(walled, linked, laid) == []
 
 
 if __name__ == "__main__":

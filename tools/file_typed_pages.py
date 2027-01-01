@@ -2039,16 +2039,20 @@ def walled(rows):
     return broken >= set(ftp.DETACHED) and broken <= wall
 
 
-def unclued_of_walled(rows, copy_, clues, unprinted=()):
+def unclued_of_walled(rows, copy_, clues, unprinted=(), uncounted=()):
     """The lights of a walled grid (two typed alike) with no typed clue and count of their own, a linked clue's tail and a
     light the page was seen to print no clue for (`unprinted`, unprinted_of) aside: such a grid stands only on a list that
-    clues every light. None for a grid in one patch."""
+    clues every light. A count is asked of a list that prints any: not of one with no figure at the end of a line (Times 574),
+    nor of a light whose line the page was seen to print with none (`uncounted`, uncounted_of: "See 3 and 11.", Sunday
+    Times 1,147). None for a grid in one patch."""
     if not walled(rows):
         return []
+    whole = clues if held_copies.figureless(clues) else uncounted  # the lights whose words are enough
     lengths = {held_copies.light_of(e): e.get("length") for e in copy_["entries"]}
     clues, copy_ = held_copies.label_links(copy_, clues)  # a "(4, 9)" label clues its tail
     tails = {k for group in held_copies.linked_tails(copy_, clues, lengths).values() for k in group[1:]}
-    return sorted(k for k in lengths if k not in tails and k not in unprinted and not all(clues.get(k) or (None,)))
+    return sorted(k for k in lengths if k not in tails and k not in unprinted and not (
+        (clues.get(k) or ("",))[0].strip() and (k in whole or clues[k][1])))
 
 
 def misnumbered(rows, clues):
@@ -7672,15 +7676,18 @@ EARLIER_COUNT = re.compile(r"\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\s*\)")
 
 def split_link_counts(clues, cells):
     """`clues` ({light: (text, count)}) with the count of a linked clue that prints one for each answer, all among its
-    words, made the count of them all: its LABEL names the lights and the counts fill them. A line that ends in the last
-    of them is left as it is: the writer takes that count off, and the words would end "9 (4) and"."""
+    words, made the count of them all: its LABEL names the lights and the counts fill them. The last of them, where it ends the
+    line, was taken off as the whole count, and goes back in the words: "(28, 29) ... in 9 (4) and (7)" (Times 1,847)."""
     out = dict(clues)
     for head, (text, count) in clues.items():
-        if count or not (head in cells and labelled(head, text) and (tails := resolved_tails(head, clues, cells))):
+        if not (head in cells and labelled(head, text) and (tails := resolved_tails(head, clues, cells))):
             continue
-        among = [re.sub(r"\s+", "", n) for n in EARLIER_COUNT.findall(unlabelled(head, text)[0])]
-        if len(among) > 1 and sum(map(int, re.findall(r"\d+", ",".join(among)))) == sum(cells[k] for k in (head, *tails)):
-            out[head] = text, ",".join(among)
+        filled = sum(cells[k] for k in (head, *tails))
+        if count and sum(map(int, re.findall(r"\d+", count))) == filled:
+            continue  # the count of them all: one among the words is the words' own
+        among = [re.sub(r"\s+", "", n) for n in EARLIER_COUNT.findall(unlabelled(head, text)[0])] + [count] * bool(count)
+        if len(among) > 1 and sum(map(int, re.findall(r"\d+", ",".join(among)))) == filled:
+            out[head] = f"{text} ({count})" if count else text, ",".join(among)
     return out
 
 
@@ -11282,7 +11289,8 @@ def main(argv=None):
         # the lights of the clues printed with no number: every one no numbered clue, nor the group of one, takes
         unnumbered = set(lengths) - set(clues) - unprinted - {k for g in groups.values() for k in g} if loose else set()
         unprinted = unprinted | unnumbered
-        if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues, unprinted):
+        if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues, unprinted,
+                                      uncounted_of(pid, clues)):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
             return
         clues.update({k: ("", clues[k][1]) for k in unprinted if k in clues})  # a link label alone is no words
