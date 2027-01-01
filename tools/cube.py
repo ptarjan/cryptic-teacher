@@ -281,7 +281,8 @@ def alike(puzzle):
 #: A preamble that says the squares along the folded cube's edges hold the same.
 MATCH_SAID = re.compile(r"\bedges?\b[^.]*\b(?:same|match\w*|identical|coincide\w*|agree\w*)\b|\b(?:same|match\w*|identical|coincide\w*|agree\w*|duplicat\w*)\b[^.]*"
                         r"\b(?:edges?|borders?|adjoining|adjacent)\b|\bborders?\b[^.]*\bsame\b|"
-                        r"\bon\s+either\s+side\s+of\s+each\s+common\s+side\b[^.]*\bare\s+the\s+same\b", re.IGNORECASE)
+                        r"\bon\s+either\s+side\s+of\s+each\s+common\s+side\b[^.]*\bare\s+the\s+same\b|"
+                        r"\badjacent\s+spaces\s+in\s+neighbouring\s+regions\s+carry\s+the\s+same\s+letter\b", re.IGNORECASE)
 
 
 def net_faults(puzzle):

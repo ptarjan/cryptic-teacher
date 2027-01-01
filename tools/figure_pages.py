@@ -3,7 +3,7 @@
 A row of listener_boards_eye.tsv names the figure by one key (FIGURES) and says what a page of that kind may have otherwise:
 `wheels`, circles that overlap in a square lattice; `stars`, six points round each number; `clock`, a ring of rings; `lattice`,
 circles joined by lines, and the spaces between; `blocks`, seven-sided blocks cut into triangles; `pyramid`, a square with its
-four faces folded out. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
+four faces folded out; `patches`, regions between thick lines cut into spaces by thin ones. Each has a board (the cells, and what is drawn) and a form (its lights and clues), and each form holds the
 page to its preamble's own words and to the counts they give. docs/PUZZLE_FORMAT.md says what each row holds."""
 import itertools
 import math
@@ -485,9 +485,139 @@ def inwards(at, last):
     return out
 
 
+# --- a figure cut by thick lines into regions, and by thin ones into their spaces ---------------------------------------
+
+def traced(lines):
+    """The spaces straight lines cut the page in, each its corners clockwise, and the figure's edge, clockwise: [(a, b), ...] from point to
+    point where lines meet. `lines` are pairs of points."""
+    points = {q for line in lines for q in line}
+    for (a, b), (c, d) in itertools.combinations(lines, 2):
+        along, across = (b[0] - a[0], b[1] - a[1]), (d[0] - c[0], d[1] - c[1])
+        if turn := along[0] * across[1] - along[1] * across[0]:
+            t = ((c[0] - a[0]) * across[1] - (c[1] - a[1]) * across[0]) / turn
+            u = ((c[0] - a[0]) * along[1] - (c[1] - a[1]) * along[0]) / turn
+            if -1e-6 < t < 1 + 1e-6 and -1e-6 < u < 1 + 1e-6:
+                points.add((round(a[0] + t * along[0], 3), round(a[1] + t * along[1], 3)))
+    near = {q: set() for q in points}
+    for a, b in lines:
+        for p, q in itertools.pairwise(sorted(q for q in points if on_line(q, a, b))):
+            near[p].add(q)
+            near[q].add(p)
+    ahead = {}
+    for at, others in near.items():
+        turned = sorted(others, key=lambda q: math.atan2(q[1] - at[1], q[0] - at[0]))
+        ahead |= {(q, at): (at, turned[k - 1]) for k, q in enumerate(turned)}
+    spaces, edge = [], []
+    while ahead:
+        side, run = next(iter(ahead)), []
+        while side in ahead:
+            run.append(side)
+            side = ahead.pop(side)
+        if sum(a[0] * b[1] - a[1] * b[0] for a, b in run) > 0:
+            spaces.append(run)
+        else:
+            edge.append([(b, a) for a, b in reversed(run)])
+    if len(edge) != 1:
+        raise Held("the lines of the figure are not all joined")
+    return spaces, edge[0]
+
+
+def on_line(q, a, b):
+    """Whether `q` lies on the line from `a` to `b`."""
+    return abs(math.dist(a, q) + math.dist(q, b) - math.dist(a, b)) < 1e-4
+
+
+def patches_board(spec):
+    """`thick` and `thin`: lines of two points or more, [x, y] in the sides of a small square of the figure. A space stands in the row
+    its middle is so many squares down the figure, in its turn from the left."""
+    drawn = {k: [(tuple(a), tuple(b)) for line in spec[k] for a, b in itertools.pairwise(line)] for k in ("thick", "thin")}
+    spaces, edge = traced(drawn["thick"] + drawn["thin"])
+    heavy = lambda side: any(on_line(side[0], a, b) and on_line(side[1], a, b) for a, b in drawn["thick"])
+    if not all(map(heavy, edge)):
+        raise Held("the edge of the figure is not all thick")
+    top = min(q[1] for side in edge for q in side)
+    middle = [tuple(sum(a[k] for a, _ in run) / len(run) for k in (0, 1)) for run in spaces]
+    rows = {}
+    for n in sorted(range(len(spaces)), key=lambda n: middle[n]):
+        rows.setdefault(int(middle[n][1] - top), []).append(n)
+    place = {n: (x, y) for y, row in rows.items() for x, n in enumerate(row)}
+    beside = {side: n for n, run in enumerate(spaces) for side in run}
+    region, pairs = {n: n for n in place}, set()
+    for (a, b), n in beside.items():
+        if (other := beside.get((b, a))) is None:
+            continue
+        if heavy((a, b)):
+            pairs.add(frozenset((n, other)))
+        elif region[n] != region[other]:
+            old, one = region[other], region[n]
+            region = {k: one if r == old else r for k, r in region.items()}
+    if odd := [pair for pair in pairs if len({region[n] for n in pair}) == 1]:
+        raise Held(f"a thick line ends inside a region, beside the space {place[min(odd[0])]}")
+    parts = {}
+    for n, r in region.items():
+        parts.setdefault(r, []).append(n)
+    bends = lambda run: [b for (a, b), (_, c) in zip(run, [*run[1:], run[0]], strict=True) if not on_line(b, a, c)]
+    cells = {place[n]: bends(spaces[n]) for n in sorted(place, key=lambda n: place[n][::-1])}
+    rim = [n for n, _ in itertools.groupby(beside[side] for side in edge)]
+    return polygons(cells), [max(map(len, rows.values())), max(rows) + 1], {
+        "regions": [(tuple(sum(middle[n][k] for n in part) / len(part) for k in (0, 1)), [place[n] for n in part]) for part in parts.values()],
+        "pairs": sorted(sorted(map(place.get, pair)) for pair in pairs), "rim": [place[n] for n in rim],
+        "triangles": {at for at, corners in cells.items() if len(corners) == 3}, "thick": drawn["thick"]}
+
+
+def patches(clues, preamble, spec, board, size, made):
+    """A word round the spaces of each region, and spaces either side of a thick line alike. `lists` are the page's headings in order, each
+    with how many clues it has: one heading says how long its words are, and the preamble which list is in the order of the regions,
+    column by column. A clue of another is for any region of its size. `starred` are the clues whose words go anti-clockwise."""
+    says(preamble, {"which way a word goes round": r"\bentered\s+clockwise\s+in\s+a\s+region\b",
+                    "what the spaces either side of a line hold": r"\badjacent\s+spaces\s+in\s+neighbouring\s+regions\s+carry\s+the\s+same\s+letter\b"})
+    starred = spec.get("starred") or []
+    if bool(starred) != bool(re.search(r"\bthose\s+marked\s+\*[^.]*\banti-?clockwise\b", preamble, re.IGNORECASE)) or not set(starred) <= set(clues):
+        raise Held("the clues marked * are not those of the page")
+    if sum(spec["lists"].values()) != len(clues):
+        raise Held(f"{len(clues)} clues for lists of {list(spec['lists'].values())}")
+    rule, entries, lines, names = {"squares": "light"}, [], [], iter(clues)
+    by_size, listed = {}, {}
+    for middle, part in sorted(made["regions"], key=lambda r: (round(r[0][0], 1), r[0][1])):
+        by_size.setdefault(len(part), []).append(part)
+    for heading, count in spec["lists"].items():
+        long = re.match(r"(\d+)-clues\b", heading, re.IGNORECASE)
+        if not long or len(by_size.get(int(long[1]), ())) != count or int(long[1]) in listed:
+            raise Held(f"{count} clues under {heading!r} for regions of {({k: len(v) for k, v in by_size.items()})}")
+        listed[int(long[1])] = heading, [next(names) for _ in range(count)]
+    if set(listed) != set(by_size):
+        raise Held(f"no list is for the regions of {sorted(set(by_size) - set(listed))}")
+    laid = {n: [round_light(0, part, {"lines": []}, rule, board, unnumbered=True) for part in parts] for n, parts in by_size.items()}
+    entries = in_reading_order([e for some in laid.values() for e in some], 0)
+    for n, (heading, some) in listed.items():
+        ids, head = [groups.entry_id(e) for e in laid[n]], {"heading": heading}
+        ordered = re.search(rf"\b{n}-clues\b[^.]*\bin\s+order,\s+starting\s+from\s+the\s+topmost\s+\w+\s+of\s+the\s+left-hand\s+column\s+and\s+reading\s+"
+                            r"from\s+top\s+to\s+bottom\s+of\s+each\s+column\b", preamble, re.IGNORECASE)
+        if not ordered and not re.search(rf"\b{n}-(?:\s+and\s+\d+-)?\s*clues\s+are\s+not\s+in\s+any\s+special\s+order\b", preamble, re.IGNORECASE):
+            raise Held(f"the preamble does not say what order the {n}-clues are in")
+        for k, name in enumerate(some):
+            label = (made["labels"].get(name) or name.split("-")[0]).rstrip("*. ") + ("*" if name in starred else "")
+            lines.append({**head, "label": label, "clue": worded(clues[name]), "among": [ids[k]] if ordered else ids})
+            head = {}
+    u, v = middle_of(board, *size)
+    body = {"startHidden": rule, "looseClues": True, "entries": entries, "offGrid": lines, "edgesMatch": [[list(a), list(b)] for a, b in made["pairs"]],
+            "drawn": [{"points": [[round(x - u, 3), round(y - v, 3)] for x, y in line], "width": "bar"} for line in made["thick"]]}
+    if said := re.search(r"\bthe\s+([\w-]+)\s+spaces\s+on\s+the\s+rim\b", preamble, re.IGNORECASE):
+        says(preamble, {"where the rim is read from": r"\bstarting\s+at\s+the\s+top\s+left-hand\s+triangular\s+space\s+and\s+reading\s+clockwise\b"})
+        rim, what = made["rim"], "The rim"
+        if said[1].casefold() == counted(len(some := [at for at in rim if at in made["triangles"]])):   # a page may count its triangular spaces alone
+            rim, what = some, "The triangular spaces of the rim"
+        elif said[1].casefold() != counted(len(rim)):
+            raise Held(f"{len(rim)} spaces are on the rim, which is not what the preamble says")
+        first = rim.index(min(rim, key=lambda at: at[::-1]))
+        body["unclued"] = in_turn(board, size, rim[first:] + rim[:first], f"{what}, clockwise from the top left")
+    return body
+
+
 #: What a row names each figure by: (its board, its form).
 FIGURES = {"wheels": (wheels_board, wheels), "stars": (stars_board, stars), "clock": (clock_board, clock), "lattice": (lattice_board, lattice),
-           "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid)}
+           "blocks": (blocks_board, blocks), "pyramid": (pyramid_board, pyramid),
+           "patches": (patches_board, patches)}
 
 
 def board_of(grid):

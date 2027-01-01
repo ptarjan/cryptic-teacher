@@ -144,6 +144,44 @@ other = copy.deepcopy(typed)
 other["clues"]["c0"]["heading"] = heads[2][0]
 check("two readers who head a clue differently are held", lay(typed, row, other)[0] is None)
 
+# Patches: two hexagons one over the other, a diamond at each side; a word round each, and spaces alike over a thick line.
+PATCHES = {"patches": {"thick": [[[1, 0], [2, 0], [3, 1], [2, 2], [1, 2], [0, 1], [1, 0]], [[1, 2], [0, 3], [1, 4], [2, 4], [3, 3], [2, 2]],
+                                 [[0, 1], [-1, 2], [0, 3]], [[3, 1], [4, 2], [3, 3]]],
+                       "thin": [[[0, 1], [3, 1]], [[0, 3], [3, 3]], [[1, 0], [1, 4]], [[2, 0], [2, 4]], [[-1, 2], [1, 2]], [[2, 2], [4, 2]],
+                                [[0, 1], [0, 3]], [[3, 1], [3, 3]]], "lists": {"4-Clues": 2, "6-Clues": 2}, "starred": ["1", "b"]}}
+said = ("Each clue leads to a word which must be entered clockwise in a region whose spaces contain the correct number of letters, except for those "
+        "marked *, which are entered anti-clockwise. Adjacent spaces in neighbouring regions carry the same letter. The 6-clues are normal, and in "
+        "order, starting from the topmost hexagon of the left-hand column and reading from top to bottom of each column in turn. The 4-clues are "
+        "not in any special order.")
+RIM = " By starting at the top left-hand triangular space and reading clockwise, a phrase occupies the 12 spaces on the rim."
+body = passes("patches", page(("1", "2", "a", "b"), said), PATCHES)
+by_id = {pi.entry_id(e): e for e in body["entries"]}
+check("a region's word goes round its spaces", sorted(e["length"] for e in body["entries"]) == [4, 4, 6, 6] and body["startHidden"] == {"squares": "light"})
+check("clues in order have one region each, and the others any of their size", [len(line["among"]) for line in body["offGrid"]] == [2, 2, 1, 1]
+      and [cells(by_id[body["offGrid"][k]["among"][0]])[0][1] for k in (2, 3)] == [0, 2])
+check("a clue keeps its star", [line["label"] for line in body["offGrid"]] == ["1*", "2", "a", "b*"])
+rim = figure_pages.patches_board(PATCHES["patches"])[2]["rim"]
+check("spaces either side of a thick line are alike, and the rest are the rim", len(body["edgesMatch"]) == 5
+      and {tuple(at) for pair in body["edgesMatch"] for at in pair}.isdisjoint(rim) and len(rim) == 10)
+check("the rim goes clockwise", (rim + rim)[rim.index((0, 0)):][:5] == [(0, 0), (1, 0), (2, 0), (6, 1), (6, 2)])
+
+
+body = passes("a rim of triangular spaces", page(("1", "2", "a", "b"), said + RIM.replace("12", "8")), PATCHES)
+check("a rim counted by its triangular spaces leaves its squares out", {(c["x"], c["y"]) for u in body["unclued"] for c in u["cells"]} == set(rim) - {(1, 0), (1, 3)}
+      and body["unclued"][0]["cells"][0] == {"x": 0, "y": 0})
+
+
+def patched(**more):
+    return {"patches": {**PATCHES["patches"], **more}}
+
+
+held("a list longer than its regions", page(("1", "2", "a", "b"), said), patched(lists={"4-Clues": 1, "6-Clues": 3}), "1 clues under '4-Clues'")
+held("a page whose * no reader saw", page(("1", "2", "a", "b"), said), patched(starred=[]), "marked *")
+held("a rim of another count", page(("1", "2", "a", "b"), said + RIM), PATCHES, "10 spaces are on the rim")
+held("a list in no stated order", page(("1", "2", "a", "b"), said.replace("not in any special order", "normal")), PATCHES, "what order the 4-clues")
+held("a figure whose edge is part thin", page(("1", "2", "a", "b"), said), patched(thick=PATCHES["patches"]["thick"][:3], thin=[*PATCHES["patches"]["thin"], [[3, 1], [4, 2], [3, 3]]]),
+     "not all thick")
+
 # What the board's check lets run aslant: a light labelled by the two numbers at its ends, and no other.
 slant = {"id": "tiles-1", "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "board": {"shape": "tiles"},
          "squareLabels": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]],

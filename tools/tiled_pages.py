@@ -23,7 +23,7 @@ import tiles
 #: The boards of reel_boards.py, by the key a row types each as, and what `startHidden` says of its lights beside the way round.
 REELS = {"pinwheels": {"centre": "any"}, "halved": {"centre": "any"}, "honeycomb": {}}
 #: The figures of figure_pages.py, by the key a row names each by.
-FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid")
+FIGURES = ("wheels", "stars", "clock", "lattice", "blocks", "pyramid", "patches")
 READ_ONLY = {"preamble", *REELS, "headings", "numbers", "blank", "marked", "lights", "unclued", "noClueList", "embedded", "triangles", "rounds", "dodecahedron", *FIGURES}
 #: The size of the grid each net's own keys say, or None where the row must (`size`, [columns, rows]).
 SIZED = {"isometric": lambda b: (max(nets.solid(b)[:2]), 2 * nets.solid(b)[2] + 2 + nets.solid(b)[1])}

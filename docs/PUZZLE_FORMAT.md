@@ -752,7 +752,8 @@ A row of one figure says what is drawn and `figure_pages.py` lays the spaces and
 quarters round a numbered centre (Listener 2439); `stars`, the same rows, six points round each number (2553); `clock` `{"rings", "lines"}`, rings cut by
 three lines, each with a double clue that names no ring (1376); `lattice` `{"lines", "shaded"}`, numbered rings and the spaces between them (2766); `blocks`
 `{"blocks": [[x, y, way, thick radius], ...], "first"}`, seven-sided blocks and the triangle numbered 1 (1280); `pyramid` `{"base", "sectors", "tiers"}`, the numbered
-base and the four faces unfolded round it (1602). Lights the page does not number take ours after its last, in reading order, and an `offGrid` clue line names its light
+base and the four faces unfolded round it (1602); `patches` `{"thick", "thin", "lists", "starred"}`, the straight lines round the regions and those that cut them
+into spaces, how many clues stand under each heading, and the clues marked `*` (1794). Lights the page does not number take ours after its last, in reading order, and an `offGrid` clue line names its light
 in `among`. A light labelled by the two printed numbers at its ends (`"2-14"`) may run aslant.
 
 `openGrid` is for a page that prints where an answer starts, or less, and leaves the way it runs to the solver (Listener
