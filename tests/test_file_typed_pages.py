@@ -227,11 +227,12 @@ def test_a_barred_typing_counts_for_a_page_s_grid_as_a_blocked_one_does():
     for said, say in (({"a": rows}, clues), (two, None), (two, {**clues, "99-down": ("x", "3")})):
         assert typed.typed_grid(None, said, say)[0] is None, say
         assert typed.typed_grid(blank, said, say)[0] is None, say
-    lit = __import__("reconstruct_grid").light_cells(rows)
+    lit = reconstruct_grid.light_cells(rows)
     entries = [{"direction": way, "length": len(cells), "position": {"x": cells[0][1], "y": cells[0][0]}}
                for (_, way), cells in lit.items()]
-    fa = SimpleNamespace(trove_solution_ocr=SimpleNamespace(puzzle_grid=lambda copy_: blank))
-    held_rows = typed.held_rows(fa, {"bars": True, "entries": entries})
+    # a held copy's `bars` are its rows, the bars that end no light included (squares no light crosses)
+    held_rows = typed.held_rows(None, {"bars": rows, "entries": entries, "dimensions": {"cols": len(rows[0]), "rows": len(rows)}})
+    assert reconstruct_grid.light_cells(held_rows) == lit
     assert typed.typed_grid(held_rows, {"a": rows}) == (held_rows, None)
 
 
@@ -4862,6 +4863,10 @@ def test_a_pointer_at_one_head_or_another_ends_both_only_where_both_take_it():
     assert not errors, errors
     for line in ("See 25 across, or 15 down.", "See 25 across or 14 across.", "See 25 across, 15 down or 14 down."):
         assert isinstance(nation_link(entries, {**clues, "18-across": (line, None)}), str), line
+    # the typed clues' own labels are held to it too, before typed_copy sees the page
+    cells = {f"{n}-{d}": k for n, d, k in entries}
+    for line, heads in (("See 25 across, or 14 down.", 2), ("See 25 across, 15 down or 14 down.", 0), ("See 25 across and 14 down.", 2)):
+        assert len(typed.label_groups({**clues, "18-across": (line, None)}, cells)[1]) == heads, line
     leads = ["25-across", "14-down"]
     assert puzzle_io.names_leaders("See 25 across, or 14 down.", leads) and puzzle_io.names_leaders("See 19, 22", leads)
     for line in ("See 25 or 14", "See 25 across", "See 25 across, or 15 down.", "See 25 across, or 14 down if lost"):
@@ -5615,11 +5620,8 @@ def test_a_light_is_cited_only_where_one_clue_of_every_reading_names_it():
     assert not typed.cited_by_all([{**said, "5-down": "See 31."} for said in both], "31-across")
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_weight_with_grouped_thousands_is_print():
+    import ocr_clues
     assert not ocr_clues.suspect("One who confiscates what weighs 1,000lbs?")
     assert ocr_clues.suspect("a 1,00lbs weight")
 
@@ -5631,3 +5633,7 @@ def test_a_count_most_looks_give_and_the_light_takes_beats_a_typing_that_does_no
     for looks in (said("5"), said("5", "6"), said("5", "5", "6", "6"), said("4", "4"), None):
         assert held.looked_counts("ftcryptic-1", lengths, clues, looks) == clues
     assert held.looked_counts("ftcryptic-1", {"23-down": 6}, clues, said("5", "5")) == clues
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

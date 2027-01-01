@@ -2130,20 +2130,10 @@ def typed_barred_grid(ours, typed, clues=None):
 
 
 def held_rows(fa, copy_):
-    """The held `copy_`'s grid as rows, a barred one's with a bar before and after each light that a white square adjoins."""
-    rows = fa.trove_solution_ocr.puzzle_grid(copy_)
-    if not copy_.get("bars"):
-        return rows
-    out = [list(row) for row in rows]
-    for e in copy_["entries"]:
-        dx, dy = (1, 0) if e["direction"] == "across" else (0, 1)
-        mark = "r" if dx else "b"
-        x, y = e["position"]["x"], e["position"]["y"]
-        for at in (-1, e["length"] - 1):  # the square before the light, and its last
-            a, b = x + dx * at, y + dy * at
-            if 0 <= a and 0 <= b and b + dy < len(out) and a + dx < len(out[0]) and "#" not in (rows[b][a], rows[b + dy][a + dx]):
-                out[b][a] = mark if out[b][a] in (".", mark) else "+"
-    return ["".join(row) for row in out]
+    """The held `copy_`'s grid as rows, a barred one's as its `bars` draw it: the lights alone do not say where a square
+    that no light crosses is barred."""
+    import reconstruct_grid as rg
+    return list(rg.grid_of(copy_)) if copy_.get("bars") else fa.trove_solution_ocr.puzzle_grid(copy_)
 
 
 def square_parts(diagrams):
@@ -7939,6 +7929,8 @@ def label_groups(clues, cells, links=None, lineless=()):
         return m.group(1) == head.split("-")[0] or bool(clues[head][1]) and any(
             m.group(1) == other.split("-")[0] and clues[other][1] and tail in tails for other, tails in found.items())
     found = {head: tails for head, tails in found.items() if all(pointed_at(head, k) for k in tails)}
+    misled = held_copies.half_taken(clues, {head: [head, *tails] for head, tails in found.items()})
+    found = {head: tails for head, tails in found.items() if head not in misled}
     named = collections.Counter(k for tails in found.values() for k in tails)
     laid, groups = dict(clues), {}
     for head in twice:

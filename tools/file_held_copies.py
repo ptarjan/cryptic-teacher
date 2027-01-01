@@ -642,14 +642,10 @@ def label_links(copy_, clues):
                 if tail in clues and not pointer(tail):
                     own.setdefault(leader, []).append(tail)
             groups[leader] = group
-    for tail, named in either_heads(clues).items():  # the "or" of a pointer is every head's that takes the light, or it is none
-        heads = {k for k, group in groups.items() if tail in group[1:]}
-        if len(heads) != len(named) or any(not any(k.split("-")[0] == n and way in ("", k.split("-")[1]) for k in heads)
-                                           for n, way in named):
-            for k in heads:
-                out[k] = clues[k]
-                groups.pop(k)
-                own.pop(k, None)
+    for k in half_taken(clues, groups):
+        out[k] = clues[k]
+        groups.pop(k)
+        own.pop(k, None)
     grouped = {light_of(e): e["group"] for e in copy_["entries"] if e.get("group")}
     for leader in clues:
         if leader in groups or leader in grouped or not (found := counted_label(leader, clues, cells)):
@@ -694,6 +690,18 @@ def misprinted_tails(copy_, clues, cells):
                     and sum(map(int, re.findall(r"\d+", count or ""))) == sum(cells[k] for k in (head, *named)):
                 out[tail].append(head)
     return {tail: heads[0] for tail, heads in out.items() if len(heads) == 1}
+
+
+def half_taken(clues, groups):
+    """The heads of `groups` ({head: its group}) with a tail whose pointer names one head "or" another, where the heads
+    that take the light are not just those it names: the "or" is every head's, or it is none."""
+    out = set()
+    for tail, named in either_heads(clues).items():
+        heads = {k for k, group in groups.items() if tail in group[1:]}
+        if len(heads) != len(named) or any(not any(k.split("-")[0] == n and way in ("", k.split("-")[1]) for k in heads)
+                                           for n, way in named):
+            out |= heads
+    return out
 
 
 def either_heads(clues):
