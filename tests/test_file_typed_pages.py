@@ -2747,6 +2747,28 @@ def test_a_count_inside_a_clue_the_page_ends_on_none_is_its_own_words():
     assert not marked("telegraph-4286", "if this colour (3) Found in Yorkshire")  # a second clue run in
 
 
+def test_a_count_opening_on_two_word_in_the_singular_is_read(tmp_path):
+    def read(line):
+        (tmp_path / "a.txt").write_text(f"A 20 {line}\n", encoding="utf-8")
+        return typed.typed_clues([tmp_path / "a.txt"])[0]["20-across"]
+    assert read("Colour of value now-a-days (two word\u20143, 4)") == ("Colour of value now-a-days (two word)", "3,4")
+    assert not read("Colour of value now-a-days (three word\u20143, 4)")[1]  # the figures are not three words
+
+
+def test_a_sentence_after_a_clues_own_count_stands_where_its_row_quotes_the_whole_line():
+    import interleaved
+
+    def marked(pid, text):
+        p = {"id": pid, "entries": [{"number": 17, "direction": "across", "length": 3, "clue": {"text": text}}]}
+        typed.printed_repeats(p, {}, {"opus": None, "sonnet": None})
+        return p["entries"][0]["clue"].get("printedReference")
+    line = "Vessel (3) A girl and her parents make a fine view round the square"
+    assert not interleaved.figures_stand("17-across", {"17-across": line})
+    assert marked("telegraph-3735", line)
+    assert not marked("telegraph-3734", line)  # no row
+    assert not marked("telegraph-3735", "Vessel (3) A girl and her parents")  # not the line the row quotes
+
+
 #: A light whose clue no one typed: the list is not whole, so no clue is known for a line of its own (typed.standing).
 UNTYPED = {"number": 40, "direction": "down", "length": 3, "clue": {"text": ""}}
 

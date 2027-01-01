@@ -203,12 +203,27 @@ def unread(text, beside=()):
 
 # ------------------------------------------------------------ what the readers typed
 
+#: A count that opens on its number of words, the noun printed in the singular: "(two word\u20143, 4)".
+SINGULAR_WORDS = re.compile(r"\((two|three|four|five|six) word\s*[-\u2013\u2014]+\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\)$", re.IGNORECASE)
+
+
+def typed_clues(paths, moved=None):
+    """held_copies.typed_clues, with a count the paper opens on "two word" for "two words" (SINGULAR_WORDS) read as it reads
+    "(two words\u20143, 4)": the figures are the count and the bracket stays on the words as printed, "(two word)"."""
+    clues, why = held_copies.typed_clues(paths, moved)
+    for light, (text, count) in (clues or {}).items():
+        if not count and (m := SINGULAR_WORDS.search(text or "")) and \
+                len(re.findall(r"\d+", m[2])) == enumeration.NUMBER_WORDS[m[1].lower()]:
+            clues[light] = f"{text[:m.start()]}({m[1]} word)", re.sub(r"\s", "", m[2])
+    return clues, why
+
+
 def typed_lists(folders, stem, moved=None):
     """([each reader's {light: (text, enumeration)}], None) of `folders` ({reader: folder}), or (None, why) naming a reader
     whose clue file holds a line that is no clue (held_copies.typed_clues)."""
     lists = []
     for name, folder in folders.items():
-        clues, why = held_copies.typed_clues([folder / f"{stem}.txt"], moved)
+        clues, why = typed_clues([folder / f"{stem}.txt"], moved)
         if clues is None:
             return None, f"held: {name}: {why}"[:300]
         lists.append(clues)
@@ -454,7 +469,7 @@ def weigh(folders, looks, stem, into, misprinted=False):
     def clues_of(lines):
         (one := into / "one.txt").write_text("\n".join(
             line for line in lines if not line.startswith("CUT") and not READER_LINE.match(line)) + "\n", encoding="utf-8")
-        return held_copies.typed_clues([one])[0] or {}
+        return typed_clues([one])[0] or {}
     texts = {n: folder / f"{stem}.txt" for n, folder in looks.items() if (folder / f"{stem}.txt").exists()}
     seen = {n: clues_of(lines_without(path, ())) for n, path in texts.items()}
     typed = {name: clues_of(lines_without(path, ())) for name, folder in folders.items() if (path := folder / f"{stem}.txt").exists()}
@@ -550,7 +565,7 @@ def uncut(folders, looks, stem, into):
     cut = {name: cut_lights(folder / f"{stem}.txt") for name, folder in folders.items()}
     if not any(cut.values()):
         return folders
-    seen = [held_copies.typed_clues([folder / f"{stem}.txt"])[0] or {} for folder in looks.values() if (folder / f"{stem}.txt").exists()]
+    seen = [typed_clues([folder / f"{stem}.txt"])[0] or {} for folder in looks.values() if (folder / f"{stem}.txt").exists()]
     out, typed = dict(folders), {}
     for name, folder in folders.items():  # a cut file's own lines, but for those it calls cut
         typed[name] = [line for line in lines_without(folder / f"{stem}.txt", cut[name] or ()) if not line.startswith("CUT")]
@@ -558,7 +573,7 @@ def uncut(folders, looks, stem, into):
         said = {}
         for k, (name, kept) in enumerate(typed.items()):
             (one := Path(tmp) / f"{k}.txt").write_text("\n".join(kept) + "\n", encoding="utf-8")
-            said[name] = held_copies.typed_clues([one])[0] or {}
+            said[name] = typed_clues([one])[0] or {}
     for name, lights in cut.items():
         if lights and not set(held_copies.typed_twice(folders[name] / f"{stem}.txt")) & lights \
                 and all(looked_whole(light, seen, list(said.values())) for light in lights):
@@ -1415,6 +1430,14 @@ def uncounted_of(pid, clues, table=None):
         path = Path(__file__).parent / "data" / "uncounted_clues.json"
         table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     return {k for k in table.get(pid) or () if k in clues and not clues[k][1]}
+
+
+def row_quotes(pid, light, text, table=None):
+    """Whether the uncounted_clues.json row of `light` quotes `text` letter for letter as the whole line the page prints
+    ('the line reads "Vessel (3) A girl and her parents make a fine view round the square"'): one clue, though a capital
+    after its count looks like a second clue run in."""
+    row = ((enumeration.uncounted_lines() if table is None else table).get(pid) or {}).get(light) or ""
+    return bool(text) and f'line reads "{text}"' in row
 
 
 #: What a closer look writes at a line's end where the page prints no count for the clue.
@@ -5725,7 +5748,8 @@ def printed_repeats(puzzle, by, readers):
     composite 20D as a bogy"): the write gate reads any other number inside a clue as a neighbour's. And, look or none, on
     a clue standing() knows whose brackets and figures are its own words (interleaved.figures_stand); such a figure
     before a capital ("25 Franc gold") is kept in its `asPrinted`, as ocr_clues.bled asks. So with a clue that an
-    uncounted_clues.json row names, which holds its count in its words ("if this colour (3), is found in Yorkshire")."""
+    uncounted_clues.json row names, which holds its count in its words ("if this colour (3), is found in Yorkshire"); where a new sentence follows the
+    count ("Vessel (3) A girl and her parents make ..."), the row quotes the whole line (row_quotes)."""
     import ocr_clues
     import interleaved
     import puzzle_integrity
@@ -5755,7 +5779,7 @@ def printed_repeats(puzzle, by, readers):
             clue["printedReference"] = True
         if interleaved.NOTE_THEN_STOP.match(texts[light]) and interleaved.figures_stand(light, texts):
             clue["printedReference"] = True     # every reader's clue opens on its count of words, "(two words). Caused ..."
-        if light in countless_rows and interleaved.figures_stand(light, texts):
+        if light in countless_rows and (interleaved.figures_stand(light, texts) or row_quotes(puzzle.get("id"), light, texts[light])):
             clue["printedReference"] = True     # the row says the line ends on no count: "colour (3), is found" holds its own
         if light in stand and re.search(r"\(|\d", texts[light]) and interleaved.figures_stand(light, texts):
             if "stray mark" in interleaved.interleaved_clues({light: texts[light]}).get(light, ""):  # "20D as a" wants the look
@@ -8203,7 +8227,7 @@ def split_shared(folders, stem, into):
                 one = into / "line.txt"
                 one.parent.mkdir(parents=True, exist_ok=True)
                 one.write_text(lines[k] + "\n", encoding="utf-8")
-                read.append((held_copies.typed_clues([one])[0] or {}).get(light))
+                read.append((typed_clues([one])[0] or {}).get(light))
             if not all(read):
                 return folders, {}
             if len(read) == 2:
@@ -9966,7 +9990,7 @@ def main(argv=None):
             if lost := held_copies.vanishing(folder / f"{stem_of[pid]}.txt", moved_of(pid)):
                 row["result"] = f"held: {name}: {lost}"[:300]
                 return None
-            clues, why = held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))
+            clues, why = typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))
             for light in damage.keys() & (clues or {}).keys():
                 clues[light] = damaged_print.marked(clues[light][0], damage[light]), clues[light][1]
             if not misprinted:  # under a misprinting preamble every mark stands as typed
@@ -10126,7 +10150,7 @@ def main(argv=None):
             if (second := second_clues(pid, taken)) is None:
                 return
             further.insert(0, second)
-        said = next((c for d in pages[pid].values() if (c := held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0])), None)
+        said = next((c for d in pages[pid].values() if (c := typed_clues([d / f"{stem_of[pid]}.txt"])[0])), None)
         # A TLS page saved as its own Gale PDF is read off that: no edition ledger need name it
         scan = cuts.get(stem_of[pid])
         pdf = scan if series == "tls" and scan and scan.suffix == ".pdf" and (scan.is_symlink() or scan.is_file()) else None
@@ -10462,7 +10486,7 @@ def main(argv=None):
             reworded_preamble = preamble != copy_.get("preamble")
             if reworded_preamble:
                 puzzle["preamble"] = preamble
-            why = why or lost or lost_print(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
+            why = why or lost or lost_print(puzzle, {n: typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                              for n, d in pages[pid].items()}, preamble)
             why = why or typed_forms.unkept(puzzle)
             # a look may hold the note alone
@@ -10552,7 +10576,7 @@ def main(argv=None):
             rows[pid]["result"] = why
             return
         bare = count_alone({name: said for name, folder in pages[pid].items()
-                            if (said := held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))[0])}, {})
+                            if (said := typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))[0])}, {})
         if not (got := settle(pid, None, prints, lengths=drawn_alike(bars_of(pid)), alone=bare)):
             return
         clues, by, alike, _ = got
@@ -10935,7 +10959,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        typings = {n: unended(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
+        typings = {n: unended(typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
         # the clues split_page() took out are typed ones too: No 2136's one "R" after a number is on its second at 16
         labels = typed_forms.names_typed(forms_of.get(pid))
         if why := ways_untyped({**typings, "second": second}, preamble, labels) or signs_untyped(saved(), typings, preamble, labels):
@@ -11126,7 +11150,7 @@ def main(argv=None):
         dates = dict(dated_of("listener"))
         seen = {"own": own_lights(pid, own) - read_misnumbered(own, typings), "preamble": preamble, "preambles": list(said.values()),
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
-                "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
+                "readers": {n: ({*(typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
                             for n, d in pages[pid].items()}, "inside": inside, "last": last}
         left = refused = None
@@ -11307,7 +11331,7 @@ def main(argv=None):
                 group_forms.join_shared(puzzle, seconds)
                 printed_back(puzzle, misprinted)
                 paired_brackets(puzzle, by)
-                printed_twice(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
+                printed_twice(puzzle, {n: typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                        for n, d in pages[pid].items()})
                 if preamble:
                     puzzle["preamble"] = preamble
@@ -11486,7 +11510,7 @@ def main(argv=None):
             if (second := second_clues(pid, taken)) is None:
                 return
             further.insert(0, second)
-        typed_lines = {name: held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])[0] or {}
+        typed_lines = {name: typed_clues([folder / f"{stem_of[pid]}.txt"])[0] or {}
                        for name, folder in pages[pid].items()}
         bare = count_alone({name: said for name, said in typed_lines.items() if said}, own)
         drawn = typed_grid(None, grids)[0] if grids else None
