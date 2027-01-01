@@ -106,12 +106,9 @@ def style(puzzle):
 # Why a hinted puzzle has no difficulty band: {reason: (the pill's words after "not rated: ", the sentence)}. The index
 # carries it whole (`unrated`) for the app's picker, so the words are written here alone.
 UNRATED = {
-    "plain": ("plain definitions", "This puzzle's clues are plain definitions. Our rating measures how hard the "
-                                   "wordplay is, so it has nothing to measure here."),
-    "numbers": ("number puzzle", "This puzzle's answers are numbers. Our rating measures wordplay and how rare the "
-                                 "answer words are, so it has nothing to measure here."),
-    "running": ("one running text", "This puzzle's clues are printed as one running text. Our rating compares "
-                                    "puzzles clue by clue, and here no clue stands apart."),
+    "plain": ("plain definitions", "The clues are plain definitions, and the rating measures wordplay."),
+    "numbers": ("number puzzle", "The answers are numbers, and the rating measures wordplay."),
+    "running": ("one running text", "The clues are one running text, and the rating compares puzzles clue by clue."),
 }
 
 

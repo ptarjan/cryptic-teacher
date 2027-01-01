@@ -17,6 +17,16 @@ def tips():
     return json.loads((DATA / "site_words.json").read_text(encoding="utf-8"))["tips"]
 
 
+def badge(key, **values):
+    """The sentence a badge shows when tapped or hovered, its {names} filled in."""
+    return json.loads((DATA / "site_words.json").read_text(encoding="utf-8"))["badges"][key].format(**values)
+
+
+def joy(word):
+    """The sentence an enjoyment badge shows."""
+    return json.loads((DATA / "site_words.json").read_text(encoding="utf-8"))["badges"]["joy"][word]
+
+
 @functools.cache
 def series_blurbs():
     """{series: the sentence the app and the pages say about it}."""

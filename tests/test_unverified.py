@@ -83,19 +83,19 @@ def note(p):
 
 
 n = note(puzzle(recent))
-same("prize wording for a recent puzzle only", "prize crossword" in n and "switches to them" in n, True)
+same("prize wording for a recent puzzle only", "has not confirmed them" in n and "about a week later" in n, True)
 n = note(puzzle(old))
-same("an old scan says the printed solution is not found, with no prize talk",
-     "haven't found the printed solution" in n and "prize" not in n and "switches" not in n, True)
+same("an old scan says the answers are ours and not confirmed, with no key to come",
+     "We solved this ourselves" in n and "has not confirmed them" in n and "week" not in n, True)
 n = note(puzzle(old, printed=4))
-same("printed answers are counted", "The paper's own answers confirm 4 of 10 answers. The other 6 are our own solve" in n, True)
+same("printed answers are counted", n == "The paper confirms 4 of 10 answers. The other 6 are our own solve and not confirmed.", True)
 n = note(graded(timesforthetimes=9))
 same("a write-up's answers are never the paper's; one left is singular",
-     n.startswith("Timesforthetimes's write-up gives 9 of 10 answers. The other one is our own solve: it fits"), True)
-same("...with no word of the paper's answers", "paper's own" in n, False)
+     n.startswith("Timesforthetimes's write-up gives 9 of 10 answers. The other one is our own solve and not confirmed."), True)
+same("...with no word of the paper's answers", "paper confirms" in n, False)
 n = note(graded(4, fifteensquared=3))
 same("a mixed puzzle counts each source apart",
-     n.startswith("The paper's own answers confirm 4 of 10 answers and fifteensquared")
+     n.startswith("The paper confirms 4 of 10 answers and fifteensquared")
      and "write-up gives 3 more. The other 3 are our own solve" in n, True)
 n = note(graded(bigdave44=2, fifteensquared=3))
 same("two write-ups are both named",

@@ -108,8 +108,7 @@ def difficulty_takeaway(papers, name):
     more, less, same = [], [], []
     for series, (easy, _, hard) in papers:
         e, h = praise(easy), praise(hard)
-        said = f"the {name(series)} (loved or liked: {pct(h)} of the hardest third, {pct(e)} of the easiest)"
-        (more if h - e > TIE else less if e - h > TIE else same).append(said)
+        (more if h - e > TIE else less if e - h > TIE else same).append(f"the {name(series)}")
     out = [f"{what} on {listed(where)}." for what, where in (
         ("Harder puzzles are enjoyed more", more), ("Easier puzzles are enjoyed more", less),
         ("It makes little difference", same)) if where]

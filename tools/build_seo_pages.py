@@ -122,12 +122,12 @@ from page_rows import (
     STUB_KEYS, assert_names_all_papers, datestr, display_number, index_json, kind, named, number_day, papers, position,
     publisher, puzzles, row_date, solved_stub, solved_stub_row)
 from page_badges import (
-    BADGE_KEY, LABEL_KINDS, STRIP_BINS, STRIP_MIN, diff_badge, difficulty_strip, harder_than, joy_badge, label_url,
+    LABEL_KINDS, STRIP_BINS, STRIP_MIN, diff_badge, difficulty_strip, harder_than, joy_badge, label_url,
     rating_badge, series_badge, setter_fans_badge, setter_fans_said, unrated_badge)
 from page_lists import (
-    RECENT, UNDATED, hub_link, hub_page, hub_row, listing_key, listing_page, listing_pages, listing_path, listings,
+    RECENT, UNDATED, hub_page, hub_row, listing_key, listing_page, listing_pages, listing_path, listings,
     london_today, reprint_rows, series_blurb, series_name, series_page, series_pages, series_path,
-    showcase_list_pages, showcase_page, type_key, year_links)
+    showcase_list_pages, showcase_page, year_links)
 from page_ratings import (
     COMPONENT, CTC_CHANNEL, DIFFICULTY_TEMPLATE, ENJOYMENT_TEMPLATE, EXAMPLE_CLUE, LABEL_CAP, SETTER_MIN_RATED,
     _SETTERS, difficulty_bands, difficulty_page, enjoyment_page, label_page, label_pages, newest_first, nice_example,

@@ -32,9 +32,8 @@ from page_html import (
     BASE, PUZZLE_FOOTER, ROOT, asset, breadcrumb_ld, cesc, clue_html_text, esc, head, ld, masthead, site_card_alt,
     site_url, solve_url)
 from page_rows import datestr, kind, number_day, position, publisher
-from page_badges import diff_badge, harder_than, joy_badge, setter_fans_badge, setter_fans_said
-from puzzle_style import UNRATED
-from page_lists import listing_key, listing_path, series_name, series_path, type_key
+from page_badges import diff_badge, joy_badge, setter_fans_badge, unrated_badge
+from page_lists import listing_key, listing_path, series_name, series_path
 from page_ratings import setter_link
 
 
@@ -71,14 +70,14 @@ def definition_line(ann, inferred):
     """The definition and the clue type, one line; none without a definition."""
     if not ann.get("definitions"):
         return []
-    kind = clue_types.labels(ann.get("type"))
-    # The type is a word from the lesson ("charade", "container"), so its
-    # label is the way to the lesson that defines it.
+    # A type is a word from the lesson ("charade", "container"), so it links to
+    # the part of the lesson that explains it.
+    kind = " + ".join(f'<a href="{BASE}/learn/#{t.replace("_", "-")}">{esc(clue_types.label(t))}</a>'
+                      for t in ann.get("type") or ())
     dfns = " and ".join(f'<dfn>{cesc(d["text"])}</dfn>' for d in ann["definitions"])
     return [f'<p>Definition: {dfns}'
             + (FROM_LETTERS if "definitions" in inferred else "")
-            + (f' · <small><a href="{BASE}/learn/">Clue type</a>: '
-               f'{esc(kind)}</small>' if kind else "")
+            + (f" · <small>Clue type: {kind}</small>" if kind else "")
             + "</p>"]
 
 
@@ -127,16 +126,10 @@ def blog_credit(inferred, blog_note):
     """Whose words a blog's clue shows, and which of them were read off the letters. With no `blog_note` the page
     has said the first."""
     read = listed([name for key, name in (("definitions", "definition"), ("type", "clue type"),
-                                          ("indicators", "indicators")) if key in inferred]).capitalize()
-    if blog_note:
-        return ['<p class="muted">'
-                + (f"{read} worked out from the letters, the rest marked up from the blogger\'s write-up; "
-                   if read else "Marked up from the blogger\'s write-up; ")
-                + 'our own explanation is not written yet.</p>']
-    if read:
-        return [f'<p class="muted">{read} worked out from the letters, '
-                'not the blogger\'s.</p>']
-    return []
+                                          ("indicators", "indicators")) if key in inferred])
+    said = " ".join(filter(None, ("From the blogger's write-up." if blog_note else "",
+                                  f"We worked out the {read} from the letters." if read else "")))
+    return [f'<p class="muted">{said}</p>'] if said else []
 
 
 def no_explanation(e):
@@ -276,34 +269,22 @@ def page_row(meta):
 
 
 def unverified_note(paper, ours):
-    """The sentence under a page whose answers a model solved (provenance.unverified):
-    the prize wording only for a recent puzzle awaiting the paper's key, else that we
-    have not found the printed solution, with how many of the answers the paper's own
-    settle and how many a write-up gave, each counted apart."""
+    """The sentence over a page whose answers a model solved (provenance.unverified), as the app's unverifiedNote()
+    (web/app/badges.js) says it: how many the paper confirms and how many a write-up gives, each counted apart."""
     p, w, k = ours["paper"], ours["writeup"], ours["ours"]
-    n = p + w
-    if ours["kind"] == "prize":
-        return (f"This is a recent {esc(paper)} prize crossword: readers send in their solutions to win a prize, "
-                "so the paper publishes the answers about a week later. Until it does, these answers are our "
-                "own solve. Every one fits the letters it shares with the answers crossing it, but the paper "
-                "has not confirmed them. When the official answers come out, this page switches to them.")
-    if n:
-        many = len(ours["blogs"]) > 1
-        gave = f"{esc(' and '.join(ours['blogs']))}{' write-ups give' if many else chr(39) + 's write-up gives'}"
-        if many:
-            gave = f"the {gave}"
-        if not w:
-            who = f"The paper's own answers confirm {p} of {n + k} answers"
-        elif not p:
-            who = f"{gave[0].upper()}{gave[1:]} {w} of {n + k} answers"
-        else:
-            who = f"The paper's own answers confirm {p} of {n + k} answers and {gave} {w} more"
-        return (f"{who}. The other {'one is' if k == 1 else f'{k} are'} our own solve: "
-                f"{'it fits' if k == 1 else 'they fit'} the letters shared with the answers crossing "
-                f"{'it' if k == 1 else 'them'}, but nothing has confirmed {'it' if k == 1 else 'them'}.")
-    return (f"We haven't found the printed solution for this {esc(paper)} crossword, so these answers are our own "
-            "solve. Every one fits the letters it shares with the answers crossing it, but none has been "
-            "confirmed by the paper. Treat them as very likely right, not certain.")
+    if ours["kind"] != "prize" and p + w:
+        blogs = ours["blogs"]
+        gave = (f"the {' and '.join(blogs)} write-ups give" if len(blogs) > 1
+                else f"{''.join(blogs)}'s write-up gives")
+        count = f"{w} of {p + k + w} answers"
+        who = (f"The paper confirms {p} of {p + k + w} answers" + (f" and {gave} {w} more" if w else "") if p
+               else f"{gave[0].upper()}{gave[1:]} {count}")
+        return esc(f"{who}. The other {'one is our own solve' if k == 1 else f'{k} are our own solve'} and not confirmed.")
+    # A book prints its solutions only as pictures of grids, which no job reads.
+    return ("We solved this ourselves. Every answer fits its crossings, but "
+            + ("the book's own answers have not been checked." if ours["kind"] == "never"
+               else f"the {esc(paper)} has not confirmed them.")
+            + (" It prints its answers about a week later." if ours["kind"] == "prize" else ""))
 
 
 class Names(NamedTuple):
@@ -369,40 +350,32 @@ def page_description(n, puz, annotated):
                 "or a hint that stops short of the answer.")
     blog = puz.get("blog") if has_blog_hints(puz) else None
     if blog:
-        return (f"Every answer to {full}, with the definitions and wordplay marked up "
-                f"from the {blog['name']} write-up.")
-    return (f"Every answer to {full}. Answers only for now: the clue-by-clue "
-            "explanations are not written yet.")
+        return (f"Every answer to {full}, with the definitions and wordplay from the "
+                f"{blog['name']} write-up.")
+    return (f"Every answer to {full}. There are no hints yet.")
+
+
+#: The grid most crosswords have, columns by rows, which a page does not mention.
+USUAL_GRID = (15, 15)
 
 
 def page_facts(puz, row):
-    """The line of facts under the heading: setter, date, ratings and grid."""
+    """The line of facts under the heading: setter, date, an unusual grid size and ratings."""
     setter, when = puz.get("setter"), datestr(puz)
     noted = f' {esc(puz["setterNote"])}' if puz.get("setterNote") else ""
-    facts = [f"Set by: <strong>{setter_link(setter)}</strong>{noted}"] if setter else []
+    facts = [f"Set by <strong>{setter_link(setter)}</strong>{noted}"] if setter else []
     if when:
-        facts.append(f"Published: <strong>{esc(when)}</strong>")
-    if row and row["band"]:
-        pct = row["percentile"]
-        extra = f" ({harder_than(pct)})" if pct is not None else ""
-        # A band is a word this site made up the meaning of, and a puzzle page is
-        # where most people meet it first — arrived at from a search, having
-        # never seen the archive index that explains it. So the label is the
-        # link to that explanation rather than leaving "Brutal" to read as a
-        # fact about the crossword.
-        facts.append(f'<a href="{BASE}/difficulty/">Difficulty</a>: '
-                     f'{diff_badge(row["band"])}{esc(extra)}')
-    elif row and row.get("unrated"):
-        facts.append(f'<a href="{BASE}/difficulty/#unrated">Difficulty</a>: not rated. '
-                     f'{esc(UNRATED[row["unrated"]][1])}')
-    if row and row.get("joy"):
-        facts.append(f'<a href="{BASE}/enjoyment/">Enjoyment</a>: {joy_badge(row["joy"])}')
-    elif row and row.get("setterFans"):
-        facts.append(f'<a href="{BASE}/enjoyment/#setter-fans">Enjoyment</a>: {setter_fans_badge(row["setterFans"])}'
-                     f' {esc(setter_fans_said(row["setterFans"]))}')
-    facts.append(f'Grid: <strong>{puz["dimensions"]["cols"]}&times;'
-                 f'{puz["dimensions"]["rows"]}</strong> squares')
-    return facts
+        facts.append(esc(when))
+    size = puz["dimensions"]
+    if (size["cols"], size["rows"]) != USUAL_GRID:
+        facts.append(f'{size["cols"]}&times;{size["rows"]} squares')
+    # Each badge says what it means when tapped or hovered, and links to the page that says more.
+    row = row or {}
+    facts.append(" ".join(filter(None, (
+        diff_badge(row["band"], pct=row["percentile"]) if row.get("band") else unrated_badge(row.get("unrated"), link=True),
+        joy_badge(row["joy"]) if row.get("joy")
+        else setter_fans_badge(row["setterFans"], link=True) if row.get("setterFans") else ""))))
+    return [f for f in facts if f]
 
 
 def pager(row, prev_p, next_p):
@@ -449,7 +422,7 @@ def page_opening(n, puz, row, first_eid):
         # and like them it names a clue (the first), which is what brings the
         # app's hint panel up ready on a phone.
         f'<p class="s-cta"><a class="cta" rel="nofollow" href="{solve_url(puz["id"], first_eid)}">Try with hints '
-        f'&rarr;</a> <span class="muted">a nudge at a time, the answer only if you ask</span></p>',
+        f'&rarr;</a></p>',
     ]
 
 
@@ -519,47 +492,21 @@ def answers_note(puz, paper):
     # below are a machine's — right or wrong, and searchable either way, so the
     # claim gets qualified in the page itself rather than only in the data.
     ours = provenance.unverified(puz)
-    if ours and ours["kind"] == "never" and not ours["paper"] + ours["writeup"]:
-        # A reprint no job can fetch a key for. Promising official answers "as
-        # soon as those appear" would be a promise nothing keeps: the book prints
-        # its solutions only as answer-grid images, and it names no puzzle
-        # number or date to look a key up by. Say that instead.
-        return [
-            '<p class="unofficial-note">These answers are our own solve. Every one fits the '
-            "letters it shares with the answers crossing it, but none has been checked against "
-            f"an official list of answers. The book that reprinted this {paper} crossword prints "
-            "its solutions only as pictures of filled-in grids, with no puzzle number or date to "
-            "match them by. Treat these answers as very likely right, not certain.</p>"]
     if ours:
         # Worded as the app's unverifiedNote() is (badges.js).
         return [f'<p class="unofficial-note">{unverified_note(paper, ours)}</p>']
     return []
 
 
-def how_to_read(puz, annotated):
-    """What the page holds for each clue, and how to use it."""
-    if not annotated:
-        return [
-            "<p>Here is the answer to every clue, each behind a <em>Reveal answer</em> tap. The explanations for this puzzle are not "
-            f'written yet; we add them a few puzzles at a time. <a href="{BASE}/puzzles/">All '
-            "puzzles</a> are listed by paper and year, and the ones marked <strong>full "
-            "hints</strong> are explained clue by clue.</p>"]
-    out = [
-        "<p>Every clue is below with its answer and how it works, each behind a <em>Reveal answer</em> tap. A cryptic clue has two "
-        "parts: a <strong>definition</strong>, an ordinary meaning of the answer at the "
-        "start or end of the clue, and <strong>wordplay</strong>, a second route to the "
-        "same letters. <em>Indicators</em> are the words that say what to do with the "
-        "letters, such as rearrange them or turn them backwards. Each clue also says "
-        "<em>what it seems to say</em>, the innocent sentence it pretends to be.</p>"]
-    types = type_key(puz)
-    if types:
-        out.append("<p>The clue types in this puzzle:</p><ul class=\"s-types\">"
-                   + "".join(f"<li>{esc(t)}</li>" for t in types) + "</ul>")
-    out.append(
-        f'<p>Want to solve it first? <a rel="nofollow" href="{solve_url(puz["id"])}">Open it in the '
-        "solver</a>: it gives the same explanation one hint at a time, so you see only "
-        "as much as you need.</p>")
-    return out
+def how_to_read(entries, annotated):
+    """One line on what the page holds; a page of a blog's hints says so itself (blog_only_note)."""
+    if annotated:
+        return ["<p>Tap a clue's button to see its answer and how it works.</p>"]
+    if is_blog_only(entries):
+        return []
+    if any(e.get("annotation") for e in entries):
+        return ["<p>Some clues are not explained yet.</p>"]
+    return ["<p>Answers only for now. There are no explanations yet.</p>"]
 
 
 def source_line(puz):
@@ -588,12 +535,9 @@ def blog_only_note(puz, entries):
         ("definitions", any("definitions" in f.get("inferred", ()) for f in facts)),
         ("pieces", any(b.get("inferred") for f in facts for b in f.get("blocks", ()))),
         ("indicators", any("indicators" in f.get("inferred", ()) for f in facts))) if hit])
-    return ('<p class="muted small-note">The definitions, pieces and indicators '
-            "below are marked up from the "
-            + (f"{esc(blog['name'])} write-up" if blog and blog.get("name")
-               else "blogger\'s write-up")
-            + (f", but for the {read} worked out from the letters" if read else "")
-            + "; our own explanations are not written yet.</p>")
+    return ('<p class="muted small-note">These explanations come from the '
+            + (f"{esc(blog['name'])} write-up." if blog and blog.get("name") else "blogger's write-up.")
+            + (f" We worked out the {read} from the letters." if read else "") + "</p>")
 
 
 def clue_list(label, entries, puz, blog_note):
@@ -681,7 +625,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         *passage(puz),
         *paper_error_note(puz),
         *answers_note(puz, n.paper),
-        *how_to_read(puz, annotated),
+        *how_to_read(entries, annotated),
         *source_line(puz),
         *([blog_only_note(puz, entries)] if blog_only else []),
         *clue_list("Across", across, puz, not blog_only),

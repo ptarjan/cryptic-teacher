@@ -6,7 +6,7 @@
    have not found), "prize" (a recent prize puzzle awaiting its key) or "few" (one or
    two answers ours). The badge carries the explanation as a hover title; the note
    under the title says the same in plain text, which a phone can read. Only a prize
-   puzzle talks of a key to come; the rest say we haven't found the printed solution. */
+   puzzle talks of a key to come. */
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
@@ -26,13 +26,13 @@ function open(kind) {
 
 {
   const r = open(true);
-  check(!r.hidden && /haven't found this paper's printed solution/.test(r.text) && !/prize|switches/.test(r.text),
-    "an older puzzle's note says the printed solution is not found, with no prize talk: " + r.text);
+  check(!r.hidden && /We solved this ourselves/.test(r.text) && /has not confirmed/.test(r.text) && !/week later/.test(r.text),
+    "an older puzzle's note says the answers are ours and not confirmed, with no key to come: " + r.text);
   check(/>unverified answers</.test(r.title), "...and its badge reads unverified answers");
 }
 {
   const r = open("prize");
-  check(!r.hidden && /recent prize puzzle/.test(r.text) && /switches to them/.test(r.text),
+  check(!r.hidden && /has not confirmed/.test(r.text) && /prints its answers about a week later/.test(r.text),
     "a prize puzzle's note says the paper's key is to come: " + r.text);
 }
 {
@@ -60,15 +60,15 @@ function open(kind) {
     const total = puz.entries.filter((e) => e.solution).length;
     return { total, text: d.registry["puzzle-unverified"].textContent };
   };
-  const rest = "; the other 4 are our own solve.";
+  const rest = " answers. The other 4 are our own solve and not confirmed.";
   let r = noteWith((n) => ({ printedAnswers: n - 4 }));
-  check(r.text.startsWith(`The paper's own answers confirm ${r.total - 4} of ${r.total}${rest}`),
+  check(r.text.startsWith(`The paper confirms ${r.total - 4} of ${r.total}${rest}`),
     "the paper's answers are counted: " + r.text);
   r = noteWith((n) => ({ writeupAnswers: n - 4, writeupFrom: ["fifteensquared"] }));
-  check(r.text.startsWith(`Fifteensquared's write-up gives ${r.total - 4} of ${r.total}${rest}`) && !/paper's own/.test(r.text),
+  check(r.text.startsWith(`Fifteensquared's write-up gives ${r.total - 4} of ${r.total}${rest}`) && !/paper confirms/.test(r.text),
     "a write-up's answers are never called the paper's: " + r.text);
   r = noteWith((n) => ({ printedAnswers: n - 7, writeupAnswers: 3, writeupFrom: ["fifteensquared"] }));
-  check(r.text.startsWith(`The paper's own answers confirm ${r.total - 7} of ${r.total} and fifteensquared's write-up gives 3 more${rest}`),
+  check(r.text.startsWith(`The paper confirms ${r.total - 7} of ${r.total} answers and fifteensquared's write-up gives 3 more. The other 4 are our own solve`),
     "a mixed puzzle counts each source apart: " + r.text);
 }
 {

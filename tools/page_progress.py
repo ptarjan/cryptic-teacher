@@ -270,8 +270,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
             paper_bars(splits, wait, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at"))),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
-            (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '
-             'A pile waiting for a fix or a download has no date until its pace can be measured.</p>'),
+            (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week.</p>'),
             f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>']
     return static_page(title, desc, canonical, crumbs, page_ld, body, lesson=True,
                        after=[f'<script src="{asset("piles.js")}" defer></script>'])

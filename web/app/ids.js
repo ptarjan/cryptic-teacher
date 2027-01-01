@@ -8,9 +8,11 @@ import { puzzleDate } from "./text.js";
   }
   export const INDEX = window.CRYPTIC_INDEX;
   // The hint steps' labels in ladder order (`steps`) and the tooltips' sentences (`tips`), from
-  // tools/data/site_words.json. An index older than the app may lack either: nothing may count on one.
+  // tools/data/site_words.json, with what a badge says when tapped (`badges`). An index older than the app may lack
+  // any of them: nothing may count on one.
   export const STEP_LABELS = (INDEX.words || {}).steps || {};
   export const TIPS = (INDEX.words || {}).tips || {};
+  export const BADGE_WORDS = (INDEX.words || {}).badges || {};
   window.CRYPTIC_PUZZLES = window.CRYPTIC_PUZZLES || {};
 
   // ---------- ids ----------

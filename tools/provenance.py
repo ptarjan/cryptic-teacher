@@ -905,22 +905,16 @@ def solve_note(puzzle):
     u = unverified(puzzle)
     if not u:
         return ""
-    if u["kind"] == "prize":
-        return ("This is a recent prize puzzle: the paper publishes its answers about a week after the puzzle. These are "
-                "our own answers until then. They fit every crossing, but the paper hasn't confirmed them. When its "
-                "answers come out, this page switches to them.")
     paper, writeup, ours = u["paper"], u["writeup"], u["ours"]
-    if not paper and not writeup:
-        return ("We haven't found this paper's printed solution, so these answers are our own solve. They fit every "
-                "crossing, but aren't confirmed.")
+    if u["kind"] == "prize" or not paper and not writeup:
+        return ("We solved this ourselves. Every answer fits its crossings, but the paper has not confirmed them."
+                + (" It prints its answers about a week later." if u["kind"] == "prize" else ""))
     total = paper + writeup + ours
     blogs = u["blogs"]
     gave = f"the {' and '.join(blogs)} write-ups give" if len(blogs) > 1 else f"{''.join(blogs)}'s write-up gives"
-    who = (f"The paper's own answers confirm {paper} of {total}" + (f" and {gave} {writeup} more" if writeup else "")
-           if paper else f"{gave[0].upper()}{gave[1:]} {writeup} of {total}")
-    one = ours == 1
-    return (f"{who}; the other {ours} {'is' if one else 'are'} our own solve. {'It fits' if one else 'They fit'} the "
-            f"crossings but {'isn' if one else 'aren'}'t confirmed.")
+    who = (f"The paper confirms {paper} of {total} answers" + (f" and {gave} {writeup} more" if writeup else "")
+           if paper else f"{gave[0].upper()}{gave[1:]} {writeup} of {total} answers")
+    return f"{who}. The other {'one is' if ours == 1 else f'{ours} are'} our own solve and not confirmed."
 
 
 def key_corrected(pid, printed):

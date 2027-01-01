@@ -32,8 +32,8 @@ if (autoPuzzle && assert(autoRow, `picker finds ${autoPuzzle.id} when searched f
     `searching for ${autoPuzzle.id} surfaces the un-annotated puzzle`);
   autoRow.children[0].onclick();
   assert(registry["puzzle-title"].innerHTML.includes("answers only"), "answers-only puzzle opened");
-  assert(/hasn’t been explained yet\s+\(<span class="badge auto"[^>]*>answers only</.test(registry["hint-body"].innerHTML),
-    "the degraded hint panel says so in the badge's words: " + registry["hint-body"].innerHTML);
+  assert(/not explained yet/.test(registry["hint-body"].innerHTML),
+    "the degraded hint panel says so: " + registry["hint-body"].innerHTML);
   assert(registry["hint-rungs"].children.some((b) => /Reveal answer/.test(b.textContent)),
     "answers-only puzzle offers Reveal answer: " + btnNames());
   assert(registry["hint-escape"].innerHTML.includes("Reveal letter"), "answers-only puzzle offers letter escape hatch");

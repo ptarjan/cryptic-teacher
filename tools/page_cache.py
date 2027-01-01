@@ -144,7 +144,7 @@ TOOLS_PY = re.compile(r"tools/[^/]+\.py")
 #: names matches any path that ends in it.
 LINKED_ONLY = {"site.css", "site.js", "landing.js", "piles.js", "og.png",
                "favicon.svg", "favicon.ico", "apple-touch-icon.png",
-               "web/shared.css", "web/site.css", "web/reader.js", "web/analytics.js", "web/appnav.js",
+               "web/shared.css", "web/site.css", "web/reader.js", "web/analytics.js", "web/appnav.js", "web/tips.js",
                "web/landing.js", "web/piles.js"}
 
 

@@ -82,7 +82,7 @@ TAGS = {
         "implies": "jigsaw",
     },
     "blank-grid": {
-        "label": "blank grid (carte blanche)",
+        "label": "blank grid",
         "blurb": "The grid is printed empty, with no bars, black squares or numbers: "
                  "solve the clues, then find where each answer goes.",
         "implies": "jigsaw",
@@ -109,9 +109,8 @@ TAGS = {
     },
     "marked-numbers": {
         "label": "marks on the clue numbers",
-        "blurb": "Something is printed with a clue's number, such as a letter, a "
-                 "second number or a direction. The note above the clues says what "
-                 "it means.",
+        "blurb": "Something is printed with a clue's number, and the note above the clues "
+                 "says what it means.",
     },
     "code-square": {
         "label": "printed code square",
@@ -136,8 +135,7 @@ TAGS = {
     },
     "alphabetical": {
         "label": "first letters A to Z",
-        "blurb": "Every letter of the alphabet starts at least one answer. With "
-                 "more than twenty-six answers, a letter or two starts more than one.",
+        "blurb": "Every letter of the alphabet starts at least one answer.",
     },
     **{f"{word}-pangram": {
         "label": f"every letter {times_word(n)} in the grid",
@@ -147,9 +145,8 @@ TAGS = {
     } for word, n in reversed(MULTIPLES)},
     "pangram": {
         "label": "every letter in the grid",
-        "blurb": "Every letter of the alphabet, Q, X and Z included, appears "
-                 "somewhere in the completed grid (a pangram). When one is still "
-                 "missing, the answer you are stuck on may hold it.",
+        "blurb": "A pangram: every letter of the alphabet is in the finished grid, so a "
+                 "missing one may be in the answer you are stuck on.",
     },
     "barred": {
         "label": "barred grid",

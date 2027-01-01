@@ -4,6 +4,7 @@ Part of tools/build_seo_pages.py, which imports every name here.
 """
 
 import series as series_meta  # what each series IS; see tools/series.py
+import site_words
 from page_html import BASE, esc
 from puzzle_style import UNRATED
 
@@ -18,52 +19,58 @@ def label_url(kind, word):
     return f"{BASE}/{LABEL_KINDS[kind]}/{esc(word.lower())}/"
 
 
-def rating_badge(kind, word, link=True):
+def rating_badge(kind, word, link=True, said=""):
     """A difficulty band (kind "diff") or an enjoyment word ("joy"), the ONE way
     any page draws one: the outlined pill the app's ratingBadge() draws, its
     colour fixed per label by web/shared.css, linking to the page for that label.
     `link=False` where the badge already sits inside a link or a button. Nothing
-    for no label. Every use goes through here (tests/test_rating_badges.py)."""
+    for no label. `said` is its tooltip. Every use goes through here (tests/test_rating_badges.py)."""
     if not word:
         return ""
     w = esc(word.lower())
     cls = f"badge {kind} {kind}-{w}"
+    tip = f' title="{esc(said)}"' if said else ""
     if link:
-        return f'<a class="{cls}" href="{label_url(kind, word)}">{w}</a>'
-    return f'<span class="{cls}">{w}</span>'
+        return f'<a class="{cls}" href="{label_url(kind, word)}"{tip}>{w}</a>'
+    return f'<span class="{cls}"{tip}>{w}</span>'
 
 
-def diff_badge(band, link=True):
-    """A difficulty band as a rating_badge()."""
-    return rating_badge("diff", band, link)
+def diff_badge(band, link=True, pct=None):
+    """A difficulty band as a rating_badge(), its percentile `pct` as the tooltip."""
+    return rating_badge("diff", band, link, f"It is {harder_than(pct)}." if pct is not None else "")
 
 
 def joy_badge(word, link=True):
     """How much solvers enjoyed a puzzle (tools/enjoyment.py) as a rating_badge()."""
-    return rating_badge("joy", word, link)
+    return rating_badge("joy", word, link, site_words.joy(word) if word else "")
 
 
-def unrated_badge(why):
+def explained_badge(cls, text, said, href=""):
+    """A badge with its meaning as its tooltip: a link to the page that says more, or plain inside a row."""
+    attrs = f'class="badge {cls}" title="{esc(said)}"'
+    return f'<a {attrs} href="{BASE}{href}">{esc(text)}</a>' if href else f"<span {attrs}>{esc(text)}</span>"
+
+
+def unrated_badge(why, link=False):
     """What a hinted puzzle with no band says in the band's place: "not rated: ...", neutral as "answers only"
     is, from puzzle_style.UNRATED. The app's difficultyBadge() draws the same off the index's copy of the table."""
     if not why:
         return ""
     label, said = UNRATED[why]
-    return f'<span class="badge auto unrated" title="{esc(said)}">not rated: {esc(label)}</span>'
+    return explained_badge("auto unrated", f"not rated: {label}", said, "/difficulty/#unrated" if link else "")
 
 
 def setter_fans_said(fans):
-    """What the dashed "setter usually liked" pill means, the one way every page says it
-    (the app's setterFansBadge() tooltip says it the same way)."""
+    """What the dashed "setter usually liked" pill means, in the app's words."""
     liked, rated = fans
-    return (f"Nobody has rated this puzzle. Solvers loved or liked {liked} of the {rated} puzzles by this "
-            "setter that they rated. That is a forecast from who set it, not a rating.")
+    return site_words.badge("setterFans", liked=liked, rated=rated)
 
 
-def setter_fans_badge(fans):
+def setter_fans_badge(fans, link=False):
     """The dashed pill for an unrated puzzle whose setter's puzzles solvers mostly loved or liked
     (tools/enjoyment.py setter_fans); its colour and dashes are web/shared.css's."""
-    return f'<span class="badge setter-fans" title="{esc(setter_fans_said(fans))}">setter usually liked</span>'
+    return explained_badge("setter-fans", "setter usually liked", setter_fans_said(fans),
+                           "/enjoyment/#setter-fans" if link else "")
 
 
 def harder_than(pct):
@@ -72,31 +79,20 @@ def harder_than(pct):
     return f"harder than {pct}% of rated puzzles here"
 
 
-def series_badge(series, setter=""):
+def series_badge(series, setter="", paper=True):
     """A series' pill, as the app's seriesChip() draws it: the paper, and the
     setter as a second segment when there is one (and it is not the paper's
-    own name said twice)."""
+    own name said twice). On a page about one paper, `paper` False leaves the
+    setter alone, or nothing."""
     name = series_meta.badge(series)
-    if not setter or setter.lower() == name.lower():
-        return f'<span class="badge series">{esc(name)}</span>'
+    alone = not setter or setter.lower() == name.lower()
+    if alone and not paper:
+        return ""
+    if alone or not paper:
+        said = esc(name) if paper else f'<span class="sr-only">Set by </span>{esc(setter)}'
+        return f'<span class="badge series">{said}</span>'
     return (f'<span class="badge series has-setter"><span class="series-name">{esc(name)}</span>'
             f'<span class="series-setter"><span class="sr-only">, set by </span>{esc(setter)}</span></span>')
-
-
-# The badges and the difficulty scale, said once in words. Every listing page
-# carries it: a reader arriving from a search lands there, not on the hub.
-BADGE_KEY = ("<strong>full hints</strong>: every clue explained. "
-             "<strong>hints via</strong> a blog: definitions and wordplay marked up from that "
-             "blog's write-up, our own explanations not written yet. "
-             "<strong>answers only</strong>: answers now, no explanations yet. "
-             "<strong>unverified answers</strong>: our own solve, not confirmed by the "
-             "paper (a recent prize puzzle's are confirmed when the paper prints its key); "
-             "<strong>a few unverified answers</strong>: all but one or two confirmed. Difficulty runs <strong>gentle</strong>, <strong>moderate</strong>, "
-             f'<strong>tough</strong>, <strong>brutal</strong> (<a href="{BASE}/difficulty/">'
-             'how difficulty is rated</a>); a puzzle that scale does not fit says '
-             '<strong>not rated</strong> and why. What solvers said makes some puzzles '
-             "<strong>loved</strong>, <strong>liked</strong>, <strong>average</strong> or <strong>mixed</strong> "
-             f'(<a href="{BASE}/enjoyment/">how enjoyment is rated</a>).')
 
 
 STRIP_BINS, STRIP_MIN = 20, 10
@@ -136,5 +132,4 @@ def difficulty_strip(name, ps):
     label = f"{name}: its typical puzzle is {band}, {harder_than(med_pct)}."
     return (f'<figure class="chart strip"><svg viewBox="0 -2 {W} {H + 19}" role="img" '
             f'aria-label="{esc(label)}">{"".join(body)}</svg>'
-            f'<figcaption>Typical puzzle {diff_badge(band)}, {harder_than(med_pct)}.'
-            '</figcaption></figure>')
+            f'<figcaption>Typical puzzle: {diff_badge(band)}</figcaption></figure>')

@@ -57,7 +57,7 @@ result("LATEST", "– latest No" in title(other) and "today" not in title(other)
 result("LEADS", today.index(f'puzzles/{newest["id"]}/') < today.index("Recent puzzles"))
 result("NOCOUNT", "30 puzzle" not in today and "30 crossword" not in today)
 years = today.split('class="s-years">', 1)[1].split("</p>", 1)[0]
-result("YEARCOUNTS", years.count("<a ") == years.count("</a> ("))
+result("YEARS", years.count("<a ") == 1 and ">2025</a>" in years and "(" not in years)
 out = dict(B.series_pages(idx, date(2030, 1, 1)))
 result("PATHS", B.ROOT / "puzzles/series/times/index.html" in out
       and "refresh" in out[B.ROOT / "puzzles/series/index.html"])
@@ -72,16 +72,17 @@ with tempfile.TemporaryDirectory() as tmp:
     result("STAGE", len(stage_site.stage(src, pathlib.Path(tmp, "out"))) == 3)
 result("LINKED", f'{B.BASE}/puzzles/series/times/"' in page
       and f'{B.BASE}/puzzles/series/times/"' in B.listing_page("times", "2025", ps, None, None))
-# One way to say each thing. The hub, a series page and a year listing carry
-# the same badge legend, and a year listing the same difficulty strip and the
-# same link back; the badges and the percentile sentence are built by one
+# One way to say each thing. A badge says what it means itself, so no page that lists
+# puzzles explains the labels in a paragraph; each links back to /puzzles/; the badges and the percentile sentence are built by one
 # helper each, and the app's chips and tooltip say what the pages say.
 listing = B.listing_page("times", "2025", ps, None, None)
 result("YEARDESC", not re.search(r"\d+ Times", desc(listing)) and "30" not in desc(listing))
-result("LEGEND", all(B.BADGE_KEY in pg for pg in (page, today, listing))
-      and "Gentle, Moderate" not in page)
+rows = (today, listing)
+result("LEGEND", all('title="You can check and reveal answers. There are no hints yet."' in pg for pg in rows)
+      and all('title="It is harder than ' in pg for pg in rows)
+      and not any(w in pg for pg in (page, *rows) for w in ("how difficulty is rated", "how enjoyment is rated", "Gentle, Moderate")))
 result("YEARSTRIP", listing.count('class="chart strip"') == 1)
-result("HUBLINK", all(B.hub_link() in pg and "All papers" not in pg for pg in (today, listing)))
+result("HUBLINK", all(f'href="{B.BASE}/puzzles/"' in pg and "All papers" not in pg for pg in rows))
 import pathlib
 src = __import__("builder_src").read(pathlib.Path(B.__file__).parent.parent)
 app = __import__("app_src").read(pathlib.Path(B.__file__).parent.parent)

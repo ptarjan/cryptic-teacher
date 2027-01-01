@@ -10,7 +10,6 @@ import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
 import { currentLight, rightIn } from "./model.js";
 import { clueMarks, linesHTML, offeredHTML } from "./clues.js";
-import { hintsBadge } from "./badges.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
 import { enteredHTML } from "./walkthrough.js";
@@ -49,12 +48,11 @@ import { panelView, settleAsk } from "./panelview.js";
     const items = [ourDef && "definition", ours && "clue type", ourInds && "indicators", ourBlocks && (ann.blocks.every((b) => b.inferred) ? "pieces" : "some pieces")].filter(Boolean);
     const which = (items.length > 1 ? items.slice(0, -1).join(", ") + " and " + items[items.length - 1] : items[0]) || "clue type";
     const are = ourBlocks || ourInds || items.length > 1 ? "are" : "is";
-    if (!theirs) return ` <span class="badge auto letters" title="We haven't explained this clue ourselves yet, and ${name} marked nothing in it. Its ${which} ${are} worked out from the letters of the clue and the answer.">hints from the letters</span>`;
-    const what = ourDef || ours || ourInds || ourBlocks ? `what ${name} marked in its write-up, put into our own words. The ${which} ${are} not ${name}'s: worked out from the letters of the clue and the answer`
-      : `the definition and clue type that ${name} marked in its write-up, put into our own words`;
+    if (!theirs) return ` <span class="badge auto letters" title="We worked out the ${which} from the letters.">hints from the letters</span>`;
     // Provisional: once we annotate the clue, with_blog_facts drops the blog's facts and our own ladder takes this
     // one's place.
-    return ` <span class="badge auto blog" title="We haven't explained this clue ourselves yet. These hints are ${what}. Our own full hint replaces them once we write it.">hints via ${name} · ours to come</span>`;
+    const rest = ourDef || ours || ourInds || ourBlocks ? ` The ${which} ${are} ours, worked out from the letters.` : "";
+    return ` <span class="badge auto blog" title="These hints come from the ${name} write-up.${rest}">hints via ${name} · ours to come</span>`;
   }
 
   // renderHintPanel works in three parts, in this order: settleAsk and panelView (panelview.js) say what the panel shows
@@ -116,8 +114,8 @@ import { panelView, settleAsk } from "./panelview.js";
   }
   function silenceOf(e, silence) {
     return silence === "redacted"
-        ? `<div class="hint-step"><p class="muted">This clue is redacted by the puzzle’s own device
-        (see the preamble), so there is no wordplay to explain.
+        ? `<div class="hint-step"><p class="muted">The puzzle hides this clue on purpose, as its
+        preamble says, so there is no wordplay to explain.
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : silence === "unsourced"
         ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
@@ -141,15 +139,13 @@ import { panelView, settleAsk } from "./panelview.js";
         ? `<div class="hint-step"><p class="muted">The page prints no clue for this light, only its ${halved(e) ? "number in the grid." : `letter in the grid, by which other
         clues may call it.`} ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : silence === "missing"
-        ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
-        the space was empty in every copy, not just yours. ${e.clue.missingNote
+        ? `<div class="hint-step"><p class="muted">The paper printed this clue blank. ${e.clue.missingNote
           ? esc(e.clue.missingNote)
-          : "Nothing was left to solve with, so there is no wordplay to explain."}
+          : "There is no wordplay to explain."}
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
-        : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet
-        (${hintsBadge(canCheck() ? "answers" : "none")}), so it has no hints.
-        ${canCheck() ? "You can still check your letters and reveal the answer below."
-          : `We don’t have ${S.entries.some((x) => x.solution) ? "all of " : ""}this puzzle’s answers yet, so there is nothing to check your letters against.`}</p></div>`;
+        : `<div class="hint-step"><p class="muted">This clue is not explained yet.
+        ${canCheck() ? "You can check your letters and reveal the answer below."
+          : `We do not have ${S.entries.some((x) => x.solution) ? "all of " : ""}this puzzle’s answers yet, so your letters cannot be checked.`}</p></div>`;
   }
 
   // An open step with as much of it as has been handed over (paceOf).

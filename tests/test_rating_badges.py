@@ -29,6 +29,7 @@ got["JS_ONE_HELPER"] = [n for n, t in apps.items() if literal.search(t)] == [] a
 for kind, words in (("diff", [b.lower() for _, b in D.BANDS]), ("joy", list(E.BANDS))):
     for w in words:
         a, plain = B.rating_badge(kind, w), B.rating_badge(kind, w, False)
+        got[f"SAYS_{kind}_{w}"] = ' title="' in (B.joy_badge(w) if kind == "joy" else B.diff_badge(w, pct=40))
         got[f"BADGE_{kind}_{w}"] = (a.startswith(f'<a class="badge {kind} {kind}-{w}" href="')
                                     and a.endswith(f"/{w}/\">{w}</a>")
                                     and plain == f'<span class="badge {kind} {kind}-{w}">{w}</span>')

@@ -1,8 +1,13 @@
 // The badges and headings a puzzle is listed under.
 import { esc, MONTHS, puzzleDate, WEEKDAYS } from "./text.js";
-import { INDEX } from "./ids.js";
+import { BADGE_WORDS, INDEX } from "./ids.js";
 
   // ---------- picker ----------
+  // What a badge means, as its title: web/tips.js shows it when the badge is tapped. tools/site_words.py badge() fills
+  // the same sentences on the archive pages. "" where this index has no such sentence.
+  const badgeSaid = (key, values) => String(BADGE_WORDS[key] || "").replace(/\{(\w+)\}/g, (_, k) => (values || {})[k]);
+  const titled = (said) => (said ? ` title="${esc(said)}"` : "");
+
   // tools/difficulty.py rates a puzzle against the rest of the collection, not in the abstract, and the tooltip
   // has to say so. The badge opens the band's page under /difficulty/ (pickerRow).
   export function difficultyBadge(p) {
@@ -13,33 +18,24 @@ import { INDEX } from "./ids.js";
       const [label, said] = (INDEX.unrated || {})[p.unrated] || [];
       return label ? `<span class="badge auto unrated" title="${esc(said)}">not rated: ${esc(label)}</span>` : "";
     }
-    const pct = d.percentile === null || d.percentile === undefined ? "" :
-      ` — harder than ${d.percentile}% of rated puzzles here`;
-    const basis = (d.basis || []).join(", ");
-    // The index carries the interquartile NITCH of each band's rated puzzles per series, only for bands with
-    // enough.
-    const nitch = ((INDEX.snitchRanges || {})[p.series] || {})[d.band];
-    const snitch = nitch ? ` ${d.band} puzzles in this series typically score SNITCH ${nitch.q1}–${nitch.q3}.` : "";
-    return bandPill(d.band, d.band.toLowerCase() + pct + ". Based on " + basis
-      + ", compared with the other puzzles on this site." + snitch
-      + " Tap the badge for the puzzles with this rating.");
+    return bandPill(d.band, d.percentile === null || d.percentile === undefined ? ""
+      : `It is harder than ${d.percentile}% of rated puzzles here.`);
   }
   // A rating label: a difficulty band (kind "diff") or an enjoyment word ("joy"). tools/page_badges.py
   // rating_badge() draws the same pill on the archive pages, and web/shared.css gives each label its colour. A
   // span, because it sits inside the picker's row button.
   function ratingBadge(kind, word, title) {
     const w = esc(String(word).toLowerCase());
-    return `<span class="badge ${kind} ${kind}-${w}"${title ? ` title="${esc(title)}"` : ""}>${w}</span>`;
+    return `<span class="badge ${kind} ${kind}-${w}"${titled(title)}>${w}</span>`;
   }
   const bandPill = (band, title) => ratingBadge("diff", band, title);
 
   // How much solvers enjoyed it, in their own words (tools/enjoyment.py): the index's `joy`, which only a puzzle
-  // they said enough about has. tools/page_badges.py joy_badge() draws the same pill. The keys are in the menu's
-  // order.
-  export const JOY = { loved: "much more than most", liked: "more than most", average: "about as much as most", mixed: "less than most" };
+  // they said enough about has. tools/page_badges.py joy_badge() draws the same pill. In the menu's order.
+  export const JOY = ["loved", "liked", "average", "mixed"];
   export function joyBadge(p) {
-    if (!JOY[p.joy]) return "";
-    return ratingBadge("joy", p.joy, `Solvers enjoyed this ${JOY[p.joy]} rated puzzles, going by what they said about it online. Tap the badge for the puzzles with this rating.`);
+    if (!JOY.includes(p.joy)) return "";
+    return ratingBadge("joy", p.joy, (BADGE_WORDS.joy || {})[p.joy]);
   }
 
   // A puzzle nobody rated, whose setter's other puzzles solvers mostly loved or liked: the index's `setterFans`
@@ -48,7 +44,7 @@ import { INDEX } from "./ids.js";
   export function setterFansBadge(p) {
     if (p.joy || !p.setterFans) return "";
     const [liked, rated] = p.setterFans;
-    return `<span class="badge setter-fans" title="${esc(`Nobody has rated this puzzle. Solvers loved or liked ${liked} of the ${rated} puzzles by this setter that they rated. That is a forecast from who set it, not a rating.`)}">setter usually liked</span>`;
+    return `<span class="badge setter-fans"${titled(badgeSaid("setterFans", { liked, rated }))}>setter usually liked</span>`;
   }
 
   // What is unusual about a puzzle (pangram, barred grid, special rules…), from tools/puzzle_tags.py. Labels and
@@ -77,9 +73,9 @@ import { INDEX } from "./ids.js";
   export const rowCheckable = (p) => !!(p.hasSolutions || p.unsourced);
   export function hintsBadge(has, blog) {
     if (has === "hints") return "";
-    if (has === "none") return `<span class="badge auto" title="We don't have the answers to this puzzle yet, so there are no hints, and nothing to check your letters against or reveal">no answers yet</span>`;
-    if (has === "blog") return `<span class="badge auto blog" title="We haven't written our own hints for this puzzle yet. Its hints come from the ${esc(blog)} write-up: the definitions, clue types and pieces it marked, with some of what it left out worked out from the letters. Each clue links to the full explanation there, and a clue it marked nothing on has no hints yet.">hints via ${esc(blog)}</span>`;
-    return `<span class="badge auto" title="No hints for this puzzle yet: you can check your letters and reveal answers, but nothing is explained">answers only</span>`;
+    if (has === "none") return `<span class="badge auto"${titled(badgeSaid("none"))}>no answers yet</span>`;
+    if (has === "blog") return `<span class="badge auto blog"${titled(badgeSaid("blog", { blog }))}>hints via ${esc(blog)}</span>`;
+    return `<span class="badge auto"${titled(badgeSaid("answers"))}>answers only</span>`;
   }
 
   // The same neutral colour as the hints badge on purpose: both say what this site has for the puzzle, and
@@ -89,14 +85,10 @@ import { INDEX } from "./ids.js";
   // found), "prize" (a recent puzzle whose paper prints its key later) or "few" (one or two answers ours beside a
   // printed rest); see tools/provenance.py unverified(). unverifiedNote below and unverified_note in
   // tools/page_puzzle.py must say the same.
-  function unverifiedWords(kind) {
-    if (kind === "prize") return "This is a recent prize puzzle: the paper publishes its answers about a week after the puzzle. These are our own answers until then. They fit every crossing, but the paper hasn't confirmed them.";
-    if (kind === "few") return "Nearly every answer comes from a published solution. The last one or two are our own: they fit the crossings, but nothing confirms them.";
-    return "We haven't found this paper's printed solution, so these answers are our own solve. They fit every crossing, but aren't confirmed.";
-  }
+  const UNVERIFIED = { prize: "unverifiedPrize", few: "unverifiedFew" };
   export function sourceBadge(p) {
     return p.solutionsUnofficial
-      ? `<span class="badge auto" title="${esc(unverifiedWords(p.solutionsUnofficial))}">${p.solutionsUnofficial === "few" ? "a few unverified answers" : "unverified answers"}</span>`
+      ? `<span class="badge auto"${titled(badgeSaid(UNVERIFIED[p.solutionsUnofficial] || "unverified"))}>${p.solutionsUnofficial === "few" ? "a few unverified answers" : "unverified answers"}</span>`
       : "";
   }
   // The same, as a line under the puzzle's title, because a hover title is invisible on a phone. The counts are
@@ -108,17 +100,16 @@ import { INDEX } from "./ids.js";
     const total = (puzzle.entries || []).filter((e) => e.solution).length;
     const printed = puzzle.printedAnswers || 0;
     const writeup = puzzle.writeupAnswers || 0;
-    if (kind === "prize") return unverifiedWords("prize") + " When its answers come out, this page switches to them.";
-    if (printed || writeup) {
+    if (kind !== "prize" && (printed || writeup)) {
       const blogs = puzzle.writeupFrom || [];
       const gave = writeup && (blogs.length > 1 ? `the ${blogs.join(" and ")} write-ups give` : `${blogs[0]}'s write-up gives`);
-      const who = !writeup ? `The paper's own answers confirm ${printed} of ${total}`
-        : !printed ? `${gave[0].toUpperCase() + gave.slice(1)} ${writeup} of ${total}`
-        : `The paper's own answers confirm ${printed} of ${total} and ${gave} ${writeup} more`;
+      const who = printed ? `The paper confirms ${printed} of ${total} answers${writeup ? ` and ${gave} ${writeup} more` : ""}`
+        : `${gave[0].toUpperCase() + gave.slice(1)} ${writeup} of ${total} answers`;
       const ours = total - printed - writeup;
-      return `${who}; the other ${ours} ${ours === 1 ? "is" : "are"} our own solve. ${ours === 1 ? "It fits" : "They fit"} the crossings but ${ours === 1 ? "isn't" : "aren't"} confirmed.`;
+      return `${who}. The other ${ours === 1 ? "one is our own solve" : `${ours} are our own solve`} and not confirmed.`;
     }
-    return unverifiedWords(true);
+    return "We solved this ourselves. Every answer fits its crossings, but the paper has not confirmed them."
+      + (kind === "prize" ? " It prints its answers about a week later." : "");
   }
 
   // INDEX.series is {key: {name, blurb}}, from tools/series.py and tools/data/series_blurbs.json. A series this

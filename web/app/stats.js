@@ -189,7 +189,7 @@ import { offlineHas } from "./offline.js";
       + cell(solved ? Math.round(100 * st.n.clean / solved) + "%" : "–", "with no hints")
       + cell(solved ? oneDp(perClue(st.clues)) : "–", "hints per clue") + `</div>`
       + `<h3 class="stats-h">Hints per clue</h3><div class="hist">${bars}</div>`
-      + `<p class="muted small-note">A revealed letter counts as a hint, so 0 is a clue solved with no help at all.</p>`;
+      + `<p class="muted small-note">A revealed letter counts as a hint.</p>`;
   }
   function statsTrendHTML(st) {
     const pts = st.weeks.map((v, i) => (v === null ? null : [i * 10, v]));
@@ -211,7 +211,7 @@ import { offlineHas } from "./offline.js";
       + `<svg class="spark" viewBox="0 0 114 30" role="img" aria-label="Hints per clue, week by week, for the last twelve weeks">`
       + `<line x1="0" y1="28" x2="114" y2="28"/>${lines}</svg>`
       + `<p class="stats-line">${line}</p>`
-      + `<p class="muted small-note">Hints per clue each week for the last twelve weeks. Lower is better.</p>`;
+      + `<p class="muted small-note">Hints per clue each week. Lower is better.</p>`;
   }
   function statsRankHTML(st) {
     const next = RANKS[st.rank + 1];
@@ -276,8 +276,7 @@ import { offlineHas } from "./offline.js";
     }
     return `<h3 class="stats-h">By clue type</h3><div class="types">${ranked.concat(few).map(row).join("")}</div>`
       + practise
-      + `<p class="muted small-note">Share solved with no hints, then hints per clue, then clues solved. `
-      + `A type is ranked from ${TYPE_MIN} clues.</p>`;
+      + `<p class="muted small-note">Solved with no hints, hints per clue, clues solved.</p>`;
   }
 
   // Puzzles finished in each series with a save in it, most first; bars are scaled to the top series.

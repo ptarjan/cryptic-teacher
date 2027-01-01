@@ -38,12 +38,8 @@ def learn_page():
         '<h2 id="abbreviations">Common abbreviations</h2>\n'
         "<p>Setters often swap a word for its standard abbreviation. <em>Street</em> gives "
         "<code>ST</code>, <em>company</em> gives <code>CO</code> and <em>sailor</em> gives "
-        "<code>AB</code>, short for able seaman. These are not secret codes made up for crosswords. "
-        "They are the abbreviations a dictionary lists (Chambers, the one most setters use, has "
-        "nearly all of them), plus a few fixed sets such as Roman numerals, chemical symbols and "
-        "compass points. So when a short piece puzzles you, look the word up: the abbreviation will "
-        "be there. The same few hundred come up again and again, mostly in charades, so they soon "
-        "become familiar: "
+        "<code>AB</code>, short for able seaman. If a short piece puzzles you, look the word up "
+        "in a dictionary, or "
         f'<a href="{BASE}/abbreviations/">see all '
         f'{len(build_abbreviations.by_word())} abbreviations used in these puzzles &rarr;</a></p>',
         inner, flags=re.S)
@@ -122,30 +118,12 @@ def abbreviations_page(blocks):
                    for w in sorted(senses)]}
     body = [
         "<h1>Cryptic crossword abbreviations</h1>",
-        "<p>Setters often swap a word for a short, fixed set of letters. <em>Street</em> "
-        "becomes <code>ST</code>. <em>Company</em> becomes <code>CO</code>. Each is the "
-        "standard abbreviation a dictionary gives for its word (Chambers, the one most setters "
-        "use, lists nearly all of them), so a piece you do not recognise can be looked up. "
-        "The same few hundred come up again and again, so they are the quickest thing a new "
-        "solver can learn.</p>",
-        "<p>You will meet them most in charades, where the answer is built from small "
-        "pieces: <em>company</em> + <em>street</em> gives CO + ST, which is COST. Some words "
-        "stand for more than one set of letters. Try each one until the pieces build a word "
-        "that matches the definition.</p>",
-        "<p>Find the word from your clue; the letters it stands for are next to it, "
-        "most used first, each with the number of clues in these puzzles that use it. "
-        "Every one is an abbreviation Wiktionary or Wikipedia's list of crossword "
-        "abbreviations gives and a clue "
-        "here uses, plus the codes in the sets below.</p>",
-        f"<p>{len(links):,} of the words are links to a real clue that uses that "
-        "abbreviation, explained step by step.</p>",
+        "<p>Setters often swap a word for a short, fixed set of letters: <em>street</em> is "
+        "<code>ST</code> and <em>company</em> is <code>CO</code>, so <em>company street</em> can "
+        "give COST. The number beside each word is how many clues here use it.</p>",
         '<h2 id="most-common">Most common</h2>',
-        f"<p>The {COMMON_TOP} abbreviations clues use most, with how many clues used "
-        "each. Learn these first.</p>",
         build_abbreviations.common_html(senses, COMMON_TOP),
-        '<h2 id="families">Families to learn whole</h2>',
-        "<p>Some abbreviations come in sets. Learn the set once and you know every "
-        "member. The sets, and the members of each, run most used first.</p>",
+        '<h2 id="families">Sets to learn together</h2>',
         build_abbreviations.families_html(),
         '<h2 id="a-to-z">A to Z</h2>',
         build_abbreviations.table_html(senses, links),
@@ -203,12 +181,8 @@ def indicators_page(found):
         "<p>An indicator is the word in a clue that tells you what to do with the letters. "
         "In <em>Woman found in Oregon or Maine (5)</em>, the words <em>found in</em> say "
         "the answer is hidden in the words that follow: oregO<strong>N OR MA</strong>ine "
-        "gives NORMA. Spot the indicator and you know what kind of clue you have.</p>",
-        f"<p>These {total:,} indicators were counted in tens of thousands of solved clues, "
-        "from solving blogs and from this site's own explanations. The number after each "
-        "word is how many clues used it that way. The same word can do more than one job: "
-        "<em>about</em> is a container, but it can also mean an anagram. "
-        "Each word links to a real clue that uses it.</p>",
+        "gives NORMA.</p>",
+        "<p>The number beside each word is how many clues here use it that way.</p>",
         "<p>Jump to: " + build_abbreviations.LIST_SEP.join(
             f'<a href="#{t}">{type_label(t)}</a>' + (
                 " (" + ", ".join(f'<a href="#{k}">{KIND_TITLES[k].lower()}</a>' for k in kinds_of[t])

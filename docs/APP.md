@@ -939,8 +939,9 @@ existing annotation:
     `web/shared.css` followed by `web/app.css` or `web/site.css`
     (`tools/css_src.js`). A rule only one of them can match goes in its own
     file.
-  - `site.js`, which every page loads: `web/reader.js`, `web/analytics.js` and
-    `web/appnav.js` in that order.
+  - `site.js`, which every page loads: `web/reader.js`, `web/analytics.js`,
+    `web/appnav.js` and `web/tips.js` (what a badge means, when tapped) in that
+    order.
   - `landing.js`, `piles.js`, `qr.js`, `inflate.js`.
 - **The deploy** also removes the comments from `index.html`
   (`tools/stamp_assets.py --publish`).

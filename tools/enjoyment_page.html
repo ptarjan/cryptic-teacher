@@ -6,65 +6,16 @@
      number typed here is never checked again, and tests/test_enjoyment_page.py
      fails on a digit in the prose. Each fact is said once: a chart has its
      heading and one takeaway, and the colour key is shown once. -->
-<p>A heart on a puzzle shows how much solvers enjoyed it. Two small marks on
-single clues, <em>Nice clue</em> and <em>Solvers' pick</em>, show a witty clue
-and one solvers named. All three come from what solvers say or from how a clue
-is built, never from the grid. How hard a puzzle is has
-<a href="{{base}}/difficulty/">its own page</a>.</p>
+<p>A heart means solvers enjoyed the puzzle more than most. How hard a puzzle is
+has <a href="{{base}}/difficulty/">its own page</a>.</p>
 
 <h2 id="enjoyment">How much solvers enjoyed it</h2>
-<p>A puzzle's second badge says where it stands among the {{rated}} puzzles
-solvers have rated, from every paper together. The top {{loved_top}} are loved,
-the rest of the top {{liked_top}} liked, the rest of the top {{average_top}}
-average and the others mixed. Only loved and liked have a heart:</p>
 <p class="legend">{{joy_badges}}</p>
-<p>The badge comes only from what solvers said about the puzzle. We tried
-working it out from the clues and that failed. A puzzle too few people wrote
-about has none, which does not mean it was disliked. With few comments, how
-many of them praise a puzzle is mostly luck, so for the ratings that come from
-comments a puzzle is rated only when at least {{min_trust}} of how much its
-commenters praise it is down to the puzzle rather than chance. The result is
-also pulled back toward the paper's usual, so a few comments can never make a
-puzzle loved. Commenters are not everyone who solved it.</p>
-<ul>
-  <li><strong>Times puzzles:</strong> how many of the people commenting on
-      <a href="https://timesforthetimes.co.uk/">Times for the Times</a> praised
-      the puzzle, compared with the puzzles printed around it.</li>
-  <li><strong>Guardian puzzles:</strong> the same, from the people commenting
-      on <a href="https://fifteensquared.net/">fifteensquared</a>, counting
-      each person once. Only the Guardian's daily cryptic has enough comments,
-      so only recent puzzles have a badge so far; the Independent, Financial
-      Times, Everyman and Quiptic threads are too small.</li>
-  <li><strong>The daily Telegraph:</strong> the people commenting on
-      <a href="https://bigdave44.com/">Big Dave's Crossword Blog</a>, counting
-      each person once. Some give the puzzle their own stars for enjoyment,
-      which we compare with what that person usually gives; the rest count by
-      whether they praised it. Too little is said of the Sunday puzzles to be
-      sure of them.</li>
-  <li><strong>Telegraph Toughies:</strong> the same blog's reviewer's stars for
-      enjoyment, compared with what that reviewer usually gives. The reviewers
-      star the daily too, but nearly all of those get about the same, so there
-      we go by the readers.</li>
-  <li><strong>Puzzles solved on film:</strong> what the two experts of {{ctc}}
-      said as they solved it. Praise for the puzzle or its clues lifts it and a
-      complaint lowers it; being filmed does neither. Their view counts as much
-      as the fewest comments we would rate a puzzle on, and where there are
-      fewer still it rates the puzzle alone. On videos we kept aside, adding it
-      told us better what other readers thought.</li>
-</ul>
-
-<h3 id="enjoyment-papers">Is one paper better than another?</h3>
-<p>Surely, but praise on one blog cannot be set against praise on another, since
-each has its own manners. It takes the same people reading both papers. People
-who comment on both the Times and the Times Quick praise the Quick a little less
-often, so its usual puzzle starts a little lower. No other pair we have found is
-sure enough to use, so every other paper's usual puzzle counts the same. The
-nearest thing to an answer for them is on fifteensquared, for papers with too
-few comments to rate:</p>
-<p class="takeaway">{{same_people}}</p>
+<p>Each badge places a puzzle among the {{rated}} puzzles solvers have rated.
+The top {{loved_top}} are loved, the rest of the top {{liked_top}} liked, the
+rest of the top {{average_top}} average and the others mixed.</p>
 
 <h3 id="enjoyment-difficulty">Do harder puzzles please more?</h3>
-<p>Each paper's rated puzzles, by its own standard of hard.</p>
 {{joy_key}}
 {{difficulty_chart}}
 <p class="takeaway">{{difficulty_takeaway}}</p>
@@ -73,76 +24,57 @@ few comments to rate:</p>
 {{setter_chart}}
 <p class="takeaway">{{setter_takeaway}}</p>
 
+<h3 id="enjoyment-papers">Is one paper better than another?</h3>
+<p>Only people who read both can say. These comment on both at Fifteensquared:</p>
+<p class="takeaway">{{same_people}}</p>
+
+<h3 id="enjoyment-sources">Where the ratings come from</h3>
+<ul>
+  <li><strong>Times:</strong> how many people praised the puzzle on
+      <a href="https://timesforthetimes.co.uk/">Times for the Times</a>.</li>
+  <li><strong>Guardian:</strong> how many people praised it on
+      <a href="https://fifteensquared.net/">Fifteensquared</a>.</li>
+  <li><strong>Daily Telegraph:</strong> readers' stars and praise on
+      <a href="https://bigdave44.com/">Big Dave's Crossword Blog</a>.</li>
+  <li><strong>Toughie:</strong> the reviewer's stars on the same blog, compared
+      with what that reviewer usually gives.</li>
+  <li><strong>Solved on film:</strong> what the two experts of {{ctc}} said as
+      they solved it.</li>
+</ul>
+<p>A few comments can mislead, so a puzzle is rated only when at least
+{{min_trust}} of its praise is down to the puzzle and not to chance. No badge
+does not mean it was disliked.</p>
+
 <h2 id="setter-fans">Setter usually liked</h2>
-<p>Most Guardian cryptic and Toughie puzzles have no rating, because too few
-people wrote about them. Where nobody has rated one but its setter has at
-least {{fans_rated}} rated puzzles within {{fans_years}} years either side, and
-solvers loved or liked {{fans_share}} or more of them, it gets a dashed
-{{setter_fans_badge}}. Hover it for the count. It is a forecast from who set the
-puzzle, not a rating of the puzzle, and it never shows on a puzzle that has a
-rating. Of puzzles that were rated, the ones whose setter's other puzzles met
-this test were loved or liked about twice as often as the rest.</p>
+<p>{{setter_fans_badge}} marks a puzzle nobody has rated, by a setter whose other
+puzzles were mostly enjoyed: at least {{fans_rated}} rated within {{fans_years}}
+years either side, and {{fans_share}} of them loved or liked.</p>
 
 <h2 id="nice-clue">Nice clue</h2>
-<p>A clue earns <strong>Nice clue</strong> when it is witty and wastes nothing,
-which takes all three of these:</p>
+<p>A witty clue with nothing wasted. It needs all three:</p>
 <ul>
-  <li>It plays a joke or a pun.</li>
-  <li>Its definition is fresh or witty rather than a dictionary synonym.</li>
-  <li>Its wordplay has no wasted words. We count what the wordplay spends on
-      things the clue's own words do not earn: filler between the pieces,
-      letters picked off a word, a one-letter abbreviation, a crowd of pieces.
-      Nothing wasted scores zero, and a clue needs {{nice_tight}} or less. A
-      double definition or a cryptic definition has no pieces to waste.</li>
+  <li>a joke or a pun</li>
+  <li>a fresh definition, not a dictionary one</li>
+  <li>no wasted words: filler, single letters and extra pieces add up to
+      {{nice_tight}} or less</li>
 </ul>
-<p>It also earns the mark when every word of it is both the definition and the
-wordplay, which solvers call an &amp;lit.</p>
-<p>Two kinds never earn it: a clue that picks letters out of its words, such as
-a hidden word or initials, and a cryptic or double definition in a puzzle made
-mostly of them, where a pun is how every clue works.</p>
+<p>A clue whose every word is both definition and wordplay earns it too. Hidden
+words and initials never do.</p>
 {{nice_example}}
 {{marks_demo}}
-<p><strong>Where the facts come from.</strong> The joke and the witty definition
-are our own notes on the clue, made when we explain it, so they are a judgment
-and can be wrong. The rest is read off the explanation. Only clues with our
-explanation can earn the mark. Nobody votes, and it is worked out afresh each
-time the site is built, so a change to the rule reaches every clue at once.</p>
-<p><strong>How we tested it.</strong> We tried candidate rules against clues
-that commenters had named as their favourites or that Cracking the Cryptic had
-praised, using puzzles kept aside from the tuning. The present rule picks those
-clues out a little better than the one before it. An AI model that was not told
-which clues had the mark also graded a sample. It found the marks weakest on
-old puzzles made mostly of definitions, so those lost them.</p>
+<p>We judge the wit ourselves, so we can be wrong.</p>
 <p class="takeaway">{{nice_named_takeaway}}</p>
-<p class="muted">The rule was chosen with named clues in view, so this shows
-the mark agrees with what solvers noticed. It is not a fresh test.</p>
-<h3 id="nice-clue-papers">How common it is</h3>
 <p class="takeaway">{{nice_takeaway}}</p>
-<p>We do not compare papers. Our older notes call a clue a joke more readily than
-our recent ones, so a paper's share says more about when we explained it than
-about its clues.</p>
 
 <h2 id="solvers-pick">Solvers' pick</h2>
-<p><strong>Where the facts come from.</strong> Readers of
-{{pick_blogs}} name the clues they liked best: "COD: PLOUGHSHARE", "my
-favourites were 9d, 24a", "particularly liked 14ac". A clue named by
-{{pick_min}} different commenters on its own puzzle's thread is a pick. A
-program reads the comments for these namings, and a person counts once however
-often they name it. Only clue numbers are kept, never names. A clue that
-Cracking the Cryptic praised as they solved it is a pick with nobody else's help.
-So far {{pick_counts}}. It is measured, never predicted, so only puzzles that
-were filmed or have comments on those blogs can have a pick.</p>
-<p><strong>How we tested it.</strong> On Times for the Times, on
-{{pick_date}}, we read {{pick_checked}} namings by eye and {{pick_right}} were
-right, which is {{pick_right_pct}}. We also split a puzzle's comments into two
-random halves: a clue named in one half was named in the other half
-{{pick_same}} of the time, against {{pick_chance}} by chance. It is not a mark
-of craft: solvers also favour long answers.</p>
+<p>A clue named by {{pick_min}} different commenters as a favourite on
+{{pick_blogs}}, or praised by Cracking the Cryptic as they solved it. So far
+{{pick_counts}}.</p>
+<p>A program reads the comments. We checked {{pick_checked}} of its finds by eye
+on {{pick_date}}, and {{pick_right_pct}} were right. When half of a puzzle's
+commenters name a clue, the other half name it too {{pick_same}} of the time,
+against {{pick_chance}} by chance.</p>
 
-<h2 id="clue-marks">Both clue marks</h2>
-<p>You see a mark only once you have solved the clue or revealed it, at the
-step that gives the answer, beside the other when a clue has both. Earlier it
-would hint that the definition is a pun. A clue we held back as unsound, or one
-that only says to see another clue, never gets one. Neither is a score, and a
-clue without a mark is not a worse clue: a clean surface alone does not earn
-Nice clue, and a clue nobody named may still have been enjoyed.</p>
+<h2 id="clue-marks">When you see a mark</h2>
+<p>Only once the clue is solved or revealed, because sooner would give away the
+pun.</p>

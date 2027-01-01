@@ -8,7 +8,7 @@
 //
 // The retired names are what a page cached from before still asks for. From before app.js: it loads the seven
 // in this order, so the last holds the whole app and the other six are empty. From before site.js, app.css and
-// site.css: reader.js, analytics.js, appnav.js, and a style.css with both sheets' rules.
+// site.css: reader.js, analytics.js, appnav.js, tips.js, and a style.css with both sheets' rules.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -20,7 +20,7 @@ const { faults } = require("./app_rules.js");
 const ROOT = path.join(__dirname, "..");
 const RETIRED = ["app-core.js", "app-view.js", "app-play.js", "app-teach.js", "app-paint.js", "app-picker.js",
                  "app-boot.js"];
-const SITE_JS = ["reader.js", "analytics.js", "appnav.js"];   // site.js, in this order; each also a retired name
+const SITE_JS = ["reader.js", "analytics.js", "appnav.js", "tips.js"];   // site.js, in this order; each also a retired name
 const SCRIPTS = [...SITE_JS, "landing.js", "piles.js", "qr.js", "inflate.js"];   // web/<name> -> <name>
 
 /* `code` without its comments and indentation. Only what lies between two tokens is rewritten, so strings and

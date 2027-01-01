@@ -45,8 +45,8 @@ name = str.title
 loved = Counter(loved=30, liked=30, average=20, mixed=20)
 poor = Counter(loved=0, liked=10, average=50, mixed=40)
 said = S.difficulty_takeaway([("aa", [poor, loved, loved]), ("bb", [loved, loved, poor]), ("cc", [poor, loved, poor])], name)
-got["HARDER"] = said.startswith("Harder puzzles are enjoyed more on the Aa (loved or liked: 60% of the hardest third, 10% of the easiest).")
-got["EASIER"] = "Easier puzzles are enjoyed more on the Bb (loved or liked: 10%" in said and "little difference on the Cc" in said
+got["HARDER"] = said.startswith("Harder puzzles are enjoyed more on the Aa. ")
+got["EASIER"] = "Easier puzzles are enjoyed more on the Bb. " in said and "little difference on the Cc" in said
 got["NO_PAPERS"] = S.difficulty_takeaway([], name) == "" and S.nice_takeaway((0, 0)) == ""
 # A paper is split by its own difficulty, hardest last, and left out with too few.
 rows = [{"series": "aa", "joy": "loved" if i >= 2 * S.MIN_THIRD else "mixed", "difficulty": {"index": i / 10}}

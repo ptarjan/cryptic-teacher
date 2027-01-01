@@ -110,10 +110,8 @@ def scatter(idx):
                 f"NITCH minus weekday mean</text>"
                 f'<text class="big" x="{L + 8}" y="26">rho {signed(rho)}, {len(pts):,} Times puzzles</text>')
     return svg(W, H, "".join(body),
-               "Each dot is a Times daily with full hints: the rating its badge shows, posted times "
-               "included where there are enough, against how much "
-               "slower than usual for its weekday the SNITCH solvers were. The rho is over every dot, "
-               "not held out.")
+               "Each dot is a Times daily. Further right, we rate it harder. Further up, SNITCH solvers "
+               "took longer than usual for its weekday.")
 
 
 def hbars(rows, label):  # a row's label is HTML: pass esc()'d text or a badge

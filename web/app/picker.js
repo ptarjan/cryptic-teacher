@@ -214,7 +214,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     if (joyMenu !== null) return joyMenu;
     const counted = (headCounts() || {}).joy || {};
     return joyMenu = `<option value="">Enjoyment</option>`
-      + Object.keys(JOY).filter((j) => counted[j] > 0 || INDEX.puzzles.some((p) => p.joy === j))
+      + JOY.filter((j) => counted[j] > 0 || INDEX.puzzles.some((p) => p.joy === j))
         .map((j) => `<option value="${j}">${titleCase(j)}</option>`).join("");
   }
   // Only the tags some listed puzzle carries, in the index's order. Each reads as its /showcase/ heading does
@@ -397,12 +397,11 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
       const unmatched = pickerPuzzles().length - rows.length;
       const below = rows.length - drawn;
       const bits = [];
-      if (below) bits.push(`${below} more match${below > 1 ? "es" : ""} — keep scrolling.`);
+      if (below) bits.push(`${below} more match${below > 1 ? "es" : ""} below.`);
       if (offlineNow) bits.push("The rest open once you’re back online.");
       else if (unmatched) bits.push(filtered
         ? `${unmatched} other puzzle${unmatched > 1 ? "s" : ""} don’t match.`
-        : `${unmatched} more — search by puzzle number, setter (the puzzle’s author) or day, type “solved” in the search box to see the ones you finished, or `
-          + `<a href="${at("puzzles/")}">browse the whole archive</a>.`);
+        : `${unmatched} more. Search by number, setter or day.`);
       setHTML($("picker-more"), bits.join(" "));
     };
     if (!rows.length) {

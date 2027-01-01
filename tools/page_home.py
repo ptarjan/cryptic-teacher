@@ -10,7 +10,7 @@ import difficulty  # BANDS: the easiest band
 import build_abbreviations  # one glossary, rendered into every page that shows it
 import series as series_meta  # what each series IS; see tools/series.py
 from page_html import BASE, FOOTER_BLOCK, ROOT, app_name, esc, site_url, solve_url
-from page_rows import assert_names_all_papers, display_number, kind, named, number_day, papers, row_date
+from page_rows import assert_names_all_papers, display_number, kind, named, number_day, row_date
 from page_lists import listings, london_today, series_name, series_path
 
 
@@ -77,10 +77,6 @@ def homepage_nav(idx, today=None):
             f'\n  <p>More papers: {build_abbreviations.LIST_SEP.join(others)}.</p>')
     return f"""{NAV_START}
 <section class="seo-nav">{latest}{more}
-  <h2>Answers and explanations</h2>
-  <p>These are real crosswords from the {papers(idx)}, by the papers' own setters,
-     not made-up practice clues. Every puzzle has a page with all its answers, and
-     many explain every clue: its definition, its wordplay and how they fit.</p>
 </section>
 
 {FOOTER_BLOCK}

@@ -32,7 +32,7 @@ const lift = (name) => {
 };
 const NAMES = ["entryId", "buildLeaderOf", "holderOf", "sharesLight", "annOf", "clueAnswer", "turnedIn", "cpToIdx", "blogAnn", "carrierNote", "wholeWord",
   "clueText", "isLetter", "bestOccurrence", "wordplayQuoted", "definitionQuoted", "treeSpans", "treeIndicatorAts",
-  "placedFragments", "unverifiedWords", "unverifiedNote"];
+  "placedFragments", "unverifiedNote"];
 const app = new Function("S", NAMES.map(lift).join("\n") + `\nreturn { ${NAMES.join(", ")} };`);
 const { puzzles, solved } = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const read = (p) => {
@@ -121,15 +121,15 @@ recent = (datetime.date.today() - datetime.timedelta(days=5)).isoformat()
 blank = solved(10, 4)
 blank["entries"][9]["solution"] = ""
 SOLVED = [
-    ("a recent prize puzzle's key to come", solved(10, date=recent), "This is a recent prize puzzle"),
-    ("nothing confirmed", solved(10), "We haven't found this paper's printed solution"),
-    ("some answers printed", solved(10, 4), "The paper's own answers confirm 4 of 10; the other 6 are our own solve. They fit"),
-    ("some a write-up's", solved(10, fifteensquared=3), "Fifteensquared's write-up gives 3 of 10; the other 7 are"),
+    ("a recent prize puzzle's key to come", solved(10, date=recent), "We solved this ourselves. Every answer fits its crossings, but the paper has not confirmed them. It prints"),
+    ("nothing confirmed", solved(10), "We solved this ourselves."),
+    ("some answers printed", solved(10, 4), "The paper confirms 4 of 10 answers. The other 6 are our own solve and not confirmed."),
+    ("some a write-up's", solved(10, fifteensquared=3), "Fifteensquared's write-up gives 3 of 10 answers. The other 7 are"),
     ("some two write-ups'", solved(10, bigdave44=2, fifteensquared=3),
-     "The bigdave44 and fifteensquared write-ups give 5 of 10;"),
+     "The bigdave44 and fifteensquared write-ups give 5 of 10 answers."),
     ("some of each, one ours", solved(10, 4, fifteensquared=5),
-     "The paper's own answers confirm 4 of 10 and fifteensquared's write-up gives 5 more; the other 1 is our own solve. It fits"),
-    ("a blank light, which is no answer", blank, "The paper's own answers confirm 4 of 9; the other 5 are"),
+     "The paper confirms 4 of 10 answers and fifteensquared's write-up gives 5 more. The other one is our own solve"),
+    ("a blank light, which is no answer", blank, "The paper confirms 4 of 9 answers. The other 5 are"),
     ("none ours", solved(4, 4), ""),
 ]
 counted = [[provenance.index_kind(p), {"entries": p["entries"], **provenance.shim_facts(p)}] for _, p, _ in SOLVED]

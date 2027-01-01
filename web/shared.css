@@ -323,6 +323,13 @@ mark.link {
 .legend .badge { margin-right: 6px; }
 /* A block's letters, when the glossary can explain them. Dotted, because looking them up is optional. */
 a.gloss { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 8px; }
+.foot-more { display: contents; }
+/* What a badge means, under the badge that was tapped (web/tips.js). */
+.badge-tip {
+  position: fixed; z-index: var(--z-toast); max-width: min(280px, calc(100vw - 24px)); padding: 8px 12px;
+  border-radius: 8px; background: var(--fg); color: var(--bg); font-size: .85rem; line-height: 1.4;
+}
 footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; }
 /* The crawl links have their own rule, and a second one would read as a second footer. */
 html:not(.ct-solve) .seo-nav + footer { margin-top: 0; border-top: 0; }

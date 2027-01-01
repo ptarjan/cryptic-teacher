@@ -98,8 +98,6 @@ def difficulty_page(idx):
     blend = base.get("comment_blend") or {}
     blended = listed([f"the {esc(series_name(s))} ({blend[s]['index']['n']:,} puzzles)"
                       for s in sorted(blend, key=lambda s: -blend[s]["index"]["n"])]) or "no series yet"
-    labels = {k: blocks[k][0].lower() for k in difficulty.WEIGHTS}
-    portable = listed([labels[k] for k in order if k in difficulty.PORTABLE])
 
     if live:
         h, b = check["heldout"], check["blended"]
@@ -110,28 +108,24 @@ def difficulty_page(idx):
         checks = ("<table><tr><th>Puzzles tested</th><th>Number</th><th>Clue rating</th>"
                   "<th>With posted times</th></tr>"
                   + row("Times, with our hints", "annotated")
-                  + row("Times, using only the measures that need no hints", "portable")
-                  + row("Sunday Times, with our hints (plain NITCH)", "sunday")
+                  + row("Times, without our hints", "portable")
+                  + row("Sunday Times, with our hints", "sunday")
                   + "</table>"
-                  f'<p class="muted">Each figure is the average over the three periods. Measured '
-                  f"on SNITCH ratings up to {esc(check['snitch_newest'])}.</p>")
+                  f'<p class="muted">Measured on SNITCH times up to '
+                  f"{esc(check['snitch_newest'])}.</p>")
         g = check["gentle_margin"]
         margin = (f"The rating puts them {g['margin']:.2f} standard deviations below the other "
-                  f"series ({g['gentle_n']:,} gentle puzzles against {g['other_n']:,} others). "
-                  f"A change that pushed this below {g['floor']:g} would be rejected.")
+                  f"series.")
     else:
-        checks = ("<p>These figures are being re-measured for the current version of the "
-                  "rating and will be back after the next nightly run.</p>")
-        margin = ("The rating has to put them clearly below the other series, by at least "
-                  f"{difficulty.MARGIN_FLOOR:g} standard deviations.")
+        checks = ("<p>These figures are being re-measured.</p>")
+        margin = "The rating has to put them clearly below the other series."
 
     fill = {"bands": difficulty_bands(idx), "bands_chart": bands_chart(idx),
             "weights_chart": weights_chart(order, {k: blocks[k][0] for k in order}),
             "scatter": scatter(idx), "component_count": str(len(order)),
             "components": "\n".join(comps), "comment_min_times": str(difficulty.COMMENT_MIN_TIMES),
-            "comment_series_min": str(difficulty.COMMENT_SERIES_MIN), "blended_series": blended,
-            "checks": checks, "margin": margin, "portable_measures": portable,
-            "base": BASE}
+            "blended_series": blended,
+            "checks": checks, "margin": margin, "base": BASE}
     unused = set(fill) - set(re.findall(r"\{\{(\w+)\}\}", text))   # {{base}} is used twice
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], text)
     if unused:
@@ -199,13 +193,12 @@ def nice_example():
     note = parts[0].get("note") if (ann.get("wordplay") or {}).get("op") == "cryptic" and parts else None
     if not note:
         raise SystemExit(f"{EXAMPLE_CLUE} has no cryptic-definition note to explain it with")
-    return (f"<p>A real clue that earns both marks, from a Times puzzle:</p>"
+    return (f"<p>This clue earns both marks:</p>"
             f'<div class="mini"><p class="clue">{esc(e["clue"]["text"])} '
             f'({esc(str(e["clue"].get("enumeration") or ""))})</p>'
             f"<p>Answer: <strong>{esc(spaced(e['solution'], e['clue'].get('enumeration')))}</strong>, "
             f"from {esc(puz['name'])}.</p>"
-            f"<p>It is a cryptic definition: the whole clue is the definition, with no separate wordplay. "
-            f"Here, {esc(note)}.</p></div>")
+            f"<p>The whole clue is the definition: {esc(note)}.</p></div>")
 
 
 def enjoyment_page(idx, facts=()):
@@ -266,7 +259,6 @@ def enjoyment_page(idx, facts=()):
                         if picks else "no clue has been picked yet"),
         "pick_date": esc(m["date"]),
         "pick_checked": str(m["checked"]),
-        "pick_right": str(m["right"]),
         "pick_right_pct": f"{round(100 * m['right'] / m['checked'])}%",
         "pick_same": f"{m['same_half']}%",
         "pick_chance": f"{m['chance']}%",
@@ -338,10 +330,10 @@ def label_page(kind, word, idx):
             if ((p.get("difficulty") or {}).get("band") or "").lower() == word] if kind == "diff" \
         else [p for p in idx["puzzles"] if p.get("joy") == word]
     if kind == "diff":
-        means = f"puzzles our rating puts at {word}, compared with the other puzzles on this site"
+        means = f"puzzles rated {word}"
         why = f'<a href="{BASE}/difficulty/">How difficulty is rated</a>'
     else:
-        means = f"puzzles solvers enjoyed {enjoyment_stats.JOY_MEANING[word]} rated puzzles"
+        means = f"puzzles solvers enjoyed {enjoyment_stats.JOY_MEANING[word]}"
         why = f'<a href="{BASE}/enjoyment/">How enjoyment is rated</a>'
     body = paper_sections(mine, ("joy",) if kind == "diff" else ("diff",))
     title = f"{word.capitalize()} cryptic crosswords"
@@ -435,8 +427,7 @@ def setters_index(found):
     rows = sorted(found.items(), key=lambda kv: (-len(kv[1][1]), kv[1][0].lower()))
     items = "".join(f'<li><a href="{BASE}/setters/{s}/">{esc(n)}</a> ({len(ps):,})</li>' for s, (n, ps) in rows)
     title = "Cryptic crossword setters"
-    desc = (f"{len(rows):,} cryptic crossword setters with {setters.MIN_PUZZLES} or more puzzles on this "
-            "site, each with how hard and how enjoyed their puzzles typically are.")
+    desc = (f"{len(rows):,} cryptic crossword setters with {setters.MIN_PUZZLES} or more puzzles here.")
     canonical = f"{BASE}/setters/"
     crumbs = [("Cryptic Teacher", "/"), ("Setters", "")]
     page_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "headline": title,

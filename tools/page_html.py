@@ -196,17 +196,16 @@ def head(title, description, canonical, extra="", image=None, image_alt=None):
 COPYRIGHT = "Clues and grids &copy; their publishers, quoted for study and review."
 
 FOOTER_BLOCK = f"""<footer>
-  <p class="muted">{COPYRIGHT}<span class="foot-more"> The explanations and hints are this site's own.
-  <a href="{BASE}/">Solve a puzzle with hints</a> &middot;</span>
-  <a href="{BASE}/puzzles/">All puzzles</a> &middot;
-  <a href="{BASE}/learn/">How cryptic clues work</a><span class="foot-more"> &middot;
-  <a href="{BASE}/abbreviations/">Crossword abbreviations</a> &middot;
-  <a href="{BASE}/indicators/">Crossword indicators</a> &middot;
-  <a href="{BASE}/difficulty/">How difficulty is rated</a> &middot;
-  <a href="{BASE}/enjoyment/">How enjoyment is rated</a> &middot;
-  <a href="{BASE}/showcase/">Unusual puzzles</a> &middot;
-  <a href="{BASE}/progress/">Progress</a> &middot;
-  <a href="https://github.com/ptarjan/cryptic-teacher">Source code</a></span>.</p>
+  <p class="foot-links"><a href="{BASE}/puzzles/">All puzzles</a>
+  <a href="{BASE}/learn/">How clues work</a><span class="foot-more">
+  <a href="{BASE}/abbreviations/">Abbreviations</a>
+  <a href="{BASE}/indicators/">Indicators</a>
+  <a href="{BASE}/difficulty/">Difficulty</a>
+  <a href="{BASE}/enjoyment/">Enjoyment</a>
+  <a href="{BASE}/showcase/">Unusual puzzles</a>
+  <a href="{BASE}/progress/">Progress</a>
+  <a href="https://github.com/ptarjan/cryptic-teacher">Source code</a></span></p>
+  <p class="muted">{COPYRIGHT}</p>
 </footer>"""
 
 PAGE_END = """
