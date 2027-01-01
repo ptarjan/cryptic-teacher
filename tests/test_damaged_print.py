@@ -61,7 +61,8 @@ NOT = [{"lost": 3, "restored": "not", "from": "the answer"}]
 filed = "They do \u25af\u25af\u25af permit one"
 for name, text, places, said, held in (
         ("a word on the page that the damaged clue lacks", "They do \u25af\u25af\u25af one", NOT, "They do {?} permit one", True),
-        ("a word in it that a reader does not see", filed, NOT, "They do {?} one", True),
+        ("a word in it that a reader who marks no gap does not have", filed, NOT, "They do one", True),
+        ("a word in it that lies under a reader's mark", filed, NOT, "They do {?} one", False),
         ("other letters read where it says they are lost", filed, NOT, "They do now permit one", True),
         ("letters read where nothing is restored", "d\u25afg", [{"lost": 1}], "dog", True),
         ("the same words", filed, NOT, "they do {?} permit one!", False),
