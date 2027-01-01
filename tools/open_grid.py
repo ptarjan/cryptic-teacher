@@ -38,9 +38,10 @@ import source_rows
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-#: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
+#: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four;
+#: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
+        "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
         "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, "bends", "walk", "cube", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
@@ -58,13 +59,13 @@ CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split", "block")
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs", "diagonal", "strides")
 #: The ways that lay an answer along one of its `runs`.
-RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
+RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading", "sixways")
 #: Those whose squares may hold several letters or none, where the preamble says so, as each line is read square by square
 #: (lies); and what else such a page may say beside its way: `stops`, a line does not go on over an edge (a `heading` one
 #: never does), `unprinted`, the diagram leaves out most of the numbers, which go in reading order (in_order), and `faceDown`,
 #: the page's jigsaw pieces are to be turned over; and `morse`, it prints a cross at every corner of the squares, and clues the lines
 #: of crosses beside the lights (morse_faults).
-LINED = ("cardinal", "straight", "heading", "armorial")
+LINED = ("cardinal", "straight", "heading", "armorial", "sixways")
 #: `barred`: the page prints every bar, so each run between them is a light (tools/barred_lights.py).
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
@@ -306,7 +307,7 @@ def rays(way, start, size, stop, to=None, bars=None):
         up = on(start, (1, -1))
         return [on(start, by) for by in ((1, 0), (0, 1), (1, 1), (-1, 1))] + [
             up[:k] + on(up[k], (1, 1)) for k in range(1, len(up)) if inside(moved(up[k], (1, 1)), size)]
-    steps = [by for by in STEPS if way == "straight" or not by[0] * by[1]]
+    steps = ring_lights.SIX if way == "sixways" else [by for by in STEPS if way == "straight" or not by[0] * by[1]]
     if way == "heading":
         steps = [by for by, name in (((1, 0), "across"), ((0, 1), "down")) if to in (None, name)]
     out = []
@@ -348,7 +349,7 @@ def runs(way, start, n, size, stop=False, to=None, bars=None):
     if way == "diagonal":
         lines = [[(x + k * dx, y + k * dy) for k in range(n)] for dx, dy in STEPS if dx * dy]
         return [run for run in lines if inside(run[-1], size)]
-    if stop or way == "heading":
+    if stop or way in ("heading", "sixways"):
         return [ray[:n] for ray in rays(way, start, size, True, to, bars) if len(ray) >= n]
     return [[((x + k * dx) % cols, (y + k * dy) % rows) for k in range(n)]
             for dx, dy in STEPS if way == "straight" or not dx * dy]
@@ -4191,6 +4192,8 @@ def faults(puzzle):
     zigzag = way_of(puzzle) == "strips"
     if zigzag != ((puzzle.get("board") or {}).get("shape") == "triangle"):
         out.append("openGrid: strips are of triangles, and lines on a board of triangles run along its strips")
+    if (way_of(puzzle) == "sixways") != ((puzzle.get("board") or {}).get("shape") == "hex"):
+        out.append("openGrid: `sixways` is the way of the lines on a board of hexagons, and of no other")
     if any((e.get("clue") or {}) != {"lines": []} or e["direction"] != "across" or ("cells" in e) != (zigzag and e["length"] > 1) for e in entries):
         out.append("openGrid: an entry is a row of squares, with no clue and no line")
     if zigzag and not out and (bent := [e["number"] for e in entries if cells(e) not in strips(cells(e)[0], e["length"])]):

@@ -2169,6 +2169,29 @@ def test_strips_of_triangles_are_filed_and_read_either_way_along_three_lines():
     assert "2: CBE" in open_grid.faults(p)[0]
 
 
+def test_lines_on_a_board_of_hexagons_run_any_of_six_ways():
+    """Each row of hexagons stands half a square further right, so four of the eight steps of a square grid, and two aslant, touch."""
+    grid = {"shape": "hex", "lines": [[2, "1 ."], [1, ". 2 ."], [2, "3 ."]]}
+    clues, told = {n: ("Clue", None) for n in "123"}, ("any one of six directions", "sixways")
+    said = "Enter them in any one of six directions."
+    p, why = typed_boards.sixways_puzzle(clues, said, grid, told)
+    assert why is None and [e["length"] for e in p["entries"]] == [2, 3, 2] and p["blank"] == ["o..", "...", "..o"]
+    assert "held" in typed_boards.sixways_puzzle(clues, "Enter them.", grid, told)[1]
+    assert typed_boards.starred("11-2") == "11*" == typed_boards.starred("11")
+    assert "['4']" in typed_boards.sixways_puzzle({**clues, "4": ("More", None)}, said, grid, told)[1]
+    for e, row in zip(p["entries"], ("AB", "CDE", "FG")):
+        e["solution"] = row
+    for line, word in zip(p["offGrid"], ("AC", "DB", "FC")):
+        line["solution"] = word
+    assert open_grid.faults(p) == []
+    # the squares of A and E touch at no side, and neither does a line go on over the edge
+    for word in ("AE", "ABA"):
+        p["offGrid"][0]["solution"] = word
+        assert f"1: {word}" in open_grid.faults(p)[0]
+    p["offGrid"][0]["solution"] = "AC"
+    assert "hexagons" in open_grid.faults({**p, "board": None})[0]
+
+
 def test_two_diagrams_of_one_set_of_pieces_are_numbered_apart():
     """Two boards of triangles made of the same pieces, each with its own list of lines from 1 (Listener 3095)."""
     grid = {"shape": "triangle", "columns": True, "strips": [[1, "."], [0, "1 . 2"], [0, ""], [0, "2 . . 1"]],

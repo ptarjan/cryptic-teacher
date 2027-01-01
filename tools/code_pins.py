@@ -973,6 +973,10 @@ STANDS = {
     # which no reading writes. So no kept read or join changes. Reasoned, not measured on kept results.
     "0da384b10400987e": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
     "759c92fa2f0c129e": "a49103fcb0d52d51",  # file_gale_listener's join_key
+    # Lines any of six ways on a board of hexagons (open_grid's `sixways`, typed_boards, Listener 3527): a way no puzzle had, and boards come
+    # only from --boards. So no kept read or join changes. Reasoned, not measured on kept results.
+    "00dc8499f4a6d06e": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "55b0471f9a5cf8ff": "a49103fcb0d52d51",  # file_gale_listener's join_key
 }
 
 

@@ -717,7 +717,8 @@ starts at its number, and `{"way": "points"}` (Listener 1992) where the answer's
 are not entered, and the clue counts the squares its line occupies: one it comes back to counts once there, and twice in the page's
 "used at least twice". `{"way": "chess"}` (Listener 1242) is a board of numbered squares whose lines are named by a chess piece and
 the numbers of their first and last squares, "K. 1-26" or "R. 2-13": the line goes from numbered square to numbered square by
-that piece's moves, king or rook, and the lines use every square exactly twice. `{"way": "strips"}` (Listener 3341) is a `board` of
+that piece's moves, king or rook, and the lines use every square exactly twice. `{"way": "sixways"}` (Listener 3527) is a `hex` `board` whose
+lines each run straight from their number in any of its six directions, never past an edge: the entries are its rows. `{"way": "strips"}` (Listener 3341) is a `board` of
 triangles whose lines each run from their number along one of the three strips through it, either way: the entries are the
 level strips, top to bottom, each with its `cells`. Where such a page has several diagrams made of the same pieces, each numbered on
 its own (Listener 3095), `diagrams` lists them, `[{"heading": "Diagram A", "rows": 12}, ...]`: one above the other in the grid, each

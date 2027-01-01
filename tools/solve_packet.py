@@ -265,6 +265,8 @@ OPEN_WAYS = {
               "the square of its number, one or two together (S and E: south, east or south-east). The number its clue prints is "
               "the squares it uses, one it comes back to counted once. Every square of the grid is used at least twice.",
     "path": "Each answer starts in the square of its number; how it goes on is for you to find.",
+    "sixways": "The board is of hexagons, each row half a hexagon along from the next. Each answer starts in the hexagon that prints "
+               "its number and runs straight from there in any one of the six directions, stopping at the edge.",
     "strips": "The board is of triangles, and its rows are the strips between its level lines, top to bottom. Each answer starts in "
               "the triangle of its number and goes from triangle to triangle over their sides, straight along one of the three "
               "strips through it, one way or the other.",

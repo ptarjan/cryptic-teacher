@@ -248,6 +248,11 @@ def round_keys(typed, grid):
     return out, None
 
 
+def starred(key):
+    """The number of the clue `key` as a page that stars it prints it: "11-2" is the second clue numbered 11."""
+    return re.sub(r"(?<=\d)-\d+$", "", key) + "*"
+
+
 def board_words(typed, grid):
     """({clue: (words, count)}, each clue under its number, or under its name where that is BETWEEN two numbers, the preamble or None, None) of a page whose grid was seen as `grid`, or (None, None, why
     it is held)."""
@@ -266,7 +271,7 @@ def board_words(typed, grid):
         labels = {k: re.sub(r"\s*[-\u2010-\u2015]\s*", "-", v).strip(" .") for k, v in (t.get("labels") or {}).items() if v}
         names = {k: v for k, v in labels.items() if "shape" in grid and BETWEEN.fullmatch(v)}
         if said := {k: v for k, v in labels.items() if k not in names and re.sub(r"[\s.]", "", v) != k
-                    and not ("shape" in grid and v == f"{k}*")}:   # a star beside the number goes with the clue's words
+                    and not ("shape" in grid and v == starred(k))}:   # a star beside the number goes with the clue's words
             return None, None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
         for k, clue in t["clues"].items():
             if k in blank:
@@ -276,7 +281,7 @@ def board_words(typed, grid):
             words, count = seen if isinstance(seen := eye.get(k), list) else (seen or clue.get("clue") or "", clue.get("enum"))
             count = count and re.sub(r"^\d+ words:\s*(?=\d+,)", "", count)  # "5 words: 4, 5, 3, 3, 9"
             count = count and re.sub(r",\s+(?=\d)", ",", count)
-            if "shape" in grid and labels.get(k) == f"{k}*" and not words.startswith("*"):
+            if "shape" in grid and labels.get(k) == starred(k) and not words.startswith("*"):
                 words = f"*{words}"
             read.setdefault(name, {})[light] = file_typed_pages.in_the_words((words, count))
     if stray := sorted(set(eye) - set(numbers)):
@@ -459,6 +464,38 @@ def strip_puzzle(clues, preamble, grid, told):
     return (None, f"held: {why[0]}") if (why := open_grid.faults({**body, "preamble": preamble})) else (body, None)
 
 
+def sixways_puzzle(clues, preamble, grid, told):
+    """(the attributes and entries of a `hex` board with no bars that prints its numbers in it and leaves which of the six
+    ways each light runs to the solver (Listener 3527), None), or (None, why it is held). `lines` is as on any board of
+    hexagons, each token a number or "."; the entries are its rows."""
+    import file_typed_pages   # both import this module
+    import open_grid
+    words, way = told
+    if " ".join(words.split()) not in " ".join((preamble or "").split()):
+        return None, "held: no row says in the preamble's words that lights run any of six ways"
+    if grid.get("bars") or grid.get("columns"):
+        return None, "held: a board of hexagons whose lights run any of six ways, with bars or in columns, is not read"
+    squares, _ = six_sided_squares(grid)
+    cols, rows = (max(at[i] for at in squares) + 1 for i in (0, 1))
+    lines, printed = file_typed_pages.open_lines(clues), collections.Counter(t for t in squares.values() if t != ".")
+    clued = {line.get("label") for line in lines}
+    if odd := sorted(n for n in {*printed, *clued} if printed[n] != 1 or n not in clued):
+        return None, f"held: these are not one printed number with a clue: {odd[:5]}"
+    entries = []
+    for y in range(rows):
+        run = sorted(x for x, line in squares if line == y)
+        entries.append({"number": y + 1, "direction": "across", "position": {"x": run[0], "y": y}, "length": len(run),
+                        "clue": {"lines": []}, "solution": None})
+        if run != list(range(run[0], run[0] + len(run))):
+            return None, f"held: row {y + 1} of the hexagons has a gap in it"
+    body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "looseClues": True,
+            "openGrid": {"way": way}, "board": {"shape": "hex"},
+            "blank": ["".join("." if (x, y) in squares else "o" for x in range(cols)) for y in range(rows)],
+            "squareLabels": [[t if (t := squares.get((x, y), ".")) != "." else "" for x in range(cols)] for y in range(rows)],
+            "entries": entries, "offGrid": lines}
+    return (None, f"held: {why[0]}") if (why := open_grid.faults({**body, "preamble": preamble})) else (body, None)
+
+
 def listed_round(typed, grid):
     """(a round grid whose clues each list their squares, or None; why it is held). `listed` has the letters of its sectors,
     clockwise from the top, and a square is named by its sector's letter and its ring's number, 1 the innermost; or it is
@@ -503,6 +540,8 @@ def board_puzzle(typed, readings, told=None):
         return tiled_pages.ring_of_digits(preamble, grid) if not clues else (None, "held: a page with no clue, and clues are typed")
     if not why and "strips" in grid:
         body, why = strip_puzzle(clues, preamble, grid, told)
+    elif not why and grid.get("shape") == "hex" and told and told[1] == "sixways":
+        body, why = sixways_puzzle(clues, preamble, grid, told)
     else:
         if "shape" not in grid and grid.get("lists") and not why:   # a star beside a list's number goes with the clue's words
             keyed = next(iter(round_keys(typed, grid)[0].values()))
