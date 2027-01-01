@@ -72,6 +72,7 @@ import traceback
 import unicodedata
 from pathlib import Path
 import archive_org_listener as al
+import better_scan
 import file_archive_org_puzzles as fa
 import gale_inbox as gi
 import gale_read
@@ -3515,7 +3516,7 @@ def plan(inbox=SAVED, store=STORE):
         if d:
             docs[d] = max((docs[d], row) if d in docs else (row,),
                           key=lambda r: (r.get("version") == VERSION, r.get("version") or 0))
-    todo, seen, parked = {}, set(), parked_numbers()
+    todo, seen, parked = {}, set(), parked_numbers() | better_scan.by_hand(lp.SERIES)
     waiting = preamble_waiting(store)
     for p in sorted(page_files(inbox), key=lambda p: (gi.name_date(p.name, DATES) is None, bool(COPY.search(p.name)),
                                                       p.parent != Path(inbox), p.name)):

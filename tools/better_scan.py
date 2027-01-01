@@ -1,17 +1,28 @@
-"""The puzzles whose only scan cannot be read whole (print cut off, blotted or shown through), set aside until a better one turns up
-(tools/data/better_scan.tsv; Paul 2027-01-01). One is set aside while it is unfiled and no scan of it is held beyond
-those judged: then the ledger counts it apart, outside the puzzles left (tools/coverage.py, "none/cut-scan"), and the
-full pass leaves its pages alone (tools/edition_queue.py). Nothing is removed and no fetcher asks here, so a new scan
-arrives and is read as any other, which ends the setting aside with nobody editing the list.
+"""The puzzles set aside (tools/data/better_scan.tsv; Paul 2027-01-01), counted apart, outside the puzzles left.
+
+Most are those whose only scan cannot be read whole (print cut off, blotted or shown through), set aside until a better
+one turns up. One is set aside while it is unfiled and no scan of it is held beyond those judged: then the ledger counts
+it as "none/cut-scan" (tools/coverage.py), and the full pass leaves its pages alone (tools/edition_queue.py). Nothing is
+removed and no fetcher asks here, so a new scan arrives and is read as any other, which ends the setting aside with
+nobody editing the list.
+
+A row whose reason is BY_HAND is a puzzle that has been read and needs a fix of its own, one that would file fewer than
+five puzzles: a Listener read twice, or a book's puzzle its text alone does not settle. It is counted as "none/by-hand", and its page is not read again
+(tools/gale_listener.py). The filers never ask here, so each run still tries it, and only filing it ends this.
 """
 import collections
 from pathlib import Path
 
+import series as series_meta
+
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "tools" / "data" / "better_scan.tsv"
 
+#: The reason of a puzzle set aside for work by hand, not for a better scan.
+BY_HAND = "needs work by hand"
+
 #: One row of LIST: `day` is the puzzle's print date, `scans` the scans judged: a Gale document's id, or another
-#: archive.org edition ("<item>/<edition>").
+#: archive.org edition ("<item>/<edition>"). A BY_HAND row names none.
 Entry = collections.namedtuple("Entry", "id series reason day scans")
 
 
@@ -20,7 +31,7 @@ def load(path=LIST):
     out = {}
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
-            pid, reason, day, scans = line.split("\t")
+            pid, reason, day, scans = (line.split("\t") + [""])[:4]
             out[pid] = Entry(pid, pid.split("-", 1)[0], reason, day, frozenset(scans.split()))
     return out
 
@@ -32,8 +43,22 @@ def number(entry):
 
 
 def waiting(entries, held):
-    """The Entry values with no scan beyond those judged; `held` is held_scans()'s answer."""
-    return [e for e in entries.values() if not held.get(e.id, set()) - e.scans]
+    """The Entry values set aside still: BY_HAND, or with no scan beyond those judged (`held`, held_scans()'s answer)."""
+    return [e for e in entries.values() if e.reason == BY_HAND or not held.get(e.id, set()) - e.scans]
+
+
+def key_in(unit, entry):
+    """`entry`'s key in a ledger of coverage.py counting by `unit`: its number, its print date, or a book's position."""
+    if entry.series == "book":
+        book, position = divmod(number(entry), series_meta.POSITIONS_PER_BOOK)
+        return f"{book}:{position}"
+    return number(entry) if unit == "numbers" else entry.day
+
+
+def by_hand(series, entries=None):
+    """{number} of `series`' puzzles set aside for work by hand, filed or not."""
+    return {number(e) for e in (load() if entries is None else entries).values()
+            if e.reason == BY_HAND and e.series == series}
 
 
 def held_scans(entries, editions=None, pages=None, fetched=None, read=None):
@@ -120,7 +145,7 @@ def reads_wanted(reads):
 def leaves_alone(entries, held, on_site, series_of=paper_series):
     """A test of a plan unit's "rel": is it the page of a puzzle set aside? `on_site` says whether an Entry's puzzle is
     filed. A rel is an edition ("<item>/<date>") or a one-page PDF (its name holds the document id)."""
-    aside = [e for e in waiting(entries, held) if not on_site(e)]
+    aside = [e for e in waiting(entries, held) if e.reason != BY_HAND and not on_site(e)]
     days = {(e.series, e.day) for e in aside}
     judged = {s for e in aside for s in e.scans}
     docs = {d for e in aside if e.series == "mephisto" for d in e.scans}

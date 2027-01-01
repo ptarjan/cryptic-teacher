@@ -19,8 +19,8 @@ from page_html import esc
 RECOUNTED = {
     "2026-12-27": "The puzzles were counted a new way. Copies of one puzzle in several books now count once, and many "
                   "were sorted into another kind of work, so the colours before and after do not compare.",
-    "2027-01-01": "Puzzles whose only scan cannot be read whole are now counted apart, so the colours before and "
-                  "after do not compare.",
+    "2027-01-01": "Puzzles whose only scan cannot be read whole, and those that each need a fix of their own, are now "
+                  "counted apart, so the colours before and after do not compare.",
 }
 #: The kinds counted off the site's own puzzles, which no recount touches.
 SITE_KINDS = ("hints", "answers")

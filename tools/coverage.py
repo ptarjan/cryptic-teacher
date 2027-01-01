@@ -196,6 +196,9 @@ def _causes():
     out[("none", "cut-scan")] = Cause(
         "tools/data/better_scan.tsv", "its only scan cannot be read whole: waiting for a better one (tools/better_scan.py)",
         False, False)
+    out[("none", "by-hand")] = Cause(
+        "tools/data/better_scan.tsv", "read, and it needs a fix of its own: set aside (tools/better_scan.py)",
+        False, False)
     out[("gale", "by-hand-only")] = Cause(
         "tools/gale_fetch.py", "only on Gale, not downloaded: tools/gale_fetch.py downloads it "
         "and the full pass files it", True, False)
@@ -423,7 +426,7 @@ def no_source(ledgers):
             continue
         keys = {k for k in led.exists | led.filed if isinstance(k, int) or re.fullmatch(r"\d{4}-\d\d-\d\d", str(k))}
         lost = {k for k in keys - led.filed if coverage_plans.outside(*led.claims.get(k, ("none", "no-source")))
-                and led.claims.get(k) != ("none", "no-form")}
+                and led.claims.get(k) not in (("none", "no-form"), ("none", "by-hand"))}
         if lost:
             runs = runs_of(keys, lost)
             out[s] = {"unit": led.unit, "count": len(lost), "runs": runs}
@@ -1375,8 +1378,9 @@ def claim_parked(ledgers):
 
 
 def claim_cut_scans(ledgers, waiting=None):
-    """Claim each missing puzzle set aside for a better scan (tools/better_scan.py) as ("none", "cut-scan"), over any
-    claim but a source discovered since. One filed, or with a scan beyond those judged, keeps its own claim."""
+    """Claim each missing puzzle set aside (tools/better_scan.py) as ("none", "cut-scan"), or ("none", "by-hand") for one
+    that needs work by hand, over any claim but a source discovered since. One filed, or with a scan beyond those
+    judged, keeps its own claim."""
     import better_scan
     if waiting is None:
         entries = better_scan.load()
@@ -1385,9 +1389,9 @@ def claim_cut_scans(ledgers, waiting=None):
         led = ledgers.get(e.series)
         if led is None:
             continue
-        key = better_scan.number(e) if led.unit == "numbers" else e.day
+        key = better_scan.key_in(led.unit, e)
         if key in led.exists - led.filed and led.claims.get(key, ("",))[0] != "discovered":
-            led.claims[key] = ("none", "cut-scan")
+            led.claims[key] = ("none", "by-hand" if e.reason == better_scan.BY_HAND else "cut-scan")
 
 
 def claim_discovered(ledgers):
