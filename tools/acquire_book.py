@@ -321,12 +321,16 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir, barred=F
         entries, problems = entries_from_slots(lights, across, down)
     else:
         entries, problems = entries_from_grid(grid, across, down)
-    if problems:
-        return None, problems
+    # The answers whose other lights head answers of their own (light_spec's `group`): those the grid must number alike.
+    printed = {d: [(light[3] if len(light) > 3 else None) or {} for light in spec]
+               for d, spec in (("across", across), ("down", down))}
+    linked, more = ({}, []) if problems else clues_only._own_tails({"clues": printed}, entries)
+    if problems or more:
+        return None, problems or more
     record = {"book_number": puzzle_meta["book_number"],
               "setter": puzzle_meta.get("setter"),
               "puzzle": {"dimensions": {"cols": len(grid[0]), "rows": len(grid)},
-                          "entries": entries}}
+                          "entries": entries, "linked": linked}}
     try:
         built = build_penguin(record, identifier, "unsolved", unsolved=True)
         if barred:

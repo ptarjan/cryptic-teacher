@@ -8,6 +8,8 @@
 import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
+import clues_only
+import file_penguin_puzzle
 import light_spec
 
 rows = {
@@ -40,4 +42,23 @@ for head, row in (("4,16", "see 4dn"), ("13,6", "see I3dn")):
     across, down, notes, damage = light_spec.build_spec(rows)
     assert not damage, damage
     assert [(lg[0], lg[1]) for lg in down] == [(n, 5 if n == lead else 4) for n in sorted((lead, tail))], down
+
+# book-2055: "1,18" JACKBOOT and "18, 1 dn" BOOTJACK are two answers in one pair of lights, each light printed at its head.
+rows = {"across": [{"number": "9", "clue": "One", "enumeration": "5"},
+                   {"number": "18,1", "clue": "Boy after kick", "enumeration": "4-4", "linkSides": {"1": "down"}}],
+        "down": [{"number": "1,18", "clue": "Tyranny", "enumeration": "8"}, {"number": "2", "clue": "Two", "enumeration": "5"}]}
+across, down, notes, damage = light_spec.build_spec(rows)
+assert not damage, damage
+assert ([lg[0] for lg in across], [lg[0] for lg in down]) == ([9, 18], [1, 2]), (across, down)
+assert across[1][3]["group"] == ["18-across", "1-down"] and down[0][3]["group"] == ["1-down", "18-across"], (across, down)
+assert "group" not in across[0][3], across
+
+entries = [{"number": n, "direction": d, "position": {"x": 0, "y": 0}, "length": 4, "clue": clue, "enumeration": count}
+           for n, d, clue, count in ((1, "down", "Tyranny", "8"), (18, "across", "Boy after kick", "4-4"))]
+linked, problems = clues_only._own_tails({"clues": {"across": [across[1][3]], "down": [down[0][3]]}}, entries)
+assert not problems, problems
+built = file_penguin_puzzle.build({"book_number": 55, "puzzle": {"dimensions": {"cols": 15, "rows": 15}, "entries": entries,
+                                                                 "linked": linked}}, "isbn_9780140176445", "unsolved", unsolved=True)
+assert [(e["group"], e["selfClued"]) for e in built["entries"]] == [
+    (["1-down", "18-across"], ["18-across"]), (["18-across", "1-down"], ["1-down"])], built["entries"]
 print("ok")

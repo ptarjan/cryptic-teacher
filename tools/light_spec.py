@@ -330,7 +330,7 @@ def build_spec(puzzle):
             if n == leader:
                 return True
         return False
-    placed, settled = {}, set()
+    placed, settled, heading = {}, set(), {}   # heading: {(list, leader): [(number, list) of each tail that heads an answer itself]}
     # A tail's direction where the clue list says it (a head's `linkSides`: "23/4dn", or the
     # caller's grid), for one with no "See" entry of its own.
     sides = {int(n): side for d in ("across", "down") for row in puzzle.get(d, [])
@@ -366,6 +366,7 @@ def build_spec(puzzle):
             headed = [] if number == leader else headed
             if hit is None and headed:
                 notes.append(f"{headed[0]} {number}: heads its own linked answer and is in {leader}'s; one light")
+                heading.setdefault((d, leader), []).append((number, headed[0]))
                 continue
             if hit is not None:
                 # Found by number now: an insertion since _redirect_slots
@@ -415,6 +416,13 @@ def build_spec(puzzle):
                              f"OCR for this linked light, so its clue is written "
                              f"from the convention every continuation is printed "
                              f"under rather than read off the page")
+
+    # Where no tail of an answer prints "See N", each having a clue and answer of its own ("1,18" JACKBOOT and "18, 1 dn"
+    # BOOTJACK in one pair of lights, book-2055), the leader's row says which lights are its answer's.
+    for (d, leader), tails in heading.items():
+        lead = [lg for lg in parsed[d] if lg[0] == leader and lg[2] == "linked"]
+        if len(lead) == 1 and len(tails) == sum(h == leader for _, _, h in pending[d]):
+            lead[0][3]["group"] = [f"{leader}-{d}", *(f"{n}-{side}" for n, side in tails)]
 
     # An unfilled redirect is a real light whose clue is glued onto its
     # partner's plain entry: neither length can be trusted.
